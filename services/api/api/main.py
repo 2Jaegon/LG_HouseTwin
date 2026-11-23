@@ -601,6 +601,19 @@ def pose_check(pid: str, body: PoseIn, s: Service = S):
     return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m)
 
 
+class InstallAnswerIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    condition_type: str = Field(min_length=1, max_length=80)
+    value: Optional[float] = None
+    confirmed: Optional[bool] = None
+    photo: Optional[str] = Field(None, max_length=3000000, pattern=r"^data:image/(jpeg|png|webp);base64,")
+
+
+@app.put("/api/projects/{pid}/placements/{plid}/install-answer")
+def install_answer(pid: str, plid: str, body: InstallAnswerIn, s: Service = S):
+    return s.save_install_answer(pid, plid, body.condition_type, body.value, body.confirmed, body.photo)
+
+
 @app.patch("/api/projects/{pid}/placements/{plid}")
 def move(pid: str, plid: str, body: MoveIn, s: Service = S):
     return s.move_placement(pid, plid, body.center_xz, body.yaw_rad, body.snap, body.color, body.sku, body.size_m)

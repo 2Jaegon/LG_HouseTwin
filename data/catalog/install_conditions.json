@@ -1,0 +1,8 @@
+{
+  "conditions": [
+    {"sku": "G646GBB031", "type": "top_clearance", "required": true, "value": 9, "unit": "mm", "method": "scan_or_measure", "source_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide", "source_checked_at": "2026-11-23", "install_types": ["built_in_look"], "exception": null},
+    {"sku": "G646GBB031", "type": "power", "required": true, "value": null, "unit": null, "method": "technician", "source_url": null, "source_checked_at": null, "install_types": ["built_in_look"], "exception": null},
+    {"sku": "WU523AWB", "type": "faucet_hole_diameter", "required": true, "value": 28, "unit": "mm", "method": "customer_measurement", "source_url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide", "source_checked_at": "2026-11-23", "install_types": ["built_in"], "exception": null},
+    {"sku": "WU523AWB", "type": "water", "required": true, "value": null, "unit": null, "method": "technician", "source_url": null, "source_checked_at": null, "install_types": ["built_in"], "exception": null}
+  ]
+}

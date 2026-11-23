@@ -6,7 +6,7 @@ import { gapNotes } from "./gapnote.js";
 import { buildWorld } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
-import { wallTable, WALL_HEAD, floorplanBox, installRequestBox } from "./pages.js";
+import { wallTable, WALL_HEAD, floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL, INSTALL_NOTE } from "./guide.js";
@@ -1646,7 +1646,7 @@ export async function customer(pid) {
   // ---- 구매 및 설치 신청: 놓은 제품과 판정을 모아 보여 주고, 구매는 LGE.COM, 설치는 방문 신청으로 잇는다 ----
   const orderSheet = document.getElementById("orderSheet");
   const closeOrder = () => { orderSheet.hidden = true; orderSheet.innerHTML = ""; };
-  const openOrder = () => {
+  const openOrder = async () => {
     const pls = lgOnly(project.scene_state.placements); // 가구·소품은 꾸미기용이라 신청에 넣지 않는다
     const bad = pls.filter((x) => x.verdict === "no_fit").length;
     const priceOf = (x) => (prodOf(x.sku) || {}).price_krw;
@@ -1654,7 +1654,7 @@ export async function customer(pid) {
     const sum = known.reduce((a, b) => a + b, 0);
     orderSheet.innerHTML = `
       <div class="order-head"><h2>구매 및 설치 신청</h2><button class="ghost small" id="orderClose">닫기</button></div>
-      ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${bad ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>` : " · 모두 설치할 수 있는 자리예요"}</p>
+      ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${bad ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>` : " · 설치 조건을 아래에서 확인해 주세요"}</p>
       <p class="hint-sm">${INSTALL_NOTE}</p>
       <ul class="order-list">${pls.map((x) => { const p = prodOf(x.sku) || { name: x.sku }; return `<li class="${x.verdict === "no_fit" ? "nofit" : ""}">
         <i class="dot" style="background:${esc(x.hex || "#fff")}"></i>
@@ -1664,9 +1664,11 @@ export async function customer(pid) {
         ${p.source_url && !p.demo_only ? `<a class="btn ghost small" href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 하고, 설치는 방문 신청을 하면 기사가 실측한 뒤 진행해요. 전원·배관 위치도 그때 확인해요.</p>
-      <div class="order-actions ir-box" id="irBox"></div>`
+      <div id="orderInstallCheck" aria-live="polite"></div><div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum">아직 놓은 제품이 없어요.</p><p class="order-note">왼쪽 목록에서 제품을 골라 3D에 놓으면, 설치할 수 있는 자리인지 검사한 결과와 함께 신청할 수 있어요.</p>`}`;
     orderSheet.hidden = false;
+    const checkBox = document.getElementById("orderInstallCheck");
+    if (checkBox) await installCheck(checkBox, pid);
     // 방문 설치 신청: 놓은 제품과 설치 전 확인 목록을 그대로 기사에게 넘긴다
     const irBox = document.getElementById("irBox");
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));

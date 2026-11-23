@@ -18,6 +18,7 @@ from recommender.cmf import rank_cmf
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
 from recommender.fit import FitConfig, check_fit
 from recommender.install import install_checklist
+from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
 from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, MOUNT_SKUS, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall
 from sim.regions import REGIONS
@@ -141,7 +142,11 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin):
         products = []
         for it in check["items"]:
             prod = self.catalog.get(it["sku"])
+            placement = next(x for x in p["scene_state"]["placements"] if x["placement_id"] == it["placement_id"])
             products.append({"placement_id": it["placement_id"], "sku": it["sku"], "name": it["name"], "status": it["status"],
+                             "pose": {k: placement.get(k) for k in ("center_xz", "yaw_rad", "wall_id")},
+                             "feasibility": it["feasibility"], "answers": p.get("install_answers", {}).get(it["placement_id"], {}),
+                             "measurements": self.get_room(pid).model_dump().get("walls", []),
                              "open": [c["label"] for c in it["checks"] if c["status"] in ("check", "blocked")],
                              "source_url": prod.source_url})
         rid = self.db.next_id("r")
@@ -1621,7 +1626,23 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin):
         p, room = self.get_project(pid), self.get_room(pid)
         # 꾸미기 가구는 사는 물건이 아니라 빼고 LG 제품만 본다
         pls = [x for x in p["scene_state"]["placements"] if not is_decor(x.get("sku"))]
-        return install_checklist(room, pls, self.catalog.get)
+        result = install_checklist(room, pls, self.catalog.get)
+        by_id = {x["placement_id"]: x for x in pls}
+        for item in result["items"]:
+            item["feasibility"] = assess(by_id[item["placement_id"]], self.catalog.get(item["sku"]), item,
+                                         p.get("install_answers", {}).get(item["placement_id"]))
+        return result
+
+    def save_install_answer(self, pid: str, placement_id: str, condition_type: str, value=None,
+                            confirmed=None, photo: str | None = None) -> dict:
+        p = self.get_project(pid)
+        if not any(x["placement_id"] == placement_id for x in p["scene_state"]["placements"]):
+            raise NotFound(placement_id)
+        answers = p.setdefault("install_answers", {}).setdefault(placement_id, {})
+        answers[condition_type] = {"value": value, "confirmed": confirmed, "photo": photo,
+                                   "verified_by": "customer", "updated_at": now()}
+        self._save_project(p)
+        return next(x for x in self.install_check(pid)["items"] if x["placement_id"] == placement_id)["feasibility"]
 
     def results(self, pid: str) -> dict:
         """F10 결과 화면 데이터 한 번에."""
