@@ -2,7 +2,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from recommender.feasibility import assess
+import json
+from pathlib import Path
+
+from recommender.feasibility import assess, load_conditions
 
 
 PRODUCT = SimpleNamespace(sku="MODEL", install_type="built_in")
@@ -33,3 +36,32 @@ def test_water_stays_open_even_if_photographed():
                      "water": {"photo": "data:image/png;base64,a", "confirmed": True, "verified_by": "customer"}}, [RULE])
     assert result["verdict"] == "확인 필요"
     assert any(c["type"] == "water" for c in result["open"])
+
+
+def test_every_real_catalog_sku_has_a_safe_profile():
+    root = Path(__file__).resolve().parents[2]
+    products = json.loads((root / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
+    data = load_conditions()
+    assert set(data["sku_profiles"]) == {p["sku"] for p in products}
+    assert len(data["sku_profiles"]) == 1150
+    assert set(data["sku_profiles"].values()) == set(data["profiles"])
+    for checks in data["profiles"].values():
+        assert all(c["required"] is None and c["value"] is None and c["source_url"] is None for c in checks)
+
+
+def test_unverified_model_never_gets_automatic_approval():
+    p = SimpleNamespace(sku="DUE6BGE", install_type="built_in")
+    result = assess({"verdict": "fit", "reasons": []}, p, CHECKLIST)
+    assert result["verdict"] == "확인 필요"
+    assert any(c["type"] == "official_criteria" for c in result["checks"])
+    assert any(c["type"] == "water_pressure" for c in result["checks"])
+
+
+def test_every_catalog_product_reaches_a_traceable_assessment():
+    root = Path(__file__).resolve().parents[2]
+    products = json.loads((root / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
+    for product in products:
+        p = SimpleNamespace(sku=product["sku"], install_type=product["install_type"])
+        result = assess({"verdict": "fit", "reasons": []}, p, CHECKLIST)
+        assert result["verdict"] == "확인 필요", product["sku"]
+        assert result["open"] and result["final_approval"] is False
