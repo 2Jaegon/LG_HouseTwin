@@ -27,6 +27,7 @@ import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
 import { partsOf, partOfMaterial, partColours, lookOf, runOf } from "./furncolors.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
+import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
@@ -484,6 +485,7 @@ export async function customer(pid) {
   let furnPick = false, furnHover = () => {}; // 가구 치우기: 마우스가 올라간 가구·창에만 ✕ (아래에서 채운다)
   let measuring = null, measureWall = () => {}; // 벽 길이 재기: {wall: 고른 벽 id 또는 null} (아래에서 채운다)
   let wallDraw = null, wallPoint = () => {}; // 벽 추가: 바닥에서 시작점 → 끝점 ({start} 또는 {})
+  let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   // 맞춤장 안에 넣은 가전을 누르면 장을 고른다 (장과 가전은 같이 움직인다)
   const cabHost = (hit) => {
     if (hit?.type !== "placement" || !project) return hit;
@@ -1135,6 +1137,14 @@ export async function customer(pid) {
       const cur = f.variants.find((v) => v.sku === pick[f.family_id]) || f.variants[0];
       if (!ok(cur)) { const v = f.variants.find((x) => left.has(x.sku) && ok(x)); if (v) pick[f.family_id] = v.sku; }
     });
+    const qUp = (document.getElementById("q").value || "").trim().toUpperCase();
+    if (qUp.length >= 4) items.forEach((f) => { // 모델 코드로 검색했을 때 일치하는 색상·파생 모델을 바로 보여 준다
+      const cur = pick[f.family_id] || f.variants[0].sku;
+      if (!cur.toUpperCase().includes(qUp)) {
+        const hit = f.variants.find((x) => left.has(x.sku) && x.sku.toUpperCase().includes(qUp));
+        if (hit) pick[f.family_id] = hit.sku;
+      }
+    });
     suggPool = items.filter((f) => !f.demo_only && f.product_dims_mm?.w && f.product_dims_mm?.h && f.product_dims_mm?.d)
       .slice(0, SUGG_POOL).map((f) => pick[f.family_id] || f.variants[0].sku);
     scheduleSuggest();
@@ -1225,6 +1235,7 @@ export async function customer(pid) {
           <h2>${esc(f.name)}</h2>
           <p class="muted">${esc(CATEGORY[p.category] || p.category)} · ${esc(sku)}</p>
           ${typeof price === "number" ? `<p class="pd-price">${price.toLocaleString("ko-KR")}원</p>` : ""}
+          <div class="pd-benefit" id="pdBenefit"></div>
           ${f.demo_only ? `<span class="badge demo">가상 데이터 · 실제 제품 아님</span>` : ""}
           ${pdOptions(f, sku)}
         </div>
@@ -1257,6 +1268,14 @@ export async function customer(pid) {
     };
     place.focus({ preventScroll: true });
     pdModal.scrollTop = 0;
+    if (!f.demo_only) {
+      loadBenefitEstimate([{ sku }], "").then((data) => {
+        const pb = document.getElementById("pdBenefit");
+        if (!pb || !pb.isConnected) return;
+        pb.innerHTML = compactBenefitHtml(data);
+        pb.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => openDetail(btn.dataset.benefitSku)));
+      });
+    }
   };
   pdModal.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeDetail(); } });
   document.getElementById("q").oninput = renderLib;
@@ -2266,10 +2285,20 @@ export async function customer(pid) {
         <h2 class="insp-name">${esc(p.name)}</h2>
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${fv.price_krw.toLocaleString("ko-KR")}원 <span class="muted">LGE.COM 판매가</span></p>` : ""}
+        <div class="insp-benefit" id="inspBenefit"></div>
         ${fitCardHtml(x)}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${p.source_url && !p.demo_only ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       box.querySelector("#inspClose").onclick = () => { selPl = null; draw(); renderInspector(); renderPlacements(); };
+      if (!p.demo_only) {
+        const curSku = x.sku;
+        loadBenefitEstimate([x], "").then((data) => {
+          const ib = document.getElementById("inspBenefit");
+          if (!ib || !ib.isConnected || selPl !== x.placement_id) return;
+          ib.innerHTML = compactBenefitHtml(data);
+          ib.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => openDetail(btn.dataset.benefitSku)));
+        });
+      }
       return;
     }
     const o = selObj && room.objects.find((q) => q.object_id === selObj);
@@ -2297,6 +2326,23 @@ export async function customer(pid) {
   };
   // ---- 구매 및 설치 신청: 놓은 제품과 판정을 모아 보여 주고, 구매는 LGE.COM, 설치는 방문 신청으로 잇는다 ----
   const orderSheet = document.getElementById("orderSheet");
+  let benefitCacheKey = "";
+  let benefitCacheData = null;
+  let benefitIssuer = "";
+  const loadBenefitEstimate = async (pls, issuer = benefitIssuer) => {
+    const skus = pls.map((x) => x.sku).filter(Boolean);
+    if (!skus.length) return null;
+    const key = `${skus.slice().sort().join(",")}|${issuer}`;
+    if (key === benefitCacheKey && benefitCacheData) return benefitCacheData;
+    try {
+      const data = await fetchProjectBenefits(post, pid, { models: skus, preferred_card_issuer: issuer || null });
+      benefitCacheKey = key;
+      benefitCacheData = data;
+      return data;
+    } catch {
+      return null;
+    }
+  };
   const closeOrder = () => { orderSheet.hidden = true; orderSheet.innerHTML = ""; };
   const openOrder = () => {
     const pls = lgOnly(project.scene_state.placements); // 가구·소품은 꾸미기용이라 신청에 넣지 않는다
@@ -2315,10 +2361,22 @@ export async function customer(pid) {
         ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
         ${p.source_url && !p.demo_only ? `<a class="btn ghost small" href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
+      <div class="order-benefits" id="orderBenefits"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 하고, 설치는 방문 신청을 하면 기사가 실측한 뒤 진행해요. 전원·배관 위치도 그때 확인해요.</p>
       <div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum">아직 놓은 제품이 없어요.</p><p class="order-note">왼쪽 목록에서 제품을 골라 3D에 놓으면, 설치할 수 있는 자리인지 검사한 결과와 함께 신청할 수 있어요.</p>`}`;
     orderSheet.hidden = false;
+    const renderOrderBenefits = async (issuer = benefitIssuer) => {
+      const box = document.getElementById("orderBenefits");
+      if (!box || !pls.length) return;
+      const data = await loadBenefitEstimate(pls, issuer);
+      if (!box.isConnected) return;
+      box.innerHTML = orderBenefitsHtml(data, issuer);
+      const sel = box.querySelector("#benefitIssuer");
+      if (sel) sel.onchange = () => { benefitIssuer = sel.value; renderOrderBenefits(benefitIssuer); };
+      box.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => { closeOrder(); openDetail(btn.dataset.benefitSku); }));
+    };
+    if (pls.length) renderOrderBenefits(benefitIssuer);
     // 방문 설치 신청: 놓은 제품과 설치 전 확인 목록을 그대로 기사에게 넘긴다
     const irBox = document.getElementById("irBox");
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));
@@ -2374,7 +2432,18 @@ export async function customer(pid) {
     const price = (x) => familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.price_krw;
     const known = pls.map(price).filter((v) => typeof v === "number"), tot = document.getElementById("orderTotal");
     tot.hidden = !pls.length;
-    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}` : "";
+    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
+    if (pls.length) {
+      const reqKey = `${pls.map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}`;
+      loadBenefitEstimate(pls, benefitIssuer).then((data) => {
+        const sub = document.getElementById("orderBenefitSub");
+        if (!sub || !sub.isConnected) return;
+        const curKey = `${lgOnly(project.scene_state.placements).map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}`;
+        if (curKey !== reqKey) return;
+        const html = benefitsBarHtml(data);
+        if (html) { sub.innerHTML = html; sub.hidden = false; } else { sub.innerHTML = ""; sub.hidden = true; }
+      });
+    }
     const ob = document.getElementById("orderBtn");
     ob.classList.toggle("primary", pls.length > 0); ob.classList.toggle("ghost", !pls.length);
     document.getElementById("pls").innerHTML = every.length ? every.map((x) => `
@@ -2838,7 +2907,7 @@ export async function customer(pid) {
   let tipXY = [0, 0];
   const onTipMove = (e) => { tipXY = [e.clientX, e.clientY]; };
   document.getElementById("viewer").addEventListener("pointermove", onTipMove);
-  const hideProbe = () => { probeAt = null; wifiTip.hidden = true; viewer.setWifiProbe(null); };
+  hideProbe = () => { probeAt = null; wifiTip.hidden = true; viewer.setWifiProbe(null); };
   // 집이 바뀌었을 때만 Worker에 다시 보낸다 (공유기만 옮기면 그대로)
   const ensureWifiScene = () => {
     const ss = project.scene_state;
@@ -2976,7 +3045,7 @@ export async function customer(pid) {
     })));
   };
   // 커서 탐침: 그 점까지 직접 경로 + 가장 센 반사·회절 1~2개를 3D 선으로, 지나간 벽·가구에 배지, 옆에 막대
-  const probeWifi = (p) => {
+  probeWifi = (p) => {
     if (!simOn("wifi") || !project.scene_state.router || !wifiScn?.router || armed || armedRouter || armedStart || wallMatPick || viewer.held() || mode !== "move") { if (probeAt) hideProbe(); return; }
     probeAt = p;
     if (probeRaf) return;

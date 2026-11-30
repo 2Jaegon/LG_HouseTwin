@@ -1079,6 +1079,30 @@ def install_check(pid: str, s: Service = S):
     return s.install_check(pid)
 
 
+class BenefitsEstimateIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    models: Optional[list[Annotated[str, Field(pattern=r"^[A-Za-z0-9_.-]{2,40}$")]]] = Field(None, max_length=20)
+    preferred_channel: Optional[str] = Field("LGE.COM", max_length=40)
+    preferred_card_issuer: Optional[str] = Field(None, max_length=40)
+
+
+@app.post("/api/projects/{pid}/benefits/estimate")
+async def estimate_project_benefits_post(pid: str, body: BenefitsEstimateIn, s: Service = S):
+    return await run_in_threadpool(
+        s.estimate_benefits, pid, body.models, body.preferred_channel, body.preferred_card_issuer
+    )
+
+
+@app.get("/api/projects/{pid}/benefits/estimate")
+async def estimate_project_benefits_get(
+    pid: str,
+    channel: Optional[str] = Query("LGE.COM", max_length=40),
+    card_issuer: Optional[str] = Query(None, max_length=40),
+    s: Service = S,
+):
+    return await run_in_threadpool(s.estimate_benefits, pid, None, channel, card_issuer)
+
+
 @app.post("/api/projects/{pid}/floorplan", status_code=201)
 async def upload_floorplan(pid: str, file: UploadFile = File(...), s: Service = S):
     data = await file.read()

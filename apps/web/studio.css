@@ -72,6 +72,52 @@
 .order-list .nm small { display: block; font-weight: 400; font-size: 11.5px; color: var(--graphite); }
 .order-list a { grid-column: 2 / -1; justify-self: start; }
 .order-note { margin: 0; font-size: 12.5px; color: var(--graphite); text-wrap: pretty; }
+.order-benefit-sub { flex-basis: 100%; font-size: 11.5px; color: var(--fit); margin-top: 2px; }
+.order-benefit-sub[hidden] { display: none; }
+.order-benefit-sub b { font-size: 12.5px; }
+.order-benefits { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--drafting); }
+.benefit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.benefit-head h3 { margin: 0; font-size: 14px; }
+.benefit-filter { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--graphite); }
+.benefit-filter select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 12px; }
+.benefit-warn { margin: 0; padding: 8px 10px; border-radius: 10px; background: #fff6e5; color: #8a5300; font-size: 12px; }
+.benefit-prices { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.benefit-prices strong { font-size: 15px; color: var(--fit); }
+.benefit-prices strong small { font-weight: 500; }
+.benefit-bundle { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); font-size: 12.5px; }
+.benefit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.benefit-list li { padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); font-size: 12.5px; }
+.benefit-list .b-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.benefit-list .b-amt { margin-left: auto; font-weight: 700; color: var(--fit); }
+.benefit-list .b-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--graphite); margin-top: 2px; }
+.benefit-list .b-stack { margin: 4px 0 0; font-size: 11px; color: var(--graphite); }
+.benefit-badge.img { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #eef2ff; color: #3730a3; }
+.benefit-check { font-size: 12px; color: var(--graphite); }
+.benefit-check summary { cursor: pointer; font-weight: 600; }
+.benefit-check ul { margin: 6px 0 0; padding-left: 16px; display: grid; gap: 4px; }
+.benefit-notice { margin: 0; font-size: 11px; color: var(--graphite); }
+.benefit-prices .bp-row { display: flex; justify-content: space-between; font-size: 12.5px; }
+.benefit-prices .bp-disc { color: var(--fit); font-weight: 600; }
+.benefit-prices .bp-total { border-top: 1px dashed var(--line-soft); padding-top: 4px; margin-top: 2px; font-size: 14px; }
+.benefit-prices .bp-total strong { color: var(--fit); }
+.benefit-chip { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: var(--drafting); color: var(--ink); border: 1px solid var(--line-soft); }
+.benefit-badge.sub { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #f3e8ff; color: #6b21a8; }
+.benefit-badge.cond { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #fff6e5; color: #8a5300; }
+.benefit-badge.info { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #e8f3ff; color: #0f4c81; }
+.benefit-suggest { padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); font-size: 12px; display: grid; gap: 6px; }
+.benefit-suggest ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.benefit-suggest li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.benefit-suggest .bs-info { display: flex; flex-direction: column; gap: 1px; }
+.benefit-per-model { font-size: 12px; color: var(--graphite); }
+.benefit-per-model summary { cursor: pointer; font-weight: 600; }
+.benefit-per-model ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.benefit-per-model li { display: flex; justify-content: space-between; gap: 8px; }
+.insp-benefit, .pd-benefit { margin: 4px 0 10px; }
+.compact-benefit { padding: 8px 10px; border-radius: 10px; background: var(--drafting); border: 1px solid var(--line-soft); display: grid; gap: 4px; font-size: 12px; }
+.compact-benefit .cb-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.compact-benefit .cb-row b { color: var(--fit); }
+.compact-benefit .cb-tags { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.benefit-suggest-inline { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
 .order-actions { margin-top: auto; }
 .order-actions .btn { display: block; text-align: center; padding: 13px 16px; font-size: 15px; font-weight: 700; border-radius: 14px; }
 @media (max-width: 900px) {

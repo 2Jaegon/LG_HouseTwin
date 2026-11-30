@@ -1,0 +1,122 @@
+"""FastAPI /api/projects/{pid}/benefits/estimate 통합 테스트."""
+from __future__ import annotations
+
+import json
+import urllib.error
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api import main
+from core.service import Service
+from recommender.benefits import LgbClient, NOTICE_TEXT
+
+SAMPLE = main.config.ROOT / "data" / "samples" / "synthetic_room.usdz"
+
+
+def _make_project(client: TestClient) -> tuple[str, str]:
+    with open(SAMPLE, "rb") as f:
+        r = client.post("/api/projects", files={"file": ("room.usdz", f, "model/vnd.usdz+zip")})
+    assert r.status_code == 201, r.text
+    pid = r.json()["project_id"]
+    z = client.post(
+        f"/api/projects/{pid}/zones",
+        json={"purpose": "kitchen", "polygon_m": [[0, 0], [3.0, 0], [3.0, 1.6], [0, 1.6]], "name": "주방"},
+    ).json()
+    return pid, z["zone_id"]
+
+
+def _client_with_benefit_fetcher(tmp_path, monkeypatch, fetcher):
+    monkeypatch.setenv("USE_BLENDER", "0")
+    bc = LgbClient(base_url="http://127.0.0.1:5678", api_key="test-secret-xyz", fetcher=fetcher)
+    svc = Service(storage=tmp_path, benefit_client=bc)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    return TestClient(main.app)
+
+
+def test_estimate_benefits_for_placed_and_explicit_models(tmp_path, monkeypatch):
+    snap = {
+        "schema_version": 2,
+        "generated_at": "2026-11-30T11:55:00+09:00",
+        "health": {"status": "ok"},
+        "products": [{"model_code": "DEMO-RF-01", "display_name": "데모 냉장고", "selling_price": 3000000}],
+        "bundle_pairs": [],
+        "benefits": [
+            {
+                "id": "card_7",
+                "title": "카드 결제일 할인 7%",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "max_rate_pct": 7,
+                "cards": [{"issuers": ["신한"], "kind": "결제일 할인", "rate_pct": 7, "cap": 1000000, "channel": "LGE.COM"}],
+                "stacking": "중복 불가",
+                "sources": [{"url": "https://www.lge.co.kr/b/1", "models": ["DEMO-RF-01"]}],
+            }
+        ],
+    }
+
+    def ok_fetcher(url, headers, timeout):
+        return json.dumps(snap)
+
+    c = _client_with_benefit_fetcher(tmp_path, monkeypatch, ok_fetcher)
+    try:
+        pid, zid = _make_project(c)
+        rp = c.post(f"/api/projects/{pid}/placements", json={"zone_id": zid, "sku": "DEMO-RF-01"})
+        assert rp.status_code == 200, rp.text
+
+        res = c.post(f"/api/projects/{pid}/benefits/estimate", json={})
+        assert res.status_code == 200
+        d = res.json()
+        assert d["available"] is True
+        assert d["base_total_price"] == 3000000
+        assert d["max_discount_amount"] == 210000
+        assert d["estimated_min_price"] == 2790000
+        assert d["notice"] == NOTICE_TEXT
+
+        res_get = c.get(f"/api/projects/{pid}/benefits/estimate")
+        assert res_get.status_code == 200
+        assert res_get.json()["estimated_min_price"] == 2790000
+
+        res_override = c.post(f"/api/projects/{pid}/benefits/estimate", json={"models": ["UNKNOWN-MODEL"]})
+        assert res_override.status_code == 200
+        assert res_override.json()["max_discount_amount"] == 0
+
+        res_bad = c.post(f"/api/projects/{pid}/benefits/estimate", json={"models": ["bad sku!"]})
+        assert res_bad.status_code == 422
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_estimate_benefits_warn_and_outage_fallback(tmp_path, monkeypatch):
+    snap_warn = {
+        "schema_version": 2,
+        "health": {"status": "warn"},
+        "products": [{"model_code": "DEMO-RF-01", "selling_price": 2000000}],
+        "bundle_pairs": [],
+        "benefits": [],
+    }
+    c1 = _client_with_benefit_fetcher(tmp_path / "w", monkeypatch, lambda u, h, t: json.dumps(snap_warn))
+    try:
+        pid, zid = _make_project(c1)
+        c1.post(f"/api/projects/{pid}/placements", json={"zone_id": zid, "sku": "DEMO-RF-01"})
+        d = c1.post(f"/api/projects/{pid}/benefits/estimate", json={}).json()
+        assert d["health_status"] == "warn"
+        assert d["health_notice"] == "혜택 정보 확인 중"
+    finally:
+        main.app.dependency_overrides.clear()
+
+    def fail_fetcher(url, headers, timeout):
+        raise urllib.error.URLError("down")
+
+    c2 = _client_with_benefit_fetcher(tmp_path / "f", monkeypatch, fail_fetcher)
+    try:
+        pid, zid = _make_project(c2)
+        c2.post(f"/api/projects/{pid}/placements", json={"zone_id": zid, "sku": "DEMO-RF-01"})
+        r = c2.post(f"/api/projects/{pid}/benefits/estimate", json={})
+        assert r.status_code == 200
+        d = r.json()
+        assert d["available"] is False
+        assert d["fallback_used"] is True
+        assert "test-secret-xyz" not in json.dumps(d)
+    finally:
+        main.app.dependency_overrides.clear()

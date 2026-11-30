@@ -2,8 +2,11 @@ __pycache__/
 *.pyc
 .venv/
 .env
+.env.*
 .env.ai
 storage/
 *.egg-info/
 .pytest_cache/
 .cache/
+docs/00_source/*
+!docs/00_source/README.md

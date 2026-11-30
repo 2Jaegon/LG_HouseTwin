@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from recommender.cmf import rank_cmf
+from recommender.benefits import LgbClient, estimate_benefits as calc_benefits
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
 from recommender.fit import FitConfig, check_fit
 from recommender.install import install_checklist
@@ -132,7 +133,7 @@ class Catalog:
 # ---------------- 서비스 ----------------
 class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
-                 stylist=None, product_reader=None):
+                 stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
         self.root.mkdir(parents=True, exist_ok=True)
         self.db = Store(self.root / "app.sqlite3")
@@ -141,6 +142,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self.finishes = load_finishes(config.ROOT / "data" / "finishes" / "finishes.json")
         self.stylist = stylist or interpret_style  # (prompt, catalog_brief) -> StyleIntent
         self.product_reader = product_reader or interpret_products  # (prompt) -> ProductIntent
+        self.benefit_client = benefit_client or LgbClient()
         self.accounts = Accounts(self.db)
 
     # ---- 경로 ----
@@ -2266,6 +2268,39 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         # 꾸미기 가구는 사는 물건이 아니라 빼고 LG 제품만 본다
         pls = [x for x in p["scene_state"]["placements"] if not is_decor(x.get("sku"))]
         return install_checklist(room, pls, self.catalog.get)
+
+    def estimate_benefits(self, pid: str, models: list[str] | None = None,
+                          preferred_channel: str | None = "LGE.COM",
+                          preferred_card_issuer: str | None = None) -> dict:
+        """놓은 LG 제품(또는 지정한 모델 목록)에 대해 LG_benefits n8n 수집 API 기준 최대 할인 예상가를 계산한다."""
+        p = self.get_project(pid)
+        if models is None:
+            skus = [x["sku"] for x in p["scene_state"]["placements"] if x.get("sku") and not is_decor(x.get("sku"))]
+        else:
+            skus = list(models)
+        catalog_prices: dict[str, int] = {}
+        catalog_names: dict[str, str] = {}
+        for sku in skus:
+            try:
+                prod = self.catalog.get(sku)
+            except NotFound:
+                continue
+            catalog_names[sku] = prod.name
+            if isinstance(prod.price_krw, int):
+                catalog_prices[sku] = prod.price_krw
+        snapshot, fallback_used, error_note = self.benefit_client.get_snapshot()
+        available_skus = {p.sku for p in self.catalog.products if p.listed}
+        return calc_benefits(
+            skus,
+            snapshot,
+            catalog_prices=catalog_prices,
+            preferred_channel=preferred_channel,
+            preferred_card_issuer=preferred_card_issuer,
+            fallback_used=fallback_used,
+            error_note=error_note,
+            available_skus=available_skus,
+            catalog_names=catalog_names,
+        )
 
     def results(self, pid: str) -> dict:
         """F10 결과 화면 데이터 한 번에."""
