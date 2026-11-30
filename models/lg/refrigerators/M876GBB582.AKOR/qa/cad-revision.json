@@ -1,8 +1,9 @@
 {
   "saved": true,
-  "shared_parts": 272,
+  "shared_parts": 427,
+  "profile_extrusions": 111,
   "retained_exterior_mesh_bodies": 20,
-  "total_bodies": 292,
+  "total_bodies": 447,
   "baseline_history_retained": true,
   "changed_parameter": {
     "case_top_drop_mm": 24,
@@ -11,7 +12,7 @@
   "CAD_animation": false,
   "source_motion": "BLEND/GLB nested independent doors",
   "limits": [
-    "Small Blender bevels and shading not represented by CAD box envelopes",
+    "Small Blender edge bevels, material shading and text graphics not represented by CAD",
     "Internal dimensions, hinge axes and non-upper stop angles reconstructed",
     "Interior direct solids do not automatically resize when envelope parameter changes"
   ]

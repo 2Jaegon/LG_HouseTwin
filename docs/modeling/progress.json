@@ -172,7 +172,7 @@
       }
     },
     "M876GBB582.AKOR": {
-      "status": "photo_profiles_materials_saved_final_QA_pending",
+      "status": "CAD_Blend_GLB_synced_final_QA_pending",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -192,21 +192,22 @@
         "right outer KnockOn window",
         "direct-water mini-cube and craft ice in lower freezer"
       ],
-      "last_completed_stage": "Shared photo profiles and physical PBR material calibration saved in BLEND and4actual GLBs; final browser/rubric review in progress",
-      "next_resume": "Complete actual r160 final observations and fixed32-item visual rubric. CAD synchronization remains pending while Fusion is unresponsive.",
+      "last_completed_stage": "Revised CAD finally exported after timeout; F3D reopened,427 shared bounds checked, width edit/revert and healthy timeline verified; final browser/rubric recording in progress",
+      "next_resume": "Finish final browser/rubric and handoff records; all editable source files are now synchronized.",
       "remaining": [
-        "Confirm new CAD export/reopen after Fusion connector timeout",
-        "Calibrate actual PBR glass/acrylic/metal against official gallery",
-        "Final actual r160 six-door and MagicSpace/rotation checks",
-        "Evaluate all32 frozen rubric items; target90 closed/open",
-        "Keep lower/outer official stops unconfirmed with existing temporary caps"
+        "Finalize actual r160 observations and32-item visual scoring",
+        "Publish developer contract and final output hashes",
+        "Keep lower/outer official stops and hidden dimensions unconfirmed"
       ],
       "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json",
       "source_parity": {
-        "BLEND_shared_parts": 427,
+        "CAD_bodies": 447,
         "BLEND_meshes": 447,
         "GLB_meshes": 453,
-        "CAD_sync_pending": true
+        "BLEND_only_text_graphics": 6,
+        "shared_parts": 427,
+        "closed_bounds_tolerance_mm": 0.05,
+        "verified": true
       },
       "motion": {
         "upper_official_max_deg": 135,
