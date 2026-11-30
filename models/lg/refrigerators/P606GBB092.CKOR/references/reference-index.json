@@ -1,0 +1,204 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "model": "P606GBB092",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+  "support_url": "https://www.lge.co.kr/support/product-P606GBB092",
+  "cached_document_urls": [
+    "https://www.lge.co.kr/kr/ebook/2026/november/best/best/catImage/662/20261112_best_catalogue.pdf"
+  ],
+  "gallery": [
+    {
+      "id": "MD10843829-media-0",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium-interior01.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/P616GBB092_interior_mo.jpg",
+      "alt": "",
+      "isInterior": true,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-1",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium01.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m01.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-2",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium02.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m02.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-3",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium03.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m03.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-4",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium04.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m04.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-5",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium05.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m05.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-6",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium06.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m06.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-7",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium07.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m07.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-8",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium08.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m08.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-9",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium09.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m09.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-10",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium10.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m10.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10843829-media-11",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium11.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10843829/gallery/large-m11.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    }
+  ],
+  "dimension_images": [
+    {
+      "unit_model_id": "MD10843829",
+      "unit_label": "P606GBB092",
+      "url": "https://static.lge.co.kr/kr/images/spec/p616gbb092.akor_2p.jpg",
+      "visually_reviewed": false,
+      "may_illustrate_shared_family": true
+    }
+  ],
+  "cached_evidence_date": "2026-11-22",
+  "support_refresh": {
+    "accessed": "2026-11-30",
+    "requested_url": "https://www.lge.co.kr/support/product-P606GBB092",
+    "status": "identity_requires_review",
+    "links": [],
+    "title": "고객지원 | LG전자",
+    "resolved_url": "https://www.lge.co.kr/support",
+    "sha256": "6836dbd8f686fc8fe6d9a8242da49733a1140e13911a5d5e68df76fcfeecb101",
+    "local_file": "sources/products/P606GBB092.CKOR/support.html"
+  },
+  "documents": [
+    {
+      "url": "https://www.lge.co.kr/kr/ebook/2026/november/best/best/catImage/662/20261112_best_catalogue.pdf",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "33bdf6b83edc5a447dbbd0c5",
+      "applies_to_skus": [
+        "B124S14.AKOR",
+        "J814MEE35.CKOR",
+        "J814MEE75.CKOR",
+        "J826GBB142.CKOR",
+        "J826GBB442.CKOR",
+        "J826MEE142.CKOR",
+        "M624GNN0A2.AKOR",
+        "M624GNN3A2.AKOR",
+        "M874GNN0A1.AKOR",
+        "M874GNN3A1.AKOR",
+        "M876GGA282S.AKOR",
+        "M876GGA582S.AKOR",
+        "M876GGG132.AKOR",
+        "M876GGG282S.AKOR",
+        "M876GGG582S.AKOR",
+        "M876GQQ131.AKOR",
+        "M876GQQ282S.AKOR",
+        "M876GQQ582S.AKOR",
+        "M876MQQ181.AKOR",
+        "P606GBB092.CKOR",
+        "P606SLL092.CKOR",
+        "Q342GBB153.AKOR",
+        "Q342GLB153S",
+        "Q343MEEF53.AKOR",
+        "Q343MHHF33.AKOR",
+        "Q343MPSF33.AKOR",
+        "Q344GIN493.AKOR",
+        "T875MEE141.CKOR",
+        "T875MEH141.CKOR",
+        "T876MQQ012.CKOR",
+        "T876MRQ012.CKOR",
+        "W826GBB182.AKOR",
+        "W826GBB482.AKOR",
+        "W826GGA182S.AKOR",
+        "W826GGA482S.AKOR",
+        "W826GGG182S.AKOR",
+        "W826GGG482S.AKOR",
+        "W826GQQ182S.AKOR",
+        "W826GQQ482S.AKOR",
+        "X326GB7.AKOR",
+        "X326GG7",
+        "X326GQ7",
+        "Y326GB9.AKOR",
+        "Y326GG9",
+        "Y326GQ9"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/33bdf6b83edc5a447dbbd0c5.pdf",
+      "bytes": 18226591,
+      "sha256": "873e28557e166709ed4a68b0de304ef96dfdc86025e7ae29d672569699582b1d",
+      "resolved_url": "https://www.lge.co.kr/kr/ebook/2026/november/best/best/catImage/662/20261112_best_catalogue.pdf",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false
+    }
+  ],
+  "sources_folder": "sources/products/P606GBB092.CKOR",
+  "visual_comparison_completed": false,
+  "score_90_verified": false
+}

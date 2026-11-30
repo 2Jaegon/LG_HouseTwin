@@ -272,7 +272,32 @@
         "Four actual GLB variants switch successfully"
       ],
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
+    },
+    "P606GBB092.CKOR": {
+      "status": "intake_reference_review_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "baseline_revision": "catalogue-20261120",
+      "installation_type": "Fit & Max",
+      "dimensions_mm": [
+        914,
+        1863,
+        709
+      ],
+      "remaining": [
+        "Actual closed source correction and dispenser recess",
+        "SKU-specific internal profiles/materials and upper-hinge/lower-drawer rig",
+        "Actual final GLB/r160 and frozen32-item review",
+        "Keep undocumented drawer/linkage values provisional"
+      ],
+      "next_resume": "Continue through all WIP to final handoff in this request; preserve temporary limits for unknown values.",
+      "lineage": "models/lg/refrigerators/P606GBB092.CKOR/metadata/lineage.json",
+      "last_completed_stage": "Original source inspected; exact P606 manual found and reviewed; own1863 height confirmed, shared1860 diagram excluded;32-item rubric frozen"
     }
   },
-  "active_model": null
+  "active_model": "P606GBB092.CKOR"
 }

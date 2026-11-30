@@ -1,0 +1,28 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "selected_source": "original_catalog_only / catalogue-20261120",
+  "not_b125_or_b36_family_source": true,
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/P606GBB092.CKOR/source/baseline/P606GBB092.f3d",
+      "handoff_relative_path": "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.f3d",
+      "sha256": "f2fc441dddc31c337cfeb202e5e84784d4a63285c8c051fef60e80b54905bbf7"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/P606GBB092.CKOR/source/baseline/P606GBB092.step",
+      "handoff_relative_path": "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.step",
+      "sha256": "70ab9b8999613ea3e992033e7d7048444709392f769d3fad7fa545aed5dd39d3"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/P606GBB092.CKOR/source/baseline/P606GBB092.blend",
+      "handoff_relative_path": "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.blend",
+      "sha256": "dd9d1ac492b25cf8470a5d64358b28332e38920d5278e48681a87bcda7a157a6"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/P606GBB092.CKOR/source/baseline/P606GBB092.glb",
+      "handoff_relative_path": "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.glb",
+      "sha256": "2cbc6d1c5624cee1a0b9c53c1d29690461fa7fa9849d49e015b5745bf230fc04"
+    }
+  ],
+  "input_handoff_preserved": true
+}

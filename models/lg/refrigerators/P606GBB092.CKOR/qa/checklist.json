@@ -1,0 +1,278 @@
+{
+  "frozen_before_revision": "2026-11-30",
+  "items": [
+    {
+      "id": "closed.1.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "914x1863x709 official P606 envelope",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.1.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Upper paired doors and two full-width drawer proportions",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.1.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dark case, rear handle exclusion698 vs overall709",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.1.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Feet/base and top profile",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.2.1",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Two upper hinged doors plus convertible/freezer linear drawer fronts",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.2.2",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Square recessed grips and inter-panel gaps",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.2.3",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Inset left dispenser aperture/cavity",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.2.4",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Dispenser nozzle, paddle, tray and screen",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.3.1",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "External temperature/control layout",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.3.2",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Upper hinge covers and edge returns",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.3.3",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Door and drawer gaskets",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.3.4",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Beige glass and dark dispenser separation",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.4.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Beige glossy glass finish",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.4.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dark case and matte trims",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.4.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Glass/metal/liner material separation",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "closed.4.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Unbaked changing reflections and readable surface detail",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.1.1",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Upper shelf planes and folding shelf configuration",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.1.2",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Paired produce plus paired fresh compartments",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.1.3",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Convertible full-width shallow drawer",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.1.4",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Deep freezer drawer, upper tray and partitions",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.2.1",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Left ice/dispenser inner housing without copied right baskets",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.2.2",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Three right door baskets",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.2.3",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Upper liners, folded mullion and gaskets",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.2.4",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Drawer liners, rims, rails and basket hierarchy",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.3.1",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Upper mirrored0..110 official motion",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.3.2",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Two lower drawers translate and close independently",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.3.3",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Intermediate/multiple states and placement preserved",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.3.4",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Drawer limits explicit provisional and inner-tray relation",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.4.1",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Metal rear, UV module and cooling vents",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.4.2",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Clear shelves/baskets and translucent drawer fronts",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.4.3",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Lighting, dispenser/ice/control details",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    },
+    {
+      "id": "open.4.4",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Actual GLB reimport renders and actual r160 controls",
+      "fulfillment": null,
+      "evidence": "Pending actual revised source/GLB review"
+    }
+  ],
+  "scores": {
+    "closed": null,
+    "open": null
+  },
+  "target_each": 90,
+  "physical_accuracy_percent": null,
+  "status": "WIP intake; no visual approval",
+  "hard_gates": {
+    "exact_sku": false,
+    "dimensions_1mm": false,
+    "editable_source_reopen": false,
+    "shared_CAD_Blend_GLb_bounds": false,
+    "correct_motion_types": false,
+    "actual_r160_viewer": false,
+    "closed_visual90": false,
+    "open_visual90": false
+  }
+}

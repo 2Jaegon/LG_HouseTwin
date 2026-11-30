@@ -1,0 +1,113 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+  "accessed": "2026-11-30",
+  "official_text_whd_mm": [
+    914,
+    1863,
+    709
+  ],
+  "official_without_rear_handle_whd_mm": [
+    914,
+    1863,
+    698
+  ],
+  "official_upper_max_deg": 110,
+  "gallery": [
+    {
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium-interior01.jpg",
+      "sha256": "dd12a21581390737c5cfdc0ebdaa6f3c4bb8ba493ddecc965e6ed4e6f4d74d54",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/01_medium01.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium01.jpg",
+      "sha256": "54d1d5ad17b56ecf4821cc0f6eda393e69fc2e47b9c9ce8b0c9aec7cb73aa2cb",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/02_medium02.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium02.jpg",
+      "sha256": "72f9b00e7512918ad281860a49f239b5c27d35d861446a4622bc6fa09ac10f7b",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/03_medium03.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium03.jpg",
+      "sha256": "efa84f0002d799fcbf5b74d6dff46bb50cb05e696aa771ce7e5d73dce89bebe9",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/04_medium04.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium04.jpg",
+      "sha256": "e9cd19321dcda18e3d6c22549225f523c73259f99ac9a0308ff5f24ecbd8d464",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/05_medium05.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium05.jpg",
+      "sha256": "1f7eacd972db61bdcf8323bccc63c5dc021015537659962a75144d188a637eaf",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/06_medium06.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium06.jpg",
+      "sha256": "67a8b1a676db6bffaf6006728c2e0af8829b59894279c32d0fabd73b4f6216f7",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/07_medium07.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium07.jpg",
+      "sha256": "3faf48544e8f8625f8b7bf997a881bedac6c44b798e3143da378cfd797634628",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/08_medium08.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium08.jpg",
+      "sha256": "6f8bd8fa0ba7dae15c2bfcf2b884fcc42fd748f4ae4301f46f6b86623382c522",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/09_medium09.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium09.jpg",
+      "sha256": "543c1d8563649a9a52fad3c8b2564afa00c0a91605bda33cd83539ad45826908",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/10_medium10.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium10.jpg",
+      "sha256": "9d56842d65e0feff284cd33a8ad29f531e171680764375fd2bd91612d447a5e5",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/11_medium11.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium11.jpg",
+      "sha256": "f419233969c334fe5614cbc4568cc32d823df75ddb4f3da1b6a49865053fd12b",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "path": "references/gallery/12_p616gbb092.akor_2p.jpg",
+      "url": "https://static.lge.co.kr/kr/images/spec/p616gbb092.akor_2p.jpg",
+      "sha256": "13002edab3abeaa63ad59c6f788cf950bd7bc243ca4ee173df7f81df1f4fe2b6",
+      "review_status": "visually_reviewed",
+      "numeric_application": "P616 height1860 rejected for P606; only independently matching fields corroborate"
+    }
+  ],
+  "manual_search_status": "Exact P606 manual found through product-linked body code; API salesModelCd matched",
+  "dimension_application": "P606 exact product text and PDF32/online topic49 both give1863. Reject1860 in gallery02/P616-named image. Envelope source conflict resolved by explicit non-application of that illustration height.",
+  "manual_discovery": "references/manual/manual-discovery.json",
+  "reviewed_pdf_pages": [
+    13,
+    14,
+    15,
+    22,
+    27,
+    28,
+    29,
+    32
+  ],
+  "official_drawer_stroke_mm": null,
+  "official_hidden_linkage": null,
+  "review_notes": "references/REVIEW-KO.md"
+}

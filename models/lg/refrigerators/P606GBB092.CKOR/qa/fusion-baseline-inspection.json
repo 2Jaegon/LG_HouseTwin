@@ -1,0 +1,108 @@
+{
+  "parameters": [
+    {
+      "name": "product_width",
+      "expression": "914 mm"
+    },
+    {
+      "name": "product_height",
+      "expression": "1860 mm"
+    },
+    {
+      "name": "product_depth",
+      "expression": "709 mm"
+    },
+    {
+      "name": "panel_gap",
+      "expression": "1.4 mm"
+    },
+    {
+      "name": "door_thickness",
+      "expression": "24 mm"
+    },
+    {
+      "name": "handle_height",
+      "expression": "32 mm"
+    },
+    {
+      "name": "handle_recess",
+      "expression": "5 mm"
+    },
+    {
+      "name": "foot_height",
+      "expression": "product_height * 0.009"
+    },
+    {
+      "name": "foot_diameter",
+      "expression": "product_width * 0.045"
+    },
+    {
+      "name": "door_split",
+      "expression": "0.44"
+    }
+  ],
+  "root_bodies": [],
+  "occurrences": [
+    {
+      "name": "Body",
+      "body_count": 1
+    },
+    {
+      "name": "Foot_-1_-1",
+      "body_count": 1
+    },
+    {
+      "name": "Foot_-1_1",
+      "body_count": 1
+    },
+    {
+      "name": "Foot_1_-1",
+      "body_count": 1
+    },
+    {
+      "name": "Foot_1_1",
+      "body_count": 1
+    },
+    {
+      "name": "UpperDoor_-1",
+      "body_count": 1
+    },
+    {
+      "name": "UpperDoor_1",
+      "body_count": 1
+    },
+    {
+      "name": "Drawer_0",
+      "body_count": 1
+    },
+    {
+      "name": "Drawer_1",
+      "body_count": 1
+    },
+    {
+      "name": "LowerDrawerGrip",
+      "body_count": 1
+    },
+    {
+      "name": "CenterGrip",
+      "body_count": 1
+    },
+    {
+      "name": "DispenserInset",
+      "body_count": 1
+    },
+    {
+      "name": "DispenserWell",
+      "body_count": 1
+    },
+    {
+      "name": "DispenserLip",
+      "body_count": 1
+    },
+    {
+      "name": "DispenserNozzle",
+      "body_count": 1
+    }
+  ],
+  "timeline": 60
+}

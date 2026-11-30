@@ -1,0 +1,221 @@
+{
+  "sku": "P606GBB092",
+  "category": "fridge",
+  "profile": "fridge_fitmax",
+  "outer_dimensions_mm": {
+    "width": 914,
+    "height": 1860,
+    "depth": 709
+  },
+  "finish": {
+    "name": "베이지/베이지",
+    "material": "unverified",
+    "rgb_status": "appearance_estimate_not_physical_color_code",
+    "name_source": {
+      "url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+      "section": "제품 옵션 / 색상",
+      "accessed": "2026-11-20"
+    },
+    "mode": "fixed_sku_color",
+    "model_color_label": "베이지 / 베이지"
+  },
+  "source": {
+    "url": "https://www.lge.co.kr/kr/ebook/2026/november/best/best/catImage/662/20261112_best_catalogue.pdf",
+    "page": 57,
+    "accessed": "2026-11-20"
+  },
+  "status": "not_built",
+  "installation": {
+    "verdict": "unknown_source_dimension_conflict",
+    "opening_mm": null,
+    "cutout_mm": null,
+    "clearances_mm": null,
+    "door_space_mm": null
+  },
+  "shape_reuse_verified": false,
+  "missing": [
+    "SKU별 설치 설명서 대조",
+    "정면·측면·사선 공식 사진 비교",
+    "손잡이/다리 포함 기준 확인",
+    "외관 디테일 검수",
+    "공식 자료 간 치수 차이의 적용 조건 확인"
+  ],
+  "depth_note": "카탈로그 표기 914×1860×(698)709. 709를 최대 외형으로 사용; 698 조건은 별도 설치 자료 확인 필요",
+  "alternative_depth_mm": 698,
+  "catalogue_dimensions_mm": {
+    "width": 914,
+    "height": 1860,
+    "depth": 709
+  },
+  "dimension_evidence": {
+    "sku": "P606GBB092",
+    "catalogue": {
+      "width": 914,
+      "height": 1860,
+      "depth": 709
+    },
+    "catalogue_source": {
+      "url": "https://www.lge.co.kr/kr/ebook/2026/november/best/best/catImage/662/20261112_best_catalogue.pdf",
+      "page": 57,
+      "accessed": "2026-11-20"
+    },
+    "page_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+    "accessed": "2026-11-20",
+    "page_dimension_fields": [
+      {
+        "label": "제품 크기 (WxHxD, mm)",
+        "value": "914 x 1,863 x 709",
+        "whd_mm": [
+          914,
+          1863,
+          709
+        ]
+      }
+    ],
+    "resolution": "source_conflict_requires_review",
+    "configuration_notes": []
+  },
+  "dimension_source": {
+    "url": "https://www.lge.co.kr/kr/ebook/2026/november/best/best/catImage/662/20261112_best_catalogue.pdf",
+    "page": 57,
+    "accessed": "2026-11-20"
+  },
+  "dimension_status": "source_conflict_requires_review",
+  "resolved_official_dimensions_mm": null,
+  "dimension_note": "카탈로그와 공식 제품 페이지의 수치가 다름. 생성 파일은 카탈로그 기준의 검토용 외형이며 최종 설치 치수로 확정하지 않음.",
+  "visual_state": {
+    "doors": "closed",
+    "display": "off",
+    "rear": "simplified",
+    "hidden_internals": "not_reconstructed",
+    "official_photo_textures_included": false,
+    "official_logo_included": false
+  },
+  "scope": "catalogue",
+  "model_number": "P606GBB092",
+  "product_full_code": "P606GBB092.CKOR",
+  "product_name": "LG 디오스 AI 오브제컬렉션 STEM 얼음정수 냉장고 Fit & Max (컨버터블 드로어)",
+  "product_name_status": "official_exact_page",
+  "official_color_options": [
+    {
+      "sku": "P606GBB092",
+      "url": "https://www.lge.co.kr/product/refrigerators/p606gbb092?modelId=MD10843829&pdpType=PURCHASE",
+      "colors": [
+        {
+          "dimension": "색상",
+          "label": "베이지/베이지",
+          "code": "beige_beige",
+          "swatch_image_url": "$undefined"
+        }
+      ],
+      "color_label": "베이지/베이지",
+      "selection_key": "OV0000000352,OV0000000307",
+      "selected": true,
+      "only_color_dimensions_changed": true,
+      "model_status": "READY_FOR_SALE"
+    }
+  ],
+  "official_color_evidence": {
+    "sku": "P606GBB092",
+    "source_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+    "accessed": "2026-11-20",
+    "scope": "catalogue",
+    "discovered_from": null,
+    "color_options": [
+      {
+        "sku": "P606GBB092",
+        "url": "https://www.lge.co.kr/product/refrigerators/p606gbb092?modelId=MD10843829&pdpType=PURCHASE",
+        "colors": [
+          {
+            "dimension": "색상",
+            "label": "베이지/베이지",
+            "code": "beige_beige",
+            "swatch_image_url": "$undefined"
+          }
+        ],
+        "color_label": "베이지/베이지",
+        "selection_key": "OV0000000352,OV0000000307",
+        "selected": true,
+        "only_color_dimensions_changed": true,
+        "model_status": "READY_FOR_SALE"
+      }
+    ],
+    "verified_exact_page": true,
+    "product_name": "LG 디오스 AI 오브제컬렉션 STEM 얼음정수 냉장고 Fit & Max (컨버터블 드로어)",
+    "page_title": "LG 디오스 AI 오브제컬렉션 STEM 얼음정수 냉장고 Fit & Max (컨버터블 드로어) | P606GBB092 | 냉장고 | 주방가전 | 제품/소모품 | LG전자",
+    "product_full_code": "P606GBB092.CKOR",
+    "primary_photo_url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium01.jpg",
+    "official_spec_colors": [
+      "오브제컬렉션 베이지"
+    ],
+    "dimension_fields": [
+      {
+        "label": "제품 크기 (WxHxD, mm)",
+        "value": "914 x 1,863 x 709",
+        "whd_mm": [
+          914,
+          1863,
+          709
+        ]
+      }
+    ],
+    "official_option_group_id": "OG0000010934",
+    "option_dimensions": [
+      {
+        "code": "OI0000000121",
+        "title": "소재",
+        "type": "RADIO",
+        "options": [
+          {
+            "value": "OV0000000353",
+            "label": "솔리드(스테인리스)",
+            "colorCode": "",
+            "imageUrl": "$undefined",
+            "selected": false,
+            "disabled": true
+          },
+          {
+            "value": "OV0000000352",
+            "label": "미스트(글라스)",
+            "colorCode": "",
+            "imageUrl": "$undefined",
+            "selected": true,
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "code": "OI0000000031",
+        "title": "색상",
+        "type": "COLOR_CHIP",
+        "options": [
+          {
+            "value": "OV0000000307",
+            "label": "베이지/베이지",
+            "colorCode": "beige_beige",
+            "imageUrl": "$undefined",
+            "selected": true,
+            "disabled": true
+          },
+          {
+            "value": "OV0000001161",
+            "label": "럭스 실버",
+            "colorCode": "objet_lux_silver",
+            "imageUrl": "$undefined",
+            "selected": false,
+            "disabled": true
+          }
+        ]
+      }
+    ],
+    "selected_color_label": "베이지/베이지",
+    "status": "official_color_mapping_read"
+  },
+  "official_color_group_id": "OG0000010934",
+  "catalogue_finish": {
+    "name": "베이지",
+    "material": "unverified",
+    "rgb_status": "appearance_estimate"
+  },
+  "model_color_label": "베이지 / 베이지"
+}

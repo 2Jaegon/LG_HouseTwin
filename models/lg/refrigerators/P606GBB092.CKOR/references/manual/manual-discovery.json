@@ -1,0 +1,66 @@
+{
+  "source_product_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+  "linked_body_code": "GC-L24NXG9D.ABBGKRB",
+  "manual_api": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?category=CT50019441&modelCode=GC-L24NXG9D&productCode=PUSBS&type=manual&page=1",
+  "manual_api_records": [
+    {
+      "date": "2026.09.24",
+      "file": [
+        {
+          "src": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bR29vOS4B1oYl8i5Ad420Q",
+          "type": "PDF"
+        }
+      ],
+      "os": "",
+      "manualCode": "OWM",
+      "language": "한글",
+      "languageList": "kr",
+      "salesModelCd": "P606GBB092",
+      "title": "제품 설치 및 사용 방법 등을 안내하며, 제품 구입 시 함께 제공되는 설명서입니다.",
+      "type": "제품 사용 설명서",
+      "seq": 0,
+      "fileId": "bR29vOS4B1oYl8i5Ad420Q"
+    },
+    {
+      "date": "2026.09.24",
+      "file": [
+        {
+          "src": "https://gscs-b2c.lge.com/downloadFile?fileId=IwPq6PxuUJxEDGXIfCKDQ",
+          "type": "ZIP"
+        },
+        {
+          "src": "http://gscs-manual.lge.com/CNZ/MFL05869108/ko-kr/main.html",
+          "type": "html"
+        }
+      ],
+      "os": "",
+      "manualCode": "OLM",
+      "language": "한글",
+      "languageList": "kr",
+      "salesModelCd": "P606GBB092",
+      "title": "제품의 상세 기능과 사용 방법을 안내하는 설명서입니다.\n 바로보기를 선택하면 지금 홈페이지에서 확인하실 수 있습니다.",
+      "type": "제품 사용 설명서(바로보기용)",
+      "seq": 1,
+      "fileId": "IwPq6PxuUJxEDGXIfCKDQ"
+    }
+  ],
+  "downloads": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=bR29vOS4B1oYl8i5Ad420Q",
+      "type": "PDF",
+      "path": "models\\lg\\refrigerators\\P606GBB092.CKOR\\references\\manual\\P606GBB092-20260924.pdf",
+      "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+      "salesModelCd": "P606GBB092",
+      "registered": "2026.09.24"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=IwPq6PxuUJxEDGXIfCKDQ",
+      "type": "ZIP",
+      "path": "tmp\\p606-online-manual.zip",
+      "sha256": "7f0c526627d7112c14355928d74f5d5e9662228ab2a4395b95fd378ed8904b2a",
+      "salesModelCd": "P606GBB092",
+      "registered": "2026.09.24"
+    }
+  ],
+  "exact_sales_model_match": true
+}
