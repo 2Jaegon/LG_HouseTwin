@@ -4,7 +4,7 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "web_motion_ready_with_official_data_limit",
+      "status": "web_handoff_accepted_with_documented_limits",
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
@@ -65,7 +65,7 @@
           "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
         }
       ],
-      "next_resume": "Official source gap persists after exact support list and live manual recheck. Keep lower official_max_deg null; only update angle/path when G646-specific manufacturer data is available. No further interior design work.",
+      "next_resume": "G646 handoff accepted. Reopen only for a requested fix or new model-specific official data; active modeling moves to M876GBB582.AKOR.",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -159,7 +159,18 @@
         "software_cap_deg": 110,
         "official_freezer_max_deg": null,
         "serialized_vs_driver_max_difference_mm": 0.016816697552433684
+      },
+      "delivery_complete": true,
+      "active_work": false,
+      "handoff_acceptance": {
+        "date": "2026-11-30",
+        "user_instruction": "Accept G646 as web developer handoff; preserve unknown freezer official maximum and temporary110deg cap",
+        "official_data_gate_waived_for_delivery_only": true,
+        "official_freezer_maximum_deg": null,
+        "software_freezer_cap_deg": 110,
+        "numeric_factory_linkage_verified": false
       }
     }
-  }
+  },
+  "active_model": "M876GBB582.AKOR"
 }

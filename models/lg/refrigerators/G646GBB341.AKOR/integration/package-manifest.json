@@ -40,8 +40,8 @@
     },
     {
       "path": "qa/checklist.json",
-      "sha256": "67f0d1a5b09a50350d4995430310daced177e3e95d65b27d040dd31c2aef3d1c",
-      "bytes": 14860
+      "sha256": "adb634388bfd01501e12fa06a128aa7321024f432d2dc72391736f62f3a7736c",
+      "bytes": 14899
     },
     {
       "path": "qa/refinement-review.json",
@@ -119,6 +119,11 @@
       "bytes": 1129
     },
     {
+      "path": "integration/HANDOFF-RELEASE-KO.md",
+      "sha256": "bcd0b89e982c76bc674486192dc2e64eebd2abf5e5971dbb60f8d82f97de2b28",
+      "bytes": 1211
+    },
+    {
       "path": "integration/housetwin-index-entry.json",
       "sha256": "cb17ed30ea285720e2b7537330e6a9cf7d796e38d1f22d85e9e27a4b9022c5e1",
       "bytes": 337
@@ -166,5 +171,6 @@
   "overall_complete": false,
   "pending_gates": [
     "official_all_door_ranges"
-  ]
+  ],
+  "delivery_accepted_by_user": true
 }

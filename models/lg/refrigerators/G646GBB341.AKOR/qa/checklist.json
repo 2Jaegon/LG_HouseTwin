@@ -341,7 +341,7 @@
     "open": 91.25
   },
   "target_each": 90,
-  "status": "Accepted interior design; final r160 web motion verified; only manufacturer lower-angle/hinge-data gate remains",
+  "status": "Web handoff accepted by user with lower110 software cap and unconfirmed official lower/engineering data retained",
   "hard_gate_limits": [
     "Upper 110 degrees is official; lower 110 is a software cap, independent official lower maximum remains unconfirmed.",
     "G646 installation endpoint is matched by a derived virtual two-axis display path; numerical factory linkage geometry and intermediate angle law are not published.",
@@ -350,5 +350,6 @@
   ],
   "review_method": "Agent visual checklist assessment against official photos; not independent certification, pixel similarity or measured physical accuracy",
   "interior_design_accepted_by_user": true,
-  "scores_carried_forward_without_regrading": true
+  "scores_carried_forward_without_regrading": true,
+  "delivery_accepted_by_user": true
 }
