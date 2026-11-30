@@ -23,7 +23,30 @@
       "baseline": [
         "Upper-1Frame",
         "Upper-1Panel"
-      ]
+      ],
+      "motion_path": {
+        "type": "guide_constrained_virtual_two_axis",
+        "closed_position_glb_m": [
+          -0.4555000364780426,
+          0.8600000143051147,
+          0.28850001096725464
+        ],
+        "panel_width_mm": 453.0000363010913,
+        "panel_thickness_mm": 66.00001454353333,
+        "guide_angle_deg": 110,
+        "target_side_projection_mm": 135,
+        "target_forward_from_rear_mm": 442,
+        "inward_end_mm": 81.95489198557573,
+        "forward_end_mm": 16.319248667432873,
+        "virtual_arc_coeff_mm": [
+          49.1370703265043,
+          32.81782165907143
+        ],
+        "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+        "official_technology_scope": "Exact-model Zero Clearance hinge and upper limit confirmed; numerical axis geometry not published"
+      },
+      "installation_family": "fit_max_2026_g646",
+      "numeric_hinge_geometry_official": false
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -41,7 +64,30 @@
         "Upper1Frame",
         "Upper1Panel",
         "knockon_glass"
-      ]
+      ],
+      "motion_path": {
+        "type": "guide_constrained_virtual_two_axis",
+        "closed_position_glb_m": [
+          0.4555000364780426,
+          0.8600000143051147,
+          0.28850001096725464
+        ],
+        "panel_width_mm": 453.0000363010913,
+        "panel_thickness_mm": 66.00001454353333,
+        "guide_angle_deg": 110,
+        "target_side_projection_mm": 135,
+        "target_forward_from_rear_mm": 442,
+        "inward_end_mm": 81.95489198557573,
+        "forward_end_mm": 16.319248667432873,
+        "virtual_arc_coeff_mm": [
+          49.1370703265043,
+          32.81782165907143
+        ],
+        "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+        "official_technology_scope": "Exact-model Zero Clearance hinge and upper limit confirmed; numerical axis geometry not published"
+      },
+      "installation_family": "fit_max_2026_g646",
+      "numeric_hinge_geometry_official": false
     },
     "door_lower_left": {
       "pivot_mm": [
@@ -58,7 +104,30 @@
       "baseline": [
         "Lower-1Frame",
         "Lower-1Panel"
-      ]
+      ],
+      "motion_path": {
+        "type": "guide_constrained_virtual_two_axis",
+        "closed_position_glb_m": [
+          -0.4555000364780426,
+          0.027000000700354576,
+          0.28850001096725464
+        ],
+        "panel_width_mm": 453.0000363010913,
+        "panel_thickness_mm": 66.00001454353333,
+        "guide_angle_deg": 110,
+        "target_side_projection_mm": 135,
+        "target_forward_from_rear_mm": 442,
+        "inward_end_mm": 81.95486398055331,
+        "forward_end_mm": 16.31920867211585,
+        "virtual_arc_coeff_mm": [
+          49.13703632633458,
+          32.81782765421873
+        ],
+        "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+        "official_technology_scope": "G646 installation-envelope reconstruction only; lower hinge geometry and official maximum not independently confirmed"
+      },
+      "installation_family": "fit_max_2026_g646",
+      "numeric_hinge_geometry_official": false
     },
     "door_lower_right": {
       "pivot_mm": [
@@ -75,7 +144,30 @@
       "baseline": [
         "Lower1Frame",
         "Lower1Panel"
-      ]
+      ],
+      "motion_path": {
+        "type": "guide_constrained_virtual_two_axis",
+        "closed_position_glb_m": [
+          0.4555000364780426,
+          0.027000000700354576,
+          0.28850001096725464
+        ],
+        "panel_width_mm": 453.0000363010913,
+        "panel_thickness_mm": 66.00001454353333,
+        "guide_angle_deg": 110,
+        "target_side_projection_mm": 135,
+        "target_forward_from_rear_mm": 442,
+        "inward_end_mm": 81.95489198557573,
+        "forward_end_mm": 16.319248667432873,
+        "virtual_arc_coeff_mm": [
+          49.1370703265043,
+          32.81782165907143
+        ],
+        "numerical_parameters_status": "Derived from source panel bounds and published plan endpoint; intermediate angle law is reconstructed",
+        "official_technology_scope": "G646 installation-envelope reconstruction only; lower hinge geometry and official maximum not independently confirmed"
+      },
+      "installation_family": "fit_max_2026_g646",
+      "numeric_hinge_geometry_official": false
     }
   },
   "drawers": {
@@ -10744,7 +10836,7 @@
     "source": "manual p16",
     "implementation": "viewer toggles emissive material; transparent physical glass retained"
   },
-  "hinge_status": "Opening direction and upper angular limit are checked; single-axis hinge trajectory remains a display reconstruction, not physically validated Zero Clearance kinematics.",
+  "hinge_status": "G646-only translating/rotating virtual two-axis display path calibrated to official installation-plan envelope. Numerical virtual axes and intermediate angle law are reconstructed; lower actual maximum and internal linkage geometry are not published.",
   "mullion": {
     "node": "mullion_fold",
     "parent": "door_upper_left",
@@ -10762,7 +10854,10 @@
     "accumulate_rotation": false,
     "upper_range": "official 0..110",
     "lower_range": "provisional software 0..110, official maximum unknown",
-    "official_spec_source": "https://www.lge.co.kr/product/refrigerators/g646gbb341"
+    "official_spec_source": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+    "motion_path": "G646 guide-constrained virtual two-axis path; both translation and rotation are serialized",
+    "virtual_axis_dimensions_official": false,
+    "installation_family": "fit_max_2026_g646"
   },
   "detail_revision": "photo-profile-r3",
   "blender_only_graphics": [

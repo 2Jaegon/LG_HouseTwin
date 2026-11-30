@@ -1,15 +1,14 @@
-# G646 motion completion
+# G646 motion checkpoint
 
-User narrowed scope: prior 0cab1f2 level is sufficient for internal design.
-Keep the current refined source; do not roll it back or continue micro-detail work.
+Current interior design is accepted by the user. Keep the refined source and
+do not continue micro-detail work or roll back to 0cab1f2.
 
-Read references/installation/motion-research.json and the three G646 diagrams.
-Upper official max110; lower official max remains null, temporary cap110.
-Fit & Max uses inward path motion; do not apply a generic rear-fixed hinge to
-this model or generalize a legacy M625 built-in 108-degree example to every SKU.
+Motion implementation passed actual-file checks: 4 translated/rotated doors,
+15 serialized clips including coordinated mullion, 10 drawers, clamp/sign,
+3 static poses, editable BLEND reopen and unchanged CAD geometry parity.
+Exact G646 installation endpoint is reconstructed; it is not factory linkage CAD.
+Upper official max 110 degrees; lower official max remains null, software cap 110.
 
-Next: guide-constrained movement in BLEND/GLB/controller; exact current GLB r160
-UI open/close, rotation and reset. Check static and animated transform parity.
-Use python tools/modeling/serve_viewer.py --port8767 (host-visible execution) to
-avoid stale r180 modules cached on the earlier 8766 origin. No live deployment.
-Commit and push meaningful stages to origin/jiyeonson; verify remote/LFS bytes.
+Next: archive final actual r160 browser open/close and root/camera rotation proof,
+update final status and package, then commit/push QA stage. No live deployment.
+Local viewer: python tools/modeling/serve_viewer.py --port 8767.

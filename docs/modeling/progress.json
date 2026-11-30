@@ -4,7 +4,7 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: official installation/dual-axis sources reviewed; motion update and r160 browser QA in progress",
+      "status": "motion_implemented_final_browser_evidence_pending",
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
@@ -19,18 +19,16 @@
         "Switching open and interactive GLBs is functional"
       ],
       "remaining": [
-        "official opening/hinge source review",
-        "bounded motion and serialized GLB/source parity",
-        "actual r160 browser open/close and rotate",
-        "web handoff and staged commit/push"
+        "Archive final r160 browser UI evidence and developer package",
+        "Manufacturer evidence: independent freezer maximum and numerical internal hinge geometry remain unpublished"
       ],
-      "last_completed_stage": "Refined actual GLB/BLEND and 345 shared CAD solids saved; fixed-rubric comparison and isolated web control verified",
+      "last_completed_stage": "Guide-constrained translating/rotating BLEND/GLB and controller; source reopen, serialized path/mullion parity, actual r160 loader and cabinet envelope checks passed",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
-          "bytes": 2696908,
-          "sha256": "ee790c9a84eaca7b965bea7fbc24ff79c7c1da48973e312260dd6f79f0c6a5bc"
+          "bytes": 2708395,
+          "sha256": "e1f5a5c89a11bfe6376fdd9e697638ca0f89696e269e2352b7d48cfe9b77c650"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
@@ -44,26 +42,26 @@
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
-          "bytes": 8352696,
-          "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e"
+          "bytes": 8352688,
+          "sha256": "cfd591e65107dc9b60ce14ff17ac01671d2cdc0b9d887c06269350798bff3a55"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
-          "bytes": 8359024,
-          "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711"
+          "bytes": 8370996,
+          "sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
-          "bytes": 8352956,
-          "sha256": "5b21f7e07bbf1b59b7fd2007df7c7c0a06e0a1be9912ea2e996bd8eb25a6e733"
+          "bytes": 8352928,
+          "sha256": "675deff8209c7528b42fe255e5dae603ac7cfed9b46443839be5822f5d4a9ed3"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
-          "bytes": 8352856,
-          "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb"
+          "bytes": 8352828,
+          "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
         }
       ],
-      "next_resume": "Apply G646 guide-constrained motion; retain lower official maximum as unconfirmed unless a direct source is found. No further interior design refinement.",
+      "next_resume": "Finish final r160 UI evidence and web package; do not continue interior micro-detail design",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -76,7 +74,11 @@
         "lower_official_max_deg": null,
         "viewer_glb_direction_parity": true,
         "input_clamped": true,
-        "repeated_input_accumulates": false
+        "repeated_input_accumulates": false,
+        "guide_path_profile": "metadata/hinge-motion.json",
+        "official_numeric_hinge_geometry": false,
+        "all_four_serialized_translation_parity": true,
+        "source_jamb_envelope_intersections": 0
       },
       "source_parity": {
         "shared_parts": 345,
@@ -103,28 +105,28 @@
       "refined_outputs": [
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
-          "bytes": 2696908,
-          "sha256": "ee790c9a84eaca7b965bea7fbc24ff79c7c1da48973e312260dd6f79f0c6a5bc"
+          "bytes": 2708395,
+          "sha256": "e1f5a5c89a11bfe6376fdd9e697638ca0f89696e269e2352b7d48cfe9b77c650"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
-          "bytes": 8352696,
-          "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e"
+          "bytes": 8352688,
+          "sha256": "cfd591e65107dc9b60ce14ff17ac01671d2cdc0b9d887c06269350798bff3a55"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
-          "bytes": 8359024,
-          "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711"
+          "bytes": 8370996,
+          "sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
-          "bytes": 8352956,
-          "sha256": "5b21f7e07bbf1b59b7fd2007df7c7c0a06e0a1be9912ea2e996bd8eb25a6e733"
+          "bytes": 8352928,
+          "sha256": "675deff8209c7528b42fe255e5dae603ac7cfed9b46443839be5822f5d4a9ed3"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
-          "bytes": 8352856,
-          "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb"
+          "bytes": 8352828,
+          "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
         }
       ],
       "scope_override": {

@@ -4,6 +4,7 @@ import bpy,json,sys,math,hashlib
 from mathutils import Vector
 repo=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 from g646_parts import DOORS,DRAWERS
+from g646_hinge_motion import blender_door_pose
 m=repo/'models/lg/refrigerators/G646GBB341.AKOR'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(m/'web/G646GBB341-interactive.glb'))
@@ -30,6 +31,9 @@ for id in list(DOORS)+list(DRAWERS):
   assert positions[0]['rotation_angle_deg']<.01,(id,'closed start',positions[0])
   angle=abs(positions[-1]['rotation_angle_deg'])
   assert abs(angle-DOORS[id]['pose_deg'])<.01,(id,angle)
+  for sample,degrees in zip([positions[0],positions[-1]],[0,DOORS[id]['pose_deg']]):
+   expected=blender_door_pose(DOORS[id],degrees)[0]
+   assert max(abs(a-b) for a,b in zip(sample['translation'],expected))<.0001,(id,'translation parity',sample,expected)
  else:
   assert abs(positions[0]['translation'][1])*1000<.01,(id,'retracted start')
   travel=abs(positions[-1]['translation'][1])*1000

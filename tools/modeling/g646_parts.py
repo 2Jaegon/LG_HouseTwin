@@ -18,7 +18,9 @@ DOORS={
  'door_upper_right':{'pivot_mm':[455.5,-288.5,860],'sign':1,'pose_deg':110,'min_deg':0,'max_deg':110,'official_max_deg':110,'range_status':'official_product_spec_refrigerator_compartment','baseline':['Upper1Frame','Upper1Panel','knockon_glass']},
  'door_lower_left':{'pivot_mm':[-455.5,-288.5,27],'sign':-1,'pose_deg':110,'min_deg':0,'max_deg':110,'official_max_deg':None,'range_status':'provisional_software_cap_not_confirmed_freezer_maximum','baseline':['Lower-1Frame','Lower-1Panel']},
  'door_lower_right':{'pivot_mm':[455.5,-288.5,27],'sign':1,'pose_deg':110,'min_deg':0,'max_deg':110,'official_max_deg':None,'range_status':'provisional_software_cap_not_confirmed_freezer_maximum','baseline':['Lower1Frame','Lower1Panel']}}
-MOTION_CONTRACT={'glb_axis':'Y','blender_axis':'Z','rotation_sign_preserved':True,'input':'absolute degrees','clamp':True,'accumulate_rotation':False,'upper_range':'official 0..110','lower_range':'provisional software 0..110, official maximum unknown','official_spec_source':'https://www.lge.co.kr/product/refrigerators/g646gbb341'}
+from g646_hinge_motion import decorate_hinges
+DOORS=decorate_hinges(DOORS)
+MOTION_CONTRACT={'glb_axis':'Y','blender_axis':'Z','rotation_sign_preserved':True,'input':'absolute degrees','clamp':True,'accumulate_rotation':False,'upper_range':'official 0..110','lower_range':'provisional software 0..110, official maximum unknown','official_spec_source':'https://www.lge.co.kr/product/refrigerators/g646gbb341','motion_path':'G646 guide-constrained virtual two-axis path; both translation and rotation are serialized','virtual_axis_dimensions_official':False,'installation_family':'fit_max_2026_g646'}
 DRAWERS={}
 # Open upper liner, front flange and rounded-looking separate edge strips.
 for id,lo,hi in [

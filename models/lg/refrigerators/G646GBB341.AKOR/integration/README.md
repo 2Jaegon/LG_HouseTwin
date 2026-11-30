@@ -78,11 +78,27 @@ the metadata. `setDoor` accepts absolute degrees, clamps input and never adds
 turns. `setDrawer` accepts a normalized fraction and checks the associated door.
 Closing a door first retracts its associated drawers. Left/right signs are
 already correct for GLB Y-up: do not add a minus sign in your app.
+Both the hinge's local position and rotation change. Ship `g646-kinematics.mjs`
+beside `g646-controller.mjs`; applying yaw alone loses the inward travel.
+The four serialized door clips contain both position and rotation tracks.
 
 Upper doors: official product specification 0..110 degrees. Lower doors:
 temporary software 0..110 cap; their actual official maximum is unconfirmed.
-The translation path of the multi-link Zero Clearance hinge is reconstructed,
-not physically certified. Do not use these paths as an installation approval.
+The G646-specific path moves inward while rotating. Its endpoint follows the
+exact G646 installation drawing's 110-degree pose, 135 mm side projection,
+442 mm projection from the rear door line, and 66 mm panel thickness.
+The virtual two-axis coefficients and intermediate angle law are derived,
+not LG factory linkage dimensions. The top-plan drawing does not establish
+the freezer's independent stop angle or its internal hinge construction.
+`metadata/hinge-motion.json` records this distinction. Do not use the asset
+as an installation approval or apply this profile to other refrigerator models.
+The official M625 built-in example (108 degrees / 22 mm side gap) is different
+from G646 Fit & Max (110-degree upper door / 4 mm side gap); neither value is
+a universal rule for built-in or freestanding refrigerators.
+
+Sources: [G646 product](https://www.lge.co.kr/product/refrigerators/g646gbb341),
+[exact G646 installation section](https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide),
+[LG dual-axis explanation](https://www.lge.co.kr/story/buying-guide/choicecrossroad-fit-and-max-refrigerator).
 
 ## Reproducible checks
 
@@ -93,6 +109,8 @@ git lfs pull
 node tools/modeling/viewer/verify-door-motion.mjs
 node tools/modeling/viewer/verify-controller.mjs
 node tools/modeling/viewer/verify-host-r160.mjs
+node tools/modeling/viewer/verify-installation-motion.mjs
+python tools/modeling/serve_viewer.py --port 8767
 python tools/modeling/inspect_g646_glb.py
 python tools/modeling/package_g646_web.py
 ```

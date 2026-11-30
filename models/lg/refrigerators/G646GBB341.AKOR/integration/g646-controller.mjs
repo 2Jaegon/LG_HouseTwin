@@ -1,5 +1,6 @@
 // Dependency-free controller for a GLTFLoader scene or a scene.clone(true).
 // Uses local node transforms: placement yaw/position/scale remain host-owned.
+import {doorPose} from './g646-kinematics.mjs';
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,Number.isFinite(Number(x))?Number(x):0));
 const bindings=new WeakMap();
 export function createG646Controller(root,spec,{light=null}={}){
@@ -22,7 +23,7 @@ export function createG646Controller(root,spec,{light=null}={}){
  const assertAlive=()=>{if(disposed)throw new Error('G646 controller disposed');};
  const drawerDoor=id=>'door_'+(id.includes('_upper_')?'upper':'lower')+'_'+(id.includes('_left_')?'left':'right');
  function applyDoor(id,degrees){
-  const d=spec.hinges[id],n=requireNode(id);n.rotation.set(0,d.sign*degrees*Math.PI/180,0);current.set(id,degrees);
+  const d=spec.hinges[id],n=requireNode(id),pose=doorPose(d,degrees);n.rotation.set(0,pose.yaw,0);n.position.set(...pose.position);current.set(id,pose.degrees);
   if(id==='door_upper_left')requireNode(spec.mullion.node).rotation.y=Math.min(degrees/25,1)*spec.mullion.fold_deg*Math.PI/180;
   n.updateMatrixWorld(true);
  }
