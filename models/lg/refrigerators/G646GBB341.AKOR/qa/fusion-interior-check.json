@@ -1,0 +1,30 @@
+{
+  "new_interior_solids": 263,
+  "timeline_count": 209,
+  "interior_editing": "Named direct BRep solids in grouped base features",
+  "retained_exterior": "Parametric b36 dimensions and revised door split/aperture",
+  "blender_only": [
+    "Bevel approximation",
+    "Materials",
+    "Door and drawer animation clips"
+  ],
+  "mechanism": "Not a physically validated Zero Clearance hinge",
+  "groups": [
+    "interior_fixed",
+    "door_upper_left",
+    "door_upper_right",
+    "door_lower_left",
+    "door_lower_right",
+    "drawer_upper_left_produce",
+    "drawer_upper_left_fresh",
+    "drawer_upper_right_produce",
+    "drawer_upper_right_fresh",
+    "drawer_freezer_left_1",
+    "drawer_freezer_left_2",
+    "drawer_freezer_left_3",
+    "drawer_freezer_right_1",
+    "drawer_freezer_right_2",
+    "drawer_freezer_right_3",
+    "mullion_fold"
+  ]
+}

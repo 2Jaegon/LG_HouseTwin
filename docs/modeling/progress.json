@@ -4,7 +4,7 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: closed exterior revised",
+      "status": "WIP: interior and independent motion built",
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
@@ -19,28 +19,43 @@
         "Independent viewer controls",
         "90/100 closed and open gates not achieved"
       ],
-      "last_completed_stage": "closed exterior revised",
+      "last_completed_stage": "interior and independent motion built",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
-          "bytes": 2479184,
-          "sha256": "3888e503b07e67081fe822b4102c1431e9337ccfb7fc5806293b068001a2f9eb"
+          "bytes": 2613488,
+          "sha256": "fd9c9c52626f1b1a7ad0790360f23f3e612c71bd38f92730021f945bc8ada095"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
-          "bytes": 637653,
-          "sha256": "f91dfc4911f36e0d3fe485d08005ec41d250cfb681ab28d0e3e9b3d4d01e3713"
+          "bytes": 1381227,
+          "sha256": "175f39e8faac9d874937753ce53516dfb14db2b858423ee4ef044ce28d0230a8"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.step",
-          "bytes": 551971,
-          "sha256": "730322e18a4b8cea84b7a64975d43eaa1a391ddada78bfdbb6ec73820f38a9a9"
+          "bytes": 2270089,
+          "sha256": "d281f66864ca391f873c72544609dbfbbab19bd5507f6c04ef3f48f576ba8e05"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
-          "bytes": 2709056,
-          "sha256": "76ca875e1fa74c211eac7146d68f5f32e586c1114ecf7d4e2a77a1e7e555a4ab"
+          "bytes": 3162172,
+          "sha256": "6870f2ee69b0f6df2296e51b5f4a53e952dbaeb8d8381b97f2820d11694928c7"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
+          "bytes": 3167852,
+          "sha256": "44be29ac9df0dde979b8824f77edc76ee015fbd50da1245a083eab25a1cdd4eb"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
+          "bytes": 3162448,
+          "sha256": "0fb1bf09b94ff5d1d0e0bdc2141b2f887afa2dc47aae6e46a799fa9cade3157e"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
+          "bytes": 3162336,
+          "sha256": "7c7c2a02a9b7d645fb74adccc4368e3d916c152ed28e635e5894141c66b7b1be"
         }
       ]
     }

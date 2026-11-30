@@ -2,7 +2,7 @@
 
 Current SKU: G646GBB341.AKOR
 
-Last saved stage: closed exterior revised. Status WIP; no completion or physical accuracy claim.
+Last saved stage: interior and independent motion built. Status WIP; no completion or physical accuracy claim.
 
 Current files are in `models/lg/refrigerators/G646GBB341.AKOR/source/v2/`; exported files are in `web/`.
 

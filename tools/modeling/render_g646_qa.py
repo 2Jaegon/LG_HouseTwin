@@ -13,9 +13,13 @@ scene.render.engine='CYCLES'; scene.cycles.samples=24
 scene.render.resolution_x=900; scene.render.resolution_y=1000; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
 scene.world=bpy.data.worlds.new('QA neutral world'); scene.world.use_nodes=True
-scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.8,.8,.8,1)
-scene.world.node_tree.nodes['Background'].inputs[1].default_value=.4
+scene.world.node_tree.nodes['Background'].inputs[0].default_value=(1,1,1,1)
+scene.world.node_tree.nodes['Background'].inputs[1].default_value=.8
 scene.view_settings.view_transform='AgX'
+scene.view_settings.look='AgX - Medium High Contrast'
+scene.view_settings.exposure=.5
+scene.render.film_transparent=True
+scene.render.image_settings.color_mode='RGBA'
 for name,loc,power,size in [('Key',(-3,-4,4),450,4),('Fill',(3,-2,3),320,3),('Top',(0,1,4),250,2)]:
     bpy.ops.object.light_add(type='AREA',location=loc); o=bpy.context.object; o.name=name; o.data.energy=power; o.data.shape='DISK'; o.data.size=size; o.rotation_euler=(Vector((0,0,.95))-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add(); cam=bpy.context.object; scene.camera=cam; cam.data.type='ORTHO'; cam.data.ortho_scale=2.45 if pose=='closed' else 2.65

@@ -1,0 +1,625 @@
+{
+  "G646GBB341-closed.glb": {
+    "sha256": "6870f2ee69b0f6df2296e51b5f4a53e952dbaeb8d8381b97f2820d11694928c7",
+    "bytes": 3162172,
+    "node_count": 301,
+    "mesh_count": 286,
+    "material_count": 19,
+    "bounds_glb_m": [
+      [
+        -0.4570000171661377,
+        0.0,
+        -0.35450002551078796
+      ],
+      [
+        0.4570000171661377,
+        1.8600001335144043,
+        0.35450002551078796
+      ]
+    ],
+    "size_glb_xyz_mm": [
+      914.0000343322754,
+      1860.0001335144043,
+      709.0000510215759
+    ],
+    "animations": [],
+    "extensions": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_transmission",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_ior"
+    ],
+    "hierarchy": {
+      "door_upper_left": [
+        "basket_door_upper_left_1_back",
+        "basket_door_upper_left_1_bottom",
+        "basket_door_upper_left_1_front",
+        "basket_door_upper_left_1_left",
+        "basket_door_upper_left_1_right",
+        "basket_door_upper_left_1_rim",
+        "basket_door_upper_left_2_back",
+        "basket_door_upper_left_2_bottom",
+        "basket_door_upper_left_2_front",
+        "basket_door_upper_left_2_left",
+        "basket_door_upper_left_2_right",
+        "basket_door_upper_left_2_rim",
+        "basket_door_upper_left_3_back",
+        "basket_door_upper_left_3_bottom",
+        "basket_door_upper_left_3_front",
+        "basket_door_upper_left_3_left",
+        "basket_door_upper_left_3_right",
+        "basket_door_upper_left_3_rim",
+        "door_upper_left_basket_rail_-49",
+        "door_upper_left_basket_rail_-410",
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "door_upper_left_liner",
+        "mullion_fold",
+        "Upper-1Frame",
+        "Upper-1Panel"
+      ],
+      "door_upper_right": [
+        "basket_door_upper_right_1_back",
+        "basket_door_upper_right_1_bottom",
+        "basket_door_upper_right_1_front",
+        "basket_door_upper_right_1_left",
+        "basket_door_upper_right_1_right",
+        "basket_door_upper_right_1_rim",
+        "basket_door_upper_right_2_back",
+        "basket_door_upper_right_2_bottom",
+        "basket_door_upper_right_2_front",
+        "basket_door_upper_right_2_left",
+        "basket_door_upper_right_2_right",
+        "basket_door_upper_right_2_rim",
+        "basket_door_upper_right_3_back",
+        "basket_door_upper_right_3_bottom",
+        "basket_door_upper_right_3_front",
+        "basket_door_upper_right_3_left",
+        "basket_door_upper_right_3_right",
+        "basket_door_upper_right_3_rim",
+        "door_upper_right_basket_rail_44",
+        "door_upper_right_basket_rail_405",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top",
+        "door_upper_right_liner_bottom",
+        "door_upper_right_liner_left",
+        "door_upper_right_liner_right",
+        "door_upper_right_liner_top",
+        "knockon_glass",
+        "Upper1Frame",
+        "Upper1Panel"
+      ],
+      "door_lower_left": [
+        "door_lower_left_gasket_bottom",
+        "door_lower_left_gasket_left",
+        "door_lower_left_gasket_right",
+        "door_lower_left_gasket_top",
+        "door_lower_left_liner",
+        "door_lower_left_rib_0",
+        "door_lower_left_rib_1",
+        "door_lower_left_rib_2",
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ],
+      "door_lower_right": [
+        "door_lower_right_gasket_bottom",
+        "door_lower_right_gasket_left",
+        "door_lower_right_gasket_right",
+        "door_lower_right_gasket_top",
+        "door_lower_right_liner",
+        "door_lower_right_rib_0",
+        "door_lower_right_rib_1",
+        "door_lower_right_rib_2",
+        "Lower1Frame",
+        "Lower1Panel"
+      ]
+    },
+    "axis_errors_mm": [
+      3.4332275390625e-05,
+      0.000133514404296875,
+      5.1021575927734375e-05
+    ],
+    "dimension_gate_1mm": true
+  },
+  "G646GBB341-interactive.glb": {
+    "sha256": "44be29ac9df0dde979b8824f77edc76ee015fbd50da1245a083eab25a1cdd4eb",
+    "bytes": 3167852,
+    "node_count": 301,
+    "mesh_count": 286,
+    "material_count": 19,
+    "bounds_glb_m": [
+      [
+        -0.4570000171661377,
+        0.0,
+        -0.35450002551078796
+      ],
+      [
+        0.4570000171661377,
+        1.8600001335144043,
+        0.35450002551078796
+      ]
+    ],
+    "size_glb_xyz_mm": [
+      914.0000343322754,
+      1860.0001335144043,
+      709.0000510215759
+    ],
+    "animations": [
+      {
+        "name": "door_lower_left_open",
+        "channels": [
+          {
+            "node": "door_lower_left",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "door_lower_right_open",
+        "channels": [
+          {
+            "node": "door_lower_right",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "door_upper_left_open",
+        "channels": [
+          {
+            "node": "door_upper_left",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "mullion_fold",
+        "channels": [
+          {
+            "node": "mullion_fold",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "door_upper_right_open",
+        "channels": [
+          {
+            "node": "door_upper_right",
+            "path": "rotation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_freezer_left_1_pull",
+        "channels": [
+          {
+            "node": "drawer_freezer_left_1",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_freezer_left_2_pull",
+        "channels": [
+          {
+            "node": "drawer_freezer_left_2",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_freezer_left_3_pull",
+        "channels": [
+          {
+            "node": "drawer_freezer_left_3",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_freezer_right_1_pull",
+        "channels": [
+          {
+            "node": "drawer_freezer_right_1",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_freezer_right_2_pull",
+        "channels": [
+          {
+            "node": "drawer_freezer_right_2",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_freezer_right_3_pull",
+        "channels": [
+          {
+            "node": "drawer_freezer_right_3",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_upper_left_fresh_pull",
+        "channels": [
+          {
+            "node": "drawer_upper_left_fresh",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_upper_left_produce_pull",
+        "channels": [
+          {
+            "node": "drawer_upper_left_produce",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_upper_right_fresh_pull",
+        "channels": [
+          {
+            "node": "drawer_upper_right_fresh",
+            "path": "translation"
+          }
+        ]
+      },
+      {
+        "name": "drawer_upper_right_produce_pull",
+        "channels": [
+          {
+            "node": "drawer_upper_right_produce",
+            "path": "translation"
+          }
+        ]
+      }
+    ],
+    "extensions": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_transmission",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_ior"
+    ],
+    "hierarchy": {
+      "door_upper_left": [
+        "basket_door_upper_left_1_back",
+        "basket_door_upper_left_1_bottom",
+        "basket_door_upper_left_1_front",
+        "basket_door_upper_left_1_left",
+        "basket_door_upper_left_1_right",
+        "basket_door_upper_left_1_rim",
+        "basket_door_upper_left_2_back",
+        "basket_door_upper_left_2_bottom",
+        "basket_door_upper_left_2_front",
+        "basket_door_upper_left_2_left",
+        "basket_door_upper_left_2_right",
+        "basket_door_upper_left_2_rim",
+        "basket_door_upper_left_3_back",
+        "basket_door_upper_left_3_bottom",
+        "basket_door_upper_left_3_front",
+        "basket_door_upper_left_3_left",
+        "basket_door_upper_left_3_right",
+        "basket_door_upper_left_3_rim",
+        "door_upper_left_basket_rail_-49",
+        "door_upper_left_basket_rail_-410",
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "door_upper_left_liner",
+        "mullion_fold",
+        "Upper-1Frame",
+        "Upper-1Panel"
+      ],
+      "door_upper_right": [
+        "basket_door_upper_right_1_back",
+        "basket_door_upper_right_1_bottom",
+        "basket_door_upper_right_1_front",
+        "basket_door_upper_right_1_left",
+        "basket_door_upper_right_1_right",
+        "basket_door_upper_right_1_rim",
+        "basket_door_upper_right_2_back",
+        "basket_door_upper_right_2_bottom",
+        "basket_door_upper_right_2_front",
+        "basket_door_upper_right_2_left",
+        "basket_door_upper_right_2_right",
+        "basket_door_upper_right_2_rim",
+        "basket_door_upper_right_3_back",
+        "basket_door_upper_right_3_bottom",
+        "basket_door_upper_right_3_front",
+        "basket_door_upper_right_3_left",
+        "basket_door_upper_right_3_right",
+        "basket_door_upper_right_3_rim",
+        "door_upper_right_basket_rail_44",
+        "door_upper_right_basket_rail_405",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top",
+        "door_upper_right_liner_bottom",
+        "door_upper_right_liner_left",
+        "door_upper_right_liner_right",
+        "door_upper_right_liner_top",
+        "knockon_glass",
+        "Upper1Frame",
+        "Upper1Panel"
+      ],
+      "door_lower_left": [
+        "door_lower_left_gasket_bottom",
+        "door_lower_left_gasket_left",
+        "door_lower_left_gasket_right",
+        "door_lower_left_gasket_top",
+        "door_lower_left_liner",
+        "door_lower_left_rib_0",
+        "door_lower_left_rib_1",
+        "door_lower_left_rib_2",
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ],
+      "door_lower_right": [
+        "door_lower_right_gasket_bottom",
+        "door_lower_right_gasket_left",
+        "door_lower_right_gasket_right",
+        "door_lower_right_gasket_top",
+        "door_lower_right_liner",
+        "door_lower_right_rib_0",
+        "door_lower_right_rib_1",
+        "door_lower_right_rib_2",
+        "Lower1Frame",
+        "Lower1Panel"
+      ]
+    }
+  },
+  "G646GBB341-open.glb": {
+    "sha256": "0fb1bf09b94ff5d1d0e0bdc2141b2f887afa2dc47aae6e46a799fa9cade3157e",
+    "bytes": 3162448,
+    "node_count": 301,
+    "mesh_count": 286,
+    "material_count": 19,
+    "bounds_glb_m": [
+      [
+        -0.775161886762918,
+        0.0,
+        -0.35450002551078796
+      ],
+      [
+        0.775161886762918,
+        1.8600000739097595,
+        0.6862090597230979
+      ]
+    ],
+    "size_glb_xyz_mm": [
+      1550.323773525836,
+      1860.0000739097595,
+      1040.7090852338858
+    ],
+    "animations": [],
+    "extensions": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_transmission",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_ior"
+    ],
+    "hierarchy": {
+      "door_upper_left": [
+        "basket_door_upper_left_1_back",
+        "basket_door_upper_left_1_bottom",
+        "basket_door_upper_left_1_front",
+        "basket_door_upper_left_1_left",
+        "basket_door_upper_left_1_right",
+        "basket_door_upper_left_1_rim",
+        "basket_door_upper_left_2_back",
+        "basket_door_upper_left_2_bottom",
+        "basket_door_upper_left_2_front",
+        "basket_door_upper_left_2_left",
+        "basket_door_upper_left_2_right",
+        "basket_door_upper_left_2_rim",
+        "basket_door_upper_left_3_back",
+        "basket_door_upper_left_3_bottom",
+        "basket_door_upper_left_3_front",
+        "basket_door_upper_left_3_left",
+        "basket_door_upper_left_3_right",
+        "basket_door_upper_left_3_rim",
+        "door_upper_left_basket_rail_-49",
+        "door_upper_left_basket_rail_-410",
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "door_upper_left_liner",
+        "mullion_fold",
+        "Upper-1Frame",
+        "Upper-1Panel"
+      ],
+      "door_upper_right": [
+        "basket_door_upper_right_1_back",
+        "basket_door_upper_right_1_bottom",
+        "basket_door_upper_right_1_front",
+        "basket_door_upper_right_1_left",
+        "basket_door_upper_right_1_right",
+        "basket_door_upper_right_1_rim",
+        "basket_door_upper_right_2_back",
+        "basket_door_upper_right_2_bottom",
+        "basket_door_upper_right_2_front",
+        "basket_door_upper_right_2_left",
+        "basket_door_upper_right_2_right",
+        "basket_door_upper_right_2_rim",
+        "basket_door_upper_right_3_back",
+        "basket_door_upper_right_3_bottom",
+        "basket_door_upper_right_3_front",
+        "basket_door_upper_right_3_left",
+        "basket_door_upper_right_3_right",
+        "basket_door_upper_right_3_rim",
+        "door_upper_right_basket_rail_44",
+        "door_upper_right_basket_rail_405",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top",
+        "door_upper_right_liner_bottom",
+        "door_upper_right_liner_left",
+        "door_upper_right_liner_right",
+        "door_upper_right_liner_top",
+        "knockon_glass",
+        "Upper1Frame",
+        "Upper1Panel"
+      ],
+      "door_lower_left": [
+        "door_lower_left_gasket_bottom",
+        "door_lower_left_gasket_left",
+        "door_lower_left_gasket_right",
+        "door_lower_left_gasket_top",
+        "door_lower_left_liner",
+        "door_lower_left_rib_0",
+        "door_lower_left_rib_1",
+        "door_lower_left_rib_2",
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ],
+      "door_lower_right": [
+        "door_lower_right_gasket_bottom",
+        "door_lower_right_gasket_left",
+        "door_lower_right_gasket_right",
+        "door_lower_right_gasket_top",
+        "door_lower_right_liner",
+        "door_lower_right_rib_0",
+        "door_lower_right_rib_1",
+        "door_lower_right_rib_2",
+        "Lower1Frame",
+        "Lower1Panel"
+      ]
+    }
+  },
+  "G646GBB341-upper-open.glb": {
+    "sha256": "7c7c2a02a9b7d645fb74adccc4368e3d916c152ed28e635e5894141c66b7b1be",
+    "bytes": 3162336,
+    "node_count": 301,
+    "mesh_count": 286,
+    "material_count": 19,
+    "bounds_glb_m": [
+      [
+        -0.775161886762918,
+        0.0,
+        -0.35450002551078796
+      ],
+      [
+        0.7749595989160607,
+        1.8600000739097595,
+        0.6862090597230979
+      ]
+    ],
+    "size_glb_xyz_mm": [
+      1550.1214856789786,
+      1860.0000739097595,
+      1040.7090852338858
+    ],
+    "animations": [],
+    "extensions": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_transmission",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_ior"
+    ],
+    "hierarchy": {
+      "door_upper_left": [
+        "basket_door_upper_left_1_back",
+        "basket_door_upper_left_1_bottom",
+        "basket_door_upper_left_1_front",
+        "basket_door_upper_left_1_left",
+        "basket_door_upper_left_1_right",
+        "basket_door_upper_left_1_rim",
+        "basket_door_upper_left_2_back",
+        "basket_door_upper_left_2_bottom",
+        "basket_door_upper_left_2_front",
+        "basket_door_upper_left_2_left",
+        "basket_door_upper_left_2_right",
+        "basket_door_upper_left_2_rim",
+        "basket_door_upper_left_3_back",
+        "basket_door_upper_left_3_bottom",
+        "basket_door_upper_left_3_front",
+        "basket_door_upper_left_3_left",
+        "basket_door_upper_left_3_right",
+        "basket_door_upper_left_3_rim",
+        "door_upper_left_basket_rail_-49",
+        "door_upper_left_basket_rail_-410",
+        "door_upper_left_gasket_bottom",
+        "door_upper_left_gasket_left",
+        "door_upper_left_gasket_right",
+        "door_upper_left_gasket_top",
+        "door_upper_left_liner",
+        "mullion_fold",
+        "Upper-1Frame",
+        "Upper-1Panel"
+      ],
+      "door_upper_right": [
+        "basket_door_upper_right_1_back",
+        "basket_door_upper_right_1_bottom",
+        "basket_door_upper_right_1_front",
+        "basket_door_upper_right_1_left",
+        "basket_door_upper_right_1_right",
+        "basket_door_upper_right_1_rim",
+        "basket_door_upper_right_2_back",
+        "basket_door_upper_right_2_bottom",
+        "basket_door_upper_right_2_front",
+        "basket_door_upper_right_2_left",
+        "basket_door_upper_right_2_right",
+        "basket_door_upper_right_2_rim",
+        "basket_door_upper_right_3_back",
+        "basket_door_upper_right_3_bottom",
+        "basket_door_upper_right_3_front",
+        "basket_door_upper_right_3_left",
+        "basket_door_upper_right_3_right",
+        "basket_door_upper_right_3_rim",
+        "door_upper_right_basket_rail_44",
+        "door_upper_right_basket_rail_405",
+        "door_upper_right_gasket_bottom",
+        "door_upper_right_gasket_left",
+        "door_upper_right_gasket_right",
+        "door_upper_right_gasket_top",
+        "door_upper_right_liner_bottom",
+        "door_upper_right_liner_left",
+        "door_upper_right_liner_right",
+        "door_upper_right_liner_top",
+        "knockon_glass",
+        "Upper1Frame",
+        "Upper1Panel"
+      ],
+      "door_lower_left": [
+        "door_lower_left_gasket_bottom",
+        "door_lower_left_gasket_left",
+        "door_lower_left_gasket_right",
+        "door_lower_left_gasket_top",
+        "door_lower_left_liner",
+        "door_lower_left_rib_0",
+        "door_lower_left_rib_1",
+        "door_lower_left_rib_2",
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ],
+      "door_lower_right": [
+        "door_lower_right_gasket_bottom",
+        "door_lower_right_gasket_left",
+        "door_lower_right_gasket_right",
+        "door_lower_right_gasket_top",
+        "door_lower_right_liner",
+        "door_lower_right_rib_0",
+        "door_lower_right_rib_1",
+        "door_lower_right_rib_2",
+        "Lower1Frame",
+        "Lower1Panel"
+      ]
+    }
+  },
+  "scope": "Serialized GLB checks. No physical measurement or visual score inferred."
+}
