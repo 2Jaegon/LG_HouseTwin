@@ -4,7 +4,7 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: visual checklist >=90 each; official lower opening range/compound hinge unresolved",
+      "status": "WIP: official installation/dual-axis sources reviewed; motion update and r160 browser QA in progress",
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
@@ -19,13 +19,10 @@
         "Switching open and interactive GLBs is functional"
       ],
       "remaining": [
-        "Rounded concealed recesses now follow each door; the undocumented exact lip cross-section is still reconstructed (gallery04).",
-        "Control location/screen and UV/freshness markings exist; fine button icons and sensor marks remain simplified (03/05).",
-        "Full-transmission pane reveals real shelf/bin depth; tint and studio reflections still differ from official 01/06.",
-        "Upper-only zero/110-degree states agree with the official upper range. The compound hinge translation and exact photo camera are unverified.",
-        "Four outward hinges and zero closed pose verified; lower 110-degree cap is provisional, so complete official pose agreement is not claimed.",
-        "UV panel, ceiling vents, vertical duct and side control positions match 03/05; fine vent profiles/icons are simplified.",
-        "Tray is in the left upper freezer bin with two-row cell geometry; cell count/radii and fine lip details are photo reconstruction estimates."
+        "official opening/hinge source review",
+        "bounded motion and serialized GLB/source parity",
+        "actual r160 browser open/close and rotate",
+        "web handoff and staged commit/push"
       ],
       "last_completed_stage": "Refined actual GLB/BLEND and 345 shared CAD solids saved; fixed-rubric comparison and isolated web control verified",
       "scores_are_reference_review_not_physical_accuracy": true,
@@ -66,7 +63,7 @@
           "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb"
         }
       ],
-      "next_resume": "Resolve exact lower official opening range and compound hinge evidence; retain SDK bounds and improve partial control/grip/glass/vent/ice details.",
+      "next_resume": "Apply G646 guide-constrained motion; retain lower official maximum as unconfirmed unless a direct source is found. No further interior design refinement.",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -129,7 +126,17 @@
           "bytes": 8352856,
           "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb"
         }
-      ]
+      ],
+      "scope_override": {
+        "internal_design": "User accepted prior 0cab1f2 level; preserve current finer source but do not continue interior micro-detail work",
+        "rollback": false,
+        "remaining_work": [
+          "official opening/hinge source review",
+          "bounded motion and serialized GLB/source parity",
+          "actual r160 browser open/close and rotate",
+          "web handoff and staged commit/push"
+        ]
+      }
     }
   }
 }
