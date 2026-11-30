@@ -51,7 +51,7 @@ def pose(name):
  bpy.data.objects['mullion_fold'].rotation_euler.z=math.radians(65) if name in ['open','upper-open'] else 0
  bpy.context.view_layer.update()
 def export(name,animated=False):
- bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'G646GBB341-{name}.glb'),export_format='GLB',export_extras=True,export_animations=animated,export_animation_mode='NLA_TRACKS',export_cameras=False,export_lights=False,export_force_sampling=True)
+ bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'G646GBB341-{name}.glb'),export_format='GLB',export_extras=True,export_animations=animated,export_animation_mode='NLA_TRACKS',export_cameras=False,export_lights=False,export_force_sampling=True,export_apply=True)
 for p in ['closed','open','upper-open']:
  pose(p); export(p)
 pose('closed'); mute(False); export('interactive',True)

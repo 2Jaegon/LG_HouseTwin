@@ -1,0 +1,179 @@
+{
+  "basis": "official gallery01/03/05/06; photograph estimates, not measured RGB",
+  "materials": [
+    {
+      "material": "door_finish",
+      "linear_base_color": [
+        0.7,
+        0.664,
+        0.607
+      ],
+      "roughness": 0.24,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "case_finish",
+      "linear_base_color": [
+        0.015,
+        0.017,
+        0.021
+      ],
+      "roughness": 0.42,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "knock_frame",
+      "linear_base_color": [
+        0.003,
+        0.0035,
+        0.004
+      ],
+      "roughness": 0.105,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "knock_glass",
+      "linear_base_color": [
+        0.3,
+        0.36,
+        0.4
+      ],
+      "roughness": 0.018,
+      "metallic": 0,
+      "transmission": 0.92,
+      "alpha": 0.76,
+      "ior": 1.33
+    },
+    {
+      "material": "liner_ivory",
+      "linear_base_color": [
+        0.86,
+        0.88,
+        0.885
+      ],
+      "roughness": 0.29,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "clear_smoke_basket",
+      "linear_base_color": [
+        0.78,
+        0.82,
+        0.84
+      ],
+      "roughness": 0.025,
+      "metallic": 0,
+      "transmission": 0.95,
+      "alpha": 0.3,
+      "ior": 1.36
+    },
+    {
+      "material": "smoked_clear_drawer",
+      "linear_base_color": [
+        0.39,
+        0.43,
+        0.47
+      ],
+      "roughness": 0.04,
+      "metallic": 0,
+      "transmission": 0.9,
+      "alpha": 0.52,
+      "ior": 1.38
+    },
+    {
+      "material": "freezer_translucent",
+      "linear_base_color": [
+        0.72,
+        0.77,
+        0.81
+      ],
+      "roughness": 0.055,
+      "metallic": 0,
+      "transmission": 0.92,
+      "alpha": 0.38,
+      "ior": 1.36
+    },
+    {
+      "material": "shelf_glass",
+      "linear_base_color": [
+        0.89,
+        0.94,
+        0.95
+      ],
+      "roughness": 0.015,
+      "metallic": 0,
+      "transmission": 0.98,
+      "alpha": 0.42,
+      "ior": 1.46
+    },
+    {
+      "material": "silver_trim",
+      "linear_base_color": [
+        0.24,
+        0.28,
+        0.31
+      ],
+      "roughness": 0.22,
+      "metallic": 0.52,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "flexible_gasket",
+      "linear_base_color": [
+        0.008,
+        0.01,
+        0.012
+      ],
+      "roughness": 0.69,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "dark_handle_insert",
+      "linear_base_color": [
+        0.022,
+        0.028,
+        0.035
+      ],
+      "roughness": 0.26,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "interior_led",
+      "linear_base_color": [
+        0.88,
+        0.94,
+        1
+      ],
+      "roughness": 0.24,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    }
+  ],
+  "web_requirements": [
+    "Preserve original PBR materials",
+    "Enable transparent rendering and leave depthWrite false for blended clear shells",
+    "Supply neutral environment/lighting; do not replace every mesh material with a single product color"
+  ]
+}

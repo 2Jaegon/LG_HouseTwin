@@ -1,7 +1,7 @@
 {
   "G646GBB341-closed.glb": {
-    "sha256": "cab7b70ca2678c4d06a64718067d4d5b7debde9ad39dd327f9108a7f16301d16",
-    "bytes": 3162624,
+    "sha256": "ae8bd70ae48e23202e3e5597ec382e3649a8e30e32d52b74c689fa7384f50097",
+    "bytes": 5491284,
     "node_count": 301,
     "mesh_count": 286,
     "material_count": 19,
@@ -27,6 +27,7 @@
       "KHR_materials_clearcoat",
       "KHR_materials_transmission",
       "KHR_materials_emissive_strength",
+      "KHR_materials_specular",
       "KHR_materials_ior"
     ],
     "hierarchy": {
@@ -126,8 +127,8 @@
     "dimension_gate_1mm": true
   },
   "G646GBB341-interactive.glb": {
-    "sha256": "9754a4cd7b372b28c0b9c3278bc7107e42a7115d99f85e54abc0a2a7cb64f8e2",
-    "bytes": 3168916,
+    "sha256": "f566146a73b0f52d3a5d2a6752d2c850d1c36c016fe72d652a7fbb85d57168c5",
+    "bytes": 5497576,
     "node_count": 301,
     "mesh_count": 286,
     "material_count": 19,
@@ -289,6 +290,7 @@
       "KHR_materials_clearcoat",
       "KHR_materials_transmission",
       "KHR_materials_emissive_strength",
+      "KHR_materials_specular",
       "KHR_materials_ior"
     ],
     "hierarchy": {
@@ -382,8 +384,8 @@
     }
   },
   "G646GBB341-open.glb": {
-    "sha256": "c8d6013e2ce6603f688f3bf1e14fda348769b217d79991c019c5403677172149",
-    "bytes": 3162856,
+    "sha256": "16f5393d112d47575315fdec50fa200cabc02a6efe5ff70f1811e47a655e599b",
+    "bytes": 5491512,
     "node_count": 301,
     "mesh_count": 286,
     "material_count": 19,
@@ -396,19 +398,20 @@
       [
         0.6724549194940146,
         1.8600001335144043,
-        0.7255332086799197
+        0.725533245517667
       ]
     ],
     "size_glb_xyz_mm": [
       1344.9098389880292,
       1860.0001335144043,
-      1080.0332341907076
+      1080.0332710284551
     ],
     "animations": [],
     "extensions": [
       "KHR_materials_clearcoat",
       "KHR_materials_transmission",
       "KHR_materials_emissive_strength",
+      "KHR_materials_specular",
       "KHR_materials_ior"
     ],
     "hierarchy": {
@@ -502,8 +505,8 @@
     }
   },
   "G646GBB341-upper-open.glb": {
-    "sha256": "c777a1e2c0e555e2df8afdd9ae8033e13f5ae7e63655d8a9afe9294f9697b91d",
-    "bytes": 3162760,
+    "sha256": "d95fb745523e31292b6573632028f558e90d193007c7e096f387843148a3f493",
+    "bytes": 5491412,
     "node_count": 301,
     "mesh_count": 286,
     "material_count": 19,
@@ -516,19 +519,20 @@
       [
         0.6722199573463983,
         1.8600001335144043,
-        0.7255332086799197
+        0.725533245517667
       ]
     ],
     "size_glb_xyz_mm": [
       1344.674876840413,
       1860.0001335144043,
-      1080.0332341907076
+      1080.0332710284551
     ],
     "animations": [],
     "extensions": [
       "KHR_materials_clearcoat",
       "KHR_materials_transmission",
       "KHR_materials_emissive_strength",
+      "KHR_materials_specular",
       "KHR_materials_ior"
     ],
     "hierarchy": {
