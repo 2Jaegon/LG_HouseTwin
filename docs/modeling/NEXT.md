@@ -29,11 +29,21 @@ Local ZIP: ../output/lg-fridge-refined-20261130/G646GBB341-web-handoff.zip.
 Local viewer: python tools/modeling/serve_viewer.py --port 8767.
 No production deployment or shared-room modification was performed.
 
-## Additional official-source review
+## Additional official-source review and repeat QA completed
 
 Exact support download list (2 entries), live online hinge/freezer topics,
-44-page PDF and November2026 catalogue G646 pages were rechecked. No new
-model-specific freezer maximum or internal linkage dimensions were found.
-Evidence: references/installation/followup-20261130.json. Geometry and animation
-remain unchanged. Next: repeat actual-file and r160 UI motion tests, archive
-the new observation evidence, package and commit/push the QA stage.
+44-page PDF and November2026 catalogue G646 pages were rechecked. All are
+consistent with the prior data limit: no independent G646 freezer maximum
+or numerical internal linkage law was found. Evidence is in
+references/installation/followup-20261130.json. Binary geometry/animation
+is unchanged from d6766e4; evidence scope was added to parts-motion metadata.
+
+Focused actual-file regression passed 888 integer angle states across
+root yaw0/90/180/270, repeated bad-input cycles, and forward/reverse clips.
+Serialized/driver position difference is below0.017mm (software parity only).
+Real r160 browser recheck passed freezer0/55/110, independent/paired doors,
+repeated limits, animated close, product yaw and camera orbit/reset.
+See qa/freezer-followup.json and qa/freezer-r160-review.json.
+Only new model-specific manufacturer stop-angle/linkage evidence can close
+the remaining official-data gate. Do not substitute generic stopper images,
+height adjustment3mm, other-model angles or top-plan pose as that evidence.

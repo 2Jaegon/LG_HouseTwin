@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "three_revision": "160",
+  "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+  "controller_sha256": "fa35db40885936fb6a080a71fefd69033ffc594e613fd2552a1a316f8513c56b",
+  "kinematics_sha256": "9c49ef1997caac9517afae680dadeed85082df6ef52cb5036c36ecf5f079916f",
+  "source_review_sha256": "ccb1fc5e7de5230c489bc56c5003b9ee213f0a21cade9eb3f056c09b11558eb0",
+  "placement_tests": [
+    {
+      "root_yaw_deg": 0,
+      "open_close_integer_samples": 222,
+      "repeated_bad_input_cycles": 50,
+      "passed": true
+    },
+    {
+      "root_yaw_deg": 90,
+      "open_close_integer_samples": 222,
+      "repeated_bad_input_cycles": 50,
+      "passed": true
+    },
+    {
+      "root_yaw_deg": 180,
+      "open_close_integer_samples": 222,
+      "repeated_bad_input_cycles": 50,
+      "passed": true
+    },
+    {
+      "root_yaw_deg": 270,
+      "open_close_integer_samples": 222,
+      "repeated_bad_input_cycles": 50,
+      "passed": true
+    }
+  ],
+  "integer_angle_samples": 888,
+  "freezer_panel_pair_OBB_overlaps": 0,
+  "serialized_closing_and_opening": [
+    {
+      "door": "door_lower_left",
+      "forward_reverse_samples": 222,
+      "max_position_difference_mm": 0.016816697552433684,
+      "passed": true
+    },
+    {
+      "door": "door_lower_right",
+      "forward_reverse_samples": 222,
+      "max_position_difference_mm": 0.01681234225876064,
+      "passed": true
+    }
+  ],
+  "official_lower_maximum_deg": null,
+  "software_cap_deg": 110,
+  "geometry_changed": false,
+  "scope": "Software/path regressions on actual GLB. OBB is a conservative panel envelope; not factory linkage or installation certification."
+}

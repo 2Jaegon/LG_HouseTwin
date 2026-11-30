@@ -26,7 +26,7 @@
         "Manufacturer confirmation: independent G646 freezer maximum opening angle",
         "Manufacturer numerical linkage geometry/intermediate motion law, if engineering-level fidelity is required"
       ],
-      "last_completed_stage": "Final actual GLB opened/closed, four independent doors, product yaw and camera orbit verified in real r160 browser; current-source reimport and guide envelope checks passed",
+      "last_completed_stage": "Additional exact support/manual/catalogue review and focused actual-GLB/r160 freezer open-close/root-camera rotation recheck; no new official numeric lower limit found",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
@@ -65,7 +65,7 @@
           "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
         }
       ],
-      "next_resume": "No further interior design work. On new official freezer/hinge evidence, update lower official maximum and motion profile, rerun actual-file/r160 UI checks and push a new stage.",
+      "next_resume": "Official source gap persists after exact support list and live manual recheck. Keep lower official_max_deg null; only update angle/path when G646-specific manufacturer data is available. No further interior design work.",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -146,12 +146,19 @@
       "web_motion_ready": true,
       "interior_design_accepted_by_user": true,
       "official_motion_followup": {
-        "status": "sources_rechecked_r160_repeat_pending",
+        "status": "official_sources_and_r160_repeat_verified_data_limit_retained",
         "evidence": "models/lg/refrigerators/G646GBB341.AKOR/references/installation/followup-20261130.json",
         "manual_listing_count": 2,
         "manual_revision_unchanged": true,
         "no_new_official_freezer_limit_found": true,
-        "binary_changed": false
+        "binary_changed": false,
+        "focused_regression": "models/lg/refrigerators/G646GBB341.AKOR/qa/freezer-followup.json",
+        "actual_browser": "models/lg/refrigerators/G646GBB341.AKOR/qa/freezer-r160-review.json",
+        "r160_browser_verified": true,
+        "integer_angle_samples": 888,
+        "software_cap_deg": 110,
+        "official_freezer_max_deg": null,
+        "serialized_vs_driver_max_difference_mm": 0.016816697552433684
       }
     }
   }

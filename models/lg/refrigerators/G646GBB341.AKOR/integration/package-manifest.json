@@ -20,8 +20,8 @@
     },
     {
       "path": "metadata/parts-motion.json",
-      "sha256": "37ce4cbcdec91d85dd318637671fae34bde08605755e92ec6284978e0a1cef89",
-      "bytes": 194966
+      "sha256": "a280f4bd7b18c834ef7867c7577fd15b0a7ef0553753dcf6710390207d5b133a",
+      "bytes": 195272
     },
     {
       "path": "metadata/hinge-motion.json",
@@ -130,8 +130,33 @@
     },
     {
       "path": "integration/WEB-DEVELOPER-KO.md",
-      "sha256": "fc68641479513a7034af8c7099c84f4a3b5ccad4fbc7bac4ef04386313543f0b",
-      "bytes": 6051
+      "sha256": "c2241b0b99b32b3feda9bcde74fc4ac7a276ab4c814fa7eb97dd01b57582a336",
+      "bytes": 7009
+    },
+    {
+      "path": "references/installation/followup-20261130.json",
+      "sha256": "ccb1fc5e7de5230c489bc56c5003b9ee213f0a21cade9eb3f056c09b11558eb0",
+      "bytes": 9857
+    },
+    {
+      "path": "references/manual/support-list-20261130.json",
+      "sha256": "85ac825e8cd56edf5db628445e28b5f735d1e311d2ed78d239f022ef95c1b718",
+      "bytes": 1172
+    },
+    {
+      "path": "qa/freezer-followup.json",
+      "sha256": "1a4a583da875e8cbd886dc1350d1e8c601d3cccbd14bbe33a51ab285b81a256a",
+      "bytes": 1676
+    },
+    {
+      "path": "qa/freezer-r160-review.json",
+      "sha256": "71d9cf3adb4d1df0313f1fbd8eae90ab816fd074160e8458d0eae86dbcc98e5f",
+      "bytes": 2359
+    },
+    {
+      "path": "qa/viewer-r160-freezer-followup.jpg",
+      "sha256": "378a0e45e8b17cb7ce44ce57740a0a0804f7c0b625a366909e0fe2b8004c4af9",
+      "bytes": 68580
     }
   ],
   "review_scores": {

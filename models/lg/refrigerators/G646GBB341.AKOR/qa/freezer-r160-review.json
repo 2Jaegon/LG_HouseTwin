@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-30",
+  "method": "Agent recorded from actual CUA accessibility/screenshot observations; visible DOM diagnostic is backed by actual loaded GLB nodes",
+  "url": "http://127.0.0.1:8767/tools/modeling/viewer/",
+  "three_revision": 160,
+  "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+  "passed": true,
+  "binary_unchanged_since": "d6766e4",
+  "observed_UI_checks": [
+    {
+      "test": "closed",
+      "all_four_signed_degrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "test": "independent_freezer_and_upper_unchanged",
+      "signed_degrees_upperL_upperR_lowerL_lowerR": [
+        0,
+        0,
+        -55,
+        110
+      ],
+      "lower_right_ArrowRight_stays_at110": true
+    },
+    {
+      "test": "opposite_freezer_and_zero_clamp",
+      "signed_degrees_upperL_upperR_lowerL_lowerR": [
+        0,
+        0,
+        -110,
+        0
+      ],
+      "lower_right_Home_ArrowLeft_stays_zero": true
+    },
+    {
+      "test": "both_freezer_open_upper_closed",
+      "signed_degrees_upperL_upperR_lowerL_lowerR": [
+        0,
+        0,
+        -110,
+        110
+      ],
+      "lower_local_x_m": [
+        -0.373545,
+        0.373545
+      ],
+      "lower_local_z_m": 0.304819
+    },
+    {
+      "test": "all_open_root90_and_repeated_open_root180",
+      "root_yaw_degrees": [
+        90,
+        180
+      ],
+      "all_doors_remain_bounded_at110": true
+    },
+    {
+      "test": "animated_close_after_rotating_root270",
+      "following_front_reset_all_doors_zero": true
+    },
+    {
+      "test": "canvas_orbit",
+      "camera_before_m": [
+        0,
+        0.96,
+        4.8
+      ],
+      "camera_after_m": [
+        6.576,
+        7.44,
+        -3.411
+      ],
+      "doors_remain_zero": true
+    },
+    {
+      "test": "final_reset",
+      "all_four_signed_degrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "proof": {
+    "path": "qa/viewer-r160-freezer-followup.jpg",
+    "sha256": "378a0e45e8b17cb7ce44ce57740a0a0804f7c0b625a366909e0fe2b8004c4af9"
+  },
+  "console_log_recheck_performed": false,
+  "numeric_official_freezer_max_deg": null,
+  "software_cap_deg": 110,
+  "factory_linkage_claim": false,
+  "production_deployed": false
+}
