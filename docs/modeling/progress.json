@@ -172,7 +172,7 @@
       }
     },
     "M876GBB582.AKOR": {
-      "status": "photo_profile_detail_WIP",
+      "status": "photo_profiles_materials_saved_final_QA_pending",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -192,8 +192,8 @@
         "right outer KnockOn window",
         "direct-water mini-cube and craft ice in lower freezer"
       ],
-      "last_completed_stage": "M876 profile geometry and actual BLEND/GLB checks saved; CAD synchronization and final materials/browser review remain",
-      "next_resume": "Finish CAD synchronization, material calibration and final actual r160/rubric review. G646 remains accepted and parked.",
+      "last_completed_stage": "Shared photo profiles and physical PBR material calibration saved in BLEND and4actual GLBs; final browser/rubric review in progress",
+      "next_resume": "Complete actual r160 final observations and fixed32-item visual rubric. CAD synchronization remains pending while Fusion is unresponsive.",
       "remaining": [
         "Confirm new CAD export/reopen after Fusion connector timeout",
         "Calibrate actual PBR glass/acrylic/metal against official gallery",

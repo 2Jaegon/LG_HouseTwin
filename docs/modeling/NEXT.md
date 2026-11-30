@@ -1,16 +1,12 @@
-# Active: M876GBB582.AKOR — photo profile WIP
+# M876 — geometry and materials saved; final QA in progress
 
-427 shared parts;447 BLEND meshes plus6 editable text graphics;453 actual GLB
-meshes,6doors,9drawers,16clips. Current BLEND reopen/shared bounds and actual
-r160 loader/controller/clip tests passed. CAD profile generation was submitted
-but exceeded the300s connector response window; export/reopen is not yet verified.
-Do not describe this intermediate checkpoint as synchronized CAD or final90QA.
-
-Next: confirm actual CAD export and reopen; calibrate glass/acrylic/metal;
-regenerate actual GLB renders; test all6doors, both MagicSpace covers and root
-rotation in actual r160, then score the frozen32-item checklist.
-Upper main official135; lower software135 and outer software110 remain temporary.
-No G646 Fit&Max translating hinge is used for this freestanding M876.
-Rebuild geometry from preserved baseline with revise_m876_blender.py and
-revise_m876_fusion.py; final material pass is finish_m876_materials.py.
-G646 accepted delivery is parked. Input handoff originals remain untouched.
+427 shared parts,447 BLEND meshes+6 editable labels,453 GLB meshes,16 clips.
+Physical clear baskets, separate translucent drawer fronts and shelf glass,
+readable KnockOn pane, beige glass, metal back and dark case calibrated against
+LG gallery01/05/09/11. Actual GLB render configs store each source SHA.
+BLEND reopened and actual r160 loader/controller regression passed.
+Final browser observations and frozen32-item visual rubric are in progress.
+Fusion remains unresponsive after the CAD profile operation exceeded300s;
+new CAD source parity is not yet confirmed. Do not label old F3D/STEP as final.
+Upper main official135, lower software135 and outer software110 stay unchanged.
+G646 accepted handoff remains parked; handoff input originals are untouched.

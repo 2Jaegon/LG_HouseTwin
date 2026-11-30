@@ -1,0 +1,218 @@
+{
+  "basis": "Official LG M876 gallery01/05/09/11; photo estimates, not measured RGB",
+  "materials": [
+    {
+      "material": "upper_finish",
+      "linear_color": [
+        0.7,
+        0.68,
+        0.64
+      ],
+      "roughness": 0.23,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "lower_finish",
+      "linear_color": [
+        0.7,
+        0.68,
+        0.64
+      ],
+      "roughness": 0.23,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "case_finish",
+      "linear_color": [
+        0.012,
+        0.014,
+        0.017
+      ],
+      "roughness": 0.42,
+      "metallic": 0.05,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "case_detail",
+      "linear_color": [
+        0.012,
+        0.014,
+        0.017
+      ],
+      "roughness": 0.42,
+      "metallic": 0.05,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "knockon_border",
+      "linear_color": [
+        0.003,
+        0.0035,
+        0.004
+      ],
+      "roughness": 0.105,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "knock_glass",
+      "linear_color": [
+        0.9,
+        0.94,
+        0.97
+      ],
+      "roughness": 0.005,
+      "metallic": 0,
+      "transmission": 1,
+      "alpha": 1,
+      "ior": 1.45
+    },
+    {
+      "material": "liner",
+      "linear_color": [
+        0.86,
+        0.88,
+        0.885
+      ],
+      "roughness": 0.29,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "metal_back",
+      "linear_color": [
+        0.65,
+        0.67,
+        0.69
+      ],
+      "roughness": 0.32,
+      "metallic": 0.4,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "metal",
+      "linear_color": [
+        0.3,
+        0.34,
+        0.37
+      ],
+      "roughness": 0.22,
+      "metallic": 0.52,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "clear_bin",
+      "linear_color": [
+        0.9,
+        0.94,
+        0.97
+      ],
+      "roughness": 0.008,
+      "metallic": 0,
+      "transmission": 1,
+      "alpha": 1,
+      "ior": 1.45
+    },
+    {
+      "material": "clear_edge",
+      "linear_color": [
+        0.09,
+        0.12,
+        0.15
+      ],
+      "roughness": 0.13,
+      "metallic": 0,
+      "transmission": 0.35,
+      "alpha": 0.65,
+      "ior": 1.45
+    },
+    {
+      "material": "glass",
+      "linear_color": [
+        0.89,
+        0.94,
+        0.95
+      ],
+      "roughness": 0.015,
+      "metallic": 0,
+      "transmission": 0.98,
+      "alpha": 0.42,
+      "ior": 1.46
+    },
+    {
+      "material": "gasket",
+      "linear_color": [
+        0.008,
+        0.01,
+        0.012
+      ],
+      "roughness": 0.69,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "handle",
+      "linear_color": [
+        0.022,
+        0.028,
+        0.035
+      ],
+      "roughness": 0.26,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "light",
+      "linear_color": [
+        0.88,
+        0.94,
+        1
+      ],
+      "roughness": 0.24,
+      "metallic": 0,
+      "transmission": 0,
+      "alpha": 1,
+      "ior": 1.46
+    },
+    {
+      "material": "drawer_clear",
+      "linear_color": [
+        0.6,
+        0.65,
+        0.69
+      ],
+      "roughness": 0.1,
+      "metallic": 0,
+      "transmission": 0.65,
+      "alpha": 0.68,
+      "ior": 1.38
+    }
+  ],
+  "requirements": [
+    "Preserve glTF PBR/transmission and per-mesh materials",
+    "Provide neutral lighting/environment; avoid a single override color",
+    "Transparent shells need correct depthWrite handling in r160"
+  ]
+}

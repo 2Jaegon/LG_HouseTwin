@@ -1,7 +1,7 @@
 {
   "passed": true,
   "three_revision": "160",
-  "asset_sha256": "b614b5c470db461c822e8db068552dceecbc955f50e10197110483b8eba073a6",
+  "asset_sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c",
   "controller_sha256": "9076b28eecd0bd476123676dcfe49c63667ab52fffb3a5d27608c3860a9eb345",
   "mesh_count": 453,
   "animation_clips": 16,
@@ -9,7 +9,7 @@
   "closed_whd_m": [
     0.9140000343322754,
     1.8600001335144043,
-    0.9180000424385071
+    0.9180000722408295
   ],
   "nested_outer_doors_verified": true,
   "independent_instances": true,

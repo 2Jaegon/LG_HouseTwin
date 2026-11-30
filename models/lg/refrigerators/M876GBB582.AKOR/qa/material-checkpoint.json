@@ -1,0 +1,17 @@
+{
+  "status": "materials saved; final browser/rubric pending",
+  "basis": "LG gallery01/05/09/11 photo estimates",
+  "actual_interactive_sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c",
+  "editable_blend_sha256": "a6c3e93b5e1c106eeab72d9caf933953c209232e187ef8108a2fafc89bf31576",
+  "CAD_sync_verified": false,
+  "materials": "metadata/materials.json",
+  "actual_GLb_renders": [
+    "closed-front",
+    "closed-threequarter",
+    "closed-side",
+    "open-front",
+    "open-threequarter",
+    "magic-open-front",
+    "magic-open-threequarter"
+  ]
+}
