@@ -1,0 +1,21 @@
+{
+  "status": "WIP: exterior revised; interior not built",
+  "retained": [
+    "body outer envelope",
+    "feet",
+    "rear handles",
+    "door panel source meshes",
+    "hinge trim source meshes"
+  ],
+  "revised": [
+    "photo-estimated split lower top813/upper bottom860 mm",
+    "window x84..376 z989..1732 mm with true aperture",
+    "beige/dark/glass material separation"
+  ],
+  "nominal_mm": [
+    914,
+    1860,
+    709
+  ],
+  "scores": null
+}

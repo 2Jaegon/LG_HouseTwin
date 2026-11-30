@@ -1,9 +1,19 @@
 # Resume
 
-G646GBB341.AKOR is first. Baseline b36 imported; no quality approval assigned.
-Next: inspect baseline BLEND and F3D, review exact-model manual illustrations,
-then revise exterior, hollow liner, internal fittings and independent doors.
-Use the source register and fixed checklist before scoring.
+Current SKU: G646GBB341.AKOR
 
-Authoritative state: `docs/modeling/progress.json`.
-Start with `git status --short --branch` and `git log -5 --oneline`.
+Last saved stage: closed exterior revised. Status WIP; no completion or physical accuracy claim.
+
+Current files are in `models/lg/refrigerators/G646GBB341.AKOR/source/v2/`; exported files are in `web/`.
+
+Next work:
+
+- Hollow liner and model-specific fittings
+- Independent door and drawer motion
+- KnockOn lamp states
+- Fresh GLB import comparison
+- Fusion re-open parameter edit/revert
+- Independent viewer controls
+- 90/100 closed and open gates not achieved
+
+Read `progress.json`, `references/sources.json`, `qa/checklist.json` and Git status before resuming. Do not rerun the exterior builder over interior progress.
