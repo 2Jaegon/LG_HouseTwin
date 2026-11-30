@@ -1,8 +1,8 @@
 # 다음 작업
 
 - **지금 작업할 SKU:** BEI3ANHLE · BEI3ANBLE · BEI3ANPLE (형상 그룹 후보 `BEI3AN-E`, 대표 1종)
-- **열어야 할 파일:** `models/lg/induction/BEI3AN-E/metadata/installation/BEI3ANHLE.json` (공식 치수·설치 규칙), `_local/lge/gallery_urls.json` (공식 사진 주소)
-- **이어서 할 첫 작업:** 사용자 허락을 받은 뒤 공식 갤러리 사진 15장(약 240KB)을 `_local/lge/gallery/`에 받고, 세 색상의 조리부·조작부·테두리 모양이 같은지 대조한다. 같으면 Fusion 형상 제작으로 간다.
+- **열어야 할 파일:** `models/lg/induction/BEI3AN-E/web/BEI3AN-E.glb` (최종 GLB), `_local/lge/gallery/` (공식 사진 15장)
+- **이어서 할 첫 작업:** Blender에서 최종 GLB를 다시 불러와 상면·정면 사선·측면을 공식 사진과 같은 구도로 렌더하고, 나란히 붙인 비교 이미지와 항목별 점수(90/100 기준)를 `qa/`에 남긴다.
 
 ## 재개할 때 먼저 확인
 1. `git log --oneline -5` (브랜치 `taeboshim`)와 `git status`

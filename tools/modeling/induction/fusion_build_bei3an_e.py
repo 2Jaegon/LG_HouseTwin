@@ -1,0 +1,131 @@
+"""Fusion 안에서 실행: BEI3AN-E 편집 원본(F3D·STEP)과 Blender로 넘길 OBJ를 만든다.
+
+실행: python tools/modeling/induction/fusion_mcp.py tools/modeling/induction/fusion_build_bei3an_e.py \
+        --set SPEC=<geometry-spec.json 절대경로> --set OUT=<source 폴더 절대경로> --set OBJ=<OBJ 출력 폴더 절대경로>
+Fusion 내부 길이 단위는 cm 이므로 mm 값을 10으로 나눠 넣는다.
+"""
+import adsk.core
+import adsk.fusion
+import json
+import os
+
+SPEC = r"@@SPEC@@"
+OUT = r"@@OUT@@"
+OBJ = r"@@OBJ@@"
+CM = 0.1  # mm -> cm
+
+
+def run(_context: str):
+    spec = json.load(open(SPEC, encoding="utf-8"))
+    P = spec["parts"]
+    app = adsk.core.Application.get()
+    doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
+    design = adsk.fusion.Design.cast(app.activeProduct)
+    design.designType = adsk.fusion.DesignTypes.ParametricDesignType
+    design.fusionUnitsManager.distanceDisplayUnits = adsk.fusion.DistanceUnits.MillimeterDistanceUnits
+    root = design.rootComponent
+    VI = adsk.core.ValueInput
+
+    for name, expr, note in [("glass_w", "580 mm", "official"), ("glass_d", "520 mm", "official"), ("glass_t", "4 mm", "derived 59-55"),
+                             ("body_w", "550 mm", "official"), ("body_d", "470 mm", "official"), ("body_h", "55 mm", "official"),
+                             ("control_d", "76.3 mm", "photo_estimate"), ("seam_d", "2.4 mm", "photo_estimate"),
+                             ("cutout_w", "560 mm", "official"), ("cutout_d", "480 mm", "official"), ("cutout_depth", "65 mm", "official")]:
+        design.userParameters.add(name, VI.createByString(expr), "mm", note)
+    for k, v in [("front", "-Y (control strip side)"), ("origin", "counter contact plane (z=0) at glass outline centre"),
+                 ("units", "mm"), ("family_id", "BEI3AN-E"), ("skus", "BEI3ANHLE.AKOR,BEI3ANBLE.AKOR,BEI3ANPLE.AKOR")]:
+        design.attributes.add("HouseTwin", k, v)
+
+    def component(name):
+        occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+        occ.component.name = name
+        return occ, occ.component
+
+    def plane(comp, z):
+        inp = comp.constructionPlanes.createInput()
+        inp.setByOffset(comp.xYConstructionPlane, VI.createByReal(z * CM))
+        return comp.constructionPlanes.add(inp)
+
+    def box(comp, body_name, x0, x1, y0, y1, z0, z1):
+        sk = comp.sketches.add(plane(comp, z0))
+        sk.name = body_name + "_sketch"
+        sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(x0 * CM, y0 * CM, 0), adsk.core.Point3D.create(x1 * CM, y1 * CM, 0))
+        ext = comp.features.extrudeFeatures.addSimple(sk.profiles.item(0), VI.createByReal((z1 - z0) * CM), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+        ext.name = body_name
+        b = ext.bodies.item(0)
+        b.name = body_name
+        return b
+
+    gw, gd, gt = P["glass_outer"]["w"], P["glass_outer"]["d"], P["glass_thickness_above_counter"]["t"]
+    cd, sd = P["control_glass_depth"]["d"], P["control_seam_depth"]["d"]
+    y_front, y_back = -gd / 2, gd / 2
+    y_ctrl = y_front + cd
+    y_seam = y_ctrl + sd
+
+    _, c = component("CeramicGlass")
+    box(c, "CeramicGlass", -gw / 2, gw / 2, y_seam, y_back, 0, gt)
+    _, c = component("ControlGlass")
+    box(c, "ControlGlass", -gw / 2, gw / 2, y_front, y_ctrl, 0, gt)
+    _, c = component("ControlSeam")
+    box(c, "ControlSeam", -gw / 2, gw / 2, y_ctrl, y_seam, 0, gt)
+
+    lb = P["lower_body"]
+    off = P["lower_body_offset"]
+    _, body_comp = component("LowerBody")
+    body = box(body_comp, "LowerBody", off["x"] - lb["w"] / 2, off["x"] + lb["w"] / 2, off["y"] - lb["d"] / 2, off["y"] + lb["d"] / 2, -lb["h"], 0)
+    v = P["vents_right_side"]
+    xr = off["x"] + lb["w"] / 2
+    sk = body_comp.sketches.add(plane(body_comp, v["z_center"] - v["slot_h"] / 2))
+    sk.name = "RightVents_sketch"
+    for yc in v["groups_y_center"]:
+        n = v["slots_per_group"]
+        for i in range(n):
+            y = yc + (i - (n - 1) / 2) * v["pitch"]
+            sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create((xr - v["depth"]) * CM, (y - v["slot_w"] / 2) * CM, 0),
+                                                             adsk.core.Point3D.create((xr + 1) * CM, (y + v["slot_w"] / 2) * CM, 0))
+    profs = adsk.core.ObjectCollection.create()
+    for i in range(sk.profiles.count):
+        profs.add(sk.profiles.item(i))
+    cut = body_comp.features.extrudeFeatures.createInput(profs, adsk.fusion.FeatureOperations.CutFeatureOperation)
+    cut.setDistanceExtent(False, VI.createByReal(v["slot_h"] * CM))
+    cut.participantBodies = [body]
+    body_comp.features.extrudeFeatures.add(cut).name = "RightVents"
+
+    fc = P["front_clips"]
+    _, c = component("FrontClips")
+    yb = off["y"] - lb["d"] / 2
+    for i, x in enumerate(fc["x"]):
+        box(c, f"FrontClip_{i + 1}", x - fc["w"] / 2, x + fc["w"] / 2, yb - fc["d"], yb, fc["z_top"] - fc["h"], fc["z_top"])
+
+    for name, cb in spec["check_bodies"].items():
+        _, c = component(name)
+        box(c, name, -cb["w"] / 2, cb["w"] / 2, -cb["d"] / 2, cb["d"] / 2, cb["z0"], cb["z1"])
+        c.attributes.add("HouseTwin", "role", "check_only_not_for_render")
+
+    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(OBJ, exist_ok=True)
+    ex = design.exportManager
+    f3d = os.path.join(OUT, "BEI3AN-E.f3d")
+    stp = os.path.join(OUT, "BEI3AN-E.step")
+    assert ex.execute(ex.createFusionArchiveExportOptions(f3d))
+    assert ex.execute(ex.createSTEPExportOptions(stp))
+    report = {"files": {}, "bodies": {}}
+    for occ in root.occurrences:
+        comp = occ.component
+        for b in comp.bRepBodies:
+            bb = b.boundingBox
+            report["bodies"][f"{comp.name}/{b.name}"] = [round(v * 10, 3) for v in (bb.minPoint.x, bb.minPoint.y, bb.minPoint.z, bb.maxPoint.x, bb.maxPoint.y, bb.maxPoint.z)]
+        if comp.name.startswith("Check_"):
+            continue
+        o = ex.createOBJExportOptions(occ, os.path.join(OBJ, comp.name + ".obj"))
+        try:
+            o.unitType = adsk.fusion.DistanceUnits.MillimeterDistanceUnits
+        except Exception:
+            report["obj_unit_note"] = "unitType not settable"
+        o.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
+        assert ex.execute(o)
+    for p in (f3d, stp):
+        report["files"][os.path.basename(p)] = os.path.getsize(p)
+    report["timeline_count"] = design.timeline.count
+    report["user_parameters"] = design.userParameters.count
+    doc.close(False)
+    print(json.dumps(report))
