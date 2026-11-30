@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "three_revision": 160,
+  "asset_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
+  "programmatic_regression_passed": true,
+  "actual_full_browser_gate_passed": false,
+  "proofs": [
+    {
+      "path": "qa/viewer-r160-closed.png",
+      "sha256": "eaf8d5e435194eb098f7aaacb0b4793c5220b46ea62d957f084b5edaec8b930c"
+    }
+  ],
+  "observations": "qa/browser-blocker.json",
+  "scores": {
+    "closed": 90.625,
+    "open": 90.625
+  },
+  "visual_reference_targets_passed": true,
+  "final_delivery_approval": false,
+  "production_deployed": false
+}

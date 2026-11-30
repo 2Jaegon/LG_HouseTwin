@@ -1,0 +1,21 @@
+{
+  "source_glb": "web/P606GBB092-interactive.glb",
+  "source_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
+  "poses": {
+    "convertible-detail": {
+      "convertible_fraction": 1,
+      "freezer_fraction": 0
+    },
+    "freezer-detail": {
+      "convertible_fraction": 0,
+      "freezer_fraction": 1,
+      "tray_parent_compensation_mm": 208
+    }
+  },
+  "camera_blender_m": [
+    0.0,
+    -2.799999952316284,
+    2.5999999046325684
+  ],
+  "purpose": "Actual GLB drawer-only poses, not changed mesh geometry; source camera/lighting are comparison-only"
+}

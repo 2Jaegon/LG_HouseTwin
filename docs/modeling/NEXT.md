@@ -1,21 +1,25 @@
-# P606GBB092.CKOR — final shapes saved, review in progress
+# P606GBB092.CKOR — web_assets_ready_full_browser_review_blocked
 
-Actual F3D/STEP/BLEND and five GLBs saved.256 shared parts,271 CAD/BLEND meshes,
-six additional editable text graphics (277 GLB meshes),10 zero-start GLB clips.
-F3D/BLEND reopened and edits reverted in memory; selected visible clearance checks
-and exact r160 programmatic GLB/controller regression passed.
+Reference review closed90.625/100, open90.625/100 on frozen32-item
+rubric (not physical accuracy). Final browser gate passed: False.
+Actual F3D/STEP/BLEND, five GLBs, SDK and eleven comparison renders saved.
+256 shared profiles/parts,271 CAD-BLEND meshes plus6 editable graphics,10 GLB clips.
+F3D and BLEND actual reopen/edit/revert, shared bounds0.05mm, selected visible
+clearances and exact r160 programmatic actual-GLB tests passed with current hashes.
 
-Exact P606 manual32 confirms914x1863x709 (698 without rear handles). Upper110 is
-official. Actual upper110 GLB opening width1154.915mm matches manual I1155 within1mm.
-Hidden hinge path is reconstructed. Convertible360/freezer398/internal240/tray170/
-fold195 are temporary limits, not official runner strokes.
+Exact P606 manual32 confirms914x1863x709,698 without rear handles. Upper110 official;
+I1155 is opening width, not rail stroke. Actual upper110 width1154.915mm. Hidden
+hinge path reconstructed.360/398/240/170/195mm movement limits remain temporary.
 
-Continue final actual GLB render review and real r160 UI observations now, followed
-by original32-item rubric, developer package and final commit/push. No final visual
-or browser approval is claimed at this intermediate checkpoint.
-Browser control connection timed out during final review; retry after ongoing
-render jobs and preserve any actual-file observations. Do not replace browser QA
-with programmatic regression or claim a successful UI review without evidence.
+Delivery manifest: models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json
+Developer contract: integration/README-KO.md under that model. Audit: qa/delivery-audit.json.
+Interactive SHA256: b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1
+FULL BROWSER REVIEW INCOMPLETE. See qa/browser-blocker.json. Do not claim a passed UI gate.
 
-Future preference: finish WIP through final review/handoff in the same user request;
-keep intermediate stage commits/pushes. G646/M876 accepted handoffs are parked.
+Rebuild only if needed: revise_p606_blender.py; revise_p606_fusion.py through Fusion;
+calibrate_p606_motion.py; source reopen/clearance; viewer/verify-p606.mjs; render
+final views; actual r160 UI observations; finalize_p606_delivery.py; package script.
+Never overwrite final assets during render/UI review. Old checkpoint scripts mark WIP.
+G646/M876 accepted deliveries are parked; no next SKU started. No web deployment.
+Future work preference: continue WIP through final handoff in the same request,
+with meaningful stage commits/pushes, while preserving explicit external blockers.

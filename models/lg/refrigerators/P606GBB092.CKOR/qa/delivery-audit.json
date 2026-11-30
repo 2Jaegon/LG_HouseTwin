@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "delivery_complete": false,
+  "official_factory_data_complete": false,
+  "source_hashes_current": true,
+  "render_source_hashes_current": true,
+  "baseline_original_hashes_preserved": true,
+  "actual_r160_browser_verified": false,
+  "actual_interactive_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
+  "visual_review_complete": true,
+  "scores": {
+    "closed": 90.625,
+    "open": 90.625
+  },
+  "physical_accuracy_percent": null,
+  "unconfirmed": [
+    "All drawer strokes360/398/240mm, extra tray170mm and208mm compensation are temporary estimates",
+    "Hidden Fit&Max hinge axes/path and mullion70/25 law are reconstructed, not factory linkage",
+    "Folding shelf195mm/8mm and90-degree drawer guard are provisional",
+    "Undimensioned internal radii/depths and material colors are photo estimates"
+  ],
+  "browser_blocker": "qa/browser-blocker.json"
+}

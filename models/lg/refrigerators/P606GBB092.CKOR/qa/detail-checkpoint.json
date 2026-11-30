@@ -16,5 +16,7 @@
     "Complete actual r160 browser interaction observations",
     "Final rubric and web handoff package"
   ],
-  "physical_accuracy_percent": null
+  "physical_accuracy_percent": null,
+  "historical_checkpoint": true,
+  "superseded_by": "qa/delivery-audit.json"
 }

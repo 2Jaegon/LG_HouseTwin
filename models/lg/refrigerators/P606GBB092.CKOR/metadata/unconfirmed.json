@@ -1,0 +1,19 @@
+{
+  "official_upper_max_deg": 110,
+  "official_open_width_mm": 1155,
+  "official_drawer_strokes_mm": null,
+  "software_caps_mm": {
+    "convertible": 360,
+    "freezer": 398,
+    "internal": 240,
+    "tray_additional": 170,
+    "fold_slide": 195
+  },
+  "factory_motion_verified": false,
+  "items": [
+    "All drawer strokes360/398/240mm, extra tray170mm and208mm compensation are temporary estimates",
+    "Hidden Fit&Max hinge axes/path and mullion70/25 law are reconstructed, not factory linkage",
+    "Folding shelf195mm/8mm and90-degree drawer guard are provisional",
+    "Undimensioned internal radii/depths and material colors are photo estimates"
+  ]
+}

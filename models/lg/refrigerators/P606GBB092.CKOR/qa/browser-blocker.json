@@ -1,0 +1,35 @@
+{
+  "actual_full_browser_gate_passed": false,
+  "date": "2026-11-30",
+  "viewer_url": "http://127.0.0.1:8767/tools/modeling/viewer/p606.html",
+  "three_revision": 160,
+  "final_interactive_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
+  "cause": "Computer-use bridge repeatedly failed with service_info timeout after its JavaScript session timed out/reset. Tab rebinding, bridge-session reset and inventory requests did not restore access.",
+  "not_a_model_or_authentication_failure": true,
+  "observed_before_connection_failure": {
+    "final_interactive_loaded_in_actual_browser": true,
+    "visible_engine": "160",
+    "visible_kind": "interactive",
+    "visible_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
+    "doors": {"door_upper_left": 0, "door_upper_right": 110},
+    "drawers": {"drawer_convertible": 0.55, "drawer_freezer": 1},
+    "tray_parent": "drawer_freezer",
+    "right_open_hinge_local_position_m": [0.406, 0.858, 0.328],
+    "closed_proof": "qa/viewer-r160-closed.png"
+  },
+  "complete_retained_interaction_event_log": false,
+  "programmatic_actual_GLB_r160_regression_passed": true,
+  "programmatic_evidence": "qa/motion-regression.json",
+  "remaining_actual_browser_checks": [
+    "Retain final-file observations for every upper door and lower drawer at zero/maximum/closed",
+    "Four upper internal drawers and associated-door auto-retraction",
+    "Extra freezer tray and auto-retraction; folding shelf in/out",
+    "Combined limits, animated close/reset and preserved product placement",
+    "Yaw0/90/180/270/360 and actual canvas camera orbit",
+    "Switch all five actual GLB variants and check console errors",
+    "Archive final open/drawer screenshots and final observation JSON"
+  ],
+  "next_action": "Restore browser-control connection, keep the final assets unchanged, reload this SHA in the local r160 viewer, complete and archive the remaining UI checks. Only then run finalizer without --allow-browser-blocked and rebuild the handoff package.",
+  "full_UI_success_claimed": false,
+  "web_deployed": false
+}

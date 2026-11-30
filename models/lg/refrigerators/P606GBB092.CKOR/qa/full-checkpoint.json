@@ -8,5 +8,7 @@
   "remaining": [
     "front quick-basket height and upper tray depth",
     "final visual/r160 review and developer handoff"
-  ]
+  ],
+  "historical_checkpoint": true,
+  "superseded_by": "qa/delivery-audit.json"
 }

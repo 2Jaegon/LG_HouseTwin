@@ -1,0 +1,22 @@
+{
+  "source_glb": "web/P606GBB092-doors-open.glb",
+  "source_sha256": "d695f46432701475bc949de6fbe75873cd04210bab37bcd9b3f77e79affcdb89",
+  "front_camera": {
+    "projection": "perspective",
+    "lens_mm": 74,
+    "location_blender_m": [
+      0,
+      -5.1,
+      1.22
+    ],
+    "target_blender_m": [
+      0,
+      0,
+      0.95
+    ]
+  },
+  "other_views": "orthographic diagnostic views",
+  "lighting": "neutral white world, three area lights, matte black reflection card behind camera",
+  "baked_product_lighting": false,
+  "notes": "Render rig is comparison-only and is never exported with the GLB"
+}

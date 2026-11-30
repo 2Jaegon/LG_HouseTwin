@@ -18,7 +18,7 @@
       "path": "references/gallery/00_medium-interior01.jpg",
       "url": "https://www.lge.co.kr/kr/images/refrigerators/md10843829/gallery/medium-interior01.jpg",
       "sha256": "dd12a21581390737c5cfdc0ebdaa6f3c4bb8ba493ddecc965e6ed4e6f4d74d54",
-      "review_status": "pending_individual_review"
+      "review_status": "visually_reviewed"
     },
     {
       "path": "references/gallery/01_medium01.jpg",
@@ -109,5 +109,7 @@
   ],
   "official_drawer_stroke_mm": null,
   "official_hidden_linkage": null,
-  "review_notes": "references/REVIEW-KO.md"
+  "review_notes": "references/REVIEW-KO.md",
+  "official_open_width_mm": 1155,
+  "open_width_application": "Exact P606 manual32 I is top-view horizontal open-door envelope; reconstructed upper110 footprint1154.915mm, not factory linkage or rail stroke"
 }

@@ -274,12 +274,12 @@
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
     },
     "P606GBB092.CKOR": {
-      "status": "final_shapes_saved_final_review_in_progress",
+      "status": "web_assets_ready_full_browser_review_blocked",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "closed_score": 90.625,
+      "open_score": 90.625,
       "physical_accuracy_percent": null,
       "baseline_revision": "catalogue-20261120",
       "installation_type": "Fit & Max",
@@ -289,13 +289,15 @@
         709
       ],
       "remaining": [
-        "Finish final GLB render review",
-        "Complete actual r160 browser interaction observations",
-        "Final rubric and web handoff package"
+        "Full actual r160 UI verification blocked by computer-use service_info connection timeout",
+        "All drawer strokes360/398/240mm, extra tray170mm and208mm compensation are temporary estimates",
+        "Hidden Fit&Max hinge axes/path and mullion70/25 law are reconstructed, not factory linkage",
+        "Folding shelf195mm/8mm and90-degree drawer guard are provisional",
+        "Undimensioned internal radii/depths and material colors are photo estimates"
       ],
-      "next_resume": "Continue final review/package in the same request. Do not stop at this checkpoint.",
+      "next_resume": "Reopen final SHA in actual r160 and finish individual controls/rotation/file variants; source modeling and render review are complete.",
       "lineage": "models/lg/refrigerators/P606GBB092.CKOR/metadata/lineage.json",
-      "last_completed_stage": "Final visible geometry/materials and bounded motion saved; final visual/browser review pending",
+      "last_completed_stage": "All visible geometry/materials finished; actual source and GLB reference review complete",
       "source_parity": {
         "CAD_bodies": 271,
         "BLEND_meshes": 271,
@@ -304,9 +306,55 @@
         "shared_parts": 256,
         "bounds_tolerance_mm": 0.05,
         "verified": true
-      }
+      },
+      "visual_review_complete": true,
+      "official_factory_data_complete": false,
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v2/P606GBB092-v2.blend",
+          "bytes": 310792,
+          "sha256": "2f32d9a9d551dbc748a774065ddf93e1dafa80c44692b6fb443d244860bf5309"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v2/P606GBB092-v2.f3d",
+          "bytes": 1711565,
+          "sha256": "f7f84a70d7e7c3fa9e3f79071e12e064915b1acc61e811279be9c0510fcf1764"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v2/P606GBB092-v2.step",
+          "bytes": 2845084,
+          "sha256": "450e249e405cb7862d6da1ac25273a28f8d9eb3d887133084838ea07a7fb25ee"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-closed.glb",
+          "bytes": 3435376,
+          "sha256": "d060da4e5e251b5eeda9fa64ccff836c021f3a21b5bf160e698c1bd14c9c03ea"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-doors-open.glb",
+          "bytes": 3435516,
+          "sha256": "d695f46432701475bc949de6fbe75873cd04210bab37bcd9b3f77e79affcdb89"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-drawers-open.glb",
+          "bytes": 3435496,
+          "sha256": "4500b328d9633cec8f1a25860fffad42a7a260952bac23a37260b36fc2bb97b3"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-interactive.glb",
+          "bytes": 3447004,
+          "sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1"
+        },
+        {
+          "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-open.glb",
+          "bytes": 3435640,
+          "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
+        }
+      ],
+      "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json"
     }
   },
   "active_model": "P606GBB092.CKOR",
-  "workflow_preference": "Continue WIP through final review and developer handoff in the same request; commit and push each meaningful stage."
+  "workflow_preference": "Finish WIP through final review and handoff in the same request; save every meaningful stage."
 }
