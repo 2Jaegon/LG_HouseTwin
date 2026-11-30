@@ -6,266 +6,426 @@
       "state": "closed",
       "weight": 6.25,
       "criterion": "914x1860x918 closed envelope",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Official dimension14 and motion-regression.json:914x1860x918 within1mm.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.1.2",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Four-door proportions and split",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery01/03 vs closed-front/threequarter: four panel heights, center and horizontal split retained.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.1.3",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Dark side/rear case and top",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery03 vs closed-side/threequarter: dark freestanding case, corrected top drop and rear envelope.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.1.4",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Feet and base trim",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 0.5,
+      "evidence": "Gallery01 vs closed-front/side: feet/base placement present; adjustable foot contour remains simplified.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.2.1",
       "state": "closed",
       "weight": 7.5,
       "criterion": "Four full hinged doors",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Four full door nodes independently opened/closed in actual r160, gallery09/11 configuration.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.2.2",
       "state": "closed",
       "weight": 7.5,
       "criterion": "Two independent outer MagicSpace covers",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery05/07 and actual left/right MagicSpace-only UI events; two separately nested outer leaves.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.2.3",
       "state": "closed",
       "weight": 7.5,
       "criterion": "Square recessed grip and hidden buttons",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery01/03/05: existing recessed square grips plus underside release buttons retained; no protruding handles.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.2.4",
       "state": "closed",
       "weight": 7.5,
       "criterion": "KnockOn frame and true window opening",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery01/03 vs closed-front:285x670 true cut window and black upper-right frame with physical pane.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.3.1",
       "state": "closed",
       "weight": 5.0,
       "criterion": "KnockOn transparent pane/real contents",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Closed GLB render and r160: actual shelves/baskets behind transmissive KnockOn pane, no image decal.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.3.2",
       "state": "closed",
       "weight": 5.0,
       "criterion": "Top control panel",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09 vs open-front/r160: upper control panel, editable LG/options/digits and indicator marks.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.3.3",
       "state": "closed",
       "weight": 5.0,
       "criterion": "Upper hinge/edge details",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 0.5,
+      "evidence": "Gallery03/09 vs closed-threequarter: hinge covers/seams/shoes present; exposed small hardware remains simplified.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.3.4",
       "state": "closed",
       "weight": 5.0,
       "criterion": "Door gaps and gasket relationships",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery01/09/11: independent perimeter gaskets, door split and separated outer/carrier depth bands.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.4.1",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Beige glass finish",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery01/03 vs closed-front: beige neutral glass with physically changing highlights, no baked reflections.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.4.2",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Dark metal/plastic case",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery03 vs closed-side/r160: dark matte case remains distinct from glossy black window frame.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.4.3",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Glass reflection/transmission",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 0.5,
+      "evidence": "Gallery01/03 vs closed-front/r160: transmission/reflection work; apparent tint/highlights vary with host illumination.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "closed.4.4",
       "state": "closed",
       "weight": 6.25,
       "criterion": "Consistent material separation",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Actual GLB PBR: separate beige glass, black frame, acrylic, metal, liner, gaskets and lights.",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/09_medium09.jpg"
+      ]
     },
     {
       "id": "open.1.1",
       "state": "open",
       "weight": 10.0,
       "criterion": "Four half-width upper shelf planes",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09 vs open-front: four half-width shelf planes, center supports and upper-left utility tray.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.1.2",
       "state": "open",
       "weight": 10.0,
       "criterion": "Left stacked produce and right tall fresh drawer",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09: left two stacked bins/right tall fresh bin, lids, translucent fronts and recessed grips.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.1.3",
       "state": "open",
       "weight": 10.0,
       "criterion": "Three freezer storage levels per side",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery11 vs open-front: three storage levels each freezer side, unequal top levels for dual ice heads.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.1.4",
       "state": "open",
       "weight": 10.0,
       "criterion": "Dual automatic ice makers",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 0.5,
+      "evidence": "Manual21/gallery11: differentiated mini-cube vent/chute and three craft cup positions; small machine contours remain simplified.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.2.1",
       "state": "open",
       "weight": 6.25,
       "criterion": "Three upper door baskets per side",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09 vs open-front: three transparent baskets on each full upper door, molded front beads/corners.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.2.2",
       "state": "open",
       "weight": 6.25,
       "criterion": "Three lower door baskets per side",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery11 vs open-front: three slim baskets on each freezer door; no G646 basket-free layout reused.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.2.3",
       "state": "open",
       "weight": 6.25,
       "criterion": "Independent main vs outer MagicSpace hierarchy",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery05/06/07 and actual UI: outer covers stay children of full doors, independently controlled, including55/100 combined.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.2.4",
       "state": "open",
       "weight": 6.25,
       "criterion": "Inner liners and gaskets",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09/11: white stepped inner liners, left carrier returns and independent dark gaskets; duplicate depth overlap removed.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.3.1",
       "state": "open",
       "weight": 5.0,
       "criterion": "Upper main0..135 official range",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Exact product specification limits refrigerator main doors to135; exported clips and real UI reach0/135 with correct mirrored signs.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.3.2",
       "state": "open",
       "weight": 5.0,
       "criterion": "Nested parent motion and bounded other limits",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Actual GLB/UI: nested relative outer rotation, main/outer stops bounded; lower135 and outer110 explicitly provisional, not official stops.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.3.3",
       "state": "open",
       "weight": 5.0,
       "criterion": "Multiple full doors and outer covers together",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Actual all-open/reset plus independent max/close and right-main55/outer100; multiple full and nested doors supported.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.3.4",
       "state": "open",
       "weight": 5.0,
       "criterion": "Drawer/door relationships",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 0.5,
+      "evidence": "All9 drawers pulled in actual r160; associated closure auto-retracts. Hidden runners, travel lengths and clearance threshold are reconstructed.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.4.1",
       "state": "open",
       "weight": 3.75,
       "criterion": "Metal fresh rear and lighting",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09: metal rear, folded strips, top and side lights; actual material/KnockOn timed light states observed.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.4.2",
       "state": "open",
       "weight": 3.75,
       "criterion": "Transparent shelf/basket materials",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Gallery09/11 vs actual open-front/threequarter/r160: physical clear basket walls, separate shelf glass and translucent drawer fronts.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.4.3",
       "state": "open",
       "weight": 3.75,
       "criterion": "UV filter/control and cooling vents",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 0.5,
+      "evidence": "Gallery09/manual13: UV inset/vents/labels and upper controls present; tiny printing and vent profiles simplified.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     },
     {
       "id": "open.4.4",
       "state": "open",
       "weight": 3.75,
       "criterion": "Actual exported-file visual review",
-      "fulfillment": null,
-      "evidence": "Pending revised actual-GLB comparison"
+      "fulfillment": 1,
+      "evidence": "Actual exported GLBs reimported for7comparison views and loaded in exact r160; SHA linked to observed UI and render configs.",
+      "source_photos": [
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/11_medium11.jpg"
+      ]
     }
   ],
   "scores": {
-    "closed": null,
-    "open": null
+    "closed": 91.25,
+    "open": 90.625
   },
   "target_each": 90,
   "physical_accuracy_percent": null,
-  "method": "Fixed32-item official-reference review; unreviewed items are not assigned a pass score",
-  "status": "WIP: source/motion foundation verified; profile/material refinement and fixed visual scoring remain",
+  "method": "Frozen32-item official-reference human-readable review:1/0.5/0; no pixel/AI/physical-accuracy percentage",
+  "status": "Both reference review targets passed; manufacturer-only data remain explicitly unconfirmed",
   "hard_gates": {
     "exact_sku": true,
     "dimensions_1mm": true,
@@ -273,7 +433,8 @@
     "shared_CAD_Blend_GLb_bounds": true,
     "nested_motion_actual_file": true,
     "actual_r160_viewer": true,
-    "closed_visual90": false,
-    "open_visual90": false
-  }
+    "closed_visual90": true,
+    "open_visual90": true
+  },
+  "rubric_criteria_weights_unchanged_from": "f345ca0"
 }

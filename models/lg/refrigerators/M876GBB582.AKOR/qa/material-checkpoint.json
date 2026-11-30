@@ -13,5 +13,7 @@
     "open-threequarter",
     "magic-open-front",
     "magic-open-threequarter"
-  ]
+  ],
+  "superseded_by": "qa/delivery-audit.json",
+  "historical_checkpoint": true
 }

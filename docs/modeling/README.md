@@ -5,7 +5,7 @@ The original handoff directory is read-only input. Only the active SKU's inputs 
 
 Canonical layout (replaces the older work/revisions paths):
 
-- `models/lg/refrigerators/<full-SKU>/source/baseline/`: unchanged selected b36 sources.
+- `models/lg/refrigerators/<full-SKU>/source/baseline/`: unchanged selected sources (G646 b36; M876 b125).
 - `source/v2/`: editable revised F3D, STEP and BLEND.
 - `web/`: actual exported closed, open and interactive GLBs.
 - `metadata/`: provenance, parts, pivots and operation contract.
@@ -25,3 +25,11 @@ from photos must stay labeled as reconstruction estimates.
 
 Binary assets use scoped Git LFS. Do not commit the complete handoff ZIP, OBJ
 caches, backups, credentials or unrelated work. Stage exact files only.
+
+M876GBB582.AKOR delivery entry is its `README-KO.md` and
+`metadata/delivery-manifest.json`. Use `integration/README-KO.md` to bind the six
+independent/nested door controls. The final32-item review and actual r160 UI
+evidence are in its `qa/` folder. Geometry rebuild must be followed by
+`finish_m876_materials.py`; shared geometric palette alone is not the final PBR pass.
+Its freestanding upper main official135 is separate from lower software135 and
+outer software110. Do not replace these with G646's limits or translating path.

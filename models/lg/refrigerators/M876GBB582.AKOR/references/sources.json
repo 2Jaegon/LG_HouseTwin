@@ -102,5 +102,25 @@
     "Double MagicSpace: whole upper door and outer cover are distinct",
     "M876 freezer doors have3baskets each; G646 lower basket-free layout not reused",
     "Lower135 and outer110 are provisional viewing caps; not official stops"
-  ]
+  ],
+  "final_photo_profile_review": {
+    "reviewed": "2026-11-30",
+    "images": [
+      "01_medium01.jpg",
+      "03_medium03.jpg",
+      "05_medium05.jpg",
+      "09_medium09.jpg",
+      "11_medium11.jpg"
+    ],
+    "applies_to": [
+      "beige/black glass",
+      "carrier/cover separation",
+      "molded basket/drawer profiles",
+      "shelf/utility tray",
+      "dual ice heads",
+      "linings/gaskets"
+    ],
+    "comparison_record": "qa/checklist.json",
+    "assumptions": "Undimensioned radius, internal depth, tint and hidden hinge coordinates reconstructed from photos"
+  }
 }

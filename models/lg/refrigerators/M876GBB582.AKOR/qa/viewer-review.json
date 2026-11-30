@@ -1,36 +1,38 @@
 {
   "passed": true,
   "three_revision": 160,
-  "asset_sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+  "asset_sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c",
   "UI_checks": [
-    "Left/right outer MagicSpace open with corresponding main door closed",
-    "Combined right main55/outer100 preserves nested hierarchy",
-    "All full doors and outer covers reset independently",
-    "Reference open pose upper135/lower110/outer0",
-    "Product yaw90/180, camera orbit and reset",
-    "Drawer full pullout and associated-door auto retraction",
-    "Outer cap110 and zero bounded inputs",
-    "KnockOn on/timed off observed",
-    "Static magic-open and interactive switching"
+    "Six doors individually0..cap..0",
+    "Left/right outer alone, main0",
+    "Nested main55/outer100",
+    "All-open and animated all-close/reset",
+    "Nine drawer pullouts and associated-door auto retract",
+    "Product yaw0/90/180/270 and actual canvas drag orbit",
+    "KnockOn on and timed off",
+    "Four actual GLB variants switch successfully"
   ],
   "proofs": [
     {
-      "path": "qa/viewer-r160-closed.jpg",
-      "sha256": "094a3baa8c0ef185bbf943f3a5e8f864ae499b53c17f49311347257c6c6fc525"
+      "path": "qa/viewer-r160-closed.png",
+      "sha256": "cf8fdfc3ca8469a1d2c6ccfd37e617bad2b518056331ff48cb79b056038af03b"
     },
     {
-      "path": "qa/viewer-r160-magic-right.jpg",
-      "sha256": "f838fad38a2b379767386e1ac509b4ba5eb8c82685b703ac3247b91ffe05b916"
+      "path": "qa/viewer-r160-magic-right.png",
+      "sha256": "ca582253c3f3196dbeb7fc3afca47b58b0571007282977cdd83b67a9b58d3008"
     },
     {
-      "path": "qa/viewer-r160-open.jpg",
-      "sha256": "e4c14175848c9909191df62f1fced003c67f135c4001058a131427a0dd341413"
+      "path": "qa/viewer-r160-open.png",
+      "sha256": "ee0c633c2914caca758397e6258106417cecfdf864fce81bf373f7acbd3026df"
     }
   ],
-  "observations": "qa/viewer-r160-observations.json",
-  "interaction_note": "One click timed out during static model loading; refreshed AX confirmed completed load and controls were resumed",
+  "observations": "qa/viewer-r160-final-observations.json",
+  "interaction_note": "One click and one load wait hit short CDP command timeouts; fresh DOM checks and keyboard activation recovered. One drawer sample read the prior rendered frame; the same test was repeated and its final state confirms right_3=1. Use the latest event with each test name.",
   "console_warnings_errors": [],
-  "overall_complete": false,
-  "visual_90_target_passed": false,
+  "visual_90_target_passed": true,
+  "scores": {
+    "closed": 91.25,
+    "open": 90.625
+  },
   "production_deployed": false
 }

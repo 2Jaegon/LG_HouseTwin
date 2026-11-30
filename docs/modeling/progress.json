@@ -172,12 +172,12 @@
       }
     },
     "M876GBB582.AKOR": {
-      "status": "CAD_Blend_GLB_synced_final_QA_pending",
+      "status": "web_handoff_ready_with_documented_limits",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 91.25,
+      "open_score": 90.625,
       "physical_accuracy_percent": null,
       "baseline_revision": "continuation-b125-series02",
       "dimensions_mm": [
@@ -192,12 +192,13 @@
         "right outer KnockOn window",
         "direct-water mini-cube and craft ice in lower freezer"
       ],
-      "last_completed_stage": "Revised CAD finally exported after timeout; F3D reopened,427 shared bounds checked, width edit/revert and healthy timeline verified; final browser/rubric recording in progress",
-      "next_resume": "Finish final browser/rubric and handoff records; all editable source files are now synchronized.",
+      "last_completed_stage": "Photo-profile/material refinement finished; actual F3D/BLEND reopen and shared parity verified; frozen32-item scores and full actual r160 interaction review archived",
+      "next_resume": "M876 web delivery is ready. Preserve provisional caps and documented assumptions; revise only with new exact-model official evidence or developer integration defects.",
       "remaining": [
-        "Finalize actual r160 observations and32-item visual scoring",
-        "Publish developer contract and final output hashes",
-        "Keep lower/outer official stops and hidden dimensions unconfirmed"
+        "Freezer official maximum opening angle; software cap135 retained",
+        "Outer MagicSpace official maximum angle; software cap110 retained",
+        "Manufacturer hidden hinge axes/linkage, damping and drawer runner geometry",
+        "Photo-estimated internal depths/radii and material colors are not measured physical values"
       ],
       "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json",
       "source_parity": {
@@ -221,43 +222,57 @@
       "outputs": [
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.blend",
-          "bytes": 1639637,
-          "sha256": "784673cdce7855a13c85ec11c2f398bdb2eea4a19c55c6037c0aa8cda6445e4d"
+          "bytes": 1616383,
+          "sha256": "a6c3e93b5e1c106eeab72d9caf933953c209232e187ef8108a2fafc89bf31576"
         },
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.f3d",
-          "bytes": 1330808,
-          "sha256": "db886b51d76e1a2032a3a0280d999546b09af1b0519388a8e69c4f53292e88bf"
+          "bytes": 3253673,
+          "sha256": "80fa3389c46ff393b99b4824c9a543c80a6dbd1b3c3dededc62ead8c9e883fe1"
         },
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.step",
-          "bytes": 2220567,
-          "sha256": "a76b7e156da41e928d6e5210e083d471db4389147f86201b1e0012cbf3d4c591"
+          "bytes": 5701333,
+          "sha256": "781ae6663c8615e0077b21e3297f45e81f97809010a0e4197a17cb4aca33e734"
         },
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-closed.glb",
-          "bytes": 2246316,
-          "sha256": "08f933724009c05223d161206fbeae8a61c49ec61b7ad65c661b67b700e501b8"
+          "bytes": 6918192,
+          "sha256": "601cf2f898e50ee29a34a898fec285f5ff6cd22c72eee71e2890405255d69b80"
         },
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-interactive.glb",
-          "bytes": 2256612,
-          "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753"
+          "bytes": 6929620,
+          "sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c"
         },
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-magic-open.glb",
-          "bytes": 2246368,
-          "sha256": "69cbb3909c3a48f0d068b84d10c5deedaea5f2350c09086df204442cbfbb19df"
+          "bytes": 6918244,
+          "sha256": "6bc4355845c9a36b65c0c2073f54fd3fe4e177a0bf5b184a4996e281743e4617"
         },
         {
           "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-open.glb",
-          "bytes": 2246736,
-          "sha256": "2df44e93b3b7766ced4b1512a93b1ab4eac8455a011ad8c6255f41932ca5eb66"
+          "bytes": 6918500,
+          "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
         }
       ],
       "browser_review": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-review.json",
-      "browser_revision": 160
+      "browser_revision": 160,
+      "visual_review_complete": true,
+      "official_factory_data_complete": false,
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "verified_operations": [
+        "Six doors individually0..cap..0",
+        "Left/right outer alone, main0",
+        "Nested main55/outer100",
+        "All-open and animated all-close/reset",
+        "Nine drawer pullouts and associated-door auto retract",
+        "Product yaw0/90/180/270 and actual canvas drag orbit",
+        "KnockOn on and timed off",
+        "Four actual GLB variants switch successfully"
+      ],
+      "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
     }
   },
-  "active_model": "M876GBB582.AKOR"
+  "active_model": null
 }

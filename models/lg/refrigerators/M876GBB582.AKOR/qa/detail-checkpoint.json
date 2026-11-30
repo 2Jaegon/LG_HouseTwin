@@ -16,5 +16,7 @@
   "CAD_note": "Fusion operation exceeded connector300s response window; existing CAD source retained until actual export and reopen are confirmed",
   "closed_score": null,
   "open_score": null,
-  "physical_accuracy_percent": null
+  "physical_accuracy_percent": null,
+  "superseded_by": "qa/delivery-audit.json",
+  "historical_checkpoint": true
 }

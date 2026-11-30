@@ -17,5 +17,7 @@
     "Ice-machine detailed forms and labels",
     "Final material calibration and fixed visual score"
   ],
-  "source_and_actual_glb_verified": true
+  "source_and_actual_glb_verified": true,
+  "superseded_by": "qa/delivery-audit.json",
+  "historical_checkpoint": true
 }

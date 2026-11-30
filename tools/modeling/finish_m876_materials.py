@@ -24,7 +24,7 @@ values={
  'handle':((.022,.028,.035),.26,0,0,1,1.46),
  'light':((.88,.94,1),.24,0,0,1,1.46),
  'drawer_clear':((.60,.65,.69),.10,0,.65,.68,1.38)}
-v=bpy.data.materials.new('drawer_clear');v.use_nodes=True
+v=bpy.data.materials.get('drawer_clear') or bpy.data.materials.new('drawer_clear');v.use_nodes=True
 for o in bpy.data.objects:
  if o.type=='MESH' and o.name.startswith('drawer_') and o.name.endswith('_front'):
   o.data.materials.clear();o.data.materials.append(v)
@@ -57,5 +57,5 @@ for o in bpy.data.objects:
  if o.animation_data:
   for t in o.animation_data.nla_tracks:t.mute=True
 pose('closed');bpy.ops.wm.save_as_mainfile(filepath=str(source))
-(m/'metadata/materials.json').write_text(json.dumps({'basis':'Official LG M876 gallery01/05/09/11; photo estimates, not measured RGB','materials':report,'requirements':['Preserve glTF PBR/transmission and per-mesh materials','Provide neutral lighting/environment; avoid a single override color','Transparent shells need correct depthWrite handling in r160']},indent=2)+'\n','utf-8')
+(m/'metadata/materials.json').write_text(json.dumps({'basis':'Official LG M876 gallery01/05/09/11; photo estimates, not measured RGB','materials':report,'assignment_overrides':{'drawer_*_front':'drawer_clear'},'requirements':['Preserve glTF PBR/transmission and per-mesh materials','Provide neutral lighting/environment; avoid a single override color','Transparent shells need correct depthWrite handling in r160']},indent=2)+'\n','utf-8')
 print('M876_MATERIALS_SAVED',len(report),flush=True)

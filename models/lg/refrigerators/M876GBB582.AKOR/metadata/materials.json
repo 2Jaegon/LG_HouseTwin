@@ -214,5 +214,8 @@
     "Preserve glTF PBR/transmission and per-mesh materials",
     "Provide neutral lighting/environment; avoid a single override color",
     "Transparent shells need correct depthWrite handling in r160"
-  ]
+  ],
+  "assignment_overrides": {
+    "drawer_*_front": "drawer_clear"
+  }
 }

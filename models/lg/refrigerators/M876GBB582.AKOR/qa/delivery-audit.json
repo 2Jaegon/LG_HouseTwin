@@ -1,8 +1,26 @@
 {
-  "status": "WIP; previous full audit superseded by geometry revision",
-  "overall_complete": false,
-  "visual_review_complete": false,
-  "current_blend_glb_verified": true,
-  "CAD_sync_pending": true,
-  "actual_interactive_sha256": "b614b5c470db461c822e8db068552dceecbc955f50e10197110483b8eba073a6"
+  "passed": true,
+  "delivery_complete": true,
+  "official_factory_data_complete": false,
+  "source_hashes_current": true,
+  "render_source_hashes_current": true,
+  "baseline_original_hashes_preserved": true,
+  "actual_r160_browser_verified": true,
+  "actual_interactive_sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c",
+  "CAD_solids": 447,
+  "BLEND_meshes": 447,
+  "GLB_meshes": 453,
+  "shared_parts_verified": 427,
+  "visual_review_complete": true,
+  "scores": {
+    "closed": 91.25,
+    "open": 90.625
+  },
+  "physical_accuracy_percent": null,
+  "unconfirmed": [
+    "Freezer official maximum opening angle; software cap135 retained",
+    "Outer MagicSpace official maximum angle; software cap110 retained",
+    "Manufacturer hidden hinge axes/linkage, damping and drawer runner geometry",
+    "Photo-estimated internal depths/radii and material colors are not measured physical values"
+  ]
 }

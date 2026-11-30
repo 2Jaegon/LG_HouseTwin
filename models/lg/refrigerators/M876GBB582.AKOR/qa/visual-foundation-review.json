@@ -27,5 +27,7 @@
   "closed_score": null,
   "open_score": null,
   "physical_accuracy_percent": null,
-  "next_step": "Refine the listed profiles/materials, then fill all32 fixed rubric entries; no90-point claim at this stage"
+  "next_step": "Refine the listed profiles/materials, then fill all32 fixed rubric entries; no90-point claim at this stage",
+  "superseded_by": "qa/delivery-audit.json",
+  "historical_checkpoint": true
 }
