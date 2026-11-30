@@ -1,10 +1,10 @@
 {
   "G646GBB341-closed.glb": {
-    "sha256": "7d2d669502dcd78b018acf6730c8701eff6a483e4c805bdbbde3b796a494c37c",
-    "bytes": 8352360,
+    "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e",
+    "bytes": 8352696,
     "node_count": 386,
     "mesh_count": 371,
-    "material_count": 21,
+    "material_count": 22,
     "bounds_glb_m": [
       [
         -0.4570000171661377,
@@ -181,11 +181,11 @@
     "dimension_gate_1mm": true
   },
   "G646GBB341-interactive.glb": {
-    "sha256": "302b748c3a48e80e516690e1130ddcff95924d6ce0bfd3c1d8809f15b618b75b",
-    "bytes": 8358688,
+    "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+    "bytes": 8359024,
     "node_count": 386,
     "mesh_count": 371,
-    "material_count": 21,
+    "material_count": 22,
     "bounds_glb_m": [
       [
         -0.4570000171661377,
@@ -492,11 +492,11 @@
     }
   },
   "G646GBB341-open.glb": {
-    "sha256": "8074904c443a72db60db81229a3166b3cb27b2b18d1612c0210f22d1491e27e9",
-    "bytes": 8352620,
+    "sha256": "5b21f7e07bbf1b59b7fd2007df7c7c0a06e0a1be9912ea2e996bd8eb25a6e733",
+    "bytes": 8352956,
     "node_count": 386,
     "mesh_count": 371,
-    "material_count": 21,
+    "material_count": 22,
     "bounds_glb_m": [
       [
         -0.6724549194940146,
@@ -667,11 +667,11 @@
     }
   },
   "G646GBB341-upper-open.glb": {
-    "sha256": "d3d8b7e9ab7c4406bf7c04362875ea9953591abc9df213d85eb77479ade6f1f2",
-    "bytes": 8352520,
+    "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb",
+    "bytes": 8352856,
     "node_count": 386,
     "mesh_count": 371,
-    "material_count": 21,
+    "material_count": 22,
     "bounds_glb_m": [
       [
         -0.6724549194940146,

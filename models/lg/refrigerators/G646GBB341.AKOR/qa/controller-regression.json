@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "asset": "actual interactive GLB",
+  "checks": [
+    "Two cloned instances remain independent",
+    "Arbitrary root placement/yaw preserved",
+    "Animated open/close reaches bounded limits",
+    "All ten drawers tested at half/full pullout",
+    "Closing door retracts affected drawers",
+    "KnockOn mutable materials isolated per instance",
+    "Duplicate binding and use-after-dispose rejected",
+    "No shared geometry disposal"
+  ],
+  "library": "Three.js 180",
+  "official_maximum": {
+    "upper": 110,
+    "lower": null
+  },
+  "asset_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+  "controller_sha256": "02f2edc2c2ef4a1f96a3a8b7da98c0660180d10be45944b3e72ce082f01dcac9"
+}

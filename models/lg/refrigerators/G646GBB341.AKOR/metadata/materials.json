@@ -43,15 +43,15 @@
     {
       "material": "knock_glass",
       "linear_base_color": [
-        0.12,
-        0.16,
-        0.2
+        0.9,
+        0.94,
+        0.97
       ],
-      "roughness": 0.012,
+      "roughness": 0.005,
       "metallic": 0,
-      "transmission": 0.25,
-      "alpha": 0.48,
-      "ior": 1.15
+      "transmission": 1,
+      "alpha": 1,
+      "ior": 1.45
     },
     {
       "material": "liner_ivory",
@@ -69,27 +69,27 @@
     {
       "material": "clear_smoke_basket",
       "linear_base_color": [
-        0.35,
-        0.4,
-        0.45
+        0.9,
+        0.94,
+        0.97
       ],
-      "roughness": 0.035,
+      "roughness": 0.005,
       "metallic": 0,
-      "transmission": 0.15,
-      "alpha": 0.42,
-      "ior": 1.2
+      "transmission": 1,
+      "alpha": 1,
+      "ior": 1.45
     },
     {
       "material": "smoked_clear_drawer",
       "linear_base_color": [
-        0.26,
-        0.29,
-        0.33
+        0.075,
+        0.09,
+        0.11
       ],
-      "roughness": 0.12,
+      "roughness": 0.1,
       "metallic": 0,
-      "transmission": 0.22,
-      "alpha": 0.78,
+      "transmission": 0.2,
+      "alpha": 0.92,
       "ior": 1.25
     },
     {
@@ -117,6 +117,32 @@
       "transmission": 0,
       "alpha": 1,
       "ior": 1.46
+    },
+    {
+      "material": "freezer_front_frosted",
+      "linear_base_color": [
+        0.3,
+        0.34,
+        0.38
+      ],
+      "roughness": 0.18,
+      "metallic": 0,
+      "transmission": 0.18,
+      "alpha": 0.84,
+      "ior": 1.38
+    },
+    {
+      "material": "clear_edge",
+      "linear_base_color": [
+        0.09,
+        0.12,
+        0.15
+      ],
+      "roughness": 0.13,
+      "metallic": 0,
+      "transmission": 0.35,
+      "alpha": 0.77,
+      "ior": 1.45
     },
     {
       "material": "shelf_glass",

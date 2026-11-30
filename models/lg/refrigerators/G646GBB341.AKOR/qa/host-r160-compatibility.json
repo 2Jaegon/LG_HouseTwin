@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "three_revision": "160",
+  "loader_warnings": [],
+  "animation_clips": 15,
+  "material_names": [
+    "case_finish",
+    "flexible_gasket",
+    "dark_handle_insert",
+    "liner_ivory",
+    "door_edge",
+    "door_finish",
+    "clear_smoke_basket",
+    "clear_edge",
+    "silver_trim",
+    "knock_glass",
+    "knock_frame",
+    "freezer_translucent",
+    "freezer_front_frosted",
+    "smoked_clear_drawer",
+    "fresh_satin_front",
+    "shelf_glass",
+    "foot_black",
+    "vent_shadow",
+    "gasket_black",
+    "hinge_metal",
+    "control_screen",
+    "interior_led"
+  ],
+  "checks": [
+    "Exact target Three.js r160 loads actual GLB without warnings",
+    "Two cloned placements remain isolated",
+    "Doors/drawers and KnockOn operate",
+    "Root yaw90 and closed envelope remain correct"
+  ],
+  "public_target": "https://housetwin.pages.dev/",
+  "production_modified": false,
+  "asset_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+  "controller_sha256": "02f2edc2c2ef4a1f96a3a8b7da98c0660180d10be45944b3e72ce082f01dcac9"
+}

@@ -1,0 +1,31 @@
+{
+  "method": "Actual GLB oriented mesh bounding boxes, 5-degree angular samples",
+  "samples": [
+    {
+      "door": "door_upper_left",
+      "angle_step_deg": 5,
+      "range": [
+        0,
+        110
+      ],
+      "envelope_pairs": 19734
+    },
+    {
+      "door": "door_upper_right",
+      "angle_step_deg": 5,
+      "range": [
+        0,
+        110
+      ],
+      "envelope_pairs": 19734
+    }
+  ],
+  "intersections": [],
+  "passed": true,
+  "limits": [
+    "Conservative envelope screen; rounded corners can yield false positives",
+    "Tests door baskets against fixed liner and shelf glass only",
+    "Not all moving pairs, drawer extension or continuous swept volumes",
+    "Single-axis display hinge; actual compound Zero Clearance translation unknown"
+  ]
+}

@@ -12,7 +12,8 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {applyDoorDegrees,boundedDoorDegrees} from './door-motion.mjs';
+import {boundedDoorDegrees} from './door-motion.mjs';
+import {createG646Controller} from '../../../models/lg/refrigerators/G646GBB341.AKOR/integration/g646-controller.mjs';
 const root='../../../models/lg/refrigerators/G646GBB341.AKOR/';
 const spec=await fetch(root+'metadata/parts-motion.json',{cache:'no-store'}).then(r=>r.json());
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xedf0f2);
@@ -23,21 +24,21 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.target.set
 scene.add(new THREE.HemisphereLight(0xffffff,0x7f858c,2));
 for(const [p,i] of [[[0,4,3],4],[[3,2,-1],2],[[-3,1,2],2]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(...p);scene.add(l);}
 const lamp=new THREE.PointLight(0xdceeff,0,1.4);lamp.position.set(.20,1.7,.13);scene.add(lamp);
-let model=null,kind='interactive',knockTimer=null,knockOn=false,loaded=0,loadSerial=0;const initial=new Map();const sliders=new Map(),outputs=new Map();
+let model=null,kind='interactive',controller=null,knockOn=false,loaded=0,loadSerial=0;const initial=new Map();const sliders=new Map(),outputs=new Map();
 const status=document.querySelector('#status');
 function node(id){return model?.getObjectByName(id)}
 function setDoor(id,requested){
  const o=node(id);if(!o)return;const d=spec.hinges[id],degrees=boundedDoorDegrees(d,requested);
  if(degrees<85){const prefix=id.includes('upper')?'drawer_upper_':'drawer_freezer_';const side=id.endsWith('left')?'left':'right';for(const drawer of Object.keys(spec.drawers))if(drawer.startsWith(prefix+side))setDrawer(drawer,0);}
- applyDoorDegrees(o,d,degrees);
+ controller.setDoor(id,degrees);
  const fold=node('mullion_fold');if(id==='door_upper_left'&&fold)fold.rotation.y=Math.min(degrees/25,1)*spec.mullion.fold_deg*Math.PI/180;
  if(sliders.has(id))sliders.get(id).value=degrees;
  if(outputs.has(id))outputs.get(id).value=`${Math.round(degrees)}° / ${d.max_deg}°`;
 }
-function setDrawer(id,requested){const value=Math.max(0,Math.min(1,Number(requested)||0));const o=node(id);const side=id.includes('_left_')?'left':'right';const upper=id.includes('_upper_');const door=node('door_'+(upper?'upper':'lower')+'_'+side);if(value>0&&door&&Math.abs(door.rotation.y)*180/Math.PI<85){document.querySelector('#pull').value=0;status.textContent='먼저 해당 문을 충분히 열어주세요.';return;}if(o){o.position.z=spec.drawers[id].travel_mm/1000*value;o.updateMatrixWorld(true);if(document.querySelector('#drawer').value===id)document.querySelector('#pull').value=value;}}
-function knock(value){knockOn=value;lamp.intensity=value?1.8:0;const light=node('upper_ceiling_light');if(light){light.material.emissiveIntensity=value?4:0;}clearTimeout(knockTimer);if(value)knockTimer=setTimeout(()=>knock(false),10000);document.querySelector('#knock').textContent=value?'노크온 끄기':'노크온';}
+function setDrawer(id,requested){try{const value=controller.setDrawer(id,requested);if(document.querySelector('#drawer').value===id)document.querySelector('#pull').value=value;}catch(error){document.querySelector('#pull').value=0;status.textContent='먼저 해당 문을 충분히 열어주세요.';}}
+function knock(value){controller.setKnockOn(value);knockOn=controller.snapshot().knockOn;document.querySelector('#knock').textContent=knockOn?'노크온 끄기':'노크온';}
 function reset(){for(const [id]of Object.entries(spec.hinges))setDoor(id,0);for(const [id]of Object.entries(spec.drawers))setDrawer(id,0);document.querySelectorAll('#doors input').forEach(e=>e.value=0);document.querySelector('#pull').value=0;knock(false);}
-async function load(name){const serial=++loadSerial;status.textContent='GLB 불러오는 중';const gltf=await new GLTFLoader().loadAsync(root+'web/G646GBB341-'+name+'.glb?motion=official110');if(serial!==loadSerial)return;kind=name;if(model){scene.remove(model);model.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())})}model=gltf.scene;scene.add(model);loaded++;initial.clear();model.traverse(o=>initial.set(o.name,o.matrix.clone()));reset();if(name==='open'||name==='upper-open')for(const[id,d]of Object.entries(spec.hinges))if(name==='open'||id.includes('upper'))setDoor(id,d.max_deg);status.textContent=`${name} · ${gltf.animations.length}개 클립 · 문 회전 0–110° 제한`;window.qaState={ready:true,kind,loaded,animations:gltf.animations.map(a=>a.name)};}
+async function load(name){const serial=++loadSerial;status.textContent='GLB 불러오는 중';const gltf=await new GLTFLoader().loadAsync(root+'web/G646GBB341-'+name+'.glb?revision=profile-r3');if(serial!==loadSerial)return;kind=name;if(model){controller.dispose();scene.remove(model);model.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())})}model=gltf.scene;controller=createG646Controller(model,spec,{light:lamp});scene.add(model);loaded++;initial.clear();model.traverse(o=>initial.set(o.name,o.matrix.clone()));reset();if(name==='open'||name==='upper-open')for(const[id,d]of Object.entries(spec.hinges))if(name==='open'||id.includes('upper'))setDoor(id,d.max_deg);status.textContent=`${name} · ${gltf.animations.length}개 클립 · 개발자 전달용 제어 모듈 연결됨`;window.qaState={ready:true,kind,loaded,animations:gltf.animations.map(a=>a.name)};}
 const labels=['상부 왼쪽','상부 오른쪽','하부 왼쪽','하부 오른쪽'];Object.entries(spec.hinges).forEach(([id,d],i)=>{const l=document.createElement('label');l.textContent=labels[i]+(d.official_max_deg===null?' (임시)':'');const out=document.createElement('output');out.value=`0° / ${d.max_deg}°`;outputs.set(id,out);l.append(out);const r=document.createElement('input');r.type='range';r.min=d.min_deg;r.max=d.max_deg;r.step=1;r.value=0;r.dataset.node=id;r.setAttribute('aria-label',labels[i]);r.oninput=()=>setDoor(id,r.value);sliders.set(id,r);l.append(r);document.querySelector('#doors').append(l)});
 for(const id of Object.keys(spec.drawers)){const o=document.createElement('option');o.value=id;o.textContent=id.replace('drawer_','');document.querySelector('#drawer').append(o)}
 document.querySelector('#pull').oninput=e=>setDrawer(document.querySelector('#drawer').value,+e.target.value);
@@ -49,5 +50,5 @@ renderer.domElement.ondblclick=()=>knock(!knockOn);
 window.addEventListener('resize',()=>{camera.aspect=viewport.clientWidth/viewport.clientHeight;camera.updateProjectionMatrix();renderer.setSize(viewport.clientWidth,viewport.clientHeight)});
 // Read-only snapshots make actual viewer state reviewable in local automated QA.
 window.inspectModel=()=>({kind,loaded,knockOn,doors:Object.fromEntries(Object.keys(spec.hinges).map(id=>[id,node(id)?.rotation.y])),drawers:Object.fromEntries(Object.keys(spec.drawers).map(id=>[id,node(id)?.position.z])),bounds:new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).toArray()});
-await load('interactive');renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
+await load('interactive');renderer.setAnimationLoop(()=>{const state=controller.snapshot();if(state.knockOn!==knockOn){knockOn=state.knockOn;document.querySelector('#knock').textContent=knockOn?'노크온 끄기':'노크온';}controls.update();renderer.render(scene,camera)});
 </script></html>

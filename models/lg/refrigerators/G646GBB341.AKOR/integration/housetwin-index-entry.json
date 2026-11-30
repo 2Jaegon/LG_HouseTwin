@@ -1,0 +1,10 @@
+{
+  "models": {
+    "G646GBB341": {
+      "file": "G646GBB341-interactive.glb",
+      "layout": "handoff",
+      "bbox_mm": {"w": 914, "h": 1860, "d": 709}
+    }
+  },
+  "note": "Merge this single verified entry into the host index; do not replace the entire index. Bind g646-controller.mjs per clone. No production changes were made."
+}
