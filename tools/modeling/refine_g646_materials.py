@@ -12,17 +12,22 @@ values={
  'door_finish':((.70,.664,.607),.24,0,0,1,1.46),
  'case_finish':((.015,.017,.021),.42,0,0,1,1.46),
  'knock_frame':((.003,.0035,.004),.105,0,0,1,1.46),
- 'knock_glass':((.30,.36,.40),.018,0,.92,.76,1.33),
+ 'knock_glass':((.12,.16,.20),.012,0,.25,.48,1.15),
  'liner_ivory':((.86,.88,.885),.29,0,0,1,1.46),
- 'clear_smoke_basket':((.78,.82,.84),.025,0,.95,.30,1.36),
- 'smoked_clear_drawer':((.39,.43,.47),.04,0,.90,.52,1.38),
- 'freezer_translucent':((.72,.77,.81),.055,0,.92,.38,1.36),
+ 'clear_smoke_basket':((.35,.40,.45),.035,0,.15,.42,1.20),
+ 'smoked_clear_drawer':((.26,.29,.33),.12,0,.22,.78,1.25),
+ 'freezer_translucent':((.78,.82,.86),.10,0,.25,.30,1.22),
+ 'fresh_satin_front':((.57,.59,.61),.27,.28,0,1,1.46),
  'shelf_glass':((.89,.94,.95),.015,0,.98,.42,1.46),
  'silver_trim':((.24,.28,.31),.22,.52,0,1,1.46),
  'flexible_gasket':((.008,.010,.012),.69,0,0,1,1.46),
  'dark_handle_insert':((.022,.028,.035),.26,0,0,1,1.46),
  'interior_led':((.88,.94,1),.24,0,0,1,1.46)}
 report=[]
+fresh=bpy.data.materials.get('fresh_satin_front') or bpy.data.materials.new('fresh_satin_front');fresh.use_nodes=True
+for obj in bpy.data.objects:
+ if obj.name.startswith('drawer_upper_') and obj.name.endswith('_fresh_front'):
+  obj.data.materials.clear();obj.data.materials.append(fresh)
 for name,(color,rough,metal,trans,alpha,ior) in values.items():
  mat=bpy.data.materials.get(name)
  if not mat:continue

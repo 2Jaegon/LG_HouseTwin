@@ -93,3 +93,6 @@ add('inner_control_screen',[389,-270,1280],[404,-268,1326],'screen')
 # Small manual ice tray shown in left top freezer gallery; no invented dispenser.
 bin('ice_tray',-382,-239,-240,-140,664,40,'drawer_freezer_left_3','liner',2)
 for i in range(5): add(f'ice_tray_division_{i}',[-375+i*26,-235,668],[-373+i*26,-145,696],'liner','drawer_freezer_left_3',.5)
+
+from g646_detail_specs import refine_parts
+PARTS=refine_parts(PARTS)

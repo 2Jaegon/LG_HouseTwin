@@ -216,6 +216,37 @@
           "sha256": "d95fb745523e31292b6573632028f558e90d193007c7e096f387843148a3f493"
         }
       ]
+    },
+    {
+      "stage": "rounded shelf/drawer/bin profiles and corrected door-bin exposed front",
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
+          "bytes": 2695654,
+          "sha256": "97ec34064fc3fc31d0e2584feb22fa74152c4723b610259e78f01e5d2baa80b3"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
+          "bytes": 8352360,
+          "sha256": "7d2d669502dcd78b018acf6730c8701eff6a483e4c805bdbbde3b796a494c37c"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
+          "bytes": 8358688,
+          "sha256": "302b748c3a48e80e516690e1130ddcff95924d6ce0bfd3c1d8809f15b618b75b"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
+          "bytes": 8352620,
+          "sha256": "8074904c443a72db60db81229a3166b3cb27b2b18d1612c0210f22d1491e27e9"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
+          "bytes": 8352520,
+          "sha256": "d3d8b7e9ab7c4406bf7c04362875ea9953591abc9df213d85eb77479ade6f1f2"
+        }
+      ],
+      "CAD_parity": "pending, not claimed"
     }
   ]
 }

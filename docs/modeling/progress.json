@@ -4,7 +4,7 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: transparent materials refined; shape QA pending",
+      "status": "WIP: refined interior BLEND/GLBs saved; final visual review and CAD parity pending",
       "closed_score": 72.5,
       "open_score": 71.25,
       "physical_accuracy_percent": null,
@@ -19,31 +19,13 @@
         "Switching open and interactive GLBs is functional"
       ],
       "remaining": [
-        "Top cover and sensor/hinge trim still simplified versus 01/03.",
-        "Recessed grip exists; lip cross-section and finish need closer 04 comparison.",
-        "True window opening is present; tint/frame reflections differ from 06.",
-        "Real fittings behind transmissive glass and timed light work; clarity differs from 06.",
-        "Control face and screen are present, fine controls/markings still simplified.",
-        "Panel color is too neutral/white in current comparison; needs controlled light matching.",
-        "Dark side and black glass are separated; glass reflects too gray in QA render.",
-        "Transmission extension exists; current material makes the view too cloudy.",
-        "Distinct materials exist, roughness/reflection tuning remains.",
-        "Two levels and support edges match; folding-shelf seams/mechanism missing.",
-        "Three levels each side match; front profiles and tray presentation differ.",
-        "Three baskets each upper door match; actual clear-wall profile/transparency insufficient.",
-        "Perimeter seals exist and follow doors; cross-section is a simplified reconstruction.",
-        "Upper-only state is limited to official 110 degrees; compound hinge/camera alignment remains reconstructed.",
-        "Upper doors use official 110 degrees; lower doors use provisional 110-degree software caps pending exact maximum evidence.",
-        "Glass/smoke/frosted distinction exists; visible reference transparency not matched.",
-        "Ceiling emitter exists; reference diffuse interior lighting not yet matched.",
-        "Rear/ceiling vents and control location exist; shapes and markings simplified.",
-        "Left freezer tray exists; rim and cell detail/presentation need refinement.",
-        "Inspect all selected online manual illustrations and exact-model feature video",
-        "Sample intermediate geometric interference; physical compound hinge remains unknown",
-        "Lower freezer official maximum still unconfirmed; 110 is only a software cap",
-        "Actual Zero Clearance translation path remains reconstructed"
+        "Final fixed-rubric closed/open visual review; 90/100 each is not yet claimed",
+        "Fusion profile synchronization/reopen verification after unresponsive operation",
+        "Lower freezer official maximum still unconfirmed; 110 is a provisional software cap",
+        "Compound Zero Clearance trajectory remains reconstructed",
+        "Check intermediate geometric interference; no physical installation approval"
       ],
-      "last_completed_stage": "transparent materials refined; shape QA pending",
+      "last_completed_stage": "rounded shelf/drawer/bin profiles and corrected door-bin exposed front",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
@@ -82,7 +64,7 @@
           "sha256": "d95fb745523e31292b6573632028f558e90d193007c7e096f387843148a3f493"
         }
       ],
-      "next_resume": "Resolve lower official maximum and compound hinge path; then improve glass/basket transmission and remaining internal detail.",
+      "next_resume": "Inspect r4 actual GLB renders; record fixed-rubric scores, verify CAD parity after Fusion responds, then deliver isolated controller to web developer.",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -96,7 +78,45 @@
         "viewer_glb_direction_parity": true,
         "input_clamped": true,
         "repeated_input_accumulates": false
-      }
+      },
+      "source_parity": {
+        "blend_glb": "345 shared solids plus preserved exterior and 3 graphics",
+        "f3d_step": "Prior interior revision; profile synchronization is pending after Fusion tool timeout",
+        "verified": false
+      },
+      "web_handoff": {
+        "directory": "models/lg/refrigerators/G646GBB341.AKOR/integration",
+        "catalog_key": "G646GBB341",
+        "tested_three_revision": 160,
+        "production_deployed": false
+      },
+      "refined_outputs": [
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
+          "bytes": 2695654,
+          "sha256": "97ec34064fc3fc31d0e2584feb22fa74152c4723b610259e78f01e5d2baa80b3"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
+          "bytes": 8352360,
+          "sha256": "7d2d669502dcd78b018acf6730c8701eff6a483e4c805bdbbde3b796a494c37c"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
+          "bytes": 8358688,
+          "sha256": "302b748c3a48e80e516690e1130ddcff95924d6ce0bfd3c1d8809f15b618b75b"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
+          "bytes": 8352620,
+          "sha256": "8074904c443a72db60db81229a3166b3cb27b2b18d1612c0210f22d1491e27e9"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
+          "bytes": 8352520,
+          "sha256": "d3d8b7e9ab7c4406bf7c04362875ea9953591abc9df213d85eb77479ade6f1f2"
+        }
+      ]
     }
   }
 }
