@@ -1,8 +1,8 @@
 # 다음 작업
 
 - **지금 작업할 SKU:** BEI3ANHLE · BEI3ANBLE · BEI3ANPLE (형상 그룹 후보 `BEI3AN-E`, 대표 1종)
-- **열어야 할 파일:** `models/lg/induction/BEI3AN-E/web/BEI3AN-E.glb` (최종 GLB), `_local/lge/gallery/` (공식 사진 15장)
-- **이어서 할 첫 작업:** Blender에서 최종 GLB를 다시 불러와 상면·정면 사선·측면을 공식 사진과 같은 구도로 렌더하고, 나란히 붙인 비교 이미지와 항목별 점수(90/100 기준)를 `qa/`에 남긴다.
+- **열어야 할 파일:** `models/lg/induction/BEI3AN-E/web/BEI3AN-E.glb`, `models/lg/induction/BEI3AN-E/qa/glb-inspection.json`
+- **이어서 할 첫 작업:** `git worktree add <scratch>/jiye-web origin/jiye` 로 jiye 앱을 임시로 받고, 그 안의 `apps/web/models/products/`에 GLB와 index 항목(BEI3ANHLE·BLE·PLE)만 넣어 로컬로 띄운 뒤 선택→색상→배치→저장·새로고침을 확인한다. jiye에는 커밋하지 않는다.
 
 ## 재개할 때 먼저 확인
 1. `git log --oneline -5` (브랜치 `taeboshim`)와 `git status`

@@ -1,7 +1,7 @@
 {
  "file": "BEI3AN-E.glb",
- "bytes": 87220,
- "sha256": "4ce5c53afb2d28d06711d643d04cb751d0df7d2313c82629fe19bfffe059a41d",
+ "bytes": 108100,
+ "sha256": "6df267a65e38a464d7b96deea94cb385977abaf759105de882ba45fc04f420c5",
  "extensionsUsed": [
   "KHR_materials_clearcoat",
   "KHR_materials_variants"
@@ -88,9 +88,9 @@
    "name": "case_metal",
    "alphaMode": "OPAQUE",
    "baseColorFactor": [
-    0.5520114302635193,
-    0.5583403706550598,
-    0.5711248517036438,
+    0.672443151473999,
+    0.6795424818992615,
+    0.6938717365264893,
     1
    ],
    "textured": false
@@ -111,7 +111,19 @@
      "material": "glass_white",
      "variant_mappings": []
     }
-   ]
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     -260.0
+    ],
+    "max": [
+     290.0,
+     4.0,
+     181.3
+    ]
+   }
   },
   {
    "name": "ControlGlass",
@@ -139,7 +151,19 @@
       }
      ]
     }
-   ]
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     183.7
+    ],
+    "max": [
+     290.0,
+     4.0,
+     260.0
+    ]
+   }
   },
   {
    "name": "ControlSeam",
@@ -148,7 +172,19 @@
      "material": "edge_dark",
      "variant_mappings": []
     }
-   ]
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     181.3
+    ],
+    "max": [
+     290.0,
+     4.0,
+     183.7
+    ]
+   }
   },
   {
    "name": "FrontClips",
@@ -157,7 +193,19 @@
      "material": "clip_black",
      "variant_mappings": []
     }
-   ]
+   ],
+   "bbox_mm": {
+    "min": [
+     -236.0,
+     -8.0,
+     235.0
+    ],
+    "max": [
+     236.0,
+     -2.0,
+     238.0
+    ]
+   }
   },
   {
    "name": "GlassPrint",
@@ -166,7 +214,19 @@
      "material": "printed_grey",
      "variant_mappings": []
     }
-   ]
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     4.05,
+     -260.0
+    ],
+    "max": [
+     290.0,
+     4.05,
+     260.0
+    ]
+   }
   },
   {
    "name": "LowerBody",
@@ -175,7 +235,40 @@
      "material": "case_metal",
      "variant_mappings": []
     }
-   ]
+   ],
+   "bbox_mm": {
+    "min": [
+     -275.0,
+     -55.0,
+     -235.0
+    ],
+    "max": [
+     275.0,
+     0,
+     235.0
+    ]
+   }
+  },
+  {
+   "name": "Screws",
+   "primitives": [
+    {
+     "material": "edge_dark",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -276.2,
+     -6.0,
+     -201.5
+    ],
+    "max": [
+     276.2,
+     -3.0,
+     236.2
+    ]
+   }
   }
  ],
  "bbox_m": {

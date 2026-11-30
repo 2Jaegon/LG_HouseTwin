@@ -37,15 +37,19 @@ def main():
         t, s = n.get("translation", [0, 0, 0]), n.get("scale", [1, 1, 1])
         mesh = j["meshes"][n["mesh"]]
         prims = []
+        nlo, nhi = [1e9] * 3, [-1e9] * 3
         for p in mesh["primitives"]:
             acc = j["accessors"][p["attributes"]["POSITION"]]
             for i in range(3):
                 lo[i] = min(lo[i], acc["min"][i] * s[i] + t[i])
                 hi[i] = max(hi[i], acc["max"][i] * s[i] + t[i])
+                nlo[i] = min(nlo[i], acc["min"][i] * s[i] + t[i])
+                nhi[i] = max(nhi[i], acc["max"][i] * s[i] + t[i])
             maps = p.get("extensions", {}).get("KHR_materials_variants", {}).get("mappings", [])
             prims.append({"material": mats[p["material"]]["name"] if "material" in p else None,
                           "variant_mappings": [{"material": mats[m["material"]]["name"], "variants": [variants[v] for v in m["variants"]]} for m in maps]})
-        nodes.append({"name": n.get("name"), "primitives": prims})
+        nodes.append({"name": n.get("name"), "primitives": prims,
+                      "bbox_mm": {"min": [round(v * 1000, 2) for v in nlo], "max": [round(v * 1000, 2) for v in nhi]}})
     rep = {
         "file": path.replace("\\", "/").split("/")[-1],
         "bytes": len(raw),

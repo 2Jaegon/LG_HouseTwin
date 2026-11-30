@@ -72,29 +72,45 @@ def run(_context: str):
     off = P["lower_body_offset"]
     _, body_comp = component("LowerBody")
     body = box(body_comp, "LowerBody", off["x"] - lb["w"] / 2, off["x"] + lb["w"] / 2, off["y"] - lb["d"] / 2, off["y"] + lb["d"] / 2, -lb["h"], 0)
-    v = P["vents_right_side"]
-    xr = off["x"] + lb["w"] / 2
-    sk = body_comp.sketches.add(plane(body_comp, v["z_center"] - v["slot_h"] / 2))
-    sk.name = "RightVents_sketch"
-    for yc in v["groups_y_center"]:
-        n = v["slots_per_group"]
-        for i in range(n):
-            y = yc + (i - (n - 1) / 2) * v["pitch"]
-            sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create((xr - v["depth"]) * CM, (y - v["slot_w"] / 2) * CM, 0),
-                                                             adsk.core.Point3D.create((xr + 1) * CM, (y + v["slot_w"] / 2) * CM, 0))
-    profs = adsk.core.ObjectCollection.create()
-    for i in range(sk.profiles.count):
-        profs.add(sk.profiles.item(i))
-    cut = body_comp.features.extrudeFeatures.createInput(profs, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    cut.setDistanceExtent(False, VI.createByReal(v["slot_h"] * CM))
-    cut.participantBodies = [body]
-    body_comp.features.extrudeFeatures.add(cut).name = "RightVents"
+    v = P["side_vents"]
+    for side in v["sides"]:
+        sgn = 1 if side == "right" else -1
+        x_face = off["x"] + sgn * lb["w"] / 2
+        x_in, x_out = x_face - sgn * v["depth"], x_face + sgn * 1
+        sk = body_comp.sketches.add(plane(body_comp, v["z_center"] - v["slot_h"] / 2))
+        sk.name = f"{side.title()}Vents_sketch"
+        for g in v["groups"]:
+            n = g["slots"]
+            for i in range(n):
+                y = g["y_center"] + (i - (n - 1) / 2) * v["pitch"]
+                sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(min(x_in, x_out) * CM, (y - v["slot_w"] / 2) * CM, 0),
+                                                                 adsk.core.Point3D.create(max(x_in, x_out) * CM, (y + v["slot_w"] / 2) * CM, 0))
+        profs = adsk.core.ObjectCollection.create()
+        for i in range(sk.profiles.count):
+            profs.add(sk.profiles.item(i))
+        cut = body_comp.features.extrudeFeatures.createInput(profs, adsk.fusion.FeatureOperations.CutFeatureOperation)
+        cut.setDistanceExtent(False, VI.createByReal(v["slot_h"] * CM))
+        cut.participantBodies = [body]
+        body_comp.features.extrudeFeatures.add(cut).name = f"{side.title()}Vents"
 
     fc = P["front_clips"]
     _, c = component("FrontClips")
     yb = off["y"] - lb["d"] / 2
     for i, x in enumerate(fc["x"]):
         box(c, f"FrontClip_{i + 1}", x - fc["w"] / 2, x + fc["w"] / 2, yb - fc["d"], yb, fc["z_top"] - fc["h"], fc["z_top"])
+
+    sc = P["screws"]
+    _, c = component("Screws")
+    sx, sy, sz = sc["size"]
+    k = 0
+    for x in sc["front_x"]:  # 앞면 (y = 본체 앞)
+        k += 1
+        box(c, f"Screw_{k}", x - sx / 2, x + sx / 2, yb - sy, yb, sc["z_center"] - sz / 2, sc["z_center"] + sz / 2)
+    for sgn in (1, -1):  # 오른쪽·왼쪽 옆면
+        xf = off["x"] + sgn * lb["w"] / 2
+        for y in sc["side_y"]:
+            k += 1
+            box(c, f"Screw_{k}", min(xf, xf + sgn * sy), max(xf, xf + sgn * sy), y - sx / 2, y + sx / 2, sc["z_center"] - sz / 2, sc["z_center"] + sz / 2)
 
     for name, cb in spec["check_bodies"].items():
         _, c = component(name)

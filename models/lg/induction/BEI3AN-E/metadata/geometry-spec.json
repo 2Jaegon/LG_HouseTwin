@@ -4,28 +4,164 @@
  "cad_axes": "Fusion: X 오른쪽, Y 뒤(+Y), Z 위. 정면(조작부 쪽) = -Y",
  "origin": "조리대 접촉면(상판 윗면 높이)에서 유리 바깥 테두리의 가운데. z=0 이 조리대 윗면",
  "front": "-Y (조작부 쪽)",
- "basis_legend": {"official": "LG 공식 수치", "derived": "공식 수치끼리 계산", "photo_estimate": "공식 사진에서 비율로 잰 추정값. 타공·설치 판정에 쓰지 않는다", "assumption": "근거 없음. 화면용 가정"},
+ "basis_legend": {
+  "official": "LG 공식 수치",
+  "derived": "공식 수치끼리 계산",
+  "photo_estimate": "공식 사진에서 비율로 잰 추정값. 타공·설치 판정에 쓰지 않는다",
+  "assumption": "근거 없음. 화면용 가정"
+ },
  "parts": {
-  "glass_outer": {"w": 580, "d": 520, "basis": "official", "src": "M1 #topic_34, PDP"},
-  "glass_thickness_above_counter": {"t": 4, "basis": "derived", "src": "높이 59 − 매립 깊이 55"},
-  "control_glass_depth": {"d": 76.3, "basis": "photo_estimate", "src": "BEI3ANHLE large-m01 위에서 본 사진, 유리 깊이 1097px = 520mm"},
-  "control_seam_depth": {"d": 2.4, "basis": "photo_estimate", "src": "같은 사진의 어두운 경계선 폭"},
-  "lower_body": {"w": 550, "d": 470, "h": 55, "basis": "official", "src": "M1 #topic_34 제품 매입 치수"},
-  "lower_body_offset": {"x": 0, "y": 0, "basis": "assumption", "src": "공식 위치 없음. 정면 사진에서 좌우 가운데로 보여 가운데로 둠"},
-  "vents_right_side": {"groups_y_center": [-90, 110], "slots_per_group": 14, "slot_w": 3.5, "slot_h": 20, "pitch": 7.5, "z_center": -30, "depth": 1.5,
-                       "basis": "photo_estimate", "src": "large-m04 사선 사진. 왼쪽 면은 사진에 없어 만들지 않음"},
-  "front_clips": {"x": [-230, 230], "w": 12, "d": 3, "h": 6, "z_top": -2, "basis": "photo_estimate", "src": "large-m05 정면 사진의 검은 고정 부품"},
+  "glass_outer": {
+   "w": 580,
+   "d": 520,
+   "basis": "official",
+   "src": "M1 #topic_34, PDP"
+  },
+  "glass_thickness_above_counter": {
+   "t": 4,
+   "basis": "derived",
+   "src": "높이 59 − 매립 깊이 55"
+  },
+  "control_glass_depth": {
+   "d": 76.3,
+   "basis": "photo_estimate",
+   "src": "BEI3ANHLE large-m01 위에서 본 사진, 유리 깊이 1097px = 520mm"
+  },
+  "control_seam_depth": {
+   "d": 2.4,
+   "basis": "photo_estimate",
+   "src": "같은 사진의 어두운 경계선 폭"
+  },
+  "lower_body": {
+   "w": 550,
+   "d": 470,
+   "h": 55,
+   "basis": "official",
+   "src": "M1 #topic_34 제품 매입 치수"
+  },
+  "lower_body_offset": {
+   "x": 0,
+   "y": 0,
+   "basis": "assumption",
+   "src": "공식 위치 없음. 정면 사진에서 좌우 가운데로 보여 가운데로 둠"
+  },
+  "front_clips": {
+   "x": [
+    -230,
+    230
+   ],
+   "w": 12,
+   "d": 3,
+   "h": 6,
+   "z_top": -2,
+   "basis": "photo_estimate",
+   "src": "large-m05 정면 사진의 검은 고정 부품"
+  },
   "burner_marks": {
-   "right_large": {"x": 134.1, "y_from_back": 246.0, "mark_len": 205.4, "power_w": "2000 / 3400(터보)"},
-   "left_front": {"x": -163.7, "y_from_back": 324.7, "mark_len": 176.6, "power_w": "1400 / 2200(터보)"},
-   "left_rear": {"x": -163.4, "y_from_back": 129.4, "mark_len": 151.1, "power_w": "1100 / 2200(터보)"},
-   "basis": "photo_estimate", "src": "large-m01 위에서 본 사진의 가는 선 표시. 화구 위치·크기 공식 치수 없음"},
-  "warning_label": {"x0": 200.3, "x1": 277.2, "y_from_back0": 10.0, "y_from_back1": 18.0, "basis": "photo_estimate", "text": "잔열표시 경고 문구"}
+   "right_large": {
+    "x": 134.1,
+    "y_from_back": 246.0,
+    "mark_len": 205.4,
+    "power_w": "2000 / 3400(터보)"
+   },
+   "left_front": {
+    "x": -163.7,
+    "y_from_back": 324.7,
+    "mark_len": 176.6,
+    "power_w": "1400 / 2200(터보)"
+   },
+   "left_rear": {
+    "x": -163.4,
+    "y_from_back": 129.4,
+    "mark_len": 151.1,
+    "power_w": "1100 / 2200(터보)"
+   },
+   "basis": "photo_estimate",
+   "src": "large-m01 위에서 본 사진의 가는 선 표시. 화구 위치·크기 공식 치수 없음"
+  },
+  "warning_label": {
+   "x0": 200.3,
+   "x1": 277.2,
+   "y_from_back0": 10.0,
+   "y_from_back1": 18.0,
+   "basis": "photo_estimate",
+   "text": "잔열표시 경고 문구"
+  },
+  "side_vents": {
+   "sides": [
+    "right",
+    "left"
+   ],
+   "groups": [
+    {
+     "y_center": -85,
+     "slots": 13
+    },
+    {
+     "y_center": 105,
+     "slots": 10
+    }
+   ],
+   "slot_w": 5,
+   "slot_h": 14,
+   "pitch": 12.5,
+   "z_center": -30,
+   "depth": 20,
+   "basis": "photo_estimate",
+   "src": "오른쪽: large-m04 사선 사진에서 묶음 위치·슬롯 수·간격을 비율로 잼(원근 보정 어림). 왼쪽: large-m03에 슬롯이 보이나 위치를 잴 수 없어 오른쪽과 같게 둠(가정) / 깊이 20 은 사진처럼 슬롯 안이 어둡게 보이도록 둔 화면용 값"
+  },
+  "screws": {
+   "size": [
+    3,
+    1.2,
+    3
+   ],
+   "z_center": -4.5,
+   "front_x": [
+    -250,
+    0,
+    250
+   ],
+   "side_y": [
+    -200,
+    200
+   ],
+   "basis": "photo_estimate",
+   "src": "large-m04·m05 사진의 본체 윗단 나사 머리. 개수·위치 어림"
+  }
  },
  "check_bodies": {
-  "Check_Cutout": {"w": 560, "d": 480, "z0": -65, "z1": 0, "basis": "official", "src": "타공 560 x 480, 상판 윗면~받침판 65"},
-  "Check_UnderClearance": {"w": 550, "d": 470, "z0": -65, "z1": -55, "basis": "official", "src": "제품 바닥~받침판 10 이상 (d)"},
-  "Check_WallClearance": {"w": 680, "d": 620, "z0": 0, "z1": 0.5, "basis": "official", "src": "앞·옆·뒤 벽에서 50 이상 (580+2x50, 520+2x50)"},
-  "Check_HoodClearance": {"w": 580, "d": 520, "z0": 4, "z1": 604, "basis": "official", "src": "제품 윗면~후드 600 이상"}
+  "Check_Cutout": {
+   "w": 560,
+   "d": 480,
+   "z0": -65,
+   "z1": 0,
+   "basis": "official",
+   "src": "타공 560 x 480, 상판 윗면~받침판 65"
+  },
+  "Check_UnderClearance": {
+   "w": 550,
+   "d": 470,
+   "z0": -65,
+   "z1": -55,
+   "basis": "official",
+   "src": "제품 바닥~받침판 10 이상 (d)"
+  },
+  "Check_WallClearance": {
+   "w": 680,
+   "d": 620,
+   "z0": 0,
+   "z1": 0.5,
+   "basis": "official",
+   "src": "앞·옆·뒤 벽에서 50 이상 (580+2x50, 520+2x50)"
+  },
+  "Check_HoodClearance": {
+   "w": 580,
+   "d": 520,
+   "z0": 4,
+   "z1": 604,
+   "basis": "official",
+   "src": "제품 윗면~후드 600 이상"
+  }
  }
 }

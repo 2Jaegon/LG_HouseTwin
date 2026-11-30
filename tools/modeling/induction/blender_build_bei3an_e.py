@@ -54,13 +54,13 @@ def principled(name, rgb, rough, metal=0.0, coat=0.0, ior=1.5):
 MAT = {
     "glass_white": principled("glass_white", (246, 246, 246), 0.12, coat=0.6),
     "edge_dark": principled("edge_dark", (70, 70, 72), 0.35),
-    "case_metal": principled("case_metal", (196, 197, 199), 0.38, metal=0.85),
+    "case_metal": principled("case_metal", (214, 215, 217), 0.4, metal=0.35),
     "clip_black": principled("clip_black", (28, 28, 30), 0.55),
 }
 VAR_MATS = [principled(f"{sku}__control_finish", rgb, 0.12, coat=0.6) for sku, rgb in VARIANTS]
 
 # 1) Fusion OBJ 불러오기 (mm → m 한 번만)
-parts = {"CeramicGlass": "glass_white", "ControlGlass": None, "ControlSeam": "edge_dark", "LowerBody": "case_metal", "FrontClips": "clip_black"}
+parts = {"CeramicGlass": "glass_white", "ControlGlass": None, "ControlSeam": "edge_dark", "LowerBody": "case_metal", "FrontClips": "clip_black", "Screws": "edge_dark"}
 objs = {}
 for name in parts:
     before = set(bpy.data.objects)
