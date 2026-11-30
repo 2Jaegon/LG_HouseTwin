@@ -1,0 +1,229 @@
+{
+ "_note": "build_furniture.py로 생성. 웹이 스캔 크기에 맞춰 부품별로 늘린다 (rig: s/p/e).",
+ "models": {
+  "chair": {
+   "file": "chair.glb",
+   "ref_m": {
+    "w": 0.5,
+    "h": 0.85,
+    "d": 0.52
+   }
+  },
+  "table": {
+   "file": "table.glb",
+   "ref_m": {
+    "w": 1.6,
+    "h": 0.74,
+    "d": 0.8
+   }
+  },
+  "storage": {
+   "file": "storage.glb",
+   "ref_m": {
+    "w": 1.0,
+    "h": 1.9,
+    "d": 0.45
+   }
+  },
+  "sofa": {
+   "file": "sofa.glb",
+   "ref_m": {
+    "w": 2.0,
+    "h": 0.85,
+    "d": 0.9
+   }
+  },
+  "bed": {
+   "file": "bed.glb",
+   "ref_m": {
+    "w": 1.6,
+    "h": 0.95,
+    "d": 2.1
+   }
+  },
+  "desk": {
+   "file": "desk.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 0.73,
+    "d": 0.6
+   }
+  },
+  "shelf": {
+   "file": "shelf.glb",
+   "ref_m": {
+    "w": 0.8,
+    "h": 1.8,
+    "d": 0.3
+   }
+  },
+  "tvstand": {
+   "file": "tvstand.glb",
+   "ref_m": {
+    "w": 1.6,
+    "h": 0.45,
+    "d": 0.4
+   }
+  },
+  "island": {
+   "file": "island.glb",
+   "ref_m": {
+    "w": 1.8,
+    "h": 0.9,
+    "d": 0.9
+   }
+  },
+  "rug": {
+   "file": "rug.glb",
+   "ref_m": {
+    "w": 2.0,
+    "h": 0.012,
+    "d": 1.4
+   }
+  },
+  "lamp": {
+   "file": "lamp.glb",
+   "ref_m": {
+    "w": 0.4,
+    "h": 1.6,
+    "d": 0.4
+   }
+  },
+  "plant": {
+   "file": "plant.glb",
+   "ref_m": {
+    "w": 0.5,
+    "h": 1.2,
+    "d": 0.5
+   }
+  },
+  "coffee": {
+   "file": "coffee.glb",
+   "ref_m": {
+    "w": 1.0,
+    "h": 0.4,
+    "d": 0.6
+   }
+  },
+  "partition": {
+   "file": "partition.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 2.1,
+    "d": 0.05
+   }
+  },
+  "wall": {
+   "file": "wall.glb",
+   "ref_m": {
+    "w": 2.0,
+    "h": 2.4,
+    "d": 0.1
+   }
+  },
+  "dresser": {
+   "file": "dresser.glb",
+   "ref_m": {
+    "w": 0.8,
+    "h": 0.9,
+    "d": 0.45
+   }
+  },
+  "basecab": {
+   "file": "basecab.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 0.85,
+    "d": 0.6
+   }
+  },
+  "wardrobe": {
+   "file": "wardrobe.glb",
+   "ref_m": {
+    "w": 1.0,
+    "h": 2.36,
+    "d": 0.58
+   }
+  },
+  "tallcab": {
+   "file": "tallcab.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 2.0,
+    "d": 0.6
+   }
+  },
+  "sink": {
+   "file": "sink.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 0.88,
+    "d": 0.6
+   }
+  },
+  "door": {
+   "file": "door.glb",
+   "ref_m": {
+    "w": 0.9,
+    "h": 2.1,
+    "d": 0.14
+   }
+  },
+  "window": {
+   "file": "window.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 1.2,
+    "d": 0.14
+   }
+  },
+  "glassdoor": {
+   "file": "glassdoor.glb",
+   "ref_m": {
+    "w": 1.8,
+    "h": 2.1,
+    "d": 0.14
+   }
+  },
+  "islandtable": {
+   "file": "islandtable.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 0.89,
+    "d": 0.75
+   }
+  },
+  "hood": {
+   "file": "hood.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 0.62,
+    "d": 0.471
+   }
+  },
+  "islandhood": {
+   "file": "islandhood.glb",
+   "ref_m": {
+    "w": 0.9,
+    "h": 0.8,
+    "d": 0.6
+   }
+  },
+  "glassdoor4": {
+   "file": "glassdoor4.glb",
+   "ref_m": {
+    "w": 3.6,
+    "h": 2.2,
+    "d": 0.14
+   }
+  },
+  "window4": {
+   "file": "window4.glb",
+   "ref_m": {
+    "w": 2.8,
+    "h": 1.3,
+    "d": 0.14
+   }
+  }
+ }
+}
