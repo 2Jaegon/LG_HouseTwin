@@ -1,0 +1,29 @@
+{
+ "updated": "2026-11-30",
+ "branch": "taeboshim",
+ "canonical_layout": "models/lg/induction/<family_id>/{source,web,metadata,references,qa,integration}",
+ "local_only": "_local/ (내려받은 LG 원문 HTML·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
+ "stages": {
+  "inventory": {
+   "status": "done",
+   "outputs": ["docs/modeling/induction/inventory.json", "docs/modeling/induction/inventory.md"],
+   "rebuild": "python tools/modeling/induction/build_inventory.py (입력 _local/lge, 받기는 tools/modeling/induction/lge_pdp.py)",
+   "result": "LGE.COM 공식몰 상품 53개 + 색상 옵션 페이지 19개 확인. 순수 인덕션 52 SKU (빌트인 51, 포터블 1). 하이브리드 7 제외, 묶음 상품 13 미집계.",
+   "not_checked": ["LG 공식 B2B·SKS 채널", "케이스(프리스탠딩) 설치 구성", "설치 설명서 기준 타공 허용 범위"]
+  }
+ },
+ "families": {
+  "BEI3AN-E": {
+   "skus": ["BEI3ANHLE", "BEI3ANBLE", "BEI3ANPLE"],
+   "full_codes": ["BEI3ANHLE.AKOR", "BEI3ANBLE.AKOR", "BEI3ANPLE.AKOR"],
+   "role": "대표 1종",
+   "grouping_evidence": "같은 상세 페이지의 색상 옵션 3개, 사양표 크기·타공 동일. 형상 공유는 공식 사진 대조 전이라 미확정.",
+   "last_completed_stage": "inventory",
+   "next_stage": "official_sources",
+   "outputs": [],
+   "qa": {},
+   "unverified": ["형상 공유 여부(사진 대조)", "설치 설명서 수치", "케이스 구성 존재 여부"]
+  }
+ },
+ "other_skus": "inventory.json의 modeling_status 참고 (모두 미착수)"
+}

@@ -1,0 +1,6 @@
+models/lg/induction/**/*.f3d filter=lfs diff=lfs merge=lfs -text
+models/lg/induction/**/*.step filter=lfs diff=lfs merge=lfs -text
+models/lg/induction/**/*.blend filter=lfs diff=lfs merge=lfs -text
+models/lg/induction/**/*.glb filter=lfs diff=lfs merge=lfs -text
+models/lg/induction/**/*.png filter=lfs diff=lfs merge=lfs -text
+models/lg/induction/**/*.jpg filter=lfs diff=lfs merge=lfs -text

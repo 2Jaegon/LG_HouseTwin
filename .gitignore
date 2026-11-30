@@ -1,0 +1,17 @@
+# 로컬 전용: 내려받은 LG 공식 원문(HTML·PDF·사진), 전달 ZIP, 임시 작업
+_local/
+dist/
+tmp/
+
+# Blender 자동 백업
+*.blend1
+*.blend2
+
+# 비밀값
+.env
+.env.*
+
+# 캐시
+__pycache__/
+*.pyc
+node_modules/
