@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "url": "http://127.0.0.1:8766/tools/modeling/viewer/",
+  "engine": "Three.js 0.180.0, actual local GLB via browser",
+  "observed": [
+    "Four independent door sliders at half-open",
+    "All four doors open with baskets and inner liners following",
+    "Upper left produce drawer half pullout",
+    "Lower right freezer drawer full pullout",
+    "All controls reset to closed",
+    "Switch to static upper-open GLB and back to interactive GLB",
+    "KnockOn on/off and automatic off after timer elapsed"
+  ],
+  "not_claimed": [
+    "Full continuous collision-proof mechanism",
+    "Every one of the ten drawers manually exercised in UI",
+    "Exact time measurement of timer; configured 10 seconds and automatic off observed"
+  ],
+  "exported_clip_tests": "qa/reimport-motion.json: all 14 independent door/drawer clips sampled closed/mid/open"
+}

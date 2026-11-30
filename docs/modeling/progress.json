@@ -4,22 +4,44 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: interior and independent motion built",
-      "closed_score": null,
-      "open_score": null,
+      "status": "WIP: actual source/GLBs saved and file/motion QA passed; visual target unmet",
+      "closed_score": 72.5,
+      "open_score": 71.25,
       "physical_accuracy_percent": null,
       "complete": false,
-      "verified_operations": [],
-      "remaining": [
-        "Hollow liner and model-specific fittings",
-        "Independent door and drawer motion",
-        "KnockOn lamp states",
-        "Fresh GLB import comparison",
-        "Fusion re-open parameter edit/revert",
-        "Independent viewer controls",
-        "90/100 closed and open gates not achieved"
+      "verified_operations": [
+        "Four independent door sliders at half-open",
+        "All four doors open with baskets and inner liners following",
+        "Upper left produce drawer half pullout",
+        "Lower right freezer drawer full pullout",
+        "All controls reset to closed",
+        "Switch to static upper-open GLB and back to interactive GLB",
+        "KnockOn on/off and automatic off after timer elapsed"
       ],
-      "last_completed_stage": "interior and independent motion built",
+      "remaining": [
+        "Top cover and sensor/hinge trim still simplified versus 01/03.",
+        "Recessed grip exists; lip cross-section and finish need closer 04 comparison.",
+        "True window opening is present; tint/frame reflections differ from 06.",
+        "Real fittings behind transmissive glass and timed light work; clarity differs from 06.",
+        "Control face and screen are present, fine controls/markings still simplified.",
+        "Panel color is too neutral/white in current comparison; needs controlled light matching.",
+        "Dark side and black glass are separated; glass reflects too gray in QA render.",
+        "Transmission extension exists; current material makes the view too cloudy.",
+        "Distinct materials exist, roughness/reflection tuning remains.",
+        "Two levels and support edges match; folding-shelf seams/mechanism missing.",
+        "Three levels each side match; front profiles and tray presentation differ.",
+        "Three baskets each upper door match; actual clear-wall profile/transparency insufficient.",
+        "Perimeter seals exist and follow doors; cross-section is a simplified reconstruction.",
+        "Upper-only state exists; compound hinge/camera pose still estimated.",
+        "All-four-open state exists; estimated 126-degree pose needs finer alignment.",
+        "Glass/smoke/frosted distinction exists; visible reference transparency not matched.",
+        "Ceiling emitter exists; reference diffuse interior lighting not yet matched.",
+        "Rear/ceiling vents and control location exist; shapes and markings simplified.",
+        "Left freezer tray exists; rim and cell detail/presentation need refinement.",
+        "Inspect all selected online manual illustrations and exact-model feature video",
+        "Sample intermediate geometric interference; physical compound hinge remains unknown"
+      ],
+      "last_completed_stage": "file and viewer QA recorded; visual WIP",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
@@ -29,8 +51,8 @@
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
-          "bytes": 1381227,
-          "sha256": "175f39e8faac9d874937753ce53516dfb14db2b858423ee4ef044ce28d0230a8"
+          "bytes": 1769559,
+          "sha256": "8093c0b687c1248ec32de7b1b0891f85d219b6c68a3d44dc01aae40f63ee0d10"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.step",
@@ -57,7 +79,8 @@
           "bytes": 3162336,
           "sha256": "7c7c2a02a9b7d645fb74adccc4368e3d916c152ed28e635e5894141c66b7b1be"
         }
-      ]
+      ],
+      "next_resume": "Tune glass/basket transmission and reference lighting, then refine shelf/ice-tray/gasket profiles. Keep all fixed rubric items."
     }
   }
 }

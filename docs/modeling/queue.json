@@ -1,0 +1,2966 @@
+{
+  "handoff_inventory_sha256": "2405791311e3eac86d511bca999173152422891ef3695cf60b9c24be3b652aee",
+  "candidate_count": 247,
+  "not_full_current_LG_catalog": true,
+  "priority": [
+    "G646GBB341.AKOR",
+    "M876GBB582",
+    "P606GBB092"
+  ],
+  "items": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "model": "G646GBB341",
+      "family_id": "G646-KnockOn-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/blender/G646-KnockOn.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/web/G646-KnockOn.glb"
+      ],
+      "status": "WIP"
+    },
+    {
+      "sku": "A202S.AKOR",
+      "model": "A202S",
+      "family_id": "A202-b77",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/blender/A202.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/web/A202.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "A202W.AKOR",
+      "model": "A202W",
+      "family_id": "A202-b77",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/blender/A202.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/web/A202.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "model": "B053S14",
+      "family_id": "B053-batch03",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch03/general/B053/cad/B053.f3d",
+        "baseline/library/deliverables/color-library-batch03/general/B053/cad/B053.step",
+        "baseline/library/deliverables/color-library-batch03/general/B053/blender/B053.blend",
+        "baseline/library/deliverables/color-library-batch03/general/B053/web/B053.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "model": "B053W14",
+      "family_id": "B053-batch03",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch03/general/B053/cad/B053.f3d",
+        "baseline/library/deliverables/color-library-batch03/general/B053/cad/B053.step",
+        "baseline/library/deliverables/color-library-batch03/general/B053/blender/B053.blend",
+        "baseline/library/deliverables/color-library-batch03/general/B053/web/B053.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "model": "B103S14",
+      "family_id": "B103-batch13",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/cad/B103.f3d",
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/cad/B103.step",
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/blender/B103.blend",
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/web/B103.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B103W14.AKOR",
+      "model": "B103W14",
+      "family_id": "B103-batch13",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/cad/B103.f3d",
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/cad/B103.step",
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/blender/B103.blend",
+        "baseline/library/handoffs/02-LG-additions-B103/general/B103/web/B103.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B124W14.AKOR",
+      "model": "B124W14",
+      "family_id": "B124W-batch06",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch06/general/B124W/cad/B124W.f3d",
+        "baseline/library/deliverables/color-library-batch06/general/B124W/cad/B124W.step",
+        "baseline/library/deliverables/color-library-batch06/general/B124W/blender/B124W.blend",
+        "baseline/library/deliverables/color-library-batch06/general/B124W/web/B124W.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B182DS13.AKOR",
+      "model": "B182DS13",
+      "family_id": "B182-batch03",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch03/general/B182/cad/B182.f3d",
+        "baseline/library/deliverables/color-library-batch03/general/B182/cad/B182.step",
+        "baseline/library/deliverables/color-library-batch03/general/B182/blender/B182.blend",
+        "baseline/library/deliverables/color-library-batch03/general/B182/web/B182.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B182W13.AKOR",
+      "model": "B182W13",
+      "family_id": "B182-batch03",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch03/general/B182/cad/B182.f3d",
+        "baseline/library/deliverables/color-library-batch03/general/B182/cad/B182.step",
+        "baseline/library/deliverables/color-library-batch03/general/B182/blender/B182.blend",
+        "baseline/library/deliverables/color-library-batch03/general/B182/web/B182.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B245DS22.AKOR",
+      "model": "B245DS22",
+      "family_id": "B245-batch09",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch09/general/B245/cad/B245.f3d",
+        "baseline/library/deliverables/color-library-batch09/general/B245/cad/B245.step",
+        "baseline/library/deliverables/color-library-batch09/general/B245/blender/B245.blend",
+        "baseline/library/deliverables/color-library-batch09/general/B245/web/B245.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B245W22.AKOR",
+      "model": "B245W22",
+      "family_id": "B245-batch09",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch09/general/B245/cad/B245.f3d",
+        "baseline/library/deliverables/color-library-batch09/general/B245/cad/B245.step",
+        "baseline/library/deliverables/color-library-batch09/general/B245/blender/B245.blend",
+        "baseline/library/deliverables/color-library-batch09/general/B245/web/B245.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B312DS31.AKOR",
+      "model": "B312DS31",
+      "family_id": "B312-batch11",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch11/general/B312/cad/B312.f3d",
+        "baseline/library/deliverables/color-library-batch11/general/B312/cad/B312.step",
+        "baseline/library/deliverables/color-library-batch11/general/B312/blender/B312.blend",
+        "baseline/library/deliverables/color-library-batch11/general/B312/web/B312.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B312S31.AKOR",
+      "model": "B312S31",
+      "family_id": "B312-batch11",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch11/general/B312/cad/B312.f3d",
+        "baseline/library/deliverables/color-library-batch11/general/B312/cad/B312.step",
+        "baseline/library/deliverables/color-library-batch11/general/B312/blender/B312.blend",
+        "baseline/library/deliverables/color-library-batch11/general/B312/web/B312.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B312W31.AKOR",
+      "model": "B312W31",
+      "family_id": "B312-batch11",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch11/general/B312/cad/B312.f3d",
+        "baseline/library/deliverables/color-library-batch11/general/B312/cad/B312.step",
+        "baseline/library/deliverables/color-library-batch11/general/B312/blender/B312.blend",
+        "baseline/library/deliverables/color-library-batch11/general/B312/web/B312.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B315DS11.AKOR",
+      "model": "B315DS11",
+      "family_id": "B315-batch14",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/cad/B315.f3d",
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/cad/B315.step",
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/blender/B315.blend",
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/web/B315.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B315W11.AKOR",
+      "model": "B315W11",
+      "family_id": "B315-batch14",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/cad/B315.f3d",
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/cad/B315.step",
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/blender/B315.blend",
+        "baseline/library/handoffs/02-LG-additions-r2/general/B315/web/B315.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B332S34.AKOR",
+      "model": "B332S34",
+      "family_id": "B332-batch12",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch12/general/B332/cad/B332.f3d",
+        "baseline/library/deliverables/color-library-batch12/general/B332/cad/B332.step",
+        "baseline/library/deliverables/color-library-batch12/general/B332/blender/B332.blend",
+        "baseline/library/deliverables/color-library-batch12/general/B332/web/B332.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B332W34.AKOR",
+      "model": "B332W34",
+      "family_id": "B332-batch12",
+      "baseline_files": [
+        "baseline/library/deliverables/color-library-batch12/general/B332/cad/B332.f3d",
+        "baseline/library/deliverables/color-library-batch12/general/B332/cad/B332.step",
+        "baseline/library/deliverables/color-library-batch12/general/B332/blender/B332.blend",
+        "baseline/library/deliverables/color-library-batch12/general/B332/web/B332.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B502S53.AKOR",
+      "model": "B502S53",
+      "family_id": "B502S53-b121",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b121/freestanding/B502S53/cad/B502S53.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b121/freestanding/B502S53/cad/B502S53.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b121/freestanding/B502S53/blender/B502S53.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b121/freestanding/B502S53/web/B502S53.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D215MEE13.AKOR",
+      "model": "D215MEE13",
+      "family_id": "D215-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/cad/D215.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/cad/D215.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/blender/D215.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/web/D215.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D215MHH13.AKOR",
+      "model": "D215MHH13",
+      "family_id": "D215-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/cad/D215.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/cad/D215.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/blender/D215.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D215/web/D215.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D265MEE22.AKOR",
+      "model": "D265MEE22",
+      "family_id": "D265-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D265/cad/D265.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D265/cad/D265.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D265/blender/D265.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D265/web/D265.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D312MBE31.AKOR",
+      "model": "D312MBE31",
+      "family_id": "D312-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/cad/D312.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/cad/D312.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/blender/D312.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/web/D312.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D312MCK31.AKOR",
+      "model": "D312MCK31",
+      "family_id": "D312-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/cad/D312.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/cad/D312.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/blender/D312.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/web/D312.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D312MCT31.AKOR",
+      "model": "D312MCT31",
+      "family_id": "D312-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/cad/D312.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/cad/D312.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/blender/D312.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D312/web/D312.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D315MHH31.AKOR",
+      "model": "D315MHH31",
+      "family_id": "D315-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/cad/D315.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/cad/D315.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/blender/D315.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/web/D315.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D315MPS31.AKOR",
+      "model": "D315MPS31",
+      "family_id": "D315-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/cad/D315.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/cad/D315.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/blender/D315.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D315/web/D315.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D332MBE34.AKOR",
+      "model": "D332MBE34",
+      "family_id": "D332-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/cad/D332.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/cad/D332.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/blender/D332.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/web/D332.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D332MCK34.AKOR",
+      "model": "D332MCK34",
+      "family_id": "D332-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/cad/D332.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/cad/D332.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/blender/D332.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/web/D332.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D332MCT34.AKOR",
+      "model": "D332MCT34",
+      "family_id": "D332-b44",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/cad/D332.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/cad/D332.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/blender/D332.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b44/freestanding/D332/web/D332.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D463MEE33.AKOR",
+      "model": "D463MEE33",
+      "family_id": "D463-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/cad/D463.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/cad/D463.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/blender/D463.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/web/D463.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D463MHH33.AKOR",
+      "model": "D463MHH33",
+      "family_id": "D463-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/cad/D463.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/cad/D463.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/blender/D463.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/web/D463.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D463MRR33.AKOR",
+      "model": "D463MRR33",
+      "family_id": "D463-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/cad/D463.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/cad/D463.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/blender/D463.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D463/web/D463.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D502MEE33.AKOR",
+      "model": "D502MEE33",
+      "family_id": "D502-33-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-33/cad/D502-33.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-33/cad/D502-33.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-33/blender/D502-33.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-33/web/D502-33.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D502MEE53.AKOR",
+      "model": "D502MEE53",
+      "family_id": "D502-53-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-53/cad/D502-53.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-53/cad/D502-53.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-53/blender/D502-53.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D502-53/web/D502-53.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D604MEE33.AKOR",
+      "model": "D604MEE33",
+      "family_id": "D604-33-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/cad/D604-33.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/cad/D604-33.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/blender/D604-33.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/web/D604-33.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D604MEE52.AKOR",
+      "model": "D604MEE52",
+      "family_id": "D604-52-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/cad/D604-52.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/cad/D604-52.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/blender/D604-52.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/web/D604-52.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D604MPS33.AKOR",
+      "model": "D604MPS33",
+      "family_id": "D604-33-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/cad/D604-33.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/cad/D604-33.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/blender/D604-33.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/web/D604-33.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D604MPS52.AKOR",
+      "model": "D604MPS52",
+      "family_id": "D604-52-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/cad/D604-52.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/cad/D604-52.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/blender/D604-52.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/web/D604-52.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D604MQQ33.AKOR",
+      "model": "D604MQQ33",
+      "family_id": "D604-33-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/cad/D604-33.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/cad/D604-33.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/blender/D604-33.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-33/web/D604-33.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D604MQQ52.AKOR",
+      "model": "D604MQQ52",
+      "family_id": "D604-52-b45",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/cad/D604-52.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/cad/D604-52.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/blender/D604-52.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b45/freestanding/D604-52/web/D604-52.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646GBB021.CKOR",
+      "model": "D646GBB021",
+      "family_id": "D646-b35",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "model": "D646GBB041",
+      "family_id": "D646-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/cad/D646.f3d",
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/cad/D646.step",
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/blender/D646.blend",
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646GBB081.CKOR",
+      "model": "D646GBB081",
+      "family_id": "D646-b35",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646GBB091.CKOR",
+      "model": "D646GBB091",
+      "family_id": "D646-b35",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "model": "D646MEE021",
+      "family_id": "D646-b35",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "model": "D646SLL041",
+      "family_id": "D646-b35",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "D646SLL091.CKOR",
+      "model": "D646SLL091",
+      "family_id": "D646-b35",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "DF165ME.AKOR",
+      "model": "DF165ME",
+      "family_id": "DF165-b46",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/cad/DF165.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/cad/DF165.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/blender/DF165.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/web/DF165.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "DF165MH.AKOR",
+      "model": "DF165MH",
+      "family_id": "DF165-b46",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/cad/DF165.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/cad/DF165.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/blender/DF165.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DF165/web/DF165.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "DL195ME.AKOR",
+      "model": "DL195ME",
+      "family_id": "DL195-b46",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/cad/DL195.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/cad/DL195.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/blender/DL195.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/web/DL195.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "DL195MH.AKOR",
+      "model": "DL195MH",
+      "family_id": "DL195-b46",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/cad/DL195.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/cad/DL195.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/blender/DL195.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b46/freestanding/DL195/web/DL195.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "F756SI04.AKOR",
+      "model": "F756SI04",
+      "family_id": "F756SI04-b92",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI04/cad/F756SI04.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI04/cad/F756SI04.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI04/blender/F756SI04.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI04/web/F756SI04.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "F756SI14.AKOR",
+      "model": "F756SI14",
+      "family_id": "F756SI14-b92",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI14/cad/F756SI14.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI14/cad/F756SI14.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI14/blender/F756SI14.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b92/freestanding/F756SI14/web/F756SI14.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "model": "G646GBB021",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "model": "G646GBB031",
+      "family_id": "G646-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GBB032.AKOR",
+      "model": "G646GBB032",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GBB071.AKOR",
+      "model": "G646GBB071",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GBB081.AKOR",
+      "model": "G646GBB081",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GBB091.AKOR",
+      "model": "G646GBB091",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GGA032.AKOR",
+      "model": "G646GGA032",
+      "family_id": "G646-b76",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GGG341.AKOR",
+      "model": "G646GGG341",
+      "family_id": "G646-KnockOn-b76",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646-KnockOn/cad/G646-KnockOn.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646-KnockOn/cad/G646-KnockOn.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646-KnockOn/blender/G646-KnockOn.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646-KnockOn/web/G646-KnockOn.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GQQ031.AKOR",
+      "model": "G646GQQ031",
+      "family_id": "G646-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646GQQ081.AKOR",
+      "model": "G646GQQ081",
+      "family_id": "G646-b76",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b76/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "model": "G646MEE021",
+      "family_id": "G646-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646MEE032.AKOR",
+      "model": "G646MEE032",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646SLL031.AKOR",
+      "model": "G646SLL031",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646SLL091.AKOR",
+      "model": "G646SLL091",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646SVV031.AKOR",
+      "model": "G646SVV031",
+      "family_id": "G646-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "G646SVV091.AKOR",
+      "model": "G646SVV091",
+      "family_id": "G646-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H875GBB141.CKOR",
+      "model": "H875GBB141",
+      "family_id": "H87-magic-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H875GBB442.CKOR",
+      "model": "H875GBB442",
+      "family_id": "H87-knockon-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/cad/H87-knockon.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/cad/H87-knockon.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/blender/H87-knockon.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/web/H87-knockon.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H875GBC141.CKOR",
+      "model": "H875GBC141",
+      "family_id": "H87-magic-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H875GCB442.CKOR",
+      "model": "H875GCB442",
+      "family_id": "H87-knockon-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/cad/H87-knockon.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/cad/H87-knockon.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/blender/H87-knockon.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/web/H87-knockon.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GAG111.CKOR",
+      "model": "H876GAG111",
+      "family_id": "H87-magic-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "model": "H876GBB011",
+      "family_id": "H87-standard-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GBB031.CKOR",
+      "model": "H876GBB031",
+      "family_id": "H87-standard-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "model": "H876GBB111",
+      "family_id": "H87-magic-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GBB141.CKOR",
+      "model": "H876GBB141",
+      "family_id": "H87-magic-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GBB442.CKOR",
+      "model": "H876GBB442",
+      "family_id": "H87-knockon-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/cad/H87-knockon.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/cad/H87-knockon.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/blender/H87-knockon.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-knockon/web/H87-knockon.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GGA011.CKOR",
+      "model": "H876GGA011",
+      "family_id": "H87-standard-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GGA031.CKOR",
+      "model": "H876GGA031",
+      "family_id": "H87-standard-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "H876GQQ031.CKOR",
+      "model": "H876GQQ031",
+      "family_id": "H87-standard-b90",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M301S31.AKOR",
+      "model": "M301S31",
+      "family_id": "M301-b49",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M301/cad/M301.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M301/cad/M301.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M301/blender/M301.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M301/web/M301.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M336DS123.AKOR",
+      "model": "M336DS123",
+      "family_id": "M336-b49",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/cad/M336.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/cad/M336.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/blender/M336.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/web/M336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M336MB122.AKOR",
+      "model": "M336MB122",
+      "family_id": "M336-b49",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/cad/M336.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/cad/M336.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/blender/M336.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M336/web/M336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M344MB14.AKOR",
+      "model": "M344MB14",
+      "family_id": "M344-b49",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M344/cad/M344.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M344/cad/M344.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M344/blender/M344.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M344/web/M344.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M451MC53.AKOR",
+      "model": "M451MC53",
+      "family_id": "M451-b49",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/cad/M451.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/cad/M451.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/blender/M451.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/web/M451.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M451PS53.AKOR",
+      "model": "M451PS53",
+      "family_id": "M451-b49",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/cad/M451.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/cad/M451.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/blender/M451.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b49/freestanding/M451/web/M451.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GAG012S.CKOR",
+      "model": "M516GAG012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GBB012S.CKOR",
+      "model": "M516GBB012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GCB012S.CKOR",
+      "model": "M516GCB012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GGA012S.CKOR",
+      "model": "M516GGA012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GGG012S.CKOR",
+      "model": "M516GGG012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GQQ012S.CKOR",
+      "model": "M516GQQ012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516GYQ012S.CKOR",
+      "model": "M516GYQ012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516MNQ012S.CKOR",
+      "model": "M516MNQ012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516MQQ012S.CKOR",
+      "model": "M516MQQ012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516MRQ012S.CKOR",
+      "model": "M516MRQ012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516SGS012S.CKOR",
+      "model": "M516SGS012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516SKV012S.CKOR",
+      "model": "M516SKV012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b50/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M516SVV012S.CKOR",
+      "model": "M516SVV012S",
+      "family_id": "M516-b36",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/cad/M516.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/cad/M516.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/blender/M516.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/M516/web/M516.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "model": "M616GBB0M1",
+      "family_id": "M616-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M616GGA0M1.AKOR",
+      "model": "M616GGA0M1",
+      "family_id": "M616-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M616MQQ0M1.AKOR",
+      "model": "M616MQQ0M1",
+      "family_id": "M616-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M616MQR0M1.AKOR",
+      "model": "M616MQR0M1",
+      "family_id": "M616-team-r1",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622GBP352S.AKOR",
+      "model": "M622GBP352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622GCB352S.AKOR",
+      "model": "M622GCB352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622MBB352S.AKOR",
+      "model": "M622MBB352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622MGB352S.AKOR",
+      "model": "M622MGB352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622MGG352S.AKOR",
+      "model": "M622MGG352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622MGW352S.AKOR",
+      "model": "M622MGW352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M622MWG352S.AKOR",
+      "model": "M622MWG352S",
+      "family_id": "M622-b51",
+      "baseline_files": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/cad/M622.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/blender/M622.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261125-b51/freestanding/M622/web/M622.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB131.AKOR",
+      "model": "M876GBB131",
+      "family_id": "M876-SingleMagic-b124",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-SingleMagic/cad/M876-SingleMagic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-SingleMagic/cad/M876-SingleMagic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-SingleMagic/blender/M876-SingleMagic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-SingleMagic/web/M876-SingleMagic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB161.AKOR",
+      "model": "M876GBB161",
+      "family_id": "M876-AutoIce-b125",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/blender/M876-AutoIce.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/web/M876-AutoIce.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB181.AKOR",
+      "model": "M876GBB181",
+      "family_id": "M876-AutoIce-b125",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/blender/M876-AutoIce.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/web/M876-AutoIce.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "model": "M876GBB231",
+      "family_id": "M876-double-magic-b123",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB282.AKOR",
+      "model": "M876GBB282",
+      "family_id": "M876-AutoIce-b125",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/blender/M876-AutoIce.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/web/M876-AutoIce.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB431.AKOR",
+      "model": "M876GBB431",
+      "family_id": "M876-KnockOn-b124",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-KnockOn/cad/M876-KnockOn.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-KnockOn/cad/M876-KnockOn.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-KnockOn/blender/M876-KnockOn.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b124/freestanding/M876-KnockOn/web/M876-KnockOn.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB472.AKOR",
+      "model": "M876GBB472",
+      "family_id": "M876-KnockOn-AutoIce-b125",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/blender/M876-KnockOn-AutoIce.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/web/M876-KnockOn-AutoIce.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "model": "M876GBB582",
+      "family_id": "M876-KnockOn-AutoIce-b125",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/cad/M876-KnockOn-AutoIce.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/blender/M876-KnockOn-AutoIce.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-KnockOn-AutoIce/web/M876-KnockOn-AutoIce.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GBC232.AKOR",
+      "model": "M876GBC232",
+      "family_id": "M876-double-magic-b123",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGA161.AKOR",
+      "model": "M876GGA161",
+      "family_id": "M876-AutoIce-b125",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/cad/M876-AutoIce.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/blender/M876-AutoIce.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b125/freestanding/M876-AutoIce/web/M876-AutoIce.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGA231.AKOR",
+      "model": "M876GGA231",
+      "family_id": "M876-double-magic-b123",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GQQ231.AKOR",
+      "model": "M876GQQ231",
+      "family_id": "M876-double-magic-b123",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MEE133.AKOR",
+      "model": "Q336MEE133",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MEE151.AKOR",
+      "model": "Q336MEE151",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MEE171.AKOR",
+      "model": "Q336MEE171",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MPS133.AKOR",
+      "model": "Q336MPS133",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MQQ133.AKOR",
+      "model": "Q336MQQ133",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MQQ153.AKOR",
+      "model": "Q336MQQ153",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q336MQQ171.AKOR",
+      "model": "Q336MQQ171",
+      "family_id": "Q336-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/cad/Q336.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/blender/Q336.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q336/web/Q336.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GCB133S.AKOR",
+      "model": "Q342GCB133S",
+      "family_id": "Q342-133S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/blender/Q342-133S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/web/Q342-133S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GCB153S.AKOR",
+      "model": "Q342GCB153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GCC133S.AKOR",
+      "model": "Q342GCC133S",
+      "family_id": "Q342-133S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/blender/Q342-133S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/web/Q342-133S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GCC153S.AKOR",
+      "model": "Q342GCC153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GHB153S.AKOR",
+      "model": "Q342GHB153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GHH153S.AKOR",
+      "model": "Q342GHH153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GLL153S.AKOR",
+      "model": "Q342GLL153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GNN153S.AKOR",
+      "model": "Q342GNN153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GNW153S.AKOR",
+      "model": "Q342GNW153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GPB153S.AKOR",
+      "model": "Q342GPB153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GPC133S.AKOR",
+      "model": "Q342GPC133S",
+      "family_id": "Q342-133S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/blender/Q342-133S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/web/Q342-133S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GPC153S.AKOR",
+      "model": "Q342GPC153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GPP133S.AKOR",
+      "model": "Q342GPP133S",
+      "family_id": "Q342-133S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/cad/Q342-133S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/blender/Q342-133S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-133S/web/Q342-133S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GPP153S.AKOR",
+      "model": "Q342GPP153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GWW153S.AKOR",
+      "model": "Q342GWW153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GYY153S.AKOR",
+      "model": "Q342GYY153S",
+      "family_id": "Q342-153S-b85",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/cad/Q342-153S.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/blender/Q342-153S.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b85/builtin/Q342-153S/web/Q342-153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIB183.AKOR",
+      "model": "Q343GIB183",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIC183S.AKOR",
+      "model": "Q343GIC183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIH183S.AKOR",
+      "model": "Q343GIH183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIL183S.AKOR",
+      "model": "Q343GIL183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIN183S.AKOR",
+      "model": "Q343GIN183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIP183S.AKOR",
+      "model": "Q343GIP183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIW183S.AKOR",
+      "model": "Q343GIW183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343GIY183S.AKOR",
+      "model": "Q343GIY183S",
+      "family_id": "Q343-183-b87",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/cad/Q343-183.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/blender/Q343-183.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b87/builtin/Q343-183/web/Q343-183.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "model": "Q405MEE131",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "model": "Q405MEE133",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MEE151.AKOR",
+      "model": "Q405MEE151",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MEE171.AKOR",
+      "model": "Q405MEE171",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MPS133.AKOR",
+      "model": "Q405MPS133",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MQQ133.AKOR",
+      "model": "Q405MQQ133",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q405MQQ153.AKOR",
+      "model": "Q405MQQ153",
+      "family_id": "Q405-b101",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S656GBB143.CKOR",
+      "model": "S656GBB143",
+      "family_id": "S656-magic-glass-b94",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-glass/cad/S656-magic-glass.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-glass/cad/S656-magic-glass.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-glass/blender/S656-magic-glass.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-glass/web/S656-magic-glass.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S656MQQ143.CKOR",
+      "model": "S656MQQ143",
+      "family_id": "S656-magic-metal-b94",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-metal/cad/S656-magic-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-metal/cad/S656-magic-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-metal/blender/S656-magic-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-magic-metal/web/S656-magic-metal.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S656P003.CKOR",
+      "model": "S656P003",
+      "family_id": "S656-003-b94",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-003/cad/S656-003.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-003/cad/S656-003.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-003/blender/S656-003.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-003/web/S656-003.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S656P033.CKOR",
+      "model": "S656P033",
+      "family_id": "S656-033-b94",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-033/cad/S656-033.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-033/cad/S656-033.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-033/blender/S656-033.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S656-033/web/S656-033.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "model": "S834MEE111",
+      "family_id": "S834-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/blender/S834.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/web/S834.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S834MEE141.CKOR",
+      "model": "S834MEE141",
+      "family_id": "S834-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/blender/S834.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/web/S834.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S834MQQ111.CKOR",
+      "model": "S834MQQ111",
+      "family_id": "S834-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/blender/S834.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/web/S834.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S834MQQ141.CKOR",
+      "model": "S834MQQ141",
+      "family_id": "S834-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/blender/S834.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/web/S834.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S834MTE011.CKOR",
+      "model": "S834MTE011",
+      "family_id": "S83-standard-metal-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/blender/S83-standard-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/web/S83-standard-metal.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836GBB122.CKOR",
+      "model": "S836GBB122",
+      "family_id": "S836-magic-glass-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/cad/S836-magic-glass.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/cad/S836-magic-glass.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/blender/S836-magic-glass.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/web/S836-magic-glass.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836GBB132.CKOR",
+      "model": "S836GBB132",
+      "family_id": "S836-magic-glass-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/cad/S836-magic-glass.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/cad/S836-magic-glass.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/blender/S836-magic-glass.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/web/S836-magic-glass.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836GBB142.CKOR",
+      "model": "S836GBB142",
+      "family_id": "S836-magic-glass-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/cad/S836-magic-glass.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/cad/S836-magic-glass.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/blender/S836-magic-glass.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-glass/web/S836-magic-glass.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "model": "S836MDS002",
+      "family_id": "S836-002-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/blender/S836-002.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/web/S836-002.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MEE012.CKOR",
+      "model": "S836MEE012",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "model": "S836MEE022",
+      "family_id": "S83-standard-metal-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/blender/S83-standard-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/web/S83-standard-metal.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MEE122.CKOR",
+      "model": "S836MEE122",
+      "family_id": "S836-magic-metal-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/cad/S836-magic-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/cad/S836-magic-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/blender/S836-magic-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/web/S836-magic-metal.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MEQ032.CKOR",
+      "model": "S836MEQ032",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MMM032.CKOR",
+      "model": "S836MMM032",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MQQ012.CKOR",
+      "model": "S836MQQ012",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MQQ022.CKOR",
+      "model": "S836MQQ022",
+      "family_id": "S83-standard-metal-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/blender/S83-standard-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/web/S83-standard-metal.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MQQ142.CKOR",
+      "model": "S836MQQ142",
+      "family_id": "S836-magic-metal-b93",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/cad/S836-magic-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/cad/S836-magic-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/blender/S836-magic-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S836-magic-metal/web/S836-magic-metal.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MRQ032.CKOR",
+      "model": "S836MRQ032",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MRQ112.CKOR",
+      "model": "S836MRQ112",
+      "family_id": "S836-112-b94",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-112/cad/S836-112.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-112/cad/S836-112.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-112/blender/S836-112.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-112/web/S836-112.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MTE032.CKOR",
+      "model": "S836MTE032",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836MWW002.CKOR",
+      "model": "S836MWW002",
+      "family_id": "S836-002-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/blender/S836-002.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/web/S836-002.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836P012.CKOR",
+      "model": "S836P012",
+      "family_id": "S836-012032-b88",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/cad/S836-012032.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/blender/S836-012032.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-012032/web/S836-012032.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "S836P022.CKOR",
+      "model": "S836P022",
+      "family_id": "S836-022-b94",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-022/cad/S836-022.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-022/cad/S836-022.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-022/blender/S836-022.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b94/freestanding/S836-022/web/S836-022.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "model": "T873MEE111",
+      "family_id": "T87-magic-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T875MHH141.CKOR",
+      "model": "T875MHH141",
+      "family_id": "T87-magic-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE011.CKOR",
+      "model": "T876MEE011",
+      "family_id": "T87-standard-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "model": "T876MEE012",
+      "family_id": "T87-standard-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE041.CKOR",
+      "model": "T876MEE041",
+      "family_id": "T87-standard-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE111.CKOR",
+      "model": "T876MEE111",
+      "family_id": "T87-magic-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE141.CKOR",
+      "model": "T876MEE141",
+      "family_id": "T87-magic-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "model": "T876MEE1H1",
+      "family_id": "T87-magic-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE312.CKOR",
+      "model": "T876MEE312",
+      "family_id": "T87-knockon-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon/cad/T87-knockon.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon/cad/T87-knockon.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon/blender/T87-knockon.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon/web/T87-knockon.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MEE412.CKOR",
+      "model": "T876MEE412",
+      "family_id": "T87-knockon-magic-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon-magic/cad/T87-knockon-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon-magic/cad/T87-knockon-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon-magic/blender/T87-knockon-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-knockon-magic/web/T87-knockon-magic.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MQQ011.CKOR",
+      "model": "T876MQQ011",
+      "family_id": "T87-standard-b91",
+      "baseline_files": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "B124S14.AKOR",
+      "model": "B124S14",
+      "family_id": "fridge_compact",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/B124S14/B124S14.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/B124S14/B124S14.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/B124S14/B124S14.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/B124S14/B124S14.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "J814MEE35.CKOR",
+      "model": "J814MEE35",
+      "family_id": "fridge_sidebyside_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE35/J814MEE35.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE35/J814MEE35.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE35/J814MEE35.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE35/J814MEE35.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "J814MEE75.CKOR",
+      "model": "J814MEE75",
+      "family_id": "fridge_sidebyside_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE75/J814MEE75.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE75/J814MEE75.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE75/J814MEE75.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J814MEE75/J814MEE75.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "J826GBB142.CKOR",
+      "model": "J826GBB142",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB142/J826GBB142.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB142/J826GBB142.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB142/J826GBB142.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB142/J826GBB142.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "J826GBB442.CKOR",
+      "model": "J826GBB442",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB442/J826GBB442.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB442/J826GBB442.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB442/J826GBB442.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826GBB442/J826GBB442.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "J826MEE142.CKOR",
+      "model": "J826MEE142",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826MEE142/J826MEE142.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826MEE142/J826MEE142.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826MEE142/J826MEE142.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/J826MEE142/J826MEE142.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M624GNN0A2.AKOR",
+      "model": "M624GNN0A2",
+      "family_id": "fridge_4door_mood",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN0A2/M624GNN0A2.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN0A2/M624GNN0A2.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN0A2/M624GNN0A2.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN0A2/M624GNN0A2.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M624GNN3A2.AKOR",
+      "model": "M624GNN3A2",
+      "family_id": "fridge_4door_mood",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN3A2/M624GNN3A2.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN3A2/M624GNN3A2.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN3A2/M624GNN3A2.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M624GNN3A2/M624GNN3A2.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M874GNN0A1.AKOR",
+      "model": "M874GNN0A1",
+      "family_id": "fridge_4door_mood",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN0A1/M874GNN0A1.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN0A1/M874GNN0A1.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN0A1/M874GNN0A1.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN0A1/M874GNN0A1.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M874GNN3A1.AKOR",
+      "model": "M874GNN3A1",
+      "family_id": "fridge_4door_mood",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN3A1/M874GNN3A1.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN3A1/M874GNN3A1.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN3A1/M874GNN3A1.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M874GNN3A1/M874GNN3A1.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGA282S.AKOR",
+      "model": "M876GGA282S",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGA282S/M876GGA282S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGA282S/M876GGA282S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGA282S/M876GGA282S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGA282S/M876GGA282S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGA582S.AKOR",
+      "model": "M876GGA582S",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGA582S/M876GGA582S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGA582S/M876GGA582S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGA582S/M876GGA582S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGA582S/M876GGA582S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGG132.AKOR",
+      "model": "M876GGG132",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG132/M876GGG132.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG132/M876GGG132.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG132/M876GGG132.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG132/M876GGG132.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGG282S.AKOR",
+      "model": "M876GGG282S",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG282S/M876GGG282S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG282S/M876GGG282S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGG282S/M876GGG282S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGG282S/M876GGG282S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GGG582S.AKOR",
+      "model": "M876GGG582S",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG582S/M876GGG582S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GGG582S/M876GGG582S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGG582S/M876GGG582S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GGG582S/M876GGG582S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GQQ131.AKOR",
+      "model": "M876GQQ131",
+      "family_id": "fridge_4door",
+      "baseline_files": [],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GQQ282S.AKOR",
+      "model": "M876GQQ282S",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GQQ282S/M876GQQ282S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GQQ282S/M876GQQ282S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GQQ282S/M876GQQ282S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GQQ282S/M876GQQ282S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876GQQ582S.AKOR",
+      "model": "M876GQQ582S",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GQQ582S/M876GQQ582S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876GQQ582S/M876GQQ582S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GQQ582S/M876GQQ582S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/M876GQQ582S/M876GQQ582S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "M876MQQ181.AKOR",
+      "model": "M876MQQ181",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876MQQ181/M876MQQ181.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876MQQ181/M876MQQ181.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876MQQ181/M876MQQ181.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/M876MQQ181/M876MQQ181.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "model": "P606GBB092",
+      "family_id": "fridge_fitmax",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606GBB092/P606GBB092.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "P606SLL092.CKOR",
+      "model": "P606SLL092",
+      "family_id": "fridge_fitmax",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606SLL092/P606SLL092.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606SLL092/P606SLL092.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606SLL092/P606SLL092.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/P606SLL092/P606SLL092.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GBB153.AKOR",
+      "model": "Q342GBB153",
+      "family_id": "fridge_bottomfreezer",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GBB153/Q342GBB153.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GBB153/Q342GBB153.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GBB153/Q342GBB153.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GBB153/Q342GBB153.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q342GLB153S",
+      "model": "Q342GLB153S",
+      "family_id": "fridge_bottomfreezer",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GLB153S/Q342GLB153S.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GLB153S/Q342GLB153S.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GLB153S/Q342GLB153S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q342GLB153S/Q342GLB153S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343MEEF53.AKOR",
+      "model": "Q343MEEF53",
+      "family_id": "fridge_bottomfreezer",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MEEF53/Q343MEEF53.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MEEF53/Q343MEEF53.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MEEF53/Q343MEEF53.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MEEF53/Q343MEEF53.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343MHHF33.AKOR",
+      "model": "Q343MHHF33",
+      "family_id": "fridge_bottomfreezer",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MHHF33/Q343MHHF33.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MHHF33/Q343MHHF33.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MHHF33/Q343MHHF33.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MHHF33/Q343MHHF33.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q343MPSF33.AKOR",
+      "model": "Q343MPSF33",
+      "family_id": "fridge_bottomfreezer",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MPSF33/Q343MPSF33.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MPSF33/Q343MPSF33.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MPSF33/Q343MPSF33.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q343MPSF33/Q343MPSF33.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Q344GIN493.AKOR",
+      "model": "Q344GIN493",
+      "family_id": "fridge_bottomfreezer_glass",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q344GIN493/Q344GIN493.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q344GIN493/Q344GIN493.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q344GIN493/Q344GIN493.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Q344GIN493/Q344GIN493.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T875MEE141.CKOR",
+      "model": "T875MEE141",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/T875MEE141/T875MEE141.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/T875MEE141/T875MEE141.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/T875MEE141/T875MEE141.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/T875MEE141/T875MEE141.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T875MEH141.CKOR",
+      "model": "T875MEH141",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/T875MEH141/T875MEH141.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/T875MEH141/T875MEH141.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/T875MEH141/T875MEH141.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/T875MEH141/T875MEH141.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MQQ012.CKOR",
+      "model": "T876MQQ012",
+      "family_id": "fridge_4door",
+      "baseline_files": [],
+      "status": "not_started"
+    },
+    {
+      "sku": "T876MRQ012.CKOR",
+      "model": "T876MRQ012",
+      "family_id": "fridge_4door",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/T876MRQ012/T876MRQ012.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/T876MRQ012/T876MRQ012.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/T876MRQ012/T876MRQ012.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/T876MRQ012/T876MRQ012.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GBB182.AKOR",
+      "model": "W826GBB182",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB182/W826GBB182.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB182/W826GBB182.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB182/W826GBB182.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB182/W826GBB182.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GBB482.AKOR",
+      "model": "W826GBB482",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB482/W826GBB482.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB482/W826GBB482.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB482/W826GBB482.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GBB482/W826GBB482.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GGA182S.AKOR",
+      "model": "W826GGA182S",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGA182S/W826GGA182S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGA182S/W826GGA182S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGA182S/W826GGA182S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGA182S/W826GGA182S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GGA482S.AKOR",
+      "model": "W826GGA482S",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGA482S/W826GGA482S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGA482S/W826GGA482S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGA482S/W826GGA482S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGA482S/W826GGA482S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GGG182S.AKOR",
+      "model": "W826GGG182S",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGG182S/W826GGG182S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGG182S/W826GGG182S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGG182S/W826GGG182S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGG182S/W826GGG182S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GGG482S.AKOR",
+      "model": "W826GGG482S",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGG482S/W826GGG482S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GGG482S/W826GGG482S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGG482S/W826GGG482S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GGG482S/W826GGG482S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GQQ182S.AKOR",
+      "model": "W826GQQ182S",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GQQ182S/W826GQQ182S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GQQ182S/W826GQQ182S.glb",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GQQ182S/W826GQQ182S.f3d",
+        "baseline/catalog/assets-source/lg/catalog-library/W826GQQ182S/W826GQQ182S.step"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "W826GQQ482S.AKOR",
+      "model": "W826GQQ482S",
+      "family_id": "fridge_4door_ice",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GQQ482S/W826GQQ482S.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GQQ482S/W826GQQ482S.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GQQ482S/W826GQQ482S.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/W826GQQ482S/W826GQQ482S.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "X326GB7.AKOR",
+      "model": "X326GB7",
+      "family_id": "fridge_column",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GB7/X326GB7.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GB7/X326GB7.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GB7/X326GB7.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GB7/X326GB7.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "X326GG7",
+      "model": "X326GG7",
+      "family_id": "fridge_column",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GG7/X326GG7.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GG7/X326GG7.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GG7/X326GG7.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GG7/X326GG7.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "X326GQ7",
+      "model": "X326GQ7",
+      "family_id": "fridge_column",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GQ7/X326GQ7.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GQ7/X326GQ7.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GQ7/X326GQ7.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/X326GQ7/X326GQ7.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Y326GB9.AKOR",
+      "model": "Y326GB9",
+      "family_id": "fridge_column",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GB9/Y326GB9.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GB9/Y326GB9.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GB9/Y326GB9.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GB9/Y326GB9.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Y326GG9",
+      "model": "Y326GG9",
+      "family_id": "fridge_column",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GG9/Y326GG9.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GG9/Y326GG9.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GG9/Y326GG9.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GG9/Y326GG9.glb"
+      ],
+      "status": "not_started"
+    },
+    {
+      "sku": "Y326GQ9",
+      "model": "Y326GQ9",
+      "family_id": "fridge_column",
+      "baseline_files": [
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GQ9/Y326GQ9.f3d",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GQ9/Y326GQ9.step",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GQ9/Y326GQ9.blend",
+        "baseline/catalog/output/LG-kitchen-catalog/products/Y326GQ9/Y326GQ9.glb"
+      ],
+      "status": "not_started"
+    }
+  ]
+}

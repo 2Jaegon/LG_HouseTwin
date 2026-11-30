@@ -1,0 +1,740 @@
+{
+  "source": "actual G646GBB341-interactive.glb imported into empty Blender scene",
+  "clips_tested": [
+    {
+      "node": "door_upper_left",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            0.9999995827674866,
+            0.0,
+            0.0,
+            -0.0008959349943324924
+          ],
+          "rotation_angle_deg": 0.08846931922527276,
+          "translation": [
+            -0.4555000364780426,
+            -0.28850001096725464,
+            0.8600000143051147
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            0.8453906774520874,
+            0.0,
+            0.0,
+            -0.5341485142707825
+          ],
+          "rotation_angle_deg": 64.57236252649042,
+          "translation": [
+            -0.4555000364780426,
+            -0.28850001096725464,
+            0.8600000143051147
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            0.45399054884910583,
+            -0.0,
+            -0.0,
+            -0.8910065293312073
+          ],
+          "rotation_angle_deg": 125.99999667608026,
+          "translation": [
+            -0.4555000364780426,
+            -0.28850001096725464,
+            0.8600000143051147
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "door_upper_right",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            0.9999995827674866,
+            0.0,
+            0.0,
+            0.0008959349943324924
+          ],
+          "rotation_angle_deg": 0.08846931922527276,
+          "translation": [
+            0.4555000364780426,
+            -0.28850001096725464,
+            0.8600000143051147
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            0.8453906774520874,
+            0.0,
+            0.0,
+            0.5341485142707825
+          ],
+          "rotation_angle_deg": 64.57236252649042,
+          "translation": [
+            0.4555000364780426,
+            -0.28850001096725464,
+            0.8600000143051147
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            0.45399054884910583,
+            0.0,
+            0.0,
+            0.8910065293312073
+          ],
+          "rotation_angle_deg": 125.99999667608026,
+          "translation": [
+            0.4555000364780426,
+            -0.28850001096725464,
+            0.8600000143051147
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "door_lower_left",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            0.9999995827674866,
+            0.0,
+            0.0,
+            -0.0008959349943324924
+          ],
+          "rotation_angle_deg": 0.08846931922527276,
+          "translation": [
+            -0.4555000364780426,
+            -0.28850001096725464,
+            0.027000000700354576
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            0.8453906774520874,
+            0.0,
+            0.0,
+            -0.5341485142707825
+          ],
+          "rotation_angle_deg": 64.57236252649042,
+          "translation": [
+            -0.4555000364780426,
+            -0.28850001096725464,
+            0.027000000700354576
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            0.45399054884910583,
+            -0.0,
+            -0.0,
+            -0.8910065293312073
+          ],
+          "rotation_angle_deg": 125.99999667608026,
+          "translation": [
+            -0.4555000364780426,
+            -0.28850001096725464,
+            0.027000000700354576
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "door_lower_right",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            0.9999995827674866,
+            0.0,
+            0.0,
+            0.0008959349943324924
+          ],
+          "rotation_angle_deg": 0.08846931922527276,
+          "translation": [
+            0.4555000364780426,
+            -0.28850001096725464,
+            0.027000000700354576
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            0.8453906774520874,
+            0.0,
+            0.0,
+            0.5341485142707825
+          ],
+          "rotation_angle_deg": 64.57236252649042,
+          "translation": [
+            0.4555000364780426,
+            -0.28850001096725464,
+            0.027000000700354576
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            0.45399054884910583,
+            0.0,
+            0.0,
+            0.8910065293312073
+          ],
+          "rotation_angle_deg": 125.99999667608026,
+          "translation": [
+            0.4555000364780426,
+            -0.28850001096725464,
+            0.027000000700354576
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_upper_left_produce",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00017925920838024467,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.11274591088294983,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.2199999988079071,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_upper_left_fresh",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00017925920838024467,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.11274591088294983,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.2199999988079071,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_upper_right_produce",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00017925920838024467,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.11274591088294983,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.2199999988079071,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_upper_right_fresh",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00017925920838024467,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.11274591088294983,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.2199999988079071,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_freezer_left_1",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00021185175864957273,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.13324517011642456,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.25999999046325684,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_freezer_left_2",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00021185175864957273,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.13324517011642456,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.25999999046325684,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_freezer_left_3",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00021185175864957273,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.13324517011642456,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.25999999046325684,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_freezer_right_1",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00021185175864957273,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.13324517011642456,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.25999999046325684,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_freezer_right_2",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00021185175864957273,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.13324517011642456,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.25999999046325684,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "node": "drawer_freezer_right_3",
+      "samples": [
+        {
+          "frame": 1.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.00021185175864957273,
+            0.0
+          ]
+        },
+        {
+          "frame": 13.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.13324517011642456,
+            0.0
+          ]
+        },
+        {
+          "frame": 25.0,
+          "rotation_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_angle_deg": 0.0,
+          "translation": [
+            0.0,
+            -0.25999999046325684,
+            0.0
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "hollow_body_rays": [
+    {
+      "x_m": 0,
+      "z_m": 1.6,
+      "first_body_hit_y_m": 0.2799999713897705,
+      "passed": true
+    },
+    {
+      "x_m": -0.2,
+      "z_m": 0.45,
+      "first_body_hit_y_m": 0.2799999713897705,
+      "passed": true
+    },
+    {
+      "x_m": 0.2,
+      "z_m": 0.45,
+      "first_body_hit_y_m": 0.2799999713897705,
+      "passed": true
+    }
+  ],
+  "scope": "File motion and compartment tests, not physical hinge validation"
+}

@@ -1,0 +1,25 @@
+{
+  "reopened_archive": true,
+  "seed_width_edit_mm": 915.0,
+  "reverted_expression": "914 mm",
+  "body_count": 286,
+  "cad_bounds_mm": [
+    [
+      -457.0,
+      -354.5,
+      0.0
+    ],
+    [
+      457.0,
+      354.5000000000001,
+      1860.0
+    ]
+  ],
+  "cad_dimensions_xyz_mm": [
+    914.0,
+    709.0000000000001,
+    1860.0
+  ],
+  "timeline_issues": [],
+  "interior_solids_parametric_linkage": "Direct-edit interior solids do not automatically resize with outer-envelope parameter changes; rebuild shared part spec for size variants"
+}

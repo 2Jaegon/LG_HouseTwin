@@ -1,0 +1,13 @@
+{
+  "reopened_blend": true,
+  "mesh_count": 286,
+  "door_nodes": [
+    "door_upper_left",
+    "door_upper_right",
+    "door_lower_left",
+    "door_lower_right"
+  ],
+  "animation_tracks": 15,
+  "units": "METRIC",
+  "scale_length": 1.0
+}
