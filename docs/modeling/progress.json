@@ -170,6 +170,38 @@
         "software_freezer_cap_deg": 110,
         "numeric_factory_linkage_verified": false
       }
+    },
+    "M876GBB582.AKOR": {
+      "status": "baseline_intake_review_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "baseline_revision": "continuation-b125-series02",
+      "dimensions_mm": [
+        914,
+        1860,
+        918
+      ],
+      "installation_type": "freestanding",
+      "features": [
+        "four full hinged doors",
+        "left and right outer MagicSpace doors separate from full refrigerator doors",
+        "right outer KnockOn window",
+        "direct-water mini-cube and craft ice in lower freezer"
+      ],
+      "last_completed_stage": "Existing21-mesh closed source and Fusion parameters inspected; official photos/manual compared and32-item rubric frozen",
+      "next_resume": "Inspect baseline meshes/CAD and official open/MagicSpace pictures; modify existing source, do not generate a replacement generic box",
+      "remaining": [
+        "baseline geometric and material review",
+        "closed exterior correction",
+        "open interior and nested door hierarchy",
+        "actual GLB export and independent r160 review",
+        "editable CAD/BLEND parity"
+      ],
+      "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json"
     }
   },
   "active_model": "M876GBB582.AKOR"

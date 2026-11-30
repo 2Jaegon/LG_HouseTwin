@@ -1,0 +1,38 @@
+{
+  "existing_meshes": 21,
+  "source_actions": 0,
+  "defects": [
+    "BodyCase is a closed mass; compartments absent",
+    "KnockOn is an opaque overlay over uncut frame/panel",
+    "No full-door or outer MagicSpace pivots/parent hierarchy",
+    "No shelves, bins, door baskets or automatic ice components",
+    "Case top drop120mm in baseline needs photo-reference review"
+  ],
+  "retain": [
+    "914x1860x918 nominal envelope",
+    "Correct main split heights lower815/upper857",
+    "Existing panel/frame source meshes and window silhouette",
+    "Feet and hinge/handle seed parts",
+    "Original F3D user parameters and feature history"
+  ],
+  "model_specific_requirements": [
+    "Freestanding upper main limit135deg from exact product",
+    "Two outer MagicSpace covers distinct from whole refrigerator doors",
+    "Three baskets on each freezer door; unlike G646",
+    "Mini-cube left and craft-ice right freezer equipment per official images/manual"
+  ],
+  "official_references_reviewed": [
+    "gallery01/03/04 closed",
+    "gallery05 outer right alone",
+    "gallery06 combined main/outer right",
+    "gallery07/08/09 upper open",
+    "gallery10/11/12 lower/all open",
+    "gallery14 exact dimensions",
+    "manual p12/13/21/31"
+  ],
+  "unknowns": [
+    "Lower/outer official maximum angles",
+    "Exact hidden hinge coordinates and damping thresholds",
+    "Undimensioned internal depths/radii and colors"
+  ]
+}

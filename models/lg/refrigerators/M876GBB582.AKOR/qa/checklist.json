@@ -1,0 +1,269 @@
+{
+  "frozen_before_revision": "2026-11-30",
+  "items": [
+    {
+      "id": "closed.1.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "914x1860x918 closed envelope",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.1.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Four-door proportions and split",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.1.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dark side/rear case and top",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.1.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Feet and base trim",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.2.1",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Four full hinged doors",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.2.2",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Two independent outer MagicSpace covers",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.2.3",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Square recessed grip and hidden buttons",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.2.4",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "KnockOn frame and true window opening",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.3.1",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "KnockOn transparent pane/real contents",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.3.2",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Top control panel",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.3.3",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Upper hinge/edge details",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.3.4",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Door gaps and gasket relationships",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.4.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Beige glass finish",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.4.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dark metal/plastic case",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.4.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Glass reflection/transmission",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "closed.4.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Consistent material separation",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.1.1",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Four half-width upper shelf planes",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.1.2",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Left stacked produce and right tall fresh drawer",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.1.3",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Three freezer storage levels per side",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.1.4",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Dual automatic ice makers",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.2.1",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Three upper door baskets per side",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.2.2",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Three lower door baskets per side",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.2.3",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Independent main vs outer MagicSpace hierarchy",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.2.4",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Inner liners and gaskets",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.3.1",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Upper main0..135 official range",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.3.2",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Nested parent motion and bounded other limits",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.3.3",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Multiple full doors and outer covers together",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.3.4",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Drawer/door relationships",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.4.1",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Metal fresh rear and lighting",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.4.2",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Transparent shelf/basket materials",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.4.3",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "UV filter/control and cooling vents",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    },
+    {
+      "id": "open.4.4",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Actual exported-file visual review",
+      "fulfillment": null,
+      "evidence": "Pending revised actual-GLB comparison"
+    }
+  ],
+  "scores": {
+    "closed": null,
+    "open": null
+  },
+  "target_each": 90,
+  "physical_accuracy_percent": null,
+  "method": "Fixed32-item official-reference review; unreviewed items are not assigned a pass score",
+  "status": "WIP: baseline defects inspected; actual revision pending"
+}

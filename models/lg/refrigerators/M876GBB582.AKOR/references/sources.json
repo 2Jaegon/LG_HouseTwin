@@ -1,0 +1,94 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+  "support_url": "https://www.lge.co.kr/support/product-M876GBB582",
+  "manual": [
+    {
+      "path": "references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+      "exact_support_linked": true
+    }
+  ],
+  "gallery": [
+    {
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "sha256": "77859253a35dc3a432c8726c31933dc63323e810d7d27ee3a3ddb8d7527fde2d",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/01_medium01.jpg",
+      "sha256": "52024306a36d9a3f7a13695d473f719b53493ec4f606c9c6eabb4df33ca07a72",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/02_medium02.jpg",
+      "sha256": "20d50d5355596232e867d0807b070411215e94e4d2563a994f7ed15facfcf873",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/03_medium03.jpg",
+      "sha256": "cb38fffaed19a983cddb6c5bb14a2c711aa615b7d87549bc30275aa6f17fa0dc",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/04_medium04.jpg",
+      "sha256": "e4428c45e02e3e7f521cd81dba73b067e5491a693e43b30480c841eb36378a8f",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/05_medium05.jpg",
+      "sha256": "c58e1e9de4daa0dde50cc7ad1ce805c8b4c4227db808d5384c6e2238074a8e95",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/06_medium06.jpg",
+      "sha256": "b638e3353b524e90dba7e294f9c5a0519984a4efc860e35c90ee49eac8169e70",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/07_medium07.jpg",
+      "sha256": "9b0dbcd2a06e4c923ef03d2b4bf7e2da388976e098b7f51a2464a1ec66b56ba9",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/08_medium08.jpg",
+      "sha256": "4654478e03d5f5098a1cc98da8e2e22c7354108414402e7e4995cb5a9e890307",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/09_medium09.jpg",
+      "sha256": "b4da984642c76f7264dc849eb8982f7871dd9435014349202ae23ed07169c6a0",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/10_medium10.jpg",
+      "sha256": "dca1771de5ac3d077308fadf3334cbd72464110ab536cbd566c1f3ecfe2cd6ee",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/11_medium11.jpg",
+      "sha256": "8e7ffd6f802ee0c16e175770dfeae2c1e2c57fba901c39dfd79fe76906afd8d6",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/12_medium12.jpg",
+      "sha256": "0ea8dd45725c692e45f17e0e26489c3a6adb9e614c0be45e7e04df8e8ac1c5bd",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/13_medium13.jpg",
+      "sha256": "e5848d12148a53c4502f4aaa9f442f2bdf0d15e6db0662d242546c89e66116d7",
+      "review_status": "pending_individual_review"
+    },
+    {
+      "path": "references/gallery/14_m876gbb582.akor_2p.jpg",
+      "sha256": "a7848f4a20564eddf6a14450f1200f94c9eb2ad5426e309d0d07ec6efbe69a83",
+      "review_status": "pending_individual_review"
+    }
+  ],
+  "official_upper_maximum_deg": 135,
+  "upper_value_scope": "refrigerator compartment, exact official product specification",
+  "official_lower_maximum_deg": null,
+  "official_magicspace_maximum_deg": null
+}
