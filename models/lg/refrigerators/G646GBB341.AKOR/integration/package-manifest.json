@@ -2,22 +2,31 @@
   "sku": "G646GBB341.AKOR",
   "official_upper_maximum_deg": 110,
   "official_lower_maximum_deg": null,
+  "web_motion_ready": true,
+  "actual_r160_browser_verified": true,
+  "numeric_factory_linkage_verified": false,
+  "interior_design_accepted_by_user": true,
   "production_deployed": false,
   "files": [
     {
       "path": "web/G646GBB341-interactive.glb",
-      "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
-      "bytes": 8359024
+      "sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+      "bytes": 8370996
     },
     {
       "path": "web/G646GBB341-closed.glb",
-      "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e",
-      "bytes": 8352696
+      "sha256": "cfd591e65107dc9b60ce14ff17ac01671d2cdc0b9d887c06269350798bff3a55",
+      "bytes": 8352688
     },
     {
       "path": "metadata/parts-motion.json",
-      "sha256": "6974d1d700b9d6b7bb020f2ae16a7d51de221d9adc3515c396d1a3b82fc3af29",
-      "bytes": 190520
+      "sha256": "37ce4cbcdec91d85dd318637671fae34bde08605755e92ec6284978e0a1cef89",
+      "bytes": 194966
+    },
+    {
+      "path": "metadata/hinge-motion.json",
+      "sha256": "032e90d44eff0b0996a62924b142e82edd7fa482b67248644e152639fdc73665",
+      "bytes": 3803
     },
     {
       "path": "metadata/materials.json",
@@ -25,19 +34,24 @@
       "bytes": 5064
     },
     {
+      "path": "references/installation/motion-research.json",
+      "sha256": "b5ca82a064935d289e1d9f2bd18d453bf5d6fd4a7ba75ddeac92b94d63b6c3b1",
+      "bytes": 4921
+    },
+    {
       "path": "qa/checklist.json",
-      "sha256": "8e71b9ab9db8fef101729e4d3d08df745972f56a3b707510d904f8ee8bdf863a",
-      "bytes": 14742
+      "sha256": "67f0d1a5b09a50350d4995430310daced177e3e95d65b27d040dd31c2aef3d1c",
+      "bytes": 14860
     },
     {
       "path": "qa/refinement-review.json",
-      "sha256": "432a9e5b9d69bf0f83bdfb51db20c70f59e13e725da3bc487479a06a6ed0e131",
-      "bytes": 1971
+      "sha256": "641707c3b62207cd74060f797a816c0a6085689aecafa67bd18813b69ab250a8",
+      "bytes": 2350
     },
     {
       "path": "qa/delivery-audit.json",
-      "sha256": "c27fcac4b347f1baeb6ff44d565d496ce192366e76da383809ad5b54fd1f311a",
-      "bytes": 421
+      "sha256": "132fa2018199adc1f7f8ff9f09636b86a3148ba1f310c3ff66b5ad6b13558b88",
+      "bytes": 712
     },
     {
       "path": "qa/cad-sync-status.json",
@@ -46,23 +60,48 @@
     },
     {
       "path": "qa/controller-regression.json",
-      "sha256": "12ad6b3f711859b58b3f7b09fab4f8d108e6ff3489b359d63f3fe4651ef7b116",
+      "sha256": "c3d7faaa91803f12a472fc871b4b7cc8ca6133d8fc50f5982894cf106f0dc70e",
       "bytes": 733
     },
     {
       "path": "qa/host-r160-compatibility.json",
-      "sha256": "e999a552aebafe22fd0bd5eaab4e9d736bdd4913a410518ebb26e64a95444ad6",
+      "sha256": "2003360ec13b47ff49c3c31a63d21eed7b40fff5437dc4c013dc76606425e710",
       "bytes": 1078
     },
     {
       "path": "qa/viewer-door-regression.json",
-      "sha256": "4bd903541cd26c5d52a8a634b56e390a1d009c841c9678aac10b792a7cdcbd6c",
-      "bytes": 10921
+      "sha256": "aeea8302dbbf33652cbed50554a6d2624235e1afd429397090ffc89266f983f4",
+      "bytes": 15189
     },
     {
       "path": "qa/viewer-review.json",
-      "sha256": "9cc0a9071f2ef480f20afb7e175e0d11d125d83bf72f69e7b59c85061295bb4a",
-      "bytes": 1495
+      "sha256": "1d241720c74b2f77ead5030196f599852e4f0d1936f40dd56fda7015064301f3",
+      "bytes": 1952
+    },
+    {
+      "path": "qa/viewer-r160-observations.json",
+      "sha256": "3672d8f149a6d6cf245a16239db0b7c185ff35a94f340ae313a97cb9520b6fed",
+      "bytes": 11045
+    },
+    {
+      "path": "qa/viewer-r160-closed.jpg",
+      "sha256": "bf093cdd1e67fb3f3659564e0102d90c5449c0bcab2599a435b935444e1cb114",
+      "bytes": 58304
+    },
+    {
+      "path": "qa/viewer-r160-open.jpg",
+      "sha256": "ac6d5d5a31ce5806d9ef5a9f6afe442f35aa187878e132c285872f0dd91eb109",
+      "bytes": 81146
+    },
+    {
+      "path": "qa/viewer-r160-rotated.jpg",
+      "sha256": "fdfa4fbdd2b8aaadef1d83b691bc1e7b949ecb2f01a3235ed9959398dc6151c3",
+      "bytes": 68524
+    },
+    {
+      "path": "qa/installation-motion.json",
+      "sha256": "b2a6f43352939e6b97b762ec4316979bdd3f9a12efdda12bece0f3606f21c3ae",
+      "bytes": 1430
     },
     {
       "path": "qa/kinematic-clearance.json",
@@ -71,8 +110,13 @@
     },
     {
       "path": "integration/g646-controller.mjs",
-      "sha256": "02f2edc2c2ef4a1f96a3a8b7da98c0660180d10be45944b3e72ce082f01dcac9",
-      "bytes": 4792
+      "sha256": "fa35db40885936fb6a080a71fefd69033ffc594e613fd2552a1a316f8513c56b",
+      "bytes": 4885
+    },
+    {
+      "path": "integration/g646-kinematics.mjs",
+      "sha256": "9c49ef1997caac9517afae680dadeed85082df6ef52cb5036c36ecf5f079916f",
+      "bytes": 1129
     },
     {
       "path": "integration/housetwin-index-entry.json",
@@ -81,13 +125,13 @@
     },
     {
       "path": "integration/README.md",
-      "sha256": "e39e3fbeb1f68d7f64c8a1c9b5b0c65555373e3d9ce37735571a9119ef9d16c5",
-      "bytes": 5464
+      "sha256": "f72ae42d31dac92e039543e149898f322f63a95d3e6c90ef5aaa75aed118478b",
+      "bytes": 6763
     },
     {
       "path": "integration/WEB-DEVELOPER-KO.md",
-      "sha256": "d6021a7d2a4a4c1fdcf9619b58ea952efec324c99249f3114cc189e32f14d1b7",
-      "bytes": 4066
+      "sha256": "fc68641479513a7034af8c7099c84f4a3b5ccad4fbc7bac4ef04386313543f0b",
+      "bytes": 6051
     }
   ],
   "review_scores": {
@@ -96,7 +140,6 @@
   },
   "overall_complete": false,
   "pending_gates": [
-    "independent_viewer",
     "official_all_door_ranges"
   ]
 }

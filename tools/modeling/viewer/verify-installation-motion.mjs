@@ -15,7 +15,7 @@ for(const[id,d]of Object.entries(spec.hinges)){
   if(deg<=90)maxEarly=Math.max(maxEarly,side);
   for(const name of d.baseline)for(const wall of fixed){const mesh=g.scene.getObjectByName(name);if(mesh.isMesh&&obb(mesh).intersectsOBB(obb(wall),-1e-6))intersections.push({door:id,deg,moving:name,fixed:wall.name});}
  }
- const open=box(d.baseline);results.push({door:id,maximum_side_projection_0_to_90_mm:maxEarly,side_projection_110_mm:(left?closed.min.x-open.min.x:open.max.x-closed.max.x)*1000,forward_from_rear_line_110_mm:(open.max.z-closed.min.z)*1000,lower_official_maximum:d.official_max_deg});
+ const open=box(d.baseline);results.push({door:id,maximum_side_projection_0_to_90_mm:maxEarly,side_projection_110_mm:(left?closed.min.x-open.min.x:open.max.x-closed.max.x)*1000,forward_from_rear_line_110_mm:(open.max.z-closed.min.z)*1000,official_maximum_deg:d.official_max_deg});
 }
 c.dispose();
 assert.equal(intersections.length,0,'Door overlaps source cabinet jamb');

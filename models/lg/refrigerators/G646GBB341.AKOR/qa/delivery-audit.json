@@ -1,11 +1,17 @@
 {
   "passed": true,
-  "interactive_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
-  "controller_sha256": "02f2edc2c2ef4a1f96a3a8b7da98c0660180d10be45944b3e72ce082f01dcac9",
+  "interactive_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+  "controller_sha256": "fa35db40885936fb6a080a71fefd69033ffc594e613fd2552a1a316f8513c56b",
+  "kinematics_sha256": "9c49ef1997caac9517afae680dadeed85082df6ef52cb5036c36ecf5f079916f",
   "all_render_source_hashes_current": true,
   "blend_reopen_hash_current": true,
   "shared_part_ids": 345,
   "serialized_animation_clips": 15,
+  "actual_final_r160_browser_verified": true,
+  "guide_endpoint_verified": true,
+  "lower_official_maximum_deg": null,
+  "numerical_factory_linkage_verified": false,
+  "web_motion_ready": true,
   "production_deployed": false,
   "overall_completion": false
 }

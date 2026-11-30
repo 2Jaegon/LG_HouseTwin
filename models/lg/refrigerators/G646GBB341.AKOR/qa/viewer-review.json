@@ -1,26 +1,43 @@
 {
   "date": "2026-11-30",
-  "url": "http://127.0.0.1:8766/tools/modeling/viewer/",
-  "observed_UI_engine": "Three.js r180, before final freezer-front material adjustment",
+  "url": "http://127.0.0.1:8767/tools/modeling/viewer/",
+  "observed_UI_engine": "Three.js r160",
+  "current_viewer_engine": "Three.js r160",
+  "current_asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+  "final_r160_browser_screen_verified": true,
   "UI_observed": [
-    "All four doors open outward to bounded 110 degrees",
-    "Repeated full-open input stays at 110",
-    "One upper door closes while other three remain open",
-    "Upper-left produce drawer full pullout",
-    "Closing associated door first retracts the drawer",
-    "Reset closes all doors and drawers",
-    "KnockOn on/off and timed automatic off observed"
+    "Actual final interactive GLB SHA-256 matches the file on disk",
+    "Animated all-open and all-close reach bounded endpoints",
+    "All four doors independently set to 55 degrees",
+    "Five repeated all-open clicks remain at 110",
+    "Lower Home/ArrowLeft clamps at zero and End/ArrowRight clamps at 110",
+    "Root yaw 90/180/270 preserves local door transforms; animated close at yaw270 returns zero",
+    "Canvas orbit drag changes camera, without rotating doors beyond limits",
+    "Static open and closed GLBs load and interactive GLB reloads",
+    "Upper-left produce drawer full pullout then automatic retraction on closing its door",
+    "KnockOn on and timed automatic off observed",
+    "Final reset returns all four doors to zero"
   ],
-  "UI_proof": "qa/viewer-r180-interaction-check.jpg",
-  "current_viewer_engine": "Three.js r160, pinned to match the public target app",
-  "current_asset_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
-  "current_r160_node_checks": "qa/host-r160-compatibility.json and controller-regression.json: actual asset load, two placements, root yaw, all doors/drawers and material isolation passed",
-  "final_r160_browser_screen_verified": false,
-  "reason": "Computer-use helper service_info and state queries timed out after reconnect; no successful final r160 screen observation",
+  "UI_proof": [
+    {
+      "path": "qa/viewer-r160-closed.jpg",
+      "sha256": "bf093cdd1e67fb3f3659564e0102d90c5449c0bcab2599a435b935444e1cb114"
+    },
+    {
+      "path": "qa/viewer-r160-open.jpg",
+      "sha256": "ac6d5d5a31ce5806d9ef5a9f6afe442f35aa187878e132c285872f0dd91eb109"
+    },
+    {
+      "path": "qa/viewer-r160-rotated.jpg",
+      "sha256": "fdfa4fbdd2b8aaadef1d83b691bc1e7b949ecb2f01a3235ed9959398dc6151c3"
+    }
+  ],
+  "structured_observations": "qa/viewer-r160-observations.json",
+  "console_warnings_errors_observed": [],
   "production_deployed": false,
   "not_claimed": [
-    "Final r160 rendered appearance or live website integration acceptance",
-    "Official lower door maximum or validated compound hinge path",
-    "Every drawer manually tested in the UI; all ten are covered by current actual-GLB controller tests"
+    "Official independent lower-door maximum or manufacturer numerical linkage dimensions",
+    "Live production/shared-room acceptance",
+    "Manual UI test of every drawer; all ten are covered by actual-file controller tests"
   ]
 }

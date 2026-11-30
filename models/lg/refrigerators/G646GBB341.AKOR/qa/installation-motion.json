@@ -6,28 +6,28 @@
       "maximum_side_projection_0_to_90_mm": 0.000029802322387695312,
       "side_projection_110_mm": 134.9999999999999,
       "forward_from_rear_line_110_mm": 442.00000000000017,
-      "lower_official_maximum": 110
+      "official_maximum_deg": 110
     },
     {
       "door": "door_upper_right",
       "maximum_side_projection_0_to_90_mm": 0.000029802322387695312,
       "side_projection_110_mm": 134.76503786181215,
       "forward_from_rear_line_110_mm": 442.00000000000017,
-      "lower_official_maximum": 110
+      "official_maximum_deg": 110
     },
     {
       "door": "door_lower_left",
       "maximum_side_projection_0_to_90_mm": 1.1102230246251565e-13,
       "side_projection_110_mm": 134.9999999999999,
       "forward_from_rear_line_110_mm": 442.00000000000017,
-      "lower_official_maximum": null
+      "official_maximum_deg": null
     },
     {
       "door": "door_lower_right",
       "maximum_side_projection_0_to_90_mm": 0.000029802322387695312,
       "side_projection_110_mm": 134.9999999999999,
       "forward_from_rear_line_110_mm": 442.00000000000017,
-      "lower_official_maximum": null
+      "official_maximum_deg": null
     }
   ],
   "source_jamb_envelope_intersections": [],

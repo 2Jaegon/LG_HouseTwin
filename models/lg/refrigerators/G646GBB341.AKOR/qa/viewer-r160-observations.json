@@ -1,0 +1,487 @@
+{
+  "date": "2026-11-30",
+  "url": "http://127.0.0.1:8767/tools/modeling/viewer/",
+  "method": "Actual UI actions via CUA; states read from visible DOM backed by loaded GLB nodes",
+  "events": [
+    {
+      "test": "individual-55-and-lower-clamps",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 0,
+        "camera": [
+          0,
+          0.96,
+          4.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": -55,
+            "position_m": [
+              -0.401436,
+              0.86,
+              0.314565
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.027,
+              0.2885
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.027,
+              0.304819
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "product-yaw-90-preserves-individual-doors",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 90,
+        "camera": [
+          2.5,
+          2.2,
+          3.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": -55,
+            "position_m": [
+              -0.401436,
+              0.86,
+              0.314565
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.027,
+              0.2885
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.027,
+              0.304819
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "root-yaw-180-open",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 180,
+        "camera": [
+          2.5,
+          2.2,
+          3.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": -110,
+            "position_m": [
+              -0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": -110,
+            "position_m": [
+              -0.373545,
+              0.027,
+              0.304819
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.027,
+              0.304819
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "root-yaw-270-animated-close",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 270,
+        "camera": [
+          2.5,
+          2.2,
+          3.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.027,
+              0.2885
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.027,
+              0.2885
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "other-three-independent-55",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 0,
+        "camera": [
+          2.5,
+          2.2,
+          3.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 55,
+            "position_m": [
+              0.401436,
+              0.86,
+              0.314565
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": -55,
+            "position_m": [
+              -0.401436,
+              0.027,
+              0.314565
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 55,
+            "position_m": [
+              0.401436,
+              0.027,
+              0.314565
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "static-open-file-loaded",
+      "state": {
+        "three": "160",
+        "kind": "open",
+        "asset_sha256": "675deff8209c7528b42fe255e5dae603ac7cfed9b46443839be5822f5d4a9ed3",
+        "root_yaw_deg": 0,
+        "camera": [
+          2.5,
+          2.2,
+          3.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": -110,
+            "position_m": [
+              -0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": -110,
+            "position_m": [
+              -0.373545,
+              0.027,
+              0.304819
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.027,
+              0.304819
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "canvas-orbit-drag",
+      "state": {
+        "three": "160",
+        "kind": "open",
+        "asset_sha256": "675deff8209c7528b42fe255e5dae603ac7cfed9b46443839be5822f5d4a9ed3",
+        "root_yaw_deg": 0,
+        "camera": [
+          3.654,
+          3.135,
+          -2.022
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": -110,
+            "position_m": [
+              -0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.86,
+              0.304819
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": -110,
+            "position_m": [
+              -0.373545,
+              0.027,
+              0.304819
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 110,
+            "position_m": [
+              0.373545,
+              0.027,
+              0.304819
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "static-closed-file-loaded",
+      "state": {
+        "three": "160",
+        "kind": "closed",
+        "asset_sha256": "cfd591e65107dc9b60ce14ff17ac01671d2cdc0b9d887c06269350798bff3a55",
+        "root_yaw_deg": 0,
+        "camera": [
+          0,
+          0.96,
+          4.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.027,
+              0.2885
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.027,
+              0.2885
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "interactive-after-drawer-auto-retract-and-knockon",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 0,
+        "camera": [
+          0,
+          0.96,
+          4.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.027,
+              0.2885
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.027,
+              0.2885
+            ]
+          }
+        }
+      }
+    },
+    {
+      "test": "final-reset",
+      "state": {
+        "three": "160",
+        "kind": "interactive",
+        "asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+        "root_yaw_deg": 0,
+        "camera": [
+          0,
+          0.96,
+          4.8
+        ],
+        "actual_doors": {
+          "door_upper_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_upper_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.86,
+              0.2885
+            ]
+          },
+          "door_lower_left": {
+            "yaw_deg": 0,
+            "position_m": [
+              -0.4555,
+              0.027,
+              0.2885
+            ]
+          },
+          "door_lower_right": {
+            "yaw_deg": 0,
+            "position_m": [
+              0.4555,
+              0.027,
+              0.2885
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

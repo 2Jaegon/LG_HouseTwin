@@ -19,11 +19,15 @@
     "open.vents": "UV panel, ceiling vents, vertical duct and side control positions match 03/05; fine vent profiles/icons are simplified.",
     "open.ice": "Tray is in the left upper freezer bin with two-row cell geometry; cell count/radii and fine lip details are photo reconstruction estimates."
   },
-  "assets_sha256": {
+  "overall_complete": false,
+  "reason": "Only manufacturer independent freezer stop angle and numerical internal linkage evidence remain unresolved; actionable web motion and r160 UI work finished",
+  "review_scope": "Historical interior visual review retained without rescoring; user accepts existing design",
+  "interior_design_accepted_by_user": true,
+  "current_motion_review": "qa/viewer-review.json",
+  "current_asset_sha256": "bc0ac98bf5be230c9bc670f447128a32116cee045c541a51cbc91905ee2c7318",
+  "historical_assets_sha256": {
     "web/G646GBB341-interactive.glb": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
     "qa/closed-front.png": "94fe8339220dfcfd402e1d95421653f78aa0cc68bf498d170eac4a3c343b3528",
     "qa/open-front.png": "d1001c5f525c78cd93b9c3c73ad5abf6abe68bafc0b305fb4fe3673bce3569f4"
-  },
-  "overall_complete": false,
-  "reason": "All-door official angle gate unresolved; lower maximum and compound hinge are not established"
+  }
 }

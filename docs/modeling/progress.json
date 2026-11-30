@@ -4,25 +4,29 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "motion_implemented_final_browser_evidence_pending",
+      "status": "web_motion_ready_with_official_data_limit",
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
       "complete": false,
       "verified_operations": [
-        "All four doors open outward at 55 degrees",
-        "All four doors stop at 110 degrees",
-        "Five repeated full-open clicks keep 110 degrees",
-        "End then ArrowRight remains 110; Home then ArrowLeft remains 0",
-        "One upper-left door closes independently while other doors remain open",
-        "Reset returns all doors to zero",
-        "Switching open and interactive GLBs is functional"
+        "Actual final interactive GLB SHA-256 matches the file on disk",
+        "Animated all-open and all-close reach bounded endpoints",
+        "All four doors independently set to 55 degrees",
+        "Five repeated all-open clicks remain at 110",
+        "Lower Home/ArrowLeft clamps at zero and End/ArrowRight clamps at 110",
+        "Root yaw 90/180/270 preserves local door transforms; animated close at yaw270 returns zero",
+        "Canvas orbit drag changes camera, without rotating doors beyond limits",
+        "Static open and closed GLBs load and interactive GLB reloads",
+        "Upper-left produce drawer full pullout then automatic retraction on closing its door",
+        "KnockOn on and timed automatic off observed",
+        "Final reset returns all four doors to zero"
       ],
       "remaining": [
-        "Archive final r160 browser UI evidence and developer package",
-        "Manufacturer evidence: independent freezer maximum and numerical internal hinge geometry remain unpublished"
+        "Manufacturer confirmation: independent G646 freezer maximum opening angle",
+        "Manufacturer numerical linkage geometry/intermediate motion law, if engineering-level fidelity is required"
       ],
-      "last_completed_stage": "Guide-constrained translating/rotating BLEND/GLB and controller; source reopen, serialized path/mullion parity, actual r160 loader and cabinet envelope checks passed",
+      "last_completed_stage": "Final actual GLB opened/closed, four independent doors, product yaw and camera orbit verified in real r160 browser; current-source reimport and guide envelope checks passed",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
@@ -61,7 +65,7 @@
           "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
         }
       ],
-      "next_resume": "Finish final r160 UI evidence and web package; do not continue interior micro-detail design",
+      "next_resume": "No further interior design work. On new official freezer/hinge evidence, update lower official maximum and motion profile, rerun actual-file/r160 UI checks and push a new stage.",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -78,7 +82,9 @@
         "guide_path_profile": "metadata/hinge-motion.json",
         "official_numeric_hinge_geometry": false,
         "all_four_serialized_translation_parity": true,
-        "source_jamb_envelope_intersections": 0
+        "source_jamb_envelope_intersections": 0,
+        "guide_endpoint_verified": true,
+        "numerical_factory_linkage_verified": false
       },
       "source_parity": {
         "shared_parts": 345,
@@ -99,8 +105,8 @@
         "production_deployed": false,
         "local_zip": "output/lg-fridge-refined-20261130/G646GBB341-web-handoff.zip",
         "viewer_package_three_revision": 160,
-        "last_observed_browser_revision": 180,
-        "browser_r160_final_screen": "Not verified: computer-use helper timed out; r160 GLB loading/controller Node tests passed"
+        "last_observed_browser_revision": 160,
+        "browser_r160_final_screen": "Verified actual final GLB hash and open/close/root/camera rotation; qa/viewer-review.json"
       },
       "refined_outputs": [
         {
@@ -133,12 +139,12 @@
         "internal_design": "User accepted prior 0cab1f2 level; preserve current finer source but do not continue interior micro-detail work",
         "rollback": false,
         "remaining_work": [
-          "official opening/hinge source review",
-          "bounded motion and serialized GLB/source parity",
-          "actual r160 browser open/close and rotate",
-          "web handoff and staged commit/push"
+          "Manufacturer confirmation: independent G646 freezer maximum opening angle",
+          "Manufacturer numerical linkage geometry/intermediate motion law, if engineering-level fidelity is required"
         ]
-      }
+      },
+      "web_motion_ready": true,
+      "interior_design_accepted_by_user": true
     }
   }
 }

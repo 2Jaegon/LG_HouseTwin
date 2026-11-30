@@ -9,6 +9,11 @@ asset=m/'web/G646GBB341-interactive.glb';raw=asset.read_bytes();n=struct.unpack_
 for file in ['controller-regression.json','host-r160-compatibility.json','viewer-door-regression.json']:
  q=read(m/'qa'/file);assert q['passed'];assert q['asset_sha256']==sha(asset),file
 controller_sha=sha(m/'integration/g646-controller.mjs')
+ui=read(m/'qa/viewer-review.json');assert ui['final_r160_browser_screen_verified']
+assert ui['current_asset_sha256']==sha(asset)
+assert ui['observed_UI_engine']=='Three.js r160'
+for proof in ui['UI_proof']:assert sha(m/proof['path'])==proof['sha256']
+installation=read(m/'qa/installation-motion.json');assert installation['passed'] and installation['asset_sha256']==sha(asset)
 assert all(read(m/'qa'/f)['controller_sha256']==controller_sha for f in ['controller-regression.json','host-r160-compatibility.json'])
 for pose in ['closed','open','upper-open']:
  q=read(m/'qa'/f'{pose}-render-config.json');assert q['source_sha256']==sha(m/q['source_glb']),pose
@@ -34,5 +39,5 @@ for path in [*sorted((m/'source/v2').glob('*')),*sorted((m/'web').glob('*.glb'))
  if path.suffix not in ['.f3d','.step','.blend','.glb']:continue
  outputs.append({'path':str(path.relative_to(r)).replace('\\','/'),'bytes':path.stat().st_size,'sha256':sha(path)})
 x['outputs']=outputs;x['refined_outputs']=[v for v in outputs if not v['path'].endswith(('.f3d','.step'))];dump(r/'docs/modeling/progress.json',p)
-result={'passed':True,'interactive_sha256':sha(asset),'controller_sha256':controller_sha,'all_render_source_hashes_current':True,'blend_reopen_hash_current':True,'shared_part_ids':len(parts),'serialized_animation_clips':len(g.get('animations',[])),'production_deployed':False,'overall_completion':False}
+result={'passed':True,'interactive_sha256':sha(asset),'controller_sha256':controller_sha,'kinematics_sha256':sha(m/'integration/g646-kinematics.mjs'),'all_render_source_hashes_current':True,'blend_reopen_hash_current':True,'shared_part_ids':len(parts),'serialized_animation_clips':len(g.get('animations',[])),'actual_final_r160_browser_verified':True,'guide_endpoint_verified':True,'lower_official_maximum_deg':None,'numerical_factory_linkage_verified':False,'web_motion_ready':True,'production_deployed':False,'overall_completion':False}
 dump(m/'qa/delivery-audit.json',result);print(json.dumps(result))

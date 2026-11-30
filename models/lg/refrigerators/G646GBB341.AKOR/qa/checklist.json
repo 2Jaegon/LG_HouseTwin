@@ -251,7 +251,7 @@
       "criterion": "upper-only official pose",
       "reference_image_prefix": "03",
       "fulfillment": 0.5,
-      "evidence": "Upper-only zero/110-degree states agree with the official upper range. The compound hinge translation and exact photo camera are unverified."
+      "evidence": "Official upper zero/110-degree endpoints retained. G646 guide envelope matched by virtual translation/rotation; numerical factory linkage and exact photo camera remain unverified."
     },
     {
       "id": "open.all_pose",
@@ -330,9 +330,10 @@
     "door_types_features": true,
     "editable_sources": true,
     "final_glb_motion": true,
-    "independent_viewer": false,
+    "independent_viewer": true,
     "official_all_door_ranges": false,
-    "source_detail_parity": true
+    "source_detail_parity": true,
+    "guide_path_envelope": true
   },
   "review_date": "2026-11-30",
   "scores": {
@@ -340,13 +341,14 @@
     "open": 91.25
   },
   "target_each": 90,
-  "status": "Visual checklist >=90 each; WIP official lower-angle/compound-hinge evidence outstanding",
+  "status": "Accepted interior design; final r160 web motion verified; only manufacturer lower-angle/hinge-data gate remains",
   "hard_gate_limits": [
-    "Upper limit is officially 110 degrees; lower 110 is a provisional software cap. Complete official opening-angle agreement is not verified.",
-    "Actual Zero Clearance compound hinge translation is unverified.",
-    "Small edge radii, drawer travel and material RGB are photo estimates.",
-    "Visual scores do not override the unresolved official-angle gate or imply physical manufacturing accuracy.",
-    "Browser door/drawer/KnockOn controls were observed at r180 before the final freezer-front material change. Current r160 Node asset/controller checks pass, but its final browser screen recheck was blocked by the computer-use helper timeout."
+    "Upper 110 degrees is official; lower 110 is a software cap, independent official lower maximum remains unconfirmed.",
+    "G646 installation endpoint is matched by a derived virtual two-axis display path; numerical factory linkage geometry and intermediate angle law are not published.",
+    "Fine interior design is accepted at the prior level by user scope override; scores are historical reference checklist assessments, not physical accuracy.",
+    "Actual r160 browser UI, current asset hash, open/close and root/camera rotation are verified; no production deployment."
   ],
-  "review_method": "Agent visual checklist assessment against official photos; not independent certification, pixel similarity or measured physical accuracy"
+  "review_method": "Agent visual checklist assessment against official photos; not independent certification, pixel similarity or measured physical accuracy",
+  "interior_design_accepted_by_user": true,
+  "scores_carried_forward_without_regrading": true
 }

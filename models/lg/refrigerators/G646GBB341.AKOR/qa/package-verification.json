@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "archive_sha256": "a2fa5c31034cd2526dcbc6c9591a95a8d4228ce6b4b1db8a58019a39ca6944c7",
-  "archive_bytes": 5724695,
-  "verified_entries": 18,
+  "archive_sha256": "75132379a9096741345a391b17366f8af04d1991155306173f93429d30e27008",
+  "archive_bytes": 5903366,
+  "verified_entries": 26,
   "manifest_has_all_file_hashes": true,
   "current_canonical_files_match_archive": true,
   "original_handoff_zip_included": false,
