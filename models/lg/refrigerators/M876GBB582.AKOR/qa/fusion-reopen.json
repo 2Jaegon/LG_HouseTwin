@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "archive_reopened": true,
+  "source_sha256": "db886b51d76e1a2032a3a0280d999546b09af1b0519388a8e69c4f53292e88bf",
+  "step_sha256": "a76b7e156da41e928d6e5210e083d471db4389147f86201b1e0012cbf3d4c591",
+  "body_count": 292,
+  "shared_parts_checked": 272,
+  "bounds_tolerance_mm": 0.05,
+  "parameter_edit_revert": true,
+  "source_overwritten_by_QA": false,
+  "timeline_issues": [],
+  "status": "Closed geometry/source verified; material/animation and visual approval are separate"
+}

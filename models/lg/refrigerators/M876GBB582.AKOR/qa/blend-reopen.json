@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "reopened_blend": true,
+  "source_sha256": "784673cdce7855a13c85ec11c2f398bdb2eea4a19c55c6037c0aa8cda6445e4d",
+  "mesh_objects": 292,
+  "shared_parts_checked": 272,
+  "door_nodes": 6,
+  "drawer_nodes": 9,
+  "source_actions": 16,
+  "vertex_edit_revert_in_memory": true,
+  "test_saved_over_source": false,
+  "scope": "Editable source and shared closed envelopes; not visual score or physical hinge certification"
+}

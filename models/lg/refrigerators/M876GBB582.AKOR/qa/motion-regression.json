@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "three_revision": "160",
+  "asset_sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+  "controller_sha256": "9076b28eecd0bd476123676dcfe49c63667ab52fffb3a5d27608c3860a9eb345",
+  "mesh_count": 292,
+  "animation_clips": 16,
+  "shared_parts_checked": 272,
+  "closed_whd_m": [
+    0.9140000343322754,
+    1.8600001335144043,
+    0.9180000424385071
+  ],
+  "nested_outer_doors_verified": true,
+  "independent_instances": true,
+  "root_yaw_preserved": true,
+  "drawers_tested": 9,
+  "door_clip_tests": [
+    {
+      "door": "door_upper_left",
+      "official_max_deg": 135,
+      "software_cap_deg": 135,
+      "passed": true
+    },
+    {
+      "door": "door_lower_left",
+      "official_max_deg": null,
+      "software_cap_deg": 135,
+      "passed": true
+    },
+    {
+      "door": "door_magic_left",
+      "official_max_deg": null,
+      "software_cap_deg": 110,
+      "passed": true
+    },
+    {
+      "door": "door_upper_right",
+      "official_max_deg": 135,
+      "software_cap_deg": 135,
+      "passed": true
+    },
+    {
+      "door": "door_lower_right",
+      "official_max_deg": null,
+      "software_cap_deg": 135,
+      "passed": true
+    },
+    {
+      "door": "door_magic_right",
+      "official_max_deg": null,
+      "software_cap_deg": 110,
+      "passed": true
+    }
+  ],
+  "hollow_body_rays": [
+    {
+      "x": 0,
+      "y": 1.5,
+      "first_body_z_m": -0.37800002098083496,
+      "passed": true
+    },
+    {
+      "x": -0.2,
+      "y": 0.4,
+      "first_body_z_m": -0.37800002098083496,
+      "passed": true
+    },
+    {
+      "x": 0.2,
+      "y": 0.4,
+      "first_body_z_m": -0.37800002098083496,
+      "passed": true
+    }
+  ],
+  "visual_scores_assigned": false,
+  "limits": [
+    "Lower/outer limits are software caps, not official stops",
+    "Fixed pivots are reconstructed, not factory hinge measurements",
+    "Interior is a WIP box-profile foundation; no90-point claim"
+  ]
+}

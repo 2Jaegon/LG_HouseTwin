@@ -3,11 +3,13 @@ from pathlib import Path
 import bpy, math, sys, json,hashlib
 from mathutils import Vector
 REPO=Path(__file__).resolve().parents[2]
-MODEL=REPO/'models/lg/refrigerators/G646GBB341.AKOR'
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['closed']
+sku=args[args.index('--sku')+1] if '--sku' in args else 'G646GBB341.AKOR'
+MODEL=REPO/'models/lg/refrigerators'/sku
+stem=sku.split('.')[0]
 pose=args[0]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(MODEL/'web'/f'G646GBB341-{pose}.glb'))
+bpy.ops.import_scene.gltf(filepath=str(MODEL/'web'/f'{stem}-{pose}.glb'))
 scene=bpy.context.scene
 scene.render.engine='CYCLES'; scene.cycles.samples=48;scene.cycles.use_denoising=True
 scene.render.resolution_x=900; scene.render.resolution_y=1000; scene.render.resolution_percentage=100
@@ -56,5 +58,5 @@ for name,loc in views:
 if any(flag in args for flag in ['--glass-test','--basket-test','--freezer-test']):
     print('Material experiments only; source GLB unchanged; not final QA renders')
     raise SystemExit
-(MODEL/'qa'/f'{pose}-render-config.json').write_text(json.dumps({'source_glb':f'web/G646GBB341-{pose}.glb','source_sha256':hashlib.sha256((MODEL/'web'/f'G646GBB341-{pose}.glb').read_bytes()).hexdigest(),'front_camera':{'projection':'perspective','lens_mm':74,'location_blender_m':[0,-5.1,1.22],'target_blender_m':[0,0,.95]},'other_views':'orthographic diagnostic views','lighting':'neutral white world, three area lights, matte black reflection card behind camera','baked_product_lighting':False,'notes':'Render rig is comparison-only and is never exported with the GLB'},indent=2)+'\n','utf-8')
+(MODEL/'qa'/f'{pose}-render-config.json').write_text(json.dumps({'source_glb':f'web/{stem}-{pose}.glb','source_sha256':hashlib.sha256((MODEL/'web'/f'{stem}-{pose}.glb').read_bytes()).hexdigest(),'front_camera':{'projection':'perspective','lens_mm':74,'location_blender_m':[0,-5.1,1.22],'target_blender_m':[0,0,.95]},'other_views':'orthographic diagnostic views','lighting':'neutral white world, three area lights, matte black reflection card behind camera','baked_product_lighting':False,'notes':'Render rig is comparison-only and is never exported with the GLB'},indent=2)+'\n','utf-8')
 print('QA_RENDERED_ACTUAL_GLB',pose)

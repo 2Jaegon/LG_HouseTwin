@@ -1,0 +1,21 @@
+{
+  "status": "WIP foundation, no90-point approval",
+  "retained_baseline_meshes": 20,
+  "new_shared_parts": 272,
+  "real_changes": [
+    "BodyCase hollow3compartments",
+    "Case top-drop120to24mm photo estimate",
+    "Main upper carrier portals",
+    "Real KnockOn aperture and physical glass",
+    "Nested left/right outer covers",
+    "Four half-width shelf planes,9drawers and12door baskets",
+    "Distinct mini-cube and craft-ice housings"
+  ],
+  "not_completed": [
+    "Fine basket/bin cross-sections",
+    "Exact hidden hinges and damping",
+    "Ice-machine detailed forms and labels",
+    "Final material calibration and fixed visual score"
+  ],
+  "source_and_actual_glb_verified": true
+}

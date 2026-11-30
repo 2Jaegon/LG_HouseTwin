@@ -172,7 +172,7 @@
       }
     },
     "M876GBB582.AKOR": {
-      "status": "baseline_intake_review_WIP",
+      "status": "interior_and_nested_doors_foundation_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -192,16 +192,69 @@
         "right outer KnockOn window",
         "direct-water mini-cube and craft ice in lower freezer"
       ],
-      "last_completed_stage": "Existing21-mesh closed source and Fusion parameters inspected; official photos/manual compared and32-item rubric frozen",
-      "next_resume": "Inspect baseline meshes/CAD and official open/MagicSpace pictures; modify existing source, do not generate a replacement generic box",
+      "last_completed_stage": "Existing b125 source revised: true hollow body/window,272 shared parts,6door nodes,9drawers,16clips; CAD/BLEND reopen and actual r160 loader checks passed",
+      "next_resume": "Actual r160 browser main-vs-MagicSpace/rotation check, then photo-profile refinement and fixed rubric scoring. No90-point completion claim yet.",
       "remaining": [
-        "baseline geometric and material review",
-        "closed exterior correction",
-        "open interior and nested door hierarchy",
-        "actual GLB export and independent r160 review",
-        "editable CAD/BLEND parity"
+        "Actual r160 browser controls and final screen review",
+        "Refine basket/drawer profiles, ice units, seals and control details against gallery09/11",
+        "Improve glass/light/render calibration",
+        "Resolve or explicitly retain model-specific lower/outer stop-angle uncertainty",
+        "Score closed/open fixed32-item rubric; target90 each not yet assessed"
       ],
-      "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json"
+      "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json",
+      "source_parity": {
+        "CAD_bodies": 292,
+        "GLB_meshes": 292,
+        "shared_parts": 272,
+        "closed_bounds_tolerance_mm": 0.05,
+        "verified": true
+      },
+      "motion": {
+        "upper_official_max_deg": 135,
+        "lower_official_max_deg": null,
+        "lower_software_cap_deg": 135,
+        "outer_official_max_deg": null,
+        "outer_software_cap_deg": 110,
+        "nested_parent_child": true,
+        "factory_hinge_geometry_verified": false
+      },
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.blend",
+          "bytes": 1639637,
+          "sha256": "784673cdce7855a13c85ec11c2f398bdb2eea4a19c55c6037c0aa8cda6445e4d"
+        },
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.f3d",
+          "bytes": 1330808,
+          "sha256": "db886b51d76e1a2032a3a0280d999546b09af1b0519388a8e69c4f53292e88bf"
+        },
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.step",
+          "bytes": 2220567,
+          "sha256": "a76b7e156da41e928d6e5210e083d471db4389147f86201b1e0012cbf3d4c591"
+        },
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-closed.glb",
+          "bytes": 2246316,
+          "sha256": "08f933724009c05223d161206fbeae8a61c49ec61b7ad65c661b67b700e501b8"
+        },
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-interactive.glb",
+          "bytes": 2256612,
+          "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753"
+        },
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-magic-open.glb",
+          "bytes": 2246368,
+          "sha256": "69cbb3909c3a48f0d068b84d10c5deedaea5f2350c09086df204442cbfbb19df"
+        },
+        {
+          "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-open.glb",
+          "bytes": 2246736,
+          "sha256": "2df44e93b3b7766ced4b1512a93b1ab4eac8455a011ad8c6255f41932ca5eb66"
+        }
+      ]
     }
   },
   "active_model": "M876GBB582.AKOR"
