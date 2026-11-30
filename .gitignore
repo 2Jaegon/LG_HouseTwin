@@ -15,3 +15,6 @@ tmp/
 __pycache__/
 *.pyc
 node_modules/
+
+# 로컬 개발 서버 설정 (이 PC 경로)
+.claude/launch.json

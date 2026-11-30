@@ -1,0 +1,28 @@
+{
+ "HouseTwin-LG-Induction-web-v01.zip": {
+  "files": 38,
+  "bytes": 1936399,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-Induction-source-v01.zip": {
+  "files": 14,
+  "bytes": 565109,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glb_external_uris": [],
+  "variants": [
+   "BEI3ANHLE.AKOR",
+   "BEI3ANBLE.AKOR",
+   "BEI3ANPLE.AKOR"
+  ],
+  "index_entry_files_exist": true
+ },
+ "opened_after_extract": {
+  "blend": "Blender 5.3 에서 풀어 둔 BLEND 열림. 객체 7, 인쇄 텍스처는 파일 안에 묶여 있음(외부 경로 없음). Blender 화면에서 variant 목록을 보려면 glTF 애드온 기본 설정의 Material Variants 를 켠다",
+  "glb": "풀어 둔 GLB 를 Blender 로 불러옴. 노드 7개 (CeramicGlass, ControlGlass, ControlSeam, FrontClips, GlassPrint, LowerBody, Screws)",
+  "f3d": "Fusion 에서 풀어 둔 F3D 열림. 부품 17, 편집 이력 67",
+  "step": "Fusion 에서 풀어 둔 STEP 열림. 부품 17"
+ }
+}

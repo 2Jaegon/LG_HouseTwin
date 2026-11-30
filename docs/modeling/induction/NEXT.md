@@ -1,8 +1,8 @@
 # 다음 작업
 
-- **지금 작업할 SKU:** BEI3ANHLE · BEI3ANBLE · BEI3ANPLE (형상 그룹 후보 `BEI3AN-E`, 대표 1종)
-- **열어야 할 파일:** `models/lg/induction/BEI3AN-E/web/BEI3AN-E.glb`, `models/lg/induction/BEI3AN-E/qa/glb-inspection.json`
-- **이어서 할 첫 작업:** `git worktree add <scratch>/jiye-web origin/jiye` 로 jiye 앱을 임시로 받고, 그 안의 `apps/web/models/products/`에 GLB와 index 항목(BEI3ANHLE·BLE·PLE)만 넣어 로컬로 띄운 뒤 선택→색상→배치→저장·새로고침을 확인한다. jiye에는 커밋하지 않는다.
+- **지금 작업할 SKU:** BEI3AN-E v01 전달 완료 (BEI3ANHLE·BLE·PLE). 다음은 설치 구성이 다른 모델 1종 — 후보 BEF3ANHLE (와이드존, 같은 580x520 계열) 또는 BEI3AMB4E (575x515, 다른 설명서 항목)
+- **열어야 할 파일:** `docs/modeling/induction/inventory.json` (다음 후보의 공식 URL), `tools/modeling/induction/` (BEI3AN-E 파이프라인을 복사해 시작)
+- **이어서 할 첫 작업:** 웹개발자 피드백을 먼저 확인하고, 다음 후보의 사용설명서 목록을 `searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾아 설치 항목을 읽는다.
 
 ## 재개할 때 먼저 확인
 1. `git log --oneline -5` (브랜치 `taeboshim`)와 `git status`

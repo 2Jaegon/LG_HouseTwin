@@ -1,0 +1,41 @@
+{
+ "models": {
+  "BEI3ANHLE": {
+   "file": "BEI3AN-E.glb",
+   "variant": "BEI3ANHLE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  },
+  "BEI3ANBLE": {
+   "file": "BEI3AN-E.glb",
+   "variant": "BEI3ANBLE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  },
+  "BEI3ANPLE": {
+   "file": "BEI3AN-E.glb",
+   "variant": "BEI3ANPLE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  }
+ },
+ "replaces": {
+  "BEI3ANHLE": "BEI3AN-10bcf3.glb (기존 전달본) → BEI3AN-E.glb. 키·variant·layout·bbox_mm 는 그대로",
+  "BEI3ANBLE": "BEI3AN-10bcf3.glb (기존 전달본) → BEI3AN-E.glb. 키·variant·layout·bbox_mm 는 그대로",
+  "BEI3ANPLE": "BEI3AN-10bcf3.glb (기존 전달본) → BEI3AN-E.glb. 키·variant·layout·bbox_mm 는 그대로"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 세 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEI3AN-E.glb"
+}
