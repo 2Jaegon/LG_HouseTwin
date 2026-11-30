@@ -5,9 +5,10 @@ const g=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.by
 const size=new T.Box3().setFromObject(a).getSize(new T.Vector3());assert(size.toArray().every((v,i)=>Math.abs(v-[.914,1.863,.709][i])<.001),JSON.stringify(size));
 for(const p of spec.parts){const box=new T.Box3().setFromObject(a.getObjectByName(p.id)),actual=[...box.min.toArray(),...box.max.toArray()],expected=[p.lo[0],p.lo[2],-p.hi[1],p.hi[0],p.hi[2],-p.lo[1]].map(v=>v/1000);assert(Math.max(...actual.map((v,i)=>Math.abs(v-expected[i])))<.00005,p.id);}
 const without=a.clone(true);for(const side of['left','right'])without.remove(without.getObjectByName('rear_handle_'+side));const noHandle=new T.Box3().setFromObject(without).getSize(new T.Vector3());assert(Math.abs(noHandle.z-.698)<.001,JSON.stringify(noHandle));
-const report={passed:true,stage:spec.stage,three_revision:T.REVISION,asset_sha256:sha(raw),mesh_count:meshes,shared_parts_checked:spec.parts.length,closed_whd_m:size.toArray(),without_rear_handle_whd_m:noHandle.toArray(),physical_accuracy_percent:null};
+g.scene.updateMatrixWorld(true);const body=g.scene.getObjectByName('Body'),rays=[];for(const y of[1.5,.7,.3]){const ray=new T.Raycaster(new T.Vector3(0,y,1.2),new T.Vector3(0,0,-1)),hits=ray.intersectObject(body,false);assert(hits.length&&hits[0].point.z<-.3);rays.push({height_m:y,first_body_z_m:hits[0].point.z});}const dispenserHits=new T.Raycaster(new T.Vector3(-.22,1.1,1),new T.Vector3(0,0,-1)).intersectObject(g.scene.getObjectByName('UpperDoor_-1'),false);assert(dispenserHits.length&&dispenserHits[0].point.z<.29);
+const report={passed:true,stage:spec.stage,three_revision:T.REVISION,asset_sha256:sha(raw),mesh_count:meshes,shared_parts_checked:spec.parts.length,closed_whd_m:size.toArray(),without_rear_handle_whd_m:noHandle.toArray(),hollow_body_rays:rays,real_dispenser_recess_first_frame_z_m:dispenserHits[0].point.z,physical_accuracy_percent:null};
 if(!exterior){
- assert.equal(g.animations.length,10,g.animations.map(x=>x.name).join(','));const b=a.clone(true),c=createP606Controller(a,spec),other=createP606Controller(b,spec);assert.throws(()=>createP606Controller(a,spec),/already bound/);assert.equal(a.getObjectByName('tray_freezer_upper').parent.name,'drawer_freezer');
+ assert.equal(g.animations.length,10,g.animations.map(x=>x.name).join(','));for(const clip of g.animations)assert(clip.tracks.every(t=>t.times[0]===0),'Clip must start at zero: '+clip.name);const b=a.clone(true),c=createP606Controller(a,spec),other=createP606Controller(b,spec);assert.throws(()=>createP606Controller(a,spec),/already bound/);assert.equal(a.getObjectByName('tray_freezer_upper').parent.name,'drawer_freezer');
  a.position.set(2,0,-3);a.rotation.y=Math.PI/2;a.updateMatrix();const placement=a.matrix.clone();
  for(let repeat=0;repeat<20;repeat++)for(const id of Object.keys(spec.hinges)){assert.equal(c.setDoor(id,720),110);assert.equal(c.setDoor(id,-360),0);}
  assert.throws(()=>c.setDrawer('drawer_upper_left_produce',1),/associated/);c.openAll({animate:true});for(let i=0;i<120;i++)c.update(1/60);
@@ -17,7 +18,7 @@ if(!exterior){
  const mixer=new T.AnimationMixer(g.scene),clips=[];
  for(const[id,d]of Object.entries(spec.hinges)){
   const clip=g.animations.find(x=>x.name===id+'_open');assert(clip);const action=mixer.clipAction(clip);action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();const n=g.scene.getObjectByName(id),p=d.closed_position_glb_m;
-  for(const f of[0,.25,.5,.75,1]){mixer.setTime(clip.duration*f);const deg=2*Math.atan2(n.quaternion.y,n.quaternion.w)*180/Math.PI;assert(Math.abs(deg-d.sign*110*f)<.002);const s=Math.sin(Math.PI*f);assert(Math.abs(n.position.x-(p[0]-d.sign*d.inboard_peak_mm*s/1000))<.00005);}
+  for(const f of[0,.25,.5,.75,1]){mixer.setTime(clip.duration*f);const deg=2*Math.atan2(n.quaternion.y,n.quaternion.w)*180/Math.PI;assert(Math.abs(deg-d.sign*110*f)<.002,JSON.stringify({id,f,deg,quaternion:n.quaternion.toArray(),clip:clip.name}));const s=Math.sin(Math.PI*f);assert(Math.abs(n.position.x-(p[0]-d.sign*d.inboard_peak_mm*s/1000))<.00005);}
   mixer.stopAllAction();mixer.uncacheAction(clip);clips.push({clip:clip.name,passed:true});
  }
  for(const[id,d]of Object.entries(spec.drawers)){
@@ -25,6 +26,7 @@ if(!exterior){
   if(id==='drawer_freezer')assert(Math.abs(g.scene.getObjectByName('tray_freezer_upper').position.z+spec.tray.parent_compensation_mm/1000)<.00005);
   mixer.stopAllAction();mixer.uncacheAction(clip);clips.push({clip:clip.name,passed:true});
  }
- mixer.uncacheRoot(g.scene);Object.assign(report,{animation_clips:g.animations.length,serialized_door_drawer_clips:clips,independent_instances:true,root_placement_preserved:true,temporary_drawer_caps_retained:true,controller_sha256:sha(await read('integration/p606-controller.mjs'))});
+ for(const name of['folding_shelf_slide','mullion_fold']){const clip=g.animations.find(x=>x.name===name);assert(clip);const action=mixer.clipAction(clip);action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(clip.duration);if(name==='folding_shelf_slide'){const n=g.scene.getObjectByName('folding_shelf');assert(Math.abs(n.position.z+.195)<.00005&&Math.abs(n.position.y-.008)<.00005);}else{const q=g.scene.getObjectByName('mullion_fold').quaternion;assert(Math.abs(2*Math.atan2(q.y,q.w)*180/Math.PI-70)<.001);}mixer.stopAllAction();mixer.uncacheAction(clip);clips.push({clip:name,passed:true});}
+ mixer.uncacheRoot(g.scene);Object.assign(report,{animation_clips:g.animations.length,all_clips_start_at_zero:true,serialized_door_drawer_clips:clips,independent_instances:true,root_placement_preserved:true,temporary_drawer_caps_retained:true,controller_sha256:sha(await read('integration/p606-controller.mjs'))});
 }
 await fs.writeFile(new URL('qa/'+(exterior?'closed-file-check':'motion-regression')+'.json',base),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

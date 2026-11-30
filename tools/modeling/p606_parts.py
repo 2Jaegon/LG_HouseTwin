@@ -21,7 +21,7 @@ for sx in [-1,1]:
 DOORS={}
 for side,sgn,old in [('left',-1,'UpperDoor_-1'),('right',1,'UpperDoor_1')]:
  DOORS['door_upper_'+side]={'pivot_mm':[sgn*432,-328,858],'sign':sgn,'max_deg':110,'official_max_deg':110,'baseline':[old]+(['DispenserInset','DispenserWell','DispenserLip','DispenserNozzle'] if side=='left' else []),'inboard_peak_mm':13,'forward_peak_mm':6,'translation_law':'sin(pi*degrees/110) peak; reconstructed clearance path, not manufacturer linkage','range_status':'official refrigerator maximum; pivot and path estimated'}
-DRAWERS={'drawer_convertible':{'travel_mm':360,'official_travel_mm':None,'pose_fraction':1,'baseline':['Drawer_1','CenterGrip'],'scope':'external','status':'temporary photo-derived viewing cap'},'drawer_freezer':{'travel_mm':398,'official_travel_mm':None,'pose_fraction':1,'baseline':['Drawer_0','LowerDrawerGrip'],'scope':'external','status':'temporary viewing cap; open envelope reference is not certified rail stroke'}}
+DRAWERS={'drawer_convertible':{'travel_mm':360,'official_travel_mm':None,'pose_fraction':.55,'baseline':['Drawer_1','CenterGrip'],'scope':'external','status':'temporary photo-derived viewing cap;55percent is estimated comparison pose'},'drawer_freezer':{'travel_mm':398,'official_travel_mm':None,'pose_fraction':1,'baseline':['Drawer_0','LowerDrawerGrip'],'scope':'external','status':'temporary viewing cap; open envelope reference is not certified rail stroke'}}
 for side in ['left','right']:
  for kind in ['produce','fresh']:
   DRAWERS[f'drawer_upper_{side}_{kind}']={'travel_mm':240,'official_travel_mm':None,'parent_door':'door_upper_'+side,'minimum_door_open_deg':90,'scope':'internal','status':'temporary photo-derived travel and clearance threshold'}
@@ -69,7 +69,7 @@ for side,x0,x1 in [('left',-445,-414),('right',414,445)]:
  add('upper_hinge_cover_'+side,[x0,-291,1841],[x1,-245,1863],'frame',None,3,'exterior')
 for j in range(10):add('case_left_vent_'+str(j),[-457,195+j*6,85],[-456.6,198+j*6,145],'vent',None,.2,'exterior')
 # Hollow case linings, the upper metal back and photos' visible front returns.
-for id,lo,hi,mat in [('upper_back',[-414,296,874],[414,305,1809],'metal_back'),('upper_floor',[-415,-279,858],[415,305,872],'liner'),('upper_ceiling',[-415,-279,1808],[415,305,1820],'liner'),('upper_light',[-350,-250,1805],[350,-205,1810],'light'),('upper_filter_cover',[-390,-240,1760],[390,-180,1802],'liner')]:add(id,lo,hi,mat)
+for id,lo,hi,mat in [('upper_back',[-414,296,874],[414,305,1809],'metal_back'),('upper_floor',[-415,-279,858],[415,305,872],'liner'),('upper_ceiling',[-415,-279,1808],[415,305,1820],'liner'),('upper_light',[-350,-250,1805],[350,-205,1810],'light'),('upper_filter_cover',[-390,-120,1760],[390,-60,1802],'liner')]:add(id,lo,hi,mat)
 for side,x in [('left',-422),('right',415)]:
  add('upper_'+side+'_wall',[x,-279,865],[x+7,305,1815],'liner')
  add('upper_'+side+'_LED',[x+2,-265,910],[x+5,-255,1785],'light')
@@ -93,9 +93,9 @@ for side,x0,x1 in [('left',-399,-5),('right',5,399)]:
   add(id+'_lid',[x0,-149,z+h+4],[x1,296,z+h+10],'glass')
 # Inner left door is ice/dispenser housing; only the right door has3baskets.
 for side,x0,x1 in [('left',-441,-15),('right',15,441)]:
- id='door_upper_'+side;face(add(id+'_liner',[x0,-283,883],[x1,-275,1837],'liner',id,1.5),13)
+ id='door_upper_'+side;face(add(id+'_liner',[x0,-283,883],[x1,-280,1837],'liner',id,1),13)
  ring(id+'_gasket',x0-5,x1+5,874,1845,-289,-284,5,'gasket',id)
-face(add('left_ice_housing',[-420,-274,1010],[-39,-155,1785],'liner','door_upper_left',1.5),9)
+face(add('left_ice_housing',[-405,-274,1010],[-39,-155,1785],'liner','door_upper_left',1.5),9)
 face(add('left_ice_cover',[-408,-153,1250],[-51,-149,1770],'liner','door_upper_left',.8),6)
 add('left_ice_cover_seam',[-408,-155,1246],[-51,-149,1249],'handle','door_upper_left',.4)
 add('left_ice_cover_latch',[-407,-154,1438],[-392,-145,1500],'liner','door_upper_left',2)
@@ -127,9 +127,9 @@ MATERIALS={
  'case':([.012,.014,.017],.42,.05,0,1),'frame':([.006,.008,.010],.28,0,0,1),
  'beige':([.70,.68,.64],.23,0,0,1),'liner':([.86,.88,.885],.29,0,0,1),
  'well':([.035,.038,.042],.35,.12,0,1),'screen':([.003,.005,.008],.11,0,0,1),
- 'metal':([.30,.34,.37],.22,.52,0,1),'metal_back':([.65,.67,.69],.32,.4,0,1),
+ 'metal':([.30,.34,.37],.22,.52,0,1),'metal_back':([.78,.80,.82],.35,.18,0,1),
  'glass':([.89,.94,.95],.015,0,.98,.42),'acrylic':([.90,.94,.97],.008,0,1,1),
- 'clear_edge':([.09,.12,.15],.13,0,.35,.65),'smoke':([.075,.09,.11],.10,0,.2,.92),
+ 'clear_edge':([.09,.12,.15],.13,0,.35,.65),'smoke':([.065,.070,.075],.12,0,.2,.92),
  'fresh_satin':([.57,.59,.61],.27,.28,0,1),'gasket':([.008,.010,.012],.69,0,0,1),
  'handle':([.022,.028,.035],.26,0,0,1),'vent':([.012,.016,.02],.58,0,0,1),
  'light':([.88,.94,1],.24,0,0,1)}

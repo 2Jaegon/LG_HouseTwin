@@ -274,7 +274,7 @@
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
     },
     "P606GBB092.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "interior_motion_saved_fine_details_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -289,13 +289,22 @@
         709
       ],
       "remaining": [
-        "Add all SKU-specific internal profiles and lower drawer baskets/rails",
-        "Export actual independent upper hinge/lower linear motion",
-        "Complete materials and actualGLB/r160 fixed rubric review"
+        "Raise front quick baskets and refine upper freezer tray depth vs gallery05",
+        "Regenerate final source/GLB renders and final r160 observations",
+        "Fill fixed32-item visual rubric and developer package"
       ],
-      "next_resume": "Continue internal details and all WIP through final handoff in this request. Closed geometry is an intermediate saved checkpoint, not90point approval.",
+      "next_resume": "Continue fine freezer geometry and final QA now; do not stop at this intermediate WIP.",
       "lineage": "models/lg/refrigerators/P606GBB092.CKOR/metadata/lineage.json",
-      "last_completed_stage": "Actual catalogue exterior corrected:1863 height, separate rear handles, revised splits and recessed dispenser. F3D/STEP/BLEND saved/reopened; actual closed GLB envelope and40shared parts passed."
+      "last_completed_stage": "256shared parts/271CAD-BLEND meshes plus6graphics; actual10zero-start clips and controller checks passed. CAD/BLEND reopened and selected visible clearances passed.",
+      "source_parity": {
+        "CAD_bodies": 271,
+        "BLEND_meshes": 271,
+        "GLB_meshes": 277,
+        "BLEND_only_graphics": 6,
+        "shared_parts": 256,
+        "bounds_tolerance_mm": 0.05,
+        "verified": true
+      }
     }
   },
   "active_model": "P606GBB092.CKOR"

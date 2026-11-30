@@ -56,6 +56,11 @@ def mesh(p):
  o.data.materials.append(mats[p['material']]);o['part_id']=p['id']
  if p['parent']:parent_keep(o,bpy.data.objects[p['parent']])
 for p in parts:mesh(p)
+material_overrides={}
+for p in parts:
+ if p['id'].startswith('drawer_upper_') and p['id'].split('_')[-1] in ['floor','back','left','right']:
+  material='liner' if '_fresh_' in p['id'] or p['id'].endswith(('_floor','_back')) else 'acrylic'
+  o=bpy.data.objects[p['id']];o.data.materials.clear();o.data.materials.append(mats[material]);material_overrides[p['id']]=material
 font=bpy.data.fonts.load('C:/Windows/Fonts/malgun.ttf');graphics=[]
 def label(id,body,x,y,z,size,material='handle',parent=None):
  c=bpy.data.curves.new(id,'FONT');c.body=body;c.font=font;c.align_x='CENTER';c.size=size*.001;c.extrude=.00004;c.resolution_u=4;c.materials.append(mats[material]);o=bpy.data.objects.new(id,c);bpy.context.collection.objects.link(o);o.location=(x*.001,y*.001,z*.001);o.rotation_euler=(math.pi/2,0,0);o['detail_graphic']=True;graphics.append(id)
@@ -98,11 +103,11 @@ def pose(name):
   for id in DOORS:setdoor(id,110)
   bpy.data.objects['mullion_fold'].rotation_euler.z=math.radians(70)
  if name in ['open','drawers-open']:
-  for id in ['drawer_convertible','drawer_freezer']:bpy.data.objects[id].location.y=-DRAWERS[id]['travel_mm']*.001
+  for id in ['drawer_convertible','drawer_freezer']:bpy.data.objects[id].location.y=-DRAWERS[id]['travel_mm']*DRAWERS[id]['pose_fraction']*.001
   bpy.data.objects['tray_freezer_upper'].location.y=TRAY['parent_compensation_mm']*.001
  bpy.context.view_layer.update()
 def export(name,anim=False):
- bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'P606GBB092-{name}.glb'),export_format='GLB',export_extras=True,export_animations=anim,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_apply=True,export_cameras=False,export_lights=False)
+ bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'P606GBB092-{name}.glb'),export_format='GLB',export_extras=True,export_animations=anim,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_anim_slide_to_zero=True,export_apply=True,export_cameras=False,export_lights=False)
 for name in (['closed'] if exterior else ['closed','open','doors-open','drawers-open']):pose(name);export(name)
 pose('closed')
 if not exterior:
@@ -118,4 +123,4 @@ for id,d in DOORS.items():
  o=bpy.data.objects[id];d['closed_position_glb_m']=[o.location.x,o.location.z,-o.location.y]
 q={'sku':'P606GBB092.CKOR','stage':'closed_exterior_WIP' if exterior else 'full_photo_reconstruction','nominal_whd_mm':[914,1863,709],'without_rear_handle_whd_mm':[914,1863,698],'coordinate_system':'m Y-up +Zfront floor-center scale1','hinges':DOORS,'drawers':DRAWERS,'tray':TRAY,'parts':parts,'retained_catalogue_parts':BASE,'graphics':graphics,'mullion':{'node':'mullion_fold','fold_deg':70,'trigger_deg':25,'status':'reconstructed'},'folding_shelf':{'node':'folding_shelf','slide_mm':195,'lift_mm':8,'status':'reconstructed travel, manual36 direction'},'clip_count':10,'source_action_count':11,'assumptions':['Hidden Fit&Max pivots/path not factory measurements','All drawer and shelf travel/clearance values provisional','Undimensioned radius/depth/color photo estimates','P6161860 height excluded; exact P606 manual32 gives1863']}
 (m/'metadata/parts-motion.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
-(m/'metadata/materials.json').write_text(json.dumps({'basis':'Official P606 gallery01/03/04/05/06/11; photo-estimated linear colors','palette':MATERIALS,'baked_lighting':False},indent=2)+'\n','utf8');print('P606_SAVED',q['stage'],len(parts),len(graphics),flush=True)
+(m/'metadata/materials.json').write_text(json.dumps({'basis':'Official P606 gallery01/03/04/05/06/11; photo-estimated linear colors','palette':MATERIALS,'assignment_overrides':material_overrides,'baked_lighting':False},indent=2)+'\n','utf8');print('P606_SAVED',q['stage'],len(parts),len(graphics),flush=True)

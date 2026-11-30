@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "source_sha256": "5e3a4ca083e1f9823fb9449cec81802e8417fb8d4e121577dc398d447862ae22",
+  "samples": [
+    {
+      "upper_degrees": 0,
+      "checked_moving_parts": 8,
+      "checked_fixed_parts": 7
+    },
+    {
+      "upper_degrees": 27.5,
+      "checked_moving_parts": 8,
+      "checked_fixed_parts": 7
+    },
+    {
+      "upper_degrees": 55,
+      "checked_moving_parts": 8,
+      "checked_fixed_parts": 7
+    },
+    {
+      "upper_degrees": 82.5,
+      "checked_moving_parts": 8,
+      "checked_fixed_parts": 7
+    },
+    {
+      "upper_degrees": 110,
+      "checked_moving_parts": 8,
+      "checked_fixed_parts": 7
+    }
+  ],
+  "surface_crossings": [],
+  "scope": "Selected visible moving parts vs fixed case/liners/shelves; not full hardware, gasket compression or site installation certification"
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "WIP fine freezer details remain",
+  "source_and_motion_checks_passed": true,
+  "shared_parts": 256,
+  "actual_GLB_clips": 10,
+  "closed_score": null,
+  "open_score": null,
+  "remaining": [
+    "front quick-basket height and upper tray depth",
+    "final visual/r160 review and developer handoff"
+  ]
+}

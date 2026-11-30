@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "three_revision": "160",
+  "asset_sha256": "a5a4d4ad968b834964511ea6583930d75125c663941bcf29990c8603966ad981",
+  "mesh_count": 277,
+  "shared_parts_checked": 256,
+  "closed_whd_m": [
+    0.9140000194311142,
+    1.8630000352859497,
+    0.709140053800704
+  ],
+  "without_rear_handle_whd_m": [
+    0.9140000194311142,
+    1.8630000352859497,
+    0.6981400017062445
+  ],
+  "hollow_body_rays": [
+    {
+      "height_m": 1.5,
+      "first_body_z_m": -0.3050000071525574
+    },
+    {
+      "height_m": 0.7,
+      "first_body_z_m": -0.3050000071525574
+    },
+    {
+      "height_m": 0.3,
+      "first_body_z_m": -0.3050000071525574
+    }
+  ],
+  "real_dispenser_recess_first_frame_z_m": 0.2840000092983247,
+  "physical_accuracy_percent": null,
+  "animation_clips": 10,
+  "all_clips_start_at_zero": true,
+  "serialized_door_drawer_clips": [
+    {
+      "clip": "door_upper_left_open",
+      "passed": true
+    },
+    {
+      "clip": "door_upper_right_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_convertible_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_upper_left_produce_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_upper_left_fresh_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_upper_right_produce_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_upper_right_fresh_open",
+      "passed": true
+    },
+    {
+      "clip": "folding_shelf_slide",
+      "passed": true
+    },
+    {
+      "clip": "mullion_fold",
+      "passed": true
+    }
+  ],
+  "independent_instances": true,
+  "root_placement_preserved": true,
+  "temporary_drawer_caps_retained": true,
+  "controller_sha256": "ed00b7edfecf5c83232449da5bf6d1801fd6fa89934c1178d5f303cab0ee19c3"
+}
