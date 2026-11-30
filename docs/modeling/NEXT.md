@@ -28,3 +28,12 @@ Developer handoff: integration/README.md and package-manifest.json under the mod
 Local ZIP: ../output/lg-fridge-refined-20261130/G646GBB341-web-handoff.zip.
 Local viewer: python tools/modeling/serve_viewer.py --port 8767.
 No production deployment or shared-room modification was performed.
+
+## Additional official-source review
+
+Exact support download list (2 entries), live online hinge/freezer topics,
+44-page PDF and November2026 catalogue G646 pages were rechecked. No new
+model-specific freezer maximum or internal linkage dimensions were found.
+Evidence: references/installation/followup-20261130.json. Geometry and animation
+remain unchanged. Next: repeat actual-file and r160 UI motion tests, archive
+the new observation evidence, package and commit/push the QA stage.

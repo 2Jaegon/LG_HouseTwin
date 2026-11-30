@@ -1,0 +1,205 @@
+{
+  "review_date": "2026-11-30",
+  "sku": "G646GBB341.AKOR",
+  "previous_checkpoint": "d6766e42dfad685848a041508da9303626ff01ab",
+  "support_listing": {
+    "url": "https://www.lge.co.kr/support/product-manuals?title=driver&mktModelCd=G646GBB341.AKOR",
+    "list_endpoint": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax",
+    "method": "GET",
+    "parameters": {
+      "category": "CT50019441",
+      "categoryNm": "냉장고/김치냉장고",
+      "subCategory": "CT50109002",
+      "subCategoryNm": "상냉장/하냉동",
+      "modelCode": "G646GBB341",
+      "productCode": "ULSBS",
+      "type": "manual",
+      "page": 1
+    },
+    "response_file": "references/manual/support-list-20261130.json",
+    "response_sha256": "85ac825e8cd56edf5db628445e28b5f735d1e311d2ed78d239f022ef95c1b718",
+    "manual_count": 2,
+    "PDF_listing_date": "2026.06.17",
+    "online_listing_date": "2026.07.02",
+    "result": "Current exact-model listing still links the same PDF and online manual; no separate installation/service-angle document in this list."
+  },
+  "downloaded_sources": [
+    {
+      "key": "support",
+      "url": "https://www.lge.co.kr/support/product-manuals?title=driver&mktModelCd=G646GBB341.AKOR",
+      "resolved_url": "https://www.lge.co.kr/support/product-manuals?title=driver&mktModelCd=G646GBB341.AKOR",
+      "cache": "tmp/g646-motion-followup/support.html",
+      "bytes": 244655,
+      "sha256": "acfb386a7ecc2a39131f33dc39108a28218e2cd309ea1effd769010dbf6d8bb0"
+    },
+    {
+      "key": "catalogue",
+      "url": "https://www.lge.co.kr/kr/ebook/2026/november/elec/elec/catImage/664/20261112_elec_catalogue.pdf",
+      "resolved_url": "https://www.lge.co.kr/kr/ebook/2026/november/elec/elec/catImage/664/20261112_elec_catalogue.pdf",
+      "cache": "tmp/g646-motion-followup/catalogue.pdf",
+      "bytes": 17354549,
+      "sha256": "a07ea36ddfc304bf359af3b02cd074e77f1e45aed48f8aaab5fe07facbce4366"
+    },
+    {
+      "key": "manual",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+      "cache": "tmp/g646-motion-followup/manual.pdf",
+      "bytes": 2468278,
+      "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc"
+    },
+    {
+      "key": "stopper",
+      "url": "https://www.lge.co.kr/support/solutions-1435733043343",
+      "resolved_url": "https://www.lge.co.kr/support/solutions-1435733043343",
+      "cache": "tmp/g646-motion-followup/stopper.html",
+      "bytes": 225281,
+      "sha256": "de32f4bb97022d593e809fed42f485fe8cebec6246472eca610cb3b24572dde4"
+    },
+    {
+      "key": "guide",
+      "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "resolved_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "cache": "tmp/g646-motion-followup/guide.html",
+      "bytes": 1276900,
+      "sha256": "09c2724b9fa798b4adce97bee9bd822327c42095dbdcc3caf91b5a1fe7eb406f"
+    }
+  ],
+  "online_rechecked": [
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/main.html",
+      "cache": "tmp\\g646-motion-followup\\online-main.html",
+      "bytes": 22749,
+      "sha256": "7fbc6fda94a272460c7b62e22899d9c4537390d15346a88f8e2f482ba72dfb49",
+      "matches_previous_archive_entry": true
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_15.html",
+      "cache": "tmp\\g646-motion-followup\\online-topics-topic_15.html",
+      "bytes": 1665,
+      "sha256": "abaf44ea0227fefaeab18180e571df10208e4b7399398658dbe969d9416d15f8",
+      "matches_previous_archive_entry": true
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_46.html",
+      "cache": "tmp\\g646-motion-followup\\online-topics-topic_46.html",
+      "bytes": 3024,
+      "sha256": "acf4b35d4070cfdcc6de4f441ce5191a130cc1496ca0c5db25e9db73d3366f31",
+      "matches_previous_archive_entry": true
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_47.html",
+      "cache": "tmp\\g646-motion-followup\\online-topics-topic_47.html",
+      "bytes": 2928,
+      "sha256": "fb98ab6fd2817580e6126deb4960af887d79cad596a5d4fde0b8c76e65d70691",
+      "matches_previous_archive_entry": true
+    }
+  ],
+  "manual_findings": [
+    {
+      "locator": "PDF p12 / online topic15",
+      "result": "Zero Clearance callout points to upper hinge. Soft closing is described. This does not disclose numerical internal linkage or independently establish lower hinge kinematics."
+    },
+    {
+      "locator": "PDF p26",
+      "result": "G1069/H1189 are dimension drawing extents in mm, not angle values."
+    },
+    {
+      "locator": "PDF p28-29 / online topics46 and47",
+      "result": "Freezer height-adjustment pin and locknut are illustrated; maximum3mm is height adjustment, not a door-opening angle. Two variants are shown in a shared manual; neither proves the exact model lower linkage trajectory."
+    },
+    {
+      "locator": "44 PDF pages / 102 cached online HTML entries; live main and hinge/freezer topics match archive",
+      "result": "No independently specified freezer maximum angle or numeric compound-linkage law found."
+    }
+  ],
+  "catalogue": {
+    "url": "https://www.lge.co.kr/kr/ebook/2026/november/elec/elec/catImage/664/20261112_elec_catalogue.pdf",
+    "sha256": "a07ea36ddfc304bf359af3b02cd074e77f1e45aed48f8aaab5fe07facbce4366",
+    "pages": 172,
+    "reviewed_model_pages": [
+      50,
+      51
+    ],
+    "findings": [
+      "p51 names G646GBB341 and specifies auto closing for upper compartment only.",
+      "p50 explains inward/zero-protrusion technology and4mm side/9mm top Fit&Max guidance; no freezer maximum or numerical linkage law.",
+      "Other-model Q405/X326/Y326 pages are excluded from exact-model angle evidence."
+    ],
+    "full_catalogue_committed": false
+  },
+  "generic_stopper_document": {
+    "url": "https://www.lge.co.kr/support/solutions-1435733043343",
+    "date_on_page": "2026.05.29",
+    "sha256": "de32f4bb97022d593e809fed42f485fe8cebec6246472eca610cb3b24572dde4",
+    "finding": "Describes lower freezer stopper/closing resistance for generic4-door models. Page explicitly warns content/images may differ by purchased product; not accepted as G646 numeric angle or exact hinge proof."
+  },
+  "installation_result": "G646 guide HTML and its110deg/135mm/442mm/66mm endpoint evidence unchanged. This is a top-plan illustrated pose, not independent proof of freezer stop angle.",
+  "decision": {
+    "upper_official_maximum_deg": 110,
+    "lower_official_maximum_deg": null,
+    "lower_software_cap_deg": 110,
+    "numerical_factory_linkage_verified": false,
+    "motion_path": "Existing G646-only guide-constrained virtual translation+rotation retained",
+    "binary_geometry_and_animation_changed": false,
+    "reason": "No new authoritative model-specific numerical angle/path data was found; do not change a model by substituting another SKU or a generic stopper illustration."
+  },
+  "retained_evidence": [
+    {
+      "path": "references/manual/support-list-20261130.json",
+      "sha256": "85ac825e8cd56edf5db628445e28b5f735d1e311d2ed78d239f022ef95c1b718"
+    },
+    {
+      "path": "references/manual/online/ko-kr/topics/topic_15.html",
+      "sha256": "abaf44ea0227fefaeab18180e571df10208e4b7399398658dbe969d9416d15f8"
+    },
+    {
+      "path": "references/manual/online/ko-kr/topics/topic_46.html",
+      "sha256": "acf4b35d4070cfdcc6de4f441ce5191a130cc1496ca0c5db25e9db73d3366f31"
+    },
+    {
+      "path": "references/manual/online/ko-kr/topics/topic_47.html",
+      "sha256": "fb98ab6fd2817580e6126deb4960af887d79cad596a5d4fde0b8c76e65d70691"
+    },
+    {
+      "path": "references/installation/catalogue-202611-p50.png",
+      "sha256": "6b85b3607e6e260e55896c99da238774ac2d1820e056147a04c057ef832b122f"
+    },
+    {
+      "path": "references/installation/catalogue-202611-p51.png",
+      "sha256": "ae11aecdf94b550848725675fd98b0133c6e89d3893cd021bad133b470022f03"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00202930_r2/260303_00.svg",
+      "sha256": "9d48647c9f070a7ae8bf43685fc8d2697b9e7b5a76edcdba5fe6c9218749e343"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00150062_r1/leveling_freezer_door_1.svg",
+      "sha256": "251e8cd9c774b543526bf8e6b800fc7edb8178416ead3e718c4aa540e475e6cc"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00150062_r1/leveling_freezer_door_2.svg",
+      "sha256": "7160abb4a628768225fc765a17d286e964852283c44f4e6ad1aec858610f8b65"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00150062_r1/leveling_freezer_door_3.svg",
+      "sha256": "487c8709b2ddf9a0f510a70633a1668790cec2267c1cabf65fc11fb84b3ae5a7"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00026355_r5/adjusting_door_01.svg",
+      "sha256": "d31f628d4c765039f21316d876254adb63c20da9c6ddab81c1b966b5ba525bcd"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00026355_r5/adjusting_door_02.svg",
+      "sha256": "c97744e90a9212d325f4c8061511aaa2643d2e0afc36516345806935cd8c647d"
+    },
+    {
+      "path": "references/manual/online/ko-kr/res/fig/t_00026355_r5/adjusting_door_03.svg",
+      "sha256": "d6d250c7a91f49e9910f0fdf92c854dd228d6d96b0771209f3eb13d682dd7f75"
+    }
+  ],
+  "next_required_evidence": [
+    "LG G646GBB341-specific freezer stop-angle specification",
+    "LG model-specific pivot/link geometry or calibrated motion specification, if manufacturing fidelity is required"
+  ]
+}

@@ -10864,5 +10864,13 @@
     "uv_filter_mark",
     "fresh_mark_left",
     "fresh_mark_right"
-  ]
+  ],
+  "evidence_review": {
+    "file": "references/installation/followup-20261130.json",
+    "date": "2026-11-30",
+    "exact_support_list_rechecked": true,
+    "guide_pose_does_not_confirm_freezer_stop": true,
+    "lower_official_maximum_deg": null,
+    "numeric_factory_linkage_verified": false
+  }
 }

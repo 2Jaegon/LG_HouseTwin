@@ -144,7 +144,15 @@
         ]
       },
       "web_motion_ready": true,
-      "interior_design_accepted_by_user": true
+      "interior_design_accepted_by_user": true,
+      "official_motion_followup": {
+        "status": "sources_rechecked_r160_repeat_pending",
+        "evidence": "models/lg/refrigerators/G646GBB341.AKOR/references/installation/followup-20261130.json",
+        "manual_listing_count": 2,
+        "manual_revision_unchanged": true,
+        "no_new_official_freezer_limit_found": true,
+        "binary_changed": false
+      }
     }
   }
 }
