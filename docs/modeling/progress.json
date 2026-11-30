@@ -274,7 +274,7 @@
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
     },
     "P606GBB092.CKOR": {
-      "status": "intake_reference_review_WIP",
+      "status": "closed_exterior_saved_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -289,14 +289,13 @@
         709
       ],
       "remaining": [
-        "Actual closed source correction and dispenser recess",
-        "SKU-specific internal profiles/materials and upper-hinge/lower-drawer rig",
-        "Actual final GLB/r160 and frozen32-item review",
-        "Keep undocumented drawer/linkage values provisional"
+        "Add all SKU-specific internal profiles and lower drawer baskets/rails",
+        "Export actual independent upper hinge/lower linear motion",
+        "Complete materials and actualGLB/r160 fixed rubric review"
       ],
-      "next_resume": "Continue through all WIP to final handoff in this request; preserve temporary limits for unknown values.",
+      "next_resume": "Continue internal details and all WIP through final handoff in this request. Closed geometry is an intermediate saved checkpoint, not90point approval.",
       "lineage": "models/lg/refrigerators/P606GBB092.CKOR/metadata/lineage.json",
-      "last_completed_stage": "Original source inspected; exact P606 manual found and reviewed; own1863 height confirmed, shared1860 diagram excluded;32-item rubric frozen"
+      "last_completed_stage": "Actual catalogue exterior corrected:1863 height, separate rear handles, revised splits and recessed dispenser. F3D/STEP/BLEND saved/reopened; actual closed GLB envelope and40shared parts passed."
     }
   },
   "active_model": "P606GBB092.CKOR"

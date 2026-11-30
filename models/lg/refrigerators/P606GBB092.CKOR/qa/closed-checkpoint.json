@@ -1,0 +1,26 @@
+{
+  "stage": "WIP closed exterior",
+  "actual_source_reopen_passed": true,
+  "actual_GLb_checked": {
+    "passed": true,
+    "stage": "closed_exterior_WIP",
+    "three_revision": "160",
+    "asset_sha256": "eb17f8b7f2e58cbc71fba5cbd1fc4fb2ef3b7c41c4efef0b887f68022fe522f6",
+    "mesh_count": 57,
+    "shared_parts_checked": 40,
+    "closed_whd_m": [
+      0.9140000194311142,
+      1.8630000352859497,
+      0.709140053800704
+    ],
+    "without_rear_handle_whd_m": [
+      0.9140000194311142,
+      1.8630000352859497,
+      0.6981400017062445
+    ],
+    "physical_accuracy_percent": null
+  },
+  "closed_score": null,
+  "open_score": null,
+  "not_yet_complete": "Full interior and motion/visual QA follow"
+}

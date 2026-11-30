@@ -1,11 +1,12 @@
-# Active P606GBB092.CKOR — intake WIP
+# P606GBB092.CKOR — closed exterior saved WIP
 
-Actual catalogue-only F3D/STEP/BLEND/GLB copied with input hashes; no b125 family
-substitution. Original handoff is unchanged. P606 exact product text gives
-914x1863x709mm,698mm without rear handles; upper refrigerator maximum110deg.
-Linked P616-named diagram has1860mm height: do not apply that height to P606.
-Resolve source scope explicitly; continue exact manual/installation review.
-Actual structure is2 upper hinged doors+2 lower full-width pullout drawers.
-Frozen32-item rubric is in the model qa/checklist.json, before geometry changes.
-Continue all WIP through final detail/material/r160 review and stagewise push.
-G646/M876 accepted deliveries stay parked and unchanged.
+Original catalogue source modified;55 CAD/BLEND solids-meshes,40 new shared
+exterior parts+15 retained components. F3D archive reopened, parameter edit/revert,
+healthy timeline; BLEND reopened and shared bounds within0.05mm.
+Actual closed GLB914x1863x709.14mm;698.14 excluding rear handles (<1mm gate).
+Own manual32/product text1863 supersedes non-applicable P616/generic1860 images.
+Next: full upper interior, left ice housing/right3baskets, four internal drawers,
+convertible/freezer linear drawer tubs and coordinated upper tray; motion/materials;
+actual r160 and fixed32-item review. Do not stop at this WIP checkpoint.
+Keep unknown drawer stroke and hidden hinge path explicitly provisional.
+G646/M876 accepted deliveries are unchanged.

@@ -1,0 +1,16 @@
+{
+  "saved": true,
+  "stage": "closed_exterior_WIP",
+  "shared_parts": 40,
+  "retained_catalogue_bodies": 15,
+  "total_bodies": 55,
+  "profile_extrusions": 0,
+  "baseline_parametric_history_retained": true,
+  "official_height_parameter_mm": 1863,
+  "door_thickness_photo_estimate_mm": 75,
+  "limits": [
+    "Interior solid dimensions do not automatically resize with envelope parameters",
+    "Text, small bevels, materials and motion are in BLEND/GLB",
+    "Hidden linkage, drawer travel and undimensioned depths reconstructed"
+  ]
+}

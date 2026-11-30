@@ -1,0 +1,1044 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    914,
+    1863,
+    709
+  ],
+  "without_rear_handle_whd_mm": [
+    914,
+    1863,
+    698
+  ],
+  "coordinate_system": "m Y-up +Zfront floor-center scale1",
+  "hinges": {
+    "door_upper_left": {
+      "pivot_mm": [
+        -432,
+        -328,
+        858
+      ],
+      "sign": -1,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "baseline": [
+        "UpperDoor_-1",
+        "DispenserInset",
+        "DispenserWell",
+        "DispenserLip",
+        "DispenserNozzle"
+      ],
+      "inboard_peak_mm": 13,
+      "forward_peak_mm": 6,
+      "translation_law": "sin(pi*degrees/110) peak; reconstructed clearance path, not manufacturer linkage",
+      "range_status": "official refrigerator maximum; pivot and path estimated",
+      "closed_position_glb_m": [
+        -0.4320000112056732,
+        0.8580000400543213,
+        0.328000009059906
+      ]
+    },
+    "door_upper_right": {
+      "pivot_mm": [
+        432,
+        -328,
+        858
+      ],
+      "sign": 1,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "baseline": [
+        "UpperDoor_1"
+      ],
+      "inboard_peak_mm": 13,
+      "forward_peak_mm": 6,
+      "translation_law": "sin(pi*degrees/110) peak; reconstructed clearance path, not manufacturer linkage",
+      "range_status": "official refrigerator maximum; pivot and path estimated",
+      "closed_position_glb_m": [
+        0.4320000112056732,
+        0.8580000400543213,
+        0.328000009059906
+      ]
+    }
+  },
+  "drawers": {
+    "drawer_convertible": {
+      "travel_mm": 360,
+      "official_travel_mm": null,
+      "pose_fraction": 1,
+      "baseline": [
+        "Drawer_1",
+        "CenterGrip"
+      ],
+      "scope": "external",
+      "status": "temporary photo-derived viewing cap"
+    },
+    "drawer_freezer": {
+      "travel_mm": 398,
+      "official_travel_mm": null,
+      "pose_fraction": 1,
+      "baseline": [
+        "Drawer_0",
+        "LowerDrawerGrip"
+      ],
+      "scope": "external",
+      "status": "temporary viewing cap; open envelope reference is not certified rail stroke"
+    },
+    "drawer_upper_left_produce": {
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "parent_door": "door_upper_left",
+      "minimum_door_open_deg": 90,
+      "scope": "internal",
+      "status": "temporary photo-derived travel and clearance threshold"
+    },
+    "drawer_upper_left_fresh": {
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "parent_door": "door_upper_left",
+      "minimum_door_open_deg": 90,
+      "scope": "internal",
+      "status": "temporary photo-derived travel and clearance threshold"
+    },
+    "drawer_upper_right_produce": {
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "parent_door": "door_upper_right",
+      "minimum_door_open_deg": 90,
+      "scope": "internal",
+      "status": "temporary photo-derived travel and clearance threshold"
+    },
+    "drawer_upper_right_fresh": {
+      "travel_mm": 240,
+      "official_travel_mm": null,
+      "parent_door": "door_upper_right",
+      "minimum_door_open_deg": 90,
+      "scope": "internal",
+      "status": "temporary photo-derived travel and clearance threshold"
+    }
+  },
+  "tray": {
+    "node": "tray_freezer_upper",
+    "parent": "drawer_freezer",
+    "parent_compensation_mm": 208,
+    "additional_travel_mm": 170,
+    "official_travel_mm": null,
+    "status": "reconstructed coordinated upper tray; not certified rail/linkage measurements"
+  },
+  "parts": [
+    {
+      "id": "upper_left_glass_face",
+      "lo": [
+        -453.5,
+        -354.5,
+        860
+      ],
+      "hi": [
+        -3.5,
+        -352.5,
+        1861
+      ],
+      "material": "beige",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.6,
+      "scope": "exterior",
+      "cut": [
+        [
+          -352,
+          -400,
+          963
+        ],
+        [
+          -87,
+          -284,
+          1296
+        ]
+      ]
+    },
+    {
+      "id": "upper_right_glass_face",
+      "lo": [
+        3.5,
+        -354.5,
+        860
+      ],
+      "hi": [
+        453.5,
+        -352.5,
+        1861
+      ],
+      "material": "beige",
+      "parent": "door_upper_right",
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "drawer_convertible_glass_face",
+      "lo": [
+        -453.5,
+        -354.5,
+        582
+      ],
+      "hi": [
+        453.5,
+        -352.5,
+        813
+      ],
+      "material": "beige",
+      "parent": "drawer_convertible",
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "drawer_freezer_glass_face",
+      "lo": [
+        -453.5,
+        -354.5,
+        22
+      ],
+      "hi": [
+        453.5,
+        -352.5,
+        542
+      ],
+      "material": "beige",
+      "parent": "drawer_freezer",
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "drawer_convertible_grip_front_lip",
+      "lo": [
+        -452,
+        -354.5,
+        815
+      ],
+      "hi": [
+        452,
+        -345,
+        821
+      ],
+      "material": "handle",
+      "parent": "drawer_convertible",
+      "bevel_mm": 2,
+      "scope": "exterior"
+    },
+    {
+      "id": "drawer_convertible_grip_recess_floor",
+      "lo": [
+        -451,
+        -345,
+        815
+      ],
+      "hi": [
+        451,
+        -287,
+        819
+      ],
+      "material": "handle",
+      "parent": "drawer_convertible",
+      "bevel_mm": 2,
+      "scope": "exterior"
+    },
+    {
+      "id": "drawer_freezer_grip_front_lip",
+      "lo": [
+        -452,
+        -354.5,
+        544
+      ],
+      "hi": [
+        452,
+        -345,
+        550
+      ],
+      "material": "handle",
+      "parent": "drawer_freezer",
+      "bevel_mm": 2,
+      "scope": "exterior"
+    },
+    {
+      "id": "drawer_freezer_grip_recess_floor",
+      "lo": [
+        -451,
+        -345,
+        544
+      ],
+      "hi": [
+        451,
+        -287,
+        548
+      ],
+      "material": "handle",
+      "parent": "drawer_freezer",
+      "bevel_mm": 2,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_rim_left",
+      "lo": [
+        -352,
+        -354.5,
+        963
+      ],
+      "hi": [
+        -349,
+        -349.5,
+        1296
+      ],
+      "material": "frame",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.8,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_rim_right",
+      "lo": [
+        -90,
+        -354.5,
+        963
+      ],
+      "hi": [
+        -87,
+        -349.5,
+        1296
+      ],
+      "material": "frame",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.8,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_rim_top",
+      "lo": [
+        -352,
+        -354.5,
+        1293
+      ],
+      "hi": [
+        -87,
+        -349.5,
+        1296
+      ],
+      "material": "frame",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.8,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_rim_bottom",
+      "lo": [
+        -352,
+        -354.5,
+        963
+      ],
+      "hi": [
+        -87,
+        -349.5,
+        966
+      ],
+      "material": "frame",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.8,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_control_screen",
+      "lo": [
+        -350,
+        -354.3,
+        1199
+      ],
+      "hi": [
+        -89,
+        -350.5,
+        1294
+      ],
+      "material": "screen",
+      "parent": "door_upper_left",
+      "bevel_mm": 1,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_well_return_left",
+      "lo": [
+        -351,
+        -350,
+        971
+      ],
+      "hi": [
+        -347,
+        -287,
+        1199
+      ],
+      "material": "well",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_well_return_right",
+      "lo": [
+        -92,
+        -350,
+        971
+      ],
+      "hi": [
+        -88,
+        -287,
+        1199
+      ],
+      "material": "well",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_ceiling",
+      "lo": [
+        -347,
+        -350,
+        1195
+      ],
+      "hi": [
+        -92,
+        -287,
+        1200
+      ],
+      "material": "well",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_tray_slot_0",
+      "lo": [
+        -337,
+        -344,
+        971
+      ],
+      "hi": [
+        -102,
+        -342,
+        972
+      ],
+      "material": "metal",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_tray_slot_1",
+      "lo": [
+        -337,
+        -337,
+        971
+      ],
+      "hi": [
+        -102,
+        -335,
+        972
+      ],
+      "material": "metal",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_tray_slot_2",
+      "lo": [
+        -337,
+        -330,
+        971
+      ],
+      "hi": [
+        -102,
+        -328,
+        972
+      ],
+      "material": "metal",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_tray_slot_3",
+      "lo": [
+        -337,
+        -323,
+        971
+      ],
+      "hi": [
+        -102,
+        -321,
+        972
+      ],
+      "material": "metal",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_tray_slot_4",
+      "lo": [
+        -337,
+        -316,
+        971
+      ],
+      "hi": [
+        -102,
+        -314,
+        972
+      ],
+      "material": "metal",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_tray_slot_5",
+      "lo": [
+        -337,
+        -309,
+        971
+      ],
+      "hi": [
+        -102,
+        -307,
+        972
+      ],
+      "material": "metal",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_indicator_0",
+      "lo": [
+        -317,
+        -354.5,
+        1242
+      ],
+      "hi": [
+        -314,
+        -354.1,
+        1244
+      ],
+      "material": "light",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_indicator_1",
+      "lo": [
+        -291,
+        -354.5,
+        1242
+      ],
+      "hi": [
+        -288,
+        -354.1,
+        1244
+      ],
+      "material": "light",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_indicator_2",
+      "lo": [
+        -154,
+        -354.5,
+        1242
+      ],
+      "hi": [
+        -151,
+        -354.1,
+        1244
+      ],
+      "material": "light",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "dispenser_indicator_3",
+      "lo": [
+        -128,
+        -354.5,
+        1242
+      ],
+      "hi": [
+        -125,
+        -354.1,
+        1244
+      ],
+      "material": "light",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "rear_handle_left",
+      "lo": [
+        -445,
+        343.5,
+        1730
+      ],
+      "hi": [
+        -414,
+        354.5,
+        1790
+      ],
+      "material": "case",
+      "parent": null,
+      "bevel_mm": 2,
+      "scope": "exterior"
+    },
+    {
+      "id": "upper_hinge_cover_left",
+      "lo": [
+        -445,
+        -291,
+        1841
+      ],
+      "hi": [
+        -414,
+        -245,
+        1863
+      ],
+      "material": "frame",
+      "parent": null,
+      "bevel_mm": 3,
+      "scope": "exterior"
+    },
+    {
+      "id": "rear_handle_right",
+      "lo": [
+        414,
+        343.5,
+        1730
+      ],
+      "hi": [
+        445,
+        354.5,
+        1790
+      ],
+      "material": "case",
+      "parent": null,
+      "bevel_mm": 2,
+      "scope": "exterior"
+    },
+    {
+      "id": "upper_hinge_cover_right",
+      "lo": [
+        414,
+        -291,
+        1841
+      ],
+      "hi": [
+        445,
+        -245,
+        1863
+      ],
+      "material": "frame",
+      "parent": null,
+      "bevel_mm": 3,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_0",
+      "lo": [
+        -457,
+        195,
+        85
+      ],
+      "hi": [
+        -456.6,
+        198,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_1",
+      "lo": [
+        -457,
+        201,
+        85
+      ],
+      "hi": [
+        -456.6,
+        204,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_2",
+      "lo": [
+        -457,
+        207,
+        85
+      ],
+      "hi": [
+        -456.6,
+        210,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_3",
+      "lo": [
+        -457,
+        213,
+        85
+      ],
+      "hi": [
+        -456.6,
+        216,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_4",
+      "lo": [
+        -457,
+        219,
+        85
+      ],
+      "hi": [
+        -456.6,
+        222,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_5",
+      "lo": [
+        -457,
+        225,
+        85
+      ],
+      "hi": [
+        -456.6,
+        228,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_6",
+      "lo": [
+        -457,
+        231,
+        85
+      ],
+      "hi": [
+        -456.6,
+        234,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_7",
+      "lo": [
+        -457,
+        237,
+        85
+      ],
+      "hi": [
+        -456.6,
+        240,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_8",
+      "lo": [
+        -457,
+        243,
+        85
+      ],
+      "hi": [
+        -456.6,
+        246,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    },
+    {
+      "id": "case_left_vent_9",
+      "lo": [
+        -457,
+        249,
+        85
+      ],
+      "hi": [
+        -456.6,
+        252,
+        145
+      ],
+      "material": "vent",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    }
+  ],
+  "retained_catalogue_parts": {
+    "Body": [
+      [
+        -457,
+        -279.5,
+        17
+      ],
+      [
+        457,
+        343.5,
+        1863
+      ],
+      "case"
+    ],
+    "UpperDoor_-1": [
+      [
+        -455.5,
+        -353.7,
+        858
+      ],
+      [
+        -1.5,
+        -283.5,
+        1863
+      ],
+      "frame"
+    ],
+    "UpperDoor_1": [
+      [
+        1.5,
+        -353.7,
+        858
+      ],
+      [
+        455.5,
+        -283.5,
+        1863
+      ],
+      "frame"
+    ],
+    "Drawer_0": [
+      [
+        -455.5,
+        -353.7,
+        20
+      ],
+      [
+        455.5,
+        -283.5,
+        544
+      ],
+      "frame"
+    ],
+    "Drawer_1": [
+      [
+        -455.5,
+        -353.7,
+        580
+      ],
+      [
+        455.5,
+        -283.5,
+        815
+      ],
+      "frame"
+    ],
+    "CenterGrip": [
+      [
+        -454,
+        -291,
+        815
+      ],
+      [
+        454,
+        -286,
+        858
+      ],
+      "handle"
+    ],
+    "LowerDrawerGrip": [
+      [
+        -454,
+        -291,
+        544
+      ],
+      [
+        454,
+        -286,
+        580
+      ],
+      "handle"
+    ],
+    "DispenserInset": [
+      [
+        -351,
+        -291,
+        964
+      ],
+      [
+        -88,
+        -287,
+        1295
+      ],
+      "well"
+    ],
+    "DispenserWell": [
+      [
+        -263,
+        -304,
+        1058
+      ],
+      [
+        -178,
+        -300,
+        1193
+      ],
+      "well"
+    ],
+    "DispenserLip": [
+      [
+        -350,
+        -354.5,
+        965
+      ],
+      [
+        -89,
+        -291,
+        971
+      ],
+      "well"
+    ],
+    "DispenserNozzle": [
+      [
+        -239,
+        -327,
+        1182
+      ],
+      [
+        -224,
+        -313,
+        1196
+      ],
+      "metal"
+    ],
+    "Foot_-1_-1": [
+      [
+        -360,
+        -275,
+        0
+      ],
+      [
+        -330,
+        -245,
+        17
+      ],
+      "gasket"
+    ],
+    "Foot_-1_1": [
+      [
+        -360,
+        245,
+        0
+      ],
+      [
+        -330,
+        275,
+        17
+      ],
+      "gasket"
+    ],
+    "Foot_1_-1": [
+      [
+        330,
+        -275,
+        0
+      ],
+      [
+        360,
+        -245,
+        17
+      ],
+      "gasket"
+    ],
+    "Foot_1_1": [
+      [
+        330,
+        245,
+        0
+      ],
+      [
+        360,
+        275,
+        17
+      ],
+      "gasket"
+    ]
+  },
+  "graphics": [
+    "dispenser_digits",
+    "dispenser_options"
+  ],
+  "mullion": {
+    "node": "mullion_fold",
+    "fold_deg": 70,
+    "trigger_deg": 25,
+    "status": "reconstructed"
+  },
+  "folding_shelf": {
+    "node": "folding_shelf",
+    "slide_mm": 195,
+    "lift_mm": 8,
+    "status": "reconstructed travel, manual36 direction"
+  },
+  "clip_count": 10,
+  "source_action_count": 11,
+  "assumptions": [
+    "Hidden Fit&Max pivots/path not factory measurements",
+    "All drawer and shelf travel/clearance values provisional",
+    "Undimensioned radius/depth/color photo estimates",
+    "P6161860 height excluded; exact P606 manual32 gives1863"
+  ]
+}
