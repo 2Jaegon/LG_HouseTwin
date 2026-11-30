@@ -123,7 +123,11 @@
       13,
       14,
       16,
-      26
+      26,
+      27,
+      28,
+      29,
+      30
     ],
     "findings": [
       "p12 Zero Clearance hinge; internal geometry undisclosed",
@@ -181,9 +185,45 @@
     "result": "Exact official page title verified through web; support browser request failed; cached 2026-11-30 exact support response retained in handoff"
   },
   "not_resolved": [
-    "Maximum opening angles and compound hinge trajectory",
     "Exact internal component depths/radii",
     "No exhaustive video review yet; online manual KnockOn Vimeo 996033516 identified",
-    "Panel color is photograph estimate, not measured RGB"
-  ]
+    "Panel color is photograph estimate, not measured RGB",
+    "Lower freezer door actual maximum opening angle",
+    "Compound Zero Clearance hinge trajectory; upper110 angular limit is confirmed"
+  ],
+  "door_opening_review": {
+    "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+    "accessed": "2026-11-30",
+    "original_html_sha256": "28dc4ae3b6b72b84852d23d7ef8d41710e51fdcc6f613aa345056f6454e671c7",
+    "excerpt_file": "references/door-opening-spec.html",
+    "excerpt_sha256": "2485ae8f85d7490a93d6d28fee5416f0550edf8f6c5d6b79af22528bdf028c9e",
+    "field": "문열림 각도",
+    "value": "110˚ (냉장칸 기준)",
+    "official_scope": "upper refrigerator compartment only",
+    "lower_freezer_maximum_deg": null,
+    "lower_control_cap_deg": 110,
+    "lower_cap_is_official": false,
+    "manual": "MFL05882501 Rev.01_060226",
+    "manual_review": {
+      "pdf_pages_text_searched": 44,
+      "hinge_installation_pages_visually_reviewed": [
+        12,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "numeric_opening_limit_found_in_manual": false,
+      "numeric_limit_source": "exact-model official product specification, not the manual"
+    },
+    "online_manual_archive_review": "102 topic/chapter/section HTML files searched; numerical lower opening limit not found. Unrelated 110 V electrical references excluded.",
+    "searches": [
+      "site:lge.co.kr G646GBB341 opening angle",
+      "site:lge.co.kr G646 110 freezer",
+      "site:lge.co.kr Fit & Max freezer door opening",
+      "site:gscs-b2c.lge.com G646 110"
+    ],
+    "not_claimed": "Exact compound Zero Clearance hinge trajectory or physical installation clearance"
+  }
 }
