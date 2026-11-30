@@ -12,6 +12,7 @@ from dataclasses import replace
 import re
 import secrets
 import shutil
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -35,6 +36,7 @@ from . import config
 from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Forbidden, is_approved_tech
+from .store import Store, atomic_write_text
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from recommender.cabinet import KINDS as CAB_KINDS
 from .models import MeasuredDims, Product, Room, Zone
@@ -64,6 +66,26 @@ class Invalid(ValueError):
 
 def now() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
+
+
+_PID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def _validate_usdz_zip(path: Path) -> None:
+    if not zipfile.is_zipfile(path):
+        raise ValueError("올바른 USDZ 압축 파일이 아닙니다.")
+    total_uncompressed = 0
+    with zipfile.ZipFile(path, "r") as zf:
+        infos = zf.infolist()
+        if len(infos) > 500:
+            raise ValueError("USDZ 내부 파일 수가 허용 한도를 초과했습니다.")
+        for info in infos:
+            fn = info.filename
+            if fn.startswith(("/", "\\")) or ":" in fn or ".." in fn.replace("\\", "/").split("/"):
+                raise ValueError("USDZ 내부에 허용되지 않는 경로가 있습니다.")
+            total_uncompressed += max(0, info.file_size)
+            if total_uncompressed > 500_000_000:
+                raise ValueError("USDZ 압축 해제 크기가 허용 한도를 초과했습니다.")
 
 
 # ---------------- 카탈로그 ----------------
@@ -147,7 +169,13 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     # ---- 경로 ----
     def pdir(self, pid: str) -> Path:
-        return self.root / "projects" / pid
+        if not isinstance(pid, str) or not _PID_RE.match(pid):
+            raise Invalid("올바르지 않은 프로젝트 ID")
+        base = (self.root / "projects").resolve()
+        target = (base / pid).resolve()
+        if not target.is_relative_to(base) or target == base:
+            raise Invalid("올바르지 않은 프로젝트 ID")
+        return target
 
     # ---- F1 상담 요청 (목업) ----
     def create_request(self, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
@@ -227,9 +255,12 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         usdz = d / "scan" / f"room{ext}"
         usdz.write_bytes(data)
         try:
+            if ext == ".usdz":
+                _validate_usdz_zip(usdz)
             process_scan(usdz, d / "scan")
-        except Exception as e:  # 변환 실패 이유를 화면에 그대로 보여 준다
-            raise Invalid(f"스캔 변환 실패: {e}") from e
+        except Exception as e:
+            shutil.rmtree(d, ignore_errors=True)
+            raise Invalid("스캔 변환 실패: 올바른 USDZ 파일인지 확인해 주세요") from e
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id))
@@ -244,7 +275,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             "scene": {"glb": None, "png": None, "engine": None},
             "scene_state": {"materials": {}, "finish": None, "placements": []},
             "style": {"prompt": None, "reference_image": None, "palette": [], "materials": []},
-            "share_token": secrets.token_urlsafe(8), "version": 0,
+            "share_token": secrets.token_urlsafe(16), "version": 0,
             # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다
             "owner_id": user["user_id"] if user and user["role"] == "customer" else None,
             "technician_id": user["user_id"] if is_approved_tech(user) and user["role"] == "technician" else None,
@@ -307,6 +338,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             for x in self.db.list(kind, parent=pid):
                 self.db.delete(kind, x[key])
         self.db.delete("project", pid)
+        self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
 
     # ---- 내 집 · 저장 ----
@@ -327,6 +359,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Forbidden("집을 내 계정으로 가져오는 건 고객 계정만 됩니다")
         p["owner_id"] = user["user_id"]
         self._save_project(p)
+        self.db.audit("project_claimed", user["user_id"], {"project_id": pid})
         return self.get_project(pid)
 
     def _can_save(self, p: dict, user: dict) -> None:
@@ -450,7 +483,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def _save_room(self, pid: str, room: Room) -> None:
         p = self.get_project(pid)
-        (self.root / p["scan"]["room_json"]).write_text(room.model_dump_json(indent=2), encoding="utf-8")
+        atomic_write_text(self.root / p["scan"]["room_json"], room.model_dump_json(indent=2), encoding="utf-8")
 
     # ---- F3 실측 보정 ----
     @staticmethod
@@ -989,12 +1022,28 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         keep = set(p["scene_state"].get("locked") or []) | {x["placement_id"] for x in p["scene_state"]["placements"] if x.get("host_of")}
         return slot_in(product_size(prod), pose, self._slot_hosts(room, p, exclude), side, back, keep)
 
-    def project_view(self, pid: str) -> dict:
+    def project_view(self, pid: str, user: dict | None = None, share_token: str | None = None) -> dict:
         """웹이 받는 집 상태. 칸을 내줄 수 있는 스캔 장(scan_hosts)은 아직 아무것도 안 놓은 집에도 넣어 준다."""
         p = self.get_project(pid)
         if "scan_hosts" not in p["scene_state"]:
             hosts = self._scan_hosts(self.get_room(pid), p)
             p["scene_state"]["scan_hosts"] = [{k: c[k] for k in ("placement_id", "center_xz", "yaw_rad", "size_m")} for c in hosts]
+        owner_id = p.get("owner_id")
+        if owner_id:
+            tok = str(p.get("share_token") or "")
+            uid = user.get("user_id") if user else None
+            is_priv = bool(
+                user and (
+                    uid == owner_id
+                    or user.get("role") == "admin"
+                    or (is_approved_tech(user) and p.get("technician_id") in (None, uid))
+                )
+            )
+            tok_ok = bool(share_token and tok and secrets.compare_digest(str(share_token), tok))
+            if not is_priv and not tok_ok:
+                p = dict(p)
+                p.pop("share_token", None)
+                p.pop("customer_url", None)
         return p
 
     @staticmethod
@@ -2289,7 +2338,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             if isinstance(prod.price_krw, int):
                 catalog_prices[sku] = prod.price_krw
         snapshot, fallback_used, error_note = self.benefit_client.get_snapshot()
-        available_skus = {p.sku for p in self.catalog.products if p.listed}
+        available_skus = {p.sku for p in self.catalog.products if p.on_sale}
         return calc_benefits(
             skus,
             snapshot,

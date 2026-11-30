@@ -81,7 +81,12 @@ def read_image(data_url: str, what: str) -> Image.Image:
         raise ValueError(f"{what}이 너무 커요")
     try:
         img = Image.open(io.BytesIO(raw))
+        w, h = img.size
+        if max(w, h) > 4096 or w * h > 16_000_000:
+            raise ValueError(f"{what} 해상도가 너무 커요")
         img.load()
+    except ValueError:
+        raise
     except Exception:  # noqa: BLE001 - PIL은 깨진 파일마다 다른 예외를 낸다
         raise ValueError(f"{what}을 읽을 수 없어요") from None
     if min(img.size) < MIN_SIDE:

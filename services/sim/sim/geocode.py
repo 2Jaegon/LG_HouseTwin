@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Callable, Optional
@@ -21,9 +23,24 @@ class GeocodeError(ValueError):
     pass
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        raise urllib.error.HTTPError(req.full_url, code, f"Redirect blocked: {msg}", headers, fp)
+
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
+_GEOCODE_LOCK = threading.Lock()
+_LAST_LIVE_AT = 0.0
+_GEOCODE_CACHE: dict[str, dict] = {}
+_CACHE_MAX = 500
+
+
 def _http_get(url: str, headers: dict) -> str:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        raise GeocodeError("허용되지 않은 주소 검색 URL")
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=float(os.getenv("GEOCODER_TIMEOUT_S", 8))) as r:  # noqa: S310 (주소는 .env)
+    with _NO_REDIRECT_OPENER.open(req, timeout=float(os.getenv("GEOCODER_TIMEOUT_S", 8))) as r:  # noqa: S310
         return r.read(2_000_000).decode("utf-8")
 
 
@@ -89,22 +106,49 @@ def _search(q: str, limit: int, fetch: Callable[[str, dict], str]) -> list:
 
 def geocode(query: str, fetch: Callable[[str, dict], str] | None = None) -> dict:
     """approx=True면 적은 곳 그대로는 못 찾아 동네까지만 찾은 것. 해 위치에는 충분하지만 건물 방향(axis_deg)은 쓰지 않는다."""
+    global _LAST_LIVE_AT
     q = (query or "").strip()
     if not q:
         raise GeocodeError("주소를 적어 주세요")
     if len(q) > MAX_QUERY:
         raise GeocodeError("주소가 너무 길어요")
     live = fetch is None
-    get = fetch or _http_get
-    items = _search(q, 1, get)
+    if live:
+        with _GEOCODE_LOCK:
+            hit = _GEOCODE_CACHE.get(q)
+            if hit is not None:
+                return dict(hit)
+
+    def throttled_fetch(url: str, headers: dict) -> str:
+        global _LAST_LIVE_AT
+        if not live:
+            return fetch(url, headers)  # type: ignore[misc]
+        with _GEOCODE_LOCK:
+            wait = NOMINATIM_GAP_S - (time.monotonic() - _LAST_LIVE_AT)
+            if wait > 0:
+                time.sleep(wait)
+            _LAST_LIVE_AT = time.monotonic()
+        return _http_get(url, headers)
+
+    items = _search(q, 1, throttled_fetch)
     if items:
-        return {**parse_place(items), "approx": False, "area": None}
-    for sub in area_queries(q):
+        res = {**parse_place(items), "approx": False, "area": None}
         if live:
-            time.sleep(NOMINATIM_GAP_S)   # Nominatim은 초당 1회 이하로 써야 한다
-        areas = [it for it in _search(sub, 5, get) if isinstance(it, dict) and it.get("category") in AREA_KINDS]
+            with _GEOCODE_LOCK:
+                if len(_GEOCODE_CACHE) >= _CACHE_MAX:
+                    _GEOCODE_CACHE.pop(next(iter(_GEOCODE_CACHE)))
+                _GEOCODE_CACHE[q] = dict(res)
+        return res
+    for sub in area_queries(q):
+        areas = [it for it in _search(sub, 5, throttled_fetch) if isinstance(it, dict) and it.get("category") in AREA_KINDS]
         areas.sort(key=lambda it: it.get("category") == "railway")   # 역보다 행정 구역·지명이 먼저
         if areas:
             place = parse_place(areas[:1])
-            return {**place, "axis_deg": None, "approx": True, "area": area_label(place["address"])}
+            res = {**place, "axis_deg": None, "approx": True, "area": area_label(place["address"])}
+            if live:
+                with _GEOCODE_LOCK:
+                    if len(_GEOCODE_CACHE) >= _CACHE_MAX:
+                        _GEOCODE_CACHE.pop(next(iter(_GEOCODE_CACHE)))
+                    _GEOCODE_CACHE[q] = dict(res)
+            return res
     raise GeocodeError(NOT_FOUND)

@@ -253,9 +253,12 @@ export function mountSaveBar(el, pid, shareToken) {
     if (!el.isConnected && !keepalive) return dispose();
     // 관리자는 남의 집을 살펴볼 뿐이라 자동 저장하지 않는다 (수동 저장은 된다)
     if (!can || busy || !currentUser() || currentUser().role === "admin") return;
+    if (keepalive && !dirty) return;
     try {
-      const v = await version();
-      if (v === lastAuto) { dirty = false; draw(); return; }
+      if (!keepalive) {
+        const v = await version();
+        if (v === lastAuto) { dirty = false; draw(); return; }
+      }
       busy = !keepalive; draw();
       const s = await api(`/api/projects/${pid}/saves`, { method: "POST", body: JSON.stringify({ kind: "auto" }), keepalive });
       lastAuto = s.project_version; lastAt = s.saved_at; failed = false; dirty = false;

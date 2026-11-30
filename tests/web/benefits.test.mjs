@@ -1,7 +1,13 @@
 // 할인 혜택 UI 렌더링 순수 로직 (apps/web/js/benefits.js). 실행: node --test tests/web/benefits.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { benefitsBarHtml, compactBenefitHtml, DEFAULT_BENEFIT_NOTICE, orderBenefitsHtml } from "../../apps/web/js/benefits.js";
+import {
+  BENEFIT_ISSUERS,
+  benefitsBarHtml,
+  compactBenefitHtml,
+  DEFAULT_BENEFIT_NOTICE,
+  orderBenefitsHtml,
+} from "../../apps/web/js/benefits.js";
 
 test("정상 할인 시 하단 요약 바와 신청 시트 HTML에 예상가·출처·결제시점 안내가 들어간다", () => {
   const data = {
@@ -113,4 +119,103 @@ test("번들 적용 및 API 장애 폴백 시 안전하게 기본가와 안내�
   const dHtml = orderBenefitsHtml(downData);
   assert.match(dHtml, /연결 시간 초과/);
   assert.match(dHtml, /2,000,000원/);
+});
+
+test("safeHref로 비-HTTP 스킴 URL을 차단하고 확장된 카드사 목록을 제공한다", () => {
+  for (const name of ["삼성", "하나", "NH농협"]) {
+    assert.ok(BENEFIT_ISSUERS.includes(name), `${name} missing from BENEFIT_ISSUERS`);
+  }
+  const data = {
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 3000000,
+    estimated_min_price: 2500000,
+    max_discount_amount: 500000,
+    bundle_applied: {
+      main_name: "냉장고",
+      partner_name: "김치",
+      bundle_total_price: 2500000,
+      bundle_discount: 500000,
+      url: "javascript:alert(1)",
+    },
+    applied_benefits: [
+      { id: "b1", title: "위험 링크", category: "카드·결제", discount_amount: 100000, source_url: "javascript:fetch('evil')" },
+      { id: "b2", title: "안전 링크", category: "쿠폰", discount_amount: 50000, source_url: "https://www.lge.co.kr/safe" },
+    ],
+    needs_check_benefits: [
+      { id: "n1", title: "데이터 링크", reason: "구독 전용", source_url: "data:text/html,<script>1</script>" },
+    ],
+    bundle_suggestions: [
+      { for_model: "A", partner_model: "B", partner_name: "B", bundle_total_price: 1000000, bundle_discount: 100000, in_catalog: false, url: "javascript:void(0)" },
+    ],
+  };
+  const sheet = orderBenefitsHtml(data);
+  assert.doesNotMatch(sheet, /javascript:/i);
+  assert.doesNotMatch(sheet, /data:text\/html/i);
+  assert.match(sheet, /href="https:\/\/www\.lge\.co\.kr\/safe"/);
+});
+
+test("warn·fallback_used·기준가 불일치 시 안전하게 안내하고 할인을 과장하지 않는다", () => {
+  const warnData = {
+    available: true,
+    health_status: "warn",
+    health_notice: "혜택 정보 확인 중",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 1500000,
+    estimated_min_price: 1400000,
+    max_discount_amount: 100000,
+    applied_benefits: [],
+    needs_check_benefits: [],
+  };
+  const cWarn = compactBenefitHtml(warnData);
+  const sWarn = orderBenefitsHtml(warnData);
+  assert.match(cWarn, /혜택 정보 확인 중/);
+  assert.doesNotMatch(cWarn, /최대 혜택 예상가/);
+  assert.doesNotMatch(sWarn, /class="bp-disc"/);
+
+  const staleData = {
+    available: true,
+    health_status: "ok",
+    fallback_used: true,
+    error_note: "LG_benefits API 연결 시간 초과",
+    checked_at: "2026-11-30T10:00:00+09:00",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 1000000,
+    estimated_min_price: 930000,
+    max_discount_amount: 70000,
+    applied_benefits: [],
+    needs_check_benefits: [],
+  };
+  const sStale = orderBenefitsHtml(staleData);
+  assert.match(sStale, /연결 시간 초과/);
+  assert.match(sStale, /2026-11-30/);
+
+  const mismatchData = {
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 849000,
+    catalog_total_price: 669000,
+    estimated_min_price: 743100,
+    max_discount_amount: 105900,
+    per_model: [
+      {
+        sku: "AS155GWDL",
+        normalized_sku: "AS155GWDL",
+        display_name: "에어로부스터",
+        base_price: 849000,
+        catalog_price: 669000,
+        price_mismatch: true,
+        estimated_price: 743100,
+        discount_amount: 105900,
+        price_source: "lgb_products",
+        in_bundle: false,
+      },
+    ],
+    applied_benefits: [],
+    needs_check_benefits: [],
+  };
+  assert.match(compactBenefitHtml(mismatchData), /카탈로그/);
+  assert.match(orderBenefitsHtml(mismatchData), /카탈로그/);
 });

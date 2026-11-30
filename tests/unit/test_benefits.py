@@ -602,3 +602,249 @@ def test_bundle_suggestions_for_single_placed_model():
     res_higher = estimate_benefits(["D646MEE021"], snap_solo_higher, available_skus={"D646MEE021", "W0082GLE"})
     assert res_higher["bundle_suggestions"] == []
 
+
+def test_sanitizes_non_http_urls_in_benefits_and_bundles():
+    snap = _sample_snapshot(
+        products=[
+            {
+                "model_code": "MOD_A",
+                "selling_price": 2000000,
+                "coupon_amount": 100000,
+                "url": "javascript:alert(1)",
+            },
+            {
+                "model_code": "MOD_B",
+                "selling_price": 1500000,
+                "url": "https://www.lge.co.kr/b",
+            },
+        ],
+        bundle_pairs=[
+            {
+                "url": "javascript:fetch('https://evil.example')",
+                "main_model": "MOD_A",
+                "main_name": "제품A",
+                "main_price": 1800000,
+                "partner_model": "MOD_B",
+                "partner_name": "제품B",
+                "partner_price": 1300000,
+            }
+        ],
+        benefits=[
+            {
+                "id": "b_xss",
+                "title": "악성 링크 혜택",
+                "category": "구독",
+                "sources": [{"url": "data:text/html,<script>alert(1)</script>", "models": ["MOD_A"]}],
+            },
+            {
+                "id": "b_ok",
+                "title": "정상 링크 혜택",
+                "category": "단품",
+                "max_amount": 50000,
+                "sources": [{"url": "https://www.lge.co.kr/ok", "models": ["MOD_A"]}],
+            },
+        ],
+    )
+    res = estimate_benefits(["MOD_A", "MOD_B"], snap)
+    assert res["bundle_applied"]["url"] is None
+    assert res["per_model"][0]["source_url"] is None
+    assert res["per_model"][1]["source_url"] == "https://www.lge.co.kr/b"
+    assert all(n["source_url"] is None for n in res["needs_check_benefits"])
+
+    res_single = estimate_benefits(["MOD_A"], snap, available_skus={"MOD_A"})
+    assert res_single["bundle_suggestions"][0]["url"] is None
+
+
+def test_multi_item_bundle_picks_highest_discount_and_compares_against_all_non_bundle():
+    snap_four = _sample_snapshot(
+        products=[
+            {"model_code": "FRIDGE", "selling_price": 3000000},
+            {"model_code": "KIMCHI", "selling_price": 2000000},
+            {"model_code": "SMALL", "selling_price": 500000},
+            {"model_code": "WINE", "selling_price": 400000},
+        ],
+        bundle_pairs=[
+            {
+                "url": "https://www.lge.co.kr/b_small",
+                "main_model": "SMALL",
+                "main_name": "소형",
+                "main_price": 470000,
+                "partner_model": "WINE",
+                "partner_name": "와인",
+                "partner_price": 380000,
+            },
+            {
+                "url": "https://www.lge.co.kr/b_big",
+                "main_model": "FRIDGE",
+                "main_name": "냉장고",
+                "main_price": 2500000,
+                "partner_model": "KIMCHI",
+                "partner_name": "김치",
+                "partner_price": 1600000,
+            },
+        ],
+    )
+    res_four = estimate_benefits(["FRIDGE", "KIMCHI", "SMALL", "WINE"], snap_four)
+    assert res_four["bundle_applied"]["bundle_discount"] == 900000
+    assert res_four["bundle_applied"]["bundle_total_price"] == 4100000
+    assert res_four["max_discount_amount"] == 900000
+
+    snap_three = _sample_snapshot(
+        products=[
+            {"model_code": "A1", "selling_price": 2000000, "coupon_amount": 150000},
+            {"model_code": "A2", "selling_price": 1000000, "coupon_amount": 100000},
+            {"model_code": "A3", "selling_price": 1000000, "coupon_amount": 50000},
+        ],
+        bundle_pairs=[
+            {
+                "url": "https://www.lge.co.kr/weak_bundle",
+                "main_model": "A1",
+                "main_name": "A1",
+                "main_price": 1970000,
+                "partner_model": "A2",
+                "partner_name": "A2",
+                "partner_price": 980000,
+            }
+        ],
+    )
+    res_three = estimate_benefits(["A1", "A2", "A3"], snap_three)
+    assert res_three["bundle_applied"] is None
+    assert res_three["max_discount_amount"] == 300000
+    assert res_three["estimated_min_price"] == 3700000
+
+
+def test_official_card_discount_applied_without_coupon_and_issuer_normalization():
+    snap = _sample_snapshot(
+        products=[
+            {
+                "model_code": "NO_COUPON_1",
+                "selling_price": 2000000,
+                "coupon_amount": 0,
+                "card_name": "신한카드",
+                "card_rate": 5,
+                "card_discount_amount": 100000,
+            },
+            {
+                "model_code": "NO_COUPON_2",
+                "selling_price": 1600000,
+                "coupon_amount": 0,
+                "card_name": "신한",
+                "card_rate": 5,
+                "card_discount_amount": 80000,
+            },
+            {
+                "model_code": "KB_ONLY",
+                "selling_price": 1000000,
+                "coupon_amount": 0,
+                "card_name": "국민",
+                "card_rate": 7,
+                "card_discount_amount": 70000,
+            },
+        ],
+    )
+    res1 = estimate_benefits(["NO_COUPON_1"], snap, preferred_card_issuer="신한")
+    assert res1["max_discount_amount"] == 100000
+    assert res1["estimated_min_price"] == 1900000
+
+    res2 = estimate_benefits(["NO_COUPON_1", "NO_COUPON_2"], snap, preferred_card_issuer="신한")
+    assert res2["max_discount_amount"] == 180000
+    assert res2["estimated_min_price"] == 3420000
+
+    res_kb = estimate_benefits(["KB_ONLY"], snap, preferred_card_issuer="KB국민")
+    assert res_kb["max_discount_amount"] == 70000
+
+
+def test_prevents_card_double_count_excluded_item_spend_and_expired_benefits():
+    snap = _sample_snapshot(
+        products=[
+            {"model_code": "ITEM_A", "selling_price": 2000000, "card_discount_amount": 140000},
+            {"model_code": "ITEM_B", "selling_price": 1000000, "card_discount_amount": 0},
+        ],
+        benefits=[
+            {
+                "id": "card_shinhan",
+                "title": "신한카드 7%",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "cards": [{"issuers": ["신한"], "rate_pct": 7, "cap": 1000000, "channel": "LGE.COM"}],
+                "stacking": "쿠폰과 중복 적용 가능",
+                "sources": [{"url": "https://www.lge.co.kr/c1", "models": ["ITEM_A", "ITEM_B"]}],
+            },
+            {
+                "id": "card_hyundai",
+                "title": "현대카드 7%",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "cards": [{"issuers": ["현대"], "rate_pct": 7, "cap": 1000000, "channel": "LGE.COM"}],
+                "stacking": "쿠폰과 중복 적용 가능",
+                "sources": [{"url": "https://www.lge.co.kr/c2", "models": ["ITEM_A"]}],
+            },
+            {
+                "id": "expired_b",
+                "title": "만료된 혜택",
+                "category": "단품",
+                "max_amount": 500000,
+                "period": {"from": "2020-01-01", "until": "2020-01-31"},
+                "sources": [{"url": "https://www.lge.co.kr/old", "models": ["ITEM_A"]}],
+            },
+            {
+                "id": "multi_distinct",
+                "title": "다품목 2개 추가 할인",
+                "category": "다품목·패키지",
+                "max_amount": 100000,
+                "bundle_rules": [{"min_items": 2}],
+                "sources": [{"url": "https://www.lge.co.kr/m", "models": ["ITEM_A"]}],
+            },
+        ],
+    )
+    res = estimate_benefits(["ITEM_A", "ITEM_B"], snap)
+    # ITEM_B has card_discount_amount=0 so 7% applies ONLY to ITEM_A (2,000,000 * 7% = 140,000)
+    # Two cards must NEVER double-count (never 280,000); expired_b must be skipped
+    assert res["max_discount_amount"] == 140000
+    assert res["estimated_min_price"] == 2860000
+    applied_cards = [b for b in res["applied_benefits"] if b.get("category") == "카드·결제"]
+    assert len(applied_cards) == 1
+    assert not any(b["id"] == "expired_b" for b in res["applied_benefits"])
+
+    # Duplicate SKU ["ITEM_A", "ITEM_A"] must NOT qualify for min_items=2
+    res_dup = estimate_benefits(["ITEM_A", "ITEM_A"], snap)
+    assert not any(b["id"] == "multi_distinct" for b in res_dup["applied_benefits"])
+
+
+def test_price_mismatch_metadata_and_lgb_client_negative_cache():
+    snap = _sample_snapshot(
+        products=[{"model_code": "AS155GWDL", "selling_price": 849000, "coupon_amount": 50000, "card_discount_amount": 55900}],
+    )
+    res = estimate_benefits(["AS155GWDL"], snap, catalog_prices={"AS155GWDL": 669000})
+    assert res["per_model"][0]["catalog_price"] == 669000
+    assert res["per_model"][0]["price_mismatch"] is True
+    assert res["catalog_total_price"] == 669000
+
+    calls = {"n": 0}
+    now = {"t": 10.0}
+
+    def fail_fetcher(url: str, headers: dict, timeout: float) -> str:
+        calls["n"] += 1
+        raise urllib.error.URLError("down")
+
+    client = LgbClient(
+        base_url="http://127.0.0.1:5678",
+        api_key="k",
+        fetcher=fail_fetcher,
+        clock=lambda: now["t"],
+        negative_ttl_s=15.0,
+    )
+    _, fb1, err1 = client.get_snapshot()
+    _, fb2, err2 = client.get_snapshot()
+    assert fb1 is True and fb2 is True and err1 == err2
+    assert calls["n"] == 1
+
+    # force=True bypasses negative cache
+    client.get_snapshot(force=True)
+    assert calls["n"] == 2
+
+    # Non-http scheme rejected without calling fetcher
+    bad_scheme = LgbClient(base_url="file:///etc/passwd", api_key="k", fetcher=fail_fetcher)
+    s_bad, fb_bad, err_bad = bad_scheme.get_snapshot()
+    assert s_bad is None and fb_bad is True and "URL" in (err_bad or "")
+

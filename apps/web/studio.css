@@ -57,14 +57,16 @@
 /* ---- 구매 및 설치 신청 ---- */
 .order-bar { flex: none; padding: 12px 14px 14px; border-top: 1px solid var(--line-soft); background: var(--sheet); }
 .order-bar .primary { width: 100%; padding: 13px 16px; font-size: 15px; font-weight: 700; border-radius: 14px; }
-.order-sheet { position: absolute; top: 12px; right: 12px; bottom: 12px; z-index: 8; width: min(460px, calc(100% - 24px)); overflow-y: auto; padding: 18px;
+.order-sheet { position: absolute; top: 12px; right: 12px; bottom: 12px; z-index: 50; width: min(460px, calc(100% - 24px)); overflow-y: auto; padding: 18px;
   background: rgba(255, 255, 255, .97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 20px; box-shadow: var(--shadow-float);
   display: flex; flex-direction: column; gap: 12px; }
+.studio.order-open .bot { display: none; }
 .order-sheet[hidden] { display: none; }
 .order-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .order-head h2 { margin: 0; font-size: 18px; }
 .order-sum { margin: 0; font-size: var(--t-sm); }
 .order-sum .bad { color: var(--nofit); }
+.order-sum .cond { color: var(--cond); }
 .order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .order-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 14px; }
 .order-list .dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .1); }
@@ -75,45 +77,51 @@
 .order-benefit-sub { flex-basis: 100%; font-size: 11.5px; color: var(--fit); margin-top: 2px; }
 .order-benefit-sub[hidden] { display: none; }
 .order-benefit-sub b { font-size: 12.5px; }
-.order-benefits { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--drafting); }
+.order-benefits { display: flex; flex-direction: column; gap: var(--ax-space-2, 8px); padding: var(--ax-space-3, 12px); border: 1px solid var(--ax-border-strong, var(--line-soft)); border-radius: var(--ax-radius-lg, 16px); background: var(--ax-surface-subtle, var(--drafting)); box-shadow: var(--ax-shadow-card); font-variant-numeric: tabular-nums; transition: opacity .15s ease; }
+.order-benefits[aria-busy="true"] { opacity: .72; }
 .benefit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.benefit-head h3 { margin: 0; font-size: 14px; }
+.benefit-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
 .benefit-filter { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--graphite); }
-.benefit-filter select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); font: inherit; font-size: 12px; }
-.benefit-warn { margin: 0; padding: 8px 10px; border-radius: 10px; background: #fff6e5; color: #8a5300; font-size: 12px; }
-.benefit-prices { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.benefit-filter select { padding: 5px 10px; border-radius: var(--ax-radius-md, 10px); border: 1px solid var(--ax-border-strong, var(--line)); background: var(--ax-surface-primary, var(--sheet)); font: inherit; font-size: 12px; }
+.order-benefits :is(a, button, select, summary):focus-visible,
+#lib .prod:focus-visible,
+#pls li[data-sel]:focus-visible { outline: var(--ax-focus-ring, 2px solid var(--lg)); outline-offset: 2px; }
+.benefit-warn, .benefit-stale, .benefit-mismatch { margin: 0; padding: 8px 10px; border-radius: 10px; background: #fff6e5; color: #8a5300; font-size: 12px; }
+.benefit-prices.is-warn strong, .benefit-prices.is-warn .bp-disc { color: var(--graphite); font-weight: 500; }
+.benefit-prices { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .benefit-prices strong { font-size: 15px; color: var(--fit); }
 .benefit-prices strong small { font-weight: 500; }
-.benefit-bundle { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); font-size: 12.5px; }
+.benefit-bundle { display: flex; flex-direction: column; gap: 3px; padding: 10px var(--ax-space-3, 12px); border-radius: var(--ax-radius-md, 12px); background: var(--ax-surface-primary, #fff); border: 1px solid var(--ax-border-subtle, var(--line-soft)); font-size: 12.5px; }
 .benefit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.benefit-list li { padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); font-size: 12.5px; }
+.benefit-list li { padding: 9px 11px; border-radius: var(--ax-radius-md, 12px); background: var(--ax-surface-primary, #fff); border: 1px solid var(--ax-border-subtle, var(--line-soft)); font-size: 12.5px; }
 .benefit-list .b-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .benefit-list .b-amt { margin-left: auto; font-weight: 700; color: var(--fit); }
 .benefit-list .b-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--graphite); margin-top: 2px; }
 .benefit-list .b-stack { margin: 4px 0 0; font-size: 11px; color: var(--graphite); }
 .benefit-badge.img { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #eef2ff; color: #3730a3; }
 .benefit-check { font-size: 12px; color: var(--graphite); }
-.benefit-check summary { cursor: pointer; font-weight: 600; }
+.benefit-check summary, .benefit-per-model summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 4px 2px; border-radius: 8px; }
+.benefit-check summary::after, .benefit-per-model summary::after { content: "▾"; font-size: 11px; color: var(--graphite); transition: transform .15s ease; }
+.benefit-check[open] summary::after, .benefit-per-model[open] summary::after { transform: rotate(180deg); }
 .benefit-check ul { margin: 6px 0 0; padding-left: 16px; display: grid; gap: 4px; }
 .benefit-notice { margin: 0; font-size: 11px; color: var(--graphite); }
 .benefit-prices .bp-row { display: flex; justify-content: space-between; font-size: 12.5px; }
 .benefit-prices .bp-disc { color: var(--fit); font-weight: 600; }
-.benefit-prices .bp-total { border-top: 1px dashed var(--line-soft); padding-top: 4px; margin-top: 2px; font-size: 14px; }
+.benefit-prices .bp-total { border-top: 1px dashed var(--ax-border-subtle, var(--line-soft)); padding-top: 5px; margin-top: 2px; font-size: 14px; }
 .benefit-prices .bp-total strong { color: var(--fit); }
-.benefit-chip { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: var(--drafting); color: var(--ink); border: 1px solid var(--line-soft); }
+.benefit-chip { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: var(--ax-surface-subtle, var(--drafting)); color: var(--ink); border: 1px solid var(--ax-border-subtle, var(--line-soft)); }
 .benefit-badge.sub { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #f3e8ff; color: #6b21a8; }
 .benefit-badge.cond { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #fff6e5; color: #8a5300; }
 .benefit-badge.info { padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: #e8f3ff; color: #0f4c81; }
-.benefit-suggest { padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); font-size: 12px; display: grid; gap: 6px; }
+.benefit-suggest { padding: 9px 11px; border-radius: var(--ax-radius-md, 12px); background: var(--ax-surface-primary, #fff); border: 1px solid var(--ax-border-subtle, var(--line-soft)); font-size: 12px; display: grid; gap: 6px; }
 .benefit-suggest ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .benefit-suggest li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .benefit-suggest .bs-info { display: flex; flex-direction: column; gap: 1px; }
 .benefit-per-model { font-size: 12px; color: var(--graphite); }
-.benefit-per-model summary { cursor: pointer; font-weight: 600; }
 .benefit-per-model ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .benefit-per-model li { display: flex; justify-content: space-between; gap: 8px; }
 .insp-benefit, .pd-benefit { margin: 4px 0 10px; }
-.compact-benefit { padding: 8px 10px; border-radius: 10px; background: var(--drafting); border: 1px solid var(--line-soft); display: grid; gap: 4px; font-size: 12px; }
+.compact-benefit { padding: 8px 10px; border-radius: var(--ax-radius-md, 12px); background: var(--ax-surface-subtle, var(--drafting)); border: 1px solid var(--ax-border-strong, var(--line-soft)); display: grid; gap: 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
 .compact-benefit .cb-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .compact-benefit .cb-row b { color: var(--fit); }
 .compact-benefit .cb-tags { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
@@ -121,7 +129,7 @@
 .order-actions { margin-top: auto; }
 .order-actions .btn { display: block; text-align: center; padding: 13px 16px; font-size: 15px; font-weight: 700; border-radius: 14px; }
 @media (max-width: 900px) {
-  .order-sheet { position: fixed; inset: 8px; width: auto; }
+  .order-sheet { position: fixed; inset: 8px; width: auto; z-index: 50; }
   .order-bar { position: sticky; bottom: 0; z-index: 6; }
 }
 /* 신청 버튼은 작은 평면(미니맵) 위에 둔다: 오른쪽 아래 도우미 버튼과 겹치지 않게 */

@@ -1,8 +1,13 @@
 """FastAPI 백엔드 (기획 §6.1 api). 웹 정적 파일도 함께 서빙한다 (plan.md ADR-8)."""
 from __future__ import annotations
 
+import json
+import logging
 import mimetypes
 import os
+import re
+import secrets
+import threading
 import time
 from collections import defaultdict, deque
 from functools import lru_cache
@@ -48,9 +53,50 @@ if cors_origins():
         CORSMiddleware,
         allow_origins=cors_origins(),
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["content-type", "authorization"],
+        allow_headers=["content-type", "authorization", "x-share-token"],
         max_age=600,
     )
+
+
+_REQ_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+_ACCESS_LOG = logging.getLogger("housetwin.access")
+
+
+@app.middleware("http")
+async def _security_headers(request: Request, call_next):
+    raw_id = (request.headers.get("x-request-id") or "").strip()
+    req_id = raw_id if _REQ_ID_RE.match(raw_id) else secrets.token_hex(8)
+    t0 = time.monotonic()
+    response = await call_next(request)
+    ms = round((time.monotonic() - t0) * 1000, 1)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers["X-Request-ID"] = req_id
+    _ACCESS_LOG.info(
+        json.dumps(
+            {
+                "request_id": req_id,
+                "method": request.method,
+                "path": request.url.path,
+                "status": response.status_code,
+                "duration_ms": ms,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return response
+
+
+async def _read_upload_limited(file: UploadFile, max_bytes: int, too_big_msg: str) -> bytes:
+    chunks: list[bytes] = []
+    total = 0
+    while chunk := await file.read(65536):
+        total += len(chunk)
+        if total > max_bytes:
+            raise HTTPException(413, too_big_msg)
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 
 @app.exception_handler(NotFound)
@@ -132,23 +178,38 @@ ME, ME_OPT, TECH, ADMIN = Depends(current_user), Depends(optional_user), Depends
 # 비밀번호 대입 막기: 10분 동안 같은 이메일로 5번, 같은 IP에서 20번 틀리면 잠깐 막는다
 # (강의실처럼 여러 명이 같은 공유기를 쓰면 IP가 같아서 IP 쪽은 넉넉하게)
 LOGIN_WINDOW_S = 600
-LOGIN_MAX_FAILS = {"e": 5, "ip": 20}
+LOGIN_MAX_FAILS = {"ie": 5, "ip": 20, "su": 10}
 _fails: dict[str, deque] = defaultdict(deque)
+_FAIL_LOCK = threading.Lock()
 
 
 def reset_login_limits() -> None:
-    _fails.clear()
+    with _FAIL_LOCK:
+        _fails.clear()
 
 
 def _limited(keys: list[str]) -> bool:
     cut = time.monotonic() - LOGIN_WINDOW_S
-    for k in keys:
-        q = _fails[k]
-        while q and q[0] < cut:
-            q.popleft()
-        if len(q) >= LOGIN_MAX_FAILS[k.split(":", 1)[0]]:
-            return True
+    with _FAIL_LOCK:
+        for k in keys:
+            q = _fails.get(k)
+            if not q:
+                continue
+            while q and q[0] < cut:
+                q.popleft()
+            if not q:
+                _fails.pop(k, None)
+                continue
+            if len(q) >= LOGIN_MAX_FAILS[k.split(":", 1)[0]]:
+                return True
     return False
+
+
+def _record_limit_hit(keys: list[str]) -> None:
+    now_t = time.monotonic()
+    with _FAIL_LOCK:
+        for k in keys:
+            _fails[k].append(now_t)
 
 
 class SignupIn(BaseModel):
@@ -185,7 +246,11 @@ class SaveIn(BaseModel):
 
 
 @app.post("/api/auth/signup", status_code=201)
-def signup(body: SignupIn, s: Service = S):
+def signup(body: SignupIn, request: Request, s: Service = S):
+    su_keys = [f"su:{request.client.host if request.client else '-'}"]
+    if _limited(su_keys):
+        raise HTTPException(429, "가입 요청이 너무 많아요. 잠시 뒤에 다시 해 주세요")
+    _record_limit_hit(su_keys)
     try:
         token, user = s.accounts.signup(body.email, body.password, body.name, body.role, body.phone, body.center,
                                         body.employee_no)
@@ -196,14 +261,16 @@ def signup(body: SignupIn, s: Service = S):
 
 @app.post("/api/auth/login")
 def login(body: LoginIn, request: Request, s: Service = S):
-    keys = [f"e:{body.email.strip().lower()}", f"ip:{request.client.host if request.client else '-'}"]
+    ip = request.client.host if request.client else "-"
+    email_key = body.email.strip().lower()
+    keys = [f"ie:{ip}:{email_key}", f"ip:{ip}"]
     if _limited(keys):
+        s.db.audit("login_rate_limited", None, {"ip": ip})
         raise HTTPException(429, "로그인 시도가 너무 많아요. 10분 뒤에 다시 해 주세요")
     try:
         token, user = s.accounts.login(body.email, body.password)
     except AuthError:
-        for k in keys:
-            _fails[k].append(time.monotonic())
+        _record_limit_hit(keys)
         raise
     return {"token": token, "user": user}
 
@@ -387,7 +454,7 @@ class HiddenManyIn(BaseModel):
 @app.get("/api/health")
 def health(s: Service = S):
     from worker.runner import blender_bin
-    return {"ok": True, "blender": blender_bin(), "catalog_size": len(s.catalog.products),
+    return {"ok": True, "blender": bool(blender_bin()), "catalog_size": len(s.catalog.products),
             "catalog_demo_only": sum(p.demo_only for p in s.catalog.products)}
 
 
@@ -406,12 +473,11 @@ def list_requests(_: dict = TECH, s: Service = S):
 async def upload_scan(file: UploadFile = File(...), request_id: Optional[str] = Form(None),
                       scanned_by: str = Form("technician"), name: Optional[str] = Form(None),
                       u: Optional[dict] = ME_OPT, s: Service = S):
-    data = await file.read()
-    if len(data) > MAX_UPLOAD:
-        raise HTTPException(413, "파일이 너무 큽니다")
+    data = await _read_upload_limited(file, MAX_UPLOAD, "파일이 너무 큽니다")
     if not data:
         raise HTTPException(422, "빈 파일")
-    return s.create_project_from_usdz(data, file.filename or "room.usdz", request_id or None, scanned_by, user=u, name=name)
+    return await run_in_threadpool(s.create_project_from_usdz, data, file.filename or "room.usdz",
+                                   request_id or None, scanned_by, user=u, name=name)
 
 
 MAX_PLAN_UPLOAD = 20 * 1024 * 1024  # 도면 한 장. 이보다 크면 읽는 쪽에서 받지 않는다
@@ -421,9 +487,7 @@ MAX_PLAN_UPLOAD = 20 * 1024 * 1024  # 도면 한 장. 이보다 크면 읽는 �
 async def upload_plan_as_home(file: UploadFile = File(...), name: Optional[str] = Form(None),
                               u: Optional[dict] = ME_OPT, s: Service = S):
     """스캔 없이 도면만으로 집을 만든다."""
-    data = await file.read()
-    if len(data) > MAX_PLAN_UPLOAD:
-        raise HTTPException(413, "도면 파일이 너무 커요. 20MB 아래로 올려 주세요")
+    data = await _read_upload_limited(file, MAX_PLAN_UPLOAD, "도면 파일이 너무 커요. 20MB 아래로 올려 주세요")
     if not data:
         raise HTTPException(422, "빈 파일")
     return await run_in_threadpool(s.create_project_from_plan, data, file.filename or "floorplan.png", user=u, name=name)
@@ -435,13 +499,15 @@ def list_projects(u: Optional[dict] = ME_OPT, s: Service = S):
 
 
 @app.delete("/api/projects/{pid}", status_code=204)
-def delete_project(pid: str, t: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
-    s.delete_project(pid, u, t)
+def delete_project(pid: str, t: Optional[str] = None, x_share_token: Optional[str] = Header(None),
+                   u: Optional[dict] = ME_OPT, s: Service = S):
+    s.delete_project(pid, u, t or x_share_token)
 
 
 @app.get("/api/projects/{pid}")
-def get_project(pid: str, s: Service = S):
-    return s.project_view(pid)
+def get_project(pid: str, x_share_token: Optional[str] = Header(None),
+                u: Optional[dict] = ME_OPT, s: Service = S):
+    return s.project_view(pid, user=u, share_token=x_share_token)
 
 
 @app.get("/api/projects/{pid}/version")
@@ -1105,9 +1171,7 @@ async def estimate_project_benefits_get(
 
 @app.post("/api/projects/{pid}/floorplan", status_code=201)
 async def upload_floorplan(pid: str, file: UploadFile = File(...), s: Service = S):
-    data = await file.read()
-    if len(data) > MAX_UPLOAD:
-        raise HTTPException(413, "파일이 너무 큽니다")
+    data = await _read_upload_limited(file, MAX_UPLOAD, "파일이 너무 큽니다")
     s.set_floorplan(pid, data, file.filename or "floorplan.png")
     return await run_in_threadpool(s.apply_floorplan, pid)  # 스캔한 집이면 도면 치수로 벽 길이를 맞춘다
 
@@ -1122,7 +1186,10 @@ def floorplan_file(pid: str, s: Service = S):
     hit = s.floorplan_path(pid)
     if hit is None:
         raise HTTPException(404, "도면 없음")
-    return FileResponse(hit[0], media_type=hit[1], headers={"Cache-Control": "no-store"})
+    headers = {"Cache-Control": "no-store", "Content-Security-Policy": "sandbox"}
+    if hit[1] == "application/pdf":
+        headers["Content-Disposition"] = 'attachment; filename="floorplan.pdf"'
+    return FileResponse(hit[0], media_type=hit[1], headers=headers)
 
 
 @app.get("/api/projects/{pid}/files/{name}")
@@ -1131,6 +1198,7 @@ def project_file(pid: str, name: str, s: Service = S):
                "room.json": "scan/room.json"}
     if name not in allowed:
         raise HTTPException(404)
+    s.get_project(pid)
     p = s.pdir(pid) / allowed[name]
     if not p.exists():
         raise HTTPException(404, "아직 생성되지 않음")

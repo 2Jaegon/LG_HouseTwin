@@ -1489,9 +1489,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1547,9 +1547,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1605,9 +1605,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {

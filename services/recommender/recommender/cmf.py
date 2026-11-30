@@ -144,12 +144,16 @@ class CmfMatch:
         }
 
 
+_HEX6_RE = re.compile(r"^#?[0-9a-fA-F]{6}$")
+
+
 def score_option(opt: CmfOption, style: StyleTags) -> CmfMatch:
     flags, reasons = [], []
     color_score = min_de = closest = None
-    if style.palette and opt.hex_approx:
-        lab = hex_to_lab(opt.hex_approx)
-        des = [(delta_e2000(lab, hex_to_lab(p)), p) for p in style.palette]
+    valid_palette = [p for p in (style.palette or []) if isinstance(p, str) and _HEX6_RE.match(p.strip())]
+    if valid_palette and opt.hex_approx and _HEX6_RE.match(opt.hex_approx.strip()):
+        lab = hex_to_lab(opt.hex_approx.strip())
+        des = [(delta_e2000(lab, hex_to_lab(p.strip())), p) for p in valid_palette]
         min_de, closest = min(des)
         color_score = max(0.0, 1 - min_de / DE_SCALE)
         reasons.append(f"팔레트 {closest}와 색차 ΔE00 {min_de:.1f} (근사색 기준)")

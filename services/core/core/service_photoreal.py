@@ -5,7 +5,10 @@ import json
 import logging
 import os
 import re
+import threading
 import time
+import urllib.error
+import urllib.request
 from collections import defaultdict, deque
 
 from . import photoreal, photoreal_check
@@ -26,6 +29,7 @@ LIMIT_N, LIMIT_S = 3, 600  # 프로젝트마다 10분에 3장 (한 장마다 API
 TOUR_LIMIT_N = 12           # 둘러보기는 들르는 곳마다 한 장이라 따로 센다 (여덟 곳 한 바퀴 + 조금)
 BLENDER_LIMIT_N = 12        # 서버 Blender로 그리는 것도 집마다 10분에 12장까지 (CPU를 오래 쓴다)
 SPOT_RE = re.compile(r"^[A-Za-z0-9_:-]{1,60}$")
+SPOT_FILE_RE = re.compile(r"^[A-Za-z0-9_-]{1,60}$")
 SKU_RE = re.compile(r"^[A-Za-z0-9_.-]{2,40}$")
 MAX_THINGS = 40  # 목록에 적는 물건 수 (화면에서 크게 보이는 것부터)
 MAX_TRIES = 2    # 3D와 다르면 한 번 더 그린다. 그래도 다르면 덜 틀린 쪽
@@ -45,17 +49,25 @@ def _photo_refs() -> dict:
     return PHOTO_REFS
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        raise urllib.error.HTTPError(req.full_url, code, f"Redirect blocked: {msg}", headers, fp)
+
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
+_LOG_LOCK = threading.Lock()
+
+
 def _download(url: str):
     """LGE.COM 사진 한 장 (PIL 그림). 막히면 예외"""
     import io
-    import urllib.request
 
     from PIL import Image
 
     if not url.startswith("https://www.lge.co.kr/"):
         raise ValueError("LGE.COM 사진만 받는다")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.lge.co.kr/"})
-    with urllib.request.urlopen(req, timeout=8) as r:
+    with _NO_REDIRECT_OPENER.open(req, timeout=8) as r:
         return Image.open(io.BytesIO(r.read(4_000_000))).convert("RGB")
 
 
@@ -191,7 +203,11 @@ class PhotorealMixin:
     def photoreal_spot_path(self, pid: str, name: str):
         """저장해 둔 실사 파일 (없거나 이름이 이상하면 None)"""
         stem = name[:-4] if name.endswith(".png") else ""
-        if not SPOT_RE.match(stem):
+        if not SPOT_FILE_RE.match(stem):
+            return None
+        try:
+            self.get_project(pid)
+        except Exception:  # noqa: BLE001
             return None
         p = self._spot_dir(pid) / f"{stem}.png"
         return p if p.exists() else None
@@ -262,12 +278,14 @@ class PhotorealMixin:
         client = self.image_client or photoreal.default_client()  # 키 없으면 Unavailable
         logs = self.__dict__.setdefault("_photo_log", defaultdict(deque))  # 서버 하나에 하나 (재시작하면 초기화)
         limit = TOUR_LIMIT_N if spot else LIMIT_N
-        q = logs[(pid, bool(spot))]
-        while q and t - q[0] > LIMIT_S:
-            q.popleft()
-        if len(q) >= limit:
-            raise TooMany(f"실사 이미지는 10분에 {limit}장까지 만들 수 있어요. 잠시 뒤 다시 눌러 주세요")
-        q.append(t)  # 다시 그려도 한 장으로 센다
+        key = (pid, bool(spot))
+        with _LOG_LOCK:
+            q = logs[key]
+            while q and t - q[0] > LIMIT_S:
+                q.popleft()
+            if len(q) >= limit:
+                raise TooMany(f"실사 이미지는 10분에 {limit}장까지 만들 수 있어요. 잠시 뒤 다시 눌러 주세요")
+            q.append(t)  # 다시 그려도 한 장으로 센다
         fin = p["scene_state"].get("finish_ids") or {}
         lines, refs, boxes = self._photo_scene(p, products, objects)
         extra = "\n".join(x for x in [
@@ -293,7 +311,15 @@ class PhotorealMixin:
             raise
         except Exception as e:  # noqa: BLE001 - 네트워크·한도·거절: 사용자에게는 한 줄로
             if not tries:
-                q.pop()
+                with _LOG_LOCK:
+                    q = logs.get(key)
+                    if q is not None:
+                        try:
+                            q.remove(t)
+                        except ValueError:
+                            pass
+                        if not q:
+                            logs.pop(key, None)
                 log.warning("실사 이미지 실패: %s", e)
                 raise photoreal.Unavailable("지금은 실사 이미지를 못 만들었어요. 잠시 뒤 다시 눌러 주세요") from None
             log.warning("실사 다시 그리기 실패 (먼저 그린 것을 씀): %s", e)
@@ -316,16 +342,26 @@ class PhotorealMixin:
 
         if not use_blender():
             return None
-        q = self.__dict__.setdefault("_blender_log", defaultdict(deque))[pid]  # AI 한도와 따로 센다
-        while q and t - q[0] > LIMIT_S:
-            q.popleft()
-        if len(q) >= BLENDER_LIMIT_N:
-            return None
-        q.append(t)
+        with _LOG_LOCK:
+            blogs = self.__dict__.setdefault("_blender_log", defaultdict(deque))  # AI 한도와 따로 센다
+            q = blogs[pid]
+            while q and t - q[0] > LIMIT_S:
+                q.popleft()
+            if len(q) >= BLENDER_LIMIT_N:
+                return None
+            q.append(t)
         room, _, state = self._scene_inputs(pid, sun)
         png = render_view(room, state, self.pdir(pid) / "scene", camera)
         if png is None:
-            q.pop()
+            with _LOG_LOCK:
+                q = blogs.get(pid)
+                if q is not None:
+                    try:
+                        q.remove(t)
+                    except ValueError:
+                        pass
+                    if not q:
+                        blogs.pop(pid, None)
             return None
         return Image.open(io.BytesIO(png)).convert("RGB")
 

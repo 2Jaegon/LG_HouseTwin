@@ -402,10 +402,10 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     host_id = host["id"] if host else None
     if needs_counter(product) and host is None:
         add("needs_counter", Verdict.NO_FIT)
-    # 올려 둔 가구 자신, 그리고 높이가 겹치지 않는 것(윗면보다 낮은 바닥 물건 등)은 뺀다
+    # 올려 둔 가구 자신, 그리고 높이가 겹치지 않는 것(윗면+top 이격보다 높은 상부장 등)은 뺀다
     # (바닥에 놓을 때 스캔 가구는 높이를 따지지 않고 전처럼 다 본다: 스캔 높이는 믿기 어렵다)
     obstacles = [ob for ob in obstacles if ob[1] != host_id
-                 and ((base <= EPS and ob[0] == "object") or (ob[4] > base + EPS and ob[3] < base + h_m - EPS))]
+                 and ((base <= EPS and ob[0] == "object") or (ob[4] > base + EPS and ob[3] < base + h_m + top - EPS))]
     if host and not all(on_surface(host, q, 1e-4) for q in F):
         add("surface_overhang", Verdict.NO_FIT, host_id)
 
@@ -422,7 +422,10 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
                 add("hits_wall", Verdict.NO_FIT, ref)
             continue
         if overlaps(F, poly):
-            add(hit_code[okind], Verdict.NO_FIT, ref)
+            if _lo >= base + h_m - EPS and okind != "wall":
+                add("clearance_blocked", Verdict.NO_FIT, ref)
+            else:
+                add(hit_code[okind], Verdict.NO_FIT, ref)
         elif overlaps(R, poly):
             add("clearance_blocked", Verdict.NO_FIT, ref)
         elif D is not None and overlaps(D, poly):
@@ -478,7 +481,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     doors = [op for op in room.openings if op.type in ("door", "opening") and op.width_m > 0]
     if doors:
         widest = max(doors, key=lambda op: op.width_m)
-        if min(w_m, d_m) > widest.width_m + EPS:
+        if min(w_m, d_m) > widest.width_m + EPS or (widest.height_m > 0 and sorted((w_m, h_m, d_m))[1] > widest.height_m + EPS):
             add("entry_narrow", Verdict.CONDITIONAL, widest.opening_id)
 
     if clear_unknown:

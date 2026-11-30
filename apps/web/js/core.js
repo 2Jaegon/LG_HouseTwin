@@ -2,8 +2,13 @@
 export const $app = document.getElementById("app");
 export const cleanup = [];
 // 화면에는 놓을 수 없는 것만 알린다: 조건부(옆·뒤 여유 모름 등)는 적합으로 보인다 (판정 자체는 서버 값 그대로)
-export const shownVerdict = (v) => (v === "conditional" ? "fit" : v);
-export const LABEL = { fit: "적합", conditional: "적합", no_fit: "불가", unknown: "판정 불가" };
+export const SOFT_FIT_NOTES = new Set(["clearance_unknown", "scan_based", "front_space_assumed"]);
+export const shownVerdict = (v, reasons = null) => {
+  if (v !== "conditional") return v;
+  if (!Array.isArray(reasons)) return "fit";
+  return reasons.some((r) => r && r.verdict === "conditional" && !SOFT_FIT_NOTES.has(r.code)) ? "conditional" : "fit";
+};
+export const LABEL = { fit: "적합", conditional: "현장 점검", no_fit: "부적합", unknown: "판정 불가" };
 export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", other: "기타" };
 export const CATEGORY = {
   refrigerator: "냉장고", freezer: "냉동고", kimchi_refrigerator: "김치냉장고", wine_cellar: "와인셀러", dishwasher: "식기세척기",
@@ -25,11 +30,26 @@ export const DIM = { width: "폭", height: "높이", depth: "깊이", front: "�
 export const OBJ = { chair: "의자", table: "테이블", storage: "수납장", sofa: "소파", bed: "침대", refrigerator: "냉장고", stove: "레인지",
   sink: "싱크", washer_dryer: "세탁기", oven: "오븐", dishwasher: "식기세척기", television: "TV", toilet: "변기", bathtub: "욕조", fireplace: "벽난로", stairs: "계단",
   tvstand: "거실장", plant: "화분", lamp: "조명" };
-export const VCOLOR = { fit: "var(--fit)", conditional: "var(--fit)", no_fit: "var(--nofit)", unknown: "var(--unk)" };
+export const VCOLOR = { fit: "var(--fit)", conditional: "var(--cond)", no_fit: "var(--nofit)", unknown: "var(--unk)" };
 export const NOTE = { clearance_unknown: "이격 정보 없음", scan_based: "스캔값 사용(실측 필요)", no_wall_in_zone: "영역에 벽 없음", front_space_assumed: "문 열림 공간 정보 없음(기본값으로 가정)" };
 
 // ---------- 공통 ----------
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const safeHex = (v, fallback = "#fff") => {
+  const s = String(v ?? "").trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fallback;
+};
+export const safeHref = (url) => {
+  if (typeof url !== "string") return "";
+  const s = url.trim();
+  if (!/^https?:\/\//i.test(s)) return "";
+  try {
+    const u = new URL(s);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+  } catch {
+    return "";
+  }
+};
 export const mm = (v) => (v == null ? "–" : `${Math.round(v).toLocaleString()}`);
 // API 서버 주소. config.js에서 정한다 (비우면 웹과 같은 서버)
 export const API_BASE = String(window.LGB_API || "").replace(/\/+$/, "");
@@ -102,7 +122,7 @@ export const forgetHome = (pid) => {
 };
 // 집 미리보기 사진 (이 브라우저에만 둔다). 자리가 모자라면 그냥 넘어간다
 const THUMB_KEY = (pid) => `lgb.thumb.${pid}`;
-export const homeThumb = (pid) => { try { const v = localStorage.getItem(THUMB_KEY(pid)); return v && v.startsWith("data:image/jpeg") ? v : null; } catch { return null; } };
+export const homeThumb = (pid) => { try { const v = localStorage.getItem(THUMB_KEY(pid)); return v && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null; } catch { return null; } };
 export const saveHomeThumb = (pid, url) => { try { localStorage.setItem(THUMB_KEY(pid), url); } catch { /* 저장 못 해도 괜찮다 */ } };
 // 샘플 집은 한 번 만들면 같은 집을 다시 연다 (누를 때마다 새 집이 생기지 않게)
 const SAMPLES_KEY = "lgb.samples";

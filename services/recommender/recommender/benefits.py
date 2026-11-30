@@ -5,16 +5,42 @@ LLM 추측 없이 검증 통과 혜택(`schema_version 2`)과 카탈로그 가�
 """
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any, Callable, Optional
 
 NOTICE_TEXT = "결제 시점의 LGE.COM·카드사 안내가 우선합니다."
 MAX_RESPONSE_BYTES = 10_000_000
+KST = timezone(timedelta(hours=9))
+_ISSUER_ALIASES = {
+    "신한": "신한",
+    "삼성": "삼성",
+    "현대": "현대",
+    "KB": "KB국민",
+    "국민": "KB국민",
+    "KB국민": "KB국민",
+    "롯데": "롯데",
+    "하나": "하나",
+    "우리": "우리",
+    "NH": "NH농협",
+    "농협": "NH농협",
+    "NH농협": "NH농협",
+    "BC": "BC",
+    "비씨": "BC",
+    "네이버": "네이버페이",
+    "N페이": "네이버페이",
+    "네이버페이": "네이버페이",
+    "카카오": "카카오페이",
+    "카카오페이": "카카오페이",
+    "토스": "토스페이",
+    "토스페이": "토스페이",
+}
 CONDITIONAL_TITLE_KEYWORDS = (
     "응모",
     "추첨",
@@ -39,9 +65,45 @@ def normalize_sku(sku: str | None) -> str:
     return s.split(".", 1)[0].strip().upper()
 
 
+def safe_http_url(url: Any) -> Optional[str]:
+    """외부 URL은 http/https 스킴과 호스트가 있는 경우만 허용한다."""
+    if not isinstance(url, str):
+        return None
+    s = url.strip()
+    if not s:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(s)
+    except ValueError:
+        return None
+    if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+        return s
+    return None
+
+
+def normalize_issuer(name: Any) -> str:
+    """카드·간편결제사 표기 변형('신한카드', '국민', 'N페이' 등)을 정규화한다."""
+    s = str(name or "").strip()
+    if not s:
+        return ""
+    if s.endswith("카드") and len(s) > 2:
+        s = s[:-2].strip()
+    return _ISSUER_ALIASES.get(s, _ISSUER_ALIASES.get(s.upper(), s))
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        raise urllib.error.HTTPError(req.full_url, code, f"Redirect blocked: {msg}", headers, fp)
+
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
+
+
 def _default_fetcher(url: str, headers: dict[str, str], timeout: float) -> str:
+    if safe_http_url(url) is None:
+        raise ValueError("허용되지 않은 URL 스킴입니다.")
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (URL은 .env에서 주입)
+    with _NO_REDIRECT_OPENER.open(req, timeout=timeout) as resp:  # noqa: S310
         return resp.read(MAX_RESPONSE_BYTES).decode("utf-8")
 
 
@@ -54,6 +116,7 @@ class LgbClient:
         api_key: Optional[str] = None,
         timeout_s: Optional[float] = None,
         cache_ttl_s: Optional[float] = None,
+        negative_ttl_s: Optional[float] = None,
         fetcher: Optional[Callable[[str, dict[str, str], float], str]] = None,
         clock: Optional[Callable[[], float]] = None,
     ) -> None:
@@ -61,22 +124,27 @@ class LgbClient:
         self._api_key = api_key
         self._timeout_s = timeout_s
         self._cache_ttl_s = cache_ttl_s
+        self._negative_ttl_s = negative_ttl_s
         self.fetcher = fetcher or _default_fetcher
         self.clock = clock or time.monotonic
         self._lock = threading.Lock()
+        self._fetch_lock = threading.Lock()
         self._cache: Optional[dict[str, Any]] = None
         self._cached_at: float = 0.0
+        self._last_fail_at: Optional[float] = None
+        self._last_fail_note: Optional[str] = None
 
-    def _cfg(self) -> tuple[str, str, float, float]:
+    def _cfg(self) -> tuple[str, str, float, float, float]:
         base = (self._base_url if self._base_url is not None else os.getenv("LGB_API_BASE_URL", "http://127.0.0.1:5678")).strip()
         key = (self._api_key if self._api_key is not None else os.getenv("LGB_API_KEY", "")).strip()
         timeout = float(self._timeout_s if self._timeout_s is not None else os.getenv("LGB_TIMEOUT_S", "5"))
         ttl = float(self._cache_ttl_s if self._cache_ttl_s is not None else os.getenv("LGB_CACHE_TTL_S", "600"))
-        return base, key, timeout, ttl
+        neg_ttl = float(self._negative_ttl_s if self._negative_ttl_s is not None else os.getenv("LGB_NEGATIVE_TTL_S", "15"))
+        return base, key, timeout, ttl, neg_ttl
 
     def get_snapshot(self, force: bool = False) -> tuple[Optional[dict[str, Any]], bool, Optional[str]]:
         """`(snapshot, fallback_used, error_note)` 반환. 절대 api_key를 에러 문구에 넣지 않는다."""
-        base, key, timeout, ttl = self._cfg()
+        base, key, timeout, ttl, neg_ttl = self._cfg()
         with self._lock:
             now_t = self.clock()
             if not force and self._cache is not None and (now_t - self._cached_at) < ttl:
@@ -88,30 +156,55 @@ class LgbClient:
                     return self._cache, True, "LG_benefits API 설정이 비어 있어 이전 캐시를 사용합니다."
             return None, True, "LG_benefits API 연동 설정(LGB_API_KEY)이 필요합니다."
 
-        url = f"{base.rstrip('/')}/webhook/lgb-benefits?include=products,models"
-        try:
-            raw = self.fetcher(url, {"X-LGB-Key": key, "Accept": "application/json"}, timeout)
-            data = json.loads(raw)
-            if not isinstance(data, dict) or "benefits" not in data:
-                raise ValueError("응답 형식이 올바르지 않습니다.")
-        except UnicodeEncodeError:
-            note = "LG_benefits API 키(LGB_API_KEY) 형식이 올바르지 않습니다."
-        except urllib.error.HTTPError as e:
-            note = f"LG_benefits API 오류 (HTTP {e.code})"
-        except (urllib.error.URLError, TimeoutError, OSError):
-            note = "LG_benefits API 연결 시간 초과 또는 네트워크 오류"
-        except (ValueError, json.JSONDecodeError):
-            note = "LG_benefits API 응답 파싱 실패"
-        else:
+        if safe_http_url(base) is None:
             with self._lock:
-                self._cache = data
-                self._cached_at = self.clock()
-            return data, False, None
+                if self._cache is not None:
+                    return self._cache, True, "LG_benefits API URL 형식이 올바르지 않습니다."
+            return None, True, "LG_benefits API URL 형식이 올바르지 않습니다."
 
-        with self._lock:
-            if self._cache is not None:
-                return self._cache, True, note
-        return None, True, note
+        url = f"{base.rstrip('/')}/webhook/lgb-benefits?include=products,models"
+        with self._fetch_lock:
+            with self._lock:
+                now_t = self.clock()
+                if not force and self._cache is not None and (now_t - self._cached_at) < ttl:
+                    return self._cache, False, None
+                if (
+                    not force
+                    and neg_ttl > 0
+                    and self._last_fail_at is not None
+                    and (now_t - self._last_fail_at) < neg_ttl
+                ):
+                    if self._cache is not None:
+                        return self._cache, True, self._last_fail_note
+                    return None, True, self._last_fail_note
+
+            try:
+                raw = self.fetcher(url, {"X-LGB-Key": key, "Accept": "application/json"}, timeout)
+                data = json.loads(raw)
+                if not isinstance(data, dict) or "benefits" not in data:
+                    raise ValueError("응답 형식이 올바르지 않습니다.")
+            except UnicodeEncodeError:
+                note = "LG_benefits API 키(LGB_API_KEY) 형식이 올바르지 않습니다."
+            except urllib.error.HTTPError as e:
+                note = f"LG_benefits API 오류 (HTTP {e.code})"
+            except (urllib.error.URLError, TimeoutError, OSError):
+                note = "LG_benefits API 연결 시간 초과 또는 네트워크 오류"
+            except (ValueError, json.JSONDecodeError):
+                note = "LG_benefits API 응답 파싱 실패"
+            else:
+                with self._lock:
+                    self._cache = data
+                    self._cached_at = self.clock()
+                    self._last_fail_at = None
+                    self._last_fail_note = None
+                return data, False, None
+
+            with self._lock:
+                self._last_fail_at = self.clock()
+                self._last_fail_note = note
+                if self._cache is not None:
+                    return self._cache, True, note
+            return None, True, note
 
 
 def _as_int(v: Any) -> Optional[int]:
@@ -126,9 +219,18 @@ def _allows_stacking(text: Any) -> bool:
     if not isinstance(text, str) or not text.strip():
         return False
     t = text.strip()
-    if any(bad in t for bad in ("불가", "제외", "없음", "안됨", "안 됨", "제한")):
+    if any(bad in t for bad in ("불가", "제외", "없음", "안됨", "안 됨", "제한", "되지 않", "미적용")):
         return False
     return "중복" in t and ("가능" in t or "허용" in t)
+
+
+def _is_expired(period: Any, ref_date: str) -> bool:
+    if not isinstance(period, dict):
+        return False
+    until = period.get("until")
+    if isinstance(until, str) and len(until.strip()) >= 10:
+        return until.strip()[:10] < ref_date
+    return False
 
 
 def _conditional_reason(benefit: dict[str, Any], item_count: int = 1) -> Optional[str]:
@@ -190,7 +292,7 @@ def _find_best_bundle(
     for i, m in enumerate(per_model):
         idx_by_norm.setdefault(m["normalized_sku"], []).append(i)
 
-    best: Optional[dict[str, Any]] = None
+    best_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
     for bp in bundle_pairs:
         if not isinstance(bp, dict):
             continue
@@ -229,11 +331,16 @@ def _find_best_bundle(
             "bundle_total_price": bundle_sum,
             "bundle_discount": discount,
             "pair_base_price": pair_base,
-            "url": bp.get("url"),
+            "url": safe_http_url(bp.get("url")),
         }
-        if best is None or cand["bundle_total_price"] < best["bundle_total_price"]:
-            best = cand
-    return best
+        pair_key = (min(m_code, p_code), max(m_code, p_code))
+        prev = best_by_pair.get(pair_key)
+        if prev is None or cand["bundle_total_price"] < prev["bundle_total_price"]:
+            best_by_pair[pair_key] = cand
+
+    if not best_by_pair:
+        return None
+    return max(best_by_pair.values(), key=lambda c: (c["bundle_discount"], -c["bundle_total_price"]))
 
 
 def _find_bundle_suggestions(
@@ -292,7 +399,7 @@ def _find_bundle_suggestions(
                 "bundle_total_price": bundle_total,
                 "bundle_discount": discount,
                 "in_catalog": partner_code in avail_norms,
-                "url": bp.get("url"),
+                "url": safe_http_url(bp.get("url")),
             }
             prev = best_by_pair.get(key)
             if prev is None or cand["bundle_total_price"] < prev["bundle_total_price"]:
@@ -320,7 +427,9 @@ def _eval_card_benefit(
         if preferred_channel and ch and ch != preferred_channel:
             continue
         issuers = card.get("issuers") or []
-        if preferred_card_issuer and preferred_card_issuer not in issuers:
+        norm_pref = normalize_issuer(preferred_card_issuer)
+        norm_issuers = {normalize_issuer(x) for x in issuers if x}
+        if norm_pref and norm_pref not in norm_issuers:
             continue
         min_spend = _as_int(card.get("min_spend"))
         if min_spend is not None and eligible_spend < min_spend:
@@ -346,6 +455,14 @@ def _select_group_benefits(cands: list[dict[str, Any]]) -> tuple[list[dict[str, 
     if not cands:
         return [], [], 0
     stackable_cands = [c for c in cands if c["stackable"]]
+    # 카드·결제 혜택은 중복 문구가 있더라도 결제 수단 1건만 적용 가능하다
+    stackable_cards = [c for c in stackable_cands if c.get("category") == "카드·결제"]
+    if len(stackable_cards) > 1:
+        best_stack_card = max(stackable_cards, key=lambda c: c["discount_amount"])
+        stackable_cands = [
+            c for c in stackable_cands
+            if c.get("category") != "카드·결제" or c is best_stack_card
+        ]
     stackable_sum = sum(c["discount_amount"] for c in stackable_cands)
     best_single = max(cands, key=lambda c: c["discount_amount"])
     best_single_amt = best_single["discount_amount"]
@@ -368,7 +485,7 @@ def _to_needs_check(c: dict[str, Any], reason: str) -> dict[str, Any]:
         "category": c.get("category"),
         "discount_amount": c.get("discount_amount"),
         "reason": reason,
-        "source_url": c.get("source_url"),
+        "source_url": safe_http_url(c.get("source_url")),
         "image_read": bool(c.get("image_read")),
     }
 
@@ -418,22 +535,31 @@ def estimate_benefits(
         if not norm:
             continue
         lgb_p = lgb_products.get(norm) or {}
+        cat_p = _lookup_catalog_price(raw_sku, norm, cat_prices)
+        catalog_price = cat_p if cat_p is not None and cat_p > 0 else None
         selling = _as_int(lgb_p.get("selling_price"))
         if selling is not None and selling > 0:
             base_price = selling
             price_source = "lgb_products"
         else:
-            cat_p = _lookup_catalog_price(raw_sku, norm, cat_prices)
-            base_price = cat_p if cat_p is not None and cat_p > 0 else None
+            base_price = catalog_price
             price_source = "catalog" if base_price is not None else "unknown"
         if base_price is None:
             unknown_price_skus.append(raw_sku)
+        price_mismatch = bool(
+            price_source == "lgb_products"
+            and catalog_price is not None
+            and base_price is not None
+            and catalog_price != base_price
+        )
         per_model.append(
             {
                 "sku": raw_sku,
                 "normalized_sku": norm,
                 "display_name": lgb_p.get("display_name") or cat_names.get(raw_sku) or cat_names.get(norm) or raw_sku,
                 "base_price": base_price,
+                "catalog_price": catalog_price,
+                "price_mismatch": price_mismatch,
                 "estimated_price": base_price,
                 "discount_amount": 0,
                 "price_source": price_source,
@@ -443,11 +569,16 @@ def estimate_benefits(
                 "card_discount_amount": _as_int(lgb_p.get("card_discount_amount")),
                 "last_benefit_price": _as_int(lgb_p.get("last_benefit_price")),
                 "in_bundle": False,
-                "source_url": lgb_p.get("url"),
+                "source_url": safe_http_url(lgb_p.get("url")),
             }
         )
 
     base_total = sum(m["base_price"] for m in per_model if m["base_price"] is not None)
+    catalog_total = sum(
+        m["catalog_price"] if m["catalog_price"] is not None else (m["base_price"] or 0)
+        for m in per_model
+        if m["catalog_price"] is not None or m["base_price"] is not None
+    )
 
     if snap is None:
         return {
@@ -456,6 +587,7 @@ def estimate_benefits(
             "health_notice": None,
             "notice": NOTICE_TEXT,
             "base_total_price": base_total,
+            "catalog_total_price": catalog_total,
             "estimated_min_price": base_total,
             "max_discount_amount": 0,
             "unknown_price_skus": unknown_price_skus,
@@ -472,6 +604,11 @@ def estimate_benefits(
     health = snap.get("health") or {}
     health_status = str(health.get("status") or "ok")
     health_notice = "혜택 정보 확인 중" if health_status == "warn" else None
+    gen_at = snap.get("generated_at")
+    if not fallback_used and isinstance(gen_at, str) and len(gen_at.strip()) >= 10:
+        ref_date = gen_at.strip()[:10]
+    else:
+        ref_date = datetime.now(KST).strftime("%Y-%m-%d")
 
     raw_bundle = _find_best_bundle(per_model, snap.get("bundle_pairs") or [])
 
@@ -515,18 +652,21 @@ def estimate_benefits(
                     }
                 )
             p_card_amt = m["card_discount_amount"]
+            norm_pref_issuer = normalize_issuer(preferred_card_issuer)
+            norm_item_issuer = normalize_issuer(m.get("card_name"))
             if (
                 p_card_amt is not None
                 and p_card_amt > 0
                 and (not preferred_channel or preferred_channel == "LGE.COM")
-                and (not preferred_card_issuer or preferred_card_issuer == m.get("card_name"))
+                and (not norm_pref_issuer or (norm_item_issuer and norm_pref_issuer == norm_item_issuer))
             ):
+                issuer_label = norm_item_issuer or "제휴"
                 official_cards.append(
                     {
                         "id": f"lge_card_{m['normalized_sku']}",
-                        "title": f"LGE.COM 카드 할인 ({m.get('card_name') or '제휴'} {m.get('card_rate')}%)"
+                        "title": f"LGE.COM 카드 할인 ({issuer_label} {m.get('card_rate')}%)"
                         if m.get("card_rate")
-                        else f"LGE.COM 카드 할인 ({m.get('card_name') or '제휴'})",
+                        else f"LGE.COM 카드 할인 ({issuer_label})",
                         "category": "카드·결제",
                         "discount_amount": p_card_amt,
                         "rate_pct": m.get("card_rate"),
@@ -538,15 +678,54 @@ def estimate_benefits(
                         "source_url": m.get("source_url"),
                         "checked_at": snap.get("generated_at"),
                         "matched_models": [m["normalized_sku"]],
-                        "issuers": [m["card_name"]] if m.get("card_name") else None,
+                        "issuers": [issuer_label] if norm_item_issuer else None,
                         "_indices": [i],
+                        "_issuer_key": issuer_label,
                     }
                 )
 
+        # 동일 카드사 공식 카드 할인은 복수 상품 합산 후보로 묶어 다품목 비교가 가능하게 한다
+        if len(official_cards) > 1:
+            by_issuer: dict[str, list[dict[str, Any]]] = {}
+            for oc in official_cards:
+                by_issuer.setdefault(oc.get("_issuer_key") or "제휴", []).append(oc)
+            grouped_official_cards: list[dict[str, Any]] = []
+            for issuer_key, group in by_issuer.items():
+                if len(group) == 1:
+                    grouped_official_cards.append(group[0])
+                else:
+                    rates = {g.get("rate_pct") for g in group if g.get("rate_pct")}
+                    rate_str = f" {next(iter(rates))}%" if len(rates) == 1 else ""
+                    grouped_official_cards.append(
+                        {
+                            "id": f"lge_card_{issuer_key}_{len(group)}",
+                            "title": f"LGE.COM 카드 할인 ({issuer_key}{rate_str})",
+                            "category": "카드·결제",
+                            "discount_amount": sum(g["discount_amount"] for g in group),
+                            "rate_pct": next(iter(rates)) if len(rates) == 1 else None,
+                            "period": None,
+                            "stacking": "결제일 할인은 카드 서비스와 중복 지급 불가",
+                            "stackable": False,
+                            "conditions": [],
+                            "image_read": False,
+                            "source_url": next((g.get("source_url") for g in group if g.get("source_url")), None),
+                            "checked_at": snap.get("generated_at"),
+                            "matched_models": [mm for g in group for mm in g["matched_models"]],
+                            "issuers": [issuer_key] if issuer_key != "제휴" else None,
+                            "_indices": [idx for g in group for idx in g["_indices"]],
+                        }
+                    )
+            official_cards = grouped_official_cards
+        for oc in official_cards:
+            oc.pop("_issuer_key", None)
+
         local_needs: list[dict[str, Any]] = []
         benefit_cands: list[dict[str, Any]] = []
+        distinct_count = len({m["normalized_sku"] for m in per_model})
         for b in snap.get("benefits") or []:
             if not isinstance(b, dict):
+                continue
+            if _is_expired(b.get("period"), ref_date):
                 continue
             channels = b.get("channels") or []
             if preferred_channel and channels and preferred_channel not in channels:
@@ -565,13 +744,13 @@ def estimate_benefits(
             if not matched_models:
                 continue
 
-            primary_url = matched_sources[0].get("url") if matched_sources else None
+            primary_url = safe_http_url(matched_sources[0].get("url")) if matched_sources else None
             image_read = bool(b.get("image_read"))
 
             brs = [r for r in (b.get("bundle_rules") or []) if isinstance(r, dict) and _as_int(r.get("min_items")) is not None]
             if brs:
                 req_min = min(_as_int(r.get("min_items")) for r in brs if _as_int(r.get("min_items")) is not None)
-                if len(per_model) < req_min:
+                if distinct_count < req_min:
                     local_needs.append(
                         {
                             "id": b.get("id"),
@@ -585,7 +764,7 @@ def estimate_benefits(
                     )
                     continue
 
-            cond_reason = _conditional_reason(b, len(per_model))
+            cond_reason = _conditional_reason(b, distinct_count)
             if cond_reason:
                 local_needs.append(
                     {
@@ -601,12 +780,11 @@ def estimate_benefits(
                 continue
 
             matched_idxs = [i for i in target_indices if per_model[i]["normalized_sku"] in matched_models]
-            matched_items = [per_model[i] for i in matched_idxs]
             eligible_post_coupon = sum(post_coupon_by_idx[i] for i in matched_idxs)
 
             if b.get("cards"):
-                explicit_flags = [m["card_discount_amount"] for m in matched_items if m["card_discount_amount"] is not None]
-                if explicit_flags and all(v == 0 for v in explicit_flags):
+                card_eligible_idxs = [i for i in matched_idxs if per_model[i]["card_discount_amount"] != 0]
+                if not card_eligible_idxs:
                     local_needs.append(
                         {
                             "id": b.get("id"),
@@ -619,6 +797,8 @@ def estimate_benefits(
                         }
                     )
                     continue
+                matched_idxs = card_eligible_idxs
+                eligible_post_coupon = sum(post_coupon_by_idx[i] for i in matched_idxs)
                 amt, matched_card = _eval_card_benefit(b, eligible_post_coupon, preferred_channel, preferred_card_issuer)
                 if amt <= 0:
                     continue
@@ -666,7 +846,8 @@ def estimate_benefits(
                 }
             )
 
-        chosen_only, unapp_only, sum_only = _select_group_benefits(benefit_cands)
+        all_cands_without_coupon = benefit_cands + official_cards
+        chosen_only, unapp_only, sum_only = _select_group_benefits(all_cands_without_coupon)
         if official_coupons:
             card_cands = [c for c in benefit_cands if c.get("category") == "카드·결제"]
             if len(target_indices) == 1 and official_cards:
@@ -705,7 +886,7 @@ def estimate_benefits(
                 return chosen_all, unapplied_all, with_coupon_total, per_idx, local_needs
 
         per_idx = _distribute_discounts(chosen_only, raw_base_by_idx)
-        return chosen_only, unapp_only, sum_only, per_idx, local_needs
+        return chosen_only, [c for c in unapp_only if not str(c.get("id", "")).startswith("lge_card_")], sum_only, per_idx, local_needs
 
     all_indices = list(range(len(per_model)))
     bundle_applied: Optional[dict[str, Any]] = None
@@ -721,10 +902,7 @@ def estimate_benefits(
         rest_chosen, rest_unapp, rest_disc, rest_per_idx, rest_needs = _evaluate_benefits_for_indices(rest_idxs)
         bundle_plus_rest = raw_bundle["bundle_discount"] + rest_disc
 
-        if not rest_idxs:
-            all_chosen, all_unapp, all_disc, all_per_idx, all_needs = _evaluate_benefits_for_indices(all_indices)
-        else:
-            all_chosen, all_unapp, all_disc, all_per_idx, all_needs = [], [], -1, {}, []
+        all_chosen, all_unapp, all_disc, all_per_idx, all_needs = _evaluate_benefits_for_indices(all_indices)
 
         if bundle_plus_rest >= all_disc:
             i_m, i_p = raw_bundle["main_idx"], raw_bundle["partner_idx"]
@@ -738,8 +916,7 @@ def estimate_benefits(
             applied_raw = rest_chosen
             unapplied_raw = rest_unapp
             needs_check.extend(rest_needs)
-            if not rest_idxs:
-                needs_check.extend(all_needs)
+            needs_check.extend(all_needs)
             total_discount = bundle_plus_rest
             per_idx_discount = rest_per_idx
 
@@ -794,6 +971,7 @@ def estimate_benefits(
         "health_notice": health_notice,
         "notice": NOTICE_TEXT,
         "base_total_price": base_total,
+        "catalog_total_price": catalog_total,
         "estimated_min_price": estimated_min,
         "max_discount_amount": max_discount,
         "unknown_price_skus": unknown_price_skus,
