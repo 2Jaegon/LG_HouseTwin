@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "three_revision": 160,
+  "asset_sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+  "UI_checks": [
+    "Left/right outer MagicSpace open with corresponding main door closed",
+    "Combined right main55/outer100 preserves nested hierarchy",
+    "All full doors and outer covers reset independently",
+    "Reference open pose upper135/lower110/outer0",
+    "Product yaw90/180, camera orbit and reset",
+    "Drawer full pullout and associated-door auto retraction",
+    "Outer cap110 and zero bounded inputs",
+    "KnockOn on/timed off observed",
+    "Static magic-open and interactive switching"
+  ],
+  "proofs": [
+    {
+      "path": "qa/viewer-r160-closed.jpg",
+      "sha256": "094a3baa8c0ef185bbf943f3a5e8f864ae499b53c17f49311347257c6c6fc525"
+    },
+    {
+      "path": "qa/viewer-r160-magic-right.jpg",
+      "sha256": "f838fad38a2b379767386e1ac509b4ba5eb8c82685b703ac3247b91ffe05b916"
+    },
+    {
+      "path": "qa/viewer-r160-open.jpg",
+      "sha256": "e4c14175848c9909191df62f1fced003c67f135c4001058a131427a0dd341413"
+    }
+  ],
+  "observations": "qa/viewer-r160-observations.json",
+  "interaction_note": "One click timed out during static model loading; refreshed AX confirmed completed load and controls were resumed",
+  "console_warnings_errors": [],
+  "overall_complete": false,
+  "visual_90_target_passed": false,
+  "production_deployed": false
+}

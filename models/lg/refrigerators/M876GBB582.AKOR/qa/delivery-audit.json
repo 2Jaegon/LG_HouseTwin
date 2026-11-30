@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source_hashes_current": true,
+  "render_source_hashes_current": true,
+  "baseline_original_hashes_preserved": true,
+  "actual_r160_browser_verified": true,
+  "actual_interactive_sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+  "CAD_solids_and_GLB_meshes": 292,
+  "shared_parts_verified": 272,
+  "visual_review_complete": false,
+  "overall_complete": false
+}

@@ -265,5 +265,15 @@
   "target_each": 90,
   "physical_accuracy_percent": null,
   "method": "Fixed32-item official-reference review; unreviewed items are not assigned a pass score",
-  "status": "WIP: baseline defects inspected; actual revision pending"
+  "status": "WIP: source/motion foundation verified; profile/material refinement and fixed visual scoring remain",
+  "hard_gates": {
+    "exact_sku": true,
+    "dimensions_1mm": true,
+    "editable_source_reopen": true,
+    "shared_CAD_Blend_GLb_bounds": true,
+    "nested_motion_actual_file": true,
+    "actual_r160_viewer": true,
+    "closed_visual90": false,
+    "open_visual90": false
+  }
 }

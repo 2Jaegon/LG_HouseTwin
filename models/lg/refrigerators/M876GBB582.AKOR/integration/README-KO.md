@@ -13,7 +13,7 @@ F3D/STEP는 닫힌 편집 형상, BLEND/GLB는 재질·개폐 계층을 포함�
 import {createM876Controller} from './m876-controller.mjs';
 const scene = gltf.scene.clone(true);
 const controller = createM876Controller(scene, spec);
-controller.openMagic('right', {animate:true}); // 주문0, 바깥문100° 재현 자세
+controller.openMagic('right', {animate:true}); // 냉장문0, 바깥문100° 재현 자세
 controller.setDoor('door_upper_right', 55);    // 외측 문은 부모를 따라 움직임
 controller.setDoor('door_magic_right', 30);    // 부모 기준 상대 개방각
 controller.update(deltaSeconds);             // 기존 렌더 루프에서 호출
@@ -21,12 +21,12 @@ controller.reset();                          // 배치 위치·제품 yaw 유지
 controller.dispose();                       // 공유 geometry는 지우지 않음
 ```
 
-주문 ID는`door_upper_left/right`, `door_lower_left/right`이고,
-바깥문 ID는`door_magic_left/right`입니다. 바깥문은 해당 냉장 주문의 자식입니다.
+본체 문 ID는`door_upper_left/right`, `door_lower_left/right`이고,
+바깥문 ID는`door_magic_left/right`입니다. 바깥문은 해당 냉장문의 자식입니다.
 문과 AnimationMixer를 동시에 구동하지 마세요. 별도 mullion_fold 클립은
-왼쪽 냉장 주문과 함께 재생해야 합니다. 컨트롤러는 이를 자동으로 결합합니다.
+왼쪽 냉장 냉장문과 함께 재생해야 합니다. 컨트롤러는 이를 자동으로 결합합니다.
 
-냉장 주문 최대135°만 정확한 제품 스펙으로 확인했습니다.
+냉장문 최대135°만 정확한 제품 스펙으로 확인했습니다.
 냉동문135°와 바깥 매직문110°는 임시 소프트웨어 제한입니다.
 공식 최대각이나 실물 간섭 검증값으로 표시하지 마세요.
 `openAll()`은 공식 사진 대조 자세(냉장135/냉동110/매직0)를 만듭니다.

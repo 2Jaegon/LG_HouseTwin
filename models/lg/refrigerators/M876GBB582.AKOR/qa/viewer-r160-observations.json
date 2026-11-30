@@ -1,0 +1,565 @@
+{
+  "date": "2026-11-30",
+  "url": "http://127.0.0.1:8767/tools/modeling/viewer/m876.html",
+  "method": "Actual CUA controls and visible DOM state backed by loaded GLB nodes",
+  "events": [
+    {
+      "test": "closed",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "right-magic-only",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 100
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "combined-main55-outer100",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 55,
+          "door_lower_right": 0,
+          "door_magic_right": 100
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "left-magic-only",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 100,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "all-open-yaw90",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 90,
+        "doors": {
+          "door_upper_left": 135,
+          "door_lower_left": 110,
+          "door_magic_left": 0,
+          "door_upper_right": 135,
+          "door_lower_right": 110,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          2.7,
+          2.2,
+          4.2
+        ]
+      }
+    },
+    {
+      "test": "drawer-full-yaw90",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 90,
+        "doors": {
+          "door_upper_left": 135,
+          "door_lower_left": 110,
+          "door_magic_left": 0,
+          "door_upper_right": 135,
+          "door_lower_right": 110,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 1,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          2.7,
+          2.2,
+          4.2
+        ]
+      }
+    },
+    {
+      "test": "close-left-auto-retract",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 90,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 110,
+          "door_magic_left": 0,
+          "door_upper_right": 135,
+          "door_lower_right": 110,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          2.7,
+          2.2,
+          4.2
+        ]
+      }
+    },
+    {
+      "test": "all-open-front",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 135,
+          "door_lower_left": 110,
+          "door_magic_left": 0,
+          "door_upper_right": 135,
+          "door_lower_right": 110,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "magic110-clamp",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 110
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "knockon-timed-off-yaw180",
+      "button": "노크온",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 180,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "static-magic-file",
+      "state": {
+        "engine": "160",
+        "kind": "magic-open",
+        "sha256": "69cbb3909c3a48f0d068b84d10c5deedaea5f2350c09086df204442cbfbb19df",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 100
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "interactive-reloaded",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "camera-orbit",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          4.776,
+          2.05,
+          1.425
+        ]
+      }
+    },
+    {
+      "test": "final-reset",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 0,
+          "door_lower_left": 0,
+          "door_magic_left": 0,
+          "door_upper_right": 0,
+          "door_lower_right": 0,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    },
+    {
+      "test": "final-reference-display",
+      "state": {
+        "engine": "160",
+        "kind": "interactive",
+        "sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+        "root_yaw": 0,
+        "doors": {
+          "door_upper_left": 135,
+          "door_lower_left": 110,
+          "door_magic_left": 0,
+          "door_upper_right": 135,
+          "door_lower_right": 110,
+          "door_magic_right": 0
+        },
+        "outer_parents": {
+          "left": "door_upper_left",
+          "right": "door_upper_right"
+        },
+        "drawers": {
+          "drawer_upper_left_lower": 0,
+          "drawer_upper_left_upper": 0,
+          "drawer_freezer_left_1": 0,
+          "drawer_freezer_left_2": 0,
+          "drawer_freezer_left_3": 0,
+          "drawer_upper_right_fresh": 0,
+          "drawer_freezer_right_1": 0,
+          "drawer_freezer_right_2": 0,
+          "drawer_freezer_right_3": 0
+        },
+        "camera": [
+          0,
+          0.97,
+          5.1
+        ]
+      }
+    }
+  ],
+  "console_warnings_errors": [],
+  "interaction_note": "One click timed out during static model loading; refreshed AX confirmed completed load and controls were resumed"
+}

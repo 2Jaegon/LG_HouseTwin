@@ -1,0 +1,31 @@
+{
+  "stage": "WIP foundation visual inspection",
+  "reviewed_actual_GLB_views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter",
+    "open-front",
+    "open-threequarter",
+    "magic-open-front",
+    "magic-open-threequarter"
+  ],
+  "matched_foundation": [
+    "Nominal envelope and main split",
+    "Left beige/right black framed window",
+    "Six distinct door nodes and correct nested outer covers",
+    "Four half-width upper shelf planes",
+    "Left stacked/right tall upper storage",
+    "Three freezer tiers and3baskets per freezer door"
+  ],
+  "remaining_visible_differences": [
+    "Basket and drawer walls are still rectangular slab profiles; lips/curves need model-specific refinement",
+    "Multiple carrier/cover/gasket edges appear too layered in the open view",
+    "Control/UV labels and ice housings are simplified",
+    "Metal/back light balance and glass opacity differ from official pictures",
+    "Door pivot positions are reconstructed; physical sweep is unverified"
+  ],
+  "closed_score": null,
+  "open_score": null,
+  "physical_accuracy_percent": null,
+  "next_step": "Refine the listed profiles/materials, then fill all32 fixed rubric entries; no90-point claim at this stage"
+}
