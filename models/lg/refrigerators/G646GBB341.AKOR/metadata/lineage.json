@@ -278,6 +278,49 @@
         }
       ],
       "CAD_parity": "pending, not claimed"
+    },
+    {
+      "stage": "Refined profile CAD reopen and final reference review",
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
+          "sha256": "3deb368d6e832696a744637cb0e99171f0427586b5364fd94f3d2140d9f49c88",
+          "bytes": 2861897
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.step",
+          "sha256": "a80a45acbfd9a2db82c0048791146ef65629f080bc9cc083284daea4f9b132ee",
+          "bytes": 4283182
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
+          "sha256": "ee790c9a84eaca7b965bea7fbc24ff79c7c1da48973e312260dd6f79f0c6a5bc",
+          "bytes": 2696908
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
+          "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e",
+          "bytes": 8352696
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
+          "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+          "bytes": 8359024
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
+          "sha256": "5b21f7e07bbf1b59b7fd2007df7c7c0a06e0a1be9912ea2e996bd8eb25a6e733",
+          "bytes": 8352956
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
+          "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb",
+          "bytes": 8352856
+        }
+      ],
+      "CAD_reopen_verified": true,
+      "overall_complete": false,
+      "limits": "Lower official maximum/compound hinge unknown; final r160 browser screen recheck blocked by helper timeout"
     }
   ]
 }

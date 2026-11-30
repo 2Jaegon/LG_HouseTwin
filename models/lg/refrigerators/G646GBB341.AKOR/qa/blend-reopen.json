@@ -1,13 +1,12 @@
 {
   "reopened_blend": true,
-  "mesh_count": 286,
-  "door_nodes": [
-    "door_upper_left",
-    "door_upper_right",
-    "door_lower_left",
-    "door_lower_right"
-  ],
-  "animation_tracks": 15,
-  "units": "METRIC",
-  "scale_length": 1.0
+  "source_sha256": "ee790c9a84eaca7b965bea7fbc24ff79c7c1da48973e312260dd6f79f0c6a5bc",
+  "shared_parts": 345,
+  "mesh_objects": 368,
+  "editable_text_objects": 3,
+  "independent_door_nodes": 4,
+  "independent_drawer_nodes": 10,
+  "vertex_edit_revert_in_memory": true,
+  "test_saved_over_source": false,
+  "cad_profile_parity": "see separate CAD QA; not inferred from this test"
 }

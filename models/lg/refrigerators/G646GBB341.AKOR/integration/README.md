@@ -67,6 +67,8 @@ Bind to the model clone, not to the room or the product placement group.
   `finish` or `glass`, which would trigger broader app overrides.
 - Use the controller OR play animation clips on the same parts. Do not run an
   AnimationMixer and direct hinge control concurrently on the same nodes.
+  The controller couples the folding mullion to the left upper door. Mixer users
+  must coordinate the separate `mullion_fold` clip with that door themselves.
 
 ## Motion contract and limits
 

@@ -1,0 +1,22 @@
+{
+  "source_glb": "web/G646GBB341-closed.glb",
+  "source_sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e",
+  "front_camera": {
+    "projection": "perspective",
+    "lens_mm": 74,
+    "location_blender_m": [
+      0,
+      -5.1,
+      1.22
+    ],
+    "target_blender_m": [
+      0,
+      0,
+      0.95
+    ]
+  },
+  "other_views": "orthographic diagnostic views",
+  "lighting": "neutral white world, three area lights, matte black reflection card behind camera",
+  "baked_product_lighting": false,
+  "notes": "Render rig is comparison-only and is never exported with the GLB"
+}

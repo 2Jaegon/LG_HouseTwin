@@ -1,21 +1,26 @@
 {
   "date": "2026-11-30",
   "url": "http://127.0.0.1:8766/tools/modeling/viewer/",
-  "engine": "Three.js 0.180.0 with actual local GLB",
-  "observed": [
-    "All four doors open outward at 55 degrees",
-    "All four doors stop at 110 degrees",
-    "Five repeated full-open clicks keep 110 degrees",
-    "End then ArrowRight remains 110; Home then ArrowLeft remains 0",
-    "One upper-left door closes independently while other doors remain open",
-    "Reset returns all doors to zero",
-    "Switching open and interactive GLBs is functional"
+  "observed_UI_engine": "Three.js r180, before final freezer-front material adjustment",
+  "UI_observed": [
+    "All four doors open outward to bounded 110 degrees",
+    "Repeated full-open input stays at 110",
+    "One upper door closes while other three remain open",
+    "Upper-left produce drawer full pullout",
+    "Closing associated door first retracts the drawer",
+    "Reset closes all doors and drawers",
+    "KnockOn on/off and timed automatic off observed"
   ],
-  "new_regression": "qa/viewer-door-regression.json",
-  "prior_direction_audit_superseded": true,
-  "other_feature_checks": "Earlier KnockOn/drawer checks retained as historical results; this correction concentrates on door direction and limits",
+  "UI_proof": "qa/viewer-r180-interaction-check.jpg",
+  "current_viewer_engine": "Three.js r160, pinned to match the public target app",
+  "current_asset_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+  "current_r160_node_checks": "qa/host-r160-compatibility.json and controller-regression.json: actual asset load, two placements, root yaw, all doors/drawers and material isolation passed",
+  "final_r160_browser_screen_verified": false,
+  "reason": "Computer-use helper service_info and state queries timed out after reconnect; no successful final r160 screen observation",
+  "production_deployed": false,
   "not_claimed": [
-    "A bounded display hinge is not a validated multi-link Zero Clearance mechanism.",
-    "Official lower door maximum"
+    "Final r160 rendered appearance or live website integration acceptance",
+    "Official lower door maximum or validated compound hinge path",
+    "Every drawer manually tested in the UI; all ten are covered by current actual-GLB controller tests"
   ]
 }

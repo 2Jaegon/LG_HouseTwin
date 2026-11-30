@@ -1,0 +1,102 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "official_upper_maximum_deg": 110,
+  "official_lower_maximum_deg": null,
+  "production_deployed": false,
+  "files": [
+    {
+      "path": "web/G646GBB341-interactive.glb",
+      "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+      "bytes": 8359024
+    },
+    {
+      "path": "web/G646GBB341-closed.glb",
+      "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e",
+      "bytes": 8352696
+    },
+    {
+      "path": "metadata/parts-motion.json",
+      "sha256": "6974d1d700b9d6b7bb020f2ae16a7d51de221d9adc3515c396d1a3b82fc3af29",
+      "bytes": 190520
+    },
+    {
+      "path": "metadata/materials.json",
+      "sha256": "8b01ba959a2634af515f7fdd818fd183c369f073a75385f2b70dd0fd205b1266",
+      "bytes": 5064
+    },
+    {
+      "path": "qa/checklist.json",
+      "sha256": "8e71b9ab9db8fef101729e4d3d08df745972f56a3b707510d904f8ee8bdf863a",
+      "bytes": 14742
+    },
+    {
+      "path": "qa/refinement-review.json",
+      "sha256": "432a9e5b9d69bf0f83bdfb51db20c70f59e13e725da3bc487479a06a6ed0e131",
+      "bytes": 1971
+    },
+    {
+      "path": "qa/delivery-audit.json",
+      "sha256": "c27fcac4b347f1baeb6ff44d565d496ce192366e76da383809ad5b54fd1f311a",
+      "bytes": 421
+    },
+    {
+      "path": "qa/cad-sync-status.json",
+      "sha256": "62851902b07ba8bcd62927b747198bbe24373b55b056b861c01fe43f291bffe1",
+      "bytes": 566
+    },
+    {
+      "path": "qa/controller-regression.json",
+      "sha256": "12ad6b3f711859b58b3f7b09fab4f8d108e6ff3489b359d63f3fe4651ef7b116",
+      "bytes": 733
+    },
+    {
+      "path": "qa/host-r160-compatibility.json",
+      "sha256": "e999a552aebafe22fd0bd5eaab4e9d736bdd4913a410518ebb26e64a95444ad6",
+      "bytes": 1078
+    },
+    {
+      "path": "qa/viewer-door-regression.json",
+      "sha256": "4bd903541cd26c5d52a8a634b56e390a1d009c841c9678aac10b792a7cdcbd6c",
+      "bytes": 10921
+    },
+    {
+      "path": "qa/viewer-review.json",
+      "sha256": "9cc0a9071f2ef480f20afb7e175e0d11d125d83bf72f69e7b59c85061295bb4a",
+      "bytes": 1495
+    },
+    {
+      "path": "qa/kinematic-clearance.json",
+      "sha256": "e997ad0b06381f4dfd8ec1f53fe3c614d2d4a0a88568a17a9a717b38938e9a76",
+      "bytes": 772
+    },
+    {
+      "path": "integration/g646-controller.mjs",
+      "sha256": "02f2edc2c2ef4a1f96a3a8b7da98c0660180d10be45944b3e72ce082f01dcac9",
+      "bytes": 4792
+    },
+    {
+      "path": "integration/housetwin-index-entry.json",
+      "sha256": "cb17ed30ea285720e2b7537330e6a9cf7d796e38d1f22d85e9e27a4b9022c5e1",
+      "bytes": 337
+    },
+    {
+      "path": "integration/README.md",
+      "sha256": "e39e3fbeb1f68d7f64c8a1c9b5b0c65555373e3d9ce37735571a9119ef9d16c5",
+      "bytes": 5464
+    },
+    {
+      "path": "integration/WEB-DEVELOPER-KO.md",
+      "sha256": "d6021a7d2a4a4c1fdcf9619b58ea952efec324c99249f3114cc189e32f14d1b7",
+      "bytes": 4066
+    }
+  ],
+  "review_scores": {
+    "closed": 90.625,
+    "open": 91.25
+  },
+  "overall_complete": false,
+  "pending_gates": [
+    "independent_viewer",
+    "official_all_door_ranges"
+  ]
+}

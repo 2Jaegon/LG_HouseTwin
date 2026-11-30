@@ -1,8 +1,12 @@
 {
   "reopened_archive": true,
+  "source_sha256": "3deb368d6e832696a744637cb0e99171f0427586b5364fd94f3d2140d9f49c88",
   "seed_width_edit_mm": 915.0,
   "reverted_expression": "914 mm",
-  "body_count": 286,
+  "source_file_overwritten_by_QA": false,
+  "body_count": 368,
+  "shared_parts_checked": 345,
+  "shared_envelope_tolerance_mm": 0.05,
   "cad_bounds_mm": [
     [
       -457.0,
@@ -21,5 +25,9 @@
     1860.0
   ],
   "timeline_issues": [],
-  "interior_solids_parametric_linkage": "Direct-edit interior solids do not automatically resize with outer-envelope parameter changes; rebuild shared part spec for size variants"
+  "interior_solids_parametric_linkage": "Original exterior history, 68 interior profile extrusions, 16 bin-profile move features and editable direct solids. Interior does not automatically resize with seed_width; rebuild shared specification for size variants.",
+  "detail_differences": [
+    "Three Blender lettering meshes are not CAD solids",
+    "Small Blender edge bevels are a visual finishing approximation"
+  ]
 }

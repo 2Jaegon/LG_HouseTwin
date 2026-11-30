@@ -4,9 +4,9 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: refined interior BLEND/GLBs saved; final visual review and CAD parity pending",
-      "closed_score": 72.5,
-      "open_score": 71.25,
+      "status": "WIP: visual checklist >=90 each; official lower opening range/compound hinge unresolved",
+      "closed_score": 90.625,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
       "complete": false,
       "verified_operations": [
@@ -19,52 +19,54 @@
         "Switching open and interactive GLBs is functional"
       ],
       "remaining": [
-        "Final fixed-rubric closed/open visual review; 90/100 each is not yet claimed",
-        "Fusion profile synchronization/reopen verification after unresponsive operation",
-        "Lower freezer official maximum still unconfirmed; 110 is a provisional software cap",
-        "Compound Zero Clearance trajectory remains reconstructed",
-        "Check intermediate geometric interference; no physical installation approval"
+        "Rounded concealed recesses now follow each door; the undocumented exact lip cross-section is still reconstructed (gallery04).",
+        "Control location/screen and UV/freshness markings exist; fine button icons and sensor marks remain simplified (03/05).",
+        "Full-transmission pane reveals real shelf/bin depth; tint and studio reflections still differ from official 01/06.",
+        "Upper-only zero/110-degree states agree with the official upper range. The compound hinge translation and exact photo camera are unverified.",
+        "Four outward hinges and zero closed pose verified; lower 110-degree cap is provisional, so complete official pose agreement is not claimed.",
+        "UV panel, ceiling vents, vertical duct and side control positions match 03/05; fine vent profiles/icons are simplified.",
+        "Tray is in the left upper freezer bin with two-row cell geometry; cell count/radii and fine lip details are photo reconstruction estimates."
       ],
-      "last_completed_stage": "rounded shelf/drawer/bin profiles and corrected door-bin exposed front",
+      "last_completed_stage": "Refined actual GLB/BLEND and 345 shared CAD solids saved; fixed-rubric comparison and isolated web control verified",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
-          "bytes": 2614886,
-          "sha256": "265d22ae19966c3a1d8a33c5c2f6c5f9e54b29f73f6eea2d0a96d2043c4d8d98"
+          "bytes": 2696908,
+          "sha256": "ee790c9a84eaca7b965bea7fbc24ff79c7c1da48973e312260dd6f79f0c6a5bc"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
-          "bytes": 1776817,
-          "sha256": "558bcb922c24ef5bf35a53172091b1a946545ec3ff259b971515fabddbfc870f"
+          "bytes": 2861897,
+          "sha256": "3deb368d6e832696a744637cb0e99171f0427586b5364fd94f3d2140d9f49c88"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.step",
-          "bytes": 2270089,
-          "sha256": "d281f66864ca391f873c72544609dbfbbab19bd5507f6c04ef3f48f576ba8e05"
+          "bytes": 4283182,
+          "sha256": "a80a45acbfd9a2db82c0048791146ef65629f080bc9cc083284daea4f9b132ee"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
-          "bytes": 5491284,
-          "sha256": "ae8bd70ae48e23202e3e5597ec382e3649a8e30e32d52b74c689fa7384f50097"
+          "bytes": 8352696,
+          "sha256": "8e00b12b77313217d95124eb1cf1c2cb0a6539bc9e2e0e87d4dc6fc2180f6d9e"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
-          "bytes": 5497576,
-          "sha256": "f566146a73b0f52d3a5d2a6752d2c850d1c36c016fe72d652a7fbb85d57168c5"
+          "bytes": 8359024,
+          "sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
-          "bytes": 5491512,
-          "sha256": "16f5393d112d47575315fdec50fa200cabc02a6efe5ff70f1811e47a655e599b"
+          "bytes": 8352956,
+          "sha256": "5b21f7e07bbf1b59b7fd2007df7c7c0a06e0a1be9912ea2e996bd8eb25a6e733"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
-          "bytes": 5491412,
-          "sha256": "d95fb745523e31292b6573632028f558e90d193007c7e096f387843148a3f493"
+          "bytes": 8352856,
+          "sha256": "f1b5040b1053322c52d4e9e1d17dbcf13570e99e7673576878753d27b7be38fb"
         }
       ],
-      "next_resume": "Inspect r4 actual GLB renders; record fixed-rubric scores, verify CAD parity after Fusion responds, then deliver isolated controller to web developer.",
+      "next_resume": "Resolve exact lower official opening range and compound hinge evidence; retain SDK bounds and improve partial control/grip/glass/vent/ice details.",
       "door_opening": {
         "upper_official_deg": [
           0,
@@ -80,15 +82,26 @@
         "repeated_input_accumulates": false
       },
       "source_parity": {
-        "blend_glb": "345 shared solids plus preserved exterior and 3 graphics",
-        "f3d_step": "Prior interior revision; profile synchronization is pending after Fusion tool timeout",
-        "verified": false
+        "shared_parts": 345,
+        "CAD_bodies": 368,
+        "GLB_meshes_including_graphics": 371,
+        "shared_envelope_tolerance_mm": 0.05,
+        "archive_reopen_edit_revert_verified": true,
+        "verified": true,
+        "differences": [
+          "Three graphic inscriptions remain Blender/GLB only",
+          "Small Blender edge bevels are visual finishing approximations"
+        ]
       },
       "web_handoff": {
         "directory": "models/lg/refrigerators/G646GBB341.AKOR/integration",
         "catalog_key": "G646GBB341",
         "tested_three_revision": 160,
-        "production_deployed": false
+        "production_deployed": false,
+        "local_zip": "output/lg-fridge-refined-20261130/G646GBB341-web-handoff.zip",
+        "viewer_package_three_revision": 160,
+        "last_observed_browser_revision": 180,
+        "browser_r160_final_screen": "Not verified: computer-use helper timed out; r160 GLB loading/controller Node tests passed"
       },
       "refined_outputs": [
         {

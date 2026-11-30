@@ -1,18 +1,19 @@
 {
   "source": "actual G646GBB341-interactive.glb imported into empty Blender scene",
+  "source_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
   "clips_tested": [
     {
       "node": "door_upper_left",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
-            0.9999997019767761,
+            1.0,
             0.0,
             0.0,
-            -0.0007821655599400401
+            0.0
           ],
-          "rotation_angle_deg": 0.08846931922527276,
+          "rotation_angle_deg": 0.0,
           "translation": [
             -0.4555000364780426,
             -0.28850001096725464,
@@ -20,14 +21,14 @@
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
-            0.8814157843589783,
+            0.8870107531547546,
             0.0,
             0.0,
-            -0.47234129905700684
+            -0.46174871921539307
           ],
-          "rotation_angle_deg": 56.37275457883597,
+          "rotation_angle_deg": 55.00001974435222,
           "translation": [
             -0.4555000364780426,
             -0.28850001096725464,
@@ -35,7 +36,7 @@
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             0.5735764503479004,
             -0.0,
@@ -56,14 +57,14 @@
       "node": "door_upper_right",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
-            0.9999997019767761,
+            1.0,
             0.0,
             0.0,
-            0.0007821655599400401
+            0.0
           ],
-          "rotation_angle_deg": 0.08846931922527276,
+          "rotation_angle_deg": 0.0,
           "translation": [
             0.4555000364780426,
             -0.28850001096725464,
@@ -71,14 +72,14 @@
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
-            0.8814157843589783,
+            0.8870107531547546,
             0.0,
             0.0,
-            0.47234129905700684
+            0.46174871921539307
           ],
-          "rotation_angle_deg": 56.37275457883597,
+          "rotation_angle_deg": 55.00001974435222,
           "translation": [
             0.4555000364780426,
             -0.28850001096725464,
@@ -86,7 +87,7 @@
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             0.5735764503479004,
             0.0,
@@ -107,14 +108,14 @@
       "node": "door_lower_left",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
-            0.9999997019767761,
+            1.0,
             0.0,
             0.0,
-            -0.0007821655017323792
+            0.0
           ],
-          "rotation_angle_deg": 0.08846931922527276,
+          "rotation_angle_deg": 0.0,
           "translation": [
             -0.4555000364780426,
             -0.28850001096725464,
@@ -122,14 +123,14 @@
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
-            0.8814156651496887,
+            0.8870107531547546,
             0.0,
             0.0,
-            -0.4723414182662964
+            -0.46174871921539307
           ],
-          "rotation_angle_deg": 56.37278189959265,
+          "rotation_angle_deg": 55.00001974435222,
           "translation": [
             -0.4555000364780426,
             -0.28850001096725464,
@@ -137,7 +138,7 @@
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             0.5735764503479004,
             -0.0,
@@ -158,14 +159,14 @@
       "node": "door_lower_right",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
-            0.9999997019767761,
+            1.0,
             0.0,
             0.0,
-            0.0007821655599400401
+            0.0
           ],
-          "rotation_angle_deg": 0.08846931922527276,
+          "rotation_angle_deg": 0.0,
           "translation": [
             0.4555000364780426,
             -0.28850001096725464,
@@ -173,14 +174,14 @@
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
-            0.8814157843589783,
+            0.8870107531547546,
             0.0,
             0.0,
-            0.47234129905700684
+            0.46174871921539307
           ],
-          "rotation_angle_deg": 56.37275457883597,
+          "rotation_angle_deg": 55.00001974435222,
           "translation": [
             0.4555000364780426,
             -0.28850001096725464,
@@ -188,7 +189,7 @@
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             0.5735764503479004,
             0.0,
@@ -209,7 +210,7 @@
       "node": "drawer_upper_left_produce",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -219,12 +220,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00017925920838024467,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -234,12 +235,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.11274591088294983,
+            -0.10999999940395355,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -260,7 +261,7 @@
       "node": "drawer_upper_left_fresh",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -270,12 +271,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00017925920838024467,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -285,12 +286,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.11274591088294983,
+            -0.10999999940395355,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -311,7 +312,7 @@
       "node": "drawer_upper_right_produce",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -321,12 +322,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00017925920838024467,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -336,12 +337,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.11274591088294983,
+            -0.10999999940395355,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -362,7 +363,7 @@
       "node": "drawer_upper_right_fresh",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -372,12 +373,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00017925920838024467,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -387,12 +388,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.11274591088294983,
+            -0.10999999940395355,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -413,7 +414,7 @@
       "node": "drawer_freezer_left_1",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -423,12 +424,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00021185175864957273,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -438,12 +439,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.13324517011642456,
+            -0.12999999523162842,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -464,7 +465,7 @@
       "node": "drawer_freezer_left_2",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -474,12 +475,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00021185175864957273,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -489,12 +490,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.13324517011642456,
+            -0.12999999523162842,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -515,7 +516,7 @@
       "node": "drawer_freezer_left_3",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -525,12 +526,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00021185175864957273,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -540,12 +541,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.13324517011642456,
+            -0.12999999523162842,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -566,7 +567,7 @@
       "node": "drawer_freezer_right_1",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -576,12 +577,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00021185175864957273,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -591,12 +592,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.13324517011642456,
+            -0.12999999523162842,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -617,7 +618,7 @@
       "node": "drawer_freezer_right_2",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -627,12 +628,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00021185175864957273,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -642,12 +643,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.13324517011642456,
+            -0.12999999523162842,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -668,7 +669,7 @@
       "node": "drawer_freezer_right_3",
       "samples": [
         {
-          "frame": 1.0,
+          "frame": 0.8000000715255737,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -678,12 +679,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.00021185175864957273,
+            0.0,
             0.0
           ]
         },
         {
-          "frame": 13.0,
+          "frame": 12.79999965429306,
           "rotation_quaternion": [
             1.0,
             0.0,
@@ -693,12 +694,12 @@
           "rotation_angle_deg": 0.0,
           "translation": [
             0.0,
-            -0.13324517011642456,
+            -0.12999999523162842,
             0.0
           ]
         },
         {
-          "frame": 25.0,
+          "frame": 24.799999237060547,
           "rotation_quaternion": [
             1.0,
             0.0,

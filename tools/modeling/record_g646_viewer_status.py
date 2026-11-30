@@ -1,0 +1,9 @@
+"""Record observed UI tests separately from current-version loader tests."""
+from pathlib import Path
+import json,hashlib
+r=Path(__file__).resolve().parents[2];m=r/'models/lg/refrigerators/G646GBB341.AKOR'
+old=m/'qa/viewer-refined-open.jpg';proof=m/'qa/viewer-r180-interaction-check.jpg'
+if old.exists() and not proof.exists():old.rename(proof)
+asset=m/'web/G646GBB341-interactive.glb'
+report={'date':'2026-11-30','url':'http://127.0.0.1:8766/tools/modeling/viewer/','observed_UI_engine':'Three.js r180, before final freezer-front material adjustment','UI_observed':['All four doors open outward to bounded 110 degrees','Repeated full-open input stays at 110','One upper door closes while other three remain open','Upper-left produce drawer full pullout','Closing associated door first retracts the drawer','Reset closes all doors and drawers','KnockOn on/off and timed automatic off observed'],'UI_proof':'qa/viewer-r180-interaction-check.jpg','current_viewer_engine':'Three.js r160, pinned to match the public target app','current_asset_sha256':hashlib.sha256(asset.read_bytes()).hexdigest(),'current_r160_node_checks':'qa/host-r160-compatibility.json and controller-regression.json: actual asset load, two placements, root yaw, all doors/drawers and material isolation passed','final_r160_browser_screen_verified':False,'reason':'Computer-use helper service_info and state queries timed out after reconnect; no successful final r160 screen observation','production_deployed':False,'not_claimed':['Final r160 rendered appearance or live website integration acceptance','Official lower door maximum or validated compound hinge path','Every drawer manually tested in the UI; all ten are covered by current actual-GLB controller tests']}
+(m/'qa/viewer-review.json').write_text(json.dumps(report,indent=2)+'\n','utf-8');print('Recorded observed r180 UI separately from current r160 asset/controller checks')

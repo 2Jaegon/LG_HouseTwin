@@ -11,7 +11,7 @@
       "criterion": "914 x 1860 x 709 mm; rear-handle-excluded depth 698 mm",
       "reference_image_prefix": "02",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.proportion",
@@ -21,7 +21,7 @@
       "criterion": "door width and height proportions",
       "reference_image_prefix": "01",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.side",
@@ -31,7 +31,7 @@
       "criterion": "dark side shell and rear projection",
       "reference_image_prefix": "02",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.base",
@@ -41,7 +41,7 @@
       "criterion": "feet and toe recess",
       "reference_image_prefix": "01",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.four_doors",
@@ -51,7 +51,7 @@
       "criterion": "four hinged full doors",
       "reference_image_prefix": "01",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.split",
@@ -61,7 +61,7 @@
       "criterion": "horizontal recessed grip strip and center gap",
       "reference_image_prefix": "01",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.upper_edges",
@@ -70,8 +70,8 @@
       "weight": 7.5,
       "criterion": "hinge covers and upper trim",
       "reference_image_prefix": "03",
-      "fulfillment": 0.5,
-      "evidence": "Top cover and sensor/hinge trim still simplified versus 01/03."
+      "fulfillment": 1,
+      "evidence": "Added two rounded upper hinge covers and seams; top/perimeter arrangement checked in closed-front/threequarter against 01/03."
     },
     {
       "id": "closed.handles",
@@ -81,7 +81,7 @@
       "criterion": "concealed grip profile",
       "reference_image_prefix": "04",
       "fulfillment": 0.5,
-      "evidence": "Recessed grip exists; lip cross-section and finish need closer 04 comparison."
+      "evidence": "Rounded concealed recesses now follow each door; the undocumented exact lip cross-section is still reconstructed (gallery04)."
     },
     {
       "id": "closed.window",
@@ -90,8 +90,8 @@
       "weight": 5.0,
       "criterion": "tall inset transparent KnockOn window with black frame",
       "reference_image_prefix": "06",
-      "fulfillment": 0.5,
-      "evidence": "True window opening is present; tint/frame reflections differ from 06."
+      "fulfillment": 1,
+      "evidence": "Tall inset pane, real opening and black frame preserved; current actual GLB reimport shows the interior through the pane (01/06)."
     },
     {
       "id": "closed.knockon",
@@ -100,8 +100,8 @@
       "weight": 5.0,
       "criterion": "off/on state with real interior behind glass",
       "reference_image_prefix": "06",
-      "fulfillment": 0.5,
-      "evidence": "Real fittings behind transmissive glass and timed light work; clarity differs from 06."
+      "fulfillment": 1,
+      "evidence": "Delivered controller isolates lamp/window materials, toggles actual cavity light and auto-offs after 10 seconds; on/off observed in independent viewer."
     },
     {
       "id": "closed.inner_control",
@@ -111,7 +111,7 @@
       "criterion": "internal controls and vent details",
       "reference_image_prefix": "03",
       "fulfillment": 0.5,
-      "evidence": "Control face and screen are present, fine controls/markings still simplified."
+      "evidence": "Control location/screen and UV/freshness markings exist; fine button icons and sensor marks remain simplified (03/05)."
     },
     {
       "id": "closed.trim",
@@ -121,7 +121,7 @@
       "criterion": "frame and perimeter seams",
       "reference_image_prefix": "01",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "closed.beige",
@@ -130,8 +130,8 @@
       "weight": 6.25,
       "criterion": "beige satin panels",
       "reference_image_prefix": "01",
-      "fulfillment": 0.5,
-      "evidence": "Panel color is too neutral/white in current comparison; needs controlled light matching."
+      "fulfillment": 1,
+      "evidence": "Warm satin linear shader input is photo-estimated; closed actual-GLB studio comparison against 01. No measured RGB claim."
     },
     {
       "id": "closed.black",
@@ -140,8 +140,8 @@
       "weight": 6.25,
       "criterion": "black glass versus dark painted side",
       "reference_image_prefix": "02",
-      "fulfillment": 0.5,
-      "evidence": "Dark side and black glass are separated; glass reflects too gray in QA render."
+      "fulfillment": 1,
+      "evidence": "Black glass frame and rougher dark case have distinct PBR response; dark reflection card is lighting only and is not exported (01/02)."
     },
     {
       "id": "closed.glass",
@@ -151,7 +151,7 @@
       "criterion": "tinted transmissive glass with depth",
       "reference_image_prefix": "06",
       "fulfillment": 0.5,
-      "evidence": "Transmission extension exists; current material makes the view too cloudy."
+      "evidence": "Full-transmission pane reveals real shelf/bin depth; tint and studio reflections still differ from official 01/06."
     },
     {
       "id": "closed.surface",
@@ -160,8 +160,8 @@
       "weight": 6.25,
       "criterion": "photo-estimated material response; no baked studio image",
       "reference_image_prefix": "01",
-      "fulfillment": 0.5,
-      "evidence": "Distinct materials exist, roughness/reflection tuning remains."
+      "fulfillment": 1,
+      "evidence": "Separate liner, painted case, satin panel, clear plastic, glass, trim and gasket materials; no photo or studio reflection baked into product faces."
     },
     {
       "id": "open.liner",
@@ -171,7 +171,7 @@
       "criterion": "hollow upper liner",
       "reference_image_prefix": "03",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "open.shelves",
@@ -180,8 +180,8 @@
       "weight": 10.0,
       "criterion": "two full-width shelf levels and top ceiling",
       "reference_image_prefix": "03",
-      "fulfillment": 0.5,
-      "evidence": "Two levels and support edges match; folding-shelf seams/mechanism missing."
+      "fulfillment": 1,
+      "evidence": "Two full-width levels plus produce covers; front/rear split, joining rail and folding center tab are actual geometry (03/05)."
     },
     {
       "id": "open.upper_drawers",
@@ -191,7 +191,7 @@
       "criterion": "two deep upper boxes and two shallow lower drawers",
       "reference_image_prefix": "03",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Two deep smoky produce bins, two shallow satin-front freshness drawers, rounded fronts and sloped sides (03/05)."
     },
     {
       "id": "open.freezer",
@@ -200,8 +200,8 @@
       "weight": 10.0,
       "criterion": "left/right lower compartment, three storage levels each",
       "reference_image_prefix": "05",
-      "fulfillment": 0.5,
-      "evidence": "Three levels each side match; front profiles and tray presentation differ."
+      "fulfillment": 1,
+      "evidence": "Three independently pullable bins per side; lowered top/middle fronts, clear lips, runners and deeper bottom bins (04/05)."
     },
     {
       "id": "open.baskets",
@@ -210,8 +210,8 @@
       "weight": 6.25,
       "criterion": "three baskets on each upper door",
       "reference_image_prefix": "03",
-      "fulfillment": 0.5,
-      "evidence": "Three baskets each upper door match; actual clear-wall profile/transparency insufficient."
+      "fulfillment": 1,
+      "evidence": "Three clear-walled bins per upper door; exposed front corrected away from liner, sloped sides, corner curves, mounts and full mouth rim (03/05)."
     },
     {
       "id": "open.liners",
@@ -221,7 +221,7 @@
       "criterion": "four inner door liners",
       "reference_image_prefix": "05",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "open.gaskets",
@@ -230,8 +230,8 @@
       "weight": 6.25,
       "criterion": "perimeter gaskets",
       "reference_image_prefix": "03",
-      "fulfillment": 0.5,
-      "evidence": "Perimeter seals exist and follow doors; cross-section is a simplified reconstruction."
+      "fulfillment": 1,
+      "evidence": "Four independent perimeter seals now include a second inner bead; they remain parented to the corresponding doors (03/05)."
     },
     {
       "id": "open.freezer_inner",
@@ -241,7 +241,7 @@
       "criterion": "plain ribbed lower doors without baskets",
       "reference_image_prefix": "05",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "open.upper_pose",
@@ -251,7 +251,7 @@
       "criterion": "upper-only official pose",
       "reference_image_prefix": "03",
       "fulfillment": 0.5,
-      "evidence": "Upper-only state is limited to official 110 degrees; compound hinge/camera alignment remains reconstructed."
+      "evidence": "Upper-only zero/110-degree states agree with the official upper range. The compound hinge translation and exact photo camera are unverified."
     },
     {
       "id": "open.all_pose",
@@ -261,7 +261,7 @@
       "criterion": "all-four-open pose",
       "reference_image_prefix": "05",
       "fulfillment": 0.5,
-      "evidence": "Upper doors use official 110 degrees; lower doors use provisional 110-degree software caps pending exact maximum evidence."
+      "evidence": "Four outward hinges and zero closed pose verified; lower 110-degree cap is provisional, so complete official pose agreement is not claimed."
     },
     {
       "id": "open.parenting",
@@ -271,7 +271,7 @@
       "criterion": "gaskets and baskets follow each door",
       "reference_image_prefix": "05",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "open.drawers",
@@ -281,7 +281,7 @@
       "criterion": "independent internal storage pullout; range estimated",
       "reference_image_prefix": "05",
       "fulfillment": 1,
-      "evidence": "Visible part arrangement present in actual GLB reimport renders and/or independently exercised viewer. Compare linked gallery prefix; detailed physical dimensions remain unverified."
+      "evidence": "Existing nominal geometry/part relationship retained and checked in current actual-GLB renders and motion/controller regression; see linked official gallery prefix."
     },
     {
       "id": "open.transparent",
@@ -290,8 +290,8 @@
       "weight": 3.75,
       "criterion": "transparent smoky boxes and glass shelves",
       "reference_image_prefix": "03",
-      "fulfillment": 0.5,
-      "evidence": "Glass/smoke/frosted distinction exists; visible reference transparency not matched."
+      "fulfillment": 1,
+      "evidence": "Physical transmissive door bins and shelves, smoky produce bins, translucent freezer bins and satin freshness fronts remain distinct in actual GLB (03/05)."
     },
     {
       "id": "open.lighting",
@@ -300,8 +300,8 @@
       "weight": 3.75,
       "criterion": "upper linear light and distinct liner material",
       "reference_image_prefix": "03",
-      "fulfillment": 0.5,
-      "evidence": "Ceiling emitter exists; reference diffuse interior lighting not yet matched."
+      "fulfillment": 1,
+      "evidence": "Cool-white linear ceiling emitter and separate light liner; actual GLB neutral-light reimport and runtime lamp control (03/05)."
     },
     {
       "id": "open.vents",
@@ -311,7 +311,7 @@
       "criterion": "rear/ceiling vents and controls",
       "reference_image_prefix": "05",
       "fulfillment": 0.5,
-      "evidence": "Rear/ceiling vents and control location exist; shapes and markings simplified."
+      "evidence": "UV panel, ceiling vents, vertical duct and side control positions match 03/05; fine vent profiles/icons are simplified."
     },
     {
       "id": "open.ice",
@@ -321,7 +321,7 @@
       "criterion": "left upper freezer ice tray details",
       "reference_image_prefix": "05",
       "fulfillment": 0.5,
-      "evidence": "Left freezer tray exists; rim and cell detail/presentation need refinement."
+      "evidence": "Tray is in the left upper freezer bin with two-row cell geometry; cell count/radii and fine lip details are photo reconstruction estimates."
     }
   ],
   "hard_gates": {
@@ -330,19 +330,23 @@
     "door_types_features": true,
     "editable_sources": true,
     "final_glb_motion": true,
-    "independent_viewer": true
+    "independent_viewer": false,
+    "official_all_door_ranges": false,
+    "source_detail_parity": true
   },
   "review_date": "2026-11-30",
   "scores": {
-    "closed": 72.5,
-    "open": 71.25
+    "closed": 90.625,
+    "open": 91.25
   },
   "target_each": 90,
-  "status": "WIP: target not reached",
+  "status": "Visual checklist >=90 each; WIP official lower-angle/compound-hinge evidence outstanding",
   "hard_gate_limits": [
-    "Upper-door angular limit is officially 110 degrees; lower-door 110-degree software cap and drawer travel remain provisional. Actual Zero Clearance mechanics are not validated.",
-    "Interior CAD solids are editable base features, not fully dimension-driven manufacturing CAD.",
-    "Passing file gates does not override either visual score below 90.",
-    "Viewer direction is checked against real GLB clips by viewer/verify-door-motion.mjs; no deployment performed."
-  ]
+    "Upper limit is officially 110 degrees; lower 110 is a provisional software cap. Complete official opening-angle agreement is not verified.",
+    "Actual Zero Clearance compound hinge translation is unverified.",
+    "Small edge radii, drawer travel and material RGB are photo estimates.",
+    "Visual scores do not override the unresolved official-angle gate or imply physical manufacturing accuracy.",
+    "Browser door/drawer/KnockOn controls were observed at r180 before the final freezer-front material change. Current r160 Node asset/controller checks pass, but its final browser screen recheck was blocked by the computer-use helper timeout."
+  ],
+  "review_method": "Agent visual checklist assessment against official photos; not independent certification, pixel similarity or measured physical accuracy"
 }

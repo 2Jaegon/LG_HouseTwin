@@ -214,5 +214,31 @@
     "Preserve original PBR materials",
     "Enable transparent rendering and leave depthWrite false for blended clear shells",
     "Supply neutral environment/lighting; do not replace every mesh material with a single product color"
-  ]
+  ],
+  "object_material_overrides_from_actual_glb": {
+    "drawer_freezer_left_1_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_left_2_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_left_3_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_right_1_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_right_2_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_freezer_right_3_front": [
+      "freezer_front_frosted"
+    ],
+    "drawer_upper_left_fresh_front": [
+      "fresh_satin_front"
+    ],
+    "drawer_upper_right_fresh_front": [
+      "fresh_satin_front"
+    ]
+  }
 }

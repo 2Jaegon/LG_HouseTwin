@@ -1,0 +1,29 @@
+{
+  "scores": {
+    "closed": 90.625,
+    "open": 91.25
+  },
+  "definition_sha256": "8593b75f068b2066fa96947ab7087319afcacbe9b267070b5459fb95514ef449",
+  "criterion_count": 32,
+  "denominators": {
+    "closed": 100,
+    "open": 100
+  },
+  "method": "Agent visual checklist assessment against official photos; not independent certification, pixel similarity or measured physical accuracy",
+  "partial_items": {
+    "closed.handles": "Rounded concealed recesses now follow each door; the undocumented exact lip cross-section is still reconstructed (gallery04).",
+    "closed.inner_control": "Control location/screen and UV/freshness markings exist; fine button icons and sensor marks remain simplified (03/05).",
+    "closed.glass": "Full-transmission pane reveals real shelf/bin depth; tint and studio reflections still differ from official 01/06.",
+    "open.upper_pose": "Upper-only zero/110-degree states agree with the official upper range. The compound hinge translation and exact photo camera are unverified.",
+    "open.all_pose": "Four outward hinges and zero closed pose verified; lower 110-degree cap is provisional, so complete official pose agreement is not claimed.",
+    "open.vents": "UV panel, ceiling vents, vertical duct and side control positions match 03/05; fine vent profiles/icons are simplified.",
+    "open.ice": "Tray is in the left upper freezer bin with two-row cell geometry; cell count/radii and fine lip details are photo reconstruction estimates."
+  },
+  "assets_sha256": {
+    "web/G646GBB341-interactive.glb": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
+    "qa/closed-front.png": "94fe8339220dfcfd402e1d95421653f78aa0cc68bf498d170eac4a3c343b3528",
+    "qa/open-front.png": "d1001c5f525c78cd93b9c3c73ad5abf6abe68bafc0b305fb4fe3673bce3569f4"
+  },
+  "overall_complete": false,
+  "reason": "All-door official angle gate unresolved; lower maximum and compound hinge are not established"
+}

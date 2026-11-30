@@ -440,7 +440,7 @@
   ],
   "asset_sha256": "05869be27b23d3b955551811655ba8a39ed02e029a9c38885a5d8a451d658711",
   "helper_sha256": "b1ae64b4523f6c6276837bf4185e0b2dafa919afe38c077f8b02da5a83269f6d",
-  "viewer_html_sha256": "5d4b7f750ba86f6cc1d4bf510ac0197d96031ddae8e1867cc0bf1562f7764dee",
+  "viewer_html_sha256": "4cb9c19c952bbea625421bc62d02e1ce73a49b960eb1f8f92ea2ffa94696ab8c",
   "passed": true,
   "limitation": "Lower 110deg is a provisional software cap; compound Zero Clearance translation is not physically reconstructed."
 }

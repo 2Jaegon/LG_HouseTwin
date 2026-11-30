@@ -1,0 +1,15 @@
+{
+  "shared_parts": 345,
+  "profile_extrusions_retained": 68,
+  "new_edge_solids": 24,
+  "move_features": 16,
+  "total_CAD_bodies": 368,
+  "all_shared_envelopes_within_mm": 0.05,
+  "graphics_only_in_blender": [
+    "uv_filter_mark",
+    "fresh_mark_left",
+    "fresh_mark_right"
+  ],
+  "status": "Saved F3D/STEP; reopen validation next",
+  "bevel_limit": "Small Blender edge bevels and graphic lettering are visual finishing differences"
+}

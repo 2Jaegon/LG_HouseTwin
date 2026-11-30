@@ -18,14 +18,16 @@ def run(_context: str):
  used={p['parent'] or 'interior_fixed' for p in PARTS};tm=adsk.fusion.TemporaryBRepManager.get();profile_count=0
  for group in sorted(used):
   comp=groups[group]
+  for feature in reversed(list(comp.features.moveFeatures)):
+   if feature.name.startswith('r4_'):assert feature.deleteMe()
   for feature in reversed(list(comp.features.extrudeFeatures)):
-   if feature.name.startswith('r3_'):assert feature.deleteMe()
+   if feature.name.startswith(('r3_','r4_')):assert feature.deleteMe()
   for sk in reversed(list(comp.sketches)):
-   if sk.name.startswith('r3_'):assert sk.deleteMe()
+   if sk.name.startswith(('r3_','r4_')):assert sk.deleteMe()
   for plane in reversed(list(comp.constructionPlanes)):
-   if plane.name.startswith('r3_'):assert plane.deleteMe()
+   if plane.name.startswith(('r3_','r4_')):assert plane.deleteMe()
   for bf in list(comp.features.baseFeatures):
-   if bf.name.startswith(('v2_','r3_')) and bf.name.endswith('_editable_solids'):assert bf.deleteMe()
+   if bf.name.startswith(('v2_','r3_','r4_')) and bf.name.endswith('_editable_solids'):assert bf.deleteMe()
   parts=[p for p in PARTS if (p['parent'] or 'interior_fixed')==group]
   boxes=[p for p in parts if not p.get('shape')]
   if boxes:
@@ -51,8 +53,8 @@ def run(_context: str):
    feature=comp.features.extrudeFeatures.addSimple(sk.profiles.item(0),adsk.core.ValueInput.createByReal((hi[axis]-lo[axis])/10/sign),adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
    feature.name='r3_'+p['id'];feature.bodies.item(0).name=p['id'];feature.bodies.item(0).attributes.add('LG_HouseTwin','photo_profile',json.dumps(p));plane.isLightBulbOn=False;sk.isVisible=False;profile_count+=1
  marker=root.attributes.itemByName('LG_HouseTwin','detail_revision')
- if marker:marker.value='photo-profile-r3'
- else:root.attributes.add('LG_HouseTwin','detail_revision','photo-profile-r3')
+ if marker:marker.value='photo-profile-r4'
+ else:root.attributes.add('LG_HouseTwin','detail_revision','photo-profile-r4')
  out=m/'source/v2';ex=d.exportManager
  assert ex.execute(ex.createFusionArchiveExportOptions(str(out/'G646GBB341-v2.f3d')))
  assert ex.execute(ex.createSTEPExportOptions(str(out/'G646GBB341-v2.step')))

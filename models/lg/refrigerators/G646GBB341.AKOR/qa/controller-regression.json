@@ -11,7 +11,7 @@
     "Duplicate binding and use-after-dispose rejected",
     "No shared geometry disposal"
   ],
-  "library": "Three.js 180",
+  "library": "Three.js 160",
   "official_maximum": {
     "upper": 110,
     "lower": null
