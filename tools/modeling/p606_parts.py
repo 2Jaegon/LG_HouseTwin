@@ -20,7 +20,7 @@ for sx in [-1,1]:
   x,y=sx*345,sy*260;BASE[f'Foot_{sx}_{sy}']=([x-15,y-15,0],[x+15,y+15,17],'gasket')
 DOORS={}
 for side,sgn,old in [('left',-1,'UpperDoor_-1'),('right',1,'UpperDoor_1')]:
- DOORS['door_upper_'+side]={'pivot_mm':[sgn*432,-328,858],'sign':sgn,'max_deg':110,'official_max_deg':110,'baseline':[old]+(['DispenserInset','DispenserWell','DispenserLip','DispenserNozzle'] if side=='left' else []),'inboard_peak_mm':13,'forward_peak_mm':6,'translation_law':'sin(pi*degrees/110) peak; reconstructed clearance path, not manufacturer linkage','range_status':'official refrigerator maximum; pivot and path estimated'}
+ DOORS['door_upper_'+side]={'pivot_mm':[sgn*432,-328,858],'sign':sgn,'max_deg':110,'official_max_deg':110,'baseline':[old]+(['DispenserInset','DispenserWell','DispenserLip','DispenserNozzle'] if side=='left' else []),'inboard_peak_mm':13,'inboard_endpoint_mm':26,'forward_peak_mm':6,'translation_law':'inboard=13*sin(pi*f)+26*f; forward=6*sin(pi*f), f=degrees/110; reconstructed to match manual32 I1155 open-width footprint, not manufacturer linkage','range_status':'official refrigerator maximum and manual open width; pivot and path estimated'}
 DRAWERS={'drawer_convertible':{'travel_mm':360,'official_travel_mm':None,'pose_fraction':.55,'baseline':['Drawer_1','CenterGrip'],'scope':'external','status':'temporary photo-derived viewing cap;55percent is estimated comparison pose'},'drawer_freezer':{'travel_mm':398,'official_travel_mm':None,'pose_fraction':1,'baseline':['Drawer_0','LowerDrawerGrip'],'scope':'external','status':'temporary viewing cap; open envelope reference is not certified rail stroke'}}
 for side in ['left','right']:
  for kind in ['produce','fresh']:
@@ -106,11 +106,14 @@ for i,(z,h) in enumerate([(1045,110),(1402,110),(1660,102)]):
 # and a separate coordinated upper tray; none of these are hinged doors.
 bin('convertible_bin',-411,411,-279,291,588,214,'drawer_convertible','liner')
 add('convertible_divider',[-205,-273,592],[-201,283,795],'liner','drawer_convertible',1)
-bin('freezer_deep_bin',-411,411,-279,292,65,280,'drawer_freezer','liner')
-add('freezer_deep_center_divider',[-3,-273,69],[3,285,335],'liner','drawer_freezer',1.5)
-for side,x0,x1 in [('left',-400,-9),('right',9,400)]:bin('freezer_front_quick_'+side,x0,x1,-272,-151,75,115,'drawer_freezer','acrylic')
-bin('freezer_upper_tray',-409,409,-238,291,391,141,'tray_freezer_upper','acrylic')
-add('freezer_upper_tray_divider',[-215,-234,395],[-211,286,526],'acrylic','tray_freezer_upper',.7)
+bin('freezer_deep_bin',-411,411,-279,292,65,310,'drawer_freezer','liner')
+add('freezer_deep_center_divider',[-3,-273,69],[3,285,365],'liner','drawer_freezer',1.5)
+# Gallery05: Quick Baskets hang near the inner front rim, above the deep floor.
+# The upper tray occupies the rear part, leaving the front pockets clear even
+# when closed. Heights/depths are still photo estimates, not measured values.
+for side,x0,x1 in [('left',-400,-9),('right',9,400)]:bin('freezer_front_quick_'+side,x0,x1,-272,-151,290,140,'drawer_freezer','acrylic')
+bin('freezer_upper_tray',-409,409,-120,291,391,141,'tray_freezer_upper','acrylic')
+add('freezer_upper_tray_divider',[-215,-116,395],[-211,286,526],'acrylic','tray_freezer_upper',.7)
 for id,z0,z1 in [('drawer_convertible',581,816),('drawer_freezer',49,539)]:
  ring(id+'_gasket',-443,443,z0,z1,-286,-281,5,'gasket',id)
  for x in [-417,411]:

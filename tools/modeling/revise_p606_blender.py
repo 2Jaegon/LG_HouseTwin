@@ -76,7 +76,7 @@ ids=[*DOORS,*DRAWERS,'tray_freezer_upper','folding_shelf','mullion_fold'];closed
 def reset():
  for id,(loc,rot) in closed.items():bpy.data.objects[id].location=loc;bpy.data.objects[id].rotation_euler=rot
 def setdoor(id,deg):
- d=DOORS[id];f=deg/110;s=math.sin(math.pi*f);o=bpy.data.objects[id];o.rotation_euler.z=math.radians(d['sign']*deg);o.location=closed[id][0]+Vector((-d['sign']*d['inboard_peak_mm']*s,-d['forward_peak_mm']*s,0))*.001
+ d=DOORS[id];f=deg/110;s=math.sin(math.pi*f);o=bpy.data.objects[id];o.rotation_euler.z=math.radians(d['sign']*deg);o.location=closed[id][0]+Vector((-d['sign']*(d['inboard_peak_mm']*s+d['inboard_endpoint_mm']*f),-d['forward_peak_mm']*s,0))*.001
 def track(o,name):
  a=o.animation_data.action;a.name=name+'__'+o.name;t=o.animation_data.nla_tracks.new();t.name=name;t.strips.new(name,1,a);t.mute=True;o.animation_data.action=None
 for id in DOORS:
@@ -122,5 +122,7 @@ pose('closed');bpy.ops.wm.save_as_mainfile(filepath=str(m/'source/v2/P606GBB092-
 for id,d in DOORS.items():
  o=bpy.data.objects[id];d['closed_position_glb_m']=[o.location.x,o.location.z,-o.location.y]
 q={'sku':'P606GBB092.CKOR','stage':'closed_exterior_WIP' if exterior else 'full_photo_reconstruction','nominal_whd_mm':[914,1863,709],'without_rear_handle_whd_mm':[914,1863,698],'coordinate_system':'m Y-up +Zfront floor-center scale1','hinges':DOORS,'drawers':DRAWERS,'tray':TRAY,'parts':parts,'retained_catalogue_parts':BASE,'graphics':graphics,'mullion':{'node':'mullion_fold','fold_deg':70,'trigger_deg':25,'status':'reconstructed'},'folding_shelf':{'node':'folding_shelf','slide_mm':195,'lift_mm':8,'status':'reconstructed travel, manual36 direction'},'clip_count':10,'source_action_count':11,'assumptions':['Hidden Fit&Max pivots/path not factory measurements','All drawer and shelf travel/clearance values provisional','Undimensioned radius/depth/color photo estimates','P6161860 height excluded; exact P606 manual32 gives1863']}
+q['opening_width_reference_mm']=1155
+q['opening_width_reference_source']='Exact P606 manual32 I; reconstructed upper110 opening footprint, not factory linkage'
 (m/'metadata/parts-motion.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
 (m/'metadata/materials.json').write_text(json.dumps({'basis':'Official P606 gallery01/03/04/05/06/11; photo-estimated linear colors','palette':MATERIALS,'assignment_overrides':material_overrides,'baked_lighting':False},indent=2)+'\n','utf8');print('P606_SAVED',q['stage'],len(parts),len(graphics),flush=True)

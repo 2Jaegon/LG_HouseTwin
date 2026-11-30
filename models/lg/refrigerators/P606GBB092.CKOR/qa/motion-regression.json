@@ -2,7 +2,7 @@
   "passed": true,
   "stage": "full_photo_reconstruction",
   "three_revision": "160",
-  "asset_sha256": "a5a4d4ad968b834964511ea6583930d75125c663941bcf29990c8603966ad981",
+  "asset_sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1",
   "mesh_count": 277,
   "shared_parts_checked": 256,
   "closed_whd_m": [
@@ -31,6 +31,7 @@
   ],
   "real_dispenser_recess_first_frame_z_m": 0.2840000092983247,
   "physical_accuracy_percent": null,
+  "upper110_open_width_m": 1.1549149952695679,
   "animation_clips": 10,
   "all_clips_start_at_zero": true,
   "serialized_door_drawer_clips": [
@@ -78,5 +79,5 @@
   "independent_instances": true,
   "root_placement_preserved": true,
   "temporary_drawer_caps_retained": true,
-  "controller_sha256": "ed00b7edfecf5c83232449da5bf6d1801fd6fa89934c1178d5f303cab0ee19c3"
+  "controller_sha256": "698faac3ef9cad9932907e2155bdf43fd062a95b2668df8b1e9c086f606c3c93"
 }

@@ -21,7 +21,7 @@ export function createP606Controller(root,spec){
  function applyDoor(id,deg){
   const d=spec.hinges[id],f=deg/d.max_deg,s=Math.sin(Math.PI*f),p=d.closed_position_glb_m;
   if(deg<90)for(const[key,desc]of Object.entries(spec.drawers))if(desc.parent_door===id){targets.drawers[key]=0;applyDrawer(key,0);}
-  values.doors[id]=deg;doors[id].rotation.set(0,d.sign*deg*Math.PI/180,0);doors[id].position.set(p[0]-d.sign*d.inboard_peak_mm*s/1000,p[1],p[2]+d.forward_peak_mm*s/1000);
+  values.doors[id]=deg;doors[id].rotation.set(0,d.sign*deg*Math.PI/180,0);doors[id].position.set(p[0]-d.sign*(d.inboard_peak_mm*s+d.inboard_endpoint_mm*f)/1000,p[1],p[2]+d.forward_peak_mm*s/1000);
   if(id==='door_upper_left')mullion.rotation.set(0,Math.min(deg/spec.mullion.trigger_deg,1)*spec.mullion.fold_deg*Math.PI/180,0);
  }
  function setDoor(id,deg,{animate=false}={}){alive();if(!doors[id])throw Error('Unknown door '+id);deg=clamp(number(deg),0,spec.hinges[id].max_deg);targets.doors[id]=deg;if(!animate)applyDoor(id,deg);return deg;}

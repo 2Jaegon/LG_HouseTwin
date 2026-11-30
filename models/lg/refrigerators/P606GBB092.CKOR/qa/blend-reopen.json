@@ -1,7 +1,7 @@
 {
   "passed": true,
   "stage": "full_photo_reconstruction",
-  "source_sha256": "5e3a4ca083e1f9823fb9449cec81802e8417fb8d4e121577dc398d447862ae22",
+  "source_sha256": "2f32d9a9d551dbc748a774065ddf93e1dafa80c44692b6fb443d244860bf5309",
   "mesh_count": 271,
   "editable_graphics": 6,
   "shared_parts_checked": 256,

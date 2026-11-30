@@ -1,8 +1,8 @@
 {
   "passed": true,
   "stage": "full_photo_reconstruction",
-  "source_sha256": "77a22813f50abe9cce368cc28be9c342a1a3cf4c760941df407a1563f31ce2cd",
-  "step_sha256": "c4e040a441e48524822674b2ac6697cb143204e0673e3bcb91aff9f0dac65ec5",
+  "source_sha256": "f7f84a70d7e7c3fa9e3f79071e12e064915b1acc61e811279be9c0510fcf1764",
+  "step_sha256": "450e249e405cb7862d6da1ac25273a28f8d9eb3d887133084838ea07a7fb25ee",
   "body_count": 271,
   "shared_parts_checked": 256,
   "retained_catalogue_parts_checked": 15,

@@ -274,7 +274,7 @@
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
     },
     "P606GBB092.CKOR": {
-      "status": "interior_motion_saved_fine_details_WIP",
+      "status": "final_shapes_saved_final_review_in_progress",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -289,13 +289,13 @@
         709
       ],
       "remaining": [
-        "Raise front quick baskets and refine upper freezer tray depth vs gallery05",
-        "Regenerate final source/GLB renders and final r160 observations",
-        "Fill fixed32-item visual rubric and developer package"
+        "Finish final GLB render review",
+        "Complete actual r160 browser interaction observations",
+        "Final rubric and web handoff package"
       ],
-      "next_resume": "Continue fine freezer geometry and final QA now; do not stop at this intermediate WIP.",
+      "next_resume": "Continue final review/package in the same request. Do not stop at this checkpoint.",
       "lineage": "models/lg/refrigerators/P606GBB092.CKOR/metadata/lineage.json",
-      "last_completed_stage": "256shared parts/271CAD-BLEND meshes plus6graphics; actual10zero-start clips and controller checks passed. CAD/BLEND reopened and selected visible clearances passed.",
+      "last_completed_stage": "Final visible geometry/materials and bounded motion saved; final visual/browser review pending",
       "source_parity": {
         "CAD_bodies": 271,
         "BLEND_meshes": 271,
@@ -307,5 +307,6 @@
       }
     }
   },
-  "active_model": "P606GBB092.CKOR"
+  "active_model": "P606GBB092.CKOR",
+  "workflow_preference": "Continue WIP through final review and developer handoff in the same request; commit and push each meaningful stage."
 }

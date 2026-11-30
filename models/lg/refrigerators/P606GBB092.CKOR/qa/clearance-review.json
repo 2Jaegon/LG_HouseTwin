@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_sha256": "5e3a4ca083e1f9823fb9449cec81802e8417fb8d4e121577dc398d447862ae22",
+  "source_sha256": "2f32d9a9d551dbc748a774065ddf93e1dafa80c44692b6fb443d244860bf5309",
   "samples": [
     {
       "upper_degrees": 0,
@@ -28,6 +28,38 @@
       "checked_fixed_parts": 7
     }
   ],
+  "drawer_samples": [
+    {
+      "freezer_fraction": 0,
+      "additional_tray": 0,
+      "checked_tray_walls": 5,
+      "checked_pocket_walls": 10
+    },
+    {
+      "freezer_fraction": 0.5,
+      "additional_tray": 0,
+      "checked_tray_walls": 5,
+      "checked_pocket_walls": 10
+    },
+    {
+      "freezer_fraction": 0.8,
+      "additional_tray": 1,
+      "checked_tray_walls": 5,
+      "checked_pocket_walls": 10
+    },
+    {
+      "freezer_fraction": 1,
+      "additional_tray": 0,
+      "checked_tray_walls": 5,
+      "checked_pocket_walls": 10
+    },
+    {
+      "freezer_fraction": 1,
+      "additional_tray": 1,
+      "checked_tray_walls": 5,
+      "checked_pocket_walls": 10
+    }
+  ],
   "surface_crossings": [],
-  "scope": "Selected visible moving parts vs fixed case/liners/shelves; not full hardware, gasket compression or site installation certification"
+  "scope": "Selected evaluated moving surfaces vs fixed case/liners/shelves and upper freezer tray vs front pockets; not full hardware, gasket compression or site installation certification"
 }
