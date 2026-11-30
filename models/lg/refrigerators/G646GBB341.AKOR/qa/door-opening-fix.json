@@ -1,0 +1,28 @@
+{
+  "status": "Door direction/limits corrected; visual model remains WIP",
+  "root_cause": "Viewer applied an extra minus sign after Blender Z-up to GLB Y-up conversion. The serialized GLB and viewer rotated in opposite directions.",
+  "prior_qa_correction": "Previous viewer audit did not compare viewer control transforms with actual GLB animation transforms; its direction claim is superseded.",
+  "fix": [
+    "Shared absolute-angle helper preserves source/GLB rotation sign",
+    "Every door input is clamped to 0..110 degrees; repeated input does not accumulate",
+    "Upper110 comes from exact-model official specification",
+    "Lower110 is a labeled provisional software cap, not a claimed official maximum",
+    "Mullion folding sign also made consistent with GLB",
+    "Static GLB switching synchronizes displayed control angles",
+    "Viewer menu no longer obscures open doors"
+  ],
+  "automated": "qa/viewer-door-regression.json: actual GLB, four doors, negative/360/720 inputs, 100 repeated inputs, animation parity, three static exports",
+  "blender": "qa/reimport-motion.json: 14 exported door/drawer clips and three hollow-body rays",
+  "cad": "qa/fusion-door-limits.json: revised archive reopened and all four metadata limits inspected; STEP geometry unchanged",
+  "browser_observed": [
+    "All four doors open outward at 55 degrees",
+    "All four doors stop at 110 degrees",
+    "Five repeated full-open clicks keep 110 degrees",
+    "End then ArrowRight remains 110; Home then ArrowLeft remains 0",
+    "One upper-left door closes independently while other doors remain open",
+    "Reset returns all doors to zero",
+    "Switching open and interactive GLBs is functional"
+  ],
+  "official_lower_maximum_confirmed": false,
+  "scope_limit": "A bounded display hinge is not a validated multi-link Zero Clearance mechanism."
+}

@@ -251,7 +251,7 @@
       "criterion": "upper-only official pose",
       "reference_image_prefix": "03",
       "fulfillment": 0.5,
-      "evidence": "Upper-only state exists; compound hinge/camera pose still estimated."
+      "evidence": "Upper-only state is limited to official 110 degrees; compound hinge/camera alignment remains reconstructed."
     },
     {
       "id": "open.all_pose",
@@ -261,7 +261,7 @@
       "criterion": "all-four-open pose",
       "reference_image_prefix": "05",
       "fulfillment": 0.5,
-      "evidence": "All-four-open state exists; estimated 126-degree pose needs finer alignment."
+      "evidence": "Upper doors use official 110 degrees; lower doors use provisional 110-degree software caps pending exact maximum evidence."
     },
     {
       "id": "open.parenting",
@@ -340,9 +340,9 @@
   "target_each": 90,
   "status": "WIP: target not reached",
   "hard_gate_limits": [
-    "Door and drawer ranges are reconstruction estimates; actual Zero Clearance mechanics not validated.",
+    "Upper-door angular limit is officially 110 degrees; lower-door 110-degree software cap and drawer travel remain provisional. Actual Zero Clearance mechanics are not validated.",
     "Interior CAD solids are editable base features, not fully dimension-driven manufacturing CAD.",
     "Passing file gates does not override either visual score below 90.",
-    "Viewer exercised directly; no deployment performed."
+    "Viewer direction is checked against real GLB clips by viewer/verify-door-motion.mjs; no deployment performed."
   ]
 }

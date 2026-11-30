@@ -6,7 +6,7 @@ from pathlib import Path
 import bpy,sys,math,json
 from mathutils import Vector,Matrix
 repo=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(Path(__file__).parent))
-from g646_parts import PARTS,DOORS,DRAWERS
+from g646_parts import PARTS,DOORS,DRAWERS,MOTION_CONTRACT
 m=repo/'models/lg/refrigerators/G646GBB341.AKOR'
 source=m/'source/v2/G646GBB341-v2.blend'
 bpy.ops.wm.open_mainfile(filepath=str(source))
@@ -17,7 +17,7 @@ def mute(all_mute=True):
    for t in o.animation_data.nla_tracks: t.mute=all_mute
 mute()
 for id,d in DOORS.items():
- o=bpy.data.objects[id]; o['pose_degrees']=d['pose_deg']
+ o=bpy.data.objects[id]; o['pose_degrees']=d['pose_deg']; o['minimum_degrees']=d['min_deg']; o['maximum_degrees']=d['max_deg']; o['range_status']=d['range_status']; o['official_max_degrees']=d['official_max_deg'] if d['official_max_deg'] is not None else 'unconfirmed'
  if o.animation_data:
   for tr in list(o.animation_data.nla_tracks): o.animation_data.nla_tracks.remove(tr)
   o.animation_data.action=None
@@ -57,6 +57,9 @@ for p in ['closed','open','upper-open']:
 pose('closed'); mute(False); export('interactive',True)
 pose('closed'); bpy.ops.wm.save_as_mainfile(filepath=str(source))
 manifest=json.loads((m/'metadata/parts-motion.json').read_text('utf-8')); manifest['hinges']=DOORS
-manifest['pose_estimate_note']='126 degrees is a gallery03/05 reconstruction pose, not a manufacturer maximum; earlier 94-degree draft did not reproduce the visible inner panels.'
+manifest['pose_estimate_note']='Upper doors: 0..110 degrees from exact-model official product specification (refrigerator compartment). Lower doors: provisional software cap 0..110; actual freezer maximum not confirmed. Previous 126-degree photo estimate is superseded.'
+manifest['hinge_status']='Opening direction and upper angular limit are checked; single-axis hinge trajectory remains a display reconstruction, not physically validated Zero Clearance kinematics.'
+manifest['all_ranges_are_reconstruction_estimates']=False
+manifest['motion_contract']=MOTION_CONTRACT
 (m/'metadata/parts-motion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf-8')
 print('CURRENT_SOURCE_EXPORTED')

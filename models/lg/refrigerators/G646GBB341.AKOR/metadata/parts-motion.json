@@ -15,7 +15,11 @@
         860
       ],
       "sign": -1,
-      "pose_deg": 126,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "range_status": "official_product_spec_refrigerator_compartment",
       "baseline": [
         "Upper-1Frame",
         "Upper-1Panel"
@@ -28,7 +32,11 @@
         860
       ],
       "sign": 1,
-      "pose_deg": 126,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "range_status": "official_product_spec_refrigerator_compartment",
       "baseline": [
         "Upper1Frame",
         "Upper1Panel",
@@ -42,7 +50,11 @@
         27
       ],
       "sign": -1,
-      "pose_deg": 126,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": null,
+      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
       "baseline": [
         "Lower-1Frame",
         "Lower-1Panel"
@@ -55,7 +67,11 @@
         27
       ],
       "sign": 1,
-      "pose_deg": 126,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": null,
+      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
       "baseline": [
         "Lower1Frame",
         "Lower1Panel"
@@ -4332,13 +4348,24 @@
     "source": "manual p16",
     "implementation": "viewer toggles emissive material; transparent physical glass retained"
   },
-  "hinge_status": "Single-axis display reconstruction; not an official maximum or a validated Zero Clearance mechanism",
+  "hinge_status": "Opening direction and upper angular limit are checked; single-axis hinge trajectory remains a display reconstruction, not physically validated Zero Clearance kinematics.",
   "mullion": {
     "node": "mullion_fold",
     "parent": "door_upper_left",
     "fold_deg": 65,
     "status": "reconstructed; viewer auto-folds with left door"
   },
-  "all_ranges_are_reconstruction_estimates": true,
-  "pose_estimate_note": "126 degrees is a gallery03/05 reconstruction pose, not a manufacturer maximum; earlier 94-degree draft did not reproduce the visible inner panels."
+  "all_ranges_are_reconstruction_estimates": false,
+  "pose_estimate_note": "Upper doors: 0..110 degrees from exact-model official product specification (refrigerator compartment). Lower doors: provisional software cap 0..110; actual freezer maximum not confirmed. Previous 126-degree photo estimate is superseded.",
+  "motion_contract": {
+    "glb_axis": "Y",
+    "blender_axis": "Z",
+    "rotation_sign_preserved": true,
+    "input": "absolute degrees",
+    "clamp": true,
+    "accumulate_rotation": false,
+    "upper_range": "official 0..110",
+    "lower_range": "provisional software 0..110, official maximum unknown",
+    "official_spec_source": "https://www.lge.co.kr/product/refrigerators/g646gbb341"
+  }
 }

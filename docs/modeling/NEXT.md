@@ -1,5 +1,19 @@
 # Resume G646GBB341.AKOR
 
+## Door correction checkpoint
+
+Reverse viewer direction was fixed. Upper doors are bounded to the exact-model
+official 0..110 degrees. Lower doors are bounded to a clearly labeled temporary
+0..110 software range; do not claim their actual maximum is confirmed. The old
+126-degree estimate is superseded. Compound Zero Clearance motion remains unknown.
+
+First read `references/door-opening-evidence.json` and `qa/door-opening-fix.json`.
+Run `node tools/modeling/viewer/verify-door-motion.mjs` after any viewer/GLB change.
+This tests the actual export against the same helper used by the viewer, including
+outward direction, negative/over-limit values and repeated input. Never add a
+second axis-sign inversion in Three.js.
+
+
 Last checkpoint: revised F3D/STEP/BLEND and four real GLBs; editable-source reopen,
 nominal dimensions, imported door/drawer clips and independent viewer checked.
 WIP: closed 72.5 / open 71.25 out of 100; both must reach 90.

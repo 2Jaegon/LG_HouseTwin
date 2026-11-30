@@ -1,41 +1,52 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><title>G646 모델 검수</title>
-<style>body{margin:0;background:#edf0f2;color:#19252d;font:14px system-ui}aside{position:absolute;z-index:1;left:20px;top:20px;width:275px;padding:20px;background:#ffffffed;border-radius:12px;box-shadow:0 4px 24px #1232}h1{font-size:19px;margin:0 0 8px}p{color:#51616e;line-height:1.5}label{display:block;margin:10px 0}input{width:100%}button,select{padding:8px;margin:3px;border:1px solid #bbc5cd;border-radius:6px;background:white}small{display:block;color:#60707c;margin-top:12px}#status{font-size:12px;max-height:110px;overflow:auto}canvas{display:block}</style>
+<style>body{margin:0;background:#edf0f2;color:#19252d;font:14px system-ui}aside{position:absolute;z-index:1;left:20px;top:20px;width:285px;padding:20px;max-height:calc(100vh - 80px);overflow:auto;background:#ffffffed;border-radius:12px;box-shadow:0 4px 24px #1232}h1{font-size:19px;margin:0 0 8px}p{color:#51616e;line-height:1.5}label{display:block;margin:10px 0}input{width:100%}output{float:right;font-variant-numeric:tabular-nums}button,select{padding:8px;margin:3px;border:1px solid #bbc5cd;border-radius:6px;background:white}small{display:block;color:#60707c;margin-top:12px}#status{font-size:12px;max-height:110px;overflow:auto}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>#viewport{position:fixed;left:365px;right:0;top:0;bottom:0}@media(max-width:700px){aside{width:215px;padding:12px;left:8px;top:8px;font-size:12px}#viewport{left:255px}}</style>
 <aside><h1>G646GBB341.AKOR</h1><p>문별 개폐 · 내부 수납 · 노크온<br>공식 사진 대조용 WIP</p>
 <select id="model"><option value="interactive">개폐형 GLB</option><option value="closed">닫힘 GLB</option><option value="open">전체 열림 GLB</option><option value="upper-open">상부 열림 GLB</option></select>
 <div id="doors"></div><label>서랍 <select id="drawer"></select><input aria-label="서랍 인출" id="pull" type="range" min="0" max="1" step=".01" value="0"></label>
 <button id="all">전체 열기</button><button id="reset">모두 초기화</button><button id="knock">노크온</button><button id="front">정면</button><button id="iso">사선</button>
-<small>각도·인출량은 사진 재현용 추정값입니다. 실제 설치·경첩 동작을 검증한 CAD가 아닙니다. 노크온은 10초 후 꺼집니다.</small><p id="status">불러오는 중</p></aside>
+<small>상부 문: LG 공식 0–110°.<br>하부 문: 임시 제한 0–110° (실제 최대각 미확인).<br>힌지 경로·서랍 인출량은 재현용 추정입니다.<br>화면 드래그는 시점 회전이며, 문은 슬라이더로 조작합니다.</small><p id="status" aria-live="polite">불러오는 중</p></aside>
+<main id="viewport"></main>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {applyDoorDegrees,boundedDoorDegrees} from './door-motion.mjs';
 const root='../../../models/lg/refrigerators/G646GBB341.AKOR/';
-const spec=await fetch(root+'metadata/parts-motion.json').then(r=>r.json());
+const spec=await fetch(root+'metadata/parts-motion.json',{cache:'no-store'}).then(r=>r.json());
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xedf0f2);
-const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.01,100);camera.position.set(2.5,2.2,3.8);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(devicePixelRatio);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.5;document.body.appendChild(renderer.domElement);
+const viewport=document.querySelector('#viewport');
+const camera=new THREE.PerspectiveCamera(35,viewport.clientWidth/viewport.clientHeight,.01,100);camera.position.set(2.5,2.2,3.8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(viewport.clientWidth,viewport.clientHeight);renderer.setPixelRatio(devicePixelRatio);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.5;viewport.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.93,0);controls.update();
 scene.add(new THREE.HemisphereLight(0xffffff,0x7f858c,2));
 for(const [p,i] of [[[0,4,3],4],[[3,2,-1],2],[[-3,1,2],2]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(...p);scene.add(l);}
 const lamp=new THREE.PointLight(0xdceeff,0,1.4);lamp.position.set(.20,1.7,.13);scene.add(lamp);
-let model=null,kind='interactive',knockTimer=null,knockOn=false,loaded=0;const initial=new Map();
+let model=null,kind='interactive',knockTimer=null,knockOn=false,loaded=0,loadSerial=0;const initial=new Map();const sliders=new Map(),outputs=new Map();
 const status=document.querySelector('#status');
 function node(id){return model?.getObjectByName(id)}
-function setDoor(id,value){const o=node(id);if(!o)return;const d=spec.hinges[id];o.rotation.y=-d.sign*d.pose_deg*Math.PI/180*value;const fold=node('mullion_fold');if(id==='door_upper_left'&&fold)fold.rotation.y=-Math.min(value*4,1)*spec.mullion.fold_deg*Math.PI/180;if(value*d.pose_deg<85){const prefix=id.includes('upper')?'drawer_upper_':'drawer_freezer_';const side=id.endsWith('left')?'left':'right';for(const drawer of Object.keys(spec.drawers))if(drawer.startsWith(prefix+side))setDrawer(drawer,0);}o.updateMatrixWorld(true);}
-function setDrawer(id,value){const o=node(id);const side=id.includes('_left_')?'left':'right';const upper=id.includes('_upper_');const door=node('door_'+(upper?'upper':'lower')+'_'+side);if(value>0&&door&&Math.abs(door.rotation.y)*180/Math.PI<85){document.querySelector('#pull').value=0;status.textContent='먼저 해당 문을 충분히 열어주세요.';return;}if(o){o.position.z=spec.drawers[id].travel_mm/1000*value;o.updateMatrixWorld(true)}}
+function setDoor(id,requested){
+ const o=node(id);if(!o)return;const d=spec.hinges[id],degrees=boundedDoorDegrees(d,requested);
+ if(degrees<85){const prefix=id.includes('upper')?'drawer_upper_':'drawer_freezer_';const side=id.endsWith('left')?'left':'right';for(const drawer of Object.keys(spec.drawers))if(drawer.startsWith(prefix+side))setDrawer(drawer,0);}
+ applyDoorDegrees(o,d,degrees);
+ const fold=node('mullion_fold');if(id==='door_upper_left'&&fold)fold.rotation.y=Math.min(degrees/25,1)*spec.mullion.fold_deg*Math.PI/180;
+ if(sliders.has(id))sliders.get(id).value=degrees;
+ if(outputs.has(id))outputs.get(id).value=`${Math.round(degrees)}° / ${d.max_deg}°`;
+}
+function setDrawer(id,requested){const value=Math.max(0,Math.min(1,Number(requested)||0));const o=node(id);const side=id.includes('_left_')?'left':'right';const upper=id.includes('_upper_');const door=node('door_'+(upper?'upper':'lower')+'_'+side);if(value>0&&door&&Math.abs(door.rotation.y)*180/Math.PI<85){document.querySelector('#pull').value=0;status.textContent='먼저 해당 문을 충분히 열어주세요.';return;}if(o){o.position.z=spec.drawers[id].travel_mm/1000*value;o.updateMatrixWorld(true);if(document.querySelector('#drawer').value===id)document.querySelector('#pull').value=value;}}
 function knock(value){knockOn=value;lamp.intensity=value?1.8:0;const light=node('upper_ceiling_light');if(light){light.material.emissiveIntensity=value?4:0;}clearTimeout(knockTimer);if(value)knockTimer=setTimeout(()=>knock(false),10000);document.querySelector('#knock').textContent=value?'노크온 끄기':'노크온';}
 function reset(){for(const [id]of Object.entries(spec.hinges))setDoor(id,0);for(const [id]of Object.entries(spec.drawers))setDrawer(id,0);document.querySelectorAll('#doors input').forEach(e=>e.value=0);document.querySelector('#pull').value=0;knock(false);}
-async function load(name){status.textContent='GLB 불러오는 중';kind=name;const gltf=await new GLTFLoader().loadAsync(root+'web/G646GBB341-'+name+'.glb');if(model){scene.remove(model);model.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())})}model=gltf.scene;scene.add(model);loaded++;initial.clear();model.traverse(o=>initial.set(o.name,o.matrix.clone()));if(name==='interactive'||name==='closed')reset();status.textContent=`${name} · ${gltf.animations.length}개 클립 · ${Object.keys(spec.hinges).length}개 문 · ${Object.keys(spec.drawers).length}개 수납 노드`;window.qaState={ready:true,kind,loaded,animations:gltf.animations.map(a=>a.name)};}
-const labels=['상부 왼쪽','상부 오른쪽','하부 왼쪽','하부 오른쪽'];Object.keys(spec.hinges).forEach((id,i)=>{const l=document.createElement('label');l.textContent=labels[i];const r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.01;r.value=0;r.dataset.node=id;r.setAttribute('aria-label',labels[i]);r.oninput=()=>setDoor(id,+r.value);l.append(r);document.querySelector('#doors').append(l)});
+async function load(name){const serial=++loadSerial;status.textContent='GLB 불러오는 중';const gltf=await new GLTFLoader().loadAsync(root+'web/G646GBB341-'+name+'.glb?motion=official110');if(serial!==loadSerial)return;kind=name;if(model){scene.remove(model);model.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())})}model=gltf.scene;scene.add(model);loaded++;initial.clear();model.traverse(o=>initial.set(o.name,o.matrix.clone()));reset();if(name==='open'||name==='upper-open')for(const[id,d]of Object.entries(spec.hinges))if(name==='open'||id.includes('upper'))setDoor(id,d.max_deg);status.textContent=`${name} · ${gltf.animations.length}개 클립 · 문 회전 0–110° 제한`;window.qaState={ready:true,kind,loaded,animations:gltf.animations.map(a=>a.name)};}
+const labels=['상부 왼쪽','상부 오른쪽','하부 왼쪽','하부 오른쪽'];Object.entries(spec.hinges).forEach(([id,d],i)=>{const l=document.createElement('label');l.textContent=labels[i]+(d.official_max_deg===null?' (임시)':'');const out=document.createElement('output');out.value=`0° / ${d.max_deg}°`;outputs.set(id,out);l.append(out);const r=document.createElement('input');r.type='range';r.min=d.min_deg;r.max=d.max_deg;r.step=1;r.value=0;r.dataset.node=id;r.setAttribute('aria-label',labels[i]);r.oninput=()=>setDoor(id,r.value);sliders.set(id,r);l.append(r);document.querySelector('#doors').append(l)});
 for(const id of Object.keys(spec.drawers)){const o=document.createElement('option');o.value=id;o.textContent=id.replace('drawer_','');document.querySelector('#drawer').append(o)}
 document.querySelector('#pull').oninput=e=>setDrawer(document.querySelector('#drawer').value,+e.target.value);
-document.querySelector('#drawer').onchange=()=>document.querySelector('#pull').value=0;
-document.querySelector('#all').onclick=()=>{document.querySelectorAll('#doors input').forEach(e=>{e.value=1;setDoor(e.dataset.node,1)})};document.querySelector('#reset').onclick=reset;document.querySelector('#knock').onclick=()=>knock(!knockOn);
+document.querySelector('#drawer').onchange=()=>{const id=document.querySelector('#drawer').value;document.querySelector('#pull').value=(node(id)?.position.z||0)/(spec.drawers[id].travel_mm/1000);};
+document.querySelector('#all').onclick=()=>{for(const[id,d]of Object.entries(spec.hinges))setDoor(id,d.max_deg);};document.querySelector('#reset').onclick=reset;document.querySelector('#knock').onclick=()=>knock(!knockOn);
 document.querySelector('#model').onchange=e=>load(e.target.value);
 document.querySelector('#front').onclick=()=>{camera.position.set(0,.96,4.8);controls.target.set(0,.96,0);controls.update()};document.querySelector('#iso').onclick=()=>{camera.position.set(2.5,2.2,3.8);controls.target.set(0,.93,0);controls.update()};
 renderer.domElement.ondblclick=()=>knock(!knockOn);
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+window.addEventListener('resize',()=>{camera.aspect=viewport.clientWidth/viewport.clientHeight;camera.updateProjectionMatrix();renderer.setSize(viewport.clientWidth,viewport.clientHeight)});
 // Read-only snapshots make actual viewer state reviewable in local automated QA.
 window.inspectModel=()=>({kind,loaded,knockOn,doors:Object.fromEntries(Object.keys(spec.hinges).map(id=>[id,node(id)?.rotation.y])),drawers:Object.fromEntries(Object.keys(spec.drawers).map(id=>[id,node(id)?.position.z])),bounds:new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).toArray()});
 await load('interactive');renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});

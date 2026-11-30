@@ -1,0 +1,76 @@
+{
+  "reopened_archive": true,
+  "geometry_changed": false,
+  "step_geometry_unchanged": true,
+  "hinge_attributes": {
+    "door_upper_left": {
+      "pivot_mm": [
+        -455.5,
+        -288.5,
+        860
+      ],
+      "sign": -1,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "range_status": "official_product_spec_refrigerator_compartment",
+      "baseline": [
+        "Upper-1Frame",
+        "Upper-1Panel"
+      ]
+    },
+    "door_upper_right": {
+      "pivot_mm": [
+        455.5,
+        -288.5,
+        860
+      ],
+      "sign": 1,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "range_status": "official_product_spec_refrigerator_compartment",
+      "baseline": [
+        "Upper1Frame",
+        "Upper1Panel",
+        "knockon_glass"
+      ]
+    },
+    "door_lower_left": {
+      "pivot_mm": [
+        -455.5,
+        -288.5,
+        27
+      ],
+      "sign": -1,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": null,
+      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
+      "baseline": [
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ]
+    },
+    "door_lower_right": {
+      "pivot_mm": [
+        455.5,
+        -288.5,
+        27
+      ],
+      "sign": 1,
+      "pose_deg": 110,
+      "min_deg": 0,
+      "max_deg": 110,
+      "official_max_deg": null,
+      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
+      "baseline": [
+        "Lower1Frame",
+        "Lower1Panel"
+      ]
+    }
+  }
+}

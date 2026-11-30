@@ -4,19 +4,19 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "WIP: actual source/GLBs saved and file/motion QA passed; visual target unmet",
+      "status": "WIP: reverse door direction fixed; upper official110 enforced; lower maximum remains unconfirmed",
       "closed_score": 72.5,
       "open_score": 71.25,
       "physical_accuracy_percent": null,
       "complete": false,
       "verified_operations": [
-        "Four independent door sliders at half-open",
-        "All four doors open with baskets and inner liners following",
-        "Upper left produce drawer half pullout",
-        "Lower right freezer drawer full pullout",
-        "All controls reset to closed",
-        "Switch to static upper-open GLB and back to interactive GLB",
-        "KnockOn on/off and automatic off after timer elapsed"
+        "All four doors open outward at 55 degrees",
+        "All four doors stop at 110 degrees",
+        "Five repeated full-open clicks keep 110 degrees",
+        "End then ArrowRight remains 110; Home then ArrowLeft remains 0",
+        "One upper-left door closes independently while other doors remain open",
+        "Reset returns all doors to zero",
+        "Switching open and interactive GLBs is functional"
       ],
       "remaining": [
         "Top cover and sensor/hinge trim still simplified versus 01/03.",
@@ -32,27 +32,29 @@
         "Three levels each side match; front profiles and tray presentation differ.",
         "Three baskets each upper door match; actual clear-wall profile/transparency insufficient.",
         "Perimeter seals exist and follow doors; cross-section is a simplified reconstruction.",
-        "Upper-only state exists; compound hinge/camera pose still estimated.",
-        "All-four-open state exists; estimated 126-degree pose needs finer alignment.",
+        "Upper-only state is limited to official 110 degrees; compound hinge/camera alignment remains reconstructed.",
+        "Upper doors use official 110 degrees; lower doors use provisional 110-degree software caps pending exact maximum evidence.",
         "Glass/smoke/frosted distinction exists; visible reference transparency not matched.",
         "Ceiling emitter exists; reference diffuse interior lighting not yet matched.",
         "Rear/ceiling vents and control location exist; shapes and markings simplified.",
         "Left freezer tray exists; rim and cell detail/presentation need refinement.",
         "Inspect all selected online manual illustrations and exact-model feature video",
-        "Sample intermediate geometric interference; physical compound hinge remains unknown"
+        "Sample intermediate geometric interference; physical compound hinge remains unknown",
+        "Lower freezer official maximum still unconfirmed; 110 is only a software cap",
+        "Actual Zero Clearance translation path remains reconstructed"
       ],
-      "last_completed_stage": "file and viewer QA recorded; visual WIP",
+      "last_completed_stage": "Official opening-angle review, actual-file direction correction and regression",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
-          "bytes": 2613488,
-          "sha256": "fd9c9c52626f1b1a7ad0790360f23f3e612c71bd38f92730021f945bc8ada095"
+          "bytes": 2615139,
+          "sha256": "ebbb095a2651dc5406b0b4877e145218a770dc81b2d878542d4e1188c3aa0324"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
-          "bytes": 1769559,
-          "sha256": "8093c0b687c1248ec32de7b1b0891f85d219b6c68a3d44dc01aae40f63ee0d10"
+          "bytes": 1776817,
+          "sha256": "558bcb922c24ef5bf35a53172091b1a946545ec3ff259b971515fabddbfc870f"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.step",
@@ -61,26 +63,40 @@
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
-          "bytes": 3162172,
-          "sha256": "6870f2ee69b0f6df2296e51b5f4a53e952dbaeb8d8381b97f2820d11694928c7"
+          "bytes": 3162624,
+          "sha256": "cab7b70ca2678c4d06a64718067d4d5b7debde9ad39dd327f9108a7f16301d16"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
-          "bytes": 3167852,
-          "sha256": "44be29ac9df0dde979b8824f77edc76ee015fbd50da1245a083eab25a1cdd4eb"
+          "bytes": 3168916,
+          "sha256": "9754a4cd7b372b28c0b9c3278bc7107e42a7115d99f85e54abc0a2a7cb64f8e2"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
-          "bytes": 3162448,
-          "sha256": "0fb1bf09b94ff5d1d0e0bdc2141b2f887afa2dc47aae6e46a799fa9cade3157e"
+          "bytes": 3162856,
+          "sha256": "c8d6013e2ce6603f688f3bf1e14fda348769b217d79991c019c5403677172149"
         },
         {
           "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
-          "bytes": 3162336,
-          "sha256": "7c7c2a02a9b7d645fb74adccc4368e3d916c152ed28e635e5894141c66b7b1be"
+          "bytes": 3162760,
+          "sha256": "c777a1e2c0e555e2df8afdd9ae8033e13f5ae7e63655d8a9afe9294f9697b91d"
         }
       ],
-      "next_resume": "Tune glass/basket transmission and reference lighting, then refine shelf/ice-tray/gasket profiles. Keep all fixed rubric items."
+      "next_resume": "Resolve lower official maximum and compound hinge path; then improve glass/basket transmission and remaining internal detail.",
+      "door_opening": {
+        "upper_official_deg": [
+          0,
+          110
+        ],
+        "lower_software_deg": [
+          0,
+          110
+        ],
+        "lower_official_max_deg": null,
+        "viewer_glb_direction_parity": true,
+        "input_clamped": true,
+        "repeated_input_accumulates": false
+      }
     }
   }
 }

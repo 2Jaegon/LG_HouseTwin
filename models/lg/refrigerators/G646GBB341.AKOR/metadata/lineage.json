@@ -136,6 +136,46 @@
           "sha256": "7c7c2a02a9b7d645fb74adccc4368e3d916c152ed28e635e5894141c66b7b1be"
         }
       ]
+    },
+    {
+      "stage": "door direction and official upper110 correction",
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.blend",
+          "bytes": 2615139,
+          "sha256": "ebbb095a2651dc5406b0b4877e145218a770dc81b2d878542d4e1188c3aa0324"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.f3d",
+          "bytes": 1776817,
+          "sha256": "558bcb922c24ef5bf35a53172091b1a946545ec3ff259b971515fabddbfc870f"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v2/G646GBB341-v2.step",
+          "bytes": 2270089,
+          "sha256": "d281f66864ca391f873c72544609dbfbbab19bd5507f6c04ef3f48f576ba8e05"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-closed.glb",
+          "bytes": 3162624,
+          "sha256": "cab7b70ca2678c4d06a64718067d4d5b7debde9ad39dd327f9108a7f16301d16"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-interactive.glb",
+          "bytes": 3168916,
+          "sha256": "9754a4cd7b372b28c0b9c3278bc7107e42a7115d99f85e54abc0a2a7cb64f8e2"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-open.glb",
+          "bytes": 3162856,
+          "sha256": "c8d6013e2ce6603f688f3bf1e14fda348769b217d79991c019c5403677172149"
+        },
+        {
+          "path": "models/lg/refrigerators/G646GBB341.AKOR/web/G646GBB341-upper-open.glb",
+          "bytes": 3162760,
+          "sha256": "c777a1e2c0e555e2df8afdd9ae8033e13f5ae7e63655d8a9afe9294f9697b91d"
+        }
+      ]
     }
   ]
 }

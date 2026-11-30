@@ -4,7 +4,7 @@ import bpy, math, json, sys, importlib.util
 from mathutils import Vector
 REPO=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).parent))
-from g646_parts import PARTS,CAVITIES,DOORS,DRAWERS
+from g646_parts import PARTS,CAVITIES,DOORS,DRAWERS,MOTION_CONTRACT
 MODEL=REPO/'models/lg/refrigerators/G646GBB341.AKOR'
 SOURCE=MODEL/'source/v2/G646GBB341-v2.blend'
 bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
@@ -34,7 +34,7 @@ def empty(name,loc):
 nodes={}
 for id,d in DOORS.items():
  o=empty(id,d['pivot_mm']); nodes[id]=o
- o['motion_type']='hinge_reconstruction'; o['pose_degrees']=d['pose_deg']; o['official_max_degrees']=False
+ o['motion_type']='hinge_reconstruction'; o['pose_degrees']=d['pose_deg']; o['official_max_degrees']=d['official_max_deg'] if d['official_max_deg'] is not None else 'unconfirmed'; o['range_status']=d['range_status']
  for name in d['baseline']:
   child=bpy.data.objects[name]; world=child.matrix_world.copy(); child.parent=o; child.matrix_world=world
 for id in DRAWERS: nodes[id]=empty(id,[0,0,0])
@@ -91,5 +91,6 @@ for obj in nodes.values():
 export('interactive',True)
 pose('closed'); bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
 manifest={'sku':'G646GBB341.AKOR','coordinate_system':{'CAD':'mm Z-up -Y-front','BLEND':'m Z-up -Y-front','GLB':'m Y-up +Z-front','origin':'floor center','scale':1},'hinges':DOORS,'drawers':DRAWERS,'parts':PARTS,'knockon':{'pane':'knockon_glass','light_mesh':'upper_ceiling_light','double_knock_toggle':True,'auto_off_seconds':10,'source':'manual p16','implementation':'viewer toggles emissive material; transparent physical glass retained'},'hinge_status':'Single-axis display reconstruction; not an official maximum or a validated Zero Clearance mechanism','mullion':{'node':'mullion_fold','parent':'door_upper_left','fold_deg':65,'status':'reconstructed; viewer auto-folds with left door'},'all_ranges_are_reconstruction_estimates':True}
+manifest.update(motion_contract=MOTION_CONTRACT,all_ranges_are_reconstruction_estimates=False,hinge_status='Upper angular limit110 is official; lower software limit110 is provisional. Single-axis display path is not validated Zero Clearance kinematics.')
 (MODEL/'metadata/parts-motion.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf-8')
 print('INTERIOR_SAVED',len(PARTS),'new editable primitives;',len(DOORS),'doors',len(DRAWERS),'drawers')

@@ -21,8 +21,8 @@ partial={
  'open.freezer':'Three levels each side match; front profiles and tray presentation differ.',
  'open.baskets':'Three baskets each upper door match; actual clear-wall profile/transparency insufficient.',
  'open.gaskets':'Perimeter seals exist and follow doors; cross-section is a simplified reconstruction.',
- 'open.upper_pose':'Upper-only state exists; compound hinge/camera pose still estimated.',
- 'open.all_pose':'All-four-open state exists; estimated 126-degree pose needs finer alignment.',
+ 'open.upper_pose':'Upper-only state is limited to official 110 degrees; compound hinge/camera alignment remains reconstructed.',
+ 'open.all_pose':'Upper doors use official 110 degrees; lower doors use provisional 110-degree software caps pending exact maximum evidence.',
  'open.transparent':'Glass/smoke/frosted distinction exists; visible reference transparency not matched.',
  'open.lighting':'Ceiling emitter exists; reference diffuse interior lighting not yet matched.',
  'open.vents':'Rear/ceiling vents and control location exist; shapes and markings simplified.',
@@ -33,7 +33,7 @@ for item in q['items']:
 scores={state:sum(x['weight']*x['fulfillment'] for x in q['items'] if x['state']==state) for state in ['closed','open']}
 q['review_date']='2026-11-30';q['scores']=scores;q['target_each']=90;q['status']='WIP: target not reached'
 q['hard_gates']={'exact_sku':True,'dimensions_1mm':True,'door_types_features':True,'editable_sources':True,'final_glb_motion':True,'independent_viewer':True}
-q['hard_gate_limits']=['Door and drawer ranges are reconstruction estimates; actual Zero Clearance mechanics not validated.','Interior CAD solids are editable base features, not fully dimension-driven manufacturing CAD.','Passing file gates does not override either visual score below 90.','Viewer exercised directly; no deployment performed.']
+q['hard_gate_limits']=['Upper-door angular limit is officially 110 degrees; lower-door 110-degree software cap and drawer travel remain provisional. Actual Zero Clearance mechanics are not validated.','Interior CAD solids are editable base features, not fully dimension-driven manufacturing CAD.','Passing file gates does not override either visual score below 90.','Viewer direction is checked against real GLB clips by viewer/verify-door-motion.mjs; no deployment performed.']
 dump(m/'qa/checklist.json',q)
 # Side-by-side comparison normalizes only displayed product height. Never a metric.
 def product(p,alpha):

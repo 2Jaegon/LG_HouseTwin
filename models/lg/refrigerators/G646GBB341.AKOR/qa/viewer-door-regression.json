@@ -1,0 +1,446 @@
+{
+  "asset": "G646GBB341-interactive.glb",
+  "viewer_helper": "door-motion.mjs",
+  "degrees_contract": "Absolute, clamped; Blender Z sign preserved on GLB Y",
+  "doors": [
+    {
+      "id": "door_upper_left",
+      "official_max_deg": 110,
+      "software_cap_deg": 110,
+      "range_status": "official_product_spec_refrigerator_compartment",
+      "samples": [
+        {
+          "requested": -360,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            -0.22900001832749695,
+            1.360000103712082,
+            0.35360005497932434
+          ]
+        },
+        {
+          "requested": 0,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            -0.22900001832749695,
+            1.360000103712082,
+            0.35360005497932434
+          ]
+        },
+        {
+          "requested": 27.5,
+          "clamped": 27.5,
+          "panel_center_glb_m": [
+            -0.28465192170755765,
+            1.360000103712082,
+            0.45083052452506395
+          ]
+        },
+        {
+          "requested": 55,
+          "clamped": 55,
+          "panel_center_glb_m": [
+            -0.3789117973695957,
+            1.360000103712082,
+            0.511377815117507
+          ]
+        },
+        {
+          "requested": 82.5,
+          "clamped": 82.5,
+          "panel_center_glb_m": [
+            -0.4904789556820547,
+            1.360000103712082,
+            0.5215595509219412
+          ]
+        },
+        {
+          "requested": 110,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416361201385,
+            1.360000103712082,
+            0.4790748802476813
+          ]
+        },
+        {
+          "requested": 126,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416361201385,
+            1.360000103712082,
+            0.4790748802476813
+          ]
+        },
+        {
+          "requested": 360,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416361201385,
+            1.360000103712082,
+            0.4790748802476813
+          ]
+        },
+        {
+          "requested": 720,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416361201385,
+            1.360000103712082,
+            0.4790748802476813
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "fraction": 0,
+          "actual_signed_degrees": 0
+        },
+        {
+          "fraction": 0.5,
+          "actual_signed_degrees": -52.25407555024516
+        },
+        {
+          "fraction": 1,
+          "actual_signed_degrees": -109.99999953283186
+        }
+      ],
+      "repeated_input_count": 100,
+      "passed": true
+    },
+    {
+      "id": "door_upper_right",
+      "official_max_deg": 110,
+      "software_cap_deg": 110,
+      "range_status": "official_product_spec_refrigerator_compartment",
+      "samples": [
+        {
+          "requested": -360,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            0.22900001832749695,
+            1.360000103712082,
+            0.35347500443458557
+          ]
+        },
+        {
+          "requested": 0,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            0.22900001832749695,
+            1.360000103712082,
+            0.35347500443458557
+          ]
+        },
+        {
+          "requested": 27.5,
+          "clamped": 27.5,
+          "panel_center_glb_m": [
+            0.28459417979194024,
+            1.360000103712082,
+            0.45071960333718586
+          ]
+        },
+        {
+          "requested": 55,
+          "clamped": 55,
+          "panel_center_glb_m": [
+            0.3788093619602334,
+            1.360000103712082,
+            0.5113060890716921
+          ]
+        },
+        {
+          "requested": 82.5,
+          "clamped": 82.5,
+          "panel_center_glb_m": [
+            0.4903549749620615,
+            1.360000103712082,
+            0.5215432285505014
+          ]
+        },
+        {
+          "requested": 110,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5940241270460223,
+            1.360000103712082,
+            0.4791176500529158
+          ]
+        },
+        {
+          "requested": 126,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5940241270460223,
+            1.360000103712082,
+            0.4791176500529158
+          ]
+        },
+        {
+          "requested": 360,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5940241270460223,
+            1.360000103712082,
+            0.4791176500529158
+          ]
+        },
+        {
+          "requested": 720,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5940241270460223,
+            1.360000103712082,
+            0.4791176500529158
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "fraction": 0,
+          "actual_signed_degrees": 0
+        },
+        {
+          "fraction": 0.5,
+          "actual_signed_degrees": 52.25407555024516
+        },
+        {
+          "fraction": 1,
+          "actual_signed_degrees": 109.99999953283186
+        }
+      ],
+      "repeated_input_count": 100,
+      "passed": true
+    },
+    {
+      "id": "door_lower_left",
+      "official_max_deg": null,
+      "software_cap_deg": 110,
+      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
+      "samples": [
+        {
+          "requested": -360,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            -0.22900001832749695,
+            0.42000001203268766,
+            0.35360002517700195
+          ]
+        },
+        {
+          "requested": 0,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            -0.22900001832749695,
+            0.42000001203268766,
+            0.35360002517700195
+          ]
+        },
+        {
+          "requested": 27.5,
+          "clamped": 27.5,
+          "panel_center_glb_m": [
+            -0.28465190794637657,
+            0.42000001203268766,
+            0.45083049809008113
+          ]
+        },
+        {
+          "requested": 55,
+          "clamped": 55,
+          "panel_center_glb_m": [
+            -0.3789117729569623,
+            0.42000001203268766,
+            0.5113777980235972
+          ]
+        },
+        {
+          "requested": 82.5,
+          "clamped": 82.5,
+          "panel_center_glb_m": [
+            -0.49047892613469535,
+            0.42000001203268766,
+            0.5215595470319576
+          ]
+        },
+        {
+          "requested": 110,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416081151161,
+            0.42000001203268766,
+            0.47907489044067586
+          ]
+        },
+        {
+          "requested": 126,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416081151161,
+            0.42000001203268766,
+            0.47907489044067586
+          ]
+        },
+        {
+          "requested": 360,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416081151161,
+            0.42000001203268766,
+            0.47907489044067586
+          ]
+        },
+        {
+          "requested": 720,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            -0.5941416081151161,
+            0.42000001203268766,
+            0.47907489044067586
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "fraction": 0,
+          "actual_signed_degrees": 0
+        },
+        {
+          "fraction": 0.5,
+          "actual_signed_degrees": -52.25407248322484
+        },
+        {
+          "fraction": 1,
+          "actual_signed_degrees": -109.99999953283186
+        }
+      ],
+      "repeated_input_count": 100,
+      "passed": true
+    },
+    {
+      "id": "door_lower_right",
+      "official_max_deg": null,
+      "software_cap_deg": 110,
+      "range_status": "provisional_software_cap_not_confirmed_freezer_maximum",
+      "samples": [
+        {
+          "requested": -360,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            0.22900001832749695,
+            0.42000001203268766,
+            0.35360005497932434
+          ]
+        },
+        {
+          "requested": 0,
+          "clamped": 0,
+          "panel_center_glb_m": [
+            0.22900001832749695,
+            0.42000001203268766,
+            0.35360005497932434
+          ]
+        },
+        {
+          "requested": 27.5,
+          "clamped": 27.5,
+          "panel_center_glb_m": [
+            0.28465192170755765,
+            0.42000001203268766,
+            0.45083052452506395
+          ]
+        },
+        {
+          "requested": 55,
+          "clamped": 55,
+          "panel_center_glb_m": [
+            0.3789117973695957,
+            0.42000001203268766,
+            0.511377815117507
+          ]
+        },
+        {
+          "requested": 82.5,
+          "clamped": 82.5,
+          "panel_center_glb_m": [
+            0.4904789556820547,
+            0.42000001203268766,
+            0.5215595509219412
+          ]
+        },
+        {
+          "requested": 110,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5941416361201385,
+            0.42000001203268766,
+            0.4790748802476813
+          ]
+        },
+        {
+          "requested": 126,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5941416361201385,
+            0.42000001203268766,
+            0.4790748802476813
+          ]
+        },
+        {
+          "requested": 360,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5941416361201385,
+            0.42000001203268766,
+            0.4790748802476813
+          ]
+        },
+        {
+          "requested": 720,
+          "clamped": 110,
+          "panel_center_glb_m": [
+            0.5941416361201385,
+            0.42000001203268766,
+            0.4790748802476813
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "fraction": 0,
+          "actual_signed_degrees": 0
+        },
+        {
+          "fraction": 0.5,
+          "actual_signed_degrees": 52.25407555024516
+        },
+        {
+          "fraction": 1,
+          "actual_signed_degrees": 109.99999953283186
+        }
+      ],
+      "repeated_input_count": 100,
+      "passed": true
+    }
+  ],
+  "static_files": [
+    {
+      "name": "closed",
+      "passed": true
+    },
+    {
+      "name": "open",
+      "passed": true
+    },
+    {
+      "name": "upper-open",
+      "passed": true
+    }
+  ],
+  "asset_sha256": "9754a4cd7b372b28c0b9c3278bc7107e42a7115d99f85e54abc0a2a7cb64f8e2",
+  "helper_sha256": "b1ae64b4523f6c6276837bf4185e0b2dafa919afe38c077f8b02da5a83269f6d",
+  "viewer_html_sha256": "bfdd23075eb93caad3703e9f4d7a22cac1a388e2e21b045be5f34eb60007c0a1",
+  "passed": true,
+  "limitation": "Lower 110deg is a provisional software cap; compound Zero Clearance translation is not physically reconstructed."
+}
