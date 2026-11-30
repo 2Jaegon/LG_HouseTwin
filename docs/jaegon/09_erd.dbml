@@ -1,0 +1,109 @@
+// LG HouseTwin ERD (DBML) — dbdiagram.io 에 붙여 넣어 시각화하세요.
+
+Table projects {
+  project_id uuid [pk]
+  persona_type varchar(10) [not null, note: 'P1 | P2 | P3']
+  title varchar(120) [not null]
+  is_demo_sample boolean [not null, default: false]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table spaces {
+  space_id uuid [pk]
+  project_id uuid [not null, ref: > projects.project_id]
+  name varchar(100) [not null]
+  is_synthetic_sample boolean [not null, default: false]
+  obstacles_json jsonb
+  created_at timestamp [not null]
+}
+
+Table measurements {
+  measurement_id uuid [pk]
+  space_id uuid [not null, ref: > spaces.space_id]
+  target_key varchar(64) [not null]
+  value_mm decimal(10,2) [not null]
+  reference_point varchar(100)
+  source_type varchar(30) [not null, note: 'official_doc | customer_measure | tech_measure | scan_estimate | photo_estimate | demo_sample']
+  actor_role varchar(20) [not null, note: 'customer | certified_tech | system']
+  evidence_ref text
+  tolerance_mm decimal(10,2) [note: 'NULL means unverified']
+  is_valid boolean [not null, default: true]
+  measured_at timestamp [not null]
+}
+
+Table products {
+  model_code varchar(64) [pk]
+  category varchar(30) [not null]
+  name varchar(120) [not null]
+  width_mm decimal(10,2) [not null]
+  height_mm decimal(10,2) [not null]
+  depth_mm decimal(10,2) [not null]
+  model_3d_url text
+  collision_mesh_url text
+}
+
+Table install_rules {
+  rule_id uuid [pk]
+  model_code varchar(64) [not null, ref: > products.model_code]
+  install_type varchar(30) [not null, note: 'freestanding_in_cabinet | built_in_insert | panel_ready | stacked_linked']
+  requirements_json jsonb [not null]
+  supported_checks_json jsonb [not null]
+  unsupported_checks_json jsonb [not null]
+  doc_source_url text [not null]
+}
+
+Table alternatives {
+  alternative_id uuid [pk]
+  project_id uuid [not null, ref: > projects.project_id]
+  name varchar(60) [not null]
+  layout_json jsonb [not null]
+  is_check_valid boolean [not null, default: false]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table placed_appliances {
+  placed_id uuid [pk]
+  alternative_id uuid [not null, ref: > alternatives.alternative_id]
+  is_existing_third_party boolean [not null, default: false]
+  model_code varchar(64) [ref: > products.model_code, note: 'NULL for existing third-party gray 3D box']
+  install_type varchar(30)
+  custom_width_mm decimal(10,2)
+  custom_height_mm decimal(10,2)
+  custom_depth_mm decimal(10,2)
+  color_finish varchar(60)
+  position_json jsonb [not null]
+}
+
+Table check_results {
+  check_id uuid [pk]
+  alternative_id uuid [not null, ref: > alternatives.alternative_id]
+  overall_status varchar(16) [not null, note: 'fit | unknown | no']
+  public_summary_status varchar(24) [not null, note: 'official_met | official_unmet | insufficient_info']
+  item_details_json jsonb [not null]
+  unchecked_items_json jsonb [not null]
+  checked_at timestamp [not null]
+}
+
+Table share_reports {
+  share_id uuid [pk]
+  alternative_id uuid [not null, ref: > alternatives.alternative_id]
+  check_id uuid [not null, ref: > check_results.check_id]
+  has_unverified_items boolean [not null]
+  snapshot_json jsonb [not null]
+  created_at timestamp [not null]
+}
+
+Table ai_call_logs {
+  log_id uuid [pk]
+  project_id uuid [ref: > projects.project_id]
+  ai_feature_id varchar(20) [not null]
+  model_name varchar(64) [not null]
+  prompt_version varchar(20) [not null]
+  latency_ms integer [not null]
+  token_usage integer
+  status varchar(20) [not null, note: 'success | timeout | schema_error | api_error']
+  fallback_triggered boolean [not null, default: false]
+  created_at timestamp [not null]
+}
