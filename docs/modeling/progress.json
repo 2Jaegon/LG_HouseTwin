@@ -172,7 +172,7 @@
       }
     },
     "M876GBB582.AKOR": {
-      "status": "actual_r160_foundation_verified_WIP",
+      "status": "photo_profile_detail_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -192,22 +192,21 @@
         "right outer KnockOn window",
         "direct-water mini-cube and craft ice in lower freezer"
       ],
-      "last_completed_stage": "Existing source revised and saved; CAD/BLEND/actual GLB parity and real r160 nested-door/rotation/drawer/KnockOn checks verified",
-      "next_resume": "Continue M876 photo-profile/material refinement from current saved v2 sources. Preserve six-node nested structure and nine drawers, CAD/BLEND parity and official/temporary angle distinctions. G646 is accepted and parked.",
+      "last_completed_stage": "M876 profile geometry and actual BLEND/GLB checks saved; CAD synchronization and final materials/browser review remain",
+      "next_resume": "Finish CAD synchronization, material calibration and final actual r160/rubric review. G646 remains accepted and parked.",
       "remaining": [
-        "Refine M876 basket/drawer lips and cross-sections against gallery09/11",
-        "Reduce layered carrier/gasket edge artifacts and refine ice/control details",
-        "Calibrate glass, back metal and lighting against official reference",
-        "Keep lower/outer official stop angles and hidden pivots unconfirmed until model-specific evidence",
-        "Fill fixed32-item closed/open rubric after refinement;90 each not yet verified"
+        "Confirm new CAD export/reopen after Fusion connector timeout",
+        "Calibrate actual PBR glass/acrylic/metal against official gallery",
+        "Final actual r160 six-door and MagicSpace/rotation checks",
+        "Evaluate all32 frozen rubric items; target90 closed/open",
+        "Keep lower/outer official stops unconfirmed with existing temporary caps"
       ],
       "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json",
       "source_parity": {
-        "CAD_bodies": 292,
-        "GLB_meshes": 292,
-        "shared_parts": 272,
-        "closed_bounds_tolerance_mm": 0.05,
-        "verified": true
+        "BLEND_shared_parts": 427,
+        "BLEND_meshes": 447,
+        "GLB_meshes": 453,
+        "CAD_sync_pending": true
       },
       "motion": {
         "upper_official_max_deg": 135,

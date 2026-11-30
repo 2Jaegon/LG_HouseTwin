@@ -1,6 +1,6 @@
 """Revise the preserved b125 source: real openings, interior and nested doors."""
 from pathlib import Path
-import bpy,math,json,sys
+import bpy,bmesh,math,json,sys
 from mathutils import Vector,Matrix
 r=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 from m876_parts import PARTS,DOORS,DRAWERS,CAVITIES,MATERIALS
@@ -29,7 +29,9 @@ def cut(o,lo,hi):
 for name,old0,old1,new0,new1 in [('BodyCase',27,1740,27,1836),('TopCap',1740,1856,1836,1856)]:
  for v in bpy.data.objects[name].data.vertices:v.co.z=(new0+(v.co.z*1000-old0)*(new1-new0)/(old1-old0))*.001
 for lo,hi in CAVITIES:cut(bpy.data.objects['BodyCase'],lo,hi)
-for name,x0,x1 in [('Upper-1Frame',-423,-27),('Upper1Frame',27,423)]:cut(bpy.data.objects[name],[x0,-480,889],[x1,-325,1778])
+for name,x0,x1 in [('Upper-1Frame',-448,-11),('Upper1Frame',11,448)]:
+ cut(bpy.data.objects[name],[-480,-480,850],[480,-425,1870])
+ cut(bpy.data.objects[name],[x0,-480,879],[x1,-325,1785])
 cut(bpy.data.objects['Upper1Panel'],[86,-480,1020],[371,-420,1690])
 bpy.data.objects.remove(bpy.data.objects['KnockOnWindowOff'],do_unlink=True)
 for id,d in DOORS.items():
@@ -39,7 +41,33 @@ for id,d in DOORS.items():
 for id in DRAWERS:
  o=bpy.data.objects.new(id,None);bpy.context.collection.objects.link(o);o['part_id']=id
 fold=bpy.data.objects.new('mullion_fold',None);bpy.context.collection.objects.link(fold);fold.location=Vector((-8,-350,889))*.001;parent_keep(fold,bpy.data.objects['door_upper_left'])
-for p in PARTS:box(p['id'],p['lo'],p['hi'],mats[p['material']],bpy.data.objects.get(p['parent']) if p['parent'] else None,p['bevel_mm'])
+def part_mesh(p):
+ if not p.get('shape'):return box(p['id'],p['lo'],p['hi'],mats[p['material']],bpy.data.objects.get(p['parent']) if p['parent'] else None,p['bevel_mm'])
+ lo,hi=p['lo'],p['hi'];shape=p['shape'];profile=p['profile_mm'];vertices=[]
+ for bound in [lo,hi]:
+  for a,b in profile:
+   xyz=[a,bound[1],b] if shape=='profile_xz' else [bound[0],a,b] if shape=='profile_yz' else [a,b,bound[2]]
+   vertices.append(tuple(v*.001 for v in xyz))
+ count=len(profile);faces=[tuple(reversed(range(count))),tuple(range(count,count*2))]+[(i,(i+1)%count,(i+1)%count+count,i+count) for i in range(count)]
+ data=bpy.data.meshes.new(p['id']);data.from_pydata(vertices,[],faces);data.update();bm=bmesh.new();bm.from_mesh(data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(data);bm.free()
+ o=bpy.data.objects.new(p['id'],data);bpy.context.collection.objects.link(o);o.data.materials.append(mats[p['material']]);o['part_id']=p['id']
+ if p['bevel_mm']:
+  mod=o.modifiers.new('Molded edge estimate','BEVEL');mod.width=p['bevel_mm']*.001;mod.segments=3;o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
+ if p['parent']:parent_keep(o,bpy.data.objects[p['parent']])
+ return o
+for p in PARTS:part_mesh(p)
+# Editable inscriptions are visual graphics, not dimensional CAD solids.
+font=bpy.data.fonts.load('C:/Windows/Fonts/malgun.ttf');graphics=[]
+def label(id,body,x,y,z,size,material='handle',parent=None):
+ curve=bpy.data.curves.new(id,'FONT');curve.body=body;curve.font=font;curve.align_x='CENTER';curve.size=size*.001;curve.extrude=.00004;curve.resolution_u=4
+ o=bpy.data.objects.new(id,curve);bpy.context.collection.objects.link(o);o.location=(x*.001,y*.001,z*.001);o.rotation_euler=(math.pi/2,0,0);curve.materials.append(mats[material]);o['detail_graphic']=True;graphics.append(id)
+ if parent:parent_keep(o,bpy.data.objects[parent])
+label('uv_filter_mark','UV청정탈취필터+',0,351,1633,8)
+label('control_lg_mark','LG',-280,-361,1811,13,'liner')
+label('control_digits','3°  -18°',177,-361,1810,9,'liner')
+label('control_options','냉장  냉동  특급냉동',-30,-361,1817,5,'liner')
+label('fresh_mark_left','신선맞춤실',-204,-187,1000,7,parent='drawer_upper_left_lower')
+label('fresh_mark_right','신선야채실',204,-187,1058,7,parent='drawer_upper_right_fresh')
 scene=bpy.context.scene;scene.frame_start=1;scene.frame_end=61;bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'
 closed={id:(bpy.data.objects[id].location.copy(),bpy.data.objects[id].rotation_euler.copy()) for id in [*DOORS,*DRAWERS,'mullion_fold']}
 def track(o,name,path,start,end):
@@ -55,7 +83,7 @@ def pose(name):
   deg=d['pose_deg'] if name=='open' and not id.startswith('door_magic') or name=='magic-open' and id=='door_magic_right' else 0
   bpy.data.objects[id].rotation_euler.z=math.radians(d['sign']*deg)
  fold.rotation_euler.z=math.radians(70) if name=='open' else 0;bpy.context.view_layer.update()
-def export(name,animated=False):bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'M876GBB582-{name}.glb'),export_format='GLB',export_extras=True,export_animations=animated,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_cameras=False,export_lights=False)
+def export(name,animated=False):bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'M876GBB582-{name}.glb'),export_format='GLB',export_extras=True,export_animations=animated,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_cameras=False,export_lights=False,export_apply=True)
 for name in ['closed','open','magic-open']:pose(name);export(name)
 pose('closed')
 for o in bpy.data.objects:
@@ -68,5 +96,6 @@ for o in bpy.data.objects:
 pose('closed');bpy.ops.wm.save_as_mainfile(filepath=str(m/'source/v2/M876GBB582-v2.blend'))
 for id,d in DOORS.items():
  o=bpy.data.objects[id];d['closed_position_glb_m']=[o.location.x,o.location.z,-o.location.y]
-spec={'sku':'M876GBB582.AKOR','installation_type':'freestanding','nominal_whd_mm':[914,1860,918],'coordinate_system':'GLB m Y-up +Z-front floor-center scale1','hinges':DOORS,'drawers':DRAWERS,'parts':PARTS,'mullion':{'node':'mullion_fold','parent':'door_upper_left','fold_deg':70,'status':'reconstructed'},'knockon':{'pane':'knockon_glass','light_mesh':'upper_ceiling_light','auto_off_seconds':10},'scope':'WIP: box-profile interior foundation; hidden hinge coordinates, lower/outer stops, edge profiles and damping unverified','case_top_drop_mm':24,'case_top_drop_status':'photo-estimated correction from baseline120mm; not factory dimension'}
+spec={'sku':'M876GBB582.AKOR','installation_type':'freestanding','nominal_whd_mm':[914,1860,918],'coordinate_system':'GLB m Y-up +Z-front floor-center scale1','hinges':DOORS,'drawers':DRAWERS,'parts':PARTS,'blender_only_graphics':graphics,'detail_revision':'photo-profile-r3','mullion':{'node':'mullion_fold','parent':'door_upper_left','fold_deg':70,'status':'reconstructed'},'knockon':{'pane':'knockon_glass','light_mesh':'upper_ceiling_light','auto_off_seconds':10},'scope':'Photo reconstruction; hidden hinge coordinates, lower/outer stops, edge radii and damping unverified','case_top_drop_mm':24,'case_top_drop_status':'photo-estimated correction from baseline120mm; not factory dimension'}
 (m/'metadata/parts-motion.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2)+'\n','utf-8');print('M876_REVISED',len(PARTS),'shared parts;6doors,9drawers and16clips')
+

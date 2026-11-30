@@ -1,9 +1,10 @@
 {
   "passed": true,
   "reopened_blend": true,
-  "source_sha256": "784673cdce7855a13c85ec11c2f398bdb2eea4a19c55c6037c0aa8cda6445e4d",
-  "mesh_objects": 292,
-  "shared_parts_checked": 272,
+  "source_sha256": "3ce407dbece315df3df1dc0e5c0d1039fbf89188f1d515c42ec6cb30013351e9",
+  "mesh_objects": 447,
+  "text_graphics": 6,
+  "shared_parts_checked": 427,
   "door_nodes": 6,
   "drawer_nodes": 9,
   "source_actions": 16,

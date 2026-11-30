@@ -65,3 +65,6 @@ add('mullion_face',[-13,-360,889],[-4,-337,1777],'liner','mullion_fold')
 add('mullion_seal',[-15,-363,891],[-13,-335,1775],'gasket','mullion_fold')
 for i in range(18):add('upper_air_slot_'+str(i),[-270+i*30,359,1725],[-255+i*30,365,1730],'vent')
 MATERIALS={'liner':([.76,.79,.80],.29,0,0,1),'metal_back':([.42,.46,.49],.33,.65,0,1),'metal':([.36,.40,.43],.24,.7,0,1),'glass':([.75,.84,.87],.06,0,1,1),'clear_bin':([.48,.56,.60],.08,0,.08,.24),'gasket':([.055,.060,.065],.65,0,0,1),'vent':([.012,.016,.020],.58,0,0,1),'screen':([.026,.038,.050],.19,0,0,1),'light':([.86,.94,1],.28,0,0,1),'knock_glass':([.12,.16,.20],.06,0,1,1)}
+from m876_detail_specs import refine_parts
+PARTS=refine_parts(PARTS)
+MATERIALS.update(clear_edge=([.13,.17,.19],.13,0,.15,.62),handle=([.13,.15,.16],.34,0,0,1),case_detail=([.022,.026,.031],.4,.2,0,1))

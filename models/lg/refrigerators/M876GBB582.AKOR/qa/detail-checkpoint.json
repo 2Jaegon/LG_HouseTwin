@@ -1,0 +1,20 @@
+{
+  "status": "WIP geometry saved; final materials and browser approval pending",
+  "shared_parts": 427,
+  "profile_extrusions_specified": 111,
+  "blender_meshes": 447,
+  "GLB_meshes": 453,
+  "changes": [
+    "Rounded/tapered shared drawer/basket profiles and thin molded lips",
+    "Separated upper carrier and outer-leaf depth bands",
+    "White left carrier returns and stepped freezer liners",
+    "Shelf supports, utility tray, differentiated mini-cube/craft heads",
+    "Editable Blender control/UV/fresh inscriptions, mesh-exported in GLB"
+  ],
+  "blend_and_glb_checks_current": true,
+  "CAD_sync_currently_verified": false,
+  "CAD_note": "Fusion operation exceeded connector300s response window; existing CAD source retained until actual export and reopen are confirmed",
+  "closed_score": null,
+  "open_score": null,
+  "physical_accuracy_percent": null
+}

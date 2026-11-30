@@ -1,11 +1,11 @@
 {
   "passed": true,
   "three_revision": "160",
-  "asset_sha256": "864ab2d15cb4a979a6857d806a55da88a26d27af4f66477b4e9d66d6e42cc753",
+  "asset_sha256": "b614b5c470db461c822e8db068552dceecbc955f50e10197110483b8eba073a6",
   "controller_sha256": "9076b28eecd0bd476123676dcfe49c63667ab52fffb3a5d27608c3860a9eb345",
-  "mesh_count": 292,
+  "mesh_count": 453,
   "animation_clips": 16,
-  "shared_parts_checked": 272,
+  "shared_parts_checked": 427,
   "closed_whd_m": [
     0.9140000343322754,
     1.8600001335144043,
@@ -77,6 +77,6 @@
   "limits": [
     "Lower/outer limits are software caps, not official stops",
     "Fixed pivots are reconstructed, not factory hinge measurements",
-    "Interior is a WIP box-profile foundation; no90-point claim"
+    "Physical material matching and manufacture tolerances are not certified by this runtime test"
   ]
 }
