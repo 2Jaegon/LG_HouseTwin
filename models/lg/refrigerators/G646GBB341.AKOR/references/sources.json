@@ -1,0 +1,189 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "review_date": "2026-11-30",
+  "images": [
+    {
+      "file": "references\\gallery\\00_medium-interior01.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium-interior01.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "e9251bbdc2e57102c420b8783ba478c6a95215c5eba18d0ba33e278e6bdda621",
+      "review_status": "downloaded_pending_individual_review",
+      "finding": "Lifestyle closed view; not an open interior despite isInterior tag."
+    },
+    {
+      "file": "references\\gallery\\01_medium01.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium01.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "61f5430204ae6ca124b1ca3a4117fc59703b2de613e55654e6f12de5b9da4129",
+      "review_status": "visually_reviewed",
+      "finding": "Closed front: four hinged doors, beige panels, black right upper glass."
+    },
+    {
+      "file": "references\\gallery\\02_medium02.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium02.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "f7b25f9c14a61ed3908d5ecbc8d8f42f3dd2da85f6d0bdc03fe7a2e34d2237d1",
+      "review_status": "visually_reviewed",
+      "finding": "Dimension perspective: W914 H1860 D709; D698 excludes rear carry handles."
+    },
+    {
+      "file": "references\\gallery\\03_medium03.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium03.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "9b8a1d6697d11616ea198f1e3638187a81ad65c7acbcb0075deb1851631f7941",
+      "review_status": "visually_reviewed",
+      "finding": "Upper open: 3 baskets per upper door; 2 shelf levels; 2 deep and 2 shallow drawers."
+    },
+    {
+      "file": "references\\gallery\\04_medium04.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium04.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "8f084deb90fa7ff32746b6df517ee84adee85106bf3d2cefa881961090485536",
+      "review_status": "visually_reviewed",
+      "finding": "Lower-only open: 3 storage levels per side; no lower door baskets."
+    },
+    {
+      "file": "references\\gallery\\05_medium05.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium05.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "759ee961be3de5d5fc728278c14596ea800247bae06441e9e0b30bd6bfa8be5c",
+      "review_status": "visually_reviewed",
+      "finding": "All four open; left upper freezer tray; upper left folding cold-air mullion."
+    },
+    {
+      "file": "references\\gallery\\06_medium06.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium06.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "f42b0e23825d217ebd5f59118511921eaf98c7c09034f4834389451fd270da04",
+      "review_status": "visually_reviewed",
+      "finding": "KnockOn illuminated: real upper door baskets visible through window."
+    },
+    {
+      "file": "references\\gallery\\07_medium07.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium07.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "dedfd5b6990622ebe64abd1116b0efbcc7600e39d745f37996a6e0086305f828",
+      "review_status": "downloaded_pending_individual_review",
+      "finding": "Closed side/perspective reference, reviewed for exterior envelope."
+    },
+    {
+      "file": "references\\gallery\\08_medium08.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium08.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "c956c241e0634c1a7351edc4981cd2580d268b374b2337054278c99aa7feaeec",
+      "review_status": "downloaded_pending_individual_review",
+      "finding": "Closed side/perspective reference, reviewed for exterior envelope."
+    },
+    {
+      "file": "references\\gallery\\09_medium09.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium09.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "6b4937ba93a06ba07e2d68da498c3668712a1e396f90f0c60319a3f631f57258",
+      "review_status": "downloaded_pending_individual_review",
+      "finding": "Closed/back/side gallery reference; use exact viewed content in comparison."
+    },
+    {
+      "file": "references\\gallery\\10_medium10.jpg",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780846/gallery/medium10.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "6fbc446f50a2d7027ffb138b43b9011ea987bc277130f8d8c41a3d33c055d7a4",
+      "review_status": "downloaded_pending_individual_review",
+      "finding": "Gallery exterior reference; not a basis for invisible hinge mechanics."
+    },
+    {
+      "file": "references\\gallery\\11_g646gbb341.akor_2p.jpg",
+      "url": "https://static.lge.co.kr/kr/images/spec/g646gbb341.akor_2p.jpg",
+      "model": "G646GBB341",
+      "accessed": "2026-11-30",
+      "sha256": "016efa4488cee4a383fbfc52db8d717269c6bd4e3d0be3ee10af10104f03b9c6",
+      "review_status": "visually_reviewed",
+      "finding": "Dimension sheet confirms 911 door overall width versus 914 cabinet width."
+    }
+  ],
+  "manual": {
+    "file": "references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+    "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fXD6ZNaGJ4B1URUz2phiA",
+    "revision": "MFL80588251 Rev.01_060226 (cover requires confirmation)",
+    "scope": "Shared manual; exact-model support links it, option-specific parts not automatically applied",
+    "visually_reviewed_pages": [
+      1,
+      12,
+      13,
+      14,
+      16,
+      26
+    ],
+    "findings": [
+      "p12 Zero Clearance hinge; internal geometry undisclosed",
+      "p13 upper shelf/folding shelf, vegetable drawers, freshness drawers and baskets",
+      "p16 double knock toggles lamp; auto-off after 10 seconds",
+      "p26 W914 H1860 D709; D698 excludes rear handle; G1069 H1189 are dimension drawing extents, not maximum hinge angles"
+    ]
+  },
+  "online_manual": {
+    "archive_url": "https://gscs-b2c.lge.com/downloadFile?fileId=v9U7HO6zIkOzftsbXOEdg",
+    "archive_sha256": "08a22ef9e9485b583a6b4c3dcdd97c551ac6e1ec62407d02c8d57fccee4f3594",
+    "archive_not_committed": true,
+    "selected_entries": [
+      {
+        "archive_entry": "ko-kr\\topics\\topic_22.html",
+        "title": "노크온 사용하기",
+        "sha256": "9cab4e2295236669f86bb6bff04861ba8596560969ca1c0c9cbd77182f3170c8",
+        "review_status": "text_and_linked_illustrations_selected_pending_visual_QA"
+      },
+      {
+        "archive_entry": "ko-kr\\topics\\topic_28.html",
+        "title": "냉동실 서랍 사용하기",
+        "sha256": "0fabc6dd82a45f2b0cadc2d0bc20b0ba58764d69073aad8587750e9e2af3aeb2",
+        "review_status": "text_and_linked_illustrations_selected_pending_visual_QA"
+      },
+      {
+        "archive_entry": "ko-kr\\topics\\topic_29.html",
+        "title": "냉동실 서랍 분리/조립하기",
+        "sha256": "c50b7a51023eb7228cb6e5930d33da5aa8ed6bf31e4814bbb641fa923c0dbde6",
+        "review_status": "text_and_linked_illustrations_selected_pending_visual_QA"
+      },
+      {
+        "archive_entry": "ko-kr\\topics\\topic_32.html",
+        "title": "냉장실 선반 분리/조립하기",
+        "sha256": "c36ea3ded085fb4d3f4bf7cc334d398a24fd4932f414f6c340c4f58091230f7b",
+        "review_status": "text_and_linked_illustrations_selected_pending_visual_QA"
+      },
+      {
+        "archive_entry": "ko-kr\\topics\\topic_33.html",
+        "title": "바구니 분리/조립하기",
+        "sha256": "bbfbae5bd37f4411bd8d218ed08e0209fc4c53ba25a372bd0b123a738e33fcd3",
+        "review_status": "text_and_linked_illustrations_selected_pending_visual_QA"
+      },
+      {
+        "archive_entry": "ko-kr\\topics\\topic_40.html",
+        "title": "냉장고 치수",
+        "sha256": "f1c0f593532edcabb6f3ad031d5a255e08d890454129487234429e93116d11ce",
+        "review_status": "text_and_linked_illustrations_selected_pending_visual_QA"
+      }
+    ]
+  },
+  "online_lookup": {
+    "product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+    "date": "2026-11-30",
+    "result": "Exact official page title verified through web; support browser request failed; cached 2026-11-30 exact support response retained in handoff"
+  },
+  "not_resolved": [
+    "Maximum opening angles and compound hinge trajectory",
+    "Exact internal component depths/radii",
+    "No exhaustive video review yet; online manual KnockOn Vimeo 996033516 identified",
+    "Panel color is photograph estimate, not measured RGB"
+  ]
+}
