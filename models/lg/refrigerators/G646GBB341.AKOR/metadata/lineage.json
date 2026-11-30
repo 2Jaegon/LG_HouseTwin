@@ -1,0 +1,35 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "baseline_revision": "continuation-b36",
+  "inputs": [
+    {
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.f3d",
+      "repo_path": "models/lg/refrigerators/G646GBB341.AKOR/source/baseline/G646-KnockOn.f3d",
+      "sha256": "bdf4a030d45bb485b164538ab5fe7d073d0159bf5612bb1e69d6bb94d50d5515",
+      "bytes": 626796,
+      "modified": false
+    },
+    {
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/cad/G646-KnockOn.step",
+      "repo_path": "models/lg/refrigerators/G646GBB341.AKOR/source/baseline/G646-KnockOn.step",
+      "sha256": "b51c4ec455546e15512ae8cd1641e402e7c5d772e93c3da67e5b25db7cba15d2",
+      "bytes": 541068,
+      "modified": false
+    },
+    {
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/blender/G646-KnockOn.blend",
+      "repo_path": "models/lg/refrigerators/G646GBB341.AKOR/source/baseline/G646-KnockOn.blend",
+      "sha256": "00734dd17dc913bac71b5b7b2f37f33214f232b5a080e8146dcaaa3a513dca50",
+      "bytes": 2433450,
+      "modified": false
+    },
+    {
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646-KnockOn/web/G646-KnockOn.glb",
+      "repo_path": "models/lg/refrigerators/G646GBB341.AKOR/source/baseline/G646-KnockOn.glb",
+      "sha256": "bfe5decf72aa86ef61c3a6a93df80f5a0b2bc8526a1c8f73d79636dcc8346cf7",
+      "bytes": 2695164,
+      "modified": false
+    }
+  ],
+  "changes": []
+}

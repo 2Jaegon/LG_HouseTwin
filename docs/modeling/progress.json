@@ -1,0 +1,23 @@
+{
+  "updated": "2026-11-30",
+  "branch": "jiyeonson",
+  "canonical_layout": "models/lg/refrigerators/<full-SKU>",
+  "models": {
+    "G646GBB341.AKOR": {
+      "status": "WIP: baseline and references imported",
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "complete": false,
+      "verified_operations": [],
+      "remaining": [
+        "Inspect editable baseline",
+        "Review manual and online illustrations",
+        "Revise closed exterior",
+        "Build liner/fittings/door hierarchy",
+        "Export real GLBs and reimport QA",
+        "Independent viewer and hard gates"
+      ]
+    }
+  }
+}

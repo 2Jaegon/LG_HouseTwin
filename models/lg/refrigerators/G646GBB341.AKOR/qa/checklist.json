@@ -1,0 +1,335 @@
+{
+  "frozen_before_modeling": "2026-11-30",
+  "method": "sum(weight * fulfillment); fulfillment in {0,0.5,1}; denominator 100 each state",
+  "physical_accuracy_claim": false,
+  "items": [
+    {
+      "id": "closed.envelope",
+      "state": "closed",
+      "group": "silhouette",
+      "weight": 6.25,
+      "criterion": "914 x 1860 x 709 mm; rear-handle-excluded depth 698 mm",
+      "reference_image_prefix": "02",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.proportion",
+      "state": "closed",
+      "group": "silhouette",
+      "weight": 6.25,
+      "criterion": "door width and height proportions",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.side",
+      "state": "closed",
+      "group": "silhouette",
+      "weight": 6.25,
+      "criterion": "dark side shell and rear projection",
+      "reference_image_prefix": "02",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.base",
+      "state": "closed",
+      "group": "silhouette",
+      "weight": 6.25,
+      "criterion": "feet and toe recess",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.four_doors",
+      "state": "closed",
+      "group": "doors_handles",
+      "weight": 7.5,
+      "criterion": "four hinged full doors",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.split",
+      "state": "closed",
+      "group": "doors_handles",
+      "weight": 7.5,
+      "criterion": "horizontal recessed grip strip and center gap",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.upper_edges",
+      "state": "closed",
+      "group": "doors_handles",
+      "weight": 7.5,
+      "criterion": "hinge covers and upper trim",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.handles",
+      "state": "closed",
+      "group": "doors_handles",
+      "weight": 7.5,
+      "criterion": "concealed grip profile",
+      "reference_image_prefix": "04",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.window",
+      "state": "closed",
+      "group": "glass_controls",
+      "weight": 5.0,
+      "criterion": "tall inset transparent KnockOn window with black frame",
+      "reference_image_prefix": "06",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.knockon",
+      "state": "closed",
+      "group": "glass_controls",
+      "weight": 5.0,
+      "criterion": "off/on state with real interior behind glass",
+      "reference_image_prefix": "06",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.inner_control",
+      "state": "closed",
+      "group": "glass_controls",
+      "weight": 5.0,
+      "criterion": "internal controls and vent details",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.trim",
+      "state": "closed",
+      "group": "glass_controls",
+      "weight": 5.0,
+      "criterion": "frame and perimeter seams",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.beige",
+      "state": "closed",
+      "group": "materials",
+      "weight": 6.25,
+      "criterion": "beige satin panels",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.black",
+      "state": "closed",
+      "group": "materials",
+      "weight": 6.25,
+      "criterion": "black glass versus dark painted side",
+      "reference_image_prefix": "02",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.glass",
+      "state": "closed",
+      "group": "materials",
+      "weight": 6.25,
+      "criterion": "tinted transmissive glass with depth",
+      "reference_image_prefix": "06",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "closed.surface",
+      "state": "closed",
+      "group": "materials",
+      "weight": 6.25,
+      "criterion": "photo-estimated material response; no baked studio image",
+      "reference_image_prefix": "01",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.liner",
+      "state": "open",
+      "group": "interior",
+      "weight": 10.0,
+      "criterion": "hollow upper liner",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.shelves",
+      "state": "open",
+      "group": "interior",
+      "weight": 10.0,
+      "criterion": "two full-width shelf levels and top ceiling",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.upper_drawers",
+      "state": "open",
+      "group": "interior",
+      "weight": 10.0,
+      "criterion": "two deep upper boxes and two shallow lower drawers",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.freezer",
+      "state": "open",
+      "group": "interior",
+      "weight": 10.0,
+      "criterion": "left/right lower compartment, three storage levels each",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.baskets",
+      "state": "open",
+      "group": "door_inside",
+      "weight": 6.25,
+      "criterion": "three baskets on each upper door",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.liners",
+      "state": "open",
+      "group": "door_inside",
+      "weight": 6.25,
+      "criterion": "four inner door liners",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.gaskets",
+      "state": "open",
+      "group": "door_inside",
+      "weight": 6.25,
+      "criterion": "perimeter gaskets",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.freezer_inner",
+      "state": "open",
+      "group": "door_inside",
+      "weight": 6.25,
+      "criterion": "plain ribbed lower doors without baskets",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.upper_pose",
+      "state": "open",
+      "group": "pose_hierarchy",
+      "weight": 5.0,
+      "criterion": "upper-only official pose",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.all_pose",
+      "state": "open",
+      "group": "pose_hierarchy",
+      "weight": 5.0,
+      "criterion": "all-four-open pose",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.parenting",
+      "state": "open",
+      "group": "pose_hierarchy",
+      "weight": 5.0,
+      "criterion": "gaskets and baskets follow each door",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.drawers",
+      "state": "open",
+      "group": "pose_hierarchy",
+      "weight": 5.0,
+      "criterion": "independent internal storage pullout; range estimated",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.transparent",
+      "state": "open",
+      "group": "detail",
+      "weight": 3.75,
+      "criterion": "transparent smoky boxes and glass shelves",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.lighting",
+      "state": "open",
+      "group": "detail",
+      "weight": 3.75,
+      "criterion": "upper linear light and distinct liner material",
+      "reference_image_prefix": "03",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.vents",
+      "state": "open",
+      "group": "detail",
+      "weight": 3.75,
+      "criterion": "rear/ceiling vents and controls",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    },
+    {
+      "id": "open.ice",
+      "state": "open",
+      "group": "detail",
+      "weight": 3.75,
+      "criterion": "left upper freezer ice tray details",
+      "reference_image_prefix": "05",
+      "fulfillment": 0,
+      "evidence": "Unreviewed: baseline is not scored"
+    }
+  ],
+  "hard_gates": {
+    "exact_sku": false,
+    "dimensions_1mm": false,
+    "door_types_features": false,
+    "editable_sources": false,
+    "final_glb_motion": false,
+    "independent_viewer": false
+  }
+}
