@@ -16365,6 +16365,14 @@
     "Fixed pivot/135 software cap calibrated to F/G but neither is factory hinge/angle data",
     "All runner lengths, latch guards, profiles, internal depths and material colors reconstructed",
     "No automatic ice, door baskets, KnockOn, MagicSpace or interior LEDs added",
-    "Ordinary drawer pull differs from documented release/clockwise service removal"
-  ]
+    "Ordinary drawer pull differs from documented release/clockwise service removal",
+    "Hinge-side case relief and right liner return depth are reconstructed visible-clearance proxies, not manufacturer sections",
+    "Ice-form quantity and cell grid are illustrative from shared manual, not confirmed by an empty ice-compartment photograph",
+    "Clear-plastic alpha32percent is a rendering approximation, not measured optical transmission"
+  ],
+  "file_open_envelopes_mm": {
+    "G_width_at_software135": 1025.1237318579724,
+    "F_max_sweep_0_135": 1159.6980959347416,
+    "does_not_confirm_factory_axis_or_angle": true
+  }
 }

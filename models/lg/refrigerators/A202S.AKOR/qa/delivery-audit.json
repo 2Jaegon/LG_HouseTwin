@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "delivery_complete": false,
+  "source_modeling_complete": true,
+  "visual_review_complete": true,
+  "official_factory_data_complete": false,
+  "actual_r160_UI_verified": false,
+  "programmatic_r160_verified": true,
+  "current_source_hashes_verified": true,
+  "current_render_asset_hashes_verified": true,
+  "baseline_original_hashes_preserved": true,
+  "reference_scores": {
+    "closed": 91.25,
+    "open": 90.0
+  },
+  "physical_accuracy_percent": null,
+  "unconfirmed": [
+    "Official maximum door opening angle: unconfirmed;135 software cap and125 photo pose retained",
+    "All runner strokes275/245/220mm and100-degree guard are temporary",
+    "Fixed hinge axis, case relief depth and liner return are reconstructed, not factory linkage/section",
+    "Small radii, internal depths, photo colors/opacity and hidden ice-form count/grid are not measured values"
+  ],
+  "actual_interactive_sha256": "9f229774294afc8d783d79f36bf2ffd4efe02f4ff42655c68caa61b2a6eb21ef"
+}

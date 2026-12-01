@@ -26,5 +26,7 @@
     }
   ],
   "physical_accuracy_percent": null,
-  "remaining_detail": "Interior/motion and final detail review still WIP."
+  "remaining_detail": "Interior/motion and final detail review still WIP.",
+  "historical_checkpoint": true,
+  "superseded_by": "qa/delivery-audit.json"
 }

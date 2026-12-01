@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "actual_full_browser_gate_passed": false,
+  "actual_final_asset_loaded_observed": false,
+  "three_revision_pinned": 160,
+  "viewer_url": "http://127.0.0.1:8767/tools/modeling/viewer/a202.html",
+  "cause": "Computer-use bridge service_info timeout at intake and final direct-tab reconnect. No final interactive browser observations could be retained.",
+  "app_preview_open_request": "queued by open_in_codex; queued is not evidence of a successful load",
+  "programmatic_actual_GLB_r160_checks": "qa/motion-regression.json",
+  "HTTP_dependency_checks": "qa/http-dependencies.json",
+  "HTTP_is_not_UI_verification": true,
+  "remaining_actual_browser_checks": [
+    "Load the final interactive SHA shown by metadata/delivery-manifest.json in r160",
+    "Door0/mid67.5/max135/close and repeated cap inputs",
+    "All seven drawers independently0..1..0 and closed-door pull guards",
+    "Animated all-open/close, retraction-before-door-close and reset",
+    "Product yaw0/90/180/270/360, preserved root placement and actual camera orbit",
+    "Switch all four GLB variants, archive screenshots and console logs"
+  ],
+  "next_action": "Restore browser-control connection; keep assets unchanged and complete the above UI checks. Save qa/viewer-r160-final-observations.json before final approval and rebuild the package.",
+  "full_UI_success_claimed": false,
+  "web_deployed": false
+}

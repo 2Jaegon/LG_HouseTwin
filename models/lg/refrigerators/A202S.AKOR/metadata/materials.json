@@ -145,5 +145,8 @@
     ]
   },
   "basis": "Exact gallery01/02/03/05 photo estimates",
-  "baked_lighting": false
+  "baked_lighting": false,
+  "opacity_status": "Photo-estimated alpha-blended plastic, not measured light transmission",
+  "clear_plastic_alpha": 0.32,
+  "clear_edge_alpha": 0.6
 }

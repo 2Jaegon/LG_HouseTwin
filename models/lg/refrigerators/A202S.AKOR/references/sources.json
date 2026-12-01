@@ -261,5 +261,6 @@
     "No numeric maximum opening angle or runner stroke found in exact product spec, PDF or online topics",
     "PDF15 nominal10cm wall gap differs from generic troubleshooting5cm; retain source scope, no installation certification",
     "Manual F/G are open/swept envelopes, not directly angle or rail stroke"
-  ]
+  ],
+  "application_note": "G1025/F1160 used as public file-envelope comparison targets. Axis,135 cap, hinge-side relief, material opacity and hidden ice-form count remain reconstructed."
 }

@@ -277,7 +277,7 @@
       "status": "web_assets_ready_full_browser_review_blocked",
       "complete": false,
       "delivery_complete": false,
-      "active_work": true,
+      "active_work": false,
       "closed_score": 90.625,
       "open_score": 90.625,
       "physical_accuracy_percent": null,
@@ -355,12 +355,12 @@
       "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json"
     },
     "A202S.AKOR": {
-      "status": "interior_saved_remaining_WIP",
+      "status": "web_assets_ready_full_browser_review_blocked",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "closed_score": 91.25,
+      "open_score": 90.0,
       "physical_accuracy_percent": null,
       "baseline_revision": "continuation-b77-series02",
       "dimensions_mm": [
@@ -369,14 +369,59 @@
         629
       ],
       "remaining": [
-        "Inspect final actual-GLB reference renders",
-        "Complete fixed32 rubric, real r160 UI gate and developer package"
+        "Actual r160 browser UI review blocked by computer-use bridge connection failure",
+        "Official maximum door opening angle: unconfirmed;135 software cap and125 photo pose retained",
+        "All runner strokes275/245/220mm and100-degree guard are temporary",
+        "Fixed hinge axis, case relief depth and liner return are reconstructed, not factory linkage/section",
+        "Small radii, internal depths, photo colors/opacity and hidden ice-form count/grid are not measured values"
       ],
-      "next_resume": "Continue remaining WIP now, in the same request. Preserve provisional limits and pending actual-browser gate.",
+      "next_resume": "Restore browser control and finish final door/seven-drawer/orbit/variant checks on the saved SHA; source modeling and visual review are complete.",
       "lineage": "models/lg/refrigerators/A202S.AKOR/metadata/lineage.json",
-      "last_completed_stage": "Full internal geometry and bounded main-door/seven-drawer motion saved; actual source and exact r160 programmatic checks passed"
+      "last_completed_stage": "All visible geometry/material WIP finished; actual sources reopened, shared bounds/clearances and exact r160 programmatic tests passed; final GLB reference review archived",
+      "source_modeling_complete": true,
+      "visual_review_complete": true,
+      "official_factory_data_complete": false,
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.blend",
+          "bytes": 847631,
+          "sha256": "02912f8971d3df386937542e4407fceeb2ae0d1cff592bfa196d8ba438eebee4"
+        },
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.f3d",
+          "bytes": 3155700,
+          "sha256": "e0593032ff86a52b2d37bc7caeb1ddfd5566cc39d30ed1471e0804a202b8200c"
+        },
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.step",
+          "bytes": 5578744,
+          "sha256": "377bd0dbd2b8e5047070a05215458f9d89452e958a9016797f1370d42130ffa1"
+        },
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-closed.glb",
+          "bytes": 4437416,
+          "sha256": "00eed639c26da330309798b42e60f0c499b2b770464f11f41f1368fca6cf84e1"
+        },
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-drawers-open.glb",
+          "bytes": 4437728,
+          "sha256": "0db86d9f50147bc3220ddca26dcb4731f37d136bb229521e71ce530b24305bee"
+        },
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-interactive.glb",
+          "bytes": 4442780,
+          "sha256": "9f229774294afc8d783d79f36bf2ffd4efe02f4ff42655c68caa61b2a6eb21ef"
+        },
+        {
+          "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-open.glb",
+          "bytes": 4437604,
+          "sha256": "d468228cb5a63197cf7d1c71b73eab5bcef0526fb6f60b58a3dcd640f0ac3146"
+        }
+      ],
+      "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json"
     }
   },
   "active_model": "A202S.AKOR",
-  "workflow_preference": "Finish WIP through final review and handoff in the same request; save every meaningful stage."
+  "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers."
 }

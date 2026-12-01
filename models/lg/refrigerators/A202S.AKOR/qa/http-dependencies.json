@@ -37,7 +37,7 @@
     {
       "path": "models/lg/refrigerators/A202S.AKOR/metadata/parts-motion.json",
       "http200": true,
-      "sha256": "e1c3fe8aebd8f4a637825676d0158f7ebbf166d2d81bdd68cd25d37b689076af"
+      "sha256": "af878641ebbb071b972804fe6daf700d758a3fc70518d1d8dd988f32ba7a58ff"
     },
     {
       "path": "models/lg/refrigerators/A202S.AKOR/integration/a202-controller.mjs",

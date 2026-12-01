@@ -22,5 +22,7 @@
   },
   "official_max_angle_or_strokes": null,
   "photo_comparison_pose_deg": 125,
-  "factory_hinge_verified": false
+  "factory_hinge_verified": false,
+  "historical_checkpoint": true,
+  "superseded_by": "qa/delivery-audit.json"
 }

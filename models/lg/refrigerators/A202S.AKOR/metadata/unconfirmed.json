@@ -1,0 +1,18 @@
+{
+  "official_max_angle_deg": null,
+  "software_door_cap_deg": 135,
+  "photo_pose_deg": 125,
+  "software_drawer_caps_mm": {
+    "regular": 275,
+    "bottom": 245,
+    "ice": 220
+  },
+  "minimum_door_for_pull_deg": 100,
+  "factory_motion_verified": false,
+  "items": [
+    "Official maximum door opening angle: unconfirmed;135 software cap and125 photo pose retained",
+    "All runner strokes275/245/220mm and100-degree guard are temporary",
+    "Fixed hinge axis, case relief depth and liner return are reconstructed, not factory linkage/section",
+    "Small radii, internal depths, photo colors/opacity and hidden ice-form count/grid are not measured values"
+  ]
+}
