@@ -358,7 +358,7 @@
       "status": "web_assets_ready_full_browser_review_blocked",
       "complete": false,
       "delivery_complete": false,
-      "active_work": true,
+      "active_work": false,
       "closed_score": 91.25,
       "open_score": 90.0,
       "physical_accuracy_percent": null,
@@ -420,8 +420,29 @@
         }
       ],
       "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json"
+    },
+    "A202W.AKOR": {
+      "status": "reference_review_variant_equivalence_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "dimensions_mm": [
+        600,
+        1383,
+        629
+      ],
+      "remaining": [
+        "Apply white PBR and CAD appearance to verified common editable geometry",
+        "Export four actual GLBs; independent W source/motion/visual checks",
+        "Actual r160 UI review and developer package"
+      ],
+      "next_resume": "Continue all WIP through final verification in this request",
+      "lineage": "models/lg/refrigerators/A202W.AKOR/metadata/lineage.json"
     }
   },
-  "active_model": "A202S.AKOR",
+  "active_model": "A202W.AKOR",
   "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers."
 }

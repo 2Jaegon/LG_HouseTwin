@@ -1,0 +1,54 @@
+{
+  "sku": "A202W.AKOR",
+  "selected_source": "continuation-b77-series02 / A202-b77",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/A202W.AKOR/source/baseline/A202.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.f3d",
+      "sha256": "05696f380863e6bfc6b8bfdafb0980f6de3a3fd05441a02bc5d49af5293601d0"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/A202W.AKOR/source/baseline/A202.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.step",
+      "sha256": "359d364ecb8ecc3ca2f7a85a5e1ecb6d1076419b4db23395ad6216b06eb38a91"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/A202W.AKOR/source/baseline/A202.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/blender/A202.blend",
+      "sha256": "f8cd6b295181f8a1eef2541357e8ccd5f0af47426debd1f6af119cb2cb49569c"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/A202W.AKOR/source/baseline/A202.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/web/A202.glb",
+      "sha256": "aa62e8fcf5b8fb3080f0698d3e0b2bd31c2fec9fb956668768f0e52f2f7b5134"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "shared_baseline_with": "A202S.AKOR",
+  "shared_baseline_all_four_hashes_equal": true,
+  "variant_derivation_pending_photo_review": false,
+  "variant_derivation_authorized_by_evidence": true,
+  "geometry_parent_commit": "f5011d65eeb540bd8a2d9c2a87989e42837827d2",
+  "geometry_parent_sku": "A202S.AKOR",
+  "geometry_parent_assets": [
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.blend",
+      "sha256": "02912f8971d3df386937542e4407fceeb2ae0d1cff592bfa196d8ba438eebee4"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.f3d",
+      "sha256": "e0593032ff86a52b2d37bc7caeb1ddfd5566cc39d30ed1471e0804a202b8200c"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.step",
+      "sha256": "377bd0dbd2b8e5047070a05215458f9d89452e958a9016797f1370d42130ffa1"
+    }
+  ],
+  "equivalence_basis": [
+    "Both exact product specs:600x1383x629,200L,pocket handle,direct cooling,6 transparent drawers+1 ice tier",
+    "Exact A202W gallery01/02/03/05 vs A202S: identical visible shell/header/grip/drawer/liner layout; W exterior white",
+    "Both exact support pages link identical MFL69140222 Rev06 PDF and HTML manual",
+    "Handoff explicitly assigns identical four b77 geometry files; all four hashes equal"
+  ],
+  "scope": "Explicit common-geometry color variant, not an independently rebuilt geometry or manufacturer CAD"
+}

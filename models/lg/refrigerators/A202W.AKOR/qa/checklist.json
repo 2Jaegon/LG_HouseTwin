@@ -1,0 +1,423 @@
+{
+  "frozen_before_revision": "2026-12-01",
+  "items": [
+    {
+      "id": "closed.1.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "600x1383x629 official whole envelope, rear30/E599 distinction",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.1.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Single full-height panel and fixed control/header proportions",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.1.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Top pocket handle silhouette and recessed depth",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.1.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Side case, rear projections and feet/base",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.2.1",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "One right-hinged main door; no false split or external drawers",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.2.2",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "True recessed top grip with lower/upper lips",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.2.3",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Fixed black upper control strip and grey surround",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.2.4",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Door perimeter, hinge ends and lower trim",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.3.1",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Defrost/fast-freeze/temperature controls and digital display",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.3.2",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Small control labels and product markings",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.3.3",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Door seal and top/bottom return structure",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.3.4",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Separate smooth super-white door and white case",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.4.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "White enamel appearance, changing reflections",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.4.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Matte case/grip/gasket separation",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.4.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Control glass/plastic material separation",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "closed.4.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Unbaked lighting and detail readability",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/07_a202w.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.1.1",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Six transparent freezer drawers plus one ice-storage tier",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.1.2",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Correct drawer level heights and deepest bottom compartment",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.1.3",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Separate upper opaque ice compartment and ice tray",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.1.4",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Hollow white liner, shelf/support planes and rear cavity",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.2.1",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Pocketed/scooped clear drawer fronts and rounded rims",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.2.2",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Drawer floors, backs, sides and internal capacity",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.2.3",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Door white liner, five relief bands and perimeter gasket",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.2.4",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Molded liner texture, drawer guides and latch detail",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.3.1",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Correct right-hinge direction, bounded range and provisional stop labeled",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.3.2",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Seven independent bounded linear drawer pulls",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.3.3",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Intermediate/combined states and root placement preserved",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.3.4",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Door-clearance guards/auto retract; unconfirmed travel labeled",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.4.1",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Clear drawer walls distinguished from white ice and liner",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.4.2",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "White outside/white inside and dark seams",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.4.3",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Control, ice tray and tiny printing details",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    },
+    {
+      "id": "open.4.4",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Actual exported-GLB reimport renders and real r160 interaction review",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "A202W actual modified file not reviewed yet"
+    }
+  ],
+  "scores": {
+    "closed": null,
+    "open": null
+  },
+  "target_each": 90,
+  "physical_accuracy_percent": null,
+  "hard_gates": {
+    "exact_sku": false,
+    "dimensions_1mm": false,
+    "editable_source_reopen": false,
+    "CAD_Blend_GLb_shared_bounds": false,
+    "correct_motion_types": false,
+    "actual_r160_viewer": false,
+    "closed_visual90": false,
+    "open_visual90": false
+  },
+  "status": "WIP references frozen before variant material edits",
+  "sku": "A202W.AKOR"
+}
