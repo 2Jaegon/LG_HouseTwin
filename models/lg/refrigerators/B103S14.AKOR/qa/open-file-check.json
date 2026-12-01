@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "three_revision": 160,
+  "asset_sha256": "b8fe802aaca3943408fdf3ebace4ea426cceaf4b9c25eac6ca70f157b7d43344",
+  "baked_photo_pose_deg": 149.99999646116024,
+  "controller_resets_baked_pose": true,
+  "repeated_open_close": 10,
+  "root_placement_preserved": true,
+  "controller_sha256": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70",
+  "actual_browser_UI_verified": false
+}

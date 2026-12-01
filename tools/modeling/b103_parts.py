@@ -3,6 +3,7 @@ from pathlib import Path
 import json,math
 r=Path(__file__).resolve().parents[2]
 BASE={b['name']:[b['lo'],b['hi'],'case' if b['name'] in ['BodyCase','TopCap'] else 'silver' if b['name']=='DoorPanel' else 'foot' if b['name'].startswith('Foot') else 'gasket' if b['name'] in ['DoorSeal','LowerBodyRecess'] else 'trim'] for b in json.loads((r/'models/lg/refrigerators/B103S14.AKOR/qa/baseline-cad.json').read_text('utf8'))['bodies']}
+BASE['UpperPocketTrim'][1][2]=799.5
 BASE['BodyCase']=[[-231.5,-191,14],[231.5,229,800],'case']
 BASE['PocketShadow']=[[-212.5,-228,799.4],[212.5,-216,800.2],'grip']
 BASE['LowerBodyRecess']=[[-212.5,-186,14],[212.5,-185,24],'grip']
@@ -26,7 +27,7 @@ for name,a,b in [('back',[-210,197,34],[210,205,779]),('left',[-219,-167,32],[-2
 for x in [-220,211]:add('front_return_'+str(x),[x,-191,29],[x+9,-167,789],'liner',None,.6)
 face(add('lower_rear_step',[-205,142,39],[205,200,79],'liner',None,.6),4)
 for x in [-160,-96,-32,32,96,160]:face(add('lower_back_rib_'+str(x),[x,194,83],[x+2,197,251],'liner',None,.2),.8)
-add('vegetable_front_guard',[-207,-119,107],[207,-113,116],'liner',None,1)
+add('vegetable_front_guard',[-207,-101,107],[207,-95,116],'liner',None,1)
 # Type2 cooling compartment. Independent inner flap/removal is unconfirmed.
 face(add('cooling_back',[-199,160,659],[143,166,777],'cooler',None,.6),7)
 add('cooling_floor',[-200,-125,655],[143,166,659],'cooler',None,.8)
@@ -53,7 +54,7 @@ for level in [480,286]:
  for x in [-214,205]:add(f'shelf_support_{level}_{x}',[x,-161,level-8],[x+9,186,level-3],'liner',None,.5)
  for x in [-214,207]:
   for z in [level-28,level+28]:add(f'guide_{level}_{x}_{z}',[x,-154,z],[x+7,-135,z+5],'liner',None,.5)
-face(add('door_inner_liner',[-215,-192,29],[215,-185,787],'liner','door_main',.7),10)
+face(add('door_inner_liner',[-215,-196,29],[215,-192.5,787],'liner','door_main',.7),10)
 for x in [-194,185]:
  p=add('door_side_molding_'+str(x),[x,-185,43],[x+9,-108,780],'liner','door_main',.4);p.update(shape='profile_yz',profile_mm=[[-185,43],[-143,43],[-108,75],[-108,188],[-162,218],[-180,239],[-180,700],[-180,780],[-185,780]])
 for center in [-120,0,120]:

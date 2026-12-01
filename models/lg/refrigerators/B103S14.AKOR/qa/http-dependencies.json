@@ -1,0 +1,63 @@
+{
+  "passed_HTTP_dependencies": true,
+  "browser_render_verified": false,
+  "actual_UI_controls_verified": false,
+  "three_revision_pinned": 160,
+  "assets": [
+    {
+      "path": "tools/modeling/viewer/b103.html",
+      "http200": true,
+      "sha256": "b6931798f1174d6fe137909fba92c8214daa342df28018842558ad84f320a19f"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/parts-motion.json",
+      "http200": true,
+      "sha256": "77c102f69e54edc5e6392379c9bc064b1f3e40480a7617fa26d52d31f9b58614"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/integration/b103-controller.mjs",
+      "http200": true,
+      "sha256": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/web/B103S14-closed.glb",
+      "http200": true,
+      "sha256": "0e09aee49b02ff0b8e2a8f8d07b458e2c5a28e7837c67fb683e370e002d5457e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/web/B103S14-open.glb",
+      "http200": true,
+      "sha256": "b8fe802aaca3943408fdf3ebace4ea426cceaf4b9c25eac6ca70f157b7d43344"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/web/B103S14-interactive.glb",
+      "http200": true,
+      "sha256": "514b03a1257086ac5b900a4373265cba24162ccb13b7a65fff64c7355b0bfd29"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "http200": true,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "http200": true,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "http200": true,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "http200": true,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "http200": true,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "saved": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "full_photo_reconstruction",
   "retained_original_components": 12,
   "retained_original_history": 53,
-  "total_bodies": 16,
-  "profile_extrusions": 0,
+  "total_bodies": 148,
+  "profile_extrusions": 86,
   "limitations": [
     "Nominal source parameters retained; added detail solids do not automatically rescale",
     "Closed editable CAD layout; rig/PBR and tiny text in BLEND",

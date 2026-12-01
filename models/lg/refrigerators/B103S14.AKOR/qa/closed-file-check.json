@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "full_photo_reconstruction",
   "three_revision": "160",
-  "asset_sha256": "f481f2e11bae931b547606aebf19b9f4c534e1b0d64a26c5863f07c86e347514",
-  "mesh_count": 17,
-  "shared_parts_checked": 16,
+  "asset_sha256": "0e09aee49b02ff0b8e2a8f8d07b458e2c5a28e7837c67fb683e370e002d5457e",
+  "mesh_count": 154,
+  "shared_parts_checked": 148,
   "closed_whd_m": [
     0.46299999952316284,
     0.8199999928474426,

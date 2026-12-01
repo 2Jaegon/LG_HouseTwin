@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "three_revision": "160",
+  "asset_sha256": "514b03a1257086ac5b900a4373265cba24162ccb13b7a65fff64c7355b0bfd29",
+  "mesh_count": 154,
+  "shared_parts_checked": 148,
+  "closed_whd_m": [
+    0.46299999952316284,
+    0.8199999928474426,
+    0.4821650187161969
+  ],
+  "case_depth_m": 0.42000000178813934,
+  "hollow_case_rays": [
+    {
+      "y": 0.1,
+      "first_case_z": -0.20000001788139343
+    },
+    {
+      "y": 0.3,
+      "first_case_z": -0.20000001788139343
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "animation_clips": 1,
+  "all_clips_start_at_zero": true,
+  "quarter_time_samples_passed": true,
+  "software_cap_deg": 160,
+  "official_max_angle_deg": null,
+  "independent_instances": true,
+  "root_placement_and_yaw_preserved": true,
+  "controller_sha256": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70"
+}

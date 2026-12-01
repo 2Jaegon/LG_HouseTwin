@@ -609,7 +609,7 @@
       "delivery_manifest": "models/lg/refrigerators/B053W14.AKOR/metadata/delivery-manifest.json"
     },
     "B103S14.AKOR": {
-      "status": "closed_exterior_saved_interior_WIP",
+      "status": "interior_motion_materials_saved_final_review_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -622,12 +622,12 @@
         482
       ],
       "remaining": [
-        "Type2 interior/wire shelves/three door storage regions",
-        "Full source/repeated motion/reference review and packages",
-        "Actual r160 browser UI unavailable"
+        "Final own frozen32 review and source/current GLB checks",
+        "Actual browser bridge unavailable",
+        "Individual and8-model ZIP"
       ],
-      "next_resume": "Continue full interior and complete visible WIP in current request",
-      "last_completed_stage": "Own batch13 hollow exterior;16 matched CAD/BLEND solids+1 text; exact463x820x482 nominal and r160 closed-file checks passed"
+      "next_resume": "Finish all visible WIP and both ZIPs during current request",
+      "last_completed_stage": "148 source solids/6 texts/154 GLB meshes; Type2 wire shelves and3 door storage zones; bounded right door"
     }
   },
   "active_model": "B103S14.AKOR",

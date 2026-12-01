@@ -1,0 +1,15 @@
+{
+  "actual_full_browser_gate_passed": false,
+  "attempted": "2026-12-01",
+  "viewer_url": "http://127.0.0.1:8767/tools/modeling/viewer/b103.html",
+  "error": "computer-use request timed out: service_info",
+  "actual_model_load_observed": false,
+  "actual_UI_controls_verified": false,
+  "pending": [
+    "Observe current GLB SHA in actual r160 canvas",
+    "Door0/80/150/160, repeated closing/reset",
+    "Product yaw0/90/180/270/360 and canvas orbit",
+    "Switch3 actual files and inspect console"
+  ],
+  "not_substituted_by_HTTP_or_Node": true
+}
