@@ -112,6 +112,8 @@ const check = (name, ok, info = "") => {
   await click('[data-need="sink_800"]');
   m = await mods();
   check("+ 추가는 바로 놓지 않고 미리보기만 (저장 0개)", m.length === 1 && m[0].pend && (await savedCabs(pid)).length === 0, m.map((x) => x.label).join(","));
+  const chip = await page.$eval(".re-req", (e) => e.textContent);
+  check("미리보기 중에는 싱크대가 필수 목록에 '미리보는 중'으로 남는다", chip.includes("싱크대") && chip.includes("미리보는 중"));
   await shot("run_sink_preview.png");
   await click("#rePlace");
   let cabs = await savedCabs(pid);

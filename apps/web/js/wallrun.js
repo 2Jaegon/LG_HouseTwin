@@ -251,14 +251,22 @@ export function openRunEditor(mount, ctx, start = {}) {
   const sourceText = (rep) => (rep.simulation && rep.modules.length ? `<p class="re-src">스캔 길이와 기본 크기로 본 배치예요. 만들기 전에 현장 실측이 필요해요</p>` : "");
   const NEED_KO = { required: "필수", conditional: "조건부 필수" };
   // 상단 고정: 아직 배치하지 않은 필수 구성 (설계 범위에 따라)
+  // 미리보기 중인 장은 아직 놓은 것이 아니다: 서버는 미리보기 장면으로 세니, 그 장 하나뿐이면 '아직 없음'으로 되돌린다
+  const required = (rep) => {
+    const q = st.pending && find(st.pending);
+    const pre = q?.m.preset;
+    if (!pre) return rep.required;
+    const items = rep.required.items.map((i) => (i.preset === pre && i.count === 1 && i.state !== "kept" ? { ...i, state: "missing", pending: true } : i));
+    return { ...rep.required, items, missing: items.filter((i) => i.state === "missing" && i.need !== "optional") };
+  };
   const reqHtml = (rep) => {
-    const req = rep.required, k = rep.kitchen;
+    const req = required(rep), k = rep.kitchen;
     const scope = st.kitchen.scope || k.scope;
     const keep = st.kitchen.keep_sink ?? k.keep_sink;
     const seg = `<div class="seg2 re-scope" role="group" aria-label="설계 범위">${[["full", "주방 전체 설계"], ["edit", "기존 주방 수정"], ["fridge", "냉장고장만"]].map(([v, t]) => `<button data-scope="${v}" class="${scope === v ? "on" : ""}" aria-pressed="${scope === v}">${t}</button>`).join("")}</div>`;
     const sinkKeep = scope === "edit" && (req.missing.some((i) => i.id === "sink") || keep)
       ? `<label class="re-keep"><input type="checkbox" id="reKeepSink" ${keep ? "checked" : ""}> 다른 벽이나 아일랜드의 기존 싱크대를 그대로 써요</label>` : "";
-    const chips = req.missing.map((i) => `<span class="re-need"><i class="re-badge ${i.need}">${NEED_KO[i.need]}</i><b>${esc(i.label)}</b>${i.why ? `<small>${esc(i.why)}</small>` : ""}<button class="re-add-s" data-need="${esc(i.preset)}">+ 추가</button></span>`).join("");
+    const chips = req.missing.map((i) => `<span class="re-need"><i class="re-badge ${i.need}">${NEED_KO[i.need]}</i><b>${esc(i.label)}</b>${i.why ? `<small>${esc(i.why)}</small>` : ""}${i.pending ? `<small class="re-pending">미리보는 중</small>` : `<button class="re-add-s" data-need="${esc(i.preset)}">+ 추가</button>`}</span>`).join("");
     return `<div class="re-req" role="region" aria-label="아직 배치하지 않은 필수 구성">
       <div class="re-req-l"><span class="re-req-t">${req.missing.length ? "아직 배치하지 않은 필수 구성" : "빠진 필수 구성이 없어요"}</span>${chips}${sinkKeep}</div>${seg}</div>`;
   };
@@ -280,7 +288,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       : `<li class="v-none"><span>열어 볼 가전 문이 없어요</span></li>`;
     const util = rep.utilities.length ? rep.utilities.map((u) => `<li class="s-${u.status}"><span>${esc(u.label)}<small>${esc(u.detail)}</small></span><b>${STATUS_KO[u.status] || u.status}</b></li>`).join("")
       : `<li class="v-none"><span>전기·물을 쓰는 장이 없어요</span></li>`;
-    const parts = rep.required.items.filter((i) => i.need !== "optional" || i.state !== "missing").map((i) => `<li class="st-${i.state}"><span>${esc(i.label)}<small>${NEED_KO[i.need] || "선택"}</small></span><b>${nextState(i.state)}</b></li>`).join("");
+    const parts = required(rep).items.filter((i) => i.need !== "optional" || i.state !== "missing").map((i) => `<li class="st-${i.state}"><span>${esc(i.label)}<small>${NEED_KO[i.need] || "선택"}</small></span><b>${nextState(i.state)}</b></li>`).join("");
     return `<div class="re-results">
       <section><h4>구성</h4><ul>${parts || `<li class="v-none"><span>이 범위에서 꼭 넣을 장이 없어요</span></li>`}</ul></section>
       <section><h4>들어가요?</h4><ul>${fit}</ul></section>
@@ -638,7 +646,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     ctx.wallPick(false);
     mount.hidden = true;
     mount.innerHTML = "";
-    const miss = st.rep?.required?.missing || [];
+    const miss = st.rep ? required(st.rep).missing : [];
     if (st.savedAny) ctx.confirmed(null, miss.length ? `저장했어요. 아직 없는 필수 구성: ${miss.map((i) => i.label).join(", ")}` : "맞춤가구를 저장했어요");
     else ctx.restore(true);
   };

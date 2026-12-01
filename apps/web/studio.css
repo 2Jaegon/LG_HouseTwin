@@ -1493,3 +1493,4 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .room-pick .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 13px; }
 .room-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .15); flex: none; }
 .room-tip { margin: 0 0 10px; font-size: 12.5px; color: var(--graphite); }
+.re-need .re-pending { color: var(--lg); font-weight: 600; padding-right: 6px; }
