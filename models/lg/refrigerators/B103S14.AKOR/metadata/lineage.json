@@ -1,0 +1,27 @@
+{
+  "sku": "B103S14.AKOR",
+  "selected_source": "color-batch13 / B103-batch13",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/B103S14.AKOR/source/baseline/B103.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-additions-B103/general/B103/cad/B103.f3d",
+      "sha256": "ff2a3853e11c2cd01109859e6ecd4e623938d13777b873dcbde1209293972f34"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/B103S14.AKOR/source/baseline/B103.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-additions-B103/general/B103/cad/B103.step",
+      "sha256": "95e6842aeb5bf43cd52bbf4a798291c1c1c836abfaa6f6158705020896e36f7a"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/B103S14.AKOR/source/baseline/B103.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-additions-B103/general/B103/blender/B103.blend",
+      "sha256": "ca65eae6ed7798cf26594ca10b172a764d4a7e729b5bcd0925ce1084fcf5fb07"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/B103S14.AKOR/source/baseline/B103.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-additions-B103/general/B103/web/B103.glb",
+      "sha256": "e38748b52b04934818654cdf8bfb3e3115721b970617126b7dfee92c50c3cdcf"
+    }
+  ],
+  "input_handoff_preserved": true
+}

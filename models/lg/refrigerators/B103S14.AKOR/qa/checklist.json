@@ -1,0 +1,439 @@
+{
+  "sku": "B103S14.AKOR",
+  "frozen_before_revision": "2026-12-01",
+  "items": [
+    {
+      "id": "closed.1.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "463x820x482 nominal envelope, D420/E432 source scope and floor anchor",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.1.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Tall narrow single-panel proportions",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.1.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Full-width upper pocket below fixed header",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.1.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Top cap, rear return, base and four feet",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.2.1",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "One full-height right outer hinge door",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.2.2",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Real recessed upper slot and moving lower lip",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.2.3",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Fixed upper header with small LG marking",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.2.4",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Panel edge/seam/gasket/lower trim",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.3.1",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Small LG marking and header detail",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.3.2",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Grip end and hinge cover profiles",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.3.3",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Bottom/perimeter and case finishing",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.3.4",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Original12 parts retained with editable CAD history",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.4.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Pure silver face with changing reflection",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.4.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dark grey case/header/trim separation",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.4.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Rubber/feet/plastics separated",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "closed.4.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Readable edges with no baked studio lighting",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_b103s14.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.1.1",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Two steel-wire shelves with real spaced rods",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.1.2",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Upper cooling/ice zone and tray, no invented inner door",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.1.3",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Right thermostat and separate drip tray",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.1.4",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Hollow stepped liner and lower vegetable storage/front guard",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.2.1",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Upper egg/multipurpose pocket",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.2.2",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Middle small rack with floor/rail",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.2.3",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Large lower bottle rack and three arched molded reliefs",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.2.4",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Door surround, basket side profiles and perimeter gasket",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.3.1",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Correct right-hinge outward direction and bounded temporary range",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.3.2",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "All door storage follows door; shelves/cooling stay fixed",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.3.3",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Photo pose/intermediate/repeated reset and closing",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.3.4",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Root placement/yaw and independent instances preserved",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.4.1",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "White coated wire racks and separate grey-blue cooling surface",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.4.2",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "White liner/door storage versus dark seal and exterior",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.4.3",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Fine molding/printing/ice/egg details fidelity",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    },
+    {
+      "id": "open.4.4",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Actual exported GLB views plus actual r160 browser interaction",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Not yet reviewed on modified actual GLB"
+    }
+  ],
+  "scores": {
+    "closed": null,
+    "open": null
+  },
+  "target_each": 90,
+  "physical_accuracy_percent": null,
+  "hard_gates": {
+    "exact_sku": false,
+    "dimensions_1mm": false,
+    "editable_source_reopen": false,
+    "CAD_Blend_GLB_shared_bounds": false,
+    "correct_motion_types": false,
+    "actual_r160_viewer": false,
+    "closed_visual90": false,
+    "open_visual90": false
+  },
+  "status": "WIP original/reference review"
+}

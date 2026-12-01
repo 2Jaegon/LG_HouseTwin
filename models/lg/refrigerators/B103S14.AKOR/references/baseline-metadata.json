@@ -1,0 +1,574 @@
+{
+  "sku": "B103S14.AKOR",
+  "source_url": "https://www.lge.co.kr/product/refrigerators/b103s14",
+  "support_url": "https://www.lge.co.kr/support/product-B103S14",
+  "variant_index": 0,
+  "color_label": "퓨어",
+  "selection_label": "퓨어",
+  "official_material_label": null,
+  "render_material_status": "photo_estimate_not_colorimetric_measurement",
+  "product_dimensions_mm": {
+    "width": 463,
+    "height": 820,
+    "depth": 482
+  },
+  "dimensions_status": "official",
+  "accessed": "2026-11-23",
+  "official_page": "https://www.lge.co.kr/product/refrigerators/b103s14",
+  "support_exact_model_verified": true,
+  "manufacturer_cad_found": false,
+  "physical_color_accuracy_verified": false,
+  "material_overrides": {
+    "door_finish": [
+      [
+        151,
+        153,
+        155
+      ],
+      0.36,
+      0.25
+    ],
+    "case_finish": [
+      [
+        133,
+        135,
+        137
+      ],
+      0.4,
+      0
+    ],
+    "trim_finish": [
+      [
+        139,
+        141,
+        143
+      ],
+      0.34,
+      0
+    ]
+  },
+  "family_id": "B103-batch13",
+  "product_whd_mm": [
+    463,
+    820,
+    482
+  ],
+  "installation_class": "general",
+  "placement_datum": {
+    "type": "floor_center",
+    "local_y_m": 0,
+    "status": "official_nominal_envelope",
+    "verified_local_bounds_yup_mm": {
+      "min": [
+        -231.5,
+        0,
+        -241
+      ],
+      "max": [
+        231.5,
+        820,
+        241
+      ]
+    }
+  },
+  "estimates": {
+    "foot_h_mm": 14,
+    "door_t_mm": 48,
+    "gasket_t_mm": 2,
+    "top_cap_h_mm": 20,
+    "door_lower_trim_mm": 6,
+    "edge_radius_mm": 0.8,
+    "RGB_roughness_metalness": "photo estimate",
+    "hidden_rear": "simplified"
+  },
+  "installation": {
+    "schema_version": "1.0.0",
+    "family_id": "B103-batch13",
+    "sku": "B103S14.AKOR",
+    "units": "mm",
+    "installation_class": "general",
+    "product_whd_mm": [
+      463,
+      820,
+      482
+    ],
+    "placement_datum": {
+      "type": "floor_center",
+      "local_y_m": 0,
+      "status": "official_nominal_envelope",
+      "verified_local_bounds_yup_mm": {
+        "min": [
+          -231.5,
+          0,
+          -241
+        ],
+        "max": [
+          231.5,
+          820,
+          241
+        ]
+      }
+    },
+    "rules": [
+      {
+        "id": "closed_body",
+        "label": "공식 닫힌 외형",
+        "kind": "volume",
+        "group": "closed",
+        "boxes": [
+          {
+            "center_mm": [
+              0,
+              410,
+              0
+            ],
+            "size_mm": [
+              463,
+              820,
+              482
+            ],
+            "yaw_deg": 0
+          }
+        ],
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p15 유형2 A/B/C, 정확한 제품 페이지와 일치",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "left_100",
+        "label": "좌측100mm 이격",
+        "kind": "volume",
+        "group": "installation",
+        "boxes": [
+          {
+            "center_mm": [
+              -281.5,
+              410,
+              0
+            ],
+            "size_mm": [
+              100,
+              820,
+              482
+            ],
+            "yaw_deg": 0
+          }
+        ],
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_25.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "right_100",
+        "label": "우측100mm 이격",
+        "kind": "volume",
+        "group": "installation",
+        "boxes": [
+          {
+            "center_mm": [
+              281.5,
+              410,
+              0
+            ],
+            "size_mm": [
+              100,
+              820,
+              482
+            ],
+            "yaw_deg": 0
+          }
+        ],
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_25.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "rear_100",
+        "label": "후면 벽100mm 이격",
+        "kind": "volume",
+        "group": "installation",
+        "boxes": [
+          {
+            "center_mm": [
+              0,
+              410,
+              -291
+            ],
+            "size_mm": [
+              463,
+              820,
+              100
+            ],
+            "yaw_deg": 0
+          }
+        ],
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p15 제품과 벽면 최소10cm",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "top_100",
+        "label": "상부100mm 이격",
+        "kind": "volume",
+        "group": "installation",
+        "boxes": [
+          {
+            "center_mm": [
+              0,
+              870,
+              0
+            ],
+            "size_mm": [
+              463,
+              100,
+              482
+            ],
+            "yaw_deg": 0
+          }
+        ],
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_25.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "ambient_min",
+        "label": "주위온도5℃ 초과",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "ambient_temperature_c",
+        "operator": "gt",
+        "value": 5,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p15",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "ambient_max",
+        "label": "주위온도43℃ 미만",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "ambient_temperature_c",
+        "operator": "lt",
+        "value": 43,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p15",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "stable_level_floor",
+        "label": "단단하고 수평인 지지면",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "stable_level_floor",
+        "operator": "eq",
+        "value": true,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p15–16",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "grounded",
+        "label": "접지 연결",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "grounded",
+        "operator": "eq",
+        "value": true,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p16",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "voltage_v",
+        "label": "220V 전용 전원",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "voltage_v",
+        "operator": "eq",
+        "value": 220,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p16",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "exclusive_socket",
+        "label": "다른 가전과 콘센트 동시 연결 없음",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "exclusive_socket",
+        "operator": "eq",
+        "value": true,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+          "locator": "p16",
+          "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "plug_accessible",
+        "label": "전원 플러그 분리 접근 가능",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "plug_accessible",
+        "operator": "eq",
+        "value": true,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_2.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "rear_exposed",
+        "label": "설치 후 후면 노출 없음",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "rear_exposed",
+        "operator": "eq",
+        "value": false,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_2.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "power_cord_pinched",
+        "label": "전원선 손상·끼임 없음",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "power_cord_pinched",
+        "operator": "eq",
+        "value": false,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_2.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "wet_location",
+        "label": "물·빗물·다습 설치 장소 아님",
+        "kind": "fact",
+        "group": "installation",
+        "fact_key": "wet_location",
+        "operator": "eq",
+        "value": false,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+          "locator": "ko-kr/topics/topic_2.html",
+          "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+          "registered": "2024.11.04",
+          "accessed": "2026-11-23"
+        }
+      },
+      {
+        "id": "door_motion",
+        "label": "문 전체 개방 경로",
+        "group": "opening",
+        "kind": "motion",
+        "source": {
+          "status": "unknown",
+          "reference": null
+        },
+        "motion": null,
+        "boxes": null,
+        "depends_on": []
+      },
+      {
+        "id": "shelf_removal",
+        "label": "선반·바구니·물받이 분리 경로",
+        "group": "opening",
+        "kind": "motion",
+        "source": {
+          "status": "unknown",
+          "reference": null
+        },
+        "motion": null,
+        "boxes": null,
+        "depends_on": []
+      },
+      {
+        "id": "service_removal",
+        "label": "정비 부품 인출 공간",
+        "group": "maintenance",
+        "kind": "motion",
+        "source": {
+          "status": "unknown",
+          "reference": null
+        },
+        "motion": null,
+        "boxes": null,
+        "depends_on": []
+      },
+      {
+        "id": "service_workspace",
+        "label": "손·공구·작업자 정비 공간",
+        "group": "maintenance",
+        "kind": "volume",
+        "source": {
+          "status": "unknown",
+          "reference": null
+        },
+        "motion": null,
+        "boxes": null,
+        "depends_on": []
+      },
+      {
+        "id": "single_user",
+        "label": "1인 사용 공간",
+        "group": "human_use",
+        "kind": "human_space",
+        "source": {
+          "status": "unknown",
+          "reference": null
+        },
+        "motion": null,
+        "boxes": null,
+        "depends_on": [
+          "door_motion"
+        ]
+      },
+      {
+        "id": "passage",
+        "label": "사용 중 통행 공간",
+        "group": "passage",
+        "kind": "human_space",
+        "source": {
+          "status": "unknown",
+          "reference": null
+        },
+        "motion": null,
+        "boxes": null,
+        "depends_on": [
+          "door_motion"
+        ]
+      }
+    ],
+    "opening": {
+      "hinge_axis": null,
+      "max_angle_deg": null,
+      "swept_volume": null,
+      "diagram_reference_mm": {
+        "G": 900,
+        "H": 900
+      },
+      "diagram_not_full_motion": true
+    },
+    "maintenance": {
+      "tasks": [
+        {
+          "id": "internal_cleaning",
+          "procedure": "식품을 모두 꺼내고 문을 완전히 연 뒤 구성품 분리/조립. 선반·문 바구니·패킹을 부드러운 수건으로 청소하고 물기를 제거.",
+          "source": {
+            "status": "official",
+            "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+            "locator": "p11,p14 / HTML topic_12,topic_19",
+            "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+            "registered": "2024.11.04",
+            "accessed": "2026-11-23"
+          },
+          "extraction_direction": null,
+          "travel_mm": null,
+          "workspace": null,
+          "status": "procedure_official_dimensions_unknown"
+        },
+        {
+          "id": "defrost_tray",
+          "procedure": "식품을 꺼내고 다이얼을 성에제거 위치로 돌림. 물받이 그릇은1개월마다 청소하고 안쪽 끝까지 밀어 넣음.",
+          "source": {
+            "status": "official",
+            "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+            "locator": "ko-kr/topics/topic_15.html",
+            "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+            "registered": "2024.11.04",
+            "accessed": "2026-11-23"
+          },
+          "extraction_direction": null,
+          "travel_mm": null,
+          "workspace": null,
+          "status": "procedure_official_dimensions_unknown"
+        }
+      ]
+    },
+    "single_user": {
+      "criteria": null,
+      "verdict": "판정 불가"
+    },
+    "passage": {
+      "criteria": null,
+      "verdict": "판정 불가"
+    },
+    "source_conflict": {
+      "dimension_E_mm_pdf": 432,
+      "dimension_E_mm_html": 482,
+      "applied_to_installation": false
+    },
+    "installation_verdict": "판정 불가",
+    "physical_99_percent_verified": false
+  },
+  "protrusion_inclusion_official_wording": null
+}
