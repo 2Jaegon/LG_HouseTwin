@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "stage": "closed_exterior_WIP",
+  "three_revision": "160",
+  "asset_sha256": "319ae0583158520202dbf615242badb8690ec8d728bbbe039f5561ffbc1d05e9",
+  "mesh_count": 35,
+  "shared_parts_checked": 28,
+  "closed_whd_m": [
+    0.6000000238418579,
+    1.3830000162124634,
+    0.6291699906165216
+  ],
+  "without_rear_projection_whd_m": [
+    0.6000000238418579,
+    1.3830000162124634,
+    0.5991699894244287
+  ],
+  "hollow_case_rays": [
+    {
+      "height_m": 0.7,
+      "first_case_surface_z_m": -0.2330000102519989
+    },
+    {
+      "height_m": 1.2,
+      "first_case_surface_z_m": -0.2330000102519989
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "remaining_detail": "Interior/motion and final detail review still WIP."
+}

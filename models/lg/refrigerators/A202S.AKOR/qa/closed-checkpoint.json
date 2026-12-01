@@ -1,0 +1,16 @@
+{
+  "stage": "closed",
+  "saved": true,
+  "final_visual_approval": false,
+  "shared_solids": 28,
+  "source_and_actual_GLB_checks_passed": true,
+  "asset_sha256": "319ae0583158520202dbf615242badb8690ec8d728bbbe039f5561ffbc1d05e9",
+  "remaining": [
+    "Add six clear drawer tiers and upper opaque ice tier with real hollow bodies",
+    "Add molded door liner and seven bounded pulls; verify source parity/clearances",
+    "Finish actual GLB renders/frozen32 rubric/r160 review and package"
+  ],
+  "official_max_angle_deg": null,
+  "software_door_cap_deg": 135,
+  "all_drawer_strokes_temporary": true
+}

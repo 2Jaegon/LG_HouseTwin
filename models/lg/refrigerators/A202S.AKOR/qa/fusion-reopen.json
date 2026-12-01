@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "stage": "closed_exterior_WIP",
+  "source_sha256": "8a1ab3e6a91435d6333960c11709fd24a0979558ddd3977b648a09b5905ba918",
+  "step_sha256": "8a5b51f4995426ea9a071829019074d6338604932fe9cf5f30092a624233cc56",
+  "shared_parts_checked": 28,
+  "retained_original_CAD_components": 12,
+  "legacy_details_mirrored_to_CAD": 8,
+  "new_detail_parts": 8,
+  "bounds_tolerance_mm": 0.05,
+  "parameter_edit_revert": true,
+  "timeline_issues": [],
+  "source_overwritten_by_QA": false
+}

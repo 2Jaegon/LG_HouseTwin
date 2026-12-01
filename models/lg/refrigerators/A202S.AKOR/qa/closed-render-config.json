@@ -1,0 +1,11 @@
+{
+  "source_glb": "web/A202S-closed.glb",
+  "source_sha256": "319ae0583158520202dbf615242badb8690ec8d728bbbe039f5561ffbc1d05e9",
+  "views": [
+    "front"
+  ],
+  "lighting": "neutral white world,3 area lights, comparison-only black reflection card",
+  "samples": 24,
+  "baked_product_lighting": false,
+  "source_file_unchanged_during_render": true
+}

@@ -1,16 +1,15 @@
-# Active A202S.AKOR — reference/original review saved
+# Active A202S.AKOR — closed checkpoint
 
-Next untouched inventory entry after the three priority representatives. A202S is
-a200L upright freezer registered in the refrigerator category, not a kimchi model.
-Actual b77 F3D/STEP/BLEND/GLB preserved with hashes.12 CAD bodies/85 history items;
-20 BLEND meshes and no actions. Original case and seal are solid, interior absent.
-Exact official product/PDF15 and dimension gallery agree600x1383x629mm.
-Manual D30/E599/F1160/G1025 are envelope lengths, not a confirmed maximum angle.
-Six transparent drawer tiers plus opaque upper ice-storage tier; right main hinge.
-Freeze32 criteria before editing; source photos and weights are in qa/checklist.json.
-Continue actual closed correction, interior/motion, final detail/materials and QA
-in this same request. Door135, photo pose125, ordinary drawers275/bottom245/ice220mm
-are provisional reconstruction limits, not manufacturer values. No Fit&Max copied path.
-Computer-use bridge failed at intake; retry actual r160 UI gate at final review and
-never replace it with the programmatic checks. P606 pending UI record is preserved.
-G646/M876 accepted handoffs are parked. No web deployment authorized/performed.
+Actual original exterior corrected;28 shared CAD-BLEND solids plus7 editable text graphics, exact closed GLB dimensions and actual source reopen verified.
+Exact product/manual15 envelope600x1383x629, E599 without30mm rear projection.
+Retained12 original CAD components/85 original history items and20 BLEND meshes;
+eight prior BLEND-only exterior details now have editable CAD counterparts.
+Fixed rubric: initial research commit a365119,32 items, no weights changed.
+Official maximum angle and runner strokes remain unknown;135 cap/photo125 and
+drawer275/bottom245/ice220mm are temporary. Manual F/G lengths are envelope targets,
+not confirmation of angle or factory axes. No Fit&Max path used for this freezer.
+
+Continue now: Add six clear drawer tiers and upper opaque ice tier with real hollow bodies; Add molded door liner and seven bounded pulls; verify source parity/clearances; Finish actual GLB renders/frozen32 rubric/r160 review and package.
+Computer-use bridge service_info failed at intake; retry actual r160 UI at the end.
+Do not claim full UI approval from programmatic tests. P606 pending record remains.
+No deployment. Finish WIP through handoff in this request and push each stage.

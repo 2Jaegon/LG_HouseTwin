@@ -355,7 +355,7 @@
       "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json"
     },
     "A202S.AKOR": {
-      "status": "reference_review_and_original_inspection_WIP",
+      "status": "closed_saved_remaining_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -369,13 +369,13 @@
         629
       ],
       "remaining": [
-        "Modify actual closed original, including CAD parity for legacy BLEND exterior details",
-        "Add hollow liner, six transparent drawers and opaque ice-storage tier",
-        "Bounded right door/seven drawer animation and SDK",
-        "Actual exported GLB renders, fixed rubric, r160 interaction review and developer package"
+        "Add six clear drawer tiers and upper opaque ice tier with real hollow bodies",
+        "Add molded door liner and seven bounded pulls; verify source parity/clearances",
+        "Finish actual GLB renders/frozen32 rubric/r160 review and package"
       ],
-      "next_resume": "Continue all WIP in this request; provisional door135 and all strokes remain clearly temporary. Browser bridge unavailable at intake, retry at final verification.",
-      "lineage": "models/lg/refrigerators/A202S.AKOR/metadata/lineage.json"
+      "next_resume": "Continue remaining WIP now, in the same request. Preserve provisional limits and pending actual-browser gate.",
+      "lineage": "models/lg/refrigerators/A202S.AKOR/metadata/lineage.json",
+      "last_completed_stage": "Actual original exterior corrected;28 shared CAD-BLEND solids plus7 editable text graphics, exact closed GLB dimensions and actual source reopen verified"
     }
   },
   "active_model": "A202S.AKOR",

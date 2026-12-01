@@ -1,0 +1,504 @@
+{
+  "sku": "A202S.AKOR",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    600,
+    1383,
+    629
+  ],
+  "coordinate_system": "m Y-up +Z-front floor center scale1",
+  "door": {
+    "node": "door_main",
+    "pivot_mm": [
+      280,
+      -264,
+      20
+    ],
+    "closed_position_glb_m": [
+      0.28,
+      0.02,
+      0.264
+    ],
+    "sign": 1,
+    "max_deg": 135,
+    "official_max_deg": null,
+    "photo_pose_deg": 125,
+    "baseline": [
+      "DoorPanel",
+      "DoorSeal",
+      "UpperPocketTrim",
+      "LowerDoorTrim",
+      "PocketShadow"
+    ],
+    "range_status": "temporary software cap, exact official angle not found",
+    "axis_status": "fixed right pivot reconstructed against manual15 F1160/G1025 envelopes; not factory linkage"
+  },
+  "drawers": {
+    "drawer_ice": {
+      "travel_mm": 220,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; ordinary pull, not service removal"
+    },
+    "drawer_freezer_1": {
+      "travel_mm": 275,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; latch release/clockwise service removal not ordinary motion"
+    },
+    "drawer_freezer_2": {
+      "travel_mm": 275,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; latch release/clockwise service removal not ordinary motion"
+    },
+    "drawer_freezer_3": {
+      "travel_mm": 275,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; latch release/clockwise service removal not ordinary motion"
+    },
+    "drawer_freezer_4": {
+      "travel_mm": 275,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; latch release/clockwise service removal not ordinary motion"
+    },
+    "drawer_freezer_5": {
+      "travel_mm": 275,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; latch release/clockwise service removal not ordinary motion"
+    },
+    "drawer_freezer_6": {
+      "travel_mm": 245,
+      "official_travel_mm": null,
+      "minimum_door_open_deg": 100,
+      "status": "temporary viewing cap and guard; latch release/clockwise service removal not ordinary motion"
+    }
+  },
+  "retained_b77_parts": {
+    "BodyCase": [
+      [
+        -300,
+        -260.5,
+        20
+      ],
+      [
+        300,
+        284.5,
+        1311
+      ],
+      "case"
+    ],
+    "DoorPanel": [
+      [
+        -299,
+        -314.5,
+        26
+      ],
+      [
+        299,
+        -262.5,
+        1304
+      ],
+      "silver"
+    ],
+    "DoorSeal": [
+      [
+        -298,
+        -262.5,
+        22
+      ],
+      [
+        298,
+        -260.5,
+        1309
+      ],
+      "gasket"
+    ],
+    "TopCap": [
+      [
+        -300,
+        -314.5,
+        1311
+      ],
+      [
+        300,
+        284.5,
+        1383
+      ],
+      "case"
+    ],
+    "UpperPocketTrim": [
+      [
+        -299,
+        -314.5,
+        1304
+      ],
+      [
+        299,
+        -262.5,
+        1311
+      ],
+      "silver"
+    ],
+    "LowerDoorTrim": [
+      [
+        -299,
+        -314.5,
+        20
+      ],
+      [
+        299,
+        -262.5,
+        26
+      ],
+      "silver"
+    ],
+    "PocketShadow": [
+      [
+        -273,
+        -300,
+        1308.8
+      ],
+      [
+        273,
+        -270,
+        1309.6
+      ],
+      "grip"
+    ],
+    "LowerBodyRecess": [
+      [
+        -281,
+        -262,
+        20
+      ],
+      [
+        281,
+        -261,
+        30
+      ],
+      "grip"
+    ],
+    "A202ControlFace": [
+      [
+        -275,
+        -314.4,
+        1350
+      ],
+      [
+        275,
+        -314.1,
+        1379
+      ],
+      "control"
+    ],
+    "A202ControlMark_0": [
+      [
+        -48,
+        -314.49,
+        1364
+      ],
+      [
+        -35,
+        -314.44,
+        1367
+      ],
+      "mark"
+    ],
+    "A202ControlMark_1": [
+      [
+        -27,
+        -314.49,
+        1364
+      ],
+      [
+        -14,
+        -314.44,
+        1367
+      ],
+      "mark"
+    ],
+    "A202ControlMark_2": [
+      [
+        -6,
+        -314.49,
+        1357
+      ],
+      [
+        27,
+        -314.44,
+        1373
+      ],
+      "control"
+    ],
+    "A202ControlMark_3": [
+      [
+        39,
+        -314.49,
+        1364
+      ],
+      [
+        55,
+        -314.44,
+        1367
+      ],
+      "mark"
+    ],
+    "A202PocketBack": [
+      [
+        -274.5,
+        -293.3,
+        1316.5
+      ],
+      [
+        274.5,
+        -292.3,
+        1345.5
+      ],
+      "grip"
+    ],
+    "RearCarry_-1": [
+      [
+        -237.5,
+        284.5,
+        1358
+      ],
+      [
+        -172.5,
+        314.5,
+        1375
+      ],
+      "case"
+    ],
+    "RearCarry_1": [
+      [
+        172.5,
+        284.5,
+        1358
+      ],
+      [
+        237.5,
+        314.5,
+        1375
+      ],
+      "case"
+    ],
+    "Foot_-1_-1": [
+      [
+        -285.5,
+        -290.0,
+        0
+      ],
+      [
+        -264.5,
+        -269.0,
+        20
+      ],
+      "gasket"
+    ],
+    "Foot_-1_1": [
+      [
+        -285.5,
+        258.5,
+        0
+      ],
+      [
+        -264.5,
+        279.5,
+        20
+      ],
+      "gasket"
+    ],
+    "Foot_1_-1": [
+      [
+        264.5,
+        -290.0,
+        0
+      ],
+      [
+        285.5,
+        -269.0,
+        20
+      ],
+      "gasket"
+    ],
+    "Foot_1_1": [
+      [
+        264.5,
+        258.5,
+        0
+      ],
+      [
+        285.5,
+        279.5,
+        20
+      ],
+      "gasket"
+    ]
+  },
+  "parts": [
+    {
+      "id": "control_edge_1350",
+      "lo": [
+        -274,
+        -314.48,
+        1350
+      ],
+      "hi": [
+        274,
+        -314.1,
+        1350.7
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.1,
+      "scope": "exterior"
+    },
+    {
+      "id": "control_edge_1378_3",
+      "lo": [
+        -274,
+        -314.48,
+        1378.3
+      ],
+      "hi": [
+        274,
+        -314.1,
+        1379.0
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.1,
+      "scope": "exterior"
+    },
+    {
+      "id": "pocket_end_return_-278",
+      "lo": [
+        -278,
+        -313,
+        1312
+      ],
+      "hi": [
+        -275,
+        -292,
+        1345
+      ],
+      "material": "case",
+      "parent": null,
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    },
+    {
+      "id": "pocket_end_return_275",
+      "lo": [
+        275,
+        -313,
+        1312
+      ],
+      "hi": [
+        278,
+        -292,
+        1345
+      ],
+      "material": "case",
+      "parent": null,
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    },
+    {
+      "id": "pocket_floor_lip",
+      "lo": [
+        -273,
+        -313.5,
+        1309.6
+      ],
+      "hi": [
+        273,
+        -292,
+        1310.8
+      ],
+      "material": "silver",
+      "parent": "door_main",
+      "bevel_mm": 0.3,
+      "scope": "exterior"
+    },
+    {
+      "id": "right_hinge_shoe_18",
+      "lo": [
+        282,
+        -278,
+        18
+      ],
+      "hi": [
+        299,
+        -250,
+        21
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.7,
+      "scope": "exterior"
+    },
+    {
+      "id": "right_hinge_shoe_1308",
+      "lo": [
+        282,
+        -278,
+        1308
+      ],
+      "hi": [
+        299,
+        -250,
+        1311
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.7,
+      "scope": "exterior"
+    },
+    {
+      "id": "door_left_edge_highlight",
+      "lo": [
+        -298.6,
+        -314.45,
+        28
+      ],
+      "hi": [
+        -297.9,
+        -313.9,
+        1302
+      ],
+      "material": "metal",
+      "parent": "door_main",
+      "bevel_mm": 0.2,
+      "scope": "exterior"
+    }
+  ],
+  "editable_graphics": [
+    "control_brand",
+    "control_lg",
+    "control_defrost",
+    "control_fast",
+    "control_temperature",
+    "control_digits",
+    "control_celsius"
+  ],
+  "source_action_count": 8,
+  "clip_count": 8,
+  "manufacturer_max_angle_verified": false,
+  "official_envelopes_mm": {
+    "closed_depth": 629,
+    "without_rear": 599,
+    "swept_depth_F": 1160,
+    "open_width_G": 1025
+  },
+  "assumptions": [
+    "Fixed pivot/135 software cap calibrated to F/G but neither is factory hinge/angle data",
+    "All runner lengths, latch guards, profiles, internal depths and material colors reconstructed",
+    "No automatic ice, door baskets, KnockOn, MagicSpace or interior LEDs added",
+    "Ordinary drawer pull differs from documented release/clockwise service removal"
+  ]
+}
