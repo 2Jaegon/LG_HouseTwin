@@ -30,7 +30,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/blender/A202.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/web/A202.glb"
       ],
-      "status": "not_started"
+      "status": "web_assets_ready_full_browser_review_blocked"
     },
     {
       "sku": "A202W.AKOR",
@@ -42,7 +42,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/blender/A202.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/web/A202.glb"
       ],
-      "status": "not_started"
+      "status": "web_assets_ready_full_browser_review_blocked"
     },
     {
       "sku": "B053S14.AKOR",

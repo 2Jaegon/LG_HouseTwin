@@ -8,6 +8,7 @@ for test in ['blend-reopen','fusion-reopen','clearance-review','motion-regressio
 assert len(list((m/'web').glob('*.glb')))==4
 txt=(s/'integration/README-KO.md').read_text('utf8').replace('A202S','A202W').replace('viewer/a202.html','viewer/a202w.html')
 txt+='\nA202W는 공식 사진·규격·기능과 동일한 b77 원본을 확인한 공통 형상 색상 파생본입니다.\nA202S f5011d6에서 보완한 형상을 이어받았고, 화이트 에나멜/본체 PBR을 별도로 적용했습니다.\n형상 재사용과 원본 해시는 metadata/lineage.json에 기록했습니다. SDK 동작 계약은 공통입니다.\n화이트 외장은 비금속 재질이며 색·광택은 공식 사진 추정값입니다.\n'
+txt=txt.replace('control.setDoor(125, {animate:true});','control.setDoor(125); // Initial individual pull: open door immediately first.')
 (m/'integration/README-KO.md').write_text(txt,'utf8')
 (m/'README-KO.md').write_text('''# A202W.AKOR — 슈퍼화이트
 

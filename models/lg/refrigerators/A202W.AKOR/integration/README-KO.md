@@ -20,12 +20,18 @@ const asset = await loader.loadAsync('./A202W-interactive.glb');
 const instance = asset.scene.clone(true);
 scene.add(instance);
 const control = createA202Controller(instance, spec);
-control.setDoor(125, {animate:true});
+control.setDoor(125); // 초기 개별 조작 예시: 문을 먼저 즉시 엽니다.
 // 문이 임시 허용각100° 이상 열린 뒤 개별 서랍을 인출합니다.
 control.setDrawer('drawer_freezer_2', 1, {animate:true});
 // 렌더 프레임마다 호출
 control.update(clock.getDelta());
 ```
+
+문부터 서랍까지 순서대로 애니메이션하려면
+`control.openAll({pullDrawers:true,animate:true})`를 사용하세요.
+`setDoor(...,{animate:true})` 직후 개별 `setDrawer()`를 호출하면 아직 문이
+허용각에 도달하지 않아 가드가 거부할 수 있습니다. 개별 UI에서는
+`snapshot().door_deg >= 100`을 확인한 후 서랍 버튼을 활성화하세요.
 
 개별 제어는 문0..135° 절대값, 서랍0..1 비율입니다. 누적 각도 입력으로360°를
 계속 더하지 않습니다. 문은 우측 고정 축 주위로 열립니다. 이 축과135°는

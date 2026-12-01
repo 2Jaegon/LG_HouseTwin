@@ -1,0 +1,39 @@
+{
+  "source_glb": "web/A202W-interactive.glb",
+  "source_sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47",
+  "door_deg": 125,
+  "poses": [
+    {
+      "image": "ice-detail.png",
+      "drawer": "drawer_ice",
+      "travel_m": 0.22,
+      "camera": [
+        -1.1,
+        -2.0,
+        2.3
+      ],
+      "target": [
+        0,
+        -0.2,
+        1.2
+      ]
+    },
+    {
+      "image": "bottom-detail.png",
+      "drawer": "drawer_freezer_6",
+      "travel_m": 0.245,
+      "camera": [
+        -0.9,
+        -1.8,
+        1.0
+      ],
+      "target": [
+        0,
+        -0.2,
+        0.28
+      ]
+    }
+  ],
+  "source_file_unchanged_during_render": true,
+  "geometry_changes": false
+}

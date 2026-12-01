@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/A202W-drawers-open.glb",
+  "source_sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8",
+  "views": [
+    "front",
+    "threequarter"
+  ],
+  "lighting": "neutral white world,3 area lights, comparison-only black reflection card",
+  "samples": 64,
+  "denoising": false,
+  "resolution": [
+    720,
+    720
+  ],
+  "baked_product_lighting": false,
+  "source_file_unchanged_during_render": true
+}

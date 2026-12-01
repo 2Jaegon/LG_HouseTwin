@@ -422,12 +422,12 @@
       "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json"
     },
     "A202W.AKOR": {
-      "status": "white_variant_sources_and_bounded_motion_saved_final_review_WIP",
+      "status": "web_assets_ready_full_browser_review_blocked",
       "complete": false,
       "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "active_work": false,
+      "closed_score": 91.25,
+      "open_score": 90.0,
       "physical_accuracy_percent": null,
       "dimensions_mm": [
         600,
@@ -435,13 +435,57 @@
         629
       ],
       "remaining": [
-        "Final own W open/drawer detail photo comparison and portable developer package",
-        "Actual r160 UI blocked by browser URL-confidence policy; do not retry UI in this turn",
-        "Manufacturer maximum angle/strokes remain unconfirmed"
+        "Actual r160 UI blocked: browser bridge failed and Windows URL-confidence policy stopped navigation",
+        "Official maximum door angle unconfirmed;135deg software cap and125deg photo pose",
+        "All drawer275/245/220mm strokes and100deg guard are provisional",
+        "Fixed pivot, hinge-side relief and liner return are reconstructed, not manufacturer linkage/sections",
+        "Small radii, material colors/gloss/alpha, hidden ice-form count/grid remain photo estimates"
       ],
-      "next_resume": "Finish independent actual-GLB reference review and package in current request; preserve explicit pending UI gate",
+      "next_resume": "Review saved W GLB in actual r160 after UI access is available; visible source/material work is complete. Next untouched model B053S14.AKOR.",
       "lineage": "models/lg/refrigerators/A202W.AKOR/metadata/lineage.json",
-      "last_completed_stage": "Explicit verified geometry derivation, white source appearance/PBR, four actual GLBs;275 source bounds and r160 serialized motions passed"
+      "last_completed_stage": "White variant source/PBR WIP finished; own9 actual GLB reference views and source/r160 file checks archived",
+      "source_modeling_complete": true,
+      "visual_review_complete": true,
+      "official_factory_data_complete": false,
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.blend",
+          "bytes": 847671,
+          "sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38"
+        },
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.f3d",
+          "bytes": 3163893,
+          "sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566"
+        },
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.step",
+          "bytes": 5578394,
+          "sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8"
+        },
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-closed.glb",
+          "bytes": 4437912,
+          "sha256": "b45fe76bfbc5734950a993a40e7f98016c41cf6b288179f61d41e518f4368a11"
+        },
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-drawers-open.glb",
+          "bytes": 4438224,
+          "sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8"
+        },
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-interactive.glb",
+          "bytes": 4443276,
+          "sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
+        },
+        {
+          "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-open.glb",
+          "bytes": 4438100,
+          "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
+        }
+      ],
+      "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json"
     }
   },
   "active_model": "A202W.AKOR",

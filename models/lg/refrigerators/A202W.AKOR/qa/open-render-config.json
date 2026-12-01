@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/A202W-open.glb",
+  "source_sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5",
+  "views": [
+    "front",
+    "threequarter"
+  ],
+  "lighting": "neutral white world,3 area lights, comparison-only black reflection card",
+  "samples": 64,
+  "denoising": false,
+  "resolution": [
+    720,
+    720
+  ],
+  "baked_product_lighting": false,
+  "source_file_unchanged_during_render": true
+}

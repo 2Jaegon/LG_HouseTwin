@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "delivery_complete": false,
+  "source_modeling_complete": true,
+  "visual_review_complete": true,
+  "official_factory_data_complete": false,
+  "actual_r160_UI_verified": false,
+  "programmatic_r160_verified": true,
+  "current_source_hashes_verified": true,
+  "current_render_asset_hashes_verified": true,
+  "baseline_original_hashes_preserved": true,
+  "geometry_parent_hashes_preserved": true,
+  "explicit_common_geometry_variant": true,
+  "reference_scores": {
+    "closed": 91.25,
+    "open": 90.0
+  },
+  "physical_accuracy_percent": null,
+  "unconfirmed": [
+    "Official maximum door angle unconfirmed;135deg software cap and125deg photo pose",
+    "All drawer275/245/220mm strokes and100deg guard are provisional",
+    "Fixed pivot, hinge-side relief and liner return are reconstructed, not manufacturer linkage/sections",
+    "Small radii, material colors/gloss/alpha, hidden ice-form count/grid remain photo estimates"
+  ],
+  "actual_interactive_sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
+}

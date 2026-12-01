@@ -1,0 +1,18 @@
+{
+  "official_max_angle_deg": null,
+  "software_door_cap_deg": 135,
+  "photo_pose_deg": 125,
+  "software_drawer_caps_mm": {
+    "regular": 275,
+    "bottom": 245,
+    "ice": 220
+  },
+  "minimum_door_for_pull_deg": 100,
+  "factory_motion_verified": false,
+  "items": [
+    "Official maximum door angle unconfirmed;135deg software cap and125deg photo pose",
+    "All drawer275/245/220mm strokes and100deg guard are provisional",
+    "Fixed pivot, hinge-side relief and liner return are reconstructed, not manufacturer linkage/sections",
+    "Small radii, material colors/gloss/alpha, hidden ice-form count/grid remain photo estimates"
+  ]
+}

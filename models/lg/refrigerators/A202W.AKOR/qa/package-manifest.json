@@ -1,0 +1,399 @@
+{
+  "package": "output/lg-fridge-refined-20261201/A202W-web-handoff.zip",
+  "delivery_status": "web_assets_ready_full_browser_review_blocked",
+  "bytes": 18080281,
+  "sha256": "554e5c1518ac7c636674b431ff198bc294f8d2ddc4c1752ae27d71b5c91aa5ad",
+  "entries": 79,
+  "all_entries_verified": true,
+  "three_revision": 160,
+  "external_GLB_image_buffer_dependencies": false,
+  "baseline_or_full_reference_zip_included": false,
+  "ZIP_committed_to_Git": false,
+  "files": [
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/README-KO.md",
+      "bytes": 1995,
+      "sha256": "d50b154033ab8852ebe50ecfdd653ff124540e07bdc37e252ab54da0e63ce95a"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/integration/README-KO.md",
+      "bytes": 6290,
+      "sha256": "757d32b7b79d529159f3ff013cb3d01af099256f8f4c0fb8bf52aa16a30fcfc2"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/integration/a202-controller.mjs",
+      "bytes": 3449,
+      "sha256": "5ca05cb83b8dec88b2bd306cdbb286a83b4d4f37a37b72663ff6fdfe5ee6ff66"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json",
+      "bytes": 2039,
+      "sha256": "df072e0cc8f4dd8fb60127b568c5d8c25b0c8c0467a8ac3e4ae426ddb2fc30fb"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/metadata/parts-motion.json",
+      "bytes": 303858,
+      "sha256": "e98f05c605db605b714024309f3e52f09bb8793fad8b017beeeb94b405ed128d"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/metadata/materials.json",
+      "bytes": 2099,
+      "sha256": "94d4e6efc489cf8426220af204287098cff3f8eca74b806719d8ba037e250502"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/metadata/unconfirmed.json",
+      "bytes": 657,
+      "sha256": "912e01c0c4dae36791c20c974c572e6126987939811c64a02c512506254e09d9"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/metadata/lineage.json",
+      "bytes": 2878,
+      "sha256": "1f9d640d49b93c0295ab349a565b703c489de8b8b5443cacb1208202d50e8a2c"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/sources.json",
+      "bytes": 10412,
+      "sha256": "7c1ad53dcc660bf052929311202a6cb18b78692310834441e108aed3c1b21e11"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/REVIEW-KO.md",
+      "bytes": 1933,
+      "sha256": "7b9b1705d865776c8b4e9f05e88a8f942c1d3b2a0197afbb3ffcb9ed2a3b78ca"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/A202W-20230912.pdf",
+      "bytes": 2219205,
+      "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/checklist.json",
+      "bytes": 15918,
+      "sha256": "dff29b466a832d20c0efadd54cd85d61bea3681cbdeeab9dbb9dfa61d3a690be"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/viewer-review.json",
+      "bytes": 1783,
+      "sha256": "84765867d484d2c513539b71d06ad1c61396518514a83d55d853f4802e4fae26"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/delivery-audit.json",
+      "bytes": 1081,
+      "sha256": "223f7ddf7bed3505eb5d94c6125cd2b8b9850d7f323946b51bb65d57ac9a34c7"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/blend-reopen.json",
+      "bytes": 406,
+      "sha256": "1eb808532309fa573693712b17a06107a277daeec040ddc5e0e5dbf5c272080f"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/fusion-reopen.json",
+      "bytes": 512,
+      "sha256": "4f3a647752884cbb20f7ac14661bdd7158e8e02aa7b2962b08a342a98906db63"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/clearance-review.json",
+      "bytes": 2027,
+      "sha256": "908b2fefd6c824806c2207978f619eec58d4e6b89d0de37a7ab70f3542e77238"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/motion-regression.json",
+      "bytes": 1695,
+      "sha256": "7d1050d24ffde569c6f29488c4d408bbb600ceb629d8e47eba80132227dd2954"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/http-dependencies.json",
+      "bytes": 2648,
+      "sha256": "c534f612ade9724e4b06931bd6e47ac3b86004e284ab20d40f70fd129e268de5"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.f3d",
+      "bytes": 3163893,
+      "sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.step",
+      "bytes": 5578394,
+      "sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.blend",
+      "bytes": 847671,
+      "sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-closed.glb",
+      "bytes": 4437912,
+      "sha256": "b45fe76bfbc5734950a993a40e7f98016c41cf6b288179f61d41e518f4368a11"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-open.glb",
+      "bytes": 4438100,
+      "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-drawers-open.glb",
+      "bytes": 4438224,
+      "sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-interactive.glb",
+      "bytes": 4443276,
+      "sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/closed-front.png",
+      "bytes": 384839,
+      "sha256": "f7b05ccb1e73f7c0792bbc855ef2ecf367019ebe9b9eee57596b9993a724d33a"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/closed-side.png",
+      "bytes": 384657,
+      "sha256": "2f65f5ebfe93bc6c814957284512957b8d5bb5d92690c69edcfb05d90118d9ea"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/closed-threequarter.png",
+      "bytes": 401955,
+      "sha256": "6cd637ad6553ed5ee1d7b314a812defb57ba2f06d4500d2d0d71a31daeea573b"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/open-front.png",
+      "bytes": 524951,
+      "sha256": "bea170f322efaf90f9c4aa6c2d17d8d128fa9190d83c759b8a5edef454cfc141"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/open-threequarter.png",
+      "bytes": 501968,
+      "sha256": "8bf77b5c25ec5d0469ad2af43f12a6cd7f962ad228774681ceb17be79de5c141"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/drawers-open-front.png",
+      "bytes": 494726,
+      "sha256": "5a249c8b3c8ff3921ee29e6c34abd1c87e7b8cff560a676d7e0ca35c3bded0b5"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/drawers-open-threequarter.png",
+      "bytes": 517109,
+      "sha256": "9c50432e07540f8917ff6cbbdc5e0760b44c12df8d7db7da849891acb01b4a83"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/ice-detail.png",
+      "bytes": 472469,
+      "sha256": "8ebdca8553ae34d9e85cc688d7e02f03380b3918f317ec2fb5b19da8cd4422fa"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/bottom-detail.png",
+      "bytes": 558163,
+      "sha256": "07304b9fac5a141f05bca9142d71f0c99ce55b8757165c936b2616c00d616dbe"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/closed-render-config.json",
+      "bytes": 461,
+      "sha256": "f0bd44a5d8b8d20d124a41e1d2cf8c10dc7323f86838012e8f9e24fe2931bca6"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/open-render-config.json",
+      "bytes": 446,
+      "sha256": "53ad26108315f2639769f42d4b2e112ba7fd72e7071b819dc9bf8ee954d2701a"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/drawers-open-render-config.json",
+      "bytes": 454,
+      "sha256": "565ac21be43a8cabbf3cc39d7294a773f731c5619e4bd929bbbcf5c5f6f0066e"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/drawer-detail-render-config.json",
+      "bytes": 757,
+      "sha256": "221b65a44cd446c496ae1ee01dd1b60e5a40d6ee5554af1474ae89da8762dae7"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/qa/browser-blocker.json",
+      "bytes": 842,
+      "sha256": "c100e109a551cc76d322e06a011e73cff19f02d403e6617581a79a79e4f45f05"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/00_medium-interior01.jpg",
+      "bytes": 16736,
+      "sha256": "5ce0ff67d3ddfb0074aec1bae59e91d6fcf36dda09b65bdc803bf88fcc04878b"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/01_medium01.jpg",
+      "bytes": 4630,
+      "sha256": "47f874455571e8086befe5270899c9ba502523e31ca333fb35bb00c6971f669f"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/02_medium02.jpg",
+      "bytes": 8866,
+      "sha256": "7cb5a49bf1d0dc6ca46018fed563b784ab404b28ab28948403bfefd7540ecbe3"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/03_medium03.jpg",
+      "bytes": 20192,
+      "sha256": "b098a1066ccf753a75f1790db3354e1d942385f0814c03aa3ee5ba9b1982f7bb"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/04_medium04.jpg",
+      "bytes": 28128,
+      "sha256": "110a4f62e61a244bd9c37f6b1405b6e01350f22bf0597ccefe7a2f5e91d09775"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/05_medium05.jpg",
+      "bytes": 29170,
+      "sha256": "bf27b9c03eda1b2b6f9004e6deb29f086ab5d7ffbcc90c77aa975c8b9cd0850e"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/06_medium06.jpg",
+      "bytes": 38624,
+      "sha256": "bb43236cbe15136d324d52d11a3319e13f6c200ead8bb307cf8453a943c79df7"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/gallery/07_a202w.akor_2p.jpg",
+      "bytes": 9382,
+      "sha256": "6973b7cc865952cdade2f89f035adbb7c074de5ac4a36defe1a98771c1ae4d2f"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00031513_r4/safety_instructions_3_2.png",
+      "bytes": 30252,
+      "sha256": "2d1f2891ad49c35de8be21b38c4fb6ae00ecb1099b476472891cabbe6dc776a8"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00031836_r6/installation_height.png",
+      "bytes": 22589,
+      "sha256": "ed8b492b55fb502d3d0b003e43f55c40a352712556d14891bce208a43f519290"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00084673_r1/operation_using_the_ice_tray_1.png",
+      "bytes": 18927,
+      "sha256": "f3123455a19b84aaa1a30f65a5de0c1caab5558924e0dba27f131ab31fd52af1"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100589_r1/freezer_only_exterior_interior-01.svg",
+      "bytes": 74600,
+      "sha256": "169b5b86ba284bfa23aa0ab921e14848e7f7038334819816d3cb4e0803d64fc5"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100590_r1/control_panel.svg",
+      "bytes": 479219,
+      "sha256": "523ab9072b20113719f5e7b34ada277111390247e391bb4089d1a5d2eacdfb64"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100603_r1/dimensions.svg",
+      "bytes": 438090,
+      "sha256": "f75b0fc6b429fa0a3cf81e29b12b31c87ec91c5ea3f1378e1db5ddd29a951cdb"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100614_r2/removing_drawer_1.svg",
+      "bytes": 444135,
+      "sha256": "7332ff73ae29ef4acdd6a7956df5287ba27cdfba7ecd6b3f46c777d9bdaa5b48"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100614_r2/removing_drawer_2.svg",
+      "bytes": 340948,
+      "sha256": "926ca46cf1fcaf8dab20548655ced1d3442a4584c33b1c2395bf7e99f41d6ff2"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100614_r2/removing_drawer_3.svg",
+      "bytes": 472870,
+      "sha256": "642e3e6c070d1cedc2c8f6cb544c6264d1c364ffa84036a1c19b02f8b368a9c0"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100614_r2/removing_drawer_4.svg",
+      "bytes": 345844,
+      "sha256": "54b020a377c543175a48d8f90f64dc1ab61f483e6c605d7e981cc5372f17132f"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/t_00100614_r2/removing_drawer_5.svg",
+      "bytes": 371771,
+      "sha256": "2fb918fe735513706006bb775db99bece7b5bbdab32dabdd8e2dd517156dab8f"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_10.html",
+      "bytes": 1515,
+      "sha256": "b0cd1b9fb429eb9148074bb9089dd88c9c74a57814076a2edc36eec1a18e8f95"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_13.html",
+      "bytes": 3261,
+      "sha256": "d09d38a78918a0020399c97ab04f55ddea9e3d0092172ed06944fca1cba4ef39"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_14.html",
+      "bytes": 2524,
+      "sha256": "9a8d13d7f943546a11fe71d4254a073aa76f028bb4e2d12c4d39019f7aa9189e"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_15.html",
+      "bytes": 2296,
+      "sha256": "d5416949847f9f0ef1913db1ec2f5e5f70cf0c4aebb09b13da17c8b5daa527d4"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_2.html",
+      "bytes": 2753,
+      "sha256": "8804a5660b01e3655b8a59d24bb7fa91480332f6145652987c08ea930da960e1"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_21.html",
+      "bytes": 2266,
+      "sha256": "81533c9959e12a25a4f8fc3d1350d9b2507ef392d53fb92f71ceb8ec704c3157"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_22.html",
+      "bytes": 2813,
+      "sha256": "6edf46b6c900f3bd1ba4cc2e3c133bf233c8e5ba43365f02b9751c4ef8669c6b"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_25.html",
+      "bytes": 1229,
+      "sha256": "5c584092b843efbd01557be258d244d2f94fb598cb00fc1a16cbf4ea3ed1e501"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/references/manual/online/topics/topic_8.html",
+      "bytes": 976,
+      "sha256": "dd4f35134255a6ea88b749d12fb85e81d06777fcd1aecc73d1a53d9d0df1453d"
+    },
+    {
+      "path": "tools/modeling/serve_viewer.py",
+      "bytes": 1172,
+      "sha256": "e67952074914f09e709a9033f1bc3de163af0af0b813ca61859d5f314de7e239"
+    },
+    {
+      "path": "tools/modeling/viewer/a202w.html",
+      "bytes": 7483,
+      "sha256": "7d90e210ee85865aff40310f8c1ee8017442bbd983048005cd55e60927fb7bac"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/package.json",
+      "bytes": 3997,
+      "sha256": "f0392af130d7a636b1ebf086509ae2d71d69a3d89e93b2e081c1b556b94dc266"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3735,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    }
+  ]
+}

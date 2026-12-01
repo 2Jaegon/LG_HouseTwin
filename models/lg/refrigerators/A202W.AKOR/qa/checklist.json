@@ -11,8 +11,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W spec/dimension07/manual15 vs actual GLB:600x1383x629.17mm; E599.17 within1mm."
     },
     {
       "id": "closed.1.2",
@@ -24,8 +24,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W gallery01/02 vs own closed-front/threequarter: continuous panel and narrow fixed upper control/pocket header."
     },
     {
       "id": "closed.1.3",
@@ -37,8 +37,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W01/02: recessed top grip and moving lower lip visible on actual exported geometry."
     },
     {
       "id": "closed.1.4",
@@ -50,8 +50,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "W02 and own side view:600/629/599 envelope and rear30 preserved; adjustment-foot contour remains simplified."
     },
     {
       "id": "closed.2.1",
@@ -63,8 +63,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W03/05 corroborate one right-hinged main door; correct unsplit outer panel and internal drawers."
     },
     {
       "id": "closed.2.2",
@@ -76,8 +76,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W01/02 vs own closed views: actual pocket depth/black return/upper ends/lower moving lip."
     },
     {
       "id": "closed.2.3",
@@ -89,8 +89,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W01/manual11: fixed black control strip, light header and separate display/button groups."
     },
     {
       "id": "closed.2.4",
@@ -102,8 +102,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W02/03: separated perimeter, thin returns and hinge ends present; relevant parts parented to door."
     },
     {
       "id": "closed.3.1",
@@ -115,8 +115,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W01/manual11 vs actual front: defrost/fast-freeze/temperature controls and -22 display."
     },
     {
       "id": "closed.3.2",
@@ -128,8 +128,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "W01: editable LG/electrocool and tiny labels retained; exact factory logo curves/typography simplified."
     },
     {
       "id": "closed.3.3",
@@ -141,8 +141,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W03/05 vs open/closed actual files: hollow gasket and top/bottom return structure."
     },
     {
       "id": "closed.3.4",
@@ -154,8 +154,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W01/02 vs own white renders: nonmetallic white door and white case, distinct dark grip/control/gasket."
     },
     {
       "id": "closed.4.1",
@@ -167,8 +167,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "W01/02 vs own threequarter: glossy white response achieved; coating roughness/color/gradient are lighting-dependent photo estimates."
     },
     {
       "id": "closed.4.2",
@@ -180,8 +180,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W02 vs own side: white matte case, dark grip/gasket and dark feet remain separated."
     },
     {
       "id": "closed.4.3",
@@ -193,8 +193,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W01/02: control black/marks, enamel panel and grip plastics use separate materials."
     },
     {
       "id": "closed.4.4",
@@ -206,8 +206,8 @@
         "references/gallery/02_medium02.jpg",
         "references/gallery/07_a202w.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "Own actual GLB reimported closed views: no studio reflections baked into product surfaces; dynamic lighting."
     },
     {
       "id": "open.1.1",
@@ -218,8 +218,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W spec and03/05 vs own open-front:6 clear freezer drawers plus opaque top ice tier."
     },
     {
       "id": "open.1.2",
@@ -230,8 +230,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W03/05 vs own open views:5 regular tiers and taller bottom drawer with separate supports/gaps."
     },
     {
       "id": "open.1.3",
@@ -242,8 +242,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W03/manual12 vs own ice detail: separate opaque bin and illustrative manual ice forms; hidden quantity/grid unconfirmed."
     },
     {
       "id": "open.1.4",
@@ -254,8 +254,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "Own open views and GLB rays: hollow case/white stepped liner/back/floor/supports, no solid placeholder."
     },
     {
       "id": "open.2.1",
@@ -266,8 +266,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "W03/05 vs own open/drawer detail: rounded white frames and scooped clear fronts; integrated 3D grip curvature remains simplified."
     },
     {
       "id": "open.2.2",
@@ -278,8 +278,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "Own actual drawer pulls/detail: separate floor/back/tapered sides/rims and shorter bottom depth."
     },
     {
       "id": "open.2.3",
@@ -290,8 +290,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W03/05 vs own open: plain white door,5 relief bands and perimeter seal; no unsupported door baskets."
     },
     {
       "id": "open.2.4",
@@ -302,8 +302,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "W05/manual11-12: raised texture, guides/tabs present; tiny latch/service hardware and emboss count remain simplified."
     },
     {
       "id": "open.3.1",
@@ -314,8 +314,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W actual r160 parse/controller/clips: correct right hinge, bounded0..135, positive opening sign and temporary stop/axis labels."
     },
     {
       "id": "open.3.2",
@@ -326,8 +326,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W actual r160 regression:7 independent bounded drawer pulls,8 clips with zero starts and quarter-time samples."
     },
     {
       "id": "open.3.3",
@@ -338,8 +338,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W actual file checks: intermediate67.5deg, combined states, independent instances and retained root placement/yaw."
     },
     {
       "id": "open.3.4",
@@ -350,8 +350,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W controller tests: guard and auto-retraction pass; animated door holds100 until drawers retract.275/245/220mm and guard explicitly temporary."
     },
     {
       "id": "open.4.1",
@@ -362,8 +362,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W03/05 vs own open/pull renders: clear blue-grey fronts/rims differ from opaque white liner/ice bin. Alpha is rendering approximation."
     },
     {
       "id": "open.4.2",
@@ -374,8 +374,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 1,
+      "evidence": "W02/05 vs own open: white exterior/liner, dark gaps/gasket and grey clear plastic. No invented interior LED."
     },
     {
       "id": "open.4.3",
@@ -386,8 +386,8 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "W manual11/12 vs own details: controls/ice forms present; tiny food marks and unseen tray grid are illustrative."
     },
     {
       "id": "open.4.4",
@@ -398,26 +398,28 @@
         "references/gallery/03_medium03.jpg",
         "references/gallery/05_medium05.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "A202W actual modified file not reviewed yet"
+      "fulfillment": 0.5,
+      "evidence": "Nine own actual exported-GLB reimport renders and r160 programmatic/HTTP checks pass. Actual browser load/control review blocked by URL-confidence policy; not approved."
     }
   ],
   "scores": {
-    "closed": null,
-    "open": null
+    "closed": 91.25,
+    "open": 90.0
   },
   "target_each": 90,
   "physical_accuracy_percent": null,
   "hard_gates": {
-    "exact_sku": false,
-    "dimensions_1mm": false,
-    "editable_source_reopen": false,
-    "CAD_Blend_GLb_shared_bounds": false,
-    "correct_motion_types": false,
+    "exact_sku": true,
+    "dimensions_1mm": true,
+    "editable_source_reopen": true,
+    "CAD_Blend_GLb_shared_bounds": true,
+    "correct_motion_types": true,
     "actual_r160_viewer": false,
-    "closed_visual90": false,
-    "open_visual90": false
+    "closed_visual90": true,
+    "open_visual90": true
   },
-  "status": "WIP references frozen before variant material edits",
-  "sku": "A202W.AKOR"
+  "status": "Reference targets passed, actual browser gate blocked; final interaction approval withheld",
+  "sku": "A202W.AKOR",
+  "rubric_criteria_weights_photos_unchanged_from": "9534f5bdfbaf5b4fdc67e0357fce00a29c26f59f",
+  "method": "Frozen32 items fulfilled1/partial0.5/unreviewed0; independent W observations, not physical accuracy"
 }
