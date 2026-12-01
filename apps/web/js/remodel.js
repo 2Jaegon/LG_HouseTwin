@@ -2791,10 +2791,10 @@ export async function customer(pid) {
       d.open = hoodOpen.has(d.dataset.sec);
       d.addEventListener("toggle", () => { if (d.open) hoodOpen.add(d.dataset.sec); else hoodOpen.delete(d.dataset.sec); });
     });
-    const url = `/api/projects/${pid}/cooktops/${x.placement_id}`;
+    const cook = `projects/${pid}/cooktops/${x.placement_id}`;
     wireHoodCard(box, plan, {
-      patch: (body) => cabCall(() => api(`${url}/install`, { method: "PATCH", body: JSON.stringify(body) })),
-      add: (use) => cabCall(() => post(`${url}/hood`, use ? { use } : {}), use ? "이 후드를 인덕션의 후드로 정했어요" : "후드를 놓았어요"),
+      patch: (body) => cabCall(() => api(`/api/${cook}/install`, { method: "PATCH", body: JSON.stringify(body) })),
+      add: (use) => cabCall(() => post(`/api/${cook}/hood`, use ? { use } : {}), use ? "이 후드를 인덕션의 후드로 정했어요" : "후드를 놓았어요"),
       hide: () => { hideCand = !hideCand; try { localStorage.setItem(CAND_KEY, hideCand ? "1" : "0"); } catch { /* 이번만 적용 */ } draw(); renderInspector(); },
       look: (id) => focusPlacement(id),
     });
