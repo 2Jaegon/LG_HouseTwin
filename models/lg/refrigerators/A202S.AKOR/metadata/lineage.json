@@ -1,0 +1,27 @@
+{
+  "sku": "A202S.AKOR",
+  "selected_source": "continuation-b77-series02 / A202-b77",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/A202S.AKOR/source/baseline/A202.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.f3d",
+      "sha256": "05696f380863e6bfc6b8bfdafb0980f6de3a3fd05441a02bc5d49af5293601d0"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/A202S.AKOR/source/baseline/A202.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/cad/A202.step",
+      "sha256": "359d364ecb8ecc3ca2f7a85a5e1ecb6d1076419b4db23395ad6216b06eb38a91"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/A202S.AKOR/source/baseline/A202.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/blender/A202.blend",
+      "sha256": "f8cd6b295181f8a1eef2541357e8ccd5f0af47426debd1f6af119cb2cb49569c"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/A202S.AKOR/source/baseline/A202.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b77/freestanding/A202/web/A202.glb",
+      "sha256": "aa62e8fcf5b8fb3080f0698d3e0b2bd31c2fec9fb956668768f0e52f2f7b5134"
+    }
+  ],
+  "input_handoff_preserved": true
+}

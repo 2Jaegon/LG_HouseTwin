@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "branch": "jiyeonson",
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
@@ -353,8 +353,31 @@
         }
       ],
       "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json"
+    },
+    "A202S.AKOR": {
+      "status": "reference_review_and_original_inspection_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "baseline_revision": "continuation-b77-series02",
+      "dimensions_mm": [
+        600,
+        1383,
+        629
+      ],
+      "remaining": [
+        "Modify actual closed original, including CAD parity for legacy BLEND exterior details",
+        "Add hollow liner, six transparent drawers and opaque ice-storage tier",
+        "Bounded right door/seven drawer animation and SDK",
+        "Actual exported GLB renders, fixed rubric, r160 interaction review and developer package"
+      ],
+      "next_resume": "Continue all WIP in this request; provisional door135 and all strokes remain clearly temporary. Browser bridge unavailable at intake, retry at final verification.",
+      "lineage": "models/lg/refrigerators/A202S.AKOR/metadata/lineage.json"
     }
   },
-  "active_model": "P606GBB092.CKOR",
+  "active_model": "A202S.AKOR",
   "workflow_preference": "Finish WIP through final review and handoff in the same request; save every meaningful stage."
 }

@@ -7,3 +7,5 @@ models/lg/refrigerators/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/**/*.png filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/**/references/**/*.svg -text
 models/lg/refrigerators/P606GBB092.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/A202S.AKOR/references/manual/online/res/fig/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/A202S.AKOR/integration/*.mjs text eol=lf

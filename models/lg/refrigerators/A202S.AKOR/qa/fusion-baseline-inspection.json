@@ -1,0 +1,259 @@
+{
+  "parameters": [
+    {
+      "name": "product_width",
+      "expression": "600 mm",
+      "value": 60.0,
+      "unit": "mm"
+    },
+    {
+      "name": "product_height",
+      "expression": "1383 mm",
+      "value": 138.3,
+      "unit": "mm"
+    },
+    {
+      "name": "product_depth",
+      "expression": "629 mm",
+      "value": 62.900000000000006,
+      "unit": "mm"
+    },
+    {
+      "name": "edge_r",
+      "expression": "0.8 mm",
+      "value": 0.08000000000000002,
+      "unit": "mm"
+    },
+    {
+      "name": "foot_h",
+      "expression": "20 mm",
+      "value": 2.0,
+      "unit": "mm"
+    },
+    {
+      "name": "door_t",
+      "expression": "52 mm",
+      "value": 5.2,
+      "unit": "mm"
+    },
+    {
+      "name": "gasket_t",
+      "expression": "2 mm",
+      "value": 0.2,
+      "unit": "mm"
+    },
+    {
+      "name": "hinge_h",
+      "expression": "72 mm",
+      "value": 7.2,
+      "unit": "mm"
+    },
+    {
+      "name": "door_bottom",
+      "expression": "20 mm",
+      "value": 2.0,
+      "unit": "mm"
+    },
+    {
+      "name": "rear_projection",
+      "expression": "30 mm",
+      "value": 3.0,
+      "unit": "mm"
+    },
+    {
+      "name": "pocket_width",
+      "expression": "product_width - 50 mm",
+      "value": 55.0,
+      "unit": "mm"
+    },
+    {
+      "name": "pocket_height",
+      "expression": "30 mm",
+      "value": 3.0,
+      "unit": "mm"
+    },
+    {
+      "name": "pocket_depth",
+      "expression": "22 mm",
+      "value": 2.2,
+      "unit": "mm"
+    },
+    {
+      "name": "control_height",
+      "expression": "29 mm",
+      "value": 2.9000000000000004,
+      "unit": "mm"
+    }
+  ],
+  "timeline_count": 85,
+  "bodies": [
+    {
+      "component": "BodyCase",
+      "body": "BodyCase",
+      "lo": [
+        -300.0,
+        -260.50000000000006,
+        20.0
+      ],
+      "hi": [
+        300.0,
+        284.49999999999994,
+        1311.0000000000002
+      ]
+    },
+    {
+      "component": "DoorSeal",
+      "body": "DoorSeal",
+      "lo": [
+        -298.0,
+        -262.50000000000006,
+        22.0
+      ],
+      "hi": [
+        298.0,
+        -260.50000000000006,
+        1309.0
+      ]
+    },
+    {
+      "component": "DoorPanel",
+      "body": "DoorPanel",
+      "lo": [
+        -299.0,
+        -314.5,
+        26.0
+      ],
+      "hi": [
+        299.0,
+        -262.50000000000006,
+        1304.0000000000005
+      ]
+    },
+    {
+      "component": "UpperPocketTrim",
+      "body": "UpperPocketTrim",
+      "lo": [
+        -299.0,
+        -314.5,
+        1304.0000000000005
+      ],
+      "hi": [
+        299.0,
+        -262.50000000000006,
+        1311.0000000000002
+      ]
+    },
+    {
+      "component": "LowerDoorTrim",
+      "body": "LowerDoorTrim",
+      "lo": [
+        -299.0,
+        -314.5,
+        20.0
+      ],
+      "hi": [
+        299.0,
+        -262.50000000000006,
+        26.0
+      ]
+    },
+    {
+      "component": "PocketShadow",
+      "body": "PocketShadow",
+      "lo": [
+        -281.0,
+        -270.50000000000006,
+        1310.1000000000001
+      ],
+      "hi": [
+        281.0,
+        -264.5,
+        1311.9000000000003
+      ]
+    },
+    {
+      "component": "TopCap",
+      "body": "TopCap",
+      "lo": [
+        -300.0,
+        -314.5,
+        1311.0000000000002
+      ],
+      "hi": [
+        300.0,
+        284.5,
+        1383.0
+      ]
+    },
+    {
+      "component": "Foot_-1_-1",
+      "body": "Foot_-1_-1",
+      "lo": [
+        -285.5,
+        -290.00000000000006,
+        0.0
+      ],
+      "hi": [
+        -264.5,
+        -269.0,
+        20.0
+      ]
+    },
+    {
+      "component": "Foot_-1_1",
+      "body": "Foot_-1_1",
+      "lo": [
+        -285.5,
+        269.0,
+        0.0
+      ],
+      "hi": [
+        -264.5,
+        290.00000000000006,
+        20.0
+      ]
+    },
+    {
+      "component": "Foot_1_-1",
+      "body": "Foot_1_-1",
+      "lo": [
+        264.5,
+        -290.00000000000006,
+        0.0
+      ],
+      "hi": [
+        285.5,
+        -269.0,
+        20.0
+      ]
+    },
+    {
+      "component": "Foot_1_1",
+      "body": "Foot_1_1",
+      "lo": [
+        264.5,
+        269.0,
+        0.0
+      ],
+      "hi": [
+        285.5,
+        290.00000000000006,
+        20.0
+      ]
+    },
+    {
+      "component": "LowerBodyRecess",
+      "body": "LowerBodyRecess",
+      "lo": [
+        -281.0,
+        -262.00000000000006,
+        20.0
+      ],
+      "hi": [
+        281.0,
+        -261.00000000000006,
+        30.0
+      ]
+    }
+  ]
+}

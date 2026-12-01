@@ -1,0 +1,265 @@
+{
+  "sku": "A202S.AKOR",
+  "accessed": "2026-12-01",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/a202s",
+  "support_url": "https://www.lge.co.kr/support/product-A202S",
+  "official_whd_mm": [
+    600,
+    1383,
+    629
+  ],
+  "official_door_max_deg": null,
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium-interior01.jpg",
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "sha256": "26fa3072df8e07d7fb7c7824070fea9ac07c3ad107be506fbc4e17e60d99c32f",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium01.jpg",
+      "path": "references/gallery/01_medium01.jpg",
+      "sha256": "d44c00e1a54e10458b884836cb45a7379d158f6b0050456e67ec36f891c6c42e",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium02.jpg",
+      "path": "references/gallery/02_medium02.jpg",
+      "sha256": "d1a1742584647b0d3d916111e187bb001ab84aac988335e6eb2ce94126bec8a7",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium03.jpg",
+      "path": "references/gallery/03_medium03.jpg",
+      "sha256": "1fc227f0f3919ba5000226459147fdf5f5262135236416ca747d2b45563d7d42",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium04.jpg",
+      "path": "references/gallery/04_medium04.jpg",
+      "sha256": "4ef21af807676d05c33ffe29aa36aae5d40d02990c0484def0829929862d9f07",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium05.jpg",
+      "path": "references/gallery/05_medium05.jpg",
+      "sha256": "832a60612ab5c6f03eaccb3c317dfcf5db5e5e8d3b1fda18a53da14b4a1e2ca4",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10059826/gallery/medium06.jpg",
+      "path": "references/gallery/06_medium06.jpg",
+      "sha256": "80fb836dd5955e3e72c7e58b5cab9d8efef4659ff74154ec365b9ea3cb76b26d",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/a202s.akor_2p.jpg",
+      "path": "references/gallery/07_a202s.akor_2p.jpg",
+      "sha256": "553eb6d25bc2e0b8cecbb0f2a19c286fa9ec20c4cc33dfc7673958a7c49a6249",
+      "review_status": "visually_reviewed"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "E794v6oUVdki3dfQRf3SzQ",
+      "applies_to_skus": [
+        "A202S.AKOR",
+        "A202W.AKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/E794v6oUVdki3dfQRf3SzQ.zip",
+      "bytes": 3501160,
+      "sha256": "2f08b5a0268e7b18d41de7ec744d9526caac3273c2924489eb34f6871d4c85b6",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "tmp/a202/online-manual.zip"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "TWci44kPqCpQvo02ORjA",
+      "applies_to_skus": [
+        "A202S.AKOR",
+        "A202W.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/TWci44kPqCpQvo02ORjA.pdf",
+      "bytes": 2219205,
+      "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/A202S-20230912.pdf"
+    }
+  ],
+  "online_manual_url": "https://gscs-manual.lge.com/CNZ/MFL69140222/ko-kr/main.html",
+  "full_manual_zip_committed": false,
+  "reference_content_review_complete": true,
+  "manual_pdf": {
+    "support_registered": "2023-09-12",
+    "part_no": "MFL69140222",
+    "revision": "Rev06_09082023",
+    "pages": 28,
+    "visually_reviewed_pages": [
+      1,
+      9,
+      11,
+      12,
+      15
+    ],
+    "text_reviewed_pages": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16
+    ],
+    "official_whd_mm": [
+      600,
+      1383,
+      629
+    ],
+    "manual15_envelope_table": {
+      "D": 30,
+      "E": 599,
+      "F": 1160,
+      "G": 1025
+    },
+    "numeric_max_angle_supplied": false
+  },
+  "online_manual": {
+    "support_registered": "2024-04-18",
+    "part_no": "MFL69140222",
+    "revision": "06",
+    "selected_topics": [
+      {
+        "path": "references/manual/online/topics/topic_10.html",
+        "title": "제품의 외부 및 내부",
+        "sha256": "b0cd1b9fb429eb9148074bb9089dd88c9c74a57814076a2edc36eec1a18e8f95",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00100589_r1/freezer_only_exterior_interior-01.svg",
+            "sha256": "169b5b86ba284bfa23aa0ab921e14848e7f7038334819816d3cb4e0803d64fc5"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_13.html",
+        "title": "제어창 사용하기",
+        "sha256": "d09d38a78918a0020399c97ab04f55ddea9e3d0092172ed06944fca1cba4ef39",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00100590_r1/control_panel.svg",
+            "sha256": "523ab9072b20113719f5e7b34ada277111390247e391bb4089d1a5d2eacdfb64"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_14.html",
+        "title": "서랍 분리/조립",
+        "sha256": "9a8d13d7f943546a11fe71d4254a073aa76f028bb4e2d12c4d39019f7aa9189e",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00100614_r2/removing_drawer_1.svg",
+            "sha256": "7332ff73ae29ef4acdd6a7956df5287ba27cdfba7ecd6b3f46c777d9bdaa5b48"
+          },
+          {
+            "path": "references/manual/online/res/fig/t_00100614_r2/removing_drawer_2.svg",
+            "sha256": "926ca46cf1fcaf8dab20548655ced1d3442a4584c33b1c2395bf7e99f41d6ff2"
+          },
+          {
+            "path": "references/manual/online/res/fig/t_00100614_r2/removing_drawer_3.svg",
+            "sha256": "642e3e6c070d1cedc2c8f6cb544c6264d1c364ffa84036a1c19b02f8b368a9c0"
+          },
+          {
+            "path": "references/manual/online/res/fig/t_00100614_r2/removing_drawer_4.svg",
+            "sha256": "54b020a377c543175a48d8f90f64dc1ab61f483e6c605d7e981cc5372f17132f"
+          },
+          {
+            "path": "references/manual/online/res/fig/t_00100614_r2/removing_drawer_5.svg",
+            "sha256": "2fb918fe735513706006bb775db99bece7b5bbdab32dabdd8e2dd517156dab8f"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_15.html",
+        "title": "아이스 트레이 사용하기",
+        "sha256": "d5416949847f9f0ef1913db1ec2f5e5f70cf0c4aebb09b13da17c8b5daa527d4",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00084673_r1/operation_using_the_ice_tray_1.png",
+            "sha256": "f3123455a19b84aaa1a30f65a5de0c1caab5558924e0dba27f131ab31fd52af1"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_2.html",
+        "title": "제품을 설치할 때",
+        "sha256": "8804a5660b01e3655b8a59d24bb7fa91480332f6145652987c08ea930da960e1",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00031513_r4/safety_instructions_3_2.png",
+            "sha256": "2d1f2891ad49c35de8be21b38c4fb6ae00ecb1099b476472891cabbe6dc776a8"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_21.html",
+        "title": "제품 치수",
+        "sha256": "81533c9959e12a25a4f8fc3d1350d9b2507ef392d53fb92f71ceb8ec704c3157",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00100603_r1/dimensions.svg",
+            "sha256": "f75b0fc6b429fa0a3cf81e29b12b31c87ec91c5ea3f1378e1db5ddd29a951cdb"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_22.html",
+        "title": "설치할 때 알아두기",
+        "sha256": "6edf46b6c900f3bd1ba4cc2e3c133bf233c8e5ba43365f02b9751c4ef8669c6b",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": []
+      },
+      {
+        "path": "references/manual/online/topics/topic_25.html",
+        "title": "수평 조절하기",
+        "sha256": "5c584092b843efbd01557be258d244d2f94fb598cb00fc1a16cbf4ea3ed1e501",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": [
+          {
+            "path": "references/manual/online/res/fig/t_00031836_r6/installation_height.png",
+            "sha256": "ed8b492b55fb502d3d0b003e43f55c40a352712556d14891bce208a43f519290"
+          }
+        ]
+      },
+      {
+        "path": "references/manual/online/topics/topic_8.html",
+        "title": "제품을 설치할 때",
+        "sha256": "dd4f35134255a6ea88b749d12fb85e81d06777fcd1aecc73d1a53d9d0df1453d",
+        "review_status": "text_reviewed; diagrams corroborated with PDF9/11/12/15",
+        "assets": []
+      }
+    ],
+    "full_archive_hash": "2f08b5a0268e7b18d41de7ec744d9526caac3273c2924489eb34f6871d4c85b6"
+  },
+  "search_findings": [
+    "Exact A202S support links both PDF and HTML/ZIP",
+    "No numeric maximum opening angle or runner stroke found in exact product spec, PDF or online topics",
+    "PDF15 nominal10cm wall gap differs from generic troubleshooting5cm; retain source scope, no installation certification",
+    "Manual F/G are open/swept envelopes, not directly angle or rail stroke"
+  ]
+}

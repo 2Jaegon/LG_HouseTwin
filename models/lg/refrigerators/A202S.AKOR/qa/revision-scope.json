@@ -1,0 +1,26 @@
+{
+  "baseline_CAD_bodies": 12,
+  "baseline_CAD_history": 85,
+  "baseline_BLENDER_meshes": 20,
+  "baseline_actions": 0,
+  "defects": [
+    "Solid case and solid seal obstruct opening",
+    "No internal drawers/ice compartment/liner",
+    "No parent hierarchy or bounded motion",
+    "Fine control markings and silver finish need refinement"
+  ],
+  "retain": [
+    "Original12 parametric CAD components and85-feature history",
+    "Original20 BLEND meshes including8 existing BLEND-only exterior details; mirror these into CAD"
+  ],
+  "planned_software_limits": {
+    "door_deg": 135,
+    "regular_drawer_mm": 275,
+    "bottom_drawer_mm": 245,
+    "ice_mm": 220,
+    "minimum_door_deg": 100
+  },
+  "official_max_angle_or_strokes": null,
+  "photo_comparison_pose_deg": 125,
+  "factory_hinge_verified": false
+}

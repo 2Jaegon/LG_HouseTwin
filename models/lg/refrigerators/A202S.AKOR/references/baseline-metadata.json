@@ -1,0 +1,803 @@
+{
+  "sku": "A202S.AKOR",
+  "display_model": "A202S",
+  "variant_index": 0,
+  "color_label": "퓨어",
+  "selection_label": "퓨어 · A202S",
+  "product_group_key": "A202",
+  "official_material_label": null,
+  "material_status": "unknown_exact_material",
+  "source_url": "https://www.lge.co.kr/product/refrigerators/a202s",
+  "support_url": "https://www.lge.co.kr/support/product-A202S",
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+    "locator": "스펙 > 크기·디자인·상세기능",
+    "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+    "accessed": "2026-11-25",
+    "applies_to_skus": [
+      "A202S.AKOR"
+    ]
+  },
+  "dimension_source": {
+    "status": "official",
+    "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+    "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+    "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+    "locator": "PDF p.15",
+    "published": "2023-09-12",
+    "accessed": "2026-11-25",
+    "linked_from_exact_support": true,
+    "applicability_model": "A202S",
+    "applies_to_skus": [
+      "A202S.AKOR"
+    ]
+  },
+  "product_dimensions_mm": {
+    "width": 600,
+    "height": 1383,
+    "depth": 629
+  },
+  "sales_spec_dimensions_mm": {
+    "width": 600,
+    "height": 1383,
+    "depth": 629
+  },
+  "dimension_profile": "official_closed_whole_envelope",
+  "dimensions_status": "official_exact_product_and_manual_agree",
+  "exact_spec_fields": [
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "600 x 1,383 x 629 mm",
+      "glossary": null
+    }
+  ],
+  "all_official_spec_fields": [
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "200",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "600 x 1,383 x 629 mm",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "57",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "디자인",
+      "label": "색상",
+      "value": "퓨어",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "디자인",
+      "label": "핸들",
+      "value": "포켓",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "상세기능",
+      "label": "수납",
+      "value": "7단 서랍식 냉동실(투명한 6단서랍 + 얼음보관 1단)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "상세기능",
+      "label": "냉동",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "상세기능",
+      "label": "온도조절",
+      "value": "-14℃ ~ -27℃ 1℃씩 온도조절",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "직냉식",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉각방식",
+        "textContent": "직냉식 (직접냉각방식)\n: 내부 벽면 혹은 천장에 달린 냉각 코일에서 발생한 찬 공기가 자연 대류 현상으로 냉각하는 방식입니다.\n냉각 코일이 있는 곳에 성에가 발생하며, 주기적으로 직접 성에 제거가 필요합니다.\n\n멀티냉각방식 (간접냉각방식)\n: 냉장고 내 후면 안쪽에 장착된 냉각기에서 발생한 찬 공기를 팬으로 강제 순환시켜 냉각하는 방식입니다.\n냉각기에 성에가 발생하지만 자동 제상기능이 주기적으로 성에를 제거해 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SM07005-21018",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-A202S2201",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2022-07",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "스타리온성철",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "한국",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10059826",
+      "unit_label": "A202S",
+      "section": "고지정보",
+      "label": "에너지소비효율등급 / 소비전력 (kWh/월)",
+      "value": "대상 외 제품",
+      "glossary": null
+    }
+  ],
+  "functional_variant_features": {
+    "storage": "7단 서랍식 냉동실",
+    "handle": "포켓",
+    "manual_ice_tray": true
+  },
+  "existing_compatibility_only": false,
+  "manufacturer_cad_found": false,
+  "physical_dimensions_accuracy_percent": null,
+  "physical_color_accuracy_verified": false,
+  "render_material_status": "photo_estimate",
+  "release_status": "qa_pending",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+      "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+      "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+      "locator": "PDF p.15",
+      "published": "2023-09-12",
+      "accessed": "2026-11-25",
+      "linked_from_exact_support": true,
+      "applicability_model": "A202S",
+      "applies_to_skus": [
+        "A202S.AKOR"
+      ]
+    },
+    "configuration": "closed_standard_parts",
+    "installation_class": "freestanding",
+    "installation_space": null,
+    "cutout": null,
+    "clearance_mm": {
+      "left": null,
+      "right": null,
+      "rear": null,
+      "top": null,
+      "front": null
+    },
+    "installation_profiles": [
+      {
+        "id": "general_manual",
+        "minimum_wall_gap_mm": 100,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+          "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+          "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+          "locator": "PDF p.15",
+          "published": "2023-09-12",
+          "accessed": "2026-11-25",
+          "linked_from_exact_support": true,
+          "applicability_model": "A202S",
+          "applies_to_skus": [
+            "A202S.AKOR"
+          ]
+        },
+        "obstacle_class": "wall_only",
+        "auto_approval": false
+      }
+    ],
+    "source_conflicts": [
+      {
+        "field": "side_wall_gap",
+        "values_mm": [
+          100,
+          50
+        ],
+        "sources": [
+          {
+            "status": "official",
+            "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+            "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+            "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+            "locator": "PDF p.15 / HTML topic22: 제품과 벽 최소10cm",
+            "published": "2023-09-12",
+            "accessed": "2026-11-25",
+            "linked_from_exact_support": true,
+            "applicability_model": "A202S",
+            "applies_to_skus": [
+              "A202S.AKOR"
+            ]
+          },
+          {
+            "status": "official",
+            "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+            "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+            "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+            "locator": "PDF p.17,19: 주위 좌우5cm 이상",
+            "published": "2023-09-12",
+            "accessed": "2026-11-25",
+            "linked_from_exact_support": true,
+            "applicability_model": "A202S",
+            "applies_to_skus": [
+              "A202S.AKOR"
+            ]
+          }
+        ],
+        "resolution": "적용 조건 불명. 더 작은 값을 임의 채택하지 않음. 방향별 최소 이격 판정 불가"
+      }
+    ],
+    "html_manual_crosscheck": {
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+        "sha256": "2f08b5a0268e7b18d41de7ec744d9526caac3273c2924489eb34f6871d4c85b6",
+        "locator": "ko-kr/topics/topic_21.html and topic_22.html",
+        "published": "2024-04-18",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "exact_outer_and_A_to_G_labels_match": true
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "frequency_hz": 60,
+      "grounding_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+        "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+        "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+        "locator": "PDF p.4–5,15–16",
+        "published": "2023-09-12",
+        "accessed": "2026-11-25",
+        "linked_from_exact_support": true,
+        "applicability_model": "A202S",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "dedicated_outlet_meaning": "본제품 단독 사용. 벽 전용 콘센트가 불가능하면 새16A 이상 접지 멀티 콘센트에 본제품만 연결 가능(PDF p5).",
+      "conditional_power_strip": {
+        "only_if_wall_outlet_unavailable": true,
+        "min_current_a": 16,
+        "grounding_required": true,
+        "new_required": true,
+        "only_this_product": true,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+          "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+          "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+          "locator": "PDF p.5",
+          "published": "2023-09-12",
+          "accessed": "2026-11-25",
+          "linked_from_exact_support": true,
+          "applicability_model": "A202S",
+          "applies_to_skus": [
+            "A202S.AKOR"
+          ]
+        }
+      }
+    },
+    "level_and_solid_floor_required": true,
+    "ambient_temperature_c": {
+      "min_exclusive": 5,
+      "max_exclusive": 43,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+        "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+        "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+        "locator": "PDF p.15",
+        "published": "2023-09-12",
+        "accessed": "2026-11-25",
+        "linked_from_exact_support": true,
+        "applicability_model": "A202S",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      }
+    },
+    "rear_exposure_required": true,
+    "opening": {
+      "verdict": "판정 불가",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+        "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+        "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+        "locator": "PDF p.15",
+        "published": "2023-09-12",
+        "accessed": "2026-11-25",
+        "linked_from_exact_support": true,
+        "applicability_model": "A202S",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "manual_annotations_mm": {
+        "A": 600,
+        "B": 1383,
+        "C": 629,
+        "D": 30,
+        "E": 599,
+        "F": 1160,
+        "G": 1025
+      },
+      "annotation_note": "F/G는 설명서 평면 개방도 투영 치수. 각도·정확한 힌지축·연속궤적·서랍 인출량은 별도 미확인.",
+      "max_angle_deg": null,
+      "pivot_mm": null,
+      "drawer_travel_mm": null,
+      "open_dimensions_whd_mm": null,
+      "swept_volume_mm": null,
+      "automated_motion_approval": false,
+      "direction": "공식 사진상 우측 힌지 단문; 내부7단 서랍 별도"
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+        "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+        "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+        "locator": "PDF p.11–14",
+        "published": "2023-09-12",
+        "accessed": "2026-11-25",
+        "linked_from_exact_support": true,
+        "applicability_model": "A202S",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "procedures": [
+        "서랍 걸림부를 분리하고 시계 방향으로 돌리며 앞으로 인출. 조립은 손잡이를 살짝 들고 밀어 넣음.",
+        "성에 제거 시 위·아래 칸 외 서랍을 분리하고 상단 서랍을 아래에서 두 번째 칸으로 옮겨 물 받침으로 사용. 전면 접근과 바닥 물 관리 필요.",
+        "고무 패킹·내외부 청소와 전원 플러그 접근 필요."
+      ],
+      "required_space_mm": null,
+      "hand_tool_clearance_mm": null,
+      "filter_independent_placement": false
+    },
+    "human_use": {
+      "verdict": "판정 불가",
+      "criterion": null,
+      "space_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criterion": null,
+      "space_mm": null
+    },
+    "water_connection": {
+      "required": false,
+      "reason": "식수로 직접 채우는 아이스 트레이. 외부 급수 기능 확인되지 않음.",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+        "file": "sources\\manuals\\TWci44kPqCpQvo02ORjA.pdf",
+        "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+        "locator": "PDF p.12",
+        "published": "2023-09-12",
+        "accessed": "2026-11-25",
+        "linked_from_exact_support": true,
+        "applicability_model": "A202S",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      }
+    },
+    "notes": [
+      "일반 가정용 냉동고. 빌트인 장·타공 조건은 확인되지 않음.",
+      "PDF p.3 뒤면 노출, p.15 단단하고 수평인 바닥·통풍 조건.",
+      "문 열림 면적이 비어도 서랍 인출·정비·사람 공간이 미확인이면 전체 설치 가능으로 승인하지 않음."
+    ]
+  },
+  "material_overrides": {
+    "case_finish": [
+      [
+        169,
+        174,
+        176
+      ],
+      0.42,
+      0.25
+    ],
+    "door_finish": [
+      [
+        169,
+        174,
+        176
+      ],
+      0.33,
+      0.55
+    ],
+    "trim_finish": [
+      [
+        118,
+        122,
+        123
+      ],
+      0.36,
+      0.2
+    ],
+    "gasket_black": [
+      [
+        25,
+        27,
+        27
+      ],
+      0.7,
+      0
+    ],
+    "foot_black": [
+      [
+        22,
+        23,
+        24
+      ],
+      0.65,
+      0
+    ],
+    "control_black": [
+      [
+        12,
+        15,
+        16
+      ],
+      0.2,
+      0
+    ],
+    "control_mark": [
+      [
+        185,
+        195,
+        192
+      ],
+      0.4,
+      0
+    ],
+    "grip_black": [
+      [
+        65,
+        68,
+        67
+      ],
+      0.52,
+      0
+    ]
+  },
+  "materials": {
+    "case_finish": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          169,
+          174,
+          176
+        ],
+        "roughness": 0.42,
+        "metallic": 0.25
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "door_finish": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          169,
+          174,
+          176
+        ],
+        "roughness": 0.33,
+        "metallic": 0.55
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "trim_finish": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          118,
+          122,
+          123
+        ],
+        "roughness": 0.36,
+        "metallic": 0.2
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "gasket_black": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          25,
+          27,
+          27
+        ],
+        "roughness": 0.7,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "foot_black": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          22,
+          23,
+          24
+        ],
+        "roughness": 0.65,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "control_black": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          12,
+          15,
+          16
+        ],
+        "roughness": 0.2,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "control_mark": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          185,
+          195,
+          192
+        ],
+        "roughness": 0.4,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "grip_black": {
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "appearance_description": "공식 사진의 은회색 금속 느낌",
+      "official_color": "퓨어",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "locator": "스펙 > 크기·디자인·상세기능",
+        "sha256": "7a00da4812d05b8c2fe49d04f903cd256588d82db376c596bcbcaf971e62e7a0",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "A202S.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          65,
+          68,
+          67
+        ],
+        "roughness": 0.52,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    }
+  },
+  "estimated_features": [
+    "상단 조작부 높이·버튼·표시기 위치는 사진 추정; 글자·로고 원본 미사용",
+    "포켓 손잡이 폭·깊이·높이·모서리 반경은 사진 추정",
+    "하부 발·힌지·뒷면 운반손잡이의 세부 형상과 위치 추정",
+    "재질 등급·도장·RGB·광택·거칠기는 미측정",
+    "닫힌 외형만 제공, 내부 7단 서랍·힌지 동작·정비 궤적 미복원"
+  ],
+  "geometry_configuration": "A202",
+  "official_dimension_protrusions_inclusion": "전체 A/B/C600/1383/629; 도해 D30/E599 별도. 발·케이블·제조 공차 상세 포함 범위 미확인.",
+  "high_fidelity_replica_approved": false
+}
