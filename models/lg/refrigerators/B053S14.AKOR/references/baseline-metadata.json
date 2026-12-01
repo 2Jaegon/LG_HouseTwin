@@ -1,0 +1,140 @@
+{
+  "identity": "B053S14.AKOR",
+  "product_family": "B053-batch03",
+  "official_identity_verified": true,
+  "official_dimensions": [
+    {
+      "unit_model_id": "MD09845828",
+      "unit_label": "B053S14",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "443 x 501 x 450",
+      "glossary": null
+    }
+  ],
+  "official_color_material": [
+    {
+      "unit_model_id": "MD09845828",
+      "unit_label": "B053S14",
+      "section": "디자인",
+      "label": "색상",
+      "value": "퓨어",
+      "glossary": null
+    }
+  ],
+  "sources": {
+    "full_code": "B053S14.AKOR",
+    "official_page": "https://www.lge.co.kr/product/refrigerators/b053s14",
+    "accessed": "2026-11-22",
+    "images": [
+      {
+        "file": "gallery-1.jpg",
+        "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium01.jpg",
+        "sha256": "d7e99a423373a1931373aa913f0f861862853d29b312b4a09accb85ab891391e",
+        "usage": "local comparison only; not redistributed"
+      },
+      {
+        "file": "gallery-2.jpg",
+        "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium02.jpg",
+        "sha256": "6dcbf6da4be6946065e7071acb6ee195bc3f0e1883d0c8afcaa21e1fa10c16c2",
+        "usage": "local comparison only; not redistributed"
+      },
+      {
+        "file": "gallery-3.jpg",
+        "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium03.jpg",
+        "sha256": "3026f3718f9ceb273f1eb3bef7290e2679516e375efcfd451a7b6fac448dc35f",
+        "usage": "local comparison only; not redistributed"
+      },
+      {
+        "file": "gallery-4.jpg",
+        "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium04.jpg",
+        "sha256": "fc22e1d6e052ed887ae88e18b088fd4394a9ec38d3140b79cc241227e64d4245",
+        "usage": "local comparison only; not redistributed"
+      },
+      {
+        "file": "gallery-5.jpg",
+        "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium05.jpg",
+        "sha256": "dcec63ee4c44975bf89a0e264db44ccd58ad300c344f911537850ee86dec192e",
+        "usage": "local comparison only; not redistributed"
+      },
+      {
+        "file": "dimensions.jpg",
+        "url": "https://static.lge.co.kr/kr/images/spec/B051S15.akor_2p.jpg",
+        "sha256": "69d672c2f78d416db84c24c413e758953396ca26970a9827887bec5da3872168",
+        "usage": "local comparison only; not redistributed"
+      }
+    ]
+  },
+  "installation_sources": [],
+  "estimated": [
+    "RGB/PBR/표면 광택: 공식 보정값 없음",
+    "손잡이 홈·도어 분할·필렛·조절발·숨은 면: 사진 추정 또는 단순화"
+  ],
+  "missing": [
+    "실물 측색/소재 성적서",
+    "제조사 상세 부품 치수",
+    "제조 공차와 조절발 기준"
+  ],
+  "installation": {
+    "configuration": "freestanding_floor",
+    "opening_whd_mm": null,
+    "cutout_wd_mm": null,
+    "clearance_mm": {
+      "left": null,
+      "right": null,
+      "rear": null,
+      "top": null
+    },
+    "door_opening_space_mm": null,
+    "conditions": [
+      "공식 모델별 설치 설명서를 확보하지 못함. 타 모델 간격 전용 금지.",
+      "일반 냉장고로 분류하며 하부장 밀폐 설치를 승인하지 않음."
+    ],
+    "rule_source": null,
+    "unverified": [
+      "정확한 모델 설치 설명서",
+      "측·후·상부 여유",
+      "문 열림 공간",
+      "조절발 기준",
+      "현장 조건"
+    ],
+    "overall_verdict": "판정 불가"
+  },
+  "coordinate_convention": {
+    "fusion": "mm; Z-up; front -Y",
+    "blender": "m; Z-up; front -Y",
+    "glb": "m; Y-up; front +Z",
+    "origin": {
+      "type": "floor_bottom_center",
+      "local_y_m": 0,
+      "status": "official nominal closed envelope bottom"
+    }
+  },
+  "geometry_file": "../web/B053.glb",
+  "variant_index": 0,
+  "accuracy": {
+    "official": [
+      "SKU identity",
+      "nominal exterior W/H/D"
+    ],
+    "estimated": [
+      "panel subdivisions",
+      "handle/trim/feet geometry",
+      "RGB/roughness/metalness"
+    ],
+    "physical_99_percent_claim": false,
+    "nominal_dimensions_tolerance_mm": 0.1,
+    "handle_feet_inclusion_statement": null,
+    "animation": null
+  },
+  "reuse_basis": {
+    "official_color_relation_verified": true,
+    "per_sku_dimensions_verified": true,
+    "photo_compared_main_shape": true,
+    "scope": "닫힌 외형과 시각적 공통 형상만 공유; 제조사 동일 부품 인증 아님",
+    "installation_shared_fields": [],
+    "complete_installation_equivalence_verified": false
+  },
+  "release_status": "nominal_placement_reviewed_with_disclosed_estimates",
+  "physical_color_exact_match": false
+}

@@ -486,8 +486,28 @@
         }
       ],
       "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json"
+    },
+    "B053S14.AKOR": {
+      "status": "references_and_original_inspection_WIP",
+      "active_work": true,
+      "complete": false,
+      "delivery_complete": false,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "dimensions_mm": [
+        443,
+        501,
+        450
+      ],
+      "remaining": [
+        "Modify actual closed originals and hollow body/seal",
+        "Add exact type1 shelf/cooling tray/thermostat and door pockets",
+        "Actual source/GLB checks, frozen reference review, r160 UI and developer package"
+      ],
+      "next_resume": "Finish visible WIP and packaging in same request; door130/photo110 remain temporary"
     }
   },
-  "active_model": "A202W.AKOR",
+  "active_model": "B053S14.AKOR",
   "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers."
 }

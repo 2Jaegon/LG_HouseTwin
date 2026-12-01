@@ -1,0 +1,12 @@
+{
+  "original_CAD_bodies": 12,
+  "original_CAD_history": 53,
+  "original_BLEND_meshes": 12,
+  "original_actions": 0,
+  "retain": "all12 original parts/history; reshape body depth and top grip to exact SKU evidence",
+  "planned_door_cap_deg": 130,
+  "photo_comparison_pose_deg": 110,
+  "official_max_angle_deg": null,
+  "hidden_axis": "photo reconstruction, not manufacturer linkage",
+  "ordinary_drawers": 0
+}

@@ -11,3 +11,5 @@ models/lg/refrigerators/A202S.AKOR/references/manual/online/res/fig/**/*.svg fil
 models/lg/refrigerators/A202S.AKOR/integration/*.mjs text eol=lf
 models/lg/refrigerators/A202W.AKOR/references/manual/online/res/fig/**/*.svg filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/A202W.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/B053S14.AKOR/references/manual/online/res/fig/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/B053S14.AKOR/integration/*.mjs text eol=lf

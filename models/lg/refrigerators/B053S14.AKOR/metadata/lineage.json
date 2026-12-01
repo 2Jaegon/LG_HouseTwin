@@ -1,0 +1,27 @@
+{
+  "sku": "B053S14.AKOR",
+  "selected_source": "color-batch03 / B053-batch03",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/B053S14.AKOR/source/baseline/B053.f3d",
+      "handoff_relative_path": "baseline/library/deliverables/color-library-batch03/general/B053/cad/B053.f3d",
+      "sha256": "972f4d1d16015f0f443b3838b9c665e06e2d291027da944b9a479a0a6ed3499b"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/B053S14.AKOR/source/baseline/B053.step",
+      "handoff_relative_path": "baseline/library/deliverables/color-library-batch03/general/B053/cad/B053.step",
+      "sha256": "f129b36af139999f2386c7ce89397e9af2dabdccbec7304cea8055fee4cae11b"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/B053S14.AKOR/source/baseline/B053.blend",
+      "handoff_relative_path": "baseline/library/deliverables/color-library-batch03/general/B053/blender/B053.blend",
+      "sha256": "afb1007eb53f49d41a0eac9d3e9dfae6008bf99571295f4d4c5061d5534a34a7"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/B053S14.AKOR/source/baseline/B053.glb",
+      "handoff_relative_path": "baseline/library/deliverables/color-library-batch03/general/B053/web/B053.glb",
+      "sha256": "8f89cfc33698c16a3ae5c9085ed30e45c40f451e9c5152c3c9d382e0b53fea5c"
+    }
+  ],
+  "input_handoff_preserved": true
+}

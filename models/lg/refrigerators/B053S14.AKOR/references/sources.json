@@ -1,0 +1,268 @@
+{
+  "sku": "B053S14.AKOR",
+  "accessed": "2026-12-01",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/b053s14",
+  "support_url": "https://www.lge.co.kr/support/product-B053S14",
+  "official_whd_mm": [
+    443,
+    501,
+    450
+  ],
+  "official_color_label": "퓨어",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium-interior01.jpg",
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "sha256": "921ecdd453c7631fe206463a120868dc3c8d7d878250b524ad3a47b602dc7779",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium-interior02.jpg",
+      "path": "references/gallery/01_medium-interior02.jpg",
+      "sha256": "921ecdd453c7631fe206463a120868dc3c8d7d878250b524ad3a47b602dc7779",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium01.jpg",
+      "path": "references/gallery/02_medium01.jpg",
+      "sha256": "d7e99a423373a1931373aa913f0f861862853d29b312b4a09accb85ab891391e",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium02.jpg",
+      "path": "references/gallery/03_medium02.jpg",
+      "sha256": "6dcbf6da4be6946065e7071acb6ee195bc3f0e1883d0c8afcaa21e1fa10c16c2",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium03.jpg",
+      "path": "references/gallery/04_medium03.jpg",
+      "sha256": "3026f3718f9ceb273f1eb3bef7290e2679516e375efcfd451a7b6fac448dc35f",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium04.jpg",
+      "path": "references/gallery/05_medium04.jpg",
+      "sha256": "fc22e1d6e052ed887ae88e18b088fd4394a9ec38d3140b79cc241227e64d4245",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium05.jpg",
+      "path": "references/gallery/06_medium05.jpg",
+      "sha256": "dcec63ee4c44975bf89a0e264db44ccd58ad300c344f911537850ee86dec192e",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md09845828/gallery/medium06.jpg",
+      "path": "references/gallery/07_medium06.jpg",
+      "sha256": "3f6250c18be852352bd519b4a05c65d00dff38782152663280218cb3d98aea24",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/B051S15.akor_2p.jpg",
+      "path": "references/gallery/08_B051S15.akor_2p.jpg",
+      "sha256": "69d672c2f78d416db84c24c413e758953396ca26970a9827887bec5da3872168",
+      "review_status": "visually_reviewed"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "3Ppb5rFuU8tyT5Cj1nLdoQ",
+      "applies_to_skus": [
+        "B053S14.AKOR",
+        "B053W14.AKOR",
+        "B103S14.AKOR",
+        "B103W14.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf",
+      "bytes": 2978396,
+      "sha256": "c533a0d9ddbd3d54fac3182826935beb25eec3a32ad67be59f2e9f70f7ae1494",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "Uh1622XSqisK71yA5nyNA",
+      "applies_to_skus": [
+        "B053S14.AKOR",
+        "B053W14.AKOR",
+        "B103S14.AKOR",
+        "B103W14.AKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/Uh1622XSqisK71yA5nyNA.zip",
+      "bytes": 7066956,
+      "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "tmp/b053/online-manual.zip"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "MZtKFUFDpyYUOg55iw",
+      "applies_to_skus": [
+        "B053S14.AKOR",
+        "B053W14.AKOR",
+        "B103S14.AKOR",
+        "B103W14.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/MZtKFUFDpyYUOg55iw.pdf",
+      "bytes": 3213842,
+      "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/MZtKFUFDpyYUOg55iw.pdf"
+    }
+  ],
+  "reference_content_review_complete": true,
+  "full_archive_committed": false,
+  "official_door_max_deg": null,
+  "dimension_image_shared_filename": "B051S15.akor_2p.jpg; verify illustrated measurements against exact model spec/manual",
+  "manuals": {
+    "part_no": "MFL69140220",
+    "older_pdf": "3Ppb5rFuU8tyT5Cj1nLdoQ.pdf Rev04_080422",
+    "newer_pdf": "MZtKFUFDpyYUOg55iw.pdf Rev06_240623",
+    "support_registered": "2024-11-04",
+    "pages_visually_reviewed": [
+      1,
+      9,
+      10,
+      11,
+      15
+    ],
+    "exact_model_type": "Type1:443x501x450, not taller Type2",
+    "type1_newer_dimensions_mm": {
+      "A": 443,
+      "B": 501,
+      "C": 450,
+      "D": 395,
+      "E": 405,
+      "F": 450,
+      "G": 850,
+      "H": 850
+    },
+    "conflict": "Older PDF/online E450 differs from newer Rev06 E405; use newer E405 for case+rear body depth, keep nominal total450. G/H opening envelopes not official degrees."
+  },
+  "selected_online_topics": [
+    {
+      "path": "references/manual/online/topics/topic_10.html",
+      "sha256": "7600ae701a80a9587c4cdd8297eebc70722f038609702d09d24828e9a03a406c",
+      "title": "냉장고 외부 및 내부",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00060507_r2/exterior_interior_01.svg",
+          "sha256": "636f611655ada6eaf806da71683c7793e1acf0a7f2f60ad4ca952f930839a8a7"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_11.html",
+      "sha256": "ce3ba6fe39534540ed73e5b815a9136e96dfff6a7a0e2a7560c3a6362a80f566",
+      "title": "구성품",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00060524_r2/accessories_01.svg",
+          "sha256": "1a36a6b99c81d94e549780c28bff1ff6e5b5e6e916e788eeb094d4246134f8fc"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00060524_r2/accessories_02.svg",
+          "sha256": "98d715f9fad12eb55aaa444b6592c0cdc16d58ba788b806c5d88effc0e1eced1"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_14.html",
+      "sha256": "ecf3b21b1ccf500d8191b50c3be96cacabe7ab98f1a6fb34046b33c3acce5e46",
+      "title": "온도 조절하기",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00060517_r4/adjusting_temperature_01.svg",
+          "sha256": "b88dd0c79aa420213b3bdc701b3d67e864056b3ae322e34dcb81119251513b8c"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_15.html",
+      "sha256": "ceeb7306cfce7b47945844e9c4ea1f85ea50127690fac0b6aa17d0f44bb81b44",
+      "title": "성에 제거하기",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00060519_r3/defrosting_01.svg",
+          "sha256": "32b26e0a25ec11e182270af5a1a728d1522e0c1e9c322ed44aed2029f384c0a1"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_16.html",
+      "sha256": "b44c0269a9eb7eeed6d11a0e964b253546acb9482b5ad87ddfeb1b7187095aa5",
+      "title": "아이스 트레이 사용하기",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00060520_r2/using_ice_maker_01.svg",
+          "sha256": "1ce61082042c35281eb1f062a25c7c87f7b2dc1fd6bcfa9eafecf60fdcbb2734"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00060520_r2/using_ice_maker_02.svg",
+          "sha256": "79c1c6d23cce0d87214f45e39eeb8b96f8594c8da4e1cd834a863fd2765afe1c"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_21.html",
+      "sha256": "2aa1d97ad98096fc2bdce1aaeea71acdc5480c81e78b588ee48d67abc12c4f29",
+      "title": "냉장고 치수",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00060407_r4/dimensions_01.svg",
+          "sha256": "598515f87ebafe272770af97fc98dcf848eea54f859a0c3cef4527b4cc0ff878"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_22.html",
+      "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+      "title": "설치할 때 알아두기",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_24.html",
+      "sha256": "0af62c0d338b8775945ffc3131772d31ab4bd9f856d41aa4878d16bec7b5c6da",
+      "title": "수평 조절하기",
+      "review_status": "text/diagrams reviewed with PDF9/10/12/13/15 and exact gallery06/07",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00023046_r5/adjusting_the_levelling_leg_01.svg",
+          "sha256": "c6b8560bc7684e15699a59c1227c159809fe14debeaea99047663b28bb889510"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "All8 gallery photos reviewed;00/01 are room scenes,06 empty open,07 stocked open.",
+    "Dimension image B051 filename is shared; visible443x501x450 corroborated by exact model product spec and newer manual type1.",
+    "43L refrigerator only; open cooling/ice area is not a separate freezer door.",
+    "One plastic shelf/drip tray, upper ice tray and right thermostat, integrated upper egg pocket and lower large bottle basket. No lower sliding drawer visible in exact photo.",
+    "Official maximum angle/hidden hinge axis not found;130deg software cap and110deg comparison pose are provisional.",
+    "Freestanding ordinary hinge; no Fit&Max or built-in compound hinge law copied."
+  ]
+}
