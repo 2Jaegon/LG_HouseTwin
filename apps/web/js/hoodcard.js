@@ -65,11 +65,11 @@ function hoodStrip(plan, hidden) {
   if (c?.state === "ok") return `<div class="hc-strip cand"><p><b>후드 후보 · 미확정</b> ${c.kind === "wall" ? "벽에 거는 후드" : "천장에서 내려오는 후드"} · 점선은 미리 보기예요</p>
     <div class="hc-btns"><button class="primary small" data-act="add">후드 추가</button>${use}
       <button class="ghost small" data-act="kind" data-kind="${other[0]}">${other[1]}</button>
-      <button class="ghost small" data-act="hide" aria-pressed="${hidden}">${hidden ? "미리 보기 켜기" : "미리 보기 숨기기"}</button>
-      <button class="ghost small" data-act="plan-none">후드 안 달기</button></div></div>`;
+</div>
+    <p class="hc-links"><button class="linklike" data-act="hide" aria-pressed="${hidden}">${hidden ? "미리 보기 켜기" : "미리 보기 숨기기"}</button><button class="linklike" data-act="plan-none">후드 안 달기</button></p></div>`;
   return `<div class="hc-strip warn"><p><b>후드 후보 · 미확정</b> ${esc(c?.note || "달 자리를 찾지 못했어요")}</p>
-    <div class="hc-btns">${use}<button class="primary small" data-act="kind" data-kind="${other[0]}">${other[1]} 바꾸기</button>
-      <button class="ghost small" data-act="plan-none">후드 안 달기</button></div></div>`;
+    <div class="hc-btns">${use}<button class="primary small" data-act="kind" data-kind="${other[0]}">${other[1]} 바꾸기</button></div>
+    <p class="hc-links"><button class="linklike" data-act="plan-none">후드 안 달기</button></p></div>`;
 }
 
 /** 카드 HTML. plan = scene_state.cooktops[id], opts.hidden = 후보 미리 보기를 숨겼는지 */
@@ -89,7 +89,7 @@ export function hoodCardHtml(plan, opts = {}) {
   const srcs = Object.values(rv.sources || {}).filter((s) => s.url).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ↗</a> <span class="muted">${esc(s.checked_at || "")} 확인</span></li>`).join("");
   return `<section class="cab-verdict hood-card v-${CLS[rv.verdict]}" aria-label="인덕션·후드 설치 판정" data-verdict="${esc(rv.verdict)}">
     <header><span class="mark" aria-hidden="true">${MARK[rv.verdict] || "?"}</span><div><h3>조합 결과 · ${esc(rv.verdict_ko)}</h3><p>${esc(sum)}</p></div></header>
-    ${rv.mock ? `<p class="bc-scope hc-mock">모의 입력이 들어 있어요. 현장 검수 결과가 아니에요</p>` : ""}
+    ${rv.mock ? `<p class="hc-mock">모의 입력이 들어 있어요. 현장 검수 결과가 아니에요</p>` : ""}
     ${hoodStrip(plan, !!opts.hidden)}
     <div class="hc-need"><span>후드가 꼭 필요한가요?</span><div class="seg hc-seg" role="group" aria-label="후드 필요 여부">${need}</div></div>
     ${secs}

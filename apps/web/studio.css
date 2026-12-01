@@ -1448,7 +1448,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .plan .hood-cand text { fill: var(--unk); font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: .02px; }
 .minimap .plan .hood-cand text { display: none; }
 .hood-card { margin-top: 12px; }
-.hood-card .hc-mock { color: #8a5a00; background: #f6eedc; font-weight: 600; }
+.hood-card .hc-mock { margin: 10px 12px 0; padding: 6px 10px; border-radius: 8px; color: #8a5a00; background: #f6eedc; font-size: 12px; font-weight: 600; }
+.studio .side #insp .insp-photo.slim { height: 96px; min-height: 0; }
+.insp-photo.slim img { height: 100%; object-fit: contain; }
+.hc-links { display: flex; gap: 14px; margin-top: 8px !important; font-size: 12px; }
+.hc-links .linklike { padding: 2px 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 600; color: var(--graphite); text-decoration: underline; text-underline-offset: 3px; }
 .hc-strip { margin: 10px 12px 0; padding: 10px; border-radius: 10px; background: var(--drafting); font-size: 13px; }
 .hc-strip.cand { border: 1.5px dashed #b9b2a6; background: transparent; }
 .hc-strip.warn { border: 1.5px dashed #d9b46a; background: #fdf7ea; }

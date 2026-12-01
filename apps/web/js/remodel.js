@@ -2784,6 +2784,7 @@ export async function customer(pid) {
   const hoodOpen = new Set(); // 펼쳐 둔 칸 (다시 그려도 그대로)
   const renderHoodCard = (box, x, plan) => {
     studio.classList.add("cab-sel");
+    box.querySelector(".insp-photo")?.classList.add("slim"); // 카드가 길어서 사진은 낮게
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cook === x.placement_id ? scroller.scrollTop : 0;
     box.insertAdjacentHTML("beforeend", hoodCardHtml(plan, { hidden: hideCand }));
     box.querySelectorAll(".hc-sec").forEach((d) => {
