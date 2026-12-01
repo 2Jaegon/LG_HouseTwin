@@ -342,6 +342,7 @@ class MoveIn(BaseModel):
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
+    check: Literal["path", "end", "off"] = Field("path", description="옮기는 길 검사: path 경로 전체, end 도착 자리만(화면이 이미 경로를 본 경우), off 안 봄(되돌리기)")
 
 
 class SiteIn(BaseModel):
@@ -891,7 +892,34 @@ def pose_check(pid: str, body: PoseIn, s: Service = S):
 
 @app.patch("/api/projects/{pid}/placements/{plid}")
 def move(pid: str, plid: str, body: MoveIn, s: Service = S):
-    return s.move_placement(pid, plid, body.center_xz, body.yaw_rad, body.snap, body.color, body.sku, body.size_m, body.hex, body.base_m, body.slot, body.top_hex, body.part)
+    check = {"path": True, "end": "end", "off": False}[body.check]
+    return s.move_placement(pid, plid, body.center_xz, body.yaw_rad, body.snap, body.color, body.sku, body.size_m, body.hex, body.base_m, body.slot, body.top_hex, body.part, check)
+
+
+class GroupIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    ids: list[str] = Field(min_length=1, max_length=40, description="묶을 놓은 가구 placement_id (두 개 이상)")
+
+
+class GroupMoveIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    delta_xz: list[float] = Field(min_length=2, max_length=2, description="그룹 전체를 옮길 거리 (m, 평면 x·y)")
+    check: Literal["path", "end"] = Field("path", description="path 경로 전체 검사, end 도착 자리만 (화면이 이미 경로를 본 경우)")
+
+
+@app.post("/api/projects/{pid}/groups")
+def create_group(pid: str, body: GroupIn, s: Service = S):
+    return s.create_group(pid, body.ids)
+
+
+@app.delete("/api/projects/{pid}/groups/{gid}")
+def delete_group(pid: str, gid: str, s: Service = S):
+    return s.ungroup(pid, gid)
+
+
+@app.post("/api/projects/{pid}/groups/{gid}/move")
+def move_group(pid: str, gid: str, body: GroupMoveIn, s: Service = S):
+    return s.move_group(pid, gid, body.delta_xz, body.check == "end")
 
 
 @app.delete("/api/projects/{pid}/placements/{plid}")
