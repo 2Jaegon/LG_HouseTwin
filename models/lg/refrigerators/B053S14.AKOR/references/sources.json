@@ -274,5 +274,16 @@
     "temporary_cap_deg": 160,
     "basis": "Exact gallery06 near-front view shows a door face projected roughly0.8-0.9 of cabinet width;110deg rendered door too narrow.150deg is a camera-dependent reconstruction, not a manufacturer angle.",
     "official_max_angle_deg": null
+  },
+  "additional_official_search": {
+    "date": "2026-12-01",
+    "queries": [
+      "site:lge.co.kr B053S14 각도",
+      "site:lge.co.kr B053S14 설치 문"
+    ],
+    "no_exact_numeric_maximum_found": true,
+    "generic_installation_guide": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+    "scope": "Generic DIOS/kimchi/convertible guide was not used to transfer built-in hinge kinematics to this compact freestanding model",
+    "not_exhaustive_internet_claim": true
   }
 }

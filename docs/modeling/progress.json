@@ -488,12 +488,12 @@
       "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json"
     },
     "B053S14.AKOR": {
-      "status": "interior_motion_and_materials_saved_final_review_WIP",
-      "active_work": true,
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "active_work": false,
       "complete": false,
       "delivery_complete": false,
-      "closed_score": null,
-      "open_score": null,
+      "closed_score": 91.875,
+      "open_score": 90.0,
       "physical_accuracy_percent": null,
       "dimensions_mm": [
         443,
@@ -501,14 +501,60 @@
         450
       ],
       "remaining": [
-        "Final source/r160 current-hash checks and own fixed-rubric comparison",
-        "Actual r160 UI bridge unavailable",
-        "Individual and all-model aggregate ZIP"
+        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
+        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
+        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
       ],
-      "next_resume": "Finish final review and both ZIPs in current request",
-      "last_completed_stage": "99 source solids/6 texts/105 GLB meshes, bounded main door, shelf/cooling/dial/two door pockets added; visible clearance corrections saved"
+      "next_resume": "Review saved exact GLB in actual r160 when UI connection is available; next untouched model B053W14.AKOR.",
+      "last_completed_stage": "Visible geometry/material WIP finished;99 source solids/6 texts,7 actual GLB views and current-hash source/r160 checks archived",
+      "source_modeling_complete": true,
+      "visual_review_complete": true,
+      "official_factory_data_complete": false,
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/B053S14.AKOR/source/v2/B053S14-v2.blend",
+          "bytes": 4088029,
+          "sha256": "192b235b7594b797d05936284c75d8162a0d65eff61e41fac0df9f1c708fe22a"
+        },
+        {
+          "path": "models/lg/refrigerators/B053S14.AKOR/source/v2/B053S14-v2.f3d",
+          "bytes": 1508984,
+          "sha256": "1ae82d1ecd397107b292b6a2e87f4bb848726122cc93461242858d2a881ad898"
+        },
+        {
+          "path": "models/lg/refrigerators/B053S14.AKOR/source/v2/B053S14-v2.step",
+          "bytes": 2510105,
+          "sha256": "e931ff4d31debfba054055d5c20bb94d4e462f0144969eae600d5160114e63cc"
+        },
+        {
+          "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-closed.glb",
+          "bytes": 5369656,
+          "sha256": "95970241614441a520bb3deb21ec62006bd9df0ad4d223e44cce779f98faf485"
+        },
+        {
+          "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-interactive.glb",
+          "bytes": 5371304,
+          "sha256": "d99f8df984fdc3475238dffca65e8173d077be8f27dc17eedafff77a4212e83e"
+        },
+        {
+          "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-open.glb",
+          "bytes": 5369712,
+          "sha256": "d778ad20eafd98ed492e66227e6ad2f78436af6b264d1b7e84806b111b1d02d4"
+        }
+      ],
+      "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json"
     }
   },
   "active_model": "B053S14.AKOR",
-  "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers."
+  "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers.",
+  "packaging_policy": {
+    "individual_and_consolidated_ZIPs": true,
+    "refresh_after_each_model": true,
+    "aggregate_manifest": "docs/modeling/aggregate-package.json",
+    "include_pending_UI_models_with_explicit_status": true,
+    "exclude_input_baseline_full_ZIP_cache_auto_backups": true
+  }
 }

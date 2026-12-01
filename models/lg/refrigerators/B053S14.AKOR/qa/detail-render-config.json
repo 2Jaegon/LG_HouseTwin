@@ -1,0 +1,20 @@
+{
+  "source_glb": "web/B053S14-interactive.glb",
+  "source_sha256": "d99f8df984fdc3475238dffca65e8173d077be8f27dc17eedafff77a4212e83e",
+  "source_file_unchanged_during_render": true,
+  "views": [
+    "cooling-detail",
+    "basket-detail"
+  ],
+  "exposure": 0,
+  "frontal_light_watts": 40,
+  "samples": 64,
+  "denoising": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "resolution": [
+    640,
+    640
+  ],
+  "baked_product_lighting": false,
+  "lighting": "Neutral white world/four area lights/comparison-only dark reflection card"
+}

@@ -17,7 +17,7 @@
     {
       "path": "models/lg/refrigerators/B053S14.AKOR/integration/b053-controller.mjs",
       "http200": true,
-      "sha256": "3157f6e293830608a84bd46cc917d9653f6376e8374fccedc4e234aa5587eab3"
+      "sha256": "b019e705f116c7d9f1b187da064d40febbd887a1f9a61a19e2d900c6de6fa13b"
     },
     {
       "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-closed.glb",
