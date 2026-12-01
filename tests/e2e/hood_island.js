@@ -48,7 +48,21 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const room = await api(`/api/projects/${pid}/room`, null, "GET");
   await api(`/api/projects/${pid}/objects/hidden`, { hidden: true }, "PUT"); // 가구를 치우고 빈 방에서 본다
   const mid = room.walls.reduce((a, w) => [a[0] + (w.start[0] + w.end[0]) / 2 / room.walls.length, a[1] + (w.start[1] + w.end[1]) / 2 / room.walls.length], [0, 0]);
-  const select = async (x) => { const [sx, sy] = await toScreen(x.center_xz, x.base_m + 0.03); await page.mouse.click(sx, sy); await settle(900); };
+  // 놓은 후드가 인덕션을 가리면 클릭이 후드에 닿는다. 그때는 목록에서 고르듯 id로 고른다
+  const pick = async (x) => { await page.evaluate((id) => window.__lgbSelect(id), x.placement_id); await settle(900); };
+  const select = async (x) => {
+    const [sx, sy] = await toScreen(x.center_xz, x.base_m + 0.03); await page.mouse.click(sx, sy); await settle(900);
+    if (!(await page.locator(".hood-card").count())) await pick(x);
+  };
+  // 고른 것을 방향키로 민다 (화면 기준 10 cm). 막힌 쪽이면 다른 쪽으로
+  const nudge = async (x) => {
+    await pick(x);
+    for (const key of ["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"]) {
+      await page.keyboard.press(key);
+      if (await until(async () => dist((await one(x.placement_id)).center_xz, x.center_xz) > 0.03, 20000)) break;
+    }
+    await settle(4000);
+  };
   const openSec = async (key) => page.evaluate((k) => { const d = document.querySelector(`.hood-card [data-sec="${k}"]`); if (d && !d.open) d.open = true; }, key);
   const item = (code) => page.locator(`.hood-card li[data-code="${code}"]`);
   const drag = async (x, to) => {
@@ -138,11 +152,10 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("후드가 하나 놓인다", hs.length === 1 && hs[0].over === cw.placement_id && hs[0].sku === "decor:hood");
   check("이 인덕션의 후보는 없어지고 다른 후보는 남는다", (await planCands()) === 1 && (await drawn()).join() === ci.placement_id);
   const fixed = hs[0];
-  const u = cw.yaw_rad - Math.PI / 2;
-  await drag(cw, [cw.center_xz[0] + 0.12 * Math.cos(u), cw.center_xz[1] + 0.12 * Math.sin(u)]);
+  await nudge(cw); // 후드가 위를 가려서 끌기 대신 방향키로 옮긴다
   const cwMoved = await one(cw.placement_id);
   hs = await hoods();
-  check("벽 쪽 인덕션이 끌린다", dist(cwMoved.center_xz, cw.center_xz) > 0.03, `${dist(cwMoved.center_xz, cw.center_xz).toFixed(3)} m`);
+  check("후드를 놓은 뒤에도 인덕션이 옮겨진다", dist(cwMoved.center_xz, cw.center_xz) > 0.03, `${dist(cwMoved.center_xz, cw.center_xz).toFixed(3)} m`);
   check("놓은 후드는 움직이지 않는다", hs.length === 1 && dist(hs[0].center_xz, fixed.center_xz) < 1e-6 && hs[0].base_m === fixed.base_m && hs[0].yaw_rad === fixed.yaw_rad);
   check("연결은 그대로다", (await plan(cw.placement_id)).hood_id === fixed.placement_id);
   cw = cwMoved;
