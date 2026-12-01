@@ -41,6 +41,7 @@ from .service_addons import AddonMixin
 from .service_cabinet import CabinetMixin
 from .service_combos import ComboMixin
 from .service_groups import GroupMixin
+from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
@@ -131,7 +132,7 @@ class Catalog:
 
 
 # ---------------- 서비스 ----------------
-class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, GroupMixin):
+class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, GroupMixin, KitchenMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None):
         self.root = Path(storage or config.storage_dir())

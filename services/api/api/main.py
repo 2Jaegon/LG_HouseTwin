@@ -922,6 +922,70 @@ def move_group(pid: str, gid: str, body: GroupMoveIn, s: Service = S):
     return s.move_group(pid, gid, body.delta_xz, body.check == "end")
 
 
+# ---- 하우니로 시작: 빌트인 주방 비교 (docs/specs/hauni-kitchen.md) ----
+KitchenSlot = Literal["refrigerator", "kimchi", "cooktop", "dishwasher"]
+Sku = Annotated[str, Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9_.-]+$")]
+
+
+class KitchenBriefIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    need: list[KitchenSlot] = Field(max_length=4, description="새로 들일 품목")
+    owned: list[Sku] = Field(default_factory=list, max_length=10, description="이미 가진 가전 (금액에 넣지 않음)")
+    purpose: Optional[str] = Field(None, max_length=100)
+
+
+class KitchenPicksIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    slot: KitchenSlot
+    skus: list[Sku] = Field(max_length=3, description="이 품목에서 비교할 모델 (같은 주방에 같이 넣지 않음)")
+    qty: Optional[int] = Field(None, ge=1, le=2, description="같은 품목을 두 대 넣을 때만 2")
+
+
+class KitchenSayIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    text: str = Field(min_length=1, max_length=500)
+
+
+class KitchenLayoutIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    layout: int = Field(0, ge=0, le=5)
+
+
+@app.get("/api/projects/{pid}/kitchen")
+def kitchen(pid: str, s: Service = S):
+    return s.kitchen(pid)
+
+
+@app.put("/api/projects/{pid}/kitchen/brief")
+def kitchen_brief(pid: str, body: KitchenBriefIn, s: Service = S):
+    return s.kitchen_brief(pid, body.need, body.owned, body.purpose)
+
+
+@app.put("/api/projects/{pid}/kitchen/picks")
+def kitchen_picks(pid: str, body: KitchenPicksIn, s: Service = S):
+    return s.kitchen_picks(pid, body.slot, body.skus, body.qty)
+
+
+@app.post("/api/projects/{pid}/kitchen/say")
+def kitchen_say(pid: str, body: KitchenSayIn, s: Service = S):
+    return s.kitchen_say(pid, body.text)
+
+
+@app.post("/api/projects/{pid}/kitchen/cases")
+def kitchen_cases(pid: str, s: Service = S):
+    return s.kitchen_cases(pid)
+
+
+@app.post("/api/projects/{pid}/kitchen/cases/{cid}/preview")
+def kitchen_preview(pid: str, cid: str, body: KitchenLayoutIn, s: Service = S):
+    return s.kitchen_preview(pid, cid, body.layout)
+
+
+@app.post("/api/projects/{pid}/kitchen/cases/{cid}/apply")
+def kitchen_apply(pid: str, cid: str, body: KitchenLayoutIn, s: Service = S):
+    return s.kitchen_apply(pid, cid, body.layout)
+
+
 @app.delete("/api/projects/{pid}/placements/{plid}")
 def delete_placement(pid: str, plid: str, s: Service = S):
     return s.delete_placement(pid, plid)

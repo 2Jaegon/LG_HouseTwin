@@ -151,7 +151,7 @@ def layout(wall: dict, run: dict, cfgs: dict) -> dict:
             cv = face + (WALL_GAP_MM + d / 2) / 1000
             modules.append({"id": row["id"], "tier": tier, "idx": i, "s0": round(s, 1), "s1": round(s + w, 1), "y0": y0,
                             "band": band(cfg), "cfg": cfg, "yaw_rad": yaw,
-                            "center_xz": [round(origin[0] + r[0] * cs + v[0] * cv, 4), round(origin[1] + r[1] * cs + v[1] * cv, 4)]})
+                            "center_xz": [round(origin[0] + r[0] * cs + v[0] * cv, 7), round(origin[1] + r[1] * cs + v[1] * cv, 7)]})
             s += w
     ops = openings_on_wall(wall.get("openings", []), wall["wall_id"], L + left + right, flip)
     for o in ops:  # 안쪽 모서리 기준으로
