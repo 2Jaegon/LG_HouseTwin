@@ -2212,6 +2212,12 @@ export async function customer(pid) {
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[x.verdict] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       fitBadge.innerHTML = `<b>${esc(head)}</b>${why ? `<span>${esc(why)}</span>` : ""}`;
+      // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
+      const cook = x.verdict !== "no_fit" && project.scene_state.cooktops?.[x.placement_id]?.review;
+      if (cook && cook.verdict !== "candidate") {
+        fitBadge.className = `fit-badge v-${cook.verdict === "fail" ? "no_fit" : "unknown"}`;
+        fitBadge.innerHTML = `<b>놓을 자리는 괜찮아요</b><span>설치 조건은 ${esc(cook.verdict_ko)} · 오른쪽 카드를 봐 주세요</span>`;
+      }
     }
     actBar.classList.remove("sizing", "colouring");
     if (walking) { actBar.hidden = true; showRing(null); return; }
