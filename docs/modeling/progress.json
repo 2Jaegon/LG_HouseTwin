@@ -548,12 +548,12 @@
       "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json"
     },
     "B053W14.AKOR": {
-      "status": "white_variant_sources_and_motion_saved_final_review_WIP",
+      "status": "web_assets_ready_full_browser_review_blocked",
       "complete": false,
       "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "active_work": false,
+      "closed_score": 91.875,
+      "open_score": 90.0,
       "physical_accuracy_percent": null,
       "dimensions_mm": [
         443,
@@ -561,13 +561,52 @@
         450
       ],
       "remaining": [
-        "Final own W photo comparison on actual GLB renders",
-        "Actual r160 UI bridge unavailable",
-        "Own and consolidated7-model ZIP"
+        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
+        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
+        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
       ],
-      "next_resume": "Finish final own W review and both packages in this request",
+      "next_resume": "Review saved exact GLB in actual r160 when UI connection is available; next untouched model B103S14.AKOR.",
       "lineage": "models/lg/refrigerators/B053W14.AKOR/metadata/lineage.json",
-      "last_completed_stage": "Explicit common99-solid geometry derivative with W white CAD/PBR; own source reopens/bounds/14-angle clearance and actual r160 motion checks passed"
+      "last_completed_stage": "Visible geometry/material WIP finished;99 source solids/6 texts,7 actual GLB views and current-hash source/r160 checks archived",
+      "source_modeling_complete": true,
+      "visual_review_complete": true,
+      "official_factory_data_complete": false,
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "outputs": [
+        {
+          "path": "models/lg/refrigerators/B053W14.AKOR/source/v2/B053W14-v2.blend",
+          "bytes": 4088012,
+          "sha256": "ee1cea19d461a4ac653caaa5c01f4a86b6d61825b9384709cdcd8a582e249322"
+        },
+        {
+          "path": "models/lg/refrigerators/B053W14.AKOR/source/v2/B053W14-v2.f3d",
+          "bytes": 1424426,
+          "sha256": "72c3bf4878a6dd30abdacdb0a7495d0834886b68007470cbf223362465ed1af3"
+        },
+        {
+          "path": "models/lg/refrigerators/B053W14.AKOR/source/v2/B053W14-v2.step",
+          "bytes": 2509442,
+          "sha256": "1a61a8ac07cf90b13b0905084631873dccff8ee5955d6f88f951c9ca7881f81b"
+        },
+        {
+          "path": "models/lg/refrigerators/B053W14.AKOR/web/B053W14-closed.glb",
+          "bytes": 5370260,
+          "sha256": "61b4ba417e692f34a0e20f66d0809b8f9d92c2d8ec33a3149f05e0b7c1fa7b1e"
+        },
+        {
+          "path": "models/lg/refrigerators/B053W14.AKOR/web/B053W14-interactive.glb",
+          "bytes": 5371904,
+          "sha256": "c46cd035991929916d65f44eb3b879e9a283c8c089771fab08e0021343ea347c"
+        },
+        {
+          "path": "models/lg/refrigerators/B053W14.AKOR/web/B053W14-open.glb",
+          "bytes": 5370316,
+          "sha256": "a0cd533a146c519621466ead9d40ba2105c8df284631ea53e1c15a92c389c957"
+        }
+      ],
+      "delivery_manifest": "models/lg/refrigerators/B053W14.AKOR/metadata/delivery-manifest.json"
     }
   },
   "active_model": "B053W14.AKOR",

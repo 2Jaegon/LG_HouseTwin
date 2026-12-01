@@ -12,8 +12,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W exact spec/dimension08/type1 manual vs own actual GLB443x501x450.165mm; core395/rear10 retained from newer D/E. Errors below1mm."
     },
     {
       "id": "closed.1.2",
@@ -26,8 +26,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W02/03/04 vs own closed views: continuous compact full-height square panel and narrow header/perimeter."
     },
     {
       "id": "closed.1.3",
@@ -40,8 +40,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W03/04: localized top-right pocket/cut/lips inherited from verified common geometry; no generic full-width black handle."
     },
     {
       "id": "closed.1.4",
@@ -54,8 +54,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W03/04/05 vs own side: case/top/rear return and four dark feet; hidden back-cover proxy remains declared."
     },
     {
       "id": "closed.2.1",
@@ -68,8 +68,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06/07: one right-hinged full door, no false split or external sliding drawer."
     },
     {
       "id": "closed.2.2",
@@ -82,8 +82,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W03/04 and actual geometry: real recessed pocket floor/front lip and side walls beneath upper hinge."
     },
     {
       "id": "closed.2.3",
@@ -96,8 +96,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W03/04/05: white top-right hinge cover and top/bottom returns are separate retained original parts."
     },
     {
       "id": "closed.2.4",
@@ -110,8 +110,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W02/03/06: perimeter seam, grey gasket and front-panel edge remain separated on own exports."
     },
     {
       "id": "closed.3.1",
@@ -124,8 +124,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "Own editable LG lettering exists as geometry; exact emblem contours and very small printing remain simplified."
     },
     {
       "id": "closed.3.2",
@@ -138,8 +138,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "W03/04: grip/hinge placement and visible features present; exact molded cover/radius profiles are photo estimates."
     },
     {
       "id": "closed.3.3",
@@ -152,8 +152,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Own W closed/open/detail files: panel edge, seal, lower trim and feet keep distinct structures."
     },
     {
       "id": "closed.3.4",
@@ -166,8 +166,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Own CAD/BLEND/GLB:99 shared solids and retained12 original components; all three parent source hashes preserved."
     },
     {
       "id": "closed.4.1",
@@ -180,8 +180,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "W02/03 vs own white renders: nonmetallic enamel color/coat response applied; precise white balance/gloss/roughness are photo estimated."
     },
     {
       "id": "closed.4.2",
@@ -194,8 +194,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W03/04: white case/trim and smoother white front use separate roughness/coat values, not S metallic/dark-grey exterior."
     },
     {
       "id": "closed.4.3",
@@ -208,8 +208,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06 and own open/detail: dark feet/grip/grey seal versus white enclosure/liner with separate material slots."
     },
     {
       "id": "closed.4.4",
@@ -222,8 +222,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_B051W15.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Own actual W closed GLB imported into fresh scene for front/side/threequarter; reflections/lighting not baked into asset."
     },
     {
       "id": "open.1.1",
@@ -234,8 +234,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W spec Plastic and06/07: one middle plastic shelf/drip pan; lower storage is open space, no invented sliding drawer."
     },
     {
       "id": "open.1.2",
@@ -246,8 +246,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06/shared manual9-13 vs own cooling detail: open upper cooling/ice area and shallow manual ice tray, no freezer flap."
     },
     {
       "id": "open.1.3",
@@ -258,8 +258,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06/manual12: right white thermostat housing and round dark dial, ticks and temperature/defrost marks retained."
     },
     {
       "id": "open.1.4",
@@ -270,8 +270,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Own W open files/rays: hollow stepped white liner, lower ribs/floor and separate shelf supports."
     },
     {
       "id": "open.2.1",
@@ -282,8 +282,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "W06/07 vs own basket detail: upper pocket/egg insert present; integrated smooth three-dimensional mouth and curvature remain simplified."
     },
     {
       "id": "open.2.2",
@@ -294,8 +294,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06/07 vs own actual basket: lower bottle floor, raised front and side walls follow main door as separate solids."
     },
     {
       "id": "open.2.3",
@@ -306,8 +306,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06 vs own open views: white inner-door surround and hollow perimeter seal; shelf remains fixed."
     },
     {
       "id": "open.2.4",
@@ -318,8 +318,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "Own W detailed renders: shelf/drip-pan/ice walls and raised rims present; fine molded shelf/rack contours remain simplified."
     },
     {
       "id": "open.3.1",
@@ -330,8 +330,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06 broad projected door face compared with own150-degree reconstruction;160 software stop is temporary. Actual W r160 clamping/direction passed."
     },
     {
       "id": "open.3.2",
@@ -342,8 +342,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Actual W GLB parents checked: liner/upper pocket/egg insert/bottle basket move with door; fixed shelf/cooling/dial do not."
     },
     {
       "id": "open.3.3",
@@ -354,8 +354,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Actual W clip/controller:0/80/150/160 and quarter-time samples; repeated open/close/reset and14 selected clearance angles passed."
     },
     {
       "id": "open.3.4",
@@ -366,8 +366,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Actual W file: root placement/yaw0/90/180/270/360 preserved; independent instances and material ownership tested."
     },
     {
       "id": "open.4.1",
@@ -378,8 +378,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "W06 vs own open/cooling detail: white plastics distinguished from grey-blue upper cooling surface."
     },
     {
       "id": "open.4.2",
@@ -390,8 +390,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 1,
+      "evidence": "Own W exports: plastic shelf, white ice/egg trays and dark dial markings remain separate; no glass-shelf or internal-LED claim."
     },
     {
       "id": "open.4.3",
@@ -402,8 +402,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "W06/07/manual: tiny typography, ribs/radii and illustrative tray grids remain estimates rather than measured manufacturer profiles."
     },
     {
       "id": "open.4.4",
@@ -414,26 +414,28 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Own modified W exported file not yet reviewed"
+      "fulfillment": 0.5,
+      "evidence": "Seven own exported W GLB renders and exact r160 file/HTTP checks. Actual browser bridge failed service_info; UI load/controls/orbit not approved."
     }
   ],
   "scores": {
-    "closed": null,
-    "open": null
+    "closed": 91.875,
+    "open": 90.0
   },
   "target_each": 90,
   "physical_accuracy_percent": null,
   "hard_gates": {
-    "exact_sku": false,
-    "dimensions_1mm": false,
-    "editable_source_reopen": false,
-    "CAD_Blend_GLB_shared_bounds": false,
-    "correct_motion_types": false,
+    "exact_sku": true,
+    "dimensions_1mm": true,
+    "editable_source_reopen": true,
+    "CAD_Blend_GLB_shared_bounds": true,
+    "correct_motion_types": true,
     "actual_r160_viewer": false,
-    "closed_visual90": false,
-    "open_visual90": false
+    "closed_visual90": true,
+    "open_visual90": true
   },
-  "status": "WIP exact W photo review and shared lineage frozen",
-  "sku": "B053W14.AKOR"
+  "status": "Reference targets passed, actual browser gate blocked",
+  "sku": "B053W14.AKOR",
+  "rubric_criteria_weights_photos_unchanged_from": "93c1b9ccdcca433942aae57b4ca09431de457e3b",
+  "method": "Frozen32 fulfilled1/partial0.5/unreviewed0; not physical accuracy"
 }

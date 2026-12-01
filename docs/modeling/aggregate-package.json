@@ -1,8 +1,8 @@
 {
   "package": "output/lg-fridge-refined-20261201/LG-fridges-all-handoff-20261201.zip",
-  "bytes": 129482258,
-  "sha256": "39d009de7fb9a2048e4a0c7b493175c74f06f51e376a518e92946daa9a44f179",
-  "model_count": 6,
+  "bytes": 155020865,
+  "sha256": "581cf3a16fa77bdddf009db4ccbac488175905ef68254f07ba84248b1ede5527",
+  "model_count": 7,
   "models": [
     {
       "sku": "G646GBB341.AKOR",
@@ -101,12 +101,29 @@
       ],
       "developer_path": "models/lg/refrigerators/B053S14.AKOR/integration/",
       "viewer": "tools/modeling/viewer/b053.html"
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.875,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
+        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
+        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
+      ],
+      "developer_path": "models/lg/refrigerators/B053W14.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/b053w.html"
     }
   ],
-  "entries": 498,
+  "entries": 569,
   "all_entries_verified": true,
   "current_repo_files_not_nested_old_ZIPs": true,
   "baseline_cache_auto_backup_excluded": true,
   "ZIP_committed_to_Git": false,
-  "git_HEAD_at_packaging": "01ae2526314aa9c1c25d5a34de7f7d992a68b072"
+  "git_HEAD_at_packaging": "9f42cd77d885a107b9b6759f616e1b144ae9e5b7"
 }

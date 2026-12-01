@@ -249,10 +249,10 @@
   ],
   "online_manual_url": "https://gscs-manual.lge.com/CNZ/MFL69140220/ko-kr/main.html",
   "photo_pose_revision": {
-    "initial_WIP_deg": 110,
-    "final_comparison_deg": 150,
+    "geometry_parent_history": "B053S14.AKOR@ac52ed9 corrected110 to150 during S review",
+    "W_comparison_pose_deg": 150,
     "temporary_cap_deg": 160,
-    "basis": "Exact gallery06 near-front view shows a door face projected roughly0.8-0.9 of cabinet width;110deg rendered door too narrow.150deg is a camera-dependent reconstruction, not a manufacturer angle.",
+    "basis": "Own W gallery06 corroborates broad open face of shared geometry;150deg is approximate camera-dependent reconstruction",
     "official_max_angle_deg": null
   },
   "additional_official_search": {
@@ -264,5 +264,8 @@
     "no_exact_numeric_maximum_found": true,
     "not_exhaustive_internet_claim": true
   },
-  "exact_W_support_again_links_same_three_document_ids": true
+  "exact_W_support_again_links_same_three_document_ids": true,
+  "exact_W_support_title": "B053W14 | 고객지원 | LG전자",
+  "support_response_sha256": "ad40727090d58ce24e9177fa6b0b11900a5918400ddae6ecd0f50a16e70e3cbd",
+  "manual_review_scope": "Identical PDF/selected online bytes reviewed during S work; exact W support applicability rechecked"
 }
