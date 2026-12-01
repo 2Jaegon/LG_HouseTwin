@@ -8,5 +8,9 @@
   "photo_comparison_pose_deg": 110,
   "official_max_angle_deg": null,
   "hidden_axis": "photo reconstruction, not manufacturer linkage",
-  "ordinary_drawers": 0
+  "ordinary_drawers": 0,
+  "historical_initial_plan": true,
+  "final_software_limit_deg": 160,
+  "final_photo_pose_deg": 150,
+  "change_basis": "Exact gallery06 comparison, record in references/sources.json"
 }

@@ -1,0 +1,16 @@
+{
+  "actual_full_browser_gate_passed": false,
+  "attempted": "2026-12-01",
+  "viewer_url": "http://127.0.0.1:8767/tools/modeling/viewer/b053.html",
+  "error": "computer-use request timed out: service_info",
+  "prior_Windows_review_policy_block": "Prior turn stopped browser navigation because current URL could not be determined confidently; no alternate UI automation used to bypass it",
+  "actual_model_load_observed": false,
+  "actual_UI_controls_verified": false,
+  "pending": [
+    "Observe exact GLB SHA in r160",
+    "Door0/65/150/160 and repeated bounded close/reset",
+    "Product yaw0/90/180/270/360 and canvas orbit",
+    "Switch all3 actual files and inspect console"
+  ],
+  "not_substituted_by_HTTP_or_Node": true
+}

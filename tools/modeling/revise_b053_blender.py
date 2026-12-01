@@ -12,7 +12,7 @@ for id,(a,b,key) in BASE.items():
  o=bpy.data.objects[id];fit_existing(o,a,b);o.data.materials.clear();o.data.materials.append(mats[key]);o['retained_color_batch03']=True;o['part_id']=id
 for a,b in CAVITIES:subtract(bpy.data.objects['BodyCase'],box('TEMP_CAVITY',a,b))
 subtract(bpy.data.objects['DoorSeal'],box('TEMP_SEAL',*SEAL_CUT));subtract(bpy.data.objects['UpperPocketTrim'],box('TEMP_GRIP',*GRIP_CUT))
-door=bpy.data.objects.new('door_main',None);bpy.context.collection.objects.link(door);door.location=Vector(DOOR['pivot_mm'])*.001;door['software_cap_deg']=130;door['official_max_deg']='unconfirmed'
+door=bpy.data.objects.new('door_main',None);bpy.context.collection.objects.link(door);door.location=Vector(DOOR['pivot_mm'])*.001;door['software_cap_deg']=160;door['official_max_deg']='unconfirmed'
 for id in DOOR['baseline']:parent_keep(bpy.data.objects[id],door)
 for p in parts:
  o=detail(p);o.data.materials.append(mats[p['material']]);o['part_id']=p['id']
@@ -23,9 +23,9 @@ def text(id,s,x,y,z,size,parent=None):
  if parent:parent_keep(o,bpy.data.objects[parent])
 text('brand_LG','LG',0,-225.15,489,5.8,'door_main')
 if not exterior:
- for id,s,x,z,size in [('temp_defrost','성에제거',166,388,3),('temp_off','전원꺼짐',166,383,2.5),('temp_weak','약',145,446,3),('temp_mid','중',166,449,3),('temp_strong','강',188,445,3)]:text(id,s,x,-171.5,z,size)
+ for id,s,x,z,size in [('temp_defrost','성에제거',166,388,3.5),('temp_off','전원꺼짐',166,383,3),('temp_weak','약',166,448,4),('temp_mid','중',188,422,4),('temp_strong','강',184,400,4)]:text(id,s,x,-171.5,z,size)
 scene=bpy.context.scene;scene.frame_start=1;scene.frame_end=61;scene.render.fps=30;scene['sku']='B053S14.AKOR'
-for f in [0,60]:door.rotation_euler.z=math.radians(130*f/60);door.keyframe_insert(data_path='rotation_euler',frame=f+1)
+for f in [0,60]:door.rotation_euler.z=math.radians(160*f/60);door.keyframe_insert(data_path='rotation_euler',frame=f+1)
 action=door.animation_data.action;action.name='door_main_open'
 for layer in action.layers:
  for strip in layer.strips:
@@ -33,10 +33,10 @@ for layer in action.layers:
    for curve in bag.fcurves:
     for point in curve.keyframe_points:point.interpolation='LINEAR'
 track=door.animation_data.nla_tracks.new();track.name=action.name;track.strips.new(action.name,1,action);track.mute=True;door.animation_data.action=None
-def pose(kind):door.rotation_euler=(0,0,math.radians(110) if kind=='open' else 0);bpy.context.view_layer.update()
+def pose(kind):door.rotation_euler=(0,0,math.radians(150) if kind=='open' else 0);bpy.context.view_layer.update()
 def export(kind,animated=False):bpy.ops.export_scene.gltf(filepath=str(m/'web'/f'B053S14-{kind}.glb'),export_format='GLB',export_extras=True,export_animations=animated,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_anim_slide_to_zero=True,export_apply=True,export_cameras=False,export_lights=False)
 pose('closed');export('closed')
 if not exterior:pose('open');export('open');pose('closed');track.mute=False;export('interactive',True);track.mute=True
 pose('closed');bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(m/'source/v2/B053S14-v2.blend'))
-q=dict(sku='B053S14.AKOR',stage='closed_exterior_WIP' if exterior else 'full_photo_reconstruction',nominal_whd_mm=[443,501,450],coordinate_system='m Y-up +Z-front floor center scale1',door=DOOR,drawers={},retained_original_parts=BASE,parts=parts,editable_graphics=graphics,source_action_count=1,clip_count=1,manufacturer_max_angle_verified=False,assumptions=['Single fixed pivot/130 software cap/110 photo pose reconstructed; not manufacturer linkage','Plastic shelf/upper cooling/ice area, no freezer flap and no lower sliding drawer','Hidden back cover, small profiles, tray grid and photo PBR are estimates','Newer Rev06 body D395/E405 retained; older E450 discrepancy documented'])
+q=dict(sku='B053S14.AKOR',stage='closed_exterior_WIP' if exterior else 'full_photo_reconstruction',nominal_whd_mm=[443,501,450],coordinate_system='m Y-up +Z-front floor center scale1',door=DOOR,drawers={},retained_original_parts=BASE,parts=parts,editable_graphics=graphics,source_action_count=1,clip_count=1,manufacturer_max_angle_verified=False,assumptions=['Single fixed pivot/160 software cap/150 photo pose reconstructed; not manufacturer linkage','Plastic shelf/upper cooling/ice area, no freezer flap and no lower sliding drawer','Hidden back cover, small profiles, tray grid and photo PBR are estimates','Newer Rev06 body D395/E405 retained; older E450 discrepancy documented'])
 (m/'metadata/parts-motion.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8');(m/'metadata/materials.json').write_text(json.dumps(dict(palette=MATERIALS,basis='Exact B053S14 gallery02/03/04/06; photo-estimated PBR',baked_lighting=False),indent=2)+'\n','utf8');print('B053_SAVED',q['stage'],len(BASE)+len(parts),len(graphics),flush=True)

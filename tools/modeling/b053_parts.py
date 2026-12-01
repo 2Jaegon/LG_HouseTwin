@@ -7,7 +7,7 @@ BASE['BodyCase']=[[-221.5,-180,14],[221.5,215,494],'case']
 BASE['DoorSeal']=[[-219.5,-190,16],[219.5,-180,492],'gasket']
 BASE['PocketShadow']=[[144,-217,489],[202,-195,490],'grip']
 BASE['LowerBodyRecess']=[[-202.5,-176,14],[202.5,-175,24],'grip']
-DOOR=dict(node='door_main',pivot_mm=[217,-218,14],closed_position_glb_m=[.217,.014,.218],sign=1,max_deg=130,official_max_deg=None,photo_pose_deg=110,baseline=['DoorPanel','DoorSeal','UpperPocketTrim','LowerDoorTrim','PocketShadow'],range_status='130deg temporary software cap;110deg photo reconstruction pose, not official angles',axis_status='single right fixed pivot reconstructed from visible hinge; hidden pivot not measured')
+DOOR=dict(node='door_main',pivot_mm=[217,-218,14],closed_position_glb_m=[.217,.014,.218],sign=1,max_deg=160,official_max_deg=None,photo_pose_deg=150,baseline=['DoorPanel','DoorSeal','UpperPocketTrim','LowerDoorTrim','PocketShadow'],range_status='160deg temporary software cap;150deg photo reconstruction pose, not official angles',axis_status='single right fixed pivot reconstructed from visible hinge; hidden pivot not measured')
 CAVITIES=[([-203,-250,32],[203,186,477]),([-217,-250,14],[217,-168,494])]
 SEAL_CUT=([-211,-250,24],[211,0,484]);GRIP_CUT=([141,-219,489],[204,-193,503])
 PARTS=[]
@@ -56,15 +56,21 @@ for name,a,b in [('left',[-187,-153,260],[-184,145,268]),('right',[116,-153,260]
 for y in [-140,-118,-96,-74,-52,-30,-8,14,36,58,80,102,124]:add('shelf_right_rib_'+str(y),[124,y,258],[190,y+3,260],'shelf',None,.2)
 # Main door liner; upper integrated egg pocket and lower bottle basket.
 face(add('door_inner_liner',[-205,-189,29],[205,-182,481],'liner','door_main',.7),10)
-for x in [-199,190]:
- p=add('door_side_molding_'+str(x),[x,-182,43],[x+9,-106,472],'liner','door_main',1);p.update(shape='profile_yz',profile_mm=[[-182,43],[-140,43],[-106,75],[-106,167],[-130,193],[-149,222],[-151,399],[-142,430],[-150,472],[-182,472]])
-add('bottle_floor',[-190,-181,63],[190,-94,69],'liner','door_main',1)
-face(add('bottle_front',[-188,-101,108],[188,-94,156],'liner','door_main',1),5)
-for x in [-192,185]:
- p=add('bottle_side_'+str(x),[x,-181,66],[x+7,-94,175],'liner','door_main',.7);p.update(shape='profile_yz',profile_mm=[[-181,66],[-94,66],[-94,156],[-105,163],[-163,175],[-181,160]])
+for x in [-184,175]:
+ p=add('door_side_molding_'+str(x),[x,-182,43],[x+9,-106,472],'liner','door_main',.6);p.update(shape='profile_yz',profile_mm=[[-182,43],[-140,43],[-106,75],[-106,167],[-151,193],[-177,222],[-177,399],[-177,430],[-177,472],[-182,472]])
+add('bottle_floor',[-180,-181,63],[180,-94,69],'liner','door_main',1)
+face(add('bottle_front',[-178,-101,108],[178,-94,156],'liner','door_main',1),5)
+for x in [-182,175]:
+ p=add('bottle_side_'+str(x),[x,-181,66],[x+7,-94,175],'liner','door_main',.2);p.update(shape='profile_yz',profile_mm=[[-181,66],[-94,66],[-94,156],[-105,163],[-163,175],[-181,160]])
 add('upper_pocket_floor',[-124,-181,403],[124,-123,408],'liner','door_main',.7)
-p=face(add('upper_pocket_front',[-124,-128,405],[124,-122,471],'liner','door_main',.7),13);p['holes']=[rounded(-104,104,429,463,12)]
+p=face(add('upper_pocket_front',[-124,-128,405],[124,-122,469],'liner','door_main',.7),13);p['holes']=[rounded(-104,104,429,463,12)]
 for x in [-124,119]:add('upper_pocket_side_'+str(x),[x,-181,405],[x+5,-123,463],'liner','door_main',.8)
 # Removable egg insert in upper pocket; six concave openings illustrated in stock photo.
 p=add('egg_insert',[-112,-179,424],[112,-130,427],'ice','door_main',.2);p.update(shape='profile_xy',profile_mm=[[-112,-179],[112,-179],[112,-130],[-112,-130]],holes=[[[x+13*math.cos(j*math.pi/16),-154+13*math.sin(j*math.pi/16)] for j in range(32)] for x in [-90,-54,-18,18,54,90]])
-MATERIALS={'silver':((.42,.44,.46),.26,.83,0,1),'case':((.16,.18,.19),.42,.35,0,1),'trim':((.19,.21,.22),.35,.45,0,1),'metal':((.38,.40,.42),.3,.75,0,1),'liner':((.86,.88,.89),.3,0,0,1),'cooler':((.57,.63,.68),.24,.65,0,1),'shelf':((.76,.81,.85),.22,0,0,.70),'ice':((.88,.91,.93),.25,0,0,1),'gasket':((.29,.30,.30),.75,0,0,1),'grip':((.018,.022,.025),.5,0,0,1),'foot':((.015,.018,.02),.68,0,0,1),'ink':((.012,.017,.019),.55,0,0,1),'dial':((.02,.025,.027),.48,0,0,1)}
+MATERIALS={'silver':((.42,.44,.46),.26,.83,0,1),'case':((.12,.13,.14),.45,.15,0,1),'trim':((.10,.11,.12),.42,.2,0,1),'metal':((.38,.40,.42),.3,.75,0,1),'liner':((.86,.88,.89),.3,0,0,1),'cooler':((.65,.70,.75),.35,.10,0,1),'shelf':((.76,.81,.85),.22,0,0,.70),'ice':((.88,.91,.93),.25,0,0,1),'gasket':((.29,.30,.30),.75,0,0,1),'grip':((.018,.022,.025),.5,0,0,1),'foot':((.015,.018,.02),.68,0,0,1),'ink':((.012,.017,.019),.55,0,0,1),'dial':((.02,.025,.027),.48,0,0,1)}
+for p in PARTS:
+ assert all(b>a for a,b in zip(p['lo'],p['hi'])),p['id']
+ if p.get('shape'):
+  axes=(0,2) if p['shape']=='profile_xz' else (1,2) if p['shape']=='profile_yz' else (0,1)
+  for points in [p['profile_mm'],*p.get('holes',[])]:
+   assert all(p['lo'][axes[k]]-1e-6<=v<=p['hi'][axes[k]]+1e-6 for point in points for k,v in enumerate(point)),p['id']

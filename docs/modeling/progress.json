@@ -488,7 +488,7 @@
       "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json"
     },
     "B053S14.AKOR": {
-      "status": "closed_sources_saved_interior_WIP",
+      "status": "interior_motion_and_materials_saved_final_review_WIP",
       "active_work": true,
       "complete": false,
       "delivery_complete": false,
@@ -501,11 +501,12 @@
         450
       ],
       "remaining": [
-        "Complete exact type1 interior and bounded motion",
-        "Final GLB reimport comparison, UI gate and packages"
+        "Final source/r160 current-hash checks and own fixed-rubric comparison",
+        "Actual r160 UI bridge unavailable",
+        "Individual and all-model aggregate ZIP"
       ],
-      "next_resume": "Continue interior/detail WIP immediately this request",
-      "last_completed_stage": "Closed original12 retained; right top grip/body depth corrected, hollow source and17 shared parts verified"
+      "next_resume": "Finish final review and both ZIPs in current request",
+      "last_completed_stage": "99 source solids/6 texts/105 GLB meshes, bounded main door, shelf/cooling/dial/two door pockets added; visible clearance corrections saved"
     }
   },
   "active_model": "B053S14.AKOR",

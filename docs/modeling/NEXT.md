@@ -1,9 +1,8 @@
-# B053S14.AKOR — closed sources saved; interior WIP
+# B053S14.AKOR — interior/motion saved; final review WIP
 
-Actual revised F3D/STEP/BLEND and closed GLB saved.17 solids+1 editable label.
-Original12 parts/53 history retained. Original body and seal hollowed; right
-upper pocket corrected.443x501x450 nominal, core395+rear10, sources reopen/edit
-revert/bounds0.05mm and actual r160 closed file checks pass. No quality score yet.
-Continue actual interior/detail/motion in same request, then compare new exports
-and package.130deg cap and110deg photo pose temporary. Prior models unchanged.
-Aggregate latest source/GLB/SDK/QA for all6 models at final packaging.
+99 shared solids+6 BLEND texts/105 GLB meshes/1 door clip. Actual original12
+parts and53 CAD history retained. Door-pocket side molding narrowed/shallowed
+and bottle basket inset to clear fixed panels/shelf at11 sampled angles.
+160deg cap/150deg photo pose temporary. Finish current source/file hash checks,
+all actual GLB renders/frozen32 review, individual package and aggregate6-model
+ZIP this request. CUA service_info remains unavailable; UI gate is pending.

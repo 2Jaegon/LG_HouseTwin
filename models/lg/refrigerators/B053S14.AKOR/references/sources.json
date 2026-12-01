@@ -141,6 +141,8 @@
       9,
       10,
       11,
+      12,
+      13,
       15
     ],
     "exact_model_type": "Type1:443x501x450, not taller Type2",
@@ -262,7 +264,15 @@
     "Dimension image B051 filename is shared; visible443x501x450 corroborated by exact model product spec and newer manual type1.",
     "43L refrigerator only; open cooling/ice area is not a separate freezer door.",
     "One plastic shelf/drip tray, upper ice tray and right thermostat, integrated upper egg pocket and lower large bottle basket. No lower sliding drawer visible in exact photo.",
-    "Official maximum angle/hidden hinge axis not found;130deg software cap and110deg comparison pose are provisional.",
+    "Official maximum angle/hidden hinge axis not found;160deg software cap and150deg comparison pose are provisional.",
     "Freestanding ordinary hinge; no Fit&Max or built-in compound hinge law copied."
-  ]
+  ],
+  "online_manual_url": "https://gscs-manual.lge.com/CNZ/MFL69140220/ko-kr/main.html",
+  "photo_pose_revision": {
+    "initial_WIP_deg": 110,
+    "final_comparison_deg": 150,
+    "temporary_cap_deg": 160,
+    "basis": "Exact gallery06 near-front view shows a door face projected roughly0.8-0.9 of cabinet width;110deg rendered door too narrow.150deg is a camera-dependent reconstruction, not a manufacturer angle.",
+    "official_max_angle_deg": null
+  }
 }
