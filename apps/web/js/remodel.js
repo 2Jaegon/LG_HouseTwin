@@ -29,6 +29,7 @@ import { partsOf, partOfMaterial, partColours, lookOf, runOf } from "./furncolor
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
+import { kitchenFlow, kitchenTalk } from "./kitchenplan.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
@@ -134,7 +135,7 @@ export async function customer(pid) {
         <div class="canvas">
           <div class="pane plan-pane"><svg class="plan" id="plan" aria-label="평면도"></svg>
             <button class="pip-swap" data-swap="plan" title="평면도를 크게 보기">평면도 보기</button></div>
-          <div class="pane view-pane"><div class="viewer" id="viewer"><span class="hud" id="hud"></span></div><img class="tour-photo" id="tourPhoto" alt="지금 선 곳의 실사 이미지" hidden>
+          <div class="pane view-pane"><div class="viewer" id="viewer"><span class="hud" id="hud"></span></div><div class="kit-bar" id="kitBar" role="region" aria-label="하우니 주방 미리 보기" hidden></div><img class="tour-photo" id="tourPhoto" alt="지금 선 곳의 실사 이미지" hidden>
             <button class="pip-swap" data-swap="3d" title="3D를 크게 보기">3D 보기</button>
             <div class="view-stack" role="group" aria-label="보기 바꾸기">
               <button class="vbtn on" id="viewTop" aria-pressed="true" title="위에서 내려다봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>위에서</span></button>
@@ -493,10 +494,10 @@ export async function customer(pid) {
   };
   const viewer = makeViewer(document.getElementById("viewer"), {
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
-    canDrag: (id) => !runEd && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
+    canDrag: (id) => !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
-    canGrab: (hit) => !runEd && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !measuring && !furnPick
+    canGrab: (hit) => !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !measuring && !furnPick
       && (hit.type === "placement" ? hit.id === selPl : hit.id === selObj) && !isLocked(hit.id),
     onGrab: (hit, point) => {
       hit = cabHost(hit);
@@ -525,6 +526,7 @@ export async function customer(pid) {
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
       if (measuring) { if (hit?.type === "wall") measureWall(hit.id); return; }
       hit = cabHost(hit);
+      if (kitReal) return; // 하우니 주방 미리 보기 중: 저장 안 된 장면이라 고치지 않는다 (아래 막대에서 적용·그만 보기)
       if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 세트 장을 누르면 그 장을 고른다
         if (hit?.type === "wall" && runEd.picking()) runEd.pickWall(hit.id);
         else if (hit?.type === "placement" && runEd.has(hit.id)) runEd.select(hit.id);
@@ -2724,6 +2726,21 @@ export async function customer(pid) {
     botLog.scrollTop = botLog.scrollHeight;
     return botLog.lastElementChild;
   };
+  // ---- 하우니로 주방 만들기 (kitchenplan.js): 미리 보기는 화면에만, '이 안 적용'해야 저장 ----
+  let kitReal = null; // 미리 보기 전 장면
+  const kitBar = document.getElementById("kitBar");
+  const kit = kitchenFlow({
+    pid, api, say, log: botLog, toast,
+    thumb: (sku) => familyOf(sku)?.variants.find((v) => v.sku === sku)?.thumb || null,
+    preview: (ss) => { if (!kitReal) kitReal = project.scene_state; selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; studio.classList.add("kit-on"); draw(); renderInspector(); },
+    restore: () => { if (kitReal) project.scene_state = kitReal; kitReal = null; studio.classList.remove("kit-on"); draw(); },
+    applied: async () => { kitReal = null; studio.classList.remove("kit-on"); await refresh(true); },
+    openRun: (start) => openRun(start),
+    closeBot: () => openBot(false), openBot: () => openBot(true), bar: kitBar,
+    look: (wid) => { const w = room?.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
+  });
+  kitBar.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); kit.cancel(); } });
+  window.__lgbKit = () => ({ previewing: kit.previewing(), real: !!kitReal });
   let botClosed = null; // 대화창을 닫았을 때 할 일 (못 건넨 제안 띄우기)
   const openBot = (open) => {
     bot.classList.toggle("open", open);
@@ -2736,7 +2753,7 @@ export async function customer(pid) {
   document.getElementById("botClose").onclick = () => { openBot(false); botBtn.focus(); };
   bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); openBot(false); botBtn.focus(); } });
   // 하우니가 해 주는 세 가지를 바로 누를 수 있게: 배치 추천 · 내게 맞는 가전 · 더하면 좋은 것
-  document.getElementById("botEx").innerHTML = `<button class="chip" data-say="호텔 같은 침실로 꾸며 줘">배치 추천</button>
+  document.getElementById("botEx").innerHTML = `<button class="chip" data-act="kitchen">하우니로 주방 만들기</button><button class="chip" data-say="호텔 같은 침실로 꾸며 줘">배치 추천</button>
     <button class="chip" data-act="persona">내게 맞는 가전</button><button class="chip" data-act="addons">뭘 더할까?</button>`;
   document.querySelectorAll("[data-say]").forEach((b) => (b.onclick = () => { botIn.value = b.dataset.say; botForm.requestSubmit(); }));
   const DOTS = `<span class="dots" aria-label="생각하는 중"><i></i><i></i><i></i></span>`;
@@ -2799,7 +2816,9 @@ export async function customer(pid) {
   };
   hint.querySelector("[data-pass]").onclick = () => { if (hintFor) passed.add(hintFor); waiting = null; showHint(null); };
   document.querySelectorAll("#botEx [data-act]").forEach((b) => (b.onclick = async () => {
-    if (b.dataset.act === "persona") {
+    if (b.dataset.act === "kitchen") {
+      await kit.start();
+    } else if (b.dataset.act === "persona") {
       const box = say("hb", personaHtml());
       bindPersona(box, (text, budget) => ask(text, null, budget ? { budget } : {}));
     } else {
@@ -2848,6 +2867,12 @@ export async function customer(pid) {
     const no = !image && prompt.match(/^([1-3])\s*번?(\s*(으로|로))?(\s*(해|꾸며|놓아|배치)\S*(\s*(줘|주세요))?)?$/);
     const pickBtn = no && lastCombos?.querySelector(`[data-no="${no[1]}"]`);
     if (pickBtn) { say("me", esc(prompt)); pickBtn.click(); say("hb", `<p>${no[1]}번 배치로 놓을게요.</p>`); return; }
+    // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꾼다)
+    if (!image && kit.active() && kitchenTalk(prompt)) {
+      say("me", esc(prompt));
+      kit.say(prompt).catch((err) => say("hb", `<p>${esc(err.message || "잠시 뒤 다시 말해 주세요")}</p>`));
+      return;
+    }
     ask(prompt, image);
   };
   const ask = async (prompt, image = null, extra = {}) => {
@@ -2909,6 +2934,14 @@ export async function customer(pid) {
   };
   mountComboPop(pid, () => refresh(true), shootCombo);
   if (!saved.botSeen) { bot.classList.add("nudge"); saveUiState(pid, { botSeen: true }); }
+  // 첫 화면의 '하우니로 시작': 직접 놓지 않고 하우니와 주방을 만든다 (주소에서 start를 지워 새로 고침해도 다시 열리지 않게)
+  const startQ = new URLSearchParams(location.hash.split("?")[1] || "");
+  if (startQ.get("start") === "hauni") {
+    startQ.delete("start");
+    history.replaceState(null, "", `${location.hash.split("?")[0]}${startQ.size ? `?${startQ}` : ""}`);
+    openBot(true);
+    kit.start();
+  }
   api("/api/finishes").then((r) => { FIN = r.finishes; renderFinishes(); lastSceneKey = null; refresh(true).catch(() => {}); }).catch(() => {});
 
   const draw = () => {
