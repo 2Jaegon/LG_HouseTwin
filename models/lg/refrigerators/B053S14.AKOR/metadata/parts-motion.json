@@ -1,0 +1,294 @@
+{
+  "sku": "B053S14.AKOR",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    443,
+    501,
+    450
+  ],
+  "coordinate_system": "m Y-up +Z-front floor center scale1",
+  "door": {
+    "node": "door_main",
+    "pivot_mm": [
+      217,
+      -218,
+      14
+    ],
+    "closed_position_glb_m": [
+      0.217,
+      0.014,
+      0.218
+    ],
+    "sign": 1,
+    "max_deg": 130,
+    "official_max_deg": null,
+    "photo_pose_deg": 110,
+    "baseline": [
+      "DoorPanel",
+      "DoorSeal",
+      "UpperPocketTrim",
+      "LowerDoorTrim",
+      "PocketShadow"
+    ],
+    "range_status": "130deg temporary software cap;110deg photo reconstruction pose, not official angles",
+    "axis_status": "single right fixed pivot reconstructed from visible hinge; hidden pivot not measured"
+  },
+  "drawers": {},
+  "retained_original_parts": {
+    "BodyCase": [
+      [
+        -221.5,
+        -180,
+        14
+      ],
+      [
+        221.5,
+        215,
+        494
+      ],
+      "case"
+    ],
+    "DoorSeal": [
+      [
+        -219.5,
+        -190,
+        16
+      ],
+      [
+        219.5,
+        -180,
+        492
+      ],
+      "gasket"
+    ],
+    "DoorPanel": [
+      [
+        -220.5,
+        -225.0,
+        20.0
+      ],
+      [
+        220.5,
+        -190.0,
+        487.0
+      ],
+      "silver"
+    ],
+    "UpperPocketTrim": [
+      [
+        -220.5,
+        -225.0,
+        486.99999999999994
+      ],
+      [
+        220.5,
+        -190.0,
+        494.0
+      ],
+      "trim"
+    ],
+    "LowerDoorTrim": [
+      [
+        -220.5,
+        -225.0,
+        14.000000000000002
+      ],
+      [
+        220.5,
+        -190.0,
+        20.0
+      ],
+      "trim"
+    ],
+    "PocketShadow": [
+      [
+        144,
+        -217,
+        489
+      ],
+      [
+        202,
+        -195,
+        490
+      ],
+      "grip"
+    ],
+    "RightUpperHinge": [
+      [
+        168.5,
+        -208.0,
+        494.0
+      ],
+      [
+        216.50000000000003,
+        -156.0,
+        501.0
+      ],
+      "trim"
+    ],
+    "Foot_-1_-1": [
+      [
+        -207.00000000000003,
+        -200.5,
+        0.0
+      ],
+      [
+        -186.0,
+        -179.5,
+        14.000000000000002
+      ],
+      "foot"
+    ],
+    "Foot_-1_1": [
+      [
+        -207.00000000000003,
+        179.5,
+        0.0
+      ],
+      [
+        -186.0,
+        200.5,
+        14.000000000000002
+      ],
+      "foot"
+    ],
+    "Foot_1_-1": [
+      [
+        186.0,
+        -200.5,
+        0.0
+      ],
+      [
+        207.00000000000003,
+        -179.5,
+        14.000000000000002
+      ],
+      "foot"
+    ],
+    "Foot_1_1": [
+      [
+        186.0,
+        179.5,
+        0.0
+      ],
+      [
+        207.00000000000003,
+        200.5,
+        14.000000000000002
+      ],
+      "foot"
+    ],
+    "LowerBodyRecess": [
+      [
+        -202.5,
+        -176,
+        14
+      ],
+      [
+        202.5,
+        -175,
+        24
+      ],
+      "grip"
+    ]
+  },
+  "parts": [
+    {
+      "id": "rear_cover_proxy",
+      "lo": [
+        -201,
+        215,
+        40
+      ],
+      "hi": [
+        201,
+        225,
+        469
+      ],
+      "material": "case",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "scope": "exterior"
+    },
+    {
+      "id": "pocket_front_lip",
+      "lo": [
+        142,
+        -221,
+        488.5
+      ],
+      "hi": [
+        204,
+        -218.5,
+        492
+      ],
+      "material": "trim",
+      "parent": "door_main",
+      "bevel_mm": 0.4,
+      "scope": "exterior"
+    },
+    {
+      "id": "pocket_end_141",
+      "lo": [
+        141,
+        -219,
+        488.5
+      ],
+      "hi": [
+        142,
+        -193,
+        494
+      ],
+      "material": "trim",
+      "parent": "door_main",
+      "bevel_mm": 0.3,
+      "scope": "exterior"
+    },
+    {
+      "id": "pocket_end_203",
+      "lo": [
+        203,
+        -219,
+        488.5
+      ],
+      "hi": [
+        204,
+        -193,
+        494
+      ],
+      "material": "trim",
+      "parent": "door_main",
+      "bevel_mm": 0.3,
+      "scope": "exterior"
+    },
+    {
+      "id": "lower_hinge_pin",
+      "lo": [
+        208,
+        -221,
+        14
+      ],
+      "hi": [
+        217,
+        -207,
+        18
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.3,
+      "scope": "exterior"
+    }
+  ],
+  "editable_graphics": [
+    "brand_LG"
+  ],
+  "source_action_count": 1,
+  "clip_count": 1,
+  "manufacturer_max_angle_verified": false,
+  "assumptions": [
+    "Single fixed pivot/130 software cap/110 photo pose reconstructed; not manufacturer linkage",
+    "Plastic shelf/upper cooling/ice area, no freezer flap and no lower sliding drawer",
+    "Hidden back cover, small profiles, tray grid and photo PBR are estimates",
+    "Newer Rev06 body D395/E405 retained; older E450 discrepancy documented"
+  ]
+}

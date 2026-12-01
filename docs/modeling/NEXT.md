@@ -1,13 +1,9 @@
-# Active B053S14.AKOR — reference/original review frozen
+# B053S14.AKOR — closed sources saved; interior WIP
 
-12 original CAD/BLEND parts,53 CAD history items,0 actions. Preserve inputs.
-Type1 exact443x501x450mm,43L refrigerator. Newer Rev06 D395/E405, older online
-E450 conflict retained; total450 independently corroborated by exact product.
-Own8 gallery+shared filename dimension reviewed. One plastic shelf/drip tray,
-top open cooling/ice area and right thermostat; upper egg pocket and lower
-bottle basket follow main door. No separate freezer door or lower drawer.
-Continue actual closed edits, hollow interior and independent door, all visible
-detail/material WIP, own GLB/source/r160 checks and developer package this request.
-32 photo criteria frozen.130deg stop/110deg photo pose are temporary; no factory
-compound hinge/built-in assumption. Prior models' pending UI gates preserved.
-Also aggregate all current individual handoff ZIPs after this model package.
+Actual revised F3D/STEP/BLEND and closed GLB saved.17 solids+1 editable label.
+Original12 parts/53 history retained. Original body and seal hollowed; right
+upper pocket corrected.443x501x450 nominal, core395+rear10, sources reopen/edit
+revert/bounds0.05mm and actual r160 closed file checks pass. No quality score yet.
+Continue actual interior/detail/motion in same request, then compare new exports
+and package.130deg cap and110deg photo pose temporary. Prior models unchanged.
+Aggregate latest source/GLB/SDK/QA for all6 models at final packaging.
