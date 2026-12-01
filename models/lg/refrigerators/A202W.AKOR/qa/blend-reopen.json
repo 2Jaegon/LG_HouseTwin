@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "source_sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38",
+  "shared_parts_checked": 275,
+  "retained_b77_meshes": 20,
+  "new_detail_parts": 255,
+  "source_actions": 8,
+  "editable_graphics": 13,
+  "bounds_tolerance_mm": 0.05,
+  "vertex_edit_revert_in_memory": true,
+  "source_overwritten_by_QA": false
+}

@@ -1,0 +1,12 @@
+{
+  "saved": true,
+  "parent_sha256": "02912f8971d3df386937542e4407fceeb2ae0d1cff592bfa196d8ba438eebee4",
+  "source_sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38",
+  "geometry_changed": false,
+  "retained_original_meshes": 20,
+  "total_shared_solids": 275,
+  "editable_texts": 13,
+  "actions": 8,
+  "white_nonmetallic_exterior": true,
+  "scope": "Verified color variant, same editable geometry; source material overrides and independent four GLB exports"
+}

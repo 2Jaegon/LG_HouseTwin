@@ -1,0 +1,23 @@
+{
+  "saved": true,
+  "geometry_parent_sha256": "e0593032ff86a52b2d37bc7caeb1ddfd5566cc39d30ed1471e0804a202b8200c",
+  "source_sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566",
+  "step_sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8",
+  "geometry_changed": false,
+  "total_bodies": 275,
+  "history_items": 606,
+  "white_appearance_body_ids": [
+    "BodyCase",
+    "DoorPanel",
+    "LowerDoorTrim",
+    "RearCarry_-1",
+    "RearCarry_1",
+    "TopCap",
+    "UpperPocketTrim",
+    "door_left_edge_highlight",
+    "pocket_end_return_-278",
+    "pocket_end_return_275",
+    "pocket_floor_lip"
+  ],
+  "scope": "Explicit common-shape variant with retained editable history; animated rig/PBR/text in BLEND"
+}

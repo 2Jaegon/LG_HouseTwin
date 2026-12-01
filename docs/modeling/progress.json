@@ -422,7 +422,7 @@
       "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json"
     },
     "A202W.AKOR": {
-      "status": "reference_review_variant_equivalence_WIP",
+      "status": "white_variant_sources_and_bounded_motion_saved_final_review_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -435,12 +435,13 @@
         629
       ],
       "remaining": [
-        "Apply white PBR and CAD appearance to verified common editable geometry",
-        "Export four actual GLBs; independent W source/motion/visual checks",
-        "Actual r160 UI review and developer package"
+        "Final own W open/drawer detail photo comparison and portable developer package",
+        "Actual r160 UI blocked by browser URL-confidence policy; do not retry UI in this turn",
+        "Manufacturer maximum angle/strokes remain unconfirmed"
       ],
-      "next_resume": "Continue all WIP through final verification in this request",
-      "lineage": "models/lg/refrigerators/A202W.AKOR/metadata/lineage.json"
+      "next_resume": "Finish independent actual-GLB reference review and package in current request; preserve explicit pending UI gate",
+      "lineage": "models/lg/refrigerators/A202W.AKOR/metadata/lineage.json",
+      "last_completed_stage": "Explicit verified geometry derivation, white source appearance/PBR, four actual GLBs;275 source bounds and r160 serialized motions passed"
     }
   },
   "active_model": "A202W.AKOR",

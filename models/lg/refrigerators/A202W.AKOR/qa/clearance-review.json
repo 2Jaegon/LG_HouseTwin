@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "source_sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38",
+  "door_samples": [
+    {
+      "door_deg": 0,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 5,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 15,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 30,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 60,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 90,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 100,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 125,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    },
+    {
+      "door_deg": 135,
+      "moving_parts": 9,
+      "fixed_parts": 10
+    }
+  ],
+  "drawer_samples": [
+    {
+      "door_deg": 100,
+      "drawer_fraction": 0,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 100,
+      "drawer_fraction": 0.5,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 100,
+      "drawer_fraction": 1,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 125,
+      "drawer_fraction": 0,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 125,
+      "drawer_fraction": 0.5,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 125,
+      "drawer_fraction": 1,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 135,
+      "drawer_fraction": 0,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 135,
+      "drawer_fraction": 0.5,
+      "moving_parts": 42
+    },
+    {
+      "door_deg": 135,
+      "drawer_fraction": 1,
+      "moving_parts": 42
+    }
+  ],
+  "surface_crossings": [],
+  "scope": "Selected visible panel/liner/drawer surfaces vs case/liner and open door; excludes compressible gasket, small hinge contacts, service removal and site installation"
+}

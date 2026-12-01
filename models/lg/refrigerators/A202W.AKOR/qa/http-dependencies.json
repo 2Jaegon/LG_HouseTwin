@@ -1,0 +1,68 @@
+{
+  "passed_HTTP_dependencies": true,
+  "browser_render_verified": false,
+  "actual_UI_controls_verified": false,
+  "three_revision_pinned": 160,
+  "assets": [
+    {
+      "path": "tools/modeling/viewer/a202w.html",
+      "http200": true,
+      "sha256": "7d90e210ee85865aff40310f8c1ee8017442bbd983048005cd55e60927fb7bac"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "http200": true,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "http200": true,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "http200": true,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "http200": true,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "http200": true,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/metadata/parts-motion.json",
+      "http200": true,
+      "sha256": "e98f05c605db605b714024309f3e52f09bb8793fad8b017beeeb94b405ed128d"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/integration/a202-controller.mjs",
+      "http200": true,
+      "sha256": "5ca05cb83b8dec88b2bd306cdbb286a83b4d4f37a37b72663ff6fdfe5ee6ff66"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-closed.glb",
+      "http200": true,
+      "sha256": "b45fe76bfbc5734950a993a40e7f98016c41cf6b288179f61d41e518f4368a11"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-open.glb",
+      "http200": true,
+      "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-drawers-open.glb",
+      "http200": true,
+      "sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-interactive.glb",
+      "http200": true,
+      "sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
+    }
+  ]
+}

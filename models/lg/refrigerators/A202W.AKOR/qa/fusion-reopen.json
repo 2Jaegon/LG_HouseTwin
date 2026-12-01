@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "source_sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566",
+  "step_sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8",
+  "shared_parts_checked": 275,
+  "retained_original_CAD_components": 12,
+  "legacy_details_mirrored_to_CAD": 8,
+  "new_detail_parts": 255,
+  "bounds_tolerance_mm": 0.05,
+  "parameter_edit_revert": true,
+  "timeline_issues": [],
+  "source_overwritten_by_QA": false
+}

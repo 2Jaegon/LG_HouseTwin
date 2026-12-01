@@ -1,0 +1,18 @@
+{
+  "actual_full_browser_gate_passed": false,
+  "attempted": "2026-12-01",
+  "viewer_url": "http://127.0.0.1:8767/tools/modeling/viewer/a202w.html",
+  "CUA_error": "computer-use request timed out: service_info",
+  "Windows_helper_recovered_inventory": true,
+  "Windows_browser_policy_block": "Computer Use stopped because it could not determine the current browser URL on Windows with enough confidence to enforce policy",
+  "UI_inputs_stopped": true,
+  "actual_model_load_observed": false,
+  "actual_UI_controls_verified": false,
+  "pending": [
+    "Observe exact r160 actual GLB SHA in browser",
+    "Open/close/intermediate and all7 individual drawer pulls",
+    "Root yaw0/90/180/270/360 and camera drag",
+    "Switch all four actual GLB files and check browser console"
+  ],
+  "not_substituted_by_HTTP_or_Node": true
+}
