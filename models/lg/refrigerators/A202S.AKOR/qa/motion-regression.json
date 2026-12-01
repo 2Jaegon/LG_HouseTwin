@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "three_revision": "160",
+  "asset_sha256": "9f229774294afc8d783d79f36bf2ffd4efe02f4ff42655c68caa61b2a6eb21ef",
+  "mesh_count": 288,
+  "shared_parts_checked": 275,
+  "closed_whd_m": [
+    0.6000000238418579,
+    1.3830000162124634,
+    0.6291699906165216
+  ],
+  "without_rear_projection_whd_m": [
+    0.6000000238418579,
+    1.3830000162124634,
+    0.5991699894244287
+  ],
+  "hollow_case_rays": [
+    {
+      "height_m": 0.7,
+      "first_case_surface_z_m": -0.2330000102519989
+    },
+    {
+      "height_m": 1.2,
+      "first_case_surface_z_m": -0.2330000102519989
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "open135_width_m": 1.0251237318579725,
+  "swept_0_135_depth_m": 1.1596980959347416,
+  "official_max_angle_deg": null,
+  "software_cap_deg": 135,
+  "animation_clips": 8,
+  "all_clips_start_at_zero": true,
+  "serialized_clips": [
+    {
+      "clip": "door_main_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_1_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_2_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_3_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_4_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_5_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_freezer_6_open",
+      "passed": true
+    },
+    {
+      "clip": "drawer_ice_open",
+      "passed": true
+    }
+  ],
+  "independent_instances": true,
+  "root_placement_preserved": true,
+  "animated_close_waits_for_drawer_retraction": true,
+  "controller_sha256": "5ca05cb83b8dec88b2bd306cdbb286a83b4d4f37a37b72663ff6fdfe5ee6ff66"
+}

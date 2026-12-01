@@ -1,16 +1,20 @@
 {
   "saved": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "full_photo_reconstruction",
   "retained_original_CAD_components": 12,
   "retained_original_history_items": 85,
   "legacy_BLENDER_details_mirrored_to_CAD": 8,
-  "new_detail_parts": 8,
-  "total_bodies": 28,
-  "profile_extrusions": 0,
+  "new_detail_parts": 255,
+  "total_bodies": 275,
+  "profile_extrusions": 159,
   "shared_closed_geometry": true,
   "limitations": [
     "Nominal envelope parameters retained, added internal detail solids do not auto-resize",
     "Closed editable component layout; animation/rig, materials and small text graphics in BLEND/GLB",
-    "Concealed pivots/latch dimensions and undimensioned profiles reconstructed"
-  ]
+    "Concealed pivots/latch dimensions and undimensioned profiles reconstructed",
+    "Hinge-side recess and hidden runner clearances reconstructed; small Blender edge bevels remain shading details"
+  ],
+  "case_cavity_cuts": 3,
+  "hinge_side_recess_status": "reconstructed clearance proxy, not manufacturer hardware/case drawing",
+  "current_profile_attributes_refreshed": true
 }

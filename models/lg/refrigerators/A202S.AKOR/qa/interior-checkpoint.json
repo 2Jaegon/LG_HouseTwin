@@ -1,0 +1,15 @@
+{
+  "stage": "interior",
+  "saved": true,
+  "final_visual_approval": false,
+  "shared_solids": 275,
+  "source_and_actual_GLB_checks_passed": true,
+  "asset_sha256": "9f229774294afc8d783d79f36bf2ffd4efe02f4ff42655c68caa61b2a6eb21ef",
+  "remaining": [
+    "Inspect final actual-GLB reference renders",
+    "Complete fixed32 rubric, real r160 UI gate and developer package"
+  ],
+  "official_max_angle_deg": null,
+  "software_door_cap_deg": 135,
+  "all_drawer_strokes_temporary": true
+}

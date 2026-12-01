@@ -1,0 +1,16 @@
+"""Continue the saved full A202 CAD; add only measured QA reconstruction corrections.
+No handoff original is modified and the existing255 parts/history are retained.
+"""
+from pathlib import Path
+import adsk.core,adsk.fusion,json,sys,importlib
+def run(_context: str):
+ r=Path(__file__).resolve().parents[2];m=r/'models/lg/refrigerators/A202S.AKOR';state=json.loads((r/'tmp/a202/cad-build-state.json').read_text());assert state['stage']=='saved' and not state['exterior_only'];sys.path.insert(0,str(r/'tools/modeling'));importlib.invalidate_caches();import a202_parts;spec=importlib.reload(a202_parts);app=adsk.core.Application.get();app.importManager.importToNewDocument(app.importManager.createFusionArchiveImportOptions(str(m/'source/v2/A202S-v2.f3d')));d=adsk.fusion.Design.cast(app.activeProduct);comps={o.component.name:o.component for o in d.rootComponent.allOccurrences};byname={b.name:(o.component,b) for o in d.rootComponent.allOccurrences for b in o.component.bRepBodies};assert len(byname)==275
+ for id,target in [('LowerBodyRecess',spec.BASE['LowerBodyRecess'][:2]),('liner_front_right',next((p['lo'],p['hi']) for p in spec.PARTS if p['id']=='liner_front_right'))]:
+  comp,body=byname[id];bb=body.boundingBox;old=[bb.minPoint.x*10,bb.minPoint.y*10,bb.minPoint.z*10];offset=[(v-w)/10 for v,w in zip(target[0],old)]
+  if max(abs(v) for v in offset)>1e-7:
+   entities=adsk.core.ObjectCollection.create();entities.add(body);matrix=adsk.core.Matrix3D.create();matrix.translation=adsk.core.Vector3D.create(*offset);inp=comp.features.moveFeatures.createInput2(entities);inp.defineAsFreeMove(matrix);comp.features.moveFeatures.add(inp).name='A202_QA_hinge_clearance_'+id
+ q=json.loads((m/'qa/cad-revision.json').read_text('utf8'))
+ if q.get('case_cavity_cuts',2)<3:
+  comp=comps['BodyCase'];lo,hi=spec.CAVITIES[2];pi=comp.constructionPlanes.createInput();pi.setByOffset(comp.xYConstructionPlane,adsk.core.ValueInput.createByReal(lo[2]/10));plane=comp.constructionPlanes.add(pi);sk=comp.sketches.add(plane);sk.name='A202_reconstructed_hinge_side_recess';sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(lo[0]/10,lo[1]/10,0),adsk.core.Point3D.create(hi[0]/10,hi[1]/10,0));inp=comp.features.extrudeFeatures.createInput(sk.profiles.item(0),adsk.fusion.FeatureOperations.CutFeatureOperation);inp.setDistanceExtent(False,adsk.core.ValueInput.createByReal((hi[2]-lo[2])/10));inp.participantBodies=list(comp.bRepBodies);comp.features.extrudeFeatures.add(inp).name='A202_QA_hinge_side_recess';plane.isLightBulbOn=False;sk.isVisible=False
+ for p in spec.PARTS:byname[p['id']][1].attributes.add('LG_HouseTwin','reference_profile',json.dumps(p))
+ ex=d.exportManager;assert ex.execute(ex.createFusionArchiveExportOptions(str(m/'source/v2/A202S-v2.f3d')));assert ex.execute(ex.createSTEPExportOptions(str(m/'source/v2/A202S-v2.step')));q.update(case_cavity_cuts=3,hinge_side_recess_status='reconstructed clearance proxy, not manufacturer hardware/case drawing',current_profile_attributes_refreshed=True);q['limitations'].append('Hinge-side recess and hidden runner clearances reconstructed; small Blender edge bevels remain shading details');(m/'qa/cad-revision.json').write_text(json.dumps(q,indent=2)+'\n','utf8');print(json.dumps(q))

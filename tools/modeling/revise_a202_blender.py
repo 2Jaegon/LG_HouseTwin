@@ -11,6 +11,7 @@ def material(name,v):
  color,rough,metal,trans,alpha=v;mat=bpy.data.materials.new('A202_'+name);mat.use_nodes=True;n=mat.node_tree.nodes.get('Principled BSDF');n.inputs['Base Color'].default_value=(*color,1)
  for key,val in [('Roughness',rough),('Metallic',metal),('Transmission Weight',trans),('Alpha',alpha),('IOR',1.46)]:n.inputs[key].default_value=val
  if name=='mark':n.inputs['Emission Color'].default_value=(*color,1);n.inputs['Emission Strength'].default_value=.25
+ if alpha<1:mat.surface_render_method='BLENDED'
  mat.diffuse_color=(*color,alpha);return mat
 mats={k:material(k,v) for k,v in MATERIALS.items()}
 def parent_keep(o,parent):
@@ -58,7 +59,13 @@ def reset():
  door.rotation_euler.z=0
  for id in DRAWERS:bpy.data.objects[id].location=(0,0,0)
 def track(o,name):
- a=o.animation_data.action;a.name=name;t=o.animation_data.nla_tracks.new();t.name=name;t.strips.new(name,1,a);t.mute=True;o.animation_data.action=None
+ a=o.animation_data.action;a.name=name
+ for layer in a.layers:
+  for strip in layer.strips:
+   for bag in strip.channelbags:
+    for curve in bag.fcurves:
+     for point in curve.keyframe_points:point.interpolation='LINEAR'
+ t=o.animation_data.nla_tracks.new();t.name=name;t.strips.new(name,1,a);t.mute=True;o.animation_data.action=None
 for f in [0,60]:door.rotation_euler.z=math.radians(135*f/60);door.keyframe_insert(data_path='rotation_euler',frame=f+1)
 track(door,'door_main_open');reset()
 for id,d in DRAWERS.items():

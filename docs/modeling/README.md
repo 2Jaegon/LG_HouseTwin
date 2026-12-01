@@ -33,3 +33,10 @@ evidence are in its `qa/` folder. Geometry rebuild must be followed by
 `finish_m876_materials.py`; shared geometric palette alone is not the final PBR pass.
 Its freestanding upper main official135 is separate from lower software135 and
 outer software110. Do not replace these with G646's limits or translating path.
+
+A202S.AKOR continues the actual A202-b77 original (12 CAD components/85 original
+history items and20 BLEND meshes). Its one right-hinged freezer door and seven
+internal pullout tiers are distinct from the previous multi-door refrigerators.
+Use its model README and delivery manifest for current approval status.135deg,
+all runner lengths, the fixed axis and hinge-side clearance geometry are reconstructed.
+P606's previous pending actual-browser gate remains recorded; do not assume it passed.

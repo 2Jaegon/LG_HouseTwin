@@ -1,12 +1,12 @@
 {
   "passed": true,
-  "stage": "closed_exterior_WIP",
-  "source_sha256": "27b0984821aa5ca577584384bd9dd05efcdca26cd3488b344d52e6dfcb4592ef",
-  "shared_parts_checked": 28,
+  "stage": "full_photo_reconstruction",
+  "source_sha256": "02912f8971d3df386937542e4407fceeb2ae0d1cff592bfa196d8ba438eebee4",
+  "shared_parts_checked": 275,
   "retained_b77_meshes": 20,
-  "new_detail_parts": 8,
+  "new_detail_parts": 255,
   "source_actions": 8,
-  "editable_graphics": 7,
+  "editable_graphics": 13,
   "bounds_tolerance_mm": 0.05,
   "vertex_edit_revert_in_memory": true,
   "source_overwritten_by_QA": false
