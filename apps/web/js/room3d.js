@@ -228,7 +228,7 @@ export function wallPieces(L, H, holes) {
 }
 
 /** 조각들을 벽 한 장의 모양으로 합친다 (벽은 1×1×1 상자를 늘린 것이라 0~1 좌표로 만든다). */
-function piecesGeometry(pieces, L, H) {
+export function piecesGeometry(pieces, L, H) {
   const pos = [], nor = [], uv = [];
   for (const [u0, u1, v0, v1] of pieces) {
     const b = new THREE.BoxGeometry((u1 - u0) / L, (v1 - v0) / H, 1).toNonIndexed();
