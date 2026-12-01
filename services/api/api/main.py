@@ -771,6 +771,9 @@ class RunModule(BaseModel):
     scanned_mm: Optional[MmBox] = Field(None, description="기존 장 안쪽: 스캔에서 잰 값 (실측과 따로 둠)")
     dims_by: Optional[Literal["user"]] = None
     app: Optional[RunApp] = None
+    s_mm: Optional[float] = Field(None, ge=-2000, le=20000, description="정면도 왼쪽 끝에서 이 장 왼쪽 면까지 (absolute일 때). 없으면 빈 자리를 제안")
+    fill: Optional[bool] = Field(None, description="천장까지 마감판 (키큰장·상부장, 기본 켬)")
+    over: Optional[str] = Field(None, max_length=40, description="이 냉장고(놓인 것) 위에 수납장 자리를 잡는다")
 
 
 class RunRows(BaseModel):
@@ -785,6 +788,19 @@ class RunStart(BaseModel):
     wall: float = Field(0, ge=-2000, le=20000)
 
 
+class RunKitchen(BaseModel):
+    model_config = {"extra": "forbid"}
+    scope: Optional[Literal["full", "edit", "fridge"]] = Field(None, description="설계 범위: 주방 전체 / 기존 주방 수정 / 냉장고장만")
+    keep_sink: Optional[bool] = Field(None, description="기존 주방 수정: 다른 곳 싱크대를 그대로 둠")
+    ceiling_mm: Optional[float] = Field(None, ge=1800, le=4000, description="확인한 천장 높이")
+
+
+class RunMove(BaseModel):
+    model_config = {"extra": "forbid"}
+    id: str = Field(max_length=40, description="옮길 냉장고 (장은 따라가지 않는다)")
+    s_mm: float = Field(ge=-2000, le=20000, description="냉장고 본체 왼쪽 면의 정면도 자리")
+
+
 class RunIn(BaseModel):
     model_config = {"extra": "forbid"}
     run_id: Optional[str] = Field(None, max_length=40)
@@ -795,6 +811,9 @@ class RunIn(BaseModel):
     align: bool = Field(False, description="하부 장 상판 높이를 다리 높이로 맞추기 (가전 매입부는 그대로)")
     anchor_app: Optional[str] = Field(None, max_length=40, description="이 가전(이미 놓은 것)이 있던 자리에 가전 장 가운데를 맞춰 세트 시작 위치를 정함")
     align_front: bool = Field(False, description="새로 설계하는 옆 키큰장·하부장 깊이를 가전 장 앞면에 맞추기 (기존 장은 그대로)")
+    absolute: bool = Field(False, description="모듈 자리를 s_mm 절대값으로 (옆 장을 고쳐도 밀리지 않음)")
+    kitchen: Optional[RunKitchen] = None
+    moves: list[RunMove] = Field(default_factory=list, max_length=10)
 
 
 def _run_spec(body: RunIn) -> dict:

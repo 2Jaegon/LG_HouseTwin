@@ -1331,7 +1331,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .run-cta.slim { margin: 4px 0 10px; padding: 9px 12px; }
 .studio.run-on .side, .studio.run-on .act-bar, .studio.run-on .bot { display: none !important; }
 /* 3D 아래에 붙여 3D 화면을 줄인다 (덮지 않는다): 고른 벽이 위쪽 3D 가운데에 온다 */
-.run-ed { position: relative; order: 10; flex: none; z-index: 9; margin: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; height: min(52%, 470px);
+.run-ed { position: relative; order: 10; flex: none; z-index: 9; margin: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; height: min(58%, 520px);
   padding: 12px 14px 12px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); overflow: hidden; }
 .run-ed[hidden] { display: none; }
 .run-ed.compact { height: auto; }
@@ -1362,14 +1362,14 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .el-door path { fill: none; stroke: #b5aca2; stroke-width: 5; }
 .el-win text, .el-door text, .el-free text, .el-dim text { font-size: .85em; fill: var(--graphite); text-anchor: middle; font-family: inherit; }
 .el-mod { cursor: grab; }
-.el-mod rect:first-child { stroke: #6e675f; stroke-width: 7; }
+.el-mod .el-body { stroke: #6e675f; stroke-width: 7; }
 .el-mod .el-cav { fill: #3a3633; opacity: .16; stroke: none; }
 .el-mod text { font-size: 1em; fill: #3b3633; text-anchor: middle; dominant-baseline: middle; font-weight: 600; pointer-events: none; font-family: inherit; }
-.el-mod:hover rect:first-child { stroke: var(--ink); }
-.el-mod.on rect:first-child { stroke: var(--lg); stroke-width: 16; }
-.el-mod.bad rect:first-child { stroke: var(--nofit, #b3261e); stroke-dasharray: 34 20; stroke-width: 12; }
+.el-mod:hover .el-body { stroke: var(--ink); }
+.el-mod.on .el-body { stroke: var(--lg); stroke-width: 16; }
+.el-mod.bad .el-body { stroke: var(--nofit, #b3261e); stroke-dasharray: 34 20; stroke-width: 12; }
 .el-mod.drag { opacity: .7; cursor: grabbing; }
-.el-mod:focus-visible rect:first-child { stroke: var(--lg); stroke-width: 18; }
+.el-mod:focus-visible .el-body { stroke: var(--lg); stroke-width: 18; }
 .el-free path { stroke: #8fae8c; stroke-width: 10; stroke-linecap: round; }
 .el-dim path { stroke: #a59d93; stroke-width: 5; fill: none; }
 .re-start-in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 8px 0; }
@@ -1394,7 +1394,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .icon-btn.sm { width: 30px; height: 30px; font-size: 18px; }
 .ghost.danger { color: var(--nofit, #b3261e); }
 .re-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; }
-.re-row > span { width: 100%; font-size: 11.5px; font-weight: 700; color: var(--graphite); }
+.re-row > span:not(.re-pos) { width: 100%; font-size: 11.5px; font-weight: 700; color: var(--graphite); }
 .re-row .cab-num { width: 108px; }
 .re-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .re-chips button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: pointer; }
@@ -1424,6 +1424,63 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .re-more { margin: 0 0 8px; }
 .re-more summary { cursor: pointer; font-size: 12px; color: var(--graphite); padding: 2px 2px 6px; }
 .re-wait { margin: 0; padding: 40px; text-align: center; color: var(--graphite); font-size: 13px; }
+/* 하나씩 조립: 필수 구성 · 천장 · 놓기 미리보기 · 냉장고 · 천장 마감판 */
+.re-req { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 5px 6px 5px 10px; border-radius: 12px; background: #fbf7f2; border: 1px solid var(--line-soft); }
+.re-req-l { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.re-req-t { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-right: 2px; }
+.re-need { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 6px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); font-size: 12.5px; }
+.re-need small { color: var(--graphite); font-size: 11px; }
+.re-badge { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; color: #fff; background: var(--lg); }
+.re-badge.conditional { background: var(--cond, #b26a00); }
+.re-add-s { padding: 4px 9px; border: 0; border-radius: 999px; background: var(--ink); color: var(--sheet); font-size: 12px; font-weight: 600; cursor: pointer; }
+.re-add-s:hover { background: var(--lg); }
+.re-keep { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--graphite); }
+.re-scope { display: inline-flex; flex: none; border-radius: 10px; padding: 2px; }
+.re-scope button { padding: 5px 10px; font-size: 12px; white-space: nowrap; border-radius: 8px; }
+.re-ceil { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 5px 6px 5px 10px; border-radius: 12px; background: #fdf4e3; font-size: 12.5px; }
+.re-ceil > span { flex: 1 1 220px; align-self: center; }
+.re-ceil small { color: var(--graphite); margin-left: 4px; }
+.re-ceil .cab-num { flex-direction: row; align-items: center; gap: 6px; width: auto; }
+.re-ceil .cab-num input { width: 104px; padding: 5px 30px 5px 8px; }
+.re-ceil .cab-num i { bottom: 7px; }
+.re-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.re-tools .re-usage { margin: 0; }
+.re-pend { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 8px 6px 12px; margin-bottom: 6px; border-radius: 12px; border: 1.5px dashed var(--lg); background: #fff; font-size: 12.5px; }
+.re-pend > span:first-child { flex: 1 1 auto; align-self: center; }
+.re-pos { display: inline-flex; align-items: center; gap: 4px; }
+.re-pos .cab-num { flex-direction: row; align-items: center; gap: 6px; width: auto; white-space: nowrap; }
+.re-pos .cab-num input { width: 96px; }
+.re-pos .cab-num i { bottom: 9px; }
+.icon-btn.sm { width: 30px; height: 34px; font-size: 16px; }
+.re-el { position: relative; }
+.re-empty { position: absolute; inset: auto 0 18% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.re-empty p { margin: 0; padding: 4px 10px; border-radius: 8px; background: rgba(250, 248, 245, .9); font-size: 13px; color: var(--graphite); }
+.re-empty button { pointer-events: auto; }
+.re-dirty { font-size: 11px; font-weight: 600; color: var(--cond, #b26a00); margin-left: 4px; }
+.re-tog { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.re-tog small { flex: 1 1 100%; font-weight: 400; font-size: 11.5px; color: var(--graphite); padding-left: 22px; }
+.re-palhead { display: flex; justify-content: space-between; align-items: center; }
+.re-leave { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 12px; background: #fdf4e3; font-size: 12.5px; }
+.re-leave span { flex: 1 1 auto; font-weight: 600; }
+.re-results .st-placed b { color: var(--ink); } .re-results .st-checked b, .re-results .st-kept b { color: var(--fit, #1b7a3d); } .re-results .st-missing b { color: var(--lg); }
+.re-results li[data-gofr] { cursor: pointer; }
+.el-ceil path { stroke: #6e675f; stroke-width: 6; }
+.el-ceil.unsure path { stroke: var(--cond, #b26a00); stroke-dasharray: 40 26; }
+.el-ceil text { font-size: .8em; fill: var(--graphite); text-anchor: end; font-family: inherit; }
+.el-fill { stroke: #6e675f; stroke-width: 5; opacity: .9; }
+.el-fill-hatch { fill: url(#elHatch); stroke: none; pointer-events: none; }
+.el-hatch { stroke: rgba(60, 54, 50, .28); stroke-width: 9; }
+.el-fill-wait { fill: none; stroke: var(--cond, #b26a00); stroke-width: 5; stroke-dasharray: 24 18; }
+.el-mod.pend .el-body { stroke: var(--lg); stroke-width: 12; stroke-dasharray: 40 22; fill-opacity: .55; }
+.el-fr { cursor: grab; }
+.el-fr rect { fill: #e9ebec; stroke: #7d8286; stroke-width: 8; }
+.el-fr path { stroke: #9aa0a4; stroke-width: 6; }
+.el-fr text { font-size: 1em; font-weight: 600; fill: #3b3633; text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: inherit; }
+.el-fr.on rect, .el-fr:focus-visible rect { stroke: var(--lg); stroke-width: 16; }
+.el-fr.bad rect { stroke: var(--nofit, #b3261e); stroke-dasharray: 34 20; stroke-width: 12; }
+.el-fr.drag { opacity: .7; cursor: grabbing; }
+.el-other rect { fill: #ebe7e1; stroke: #b5aca2; stroke-width: 5; }
+.el-other text { font-size: .8em; fill: var(--graphite); text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: inherit; }
 @media (max-width: 900px) {
   .run-ed { position: fixed; left: 6px; right: 6px; bottom: 6px; margin: 0; height: auto; max-height: 62vh; }
   .re-body { grid-template-columns: 1fr; overflow-y: auto; }
