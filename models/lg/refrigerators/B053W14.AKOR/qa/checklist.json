@@ -1,0 +1,439 @@
+{
+  "frozen_before_revision": "2026-12-01",
+  "items": [
+    {
+      "id": "closed.1.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "443x501x450 nominal envelope, floor anchor, newer body D395/E405",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.1.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Compact continuous single panel proportions",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.1.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Right-hand top pocket grip, not generic full-width dark stripe",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.1.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Case/top/rear return and four feet",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.2.1",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "One full-height right-hinged outer door",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.2.2",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Real recessed top pocket with lip and side walls",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.2.3",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Top-right hinge cover and lower trim silhouette",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.2.4",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Perimeter seam, seal and front panel edge",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.3.1",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Small upper LG marking",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.3.2",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Pocket/hinge fine profiles",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.3.3",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Door perimeter and lower base details",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.3.4",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Stable individual retained source parts",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.4.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Super-white enamel face",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.4.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "White case/trim with differentiated gloss from front",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.4.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dark rubber/feet and white liner separation",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "closed.4.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Dynamic reflections and readable edges without baked lighting",
+      "source_photos": [
+        "references/gallery/02_medium01.jpg",
+        "references/gallery/03_medium02.jpg",
+        "references/gallery/04_medium03.jpg",
+        "references/gallery/08_B051W15.akor_2p.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.1.1",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "One correct plastic shelf at middle, no invented lower drawer",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.1.2",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Open top cooling/ice area with tray, no false freezer flap",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.1.3",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Right thermostat housing and dial",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.1.4",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Stepped white liner/rear lower ribs/floor",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.2.1",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Integrated upper multipurpose/egg pocket",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.2.2",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Large lower bottle basket floor/front/sides",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.2.3",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Door inner molded surround and perimeter gasket",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.2.4",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Shelf/rack/drip tray profiles and raised edges",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.3.1",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Right-hinge outward direction and bounded temporary stop",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.3.2",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Door liner/baskets follow door independently from fixed shelf",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.3.3",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Photo comparison/intermediate/repeated close and reset",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.3.4",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Root yaw/placement and independent instances preserved",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.4.1",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "White plastics versus upper metallic cooling surface",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.4.2",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Plastic shelf/ice tray/egg tray and dark dial markings",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.4.3",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Small profile/rib/radius and printing fidelity",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    },
+    {
+      "id": "open.4.4",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Actual exported GLB renders plus actual r160 UI review",
+      "source_photos": [
+        "references/gallery/06_medium05.jpg",
+        "references/gallery/07_medium06.jpg"
+      ],
+      "fulfillment": null,
+      "evidence": "Own modified W exported file not yet reviewed"
+    }
+  ],
+  "scores": {
+    "closed": null,
+    "open": null
+  },
+  "target_each": 90,
+  "physical_accuracy_percent": null,
+  "hard_gates": {
+    "exact_sku": false,
+    "dimensions_1mm": false,
+    "editable_source_reopen": false,
+    "CAD_Blend_GLB_shared_bounds": false,
+    "correct_motion_types": false,
+    "actual_r160_viewer": false,
+    "closed_visual90": false,
+    "open_visual90": false
+  },
+  "status": "WIP exact W photo review and shared lineage frozen",
+  "sku": "B053W14.AKOR"
+}

@@ -546,9 +546,30 @@
         }
       ],
       "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json"
+    },
+    "B053W14.AKOR": {
+      "status": "reference_review_verified_white_variant_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "dimensions_mm": [
+        443,
+        501,
+        450
+      ],
+      "remaining": [
+        "Derive own editable white variant from verified common source",
+        "Independent W source/GLB/r160 and fixed32 review",
+        "Own package and consolidated7-model ZIP"
+      ],
+      "next_resume": "Finish all visible WIP and packaging this request; actual browser bridge unavailable",
+      "lineage": "models/lg/refrigerators/B053W14.AKOR/metadata/lineage.json"
     }
   },
-  "active_model": "B053S14.AKOR",
+  "active_model": "B053W14.AKOR",
   "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers.",
   "packaging_policy": {
     "individual_and_consolidated_ZIPs": true,
