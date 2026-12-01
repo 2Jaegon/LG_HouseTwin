@@ -18,7 +18,7 @@ for sku,x in progress['models'].items():
  for p in m.glob('*.md'):files.append(p)
  models.append(dict(sku=sku,status=x['status'],delivery_complete=x.get('delivery_complete',False),closed_score=x['closed_score'],open_score=x['open_score'],physical_accuracy_percent=None,remaining=x.get('remaining',[]),developer_path=f'models/lg/refrigerators/{sku}/integration/'))
 assert len(models)>=5
-viewers={'G646GBB341.AKOR':'index.html','M876GBB582.AKOR':'m876.html','P606GBB092.CKOR':'p606.html','A202S.AKOR':'a202.html','A202W.AKOR':'a202w.html','B053S14.AKOR':'b053.html','B053W14.AKOR':'b053w.html'}
+viewers={'G646GBB341.AKOR':'index.html','M876GBB582.AKOR':'m876.html','P606GBB092.CKOR':'p606.html','A202S.AKOR':'a202.html','A202W.AKOR':'a202w.html','B053S14.AKOR':'b053.html','B053W14.AKOR':'b053w.html','B103S14.AKOR':'b103.html'}
 for x in models:x['viewer']='tools/modeling/viewer/'+viewers[x['sku']];files.append(r/x['viewer'])
 files.extend(r/p for p in ['tools/modeling/serve_viewer.py','tools/modeling/viewer/door-motion.mjs','docs/modeling/progress.json','docs/modeling/NEXT.md'])
 three=r/'tools/modeling/viewer/node_modules/three';assert json.loads((three/'package.json').read_text())['version']=='0.160.0'

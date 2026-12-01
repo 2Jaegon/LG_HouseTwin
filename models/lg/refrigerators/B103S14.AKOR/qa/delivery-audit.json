@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "delivery_complete": false,
+  "source_modeling_complete": true,
+  "visual_review_complete": true,
+  "official_factory_data_complete": false,
+  "actual_r160_UI_verified": false,
+  "programmatic_r160_verified": true,
+  "current_source_hashes_verified": true,
+  "current_render_asset_hashes_verified": true,
+  "baseline_original_hashes_preserved": true,
+  "reference_scores": {
+    "closed": 91.875,
+    "open": 90.0
+  },
+  "physical_accuracy_percent": null,
+  "unconfirmed": [
+    "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+    "Hidden fixed pivot/back-cover/fine profile depths are reconstructed",
+    "Rev06 type2 D420/E432 differs from older/online E482; nominal482 independently confirmed",
+    "Lower storage sliding/removal and independent cooling flap motion unconfirmed; not animated",
+    "Fine radii/PBR/printing/ice and egg grids are photo estimates"
+  ],
+  "actual_interactive_sha256": "514b03a1257086ac5b900a4373265cba24162ccb13b7a65fff64c7355b0bfd29"
+}

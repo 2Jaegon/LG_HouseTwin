@@ -1,0 +1,67 @@
+"""Archive independent exact-SKU review on the pre-edit frozen rubric."""
+from pathlib import Path
+import json,hashlib,subprocess
+r=Path(__file__).resolve().parents[2];m=r/'models/lg/refrigerators/B103S14.AKOR';frozen_commit='e353758fae153e8cf4dab78ddac9754867fd28a6'
+def read(p):return json.loads(p.read_text('utf8'))
+def dump(p,q):p.write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+spec=read(m/'metadata/parts-motion.json');assert spec['sku']=='B103S14.AKOR' and spec['door']['max_deg']==160 and spec['door']['photo_pose_deg']==150
+shared=len(spec['retained_original_parts'])+len(spec['parts']);texts=len(spec['editable_graphics'])
+for path,test in [('source/v2/B103S14-v2.blend','blend-reopen'),('source/v2/B103S14-v2.f3d','fusion-reopen')]:
+ q=read(m/'qa'/f'{test}.json');assert q['passed'] and q['shared_parts_checked']==shared and q['source_sha256']==sha(m/path)
+assert read(m/'qa/fusion-reopen.json')['step_sha256']==sha(m/'source/v2/B103S14-v2.step')
+q=read(m/'qa/clearance-review.json');assert q['passed'] and q['source_sha256']==sha(m/'source/v2/B103S14-v2.blend') and len(q['samples'])==14
+digest=sha(m/'web/B103S14-interactive.glb');q=read(m/'qa/motion-regression.json');assert q['passed'] and q['asset_sha256']==digest and q['mesh_count']==shared+texts and q['controller_sha256']==sha(m/'integration/b103-controller.mjs') and q['software_cap_deg']==160
+q=read(m/'qa/closed-file-check.json');assert q['passed'] and q['asset_sha256']==sha(m/'web/B103S14-closed.glb')
+q=read(m/'qa/open-file-check.json');assert q['passed'] and q['asset_sha256']==sha(m/'web/B103S14-open.glb') and q['controller_sha256']==sha(m/'integration/b103-controller.mjs')
+for kind in ['closed','open','detail']:
+ q=read(m/'qa'/f'{kind}-render-config.json');assert q['source_sha256']==sha(m/q['source_glb']) and q['source_file_unchanged_during_render'];assert len(q['views'])==(3 if kind=='closed' else 2)
+q=read(m/'qa/http-dependencies.json');assert q['passed_HTTP_dependencies']
+for row in q['assets']:assert row['sha256']==sha(r/row['path'])
+assert read(m/'qa/browser-blocker.json')['actual_full_browser_gate_passed'] is False
+h=r.parent/'output/lg-fridge-continuation-20261130/LG-Refrigerator-Continuation-20261130'
+for row in read(m/'metadata/lineage.json')['inputs']:assert sha(r/row['repo_path'])==sha(h/row['handoff_relative_path'])==row['sha256']
+check=read(m/'qa/checklist.json');frozen=json.loads(subprocess.run(['git','show',frozen_commit+':models/lg/refrigerators/B103S14.AKOR/qa/checklist.json'],cwd=r,capture_output=True,check=True).stdout)
+ident=lambda q:[(i['id'],i['state'],i['weight'],i['criterion'],i['source_photos']) for i in q['items']]
+assert ident(check)==ident(frozen) and len(check['items'])==32
+judgments={'closed.1.1': (1, 'Exact product/dimension08 and Rev06 type2 manual15: actual GLB463x820x482.165mm, floor0 and core420mm; nominal errors below1mm.'), 'closed.1.2': (1, 'Exact gallery02/03/04 vs own closed front/threequarter: tall narrow continuous single-panel proportions.'), 'closed.1.3': (1, 'Gallery03/04 vs source and actual GLB: full upper grip slot beneath fixed header, separate lower lip/end stops.'), 'closed.1.4': (1, 'Own closed side/threequarter: fixed top cap, rear return and four short dark feet; hidden rear cover is declared proxy.'), 'closed.2.1': (1, 'Exact gallery06/07 and current hierarchy: one full-height right outer-hinge door, no invented external split.'), 'closed.2.2': (1, 'Boolean cut through fixed TopCap creates real recessed slot with moving lower lip; selected cap/door surfaces do not cross.'), 'closed.2.3': (1, 'Gallery02/03 fixed header and LG marking matched in placement; header/brand remain fixed while lower panel opens.'), 'closed.2.4': (1, 'Own current GLB: separate thin gasket/perimeter, silver door face and lower trim; no solid placeholder filling inner opening.'), 'closed.3.1': (0.5, 'Small editable LG text present; exact factory emblem outline and tiny print remain simplified.'), 'closed.3.2': (0.5, 'Full upper grip and end stops depicted; shallow curved molded header/precise hidden hinge radii remain photo estimates.'), 'closed.3.3': (1, 'Own closed views: visible independent lower edge/base return, case and dark feet.'), 'closed.3.4': (1, 'Own batch13 baseline12 parts/53 CAD history retained; source reopen/edit-revert and shared-bounds checks pass.'), 'closed.4.1': (0.5, 'Pure silver metallic PBR compared with own exact gallery02/03; brushed microfinish and light-dependent albedo are photo estimates.'), 'closed.4.2': (1, 'Own closed views/materials: darker grey case/header/trim distinguishable from silver face.'), 'closed.4.3': (1, 'Separate rubber/feet/grip, door liner, white wire and cooling/plastic material roles; no pasted photographic highlights.'), 'closed.4.4': (1, 'Actual exported closed GLB reimported for three own views under neutral comparison lighting; no baked product lighting.'), 'open.1.1': (1, 'Exact Steel wire spec/gallery06/07: two separate racks with spaced round rods/front/back crossbars and fixed supports, not solid glass plates.'), 'open.1.2': (1, 'Own cooling detail and gallery06: cooling/ice area, inset evaporator proxy and walled ice tray; independent flap motion remains unconfirmed and absent.'), 'open.1.3': (1, 'Own cooling detail: right thermostat housing, round dial/ticks/labels and separate drip tray match manual/gallery placement.'), 'open.1.4': (1, 'Own open front/threequarter: hollow stepped liner/lower rear ribs/storage space/front guard; no unsupported sliding-bin rig.'), 'open.2.1': (0.5, 'Upper multipurpose/egg pocket and perforated insert present; integrated smooth pocket mouth/curvature simplified.'), 'open.2.2': (1, 'Own basket detail/gallery06/07: separate middle small rack floor/raised front rail/side supports below egg pocket.'), 'open.2.3': (1, 'Own basket detail/gallery06/07: large lower bottle rack, three tall arched reliefs and actual floor/front/side walls.'), 'open.2.4': (0.5, 'Door surround/side molding/gasket and basket profiles depicted; fine integrated molding/lip contours simplified.'), 'open.3.1': (1, 'Actual right pivot opens outward with absolute0..160 cap; official maximum remains null and150 photo pose provisional.'), 'open.3.2': (1, 'Actual source and r160 hierarchy: all door storage follows door_main while both wire racks, cooling, dial and guard stay fixed.'), 'open.3.3': (1, 'Actual r160 checks: photo150/intermediate80/limit160, repeated bounds/close/reset, zero-start quarter-time samples;14 selected clearance angles pass.'), 'open.3.4': (1, 'Actual GLB r160: independent model/material instances and root placement/yaw0/90/180/270/360 preserved during animated open/close.'), 'open.4.1': (1, 'Own actual open/detail views: white-coated spaced wire racks and separate grey-blue cooler surface; no false glass transparency.'), 'open.4.2': (1, 'Own open views: white liner/door storage distinct from dark perimeter gasket/exterior and dial printing.'), 'open.4.3': (0.5, 'Fine printing/ribs/radii and ice/egg tray grids are photo estimates rather than manufacturer measurements.'), 'open.4.4': (0.5, 'Seven actual GLB reimport views and r160 file/controller/HTTP checks archived. Actual browser canvas/controls/orbit remain unverified due service_info timeout; separate gate false.')}
+for i in check['items']:i['fulfillment'],i['evidence']=judgments[i['id']]
+scores={s:sum(i['weight']*i['fulfillment'] for i in check['items'] if i['state']==s) for s in ['closed','open']};assert min(scores.values())>=90
+gates={k:True for k in check['hard_gates']};gates['actual_r160_viewer']=False;check.update(scores=scores,hard_gates=gates,status='Reference targets passed, actual browser gate blocked',rubric_criteria_weights_photos_unchanged_from=frozen_commit,method='Frozen32 fulfilled1/partial0.5/unreviewed0; not physical accuracy');dump(m/'qa/checklist.json',check)
+unknown=['Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose','Hidden fixed pivot/back-cover/fine profile depths are reconstructed','Rev06 type2 D420/E432 differs from older/online E482; nominal482 independently confirmed','Lower storage sliding/removal and independent cooling flap motion unconfirmed; not animated','Fine radii/PBR/printing/ice and egg grids are photo estimates']
+dump(m/'metadata/unconfirmed.json',dict(official_max_angle_deg=None,software_door_cap_deg=160,photo_pose_deg=150,factory_motion_verified=False,items=unknown))
+outputs=[dict(path=p.relative_to(r).as_posix(),bytes=p.stat().st_size,sha256=sha(p)) for p in [*sorted((m/'source/v2').glob('*')),*sorted((m/'web').glob('*.glb'))] if p.suffix in ['.f3d','.step','.blend','.glb']];assert len(outputs)==6
+images=['closed-front.png','closed-side.png','closed-threequarter.png','open-front.png','open-threequarter.png','cooling-detail.png','basket-detail.png'];proofs=[dict(path='qa/'+p,sha256=sha(m/'qa'/p)) for p in images];status='web_assets_ready_full_browser_review_blocked'
+dump(m/'metadata/delivery-manifest.json',dict(sku='B103S14.AKOR',delivery_status=status,outputs=outputs,reference_scores=scores,physical_accuracy_percent=None,runtime_contract='integration/README-KO.md',controller='integration/b103-controller.mjs',motion_metadata='metadata/parts-motion.json',unconfirmed='metadata/unconfirmed.json',CAD_BLENDER_shared_parts=shared,Blender_only_editable_texts=texts,GLB_meshes=shared+texts,motion_clips=1,qa='qa/delivery-audit.json'))
+dump(m/'qa/viewer-review.json',dict(passed=False,actual_full_browser_gate_passed=False,three_revision=160,actual_interactive_sha256=digest,programmatic_actual_GLB_r160_passed=True,HTTP_dependencies_passed=True,reference_scores=scores,visual_reference_targets_passed=True,actual_UI_observations='qa/browser-blocker.json',actual_GLB_render_proofs=proofs,production_deployed=False))
+dump(m/'qa/delivery-audit.json',dict(passed=False,delivery_complete=False,source_modeling_complete=True,visual_review_complete=True,official_factory_data_complete=False,actual_r160_UI_verified=False,programmatic_r160_verified=True,current_source_hashes_verified=True,current_render_asset_hashes_verified=True,baseline_original_hashes_preserved=True,reference_scores=scores,physical_accuracy_percent=None,unconfirmed=unknown,actual_interactive_sha256=digest))
+p=read(r/'docs/modeling/progress.json');p['models']['B103S14.AKOR'].update(status=status,complete=False,delivery_complete=False,source_modeling_complete=True,visual_review_complete=True,official_factory_data_complete=False,active_work=False,closed_score=scores['closed'],open_score=scores['open'],scores_are_reference_review_not_physical_accuracy=True,last_completed_stage=f'Visible WIP finished;{shared} source solids/{texts} texts,7 actual GLB views; current-source/r160 checks archived',remaining=['Actual r160 UI bridge unavailable; canvas controls/orbit/file-switch/console pending',*unknown],next_resume='Review saved exact GLB in actual r160 when UI connection is available; next untouched model B103W14.AKOR.',outputs=outputs,delivery_manifest=(m/'metadata/delivery-manifest.json').relative_to(r).as_posix());p['packaging_policy']=dict(individual_and_consolidated_ZIPs=True,refresh_after_each_model=True,aggregate_manifest='docs/modeling/aggregate-package.json',include_pending_UI_models_with_explicit_status=True,exclude_input_baseline_full_ZIP_cache_auto_backups=True);dump(r/'docs/modeling/progress.json',p)
+queue=read(r/'docs/modeling/queue.json')
+for x in queue['items']:
+ if x['sku']=='B103S14.AKOR':x['status']=status
+dump(r/'docs/modeling/queue.json',queue)
+(r/'docs/modeling/NEXT.md').write_text(f"""# B103S14.AKOR — {status}
+
+Own batch13 baseline12 parts/53 CAD history retained and modified.
+Visible geometry/material WIP finished: {shared} CAD/BLEND solids, {texts} editable texts,
+{shared+texts} GLB meshes,1 clip. Own frozen32 review closed{scores['closed']}/open{scores['open']}
+(criteria/weights/photos frozen e353758 unchanged); not physical accuracy.
+Exact nominal463x820x482mm, newer type2 D420/E432; older/online E482 conflict retained.
+Two true spaced wire racks, cooling/ice/drip/dial, lower vegetable guard, upper egg
+pocket/middle small rack/lower bottle rack+three arches. Lower drawer removal or
+independent cooling flap motion unconfirmed, so not invented.160 cap/150 photo pose
+and fixed pivot provisional. No copied built-in linkage or factory certification.
+Sources reopened/edit-reverted; shared bounds0.05mm;14 selected clearance angles;
+actual r160 zero-start quarter clips, repeated clamping/close/reset and root yaw pass.
+Seven own actual GLB renders archived. Actual browser canvas load/controls/orbit/
+file-switch/console NOT completed: service_info UI bridge unavailable. HTTP/Node
+are not actual UI proof. Current interactive SHA256:{digest}
+Developer:models/lg/refrigerators/B103S14.AKOR/integration/README-KO.md.
+Individual and consolidated8-model ZIPs outside Git; package-manifests and
+aggregate-package.json record hashes. No web deployment performed.
+Rebuild:revise_b103_blender.py/revise_b103_fusion.py; verify_b103_sources/clearance;
+viewer/verify-b103.mjs; render_b103.py closed/open/detail; actual UI; finalizer.
+Do not run old WIP preparation over final records. Prior assets/states preserved.
+Next untouched model:B103W14.AKOR. Refresh individual+consolidated ZIP each model.
+""",'utf8')
+print(json.dumps(dict(sku='B103S14.AKOR',scores=scores,status=status,shared_parts=shared,interactive_sha256=digest,actual_UI_verified=False)))

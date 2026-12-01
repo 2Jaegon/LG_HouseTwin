@@ -1,8 +1,8 @@
 {
   "package": "output/lg-fridge-refined-20261201/LG-fridges-all-handoff-20261201.zip",
-  "bytes": 155020865,
-  "sha256": "581cf3a16fa77bdddf009db4ccbac488175905ef68254f07ba84248b1ede5527",
-  "model_count": 7,
+  "bytes": 181405387,
+  "sha256": "d3cb3cb5a56f050b5a6e76eb6071a956fcb408b56c8d2db2f83f9a973471e1f8",
+  "model_count": 8,
   "models": [
     {
       "sku": "G646GBB341.AKOR",
@@ -118,12 +118,30 @@
       ],
       "developer_path": "models/lg/refrigerators/B053W14.AKOR/integration/",
       "viewer": "tools/modeling/viewer/b053w.html"
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.875,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 UI bridge unavailable; canvas controls/orbit/file-switch/console pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot/back-cover/fine profile depths are reconstructed",
+        "Rev06 type2 D420/E432 differs from older/online E482; nominal482 independently confirmed",
+        "Lower storage sliding/removal and independent cooling flap motion unconfirmed; not animated",
+        "Fine radii/PBR/printing/ice and egg grids are photo estimates"
+      ],
+      "developer_path": "models/lg/refrigerators/B103S14.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/b103.html"
     }
   ],
-  "entries": 569,
+  "entries": 642,
   "all_entries_verified": true,
   "current_repo_files_not_nested_old_ZIPs": true,
   "baseline_cache_auto_backup_excluded": true,
   "ZIP_committed_to_Git": false,
-  "git_HEAD_at_packaging": "9f42cd77d885a107b9b6759f616e1b144ae9e5b7"
+  "git_HEAD_at_packaging": "5ac911e7f07413b4b14d8b0aecb8f4f3fa5a1342"
 }

@@ -78,7 +78,7 @@
         "baseline/library/handoffs/02-LG-additions-B103/general/B103/blender/B103.blend",
         "baseline/library/handoffs/02-LG-additions-B103/general/B103/web/B103.glb"
       ],
-      "status": "not_started"
+      "status": "web_assets_ready_full_browser_review_blocked"
     },
     {
       "sku": "B103W14.AKOR",

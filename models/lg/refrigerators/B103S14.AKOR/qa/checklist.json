@@ -13,8 +13,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Exact product/dimension08 and Rev06 type2 manual15: actual GLB463x820x482.165mm, floor0 and core420mm; nominal errors below1mm."
     },
     {
       "id": "closed.1.2",
@@ -27,8 +27,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Exact gallery02/03/04 vs own closed front/threequarter: tall narrow continuous single-panel proportions."
     },
     {
       "id": "closed.1.3",
@@ -41,8 +41,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Gallery03/04 vs source and actual GLB: full upper grip slot beneath fixed header, separate lower lip/end stops."
     },
     {
       "id": "closed.1.4",
@@ -55,8 +55,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own closed side/threequarter: fixed top cap, rear return and four short dark feet; hidden rear cover is declared proxy."
     },
     {
       "id": "closed.2.1",
@@ -69,8 +69,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Exact gallery06/07 and current hierarchy: one full-height right outer-hinge door, no invented external split."
     },
     {
       "id": "closed.2.2",
@@ -83,8 +83,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Boolean cut through fixed TopCap creates real recessed slot with moving lower lip; selected cap/door surfaces do not cross."
     },
     {
       "id": "closed.2.3",
@@ -97,8 +97,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Gallery02/03 fixed header and LG marking matched in placement; header/brand remain fixed while lower panel opens."
     },
     {
       "id": "closed.2.4",
@@ -111,8 +111,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own current GLB: separate thin gasket/perimeter, silver door face and lower trim; no solid placeholder filling inner opening."
     },
     {
       "id": "closed.3.1",
@@ -125,8 +125,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Small editable LG text present; exact factory emblem outline and tiny print remain simplified."
     },
     {
       "id": "closed.3.2",
@@ -139,8 +139,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Full upper grip and end stops depicted; shallow curved molded header/precise hidden hinge radii remain photo estimates."
     },
     {
       "id": "closed.3.3",
@@ -153,8 +153,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own closed views: visible independent lower edge/base return, case and dark feet."
     },
     {
       "id": "closed.3.4",
@@ -167,8 +167,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own batch13 baseline12 parts/53 CAD history retained; source reopen/edit-revert and shared-bounds checks pass."
     },
     {
       "id": "closed.4.1",
@@ -181,8 +181,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Pure silver metallic PBR compared with own exact gallery02/03; brushed microfinish and light-dependent albedo are photo estimates."
     },
     {
       "id": "closed.4.2",
@@ -195,8 +195,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own closed views/materials: darker grey case/header/trim distinguishable from silver face."
     },
     {
       "id": "closed.4.3",
@@ -209,8 +209,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Separate rubber/feet/grip, door liner, white wire and cooling/plastic material roles; no pasted photographic highlights."
     },
     {
       "id": "closed.4.4",
@@ -223,8 +223,8 @@
         "references/gallery/04_medium03.jpg",
         "references/gallery/08_b103s14.akor_2p.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Actual exported closed GLB reimported for three own views under neutral comparison lighting; no baked product lighting."
     },
     {
       "id": "open.1.1",
@@ -235,8 +235,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Exact Steel wire spec/gallery06/07: two separate racks with spaced round rods/front/back crossbars and fixed supports, not solid glass plates."
     },
     {
       "id": "open.1.2",
@@ -247,8 +247,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own cooling detail and gallery06: cooling/ice area, inset evaporator proxy and walled ice tray; independent flap motion remains unconfirmed and absent."
     },
     {
       "id": "open.1.3",
@@ -259,8 +259,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own cooling detail: right thermostat housing, round dial/ticks/labels and separate drip tray match manual/gallery placement."
     },
     {
       "id": "open.1.4",
@@ -271,8 +271,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own open front/threequarter: hollow stepped liner/lower rear ribs/storage space/front guard; no unsupported sliding-bin rig."
     },
     {
       "id": "open.2.1",
@@ -283,8 +283,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Upper multipurpose/egg pocket and perforated insert present; integrated smooth pocket mouth/curvature simplified."
     },
     {
       "id": "open.2.2",
@@ -295,8 +295,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own basket detail/gallery06/07: separate middle small rack floor/raised front rail/side supports below egg pocket."
     },
     {
       "id": "open.2.3",
@@ -307,8 +307,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own basket detail/gallery06/07: large lower bottle rack, three tall arched reliefs and actual floor/front/side walls."
     },
     {
       "id": "open.2.4",
@@ -319,8 +319,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Door surround/side molding/gasket and basket profiles depicted; fine integrated molding/lip contours simplified."
     },
     {
       "id": "open.3.1",
@@ -331,8 +331,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Actual right pivot opens outward with absolute0..160 cap; official maximum remains null and150 photo pose provisional."
     },
     {
       "id": "open.3.2",
@@ -343,8 +343,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Actual source and r160 hierarchy: all door storage follows door_main while both wire racks, cooling, dial and guard stay fixed."
     },
     {
       "id": "open.3.3",
@@ -355,8 +355,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Actual r160 checks: photo150/intermediate80/limit160, repeated bounds/close/reset, zero-start quarter-time samples;14 selected clearance angles pass."
     },
     {
       "id": "open.3.4",
@@ -367,8 +367,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Actual GLB r160: independent model/material instances and root placement/yaw0/90/180/270/360 preserved during animated open/close."
     },
     {
       "id": "open.4.1",
@@ -379,8 +379,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own actual open/detail views: white-coated spaced wire racks and separate grey-blue cooler surface; no false glass transparency."
     },
     {
       "id": "open.4.2",
@@ -391,8 +391,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 1,
+      "evidence": "Own open views: white liner/door storage distinct from dark perimeter gasket/exterior and dial printing."
     },
     {
       "id": "open.4.3",
@@ -403,8 +403,8 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Fine printing/ribs/radii and ice/egg tray grids are photo estimates rather than manufacturer measurements."
     },
     {
       "id": "open.4.4",
@@ -415,25 +415,27 @@
         "references/gallery/06_medium05.jpg",
         "references/gallery/07_medium06.jpg"
       ],
-      "fulfillment": null,
-      "evidence": "Not yet reviewed on modified actual GLB"
+      "fulfillment": 0.5,
+      "evidence": "Seven actual GLB reimport views and r160 file/controller/HTTP checks archived. Actual browser canvas/controls/orbit remain unverified due service_info timeout; separate gate false."
     }
   ],
   "scores": {
-    "closed": null,
-    "open": null
+    "closed": 91.875,
+    "open": 90.0
   },
   "target_each": 90,
   "physical_accuracy_percent": null,
   "hard_gates": {
-    "exact_sku": false,
-    "dimensions_1mm": false,
-    "editable_source_reopen": false,
-    "CAD_Blend_GLB_shared_bounds": false,
-    "correct_motion_types": false,
+    "exact_sku": true,
+    "dimensions_1mm": true,
+    "editable_source_reopen": true,
+    "CAD_Blend_GLB_shared_bounds": true,
+    "correct_motion_types": true,
     "actual_r160_viewer": false,
-    "closed_visual90": false,
-    "open_visual90": false
+    "closed_visual90": true,
+    "open_visual90": true
   },
-  "status": "WIP original/reference review"
+  "status": "Reference targets passed, actual browser gate blocked",
+  "rubric_criteria_weights_photos_unchanged_from": "e353758fae153e8cf4dab78ddac9754867fd28a6",
+  "method": "Frozen32 fulfilled1/partial0.5/unreviewed0; not physical accuracy"
 }

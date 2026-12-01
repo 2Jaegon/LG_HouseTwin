@@ -1,0 +1,45 @@
+{
+  "passed": false,
+  "actual_full_browser_gate_passed": false,
+  "three_revision": 160,
+  "actual_interactive_sha256": "514b03a1257086ac5b900a4373265cba24162ccb13b7a65fff64c7355b0bfd29",
+  "programmatic_actual_GLB_r160_passed": true,
+  "HTTP_dependencies_passed": true,
+  "reference_scores": {
+    "closed": 91.875,
+    "open": 90.0
+  },
+  "visual_reference_targets_passed": true,
+  "actual_UI_observations": "qa/browser-blocker.json",
+  "actual_GLB_render_proofs": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "a112aea63fdddd3f7f734afd42d734ad84f019e964fdc3b02aca58ac324c91d2"
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "1c2fb4fe627bc1e6aec917f983b8102de276eb2dbe85259c1f63c635cecf2de2"
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "fb33f4323b74e410bfa73a6d57d1038dc8da351c18d24fe99a8db30d6ca90b7a"
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "7c2d58208ebbf2b6341fcca1a154b3879d58b457e3f466e63f8b7ba0d785ddbf"
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "565d713cd8ec00ef92805e8f0c109b2e0e041a32b3b27004894ba790269fc6de"
+    },
+    {
+      "path": "qa/cooling-detail.png",
+      "sha256": "7a8bbc846776e0abace897d6e618dd69c05224b24f2d15c9637b6b3df14055a0"
+    },
+    {
+      "path": "qa/basket-detail.png",
+      "sha256": "71dadc225e2a041cf3c1225cadce648c7a1235c29865f2d8401ca65568a83c97"
+    }
+  ],
+  "production_deployed": false
+}

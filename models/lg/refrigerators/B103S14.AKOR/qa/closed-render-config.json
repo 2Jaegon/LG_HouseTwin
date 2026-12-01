@@ -1,0 +1,21 @@
+{
+  "source_glb": "web/B103S14-closed.glb",
+  "source_sha256": "0e09aee49b02ff0b8e2a8f8d07b458e2c5a28e7837c67fb683e370e002d5457e",
+  "source_file_unchanged_during_render": true,
+  "views": [
+    "closed-front",
+    "closed-threequarter",
+    "closed-side"
+  ],
+  "exposure": 0,
+  "frontal_light_watts": 40,
+  "samples": 64,
+  "denoising": true,
+  "denoiser": "OPENIMAGEDENOISE",
+  "resolution": [
+    640,
+    640
+  ],
+  "baked_product_lighting": false,
+  "lighting": "Neutral white world/four area lights/comparison-only dark reflection card"
+}

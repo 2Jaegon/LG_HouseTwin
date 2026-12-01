@@ -1,0 +1,13 @@
+{
+  "official_max_angle_deg": null,
+  "software_door_cap_deg": 160,
+  "photo_pose_deg": 150,
+  "factory_motion_verified": false,
+  "items": [
+    "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+    "Hidden fixed pivot/back-cover/fine profile depths are reconstructed",
+    "Rev06 type2 D420/E432 differs from older/online E482; nominal482 independently confirmed",
+    "Lower storage sliding/removal and independent cooling flap motion unconfirmed; not animated",
+    "Fine radii/PBR/printing/ice and egg grids are photo estimates"
+  ]
+}
