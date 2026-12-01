@@ -22,7 +22,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { toast } from "./core.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
-import { makeWifiLayer } from "./wifi/heat3d.js";
+import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { createG646Controller } from "./rigs/g646.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
@@ -302,6 +302,8 @@ export function makeViewer(el, handlers = {}) {
   scene.add(need);
   const doorWarnG = new THREE.Group(); // 맞춤장 안 가전 문 열림 3D 근사 검사: 걸리는 각도의 문짝 (빨강), 열어 본 범위 (옅은 회색)
   scene.add(doorWarnG);
+  const hoodCandG = new THREE.Group(); // 후드 후보 (미확정): 놓은 물건이 아니라 점선 상자와 이름표만
+  scene.add(hoodCandG);
   // 회전 고리: 고른 물건 둘레 바닥에 고리와 손잡이. 손잡이(또는 고리)를 끌면 커서 쪽으로 돈다 (Planner 5D·Houzz처럼)
   const RING_HEX = 0x6b6f76, RING_ON_HEX = 0x2f3236; // 빨강은 "안 들어감"으로 읽혀서 쓰지 않는다
   const ringMat = new THREE.MeshBasicMaterial({ color: RING_HEX, transparent: true, opacity: 0.55, depthTest: false, depthWrite: false });
@@ -1554,6 +1556,28 @@ export function makeViewer(el, handlers = {}) {
       clear(doorWarnG);
       for (const it of items) doorWarnG.add(leafMesh(it.corners, it.hit ? 0xb3261e : 0x5b6370, it.hit ? 0.42 : 0.1));
     },
+    /** 후드 후보 미리 보기: [{id, center_xz, yaw_rad, size_m, base_m}]. 옅은 상자 + 점선 테두리 + '후드 후보 · 미확정' 이름표.
+     *  놓은 후드처럼 보이지 않게 모델은 쓰지 않는다. 빈 목록이면 지운다 */
+    setHoodCandidates(list) {
+      for (const c of [...hoodCandG.children]) { hoodCandG.remove(c); c.traverse((o) => { o.geometry?.dispose(); if (!o.isSprite) o.material?.dispose(); }); }
+      for (const c of list || []) {
+        const [w, h, d] = c.size_m, g = new THREE.Group();
+        const box = new THREE.BoxGeometry(w, h, d);
+        const fill = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: 0x5b6370, transparent: true, opacity: 0.1, depthWrite: false }));
+        const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineDashedMaterial({ color: 0x3a4047, dashSize: 0.05, gapSize: 0.035 }));
+        edge.computeLineDistances();
+        fill.position.y = edge.position.y = h / 2;
+        const tag = textSprite("후드 후보 · 미확정", { h: 0.11, bg: "rgba(28,32,36,.86)", fg: "#fff" });
+        tag.position.set(0, -0.09, d / 2 + 0.02);
+        g.add(fill, edge, tag);
+        g.position.set(c.center_xz[0], c.base_m || 0, c.center_xz[1]);
+        g.rotation.y = -((c.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+        g.userData.hoodCandidate = c.id;
+        hoodCandG.add(g);
+      }
+    },
+    /** 지금 그려 둔 후드 후보의 인덕션 id들 (점검용) */
+    hoodCandidates: () => hoodCandG.children.map((g) => g.userData.hoodCandidate),
     /** 미리 보기 상자 (pose-check 결과). null이면 지운다. */
     setGhost(res) {
       last = { ...last, ghost: res };
@@ -1835,7 +1859,7 @@ export function makeViewer(el, handlers = {}) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
       const hide = (o) => { if (o?.visible) { o.visible = false; hidden.push(o); } };
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
+      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
       products.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) hide(o); });
       // 화면에 보이는 그대로(같은 비율·같은 구도)를 찍고, 이미지 AI가 받는 3:2 판 가운데에 둔다. 남는 위아래(또는 양옆)는
       // 바탕색으로 채우고, 서버가 결과를 이 자리(frame)만 잘라 돌려준다

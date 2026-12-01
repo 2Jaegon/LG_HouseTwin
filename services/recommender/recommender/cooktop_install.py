@@ -310,7 +310,7 @@ def review(sku: str, rules: dict | None, setup: dict, geom: dict, hood: dict | N
     basis = {"site": "현장 확인", "official": "공식 문서"}.get(setup.get("hood_need_basis"), "직접 고름") if need != "unknown" else None
     combo = [_item("hood_need", "후드 필요 여부", CHECK if need == "unknown" else INFO, used={"text": need_ko + (f" ({basis})" if basis else "")},
                    counts=need == "unknown",
-                   reason="설치 설명서에는 후드를 달 때의 간격만 있고, 꼭 달아야 하는지는 적혀 있지 않아요" if need == "unknown" else "",
+                   reason="전달받은 설치 규칙에는 후드를 달 때의 간격만 있고, 꼭 달아야 하는지는 없어요" if need == "unknown" else "",
                    action="환기 방식과 현장 요구사항을 확인해 필수·선택을 골라 주세요" if need == "unknown" else "")]
     if need == "required":
         combo.append(_item("hood_present", "후드 배치", OK, used={"text": "확정한 후드 있음", "origin": "design"}) if confirmed
