@@ -1,0 +1,21 @@
+{
+  "saved": true,
+  "geometry_parent_sha256": "1ae82d1ecd397107b292b6a2e87f4bb848726122cc93461242858d2a881ad898",
+  "source_sha256": "72c3bf4878a6dd30abdacdb0a7495d0834886b68007470cbf223362465ed1af3",
+  "step_sha256": "1a61a8ac07cf90b13b0905084631873dccff8ee5955d6f88f951c9ca7881f81b",
+  "geometry_changed": false,
+  "total_bodies": 99,
+  "history_items": 177,
+  "white_appearance_body_ids": [
+    "BodyCase",
+    "DoorPanel",
+    "LowerDoorTrim",
+    "RightUpperHinge",
+    "UpperPocketTrim",
+    "pocket_end_141",
+    "pocket_end_203",
+    "pocket_front_lip",
+    "rear_cover_proxy"
+  ],
+  "scope": "Verified common-shape white variant; retained original parametric history"
+}

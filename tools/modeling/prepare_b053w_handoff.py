@@ -1,0 +1,14 @@
+"""Own W developer contract/checkpoint; no source or review-score inheritance."""
+from pathlib import Path
+import json,hashlib
+r=Path(__file__).resolve().parents[2];s=r/'models/lg/refrigerators/B053S14.AKOR';m=r/'models/lg/refrigerators/B053W14.AKOR'
+def read(p):return json.loads(p.read_text('utf8'))
+def dump(p,q):p.write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+for test in ['blend-reopen','fusion-reopen','clearance-review','motion-regression']:assert read(m/'qa'/f'{test}.json')['passed']
+for name in ['README-KO.md','integration/README-KO.md']:
+ text=(s/name).read_text('utf8').replace('B053S14','B053W14').replace('퓨어(은색)','슈퍼화이트').replace('viewer/b053.html','viewer/b053w.html')
+ text+='\nB053W14는 공식 W/S 사진·규격·내부 기능 및 동일 원본4종을 확인한 화이트 파생본입니다.\nB053S14 ac52ed9에서 보완한 공통 형상을 이어받아 외장 CAD 모양/PBR만 화이트로\n변경했습니다. 독립 신규 형상 또는 제조사 CAD로 표시하지 않습니다.\n계보는 metadata/lineage.json입니다. 외장은 비금속 화이트 코팅이며 색·광택은 사진 추정입니다.\n'
+ (m/name).write_text(text,'utf8')
+dump(m/'qa/browser-blocker.json',dict(actual_full_browser_gate_passed=False,attempted='2026-12-01',viewer_url='http://127.0.0.1:8767/tools/modeling/viewer/b053w.html',error='computer-use request timed out: service_info',attempted_existing_IAB_tab='http://127.0.0.1:8767/tools/modeling/viewer/a202.html',actual_model_load_observed=False,actual_UI_controls_verified=False,pending=['Observe exact W GLB SHA in r160','Door0/80/150/160 and repeated bounded close/reset','Product yaw0/90/180/270/360 and canvas orbit','Switch all3 W files and inspect console'],not_substituted_by_HTTP_or_Node=True))
+p=read(r/'docs/modeling/progress.json');p['models']['B053W14.AKOR'].update(status='white_variant_sources_and_motion_saved_final_review_WIP',last_completed_stage='Explicit common99-solid geometry derivative with W white CAD/PBR; own source reopens/bounds/14-angle clearance and actual r160 motion checks passed',remaining=['Final own W photo comparison on actual GLB renders','Actual r160 UI bridge unavailable','Own and consolidated7-model ZIP'],next_resume='Finish final own W review and both packages in this request');dump(r/'docs/modeling/progress.json',p)
+(r/'docs/modeling/NEXT.md').write_text('# B053W14.AKOR — white variant sources/motion saved; final review WIP\n\nVerified common color-batch03 geometry from B053S14 ac52ed9. Own white\nF3D/STEP/BLEND and3 actual GLBs saved.99 solids/6 texts/105 GLB meshes/1 clip.\nOwn source reopen/edit-revert/bounds0.05mm,14-angle selected clearance and r160\nserialized clip/controller/root yaw checks passed.160/150 remain temporary.\nFinish own7-view GLB reference review and packages in this request. Actual CUA\nbridge service_info timed out; do not count file/HTTP checks as actual UI review.\nRefresh consolidated ZIP to7 models. Next untouched inventory:B103S14.AKOR.\n','utf8');print('W source/motion checkpoint and developer contract saved')

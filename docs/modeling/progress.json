@@ -548,7 +548,7 @@
       "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json"
     },
     "B053W14.AKOR": {
-      "status": "reference_review_verified_white_variant_WIP",
+      "status": "white_variant_sources_and_motion_saved_final_review_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
@@ -561,12 +561,13 @@
         450
       ],
       "remaining": [
-        "Derive own editable white variant from verified common source",
-        "Independent W source/GLB/r160 and fixed32 review",
-        "Own package and consolidated7-model ZIP"
+        "Final own W photo comparison on actual GLB renders",
+        "Actual r160 UI bridge unavailable",
+        "Own and consolidated7-model ZIP"
       ],
-      "next_resume": "Finish all visible WIP and packaging this request; actual browser bridge unavailable",
-      "lineage": "models/lg/refrigerators/B053W14.AKOR/metadata/lineage.json"
+      "next_resume": "Finish final own W review and both packages in this request",
+      "lineage": "models/lg/refrigerators/B053W14.AKOR/metadata/lineage.json",
+      "last_completed_stage": "Explicit common99-solid geometry derivative with W white CAD/PBR; own source reopens/bounds/14-angle clearance and actual r160 motion checks passed"
     }
   },
   "active_model": "B053W14.AKOR",

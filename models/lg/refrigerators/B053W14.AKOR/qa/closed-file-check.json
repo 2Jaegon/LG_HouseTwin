@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "three_revision": "160",
+  "asset_sha256": "61b4ba417e692f34a0e20f66d0809b8f9d92c2d8ec33a3149f05e0b7c1fa7b1e",
+  "mesh_count": 105,
+  "shared_parts_checked": 99,
+  "closed_whd_m": [
+    0.4429999887943268,
+    0.5009999871253967,
+    0.4501650060037615
+  ],
+  "case_depth_m": 0.39500001072883606,
+  "hollow_case_rays": [
+    {
+      "y": 0.1,
+      "first_case_z": -0.18599998950958252
+    },
+    {
+      "y": 0.3,
+      "first_case_z": -0.18599998950958252
+    }
+  ],
+  "physical_accuracy_percent": null
+}

@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "source_sha256": "ee1cea19d461a4ac653caaa5c01f4a86b6d61825b9384709cdcd8a582e249322",
+  "samples": [
+    {
+      "door_deg": 0,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 1,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 3,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 5,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 10,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 15,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 30,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 60,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 90,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 110,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 130,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 145,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 150,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    },
+    {
+      "door_deg": 160,
+      "moving_parts": 18,
+      "fixed_parts": 16
+    }
+  ],
+  "surface_crossings": [],
+  "scope": "Selected visible door/pocket/liner panels vs cabinet/cooling/shelf; excludes compressible gasket/small hinge contacts/service removal/site installation; not factory motion certification"
+}

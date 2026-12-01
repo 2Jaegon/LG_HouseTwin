@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "source_sha256": "72c3bf4878a6dd30abdacdb0a7495d0834886b68007470cbf223362465ed1af3",
+  "step_sha256": "1a61a8ac07cf90b13b0905084631873dccff8ee5955d6f88f951c9ca7881f81b",
+  "shared_parts_checked": 99,
+  "bounds_tolerance_mm": 0.05,
+  "parameter_edit_revert": true,
+  "timeline_issues": [],
+  "source_overwritten": false
+}
