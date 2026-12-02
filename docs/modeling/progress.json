@@ -670,20 +670,21 @@
       "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json"
     },
     "T876MEE1H1.CKOR": {
-      "status": "original_reference_intake_WIP",
+      "status": "closed_exterior_saved_interior_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "last_completed_stage": "40 matching CAD/BLEND solids plus2 texts; hollow original body and right portal; actual closed GLB914x1787x918 and source reopen/edit-revert passed",
       "remaining": [
         "Freeze exact-photo criteria before revision",
         "Revise closed exterior and SKU-specific interior/motion",
         "Save editable sources/actual GLBs; compare and exercise actual r160",
         "Individual/aggregate ZIP"
-      ]
+      ],
+      "next_resume": "Finish exact interior and independent full/outer doors in current batch"
     }
   },
   "active_model": "B103S14.AKOR",

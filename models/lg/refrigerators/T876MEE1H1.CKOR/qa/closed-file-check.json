@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "2a411a896b9f8e415724ed6aaf42898958ff0208b2c16dc74354054023866af8",
+  "mesh_count": 42,
+  "shared_parts_checked": 40,
+  "closed_whd_m": [
+    0.9140000343322754,
+    1.787000060081482,
+    0.9180000424385071
+  ],
+  "hollow_case_rays": [
+    {
+      "x": 0,
+      "y": 1.3,
+      "first_case_z": -0.4179999828338623
+    },
+    {
+      "x": -0.2,
+      "y": 0.4,
+      "first_case_z": -0.4179999828338623
+    },
+    {
+      "x": 0.2,
+      "y": 0.4,
+      "first_case_z": -0.4179999828338623
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

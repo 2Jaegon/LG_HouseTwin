@@ -1,7 +1,8 @@
-# Priority batch 2026-12-02
+# T876MEE1H1 — closed exterior saved; interior WIP
 
-19 requested models in docs/modeling/priority-20261202.json.
-Current:T876MEE1H1.CKOR; exact-page and baseline intake saved. Preserve earlier eight models.
-Inspect actual originals/manual/gallery, freeze criterion/photos before edits, then
-finish each model WIP and stage commits/pushes to origin/jiyeonson.
-Unknown maxima/linkages remain explicitly temporary. No web deployment.
+Own38 bodies/182 history retained.40 matching CAD/BLEND solids+2 texts.
+Exact closed envelope914x1787x918mm, hollow case and right outer portal.
+Source reopen/edit-revert and actual r160 closed-file bounds pass.
+Next finish own interior and independent right outer door; then full QA/package.
+Upper135deg official; lower135/outer110 caps reconstructed. Continue19-model
+priority batch in docs/modeling/priority-20261202.json; preserve prior8 models.

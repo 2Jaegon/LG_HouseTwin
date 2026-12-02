@@ -1,0 +1,643 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    914,
+    1787,
+    918
+  ],
+  "installation_type": "freestanding",
+  "coordinate_system": "m Y-up +Z-front floor-center scale1",
+  "retained_original_parts": {
+    "BodyCaseReused": [
+      [
+        -455.99999999999994,
+        -349.0,
+        15.0
+      ],
+      [
+        455.99999999999994,
+        459.0000000000001,
+        1782.0
+      ]
+    ],
+    "LeftLowerSeal": [
+      [
+        -454.5,
+        -350.5,
+        28.000000000000043
+      ],
+      [
+        -5.0,
+        -345.5,
+        804.0
+      ]
+    ],
+    "LeftLowerDoorBack": [
+      [
+        -456.50000000000006,
+        -414.0,
+        25.0
+      ],
+      [
+        -2.9999999999999716,
+        -349.0,
+        807.0
+      ]
+    ],
+    "LeftLowerPanel": [
+      [
+        -457.0,
+        -459.0,
+        25.0
+      ],
+      [
+        -2.5,
+        -414.0,
+        807.0
+      ]
+    ],
+    "LeftUpperSeal": [
+      [
+        -454.5,
+        -350.5,
+        862.0000000000002
+      ],
+      [
+        -5.0,
+        -345.5,
+        1784.0
+      ]
+    ],
+    "LeftUpperDoorBack": [
+      [
+        -456.50000000000006,
+        -414.0,
+        859.0
+      ],
+      [
+        -2.9999999999999716,
+        -349.0,
+        1787.0000000000002
+      ]
+    ],
+    "LeftUpperPanel": [
+      [
+        -457.0,
+        -459.0,
+        859.0
+      ],
+      [
+        -2.5,
+        -414.0,
+        1787.0000000000002
+      ]
+    ],
+    "LeftGripBack": [
+      [
+        -456.0,
+        -420.5,
+        808.9999999999999
+      ],
+      [
+        -3.500000000000014,
+        -417.5,
+        857.0
+      ]
+    ],
+    "LeftGripUpperLip": [
+      [
+        -456.0,
+        -456.5,
+        854.0
+      ],
+      [
+        -3.500000000000014,
+        -431.5,
+        859.0
+      ]
+    ],
+    "LeftGripLowerLip": [
+      [
+        -456.0,
+        -456.5,
+        807.0
+      ],
+      [
+        -3.500000000000014,
+        -431.5,
+        811.0000000000001
+      ]
+    ],
+    "LeftGripEnd_-1": [
+      [
+        -457.0,
+        -456.0,
+        811.4999999999999
+      ],
+      [
+        -450.0,
+        -416.0,
+        854.5
+      ]
+    ],
+    "LeftGripEnd_1": [
+      [
+        -9.5,
+        -456.0,
+        811.4999999999999
+      ],
+      [
+        -2.5,
+        -416.0,
+        854.5
+      ]
+    ],
+    "LeftTopHingeCover": [
+      [
+        -449.5,
+        -341.0,
+        1777.9999999999998
+      ],
+      [
+        -414.5,
+        -271.0,
+        1784.0
+      ]
+    ],
+    "LeftLowerHinge": [
+      [
+        -449.5,
+        -400.5,
+        17.0
+      ],
+      [
+        -414.5,
+        -345.5,
+        27.0
+      ]
+    ],
+    "RightLowerSeal": [
+      [
+        5.0,
+        -350.5,
+        28.000000000000043
+      ],
+      [
+        454.5,
+        -345.5,
+        804.0
+      ]
+    ],
+    "RightLowerDoorBack": [
+      [
+        3.000000000000007,
+        -414.0,
+        25.0
+      ],
+      [
+        456.50000000000006,
+        -349.0,
+        807.0
+      ]
+    ],
+    "RightLowerPanel": [
+      [
+        2.5,
+        -459.0,
+        25.0
+      ],
+      [
+        457.0,
+        -414.0,
+        807.0
+      ]
+    ],
+    "RightUpperSeal": [
+      [
+        5.0,
+        -350.5,
+        862.0000000000002
+      ],
+      [
+        454.5,
+        -345.5,
+        1784.0
+      ]
+    ],
+    "RightUpperDoorBack": [
+      [
+        3.000000000000007,
+        -414.0,
+        859.0
+      ],
+      [
+        456.50000000000006,
+        -349.0,
+        1787.0000000000002
+      ]
+    ],
+    "RightUpperPanel": [
+      [
+        2.5,
+        -459.0,
+        859.0
+      ],
+      [
+        457.0,
+        -414.0,
+        1787.0000000000002
+      ]
+    ],
+    "RightGripBack": [
+      [
+        3.500000000000014,
+        -420.5,
+        808.9999999999999
+      ],
+      [
+        456.0,
+        -417.5,
+        857.0
+      ]
+    ],
+    "RightGripUpperLip": [
+      [
+        3.500000000000014,
+        -456.5,
+        854.0
+      ],
+      [
+        456.0,
+        -431.5,
+        859.0
+      ]
+    ],
+    "RightGripLowerLip": [
+      [
+        3.500000000000014,
+        -456.5,
+        807.0
+      ],
+      [
+        456.0,
+        -431.5,
+        811.0000000000001
+      ]
+    ],
+    "RightGripEnd_-1": [
+      [
+        2.5,
+        -456.0,
+        811.4999999999999
+      ],
+      [
+        9.5,
+        -416.0,
+        854.5
+      ]
+    ],
+    "RightGripEnd_1": [
+      [
+        450.0,
+        -456.0,
+        811.4999999999999
+      ],
+      [
+        457.0,
+        -416.0,
+        854.5
+      ]
+    ],
+    "RightTopHingeCover": [
+      [
+        414.5,
+        -341.0,
+        1777.9999999999998
+      ],
+      [
+        449.5,
+        -271.0,
+        1784.0
+      ]
+    ],
+    "RightLowerHinge": [
+      [
+        414.5,
+        -400.5,
+        17.0
+      ],
+      [
+        449.5,
+        -345.5,
+        27.0
+      ]
+    ],
+    "MagicSpaceLever": [
+      [
+        31.500000000000004,
+        -454.00000000000006,
+        848.5000000000001
+      ],
+      [
+        66.5,
+        -430.0,
+        855.5
+      ]
+    ],
+    "Foot_-422_-397": [
+      [
+        -437.0,
+        -412.0,
+        0.0
+      ],
+      [
+        -407.0,
+        -382.0,
+        17.0
+      ]
+    ],
+    "Foot_-422_423": [
+      [
+        -437.0,
+        408.0,
+        0.0
+      ],
+      [
+        -407.0,
+        438.0,
+        17.0
+      ]
+    ],
+    "Foot_422_-397": [
+      [
+        407.0,
+        -412.0,
+        0.0
+      ],
+      [
+        437.0,
+        -382.0,
+        17.0
+      ]
+    ],
+    "Foot_422_423": [
+      [
+        407.0,
+        408.0,
+        0.0
+      ],
+      [
+        437.0,
+        438.0,
+        17.0
+      ]
+    ],
+    "SideCoverRib_-1_90": [
+      [
+        -456.0,
+        309.0,
+        89.0
+      ],
+      [
+        -455.59999999999997,
+        429.0,
+        91.0
+      ]
+    ],
+    "SideCoverRib_-1_125": [
+      [
+        -456.0,
+        309.0,
+        124.0
+      ],
+      [
+        -455.59999999999997,
+        429.0,
+        126.0
+      ]
+    ],
+    "SideCoverRib_-1_160": [
+      [
+        -456.0,
+        309.0,
+        159.0
+      ],
+      [
+        -455.59999999999997,
+        429.0,
+        161.0
+      ]
+    ],
+    "SideCoverRib_1_90": [
+      [
+        455.59999999999997,
+        309.0,
+        89.0
+      ],
+      [
+        456.0,
+        429.0,
+        91.0
+      ]
+    ],
+    "SideCoverRib_1_125": [
+      [
+        455.59999999999997,
+        309.0,
+        124.0
+      ],
+      [
+        456.0,
+        429.0,
+        126.0
+      ]
+    ],
+    "SideCoverRib_1_160": [
+      [
+        455.59999999999997,
+        309.0,
+        159.0
+      ],
+      [
+        456.0,
+        429.0,
+        161.0
+      ]
+    ]
+  },
+  "hinges": {
+    "door_upper_left": {
+      "pivot_mm": [
+        -430,
+        -441,
+        859
+      ],
+      "parent": null,
+      "sign": -1,
+      "max_deg": 135,
+      "pose_deg": 135,
+      "official_max_deg": 135,
+      "range_status": "official refrigerator compartment135",
+      "baseline": [
+        "LeftUpperSeal",
+        "LeftUpperDoorBack",
+        "LeftUpperPanel",
+        "LeftGripUpperLip"
+      ],
+      "closed_position_glb_m": [
+        -0.4300000071525574,
+        0.859000027179718,
+        0.4410000145435333
+      ]
+    },
+    "door_lower_left": {
+      "pivot_mm": [
+        -430,
+        -441,
+        25
+      ],
+      "parent": null,
+      "sign": -1,
+      "max_deg": 135,
+      "pose_deg": 110,
+      "official_max_deg": null,
+      "range_status": "temporary135 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "LeftLowerSeal",
+        "LeftLowerDoorBack",
+        "LeftLowerPanel",
+        "LeftGripLowerLip"
+      ],
+      "closed_position_glb_m": [
+        -0.4300000071525574,
+        0.02500000037252903,
+        0.4410000145435333
+      ]
+    },
+    "door_upper_right": {
+      "pivot_mm": [
+        430,
+        -441,
+        859
+      ],
+      "parent": null,
+      "sign": 1,
+      "max_deg": 135,
+      "pose_deg": 135,
+      "official_max_deg": 135,
+      "range_status": "official refrigerator compartment135",
+      "baseline": [
+        "RightUpperSeal",
+        "RightUpperDoorBack"
+      ],
+      "closed_position_glb_m": [
+        0.4300000071525574,
+        0.859000027179718,
+        0.4410000145435333
+      ]
+    },
+    "door_lower_right": {
+      "pivot_mm": [
+        430,
+        -441,
+        25
+      ],
+      "parent": null,
+      "sign": 1,
+      "max_deg": 135,
+      "pose_deg": 110,
+      "official_max_deg": null,
+      "range_status": "temporary135 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "RightLowerSeal",
+        "RightLowerDoorBack",
+        "RightLowerPanel",
+        "RightGripLowerLip"
+      ],
+      "closed_position_glb_m": [
+        0.4300000071525574,
+        0.02500000037252903,
+        0.4410000145435333
+      ]
+    },
+    "door_magic_right": {
+      "pivot_mm": [
+        448,
+        -453,
+        859
+      ],
+      "parent": "door_upper_right",
+      "sign": 1,
+      "max_deg": 110,
+      "pose_deg": 100,
+      "official_max_deg": null,
+      "range_status": "temporary110 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "RightUpperPanel",
+        "RightGripUpperLip",
+        "MagicSpaceLever"
+      ],
+      "closed_position_glb_m": [
+        0.018000006675720215,
+        0.0,
+        0.01199999451637268
+      ]
+    }
+  },
+  "drawers": {},
+  "parts": [
+    {
+      "id": "upper_control_header",
+      "lo": [
+        -418,
+        -352,
+        1740
+      ],
+      "hi": [
+        418,
+        -340,
+        1774
+      ],
+      "material": "screen",
+      "parent": null,
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "right_portal_latch",
+      "lo": [
+        21,
+        -421,
+        877
+      ],
+      "hi": [
+        39,
+        -413,
+        898
+      ],
+      "material": "dark",
+      "parent": "door_upper_right",
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    }
+  ],
+  "editable_graphics": [
+    "control_LG",
+    "control_digits"
+  ],
+  "clip_count": 5,
+  "mullion": {
+    "node": "mullion_fold",
+    "fold_deg": 70,
+    "status": "reconstructed fold path"
+  },
+  "folding_shelf": {
+    "front": "fold_front",
+    "rear": "fold_rear",
+    "slide_mm": 275,
+    "rear_deg": 90,
+    "range_status": "manual two-stage operation; geometric distances reconstructed"
+  },
+  "source_scope": "Own original38 bodies/182 CAD history; added detail geometry is not fully parametric. No factory linkage certification."
+}
