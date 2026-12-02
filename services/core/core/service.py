@@ -41,6 +41,8 @@ from .service_addons import AddonMixin
 from .service_cabinet import CabinetMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
+from .service_groups import GroupMixin
+from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin
@@ -131,7 +133,7 @@ class Catalog:
 
 
 # ---------------- 서비스 ----------------
-class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin):
+class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None):
         self.root = Path(storage or config.storage_dir())
@@ -412,6 +414,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         rt = (p.get("scene_state") or {}).get("router")
         if rt and p.get("scan"):  # 책상을 치우거나 옮기면 그 위 공유기도 같이 내려온다
             rt["height_m"] = self._surface_top(p, tuple(rt["center_xz"]))
+        self._tidy_groups(p)  # 지운 가구는 그룹에서도 뺀다
         p["version"] = int(p.get("version", 0)) + 1
         p["updated_at"] = now()
         self.db.put("project", p["project_id"], p)
@@ -1546,11 +1549,13 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def move_placement(self, pid: str, placement_id: str, center_xz=None, yaw_rad: float | None = None,
                        snap: bool = True, color: str | None = None, sku: str | None = None, size_m=None,
                        hex: str | None = None, base_m: float | None = None, slot: bool = True, top_hex: str | None = None,
-                       part: str | None = None) -> dict:
-        """part: 색을 바꿀 부위(상판·다리·쿠션 등). 없으면 가구의 대표 색(hex)."""
+                       part: str | None = None, check: bool | str = True) -> dict:
+        """part: 색을 바꿀 부위(상판·다리·쿠션 등). 없으면 가구의 대표 색(hex).
+        check: 옮기는 길에 다른 가구·벽이 있으면 처음 닿는 자리에서 멈춘다 (service_groups).
+               "end" = 화면이 같은 계산으로 길을 검사해 온 자리라 도착 자리만 본다. False = 안 본다 (그룹 이동·되돌리기)."""
         room, p = self.get_room(pid), self.get_project(pid)
         x = self._find_placement(p, placement_id)
-        changes = None
+        changes, blocked = None, None
         if center_xz is not None and x.get("in_cab"):
             x.pop("in_cab")  # 장에 넣은 가전을 따로 끌어 옮기면 장에서 빼낸다
         if center_xz is not None and (x.get("cab") or {}).get("run"):
@@ -1603,6 +1608,10 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             pose = self._pose(room, prod, center_xz if center_xz is not None else x["center_xz"],
                               yaw_rad if yaw_rad is not None else x["yaw_rad"], snap, p)
             pose = self._settle(room, p, prod, pose, placement_id)
+            if check and center_xz is not None and not can_sit(prod) and x.get("size_m"):
+                at, blocked = self._sweep_move(room, p, x, pose.center_xz, pose.yaw_rad, end_only=check == "end")
+                if blocked:
+                    pose = Pose(at, pose.yaw_rad, None)
             turned_only = center_xz is None or math.dist(pose.center_xz, x["center_xz"]) < 1e-3
             bay = self._slot(room, p, prod, pose, placement_id) if slot and not turned_only else None
             if bay:  # 빌트인을 장 줄로 옮겼으면 끼우고, 겹친 장은 칸을 내준다
@@ -1625,6 +1634,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         out["scene_state"] = out_p["scene_state"]
         if changes and any(changes.values()):
             out["slot_changes"] = changes
+        if blocked:
+            out["blocked"] = blocked
         return out
 
     @staticmethod

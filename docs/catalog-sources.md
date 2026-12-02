@@ -251,3 +251,6 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 모델: `apps/web/models/products/BEI3AN-E.glb` 하나를 세 SKU가 같이 쓴다 (색은 `KHR_materials_variants`, 이름 = 전체 SKU). 전에 쓰던 `BEI3AN-10bcf3.glb`를 바꿨고 `index.json`은 세 항목의 `file`만 고쳤다. 다른 모델처럼 meshopt로 눌러 담았다 (108 KB → 80 KB, 위치 값·재질·색 묶음 그대로).
 - 후드(IKEA RYTMISK 60)의 설치 설명서 값은 아직 확인하지 않았다. 후드 쪽 높이·배기 조건은 '확인 필요'로 나온다.
 
+## 할인 (`data/catalog/discounts.json`)
+
+하우니 주방 비교안의 금액에 넣는 할인. 아직 확인한 할인이 없어 비어 있다. 넣을 때는 SKU·판매 채널·기간·중복 가능 여부·조건·출처 주소·확인한 날을 모두 적고 `verified: true`로 둔다. 하나라도 빠지면 계산에 넣지 않고 '확인 필요'로 보인다 (docs/specs/hauni-kitchen.md).
