@@ -1,0 +1,53 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "passed": true,
+  "original_files": [
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v2/T876MEE1H1-v2.blend",
+      "sha256": "59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242",
+      "unchanged": true
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v2/T876MEE1H1-v2.f3d",
+      "sha256": "524f933014ea751c8a57f399ef3234ee019d39fe77b3f07029544b6f38fb4d45",
+      "unchanged": true
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v2/T876MEE1H1-v2.step",
+      "sha256": "ddcc5109dd7358e197835b3a2793eabe1abd126915906d8b3a3df7b0a79a36fd",
+      "unchanged": true
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-closed.glb",
+      "sha256": "ba7bca2d20cbddd2a146ba78f4278ba1d66d37e4319262ac40410830135cd076",
+      "unchanged": true
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-interactive.glb",
+      "sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+      "unchanged": true
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-magic-open.glb",
+      "sha256": "bbb8c0e7131998a3f1d33aab4a914221d9154eb779f770865ee5022dc5b09d89",
+      "unchanged": true
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-open.glb",
+      "sha256": "07e18db17cc1cda04846f18bb639978ea8f8309a307fde0653d526eea99e0b8f",
+      "unchanged": true
+    }
+  ],
+  "shared_solid_count": 276,
+  "GLB_mesh_count": 281,
+  "editable_Blender_text_count": 5,
+  "bound_tolerance_mm": 0.05,
+  "evidence": [
+    "qa/fusion-reopen.json",
+    "qa/blend-reopen.json",
+    "qa/closed-file-check.json",
+    "qa/motion-regression.json",
+    "qa/viewer-review.json"
+  ],
+  "explanation": "No geometry or binary asset edits in this revision. Existing saved Fusion/BLEND shared solids agree and current exact GLB agrees; new metadata labels existing motion and gates installation assessment."
+}

@@ -1,0 +1,135 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "reviewed": "2026-12-02",
+  "url": "http://127.0.0.1:8769/tools/modeling/viewer/t876.html",
+  "evidence": "Observed live in-app browser AX output and screenshots; actual viewer button result transcribed after completion, not inferred from Node tests",
+  "passed": true,
+  "three_revision": 160,
+  "asset_sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+  "actual_rendered_viewer_sequence": true,
+  "steps": 34,
+  "door_count": 5,
+  "drawer_count": 8,
+  "top_poses": [
+    {
+      "deg": 0,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    },
+    {
+      "deg": 45,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    },
+    {
+      "deg": 90,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    },
+    {
+      "deg": 135,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    }
+  ],
+  "installation_scenarios": [
+    {
+      "offset": -100,
+      "door_sweep": "확인 필요"
+    },
+    {
+      "offset": 0,
+      "door_sweep": "확인 필요"
+    },
+    {
+      "offset": 100,
+      "door_sweep": "확인 필요"
+    }
+  ],
+  "actual_closed_whd_mm": [
+    913.9999747276306,
+    1786.9999408721924,
+    917.9999828338623
+  ],
+  "completed_steps": [
+    "reset",
+    "door_upper_left intermediate",
+    "door_upper_left bounded maximum",
+    "door_upper_left close",
+    "door_lower_left intermediate",
+    "door_lower_left bounded maximum",
+    "door_lower_left close",
+    "door_upper_right intermediate",
+    "door_upper_right bounded maximum",
+    "door_upper_right close",
+    "door_lower_right intermediate",
+    "door_lower_right bounded maximum",
+    "door_lower_right close",
+    "door_magic_right intermediate",
+    "door_magic_right bounded maximum",
+    "door_magic_right close",
+    "independent right MagicSpace",
+    "all main doors photo pose",
+    "drawer_freezer_left_1 pull and stow",
+    "drawer_freezer_left_2 pull and stow",
+    "drawer_freezer_left_3 pull and stow",
+    "drawer_freezer_right_1 pull and stow",
+    "drawer_freezer_right_2 pull and stow",
+    "drawer_freezer_right_3 pull and stow",
+    "drawer_veg_left pull and stow",
+    "drawer_veg_right pull and stow",
+    "shelf slide and fold",
+    "root yaw 0",
+    "root yaw 90",
+    "root yaw 180",
+    "root yaw 270",
+    "root yaw 360",
+    "close at rotated placement",
+    "final reset"
+  ],
+  "latest": "final reset",
+  "manual_followup": {
+    "upper135_observed": true,
+    "visualization_temporary_labels_observed": true,
+    "niche_input_example_only": [
+      1200,
+      2000,
+      1200
+    ],
+    "closed_body_result": "닫힌 외곽 수용",
+    "door_sweep_result": "확인 필요",
+    "undersized_width_example_mm": 900,
+    "undersized_closed_body_result": "닫힌 외곽 수용 불가",
+    "door_sweep_still": "확인 필요",
+    "example_inputs_cleared": true,
+    "final_all_door_angles_deg": 0,
+    "final_camera": "front"
+  },
+  "scope": {
+    "local_viewer": true,
+    "T876_local_assessment_panel": true,
+    "production_HouseTwin_installation_connected": false,
+    "production_HouseTwin_tested": false,
+    "deployed": false
+  },
+  "limitations": [
+    "No manufacturer/measurement verification of hinge trajectory, thickness or protrusion",
+    "Dense samples are not continuous physical interference certification"
+  ]
+}

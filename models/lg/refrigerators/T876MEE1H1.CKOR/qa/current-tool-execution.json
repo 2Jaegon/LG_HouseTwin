@@ -56,7 +56,9 @@
   "Three_js": {
     "revision": 160,
     "actual_GLB_node_tests": true,
-    "actual_browser_UI": "pending"
+    "actual_browser_UI": "verified",
+    "evidence": "qa/viewer-review.json",
+    "steps": 34
   },
   "all_seven_source_and_web_binaries_unchanged": true
 }
