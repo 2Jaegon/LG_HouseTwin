@@ -197,7 +197,24 @@
   {
    "family_id": "BEI3QK-OE",
    "order": 2,
-   "status": "대기",
+   "status": "완료",
+   "result": {
+    "completed_at": "2026-12-02",
+    "version": "v01",
+    "family_dir": "models/lg/induction/BEI3QK-OE",
+    "dimension_max_dev_mm": 0.05,
+    "installation_tests": "SKU당 25건, 기대 결과 16항목 모두 일치",
+    "appearance": {
+     "BEI3QKBLOE": 90,
+     "BEI3QKHLOE": 90
+    },
+    "web_check": "브라우저 검수 생략(설치 방식 BEI3AN-E와 같음), GLB 검사로 대신",
+    "replaces_file": "BEI3QK-team-r1-335922.glb",
+    "zips": [
+     "_local/dist/HouseTwin-LG-Induction-BEI3QK-OE-web-v01.zip",
+     "_local/dist/HouseTwin-LG-Induction-BEI3QK-OE-source-v01.zip"
+    ]
+   },
    "skus": [
     {
      "sku": "BEI3QKBLOE",
@@ -1178,8 +1195,9 @@
   ],
   "first": "BEI3HK-E",
   "done": [
-   "BEI3HK-E"
+   "BEI3HK-E",
+   "BEI3QK-OE"
   ],
-  "next": "BEI3QK-OE"
+  "next": "BEF3ANHL-E"
  }
 }
