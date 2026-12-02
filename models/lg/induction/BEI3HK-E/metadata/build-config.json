@@ -208,7 +208,7 @@
   "created": "2026-12-02",
   "web_zip": "HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip",
   "source_zip": "HouseTwin-LG-Induction-BEI3HK-E-source-v01.zip",
-  "dimension_max_dev_mm": null,
+  "dimension_max_dev_mm": 0.05,
   "web_verified": "브라우저 검수 생략: 설치 방식·원점·축·variant 구조가 BEI3AN-E(웹 등록 확인)와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함 (qa/glb-inspection.json, qa/web-check.json)",
   "not_verified": [
    "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
