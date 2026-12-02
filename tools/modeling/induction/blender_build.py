@@ -58,7 +58,14 @@ def principled(name, rgb, rough, metal=0.0, coat=0.0, ior=1.5):
 
 MAT = {n: principled(n, v["rgb"], v["rough"], metal=v.get("metal", 0.0), coat=v.get("coat", 0.0)) for n, v in C["base"].items()}
 VM = C["variant_material"]
-VAR_MATS = [principled(f"{sku}{C['variant_suffix']}", rgb, VM["rough"], metal=VM.get("metal", 0.0), coat=VM.get("coat", 0.0)) for sku, rgb in VARIANTS]
+
+
+def vm(full):  # SKU별 거칠기·metal·coat (variant_material.per_sku {SKU: {rough..}}, 예: 무광 유리). 없으면 공통 값
+    o = {**VM, **VM.get("per_sku", {}).get(full.split(".")[0], {})}
+    return dict(rough=o["rough"], metal=o.get("metal", 0.0), coat=o.get("coat", 0.0))
+
+
+VAR_MATS = [principled(f"{sku}{C['variant_suffix']}", rgb, **vm(sku)) for sku, rgb in VARIANTS]
 
 # 1) Fusion OBJ 불러오기 (mm → m 한 번만)
 parts = {k: v for k, v in C["parts"].items() if (OBJ / f"{k}.obj").exists()}
