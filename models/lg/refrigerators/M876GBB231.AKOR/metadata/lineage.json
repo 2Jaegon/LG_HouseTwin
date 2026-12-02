@@ -1,0 +1,29 @@
+{
+  "sku": "M876GBB231.AKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/M876GBB231.AKOR/source/baseline/M876.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.f3d",
+      "sha256": "430609ce65aa40a0f707de65b08bd4db9ae1aac82d3a93092515cdcc7269e09f"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/M876GBB231.AKOR/source/baseline/M876.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.step",
+      "sha256": "08d2d7c9627f411fbd966c24c02f6cc0339179de66e06bfe00cb6fec9da75687"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/M876GBB231.AKOR/source/baseline/M876.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
+      "sha256": "7091d03ee63a27ca5a52e30ba8910c662602247e27f78d449330ce0674d97ed7"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/M876GBB231.AKOR/source/baseline/M876.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb",
+      "sha256": "5437f32adfeb6a80e808644ec119e783949cc8968a93995cf59eddc601510553"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "M876-double-magic-b123",
+  "new_source_relation_required": false
+}

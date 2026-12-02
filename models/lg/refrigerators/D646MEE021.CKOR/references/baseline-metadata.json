@@ -1,0 +1,1055 @@
+{
+  "sku": "D646MEE021.CKOR",
+  "display_model": "D646MEE021",
+  "variant_index": 2,
+  "color_label": "오브제컬렉션 베이지",
+  "official_material_label": "메탈",
+  "selection_label": "오브제컬렉션 베이지 / 메탈 · D646MEE021",
+  "source_url": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+  "support_url": "https://www.lge.co.kr/support/product-D646MEE021",
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+    "sha256": "b677255c928b52d68ef88224d499a3c65dcc78825b9482fe3f494d2e55f5d435",
+    "accessed": "2026-11-24"
+  },
+  "product_dimensions_mm": {
+    "width": 914,
+    "height": 1860,
+    "depth": 709
+  },
+  "dimensions_status": "official_product_and_applicable_manual",
+  "exact_spec_fields": [
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,860 x 709",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "크기",
+      "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+      "value": "914 x 1,860 x 698",
+      "glossary": null
+    }
+  ],
+  "all_official_spec_fields": [
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "설치타입",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/Freestanding_Built-in_pc_mo_20250224_102650.jpg",
+            "alt": "왼쪽에는 프리스탠딩 타입의 양문형 냉장고가 있으며, 오른쪽 상단에 프리스탠딩 타입이라는 텍스트가 있습니다. 냉장고는 흰색과 검은색으로 구성되어 있으며, 오른쪽 문에는 투명한 패널이 있어 내부가 보입니다. 오른쪽에는 빌트인 타입의 양문형 냉장고가 있으며, 상단에 빌트인 타입과 Fit & Max 타입이라는 텍스트가 있습니다. 냉장고 문 사이의 간격은 22mm와 4mm로 표시되어 있습니다. 두 냉장고는 나무로 된 주방 가구와 함께 배치되어 있습니다."
+          }
+        ],
+        "textContent": "프리스탠딩 타입\n단독 설치하는 타입으로 자유로운 배치가 가능합니다.  빌트인 타입에 비해 용량이 크지만 냉장고장에 설치할 경우 앞 부분이 튀어나와 보일 수 있습니다.\n\n빌트인 타입\n키친 가구와 어울리게 툭 튀어나오지 않도록 깊이를 맞출 수 있습니다. 냉장고 용량이 크지 않더라도 키친 가구와 라인이 맞는 냉장고를 원하는 분께 추천 드립니다. 마치 원래 그 자리에 있던 것처럼 조화롭게 배치 할 수 있습니다.\n\nFit & Max 타입\n키친 가구와 라인을 맞추는 것 뿐만 아니라 제로클리어런스 힌지로 도어 돌출량을 제로로 구현하였습니다. 가구장과의 빈틈을 최소화하여 조화로운 디자인으로 공간가전의 새로운 기준을 제시합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "상냉장/하냉동",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "타입",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-1[20230804_105201].jpg",
+            "alt": "냉장고가 화면 중앙에 위치하며, 왼쪽에는 문이 닫힌 상태의 냉장고가, 오른쪽에는 문이 열린 상태의 냉장고가 보입니다. 열린 냉장고는 상단에 냉장, 하단에 냉동이라는 텍스트가 표시되어 있으며, 내부에는 다양한 식품과 음료가 진열되어 있습니다. 오른쪽에는 상냉장/하냉동, 4도어, 600~699L *빌트인 타입, 800~899L이라는 텍스트가 나열되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-2[20230804_143908].jpg",
+            "alt": "냉장고의 이미지로, 왼쪽에는 문이 닫힌 상태의 냉장고가 있고, 오른쪽에는 문이 열린 상태로 내부가 보이는 냉장고가 있습니다. 내부는 왼쪽이 냉동, 오른쪽이 냉장으로 구분되어 있으며, 다양한 식품들이 진열되어 있습니다. 오른쪽에는 양문형, 2도어, 600~699L *빌트인 타입, 800~899L이라는 텍스트가 나열되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-33[20230804_144552].jpg",
+            "alt": "냉장고의 중앙에 위치한 얼음 디스펜서에서 손이 얼음을 받고 있는 모습이 강조되어 있습니다. 냉장고는 흰색과 검은색으로 구성되어 있으며, 오른쪽 상단에는 얼음정수기형이라는 텍스트가 있습니다. 오른쪽에는 600~699L *빌트인 타입, 800~899L라는 용량 정보가 나열되어 있습니다. 하단에는 각얼음, 조각 얼음, 크래프트 아이스*라는 얼음 종류가 이미지와 함께 표시되어 있으며, 작은 글씨로 *오브제컬렉션 얼음정수기 냉장고에 한함이라는 설명이 추가되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-44[20230804_144642].jpg",
+            "alt": "왼쪽에는 두 개의 문이 열려 있는 양문형 냉장고가 보이며, 상단 문에는 냉동, 하단 문에는 냉장이라는 텍스트가 있습니다. 오른쪽에는 또 다른 양문형 냉장고가 있으며, 상단 문에는 냉장, 하단 문에는 냉동이라는 텍스트가 있습니다. 두 냉장고 모두 내부에 다양한 식품이 진열되어 있습니다. 이미지 오른쪽에는 일반형, 2도어, 300~599L라는 텍스트가 나란히 배치되어 있습니다."
+          }
+        ],
+        "textContent": "상냉장/하냉동\n자주 사용하는 냉장실이 위쪽에 있습니다. 허리를 숙일 필요가 없어 편리하고 위쪽 칸은 모두 냉장실로 활용 가능 합니다.​ 특히 칸막이 없이 탁 트여 있기 때문에​ 크기가 큰 식자재를 넣을 수 있고​ 자유자재로 움직일 수 있어 보관도 용이합니다. 양문형 냉장고보다 보관 용량이 큰 편입니다.\n\n양문형\n2도어 타입의 양문형 냉장고는 왼쪽이 냉동칸, 오른쪽이 냉장칸으로 되어 있습니다. 냉장고의 전통적인 타입으로​ 냉동실도 냉장실만큼 자주 사용하는 분들께 추천합니다. 요즘에는 양문형보다 상냉장/하냉동을 많이 찾는 추세입니다.\n\n얼음정수기형\n냉장고와 얼음정수기가​ 합해진 형태로 상냉장/하냉동 타입도 있고, 양문형 타입도 있습니다.​ 각얼음, 조각얼음, 크래프트 아이스*까지​ 세 가지 모양의 얼음을 사용해 특별한 레시피와 다양한 음료를 즐길 수 있습니다. * 크래프트 아이스는 오브제컬렉션 얼음정수기 냉장고에 한함​\n\n일반형\n일반형 냉장고는 보관 용량이 크지 않기 때문에 1인 가구에서 많이 사용 합니다.​ 라이프스타일에 따라 상냉장/하냉동 타입도 선택할 수 있습니다. 유행을 타지 않는 스타일로 실속이 중요한 싱글가구에 추천합니다.​ 요즘에는 일반형도 상냉장/하냉동 타입이 인기입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "628",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "용량",
+      "label": "냉장 용량 (L)",
+      "value": "390",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "용량",
+      "label": "냉동 용량 (L)",
+      "value": "238",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "크기",
+      "label": "문열림 각도",
+      "value": "110˚ (냉장칸 기준)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,860 x 709",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "149",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "크기",
+      "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+      "value": "914 x 1,860 x 698",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디스플레이 조작부",
+      "label": "특급냉동",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "특급냉동",
+        "textContent": "특급 냉동은 냉동실에 보관된 식품을 빨리 얼리고 싶을 때 사용하는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 베이지",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "메탈",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디자인",
+      "label": "핸들",
+      "value": "포켓핸들",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디자인",
+      "label": "메탈 프레시",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디자인",
+      "label": "라이트 갤러리",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "디자인",
+      "label": "웰컴 라이트",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "매직스페이스",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "매직스페이스",
+        "textContent": "자주 먹는 음식, 음료를 냉장고 문을 다 열지 않고도 쉽고 편하게 꺼낼 수 있게 해주는 LG 냉장고만의 수납공간입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "히든버튼",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "퓨어 프레시 필터",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "정온기능",
+        "textContent": "±0.5˚C 의 온도 편차로 24시간 동안 내부 온도를 유지시켜 냉장실 속 식재료들을 신선하게 보관해줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "노크온 기능",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "노크온 기능",
+        "textContent": "LG 냉장고에만 있는 특별한 기능으로 냉장고 문을 두드리기만 하면 냉장고 안을 확인할 수 있습니다. 문을 열지 않고도 안을 볼 수 있어 내부 온도를 잘 유지할 수 있고 불필요하게 냉기가 빠져나가는 것도 방지할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "O",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "도어쿨링⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00015877.jpg",
+            "alt": "양문형 냉장고 내부에 다양한 식품들이 진열되어 있습니다. 상단 선반에는 고기 조각이 놓여 있고, 그 아래 선반에는 오렌지, 바나나, 아보카도 등의 과일이 있습니다. 그 아래에는 컵케이크 세 개가 케이크 스탠드 위에 놓여 있으며, 옆에는 손잡이가 달린 크림색 냄비가 있습니다. 오른쪽 도어에는 파스타가 담긴 투명한 용기들이 보이며, 그 아래 선반에는 녹색 병 두 개가 놓여 있습니다. 냉장고 내부에는 시원한 공기가 흐르는 모습이 시각적으로 표현되어 있습니다."
+          }
+        ],
+        "textContent": "외부 온도에 가장 취약한 냉장고 도어 쪽에 냉기를 보내 주는 LG DIOS만의 기술입니다. 냉장실 위쪽에 있는 전용 냉기홀을 통해 냉기를 보내 도어 쪽 식품의 신선함을 책임집니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "상세기능",
+      "label": "오토 클로징",
+      "value": "O (상)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "멀티냉각방식",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉각방식",
+        "textContent": "직냉식 (직접냉각방식)\n  : 내부 벽면 혹은 천장에 달린 냉각 코일에서 발생한 찬 공기가 자연 대류 현상으로 냉각하는 방식입니다.\n    냉각 코일이 있는 곳에 성에가 발생하며, 주기적으로 직접 성에 제거가 필요합니다.\n\n 멀티냉각방식 (간접냉각방식)\n  : 냉장고 내 후면 안쪽에 장착된 냉각기에서 발생한 찬 공기를 팬으로 강제 순환시켜 냉각하는 방식입니다.\n    냉각기에 성에가 발생하지만 자동 제상기능이 주기적으로 성에를 제거해 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 컴프레서",
+      "glossary": {
+        "type": "TEXT",
+        "title": "컴프레서",
+        "textContent": "기체를 피스톤 운동으로 압축시켜 압력을 높이는 장치입니다. 액체를 압축시키는 펌프와 같은 원리로 공기를 압축한 힘으로 냉장고, 에어컨, 보일러 등의 제품을 작동할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "성능",
+      "label": "소음 (dB)",
+      "value": "35",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "스마트 진단",
+        "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "스마트 기능",
+      "label": "음성인식",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "UP 가전",
+        "textContent": "이 기능으로 사용 중인 제품을 업데이트할 수 있습니다. 라이프스타일과 취향에 어울리는 업그레이드 기능으로 매일매일 새롭고 더 좋은 경험을 즐겨 보십시오. 불편이나 문제가 있을 때는 새로운 기능을 알려드리고 문제를 해결해 드리겠습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "대용량 바스켓",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "대용량 바스켓",
+        "textContent": "다양한 식재료를 넉넉하게 보관하고 손쉽게 꺼낼 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "신선야채실",
+      "value": "O (2)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선야채실",
+        "textContent": "과일, 야채 등 신선함이 중요한 식품을 다른 식품들과 분리하여 보관하실 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "접이식 선반",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "접이식 선반",
+        "textContent": "접이선반을 활용해 큰 냄비, 수박 등을 손쉽게 수납할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "멀티수납코너",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "멀티수납코너",
+        "textContent": "햄이나 치즈 등을 보관할 수 있는 수납공간입니다. 야채 칸 앞 쪽에 위치하여 낭비되는 공간 없이 냉장고를 효율적으로 사용할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "스마트 디바이더",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "신선플러스 트레이",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선플러스 트레이",
+        "textContent": "냉장고 안 수납공간에 있는 식재료를 필요에 따라 분리 보관할 수 있게 해주는 보관함입니다. 신선 야채실 또는 냉장실 선반에 끼워 서랍 위 또 하나의 서랍처럼 활용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "3",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "25kg까지 견딜 수 있어 무거운 식품도 안전하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "UV청정탈취필터+",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉장실 사양",
+      "label": "신선맞춤실",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉동실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "냉동실 사양",
+      "label": "강화유리 선반",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "25kg까지 견딜 수 있어 무거운 식품도 안전하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "아이스 트레이",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "얼음/정수 시스템",
+      "label": "얼음 종류",
+      "value": "각얼음",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "얼음/정수 시스템",
+      "label": "수도관 연결",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SU071625-26002",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-D646SLL0912605",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "1등급",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "30.1",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2026-07",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "중국",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10902827",
+      "unit_label": "D646MEE021",
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777",
+      "glossary": null
+    }
+  ],
+  "official_body_mapping": null,
+  "existing_compatibility_only": false,
+  "manufacturer_cad_found": false,
+  "physical_dimensions_accuracy_percent": null,
+  "physical_color_accuracy_verified": false,
+  "render_material_status": "photo_estimate_not_colorimetric_measurement",
+  "release_status": "closed_layout_reviewed_with_estimates",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+      "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+      "locator": "PDF p.33",
+      "accessed": "2026-11-24",
+      "linked_from_exact_support": true,
+      "applicability_model": "D646MEE021",
+      "applicability_method": "exact_SKU_support"
+    },
+    "configuration": "closed_with_standard_parts",
+    "installation_profiles": [
+      {
+        "id": "general_manual",
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+          "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+          "locator": "PDF p.33",
+          "accessed": "2026-11-24",
+          "linked_from_exact_support": true,
+          "applicability_model": "D646MEE021",
+          "applicability_method": "exact_SKU_support"
+        },
+        "clearance_mm": {
+          "rear": 25,
+          "top_cabinet": 15
+        },
+        "auto_approval": false
+      },
+      {
+        "id": "fitmax_single_kit_reference",
+        "source": {
+          "status": "official",
+          "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "locator": "result-01-01-01-02-03",
+          "accessed": "2026-11-24",
+          "figures": [
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+              "file": "sources/installation-guides/D646_01.png",
+              "sha256": "7e0d70b17367624161ecc1a755c6dd9f92691119d19e1ee1ffdd99c2c1584512",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+              "file": "sources/installation-guides/D646_02.png",
+              "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+              "file": "sources/installation-guides/D646_03.png",
+              "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 도어를 110도 열었을 때 필요한 측면 여유 공간과 문 열림 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+              "file": "sources/installation-guides/D646_04.png",
+              "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(측면) 이미지. 측면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            }
+          ]
+        },
+        "cabinet_whd_min_mm": [
+          919,
+          1869,
+          700
+        ],
+        "recommended_depth_mm": 720,
+        "clearance_mm": {
+          "left": 4,
+          "right": 4,
+          "top": 9,
+          "rear": 2
+        },
+        "dimensions_already_include_clearances": true,
+        "measuring_width": "door assembly; not necessarily maximum rear-body width",
+        "measuring_depth_mm": 698,
+        "kit": "FM-KIT1",
+        "rear_carry_handles_removed_required": true,
+        "geometry_configuration_provided": false,
+        "auto_approval": false
+      }
+    ],
+    "clearance_mm": {
+      "left": null,
+      "right": null,
+      "rear": null,
+      "front": null,
+      "top": null
+    },
+    "installation_space": null,
+    "cutout": null,
+    "manual_drawing_dimensions_mm": {
+      "A": 914,
+      "B": 1860,
+      "C": 709,
+      "D": 630,
+      "E": 685,
+      "F": 696,
+      "G": 1107,
+      "H": 1094,
+      "I": 1155
+    },
+    "guide_drawing": {
+      "door_panel_width_mm": 911,
+      "door_gap_mm": 42,
+      "door_thickness_mm": 66,
+      "middle_panel_top_mm": 860,
+      "lower_panel_top_mm": 573,
+      "door_open_angle_deg": 110,
+      "front_open_annotation_mm": 442,
+      "hinge_side_open_clearance_mm": 135,
+      "drawer_extraction_annotation_mm": 400,
+      "drawer_reference": "측면도 본체 전방 기준선~인출된 서랍 전면. 닫힌 도어 전면에서의 이동량과 동일하다고 가정하지 않음.",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "locator": "result-01-01-01-02-03",
+        "accessed": "2026-11-24",
+        "figures": [
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+            "file": "sources/installation-guides/D646_01.png",
+            "sha256": "7e0d70b17367624161ecc1a755c6dd9f92691119d19e1ee1ffdd99c2c1584512",
+            "section": "result-01-01-01-02-03",
+            "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          },
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+            "file": "sources/installation-guides/D646_02.png",
+            "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3",
+            "section": "result-01-01-01-02-03",
+            "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          },
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+            "file": "sources/installation-guides/D646_03.png",
+            "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0",
+            "section": "result-01-01-01-02-03",
+            "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 도어를 110도 열었을 때 필요한 측면 여유 공간과 문 열림 수치를 mm 단위로 안내함.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          },
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+            "file": "sources/installation-guides/D646_04.png",
+            "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7",
+            "section": "result-01-01-01-02-03",
+            "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(측면) 이미지. 측면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          }
+        ]
+      },
+      "automatic_sweep_approved": false
+    },
+    "source_conflicts": [
+      {
+        "field": "general_wall_clearance_vs_closefit_cabinet",
+        "values": [
+          "manual troubleshooting ceiling/sidewall100mm",
+          "model-specific Fit&Max side4/top9or15mm"
+        ],
+        "resolution": "Separate ambient-wall and specified cabinet profiles. No generic clearance default; exact configuration and kit must be checked."
+      },
+      {
+        "field": "top_cabinet_clearance",
+        "manual_mm": 15,
+        "fitmax_guide_mm": 9,
+        "resolution": "Manual identifies sensor applicability; exact exception not established. Keep both and return unknown for9mm profile approval."
+      },
+      {
+        "field": "rear_clearance",
+        "manual_mm": 25,
+        "fitmax_guide_mm": 2,
+        "resolution": "Kit/handle configuration differs. No unconditional substitution or double-addition."
+      },
+      {
+        "field": "rear_troubleshooting_gap",
+        "installation_mm": 25,
+        "troubleshooting_mm": 100,
+        "resolution": "p41 noise advice context retained; not silently used as installation minimum."
+      }
+    ],
+    "notes": [
+      "설치공간·제품외형·문개방·정비·사람 사용·통행을 각각 검사. 수치가 없는 항목은 null/판정 불가.",
+      "Fit&Max 장 치수에는 표시 이격이 포함됨. 추가로 같은 이격을 더하지 않음.",
+      "좌우4mm는 닫힌 장 설치 조건. 문을110도로 열기 위한 측면 공간과 별도.",
+      "후면 전원선·콘센트·걸레받이·배관·보강대 간섭은 현장 좌표와 치수가 필요.",
+      "제조사 실물 CAD와 실측/측색 자료 없음. 설치 기사 최종 확인을 자동 판정으로 대체하지 않음.",
+      "총깊이709mm와 후면 운반손잡이 미포함698mm는 공식 스펙으로 분리. GLB는 손잡이 포함709mm.",
+      "도면의 도어부911mm와 제품 최대폭914mm를 혼용하지 않음.",
+      "수도관 미연결 제품에 정수필터/급수 조건을 적용하지 않음."
+    ],
+    "electrical": {
+      "voltage_v": 220,
+      "frequency_hz": 60,
+      "grounding_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+        "locator": "PDF p.33",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "D646MEE021",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "ambient_temperature_c": {
+      "lower_exclusive": 5,
+      "upper_exclusive": 43,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+        "locator": "PDF p.33",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "D646MEE021",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "level_and_solid_floor_required": true,
+    "water_connection": {
+      "required": false,
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+        "sha256": "b677255c928b52d68ef88224d499a3c65dcc78825b9482fe3f494d2e55f5d435",
+        "accessed": "2026-11-24"
+      },
+      "pressure_kpa_range": null,
+      "mains_water_only": null,
+      "pipe_route_mm": null,
+      "wall_hole_mm": null,
+      "filter_replacement_required": false,
+      "verdict": "해당 없음"
+    },
+    "opening": {
+      "verdict": "판정 불가",
+      "direction": "상칸 좌우 도어와 중·하칸 전방 서랍",
+      "max_angle_deg": 110,
+      "max_angle_source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+        "sha256": "b677255c928b52d68ef88224d499a3c65dcc78825b9482fe3f494d2e55f5d435",
+        "accessed": "2026-11-24"
+      },
+      "pivot_mm": null,
+      "drawer_travel_mm": null,
+      "open_dimensions_whd_mm": null,
+      "swept_volume_mm": null,
+      "official_drawing_reference": {
+        "door_panel_width_mm": 911,
+        "door_gap_mm": 42,
+        "door_thickness_mm": 66,
+        "middle_panel_top_mm": 860,
+        "lower_panel_top_mm": 573,
+        "door_open_angle_deg": 110,
+        "front_open_annotation_mm": 442,
+        "hinge_side_open_clearance_mm": 135,
+        "drawer_extraction_annotation_mm": 400,
+        "drawer_reference": "측면도 본체 전방 기준선~인출된 서랍 전면. 닫힌 도어 전면에서의 이동량과 동일하다고 가정하지 않음.",
+        "source": {
+          "status": "official",
+          "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "locator": "result-01-01-01-02-03",
+          "accessed": "2026-11-24",
+          "figures": [
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+              "file": "sources/installation-guides/D646_01.png",
+              "sha256": "7e0d70b17367624161ecc1a755c6dd9f92691119d19e1ee1ffdd99c2c1584512",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+              "file": "sources/installation-guides/D646_02.png",
+              "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+              "file": "sources/installation-guides/D646_03.png",
+              "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 도어를 110도 열었을 때 필요한 측면 여유 공간과 문 열림 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+              "file": "sources/installation-guides/D646_04.png",
+              "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7",
+              "section": "result-01-01-01-02-03",
+              "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(측면) 이미지. 측면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            }
+          ]
+        },
+        "automatic_sweep_approved": false
+      },
+      "automated_motion_approval": false
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "procedures": [
+        "p24–26: 냉장실 문을 연 뒤 선반·하단 바구니를 분리하고 야채 서랍을 앞으로 당겨 들어 올림. 중·하칸 바구니는 해당 서랍을 열고 분리.",
+        "p29: 재질에 맞게 외부·문 패킹·내부 청소. 각 분리 작업의 손·공구·인출 공간 수치는 미공개."
+      ],
+      "work_volume_mm": null,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+        "locator": "PDF p.33",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "D646MEE021",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "single_user": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    }
+  },
+  "material_overrides": {
+    "door_finish": [
+      [
+        241,
+        238,
+        233
+      ],
+      0.4,
+      0.55
+    ],
+    "case_finish": [
+      [
+        43,
+        43,
+        45
+      ],
+      0.45,
+      0.05
+    ],
+    "door_edge": [
+      [
+        44,
+        44,
+        44
+      ],
+      0.45,
+      0
+    ],
+    "gasket_black": [
+      [
+        22,
+        23,
+        23
+      ],
+      0.45,
+      0
+    ],
+    "foot_black": [
+      [
+        23,
+        24,
+        24
+      ],
+      0.45,
+      0
+    ],
+    "hinge_metal": [
+      [
+        86,
+        88,
+        87
+      ],
+      0.45,
+      0
+    ]
+  },
+  "official_dimension_protrusions_inclusion": "Protrusion/cable inclusion and manufacturing tolerance not fully verified",
+  "estimated_features": [
+    "공식 공칭 외형을 적용. 제조공차·실물99% 치수 정확도 검증 자료 없음.",
+    "손잡이 홈 깊이, 힌지 세부·통풍구·발·모서리·패널 피부 두께와 RGB·광택은 사진 기반 추정.",
+    "닫힌 외관용 모델. 내부 수납 구조, 실제 힌지 궤적, 레일 동작과 배관을 재현하지 않음.",
+    "공식 공칭 외형을 적용. 제조공차·실물99% 치수 정확도 검증 자료 없음.",
+    "손잡이 홈 깊이, 힌지 세부·통풍구·발·모서리·패널 피부 두께와 RGB·광택은 사진 기반 추정.",
+    "닫힌 외관용 모델. 내부 수납 구조, 실제 힌지 궤적, 레일 동작과 배관을 재현하지 않음.",
+    "네이티브 세부 몸체 분할·그릴·받침·조작 표시 및 Blender의 자체 생성 표면 패턴은 사진 추정.",
+    "개방·정비 전체 경로와 사람 공간은 미확인. 닫힌 배치 모델이며 내부 부품 재현 아님."
+  ],
+  "verified_installation_dimensions_mm": null,
+  "installation_space_dimensions_note": "No complete installation cavity W/H/D verified; use separate product_dimensions_mm, clearance, cutout and installation profile fields."
+}

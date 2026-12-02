@@ -1,0 +1,29 @@
+{
+  "sku": "G646GBB021.AKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/G646GBB021.AKOR/source/baseline/G646.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+      "sha256": "770df93137f6d7288c5109f008952aebe7052c5841fdc2ed9977b1f701c29302"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/G646GBB021.AKOR/source/baseline/G646.step",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+      "sha256": "2be9075204e408772fd597da5a1130448c7ea50c7d6f41be4bcdae06d9f2ba99"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/G646GBB021.AKOR/source/baseline/G646.blend",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+      "sha256": "1adf01bec044ddf6a5a5dd03df8b3be57c28958179d45dc1560abcb5e2133299"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/G646GBB021.AKOR/source/baseline/G646.glb",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb",
+      "sha256": "8336bbed6113d67dc8cabc2a68da605596e14ad9518bc4e6cf765f86ab5e683b"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "G646-b36",
+  "new_source_relation_required": false
+}

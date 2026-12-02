@@ -1,0 +1,292 @@
+{
+  "model": "H876GBB011",
+  "sku": "H876GBB011.CKOR",
+  "identity": {
+    "modelId": "MD10681841",
+    "modelName": "H876GBB011",
+    "salesModelCode": "H876GBB011",
+    "salesSuffixCode": "CKOR"
+  },
+  "product_url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
+  "accessed": "2026-12-02",
+  "product_html_sha256": "5cce388de28af631ce113aad65de5892360f7954bf28ca05b1091353a288dea2",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "상냉장/하냉동"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어"
+    },
+    {
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "870"
+    },
+    {
+      "section": "용량",
+      "label": "냉장 용량 (L)",
+      "value": "503"
+    },
+    {
+      "section": "용량",
+      "label": "냉동 용량 (L)",
+      "value": "367"
+    },
+    {
+      "section": "크기",
+      "label": "문열림 각도",
+      "value": "135˚ (냉장칸 기준)"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,860 x 918"
+    },
+    {
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "155"
+    },
+    {
+      "section": "디스플레이 조작부",
+      "label": "특급냉동",
+      "value": "O"
+    },
+    {
+      "section": "디스플레이 조작부",
+      "label": "디스플레이",
+      "value": "고내 Top 디스플레이"
+    },
+    {
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 베이지 / 베이지"
+    },
+    {
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "글라스"
+    },
+    {
+      "section": "디자인",
+      "label": "핸들",
+      "value": "스퀘어 핸들"
+    },
+    {
+      "section": "디자인",
+      "label": "메탈 프레시",
+      "value": "X"
+    },
+    {
+      "section": "상세기능",
+      "label": "매직스페이스",
+      "value": "X"
+    },
+    {
+      "section": "상세기능",
+      "label": "히든버튼",
+      "value": "X"
+    },
+    {
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "O"
+    },
+    {
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O (자동정온)"
+    },
+    {
+      "section": "상세기능",
+      "label": "노크온 기능",
+      "value": "X"
+    },
+    {
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "X"
+    },
+    {
+      "section": "상세기능",
+      "label": "오토 클로징",
+      "value": "O (상)"
+    },
+    {
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "멀티냉각방식"
+    },
+    {
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 리니어 컴프레서"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "음성인식",
+      "value": "X"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "O"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "대용량 바스켓",
+      "value": "O"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "신선야채실",
+      "value": "O (2)"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "접이식 선반",
+      "value": "접이선반(1단)"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "Top"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "멀티수납코너",
+      "value": "X"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "신선플러스 트레이",
+      "value": "O"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "4"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "UV청정탈취필터+",
+      "value": "X"
+    },
+    {
+      "section": "냉동실 사양",
+      "label": "내부조명",
+      "value": "Top"
+    },
+    {
+      "section": "냉동실 사양",
+      "label": "강화유리 선반",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "아이스 트레이"
+    },
+    {
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+    },
+    {
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+    },
+    {
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "HU071871-22012"
+    },
+    {
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-T873MWW1112205"
+    },
+    {
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "1등급"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    },
+    {
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "43.7"
+    },
+    {
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2026-04"
+    },
+    {
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)"
+    },
+    {
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "중국"
+    },
+    {
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+    },
+    {
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777"
+    }
+  ],
+  "gallery_urls": [
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium-interior01.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium01.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium02.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium03.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium04.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium05.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium06.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium07.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium08.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium09.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium10.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md10681841/gallery/medium11.jpg"
+  ],
+  "dimension_url": "https://static.lge.co.kr/kr/images/spec/h876gbb011.akor_2p.jpg",
+  "fresh_exact_page_verified": true,
+  "content_visually_reviewed": false
+}

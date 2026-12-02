@@ -1,0 +1,32 @@
+{
+  "sku": "M876GBB231.AKOR",
+  "model": "M876GBB231",
+  "whd": [
+    914,
+    1860,
+    918
+  ],
+  "upper_official_max_deg": 135,
+  "magic_count": 2,
+  "fold": true,
+  "finish": "글라스",
+  "color": "오브제컬렉션 베이지 / 베이지",
+  "metal_back": false,
+  "product_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+  "gallery": [
+    "references/gallery/00_medium-interior01.jpg",
+    "references/gallery/01_medium01.jpg",
+    "references/gallery/02_medium02.jpg",
+    "references/gallery/03_medium03.jpg",
+    "references/gallery/04_medium04.jpg",
+    "references/gallery/05_medium05.jpg",
+    "references/gallery/06_medium06.jpg",
+    "references/gallery/07_medium07.jpg",
+    "references/gallery/08_medium08.jpg",
+    "references/gallery/09_medium09.jpg",
+    "references/gallery/10_medium10.jpg",
+    "references/gallery/11_medium11.jpg",
+    "references/gallery/12_medium12.jpg",
+    "references/gallery/13_m876gbb231.akor_2p.jpg"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "sku": "T876MQQ1H1.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/T876MQQ1H1.CKOR/source/baseline/T87-magic.blend",
+      "parent_model_path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/baseline/T87-magic.blend",
+      "sha256": "93bef6e66da992c36fe96ec0273903363acbc134681351bcd6d76d3fd658bbe0"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T876MQQ1H1.CKOR/source/baseline/T87-magic.f3d",
+      "parent_model_path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/baseline/T87-magic.f3d",
+      "sha256": "bc714d16944b9e837abe9960e5a0b89fc5d6886b4f6947df0825156d7555ee27"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T876MQQ1H1.CKOR/source/baseline/T87-magic.glb",
+      "parent_model_path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/baseline/T87-magic.glb",
+      "sha256": "953b0139a0e7ed845c77b1964af53a34a237f8239cf25d039c4f28b0f992c22b"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T876MQQ1H1.CKOR/source/baseline/T87-magic.step",
+      "parent_model_path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/baseline/T87-magic.step",
+      "sha256": "b61838e79cacb8f2631bff0705bddf27b80be15807e6cab1962dc253cda4fea6"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "T87-magic verified photo/spec derivative",
+  "new_source_relation_required": false,
+  "derived_from_model": "T876MEE1H1.CKOR",
+  "derivation_evidence": {
+    "exact_pages": [
+      "https://www.lge.co.kr/product/refrigerators/t876mqq1h1",
+      "https://www.lge.co.kr/product/refrigerators/t876mee1h1"
+    ],
+    "official_WHD_mm": [
+      914,
+      1787,
+      918
+    ],
+    "shared_configuration": "four hinged doors; right MagicSpace; one-stage shelf; two produce drawers; six lower drawers/baskets; upper135; no KnockOn",
+    "visible_geometry_comparison": "Exact closed/open/MagicSpace galleries inspected; same visible splits/grips/internal layout, white metal finish differs",
+    "limits": "No claim of manufacturer CAD identity or shared engineering hinge path"
+  }
+}

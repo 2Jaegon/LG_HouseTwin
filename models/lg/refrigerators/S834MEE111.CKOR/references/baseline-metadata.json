@@ -1,0 +1,1136 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "display_model": "S834MEE111",
+  "variant_index": 0,
+  "color_label": "오브제컬렉션 베이지 베이지",
+  "selection_label": "오브제컬렉션 베이지 베이지 · S834MEE111",
+  "product_group_key": "S834-111",
+  "official_material_label": "메탈",
+  "material_status": "official_metal_label_pbr_estimated",
+  "source_url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+  "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+    "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+    "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+    "accessed": "2026-11-25",
+    "applies_to_skus": [
+      "S834MEE111.CKOR"
+    ]
+  },
+  "dimension_source": {
+    "status": "official",
+    "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+    "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+    "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+    "published": "2025.08.11",
+    "locator": "PDF p.21 도면/후면/문상부가구, p.25 천장·좌우100mm",
+    "applies_to_skus": [
+      "S834MEE111.CKOR"
+    ],
+    "linked_from_exact_support": true,
+    "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+    "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+  },
+  "body_dimension_source": {
+    "status": "official",
+    "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+    "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+    "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+    "published": "2025.08.11",
+    "locator": "PDF p.21 도면/후면/문상부가구, p.25 천장·좌우100mm",
+    "applies_to_skus": [
+      "S834MEE111.CKOR"
+    ],
+    "linked_from_exact_support": true,
+    "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+    "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+  },
+  "product_dimensions_mm": {
+    "width": 913,
+    "height": 1790,
+    "depth": 913
+  },
+  "sales_spec_dimensions_mm": {
+    "width": 913,
+    "height": 1790,
+    "depth": 913
+  },
+  "dimensions_status": "official_exact_PDP_and_exact_support_PDF_HTML",
+  "all_official_spec_fields": [
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "설치타입",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/Freestanding_Built-in_pc_mo_20250224_102650.jpg",
+            "alt": "왼쪽에는 프리스탠딩 타입의 양문형 냉장고가 있으며, 오른쪽 상단에 프리스탠딩 타입이라는 텍스트가 있습니다. 냉장고는 흰색과 검은색으로 구성되어 있으며, 오른쪽 문에는 투명한 패널이 있어 내부가 보입니다. 오른쪽에는 빌트인 타입의 양문형 냉장고가 있으며, 상단에 빌트인 타입과 Fit & Max 타입이라는 텍스트가 있습니다. 냉장고 문 사이의 간격은 22mm와 4mm로 표시되어 있습니다. 두 냉장고는 나무로 된 주방 가구와 함께 배치되어 있습니다."
+          }
+        ],
+        "textContent": "프리스탠딩 타입\n단독 설치하는 타입으로 자유로운 배치가 가능합니다.  빌트인 타입에 비해 용량이 크지만 냉장고장에 설치할 경우 앞 부분이 튀어나와 보일 수 있습니다.\n\n빌트인 타입\n키친 가구와 어울리게 툭 튀어나오지 않도록 깊이를 맞출 수 있습니다. 냉장고 용량이 크지 않더라도 키친 가구와 라인이 맞는 냉장고를 원하는 분께 추천 드립니다. 마치 원래 그 자리에 있던 것처럼 조화롭게 배치 할 수 있습니다.\n\nFit & Max 타입\n키친 가구와 라인을 맞추는 것 뿐만 아니라 제로클리어런스 힌지로 도어 돌출량을 제로로 구현하였습니다. 가구장과의 빈틈을 최소화하여 조화로운 디자인으로 공간가전의 새로운 기준을 제시합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "양문형",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "타입",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-1[20230804_105201].jpg",
+            "alt": "냉장고가 화면 중앙에 위치하며, 왼쪽에는 문이 닫힌 상태의 냉장고가, 오른쪽에는 문이 열린 상태의 냉장고가 보입니다. 열린 냉장고는 상단에 냉장, 하단에 냉동이라는 텍스트가 표시되어 있으며, 내부에는 다양한 식품과 음료가 진열되어 있습니다. 오른쪽에는 상냉장/하냉동, 4도어, 600~699L *빌트인 타입, 800~899L이라는 텍스트가 나열되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-2[20230804_143908].jpg",
+            "alt": "냉장고의 이미지로, 왼쪽에는 문이 닫힌 상태의 냉장고가 있고, 오른쪽에는 문이 열린 상태로 내부가 보이는 냉장고가 있습니다. 내부는 왼쪽이 냉동, 오른쪽이 냉장으로 구분되어 있으며, 다양한 식품들이 진열되어 있습니다. 오른쪽에는 양문형, 2도어, 600~699L *빌트인 타입, 800~899L이라는 텍스트가 나열되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-33[20230804_144552].jpg",
+            "alt": "냉장고의 중앙에 위치한 얼음 디스펜서에서 손이 얼음을 받고 있는 모습이 강조되어 있습니다. 냉장고는 흰색과 검은색으로 구성되어 있으며, 오른쪽 상단에는 얼음정수기형이라는 텍스트가 있습니다. 오른쪽에는 600~699L *빌트인 타입, 800~899L라는 용량 정보가 나열되어 있습니다. 하단에는 각얼음, 조각 얼음, 크래프트 아이스*라는 얼음 종류가 이미지와 함께 표시되어 있으며, 작은 글씨로 *오브제컬렉션 얼음정수기 냉장고에 한함이라는 설명이 추가되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-44[20230804_144642].jpg",
+            "alt": "왼쪽에는 두 개의 문이 열려 있는 양문형 냉장고가 보이며, 상단 문에는 냉동, 하단 문에는 냉장이라는 텍스트가 있습니다. 오른쪽에는 또 다른 양문형 냉장고가 있으며, 상단 문에는 냉장, 하단 문에는 냉동이라는 텍스트가 있습니다. 두 냉장고 모두 내부에 다양한 식품이 진열되어 있습니다. 이미지 오른쪽에는 일반형, 2도어, 300~599L라는 텍스트가 나란히 배치되어 있습니다."
+          }
+        ],
+        "textContent": "상냉장/하냉동\n자주 사용하는 냉장실이 위쪽에 있습니다. 허리를 숙일 필요가 없어 편리하고 위쪽 칸은 모두 냉장실로 활용 가능 합니다.​ 특히 칸막이 없이 탁 트여 있기 때문에​ 크기가 큰 식자재를 넣을 수 있고​ 자유자재로 움직일 수 있어 보관도 용이합니다. 양문형 냉장고보다 보관 용량이 큰 편입니다.\n\n양문형\n2도어 타입의 양문형 냉장고는 왼쪽이 냉동칸, 오른쪽이 냉장칸으로 되어 있습니다. 냉장고의 전통적인 타입으로​ 냉동실도 냉장실만큼 자주 사용하는 분들께 추천합니다. 요즘에는 양문형보다 상냉장/하냉동을 많이 찾는 추세입니다.\n\n얼음정수기형\n냉장고와 얼음정수기가​ 합해진 형태로 상냉장/하냉동 타입도 있고, 양문형 타입도 있습니다.​ 각얼음, 조각얼음, 크래프트 아이스*까지​ 세 가지 모양의 얼음을 사용해 특별한 레시피와 다양한 음료를 즐길 수 있습니다. * 크래프트 아이스는 오브제컬렉션 얼음정수기 냉장고에 한함​\n\n일반형\n일반형 냉장고는 보관 용량이 크지 않기 때문에 1인 가구에서 많이 사용 합니다.​ 라이프스타일에 따라 상냉장/하냉동 타입도 선택할 수 있습니다. 유행을 타지 않는 스타일로 실속이 중요한 싱글가구에 추천합니다.​ 요즘에는 일반형도 상냉장/하냉동 타입이 인기입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "2도어",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "832",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "용량",
+      "label": "냉장 용량 (L)",
+      "value": "524",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "용량",
+      "label": "냉동 용량 (L)",
+      "value": "308",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "913 x 1,790 x 913",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "145",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "디스플레이 조작부",
+      "label": "특급냉동",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "특급냉동",
+        "textContent": "특급 냉동은 냉동실에 보관된 식품을 빨리 얼리고 싶을 때 사용하는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "디스플레이 조작부",
+      "label": "디스플레이",
+      "value": "고내 Top 디스플레이",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 베이지 베이지",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "메탈",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "디자인",
+      "label": "핸들",
+      "value": "스퀘어 핸들",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "디자인",
+      "label": "메탈 프레쉬",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "메탈 프레쉬",
+        "textContent": "냉장실 내 뒷 부분을 메탈 디자인으로 마감하여 고급스러움을 더해줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "매직스페이스",
+      "value": "매직스페이스",
+      "glossary": {
+        "type": "TEXT",
+        "title": "매직스페이스",
+        "textContent": "자주 먹는 음식, 음료를 냉장고 문을 다 열지 않고도 쉽고 편하게 꺼낼 수 있게 해주는 LG 냉장고만의 수납공간입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "히든버튼",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "정온기능",
+        "textContent": "±0.5˚C 의 온도 편차로 24시간 동안 내부 온도를 유지시켜 냉장실 속 식재료들을 신선하게 보관해줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "노크온 기능",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "노크온 기능",
+        "textContent": "LG 냉장고에만 있는 특별한 기능으로 냉장고 문을 두드리기만 하면 냉장고 안을 확인할 수 있습니다. 문을 열지 않고도 안을 볼 수 있어 내부 온도를 잘 유지할 수 있고 불필요하게 냉기가 빠져나가는 것도 방지할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "O",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "도어쿨링⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00015877.jpg",
+            "alt": "양문형 냉장고 내부에 다양한 식품들이 진열되어 있습니다. 상단 선반에는 고기 조각이 놓여 있고, 그 아래 선반에는 오렌지, 바나나, 아보카도 등의 과일이 있습니다. 그 아래에는 컵케이크 세 개가 케이크 스탠드 위에 놓여 있으며, 옆에는 손잡이가 달린 크림색 냄비가 있습니다. 오른쪽 도어에는 파스타가 담긴 투명한 용기들이 보이며, 그 아래 선반에는 녹색 병 두 개가 놓여 있습니다. 냉장고 내부에는 시원한 공기가 흐르는 모습이 시각적으로 표현되어 있습니다."
+          }
+        ],
+        "textContent": "외부 온도에 가장 취약한 냉장고 도어 쪽에 냉기를 보내 주는 LG DIOS만의 기술입니다. 냉장실 위쪽에 있는 전용 냉기홀을 통해 냉기를 보내 도어 쪽 식품의 신선함을 책임집니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "상세기능",
+      "label": "오토 클로징",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "멀티냉각방식",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉각방식",
+        "textContent": "직냉식 (직접냉각방식)\n  : 내부 벽면 혹은 천장에 달린 냉각 코일에서 발생한 찬 공기가 자연 대류 현상으로 냉각하는 방식입니다.\n    냉각 코일이 있는 곳에 성에가 발생하며, 주기적으로 직접 성에 제거가 필요합니다.\n\n 멀티냉각방식 (간접냉각방식)\n  : 냉장고 내 후면 안쪽에 장착된 냉각기에서 발생한 찬 공기를 팬으로 강제 순환시켜 냉각하는 방식입니다.\n    냉각기에 성에가 발생하지만 자동 제상기능이 주기적으로 성에를 제거해 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 리니어 컴프레서",
+      "glossary": {
+        "type": "TEXT",
+        "title": "컴프레서",
+        "textContent": "기체를 피스톤 운동으로 압축시켜 압력을 높이는 장치입니다. 액체를 압축시키는 펌프와 같은 원리로 공기를 압축한 힘으로 냉장고, 에어컨, 보일러 등의 제품을 작동할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "스마트 진단",
+        "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "UP 가전",
+        "textContent": "이 기능으로 사용 중인 제품을 업데이트할 수 있습니다. 라이프스타일과 취향에 어울리는 업그레이드 기능으로 매일매일 새롭고 더 좋은 경험을 즐겨 보십시오. 불편이나 문제가 있을 때는 새로운 기능을 알려드리고 문제를 해결해 드리겠습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "신선야채실",
+      "value": "O (1)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선야채실",
+        "textContent": "과일, 야채 등 신선함이 중요한 식품을 다른 식품들과 분리하여 보관하실 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "신선보관야채실",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선보관야채실",
+        "textContent": "과일과 야채를 신선하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "3",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "25kg까지 견딜 수 있어 무거운 식품도 안전하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "신선보관야채실⁺",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선보관야채실⁺",
+        "textContent": "과일, 채소를 다른 식품과 분리하여 최적의 습도로 신선하게 보관할 수 있는 공간으로 기존 신선야채실에서 한층 업그레이드된 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "UV청정탈취필터+",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉장실 사양",
+      "label": "신선 멀티실",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉동실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "냉동실 사양",
+      "label": "강화유리 선반",
+      "value": "3",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "25kg까지 견딜 수 있어 무거운 식품도 안전하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "무빙 도어 아이스메이커",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "얼음/정수 시스템",
+      "label": "얼음 종류",
+      "value": "각얼음",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SU071625-21008",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-S834MC35E2201",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "1등급",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "40.2",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2024-04",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "중국",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777",
+      "glossary": null
+    }
+  ],
+  "exact_spec_fields": [
+    {
+      "unit_model_id": "MD10635830",
+      "unit_label": "S834MEE111",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "913 x 1,790 x 913",
+      "glossary": null
+    }
+  ],
+  "functional_variant_features": {
+    "primary_door_count": 2,
+    "magic_space": true,
+    "UV_deodorizing_filter": false,
+    "ice_maker": "무빙 도어 아이스메이커",
+    "knock_on": false,
+    "handle": "스퀘어 핸들",
+    "illuminance_sensor_present": null
+  },
+  "manufacturer_cad_found": false,
+  "physical_dimensions_accuracy_percent": null,
+  "physical_color_accuracy_verified": false,
+  "render_material_status": "photo_estimate",
+  "release_status": "qa_pending",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+      "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "published": "2025.08.11",
+      "locator": "PDF p.21 도면/후면/문상부가구, p.25 천장·좌우100mm",
+      "applies_to_skus": [
+        "S834MEE111.CKOR"
+      ],
+      "linked_from_exact_support": true,
+      "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+      "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+    },
+    "configuration": "single_household_freestanding_side_by_side",
+    "installation_class": "freestanding",
+    "sales_installation_label": "프리스탠딩",
+    "classification_status": "official_PDP_freestanding",
+    "installation_space": null,
+    "cutout": null,
+    "clearance_mm": {
+      "left": 100,
+      "right": 100,
+      "rear": 100,
+      "ceiling": 100,
+      "door_top_to_cabinet": 25,
+      "front": null
+    },
+    "clearance_source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+      "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "published": "2025.08.11",
+      "locator": "PDF p.21 도면/후면/문상부가구, p.25 천장·좌우100mm",
+      "applies_to_skus": [
+        "S834MEE111.CKOR"
+      ],
+      "linked_from_exact_support": true,
+      "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+      "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+    },
+    "measurement_scopes": {
+      "rear": "product rear to rear wall",
+      "left_right": "product sides to side walls",
+      "ceiling": "product to room ceiling",
+      "door_top_to_cabinet": "door upper edge to cabinet above; illuminance sensor applicable model note"
+    },
+    "illuminance_sensor_present": null,
+    "door_top_cabinet_rule_applicability": "Minimum25mm when overhead installation cabinet exists; not waived by missing sensor",
+    "overlap_policy": "Different reference surfaces retained. If two rules constrain the same physical space, satisfy both; never sum100+25 or use25 to waive100.",
+    "level_and_solid_floor_required": true,
+    "rubber_pad_supplied": null,
+    "rubber_pad_installation_required_if_supplied": true,
+    "electrical": {
+      "voltage_v": 220,
+      "grounding_required": true,
+      "dedicated_outlet_required": true,
+      "plug_access_required": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+        "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "published": "2025.08.11",
+        "locator": "PDF p.4–5,22",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ],
+        "linked_from_exact_support": true,
+        "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+        "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+      }
+    },
+    "environment": {
+      "temperature_c": [
+        5,
+        43
+      ],
+      "minimum_exclusive": true,
+      "maximum_exclusive": true,
+      "dry_ventilated_indoor": true,
+      "avoid_direct_heat": true,
+      "rear_not_exposed": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+        "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "published": "2025.08.11",
+        "locator": "PDF p.21 도면/후면/문상부가구, p.25 천장·좌우100mm",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ],
+        "linked_from_exact_support": true,
+        "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+        "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+      }
+    },
+    "opening": {
+      "verdict": "판정 불가",
+      "type": "side_by_side_two_full_height_doors",
+      "primary_door_count": 2,
+      "secondary_magic_space_door": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+        "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "published": "2025.08.11",
+        "locator": "PDF p.21 도면/후면/문상부가구, p.25 천장·좌우100mm",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ],
+        "linked_from_exact_support": true,
+        "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+        "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+      },
+      "official_diagram_labels_mm": {
+        "A": 913,
+        "B": 1790,
+        "C": 913,
+        "D": 798,
+        "E": 913,
+        "F": 1358,
+        "G": 1635
+      },
+      "diagram_open_total_depth_F_mm": 1358,
+      "diagram_open_width_G_mm": 1635,
+      "max_angle_deg": null,
+      "pivot_mm": null,
+      "swept_volume_mm": null,
+      "drawer_travel_mm": null,
+      "magic_space_open_depth_mm": null,
+      "automated_motion_approval": false,
+      "interpretation": "Two full-height left/right doors; horizontal square grip/panel division is not four independent doors. Reference F/G only, no angle/pivot/sweep derived."
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+        "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+        "file": "sources\\manuals\\fyN8Fmbfo9ACt8EsWzImmg.pdf",
+        "published": "2025.08.11",
+        "locator": "PDF p.13–20",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ],
+        "linked_from_exact_support": true,
+        "support_url": "https://www.lge.co.kr/support/product-S834MEE111",
+        "support_sha256": "4153291ed1230dacccd632b5f79179d313a4a393d58425186d103d9c0e4045f5"
+      },
+      "procedures": [
+        "문을 활짝 열어 서랍을 앞으로 당기고 앞부분을 위로 들어 분리.",
+        "선반은 앞으로 인출; 바구니 양끝을 들면서 앞으로 빼기. 문 완전 개방 필요.",
+        "내부 탈취기 형식/정비 절차는 정확한 SKU기능에 맞춰 확인. 공용 UV필터 절차를 미지원 SKU에 강제 적용하지 않음.",
+        "얼음틀에 수동 식수 충전. 제빙기 위 바구니부터 들어 제거한 뒤 제빙기/저장통을 위로 분리. 외부 급수 연결 아님."
+      ],
+      "drawer_extraction_travel_mm": null,
+      "filter_removal_travel_mm": null,
+      "required_space_mm": null,
+      "hand_tool_clearance_mm": null
+    },
+    "human_use": {
+      "verdict": "판정 불가",
+      "criterion": null,
+      "space_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criterion": null,
+      "space_mm": null
+    },
+    "dependencies": {
+      "mandatory_separate_product_components": [],
+      "mandatory_included_parts": [],
+      "mandatory_utilities": [
+        "220V_grounded_single_appliance_power"
+      ],
+      "water_connection_required": false,
+      "external_filter_required": false,
+      "ice_maker": "무빙 도어 아이스메이커"
+    },
+    "source_conflicts": [],
+    "html_manual_crosscheck": {
+      "source": {
+        "reference": "https://gscs-b2c.lge.com/downloadFile?fileId=M8EDXkJm2894WUUJOr99w",
+        "sha256": "085b32cd19567257f449fae4f0094397163f2e6694284bdaee19f6aa4b84b50e"
+      },
+      "dimensions_A_G_match": true,
+      "rear100_door_top25_and_ceiling_sides100_match": true
+    },
+    "notes": [
+      "조도센서 적용 여부 미확인. 문상부가구25mm는 조건부로 기록하고 천장100mm와 측정 위치를 섞지 않음.",
+      "공용 설명서의 정수필터 보증 예시/노크온 절차가 이 SKU의 외부 정수필터/노크온 장착 근거가 되지 않음.",
+      "문 높이 조절 힌지핀3mm이상 금지 지침은 조절 작업 한계이며 제조 외형 허용오차나 설치 이격이 아님.",
+      "2인 운반은 일상1인 사용 공간 기준과 다름.",
+      "2026-11-26 정정: 센서 여부로25mm를 면제하지 않음. 상부 설치장 존재 여부와 문 위쪽 간격을 확인. 천장100mm 별도."
+    ],
+    "overhead_cabinet_present": null
+  },
+  "material_overrides": {
+    "case_finish": [
+      [
+        29,
+        31,
+        34
+      ],
+      0.4,
+      0.2
+    ],
+    "gasket_black": [
+      [
+        20,
+        21,
+        23
+      ],
+      0.75,
+      0
+    ],
+    "handle_finish": [
+      [
+        27,
+        29,
+        31
+      ],
+      0.25,
+      0.35
+    ],
+    "chrome_trim": [
+      [
+        175,
+        179,
+        183
+      ],
+      0.24,
+      0.75
+    ],
+    "foot_black": [
+      [
+        24,
+        26,
+        28
+      ],
+      0.8,
+      0
+    ],
+    "hinge_metal": [
+      [
+        90,
+        94,
+        98
+      ],
+      0.35,
+      0.65
+    ],
+    "upper_finish": [
+      [
+        243,
+        239,
+        234
+      ],
+      0.32,
+      0.03
+    ],
+    "lower_finish": [
+      [
+        243,
+        239,
+        234
+      ],
+      0.32,
+      0.03
+    ],
+    "lever_black": [
+      [
+        34,
+        36,
+        38
+      ],
+      0.3,
+      0.1
+    ]
+  },
+  "materials": {
+    "case_finish": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          29,
+          31,
+          34
+        ],
+        "roughness": 0.4,
+        "metallic": 0.2
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "gasket_black": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          20,
+          21,
+          23
+        ],
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "handle_finish": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          27,
+          29,
+          31
+        ],
+        "roughness": 0.25,
+        "metallic": 0.35
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "chrome_trim": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          175,
+          179,
+          183
+        ],
+        "roughness": 0.24,
+        "metallic": 0.75
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "foot_black": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          24,
+          26,
+          28
+        ],
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "hinge_metal": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          90,
+          94,
+          98
+        ],
+        "roughness": 0.35,
+        "metallic": 0.65
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "upper_finish": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": "메탈",
+      "material_evidence_status": "official_metal_label_only",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          243,
+          239,
+          234
+        ],
+        "roughness": 0.32,
+        "metallic": 0.03
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "lower_finish": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": "메탈",
+      "material_evidence_status": "official_metal_label_only",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          243,
+          239,
+          234
+        ],
+        "roughness": 0.32,
+        "metallic": 0.03
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    },
+    "lever_black": {
+      "official_color": "오브제컬렉션 베이지 베이지",
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "sha256": "d8590aa773667c56737da17ec349c0644a4246440ec2da61efa889bad42b346c",
+        "locator": "정확한 SKU 스펙 크기/색상/메탈/핸들/매직스페이스/제빙기",
+        "accessed": "2026-11-25",
+        "applies_to_skus": [
+          "S834MEE111.CKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          34,
+          36,
+          38
+        ],
+        "roughness": 0.3,
+        "metallic": 0.1
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "engineering_properties_validated": false,
+      "exact_resin_alloy_or_coating": null
+    }
+  },
+  "estimated_features": [
+    "기존 A202 본체 BRep를 보존 사본에서913×1790×913mm외형으로 수정. 좌우 문/핸들/패널/발 분리.",
+    "좌우 도어 폭 배분·핸들 높이/단면/후퇴·문 두께/필렛/뒷면/발은 공식 사진 추정.",
+    "메탈과 색상명은 공식. 금속 합금/도장/코팅/RGB/광택은 미측정 추정.",
+    "닫힌 배치 외형을 검수. 개방 도해F1358/G1635를 기록하되 정확한 회전축/각도/서랍 인출량은null.",
+    "가로 손잡이 선은 상하 독립 문을 의미하지 않음. S834의 보조 매직스페이스 개방도 별도미확인."
+  ],
+  "geometry_configuration": "S834",
+  "official_dimension_protrusions_inclusion": "Official closed diagram A/B/C/E. Feet adjustment/cable and rear fittings inclusion not separately specified; F/G opening separate.",
+  "high_fidelity_replica_approved": false,
+  "installation_contract_correction": {
+    "id": "cabinet25-r1",
+    "supersedes_path": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/integration/contracts/S834MEE111.CKOR.json",
+    "supersedes_sha256": "24704960a98724b853a4878472ad13ac17738977ed608cc9e4d1afdd726dfeff",
+    "reason": "Manual main instruction says minimum25mm to installation cabinet; sensor explanation is not an exemption",
+    "geometry_unchanged": true,
+    "read_at": "2026-11-26"
+  }
+}

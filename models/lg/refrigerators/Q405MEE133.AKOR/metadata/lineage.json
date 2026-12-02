@@ -1,0 +1,29 @@
+{
+  "sku": "Q405MEE133.AKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/Q405MEE133.AKOR/source/baseline/Q405.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+      "sha256": "e1b00e840df74cda707a8e8faba8092a146e33100610b9801b1d7bf499f98513"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/Q405MEE133.AKOR/source/baseline/Q405.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+      "sha256": "c626e1aa811fe8641c18ef49bf4281f63689d948e72fccfbfe95d3dc2048fc7d"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/Q405MEE133.AKOR/source/baseline/Q405.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+      "sha256": "4a0943c6441516cef2e5c24bfadccd1bef7612ccca7e23cbb052b4d903f0d7f1"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/Q405MEE133.AKOR/source/baseline/Q405.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb",
+      "sha256": "6d9fc20bd11717f62c440122034234a388d7404bed3c527ad8b02bfb6b06a1e1"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "Q405-b101",
+  "new_source_relation_required": false
+}

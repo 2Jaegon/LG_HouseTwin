@@ -1,0 +1,403 @@
+{
+  "source_sha256": "5b0df3486a2878ea76dd44feb30036d5799196b7ef0812dea7a5daf0e911d44c",
+  "bodies": [
+    {
+      "name": "BodyCaseReused",
+      "component": "Untitled",
+      "lo": [
+        -455.5,
+        -341.4999999999999,
+        15.0
+      ],
+      "hi": [
+        455.5,
+        456.50000000000006,
+        1785.0
+      ]
+    },
+    {
+      "name": "LeftSeal",
+      "component": "Untitled",
+      "lo": [
+        -454.0,
+        -342.5,
+        28.499999999999943
+      ],
+      "hi": [
+        -66.00000000000001,
+        -337.5,
+        1786.5
+      ]
+    },
+    {
+      "name": "LeftDoor",
+      "component": "Untitled",
+      "lo": [
+        -456.5,
+        -456.5,
+        25.0
+      ],
+      "hi": [
+        -63.500000000000014,
+        -341.5,
+        1790.0
+      ]
+    },
+    {
+      "name": "LeftGripBack",
+      "component": "Untitled",
+      "lo": [
+        -433.0,
+        -421.2,
+        798.9999999999999
+      ],
+      "hi": [
+        -87.00000000000003,
+        -420.20000000000005,
+        847.0
+      ]
+    },
+    {
+      "name": "LeftGripLip",
+      "component": "Untitled",
+      "lo": [
+        -433.5,
+        -450.0,
+        797.5
+      ],
+      "hi": [
+        -86.49999999999999,
+        -428.0,
+        800.5000000000001
+      ]
+    },
+    {
+      "name": "LeftTopHingeCover",
+      "component": "Untitled",
+      "lo": [
+        -449.0,
+        -335.0,
+        1781.0
+      ],
+      "hi": [
+        -414.0,
+        -265.0,
+        1787.0000000000002
+      ]
+    },
+    {
+      "name": "LeftLowerHinge",
+      "component": "Untitled",
+      "lo": [
+        -449.0,
+        -395.5,
+        17.0
+      ],
+      "hi": [
+        -414.0,
+        -340.5,
+        27.0
+      ]
+    },
+    {
+      "name": "RightSeal",
+      "component": "Untitled",
+      "lo": [
+        -56.000000000000014,
+        -342.5,
+        28.499999999999943
+      ],
+      "hi": [
+        454.0,
+        -337.5,
+        1786.5
+      ]
+    },
+    {
+      "name": "RightDoor",
+      "component": "Untitled",
+      "lo": [
+        -58.500000000000014,
+        -456.5,
+        25.0
+      ],
+      "hi": [
+        456.5,
+        -341.5,
+        1790.0
+      ]
+    },
+    {
+      "name": "RightGripBack",
+      "component": "Untitled",
+      "lo": [
+        -35.0,
+        -421.2,
+        798.9999999999999
+      ],
+      "hi": [
+        433.0,
+        -420.20000000000005,
+        847.0
+      ]
+    },
+    {
+      "name": "RightGripLip",
+      "component": "Untitled",
+      "lo": [
+        -35.50000000000001,
+        -450.0,
+        797.5
+      ],
+      "hi": [
+        433.49999999999994,
+        -428.0,
+        800.5000000000001
+      ]
+    },
+    {
+      "name": "RightTopHingeCover",
+      "component": "Untitled",
+      "lo": [
+        414.0,
+        -335.0,
+        1781.0
+      ],
+      "hi": [
+        449.0,
+        -265.0,
+        1787.0000000000002
+      ]
+    },
+    {
+      "name": "RightLowerHinge",
+      "component": "Untitled",
+      "lo": [
+        414.0,
+        -395.5,
+        17.0
+      ],
+      "hi": [
+        449.0,
+        -340.5,
+        27.0
+      ]
+    },
+    {
+      "name": "Foot_-421_-390",
+      "component": "Untitled",
+      "lo": [
+        -436.5,
+        -405.0,
+        0.0
+      ],
+      "hi": [
+        -406.5,
+        -375.0,
+        17.0
+      ]
+    },
+    {
+      "name": "Foot_-421_420",
+      "component": "Untitled",
+      "lo": [
+        -436.5,
+        405.0,
+        0.0
+      ],
+      "hi": [
+        -406.5,
+        435.0,
+        17.0
+      ]
+    },
+    {
+      "name": "Foot_421_-390",
+      "component": "Untitled",
+      "lo": [
+        406.5,
+        -405.0,
+        0.0
+      ],
+      "hi": [
+        436.5,
+        -375.0,
+        17.0
+      ]
+    },
+    {
+      "name": "Foot_421_420",
+      "component": "Untitled",
+      "lo": [
+        406.5,
+        405.0,
+        0.0
+      ],
+      "hi": [
+        436.5,
+        435.0,
+        17.0
+      ]
+    },
+    {
+      "name": "SideCoverRib_-1_90",
+      "component": "Untitled",
+      "lo": [
+        -455.50000000000006,
+        306.5,
+        89.0
+      ],
+      "hi": [
+        -455.09999999999997,
+        426.5,
+        91.0
+      ]
+    },
+    {
+      "name": "SideCoverRib_-1_125",
+      "component": "Untitled",
+      "lo": [
+        -455.50000000000006,
+        306.5,
+        124.0
+      ],
+      "hi": [
+        -455.09999999999997,
+        426.5,
+        126.0
+      ]
+    },
+    {
+      "name": "SideCoverRib_-1_160",
+      "component": "Untitled",
+      "lo": [
+        -455.50000000000006,
+        306.5,
+        159.0
+      ],
+      "hi": [
+        -455.09999999999997,
+        426.5,
+        161.0
+      ]
+    },
+    {
+      "name": "SideCoverRib_1_90",
+      "component": "Untitled",
+      "lo": [
+        455.09999999999997,
+        306.5,
+        89.0
+      ],
+      "hi": [
+        455.50000000000006,
+        426.5,
+        91.0
+      ]
+    },
+    {
+      "name": "SideCoverRib_1_125",
+      "component": "Untitled",
+      "lo": [
+        455.09999999999997,
+        306.5,
+        124.0
+      ],
+      "hi": [
+        455.50000000000006,
+        426.5,
+        126.0
+      ]
+    },
+    {
+      "name": "SideCoverRib_1_160",
+      "component": "Untitled",
+      "lo": [
+        455.09999999999997,
+        306.5,
+        159.0
+      ],
+      "hi": [
+        455.50000000000006,
+        426.5,
+        161.0
+      ]
+    }
+  ],
+  "history": 152,
+  "parameters": {
+    "donor_product_width": {
+      "expression": "600 mm",
+      "value": 60.0
+    },
+    "donor_product_height": {
+      "expression": "1383 mm",
+      "value": 138.3
+    },
+    "donor_product_depth": {
+      "expression": "629 mm",
+      "value": 62.900000000000006
+    },
+    "donor_edge_r": {
+      "expression": "0.8 mm",
+      "value": 0.08000000000000002
+    },
+    "donor_foot_h": {
+      "expression": "20 mm",
+      "value": 2.0
+    },
+    "donor_door_t": {
+      "expression": "52 mm",
+      "value": 5.2
+    },
+    "donor_gasket_t": {
+      "expression": "2 mm",
+      "value": 0.2
+    },
+    "donor_hinge_h": {
+      "expression": "72 mm",
+      "value": 7.2
+    },
+    "donor_door_bottom": {
+      "expression": "20 mm",
+      "value": 2.0
+    },
+    "donor_rear_projection": {
+      "expression": "30 mm",
+      "value": 3.0
+    },
+    "donor_pocket_width": {
+      "expression": "donor_product_width - 50 mm",
+      "value": 55.0
+    },
+    "donor_pocket_height": {
+      "expression": "30 mm",
+      "value": 3.0
+    },
+    "donor_pocket_depth": {
+      "expression": "22 mm",
+      "value": 2.2
+    },
+    "donor_control_height": {
+      "expression": "29 mm",
+      "value": 2.9000000000000004
+    },
+    "product_width": {
+      "expression": "913 mm",
+      "value": 91.30000000000001
+    },
+    "product_depth": {
+      "expression": "913 mm",
+      "value": 91.30000000000001
+    },
+    "product_height": {
+      "expression": "1790 mm",
+      "value": 179.0
+    },
+    "grip_recess_offset_y": {
+      "expression": "0 mm",
+      "value": 0.0
+    }
+  },
+  "source_overwritten": false
+}

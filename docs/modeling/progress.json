@@ -748,6 +748,262 @@
         "production_deployed": false,
         "local_zip": "output/lg-fridge-refined-20261202/G646GBB031-web-handoff.zip"
       }
+    },
+    "G646GBB021.AKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "G646MEE021.AKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "D646MEE021.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "H876GBB111.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "Q405MEE131.AKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "S836MDS002.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "T876MEE012.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "T876MQQ1H1.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "H876GBB011.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "Q405MEE133.AKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "D646SLL041.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "S834MEE111.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "M876GBB231.AKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "S836MEE022.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "M616GBB0M1.AKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
+    },
+    "T873MEE111.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
     }
   },
   "active_model": "G646GBB031.AKOR",

@@ -1,0 +1,216 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "model": "T876MEE012",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/t876mee012",
+  "support_url": "https://www.lge.co.kr/support/product-T876MEE012",
+  "cached_document_urls": [
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+    "https://gscs-b2c.lge.com/downloadFile?fileId=4DpqnJHWZoqOeK92PfHeA"
+  ],
+  "gallery": [
+    {
+      "id": "MD10681861-media-0",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium-interior01.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/T876MEE012_interior_mo.jpg",
+      "alt": "",
+      "isInterior": true,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-1",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium01.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m01.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-2",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium02.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m02.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-3",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium03.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m03.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-4",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium04.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m04.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-5",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium05.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m05.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-6",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium06.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m06.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-7",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium07.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m07.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-8",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium08.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m08.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-9",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium09.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m09.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-10",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium10.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m10.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10681861-media-11",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10681861/gallery/medium11.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10681861/gallery/large-m11.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    }
+  ],
+  "dimension_images": [
+    {
+      "unit_model_id": "MD10681861",
+      "unit_label": "T876MEE012",
+      "url": "https://static.lge.co.kr/kr/images/spec/t876mee012.akor_2p.jpg",
+      "visually_reviewed": false,
+      "may_illustrate_shared_family": true
+    }
+  ],
+  "cached_evidence_date": "2026-11-22",
+  "support_refresh": {
+    "accessed": "2026-11-30",
+    "requested_url": "https://www.lge.co.kr/support/product-T876MEE012",
+    "status": "exact_model_title_verified",
+    "links": [
+      {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+        "support_context": "제품 사용설명서 2 건 자세히 보기 zip 파일 또는 chm 파일을 [열기] 눌러 사용할 경우 Internet Explorer 보안 기능으로 인해 사용설명서가 정상적으로 표시되지 않을 수 있습니다. 스마트폰, 테블릿 OS 버전은 '환경설정 > 휴대전화 정보' 또는 '환경설정 > 휴대전화 정보 > 소프트웨어 정보' 에서 확인 가능합니다. 닫기 제품 사용 설명서 제품 설치 및 사용 방법 등을 안내하며, 제품 구입 시 함께 제공되는 설명서입니다. 한글 2025.09.22",
+        "relation": "linked_from_exact_model_support"
+      },
+      {
+        "url": "https://gscs-b2c.lge.com/downloadFile?fileId=4DpqnJHWZoqOeK92PfHeA",
+        "support_context": "btn-close\"> 닫기 제품 사용 설명서 제품 설치 및 사용 방법 등을 안내하며, 제품 구입 시 함께 제공되는 설명서입니다. 한글 2025.09.22 다운로드 제품 사용 설명서(바로보기용) 제품의 상세 기능과 사용 방법을 안내하는 설명서입니다. 바로보기를 선택하면 지금 홈페이지에서 확인하실 수 있습니다. 한글 2025.09.22",
+        "relation": "linked_from_exact_model_support"
+      }
+    ],
+    "title": "T876MEE012 | 고객지원 | LG전자",
+    "resolved_url": "https://www.lge.co.kr/support/product-T876MEE012",
+    "sha256": "50b63a5fbf98d8d1b097d1de589a4cc9dde8632eeedbe6c81a1d71c6a809c828",
+    "local_file": "sources/products/T876MEE012.CKOR/support.html"
+  },
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "LuQhmLf8ZMxg8pHShCqA",
+      "applies_to_skus": [
+        "H876GAG111.CKOR",
+        "H876GBB011.CKOR",
+        "H876GBB031.CKOR",
+        "H876GBB111.CKOR",
+        "H876GGA011.CKOR",
+        "H876GGA031.CKOR",
+        "H876GQQ031.CKOR",
+        "T876MEE011.CKOR",
+        "T876MEE012.CKOR",
+        "T876MEE111.CKOR",
+        "T876MEE312.CKOR",
+        "T876MEE412.CKOR",
+        "T876MQQ011.CKOR",
+        "T876MQQ012.CKOR",
+        "T876MRQ012.CKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/LuQhmLf8ZMxg8pHShCqA.pdf",
+      "bytes": 1795175,
+      "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=4DpqnJHWZoqOeK92PfHeA",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "4DpqnJHWZoqOeK92PfHeA",
+      "applies_to_skus": [
+        "H876GAG111.CKOR",
+        "H876GBB011.CKOR",
+        "H876GBB031.CKOR",
+        "H876GBB111.CKOR",
+        "H876GGA011.CKOR",
+        "H876GGA031.CKOR",
+        "H876GQQ031.CKOR",
+        "T876MEE011.CKOR",
+        "T876MEE012.CKOR",
+        "T876MEE111.CKOR",
+        "T876MEE312.CKOR",
+        "T876MEE412.CKOR",
+        "T876MQQ011.CKOR",
+        "T876MQQ012.CKOR",
+        "T876MRQ012.CKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/4DpqnJHWZoqOeK92PfHeA.zip",
+      "bytes": 14898318,
+      "sha256": "15a37b687e11ca2be0b0a0217ddaca878ff74004ad0f694d283a2304e8422a35",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=4DpqnJHWZoqOeK92PfHeA",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false
+    }
+  ],
+  "sources_folder": "sources/products/T876MEE012.CKOR",
+  "visual_comparison_completed": false,
+  "score_90_verified": false
+}

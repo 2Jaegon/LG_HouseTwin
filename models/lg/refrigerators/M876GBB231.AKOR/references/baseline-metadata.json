@@ -1,0 +1,1139 @@
+{
+  "sku": "M876GBB231.AKOR",
+  "display_model": "M876GBB231",
+  "variant_index": 0,
+  "color_label": "오브제컬렉션 베이지 / 베이지",
+  "selection_label": "오브제컬렉션 베이지 / 베이지 · 글라스 · 1등급 · M876GBB231",
+  "product_group_key": "M876",
+  "official_material_label": "글라스",
+  "material_status": "official_surface_category_only",
+  "source_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+  "support_url": "https://www.lge.co.kr/support/product-M876GBB231",
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+    "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+    "locator": "스펙 > 크기 / 디자인 / 상세기능",
+    "accessed": "2026-11-26",
+    "applies_to_skus": [
+      "M876GBB231.AKOR"
+    ]
+  },
+  "dimension_source": {
+    "status": "official",
+    "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+    "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+    "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+    "published": "2025.06.18",
+    "locator": "PDF p.26 freestanding column",
+    "accessed": "2026-11-26",
+    "applicability_model": "M876GBB231",
+    "linked_from_exact_support": true,
+    "applies_to_skus": [
+      "M876GBB231.AKOR"
+    ]
+  },
+  "product_dimensions_mm": {
+    "width": 914,
+    "height": 1860,
+    "depth": 918
+  },
+  "dimensions_status": "official_exact_PDP_and_exact_support_manual",
+  "exact_spec_fields": [
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,860 x 918",
+      "glossary": null
+    }
+  ],
+  "all_official_spec_fields": [
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "설치타입",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/Freestanding_Built-in_pc_mo_20250224_102650.jpg",
+            "alt": "왼쪽에는 프리스탠딩 타입의 양문형 냉장고가 있으며, 오른쪽 상단에 프리스탠딩 타입이라는 텍스트가 있습니다. 냉장고는 흰색과 검은색으로 구성되어 있으며, 오른쪽 문에는 투명한 패널이 있어 내부가 보입니다. 오른쪽에는 빌트인 타입의 양문형 냉장고가 있으며, 상단에 빌트인 타입과 Fit & Max 타입이라는 텍스트가 있습니다. 냉장고 문 사이의 간격은 22mm와 4mm로 표시되어 있습니다. 두 냉장고는 나무로 된 주방 가구와 함께 배치되어 있습니다."
+          }
+        ],
+        "textContent": "프리스탠딩 타입\n단독 설치하는 타입으로 자유로운 배치가 가능합니다.  빌트인 타입에 비해 용량이 크지만 냉장고장에 설치할 경우 앞 부분이 튀어나와 보일 수 있습니다.\n\n빌트인 타입\n키친 가구와 어울리게 툭 튀어나오지 않도록 깊이를 맞출 수 있습니다. 냉장고 용량이 크지 않더라도 키친 가구와 라인이 맞는 냉장고를 원하는 분께 추천 드립니다. 마치 원래 그 자리에 있던 것처럼 조화롭게 배치 할 수 있습니다.\n\nFit & Max 타입\n키친 가구와 라인을 맞추는 것 뿐만 아니라 제로클리어런스 힌지로 도어 돌출량을 제로로 구현하였습니다. 가구장과의 빈틈을 최소화하여 조화로운 디자인으로 공간가전의 새로운 기준을 제시합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "상냉장/하냉동",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "타입",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-1[20230804_105201].jpg",
+            "alt": "냉장고가 화면 중앙에 위치하며, 왼쪽에는 문이 닫힌 상태의 냉장고가, 오른쪽에는 문이 열린 상태의 냉장고가 보입니다. 열린 냉장고는 상단에 냉장, 하단에 냉동이라는 텍스트가 표시되어 있으며, 내부에는 다양한 식품과 음료가 진열되어 있습니다. 오른쪽에는 상냉장/하냉동, 4도어, 600~699L *빌트인 타입, 800~899L이라는 텍스트가 나열되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-2[20230804_143908].jpg",
+            "alt": "냉장고의 이미지로, 왼쪽에는 문이 닫힌 상태의 냉장고가 있고, 오른쪽에는 문이 열린 상태로 내부가 보이는 냉장고가 있습니다. 내부는 왼쪽이 냉동, 오른쪽이 냉장으로 구분되어 있으며, 다양한 식품들이 진열되어 있습니다. 오른쪽에는 양문형, 2도어, 600~699L *빌트인 타입, 800~899L이라는 텍스트가 나열되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-33[20230804_144552].jpg",
+            "alt": "냉장고의 중앙에 위치한 얼음 디스펜서에서 손이 얼음을 받고 있는 모습이 강조되어 있습니다. 냉장고는 흰색과 검은색으로 구성되어 있으며, 오른쪽 상단에는 얼음정수기형이라는 텍스트가 있습니다. 오른쪽에는 600~699L *빌트인 타입, 800~899L라는 용량 정보가 나열되어 있습니다. 하단에는 각얼음, 조각 얼음, 크래프트 아이스*라는 얼음 종류가 이미지와 함께 표시되어 있으며, 작은 글씨로 *오브제컬렉션 얼음정수기 냉장고에 한함이라는 설명이 추가되어 있습니다."
+          },
+          {
+            "url": "/kr/upload/admin/specPoolPdr/SP00218116-44[20230804_144642].jpg",
+            "alt": "왼쪽에는 두 개의 문이 열려 있는 양문형 냉장고가 보이며, 상단 문에는 냉동, 하단 문에는 냉장이라는 텍스트가 있습니다. 오른쪽에는 또 다른 양문형 냉장고가 있으며, 상단 문에는 냉장, 하단 문에는 냉동이라는 텍스트가 있습니다. 두 냉장고 모두 내부에 다양한 식품이 진열되어 있습니다. 이미지 오른쪽에는 일반형, 2도어, 300~599L라는 텍스트가 나란히 배치되어 있습니다."
+          }
+        ],
+        "textContent": "상냉장/하냉동\n자주 사용하는 냉장실이 위쪽에 있습니다. 허리를 숙일 필요가 없어 편리하고 위쪽 칸은 모두 냉장실로 활용 가능 합니다.​ 특히 칸막이 없이 탁 트여 있기 때문에​ 크기가 큰 식자재를 넣을 수 있고​ 자유자재로 움직일 수 있어 보관도 용이합니다. 양문형 냉장고보다 보관 용량이 큰 편입니다.\n\n양문형\n2도어 타입의 양문형 냉장고는 왼쪽이 냉동칸, 오른쪽이 냉장칸으로 되어 있습니다. 냉장고의 전통적인 타입으로​ 냉동실도 냉장실만큼 자주 사용하는 분들께 추천합니다. 요즘에는 양문형보다 상냉장/하냉동을 많이 찾는 추세입니다.\n\n얼음정수기형\n냉장고와 얼음정수기가​ 합해진 형태로 상냉장/하냉동 타입도 있고, 양문형 타입도 있습니다.​ 각얼음, 조각얼음, 크래프트 아이스*까지​ 세 가지 모양의 얼음을 사용해 특별한 레시피와 다양한 음료를 즐길 수 있습니다. * 크래프트 아이스는 오브제컬렉션 얼음정수기 냉장고에 한함​\n\n일반형\n일반형 냉장고는 보관 용량이 크지 않기 때문에 1인 가구에서 많이 사용 합니다.​ 라이프스타일에 따라 상냉장/하냉동 타입도 선택할 수 있습니다. 유행을 타지 않는 스타일로 실속이 중요한 싱글가구에 추천합니다.​ 요즘에는 일반형도 상냉장/하냉동 타입이 인기입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "871",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "용량",
+      "label": "냉장 용량 (L)",
+      "value": "504",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "용량",
+      "label": "냉동 용량 (L)",
+      "value": "367",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "크기",
+      "label": "문열림 각도",
+      "value": "135˚ (냉장칸 기준)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,860 x 918",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "171",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "디스플레이 조작부",
+      "label": "특급냉동",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "특급냉동",
+        "textContent": "특급 냉동은 냉동실에 보관된 식품을 빨리 얼리고 싶을 때 사용하는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "디스플레이 조작부",
+      "label": "디스플레이",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 베이지 / 베이지",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "글라스",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "디자인",
+      "label": "핸들",
+      "value": "스퀘어 핸들",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "디자인",
+      "label": "메탈 프레쉬",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "메탈 프레쉬",
+        "textContent": "냉장실 내 뒷 부분을 메탈 디자인으로 마감하여 고급스러움을 더해줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "매직스페이스",
+      "value": "더블 매직스페이스",
+      "glossary": {
+        "type": "TEXT",
+        "title": "매직스페이스",
+        "textContent": "자주 먹는 음식, 음료를 냉장고 문을 다 열지 않고도 쉽고 편하게 꺼낼 수 있게 해주는 LG 냉장고만의 수납공간입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "히든버튼",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "퓨어 프레시 필터",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O (자동정온)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "정온기능",
+        "textContent": "±0.5˚C 의 온도 편차로 24시간 동안 내부 온도를 유지시켜 냉장실 속 식재료들을 신선하게 보관해줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "노크온 기능",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "노크온 기능",
+        "textContent": "LG 냉장고에만 있는 특별한 기능으로 냉장고 문을 두드리기만 하면 냉장고 안을 확인할 수 있습니다. 문을 열지 않고도 안을 볼 수 있어 내부 온도를 잘 유지할 수 있고 불필요하게 냉기가 빠져나가는 것도 방지할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "O",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "도어쿨링⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00015877.jpg",
+            "alt": "양문형 냉장고 내부에 다양한 식품들이 진열되어 있습니다. 상단 선반에는 고기 조각이 놓여 있고, 그 아래 선반에는 오렌지, 바나나, 아보카도 등의 과일이 있습니다. 그 아래에는 컵케이크 세 개가 케이크 스탠드 위에 놓여 있으며, 옆에는 손잡이가 달린 크림색 냄비가 있습니다. 오른쪽 도어에는 파스타가 담긴 투명한 용기들이 보이며, 그 아래 선반에는 녹색 병 두 개가 놓여 있습니다. 냉장고 내부에는 시원한 공기가 흐르는 모습이 시각적으로 표현되어 있습니다."
+          }
+        ],
+        "textContent": "외부 온도에 가장 취약한 냉장고 도어 쪽에 냉기를 보내 주는 LG DIOS만의 기술입니다. 냉장실 위쪽에 있는 전용 냉기홀을 통해 냉기를 보내 도어 쪽 식품의 신선함을 책임집니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "상세기능",
+      "label": "오토 클로징",
+      "value": "O (상/하)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "멀티냉각방식",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉각방식",
+        "textContent": "직냉식 (직접냉각방식)\n  : 내부 벽면 혹은 천장에 달린 냉각 코일에서 발생한 찬 공기가 자연 대류 현상으로 냉각하는 방식입니다.\n    냉각 코일이 있는 곳에 성에가 발생하며, 주기적으로 직접 성에 제거가 필요합니다.\n\n 멀티냉각방식 (간접냉각방식)\n  : 냉장고 내 후면 안쪽에 장착된 냉각기에서 발생한 찬 공기를 팬으로 강제 순환시켜 냉각하는 방식입니다.\n    냉각기에 성에가 발생하지만 자동 제상기능이 주기적으로 성에를 제거해 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 리니어 컴프레서",
+      "glossary": {
+        "type": "TEXT",
+        "title": "컴프레서",
+        "textContent": "기체를 피스톤 운동으로 압축시켜 압력을 높이는 장치입니다. 액체를 압축시키는 펌프와 같은 원리로 공기를 압축한 힘으로 냉장고, 에어컨, 보일러 등의 제품을 작동할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "스마트 진단",
+        "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "스마트 기능",
+      "label": "음성인식",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "UP 가전",
+        "textContent": "이 기능으로 사용 중인 제품을 업데이트할 수 있습니다. 라이프스타일과 취향에 어울리는 업그레이드 기능으로 매일매일 새롭고 더 좋은 경험을 즐겨 보십시오. 불편이나 문제가 있을 때는 새로운 기능을 알려드리고 문제를 해결해 드리겠습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "대용량 바스켓",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "대용량 바스켓",
+        "textContent": "다양한 식재료를 넉넉하게 보관하고 손쉽게 꺼낼 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "신선야채실",
+      "value": "O (2)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선야채실",
+        "textContent": "과일, 야채 등 신선함이 중요한 식품을 다른 식품들과 분리하여 보관하실 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "접이식 선반",
+      "value": "접이선반(1단)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "접이식 선반",
+        "textContent": "접이선반을 활용해 큰 냄비, 수박 등을 손쉽게 수납할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "천장 + 측면 LED",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "멀티수납코너",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "멀티수납코너",
+        "textContent": "햄이나 치즈 등을 보관할 수 있는 수납공간입니다. 야채 칸 앞 쪽에 위치하여 낭비되는 공간 없이 냉장고를 효율적으로 사용할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "신선플러스 트레이",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "신선플러스 트레이",
+        "textContent": "냉장고 안 수납공간에 있는 식재료를 필요에 따라 분리 보관할 수 있게 해주는 보관함입니다. 신선 야채실 또는 냉장실 선반에 끼워 서랍 위 또 하나의 서랍처럼 활용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "4",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "25kg까지 견딜 수 있어 무거운 식품도 안전하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉장실 사양",
+      "label": "UV청정탈취필터+",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉동실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "냉동실 사양",
+      "label": "강화유리 선반",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "25kg까지 견딜 수 있어 무거운 식품도 안전하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "이지 아이스메이커",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "얼음/정수 시스템",
+      "label": "얼음 종류",
+      "value": "각얼음",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "얼음/정수 시스템",
+      "label": "수도관 연결",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "HM07003-24119",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-M875GBB5822405",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "1등급",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "43.0",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2025-06",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "한국",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777",
+      "glossary": null
+    }
+  ],
+  "functional_variant_features": {
+    "에너지 소비효율등급": "1등급",
+    "무게 (kg)": "171",
+    "소비전력 (kWh/월)": "43.0",
+    "전체 용량 (L)": "871",
+    "내부조명": "Top",
+    "매직스페이스": "더블 매직스페이스",
+    "히든버튼": "O",
+    "노크온 기능": "X",
+    "아이스메이커": "이지 아이스메이커",
+    "수도관 연결": "X",
+    "energy_grade": "1등급",
+    "surface_material": "글라스"
+  },
+  "manufacturer_cad_found": false,
+  "physical_dimensions_accuracy_percent": null,
+  "physical_color_accuracy_verified": false,
+  "render_material_status": "photo_estimate",
+  "release_status": "qa_pending",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+      "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+      "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+      "published": "2025.06.18",
+      "locator": "PDF p.26 freestanding column",
+      "accessed": "2026-11-26",
+      "applicability_model": "M876GBB231",
+      "linked_from_exact_support": true,
+      "applies_to_skus": [
+        "M876GBB231.AKOR"
+      ]
+    },
+    "configuration": "freestanding_closed_nominal",
+    "installation_class": "freestanding",
+    "installation_space": null,
+    "cutout": null,
+    "clearance_mm": {
+      "left": 100,
+      "right": 100,
+      "rear": 100,
+      "top": 100,
+      "front": null
+    },
+    "clearance_source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+      "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+      "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+      "published": "2025.06.18",
+      "locator": "PDF p.26 rear100; p.32 sides and room ceiling100",
+      "accessed": "2026-11-26",
+      "applicability_model": "M876GBB231",
+      "linked_from_exact_support": true,
+      "applies_to_skus": [
+        "M876GBB231.AKOR"
+      ]
+    },
+    "clearance_measurement_note": "Wall/room ceiling100mm. Door-top to installation cabinet25mm separate; do not add them or waive25 because sensor absent.",
+    "door_top_to_overhead_cabinet_mm": 25,
+    "cabinet_gap_applies_independent_of_sensor": true,
+    "installation_profiles": [
+      {
+        "id": "freestanding",
+        "clearance_mm": {
+          "left": 100,
+          "right": 100,
+          "rear": 100,
+          "ceiling": 100
+        },
+        "door_top_to_overhead_cabinet_mm": 25,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+          "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+          "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+          "published": "2025.06.18",
+          "locator": "PDF p.26–27,32",
+          "accessed": "2026-11-26",
+          "applicability_model": "M876GBB231",
+          "linked_from_exact_support": true,
+          "applies_to_skus": [
+            "M876GBB231.AKOR"
+          ]
+        }
+      }
+    ],
+    "source_conflicts": [],
+    "environment": {
+      "temperature_c": [
+        5,
+        43
+      ],
+      "endpoints_included": false,
+      "level_solid_floor_required": true,
+      "dry_ventilated_indoor_required": true,
+      "avoid_heat_and_gas": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+        "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+        "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+        "published": "2025.06.18",
+        "locator": "PDF p.27",
+        "accessed": "2026-11-26",
+        "applicability_model": "M876GBB231",
+        "linked_from_exact_support": true,
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      }
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounding_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+        "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+        "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+        "published": "2025.06.18",
+        "locator": "PDF p.4–5,27",
+        "accessed": "2026-11-26",
+        "applicability_model": "M876GBB231",
+        "linked_from_exact_support": true,
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "frequency_hz": 60
+    },
+    "opening": {
+      "verdict": "판정 불가",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+        "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+        "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+        "published": "2025.06.18",
+        "locator": "PDF p.26 freestanding column",
+        "accessed": "2026-11-26",
+        "applicability_model": "M876GBB231",
+        "linked_from_exact_support": true,
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "official_diagram_labels_mm": {
+        "A": 914,
+        "B": 1860,
+        "C": 918,
+        "D": 808,
+        "E": 873,
+        "F": 918,
+        "G": 1293,
+        "H": 1667
+      },
+      "upper_door_total_open_depth_mm": 1293,
+      "diagram_open_width_mm": 1667,
+      "max_angle_deg": 135,
+      "max_angle_scope": "냉장칸 기준; upper main doors only",
+      "max_angle_source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "magic_space_max_angle_deg": null,
+      "lower_door_max_angle_deg": null,
+      "pivot_mm": null,
+      "drawer_travel_mm": null,
+      "swept_volume_mm": null,
+      "automated_motion_approval": false,
+      "reference_origin": "Exact manual freestanding drawing rear reference; full-front barrier only after same configuration verified"
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+        "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+        "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+        "published": "2025.06.18",
+        "locator": "PDF p.14,19–25",
+        "accessed": "2026-11-26",
+        "applicability_model": "M876GBB231",
+        "linked_from_exact_support": true,
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "procedures": [
+        "선반·바구니 분리/조립 전 해당 문을 완전히 연다(p.14).",
+        "냉장실 서랍: 문을 활짝 열고 선반을 먼저 제거한 뒤 서랍을 앞으로 당기고 앞을 살짝 들어 분리(p.21).",
+        "냉동실 서랍: 끝까지 당긴 뒤 앞을 들어 분리(p.22).",
+        "바구니: 양끝을 잡고 위로 들어 앞으로 당김(p.23).",
+        "이지 아이스메이커는 내부 수동 급수·얼음통. 외부 급수관이나 독립 필터통을 필수 부품으로 추가하지 않음(p.19–21; PDP 수도관 연결X).",
+        "내장 탈취 필터는 독립 배치 대상이 아님. 교체·청소의 손/공구 여유 수치는 미확인."
+      ],
+      "required_space_mm": null,
+      "hand_tool_clearance_mm": null,
+      "filter_independent_placement": false,
+      "doors_fully_open_required_for_basket_shelf_service": true,
+      "refrigerator_shelf_removed_before_crisper_service_required": true
+    },
+    "human_use": {
+      "verdict": "판정 불가",
+      "criterion": null,
+      "space_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criterion": null,
+      "space_mm": null
+    },
+    "dependencies": {
+      "external_water_connection_required": false,
+      "external_filter_tank_required": false,
+      "mandatory_components": [
+        "complete_appliance"
+      ],
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "paired_installation": {
+        "required_for_standalone": false,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+          "file": "sources\\manuals\\dQbWntI8yekzEcptSzr1w.pdf",
+          "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+          "published": "2025.06.18",
+          "locator": "PDF p.27",
+          "accessed": "2026-11-26",
+          "applicability_model": "M876GBB231",
+          "linked_from_exact_support": true,
+          "applies_to_skus": [
+            "M876GBB231.AKOR"
+          ]
+        },
+        "compatible_partner_sku": null,
+        "installation_kit_sku": null,
+        "professional_installation_review_required": true,
+        "notes": "Applicable pair installation requires separately purchased installation materials and LG service review; pairing not assumed compatible."
+      }
+    },
+    "html_manual_crosscheck": {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=1p85CKLQigOEeUbdLq0KJQ",
+      "sha256": "98e944842767f3363456c1550c43f1c2e6267db765586beb766b2509c6aaa343",
+      "dimensions_match_pdf": true,
+      "clearances_match_pdf": true
+    },
+    "notes": [
+      "가정용 프리스탠딩. 같은 설명서의 공간핏698mm 열은 적용하지 않음.",
+      "냉장칸135도 공식값과 개방 도해G1293/H1667는 기록. 피벗/연속 궤적/매직스페이스 각도는 미확인.",
+      "좌우·실내천장100mm와 문위–상부장25mm는 서로 다른 기준면. 합산하거나 조도센서 유무로25mm를 생략하지 않음.",
+      "실물 내부 라벨과 제조공차는 미검증."
+    ]
+  },
+  "material_overrides": {
+    "case_finish": [
+      [
+        32,
+        34,
+        36
+      ],
+      0.43,
+      0.05
+    ],
+    "door_edge": [
+      [
+        48,
+        49,
+        50
+      ],
+      0.31,
+      0.15
+    ],
+    "upper_finish": [
+      [
+        242,
+        238,
+        233
+      ],
+      0.19,
+      0
+    ],
+    "lower_finish": [
+      [
+        242,
+        238,
+        233
+      ],
+      0.19,
+      0
+    ],
+    "gasket_black": [
+      [
+        25,
+        26,
+        27
+      ],
+      0.61,
+      0
+    ],
+    "hinge_metal": [
+      [
+        73,
+        74,
+        76
+      ],
+      0.32,
+      0.65
+    ],
+    "foot_black": [
+      [
+        25,
+        26,
+        27
+      ],
+      0.63,
+      0
+    ]
+  },
+  "materials": {
+    "case_finish": {
+      "official_color": null,
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          32,
+          34,
+          36
+        ],
+        "roughness": 0.43,
+        "metallic": 0.05
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "사진 기반 보조 부품 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    },
+    "door_edge": {
+      "official_color": null,
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          48,
+          49,
+          50
+        ],
+        "roughness": 0.31,
+        "metallic": 0.15
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "사진 기반 보조 부품 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    },
+    "upper_finish": {
+      "official_color": "오브제컬렉션 베이지 / 베이지",
+      "material_label": "글라스",
+      "material_evidence_status": "official_surface_category_only",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          242,
+          238,
+          233
+        ],
+        "roughness": 0.19,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "불투명 컬러 유리 전면의 사진 기반 반사 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    },
+    "lower_finish": {
+      "official_color": "오브제컬렉션 베이지 / 베이지",
+      "material_label": "글라스",
+      "material_evidence_status": "official_surface_category_only",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          242,
+          238,
+          233
+        ],
+        "roughness": 0.19,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "불투명 컬러 유리 전면의 사진 기반 반사 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    },
+    "gasket_black": {
+      "official_color": null,
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          25,
+          26,
+          27
+        ],
+        "roughness": 0.61,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "사진 기반 보조 부품 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    },
+    "hinge_metal": {
+      "official_color": null,
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          73,
+          74,
+          76
+        ],
+        "roughness": 0.32,
+        "metallic": 0.65
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "사진 기반 보조 부품 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    },
+    "foot_black": {
+      "official_color": null,
+      "material_label": null,
+      "material_evidence_status": "unknown_exact_material",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "sha256": "6cbaa6518cb7d712142c06138ef1c39d3dbfd7467e810ad276412da0169ead29",
+        "locator": "스펙 > 크기 / 디자인 / 상세기능",
+        "accessed": "2026-11-26",
+        "applies_to_skus": [
+          "M876GBB231.AKOR"
+        ]
+      },
+      "pbr": {
+        "base_color_srgb": [
+          25,
+          26,
+          27
+        ],
+        "roughness": 0.63,
+        "metallic": 0
+      },
+      "pbr_evidence_status": "photo_estimate_not_measured",
+      "appearance_description": "사진 기반 보조 부품 추정",
+      "exact_resin_alloy_or_coating": null,
+      "engineering_properties_validated": false
+    }
+  },
+  "estimated_features": [
+    "공식 공칭914×1860×918mm; 제조공차와 실물99% 정확도는 미검증.",
+    "M616 원본의 편집 가능한 타임라인을 복제해 M876 깊이918mm로 보완. 도해D808/F918 외곽 기준을 반영하되 내부 층 두께로 간주하지 않음.",
+    "상하 분할815/857mm·손잡이홈42mm·중앙틈5mm·프레임·발·후면·작은 힌지·필렛은 사진 기반 추정.",
+    "상부 양쪽 매직스페이스 외부 패널과 주 도어 프레임은 별도 바디로 보존; 내부 수납 복원과 실제 개방 동작 미검증.",
+    "공식 색상명/글라스는 확인. RGB·거칠기·반사율·유리 두께/코팅은 미측정.",
+    "문 개방·정비 궤적·1인 사용·통행 공간의 미확인 수치는 null."
+  ],
+  "official_dimension_protrusions_inclusion": "Manual closed C/F918mm; adjustable feet range, cable bend and manufacturing tolerance unspecified",
+  "high_fidelity_replica_approved": false
+}

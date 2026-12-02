@@ -1,0 +1,29 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "model": "S836MDS002",
+  "whd": [
+    913,
+    1790,
+    913
+  ],
+  "upper_official_max_deg": null,
+  "magic_count": 0,
+  "fold": false,
+  "finish": "메탈",
+  "color": "다크 그라파이트",
+  "metal_back": false,
+  "product_url": "https://www.lge.co.kr/product/refrigerators/s836mds002",
+  "gallery": [
+    "references/gallery/00_medium-interior01.jpg",
+    "references/gallery/01_medium01.jpg",
+    "references/gallery/02_medium02.jpg",
+    "references/gallery/03_medium03.jpg",
+    "references/gallery/04_medium04.jpg",
+    "references/gallery/05_medium05.jpg",
+    "references/gallery/06_medium06.jpg",
+    "references/gallery/07_medium07.jpg",
+    "references/gallery/08_medium08.jpg",
+    "references/gallery/09_medium09.jpg",
+    "references/gallery/10_s836mds002.akor_2p.jpg"
+  ]
+}

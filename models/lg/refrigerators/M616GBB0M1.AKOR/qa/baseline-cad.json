@@ -1,0 +1,349 @@
+{
+  "source_sha256": "594b1a528d99ddb24ee4c7cb750bb22e13471453e392ef005a5c4395b420de83",
+  "bodies": [
+    {
+      "name": "BodyCase",
+      "component": "BodyCase",
+      "lo": [
+        -457.0,
+        -283.0,
+        27.0
+      ],
+      "hi": [
+        457.0,
+        349.0,
+        1740.0
+      ]
+    },
+    {
+      "name": "TopCap",
+      "component": "TopCap",
+      "lo": [
+        -442.0,
+        -298.5,
+        1740.0
+      ],
+      "hi": [
+        442.0,
+        -243.49999999999997,
+        1856.0
+      ]
+    },
+    {
+      "name": "Upper-1Frame",
+      "component": "Upper-1Frame",
+      "lo": [
+        -455.50000000000006,
+        -347.2,
+        902.0
+      ],
+      "hi": [
+        -2.5,
+        -283.0,
+        1860.0
+      ]
+    },
+    {
+      "name": "Upper-1Panel",
+      "component": "Upper-1Panel",
+      "lo": [
+        -455.50000000000006,
+        -349.0,
+        902.0
+      ],
+      "hi": [
+        -2.5,
+        -347.2,
+        1860.0
+      ]
+    },
+    {
+      "name": "Lower-1Frame",
+      "component": "Lower-1Frame",
+      "lo": [
+        -455.50000000000006,
+        -347.2,
+        27.0
+      ],
+      "hi": [
+        -2.5,
+        -283.0,
+        860.0
+      ]
+    },
+    {
+      "name": "Lower-1Panel",
+      "component": "Lower-1Panel",
+      "lo": [
+        -455.50000000000006,
+        -349.0,
+        27.0
+      ],
+      "hi": [
+        -2.5,
+        -347.2,
+        860.0
+      ]
+    },
+    {
+      "name": "Upper1Frame",
+      "component": "Upper1Frame",
+      "lo": [
+        2.5,
+        -347.2,
+        902.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -283.0,
+        1860.0
+      ]
+    },
+    {
+      "name": "Upper1Panel",
+      "component": "Upper1Panel",
+      "lo": [
+        2.5,
+        -349.0,
+        902.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -347.2,
+        1860.0
+      ]
+    },
+    {
+      "name": "Lower1Frame",
+      "component": "Lower1Frame",
+      "lo": [
+        2.5,
+        -347.2,
+        27.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -283.0,
+        860.0
+      ]
+    },
+    {
+      "name": "Lower1Panel",
+      "component": "Lower1Panel",
+      "lo": [
+        2.5,
+        -349.0,
+        27.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -347.2,
+        860.0
+      ]
+    },
+    {
+      "name": "HandlePocket0",
+      "component": "HandlePocket0",
+      "lo": [
+        -452.50000000000006,
+        -320.0,
+        860.0
+      ],
+      "hi": [
+        452.50000000000006,
+        -283.0,
+        902.0
+      ]
+    },
+    {
+      "name": "HandleLowerLip0",
+      "component": "HandleLowerLip0",
+      "lo": [
+        -452.50000000000006,
+        -349.0,
+        856.0
+      ],
+      "hi": [
+        452.50000000000006,
+        -321.99999999999994,
+        860.0
+      ]
+    },
+    {
+      "name": "HingePlate0_-1",
+      "component": "HingePlate0_-1",
+      "lo": [
+        -434.5,
+        -340.0,
+        894.0
+      ],
+      "hi": [
+        -380.50000000000006,
+        -322.0,
+        897.0
+      ]
+    },
+    {
+      "name": "HingePin0_-1",
+      "component": "HingePin0_-1",
+      "lo": [
+        -422.5,
+        -335.0,
+        892.0
+      ],
+      "hi": [
+        -414.5,
+        -327.0,
+        899.0
+      ]
+    },
+    {
+      "name": "HingePlate0_1",
+      "component": "HingePlate0_1",
+      "lo": [
+        380.5,
+        -340.0,
+        894.0
+      ],
+      "hi": [
+        434.49999999999994,
+        -322.0,
+        897.0
+      ]
+    },
+    {
+      "name": "HingePin0_1",
+      "component": "HingePin0_1",
+      "lo": [
+        414.5,
+        -335.0,
+        892.0
+      ],
+      "hi": [
+        422.5,
+        -327.0,
+        899.0
+      ]
+    },
+    {
+      "name": "Foot-1_-1",
+      "component": "Foot-1_-1",
+      "lo": [
+        -437.0,
+        -313.0,
+        0.0
+      ],
+      "hi": [
+        -413.0,
+        -289.0,
+        27.0
+      ]
+    },
+    {
+      "name": "Foot-1_1",
+      "component": "Foot-1_1",
+      "lo": [
+        -437.0,
+        289.0,
+        0.0
+      ],
+      "hi": [
+        -413.0,
+        313.0,
+        27.0
+      ]
+    },
+    {
+      "name": "Foot1_-1",
+      "component": "Foot1_-1",
+      "lo": [
+        413.0,
+        -313.0,
+        0.0
+      ],
+      "hi": [
+        437.0,
+        -289.0,
+        27.0
+      ]
+    },
+    {
+      "name": "Foot1_1",
+      "component": "Foot1_1",
+      "lo": [
+        413.0,
+        289.0,
+        0.0
+      ],
+      "hi": [
+        437.0,
+        313.0,
+        27.0
+      ]
+    }
+  ],
+  "history": 93,
+  "parameters": {
+    "product_width": {
+      "expression": "914 mm",
+      "value": 91.4
+    },
+    "product_height": {
+      "expression": "1860 mm",
+      "value": 186.0
+    },
+    "product_depth": {
+      "expression": "698 mm",
+      "value": 69.8
+    },
+    "door_t": {
+      "expression": "66 mm",
+      "value": 6.6000000000000005
+    },
+    "door_gap": {
+      "expression": "42 mm",
+      "value": 4.2
+    },
+    "lower_top": {
+      "expression": "860 mm",
+      "value": 86.0
+    },
+    "bottom_top": {
+      "expression": "573 mm",
+      "value": 57.300000000000004
+    },
+    "door_width": {
+      "expression": "product_width - 3 mm",
+      "value": 91.10000000000001
+    },
+    "rear_handle": {
+      "expression": "0.1 mm",
+      "value": 0.010000000000000002
+    },
+    "foot_h": {
+      "expression": "27 mm",
+      "value": 2.7
+    },
+    "center_seam": {
+      "expression": "5 mm",
+      "value": 0.5
+    },
+    "skin_t": {
+      "expression": "1.8 mm",
+      "value": 0.18000000000000002
+    },
+    "edge_r": {
+      "expression": "0.7 mm",
+      "value": 0.06999999999999999
+    },
+    "groove_depth": {
+      "expression": "29 mm",
+      "value": 2.9000000000000004
+    },
+    "case_top_drop": {
+      "expression": "120 mm",
+      "value": 12.0
+    }
+  },
+  "source_overwritten": false
+}

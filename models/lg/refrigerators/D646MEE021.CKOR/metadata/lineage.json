@@ -1,0 +1,29 @@
+{
+  "sku": "D646MEE021.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/D646MEE021.CKOR/source/baseline/D646.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+      "sha256": "d1db06560f573d37964c49427dccb66f321728a285789af146cf6b084f8dd823"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/D646MEE021.CKOR/source/baseline/D646.step",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+      "sha256": "c7be126ff4cdc4b5ef202a1d0746a189fbe500dedbd1b39d30da665c8ab2471d"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/D646MEE021.CKOR/source/baseline/D646.blend",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+      "sha256": "548b1eeccf2e466d4008f48db4a25badbb63be580d07d13a7700ef1d2ff077a4"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/D646MEE021.CKOR/source/baseline/D646.glb",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb",
+      "sha256": "88a37dbe4e7b653f66f7c91f90d469ea859da14d1a955edcc5b90c4ababbf3e2"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "D646-b35",
+  "new_source_relation_required": false
+}

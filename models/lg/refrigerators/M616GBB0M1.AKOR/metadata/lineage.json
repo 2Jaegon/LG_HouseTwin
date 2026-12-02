@@ -1,0 +1,29 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/M616GBB0M1.AKOR/source/baseline/M616.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.f3d",
+      "sha256": "594b1a528d99ddb24ee4c7cb750bb22e13471453e392ef005a5c4395b420de83"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/M616GBB0M1.AKOR/source/baseline/M616.step",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.step",
+      "sha256": "2b32f7b79c17d849ea08ddb316f2e9b79d31ed1d8c80c80b39a46711474bfd9d"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/M616GBB0M1.AKOR/source/baseline/M616.blend",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
+      "sha256": "5cabe924a6afd6f829b84ef316d7b40b821e04225039753898a480f11275827a"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/M616GBB0M1.AKOR/source/baseline/M616.glb",
+      "handoff_relative_path": "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb",
+      "sha256": "bc1b999fd91ef6c5dd8b4764818cc5355a27171b43c278f2f55595163c6f7407"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "M616-team-r1",
+  "new_source_relation_required": false
+}

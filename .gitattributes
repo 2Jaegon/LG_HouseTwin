@@ -26,3 +26,37 @@ models/lg/refrigerators/D646GBB041.CKOR/integration/*.mjs text eol=lf
 
 models/lg/refrigerators/G646GBB031.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/G646GBB031.AKOR/integration/*.mjs text eol=lf
+
+# Explicit remaining user-selected batch
+models/lg/refrigerators/G646GBB021.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/G646GBB021.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/G646MEE021.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/G646MEE021.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/D646MEE021.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/D646MEE021.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/H876GBB111.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/H876GBB111.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/Q405MEE131.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/Q405MEE131.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/S836MDS002.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/S836MDS002.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/T876MEE012.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/T876MEE012.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/T876MQQ1H1.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/T876MQQ1H1.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/H876GBB011.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/H876GBB011.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/Q405MEE133.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/Q405MEE133.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/D646SLL041.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/D646SLL041.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/S834MEE111.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/S834MEE111.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/M876GBB231.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/M876GBB231.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/S836MEE022.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/S836MEE022.CKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/M616GBB0M1.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/M616GBB0M1.AKOR/integration/*.mjs text eol=lf
+models/lg/refrigerators/T873MEE111.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/T873MEE111.CKOR/integration/*.mjs text eol=lf

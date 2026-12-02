@@ -1,0 +1,32 @@
+{
+  "sku": "Q405MEE131.AKOR",
+  "model": "Q405MEE131",
+  "whd": [
+    697,
+    1860,
+    696
+  ],
+  "upper_official_max_deg": null,
+  "magic_count": 0,
+  "fold": false,
+  "finish": "메탈",
+  "color": "오브제컬렉션 베이지 / 베이지",
+  "metal_back": false,
+  "product_url": "https://www.lge.co.kr/product/refrigerators/q405mee131",
+  "gallery": [
+    "references/gallery/00_medium-interior01.jpg",
+    "references/gallery/01_medium01.jpg",
+    "references/gallery/02_medium02.jpg",
+    "references/gallery/03_medium03.jpg",
+    "references/gallery/04_medium04.jpg",
+    "references/gallery/05_medium05.jpg",
+    "references/gallery/06_medium06.jpg",
+    "references/gallery/07_medium07.jpg",
+    "references/gallery/08_medium08.jpg",
+    "references/gallery/09_medium09.jpg",
+    "references/gallery/10_medium10.jpg",
+    "references/gallery/11_medium11.jpg",
+    "references/gallery/12_medium12.jpg",
+    "references/gallery/13_q405mee133.akor_2p.jpg"
+  ]
+}

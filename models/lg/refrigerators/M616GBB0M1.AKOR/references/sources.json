@@ -1,0 +1,229 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "accessed": "2026-12-02",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
+  "support_url": "https://www.lge.co.kr/support/product-M616GBB0M1",
+  "product_snapshot": "references/official-product.json",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium-interior01.jpg",
+      "sha256": "b1e9f6e06afdbdf3df50244fab98f0e95b0e7faa2ad45f091711cd083bcd12c8",
+      "bytes": 40642,
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium01.jpg",
+      "sha256": "93c01412ab50debd804d7efaf83cd83b0502c1991c992a3812659e335392554a",
+      "bytes": 4738,
+      "path": "references/gallery/01_medium01.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium02.jpg",
+      "sha256": "cf2ff3e546a2e69f57418f5d4bed69cb2bbeb33ed52ea68d397054355fe2a07c",
+      "bytes": 7322,
+      "path": "references/gallery/02_medium02.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium03.jpg",
+      "sha256": "ab9aa5cbdaa87abaaeca36915d76670b3535e29d1d1d3c6761c58c771c271f45",
+      "bytes": 7458,
+      "path": "references/gallery/03_medium03.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium04.jpg",
+      "sha256": "d8576b9f75dd7428db33f00a7fd3716df57934752647ef61fd4605287cfa78af",
+      "bytes": 21726,
+      "path": "references/gallery/04_medium04.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium05.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium05.jpg",
+      "sha256": "d2b112ae702980b79525805d0ba6d5cec3374a5db67d6d963deba6bd559f4f57",
+      "bytes": 22272,
+      "path": "references/gallery/05_medium05.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium06.jpg",
+      "sha256": "aa1a6f065d07100616ff53b639bc631c439c5aa580f11938694a546d85096853",
+      "bytes": 38932,
+      "path": "references/gallery/06_medium06.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium07.jpg",
+      "sha256": "e698bfabb93ad8da490b7cab7557036ff8f508ff50b23bd639655c9b9201bb86",
+      "bytes": 19128,
+      "path": "references/gallery/07_medium07.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium08.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium08.jpg",
+      "sha256": "e43b60ccee50f09a8bcf01643de758bc15ab01ed8c660541a7dd73fd01b87582",
+      "bytes": 26384,
+      "path": "references/gallery/08_medium08.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium09.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium09.jpg",
+      "sha256": "4aaf5351f64a1962b37cf09b1fa54d2c3b035c41e084cad5ff8e122aa2c79841",
+      "bytes": 18734,
+      "path": "references/gallery/09_medium09.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium10.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium10.jpg",
+      "sha256": "844eb806196e1d426700ebcf77a4160dd47ec841b3677060adbb7b15eafff2fd",
+      "bytes": 61106,
+      "path": "references/gallery/10_medium10.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium11.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10635853/gallery/medium11.jpg",
+      "sha256": "085e2d2ff4451dc03cf5ceb9e44538850a6202d888347a706fb4a2327755e673",
+      "bytes": 32622,
+      "path": "references/gallery/11_medium11.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/m616gbb0m1.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/m616gbb0m1.akor_2p.jpg",
+      "sha256": "95abca0bb1bd2a81bcaa16abfe5452303da35f3d9a9fecd09980ba113935b810",
+      "bytes": 12434,
+      "path": "references/gallery/12_m616gbb0m1.akor_2p.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=WsFmvczCli7Y90vGEovcqw",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "WsFmvczCli7Y90vGEovcqw",
+      "applies_to_skus": [
+        "M616GBB0M1.AKOR",
+        "M616GGA0M1.AKOR",
+        "M616MQQ0M1.AKOR",
+        "M616MQR0M1.AKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/WsFmvczCli7Y90vGEovcqw.zip",
+      "bytes": 16946728,
+      "sha256": "b091575c3b608b6bf83f94117fed31d1923a5a4b773d78f0009d4770b2bf1eb1",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=WsFmvczCli7Y90vGEovcqw",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "tmp/priority-20261202/M616GBB0M1/WsFmvczCli7Y90vGEovcqw.zip"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "Dcda4GSDyDAzSHJEoaNHAw",
+      "applies_to_skus": [
+        "M616GBB0M1.AKOR",
+        "M616GGA0M1.AKOR",
+        "M616MQQ0M1.AKOR",
+        "M616MQR0M1.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+      "bytes": 2178977,
+      "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_25.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "7260522a04679efefef5697d",
+      "applies_to_skus": [
+        "M616GBB0M1.AKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/7260522a04679efefef5697d.html",
+      "bytes": 2078,
+      "sha256": "6b7b275e38201f0867d5acaa30bd7c3238eae511fae5bb24fe55fddedf2eacd3",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_25.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_25.html",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_25.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_25.html#section_11",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/res/fig/t_00030447_r3/removing_assembling_fridge_drawer_01.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/res/fig/t_00030447_r3/removing_assembling_fridge_drawer_02.svg"
+      ],
+      "path": "tmp/priority-20261202/M616GBB0M1/7260522a04679efefef5697d.html"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_30.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "8fd23911ce9212d51492f1e5",
+      "applies_to_skus": [
+        "M616GBB0M1.AKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/8fd23911ce9212d51492f1e5.html",
+      "bytes": 1783,
+      "sha256": "0c916fd2b145101208922dd27f107d9bc6db43fd3ece7695e5f3be4aa77ed6b7",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_30.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_30.html",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_30.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_30.html#section_14",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/res/fig/t_00030449_r4/removing_assembling_freezer_drawer_01.svg"
+      ],
+      "path": "tmp/priority-20261202/M616GBB0M1/8fd23911ce9212d51492f1e5.html"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_31.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "2d11338fac13099ae25cf528",
+      "applies_to_skus": [
+        "M616GBB0M1.AKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/2d11338fac13099ae25cf528.html",
+      "bytes": 1873,
+      "sha256": "4502dd336df655e2bdc20a5cb5749819233876e8acdfe854214489f201991880",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_31.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_31.html",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_31.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/topic_31.html#section_15",
+        "https://gscs-manual.lge.com/CNZ/MFL71667728/ko-kr/topics/res/fig/t_00030452_r5/removing_assembling_door_bin_01.svg"
+      ],
+      "path": "tmp/priority-20261202/M616GBB0M1/2d11338fac13099ae25cf528.html"
+    }
+  ],
+  "review_complete": false,
+  "full_manual_archive_committed": false,
+  "gallery_review_complete": true,
+  "manual_review_status": "PDF text extracted and targeted diagrams pending final recorded review"
+}

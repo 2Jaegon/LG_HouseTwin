@@ -1,0 +1,417 @@
+{
+  "source_sha256": "d1db06560f573d37964c49427dccb66f321728a285789af146cf6b084f8dd823",
+  "bodies": [
+    {
+      "name": "BodyCase",
+      "component": "BodyCase",
+      "lo": [
+        -457.0,
+        -288.50000000000006,
+        27.0
+      ],
+      "hi": [
+        457.0,
+        343.5000000000001,
+        1828.0
+      ]
+    },
+    {
+      "name": "TopCap",
+      "component": "TopCap",
+      "lo": [
+        -442.0,
+        -304.0,
+        1828.0
+      ],
+      "hi": [
+        442.0,
+        -249.00000000000003,
+        1856.0000000000002
+      ]
+    },
+    {
+      "name": "Upper-1Frame",
+      "component": "Upper-1Frame",
+      "lo": [
+        -455.50000000000006,
+        -352.70000000000005,
+        902.0
+      ],
+      "hi": [
+        -2.5,
+        -288.5,
+        1860.0
+      ]
+    },
+    {
+      "name": "Upper-1Panel",
+      "component": "Upper-1Panel",
+      "lo": [
+        -455.50000000000006,
+        -354.5,
+        902.0
+      ],
+      "hi": [
+        -2.5,
+        -352.70000000000005,
+        1860.0
+      ]
+    },
+    {
+      "name": "Upper1Frame",
+      "component": "Upper1Frame",
+      "lo": [
+        2.5,
+        -352.70000000000005,
+        902.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -288.5,
+        1860.0
+      ]
+    },
+    {
+      "name": "Upper1Panel",
+      "component": "Upper1Panel",
+      "lo": [
+        2.5,
+        -354.5,
+        902.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -352.70000000000005,
+        1860.0
+      ]
+    },
+    {
+      "name": "MiddleFrame",
+      "component": "MiddleFrame",
+      "lo": [
+        -455.50000000000006,
+        -352.70000000000005,
+        615.0000000000001
+      ],
+      "hi": [
+        455.50000000000006,
+        -288.5,
+        860.0
+      ]
+    },
+    {
+      "name": "MiddlePanel",
+      "component": "MiddlePanel",
+      "lo": [
+        -455.50000000000006,
+        -354.5,
+        615.0000000000001
+      ],
+      "hi": [
+        455.50000000000006,
+        -352.70000000000005,
+        860.0
+      ]
+    },
+    {
+      "name": "LowerFrame",
+      "component": "LowerFrame",
+      "lo": [
+        -455.50000000000006,
+        -352.70000000000005,
+        27.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -288.5,
+        573.0
+      ]
+    },
+    {
+      "name": "LowerPanel",
+      "component": "LowerPanel",
+      "lo": [
+        -455.50000000000006,
+        -354.5,
+        27.0
+      ],
+      "hi": [
+        455.50000000000006,
+        -352.70000000000005,
+        573.0
+      ]
+    },
+    {
+      "name": "HandlePocket0",
+      "component": "HandlePocket0",
+      "lo": [
+        -452.50000000000006,
+        -325.50000000000006,
+        860.0
+      ],
+      "hi": [
+        452.50000000000006,
+        -288.50000000000006,
+        902.0
+      ]
+    },
+    {
+      "name": "HandleLowerLip0",
+      "component": "HandleLowerLip0",
+      "lo": [
+        -452.50000000000006,
+        -354.5,
+        856.0
+      ],
+      "hi": [
+        452.50000000000006,
+        -327.5,
+        860.0
+      ]
+    },
+    {
+      "name": "HingePlate0_-1",
+      "component": "HingePlate0_-1",
+      "lo": [
+        -434.5,
+        -345.50000000000006,
+        894.0
+      ],
+      "hi": [
+        -380.50000000000006,
+        -327.50000000000006,
+        897.0
+      ]
+    },
+    {
+      "name": "HingePin0_-1",
+      "component": "HingePin0_-1",
+      "lo": [
+        -422.5,
+        -340.50000000000006,
+        892.0
+      ],
+      "hi": [
+        -414.5,
+        -332.50000000000006,
+        899.0
+      ]
+    },
+    {
+      "name": "HingePlate0_1",
+      "component": "HingePlate0_1",
+      "lo": [
+        380.5,
+        -345.50000000000006,
+        894.0
+      ],
+      "hi": [
+        434.49999999999994,
+        -327.50000000000006,
+        897.0
+      ]
+    },
+    {
+      "name": "HingePin0_1",
+      "component": "HingePin0_1",
+      "lo": [
+        414.5,
+        -340.50000000000006,
+        892.0
+      ],
+      "hi": [
+        422.5,
+        -332.50000000000006,
+        899.0
+      ]
+    },
+    {
+      "name": "HandlePocket1",
+      "component": "HandlePocket1",
+      "lo": [
+        -452.50000000000006,
+        -325.50000000000006,
+        573.0
+      ],
+      "hi": [
+        452.50000000000006,
+        -288.50000000000006,
+        615.0000000000001
+      ]
+    },
+    {
+      "name": "HandleLowerLip1",
+      "component": "HandleLowerLip1",
+      "lo": [
+        -452.50000000000006,
+        -354.5,
+        569.0
+      ],
+      "hi": [
+        452.50000000000006,
+        -327.5,
+        573.0
+      ]
+    },
+    {
+      "name": "Foot-1_-1",
+      "component": "Foot-1_-1",
+      "lo": [
+        -437.0,
+        -318.5,
+        0.0
+      ],
+      "hi": [
+        -413.0,
+        -294.5,
+        27.0
+      ]
+    },
+    {
+      "name": "Foot-1_1",
+      "component": "Foot-1_1",
+      "lo": [
+        -437.0,
+        294.5,
+        0.0
+      ],
+      "hi": [
+        -413.0,
+        318.5,
+        27.0
+      ]
+    },
+    {
+      "name": "RearCarryHandle-1",
+      "component": "RearCarryHandle-1",
+      "lo": [
+        -394.5,
+        343.5000000000001,
+        1640.0
+      ],
+      "hi": [
+        -329.5,
+        354.5000000000001,
+        1682.0
+      ]
+    },
+    {
+      "name": "Foot1_-1",
+      "component": "Foot1_-1",
+      "lo": [
+        413.0,
+        -318.5,
+        0.0
+      ],
+      "hi": [
+        437.0,
+        -294.5,
+        27.0
+      ]
+    },
+    {
+      "name": "Foot1_1",
+      "component": "Foot1_1",
+      "lo": [
+        413.0,
+        294.5,
+        0.0
+      ],
+      "hi": [
+        437.0,
+        318.5,
+        27.0
+      ]
+    },
+    {
+      "name": "RearCarryHandle1",
+      "component": "RearCarryHandle1",
+      "lo": [
+        329.5,
+        343.5000000000001,
+        1640.0
+      ],
+      "hi": [
+        394.5,
+        354.5000000000001,
+        1682.0
+      ]
+    }
+  ],
+  "history": 182,
+  "parameters": {
+    "seed_b35_product_width": {
+      "expression": "914 mm",
+      "value": 91.4
+    },
+    "seed_b35_product_height": {
+      "expression": "1860 mm",
+      "value": 186.0
+    },
+    "seed_b35_product_depth": {
+      "expression": "709 mm",
+      "value": 70.9
+    },
+    "door_t": {
+      "expression": "66 mm",
+      "value": 6.6000000000000005
+    },
+    "door_gap": {
+      "expression": "42 mm",
+      "value": 4.2
+    },
+    "lower_top": {
+      "expression": "860 mm",
+      "value": 86.0
+    },
+    "bottom_top": {
+      "expression": "573 mm",
+      "value": 57.300000000000004
+    },
+    "door_width": {
+      "expression": "seed_b35_product_width - 3 mm",
+      "value": 91.10000000000001
+    },
+    "rear_handle": {
+      "expression": "11 mm",
+      "value": 1.1
+    },
+    "foot_h": {
+      "expression": "27 mm",
+      "value": 2.7
+    },
+    "center_seam": {
+      "expression": "5 mm",
+      "value": 0.5
+    },
+    "skin_t": {
+      "expression": "1.8 mm",
+      "value": 0.18000000000000002
+    },
+    "edge_r": {
+      "expression": "0.7 mm",
+      "value": 0.06999999999999999
+    },
+    "groove_depth": {
+      "expression": "29 mm",
+      "value": 2.9000000000000004
+    },
+    "case_top_drop": {
+      "expression": "32 mm",
+      "value": 3.2
+    },
+    "product_width": {
+      "expression": "914 mm",
+      "value": 91.4
+    },
+    "product_height": {
+      "expression": "1860 mm",
+      "value": 186.0
+    },
+    "product_depth": {
+      "expression": "709 mm",
+      "value": 70.9
+    }
+  },
+  "source_overwritten": false
+}

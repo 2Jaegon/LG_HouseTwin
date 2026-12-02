@@ -1,0 +1,29 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/T873MEE111.CKOR/source/baseline/T87-magic.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+      "sha256": "bc714d16944b9e837abe9960e5a0b89fc5d6886b4f6947df0825156d7555ee27"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T873MEE111.CKOR/source/baseline/T87-magic.step",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+      "sha256": "b61838e79cacb8f2631bff0705bddf27b80be15807e6cab1962dc253cda4fea6"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T873MEE111.CKOR/source/baseline/T87-magic.blend",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+      "sha256": "93bef6e66da992c36fe96ec0273903363acbc134681351bcd6d76d3fd658bbe0"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/T873MEE111.CKOR/source/baseline/T87-magic.glb",
+      "handoff_relative_path": "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb",
+      "sha256": "953b0139a0e7ed845c77b1964af53a34a237f8239cf25d039c4f28b0f992c22b"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "T87-magic-b91",
+  "new_source_relation_required": false
+}

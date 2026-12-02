@@ -1,0 +1,211 @@
+{
+  "sku": "M876GBB231.AKOR",
+  "model": "M876GBB231",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+  "support_url": "https://www.lge.co.kr/support/product-M876GBB231",
+  "cached_document_urls": [
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+    "https://gscs-b2c.lge.com/downloadFile?fileId=1p85CKLQigOEeUbdLq0KJQ"
+  ],
+  "gallery": [
+    {
+      "id": "MD10604870-media-0",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium-interior01.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/m876gbb232_interior_mo.jpg",
+      "alt": "",
+      "isInterior": true,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-1",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium01.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m01.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-2",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium02.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m02.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-3",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium03.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m03.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-4",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium04.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m04.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-5",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium05.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m05.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-6",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium06.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m06.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-7",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium07.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m07.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-8",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium08.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m08.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-9",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium09.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m09.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-10",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium10.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m10.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-11",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium11.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m11.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    },
+    {
+      "id": "MD10604870-media-12",
+      "type": "IMAGE",
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10604870/gallery/medium12.jpg",
+      "mobileUrl": "/kr/images/refrigerators/md10604870/gallery/large-m12.jpg",
+      "alt": "",
+      "isInterior": false,
+      "interpretation": "unclassified_requires_visual_review"
+    }
+  ],
+  "dimension_images": [
+    {
+      "unit_model_id": "MD10604870",
+      "unit_label": "M876GBB231",
+      "url": "https://static.lge.co.kr/kr/images/spec/m876gbb231.akor_2p.jpg",
+      "visually_reviewed": false,
+      "may_illustrate_shared_family": true
+    }
+  ],
+  "cached_evidence_date": "2026-11-22",
+  "support_refresh": {
+    "accessed": "2026-11-30",
+    "requested_url": "https://www.lge.co.kr/support/product-M876GBB231",
+    "status": "exact_model_title_verified",
+    "links": [
+      {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+        "support_context": "제품 사용설명서 2 건 자세히 보기 zip 파일 또는 chm 파일을 [열기] 눌러 사용할 경우 Internet Explorer 보안 기능으로 인해 사용설명서가 정상적으로 표시되지 않을 수 있습니다. 스마트폰, 테블릿 OS 버전은 '환경설정 > 휴대전화 정보' 또는 '환경설정 > 휴대전화 정보 > 소프트웨어 정보' 에서 확인 가능합니다. 닫기 제품 사용 설명서 제품 설치 및 사용 방법 등을 안내하며, 제품 구입 시 함께 제공되는 설명서입니다. 한글 2025.06.18",
+        "relation": "linked_from_exact_model_support"
+      },
+      {
+        "url": "https://gscs-b2c.lge.com/downloadFile?fileId=1p85CKLQigOEeUbdLq0KJQ",
+        "support_context": "-close\"> 닫기 제품 사용 설명서 제품 설치 및 사용 방법 등을 안내하며, 제품 구입 시 함께 제공되는 설명서입니다. 한글 2025.06.18 다운로드 제품 사용 설명서(바로보기용) 제품의 상세 기능과 사용 방법을 안내하는 설명서입니다. 바로보기를 선택하면 지금 홈페이지에서 확인하실 수 있습니다. 한글 2025.06.18",
+        "relation": "linked_from_exact_model_support"
+      }
+    ],
+    "title": "M876GBB231 | 고객지원 | LG전자",
+    "resolved_url": "https://www.lge.co.kr/support/product-M876GBB231",
+    "sha256": "4686ffb43eedc97834c875ad676eecc9a1c246821c176208906ac8444294e76b",
+    "local_file": "sources/products/M876GBB231.AKOR/support.html"
+  },
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "dQbWntI8yekzEcptSzr1w",
+      "applies_to_skus": [
+        "M876GBB131.AKOR",
+        "M876GBB231.AKOR",
+        "M876GBB431.AKOR",
+        "M876GBC232.AKOR",
+        "M876GGA231.AKOR",
+        "M876GGG132.AKOR",
+        "M876GQQ131.AKOR",
+        "M876GQQ231.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/dQbWntI8yekzEcptSzr1w.pdf",
+      "bytes": 2144382,
+      "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=dQbWntI8yekzEcptSzr1w",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=1p85CKLQigOEeUbdLq0KJQ",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "1p85CKLQigOEeUbdLq0KJQ",
+      "applies_to_skus": [
+        "M876GBB131.AKOR",
+        "M876GBB231.AKOR",
+        "M876GBB431.AKOR",
+        "M876GBC232.AKOR",
+        "M876GGA231.AKOR",
+        "M876GGG132.AKOR",
+        "M876GQQ131.AKOR",
+        "M876GQQ231.AKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/1p85CKLQigOEeUbdLq0KJQ.zip",
+      "bytes": 17166602,
+      "sha256": "98e944842767f3363456c1550c43f1c2e6267db765586beb766b2509c6aaa343",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=1p85CKLQigOEeUbdLq0KJQ",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false
+    }
+  ],
+  "sources_folder": "sources/products/M876GBB231.AKOR",
+  "visual_comparison_completed": false,
+  "score_90_verified": false
+}

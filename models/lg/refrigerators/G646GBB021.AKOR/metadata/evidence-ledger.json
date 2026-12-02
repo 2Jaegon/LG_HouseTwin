@@ -1,0 +1,60 @@
+{
+  "sku": "G646GBB021.AKOR",
+  "official_spec": {
+    "nominal_whd_mm": [
+      914,
+      1860,
+      709
+    ],
+    "upper_refrigerator_max_deg": 110,
+    "features": {
+      "sku": "G646GBB021.AKOR",
+      "model": "G646GBB021",
+      "whd": [
+        914,
+        1860,
+        709
+      ],
+      "upper_official_max_deg": 110,
+      "magic_count": 0,
+      "fold": false,
+      "finish": "글라스",
+      "color": "오브제컬렉션 베이지",
+      "metal_back": false,
+      "product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
+      "gallery": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ]
+    },
+    "source": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
+    "local_file": "references/official-product.json"
+  },
+  "measured": [],
+  "related_model_reference": [],
+  "visualization_estimate": {
+    "hinge_axes_and_path": "not manufacturer verified; see parts-motion.json",
+    "freezer_and_outer_door_max_deg": null,
+    "drawer_travel_mm": null,
+    "internal_profiles_RGB_roughness": "photo reconstruction, not measured"
+  },
+  "installation_sweep": {
+    "status": "needs_verification",
+    "label": "확인 필요",
+    "use_visualization_for_verdict": false
+  },
+  "engineering_gaps": [
+    "G646GBB021.AKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ]
+}

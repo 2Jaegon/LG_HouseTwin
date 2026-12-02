@@ -1,0 +1,168 @@
+{
+  "sku": "G646GBB021.AKOR",
+  "accessed": "2026-12-02",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
+  "support_url": "https://www.lge.co.kr/support/product-G646GBB021",
+  "product_snapshot": "references/official-product.json",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium-interior01.jpg",
+      "sha256": "17c7acc81695cb440383ecc6730c5996be0109aa9947e39257a9f731ccdbb414",
+      "bytes": 42002,
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium01.jpg",
+      "sha256": "7621c01f60c08471c6faa48ac79e5d50bcded411933ff570120c96c5c7755787",
+      "bytes": 4468,
+      "path": "references/gallery/01_medium01.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium02.jpg",
+      "sha256": "17652a9867b5ee1ed725451aaba44ac8d0b4f64c62369869d620bb39a59196e1",
+      "bytes": 13836,
+      "path": "references/gallery/02_medium02.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium03.jpg",
+      "sha256": "9af07b0d5788c7b54d6182d87974f1caf1efdfd7628b83edd968acaccb2a1d34",
+      "bytes": 17184,
+      "path": "references/gallery/03_medium03.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium04.jpg",
+      "sha256": "8d37024ea12529af9c2061e7e1e91f364ce8907d9300563d02eeb098fd5d356e",
+      "bytes": 14690,
+      "path": "references/gallery/04_medium04.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium05.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium05.jpg",
+      "sha256": "8caae0afd47f62b005b5cebbefc899fbeec8f7095c4e4070fbc0c716eb94c876",
+      "bytes": 26738,
+      "path": "references/gallery/05_medium05.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium06.jpg",
+      "sha256": "01634b2569ffbae44236869dded704c9ce6fea144845022f2df31862dde601bd",
+      "bytes": 37570,
+      "path": "references/gallery/06_medium06.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium07.jpg",
+      "sha256": "9b7ba818b5f306461368e9df22f5ae88f51aa2a1b4aef91cf2935074e78d4d76",
+      "bytes": 26804,
+      "path": "references/gallery/07_medium07.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium08.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium08.jpg",
+      "sha256": "fed0c8ecae52fdea302797bcee35fc800a881cf28b78182c2149c20e5786f69c",
+      "bytes": 60634,
+      "path": "references/gallery/08_medium08.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium09.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780855/gallery/medium09.jpg",
+      "sha256": "6f72ccd0a6efef280b1906001637a37658ef536b289c3244ee067cc2f09eef65",
+      "bytes": 7036,
+      "path": "references/gallery/09_medium09.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/g646gbb021.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/g646gbb021.akor_2p.jpg",
+      "sha256": "d7ce1870fdfedba46dc7b3668dfdda1a2a760091ee576099531919f74c842723",
+      "bytes": 19138,
+      "path": "references/gallery/10_g646gbb021.akor_2p.jpg",
+      "review_status": "exact gallery contact sheet and applicable empty interiors visually reviewed; summary-image filename alone not applicability proof"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "NYAphZ9a82JCSLvQ7MY4Zw",
+      "applies_to_skus": [
+        "G646GBB021.AKOR",
+        "G646GBB031.AKOR",
+        "G646GBB032.AKOR",
+        "G646GBB071.AKOR",
+        "G646GBB081.AKOR",
+        "G646GBB091.AKOR",
+        "G646GGA032.AKOR",
+        "G646GGG341.AKOR",
+        "G646GQQ031.AKOR",
+        "G646GQQ081.AKOR",
+        "G646MEE021.AKOR",
+        "G646MEE032.AKOR",
+        "G646SLL031.AKOR",
+        "G646SLL091.AKOR",
+        "G646SVV031.AKOR",
+        "G646SVV091.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+      "bytes": 2515577,
+      "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=v9U7HO6zIkOzftsbXOEdg",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "v9U7HO6zIkOzftsbXOEdg",
+      "applies_to_skus": [
+        "G646GBB021.AKOR",
+        "G646GBB031.AKOR",
+        "G646GBB032.AKOR",
+        "G646GBB071.AKOR",
+        "G646GBB081.AKOR",
+        "G646GBB091.AKOR",
+        "G646GBB341.AKOR",
+        "G646GGA032.AKOR",
+        "G646GGG341.AKOR",
+        "G646GQQ031.AKOR",
+        "G646GQQ081.AKOR",
+        "G646MEE021.AKOR",
+        "G646MEE032.AKOR",
+        "G646SLL031.AKOR",
+        "G646SLL091.AKOR",
+        "G646SVV031.AKOR",
+        "G646SVV091.AKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/v9U7HO6zIkOzftsbXOEdg.zip",
+      "bytes": 25626162,
+      "sha256": "08a22ef9e9485b583a6b4c3dcdd97c551ac6e1ec62407d02c8d57fccee4f3594",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=v9U7HO6zIkOzftsbXOEdg",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "tmp/priority-20261202/G646GBB021/v9U7HO6zIkOzftsbXOEdg.zip"
+    }
+  ],
+  "review_complete": false,
+  "full_manual_archive_committed": false,
+  "gallery_review_complete": true,
+  "manual_review_status": "PDF text extracted and targeted diagrams pending final recorded review"
+}
