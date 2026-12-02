@@ -1,0 +1,30 @@
+{
+ "models": {
+  "BEI3QKBLOE": {
+   "file": "BEI3QK-OE.glb",
+   "variant": "BEI3QKBLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  },
+  "BEI3QKHLOE": {
+   "file": "BEI3QK-OE.glb",
+   "variant": "BEI3QKHLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  }
+ },
+ "replaces": {
+  "BEI3QKBLOE": "BEI3QK-team-r1-335922.glb (기존 전달본) → BEI3QK-OE.glb. 키·variant·layout·bbox_mm 는 그대로",
+  "BEI3QKHLOE": "BEI3QK-team-r1-335922.glb (기존 전달본) → BEI3QK-OE.glb. 키·variant·layout·bbox_mm 는 그대로"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 두 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEI3QK-OE.glb"
+}

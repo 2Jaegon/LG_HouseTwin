@@ -1,0 +1,76 @@
+{
+ "sku": "BEI3QKBLOE",
+ "full_code": "BEI3QKBLOE.AKOR",
+ "family_id": "BEI3QK-OE",
+ "glb": "web/BEI3QK-OE.glb",
+ "variant_name": "BEI3QKBLOE.AKOR",
+ "variant_index": 0,
+ "color_label": "화이트(조작부: 미스트 베이지)",
+ "official_material_label": "세라믹 글라스+강화 글라스",
+ "material_overrides": {
+  "ControlGlass": "BEI3QKBLOE.AKOR__control_finish"
+ },
+ "render_color_srgb": {
+  "ControlGlass": [
+   235,
+   231,
+   228
+  ],
+  "basis": "공식 사진에서 뽑은 렌더용 값. 공식 색상값이 아니다"
+ },
+ "official_url": "https://www.lge.co.kr/product/electric-ranges/bei3qkbloe?modelId=MD10630841&pdpType=PURCHASE",
+ "checked_at": "2026-11-30",
+ "status": "ACTIVE",
+ "product_dims_mm": {
+  "w": 580,
+  "h": 59,
+  "d": 520,
+  "order_original": "사양표 W x H x D",
+  "source": "PDP 사양표 + M911 #topic_35"
+ },
+ "mount": {
+  "point": "조리대와 닿는 면(유리 아랫면 = 조리대 윗면)의 가운데. GLB 원점 (0,0,0)",
+  "glb_axes": "m 단위, Y 위, 정면(조작부 쪽) +Z. 배율 1. 추가 단위 변환·축 회전 금지",
+  "above_counter_mm": 4.05,
+  "below_counter_mm": 55,
+  "configs": {
+   "built_in": "원점을 조리대 윗면 높이(앱 base_m)에 둔다. 본체는 조리대 아래로 55 mm 들어간다",
+   "freestanding_case": "케이스(HZ6085AD 85 mm / HZ6150AD 150 mm, M911 #topic_11 'BEI3QK****, BEI3HK*** 모델에 한함') 윗면이 접촉면이다. 케이스 형상은 이 GLB에 없다 (화면 배치용 높이는 케이스 높이만큼 올리는 추정)"
+  },
+  "basis": "높이 59·매립 깊이 55 는 공식, 위 4.05 는 공식 4 + 인쇄 면 0.05"
+ },
+ "installation": {
+  "file": "metadata/installation/BEI3QKBLOE.json",
+  "rule_ids": [
+   "product_envelope.width",
+   "product_envelope.depth",
+   "product_envelope.height",
+   "product_envelope.embedded_body",
+   "countertop_cutout.width",
+   "countertop_cutout.depth",
+   "countertop_cutout.required_depth_below_top",
+   "countertop_cutout.countertop_thickness_min",
+   "under_space.product_bottom_to_support_min",
+   "under_space.support_board_thickness_min",
+   "under_space.with_oven_below",
+   "under_space.with_dishwasher_below",
+   "clearances.front_side_back_from_wall_min",
+   "clearances.hood_above_min",
+   "power.rated_voltage",
+   "power.max_power_w",
+   "case_configs.freestanding_case",
+   "case_configs.built_in_case"
+  ],
+  "missing": [
+   "countertop_cutout.tolerance",
+   "countertop_cutout.corner_radius"
+  ],
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "web_file": "qa/web-check.json"
+ }
+}
