@@ -79,10 +79,14 @@ def metadata():
                    "dimension_file": "qa/dimension-check.json", "web_file": "qa/web-check.json"},
         })
     n_ko = {1: "한", 2: "두", 3: "세", 4: "네", 5: "다섯"}.get(len(SKUS), str(len(SKUS)))
-    rep = IE.get("replaces_file")
+    def replaces(sku):  # replaces_file: 파일 이름 하나, 또는 SKU마다 기존 파일이 다르면 {SKU: 파일 이름} (+ replaces_note {SKU: 설명})
+        rep = IE.get("replaces_file")
+        rep = rep.get(sku) if isinstance(rep, dict) else rep
+        note = IE.get("replaces_note", {}).get(sku, "키·variant·layout·bbox_mm 는 그대로")
+        return f"{rep} (기존 전달본) → {FAMILY}.glb. {note}" if rep else "새 항목"
     entry = {"models": {sku: {"file": f"{FAMILY}.glb", "variant": INV[sku]["full_code"], "layout": IE["layout"],
                               "bbox_mm": IE["bbox_mm"]} for sku in SKUS},
-             "replaces": {sku: (f"{rep} (기존 전달본) → {FAMILY}.glb. 키·variant·layout·bbox_mm 는 그대로" if rep else "새 항목") for sku in SKUS},
+             "replaces": {sku: replaces(sku) for sku in SKUS},
              "target": f"apps/web/models/products/index.json 의 models 안 {n_ko} 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
              "glb_copy_to": f"apps/web/models/products/{FAMILY}.glb"}
     write(FAM / "integration" / "housetwin-index-entry.json", entry)
