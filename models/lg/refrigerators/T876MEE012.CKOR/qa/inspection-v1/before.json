@@ -1,0 +1,45 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/T876MEE012-v2.blend",
+      "sha256": "d7a785e3785b7e08ce8da73ff43b0ac4b1c8bface091c84a78b3bcffda7daa5b"
+    },
+    {
+      "path": "source/v2/T876MEE012-v2.f3d",
+      "sha256": "2dc99e04087d86170de531106579c4ce8455235ee4889ba7648e0028b53385ef"
+    },
+    {
+      "path": "source/v2/T876MEE012-v2.step",
+      "sha256": "a65213faf92423705df7a8fbf4bee19e40ef5f25318cda446c855c1b64148ce4"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/T876MEE012-closed.glb",
+      "sha256": "bf74cc2444091a1306bd3fc993af555b7d0a755a6e6be7a9812b7a477cf7198e"
+    },
+    {
+      "path": "web/T876MEE012-interactive.glb",
+      "sha256": "7ac5675b1b9b63ee6a11ac5c8fdf0612bdbe71c6306b7bc7538b27c5498b1a2e"
+    },
+    {
+      "path": "web/T876MEE012-lower-open.glb",
+      "sha256": "7d225d76ccc6bb6e4cff634098dab4abcd50b62658745766f442da76ba174b2e"
+    },
+    {
+      "path": "web/T876MEE012-open.glb",
+      "sha256": "d90a9c9aed8d17c96813e437b7aad8a09a3b68cd3efaa66718fa752b10ab5feb"
+    },
+    {
+      "path": "web/T876MEE012-upper-open.glb",
+      "sha256": "64afd39c126f4d1f8ac1f53455368d1705f351dcce2280830af9d13f3b7ac93f"
+    }
+  ],
+  "motion_sha256": "57a11494d11fdd00c05ed676fda02059dcb933ff8a75d31aa9f66536b2f69d82",
+  "original_review_scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  }
+}

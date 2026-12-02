@@ -1,0 +1,45 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/P606GBB092-v2.blend",
+      "sha256": "2f32d9a9d551dbc748a774065ddf93e1dafa80c44692b6fb443d244860bf5309"
+    },
+    {
+      "path": "source/v2/P606GBB092-v2.f3d",
+      "sha256": "f7f84a70d7e7c3fa9e3f79071e12e064915b1acc61e811279be9c0510fcf1764"
+    },
+    {
+      "path": "source/v2/P606GBB092-v2.step",
+      "sha256": "450e249e405cb7862d6da1ac25273a28f8d9eb3d887133084838ea07a7fb25ee"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/P606GBB092-closed.glb",
+      "sha256": "d060da4e5e251b5eeda9fa64ccff836c021f3a21b5bf160e698c1bd14c9c03ea"
+    },
+    {
+      "path": "web/P606GBB092-doors-open.glb",
+      "sha256": "d695f46432701475bc949de6fbe75873cd04210bab37bcd9b3f77e79affcdb89"
+    },
+    {
+      "path": "web/P606GBB092-drawers-open.glb",
+      "sha256": "4500b328d9633cec8f1a25860fffad42a7a260952bac23a37260b36fc2bb97b3"
+    },
+    {
+      "path": "web/P606GBB092-interactive.glb",
+      "sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1"
+    },
+    {
+      "path": "web/P606GBB092-open.glb",
+      "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
+    }
+  ],
+  "motion_sha256": "3e73fa082edb3c3ae18ee33e6385be22427cd1f155679ae84498f01da21e8874",
+  "original_review_scores": {
+    "closed_score": 90.625,
+    "open_score": 90.625
+  }
+}

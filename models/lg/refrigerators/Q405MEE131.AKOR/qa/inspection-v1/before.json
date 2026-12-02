@@ -1,0 +1,45 @@
+{
+  "sku": "Q405MEE131.AKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/Q405MEE131-v2.blend",
+      "sha256": "a85be2d79aa6a6044b98d330f0c622f85c2c1edcfaac765baf04f5aec39876c4"
+    },
+    {
+      "path": "source/v2/Q405MEE131-v2.f3d",
+      "sha256": "cf2526fcaf852a7ace149cf669e068c4c8848c05d32d56c0597f2be1c0f5afe7"
+    },
+    {
+      "path": "source/v2/Q405MEE131-v2.step",
+      "sha256": "372a2b3657c08dc50c20d5224e05f908da58a16b677e05389f201b194f3d6eb4"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/Q405MEE131-closed.glb",
+      "sha256": "2c63ca0c8e4387b99ae801bda1fdec15f01d119a34ef203aba1213f01399cb9f"
+    },
+    {
+      "path": "web/Q405MEE131-interactive.glb",
+      "sha256": "6256682c629a39e1f8459107e56f1f3c316011720af58d188301e51ca1975941"
+    },
+    {
+      "path": "web/Q405MEE131-lower-open.glb",
+      "sha256": "ceee83994c8b3a988820450e9900ab1ea2a20526b2f9bb16eb02c93246132627"
+    },
+    {
+      "path": "web/Q405MEE131-open.glb",
+      "sha256": "83295ba85d006975e5ef39bd924764344b3eee26096c8be1b4c0517b76f41e87"
+    },
+    {
+      "path": "web/Q405MEE131-upper-open.glb",
+      "sha256": "a2c3c96f6eedc7c5469f5dcbe6911ff0257f01c9843e86954aa1b356309dcf5d"
+    }
+  ],
+  "motion_sha256": "2772adc718a6d8b903d4e922ba212657edc2fc063fcb83fa112de8b6739b0aea",
+  "original_review_scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "review_scope": "Additional spatial/whole-path/developer contract criteria; accepted interior detail preserved",
+  "existing_geometry": "preserve unless an actual new defect is demonstrated",
+  "gaps": [
+    "Independent cabinet/obstacle geometry and finish-plane datums absent or incomplete",
+    "No complete conservative continuous enclosure of visualization path",
+    "Missing six-scene fixture, twelve regression cases and two-clone UI check",
+    "Product type and installation situation/provenance/tolerance contract incomplete",
+    "Version/hash coupling and stale-result invalidation need explicit proof"
+  ],
+  "status": "WIP additional inspection criteria",
+  "original_scores_preserved": true,
+  "source_before": "before.json"
+}

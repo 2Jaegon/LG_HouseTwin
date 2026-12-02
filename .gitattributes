@@ -28,6 +28,8 @@ models/lg/refrigerators/G646GBB031.AKOR/references/**/*.svg filter=lfs diff=lfs 
 models/lg/refrigerators/G646GBB031.AKOR/integration/*.mjs text eol=lf
 
 # Explicit remaining user-selected batch
+docs/modeling/inspection-references/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/modeling/inspection-references/*.html -text -diff
 models/lg/refrigerators/G646GBB021.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/G646GBB021.AKOR/integration/*.mjs text eol=lf
 models/lg/refrigerators/G646MEE021.AKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text

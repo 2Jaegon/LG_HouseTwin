@@ -1,0 +1,6694 @@
+{
+  "revision": "inspection-v1",
+  "base_commit": "648ef04",
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "model": "G646GBB341",
+      "controller": "models/lg/refrigerators/G646GBB341.AKOR/integration/g646-controller.mjs",
+      "factory": "createG646Controller",
+      "asset": "web/G646GBB341-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 4,
+      "drawer_count": 10,
+      "existing_read": [
+        {
+          "path": "integration/README.md",
+          "sha256": "f72ae42d31dac92e039543e149898f322f63a95d3e6c90ef5aaa75aed118478b"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "reopened_blend",
+            "source_sha256",
+            "shared_parts",
+            "mesh_objects",
+            "editable_text_objects",
+            "independent_door_nodes",
+            "independent_drawer_nodes",
+            "vertex_edit_revert_in_memory"
+          ]
+        },
+        {
+          "path": "qa/cad-sync-status.json",
+          "keys": [
+            "status",
+            "cad_profile_parity_verified",
+            "source_sha256",
+            "step_sha256",
+            "reopened_parameter_edit_revert",
+            "prior_timeout_draft_preserved_local_only",
+            "limits"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_modeling",
+            "method",
+            "physical_accuracy_claim",
+            "items",
+            "hard_gates",
+            "review_date",
+            "scores",
+            "target_each"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/controller-regression.json",
+          "keys": [
+            "passed",
+            "asset",
+            "checks",
+            "library",
+            "official_maximum",
+            "asset_sha256",
+            "controller_sha256"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "interactive_sha256",
+            "controller_sha256",
+            "kinematics_sha256",
+            "all_render_source_hashes_current",
+            "blend_reopen_hash_current",
+            "shared_part_ids",
+            "serialized_animation_clips"
+          ]
+        },
+        {
+          "path": "qa/door-opening-fix.json",
+          "keys": [
+            "status",
+            "root_cause",
+            "prior_qa_correction",
+            "fix",
+            "automated",
+            "blender",
+            "cad",
+            "browser_observed"
+          ]
+        },
+        {
+          "path": "qa/exterior-revision.json",
+          "keys": [
+            "status",
+            "retained",
+            "revised",
+            "nominal_mm",
+            "scores"
+          ]
+        },
+        {
+          "path": "qa/freezer-followup.json",
+          "keys": [
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "controller_sha256",
+            "kinematics_sha256",
+            "source_review_sha256",
+            "placement_tests",
+            "integer_angle_samples"
+          ]
+        },
+        {
+          "path": "qa/freezer-r160-review.json",
+          "keys": [
+            "date",
+            "method",
+            "url",
+            "three_revision",
+            "asset_sha256",
+            "passed",
+            "binary_unchanged_since",
+            "observed_UI_checks"
+          ]
+        },
+        {
+          "path": "qa/fusion-door-limits.json",
+          "keys": [
+            "reopened_archive",
+            "geometry_changed",
+            "step_geometry_unchanged",
+            "hinge_attributes"
+          ]
+        },
+        {
+          "path": "qa/fusion-interior-check.json",
+          "keys": [
+            "new_interior_solids",
+            "timeline_count",
+            "interior_editing",
+            "retained_exterior",
+            "blender_only",
+            "mechanism",
+            "groups"
+          ]
+        },
+        {
+          "path": "qa/fusion-profile-sync.json",
+          "keys": [
+            "shared_parts",
+            "profile_extrusions_retained",
+            "new_edge_solids",
+            "move_features",
+            "total_CAD_bodies",
+            "all_shared_envelopes_within_mm",
+            "graphics_only_in_blender",
+            "status"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "reopened_archive",
+            "source_sha256",
+            "seed_width_edit_mm",
+            "reverted_expression",
+            "source_file_overwritten_by_QA",
+            "body_count",
+            "shared_parts_checked",
+            "shared_envelope_tolerance_mm"
+          ]
+        },
+        {
+          "path": "qa/glb-inspection.json",
+          "keys": [
+            "G646GBB341-closed.glb",
+            "G646GBB341-interactive.glb",
+            "G646GBB341-open.glb",
+            "G646GBB341-upper-open.glb",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/host-r160-compatibility.json",
+          "keys": [
+            "passed",
+            "three_revision",
+            "loader_warnings",
+            "animation_clips",
+            "material_names",
+            "checks",
+            "public_target",
+            "production_modified"
+          ]
+        },
+        {
+          "path": "qa/installation-motion.json",
+          "keys": [
+            "asset_sha256",
+            "results",
+            "source_jamb_envelope_intersections",
+            "limits",
+            "passed"
+          ]
+        },
+        {
+          "path": "qa/kinematic-clearance.json",
+          "keys": [
+            "method",
+            "samples",
+            "intersections",
+            "passed",
+            "limits"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/package-verification.json",
+          "keys": [
+            "passed",
+            "archive_sha256",
+            "archive_bytes",
+            "verified_entries",
+            "manifest_has_all_file_hashes",
+            "current_canonical_files_match_archive",
+            "original_handoff_zip_included",
+            "production_deployed"
+          ]
+        },
+        {
+          "path": "qa/refinement-review.json",
+          "keys": [
+            "scores",
+            "definition_sha256",
+            "criterion_count",
+            "denominators",
+            "method",
+            "partial_items",
+            "overall_complete",
+            "reason"
+          ]
+        },
+        {
+          "path": "qa/reimport-motion.json",
+          "keys": [
+            "source",
+            "source_sha256",
+            "clips_tested",
+            "hollow_body_rays",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/upper-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/viewer-door-regression.json",
+          "keys": [
+            "asset",
+            "viewer_helper",
+            "degrees_contract",
+            "doors",
+            "static_files",
+            "asset_sha256",
+            "helper_sha256",
+            "viewer_html_sha256"
+          ]
+        },
+        {
+          "path": "qa/viewer-r160-observations.json",
+          "keys": [
+            "date",
+            "url",
+            "method",
+            "events"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "date",
+            "url",
+            "observed_UI_engine",
+            "current_viewer_engine",
+            "current_asset_sha256",
+            "final_r160_browser_screen_verified",
+            "UI_observed",
+            "UI_proof"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "model": "T876MEE1H1",
+      "controller": "models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/T876MEE1H1-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1787,
+        918
+      ],
+      "door_count": 5,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "fd4f1833f8681c0628b2593029ef6daef1ba83f027dfddce37a9f366e83efa3a"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "meshes",
+            "actions",
+            "materials"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "physical_accuracy_percent",
+            "target_each",
+            "hard_gates"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "hollow_case_rays"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "date",
+            "Fusion",
+            "Blender",
+            "Three_js",
+            "all_seven_source_and_web_binaries_unchanged"
+          ]
+        },
+        {
+          "path": "qa/detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/installation-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "cases",
+            "missing_invalid_measurements_stay_pending",
+            "rejected_caller_supplied_verification",
+            "only_upper_135_official",
+            "related_G_H_not_installation_rules",
+            "no_G646_rule_transfer"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/model-specific-source-search.json",
+          "keys": [
+            "sku",
+            "searches",
+            "also_reviewed",
+            "result",
+            "exhaustive_all_project_file_contents"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "hollow_case_rays"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/prior-execution-excerpts.json",
+          "keys": [
+            "sku",
+            "logs"
+          ]
+        },
+        {
+          "path": "qa/source-web-parity.json",
+          "keys": [
+            "sku",
+            "passed",
+            "original_files",
+            "shared_solid_count",
+            "GLB_mesh_count",
+            "editable_Blender_text_count",
+            "bound_tolerance_mm",
+            "evidence"
+          ]
+        },
+        {
+          "path": "qa/tool-usage-audit.json",
+          "keys": [
+            "sku",
+            "reviewed",
+            "preserved_git_revision",
+            "files_before_policy_revision",
+            "installed_tools_are_not_usage_evidence",
+            "prior_execution"
+          ]
+        },
+        {
+          "path": "qa/top-motion-review.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_unchanged",
+            "angles_deg",
+            "same_orthographic_camera",
+            "camera_CAD_m",
+            "ortho_scale_m",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "sku",
+            "reviewed",
+            "url",
+            "evidence",
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "actual_rendered_viewer_sequence"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "source_glb",
+            "source_sha256",
+            "application",
+            "runs",
+            "total_samples",
+            "maximum_observed_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "model": "M876GBB582",
+      "controller": "models/lg/refrigerators/M876GBB582.AKOR/integration/m876-controller.mjs",
+      "factory": "createM876Controller",
+      "asset": "web/M876GBB582-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        918
+      ],
+      "door_count": 6,
+      "drawer_count": 9,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "25853da8a8e657a84b84373d46d31f8ae4adf1f5f5c16b5f05461ed9ac6b9337"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "175ab01d4e9b3160e6c772a54c7419ad9f020262d6d5700ba66b09e8ab802455"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "39e95a29e99e16c9ee80683a4f8f519716c6019b31c3cee187f92df391eabf60"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-defects.json",
+          "keys": [
+            "existing_meshes",
+            "source_actions",
+            "defects",
+            "retain",
+            "model_specific_requirements",
+            "official_references_reviewed",
+            "unknowns"
+          ]
+        },
+        {
+          "path": "qa/baseline-inspection.json",
+          "keys": [
+            "objects",
+            "materials",
+            "animations"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "reopened_blend",
+            "source_sha256",
+            "mesh_objects",
+            "text_graphics",
+            "shared_parts_checked",
+            "door_nodes",
+            "drawer_nodes"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "shared_parts",
+            "profile_extrusions",
+            "retained_exterior_mesh_bodies",
+            "total_bodies",
+            "baseline_history_retained",
+            "changed_parameter",
+            "CAD_animation"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "method",
+            "status",
+            "hard_gates"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "official_factory_data_complete",
+            "source_hashes_current",
+            "render_source_hashes_current",
+            "baseline_original_hashes_preserved",
+            "actual_r160_browser_verified",
+            "actual_interactive_sha256"
+          ]
+        },
+        {
+          "path": "qa/detail-checkpoint.json",
+          "keys": [
+            "status",
+            "shared_parts",
+            "profile_extrusions_specified",
+            "blender_meshes",
+            "GLB_meshes",
+            "changes",
+            "blend_and_glb_checks_current",
+            "CAD_sync_currently_verified"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "archive_reopened",
+            "source_sha256",
+            "step_sha256",
+            "body_count",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/material-checkpoint.json",
+          "keys": [
+            "status",
+            "basis",
+            "actual_interactive_sha256",
+            "editable_blend_sha256",
+            "CAD_sync_verified",
+            "materials",
+            "actual_GLb_renders",
+            "superseded_by"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "controller_sha256",
+            "mesh_count",
+            "animation_clips",
+            "shared_parts_checked",
+            "closed_whd_m"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "entries_verified",
+            "three_revision",
+            "external_GLb_dependencies",
+            "contains_baselines"
+          ]
+        },
+        {
+          "path": "qa/revision-scope.json",
+          "keys": [
+            "status",
+            "retained_baseline_meshes",
+            "new_shared_parts",
+            "real_changes",
+            "not_completed",
+            "source_and_actual_glb_verified",
+            "superseded_by",
+            "historical_checkpoint"
+          ]
+        },
+        {
+          "path": "qa/viewer-r160-final-observations.json",
+          "keys": [
+            "three_revision",
+            "events",
+            "console_warnings_errors",
+            "interaction_note",
+            "url",
+            "observed_knockon_button_labels",
+            "button_label_evidence"
+          ]
+        },
+        {
+          "path": "qa/viewer-r160-observations.json",
+          "keys": [
+            "date",
+            "url",
+            "method",
+            "events",
+            "console_warnings_errors",
+            "interaction_note"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "UI_checks",
+            "proofs",
+            "observations",
+            "interaction_note",
+            "console_warnings_errors"
+          ]
+        },
+        {
+          "path": "qa/visual-foundation-review.json",
+          "keys": [
+            "stage",
+            "reviewed_actual_GLB_views",
+            "matched_foundation",
+            "remaining_visible_differences",
+            "closed_score",
+            "open_score",
+            "physical_accuracy_percent",
+            "next_step"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "model": "P606GBB092",
+      "controller": "models/lg/refrigerators/P606GBB092.CKOR/integration/p606-controller.mjs",
+      "factory": "createP606Controller",
+      "asset": "web/P606GBB092-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1863,
+        709
+      ],
+      "door_count": 2,
+      "drawer_count": 6,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "db7f5241ef6f41a07c2aacc3e40129321b95bb42f689d9283be4793e303774b1"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "860d94bae052257aef60f9ccc725742d60c541363595eb0696baa2c8a96c6aa4"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "719c0f86f177de334a9980ef4df026d86c5695cc52c5861613a6a8823435ed3e"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-inspection.json",
+          "keys": [
+            "meshes",
+            "actions",
+            "units",
+            "unit_scale"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "mesh_count",
+            "editable_graphics",
+            "shared_parts_checked",
+            "retained_catalogue_parts_checked",
+            "source_actions"
+          ]
+        },
+        {
+          "path": "qa/browser-blocker.json",
+          "keys": [
+            "actual_full_browser_gate_passed",
+            "date",
+            "viewer_url",
+            "three_revision",
+            "final_interactive_sha256",
+            "cause",
+            "not_a_model_or_authentication_failure",
+            "observed_before_connection_failure"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "shared_parts",
+            "retained_catalogue_bodies",
+            "total_bodies",
+            "profile_extrusions",
+            "baseline_parametric_history_retained",
+            "official_height_parameter_mm"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "status",
+            "hard_gates",
+            "rubric_criteria_weights_unchanged_from"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "samples",
+            "drawer_samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-checkpoint.json",
+          "keys": [
+            "stage",
+            "actual_source_reopen_passed",
+            "actual_GLb_checked",
+            "closed_score",
+            "open_score",
+            "not_yet_complete",
+            "historical_checkpoint",
+            "superseded_by"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "without_rear_handle_whd_m"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "official_factory_data_complete",
+            "source_hashes_current",
+            "render_source_hashes_current",
+            "baseline_original_hashes_preserved",
+            "actual_r160_browser_verified",
+            "actual_interactive_sha256"
+          ]
+        },
+        {
+          "path": "qa/detail-checkpoint.json",
+          "keys": [
+            "stage",
+            "passed_source_and_automated_motion_checks",
+            "interactive_sha256",
+            "manual32_I1155_applied_open_width_mm",
+            "official_upper_max_deg",
+            "all_drawer_strokes_temporary",
+            "changes",
+            "remaining"
+          ]
+        },
+        {
+          "path": "qa/doors-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/drawer-detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "poses",
+            "camera_blender_m",
+            "purpose"
+          ]
+        },
+        {
+          "path": "qa/drawers-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/full-checkpoint.json",
+          "keys": [
+            "stage",
+            "source_and_motion_checks_passed",
+            "shared_parts",
+            "actual_GLB_clips",
+            "closed_score",
+            "open_score",
+            "remaining",
+            "historical_checkpoint"
+          ]
+        },
+        {
+          "path": "qa/fusion-baseline-inspection.json",
+          "keys": [
+            "parameters",
+            "root_bodies",
+            "occurrences",
+            "timeline"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "step_sha256",
+            "body_count",
+            "shared_parts_checked",
+            "retained_catalogue_parts_checked",
+            "bounds_tolerance_mm"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "without_rear_handle_whd_m"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "front_camera",
+            "other_views",
+            "lighting",
+            "baked_product_lighting",
+            "notes"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "delivery_status",
+            "bytes",
+            "sha256",
+            "entries",
+            "entries_verified",
+            "three_revision",
+            "external_GLb_dependencies"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "programmatic_regression_passed",
+            "actual_full_browser_gate_passed",
+            "proofs",
+            "observations",
+            "scores"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "A202S.AKOR",
+      "model": "A202S",
+      "controller": "models/lg/refrigerators/A202S.AKOR/integration/a202-controller.mjs",
+      "factory": "createA202Controller",
+      "asset": "web/A202S-interactive.glb",
+      "nominal_whd_mm": [
+        600,
+        1383,
+        629
+      ],
+      "door_count": 1,
+      "drawer_count": 7,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "a2a6c29b556931f00afab00b62e2da2772b180a1def2eec0c740eeaa00d6d98a"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "ea90b9fb33cb4c5fb66d887d3190fda479d777b23410ff08709acf8b1cb25efb"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "eba2af1b5de3e7c7249e552d491f663f701975e51c8ad0cb4101509f7d44b8cd"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-inspection.json",
+          "keys": [
+            "objects",
+            "materials",
+            "actions"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "retained_b77_meshes",
+            "new_detail_parts",
+            "source_actions",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/browser-blocker.json",
+          "keys": [
+            "date",
+            "actual_full_browser_gate_passed",
+            "actual_final_asset_loaded_observed",
+            "three_revision_pinned",
+            "viewer_url",
+            "cause",
+            "app_preview_open_request",
+            "programmatic_actual_GLB_r160_checks"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_CAD_components",
+            "retained_original_history_items",
+            "legacy_BLENDER_details_mirrored_to_CAD",
+            "new_detail_parts",
+            "total_bodies",
+            "profile_extrusions"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "hard_gates",
+            "status",
+            "rubric_criteria_weights_photos_unchanged_from"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "door_samples",
+            "drawer_samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-checkpoint.json",
+          "keys": [
+            "stage",
+            "saved",
+            "final_visual_approval",
+            "shared_solids",
+            "source_and_actual_GLB_checks_passed",
+            "asset_sha256",
+            "remaining",
+            "official_max_angle_deg"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "without_rear_projection_whd_m"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "lighting",
+            "samples",
+            "denoising",
+            "resolution",
+            "baked_product_lighting"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "source_modeling_complete",
+            "visual_review_complete",
+            "official_factory_data_complete",
+            "actual_r160_UI_verified",
+            "programmatic_r160_verified",
+            "current_source_hashes_verified"
+          ]
+        },
+        {
+          "path": "qa/drawer-detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "door_deg",
+            "poses",
+            "source_file_unchanged_during_render",
+            "geometry_changes"
+          ]
+        },
+        {
+          "path": "qa/drawers-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "lighting",
+            "samples",
+            "denoising",
+            "resolution",
+            "baked_product_lighting"
+          ]
+        },
+        {
+          "path": "qa/fusion-baseline-inspection.json",
+          "keys": [
+            "parameters",
+            "timeline_count",
+            "bodies"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "step_sha256",
+            "shared_parts_checked",
+            "retained_original_CAD_components",
+            "legacy_details_mirrored_to_CAD",
+            "new_detail_parts"
+          ]
+        },
+        {
+          "path": "qa/http-dependencies.json",
+          "keys": [
+            "passed_HTTP_dependencies",
+            "browser_render_verified",
+            "actual_UI_controls_verified",
+            "three_revision_pinned",
+            "assets"
+          ]
+        },
+        {
+          "path": "qa/interior-checkpoint.json",
+          "keys": [
+            "stage",
+            "saved",
+            "final_visual_approval",
+            "shared_solids",
+            "source_and_actual_GLB_checks_passed",
+            "asset_sha256",
+            "remaining",
+            "official_max_angle_deg"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "without_rear_projection_whd_m"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "lighting",
+            "samples",
+            "denoising",
+            "resolution",
+            "baked_product_lighting"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "delivery_status",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "external_GLB_image_buffer_dependencies"
+          ]
+        },
+        {
+          "path": "qa/revision-scope.json",
+          "keys": [
+            "baseline_CAD_bodies",
+            "baseline_CAD_history",
+            "baseline_BLENDER_meshes",
+            "baseline_actions",
+            "defects",
+            "retain",
+            "planned_software_limits",
+            "official_max_angle_or_strokes"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "actual_full_browser_gate_passed",
+            "three_revision",
+            "actual_interactive_sha256",
+            "programmatic_actual_GLB_r160_passed",
+            "HTTP_dependencies_passed",
+            "reference_scores",
+            "visual_reference_targets_passed"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "A202W.AKOR",
+      "model": "A202W",
+      "controller": "models/lg/refrigerators/A202W.AKOR/integration/a202-controller.mjs",
+      "factory": "createA202Controller",
+      "asset": "web/A202W-interactive.glb",
+      "nominal_whd_mm": [
+        600,
+        1383,
+        629
+      ],
+      "door_count": 1,
+      "drawer_count": 7,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "d50b154033ab8852ebe50ecfdd653ff124540e07bdc37e252ab54da0e63ce95a"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "df072e0cc8f4dd8fb60127b568c5d8c25b0c8c0467a8ac3e4ae426ddb2fc30fb"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "757d32b7b79d529159f3ff013cb3d01af099256f8f4c0fb8bf52aa16a30fcfc2"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "retained_b77_meshes",
+            "new_detail_parts",
+            "source_actions",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/browser-blocker.json",
+          "keys": [
+            "actual_full_browser_gate_passed",
+            "attempted",
+            "viewer_url",
+            "CUA_error",
+            "Windows_helper_recovered_inventory",
+            "Windows_browser_policy_block",
+            "UI_inputs_stopped",
+            "actual_model_load_observed"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "hard_gates",
+            "status",
+            "sku"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "door_samples",
+            "drawer_samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "lighting",
+            "samples",
+            "denoising",
+            "resolution",
+            "baked_product_lighting"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "source_modeling_complete",
+            "visual_review_complete",
+            "official_factory_data_complete",
+            "actual_r160_UI_verified",
+            "programmatic_r160_verified",
+            "current_source_hashes_verified"
+          ]
+        },
+        {
+          "path": "qa/drawer-detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "door_deg",
+            "poses",
+            "source_file_unchanged_during_render",
+            "geometry_changes"
+          ]
+        },
+        {
+          "path": "qa/drawers-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "lighting",
+            "samples",
+            "denoising",
+            "resolution",
+            "baked_product_lighting"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "step_sha256",
+            "shared_parts_checked",
+            "retained_original_CAD_components",
+            "legacy_details_mirrored_to_CAD",
+            "new_detail_parts"
+          ]
+        },
+        {
+          "path": "qa/http-dependencies.json",
+          "keys": [
+            "passed_HTTP_dependencies",
+            "browser_render_verified",
+            "actual_UI_controls_verified",
+            "three_revision_pinned",
+            "assets"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "without_rear_projection_whd_m"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "lighting",
+            "samples",
+            "denoising",
+            "resolution",
+            "baked_product_lighting"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "delivery_status",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "external_GLB_image_buffer_dependencies"
+          ]
+        },
+        {
+          "path": "qa/variant-blend-revision.json",
+          "keys": [
+            "saved",
+            "parent_sha256",
+            "source_sha256",
+            "geometry_changed",
+            "retained_original_meshes",
+            "total_shared_solids",
+            "editable_texts",
+            "actions"
+          ]
+        },
+        {
+          "path": "qa/variant-cad-revision.json",
+          "keys": [
+            "saved",
+            "geometry_parent_sha256",
+            "source_sha256",
+            "step_sha256",
+            "geometry_changed",
+            "total_bodies",
+            "history_items",
+            "white_appearance_body_ids"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "actual_full_browser_gate_passed",
+            "three_revision",
+            "actual_interactive_sha256",
+            "programmatic_actual_GLB_r160_passed",
+            "HTTP_dependencies_passed",
+            "reference_scores",
+            "visual_reference_targets_passed"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "model": "B053S14",
+      "controller": "models/lg/refrigerators/B053S14.AKOR/integration/b053-controller.mjs",
+      "factory": "createB053Controller",
+      "asset": "web/B053S14-interactive.glb",
+      "nominal_whd_mm": [
+        443,
+        501,
+        450
+      ],
+      "door_count": 1,
+      "drawer_count": 0,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "65521e65ff571bc846022b0db6dc5836e7176332f361890a5b7e6779ad439ea1"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "842acd9dab859c81d8cfebc35a9716c8b6e17c6ac176a0b2965f810a99861577"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "adfb2a3c006ddb1816a76eb011b8f092f2f4648280e487440159dbf8e8345a9a"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "meshes",
+            "actions",
+            "materials"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "bodies",
+            "history",
+            "parameters"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_actions",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/browser-blocker.json",
+          "keys": [
+            "actual_full_browser_gate_passed",
+            "attempted",
+            "viewer_url",
+            "error",
+            "prior_Windows_review_policy_block",
+            "actual_model_load_observed",
+            "actual_UI_controls_verified",
+            "pending"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_components",
+            "retained_original_history",
+            "total_bodies",
+            "profile_extrusions",
+            "limitations"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "hard_gates",
+            "status",
+            "rubric_criteria_weights_photos_unchanged_from"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "case_depth_m"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "source_modeling_complete",
+            "visual_review_complete",
+            "official_factory_data_complete",
+            "actual_r160_UI_verified",
+            "programmatic_r160_verified",
+            "current_source_hashes_verified"
+          ]
+        },
+        {
+          "path": "qa/detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "step_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues"
+          ]
+        },
+        {
+          "path": "qa/http-dependencies.json",
+          "keys": [
+            "passed_HTTP_dependencies",
+            "browser_render_verified",
+            "actual_UI_controls_verified",
+            "three_revision_pinned",
+            "assets"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "case_depth_m"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "delivery_status",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "baseline_cache_full_archive_excluded"
+          ]
+        },
+        {
+          "path": "qa/revision-scope.json",
+          "keys": [
+            "original_CAD_bodies",
+            "original_CAD_history",
+            "original_BLEND_meshes",
+            "original_actions",
+            "retain",
+            "planned_door_cap_deg",
+            "photo_comparison_pose_deg",
+            "official_max_angle_deg"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "actual_full_browser_gate_passed",
+            "three_revision",
+            "actual_interactive_sha256",
+            "programmatic_actual_GLB_r160_passed",
+            "HTTP_dependencies_passed",
+            "reference_scores",
+            "visual_reference_targets_passed"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "model": "B053W14",
+      "controller": "models/lg/refrigerators/B053W14.AKOR/integration/b053-controller.mjs",
+      "factory": "createB053Controller",
+      "asset": "web/B053W14-interactive.glb",
+      "nominal_whd_mm": [
+        443,
+        501,
+        450
+      ],
+      "door_count": 1,
+      "drawer_count": 0,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "67c941bf7a1cda90f26f2beee597c947cd6bdee1f81b86945e29462d8c9f3c3f"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "984eb65c94b4883305291dd65be434f115abdef531cb20b2ed1f2caf8d1ef112"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "2e0cedf6f8b50c6208916821118432447b1edaa91cda02adacf35bf6aa0702f2"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_actions",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/browser-blocker.json",
+          "keys": [
+            "actual_full_browser_gate_passed",
+            "attempted",
+            "viewer_url",
+            "error",
+            "attempted_existing_IAB_tab",
+            "actual_model_load_observed",
+            "actual_UI_controls_verified",
+            "pending"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "hard_gates",
+            "status",
+            "sku"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "case_depth_m"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "source_modeling_complete",
+            "visual_review_complete",
+            "official_factory_data_complete",
+            "actual_r160_UI_verified",
+            "programmatic_r160_verified",
+            "current_source_hashes_verified"
+          ]
+        },
+        {
+          "path": "qa/detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "step_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues"
+          ]
+        },
+        {
+          "path": "qa/http-dependencies.json",
+          "keys": [
+            "passed_HTTP_dependencies",
+            "browser_render_verified",
+            "actual_UI_controls_verified",
+            "three_revision_pinned",
+            "assets"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "case_depth_m"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "delivery_status",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "baseline_cache_full_archive_excluded"
+          ]
+        },
+        {
+          "path": "qa/revision-scope.json",
+          "keys": [
+            "shared_baseline_original_parts",
+            "shared_original_CAD_history",
+            "geometry_parent",
+            "inherited_refined_solids",
+            "inherited_editable_texts",
+            "scope",
+            "software_cap_deg",
+            "photo_pose_deg"
+          ]
+        },
+        {
+          "path": "qa/variant-blend-revision.json",
+          "keys": [
+            "saved",
+            "parent_sha256",
+            "source_sha256",
+            "geometry_changed",
+            "shared_solids",
+            "editable_texts",
+            "actions",
+            "GLB_exports"
+          ]
+        },
+        {
+          "path": "qa/variant-cad-revision.json",
+          "keys": [
+            "saved",
+            "geometry_parent_sha256",
+            "source_sha256",
+            "step_sha256",
+            "geometry_changed",
+            "total_bodies",
+            "history_items",
+            "white_appearance_body_ids"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "actual_full_browser_gate_passed",
+            "three_revision",
+            "actual_interactive_sha256",
+            "programmatic_actual_GLB_r160_passed",
+            "HTTP_dependencies_passed",
+            "reference_scores",
+            "visual_reference_targets_passed"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "model": "B103S14",
+      "controller": "models/lg/refrigerators/B103S14.AKOR/integration/b103-controller.mjs",
+      "factory": "createB103Controller",
+      "asset": "web/B103S14-interactive.glb",
+      "nominal_whd_mm": [
+        463,
+        820,
+        482
+      ],
+      "door_count": 1,
+      "drawer_count": 0,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "3f4c0437195ae6657ff45c23439aff350fedbd5e94678555e2c37124f99f9dbe"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "128e8b180a253c650a07f708125c7e3fcfc13139d87d19cf3e1f5231eafcecf7"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "fd20cf38b5d1a7cba38573473d74acdfc22e61776bbe02631b14ce098bdb3d54"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "meshes",
+            "actions",
+            "materials"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "bodies",
+            "history",
+            "parameters"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_actions",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/browser-blocker.json",
+          "keys": [
+            "actual_full_browser_gate_passed",
+            "attempted",
+            "viewer_url",
+            "error",
+            "actual_model_load_observed",
+            "actual_UI_controls_verified",
+            "pending",
+            "not_substituted_by_HTTP_or_Node"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_components",
+            "retained_original_history",
+            "total_bodies",
+            "profile_extrusions",
+            "limitations"
+          ]
+        },
+        {
+          "path": "qa/checklist.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "items",
+            "scores",
+            "target_each",
+            "physical_accuracy_percent",
+            "hard_gates",
+            "status"
+          ]
+        },
+        {
+          "path": "qa/clearance-review.json",
+          "keys": [
+            "passed",
+            "source_sha256",
+            "samples",
+            "surface_crossings",
+            "scope"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "case_depth_m"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/delivery-audit.json",
+          "keys": [
+            "passed",
+            "delivery_complete",
+            "source_modeling_complete",
+            "visual_review_complete",
+            "official_factory_data_complete",
+            "actual_r160_UI_verified",
+            "programmatic_r160_verified",
+            "current_source_hashes_verified"
+          ]
+        },
+        {
+          "path": "qa/detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "step_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues"
+          ]
+        },
+        {
+          "path": "qa/http-dependencies.json",
+          "keys": [
+            "passed_HTTP_dependencies",
+            "browser_render_verified",
+            "actual_UI_controls_verified",
+            "three_revision_pinned",
+            "assets"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "mesh_count",
+            "shared_parts_checked",
+            "closed_whd_m",
+            "case_depth_m"
+          ]
+        },
+        {
+          "path": "qa/open-file-check.json",
+          "keys": [
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "baked_photo_pose_deg",
+            "controller_resets_baked_pose",
+            "repeated_open_close",
+            "root_placement_preserved",
+            "controller_sha256"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "exposure",
+            "frontal_light_watts",
+            "samples",
+            "denoising"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "delivery_status",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "baseline_cache_full_archive_excluded"
+          ]
+        },
+        {
+          "path": "qa/revision-scope.json",
+          "keys": [
+            "original_CAD_bodies",
+            "original_CAD_history",
+            "original_BLEND_meshes",
+            "original_actions",
+            "source",
+            "door_cap_deg",
+            "photo_pose_deg",
+            "official_max_deg"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "actual_full_browser_gate_passed",
+            "three_revision",
+            "actual_interactive_sha256",
+            "programmatic_actual_GLB_r160_passed",
+            "HTTP_dependencies_passed",
+            "reference_scores",
+            "visual_reference_targets_passed"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "model": "D646GBB041",
+      "controller": "models/lg/refrigerators/D646GBB041.CKOR/integration/d646-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/D646GBB041-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 2,
+      "drawer_count": 7,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "54c57a2259de9f528d39472f523b356aaf96c7ea2c2894ea48ef6ef2aacf8bb6"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "1abaca89729d35a797f9473cb1caf0bf0874668dafff3c4c506d313427c98311"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "1415d21c1dc11b4ea82aa8b9e740ae9c327a58595c77e90f0f415af87535a21f"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "depth_excluding_rear_handles_m",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "date",
+            "Fusion",
+            "Blender",
+            "Three_js",
+            "files"
+          ]
+        },
+        {
+          "path": "qa/detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/final-review.json",
+          "keys": [
+            "sku",
+            "frozen_criteria",
+            "reference_review_scores",
+            "criteria",
+            "physical_accuracy_percent",
+            "score_is_not_physical_accuracy",
+            "reviewed_actual_GLB_render_configs",
+            "hard_gates"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent",
+            "scoring"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/installation-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "cases",
+            "missing_data_stays_pending",
+            "caller_claimed_verification_ignored",
+            "profile_datums_separate",
+            "manual25_not_added_to_fit700",
+            "minimum_kit_conditions_separate"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "depth_excluding_rear_handles_m",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git",
+            "files"
+          ]
+        },
+        {
+          "path": "qa/source-review.json",
+          "keys": [
+            "sku",
+            "baseline",
+            "defects",
+            "reviewed_gallery",
+            "manufacturer_axis_or_measured_motion_found",
+            "sources",
+            "exact_SKU_drawing_status"
+          ]
+        },
+        {
+          "path": "qa/source-web-parity.json",
+          "keys": [
+            "passed",
+            "sku",
+            "shared_solids",
+            "GLB_meshes",
+            "Blender_only_editable_text",
+            "bounds_tolerance_mm",
+            "files",
+            "evidence"
+          ]
+        },
+        {
+          "path": "qa/top-motion-review.json",
+          "keys": [
+            "asset_sha256",
+            "angles",
+            "same_camera",
+            "camera_CAD_m",
+            "scale_m",
+            "hinge_path_category",
+            "source_saved",
+            "GLB_exported"
+          ]
+        },
+        {
+          "path": "qa/upper-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "sku",
+            "reviewed",
+            "url",
+            "evidence",
+            "passed",
+            "three_revision",
+            "asset_sha256",
+            "actual_rendered_viewer_sequence"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "runs",
+            "total_samples",
+            "surface_crossings",
+            "maximum_vertex_step_mm",
+            "continuous_physical_sweep_certified"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "model": "G646GBB031",
+      "controller": "models/lg/refrigerators/G646GBB031.AKOR/integration/g031-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/G646GBB031-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 4,
+      "drawer_count": 10,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "609fd6443af5242fc9dca59d03144d3d284f1ac065440bd7858d75a4d3720cdd"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "1d3c3ecd5acea7ef36c2fff6d84432a90c8f7b20b293b98a40e2cdc6fbf0396c"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "1f60a7731def1d896965c1be87fdfbb1898c0d842da0dc9054f0c569f5c21d8f"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/asset-pose-check.json",
+          "keys": [
+            "passed",
+            "actual_GLTFLoader_parse",
+            "assets"
+          ]
+        },
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "depth_excluding_rear_handles_m",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "ThreeJS",
+            "logs"
+          ]
+        },
+        {
+          "path": "qa/detail-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent",
+            "scoring"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/installation-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "cases",
+            "scenario_trace",
+            "general_spacing_checked",
+            "no_caller_flag_can_unlock_sweep",
+            "production_installation_UI_tested"
+          ]
+        },
+        {
+          "path": "qa/lower-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "depth_excluding_rear_handles_m",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git",
+            "files"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "reviewed",
+            "frozen_criteria_sha256",
+            "denominators",
+            "scores",
+            "physical_accuracy_percent",
+            "manual_visual_review",
+            "observed_views"
+          ]
+        },
+        {
+          "path": "qa/source-review.json",
+          "keys": [
+            "sku",
+            "CAD_bodies",
+            "CAD_history",
+            "baseline_Blender_actions",
+            "issues",
+            "official_upper110_only",
+            "freezer_limit_unverified"
+          ]
+        },
+        {
+          "path": "qa/top-motion-review.json",
+          "keys": [
+            "asset_sha256",
+            "angles",
+            "same_camera",
+            "camera_CAD_m",
+            "scale_m",
+            "hinge_path_category",
+            "source_saved",
+            "GLB_exported"
+          ]
+        },
+        {
+          "path": "qa/upper-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "source_file_unchanged_during_render",
+            "views",
+            "samples",
+            "resolution",
+            "lighting",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "URL",
+            "actual_browser_UI_verified",
+            "three_revision",
+            "asset_sha256",
+            "steps"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "runs",
+            "total_samples",
+            "surface_crossings",
+            "maximum_vertex_step_mm",
+            "all_four_doors_in_fixed_top"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "model": "G646GBB021",
+      "controller": "models/lg/refrigerators/G646GBB021.AKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/G646GBB021-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 4,
+      "drawer_count": 10,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "4f320889d14da339667dca3b8641f41d03558754d19c2eb1fd56c2fa97fc05ea"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "0b8d59361617d45a9fb89c16cbb483bbd0b902f3925e3018aca8483ebc6063c3"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "91628f89e6d66f77cd93e834a77e9745f8ef4a5fa78b4a0e51660c070994e5e9"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "model": "G646MEE021",
+      "controller": "models/lg/refrigerators/G646MEE021.AKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/G646MEE021-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 4,
+      "drawer_count": 10,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "015616a8068b535e8b8a00d53e5c08b670510715018a861bf91150b699bc1461"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "00201f06e5f4605f18996a85fde6527de14edf11f951c8cc2109d285e88e971a"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "eba2be05d2423f53833b2b3910305dc8bb3fa256e18bee72eb39f4d5fc357fc8"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "model": "D646MEE021",
+      "controller": "models/lg/refrigerators/D646MEE021.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/D646MEE021-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 2,
+      "drawer_count": 7,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "769a644d51bdaa30dfc1f6188d7428378b83e660c0fee7d46209cdcc9e8ff020"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "5fc78d389fbca56637170421d57c7d108eff43ac8e084bb55859ce97319b18b7"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "0f3ae7b6a1f5c12a1ed83db582047922abe00a66819479fa7468aee7e0064f54"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "model": "H876GBB111",
+      "controller": "models/lg/refrigerators/H876GBB111.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/H876GBB111-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        918
+      ],
+      "door_count": 5,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "cfb3fbe3b7d845358aeb79c5878fac76988ef895dd53d36775d975b2edd88262"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "adb7a97da9f9be6feeac5424681989908056b899c171554c2f6be4790cddcf09"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "0810da286a706ec730c40d458a33d879396e30fc3ba3ba9e903a4b79cd32f6ef"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "model": "Q405MEE131",
+      "controller": "models/lg/refrigerators/Q405MEE131.AKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/Q405MEE131-interactive.glb",
+      "nominal_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "door_count": 2,
+      "drawer_count": 5,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "a288436dc4a7acdfe8440225fc4fa59c381d4c5cf89141da04bc70a744bd3915"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "944fa420385b464b1718934c33a56937fd4667379a1edaff6b528c38381a1740"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "c7bd41d2c53117f64f07373e166cd3743f41bc6c8d516609057c7bd3f8618983"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "model": "S836MDS002",
+      "controller": "models/lg/refrigerators/S836MDS002.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/S836MDS002-interactive.glb",
+      "nominal_whd_mm": [
+        913,
+        1790,
+        913
+      ],
+      "door_count": 2,
+      "drawer_count": 4,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "7e8a281eb93c2632342c230c06aaf38750f790f0bf88fd1d0a7a1b8e4b226fda"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "42e9ae1bfe22da04e1b5a0ed8786ac12d28f59a28ae7d8b63b1d6d9795ad8d86"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "b4441b29caef6ec86a1341502b5ccf1bc9f791d86c6081f0bf6339ea539b4c07"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "model": "T876MEE012",
+      "controller": "models/lg/refrigerators/T876MEE012.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/T876MEE012-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1787,
+        918
+      ],
+      "door_count": 4,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "68feb7772323f4b9bbac5315946b8e0553e2c58121b4273b7134d4e0f0d5263b"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "716df9760c70b71bc2e6c44d79b9deb19d0a27ced2c1e71b264ae53ea414ae9a"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "23afe89a2e8853c56bc2e4b385178f9a89759b25d2ddd9f092ef60ec30018bb4"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "model": "T876MQQ1H1",
+      "controller": "models/lg/refrigerators/T876MQQ1H1.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/T876MQQ1H1-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1787,
+        918
+      ],
+      "door_count": 5,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "dc01aa35744eafdd42d407e656d39782c8019ba7fd37bd7d2d5d127177518ef4"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "0d8247ebf5b9853f854ecf72dcf05cf75b1eda83bd398e988aa0a4a92d89cea7"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "72b5815ec8b9b0806dcda1e019df80ff722d13e684a11b804b6b50539c435117"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "model": "H876GBB011",
+      "controller": "models/lg/refrigerators/H876GBB011.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/H876GBB011-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        918
+      ],
+      "door_count": 4,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "0a3bebab74638459379d6ecb72657c4ac3e5999358eb787eba1a7ec28f1c7404"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "e8e527db2fbff8fda0066c783e2a46e3c4db6c9409504a1ce586fea376c8b11f"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "7e2e48b9ec1145379ec3a0c7c446ba5c37ae988998513efb51a22190ac18d351"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "model": "Q405MEE133",
+      "controller": "models/lg/refrigerators/Q405MEE133.AKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/Q405MEE133-interactive.glb",
+      "nominal_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "door_count": 2,
+      "drawer_count": 5,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "c23fef96cdbf0a55275fb31de4b927b8107237e6ab692cbf30a9f68bbb40ce06"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "e740e9425f3dd4ce442cbd66aefb9d43ddbf263f4ff1039d7069281451d9a539"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "95608b0192e92d73a99f018827f645dfa8032c00225d9ea6df813372ea5ba71e"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "model": "D646SLL041",
+      "controller": "models/lg/refrigerators/D646SLL041.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/D646SLL041-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        709
+      ],
+      "door_count": 2,
+      "drawer_count": 7,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "4d32436d9e8c36659c763d066502529ef83fd63335f43e26c1b55a15ed6a19cf"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "c4142cf8f5e6a81ade4e7fbb8105c2514390606cb3271619856a588523ce45de"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "7169f83343a7d9de81ace844c7ccca9fee0f5364cacd7294187cc48dbb4da5d6"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "model": "S834MEE111",
+      "controller": "models/lg/refrigerators/S834MEE111.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/S834MEE111-interactive.glb",
+      "nominal_whd_mm": [
+        913,
+        1790,
+        913
+      ],
+      "door_count": 3,
+      "drawer_count": 4,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "98787c3fb0c51afc797dc4bd24075d7531381ae11009cb090bc787e7311dd671"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "1eba87db8bf6e7135acf652b282a6f59981ddb5a7c604bbe1cdc3c5db5e40246"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "791167f631f8fa604b23fb342ff51891b3fc56cb5207e393c0d43d78fc294c87"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "model": "M876GBB231",
+      "controller": "models/lg/refrigerators/M876GBB231.AKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/M876GBB231-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        918
+      ],
+      "door_count": 6,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "e7c33a180476a15a93385a68fe415115bdfe940d41bc3ab21124a0b0666c5c68"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "32e55f86a6e58932eb51c40ad23d7bc52ff0b796158a4dbcb4a132299eb30500"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "99226c635400c11513389da43756c408be85279cd21e56e716fe66f045d1be53"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "model": "S836MEE022",
+      "controller": "models/lg/refrigerators/S836MEE022.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/S836MEE022-interactive.glb",
+      "nominal_whd_mm": [
+        913,
+        1790,
+        913
+      ],
+      "door_count": 2,
+      "drawer_count": 4,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "d65d7b2955e8921f9b017a65bd9f89c8d11972041c4a8cbb39b71e9feaac8db6"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "532c2ec163cfa615c93235dab8c6f274688107daecccd7ecb326a2e1990e540b"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "e4ca5a2b2ef5d44abaafc0eaf89865ca6430f1f60f9f486a746fac6e161473f3"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "model": "M616GBB0M1",
+      "controller": "models/lg/refrigerators/M616GBB0M1.AKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/M616GBB0M1-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1860,
+        698
+      ],
+      "door_count": 4,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "4aabc1a5425abca4d09e6769dbb07ca77e15c01adf60286a64baf5e5c34c81f5"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "1809733b5b8c648d99f8d6eaa669b462c1028b6a6520c442ccd5e82aba0785a1"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "2384d5c9ae6db8d45d7ac5d2a55eaa184b0d38de0b9ab49d2f0e52b654b90a0f"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "model": "T873MEE111",
+      "controller": "models/lg/refrigerators/T873MEE111.CKOR/integration/selected-controller.mjs",
+      "factory": "createFridgeController",
+      "asset": "web/T873MEE111-interactive.glb",
+      "nominal_whd_mm": [
+        914,
+        1787,
+        918
+      ],
+      "door_count": 5,
+      "drawer_count": 8,
+      "existing_read": [
+        {
+          "path": "README-KO.md",
+          "sha256": "ce933ff7194f98485f40febc03a4864f12f51375699c7443f059bb4796091049"
+        },
+        {
+          "path": "metadata/delivery-manifest.json",
+          "sha256": "9e7d396509f2c218041babc00dd3541551a7215ac0d6565aeb36809aa8525988"
+        },
+        {
+          "path": "integration/README-KO.md",
+          "sha256": "d0762b93f88e81ac11f9c0e04c1b7735ab4cf7b9bd820081bf0919ee7d05fab4"
+        }
+      ],
+      "qa_index": [
+        {
+          "path": "qa/baseline-blend.json",
+          "keys": [
+            "sku",
+            "source_sha256",
+            "mesh_count",
+            "meshes",
+            "actions",
+            "source_saved"
+          ]
+        },
+        {
+          "path": "qa/baseline-cad.json",
+          "keys": [
+            "source_sha256",
+            "bodies",
+            "history",
+            "parameters",
+            "source_overwritten"
+          ]
+        },
+        {
+          "path": "qa/blend-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "source_sha256",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "vertex_edit_revert",
+            "source_action_count",
+            "editable_graphics"
+          ]
+        },
+        {
+          "path": "qa/cad-revision.json",
+          "keys": [
+            "saved",
+            "stage",
+            "retained_original_bodies",
+            "retained_original_history",
+            "total_bodies",
+            "profile_count",
+            "added_details_fully_parametric",
+            "review_sync"
+          ]
+        },
+        {
+          "path": "qa/closed-file-check.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/closed-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/current-tool-execution.json",
+          "keys": [
+            "sku",
+            "Fusion",
+            "Blender",
+            "Three",
+            "execution_logs",
+            "thumbnail_warning",
+            "source_files"
+          ]
+        },
+        {
+          "path": "qa/frozen-criteria.json",
+          "keys": [
+            "sku",
+            "frozen_before_revision",
+            "criteria",
+            "physical_accuracy_percent"
+          ]
+        },
+        {
+          "path": "qa/fusion-reopen.json",
+          "keys": [
+            "passed",
+            "stage",
+            "shared_parts_checked",
+            "bounds_tolerance_mm",
+            "parameter_edit_revert",
+            "timeline_issues",
+            "source_sha256",
+            "step_sha256"
+          ]
+        },
+        {
+          "path": "qa/magic-open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/manual-review.json",
+          "keys": [
+            "sku",
+            "PDFs",
+            "online_topics",
+            "official_max_angle_not_inferred_from_diagram",
+            "no_reverse_fitting"
+          ]
+        },
+        {
+          "path": "qa/motion-regression.json",
+          "keys": [
+            "passed",
+            "sku",
+            "stage",
+            "three_revision",
+            "asset_sha256",
+            "closed_whd_m",
+            "shared_parts_checked",
+            "mesh_count"
+          ]
+        },
+        {
+          "path": "qa/open-render-config.json",
+          "keys": [
+            "source_glb",
+            "source_sha256",
+            "views",
+            "actual_reimport",
+            "source_file_unchanged",
+            "samples",
+            "resolution",
+            "exposure"
+          ]
+        },
+        {
+          "path": "qa/package-manifest.json",
+          "keys": [
+            "sku",
+            "package",
+            "bytes",
+            "sha256",
+            "entries",
+            "all_entries_verified",
+            "three_revision",
+            "ZIP_committed_to_Git"
+          ]
+        },
+        {
+          "path": "qa/reference-review.json",
+          "keys": [
+            "sku",
+            "date",
+            "method",
+            "frozen_criteria_sha256",
+            "scores",
+            "physical_accuracy_percent",
+            "engineering_hinge_accuracy_scored",
+            "official_photo_paths"
+          ]
+        },
+        {
+          "path": "qa/viewer-review.json",
+          "keys": [
+            "passed",
+            "sku",
+            "observed_date",
+            "three_revision",
+            "actual_browser_UI_verified",
+            "asset_sha256",
+            "steps",
+            "all_asset_versions_actually_loaded"
+          ]
+        },
+        {
+          "path": "qa/visual-sweep.json",
+          "keys": [
+            "sku",
+            "passed",
+            "asset_sha256",
+            "total_samples",
+            "runs",
+            "surface_crossing_count",
+            "surface_crossings",
+            "maximum_vertex_step_mm"
+          ]
+        }
+      ]
+    }
+  ],
+  "canonical_count": 27,
+  "scene_values_are_synthetic": true
+}

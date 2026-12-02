@@ -1,0 +1,41 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/D646GBB041-v2.blend",
+      "sha256": "f8b14740431bb1b74da7089dc79c3f4590c5188a9598f819e91ca88ab9786721"
+    },
+    {
+      "path": "source/v2/D646GBB041-v2.f3d",
+      "sha256": "19ce6fa56c1513e4a2e2043f4a2e94834b698b5f6ea933667d8ad69a6dfee613"
+    },
+    {
+      "path": "source/v2/D646GBB041-v2.step",
+      "sha256": "e398d84d6dc0143aa7d92788ef3bebc3303b8556085fd6e44bf6fc372880703f"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/D646GBB041-closed.glb",
+      "sha256": "ce4a82b155c4dd7109fa60c43c3fe9eca470eca182aedd201dc7468e53d54ee9"
+    },
+    {
+      "path": "web/D646GBB041-interactive.glb",
+      "sha256": "db21b4ecb692798639236b591448ba9d394b7eee8eeffbd0718abf8c72e4b7d8"
+    },
+    {
+      "path": "web/D646GBB041-open.glb",
+      "sha256": "9ad19f6c6968d6974652e0f1d7c42b15549df2f558bbabacc515454c7f8d04c6"
+    },
+    {
+      "path": "web/D646GBB041-upper-open.glb",
+      "sha256": "32e15cff9b8b6a249e1f60c2d7b85731fd94b9ae95638e0c1bf995fcfd21c9ad"
+    }
+  ],
+  "motion_sha256": "8821e0310ff3194c1996cd625aa145e6f08355ed63c6f71941935340b7ed9313",
+  "original_review_scores": {
+    "closed_score": 93.125,
+    "open_score": 93.125
+  }
+}

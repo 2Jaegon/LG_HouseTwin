@@ -1,0 +1,41 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/M876GBB582-v2.blend",
+      "sha256": "a6c3e93b5e1c106eeab72d9caf933953c209232e187ef8108a2fafc89bf31576"
+    },
+    {
+      "path": "source/v2/M876GBB582-v2.f3d",
+      "sha256": "80fa3389c46ff393b99b4824c9a543c80a6dbd1b3c3dededc62ead8c9e883fe1"
+    },
+    {
+      "path": "source/v2/M876GBB582-v2.step",
+      "sha256": "781ae6663c8615e0077b21e3297f45e81f97809010a0e4197a17cb4aca33e734"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/M876GBB582-closed.glb",
+      "sha256": "601cf2f898e50ee29a34a898fec285f5ff6cd22c72eee71e2890405255d69b80"
+    },
+    {
+      "path": "web/M876GBB582-interactive.glb",
+      "sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c"
+    },
+    {
+      "path": "web/M876GBB582-magic-open.glb",
+      "sha256": "6bc4355845c9a36b65c0c2073f54fd3fe4e177a0bf5b184a4996e281743e4617"
+    },
+    {
+      "path": "web/M876GBB582-open.glb",
+      "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
+    }
+  ],
+  "motion_sha256": "ed8e4afdcb3cdaf71e4c68cd06414bacb20f2d9e7437180b52933f4ca0a44883",
+  "original_review_scores": {
+    "closed_score": 91.25,
+    "open_score": 90.625
+  }
+}

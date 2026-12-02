@@ -169,6 +169,13 @@
         "official_freezer_maximum_deg": null,
         "software_freezer_cap_deg": 110,
         "numeric_factory_linkage_verified": false
+      },
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
       }
     },
     "M876GBB582.AKOR": {
@@ -271,7 +278,14 @@
         "KnockOn on and timed off",
         "Four actual GLB variants switch successfully"
       ],
-      "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "P606GBB092.CKOR": {
       "status": "web_assets_ready_full_browser_review_blocked",
@@ -352,7 +366,14 @@
           "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
         }
       ],
-      "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "A202S.AKOR": {
       "status": "web_assets_ready_full_browser_review_blocked",
@@ -419,7 +440,14 @@
           "sha256": "d468228cb5a63197cf7d1c71b73eab5bcef0526fb6f60b58a3dcd640f0ac3146"
         }
       ],
-      "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "A202W.AKOR": {
       "status": "web_assets_ready_full_browser_review_blocked",
@@ -485,7 +513,14 @@
           "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
         }
       ],
-      "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "B053S14.AKOR": {
       "status": "web_assets_ready_full_browser_review_blocked",
@@ -545,7 +580,14 @@
           "sha256": "d778ad20eafd98ed492e66227e6ad2f78436af6b264d1b7e84806b111b1d02d4"
         }
       ],
-      "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "B053W14.AKOR": {
       "status": "web_assets_ready_full_browser_review_blocked",
@@ -606,7 +648,14 @@
           "sha256": "a0cd533a146c519621466ead9d40ba2105c8df284631ea53e1c15a92c389c957"
         }
       ],
-      "delivery_manifest": "models/lg/refrigerators/B053W14.AKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/B053W14.AKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "B103S14.AKOR": {
       "status": "web_assets_ready_full_browser_review_blocked",
@@ -667,7 +716,14 @@
           "sha256": "b8fe802aaca3943408fdf3ebace4ea426cceaf4b9c25eac6ca70f157b7d43344"
         }
       ],
-      "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json"
+      "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "T876MEE1H1.CKOR": {
       "status": "T876_web_handoff_evidence_gated_review_complete",
@@ -693,6 +749,13 @@
         "production_installation_tested": false,
         "production_deployed": false,
         "review": "models/lg/refrigerators/T876MEE1H1.CKOR/qa/viewer-review.json"
+      },
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
       }
     },
     "D646GBB041.CKOR": {
@@ -720,7 +783,14 @@
         "production_deployed": false,
         "local_zip": "output/lg-fridge-refined-20261202/D646GBB041-web-handoff.zip"
       },
-      "door_and_drawer_sweep_status": "needs_verification"
+      "door_and_drawer_sweep_status": "needs_verification",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "G646GBB031.AKOR": {
       "status": "G031_web_handoff_complete_with_evidence_gated_physical_limits",
@@ -747,6 +817,13 @@
         "production_installation_tested": false,
         "production_deployed": false,
         "local_zip": "output/lg-fridge-refined-20261202/G646GBB031-web-handoff.zip"
+      },
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
       }
     },
     "G646GBB021.AKOR": {
@@ -764,7 +841,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 31,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "G646MEE021.AKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -781,7 +865,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 31,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "D646MEE021.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -798,7 +889,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 22,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "H876GBB111.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -815,7 +913,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 33,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "Q405MEE131.AKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -832,7 +937,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 20,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "S836MDS002.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -849,7 +961,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 19,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "T876MEE012.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -866,7 +985,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 30,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "T876MQQ1H1.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -883,7 +1009,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 33,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "H876GBB011.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -900,7 +1033,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 30,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "Q405MEE133.AKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -917,7 +1057,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 20,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "D646SLL041.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -934,7 +1081,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 23,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "S834MEE111.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -951,7 +1105,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 22,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "M876GBB231.AKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -968,7 +1129,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 36,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "S836MEE022.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -985,7 +1153,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 19,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "M616GBB0M1.AKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -1002,7 +1177,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 29,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     },
     "T873MEE111.CKOR": {
       "status": "developer_handoff_complete_unverified_engineering_separated",
@@ -1019,7 +1201,14 @@
         "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
       ],
       "actual_r160_UI_steps": 32,
-      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "WIP",
+        "delivery_complete": false,
+        "production_connected": false,
+        "site_verified": false
+      }
     }
   },
   "active_model": null,

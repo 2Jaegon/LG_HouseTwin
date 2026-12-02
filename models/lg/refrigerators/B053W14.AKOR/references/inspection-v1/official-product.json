@@ -1,0 +1,138 @@
+{
+  "model": "B053W14",
+  "sku": "B053W14.AKOR",
+  "identity": {
+    "modelId": "MD09848826",
+    "modelName": "B053W14",
+    "salesModelCode": "B053W14",
+    "salesSuffixCode": "AKOR"
+  },
+  "product_url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+  "accessed": "2026-12-02",
+  "product_html_sha256": "cdef6c63b3c41dcfba50360f8cadc693bafb2688ca8e2a4bca11c4435fc26fc3",
+  "fields": [
+    {
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "43"
+    },
+    {
+      "section": "용량",
+      "label": "냉장 용량 (L)",
+      "value": "43"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "443 x 501 x 450"
+    },
+    {
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "16"
+    },
+    {
+      "section": "디자인",
+      "label": "색상",
+      "value": "슈퍼화이트"
+    },
+    {
+      "section": "디자인",
+      "label": "핸들",
+      "value": "포켓 핸들"
+    },
+    {
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "직냉식"
+    },
+    {
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "정속형 컴프레서"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "선반",
+      "value": "O (Plastic)"
+    },
+    {
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+    },
+    {
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+    },
+    {
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SM07005-21016"
+    },
+    {
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-B052S152110"
+    },
+    {
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "4등급"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    },
+    {
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "10.2"
+    },
+    {
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2022-12"
+    },
+    {
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "스타리온인도"
+    },
+    {
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "인도"
+    },
+    {
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+    },
+    {
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777"
+    }
+  ],
+  "gallery_urls": [
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium-interior01.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium-interior02.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium01.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium02.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium03.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium04.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium05.jpg",
+    "https://www.lge.co.kr/kr/images/refrigerators/md09848826/gallery/medium06.jpg"
+  ],
+  "dimension_url": "https://static.lge.co.kr/kr/images/spec/B051W15.akor_2p.jpg",
+  "fresh_exact_page_verified": true,
+  "content_visually_reviewed": false,
+  "full_SKU_identity_verified": true,
+  "product_type": "unknown",
+  "official_type_label": null,
+  "review_scope": "exact identity, installation-type and existing WHD/angle fields; previously accepted gallery/layout retained",
+  "retrieval_date": "2026-12-02"
+}

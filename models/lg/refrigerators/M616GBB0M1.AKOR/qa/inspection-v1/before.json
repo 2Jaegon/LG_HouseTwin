@@ -1,0 +1,45 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/M616GBB0M1-v2.blend",
+      "sha256": "cd57ffa8b22ecef81a115d7f5fdcfa9f34844ef58b80f8efac30e005304a9581"
+    },
+    {
+      "path": "source/v2/M616GBB0M1-v2.f3d",
+      "sha256": "27246b27e2aa6460246987ffc37213ae9e4084a322ba128978abca03034f60bc"
+    },
+    {
+      "path": "source/v2/M616GBB0M1-v2.step",
+      "sha256": "39f1d8b2d08f1a3cc9b08c6a11761b68f345f90388fad4d34a84bee42167156b"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/M616GBB0M1-closed.glb",
+      "sha256": "f4d54ea6573167549fa0fe6065287c98f44c28c03c8e829e2336421b46975a88"
+    },
+    {
+      "path": "web/M616GBB0M1-interactive.glb",
+      "sha256": "d5fa001d03d0f3fb3ebac1f4f884eae93c3693b3ff9cec3f8e8f62f037838af0"
+    },
+    {
+      "path": "web/M616GBB0M1-lower-open.glb",
+      "sha256": "c43059a6f494b8ab907e86079db6ff85dc29b3f194918aa9d65da7833a854301"
+    },
+    {
+      "path": "web/M616GBB0M1-open.glb",
+      "sha256": "fe82084f72a256b684664249cac0881c8925967b3dd86c87e6cd501aed532d5b"
+    },
+    {
+      "path": "web/M616GBB0M1-upper-open.glb",
+      "sha256": "e0a61803147fd86047751eae75f84aa89c5df616f8264466a27ebb5b1169b9ec"
+    }
+  ],
+  "motion_sha256": "134e2acd766987d1915c4f81abca556b9b4b77aeec1b8fadf26cb974614ffca1",
+  "original_review_scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  }
+}

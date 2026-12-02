@@ -1,0 +1,41 @@
+{
+  "sku": "A202W.AKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/A202W-v2.blend",
+      "sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38"
+    },
+    {
+      "path": "source/v2/A202W-v2.f3d",
+      "sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566"
+    },
+    {
+      "path": "source/v2/A202W-v2.step",
+      "sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/A202W-closed.glb",
+      "sha256": "b45fe76bfbc5734950a993a40e7f98016c41cf6b288179f61d41e518f4368a11"
+    },
+    {
+      "path": "web/A202W-drawers-open.glb",
+      "sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8"
+    },
+    {
+      "path": "web/A202W-interactive.glb",
+      "sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
+    },
+    {
+      "path": "web/A202W-open.glb",
+      "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
+    }
+  ],
+  "motion_sha256": "e98f05c605db605b714024309f3e52f09bb8793fad8b017beeeb94b405ed128d",
+  "original_review_scores": {
+    "closed_score": 91.25,
+    "open_score": 90.0
+  }
+}

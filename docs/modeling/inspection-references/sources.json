@@ -1,0 +1,39 @@
+{
+  "documents": [
+    {
+      "file": "docs/modeling/inspection-references/installation-guide.html",
+      "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "sha256": "2679f772e0e409c21a351b8c12d436d043786b8790f6b7b2fafc4f72bf9f0be2",
+      "accessed": "2026-12-02",
+      "status": "reviewed targeted sections; not every linked document",
+      "applicability": "exact family/year/configuration only; not a generic SKU rule"
+    },
+    {
+      "file": "docs/modeling/inspection-references/hinge-principle.html",
+      "url": "https://www.lge.co.kr/story/tech-insight/designlg-fit-and-max",
+      "sha256": "3be45bafe3797de34f6213640b68b4192e7286bcde8dd5aa1433d61734b269f4",
+      "accessed": "2026-12-02",
+      "status": "reviewed targeted sections; not every linked document",
+      "applicability": "exact family/year/configuration only; not a generic SKU rule"
+    },
+    {
+      "file": "docs/modeling/inspection-references/type-comparison.html",
+      "url": "https://www.lge.co.kr/story/buying-guide/choicecrossroad-fit-and-max-refrigerator",
+      "sha256": "86807dacbc1505a29e2acbdb43022c29f5926583695ab1f625e0f0e959cf06a6",
+      "accessed": "2026-12-02",
+      "status": "reviewed targeted sections; not every linked document",
+      "applicability": "exact family/year/configuration only; not a generic SKU rule"
+    },
+    {
+      "file": "docs/modeling/inspection-references/integrated-example.pdf",
+      "url": "https://www.lge.co.kr/kr/ebook/2025/june/Built-In/catImage/580/202506_catalogue_DIOS_Built-In.pdf",
+      "sha256": "bc81c01191e93b015a9c95a0de9943aa631a7f3ccc96004b14a390f0ab608d23",
+      "accessed": "2026-12-02",
+      "status": "reviewed targeted sections; not every linked document",
+      "applicability": "exact family/year/configuration only; not a generic SKU rule"
+    }
+  ],
+  "blog_topics_only": "https://bllap.tistory.com/35",
+  "integrated_example": "Not a selected integrated-panel product; no geometry or rules transferred",
+  "revision_dates": "Web page revision not declared; retrieval date recorded. PDF2025 S/S; example only."
+}

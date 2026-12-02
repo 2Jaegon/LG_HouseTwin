@@ -1,0 +1,37 @@
+{
+  "sku": "B103S14.AKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/B103S14-v2.blend",
+      "sha256": "6379b23b6985ea264ad4289f75e7f2087fc0e0df76c877226edaa454440443a9"
+    },
+    {
+      "path": "source/v2/B103S14-v2.f3d",
+      "sha256": "b1495333df32e10149cba0eb86ca71a2bbcdf2178a1eb5ea2d27ed4c4d8f5b0e"
+    },
+    {
+      "path": "source/v2/B103S14-v2.step",
+      "sha256": "4faf68cd3b062e46fabc4ff45e4ec868b98380c3946799a15be6d005198f6c5b"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/B103S14-closed.glb",
+      "sha256": "0e09aee49b02ff0b8e2a8f8d07b458e2c5a28e7837c67fb683e370e002d5457e"
+    },
+    {
+      "path": "web/B103S14-interactive.glb",
+      "sha256": "514b03a1257086ac5b900a4373265cba24162ccb13b7a65fff64c7355b0bfd29"
+    },
+    {
+      "path": "web/B103S14-open.glb",
+      "sha256": "b8fe802aaca3943408fdf3ebace4ea426cceaf4b9c25eac6ca70f157b7d43344"
+    }
+  ],
+  "motion_sha256": "77c102f69e54edc5e6392379c9bc064b1f3e40480a7617fa26d52d31f9b58614",
+  "original_review_scores": {
+    "closed_score": 91.875,
+    "open_score": 90.0
+  }
+}

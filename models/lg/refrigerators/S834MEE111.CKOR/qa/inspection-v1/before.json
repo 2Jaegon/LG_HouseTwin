@@ -1,0 +1,49 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/S834MEE111-v2.blend",
+      "sha256": "e1d09956a732f80e8aec9b88b555841672785d8dc1b99916c71b63085d0f1410"
+    },
+    {
+      "path": "source/v2/S834MEE111-v2.f3d",
+      "sha256": "73f0da3f1431aa45a8c7f00759c4a165a778cf86d9d04701ad1c1598241705cf"
+    },
+    {
+      "path": "source/v2/S834MEE111-v2.step",
+      "sha256": "3f05656b97ee7259572c282ac9246509c508d6c4ccf6e7d96e86fa0b98c9c19f"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/S834MEE111-closed.glb",
+      "sha256": "694f9605937f6d2abd6fed9ce97a9e04aba8066199d560ee30e270a8c220ea81"
+    },
+    {
+      "path": "web/S834MEE111-interactive.glb",
+      "sha256": "188edd00493846a38be4cd3da90f2c0279df56df145bcc4f9da1bb0538d5e930"
+    },
+    {
+      "path": "web/S834MEE111-left-open.glb",
+      "sha256": "68351b96201f178febc16e06dbf5ed513cfc82f6b39b1b261d20813dff765c26"
+    },
+    {
+      "path": "web/S834MEE111-magic-open.glb",
+      "sha256": "bc949f42fc75bdde411d97ed4e9e3f633b764a5664522eb66b7a2b542eb7e3fb"
+    },
+    {
+      "path": "web/S834MEE111-open.glb",
+      "sha256": "149269311d32b2184574134189fe42ba3ef8d6cf65663db8d7ecff1e16cc5e95"
+    },
+    {
+      "path": "web/S834MEE111-right-open.glb",
+      "sha256": "6370648c81ec5b0e0ce912930169e80008d7e89612cb81d2850c2b92a1450d18"
+    }
+  ],
+  "motion_sha256": "27da5d02ae60b8b65f6321db04fe93cb3f4ca9c66aa71469273a4642c8d0679b",
+  "original_review_scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  }
+}

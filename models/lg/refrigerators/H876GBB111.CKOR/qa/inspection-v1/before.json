@@ -1,0 +1,49 @@
+{
+  "sku": "H876GBB111.CKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/H876GBB111-v2.blend",
+      "sha256": "f436deaf19ef7a4371120937f9c615d0ee487ef52cb55b74096338ef0cde3cf5"
+    },
+    {
+      "path": "source/v2/H876GBB111-v2.f3d",
+      "sha256": "9aac9e8ac5c46e9d37cb9db84e3f8e9416b47a36ebf0033614ff2f607f948d9f"
+    },
+    {
+      "path": "source/v2/H876GBB111-v2.step",
+      "sha256": "74acac4b396ef1160dbdc5e9eb16c122b6cc6153c83c73bd4d86747059a4a8a3"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/H876GBB111-closed.glb",
+      "sha256": "8c0ef179be654fd727c06ef79f6c01e7a7701d8a60a2afd8070f85bfa7e6f4fd"
+    },
+    {
+      "path": "web/H876GBB111-interactive.glb",
+      "sha256": "d294134d12dc985047ecb9bc9628b94cba60311da802cece290f6e28041988f6"
+    },
+    {
+      "path": "web/H876GBB111-lower-open.glb",
+      "sha256": "f648016ffb4a05b6128554e2d86204c391e72381b3e61a269fbe4039d173d2e7"
+    },
+    {
+      "path": "web/H876GBB111-magic-open.glb",
+      "sha256": "0e8a85438c4d9c9568211fd754b4683347dd6712e13ca7caded3fd0e96d93606"
+    },
+    {
+      "path": "web/H876GBB111-open.glb",
+      "sha256": "160a346e81601100479f449f0479430c692789cfc2094af9c8ceee1c3dfcf136"
+    },
+    {
+      "path": "web/H876GBB111-upper-open.glb",
+      "sha256": "580bdfb61863a8c3e3efb6bf8778a2611b5320437728ec84e5bed703dccb145b"
+    }
+  ],
+  "motion_sha256": "c3673feea7973bc6d0a821fa1310bb6d48859132293e834b9b906cb62f135451",
+  "original_review_scores": {
+    "closed_score": 93.75,
+    "open_score": 91.25
+  }
+}

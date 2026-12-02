@@ -1,0 +1,37 @@
+{
+  "sku": "B053W14.AKOR",
+  "base_commit": "648ef04e76ee7cab3c2499d621307281cbf0ed8a",
+  "source_files": [
+    {
+      "path": "source/v2/B053W14-v2.blend",
+      "sha256": "ee1cea19d461a4ac653caaa5c01f4a86b6d61825b9384709cdcd8a582e249322"
+    },
+    {
+      "path": "source/v2/B053W14-v2.f3d",
+      "sha256": "72c3bf4878a6dd30abdacdb0a7495d0834886b68007470cbf223362465ed1af3"
+    },
+    {
+      "path": "source/v2/B053W14-v2.step",
+      "sha256": "1a61a8ac07cf90b13b0905084631873dccff8ee5955d6f88f951c9ca7881f81b"
+    }
+  ],
+  "assets": [
+    {
+      "path": "web/B053W14-closed.glb",
+      "sha256": "61b4ba417e692f34a0e20f66d0809b8f9d92c2d8ec33a3149f05e0b7c1fa7b1e"
+    },
+    {
+      "path": "web/B053W14-interactive.glb",
+      "sha256": "c46cd035991929916d65f44eb3b879e9a283c8c089771fab08e0021343ea347c"
+    },
+    {
+      "path": "web/B053W14-open.glb",
+      "sha256": "a0cd533a146c519621466ead9d40ba2105c8df284631ea53e1c15a92c389c957"
+    }
+  ],
+  "motion_sha256": "2623ed36084de369beb371c4aa3122ca37edacc4c97b691d1790ee0080082ac9",
+  "original_review_scores": {
+    "closed_score": 91.875,
+    "open_score": 90.0
+  }
+}
