@@ -962,7 +962,7 @@
   {
    "family_id": "BEI3AMB4-E",
    "order": 7,
-   "status": "대기",
+   "status": "완료",
    "skus": [
     {
      "sku": "BEI3AMB4E",
@@ -1052,7 +1052,38 @@
      "pdp_url": "https://www.lge.co.kr/product/electric-ranges/bei3amb4e?modelId=MD10630836&pdpType=PURCHASE"
     }
    ],
-   "notes": "프레임 때문에 BEI3QH-E geometry를 그대로 쓸 수 없다. 프레임 부품을 추가한다. 근거가 약한 그룹이라 뒤쪽에 둠."
+   "notes": "프레임 때문에 BEI3QH-E geometry를 그대로 쓸 수 없다. 프레임 부품을 추가한다. 근거가 약한 그룹이라 뒤쪽에 둠.",
+   "result": {
+    "completed_at": "2026-12-03",
+    "version": "v01",
+    "family_dir": "models/lg/induction/BEI3AMB4-E",
+    "dimension_max_dev_mm": 0.05,
+    "installation_tests": "SKU당 25건, 기대 결과 16항목 모두 일치",
+    "appearance": {
+     "BEI3AMB4E": 90
+    },
+    "web_check": "브라우저 검수 생략: 프레임이 제품 외형 575×515 안(유리 둘레 11.5 mm)에 있고 높이도 유리 윗면 4 mm 를 넘지 않아 외형·본체·타공·높이·간격이 BEI3AMBL-OE(= BEI3AN-E 설치 구성)와 같음, 설명서에 프레임 설치 조건 없음. inspect 단계 GLB 검사로 대신 (qa/web-check.json)",
+    "replaces_file": {
+     "BEI3AMB4E": "BEI3A-framed-b19-5720fd.glb (BEI3ASB4E 와 공유, 지우지 않음. file 만 교체, variant BEI3AMB4E.AKOR 그대로)"
+    },
+    "frame": {
+     "w_mm": 11.5,
+     "top_h_mm": 4,
+     "edge_h_mm": 2.0,
+     "outer_corner_r_mm": 8.5,
+     "inner_corner": "각짐",
+     "glass_inside_mm": "552 × 492",
+     "outer_includes_frame": "예 (설명서 규격 '제품' 575×515 = 사진 프레임 바깥 외곽 비 1.117)",
+     "basis": "모두 사진 추정 (설명서 M909 #topic_9·11·17·18·34·사양표에 프레임 치수 없음). 폭은 m01 네 변 색 경계(11.0~12.1), 비탈은 m01 모서리 45° 맞댐선·네 면 색 차이 + m05 정면 띠 픽셀(내려감 약 2.2·세로 면 약 2.0~2.5), 바깥 모서리는 BEI3AMBLOE 대비 원호 맞춤 비율(1.28~1.37 × 6.5), 재질은 PDP 이미지 설명 '금속성 테두리'",
+     "how_to_reuse": "geometry-spec parts.glass_frame 을 그대로 복사하면 fusion_build.py 가 유리를 줄이고 GlassFrame 을 만든다. build-config materials.base.frame_metal·parts.GlassFrame 도 복사"
+    },
+    "geometry": "BEI3AMBL-OE 유리(미라듀어)·본체·인쇄 구성 + 금속 프레임. 인쇄 좌표는 이 SKU 사진에 1차 맞춤(x 0.9894·+2.97, y 0.9903·+2.58, BEI3AMBLOE 사진도 같은 0.99배), 회색·선 폭은 같은 축척(1.06 px/mm) 대비로 맞춤, 제작사 마크(SCHOTT CERAN® Miradur) 추가",
+    "shared_script_change": "fusion_build.py 선택 부품 glass_frame, qa_family.py 제품 외형 = 유리 ∪ 프레임 (be89392, 앞 8개 모델 --out 회귀 같음)",
+    "zips": [
+     "_local/dist/HouseTwin-LG-Induction-BEI3AMB4-E-web-v01.zip",
+     "_local/dist/HouseTwin-LG-Induction-BEI3AMB4-E-source-v01.zip"
+    ]
+   }
   },
   {
    "family_id": "BEF3AMB4-E",
