@@ -1,0 +1,95 @@
+{
+ "PDP": {
+  "kind": "제품 상세 사양표",
+  "publisher": "LG전자 LGE.COM",
+  "checked_at": "2026-11-30",
+  "local_copy": "_local/lge/html/<sku>.html (2026-12-02 다시 읽음)",
+  "urls": {
+   "BEI3QEBLOE": "https://www.lge.co.kr/product/electric-ranges/bei3qebloe?modelId=MD10630843&pdpType=PURCHASE",
+   "BEI3QMBLOE": "https://www.lge.co.kr/product/electric-ranges/bei3qmbloe?modelId=MD10630844&pdpType=PURCHASE",
+   "BEI3HRBLE": "https://www.lge.co.kr/product/electric-ranges/bei3hrble?modelId=MD10666831&pdpType=PURCHASE",
+   "BEI3HSBLE": "https://www.lge.co.kr/product/electric-ranges/bei3hsble?modelId=MD10666826&pdpType=PURCHASE"
+  },
+  "fields": [
+   "크기/무게 > 제품 크기 (WXHXD,mm) = 575 x 59 x 515",
+   "크기/무게 > 싱크대 타공치수 (W X H X D)(mm) = 560 x 65 x 480",
+   "고지정보 > 정격전압 = 220V / 60Hz",
+   "고지정보 > 소비전력 (W) = 3,400"
+  ],
+  "applies_to": [
+   "BEI3QEBLOE",
+   "BEI3QMBLOE",
+   "BEI3HRBLE",
+   "BEI3HSBLE"
+  ]
+ },
+ "M1": {
+  "kind": "제품 사용설명서 (온라인, 한글)",
+  "publisher": "LG전자 고객지원",
+  "document": "MFL71922911",
+  "manual_code": "OLM",
+  "date": "2026.07.03",
+  "checked_at": "2026-12-02",
+  "url": "http://gscs-manual.lge.com/CVZ/MFL71922911/ko-kr/main.html",
+  "listed_for": [
+   "BEI3QEBLOE",
+   "BEI3QMBLOE",
+   "BEI3HRBLE",
+   "BEI3HSBLE"
+  ],
+  "list_api": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual",
+  "applies_pattern": "BEI3QEBL**·BEI3QMBL**·BEI3QRBL** 칸(QE·QM)과 BEI3H****(BEI3HK*** 제외) 칸(HR·HS). 규격표(#topic_35)는 두 칸이 따로 있으나 외형·매입·타공·최대 소비 전력이 같고 좌측 버너 터보만 다르다. 설치 표(#topic_9) b·c 는 BEI3QE/QM/QR·BEI3H****(HK 제외) 한 칸, d·e 는 BEI3Q*****·BEI3H**** 한 칸. 케이스 목록(#topic_11·#topic_12)도 한 칸. 같은 설명서의 BEI3QK****·BEI3HK*** 칸(580×520, 케이스 AD)은 쓰지 않음",
+  "local_copy": "_local/lge/manuals/MFL71922911/topics/topic_N.html",
+  "topics": {
+   "topic_9": {
+    "title": "전기레인지 설치하기",
+    "topic_id": "t_00184035_r2",
+    "figures": [
+     "res/fig/t_00184035_r2/installation1.svg",
+     "res/fig/t_00184035_r2/installation2.svg",
+     "res/fig/t_00184035_r2/installation3.svg",
+     "res/fig/t_00184035_r2/installation4.png"
+    ],
+    "figure_note": "M1 그림 t_00184035_r2 의 글자는 윤곽선(path)이라 텍스트로 읽지 못했다(2026-12-02 웹에서 읽기만 함, 파일 저장 안 함). BEI3AN 설명서(MFL71922909) 그림 t_00139383_r12(_local 보관)와 대조해 파일 크기(약 625k·558k자 / 625,222·558,377 바이트), installation2 번호 원 위치(약 54,74 · 161,52), installation3 viewBox(93.6×99.9)·번호 원 위치(약 28.5,63.1 · 84.9,53.7)가 같아 같은 그림으로 보고 그 판독값을 옮겼다"
+   },
+   "topic_35": {
+    "title": "제품 규격 정보",
+    "topic_id": "t_00184043_r2"
+   },
+   "topic_11": {
+    "title": "프리스탠딩 케이스 설치하기",
+    "topic_id": "t_00184036_r3"
+   },
+   "topic_12": {
+    "title": "케이스 부속품",
+    "topic_id": "t_00184037_r2"
+   },
+   "topic_18": {
+    "title": "전기레인지 (각 부 명칭 및 기능)",
+    "topic_id": "t_00184038_r3"
+   },
+   "topic_8": {
+    "title": "설치할 때 알아두기",
+    "topic_id": "t_00045772_r4"
+   },
+   "topic_2": {
+    "title": "제품을 설치할 때",
+    "topic_id": "t_00152691_r4"
+   },
+   "topic_10": {
+    "title": "접지할 때 알아두기",
+    "topic_id": "t_00046318_r3"
+   }
+  },
+  "page_note": "온라인 설명서라 쪽 번호가 없다. 위치는 topic 주소(#topic_N)와 그림 파일명으로 남긴다."
+ },
+ "G1": {
+  "kind": "전기레인지 설치 가이드 (공통)",
+  "publisher": "LG전자 LGE.COM",
+  "checked_at": "2026-12-02",
+  "url": "https://www.lge.co.kr/story/user-guide/electric-ranges-install-guide",
+  "applies_pattern": "'빌트인 (화이트 상판)' 항목은 BEI3W*** · BEF3W*** 로 적혀 있다",
+  "checked_at_note": "BEI3AN-E 작업(2026-11-30) 때 확인한 내용. 이번에 다시 받지 않았다",
+  "applicability": "확인 필요 — 모델 표기가 BEI3QE·QM·HR·HS 와 글자 그대로 맞지 않는다. 그래서 설치 규칙으로 쓰지 않고 대조용으로만 남긴다."
+ }
+}
