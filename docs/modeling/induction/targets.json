@@ -484,7 +484,34 @@
    "family_id": "BEI3QH-E",
    "family_id_note": "공통 접두 BEI3 + 시리즈 QE·QM(Q 계열)·HR·HS(H 계열) + 접미 E. 이름 규칙: 시리즈 첫 글자를 합친 QH",
    "order": 4,
-   "status": "대기",
+   "status": "완료",
+   "result": {
+    "completed_at": "2026-12-02",
+    "version": "v01",
+    "family_dir": "models/lg/induction/BEI3QH-E",
+    "dimension_max_dev_mm": 0.05,
+    "installation_tests": "SKU당 25건, 기대 결과 16항목 모두 일치 (프리스탠딩 다른 모델용 시험은 HZ6085AD)",
+    "appearance": {
+     "BEI3QEBLOE": 90,
+     "BEI3QMBLOE": 90,
+     "BEI3HRBLE": 90,
+     "BEI3HSBLE": 90
+    },
+    "web_check": "브라우저 검수 생략(설치 구성 BEI3AN-E와 같음: 같은 M911 설치 그림·본체·타공·간격, 케이스 이름만 AA). variant 부위가 유리 전체인 점은 jiye viewer.js loadVariant 코드 읽기로 확인. GLB 검사로 대신",
+    "replaces_file": {
+     "BEI3QEBLOE": "BEI3QE-QM-b25-5d7e14.glb (QE·QM 두 키만 공유)",
+     "BEI3QMBLOE": "BEI3QE-QM-b25-5d7e14.glb",
+     "BEI3HRBLE": "BEI3HR-batch08-7a2c05.glb (variant 새로 넣음)",
+     "BEI3HSBLE": "BEI3HS-batch08-703eb6.glb (variant 새로 넣음)"
+    },
+    "group_split": "나누지 않음. 유리 제작사 마크(eurokera·SCHOTT CERAN·없음)만 SKU별로 달라 공용 인쇄에서 뺌(geometry-spec maker_mark)",
+    "shared_script_change": "fusion_build(한 장 유리, glass_corner_radius), blender_render_qa(variant 부위 자동), qa_family(한 장 유리 깊이, 케이스 AA↔AD, photos.per_sku), run_family(photos.per_sku). 기존 4개 그룹 다시 만들어 결과 같음",
+    "zips": [
+     "_local/dist/HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip",
+     "_local/dist/HouseTwin-LG-Induction-BEI3QH-E-source-v01.zip"
+    ],
+    "commits": "8e74763 tools(한 장 유리·SKU별 사진·케이스 AA/AD), 433c182 docs(입력), 18ae446 tools(모서리 둥글기), eb5b099 model, a6921b2 qa, 7dd2e4b release"
+   },
    "skus": [
     {
      "sku": "BEI3QEBLOE",
@@ -1219,8 +1246,9 @@
   "done": [
    "BEI3HK-E",
    "BEI3QK-OE",
-   "BEF3ANHL-E"
+   "BEF3ANHL-E",
+   "BEI3QH-E"
   ],
-  "next": "BEI3QH-E"
+  "next": "BEI3A-LOE"
  }
 }
