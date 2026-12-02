@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "T876MEE012.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "4c9b87eb09075f6e46cf14dde749d38d68be85d8052eff611a085666096a3c13",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 38,
+  "mesh_count": 38,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

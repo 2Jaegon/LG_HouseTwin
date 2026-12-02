@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "H876GBB011.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "0a3e1ebf1a291b0f9111c627dcc2c7cb1126a9360e88939620ca89370e473b61",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 38,
+  "mesh_count": 38,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

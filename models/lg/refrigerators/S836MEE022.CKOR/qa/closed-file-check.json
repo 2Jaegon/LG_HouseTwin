@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "S836MEE022.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "c57195bcf5cb834027c6452e3c1ce842f6a973c6a5d10bb23d9432340c3f76a0",
+  "closed_whd_m": [
+    0.9129999876022339,
+    1.7899999618530273,
+    0.9129999876022339
+  ],
+  "shared_parts_checked": 34,
+  "mesh_count": 34,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

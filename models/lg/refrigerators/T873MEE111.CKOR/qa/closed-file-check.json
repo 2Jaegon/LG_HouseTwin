@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "T873MEE111.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "885a21122c88777ee0f69f1e2696a33bdbf939442096a84f2721d8b72bb33e77",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 40,
+  "mesh_count": 40,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

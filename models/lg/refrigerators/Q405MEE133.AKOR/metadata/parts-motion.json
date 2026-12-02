@@ -1,0 +1,430 @@
+{
+  "sku": "Q405MEE133.AKOR",
+  "model": "Q405MEE133",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "retained_original_parts": {
+    "BodyCaseReused": [
+      [
+        -348.49999999999994,
+        -281.99999999999994,
+        15.0
+      ],
+      [
+        348.49999999999994,
+        348.00000000000006,
+        1835.0
+      ]
+    ],
+    "LowerSeal": [
+      [
+        -344.9857142857143,
+        -287.0,
+        24.52551020408167
+      ],
+      [
+        344.9857142857143,
+        -282.0,
+        761.9744897959183
+      ]
+    ],
+    "LowerDoorBack": [
+      [
+        -347.3285714285714,
+        -343.00000000000006,
+        22.000000000000032
+      ],
+      [
+        347.3285714285714,
+        -284.0,
+        764.4999999999999
+      ]
+    ],
+    "LowerGlassPanel": [
+      [
+        -345.57142857142856,
+        -348.0,
+        23.515306122449
+      ],
+      [
+        345.57142857142856,
+        -343.0,
+        762.9846938775512
+      ]
+    ],
+    "UpperSeal": [
+      [
+        -344.98571428571427,
+        -287.0,
+        807.4882075471701
+      ],
+      [
+        344.98571428571427,
+        -282.0,
+        1857.5117924528306
+      ]
+    ],
+    "UpperDoorBack": [
+      [
+        -347.32857142857137,
+        -343.00000000000006,
+        805.0000000000002
+      ],
+      [
+        347.32857142857137,
+        -284.0,
+        1860.0000000000002
+      ]
+    ],
+    "UpperGlassPanel": [
+      [
+        -345.5714285714285,
+        -348.0,
+        806.4929245283022
+      ],
+      [
+        345.5714285714285,
+        -343.0,
+        1858.5070754716983
+      ]
+    ],
+    "PocketBack": [
+      [
+        -346.1571428571429,
+        -307.50000000000006,
+        764.5
+      ],
+      [
+        346.1571428571429,
+        -304.50000000000006,
+        804.0581395348836
+      ]
+    ],
+    "PocketUpperLip": [
+      [
+        -346.1571428571429,
+        -344.0000000000001,
+        799.8197674418604
+      ],
+      [
+        346.1571428571429,
+        -320.00000000000006,
+        804.5290697674419
+      ]
+    ],
+    "PocketLowerLip": [
+      [
+        -346.1571428571429,
+        -344.0000000000001,
+        764.5
+      ],
+      [
+        346.1571428571429,
+        -320.00000000000006,
+        769.2093023255813
+      ]
+    ],
+    "PocketEnd_-1": [
+      [
+        -346.1571428571429,
+        -344.00000000000006,
+        767.3255813953488
+      ],
+      [
+        -334.4428571428572,
+        -304.0,
+        801.2325581395348
+      ]
+    ],
+    "MidHinge_-1": [
+      [
+        -334.4428571428572,
+        -320.0,
+        794.6395348837209
+      ],
+      [
+        -311.01428571428573,
+        -290.00000000000006,
+        798.406976744186
+      ]
+    ],
+    "Foot_-1_-303": [
+      [
+        -330.92857142857144,
+        -325.3491124260355,
+        0.0
+      ],
+      [
+        -300.47142857142853,
+        -298.57988165680473,
+        15.0
+      ]
+    ],
+    "Foot_-1_303": [
+      [
+        -330.92857142857144,
+        298.57988165680473,
+        0.0
+      ],
+      [
+        -300.47142857142853,
+        325.3491124260355,
+        15.0
+      ]
+    ],
+    "PocketEnd_1": [
+      [
+        334.4428571428572,
+        -344.00000000000006,
+        767.3255813953488
+      ],
+      [
+        346.1571428571429,
+        -304.0,
+        801.2325581395348
+      ]
+    ],
+    "MidHinge_1": [
+      [
+        311.01428571428573,
+        -320.0,
+        794.6395348837209
+      ],
+      [
+        334.4428571428572,
+        -290.00000000000006,
+        798.406976744186
+      ]
+    ],
+    "Foot_1_-303": [
+      [
+        300.47142857142853,
+        -325.3491124260355,
+        0.0
+      ],
+      [
+        330.92857142857144,
+        -298.57988165680473,
+        15.0
+      ]
+    ],
+    "Foot_1_303": [
+      [
+        300.47142857142853,
+        298.57988165680473,
+        0.0
+      ],
+      [
+        330.92857142857144,
+        325.3491124260355,
+        15.0
+      ]
+    ],
+    "LowerHinge": [
+      [
+        298.12857142857143,
+        -330.4970414201183,
+        15.0
+      ],
+      [
+        337.9571428571428,
+        -291.3727810650887,
+        22.0
+      ]
+    ],
+    "SideCoverRib_-1_125": [
+      [
+        -348.5,
+        198.71005917159763,
+        124.0
+      ],
+      [
+        -347.91428571428577,
+        311.96449704142015,
+        126.0
+      ]
+    ],
+    "SideCoverRib_-1_175": [
+      [
+        -348.5,
+        198.71005917159763,
+        174.0
+      ],
+      [
+        -347.91428571428577,
+        311.96449704142015,
+        176.0
+      ]
+    ],
+    "SideCoverRib_-1_225": [
+      [
+        -348.5,
+        198.71005917159763,
+        224.0
+      ],
+      [
+        -347.91428571428577,
+        311.96449704142015,
+        226.0
+      ]
+    ],
+    "SideCoverRib_1_125": [
+      [
+        347.91428571428577,
+        198.71005917159763,
+        124.0
+      ],
+      [
+        348.5,
+        311.96449704142015,
+        126.0
+      ]
+    ],
+    "SideCoverRib_1_175": [
+      [
+        347.91428571428577,
+        198.71005917159763,
+        174.0
+      ],
+      [
+        348.5,
+        311.96449704142015,
+        176.0
+      ]
+    ],
+    "SideCoverRib_1_225": [
+      [
+        347.91428571428577,
+        198.71005917159763,
+        224.0
+      ],
+      [
+        348.5,
+        311.96449704142015,
+        226.0
+      ]
+    ]
+  },
+  "hinges": {
+    "door_upper_right": {
+      "pivot_mm": [
+        348.5,
+        -343,
+        805
+      ],
+      "sign": 1,
+      "parent": null,
+      "max_deg": 120,
+      "pose_deg": 120,
+      "official_max_deg": null,
+      "range_status": "temporary visualization cap; exact official maximum unconfirmed",
+      "baseline": [
+        "UpperSeal",
+        "UpperDoorBack",
+        "UpperGlassPanel"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        0.34850001335144043,
+        0.8050000667572021,
+        0.34300002455711365
+      ]
+    },
+    "door_lower_right": {
+      "pivot_mm": [
+        348.5,
+        -343,
+        22
+      ],
+      "sign": 1,
+      "parent": null,
+      "max_deg": 120,
+      "pose_deg": 120,
+      "official_max_deg": null,
+      "range_status": "temporary visualization cap; exact official maximum unconfirmed",
+      "baseline": [
+        "LowerSeal",
+        "LowerDoorBack",
+        "LowerGlassPanel"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        0.34850001335144043,
+        0.02200000174343586,
+        0.34300002455711365
+      ]
+    }
+  },
+  "drawers": {},
+  "auxiliaries": {},
+  "parts": [],
+  "editable_graphics": [],
+  "clip_count": 0,
+  "folding_shelf": {
+    "available": false,
+    "node": null,
+    "slide_mm": 0,
+    "stages": 0,
+    "status": "absent"
+  },
+  "configuration": {
+    "sku": "Q405MEE133.AKOR",
+    "model": "Q405MEE133",
+    "whd": [
+      697,
+      1860,
+      696
+    ],
+    "upper_official_max_deg": null,
+    "magic_count": 0,
+    "fold": false,
+    "finish": "메탈",
+    "color": "오브제컬렉션 베이지",
+    "metal_back": false,
+    "product_url": "https://www.lge.co.kr/product/refrigerators/q405mee133",
+    "gallery": [
+      "references/gallery/00_medium-interior01.jpg",
+      "references/gallery/01_medium01.jpg",
+      "references/gallery/02_medium02.jpg",
+      "references/gallery/03_medium03.jpg",
+      "references/gallery/04_medium04.jpg",
+      "references/gallery/05_medium05.jpg",
+      "references/gallery/06_medium06.jpg",
+      "references/gallery/07_medium07.jpg",
+      "references/gallery/08_medium08.jpg",
+      "references/gallery/09_medium09.jpg",
+      "references/gallery/10_q405mee133.akor_2p.jpg"
+    ]
+  },
+  "coordinate_system": "m Y-up +Z-front floor-center scale1",
+  "motion_usage": {
+    "purpose": "visualization_only",
+    "installation_eligible": false
+  },
+  "asset_kinds": [
+    "closed"
+  ],
+  "source_scope": "Own preserved source meshes/history continued; all unmeasured details/axes/travel estimated; not factory linkage or full parametric manufacturing CAD"
+}

@@ -1,0 +1,627 @@
+{
+  "sku": "M876GBB231.AKOR",
+  "model": "M876GBB231",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    918
+  ],
+  "retained_original_parts": {
+    "BodyCase": [
+      [
+        -457.0,
+        -349.00000000000006,
+        27.0
+      ],
+      [
+        457.0,
+        459.00000000000006,
+        1840
+      ]
+    ],
+    "TopCap": [
+      [
+        -442.0,
+        -364.5,
+        1740.0
+      ],
+      [
+        442.0,
+        -309.5,
+        1856.0
+      ]
+    ],
+    "Upper-1Frame": [
+      [
+        -455.50000000000006,
+        -457.2,
+        857.0
+      ],
+      [
+        -2.5,
+        -360,
+        1860.0
+      ]
+    ],
+    "Upper-1Panel": [
+      [
+        -455.50000000000006,
+        -459.00000000000006,
+        857.0
+      ],
+      [
+        -2.5,
+        -457.20000000000005,
+        1860.0
+      ]
+    ],
+    "Lower-1Frame": [
+      [
+        -455.50000000000006,
+        -457.2,
+        27.0
+      ],
+      [
+        -2.5,
+        -360,
+        815.0
+      ]
+    ],
+    "Lower-1Panel": [
+      [
+        -455.50000000000006,
+        -459.00000000000006,
+        27.0
+      ],
+      [
+        -2.5,
+        -457.20000000000005,
+        815.0
+      ]
+    ],
+    "Upper1Frame": [
+      [
+        2.5,
+        -457.2,
+        857.0
+      ],
+      [
+        455.50000000000006,
+        -360,
+        1860.0
+      ]
+    ],
+    "Upper1Panel": [
+      [
+        2.5,
+        -459.00000000000006,
+        857.0
+      ],
+      [
+        455.50000000000006,
+        -457.20000000000005,
+        1860.0
+      ]
+    ],
+    "Lower1Frame": [
+      [
+        2.5,
+        -457.2,
+        27.0
+      ],
+      [
+        455.50000000000006,
+        -360,
+        815.0
+      ]
+    ],
+    "Lower1Panel": [
+      [
+        2.5,
+        -459.00000000000006,
+        27.0
+      ],
+      [
+        455.50000000000006,
+        -457.20000000000005,
+        815.0
+      ]
+    ],
+    "HandlePocket0": [
+      [
+        -452.50000000000006,
+        -430.00000000000006,
+        815.0
+      ],
+      [
+        452.50000000000006,
+        -349.00000000000006,
+        857.0
+      ]
+    ],
+    "HandleLowerLip0": [
+      [
+        -452.50000000000006,
+        -459.00000000000006,
+        811.0
+      ],
+      [
+        452.50000000000006,
+        -432.0,
+        815.0
+      ]
+    ],
+    "HingePlate0_-1": [
+      [
+        -434.5,
+        -450.00000000000006,
+        849.0
+      ],
+      [
+        -380.50000000000006,
+        -432.0000000000001,
+        852.0
+      ]
+    ],
+    "HingePin0_-1": [
+      [
+        -422.5,
+        -445.00000000000006,
+        847.0
+      ],
+      [
+        -414.5,
+        -437.0000000000001,
+        854.0
+      ]
+    ],
+    "HingePlate0_1": [
+      [
+        380.5,
+        -450.00000000000006,
+        849.0
+      ],
+      [
+        434.49999999999994,
+        -432.0000000000001,
+        852.0
+      ]
+    ],
+    "HingePin0_1": [
+      [
+        414.5,
+        -445.00000000000006,
+        847.0
+      ],
+      [
+        422.5,
+        -437.0000000000001,
+        854.0
+      ]
+    ],
+    "Foot-1_-1": [
+      [
+        -437.0,
+        -423.0000000000001,
+        0.0
+      ],
+      [
+        -413.0,
+        -399.00000000000006,
+        27.0
+      ]
+    ],
+    "Foot-1_1": [
+      [
+        -437.0,
+        399.00000000000006,
+        0.0
+      ],
+      [
+        -413.0,
+        423.0000000000001,
+        27.0
+      ]
+    ],
+    "Foot1_-1": [
+      [
+        413.0,
+        -423.0000000000001,
+        0.0
+      ],
+      [
+        437.0,
+        -399.00000000000006,
+        27.0
+      ]
+    ],
+    "Foot1_1": [
+      [
+        413.0,
+        399.00000000000006,
+        0.0
+      ],
+      [
+        437.0,
+        423.0000000000001,
+        27.0
+      ]
+    ]
+  },
+  "hinges": {
+    "door_upper_left": {
+      "pivot_mm": [
+        -430,
+        -441,
+        857.0
+      ],
+      "parent": null,
+      "sign": -1,
+      "max_deg": 135,
+      "pose_deg": 135,
+      "official_max_deg": 135,
+      "range_status": "official refrigerator compartment135",
+      "baseline": [
+        "Upper-1Frame"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0,
+        "source": "authored display proxy, not measured"
+      },
+      "evidence": {
+        "max_category": "official_spec",
+        "max_source": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        -0.4300000071525574,
+        0.8570000529289246,
+        0.4410000145435333
+      ]
+    },
+    "door_lower_left": {
+      "pivot_mm": [
+        -430,
+        -441,
+        27.0
+      ],
+      "parent": null,
+      "sign": -1,
+      "max_deg": 110,
+      "pose_deg": 110,
+      "official_max_deg": null,
+      "range_status": "temporary135 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0,
+        "source": "authored display proxy, not measured"
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        -0.4300000071525574,
+        0.027000000700354576,
+        0.4410000145435333
+      ]
+    },
+    "door_upper_right": {
+      "pivot_mm": [
+        430,
+        -441,
+        857.0
+      ],
+      "parent": null,
+      "sign": 1,
+      "max_deg": 135,
+      "pose_deg": 135,
+      "official_max_deg": 135,
+      "range_status": "official refrigerator compartment135",
+      "baseline": [
+        "Upper1Frame"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0,
+        "source": "authored display proxy, not measured"
+      },
+      "evidence": {
+        "max_category": "official_spec",
+        "max_source": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        0.4300000071525574,
+        0.8570000529289246,
+        0.4410000145435333
+      ]
+    },
+    "door_lower_right": {
+      "pivot_mm": [
+        430,
+        -441,
+        27.0
+      ],
+      "parent": null,
+      "sign": 1,
+      "max_deg": 110,
+      "pose_deg": 110,
+      "official_max_deg": null,
+      "range_status": "temporary135 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "Lower1Frame",
+        "Lower1Panel"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0,
+        "source": "authored display proxy, not measured"
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        0.4300000071525574,
+        0.027000000700354576,
+        0.4410000145435333
+      ]
+    },
+    "door_magic_right": {
+      "pivot_mm": [
+        448,
+        -453,
+        857.0
+      ],
+      "parent": "door_upper_right",
+      "sign": 1,
+      "max_deg": 110,
+      "pose_deg": 100,
+      "official_max_deg": null,
+      "range_status": "temporary110 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "Upper1Panel"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0,
+        "source": "authored display proxy, not measured"
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        0.018000006675720215,
+        0.0,
+        0.01199999451637268
+      ]
+    },
+    "door_magic_left": {
+      "pivot_mm": [
+        -448,
+        -453,
+        857.0
+      ],
+      "parent": "door_upper_left",
+      "sign": -1,
+      "max_deg": 110,
+      "pose_deg": 100,
+      "official_max_deg": null,
+      "range_status": "temporary110 software cap; manufacturer maximum unconfirmed",
+      "baseline": [
+        "Upper-1Panel"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0,
+        "source": "authored display proxy, not measured"
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        -0.018000006675720215,
+        0.0,
+        0.01199999451637268
+      ]
+    }
+  },
+  "drawers": {},
+  "auxiliaries": {
+    "mullion_fold": {
+      "position_mm": [
+        -8,
+        -348,
+        889.4245689655172
+      ],
+      "parent": "door_upper_left",
+      "kind": "rotation",
+      "axis": 2,
+      "end": 70
+    },
+    "fold_shelf": {
+      "position_mm": [
+        0,
+        0,
+        0
+      ],
+      "parent": null,
+      "kind": "translation",
+      "axis": 1,
+      "end": 210
+    }
+  },
+  "parts": [
+    {
+      "id": "upper_control_header",
+      "lo": [
+        -418,
+        -352,
+        1809.2015086206898
+      ],
+      "hi": [
+        418,
+        -340,
+        1845.9493534482758
+      ],
+      "material": "screen",
+      "parent": null,
+      "bevel_mm": 0.6,
+      "scope": "exterior"
+    },
+    {
+      "id": "right_portal_latch",
+      "lo": [
+        21,
+        -421,
+        876.4547413793103
+      ],
+      "hi": [
+        39,
+        -413,
+        899.1519396551724
+      ],
+      "material": "dark",
+      "parent": "door_upper_right",
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    },
+    {
+      "id": "individual_grip_upper_left",
+      "lo": [
+        -395,
+        -457,
+        853.7692307692307
+      ],
+      "hi": [
+        -35,
+        -428,
+        857.0
+      ],
+      "material": "dark",
+      "parent": "door_upper_left",
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    },
+    {
+      "id": "individual_grip_upper_right",
+      "lo": [
+        35,
+        -457,
+        853.7692307692307
+      ],
+      "hi": [
+        395,
+        -428,
+        857.0
+      ],
+      "material": "dark",
+      "parent": "door_upper_right",
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    },
+    {
+      "id": "individual_grip_lower_left",
+      "lo": [
+        -395,
+        -457,
+        810.9693094629156
+      ],
+      "hi": [
+        -35,
+        -428,
+        815.0
+      ],
+      "material": "dark",
+      "parent": "door_lower_left",
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    },
+    {
+      "id": "individual_grip_lower_right",
+      "lo": [
+        35,
+        -457,
+        810.9693094629156
+      ],
+      "hi": [
+        395,
+        -428,
+        815.0
+      ],
+      "material": "dark",
+      "parent": "door_lower_right",
+      "bevel_mm": 0.5,
+      "scope": "exterior"
+    }
+  ],
+  "editable_graphics": [],
+  "clip_count": 0,
+  "folding_shelf": {
+    "available": true,
+    "node": "fold_shelf",
+    "slide_mm": 210,
+    "stages": 1,
+    "status": "one-stage style; travel estimated"
+  },
+  "configuration": {
+    "sku": "M876GBB231.AKOR",
+    "model": "M876GBB231",
+    "whd": [
+      914,
+      1860,
+      918
+    ],
+    "upper_official_max_deg": 135,
+    "magic_count": 2,
+    "fold": true,
+    "finish": "글라스",
+    "color": "오브제컬렉션 베이지 / 베이지",
+    "metal_back": false,
+    "product_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+    "gallery": [
+      "references/gallery/00_medium-interior01.jpg",
+      "references/gallery/01_medium01.jpg",
+      "references/gallery/02_medium02.jpg",
+      "references/gallery/03_medium03.jpg",
+      "references/gallery/04_medium04.jpg",
+      "references/gallery/05_medium05.jpg",
+      "references/gallery/06_medium06.jpg",
+      "references/gallery/07_medium07.jpg",
+      "references/gallery/08_medium08.jpg",
+      "references/gallery/09_medium09.jpg",
+      "references/gallery/10_medium10.jpg",
+      "references/gallery/11_medium11.jpg",
+      "references/gallery/12_medium12.jpg",
+      "references/gallery/13_m876gbb231.akor_2p.jpg"
+    ]
+  },
+  "coordinate_system": "m Y-up +Z-front floor-center scale1",
+  "motion_usage": {
+    "purpose": "visualization_only",
+    "installation_eligible": false
+  },
+  "asset_kinds": [
+    "closed"
+  ],
+  "source_scope": "Own preserved source meshes/history continued; all unmeasured details/axes/travel estimated; not factory linkage or full parametric manufacturing CAD"
+}

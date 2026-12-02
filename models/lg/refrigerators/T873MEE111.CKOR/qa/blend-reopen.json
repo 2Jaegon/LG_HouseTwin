@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "stage": "closed_exterior_WIP",
+  "source_sha256": "efafd24b4d5215580e2e0a2cc2f73237d456cd2118a891c326b7da1ea3477135",
+  "shared_parts_checked": 40,
+  "bounds_tolerance_mm": 0.05,
+  "vertex_edit_revert": true,
+  "source_action_count": 0,
+  "editable_graphics": 0,
+  "source_overwritten": false
+}

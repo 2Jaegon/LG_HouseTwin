@@ -1,0 +1,556 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "model": "S836MEE022",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    913,
+    1790,
+    913
+  ],
+  "retained_original_parts": {
+    "BodyCaseReused": [
+      [
+        -455.5,
+        -341.4999999999999,
+        15.0
+      ],
+      [
+        455.5,
+        456.50000000000006,
+        1785.0
+      ]
+    ],
+    "LeftSeal": [
+      [
+        -454.0,
+        -342.5,
+        28.499999999999943
+      ],
+      [
+        -66.00000000000001,
+        -337.5,
+        1786.5
+      ]
+    ],
+    "LeftDoorBack": [
+      [
+        -456.0,
+        -406.5,
+        25.0
+      ],
+      [
+        -63.999999999999986,
+        -355,
+        1790.0
+      ]
+    ],
+    "LeftLowerPanel": [
+      [
+        -456.5,
+        -456.5,
+        25.0
+      ],
+      [
+        -63.500000000000014,
+        -406.5,
+        797.0
+      ]
+    ],
+    "LeftUpperPanel": [
+      [
+        -456.5,
+        -456.5,
+        850.0
+      ],
+      [
+        -63.500000000000014,
+        -406.5,
+        1790.0
+      ]
+    ],
+    "LeftGripBack": [
+      [
+        -455.5,
+        -417.5,
+        798.9999999999999
+      ],
+      [
+        -64.50000000000003,
+        -414.5,
+        848.0
+      ]
+    ],
+    "LeftGripUpperLip": [
+      [
+        -455.5,
+        -453.5,
+        845.0
+      ],
+      [
+        -64.50000000000003,
+        -429.49999999999994,
+        850.0
+      ]
+    ],
+    "LeftGripLowerLip": [
+      [
+        -455.5,
+        -453.5,
+        797.0
+      ],
+      [
+        -64.50000000000003,
+        -429.49999999999994,
+        801.0000000000001
+      ]
+    ],
+    "LeftGripEnd_-1": [
+      [
+        -456.5,
+        -452.0,
+        800.5
+      ],
+      [
+        -448.5,
+        -410.0,
+        846.4999999999999
+      ]
+    ],
+    "LeftGripEnd_1": [
+      [
+        -71.5,
+        -452.0,
+        800.5
+      ],
+      [
+        -63.5,
+        -410.0,
+        846.4999999999999
+      ]
+    ],
+    "LeftTopHingeCover": [
+      [
+        -449.0,
+        -335.0,
+        1781.0
+      ],
+      [
+        -414.0,
+        -265.0,
+        1787.0000000000002
+      ]
+    ],
+    "LeftLowerHinge": [
+      [
+        -449.0,
+        -395.5,
+        17.0
+      ],
+      [
+        -414.0,
+        -340.5,
+        27.0
+      ]
+    ],
+    "RightSeal": [
+      [
+        -56.000000000000014,
+        -342.5,
+        28.499999999999943
+      ],
+      [
+        454.0,
+        -337.5,
+        1786.5
+      ]
+    ],
+    "RightDoorBack": [
+      [
+        -58.00000000000001,
+        -406.5,
+        25.0
+      ],
+      [
+        455.99999999999994,
+        -355,
+        1790.0
+      ]
+    ],
+    "RightLowerPanel": [
+      [
+        -58.500000000000014,
+        -456.5,
+        25.0
+      ],
+      [
+        456.5,
+        -406.5,
+        797.0
+      ]
+    ],
+    "RightUpperPanel": [
+      [
+        -58.500000000000014,
+        -456.5,
+        850.0
+      ],
+      [
+        456.5,
+        -406.5,
+        1790.0
+      ]
+    ],
+    "RightGripBack": [
+      [
+        -57.5,
+        -417.5,
+        798.9999999999999
+      ],
+      [
+        455.5,
+        -414.5,
+        848.0
+      ]
+    ],
+    "RightGripUpperLip": [
+      [
+        -57.5,
+        -453.5,
+        845.0
+      ],
+      [
+        455.5,
+        -429.49999999999994,
+        850.0
+      ]
+    ],
+    "RightGripLowerLip": [
+      [
+        -57.5,
+        -453.5,
+        797.0
+      ],
+      [
+        455.5,
+        -429.49999999999994,
+        801.0000000000001
+      ]
+    ],
+    "RightGripEnd_-1": [
+      [
+        -58.50000000000001,
+        -452.0,
+        800.5
+      ],
+      [
+        -50.5,
+        -410.0,
+        846.4999999999999
+      ]
+    ],
+    "RightGripEnd_1": [
+      [
+        448.5,
+        -452.0,
+        800.5
+      ],
+      [
+        456.5,
+        -410.0,
+        846.4999999999999
+      ]
+    ],
+    "RightTopHingeCover": [
+      [
+        414.0,
+        -335.0,
+        1781.0
+      ],
+      [
+        449.0,
+        -265.0,
+        1787.0000000000002
+      ]
+    ],
+    "RightLowerHinge": [
+      [
+        414.0,
+        -395.5,
+        17.0
+      ],
+      [
+        449.0,
+        -340.5,
+        27.0
+      ]
+    ],
+    "Foot_-421_-390": [
+      [
+        -436.5,
+        -405.0,
+        0.0
+      ],
+      [
+        -406.5,
+        -375.0,
+        17.0
+      ]
+    ],
+    "Foot_-421_420": [
+      [
+        -436.5,
+        405.0,
+        0.0
+      ],
+      [
+        -406.5,
+        435.0,
+        17.0
+      ]
+    ],
+    "Foot_421_-390": [
+      [
+        406.5,
+        -405.0,
+        0.0
+      ],
+      [
+        436.5,
+        -375.0,
+        17.0
+      ]
+    ],
+    "Foot_421_420": [
+      [
+        406.5,
+        405.0,
+        0.0
+      ],
+      [
+        436.5,
+        435.0,
+        17.0
+      ]
+    ],
+    "SideCoverRib_-1_90": [
+      [
+        -455.50000000000006,
+        306.5,
+        89.0
+      ],
+      [
+        -455.09999999999997,
+        426.5,
+        91.0
+      ]
+    ],
+    "SideCoverRib_-1_125": [
+      [
+        -455.50000000000006,
+        306.5,
+        124.0
+      ],
+      [
+        -455.09999999999997,
+        426.5,
+        126.0
+      ]
+    ],
+    "SideCoverRib_-1_160": [
+      [
+        -455.50000000000006,
+        306.5,
+        159.0
+      ],
+      [
+        -455.09999999999997,
+        426.5,
+        161.0
+      ]
+    ],
+    "SideCoverRib_1_90": [
+      [
+        455.09999999999997,
+        306.5,
+        89.0
+      ],
+      [
+        455.50000000000006,
+        426.5,
+        91.0
+      ]
+    ],
+    "SideCoverRib_1_125": [
+      [
+        455.09999999999997,
+        306.5,
+        124.0
+      ],
+      [
+        455.50000000000006,
+        426.5,
+        126.0
+      ]
+    ],
+    "SideCoverRib_1_160": [
+      [
+        455.09999999999997,
+        306.5,
+        159.0
+      ],
+      [
+        455.50000000000006,
+        426.5,
+        161.0
+      ]
+    ]
+  },
+  "hinges": {
+    "door_left": {
+      "pivot_mm": [
+        -456.5,
+        -447,
+        25
+      ],
+      "sign": -1,
+      "parent": null,
+      "max_deg": 120,
+      "pose_deg": 120,
+      "official_max_deg": null,
+      "range_status": "temporary visualization cap; exact official maximum unconfirmed",
+      "baseline": [
+        "LeftSeal",
+        "LeftDoorBack",
+        "LeftLowerPanel",
+        "LeftUpperPanel",
+        "LeftGripBack",
+        "LeftGripUpperLip",
+        "LeftGripLowerLip",
+        "LeftGripEnd_-1",
+        "LeftGripEnd_1"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        -0.45650002360343933,
+        0.02500000037252903,
+        0.44700002670288086
+      ]
+    },
+    "door_right": {
+      "pivot_mm": [
+        456.5,
+        -447,
+        25
+      ],
+      "sign": 1,
+      "parent": null,
+      "max_deg": 120,
+      "pose_deg": 120,
+      "official_max_deg": null,
+      "range_status": "temporary visualization cap; exact official maximum unconfirmed",
+      "baseline": [
+        "RightSeal",
+        "RightDoorBack",
+        "RightLowerPanel",
+        "RightUpperPanel",
+        "RightGripBack",
+        "RightGripUpperLip",
+        "RightGripLowerLip",
+        "RightGripEnd_-1",
+        "RightGripEnd_1"
+      ],
+      "visualization_motion": {
+        "inward_mm": 0,
+        "forward_mm": 0
+      },
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "closed_position_glb_m": [
+        0.45650002360343933,
+        0.02500000037252903,
+        0.44700002670288086
+      ]
+    }
+  },
+  "drawers": {},
+  "auxiliaries": {},
+  "parts": [
+    {
+      "id": "upper_display",
+      "lo": [
+        -180,
+        -345,
+        1756
+      ],
+      "hi": [
+        180,
+        -336,
+        1776
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0,
+      "scope": "exterior"
+    }
+  ],
+  "editable_graphics": [],
+  "clip_count": 0,
+  "folding_shelf": {
+    "available": false,
+    "node": null,
+    "slide_mm": 0,
+    "stages": 0,
+    "status": "absent"
+  },
+  "configuration": {
+    "sku": "S836MEE022.CKOR",
+    "model": "S836MEE022",
+    "whd": [
+      913,
+      1790,
+      913
+    ],
+    "upper_official_max_deg": null,
+    "magic_count": 0,
+    "fold": false,
+    "finish": "메탈",
+    "color": "오브제컬렉션 베이지 / 베이지",
+    "metal_back": false,
+    "product_url": "https://www.lge.co.kr/product/refrigerators/s836mee022",
+    "gallery": [
+      "references/gallery/00_medium-interior01.jpg",
+      "references/gallery/01_medium01.jpg",
+      "references/gallery/02_medium02.jpg",
+      "references/gallery/03_medium03.jpg",
+      "references/gallery/04_medium04.jpg",
+      "references/gallery/05_medium05.jpg",
+      "references/gallery/06_medium06.jpg",
+      "references/gallery/07_medium07.jpg",
+      "references/gallery/08_medium08.jpg",
+      "references/gallery/09_medium09.jpg",
+      "references/gallery/10_s836mee022.akor_2p.jpg"
+    ]
+  },
+  "coordinate_system": "m Y-up +Z-front floor-center scale1",
+  "motion_usage": {
+    "purpose": "visualization_only",
+    "installation_eligible": false
+  },
+  "asset_kinds": [
+    "closed"
+  ],
+  "source_scope": "Own preserved source meshes/history continued; all unmeasured details/axes/travel estimated; not factory linkage or full parametric manufacturing CAD"
+}

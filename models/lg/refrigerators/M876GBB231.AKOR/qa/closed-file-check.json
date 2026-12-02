@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "M876GBB231.AKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "1ce7291a1bc29ca815018165eb8d32d1d37ebc92f861c1d5ed2517f3cf66a84b",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 26,
+  "mesh_count": 26,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

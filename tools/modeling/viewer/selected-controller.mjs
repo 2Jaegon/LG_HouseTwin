@@ -15,7 +15,7 @@ export function createFridgeController(root,spec){
  function update(dt){alive();const d=clamp(dt,0,1);for(const[id,end]of targets){const v=current.get(id)||0;applyDoor(id,v+Math.sign(end-v)*Math.min(Math.abs(end-v),220*d));}for(const[id,end]of drawerTargets){const v=drawers.get(id)||0;applyDrawer(id,v+Math.sign(end-v)*Math.min(Math.abs(end-v),2.5*d));}root.updateMatrixWorld(true);}
  function closeAll(options={}){for(const id of Object.keys(spec.drawers))setDrawer(id,0,options);setShelf(0);for(const id of Object.keys(spec.hinges))setDoor(id,0,options);}
  function reset(){alive();closeAll();}
- function openAll({animate=false}={}){for(const[id,h]of Object.entries(spec.hinges))setDoor(id,h.max_deg,{animate});for(const[id,d]of Object.entries(spec.drawers))if(!d.parent_door&&!d.parent)setDrawer(id,d.pose_fraction||1,{animate});}
+ function openAll({animate=false}={}){for(const[id,h]of Object.entries(spec.hinges))setDoor(id,h.parent?0:h.max_deg,{animate});for(const[id,d]of Object.entries(spec.drawers))if(!d.parent_door&&!d.parent)setDrawer(id,d.pose_fraction||1,{animate});}
  function dispose(){if(dead)return;for(const[n,m]of originals)n.material=m;owned.forEach(m=>m.dispose());bound.delete(root);dead=true;}
  reset();return {setDoor,setDrawer,setShelf,update,openAll,closeAll,reset,dispose,snapshot:()=>({doors:Object.fromEntries(current),drawers:Object.fromEntries(drawers),shelf,official_limits:Object.fromEntries(Object.entries(spec.hinges).map(([id,h])=>[id,h.official_max_deg])),motion_purpose:'visualization_only_not_installation'})};
 }

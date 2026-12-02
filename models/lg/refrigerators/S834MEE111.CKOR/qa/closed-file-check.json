@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "S834MEE111.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "ffaf52c04bab2205b0693e3f353ce74f11ac92d755cccf56c39fabbc6aedd954",
+  "closed_whd_m": [
+    0.9129999876022339,
+    1.7899999860674143,
+    0.9129999876022339
+  ],
+  "shared_parts_checked": 36,
+  "mesh_count": 36,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

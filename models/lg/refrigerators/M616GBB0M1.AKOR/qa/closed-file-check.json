@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "M616GBB0M1.AKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "1047e23a89c2c988fc506b44ebb0102d216003f712458225c7eaa098f47da3d6",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.6980000138282776
+  ],
+  "shared_parts_checked": 25,
+  "mesh_count": 25,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

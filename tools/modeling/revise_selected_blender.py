@@ -77,7 +77,7 @@ if not exterior:
 def pose(kind):
  reset()
  for id,h in S.DOORS.items():
-  active=kind=='open' and 'magic' not in id or kind=='upper-open' and '_upper_' in id or kind=='lower-open' and '_lower_' in id or kind=='magic-open' and 'magic' in id
+  active=kind=='open' and 'magic' not in id or kind=='upper-open' and '_upper_' in id or kind=='lower-open' and '_lower_' in id or kind=='magic-open' and 'magic' in id or kind=='left-open' and id=='door_left' or kind=='right-open' and id=='door_right'
   p,a=hinge(id,h.get('pose_deg',h['max_deg']) if active else 0);o=bpy.data.objects[id];o.location=p;o.rotation_euler.z=a
  if kind=='open':
   for id,d in S.DRAWERS.items():
@@ -86,7 +86,7 @@ def pose(kind):
  bpy.context.view_layer.update()
 def export(kind,animated=False):
  bpy.ops.export_scene.gltf(filepath=str(M/'web'/f'{S.MODEL}-{kind}.glb'),export_format='GLB',export_extras=True,export_animations=animated,export_animation_mode='NLA_TRACKS',export_force_sampling=True,export_anim_slide_to_zero=True,export_apply=True,export_cameras=False,export_lights=False)
-kinds=['closed'] if exterior else ['closed','upper-open','lower-open','open']+(['magic-open'] if S.CONFIG['magic_count'] else [])
+kinds=['closed'] if exterior else (['closed','left-open','right-open','open'] if S.FAMILY=='side-by-side' else ['closed','upper-open','lower-open','open'])+(['magic-open'] if S.CONFIG['magic_count'] else [])
 for kind in kinds:pose(kind);export(kind)
 if not exterior:
  reset()

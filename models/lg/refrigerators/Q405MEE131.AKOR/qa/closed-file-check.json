@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "Q405MEE131.AKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "b221f17814d42ad0b1365cf18171b7998d74f6f813704c18774bdcb7de38b902",
+  "closed_whd_m": [
+    0.6970000267028809,
+    1.8600000143051147,
+    0.6959999799728394
+  ],
+  "shared_parts_checked": 25,
+  "mesh_count": 25,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

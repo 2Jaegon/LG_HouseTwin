@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "S836MDS002.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "ca49221bedf681059b71a13e3d55272177e7479f12915ac73096f54f117e2e7c",
+  "closed_whd_m": [
+    0.9129999876022339,
+    1.7899999618530273,
+    0.9129999876022339
+  ],
+  "shared_parts_checked": 24,
+  "mesh_count": 24,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}
