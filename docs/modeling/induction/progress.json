@@ -56,7 +56,7 @@
     "BEF3AMB4-E"
    ],
    "photos": "사용자 승인(2026-12-02) 후 17개 SKU 갤러리 91장(약 2.4MB)을 _local/lge/gallery/<SKU>_large-mNN.jpg 로 저장. 설명서 M910·M911 HTML과 도면 SVG는 _local/lge/manuals/ 에 저장. 모두 Git 밖.",
-   "next": "다음 그룹 BEF3AMB4-E (targets.json order 8, 마지막, BEF3AMB4E: BEI3AMB4-E 금속 프레임 + 와이드존). geometry-spec glass_frame·build-config frame_metal 을 BEI3AMB4-E 에서 복사하고 인쇄는 prints/BEF3ASML-E.py 와이드존·WIDE 아이콘 방식 + BEI3AMB4-E 회색·제작사 마크 방식. jiye e0b686b 의 BEF3AMB4E 는 BEF3A-team-r1-5f524b.glb(BEF3ASMLE 와 공유, variant BEF3AMB4E.AKOR). Fusion 한 대라 동시에 돌리지 않음.",
+   "next": "없음. 대상 20개 SKU(10개 모델) 모두 v01 완료(2026-12-03). 남은 일은 모두 사용자 결정 필요: push, 웹 전달·등록과 브라우저 확인, 외관 사람 검토, ZIP 묶음·공유 위치, 매트라인 모서리 R9.0/R9.5 사진 추정 차이, BEI3AMB4-E 원본 ZIP 다시 묶기 (NEXT.md '남은 일')",
    "done_groups": [
     "BEI3HK-E",
     "BEI3QK-OE",
@@ -64,13 +64,19 @@
     "BEI3QH-E",
     "BEI3A-LOE",
     "BEF3ASML-E",
-    "BEI3AMB4-E"
+    "BEI3AMB4-E",
+    "BEF3AMB4-E"
    ],
    "split_groups": {
     "BEI3A-LOE": [
      "BEI3AMBL-OE",
      "BEI3ASML-OE"
     ]
+   },
+   "all_done": {
+    "at": "2026-12-03",
+    "skus": 20,
+    "models": 10
    }
   }
  },
@@ -655,19 +661,82 @@
     "e387b8f qa",
     "ca48c4a release"
    ]
+  },
+  "BEF3AMB4-E": {
+   "skus": [
+    "BEF3AMB4E"
+   ],
+   "full_codes": [
+    "BEF3AMB4E.AKOR"
+   ],
+   "role": "그룹 8 (마지막, 인기 보완, 검정 575×515 미라듀어 + 금속 프레임 + 와이드존, 사진 대조 필요 그룹)",
+   "grouping_evidence": "M910 MFL71922910 BEF3AMB**·BEF3ASM***(BEF3AS**O*제외)·BEF3AB****(BEF3AB**O*제외) 규격 칸(BEF3ASMLE 와 같은 칸, 외형 575×515×59·매입 550×470×55·타공 560×480×65), BEF3AMB** 설치·케이스·각 부 명칭 칸(WIDE 22×18 두 칸·우측 18 cm). 공식 사진 m01 프레임·유리 색·제작사 마크가 BEI3AMB4E 와 같고, 화구 표시·조작부는 BEF3ASMLE 배치의 0.99배",
+   "geometry": "BEI3AMB4-E 형상 그대로(유리 552×492 + GlassFrame 폭 11.5·4→2 mm 비탈·R8.5, 본체·타공·환기구). 인쇄는 BEF3ASML-E 와이드존 구성을 이 SKU 사진에 1차 맞춤(x 0.9901·+2.80, y 0.9913·+2.10) + BEI3AMB4-E 회색·선 폭 0.4·제작사 마크",
+   "last_completed_stage": "delivered_v01_packaged",
+   "next_stage": "끝. 웹개발자 등록·화면 확인은 사용자 전달 후",
+   "inputs": [
+    "models/lg/induction/BEF3AMB4-E/metadata/geometry-spec.json",
+    "models/lg/induction/BEF3AMB4-E/metadata/build-config.json",
+    "tools/modeling/induction/prints/BEF3AMB4-E.py",
+    "tools/modeling/induction/bef3amb4_e_install.py"
+   ],
+   "rebuild": "python tools/modeling/induction/bef3amb4_e_install.py && python tools/modeling/induction/run_family.py BEF3AMB4-E (Fusion·MCP 켜 둘 것)",
+   "official_values": {
+    "product_mm": "575 W x 515 D x 59 H (프레임 포함 바깥)",
+    "embedded_body_mm": "550 W x 470 D x 55 H",
+    "cutout_mm": "560 W x 480 D, 상판 윗면~받침판 65 이상",
+    "source": "M910 #topic_34·#topic_9, PDP 사양표",
+    "power": "220 V 60 Hz, 최대 3400 W. 우 2000/3400·WIDE 전·후 1400/2200·WIDE ZONE 2800/3400 (M910 #topic_34 BEF3AMB** 칸)",
+    "cases": "프리스탠딩 HZ6085AA·HZ6150AA (M910 #topic_11), 빌트인 HZ6020AA·HZ6060AA (M910 #topic_18, 단위 없음)"
+   },
+   "qa": {
+    "fusion_reopen": "F3D(편집 이력 68, 변수 12)·STEP 다시 열기 부품 16개",
+    "glb": "575 x 59.05 x 515 mm, variant 1개(BEF3AMB4E.AKOR, 유리 CeramicGlass) 이름·순서·매핑 일치, 카메라·조명 없음, 텍스처 내장, 112,820 바이트",
+    "appearance": "90/100 (외곽 28·화구 24·조작부 18·유리/프레임 색 12·옆/하부 8, AI 채점 — 사람 확인 권장). 첫 렌더에서 90. 비교 이미지는 _local/work/BEF3AMB4-E/qa_compare·meas",
+    "web": "브라우저 검수 생략(형상 BEI3AMB4-E 와 같고 설치 값 BEF3ASMLE 와 같음) — GLB 검사로 대신 (qa/web-check.json)",
+    "dimension": "공식 대비 최대 편차 0.05 mm (GLB 높이, 인쇄 면). 나머지 0.000 (제품 폭·깊이는 프레임 바깥)",
+    "installation": "SKU당 25건, 기대 결과 16항목 모두 일치 (시험값은 만든 값)"
+   },
+   "color_measure": "유리 사진 네 곳이 BEI3AMB4E 와 RGB 1 이내 → 바탕 [41,17,38](metal 0.5), 렌더 [56,43,54]. 프레임 네 면 색도 같아 frame_metal [91,76,71] 그대로, 렌더 [88,74,69]. 인쇄 같은 축척 대비 사진이 BEI3AMB4E 와 같아 회색 그대로(렌더 선 45·글자 54~78·마크 24 / 사진 31~55·47~82·23)",
+   "index_entry": "jiye 카탈로그(e0b686b) BEF3AMB4E: BEF3A-team-r1-5f524b.glb(BEF3ASMLE 공유, variant BEF3AMB4E.AKOR) → BEF3AMB4-E.glb (키·variant·layout·bbox 유지). BEF3ASMLE 도 교체하면 옛 파일을 쓰는 키 없음",
+   "unverified": [
+    "웹 화면 로딩·색 (브라우저 검수 생략)",
+    "검은 유리·금속 프레임 광택이 웹 조명에서 보이는 밝기",
+    "프레임 폭·비탈·모서리·색·금속 종류는 사진 추정 (공식 치수 없음)",
+    "타공 허용 범위 (공식 자료에 없음)",
+    "빌트인 케이스 HZ6020AA·HZ6060AA 치수 단위",
+    "제작사 마크는 비슷한 글꼴 대용",
+    "위 렌더는 흰 world 만 비춰 프레임 네 비탈이 같은 색(사진은 왼쪽 은색)",
+    "와이드존 화구 표시 위치는 사진 추정 (공식은 크기·화력만)"
+   ],
+   "delivery": {
+    "web_zip": "_local/dist/HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip (22개 파일, 1,029,205 바이트, Git 제외)",
+    "source_zip": "_local/dist/HouseTwin-LG-Induction-BEF3AMB4-E-source-v01.zip (22개 파일, 621,866 바이트, Git 제외. 불러 쓰는 prints 3개 포함, ZIP 만으로 인쇄 텍스처 픽셀 동일 재현 확인)",
+    "rebuild": "python tools/modeling/induction/run_family.py BEF3AMB4-E package",
+    "shared_location": "미정 — 팀 공유 위치 결정 필요"
+   },
+   "commits": [
+    "6415a29 spec(입력)",
+    "50cdcd7 model",
+    "0217736 qa",
+    "b6eba02 tools(package_family)",
+    "b7ce3f6 release"
+   ],
+   "shared_script_change": "package_family.py 원본 ZIP 에 import 하는 prints 파일 포함 (모델 결과와 무관, 8개 모델 ZIP 목록 같음)"
   }
  },
  "other_skus": "inventory.json의 modeling_status 참고 (모두 미착수)",
  "summary": {
   "target_skus_inventory": 52,
-  "skus_delivered": 19,
-  "unique_shapes_built": 9,
-  "appearance_pass": 19,
-  "official_dims_install_verified": 19,
+  "skus_delivered": 20,
+  "unique_shapes_built": 10,
+  "appearance_pass": 20,
+  "official_dims_install_verified": 20,
   "web_loading_pass": 3,
   "web_color_verified": 3,
-  "not_started_skus": 33,
-  "web_loading_pass_note": "BEI3HK-E 3개·BEI3QK-OE 2개·BEF3ANHL-E 2개·BEI3QH-E 4개·BEI3AMBL-OE 1개·BEI3ASML-OE 1개·BEF3ASML-E 2개·BEI3AMB4-E 1개는 브라우저 검수 생략(GLB 검사로 대신)이라 web_loading_pass·web_color_verified 에 넣지 않음"
+  "not_started_skus": 32,
+  "web_loading_pass_note": "BEI3HK-E 3개·BEI3QK-OE 2개·BEF3ANHL-E 2개·BEI3QH-E 4개·BEI3AMBL-OE 1개·BEI3ASML-OE 1개·BEF3ASML-E 2개·BEI3AMB4-E 1개·BEF3AMB4-E 1개는 브라우저 검수 생략(GLB 검사로 대신)이라 web_loading_pass·web_color_verified 에 넣지 않음",
+  "target_scope_done": "대상 20개 SKU 모두 v01 완료 (2026-12-03). 나머지 32개는 대상 밖"
  },
  "pipeline": {
   "runner": "tools/modeling/induction/run_family.py <FAMILY> [단계,...] [--out 폴더]",

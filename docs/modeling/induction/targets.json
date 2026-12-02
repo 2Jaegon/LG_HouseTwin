@@ -1088,7 +1088,7 @@
   {
    "family_id": "BEF3AMB4-E",
    "order": 8,
-   "status": "대기",
+   "status": "완료",
    "skus": [
     {
      "sku": "BEF3AMB4E",
@@ -1178,7 +1178,27 @@
      "pdp_url": "https://www.lge.co.kr/product/electric-ranges/bef3amb4e?modelId=MD10630853&pdpType=PURCHASE"
     }
    ],
-   "notes": "BEI3AMB4-E 다음에 만든다(프레임 부품 재사용)."
+   "notes": "BEI3AMB4-E 다음에 만든다(프레임 부품 재사용).",
+   "result": {
+    "completed_at": "2026-12-03",
+    "version": "v01",
+    "family_dir": "models/lg/induction/BEF3AMB4-E",
+    "dimension_max_dev_mm": 0.05,
+    "installation_tests": "SKU당 25건, 기대 결과 16항목 모두 일치",
+    "appearance": {
+     "BEF3AMB4E": 90
+    },
+    "web_check": "브라우저 검수 생략: 유리·프레임·본체 형상이 BEI3AMB4-E 와 같고(인쇄만 다름), 설치 값이 BEF3ASMLE 와 같은 M910 칸(installation JSON 값 같음), 설치 그림 M910 = M909 바이트 동일. inspect 단계 GLB 검사로 대신 (qa/web-check.json)",
+    "replaces_file": {
+     "BEF3AMB4E": "BEF3A-team-r1-5f524b.glb (BEF3ASMLE 와 공유. file 만 교체, variant BEF3AMB4E.AKOR 그대로. BEF3ASMLE 도 교체하면 쓰는 키 없음, 삭제는 웹개발자 판단)"
+    },
+    "photo_check": "BEF3AMB4E m01 을 BEI3AMB4-E 와 같은 방법·같은 코드로 재 프레임 폭 11.3~12.1(BEI3AMB4E 11.0~12.1), 바깥 모서리 BEI3AMB4E 의 0.98배 → 폭 11.5·R8.5 그대로. 프레임·유리 색 RGB 1 이내 같음. 와이드 화구선·조작부는 BEF3ASML-E 인쇄를 이 사진에 1차 맞춤(x 0.9901·+2.80, y 0.9913·+2.10, 잔차 0.53 mm 이하)",
+    "shared_script_change": "package_family.py: 원본 ZIP 에 인쇄 배치가 불러 쓰는 prints 파일 포함(모델 결과 변화 없음, 8개 모델 ZIP 목록 같음, BEI3AMB4-E v01 ZIP 은 BEI3AMBL-OE.py 빠진 채 그대로 둠)",
+    "zips": [
+     "_local/dist/HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip",
+     "_local/dist/HouseTwin-LG-Induction-BEF3AMB4-E-source-v01.zip"
+    ]
+   }
   }
  ],
  "photo_needs": {
