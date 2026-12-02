@@ -1,0 +1,347 @@
+{
+ "family_id": "BEF3AMB4-E",
+ "note": "공용 스크립트(tools/modeling/induction/*.py <FAMILY>)가 읽는 모델별 설정. 치수는 geometry-spec.json, 설치 규칙은 installation/<SKU>.json 에 있다. BEI3AMB4-E 파일을 복사해 고쳤다. 검은 유리 한 장 + 금속 프레임(GlassFrame)이고 variant 는 유리(CeramicGlass) 재질이다. 인쇄만 와이드존(BEF3ASML-E 배치)",
+ "skus": [
+  {
+   "sku": "BEF3AMB4E",
+   "full": "BEF3AMB4E.AKOR",
+   "photo_srgb": [
+    41,
+    17,
+    38
+   ],
+   "color_note": "미라듀어 글라스 블랙(보랏빛 반사, PDP 사양 '글라스' 미라듀어 글라스): 렌더용 바탕색. 사진(m01) 유리 네 곳 중앙값이 BEI3AMB4E 와 RGB 1 이내로 같아(중앙 [55,43,53]) BEI3AMB4-E 값 [41,17,38](= BEI3QH-E QM)을 그대로 씀(build-config color_measure)"
+  }
+ ],
+ "materials": {
+  "base": {
+   "edge_dark": {
+    "rgb": [
+     70,
+     70,
+     72
+    ],
+    "rough": 0.35
+   },
+   "case_metal": {
+    "rgb": [
+     214,
+     215,
+     217
+    ],
+    "rough": 0.4,
+    "metal": 0.35
+   },
+   "clip_black": {
+    "rgb": [
+     28,
+     28,
+     30
+    ],
+    "rough": 0.55
+   },
+   "frame_metal": {
+    "rgb": [
+     91,
+     76,
+     71
+    ],
+    "rough": 0.3,
+    "metal": 1.0,
+    "note": "금속 프레임(공식 사진 m01·m03·m05). BEI3AMB4-E 값 그대로: BEF3AMB4E m01 프레임 네 면 색(왼쪽 [171,178,180]·뒤 [83,58,50]·오른쪽 [117,109,105]·앞 [63,44,37])이 BEI3AMB4E 와 RGB 1 이내로 같다. 바탕색은 강한 반사(왼쪽 은색)를 뺀 세 면 선형 평균. 렌더용 추정값"
+   }
+  },
+  "parts": {
+   "CeramicGlass": null,
+   "GlassFrame": "frame_metal",
+   "LowerBody": "case_metal",
+   "FrontClips": "clip_black",
+   "Screws": "edge_dark"
+  },
+  "variant_part": "CeramicGlass",
+  "variant_suffix": "__glass_finish",
+  "variant_material": {
+   "rough": 0.08,
+   "metal": 0.5,
+   "note": "렌더용 값. metal 0.5 는 검은 유리 반사에 바탕색(미라듀어 보랏빛)이 묻게 하고 반사 세기를 바탕색으로 조절하려는 것이며 실제 재질이 금속이라는 뜻이 아니다. 거칠기 0.08 은 BEI3QH-E 광택 유리와 같음"
+  },
+  "bevel_parts": [
+   "CeramicGlass"
+  ],
+  "bevel_m": 0.0006
+ },
+ "print": {
+  "layout": "tools/modeling/induction/prints/BEF3AMB4-E.py",
+  "z_m": 0.00405,
+  "px_per_mm": 5
+ },
+ "photos": {
+  "top": "m01",
+  "oblique": "m03",
+  "side": "m04",
+  "note": "BEI3AMB4E 와 같은 구도(m01 위, m03 사선, m04 오른쪽 옆 낮은 사진, m05 정면 낮은 사진). 배경 대비 > 60 외곽 상자가 m01 같음·m03·m05 1~2 px 안, m04 는 아래 끝만 12 px 위(앞 모서리 고정 금구가 덜 보임)"
+ },
+ "texts": {
+  "shared_geometry": "검은 미라듀어 유리 한 장(조작부 이음선·색 띠 없음)과 둘레 금속 프레임(폭 11.5 mm, 바깥으로 내려가는 비탈, 사진 추정)·하부 본체. 유리·프레임·본체는 BEI3AMB4-E 와 같고, 인쇄는 와이드존 화구 표시(WIDE 22×18 cm 두 칸 + 우측 18 cm)·WIDE 아이콘·끓음 알림 블록(BEF3ASML-E 배치를 이 SKU 사진에 맞춤). 한 SKU(미라듀어 블랙) 모델이다. 유리 제작사 마크(SCHOTT CERAN® Miradur)도 사진 위치에 인쇄했다(비슷한 글꼴)",
+  "grouping_evidence": "사용설명서 MFL71922910 규격표 BEF3AMB**·BEF3ASM***(BEF3AS**O*제외)·BEF3AB****(BEF3AB**O*제외) 칸(외형 575×515×59·매입 550×470×55·타공 560×480×65, WIDE 터보 있음), 설치 표 BEF3AMB**·BEF3ASM***·BEF3AB**** 칸(b 515·c 575), BEF3A***** 칸(d 10·e 65), 케이스 HZ6085AA·HZ6150AA 같은 칸, 각 부 명칭 BEF3AMB** 칸(WIDE 22×18 cm 두 칸·우측 18 cm), PDP 사양표 크기·타공. 공식 사진 m01 조작부·화구 표시·경고 문구가 BEF3ASMLE 사진 배치(0.99배)와 요소별로 같고, 프레임·유리 색·제작사 마크는 BEI3AMB4E 사진과 같음. 금속 프레임은 사진으로만 확인(설명서에 프레임 치수 없음)",
+  "product_source": "M910 #topic_34, PDP 사양표",
+  "product_dims_source": "PDP 사양표 + M910 #topic_34"
+ },
+ "product_mm": {
+  "w": 575,
+  "h": 59,
+  "d": 515
+ },
+ "mount": {
+  "point": "조리대와 닿는 면(유리 아랫면 = 조리대 윗면)의 가운데. GLB 원점 (0,0,0)",
+  "glb_axes": "m 단위, Y 위, 정면(조작부 쪽) +Z. 배율 1. 추가 단위 변환·축 회전 금지",
+  "above_counter_mm": 4.05,
+  "below_counter_mm": 55,
+  "configs": {
+   "built_in": "원점을 조리대 윗면 높이(앱 base_m)에 둔다. 본체는 조리대 아래로 55 mm 들어간다",
+   "freestanding_case": "케이스(HZ6085AA 85 mm / HZ6150AA 150 mm, M910 #topic_11 'BEF3AMB**, BEF3ASM***, BEF3AB**** 모델에 한함') 윗면이 접촉면이다. 케이스 형상은 이 GLB에 없다 (화면 배치용 높이는 케이스 높이만큼 올리는 추정)"
+  },
+  "basis": "높이 59·매립 깊이 55 는 공식, 위 4.05 는 공식 4 + 인쇄 면 0.05. 프레임 안쪽 끝이 유리 윗면(4)과 같고 바깥 끝은 2(사진 추정)라 GLB 높이는 그대로 59.05"
+ },
+ "installation": {
+  "rule_ids": [
+   "product_envelope.width",
+   "product_envelope.depth",
+   "product_envelope.height",
+   "product_envelope.embedded_body",
+   "countertop_cutout.width",
+   "countertop_cutout.depth",
+   "countertop_cutout.required_depth_below_top",
+   "countertop_cutout.countertop_thickness_min",
+   "under_space.product_bottom_to_support_min",
+   "under_space.support_board_thickness_min",
+   "under_space.with_oven_below",
+   "under_space.with_dishwasher_below",
+   "clearances.front_side_back_from_wall_min",
+   "clearances.hood_above_min",
+   "power.rated_voltage",
+   "power.max_power_w",
+   "case_configs.freestanding_case",
+   "case_configs.built_in_case"
+  ],
+  "missing": [
+   "countertop_cutout.tolerance",
+   "countertop_cutout.corner_radius"
+  ],
+  "test_base": {
+   "cutout_w": 560,
+   "cutout_d": 480,
+   "depth_below_top": 65,
+   "countertop_t": 25,
+   "bottom_to_support": 10,
+   "wall_gap": 50,
+   "hood_gap": 600,
+   "below": "none"
+  },
+  "below_min": {
+   "dishwasher": 20,
+   "oven": 10
+  },
+  "freestanding_case_ok": "HZ6085AA"
+ },
+ "dimension_sources": {
+  "product": "M910 #topic_34",
+  "height": "M910 #topic_34",
+  "body": "M910 #topic_34",
+  "embed_depth": "M910 #topic_9·#topic_34",
+  "cutout": "M910 #topic_34",
+  "cutout_depth": "M910 #topic_9 e"
+ },
+ "appearance": {
+  "silhouette": [
+   28,
+   "575×515 외곽(프레임 바깥)·프레임 폭·바깥 둥근 모서리·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 같은 축척(1.06 px/mm)에서 같은 방법으로 프레임 폭 렌더 11.8~12.1 / 사진 11.0~12.3 mm, 바깥 모서리 렌더 9.1~9.4·10.0~10.3 / 사진 8.3~9.8·9.3~10.3 (임계 24·60). 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략, 프레임 단면(비탈 2 mm)은 사진 추정(-2)"
+  ],
+  "burners": [
+   24,
+   "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이·끊긴 세로선이 위 사진과 맞음(이 SKU 사진에 맞춘 인쇄, 렌더와 사진 영역별 상호상관 차이 0.7 mm 이하). 같은 축척 선 세기(대비×폭) 렌더 42·43 / 사진 31·55. 사진은 왼쪽 위 반사 때문에 좌후 선이 약한데 렌더는 같은 세기, 선 폭 0.8 mm 로 사진(약 0.5)보다 넓음(-1)"
+  ],
+  "controls_logo": [
+   18,
+   "LG 로고·전원·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구와 유리 제작사 마크(SCHOTT CERAN® Miradur) 위치·크기가 사진과 같음. 같은 축척 글자 대비 렌더 51·55·54·75 / 사진 49·68·49·78, 제작사 마크 23 / 24. LG 심볼 단순화, 제작사 마크는 비슷한 글꼴(Segoe UI Light·Freestyle Script)로 그려 실제 로고 모양과 다름(-2)"
+  ],
+  "glass_frame_color": [
+   12,
+   "검은 유리 한 장 + 청동빛 금속 프레임. 렌더 유리 중앙값 위 [56,43,54](사진 [55,43,53]) 보랏빛 맞음, 프레임 띠 위 [88,74,69](사진 반사 강한 왼쪽을 뺀 세 면 선형 평균 약 [88,70,64]). 사진의 왼쪽 위 밝은 반사 그라데이션이 없고, 옆 구도는 렌더 흰 배경 반사로 유리가 사진보다 밝으며, 위 렌더는 흰 world 만 비춰 프레임 네 비탈이 같은 색(사진은 조명 때문에 왼쪽 은색·나머지 갈색)(-3)"
+  ],
+  "side_lower": [
+   8,
+   "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
+  ]
+ },
+ "index_entry": {
+  "layout": "handoff",
+  "bbox_mm": {
+   "w": 575,
+   "h": 59,
+   "d": 515
+  },
+  "replaces_file": {
+   "BEF3AMB4E": "BEF3A-team-r1-5f524b.glb"
+  },
+  "replaces_note": {
+   "BEF3AMB4E": "키·variant(BEF3AMB4E.AKOR)·layout·bbox_mm 는 그대로. 기존 BEF3A-team-r1-5f524b.glb 는 BEF3ASMLE 와 같이 쓰던 파일이다. BEF3ASMLE 도 BEF3ASML-E v01 로 바꾸면 이 파일을 쓰는 키가 없다(e0b686b 기준). 지울지는 웹개발자가 정한다"
+  },
+  "replaces_checked": "2026-12-03 읽기 전용 확인: origin/jiye(e0b686b) apps/web/models/products/index.json 의 BEF3AMB4E 는 BEF3A-team-r1-5f524b.glb(variant BEF3AMB4E.AKOR, BEF3ASMLE 와 공유, 다른 키는 쓰지 않음). layout handoff, bbox 575×59×515"
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-03",
+  "web_zip": "HouseTwin-LG-Induction-BEF3AMB4-E-web-v01.zip",
+  "source_zip": "HouseTwin-LG-Induction-BEF3AMB4-E-source-v01.zip",
+  "dimension_max_dev_mm": 0.05,
+  "web_verified": "브라우저 검수 생략: 유리·프레임·본체 형상이 BEI3AMB4-E 와 같고(인쇄만 다름) 외형·매입 본체·타공·높이·간격이 같다. 설치 방식(빌트인 + 빌트인 케이스 별도 + 프리스탠딩 케이스 별도 구매)과 설치 그림(M910 t_00152692_r11 = M909 t_00139383_r12 바이트 동일, bef3anhl_e_install.py 기록)이 BEI3AN-E(웹 등록 확인)와 같다. 원점·축·variant 이름 규칙·variant 부위(유리 CeramicGlass)도 BEI3AMB4-E 와 같아 inspect 단계 GLB 검사로 대신함 (qa/glb-inspection.json, qa/web-check.json)",
+  "not_verified": [
+   "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
+   "검은 유리(미라듀어) 반사·금속 프레임 광택이 웹 조명에서 사진처럼 보이는지 (Blender Cycles 렌더로만 비교)",
+   "저장본(saves) 저장·복원 (로그인 필요)",
+   "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
+   "타공 허용 범위·코너 반경 (공식 자료에 없음)",
+   "빌트인 케이스 HZ6020AA·HZ6060AA 조건 (설명서 단위 없음)",
+   "운영 배포 (하지 않음)",
+   "유리 제작사 마크 모양 (비슷한 글꼴로 그림, 실제 로고 아님)",
+   "금속 프레임 폭 11.5·바깥 끝 높이 2.0·바깥 모서리 R8.5·재질은 사진 추정값 (설명서·사양표에 프레임 치수 없음)",
+   "프레임 재질(금속 종류·마감)은 PDP 이미지 설명 '금속성 테두리'뿐이라 확인 안 함",
+   "인쇄 회색(선 75·글자 100·로고 132·마크 72)과 선 폭 0.4 mm 는 렌더용 추정값 (공식 값 없음)",
+   "와이드존 화구 위치는 사진 추정값 (공식 자료는 크기·화력만)"
+  ]
+ },
+ "color_measure": {
+  "method": "공식 사진 <SKU>_large-m01.jpg 에서 유리 외곽을 잡고, 인쇄 없는 유리 네 곳(인쇄 좌표 x 250~320·y 120~190 / x 60~120·y 30~80 / x 480~540·y 380~420 / x 250~320·y 250~300 mm) 픽셀 중앙값 sRGB. 사진 유리는 왼쪽 위가 밝고 오른쪽 아래가 어두운 반사 그라데이션이 있다",
+  "measured_photo": {
+   "BEF3AMB4E": [
+    [
+     64,
+     49,
+     61
+    ],
+    [
+     88,
+     69,
+     84
+    ],
+    [
+     11,
+     9,
+     10
+    ],
+    [
+     47,
+     37,
+     45
+    ]
+   ]
+  },
+  "measured_photo_note": "같은 방법으로 BEI3AMB4E 를 다시 재면 [64,49,61]·[88,69,85]·[11,9,10]·[47,37,45] (BEI3AMB4-E 기록값과 RGB 1 이내). 중앙 = 첫째·넷째 곳 평균 [55,43,53] 같음. 둘째 곳(x 60~120·y 30~80)에는 와이드 경계선(y 약 39)이 지나지만 중앙값이라 영향 없음(BEI3AMB4E 와 같은 값)",
+  "render_rule": "BEI3AMB4-E 와 같다: 사진 중앙값이 BEI3AMB4E·BEI3QMBLOE 와 같아 BEI3QH-E 의 QM 바탕색 [41,17,38](metal 0.5)을 쓴다",
+  "measured": "2026-12-03",
+  "basis": "photo_estimate. 공식 색상값이 아니다",
+  "print_contrast": {
+   "method": "same_scale 참고 (원본 해상도 비교는 BEI3AMB4-E 에서 렌더를 과하게 밝게 만들어 쓰지 않음)",
+   "basis": "photo_estimate",
+   "same_scale": {
+    "method": "위 렌더와 사진(Lanczos 로 1.06 px/mm 로 줄임)을 같은 외곽 기준 4 px/mm 로 편 뒤, 선(와이드 가운데 경계선 x 60~125·우측 x 350~420)은 행 중앙값 최대 − 바탕(peak)과 행 중앙값 합/4(integral = 대비×폭), 글자 4곳(눈금 숫자·타이머/자동 감지·경고 문구·ThinQ)·제작사 마크는 99백분위 − 중앙값. BEI3AMB4-E 와 같은 방식을 다시 짠 코드라 BEI3AMB4E 사진 값이 기록값과 약간 다르다(우측 선 52.8 vs 55.3, 글자 47·65·48·79.5 vs 49·68·49·78)",
+    "photo": {
+     "BEF3AMB4E": {
+      "wide_mid": [
+       24.0,
+       31.0
+      ],
+      "burner_r": [
+       39.5,
+       55.0
+      ],
+      "text": [
+       47.0,
+       64.0,
+       49.0,
+       82.0
+      ],
+      "maker_mark": 23.0
+     },
+     "BEI3AMB4E": {
+      "burner_r": [
+       42.5,
+       52.8
+      ],
+      "text": [
+       47.0,
+       65.0,
+       48.0,
+       79.5
+      ],
+      "maker_mark": 23.0
+     }
+    },
+    "why": "사진 두 장의 같은 축척 대비가 같아 BEI3AMB4-E 회색·선 폭을 그대로 쓴다. 와이드 경계선은 사진에서 우측 선보다 약함(왼쪽 위 반사), 렌더는 같은 굵기",
+    "print_lib_ring": "prints/BEF3AMB4-E.py 가 prints/BEI3AMB4-E.py 의 ring_own_colour 를 그대로 부른다(공용 print_lib 는 그대로)",
+    "render_BEI3AMB4-E": {
+     "burner_r": [
+      30.5,
+      45.9
+     ],
+     "text": [
+      54.0,
+      56.0,
+      59.0,
+      78.5
+     ],
+     "maker_mark": 24.0,
+     "note": "BEI3AMB4-E 최종 위 렌더를 같은 코드로 잰 값 (회색·선 폭 이 모델과 같음)"
+    }
+   }
+  },
+  "frame_photo": {
+   "method": "사진 m01 각 변 가운데 60% 의 프레임 바깥 3~7 mm 중앙값 (frame width 측정과 같은 코드)",
+   "left": [
+    171,
+    178,
+    180
+   ],
+   "back": [
+    83,
+    58,
+    50
+   ],
+   "right": [
+    117,
+    109,
+    105
+   ],
+   "front": [
+    63,
+    44,
+    37
+   ],
+   "BEI3AMB4E_same_code": {
+    "left": [
+     171,
+     179,
+     179
+    ],
+    "back": [
+     83,
+     57,
+     50
+    ],
+    "right": [
+     117,
+     109,
+     105
+    ],
+    "front": [
+     63,
+     44,
+     37
+    ]
+   },
+   "note": "네 면이 다른 빛을 받는 비탈이라 색이 다르다. 렌더 위 구도는 흰 world 만 비춰 네 면이 거의 같게 나온다"
+  }
+ },
+ "appearance_note": "가채점 전 (BEI3AMB4-E 값 복사)"
+}
