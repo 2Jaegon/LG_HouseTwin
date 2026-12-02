@@ -1,0 +1,64 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "date": "2026-12-02",
+  "final_files": [
+    {
+      "path": "source/v2/M616GBB0M1-v2.blend",
+      "bytes": 2034582,
+      "sha256": "cd57ffa8b22ecef81a115d7f5fdcfa9f34844ef58b80f8efac30e005304a9581"
+    },
+    {
+      "path": "source/v2/M616GBB0M1-v2.f3d",
+      "bytes": 1634037,
+      "sha256": "27246b27e2aa6460246987ffc37213ae9e4084a322ba128978abca03034f60bc"
+    },
+    {
+      "path": "source/v2/M616GBB0M1-v2.step",
+      "bytes": 2979795,
+      "sha256": "39f1d8b2d08f1a3cc9b08c6a11761b68f345f90388fad4d34a84bee42167156b"
+    },
+    {
+      "path": "web/M616GBB0M1-closed.glb",
+      "bytes": 4524268,
+      "sha256": "f4d54ea6573167549fa0fe6065287c98f44c28c03c8e829e2336421b46975a88"
+    },
+    {
+      "path": "web/M616GBB0M1-interactive.glb",
+      "bytes": 4534008,
+      "sha256": "d5fa001d03d0f3fb3ebac1f4f884eae93c3693b3ff9cec3f8e8f62f037838af0"
+    },
+    {
+      "path": "web/M616GBB0M1-lower-open.glb",
+      "bytes": 4524380,
+      "sha256": "c43059a6f494b8ab907e86079db6ff85dc29b3f194918aa9d65da7833a854301"
+    },
+    {
+      "path": "web/M616GBB0M1-open.glb",
+      "bytes": 4524540,
+      "sha256": "fe82084f72a256b684664249cac0881c8925967b3dd86c87e6cd501aed532d5b"
+    },
+    {
+      "path": "web/M616GBB0M1-upper-open.glb",
+      "bytes": 4524432,
+      "sha256": "e0a61803147fd86047751eae75f84aa89c5df616f8264466a27ebb5b1169b9ec"
+    }
+  ],
+  "scores": {
+    "closed": 93.75,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "source_reopen_verified": true,
+  "actual_r160_UI_steps": 29,
+  "sampled_motion_states": 412,
+  "installation_sweep": "needs_verification",
+  "official_upper_max_deg": null,
+  "all_other_unverified_ranges": "explicit visualization estimates in parts-motion.json",
+  "integration": [
+    "integration/README-KO.md",
+    "integration/selected-controller.mjs",
+    "integration/selected-installation.mjs",
+    "metadata/installation-policy.json"
+  ],
+  "derivative_of": null
+}

@@ -1,0 +1,111 @@
+{
+  "sku": "B053W14.AKOR",
+  "documents": [
+    {
+      "file": "references/manual/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf",
+      "sha256": "c533a0d9ddbd3d54fac3182826935beb25eec3a32ad67be59f2e9f70f7ae1494",
+      "related_reference_only": false,
+      "pages": 28,
+      "document_info": {
+        "/CreationDate": "D:20220906163823+05'30'",
+        "/ModDate": "D:20220906163823+05'30'",
+        "/Title": "REF_KOR_MFL69140220_04_220804_00_PRINT - 06 Sep  2022.cdr"
+      },
+      "printed_revision_not_inferred_from_PDF_metadata": true,
+      "contexts": [
+        {
+          "topic": "power_grounding",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        },
+        {
+          "topic": "water",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        },
+        {
+          "topic": "ventilation",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        },
+        {
+          "topic": "transport",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        },
+        {
+          "topic": "maintenance",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        },
+        {
+          "topic": "kit_fixing",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        }
+      ],
+      "review_status": "candidate topic contexts extracted; source applicability and reviewed installation pages remain in existing manual-review/source register; not an entire-manual review claim",
+      "values_registered_from_these_automatic_excerpts": false
+    },
+    {
+      "file": "references/manual/MZtKFUFDpyYUOg55iw.pdf",
+      "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+      "related_reference_only": false,
+      "pages": 28,
+      "document_info": {
+        "/CreationDate": "D:20230705153453+05'30'",
+        "/ModDate": "D:20230705155417+05'30'",
+        "/Title": "REF_KOR_MFL69140220_06_220804_00_POOJA KARALE_05 JUL 2023.cdr"
+      },
+      "printed_revision_not_inferred_from_PDF_metadata": true,
+      "contexts": [
+        {
+          "topic": "power_grounding",
+          "page": 5,
+          "text": "제품을 설치할 때 제품의 전원선을 전용 콘센트(벽)에 연결하세요.전용 콘센트(벽)에 연결할 수 없다면, 전류 용량이 16 A 이상이며 접지 단자가 있는 멀티 콘센트를 새로 구입하여 사용하세요. 멀티 콘센트에 본 제품만 연결하세요. 제품 내의 전기 부품에 물이 들어간 경우 전원 플러그를 뺀 후 LG전자 서비스 센터(1544-7777)로 연락하세요. 전원선 또는 전원 플러그가 손상되었거나, 전원 콘센트의 구멍이",
+          "keyword": "전용 콘센트"
+        },
+        {
+          "topic": "water",
+          "page": 7,
+          "text": "제품 외곽의 송풍기 구멍을 청결하게 유지하세요. 송풍기 구멍이 막히면 화재 또는 제품 손상의 원인이 됩니다. 급수관을 연결하지 않는 아이스 메이커를 사용할 경우, 식수만 채워서 사용하세요. (적용 모델에 한함) 이 제품은 발포제 가스(사이클로펜탄)를 단열재의 원료로 사용하고 있으므로, 제품 폐기 시 반드시 관할 행정복지센터 또는 폐기 전문 업체에 연락하세요. 이 제품은 소량이기는 하나 가연성인 가스(이소부탄, R600a)를 냉매로 사용하고 있으므로, 제품 폐기 시 반드시",
+          "keyword": "급수관"
+        },
+        {
+          "topic": "ventilation",
+          "page": 3,
+          "text": "LG전자 서비스 센터(1544-7777)로 문의하세요. 이 그림 기호는 위험을 끼칠 우려가 있는 사항과 조작에 대하여 주의를 환기시키기 위한 기호입니다. 위험을 피하기 위하여 이 기호가 있는 부분을 주의 깊게 읽고 지시에 따르십시오.",
+          "keyword": "환기"
+        },
+        {
+          "topic": "transport",
+          "page": 8,
+          "text": "아래 사항을 준수하지 않으면 화상을 포함한 상해 및 제품 손상의 원인이 됩니다. 제품 운반 시에는 2명 이상이 안전하게 운반하고, 제품 문의 힌지가 파손되지 않도록 주의하세요. 이 제품은 고도와 무관하게 사용할 수 있습니다. 이 제품에는 제품 작동을 위한 기능 접지가 포함되어 있습니다. 제품 안의 실내등은 소비자가 직접 바꾸기 어렵습니다. 실내등이 켜지지 않을 때는 LG전자 서비스 센터(1544-7777)로 연락하세요. 살아있는 동물을 제품 안에 넣지 마",
+          "keyword": "운반"
+        },
+        {
+          "topic": "maintenance",
+          "page": 11,
+          "text": "냉동실에 식품을 보관한 상태로 제품의 성에를 수동으로 제거하거나, 제품을 청소 및 수리하지 마세요. 식품의 온도가 상승할 수 있고 식품의 보관 기한이 짧아질 수 있습니다. 성에 제거 후 온도 상승은 제품 규격에서 허용되는 범위입니다. 온도 상승으로 인한 식품 손상을 줄이고자할 경우 저장된 식품을 밀봉하거나 여러 겹으로 포장하세요.",
+          "keyword": "청소"
+        },
+        {
+          "topic": "kit_fixing",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        }
+      ],
+      "review_status": "candidate topic contexts extracted; source applicability and reviewed installation pages remain in existing manual-review/source register; not an entire-manual review claim",
+      "values_registered_from_these_automatic_excerpts": false
+    }
+  ],
+  "full_manual_human_review_claimed": false,
+  "unconfirmed_conditions_not_filled_with_defaults": true
+}

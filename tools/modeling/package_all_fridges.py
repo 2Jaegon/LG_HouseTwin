@@ -6,6 +6,11 @@ automatic backups, full archives, caches, user files and application code.
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 import json,hashlib,struct,subprocess
+r=Path(__file__).resolve().parents[2]
+if (r/'docs/modeling/inspection-delivery-summary.json').exists():
+ import sys
+ subprocess.run([sys.executable,str(r/'tools/modeling/package_inspection_deliveries.py'),'--aggregate-only'],check=True)
+ raise SystemExit(0)
 r=Path(__file__).resolve().parents[2];progress=json.loads((r/'docs/modeling/progress.json').read_text('utf8'));dest=r.parent/'output/lg-fridge-refined-20261202/LG-fridges-all-handoff-20261202.zip'
 tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=r).decode('utf8').split('\0'))
 def sha(b):return hashlib.sha256(b).hexdigest()

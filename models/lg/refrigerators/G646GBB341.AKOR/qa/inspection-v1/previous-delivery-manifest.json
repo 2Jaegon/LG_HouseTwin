@@ -1,0 +1,65 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/G646GBB341-inspection.glb",
+  "final_files": [
+    {
+      "path": "source/v3/G646GBB341-v3.f3d",
+      "bytes": 2768807,
+      "sha256": "831c7bcf58750bdeeb0a50faea6ae6a14fc4145f58a6693116c08ddd24695871"
+    },
+    {
+      "path": "source/v3/G646GBB341-v3.step",
+      "bytes": 4283182,
+      "sha256": "51456c3769dfb3297424230b354331f19ec9a3b104165ac9015df312e44f36f3"
+    },
+    {
+      "path": "source/v3/G646GBB341-v3.blend",
+      "bytes": 2708994,
+      "sha256": "eb7207e630f45f71d0cec5c297a5c70eda24be1e9731a2e8a9f670f23b80fc96"
+    },
+    {
+      "path": "web/G646GBB341-inspection.glb",
+      "bytes": 8358032,
+      "sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268"
+    },
+    {
+      "path": "web/G646GBB341-closed.glb",
+      "bytes": 8352688,
+      "sha256": "cfd591e65107dc9b60ce14ff17ac01671d2cdc0b9d887c06269350798bff3a55"
+    },
+    {
+      "path": "web/G646GBB341-open.glb",
+      "bytes": 8352928,
+      "sha256": "675deff8209c7528b42fe255e5dae603ac7cfed9b46443839be5822f5d4a9ed3"
+    },
+    {
+      "path": "web/G646GBB341-upper-open.glb",
+      "bytes": 8352828,
+      "sha256": "754b4f34a5ed3288c4ebc7a852062f362dc1ffa5889e313bb9665d3becde18d2"
+    }
+  ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 90.625,
+    "open_score": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/G646GBB341-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
+}

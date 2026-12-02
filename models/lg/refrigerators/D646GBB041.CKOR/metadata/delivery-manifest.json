@@ -1,62 +1,65 @@
 {
   "sku": "D646GBB041.CKOR",
-  "delivery_status": "reviewed_web_handoff_with_unverified_physical_motion",
-  "nominal_whd_mm": [
-    914,
-    1860,
-    709
-  ],
-  "excluding_rear_handle_depth_mm": 698,
-  "upper_official_max_deg": 110,
-  "compound_motion_status": "visualization_estimate",
-  "drawer_travel_status": "visualization_estimate",
-  "door_and_drawer_installation_sweep": "needs_verification",
-  "sources": [
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/D646GBB041-inspection.glb",
+  "final_files": [
     {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.blend",
-      "bytes": 2598568,
-      "sha256": "f8b14740431bb1b74da7089dc79c3f4590c5188a9598f819e91ca88ab9786721"
+      "path": "source/v3/D646GBB041-v3.f3d",
+      "bytes": 1305462,
+      "sha256": "4244eb6d1a2f0bdce74ff090ee0d5a7b0568bb216dd551fe512e78662321e374"
     },
     {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.f3d",
-      "bytes": 1374626,
-      "sha256": "19ce6fa56c1513e4a2e2043f4a2e94834b698b5f6ea933667d8ad69a6dfee613"
-    },
-    {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.step",
+      "path": "source/v3/D646GBB041-v3.step",
       "bytes": 2327340,
-      "sha256": "e398d84d6dc0143aa7d92788ef3bebc3303b8556085fd6e44bf6fc372880703f"
+      "sha256": "38b4feb140e384c808626072e713e074687bc871b7d46f539fbc54dd5917432e"
     },
     {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-closed.glb",
+      "path": "source/v3/D646GBB041-v3.blend",
+      "bytes": 2601996,
+      "sha256": "0ed952899a69ea3ac46b83a347f3378b34fef5c286c927fbcb1fbb7f017dd653"
+    },
+    {
+      "path": "web/D646GBB041-inspection.glb",
+      "bytes": 4927420,
+      "sha256": "98557a750c9064731029df56c753e99f539392068d0b607094ab7e073a51fc9f"
+    },
+    {
+      "path": "web/D646GBB041-closed.glb",
       "bytes": 4914468,
       "sha256": "ce4a82b155c4dd7109fa60c43c3fe9eca470eca182aedd201dc7468e53d54ee9"
     },
     {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-interactive.glb",
-      "bytes": 4926952,
-      "sha256": "db21b4ecb692798639236b591448ba9d394b7eee8eeffbd0718abf8c72e4b7d8"
-    },
-    {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-open.glb",
+      "path": "web/D646GBB041-open.glb",
       "bytes": 4914688,
       "sha256": "9ad19f6c6968d6974652e0f1d7c42b15549df2f558bbabacc515454c7f8d04c6"
     },
     {
-      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-upper-open.glb",
+      "path": "web/D646GBB041-upper-open.glb",
       "bytes": 4914608,
       "sha256": "32e15cff9b8b6a249e1f60c2d7b85731fd94b9ae95638e0c1bf995fcfd21c9ad"
     }
   ],
-  "parts": "metadata/parts-motion.json",
-  "evidence": "metadata/evidence-ledger.json",
-  "controller": "integration/d646-controller.mjs",
-  "installation_gate": "integration/d646-installation.mjs",
-  "reference_review_scores": {
-    "closed": 93.125,
-    "open": 93.125
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 93.125,
+    "open_score": 93.125
   },
   "physical_accuracy_percent": null,
-  "actual_r160_UI_steps": 27,
-  "production_deployed": false
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/D646GBB041-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

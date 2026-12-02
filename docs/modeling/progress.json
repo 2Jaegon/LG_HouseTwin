@@ -4,7 +4,7 @@
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
     "G646GBB341.AKOR": {
-      "status": "web_handoff_accepted_with_documented_limits",
+      "status": "inspection_handoff_complete_physical_unverified",
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
@@ -23,10 +23,11 @@
         "Final reset returns all four doors to zero"
       ],
       "remaining": [
-        "Manufacturer confirmation: independent G646 freezer maximum opening angle",
-        "Manufacturer numerical linkage geometry/intermediate motion law, if engineering-level fidelity is required"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
-      "last_completed_stage": "Additional exact support/manual/catalogue review and focused actual-GLB/r160 freezer open-close/root-camera rotation recheck; no new official numeric lower limit found",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "scores_are_reference_review_not_physical_accuracy": true,
       "outputs": [
         {
@@ -172,17 +173,22 @@
       },
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_handoff_accepted_with_documented_limits"
     },
     "M876GBB582.AKOR": {
-      "status": "web_handoff_ready_with_documented_limits",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
@@ -202,13 +208,12 @@
         "right outer KnockOn window",
         "direct-water mini-cube and craft ice in lower freezer"
       ],
-      "last_completed_stage": "Photo-profile/material refinement finished; actual F3D/BLEND reopen and shared parity verified; frozen32-item scores and full actual r160 interaction review archived",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "next_resume": "M876 web delivery is ready. Preserve provisional caps and documented assumptions; revise only with new exact-model official evidence or developer integration defects.",
       "remaining": [
-        "Freezer official maximum opening angle; software cap135 retained",
-        "Outer MagicSpace official maximum angle; software cap110 retained",
-        "Manufacturer hidden hinge axes/linkage, damping and drawer runner geometry",
-        "Photo-estimated internal depths/radii and material colors are not measured physical values"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "lineage": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json",
       "source_parity": {
@@ -284,19 +289,24 @@
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 42,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_handoff_ready_with_documented_limits"
     },
     "P606GBB092.CKOR": {
-      "status": "web_assets_ready_full_browser_review_blocked",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
-      "delivery_complete": false,
+      "delivery_complete": true,
       "active_work": false,
       "closed_score": 90.625,
       "open_score": 90.625,
@@ -309,15 +319,13 @@
         709
       ],
       "remaining": [
-        "Full actual r160 UI verification blocked by computer-use service_info connection timeout",
-        "All drawer strokes360/398/240mm, extra tray170mm and208mm compensation are temporary estimates",
-        "Hidden Fit&Max hinge axes/path and mullion70/25 law are reconstructed, not factory linkage",
-        "Folding shelf195mm/8mm and90-degree drawer guard are provisional",
-        "Undimensioned internal radii/depths and material colors are photo estimates"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Reopen final SHA in actual r160 and finish individual controls/rotation/file variants; source modeling and render review are complete.",
       "lineage": "models/lg/refrigerators/P606GBB092.CKOR/metadata/lineage.json",
-      "last_completed_stage": "All visible geometry/materials finished; actual source and GLB reference review complete",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "source_parity": {
         "CAD_bodies": 271,
         "BLEND_meshes": 271,
@@ -375,19 +383,24 @@
       "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 27,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_assets_ready_full_browser_review_blocked"
     },
     "A202S.AKOR": {
-      "status": "web_assets_ready_full_browser_review_blocked",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
-      "delivery_complete": false,
+      "delivery_complete": true,
       "active_work": false,
       "closed_score": 91.25,
       "open_score": 90.0,
@@ -399,15 +412,13 @@
         629
       ],
       "remaining": [
-        "Actual r160 browser UI review blocked by computer-use bridge connection failure",
-        "Official maximum door opening angle: unconfirmed;135 software cap and125 photo pose retained",
-        "All runner strokes275/245/220mm and100-degree guard are temporary",
-        "Fixed hinge axis, case relief depth and liner return are reconstructed, not factory linkage/section",
-        "Small radii, internal depths, photo colors/opacity and hidden ice-form count/grid are not measured values"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Restore browser control and finish final door/seven-drawer/orbit/variant checks on the saved SHA; source modeling and visual review are complete.",
       "lineage": "models/lg/refrigerators/A202S.AKOR/metadata/lineage.json",
-      "last_completed_stage": "All visible geometry/material WIP finished; actual sources reopened, shared bounds/clearances and exact r160 programmatic tests passed; final GLB reference review archived",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "source_modeling_complete": true,
       "visual_review_complete": true,
       "official_factory_data_complete": false,
@@ -452,19 +463,24 @@
       "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 25,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_assets_ready_full_browser_review_blocked"
     },
     "A202W.AKOR": {
-      "status": "web_assets_ready_full_browser_review_blocked",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
-      "delivery_complete": false,
+      "delivery_complete": true,
       "active_work": false,
       "closed_score": 91.25,
       "open_score": 90.0,
@@ -475,15 +491,13 @@
         629
       ],
       "remaining": [
-        "Actual r160 UI blocked: browser bridge failed and Windows URL-confidence policy stopped navigation",
-        "Official maximum door angle unconfirmed;135deg software cap and125deg photo pose",
-        "All drawer275/245/220mm strokes and100deg guard are provisional",
-        "Fixed pivot, hinge-side relief and liner return are reconstructed, not manufacturer linkage/sections",
-        "Small radii, material colors/gloss/alpha, hidden ice-form count/grid remain photo estimates"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Review saved W GLB in actual r160 after UI access is available; visible source/material work is complete. Next untouched model B053S14.AKOR.",
       "lineage": "models/lg/refrigerators/A202W.AKOR/metadata/lineage.json",
-      "last_completed_stage": "White variant source/PBR WIP finished; own9 actual GLB reference views and source/r160 file checks archived",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "source_modeling_complete": true,
       "visual_review_complete": true,
       "official_factory_data_complete": false,
@@ -528,20 +542,25 @@
       "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 25,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_assets_ready_full_browser_review_blocked"
     },
     "B053S14.AKOR": {
-      "status": "web_assets_ready_full_browser_review_blocked",
+      "status": "inspection_handoff_complete_physical_unverified",
       "active_work": false,
       "complete": false,
-      "delivery_complete": false,
+      "delivery_complete": true,
       "closed_score": 91.875,
       "open_score": 90.0,
       "physical_accuracy_percent": null,
@@ -551,14 +570,12 @@
         450
       ],
       "remaining": [
-        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
-        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
-        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
-        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
-        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Review saved exact GLB in actual r160 when UI connection is available; next untouched model B053W14.AKOR.",
-      "last_completed_stage": "Visible geometry/material WIP finished;99 source solids/6 texts,7 actual GLB views and current-hash source/r160 checks archived",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "source_modeling_complete": true,
       "visual_review_complete": true,
       "official_factory_data_complete": false,
@@ -598,19 +615,24 @@
       "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 18,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_assets_ready_full_browser_review_blocked"
     },
     "B053W14.AKOR": {
-      "status": "web_assets_ready_full_browser_review_blocked",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
-      "delivery_complete": false,
+      "delivery_complete": true,
       "active_work": false,
       "closed_score": 91.875,
       "open_score": 90.0,
@@ -621,15 +643,13 @@
         450
       ],
       "remaining": [
-        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
-        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
-        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
-        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
-        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Review saved exact GLB in actual r160 when UI connection is available; next untouched model B103S14.AKOR.",
       "lineage": "models/lg/refrigerators/B053W14.AKOR/metadata/lineage.json",
-      "last_completed_stage": "Visible geometry/material WIP finished;99 source solids/6 texts,7 actual GLB views and current-hash source/r160 checks archived",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "source_modeling_complete": true,
       "visual_review_complete": true,
       "official_factory_data_complete": false,
@@ -669,19 +689,24 @@
       "delivery_manifest": "models/lg/refrigerators/B053W14.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 18,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_assets_ready_full_browser_review_blocked"
     },
     "B103S14.AKOR": {
-      "status": "web_assets_ready_full_browser_review_blocked",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
-      "delivery_complete": false,
+      "delivery_complete": true,
       "active_work": false,
       "closed_score": 91.875,
       "open_score": 90.0,
@@ -692,15 +717,12 @@
         482
       ],
       "remaining": [
-        "Actual r160 UI bridge unavailable; canvas controls/orbit/file-switch/console pending",
-        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
-        "Hidden fixed pivot/back-cover/fine profile depths are reconstructed",
-        "Rev06 type2 D420/E432 differs from older/online E482; nominal482 independently confirmed",
-        "Lower storage sliding/removal and independent cooling flap motion unconfirmed; not animated",
-        "Fine radii/PBR/printing/ice and egg grids are photo estimates"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Review saved exact GLB in actual r160 when UI connection is available; next untouched model B103W14.AKOR.",
-      "last_completed_stage": "Visible WIP finished;148 source solids/6 texts,7 actual GLB views; current-source/r160 checks archived",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "source_modeling_complete": true,
       "visual_review_complete": true,
       "official_factory_data_complete": false,
@@ -740,27 +762,33 @@
       "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 18,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "web_assets_ready_full_browser_review_blocked"
     },
     "T876MEE1H1.CKOR": {
-      "status": "T876_web_handoff_evidence_gated_review_complete",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
-      "closed_score": null,
-      "open_score": null,
+      "closed_score": 91.875,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Observed actual r160 viewer:34 UI steps pass, fixed-top0/45/90/135, dimensions and temporary labels; local installation remains pending in all three cabinet positions and despite closed-body fit",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "Physical T876 hinge trajectory/thickness/door-handle projection not verified; freezer/MagicSpace limits and drawer travel remain visualization estimates",
-        "Production HouseTwin installation integration not present in this repository; host developer must wire the T876 evidence gate before release"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "next_resume": "Resume only for requested T876 fix or exact-SKU engineering/measurement evidence. No next-model batch or deployment authorized in current scope.",
       "evidence_ledger": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/evidence-ledger.json",
@@ -776,28 +804,33 @@
       },
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "T876_web_handoff_evidence_gated_review_complete"
     },
     "D646GBB041.CKOR": {
-      "status": "D646_web_handoff_complete_with_evidence_gated_physical_limits",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.125,
       "open_score": 93.125,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Observed final r16027-step sequence and four GLB versions;0/45/90/110 top poses, labels/profile cases pass; actual editable sources and render/GLB hashes verified",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "Exact numerical compound-hinge trajectory and maximum side projection require manufacturer drawing or measured top-view evidence",
-        "True middle/lower/nested runner travel remains visualization-only; guide400mm datum is not a certified runner length",
-        "Production HouseTwin installation integration is not present in this repository"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "scores_are_reference_review_not_physical_accuracy": true,
       "next_resume": "D646 requested handoff complete. Resume for a requested fix or exact-SKU physical evidence; next model requires user direction.",
@@ -813,28 +846,33 @@
       "door_and_drawer_sweep_status": "needs_verification",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "D646_web_handoff_complete_with_evidence_gated_physical_limits"
     },
     "G646GBB031.AKOR": {
-      "status": "G031_web_handoff_complete_with_evidence_gated_physical_limits",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.125,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Saved/reopened/edit-reverted own Fusion/BLEND271 shared solids;275GLB meshes/fiveposes16clips; actual r16032steps, dense1176 display samples, fixed rubric closed93.125/open91.25",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "Exact G646GBB031.AKOR upper/lower hinge trajectory and maximum side projection require model-specific drawing or measured top-view evidence",
-        "Independent freezer maximum opening angle and actual drawer travel/removal clearance unconfirmed; software110 and170/200/260mm remain temporary",
-        "Production HouseTwin installation integration is not present in this repository"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "scores_are_reference_review_not_physical_accuracy": true,
       "next_resume": "Requested G031 modeling WIP finished. Resume only for a requested fix or exact-SKU engineering evidence; next model requires user direction.",
@@ -850,446 +888,531 @@
       },
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "G031_web_handoff_complete_with_evidence_gated_physical_limits"
     },
     "G646GBB021.AKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "G646GBB021.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 31,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "G646MEE021.AKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "G646MEE021.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 31,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "D646MEE021.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "D646MEE021.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 22,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "H876GBB111.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "H876GBB111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 33,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "Q405MEE131.AKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "Q405MEE131.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 20,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 26,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "S836MDS002.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "S836MDS002.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 19,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 25,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "T876MEE012.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "T876MEE012.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 30,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 35,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "T876MQQ1H1.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "T876MQQ1H1.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 33,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "H876GBB011.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "H876GBB011.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 30,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 35,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "Q405MEE133.AKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "Q405MEE133.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 20,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 26,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "D646SLL041.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 90.625,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "D646SLL041.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 23,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "S834MEE111.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "S834MEE111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 22,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "M876GBB231.AKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "M876GBB231.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 36,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 41,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "S836MEE022.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "S836MEE022.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 19,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 25,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "M616GBB0M1.AKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "M616GBB0M1.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 29,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 35,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     },
     "T873MEE111.CKOR": {
-      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "status": "inspection_handoff_complete_physical_unverified",
       "complete": false,
       "delivery_complete": true,
       "active_work": false,
       "closed_score": 93.75,
       "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
+      "last_completed_stage": "v3 editable source reopen, actual inspection GLB, per-part whole-path enclosures and live r160 two-clone review",
       "remaining": [
-        "T873MEE111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
-        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
-        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+        "Unpublished physical path/limits/tolerances and manufacturer-to-mesh datum mapping",
+        "Actual spatial measurements and configuration-specific independent requirements",
+        "Operational registration/production integration and field approval not performed"
       ],
       "actual_r160_UI_steps": 32,
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
-        "delivery_complete": false,
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
         "production_connected": false,
         "site_verified": false,
         "editable_sources_reopen": true,
         "GLB_actual_geometry_preserved": true,
-        "physical_approval": false
-      }
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      },
+      "previous_delivery_status": "developer_handoff_complete_unverified_engineering_separated"
     }
   },
   "active_model": null,

@@ -21,3 +21,7 @@ source/baseline은 입력 보존, source/v2는 F3D/STEP/BLEND 개정 원본입�
 검수 점수는 공식 자료 재현 평가이며 실물 정확도 백분율이 아닙니다.
 실제 브라우저 UI 검수는 연결 실패로 미완료입니다. 파일·HTTP 검사를 실제 화면
 조작으로 보고하지 않습니다. 웹 배포나 개발자에게 메시지 발송은 수행하지 않았습니다.
+
+## 최신 추가 공간 검수 — inspection-v1
+
+최신 원본은 source/v3, 최신 가동 파일과 설치/공간 검사 계약은 metadata/delivery-manifest.json 및 integration/INSPECTION-KO.md를 읽는다. 이전 버전은 보존했다. 이번 추가 검수와 실물 설치/운영 연결을 구분한다.

@@ -12,12 +12,12 @@
   "asset": "web/H876GBB111-inspection.glb",
   "asset_sha256": "f2f30998ba0da4a2f3798e7e00541f05a8000059ae7d82453396a623d44d0d3d",
   "shapes_path": "metadata/inspection-shapes.json",
-  "shapes_sha256": "77913ec431b9448074628562cc9d419c32c16ab80238337f62e89d23012c9a3f",
+  "shapes_sha256": "928c6ce48d2dd86a0fd6afd73c85b86ebcaf2f69af0869f02e09a998ba11c2f1",
   "policy_path": "metadata/installation-policy.json",
   "policy_sha256": "ee6abfbdce0e5b2441ff3d97fb86d712633bec01a2190d372b946b2d5e6783ab",
   "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
   "motion_semantic_sha256": "2dfee5fb6ebcc9459c3191651bff1fcecc733091e562b0a21e42143c5c2dab97",
-  "shapes_semantic_sha256": "411225c350730d9c7e29ff0faab806f6a18642ad220cba8fb08f1b431b0e7294",
+  "shapes_semantic_sha256": "bee91bc6954fe389ece12f680ab742bbf6cea56cd983efe84f218ca3ad08b6b0",
   "policy_semantic_sha256": "ceb565431e03c77263ad3010d3ac6dded7fad4975a500e2dbba0e4b7330ab2d3",
   "nominal_whd_mm": [
     914,
@@ -172,5 +172,16 @@
     "measurement ranges, datum, kit/configuration and uncertainty"
   ],
   "physical_installation_approval_supported": false,
-  "measured": []
+  "measured": [],
+  "editable_source_sha256": {
+    "source/v3/H876GBB111-v3.f3d": "444af4dcc356982d3be486ad484e86d5a156aa7af7976b166fab78da4c7bfb7b",
+    "source/v3/H876GBB111-v3.step": "79f23e841d3f155a03a98c6288566f551b7303ecbb1526d3f592747f2f16f80d",
+    "source/v3/H876GBB111-v3.blend": "96cdf52eda9b9e4e40b06b467a4d1239fadfc84593826300ffcdd90a4b798cbf"
+  },
+  "inspection_values": "metadata/inspection-values.json",
+  "inspection_values_sha256": "8de7c4ed83a4bc612b61b4da4ad57e7cea4dae5402364996eda0bc151951818b",
+  "space_input_schema": "docs/modeling/space-input.schema.json",
+  "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
+  "inspection_engine_sha256_LF": "a9cd2014257b7f46780c1db4c01a388795d9b793fe1577233133b43637c32e8a",
+  "delivery_state": "additional_inspection_complete_public_physical_gaps_separated"
 }

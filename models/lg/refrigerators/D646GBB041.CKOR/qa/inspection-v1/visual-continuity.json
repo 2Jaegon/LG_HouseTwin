@@ -1,0 +1,15 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "scores": {
+    "closed_score": 93.125,
+    "open_score": 93.125
+  },
+  "previous_scores": {
+    "closed_score": 93.125,
+    "open_score": 93.125
+  },
+  "closed_open_geometry_materials_preserved": true,
+  "review_basis": "Previously accepted fixed rubric and images; exact same geometry/material BIN verified, actual new GLB file/dimensions/motion rechecked",
+  "physical_accuracy_percent": null,
+  "fresh_comparison_images": null
+}

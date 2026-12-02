@@ -1,0 +1,15 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "scores": {
+    "closed_score": 91.875,
+    "open_score": 91.25
+  },
+  "previous_scores": {
+    "closed_score": null,
+    "open_score": null
+  },
+  "closed_open_geometry_materials_preserved": true,
+  "review_basis": "qa/inspection-v1/reference-review.json",
+  "physical_accuracy_percent": null,
+  "fresh_comparison_images": "qa/inspection-v1/render-review.json"
+}

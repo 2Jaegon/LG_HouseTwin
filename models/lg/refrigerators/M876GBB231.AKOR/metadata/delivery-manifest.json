@@ -1,31 +1,34 @@
 {
   "sku": "M876GBB231.AKOR",
+  "revision": "inspection-v1",
   "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/M876GBB231-inspection.glb",
   "final_files": [
     {
-      "path": "source/v2/M876GBB231-v2.blend",
-      "bytes": 1646046,
-      "sha256": "533c45c52417843a142c87a127e578beba5b9310ec7816c9819135886484a7a2"
+      "path": "source/v3/M876GBB231-v3.f3d",
+      "bytes": 2096669,
+      "sha256": "ebf6dc0632862624d521cad0e1c2c45d57fe7899bceec8b53fa12c3696d44658"
     },
     {
-      "path": "source/v2/M876GBB231-v2.f3d",
-      "bytes": 2057218,
-      "sha256": "07fc9174c5b475bef6b5209e9bd1bc7f886ea7eee2ca73ffef4ab2045993e8bf"
-    },
-    {
-      "path": "source/v2/M876GBB231-v2.step",
+      "path": "source/v3/M876GBB231-v3.step",
       "bytes": 3775872,
-      "sha256": "f8db525d012acc914a3caa0a55b73122da68b9525780c84585237e6fd4e49e36"
+      "sha256": "beda5e3822af8b93b01f8394d5bfdfed15528d1cc1831b081a7ce06dac2f2537"
+    },
+    {
+      "path": "source/v3/M876GBB231-v3.blend",
+      "bytes": 1642516,
+      "sha256": "3faa98dba1def0476562de0f0998f9ce6ff91d74736212eff97d00b6ba006c35"
+    },
+    {
+      "path": "web/M876GBB231-inspection.glb",
+      "bytes": 4886824,
+      "sha256": "5e594820c903fb850814cbf6963b32d07351a0d921717d419768213a17dd4167"
     },
     {
       "path": "web/M876GBB231-closed.glb",
       "bytes": 4872928,
       "sha256": "d4be7be91d73ca3272a84c8fd8e6094d3d25ea9837e431c78be92598825afad7"
-    },
-    {
-      "path": "web/M876GBB231-interactive.glb",
-      "bytes": 4886236,
-      "sha256": "84c62e91e25ceefdef293d0ea46077928b18a0093ebbe8e599a3815ca20a9e84"
     },
     {
       "path": "web/M876GBB231-lower-open.glb",
@@ -48,22 +51,25 @@
       "sha256": "af6a8f9adaee56adbd9e41d1212c2e4e8f36c67e562bb80e9ec473ac247227e1"
     }
   ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
   "scores": {
-    "closed": 93.75,
-    "open": 91.25
+    "closed_score": 93.75,
+    "open_score": 91.25
   },
   "physical_accuracy_percent": null,
-  "source_reopen_verified": true,
-  "actual_r160_UI_steps": 36,
-  "sampled_motion_states": 534,
   "installation_sweep": "needs_verification",
-  "official_upper_max_deg": 135,
-  "all_other_unverified_ranges": "explicit visualization estimates in parts-motion.json",
-  "integration": [
-    "integration/README-KO.md",
-    "integration/selected-controller.mjs",
-    "integration/selected-installation.mjs",
-    "metadata/installation-policy.json"
-  ],
-  "derivative_of": null
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/M876GBB231-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

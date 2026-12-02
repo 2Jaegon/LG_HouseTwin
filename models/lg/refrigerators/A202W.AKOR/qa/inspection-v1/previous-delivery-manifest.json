@@ -1,0 +1,56 @@
+{
+  "sku": "A202W.AKOR",
+  "delivery_status": "web_assets_ready_full_browser_review_blocked",
+  "outputs": [
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.blend",
+      "bytes": 847671,
+      "sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.f3d",
+      "bytes": 3163893,
+      "sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.step",
+      "bytes": 5578394,
+      "sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-closed.glb",
+      "bytes": 4437912,
+      "sha256": "b45fe76bfbc5734950a993a40e7f98016c41cf6b288179f61d41e518f4368a11"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-drawers-open.glb",
+      "bytes": 4438224,
+      "sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-interactive.glb",
+      "bytes": 4443276,
+      "sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
+    },
+    {
+      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-open.glb",
+      "bytes": 4438100,
+      "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
+    }
+  ],
+  "reference_scores": {
+    "closed": 91.25,
+    "open": 90.0
+  },
+  "physical_accuracy_percent": null,
+  "runtime_contract": "integration/README-KO.md",
+  "controller": "integration/a202-controller.mjs",
+  "motion_metadata": "metadata/parts-motion.json",
+  "unconfirmed": "metadata/unconfirmed.json",
+  "CAD_BLENDER_shared_parts": 275,
+  "Blender_only_editable_texts": 13,
+  "GLB_meshes": 288,
+  "motion_clips": 8,
+  "geometry_variant_parent": "A202S.AKOR@f5011d6",
+  "qa": "qa/delivery-audit.json"
+}

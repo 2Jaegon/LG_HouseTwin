@@ -1,0 +1,63 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "delivery_status": "web_assets_ready_full_browser_review_blocked",
+  "scores": {
+    "closed": 90.625,
+    "open": 90.625
+  },
+  "physical_accuracy_percent": null,
+  "outputs": [
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v2/P606GBB092-v2.blend",
+      "bytes": 310792,
+      "sha256": "2f32d9a9d551dbc748a774065ddf93e1dafa80c44692b6fb443d244860bf5309"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v2/P606GBB092-v2.f3d",
+      "bytes": 1711565,
+      "sha256": "f7f84a70d7e7c3fa9e3f79071e12e064915b1acc61e811279be9c0510fcf1764"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/source/v2/P606GBB092-v2.step",
+      "bytes": 2845084,
+      "sha256": "450e249e405cb7862d6da1ac25273a28f8d9eb3d887133084838ea07a7fb25ee"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-closed.glb",
+      "bytes": 3435376,
+      "sha256": "d060da4e5e251b5eeda9fa64ccff836c021f3a21b5bf160e698c1bd14c9c03ea"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-doors-open.glb",
+      "bytes": 3435516,
+      "sha256": "d695f46432701475bc949de6fbe75873cd04210bab37bcd9b3f77e79affcdb89"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-drawers-open.glb",
+      "bytes": 3435496,
+      "sha256": "4500b328d9633cec8f1a25860fffad42a7a260952bac23a37260b36fc2bb97b3"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-interactive.glb",
+      "bytes": 3447004,
+      "sha256": "b262a05e49a53759499277534494cd4b4ca89663856269932442718c3e5ad9b1"
+    },
+    {
+      "path": "models/lg/refrigerators/P606GBB092.CKOR/web/P606GBB092-open.glb",
+      "bytes": 3435640,
+      "sha256": "a5599c83eba20f51460c2122976ead772eb306119e8c76aa6e828a36e4ce4beb"
+    }
+  ],
+  "runtime_contract": "integration/README-KO.md",
+  "controller": "integration/p606-controller.mjs",
+  "motion_metadata": "metadata/parts-motion.json",
+  "unconfirmed": "metadata/unconfirmed.json",
+  "QA": "qa/checklist.json",
+  "browser_QA": "qa/viewer-review.json",
+  "CAD_BLENDER_shared_parts": 256,
+  "CAD_bodies": 271,
+  "Blender_meshes": 271,
+  "GLB_meshes": 277,
+  "Blender_only_graphics": 6,
+  "motion_clips": 10
+}

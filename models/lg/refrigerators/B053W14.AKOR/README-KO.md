@@ -26,3 +26,7 @@ B053W14는 공식 W/S 사진·규격·내부 기능 및 동일 원본4종을 확
 B053S14 ac52ed9에서 보완한 공통 형상을 이어받아 외장 CAD 재질 속성·PBR만 화이트로
 변경했습니다. 독립 신규 형상 또는 제조사 CAD로 표시하지 않습니다.
 계보는 metadata/lineage.json입니다. 외장은 비금속 화이트 코팅이며 색·광택은 사진 추정입니다.
+
+## 최신 추가 공간 검수 — inspection-v1
+
+최신 원본은 source/v3, 최신 가동 파일과 설치/공간 검사 계약은 metadata/delivery-manifest.json 및 integration/INSPECTION-KO.md를 읽는다. 이전 버전은 보존했다. 이번 추가 검수와 실물 설치/운영 연결을 구분한다.

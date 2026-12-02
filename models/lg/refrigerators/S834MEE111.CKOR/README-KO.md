@@ -34,3 +34,7 @@ qa/viewer-review.json은 실제 r160 화면 검수이며 Node 파일 검수와 �
 
 필요 자료: **S834MEE111.CKOR 문 개폐 평면도 또는 실물 상면 영상, 본체 측면 기준 문·손잡이 최대 돌출량,
 공식 미확인 문별 최대각, 내부 서랍 실제 이동량과 탈착 여유**.
+
+## 최신 추가 공간 검수 — inspection-v1
+
+최신 원본은 source/v3, 최신 가동 파일과 설치/공간 검사 계약은 metadata/delivery-manifest.json 및 integration/INSPECTION-KO.md를 읽는다. 이전 버전은 보존했다. 이번 추가 검수와 실물 설치/운영 연결을 구분한다.

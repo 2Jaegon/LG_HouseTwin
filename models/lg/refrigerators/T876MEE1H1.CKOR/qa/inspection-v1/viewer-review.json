@@ -4,7 +4,7 @@
   "actual_browser_UI_verified": true,
   "observed_date": "2026-12-02",
   "three_revision": 160,
-  "asset_sha256": "bbbcd3f97ebec483179057313fbab7637e798a4cf53732a8e5316b4d3e8ff514",
+  "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
   "steps": 38,
   "source": "Live inspection.html27/27 batch result read through CUA; hashes and steps transcribed from rendered DOM, not inferred from Node",
   "operations": [

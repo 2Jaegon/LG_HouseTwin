@@ -1,58 +1,65 @@
 {
   "sku": "M876GBB582.AKOR",
-  "delivery_status": "web_handoff_ready_with_documented_limits",
-  "scores": {
-    "closed": 91.25,
-    "open": 90.625
-  },
-  "physical_accuracy_percent": null,
-  "outputs": [
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/M876GBB582-inspection.glb",
+  "final_files": [
     {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.blend",
-      "bytes": 1616383,
-      "sha256": "a6c3e93b5e1c106eeab72d9caf933953c209232e187ef8108a2fafc89bf31576"
+      "path": "source/v3/M876GBB582-v3.f3d",
+      "bytes": 3244687,
+      "sha256": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda"
     },
     {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.f3d",
-      "bytes": 3253673,
-      "sha256": "80fa3389c46ff393b99b4824c9a543c80a6dbd1b3c3dededc62ead8c9e883fe1"
-    },
-    {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.step",
+      "path": "source/v3/M876GBB582-v3.step",
       "bytes": 5701333,
-      "sha256": "781ae6663c8615e0077b21e3297f45e81f97809010a0e4197a17cb4aca33e734"
+      "sha256": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3"
     },
     {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-closed.glb",
+      "path": "source/v3/M876GBB582-v3.blend",
+      "bytes": 1616595,
+      "sha256": "bfe4ce2e050ffbee5eb9eb4f63992e0eae5a45138e930120bf5a68f1d98c9863"
+    },
+    {
+      "path": "web/M876GBB582-inspection.glb",
+      "bytes": 6902920,
+      "sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2"
+    },
+    {
+      "path": "web/M876GBB582-closed.glb",
       "bytes": 6918192,
       "sha256": "601cf2f898e50ee29a34a898fec285f5ff6cd22c72eee71e2890405255d69b80"
     },
     {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-interactive.glb",
-      "bytes": 6929620,
-      "sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c"
-    },
-    {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-magic-open.glb",
+      "path": "web/M876GBB582-magic-open.glb",
       "bytes": 6918244,
       "sha256": "6bc4355845c9a36b65c0c2073f54fd3fe4e177a0bf5b184a4996e281743e4617"
     },
     {
-      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-open.glb",
+      "path": "web/M876GBB582-open.glb",
       "bytes": 6918500,
       "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
     }
   ],
-  "runtime_contract": "integration/README-KO.md",
-  "controller": "integration/m876-controller.mjs",
-  "motion_metadata": "metadata/parts-motion.json",
-  "unconfirmed": "metadata/unconfirmed.json",
-  "QA": "qa/checklist.json",
-  "browser_QA": "qa/viewer-review.json",
-  "CAD_BLENDER_shared_parts": 427,
-  "CAD_bodies": 447,
-  "Blender_meshes": 447,
-  "GLB_meshes": 453,
-  "Blender_only_graphics": 6,
-  "motion_clips": 16
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 91.25,
+    "open_score": 90.625
+  },
+  "physical_accuracy_percent": null,
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/M876GBB582-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

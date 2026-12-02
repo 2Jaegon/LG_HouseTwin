@@ -1,6 +1,15 @@
 """Refresh exact product identity/type without extrapolating a family hinge."""
 from inspection_intake import R,read,write,sha
-from priority_batch_20261202 import exact
+import urllib.request,json,re,hashlib
+def exact(model):
+ url='https://www.lge.co.kr/product/refrigerators/'+model.lower()
+ with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=45) as response:raw=response.read()
+ chunks=[json.loads(x) for x in re.findall(r'self\.__next_f\.push\((.*?)\)</script>',raw.decode('utf8'),re.S)];text=''.join(c[1] for c in chunks if len(c)>1 and isinstance(c[1],str));decoder=json.JSONDecoder()
+ def obj(marker):
+  i=text.index(marker);return decoder.raw_decode(text[text.rfind('{',0,i):])[0]
+ unit=obj('"tabLabel":"'+model+'"');identity=obj('"salesModelCode":"'+model+'"');assert unit['tabLabel']==identity['salesModelCode']==model
+ return dict(model=model,sku=model+'.'+identity['salesSuffixCode'],identity={k:identity[k] for k in ['modelId','modelName','salesModelCode','salesSuffixCode']},product_url=url,accessed='2026-12-02',product_html_sha256=hashlib.sha256(raw).hexdigest(),fields=[dict(section=s['title'],label=x['name'],value=x['value']) for s in unit['sections'] for x in s['items']])
+
 import concurrent.futures
 def one(item):
  sku=item['sku'];m=R/'models/lg/refrigerators'/sku

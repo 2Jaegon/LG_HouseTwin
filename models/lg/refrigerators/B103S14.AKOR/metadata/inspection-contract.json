@@ -12,12 +12,12 @@
   "asset": "web/B103S14-inspection.glb",
   "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
   "shapes_path": "metadata/inspection-shapes.json",
-  "shapes_sha256": "bb3cab4f2691a0adf5e9be63acb939d504f9018767f200411a2106e28061c7b4",
+  "shapes_sha256": "c03697b927b96d7e6c45f6b28df1f05083d050d3099c96e82fd3aa57fa28e64e",
   "policy_path": "metadata/installation-policy.json",
   "policy_sha256": "eb230a51fe9b93b5e033adfde7fd7e9f9835bb84a88191ac7d75dad78708a112",
   "controller_code_sha256_LF": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70",
   "motion_semantic_sha256": "545b88ca738286c2594ab077f7289b59a8f7213c77a02e84e895aa765345c40f",
-  "shapes_semantic_sha256": "2228c12bd71b96790f72703bae295075b7e0c26d4e6c3a1c03ad6ffa63f06e9c",
+  "shapes_semantic_sha256": "536e19361e5624f7d446b6a79450594e5239cdd67efb9dcc6b3021d7bca0a2fe",
   "policy_semantic_sha256": "2789d960a1ace05eacba0c209ec8b0feaa6d07f0cd56aff568a01be2cb3c3881",
   "nominal_whd_mm": [
     463,
@@ -83,5 +83,16 @@
     "measurement ranges, datum, kit/configuration and uncertainty"
   ],
   "physical_installation_approval_supported": false,
-  "measured": []
+  "measured": [],
+  "editable_source_sha256": {
+    "source/v3/B103S14-v3.f3d": "233461ccb85ecd412cf461b509042e9c9d3b26bd71ae8b2b24353945b6302e65",
+    "source/v3/B103S14-v3.step": "f62f245269177ab031eff1ab85c610f2571006dac3e894afebe626aa5366910f",
+    "source/v3/B103S14-v3.blend": "c10e6343efee91fbddd5586feb4ecaf9935e1c7a62b7f3397ecf06273f8eaa73"
+  },
+  "inspection_values": "metadata/inspection-values.json",
+  "inspection_values_sha256": "706bc1493e40602f4d1ad49c6f9194ace335e89f95d3c3b9193cd3bcfebc9b5a",
+  "space_input_schema": "docs/modeling/space-input.schema.json",
+  "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
+  "inspection_engine_sha256_LF": "a9cd2014257b7f46780c1db4c01a388795d9b793fe1577233133b43637c32e8a",
+  "delivery_state": "additional_inspection_complete_public_physical_gaps_separated"
 }

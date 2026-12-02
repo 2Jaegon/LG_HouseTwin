@@ -1,50 +1,60 @@
 {
   "sku": "B053S14.AKOR",
-  "delivery_status": "web_assets_ready_full_browser_review_blocked",
-  "outputs": [
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/B053S14-inspection.glb",
+  "final_files": [
     {
-      "path": "models/lg/refrigerators/B053S14.AKOR/source/v2/B053S14-v2.blend",
-      "bytes": 4088029,
-      "sha256": "192b235b7594b797d05936284c75d8162a0d65eff61e41fac0df9f1c708fe22a"
+      "path": "source/v3/B053S14-v3.f3d",
+      "bytes": 1491241,
+      "sha256": "36b501ab34acbbe56f9a31bcf9a71d5f0919d0e15abfd64cba2a5ddda41fcfa5"
     },
     {
-      "path": "models/lg/refrigerators/B053S14.AKOR/source/v2/B053S14-v2.f3d",
-      "bytes": 1508984,
-      "sha256": "1ae82d1ecd397107b292b6a2e87f4bb848726122cc93461242858d2a881ad898"
+      "path": "source/v3/B053S14-v3.step",
+      "bytes": 2510107,
+      "sha256": "773068cb04e5d527db316e95500c0b85335576806cc697f3c2a8fa5deea85c25"
     },
     {
-      "path": "models/lg/refrigerators/B053S14.AKOR/source/v2/B053S14-v2.step",
-      "bytes": 2510105,
-      "sha256": "e931ff4d31debfba054055d5c20bb94d4e462f0144969eae600d5160114e63cc"
+      "path": "source/v3/B053S14-v3.blend",
+      "bytes": 4089596,
+      "sha256": "d8404f872b73a7e5f684e7845fd6b76449dcf0a13e6d94dba897fde0984c49bb"
     },
     {
-      "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-closed.glb",
+      "path": "web/B053S14-inspection.glb",
+      "bytes": 5371796,
+      "sha256": "f9e0290eb332e246fc85f49ca53f7d34a86873ca88c5b7e95479b4b47ce5d5fb"
+    },
+    {
+      "path": "web/B053S14-closed.glb",
       "bytes": 5369656,
       "sha256": "95970241614441a520bb3deb21ec62006bd9df0ad4d223e44cce779f98faf485"
     },
     {
-      "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-interactive.glb",
-      "bytes": 5371304,
-      "sha256": "d99f8df984fdc3475238dffca65e8173d077be8f27dc17eedafff77a4212e83e"
-    },
-    {
-      "path": "models/lg/refrigerators/B053S14.AKOR/web/B053S14-open.glb",
+      "path": "web/B053S14-open.glb",
       "bytes": 5369712,
       "sha256": "d778ad20eafd98ed492e66227e6ad2f78436af6b264d1b7e84806b111b1d02d4"
     }
   ],
-  "reference_scores": {
-    "closed": 91.875,
-    "open": 90.0
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 91.875,
+    "open_score": 90.0
   },
   "physical_accuracy_percent": null,
-  "runtime_contract": "integration/README-KO.md",
-  "controller": "integration/b053-controller.mjs",
-  "motion_metadata": "metadata/parts-motion.json",
-  "unconfirmed": "metadata/unconfirmed.json",
-  "CAD_BLENDER_shared_parts": 99,
-  "Blender_only_editable_texts": 6,
-  "GLB_meshes": 105,
-  "motion_clips": 1,
-  "qa": "qa/delivery-audit.json"
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/B053S14-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

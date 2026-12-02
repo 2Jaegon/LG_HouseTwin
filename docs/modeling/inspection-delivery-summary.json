@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-02",
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 371,
+      "UI_steps": 37,
+      "scores": {
+        "closed_score": 90.625,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 281,
+      "UI_steps": 38,
+      "scores": {
+        "closed_score": 91.875,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 453,
+      "UI_steps": 42,
+      "scores": {
+        "closed_score": 91.25,
+        "open_score": 90.625
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 277,
+      "UI_steps": 27,
+      "scores": {
+        "closed_score": 90.625,
+        "open_score": 90.625
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "A202S.AKOR",
+      "product_type": "unknown",
+      "sources": 3,
+      "mesh_count": 288,
+      "UI_steps": 25,
+      "scores": {
+        "closed_score": 91.25,
+        "open_score": 90.0
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "A202W.AKOR",
+      "product_type": "unknown",
+      "sources": 3,
+      "mesh_count": 288,
+      "UI_steps": 25,
+      "scores": {
+        "closed_score": 91.25,
+        "open_score": 90.0
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "product_type": "unknown",
+      "sources": 3,
+      "mesh_count": 105,
+      "UI_steps": 18,
+      "scores": {
+        "closed_score": 91.875,
+        "open_score": 90.0
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "product_type": "unknown",
+      "sources": 3,
+      "mesh_count": 105,
+      "UI_steps": 18,
+      "scores": {
+        "closed_score": 91.875,
+        "open_score": 90.0
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "product_type": "unknown",
+      "sources": 3,
+      "mesh_count": 154,
+      "UI_steps": 18,
+      "scores": {
+        "closed_score": 91.875,
+        "open_score": 90.0
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 229,
+      "UI_steps": 28,
+      "scores": {
+        "closed_score": 93.125,
+        "open_score": 93.125
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 275,
+      "UI_steps": 37,
+      "scores": {
+        "closed_score": 93.125,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 270,
+      "UI_steps": 37,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 270,
+      "UI_steps": 37,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 220,
+      "UI_steps": 28,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 289,
+      "UI_steps": 38,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 109,
+      "UI_steps": 26,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 139,
+      "UI_steps": 25,
+      "scores": {
+        "closed_score": 90.625,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 275,
+      "UI_steps": 35,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 289,
+      "UI_steps": 38,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 275,
+      "UI_steps": 35,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 109,
+      "UI_steps": 26,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 223,
+      "UI_steps": 28,
+      "scores": {
+        "closed_score": 90.625,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 156,
+      "UI_steps": 28,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 307,
+      "UI_steps": 41,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 149,
+      "UI_steps": 25,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "product_type": "fit_max",
+      "sources": 3,
+      "mesh_count": 225,
+      "UI_steps": 35,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "product_type": "freestanding",
+      "sources": 3,
+      "mesh_count": 288,
+      "UI_steps": 38,
+      "scores": {
+        "closed_score": 93.75,
+        "open_score": 91.25
+      },
+      "physical_installation": "needs_verification"
+    }
+  ],
+  "model_count": 27,
+  "UI_steps": 833,
+  "twelve_numerical_regressions": true,
+  "all_source_edit_revert": true,
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "awaiting": "ZIP packaging and final remote verification"
+}

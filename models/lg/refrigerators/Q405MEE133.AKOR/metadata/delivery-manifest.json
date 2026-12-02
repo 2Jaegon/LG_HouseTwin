@@ -1,31 +1,34 @@
 {
   "sku": "Q405MEE133.AKOR",
+  "revision": "inspection-v1",
   "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/Q405MEE133-inspection.glb",
   "final_files": [
     {
-      "path": "source/v2/Q405MEE133-v2.blend",
-      "bytes": 5861008,
-      "sha256": "81995a5d08c26d3d24c09cdb0f4d6875ab19b80930010ace62f1d2e338cf7f9c"
+      "path": "source/v3/Q405MEE133-v3.f3d",
+      "bytes": 1543705,
+      "sha256": "841b1f0e48f7a49709fc7a4310cc7cd28e0574b97cd7b29e1a9f29443c9c917c"
     },
     {
-      "path": "source/v2/Q405MEE133-v2.f3d",
-      "bytes": 1543374,
-      "sha256": "cc39032e479185b9acb5b95dda65c60850514470854046d25ac71d789a1171d4"
-    },
-    {
-      "path": "source/v2/Q405MEE133-v2.step",
+      "path": "source/v3/Q405MEE133-v3.step",
       "bytes": 2546968,
-      "sha256": "9c683461f0107ac6fd432f84d6ab4c09eb45eb206b2bbd45248374a75dc96192"
+      "sha256": "c4b9209c42660168e621dc0019e4bf4ba4103f54c6145cfec5e177a36b2472f1"
+    },
+    {
+      "path": "source/v3/Q405MEE133-v3.blend",
+      "bytes": 5863426,
+      "sha256": "229a2dbba36aeccb6fae68d79b090d131dd866222adbfd59e461a2ad2779df21"
+    },
+    {
+      "path": "web/Q405MEE133-inspection.glb",
+      "bytes": 6055552,
+      "sha256": "7f4b5b406dc7b2aabfce0f9203d33fc2ba409679f864274e8237555f6168384a"
     },
     {
       "path": "web/Q405MEE133-closed.glb",
       "bytes": 6049776,
       "sha256": "6cbbfb85c2b1ea9227a8b4830b8f79738478d63338f84db89ae3b19d38dfef87"
-    },
-    {
-      "path": "web/Q405MEE133-interactive.glb",
-      "bytes": 6054964,
-      "sha256": "3f69c53d239c5855711d12ee4cf00d888fd594717f3e2fa2e8de7ecd375637c5"
     },
     {
       "path": "web/Q405MEE133-lower-open.glb",
@@ -43,22 +46,25 @@
       "sha256": "d699e390c13f0b69db7cc4a2ba76a58aa3f3b74be2cea580c7c8f8fcb0b31800"
     }
   ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
   "scores": {
-    "closed": 93.75,
-    "open": 91.25
+    "closed_score": 93.75,
+    "open_score": 91.25
   },
   "physical_accuracy_percent": null,
-  "source_reopen_verified": true,
-  "actual_r160_UI_steps": 20,
-  "sampled_motion_states": 227,
   "installation_sweep": "needs_verification",
-  "official_upper_max_deg": null,
-  "all_other_unverified_ranges": "explicit visualization estimates in parts-motion.json",
-  "integration": [
-    "integration/README-KO.md",
-    "integration/selected-controller.mjs",
-    "integration/selected-installation.mjs",
-    "metadata/installation-policy.json"
-  ],
-  "derivative_of": null
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/Q405MEE133-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

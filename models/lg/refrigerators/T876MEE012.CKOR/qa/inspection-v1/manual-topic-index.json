@@ -1,0 +1,59 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "documents": [
+    {
+      "file": "references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+      "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+      "related_reference_only": false,
+      "pages": 36,
+      "document_info": {
+        "/CreationDate": "D:20250909163657Z",
+        "/ModDate": "D:20250909164409+09'00'",
+        "/Title": "상냉장 하냉동 냉장고 제품 사용설명서"
+      },
+      "printed_revision_not_inferred_from_PDF_metadata": true,
+      "contexts": [
+        {
+          "topic": "power_grounding",
+          "page": 4,
+          "text": "을 위해 주의하기 j 준수 사항 • 제품이 넘어지지 않도록 바닥이 단단하고 수평인 장소에 설치하세요. • 안전을 위해 반드시 접지하세요. 상세 접지 방법은 설명서의 ‘접지할 때 알아두기’를 참조하거나 LG전자 서비스 센터( 1544-7777)에 문의하세요. • 제품 문의 분해 또는 조립 시 문이 넘어지거나 전원선이 손상되지 않도록 하세요. • 전원 플러그를 빼기 쉬운 장소에 제품을 설치하세요. • 제품 포장재(비닐, 스티로폼 등)는 설치 후 바로 버리세요. 어린이가 포장재를 가지고 놀다가",
+          "keyword": "접지"
+        },
+        {
+          "topic": "water",
+          "page": 6,
+          "text": "요. • 제품 외곽의 송풍기 구멍을 청결하게 유지하세요. 송풍기 구멍이 막히면 화재 또는 제품 손상의 원인이 됩니다. • 급수관을 연결하지 않는 아이스 메이커를 사용할 경우, 식수만 채워서 사용하세요. (적용 모델에 한함) 제품에 이상이 생겼을 때 j 준수 사항 • 제품에서 이상한 소리나 냄새 또는 연기가 나면 즉시 전원 플러그를 빼거나 차단기를 내린 후 LG 전자 서비스 센터( 1544-7777)로 연락하세요.",
+          "keyword": "급수관"
+        },
+        {
+          "topic": "ventilation",
+          "page": 3,
+          "text": "설치 시 전원선이 손상되거나 끼이게 하지 마세요. 이 안전 기호는 위험을 야기할 우려가 있는 사항과 조작에 대하여 주의를 환기시키기 위한 기호입니다. 위험을 피하기 위하여 이 기호가 있는 부분을 주의 깊게 읽고 지시에 따르십시오. 경고 지시사항을 위반하면 심각한 상해나 사망에 이를 수 있습니다. 주의 지시사항을 위반하면 경미한 상해가 발생하거나 제품이 손상될 수 있습니다. 이 그림 기호는 인화성 물질의 화재 가능성이 있는 경우를 나타냅니다.",
+          "keyword": "환기"
+        },
+        {
+          "topic": "transport",
+          "page": 7,
+          "text": "세요. - 이 제품은 가연성 천연가스(이소부탄, R600a)를 냉매로 사용하고 있으며, 소량이지만 가연성 가스이므로 제품 운반, 설치, 사용 중 심한 손상으로 가스가 샐 경우 불꽃이 튀면 화재, 폭발, 상해의 원인이 됩니다. • 냉매 회로가 손상되지 않도록 하세요. • 제품이 침수된 경우 사용을 중단하고 LG전자 서비스 센터( 1544-7777)로 연락하세요. 주의 주의 • 아래 사항을 준수하지 않으면 화상을 포함한 상해 및 제품 손상의 원인이 됩니다. 제품을 설치할 때 j 준수 사항 • 제",
+          "keyword": "운반"
+        },
+        {
+          "topic": "maintenance",
+          "page": 5,
+          "text": "원선 또는 급수 호스를 갉아먹지 않도록 하세요. • 주기적으로 제품의 전원선 피복 상태와 플러그 연결 상태를 점검하세요. • 청소 또는 제품 실내등 교체 시에는 전원 플러그를 빼세요. • 제품 내의 전기 부품에 물이 들어간 경우 전원 플러그를 뺀 후 LG전자 서비스 센터(1544-7777)로 연락하세요. • 전원선 또는 전원 플러그가 손상되었거나, 전원 콘센트의 구멍이 헐거울 때는 사용을 중단하고 LG전자 서비스 센터( 1544-7777)로 연락하세요. 제품을 사용할 때 R 금지 사항 •",
+          "keyword": "청소"
+        },
+        {
+          "topic": "kit_fixing",
+          "page": null,
+          "text": null,
+          "status": "not found by text extraction; may be diagram or absent"
+        }
+      ],
+      "review_status": "candidate topic contexts extracted; source applicability and reviewed installation pages remain in existing manual-review/source register; not an entire-manual review claim",
+      "values_registered_from_these_automatic_excerpts": false
+    }
+  ],
+  "full_manual_human_review_claimed": false,
+  "unconfirmed_conditions_not_filled_with_defaults": true
+}

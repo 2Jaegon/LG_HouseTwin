@@ -39,4 +39,8 @@ history items and20 BLEND meshes). Its one right-hinged freezer door and seven
 internal pullout tiers are distinct from the previous multi-door refrigerators.
 Use its model README and delivery manifest for current approval status.135deg,
 all runner lengths, the fixed axis and hinge-side clearance geometry are reconstructed.
-P606's previous pending actual-browser gate remains recorded; do not assume it passed.
+P606's old pending gate is historical; the current inspection-v1 actual browser record supersedes that status.
+
+## Current additional inspection revision
+
+Read inspection-delivery-summary.json, the model delivery manifest, source/v3 and integration/INSPECTION-KO.md. Old source/v2 and accepted geometry are preserved. The new actual GLB is <model>-inspection.glb. Public/reconstructed inspection never constitutes site installation approval or production integration.

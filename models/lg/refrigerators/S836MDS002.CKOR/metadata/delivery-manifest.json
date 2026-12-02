@@ -1,31 +1,34 @@
 {
   "sku": "S836MDS002.CKOR",
+  "revision": "inspection-v1",
   "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/S836MDS002-inspection.glb",
   "final_files": [
     {
-      "path": "source/v2/S836MDS002-v2.blend",
-      "bytes": 3763564,
-      "sha256": "a14cf131a0533f7bf82568161e42b95f2cdc67e39e2177d7bd487eae9663ab89"
+      "path": "source/v3/S836MDS002-v3.f3d",
+      "bytes": 1346569,
+      "sha256": "f85d45b734346b41021c0d8221d0e09b0f31215e9eb628347850416269d5eb99"
     },
     {
-      "path": "source/v2/S836MDS002-v2.f3d",
-      "bytes": 1314193,
-      "sha256": "6240a19030fb567077eef110b8c39a55834486adef66f1e42976dac6e6b89514"
-    },
-    {
-      "path": "source/v2/S836MDS002-v2.step",
+      "path": "source/v3/S836MDS002-v3.step",
       "bytes": 1588489,
-      "sha256": "66f7cb2bb09924aafe853b15298452d12d3cf4d6f1f2dd7b1fc51499141fac89"
+      "sha256": "b6b933c5abcea4a9ac24d7f90fb7ecd7a65df69394908af2a18b4f8aca87f241"
+    },
+    {
+      "path": "source/v3/S836MDS002-v3.blend",
+      "bytes": 3765843,
+      "sha256": "dcf7e26571f89c0e1869045b37c6064d481af1df862bf8d8f3e69ded1b53365a"
+    },
+    {
+      "path": "web/S836MDS002-inspection.glb",
+      "bytes": 4960864,
+      "sha256": "15e47be35efc34d772b698f414efe39336d532bc202ddfc7ef31f399b876955c"
     },
     {
       "path": "web/S836MDS002-closed.glb",
       "bytes": 4955872,
       "sha256": "7e35b5aeba1430c648d7c1f0de3acf0c1e24c36033093ea3a29e88c6982b897e"
-    },
-    {
-      "path": "web/S836MDS002-interactive.glb",
-      "bytes": 4960276,
-      "sha256": "2d37424ffc0615d55d50e78d71619544c0854235e67dce768d6d3179167ed22c"
     },
     {
       "path": "web/S836MDS002-left-open.glb",
@@ -43,22 +46,25 @@
       "sha256": "9ccc2a0a80747526aef5cc5ecb475ffe524ddcc1386671339ad8b37b67a0b8b9"
     }
   ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
   "scores": {
-    "closed": 90.625,
-    "open": 91.25
+    "closed_score": 90.625,
+    "open_score": 91.25
   },
   "physical_accuracy_percent": null,
-  "source_reopen_verified": true,
-  "actual_r160_UI_steps": 19,
-  "sampled_motion_states": 206,
   "installation_sweep": "needs_verification",
-  "official_upper_max_deg": null,
-  "all_other_unverified_ranges": "explicit visualization estimates in parts-motion.json",
-  "integration": [
-    "integration/README-KO.md",
-    "integration/selected-controller.mjs",
-    "integration/selected-installation.mjs",
-    "metadata/installation-policy.json"
-  ],
-  "derivative_of": null
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/S836MDS002-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

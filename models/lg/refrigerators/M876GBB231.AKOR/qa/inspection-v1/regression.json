@@ -135,6 +135,398 @@
       "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
     ]
   },
+  "independent_and_auxiliary_enclosures": {
+    "individual": [
+      {
+        "door": "door_upper_left",
+        "result": {
+          "status": "potential_interference",
+          "label": "근사 검사 형상 중첩 — 실물 판정 아님",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 3057,
+          "max_numerical_inflation_mm": 1.9997815839591522,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [
+            {
+              "obstacle": "side_aligned/side_panel",
+              "part": "Upper-1Panel",
+              "normalized_interval": [
+                0.7144259077526988,
+                0.714753025842329
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "side_ahead/side_panel",
+              "part": "Upper-1Panel",
+              "normalized_interval": [
+                0.7144259077526988,
+                0.714753025842329
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "long_wall/side_panel",
+              "part": "Upper-1Panel",
+              "normalized_interval": [
+                0.7144259077526988,
+                0.714753025842329
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            }
+          ],
+          "swept_min_m": [
+            -0.7460832214358074,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.4569999973638153,
+            1.8611787820519254,
+            0.8813954665842963
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      },
+      {
+        "door": "door_lower_left",
+        "result": {
+          "status": "potential_interference",
+          "label": "근사 검사 형상 중첩 — 실물 판정 아님",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 796,
+          "max_numerical_inflation_mm": 1.9981482436906361,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [
+            {
+              "obstacle": "side_aligned/side_panel",
+              "part": "Lower-1Panel",
+              "normalized_interval": [
+                0.8756281407035176,
+                0.8768844221105527
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "side_ahead/side_panel",
+              "part": "Lower-1Panel",
+              "normalized_interval": [
+                0.8756281407035176,
+                0.8768844221105527
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "long_wall/side_panel",
+              "part": "Lower-1Panel",
+              "normalized_interval": [
+                0.8756281407035176,
+                0.8768844221105527
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            }
+          ],
+          "swept_min_m": [
+            -0.5946490703204148,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.4569999973638153,
+            1.8600000243051147,
+            0.8781030218907918
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      },
+      {
+        "door": "door_upper_right",
+        "result": {
+          "status": "no_interference_detected_in_reconstructed_enclosure",
+          "label": "재현 모델 기준 간섭 미검출",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 1802,
+          "max_numerical_inflation_mm": 1.9997116825752141,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [],
+          "swept_min_m": [
+            -0.4569999973638153,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.7468264048907062,
+            1.86199972598769,
+            0.8821619433289422
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      },
+      {
+        "door": "door_lower_right",
+        "result": {
+          "status": "no_interference_detected_in_reconstructed_enclosure",
+          "label": "재현 모델 기준 간섭 미검출",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 796,
+          "max_numerical_inflation_mm": 1.9981482436906361,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [],
+          "swept_min_m": [
+            -0.4569999973638153,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.5946490703204148,
+            1.8600000243051147,
+            0.8781030218907918
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      },
+      {
+        "door": "door_magic_right",
+        "result": {
+          "status": "no_interference_detected_in_reconstructed_enclosure",
+          "label": "재현 모델 기준 간섭 미검출",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 1458,
+          "max_numerical_inflation_mm": 1.9995903067527345,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [],
+          "swept_min_m": [
+            -0.4569999973638153,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.6077334153532566,
+            1.8619996046118674,
+            0.9005400024633412
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      },
+      {
+        "door": "door_magic_left",
+        "result": {
+          "status": "potential_interference",
+          "label": "근사 검사 형상 중첩 — 실물 판정 아님",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 1458,
+          "max_numerical_inflation_mm": 1.9995903067527345,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [
+            {
+              "obstacle": "side_aligned/side_panel",
+              "part": "Upper-1Panel",
+              "normalized_interval": [
+                0.8662551440329218,
+                0.8669410150891632
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "side_ahead/side_panel",
+              "part": "Upper-1Panel",
+              "normalized_interval": [
+                0.8662551440329218,
+                0.8669410150891632
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "long_wall/side_panel",
+              "part": "Upper-1Panel",
+              "normalized_interval": [
+                0.8662551440329218,
+                0.8669410150891632
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            }
+          ],
+          "swept_min_m": [
+            -0.6077334153532566,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.4569999973638153,
+            1.8619996046118674,
+            0.9005400024633412
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      }
+    ],
+    "mainTogether": {
+      "status": "potential_interference",
+      "label": "근사 검사 형상 중첩 — 실물 판정 아님",
+      "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+      "intervals": 3057,
+      "max_numerical_inflation_mm": 1.9997815839591522,
+      "parts": 307,
+      "omitted_meshes": [],
+      "potential_contacts": [
+        {
+          "obstacle": "side_aligned/side_panel",
+          "part": "Upper-1Panel",
+          "normalized_interval": [
+            0.7144259077526988,
+            0.714753025842329
+          ],
+          "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+        },
+        {
+          "obstacle": "side_ahead/side_panel",
+          "part": "Upper-1Panel",
+          "normalized_interval": [
+            0.7144259077526988,
+            0.714753025842329
+          ],
+          "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+        },
+        {
+          "obstacle": "long_wall/side_panel",
+          "part": "Upper-1Panel",
+          "normalized_interval": [
+            0.7144259077526988,
+            0.714753025842329
+          ],
+          "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+        }
+      ],
+      "swept_min_m": [
+        -0.7460832214358074,
+        -1e-8,
+        -0.45900000141693115
+      ],
+      "swept_max_m": [
+        0.7460832214358074,
+        1.8611787820519254,
+        0.8813954665842963
+      ],
+      "physical_verdict": "needs_verification",
+      "physical_tolerance_mm": null,
+      "limitations": [
+        "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+        "Numerical enclosure target is not product/site manufacturing tolerance.",
+        "Only requested display trajectories covered, not every independent multi-door phase combination.",
+        "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+      ]
+    },
+    "auxiliary": [
+      {
+        "kind": "shelf",
+        "result": {
+          "status": "potential_interference",
+          "label": "근사 검사 형상 중첩 — 실물 판정 아님",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 53,
+          "max_numerical_inflation_mm": 1.981142075471698,
+          "parts": 307,
+          "omitted_meshes": [],
+          "potential_contacts": [
+            {
+              "obstacle": "side_ahead/side_panel",
+              "part": "individual_grip_lower_left",
+              "normalized_interval": [
+                0,
+                0.018867924528301886
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "long_wall/side_panel",
+              "part": "individual_grip_lower_left",
+              "normalized_interval": [
+                0,
+                0.018867924528301886
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            },
+            {
+              "obstacle": "side_aligned/side_panel",
+              "part": "Lower-1Frame",
+              "normalized_interval": [
+                0,
+                0.018867924528301886
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            }
+          ],
+          "swept_min_m": [
+            -0.7450160769153217,
+            -1e-8,
+            -0.45900000141693115
+          ],
+          "swept_max_m": [
+            0.7450160769153217,
+            1.8600000243051147,
+            0.8704222583941471
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      }
+    ],
+    "scope": "Each door from its closed parent posture; all main doors together; shelf/tray in software-guarded open posture. Combined main/outer trajectory reported separately. Not exhaustive physical joint-configuration space."
+  },
   "pair_enclosure": {
     "status": "potential_interference",
     "candidate": {
@@ -155,7 +547,31 @@
   "scenes": [
     {
       "id": "side_behind",
-      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "closed_envelope": {
+        "actual_closed_bounds_m": {
+          "min": [
+            -0.4569999873638153,
+            0,
+            -0.45899999141693115
+          ],
+          "max": [
+            0.4569999873638153,
+            1.8600000143051147,
+            0.45899999141693115
+          ]
+        },
+        "within_lateral_height_and_rear_design_bounds": true,
+        "front_is_open_not_a_containment_wall": true,
+        "obstacle_potential_contacts": [],
+        "scope": "Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately",
+        "physical_installation": "needs_verification"
+      },
+      "front_remainder": {
+        "unit": "mm",
+        "projected_front_remainder": null,
+        "usable_human_aisle": null,
+        "scope": "Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval"
+      },
       "door_preview": "potential_interference",
       "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
       "physical_installation": "needs_verification",
@@ -166,13 +582,38 @@
         "door_face": 20.000000000000018,
         "body_front": -89.99998450279234,
         "handle_front": 20.000000000000018,
+        "handle_beyond_face": 0,
         "source_category": "reconstructed model plus supplied scene plane; not field measurement",
         "parallel_direction_requires_check": false
       }
     },
     {
       "id": "side_aligned",
-      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "closed_envelope": {
+        "actual_closed_bounds_m": {
+          "min": [
+            -0.4569999873638153,
+            0,
+            -0.45899999141693115
+          ],
+          "max": [
+            0.4569999873638153,
+            1.8600000143051147,
+            0.45899999141693115
+          ]
+        },
+        "within_lateral_height_and_rear_design_bounds": true,
+        "front_is_open_not_a_containment_wall": true,
+        "obstacle_potential_contacts": [],
+        "scope": "Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately",
+        "physical_installation": "needs_verification"
+      },
+      "front_remainder": {
+        "unit": "mm",
+        "projected_front_remainder": null,
+        "usable_human_aisle": null,
+        "scope": "Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval"
+      },
       "door_preview": "potential_interference",
       "drawer_preview": "potential_interference",
       "physical_installation": "needs_verification",
@@ -183,13 +624,38 @@
         "door_face": 20.000000000000018,
         "body_front": -89.99998450279234,
         "handle_front": 20.000000000000018,
+        "handle_beyond_face": 0,
         "source_category": "reconstructed model plus supplied scene plane; not field measurement",
         "parallel_direction_requires_check": false
       }
     },
     {
       "id": "side_ahead",
-      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "closed_envelope": {
+        "actual_closed_bounds_m": {
+          "min": [
+            -0.4569999873638153,
+            0,
+            -0.45899999141693115
+          ],
+          "max": [
+            0.4569999873638153,
+            1.8600000143051147,
+            0.45899999141693115
+          ]
+        },
+        "within_lateral_height_and_rear_design_bounds": true,
+        "front_is_open_not_a_containment_wall": true,
+        "obstacle_potential_contacts": [],
+        "scope": "Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately",
+        "physical_installation": "needs_verification"
+      },
+      "front_remainder": {
+        "unit": "mm",
+        "projected_front_remainder": null,
+        "usable_human_aisle": null,
+        "scope": "Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval"
+      },
       "door_preview": "potential_interference",
       "drawer_preview": "potential_interference",
       "physical_installation": "needs_verification",
@@ -200,13 +666,38 @@
         "door_face": 20.000000000000018,
         "body_front": -89.99998450279234,
         "handle_front": 20.000000000000018,
+        "handle_beyond_face": 0,
         "source_category": "reconstructed model plus supplied scene plane; not field measurement",
         "parallel_direction_requires_check": false
       }
     },
     {
       "id": "long_wall",
-      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "closed_envelope": {
+        "actual_closed_bounds_m": {
+          "min": [
+            -0.4569999873638153,
+            0,
+            -0.45899999141693115
+          ],
+          "max": [
+            0.4569999873638153,
+            1.8600000143051147,
+            0.45899999141693115
+          ]
+        },
+        "within_lateral_height_and_rear_design_bounds": true,
+        "front_is_open_not_a_containment_wall": true,
+        "obstacle_potential_contacts": [],
+        "scope": "Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately",
+        "physical_installation": "needs_verification"
+      },
+      "front_remainder": {
+        "unit": "mm",
+        "projected_front_remainder": null,
+        "usable_human_aisle": null,
+        "scope": "Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval"
+      },
       "door_preview": "potential_interference",
       "drawer_preview": "potential_interference",
       "physical_installation": "needs_verification",
@@ -217,13 +708,38 @@
         "door_face": 20.000000000000018,
         "body_front": -89.99998450279234,
         "handle_front": 20.000000000000018,
+        "handle_beyond_face": 0,
         "source_category": "reconstructed model plus supplied scene plane; not field measurement",
         "parallel_direction_requires_check": false
       }
     },
     {
       "id": "front_island",
-      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "closed_envelope": {
+        "actual_closed_bounds_m": {
+          "min": [
+            -0.4569999873638153,
+            0,
+            -0.45899999141693115
+          ],
+          "max": [
+            0.4569999873638153,
+            1.8600000143051147,
+            0.45899999141693115
+          ]
+        },
+        "within_lateral_height_and_rear_design_bounds": true,
+        "front_is_open_not_a_containment_wall": true,
+        "obstacle_potential_contacts": [],
+        "scope": "Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately",
+        "physical_installation": "needs_verification"
+      },
+      "front_remainder": {
+        "unit": "mm",
+        "projected_front_remainder": 226.0839543035337,
+        "usable_human_aisle": null,
+        "scope": "Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval"
+      },
       "door_preview": "no_interference_detected_in_reconstructed_enclosure",
       "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
       "physical_installation": "needs_verification",
@@ -234,13 +750,38 @@
         "door_face": 20.000000000000018,
         "body_front": -89.99998450279234,
         "handle_front": 20.000000000000018,
+        "handle_beyond_face": 0,
         "source_category": "reconstructed model plus supplied scene plane; not field measurement",
         "parallel_direction_requires_check": false
       }
     },
     {
       "id": "simultaneous_neighbor",
-      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "closed_envelope": {
+        "actual_closed_bounds_m": {
+          "min": [
+            -0.4569999873638153,
+            0,
+            -0.45899999141693115
+          ],
+          "max": [
+            0.4569999873638153,
+            1.8600000143051147,
+            0.45899999141693115
+          ]
+        },
+        "within_lateral_height_and_rear_design_bounds": true,
+        "front_is_open_not_a_containment_wall": true,
+        "obstacle_potential_contacts": [],
+        "scope": "Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately",
+        "physical_installation": "needs_verification"
+      },
+      "front_remainder": {
+        "unit": "mm",
+        "projected_front_remainder": null,
+        "usable_human_aisle": null,
+        "scope": "Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval"
+      },
       "door_preview": "no_interference_detected_in_reconstructed_enclosure",
       "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
       "physical_installation": "needs_verification",
@@ -251,6 +792,7 @@
         "door_face": 20.000000000000018,
         "body_front": -89.99998450279234,
         "handle_front": 20.000000000000018,
+        "handle_beyond_face": 0,
         "source_category": "reconstructed model plus supplied scene plane; not field measurement",
         "parallel_direction_requires_check": false
       }
@@ -701,6 +1243,7 @@
               "door_face": 70.00000000000006,
               "body_front": -39.99998450279235,
               "handle_front": 70.00000000000006,
+              "handle_beyond_face": 0,
               "source_category": "reconstructed model plus supplied scene plane; not field measurement",
               "parallel_direction_requires_check": false
             },
@@ -718,6 +1261,7 @@
               "door_face": 20.000000000000018,
               "body_front": -89.99998450279234,
               "handle_front": 20.000000000000018,
+              "handle_beyond_face": 0,
               "source_category": "reconstructed model plus supplied scene plane; not field measurement",
               "parallel_direction_requires_check": false
             },
@@ -735,6 +1279,7 @@
               "door_face": 20.000000000000018,
               "body_front": -89.99998450279234,
               "handle_front": 20.000000000000018,
+              "handle_beyond_face": 0,
               "source_category": "reconstructed model plus supplied scene plane; not field measurement",
               "parallel_direction_requires_check": false
             },

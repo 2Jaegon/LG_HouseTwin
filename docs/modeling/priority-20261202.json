@@ -312,9 +312,23 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
       "official_snapshot_sha256": "75466650d47a69f060d23ab43eeda2afda11edeff93b4f27d27568b02f600ed0",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null,
-      "delivery_complete": true
+      "closed_score": 91.875,
+      "open_score": 91.25,
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 2,
@@ -631,7 +645,21 @@
       "visual_review_complete": false,
       "closed_score": 93.125,
       "open_score": 93.125,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 3,
@@ -943,7 +971,21 @@
       "visual_review_complete": false,
       "closed_score": 93.125,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 4,
@@ -1255,7 +1297,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 5,
@@ -1567,7 +1623,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 37,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 6,
@@ -1884,7 +1954,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 7,
@@ -2171,7 +2255,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 8,
@@ -2448,7 +2546,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 26,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 9,
@@ -2725,7 +2837,21 @@
       "visual_review_complete": false,
       "closed_score": 90.625,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 25,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 10,
@@ -3012,7 +3138,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 35,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 11,
@@ -3299,7 +3439,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 12,
@@ -3581,7 +3735,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 35,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 13,
@@ -3863,7 +4031,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 26,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 14,
@@ -4180,7 +4362,21 @@
       "visual_review_complete": false,
       "closed_score": 90.625,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 15,
@@ -4452,7 +4648,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 28,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 16,
@@ -4744,7 +4954,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 41,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 17,
@@ -5016,7 +5240,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 25,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 18,
@@ -5303,7 +5541,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 35,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     },
     {
       "priority": 19,
@@ -5580,7 +5832,21 @@
       "visual_review_complete": false,
       "closed_score": 93.75,
       "open_score": 91.25,
-      "delivery_complete": true
+      "delivery_complete": true,
+      "additional_inspection": {
+        "revision": "inspection-v1",
+        "status": "local_handoff_complete_physical_gaps_explicit",
+        "delivery_complete": true,
+        "production_connected": false,
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false,
+        "source_reopen": true,
+        "actual_r160_steps": 38,
+        "public_comparison_and_reconstruction_only": true,
+        "field_verified": false
+      }
     }
   ],
   "no_physical_accuracy_claim": true,

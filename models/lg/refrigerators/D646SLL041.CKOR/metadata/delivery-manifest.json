@@ -1,31 +1,34 @@
 {
   "sku": "D646SLL041.CKOR",
+  "revision": "inspection-v1",
   "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/D646SLL041-inspection.glb",
   "final_files": [
     {
-      "path": "source/v2/D646SLL041-v2.blend",
-      "bytes": 2355276,
-      "sha256": "e82792fe39f9e0770f79d9019277c2db87e215c654c16e8c249a10543d084387"
+      "path": "source/v3/D646SLL041-v3.f3d",
+      "bytes": 1450887,
+      "sha256": "e4eba69bd423c7495ae41ea4606789f140a19156d59dbba47ad2bef5f0b15ea6"
     },
     {
-      "path": "source/v2/D646SLL041-v2.f3d",
-      "bytes": 1403216,
-      "sha256": "8f176b7d078fcd2ca26b63ec3e11a214b86a97b796def77c48f11a5b1640ba0f"
-    },
-    {
-      "path": "source/v2/D646SLL041-v2.step",
+      "path": "source/v3/D646SLL041-v3.step",
       "bytes": 2161656,
-      "sha256": "d4aa4103a40ee491e3856f4b982520bc5872d1768bffddf4d6da916795ab4968"
+      "sha256": "c5ec781c4839b3413ee0ee98988eceeb5859979823b3b20e20efeed7a8c3aa12"
+    },
+    {
+      "path": "source/v3/D646SLL041-v3.blend",
+      "bytes": 2357347,
+      "sha256": "9de4034eecbe276dfead93658252d441b7535e0e8455ffd1309999c2a4d2ab36"
+    },
+    {
+      "path": "web/D646SLL041-inspection.glb",
+      "bytes": 4314744,
+      "sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50"
     },
     {
       "path": "web/D646SLL041-closed.glb",
       "bytes": 4301668,
       "sha256": "629f9b04bb98b8ab4f9308650f549b4b924555e3fd6b75be52889df73b7bdfd9"
-    },
-    {
-      "path": "web/D646SLL041-interactive.glb",
-      "bytes": 4314152,
-      "sha256": "308f5e1f2cad173588d2e91895d64471f619ef6da5b9d39bc3bfbfcc69258c86"
     },
     {
       "path": "web/D646SLL041-lower-open.glb",
@@ -43,22 +46,25 @@
       "sha256": "d8c7289099612e82897963cc3fbe63f57e12c70061d08e1dafa84ba4d7f127d4"
     }
   ],
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
   "scores": {
-    "closed": 90.625,
-    "open": 91.25
+    "closed_score": 90.625,
+    "open_score": 91.25
   },
   "physical_accuracy_percent": null,
-  "source_reopen_verified": true,
-  "actual_r160_UI_steps": 23,
-  "sampled_motion_states": 269,
   "installation_sweep": "needs_verification",
-  "official_upper_max_deg": 110,
-  "all_other_unverified_ranges": "explicit visualization estimates in parts-motion.json",
-  "integration": [
-    "integration/README-KO.md",
-    "integration/selected-controller.mjs",
-    "integration/selected-installation.mjs",
-    "metadata/installation-policy.json"
-  ],
-  "derivative_of": null
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/D646SLL041-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

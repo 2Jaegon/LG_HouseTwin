@@ -25,3 +25,7 @@
 <!-- delivery-status -->
 형상·재질과 자료 재현 검수는 완료했습니다. 브라우저 제어 연결 오류로 실제 r160 전체 조작 검수는 미완료이며 최종 전달 승인을 보류합니다. qa/browser-blocker.json의 남은 검수를 연결 복구 후 진행해야 합니다.
 <!-- /delivery-status -->
+
+## 최신 추가 공간 검수 — inspection-v1
+
+최신 원본은 source/v3, 최신 가동 파일과 설치/공간 검사 계약은 metadata/delivery-manifest.json 및 integration/INSPECTION-KO.md를 읽는다. 이전 버전은 보존했다. 이번 추가 검수와 실물 설치/운영 연결을 구분한다.

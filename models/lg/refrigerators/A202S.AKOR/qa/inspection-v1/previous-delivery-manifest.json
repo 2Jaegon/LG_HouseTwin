@@ -1,0 +1,55 @@
+{
+  "sku": "A202S.AKOR",
+  "delivery_status": "web_assets_ready_full_browser_review_blocked",
+  "outputs": [
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.blend",
+      "bytes": 847631,
+      "sha256": "02912f8971d3df386937542e4407fceeb2ae0d1cff592bfa196d8ba438eebee4"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.f3d",
+      "bytes": 3155700,
+      "sha256": "e0593032ff86a52b2d37bc7caeb1ddfd5566cc39d30ed1471e0804a202b8200c"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/source/v2/A202S-v2.step",
+      "bytes": 5578744,
+      "sha256": "377bd0dbd2b8e5047070a05215458f9d89452e958a9016797f1370d42130ffa1"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-closed.glb",
+      "bytes": 4437416,
+      "sha256": "00eed639c26da330309798b42e60f0c499b2b770464f11f41f1368fca6cf84e1"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-drawers-open.glb",
+      "bytes": 4437728,
+      "sha256": "0db86d9f50147bc3220ddca26dcb4731f37d136bb229521e71ce530b24305bee"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-interactive.glb",
+      "bytes": 4442780,
+      "sha256": "9f229774294afc8d783d79f36bf2ffd4efe02f4ff42655c68caa61b2a6eb21ef"
+    },
+    {
+      "path": "models/lg/refrigerators/A202S.AKOR/web/A202S-open.glb",
+      "bytes": 4437604,
+      "sha256": "d468228cb5a63197cf7d1c71b73eab5bcef0526fb6f60b58a3dcd640f0ac3146"
+    }
+  ],
+  "reference_scores": {
+    "closed": 91.25,
+    "open": 90.0
+  },
+  "physical_accuracy_percent": null,
+  "runtime_contract": "integration/README-KO.md",
+  "controller": "integration/a202-controller.mjs",
+  "motion_metadata": "metadata/parts-motion.json",
+  "unconfirmed": "metadata/unconfirmed.json",
+  "CAD_BLENDER_shared_parts": 275,
+  "Blender_only_editable_texts": 13,
+  "GLB_meshes": 288,
+  "motion_clips": 8,
+  "qa": "qa/delivery-audit.json"
+}

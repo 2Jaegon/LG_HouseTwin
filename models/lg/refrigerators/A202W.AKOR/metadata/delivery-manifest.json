@@ -1,56 +1,65 @@
 {
   "sku": "A202W.AKOR",
-  "delivery_status": "web_assets_ready_full_browser_review_blocked",
-  "outputs": [
+  "revision": "inspection-v1",
+  "date": "2026-12-02",
+  "latest_source_revision": "v3",
+  "interactive_asset": "web/A202W-inspection.glb",
+  "final_files": [
     {
-      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.blend",
-      "bytes": 847671,
-      "sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38"
+      "path": "source/v3/A202W-v3.f3d",
+      "bytes": 3186368,
+      "sha256": "001061ebc0aba750ced73168994dd292fa5c381182dfd32c3c715f099112143c"
     },
     {
-      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.f3d",
-      "bytes": 3163893,
-      "sha256": "5b900e874ae333a6040dc385e00d4997fd62e241eae11f74908751fb8d0be566"
+      "path": "source/v3/A202W-v3.step",
+      "bytes": 5586193,
+      "sha256": "dd9c8db272438123ec177cb535391e0ebe3c5b8afca3cbfaf2d7b9a9be6f6c2c"
     },
     {
-      "path": "models/lg/refrigerators/A202W.AKOR/source/v2/A202W-v2.step",
-      "bytes": 5578394,
-      "sha256": "954c1c96677d23ba971a6d86f0088cd9f09dfb5e80b93db1583a957ca1d067a8"
+      "path": "source/v3/A202W-v3.blend",
+      "bytes": 848006,
+      "sha256": "d962fa64fd3b85137cd16f61129401568152a60250b93bfa905d5241f2fa4ff7"
     },
     {
-      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-closed.glb",
+      "path": "web/A202W-inspection.glb",
+      "bytes": 4436204,
+      "sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129"
+    },
+    {
+      "path": "web/A202W-closed.glb",
       "bytes": 4437912,
       "sha256": "b45fe76bfbc5734950a993a40e7f98016c41cf6b288179f61d41e518f4368a11"
     },
     {
-      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-drawers-open.glb",
+      "path": "web/A202W-drawers-open.glb",
       "bytes": 4438224,
       "sha256": "083c554fb6ce5342c6a8b9b5ee58e35b846f212920e1fc4a31b05cc7f1e54ca8"
     },
     {
-      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-interactive.glb",
-      "bytes": 4443276,
-      "sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47"
-    },
-    {
-      "path": "models/lg/refrigerators/A202W.AKOR/web/A202W-open.glb",
+      "path": "web/A202W-open.glb",
       "bytes": 4438100,
       "sha256": "521e4b41abf0f289005eca0a5d129070be84c2f34f7575c1495d8dbaae7461e5"
     }
   ],
-  "reference_scores": {
-    "closed": 91.25,
-    "open": 90.0
+  "inspection_contract": "metadata/inspection-contract.json",
+  "inspection_shapes": "metadata/inspection-shapes.json",
+  "inspection_scenes": "metadata/inspection-scenes.json",
+  "installation_policy": "metadata/installation-policy.json",
+  "value_provenance": "metadata/inspection-values.json",
+  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
+  "node_QA": "qa/inspection-v1/regression.json",
+  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
+  "scores": {
+    "closed_score": 91.25,
+    "open_score": 90.0
   },
   "physical_accuracy_percent": null,
-  "runtime_contract": "integration/README-KO.md",
-  "controller": "integration/a202-controller.mjs",
-  "motion_metadata": "metadata/parts-motion.json",
-  "unconfirmed": "metadata/unconfirmed.json",
-  "CAD_BLENDER_shared_parts": 275,
-  "Blender_only_editable_texts": 13,
-  "GLB_meshes": 288,
-  "motion_clips": 8,
-  "geometry_variant_parent": "A202S.AKOR@f5011d6",
-  "qa": "qa/delivery-audit.json"
+  "installation_sweep": "needs_verification",
+  "operational_registration": false,
+  "production_connected": false,
+  "field_verified": false,
+  "original_source_and_assets_preserved": true,
+  "old_interactive_asset": "web/A202W-interactive.glb",
+  "old_interactive_asset_superseded_for_current_handoff": true,
+  "derived_master_note": null
 }

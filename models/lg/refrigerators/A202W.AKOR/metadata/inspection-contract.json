@@ -12,12 +12,12 @@
   "asset": "web/A202W-inspection.glb",
   "asset_sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129",
   "shapes_path": "metadata/inspection-shapes.json",
-  "shapes_sha256": "692f9793c6012747d7de142278692e80e669f57aa7801562a268ec9cf36f28ba",
+  "shapes_sha256": "3946304f28560fb9902f758aef50b97c9110843ce95319d3d7f5ba679a1be458",
   "policy_path": "metadata/installation-policy.json",
   "policy_sha256": "b4afb6ed2685cde2c83bbd35dccc4b7a2cc3d73c624587d42d4399139e7969a8",
   "controller_code_sha256_LF": "5ca05cb83b8dec88b2bd306cdbb286a83b4d4f37a37b72663ff6fdfe5ee6ff66",
   "motion_semantic_sha256": "2325c0768a6b00f1f8ddd4f40e107ad4e40b9ebabd7a8a34b1c968c3ba2c87be",
-  "shapes_semantic_sha256": "65241d5228080459706bceb742cdf05504fd67628f4242b1d5312d1e8dd2e5fa",
+  "shapes_semantic_sha256": "ad42959cce44bd424c4a317642334a372c82682a9d1a0c67c364f77c080437fb",
   "policy_semantic_sha256": "3a454eb540205eea8e6996991b4f1246c86cedcdc03bfcc74e947558422e869f",
   "nominal_whd_mm": [
     600,
@@ -126,5 +126,16 @@
     "measurement ranges, datum, kit/configuration and uncertainty"
   ],
   "physical_installation_approval_supported": false,
-  "measured": []
+  "measured": [],
+  "editable_source_sha256": {
+    "source/v3/A202W-v3.f3d": "001061ebc0aba750ced73168994dd292fa5c381182dfd32c3c715f099112143c",
+    "source/v3/A202W-v3.step": "dd9c8db272438123ec177cb535391e0ebe3c5b8afca3cbfaf2d7b9a9be6f6c2c",
+    "source/v3/A202W-v3.blend": "d962fa64fd3b85137cd16f61129401568152a60250b93bfa905d5241f2fa4ff7"
+  },
+  "inspection_values": "metadata/inspection-values.json",
+  "inspection_values_sha256": "d86987d49b53940b54430f02e16aced52ee962e896edb137b2ab8be379139f26",
+  "space_input_schema": "docs/modeling/space-input.schema.json",
+  "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
+  "inspection_engine_sha256_LF": "a9cd2014257b7f46780c1db4c01a388795d9b793fe1577233133b43637c32e8a",
+  "delivery_state": "additional_inspection_complete_public_physical_gaps_separated"
 }

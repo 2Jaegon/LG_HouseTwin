@@ -1,0 +1,58 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "delivery_status": "web_handoff_ready_with_documented_limits",
+  "scores": {
+    "closed": 91.25,
+    "open": 90.625
+  },
+  "physical_accuracy_percent": null,
+  "outputs": [
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.blend",
+      "bytes": 1616383,
+      "sha256": "a6c3e93b5e1c106eeab72d9caf933953c209232e187ef8108a2fafc89bf31576"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.f3d",
+      "bytes": 3253673,
+      "sha256": "80fa3389c46ff393b99b4824c9a543c80a6dbd1b3c3dededc62ead8c9e883fe1"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v2/M876GBB582-v2.step",
+      "bytes": 5701333,
+      "sha256": "781ae6663c8615e0077b21e3297f45e81f97809010a0e4197a17cb4aca33e734"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-closed.glb",
+      "bytes": 6918192,
+      "sha256": "601cf2f898e50ee29a34a898fec285f5ff6cd22c72eee71e2890405255d69b80"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-interactive.glb",
+      "bytes": 6929620,
+      "sha256": "180f6299b5bf16e449c83fa42e3ba1f7a4e19e9515270f7920030ce32d6a8b5c"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-magic-open.glb",
+      "bytes": 6918244,
+      "sha256": "6bc4355845c9a36b65c0c2073f54fd3fe4e177a0bf5b184a4996e281743e4617"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-open.glb",
+      "bytes": 6918500,
+      "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
+    }
+  ],
+  "runtime_contract": "integration/README-KO.md",
+  "controller": "integration/m876-controller.mjs",
+  "motion_metadata": "metadata/parts-motion.json",
+  "unconfirmed": "metadata/unconfirmed.json",
+  "QA": "qa/checklist.json",
+  "browser_QA": "qa/viewer-review.json",
+  "CAD_BLENDER_shared_parts": 427,
+  "CAD_bodies": 447,
+  "Blender_meshes": 447,
+  "GLB_meshes": 453,
+  "Blender_only_graphics": 6,
+  "motion_clips": 16
+}

@@ -1,0 +1,69 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "delivery_status": "reviewed_web_handoff_with_unverified_physical_motion",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    709
+  ],
+  "excluding_rear_handle_depth_mm": 698,
+  "upper_official_max_deg": 110,
+  "freezer_official_max_deg": null,
+  "freezer_temporary_software_max_deg": 110,
+  "compound_motion_status": "visualization_estimate",
+  "drawer_travel_status": "visualization_estimate",
+  "door_and_drawer_installation_sweep": "needs_verification",
+  "sources": [
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/source/v2/G646GBB031-v2.blend",
+      "bytes": 2254971,
+      "sha256": "b03190aea97009eb5a12d0f8054c2cd026fa9fc7eef74c916a938087dcfa15b0"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/source/v2/G646GBB031-v2.f3d",
+      "bytes": 1498755,
+      "sha256": "0159eaf999b4fbaded2b80bd6ce2b7627f0a2f54d171090ecb38fd18a9fc85c6"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/source/v2/G646GBB031-v2.step",
+      "bytes": 2221803,
+      "sha256": "a5633daeb0b1e43f1fef02f0569e00d1e7aa3125f34d69632aa271d213fcea1a"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/web/G646GBB031-closed.glb",
+      "bytes": 4683860,
+      "sha256": "24c58951e95e3ed6a41deb7bbff768c12026b7d2863bbca20f7927ce43c6cba1"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/web/G646GBB031-interactive.glb",
+      "bytes": 4697444,
+      "sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/web/G646GBB031-lower-open.glb",
+      "bytes": 4683968,
+      "sha256": "83a66fd79928f9702c6efa364d97d153c34bdffe1cf27c94d01282f73fa3a9ea"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/web/G646GBB031-open.glb",
+      "bytes": 4684116,
+      "sha256": "791f865fc1483ae21b2acd62bf4519fdab795a0f839d8d04db1d11bd1dc05748"
+    },
+    {
+      "path": "models/lg/refrigerators/G646GBB031.AKOR/web/G646GBB031-upper-open.glb",
+      "bytes": 4684008,
+      "sha256": "e75d085dcd3b44a4a31098e96db1bab0bb9969617e173eafc1a7f8b941847fbe"
+    }
+  ],
+  "parts": "metadata/parts-motion.json",
+  "evidence": "metadata/evidence-ledger.json",
+  "controller": "integration/g031-controller.mjs",
+  "installation_gate": "integration/g031-installation.mjs",
+  "reference_review_scores": {
+    "closed": 93.125,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "actual_r160_UI_steps": 32,
+  "production_deployed": false
+}

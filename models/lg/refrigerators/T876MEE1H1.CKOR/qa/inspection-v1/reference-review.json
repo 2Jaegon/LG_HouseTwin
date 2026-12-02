@@ -1,0 +1,464 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "frozen_criteria": "qa/checklist.json",
+  "frozen_criteria_sha256": "8b5c1b838d38ac0b78d0440b276998ad5af4793a88e7729bd133b2df2b665d28",
+  "items": [
+    {
+      "id": "closed.1.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "914x1787x918 exact envelope and floor anchor",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "closed.1.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Tall four-panel proportions and center split",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "closed.1.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Wide recessed horizontal square grips",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "closed.1.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Case/top hinge covers/base and feet",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "closed.2.1",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Four full hinges and independent right outer cover",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 7.5
+    },
+    {
+      "id": "closed.2.2",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Recessed grip back/lips/end pieces",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 7.5
+    },
+    {
+      "id": "closed.2.3",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Hidden MagicSpace lever and portal edge",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 7.5
+    },
+    {
+      "id": "closed.2.4",
+      "state": "closed",
+      "weight": 7.5,
+      "criterion": "Panel thickness/perimeter seals and splits",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 7.5
+    },
+    {
+      "id": "closed.3.1",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Top control strip and LG markings",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 0.5,
+      "evidence": "Tiny LG/display printing simplified.",
+      "points": 2.5
+    },
+    {
+      "id": "closed.3.2",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Small hinge/grip profiles",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 0.5,
+      "evidence": "Small hinge/grip molded contours simplified.",
+      "points": 2.5
+    },
+    {
+      "id": "closed.3.3",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Lower trim and side/rear returns",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 5.0
+    },
+    {
+      "id": "closed.3.4",
+      "state": "closed",
+      "weight": 5.0,
+      "criterion": "Own original editable components/history retained",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 5.0
+    },
+    {
+      "id": "closed.4.1",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Beige/beige metal finish",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 0.5,
+      "evidence": "Neutral-render beige/metal tone differs from studio photographs.",
+      "points": 3.125
+    },
+    {
+      "id": "closed.4.2",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Black case/central grip versus painted fronts",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "closed.4.3",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Rubber/plastic/metal material roles",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "closed.4.4",
+      "state": "closed",
+      "weight": 6.25,
+      "criterion": "Unbaked neutral-light readable edges",
+      "source_photos": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/12_medium12.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "open.1.1",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Four glass shelf half-planes including right folding tier",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 10.0
+    },
+    {
+      "id": "open.1.2",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Two vegetable bins and left suspended fresh tray",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 10.0
+    },
+    {
+      "id": "open.1.3",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "Six freezer bins and no automatic ice unit",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 10.0
+    },
+    {
+      "id": "open.1.4",
+      "state": "open",
+      "weight": 10.0,
+      "criterion": "White back/vent/filter/top lighting and control strip",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 10.0
+    },
+    {
+      "id": "open.2.1",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Three upper baskets per door",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "open.2.2",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Three lower baskets per door",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "open.2.3",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Right MagicSpace carrier/outer cover hierarchy",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 6.25
+    },
+    {
+      "id": "open.2.4",
+      "state": "open",
+      "weight": 6.25,
+      "criterion": "Door liners/gasket and hollow baskets",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 0.5,
+      "evidence": "Hollow liners/baskets and seals retained; fine molded grooves simplified.",
+      "points": 3.125
+    },
+    {
+      "id": "open.3.1",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Official135 upper versus temporary lower/outer stops",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 5.0
+    },
+    {
+      "id": "open.3.2",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Independent outer cover/full-door states",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 5.0
+    },
+    {
+      "id": "open.3.3",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Intermediate/repeated reset/clearance and drawer interlocks",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 5.0
+    },
+    {
+      "id": "open.3.4",
+      "state": "open",
+      "weight": 5.0,
+      "criterion": "Root yaw/placement/independent instances",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 5.0
+    },
+    {
+      "id": "open.4.1",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Clear shelves and tinted transparent bins",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 0.5,
+      "evidence": "Transparent/tinted materials present; exact optics not measured.",
+      "points": 1.875
+    },
+    {
+      "id": "open.4.2",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "White liner, dark seals and top LED roles",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 3.75
+    },
+    {
+      "id": "open.4.3",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Fine printing/radii/molding fidelity",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 0,
+      "evidence": "Fine printing and small radius/molding fidelity are not fully reproduced.",
+      "points": 0.0
+    },
+    {
+      "id": "open.4.4",
+      "state": "open",
+      "weight": 3.75,
+      "criterion": "Actual exported views and actual r160 UI review",
+      "source_photos": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "fulfillment": 1,
+      "evidence": "Compared final actual inspection GLB to exact-model photos and current source/Node/live r160 evidence. Physical hinge accuracy is not scored.",
+      "points": 3.75
+    }
+  ],
+  "scores": {
+    "closed": 91.875,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "method": "Manual review of final fresh-import GLB images against exact photos, original32-item weights unchanged",
+  "render_evidence": "render-review.json",
+  "shelf_correction": "Exact product one-stage specification + exact support online topic29; front slide only, rear fixed.275mm remains reconstructed.",
+  "prior_null_score_preserved_in_before_json": true
+}

@@ -7,7 +7,16 @@ export function closeEnvelope(root,shapes){const b=new Box3();for(const p of wor
 export function projection(root,contract,finish){
  root.updateMatrixWorld(true);const front=V([0,0,1]).transformDirection(root.matrixWorld),datum=contract.datums;
  function one(z){if(!finite(z)||!finish?.point_m?.every(finite))return null;const point=V([0,0,z]).applyMatrix4(root.matrixWorld),normal=V(finish.normal||front.toArray()).normalize(),denom=normal.dot(front);return Math.abs(denom)<1e-8?null:(normal.dot(point)-normal.dot(V(finish.point_m)))/denom*1000;}
- return{unit:'mm',positive:'toward product front',reference:'cabinet finish plane; distance along current product forward direction',door_face:one(datum.door_face_z_m),body_front:one(datum.body_front_z_m),handle_front:one(datum.handle_front_z_m),source_category:'reconstructed model plus supplied scene plane; not field measurement',parallel_direction_requires_check:Math.abs(V(finish?.normal||[0,0,1]).dot(front))<1e-8};
+ return{unit:'mm',positive:'toward product front',reference:'cabinet finish plane; distance along current product forward direction',door_face:one(datum.door_face_z_m),body_front:one(datum.body_front_z_m),handle_front:one(datum.handle_front_z_m),handle_beyond_face:finite(datum.handle_front_z_m)&&finite(datum.door_face_z_m)?Math.max(0,datum.handle_front_z_m-datum.door_face_z_m)*1000:null,source_category:'reconstructed model plus supplied scene plane; not field measurement',parallel_direction_requires_check:Math.abs(V(finish?.normal||[0,0,1]).dot(front))<1e-8};
+}
+export function closedScenePreview(rig,shapes,cabinet,obstacles){
+ const boxes=worldShapeBoxes(rig.root,shapes),bounds=new Box3();boxes.forEach(p=>bounds.union(p.box));const cmin=cabinet.usable_inner_min_m,cmax=cabinet.usable_inner_max_m;
+ const contacts=[];for(const o of obstacles.filter(x=>x.enabled!==false)){const b=new Box3(V(o.min_m),V(o.max_m)),p=boxes.find(p=>p.box.intersectsBox(b));if(p)contacts.push({obstacle:o.id,part:p.node});}
+ return{actual_closed_bounds_m:{min:bounds.min.toArray(),max:bounds.max.toArray()},within_lateral_height_and_rear_design_bounds:bounds.min.x>=cmin[0]&&bounds.max.x<=cmax[0]&&bounds.min.y>=cmin[1]&&bounds.max.y<=cmax[1]&&bounds.min.z>=cmin[2],front_is_open_not_a_containment_wall:true,obstacle_potential_contacts:contacts,scope:'Closed reconstructed nominal placement only, per-mesh conservative AABBs; front protrusion is reported separately',physical_installation:'needs_verification'};
+}
+export function frontRemainder(root,swept,obstacles){
+ const front=V([0,0,1]).transformDirection(root.matrixWorld),b=new Box3(V(swept.swept_min_m),V(swept.swept_max_m)),extent=Math.max(...corners(b).map(p=>p.dot(front))),targets=obstacles.filter(o=>o.enabled!==false&&o.id.includes('island'));
+ return{unit:'mm',projected_front_remainder:targets.length?Math.min(...targets.map(o=>Math.min(...corners(new Box3(V(o.min_m),V(o.max_m))).map(p=>p.dot(front)))))*1000-extent*1000:null,usable_human_aisle:null,scope:'Design projection from all-height reconstructed sweep box to explicit island box; not an ergonomic/field aisle approval'};
 }
 // Conservative analytic displacement bounds for the existing, explicitly reconstructed laws.
 // Radius bounds use the triangle inequality through the actual node hierarchy.
@@ -25,6 +34,8 @@ function shapeSpeed(root,node,p,rig,movingDoors,movingDrawers){
   // Coupled mullion reaches its limit during the first25 degrees on these controllers.
   if(/mullion/.test(n.name)&&movingDoors.includes('door_upper_left')){const deg=rig.spec.mullion?.fold_deg||rig.spec.auxiliaries?.mullion_fold?.end||70;speed+=radius*deg*Math.PI/180*rig.doors.door_upper_left.max_deg/(rig.spec.mullion?.trigger_deg||25);}
   if(rig.spec.tray?.node===n.name&&movingDrawers.includes(rig.spec.tray.parent))speed+=Math.abs(rig.spec.tray.parent_compensation_mm||0)/1000;
+  if(rig.spec.tray?.node===n.name&&movingDrawers.includes('@tray'))speed+=Math.abs(rig.spec.tray.additional_travel_mm||0)/1000;
+  if(movingDrawers.includes('@shelf')){const f=rig.spec.folding_shelf;if(f&&(f.node===n.name||f.front===n.name))speed+=(Math.abs(f.slide_mm||0)+Math.abs(f.lift_mm||0))/1000;if(f?.rear===n.name)speed+=radius*Math.abs(f.rear_deg||0)*Math.PI/180*2;}
   radius+=n.position.length();n=n.parent;
  }
  return speed;
@@ -55,6 +66,14 @@ export function simultaneousSweep(a,sa,b,sb,applyA,applyB,{maxInflationMm=2}={})
  const boxes=ps=>ps.map(({p,node,L})=>({node:p.node,box:new Box3(V(p.local_min_m),V(p.local_max_m)).applyMatrix4(node.matrixWorld).expandByScalar(L/(2*N)+1e-8)}));
  for(let i=0;i<N;i++){applyA((i+.5)/N);applyB((i+.5)/N);a.root.updateMatrixWorld(true);b.root.updateMatrixWorld(true);const aa=boxes(A),bb=boxes(B),ua=new Box3(),ub=new Box3();aa.forEach(p=>ua.union(p.box));bb.forEach(p=>ub.union(p.box));if(!ua.intersectsBox(ub))continue;for(const x of aa){const y=bb.find(y=>x.box.intersectsBox(y.box));if(y){candidate={interval:[i/N,(i+1)/N],a:x.node,b:y.node};break;}}if(candidate)break;}
  applyA(1);applyB(1);return{status:candidate?'potential_interference':'no_interference_detected_in_reconstructed_enclosure',candidate,intervals:N,method:'synchronized per-mesh interval enclosures using analytic displacement bounds for both products',physical_verdict:'needs_verification',continuous_reconstruction_enclosure:true,all_intervals_examined:!candidate,stopped_after_first_potential:candidate!==null};
+}
+export function independentAndAuxiliarySweeps(rig,shapes,obstacles){
+ const individual=[];for(const[id,h]of Object.entries(rig.doors)){rig.reset();individual.push({door:id,result:conservativeSweep(rig,shapes,obstacles,{doorIds:[id],apply:t=>rig.setDoor(id,t*h.max_deg)})});}
+ rig.reset();const mainTogether=conservativeSweep(rig,shapes,obstacles,{doorIds:Object.keys(rig.doors).filter(id=>!rig.doors[id].parent),apply:t=>rig.all(t,false)});
+ const auxiliary=[];rig.reset();rig.all();const f=rig.spec.folding_shelf;
+ if(f&&f.available!==false&&(rig.native.setShelf||rig.native.setFoldedShelf)){const set=rig.native.setShelf||rig.native.setFoldedShelf;auxiliary.push({kind:'shelf',result:conservativeSweep(rig,shapes,obstacles,{drawerIds:['@shelf'],apply:t=>set(t)})});}
+ if(rig.spec.tray&&rig.native.setTray){for(const id of Object.keys(rig.drawers))rig.setDrawer(id,1);auxiliary.push({kind:'tray',result:conservativeSweep(rig,shapes,obstacles,{drawerIds:['@tray'],apply:t=>rig.native.setTray(t)})});}
+ rig.reset();return{individual,mainTogether,auxiliary,scope:'Each door from its closed parent posture; all main doors together; shelf/tray in software-guarded open posture. Combined main/outer trajectory reported separately. Not exhaustive physical joint-configuration space.'};
 }
 function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));return v;}
 export const requestKey=x=>JSON.stringify(stable(x));
