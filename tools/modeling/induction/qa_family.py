@@ -37,9 +37,10 @@ def dims():
     gl = {n["name"]: n["bbox_mm"] for n in json.loads((QA / "glb-inspection.json").read_text(encoding="utf-8"))["nodes"]}
     g = lambda name: [gl[name]["max"][i] - gl[name]["min"][i] for i in range(3)]  # GLB: x=W, y=H, z=D
     fus = lambda key: bb_size(fr[key])  # Fusion: x=W, y=D, z=H
-    glass_w = fus("CeramicGlass/CeramicGlass")[0]
-    glass_d = round(fr["CeramicGlass/CeramicGlass"][4] - fr.get("ControlGlass/ControlGlass", fr["CeramicGlass/CeramicGlass"])[1], 3)  # 한 장 유리면 CeramicGlass 앞 끝
-    total_h = round(fr["CeramicGlass/CeramicGlass"][5] - fr["LowerBody/LowerBody"][2], 3)
+    top = [fr[k] for k in ("CeramicGlass/CeramicGlass", "GlassFrame/GlassFrame") if k in fr]  # 프레임이 있으면 유리 + 프레임 바깥
+    glass_w = round(max(b[3] for b in top) - min(b[0] for b in top), 3)
+    glass_d = round(max(b[4] for b in top) - fr.get("ControlGlass/ControlGlass", [0, min(b[1] for b in top)])[1], 3)  # 한 장 유리면 유리(프레임) 앞 끝
+    total_h = round(max(b[5] for b in top) - fr["LowerBody/LowerBody"][2], 3)
     glb_total = json.loads((QA / "glb-inspection.json").read_text(encoding="utf-8"))["size_mm"]
     rows = [
         ("제품 폭 W", PM["w"], glass_w, glb_total["x_w"], SRC["product"], "유리 좌우 끝"),

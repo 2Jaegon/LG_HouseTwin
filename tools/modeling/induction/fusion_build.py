@@ -6,6 +6,7 @@
 파일 이름은 spec 의 family_id. side_vents·front_clips·screws 는 spec 에 있을 때만 만든다.
 control_glass_depth 가 없으면 조작부 이음선 없는 한 장 유리(CeramicGlass 하나)로 만든다 (ControlGlass·ControlSeam 없음).
 한 장 유리에 glass_corner_radius 가 있으면 네 세로 모서리를 그 반경으로 둥글린다.
+한 장 유리에 glass_frame 이 있으면 유리를 프레임 폭만큼 줄이고 둘레에 비탈진 금속 프레임(GlassFrame)을 만든다 (없으면 예전과 같음).
 Fusion 내부 길이 단위는 cm 이므로 mm 값을 10으로 나눠 넣는다.
 """
 import adsk.core
@@ -67,6 +68,49 @@ def run(_context: str):
         b.name = body_name
         return b
 
+    def frame(fr, gw, gd, gt):
+        """GlassFrame: 바깥 gw×gd(모서리 outer_corner_r)·안쪽 유리 크기 고리를 0~top_h 로 세우고,
+        네 변마다 (안쪽 끝, top_h)~(바깥 끝, edge_h) 비탈 위를 잘라낸다. 모서리에서 두 비탈이 만나 맞댐선이 생긴다"""
+        w, th, eh = fr["w"], fr["top_h"], fr["edge_h"]
+        for name, val in [("frame_w", w), ("frame_edge_h", eh), ("frame_corner_r", fr["outer_corner_r"])]:
+            design.userParameters.add(name, VI.createByString(f"{val} mm"), "mm", fr["basis"])
+        _, fc = component("GlassFrame")
+        sk = fc.sketches.add(plane(fc, 0))
+        sk.name = "GlassFrame_sketch"
+        P3 = adsk.core.Point3D.create
+        sk.sketchCurves.sketchLines.addTwoPointRectangle(P3(-gw / 2 * CM, -gd / 2 * CM, 0), P3(gw / 2 * CM, gd / 2 * CM, 0))
+        sk.sketchCurves.sketchLines.addTwoPointRectangle(P3((-gw / 2 + w) * CM, (-gd / 2 + w) * CM, 0), P3((gw / 2 - w) * CM, (gd / 2 - w) * CM, 0))
+        ring = next(sk.profiles.item(i) for i in range(sk.profiles.count) if sk.profiles.item(i).profileLoops.count == 2)
+        ext = fc.features.extrudeFeatures.addSimple(ring, VI.createByReal(th * CM), adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+        ext.name = "GlassFrame"
+        fb = ext.bodies.item(0)
+        fb.name = "GlassFrame"
+        edges = adsk.core.ObjectCollection.create()  # 바깥 네 세로 모서리
+        for e in fb.edges:
+            p, q = e.startVertex.geometry, e.endVertex.geometry
+            if abs(p.x - q.x) < 1e-6 and abs(p.y - q.y) < 1e-6 and abs(abs(p.x) - gw / 2 * CM) < 1e-4 and abs(abs(p.y) - gd / 2 * CM) < 1e-4:
+                edges.add(e)
+        fi = fc.features.filletFeatures.createInput()
+        fi.edgeSetInputs.addConstantRadiusEdgeSet(edges, VI.createByString("frame_corner_r"), True)
+        fc.features.filletFeatures.add(fi).name = "FrameCorners"
+        k, m = (th - eh) / w, 2.0  # 비탈 기울기, 잘라낼 삼각형을 안·밖으로 m mm 더 늘림 (모서리가 겹치지 않게)
+        for cname, cplane, half, full in [("FrameSlopeFB", fc.yZConstructionPlane, gd / 2, gw), ("FrameSlopeLR", fc.xZConstructionPlane, gw / 2, gd)]:
+            s2 = fc.sketches.add(cplane)
+            s2.name = cname + "_sketch"
+            for sgn in (1, -1):  # 비탈 위 영역: (안쪽 끝+m, th+k·m) - (바깥 끝-m, eh-k·m) - (바깥 끝-m, th+2) - (안쪽 끝+m, th+2)
+                pts = [(half - w - m, th + k * m), (half + m, eh - k * m), (half + m, th + 2), (half - w - m, th + 2)]
+                mp = [P3(0, sgn * u * CM, z * CM) if cname == "FrameSlopeFB" else P3(sgn * u * CM, 0, z * CM) for u, z in pts]
+                sp = [s2.modelToSketchSpace(p) for p in mp]
+                for i in range(4):
+                    s2.sketchCurves.sketchLines.addByTwoPoints(sp[i], sp[(i + 1) % 4])
+            profs = adsk.core.ObjectCollection.create()
+            for i in range(s2.profiles.count):
+                profs.add(s2.profiles.item(i))
+            cut = fc.features.extrudeFeatures.createInput(profs, adsk.fusion.FeatureOperations.CutFeatureOperation)
+            cut.setSymmetricExtent(VI.createByReal((full + 20) * CM), True)
+            cut.participantBodies = [fb]
+            fc.features.extrudeFeatures.add(cut).name = cname
+
     gw, gd, gt = P["glass_outer"]["w"], P["glass_outer"]["d"], P["glass_thickness_above_counter"]["t"]
     y_front, y_back = -gd / 2, gd / 2
     if split:
@@ -80,8 +124,10 @@ def run(_context: str):
         _, c = component("ControlSeam")
         box(c, "ControlSeam", -gw / 2, gw / 2, y_ctrl, y_seam, 0, gt)
     else:
+        fr = P.get("glass_frame")  # 유리 둘레 금속 프레임, 있을 때만. 유리는 프레임 폭만큼 안쪽으로 줄어든다
+        fw = fr["w"] if fr else 0
         _, c = component("CeramicGlass")
-        g = box(c, "CeramicGlass", -gw / 2, gw / 2, y_front, y_back, 0, gt)
+        g = box(c, "CeramicGlass", -gw / 2 + fw, gw / 2 - fw, y_front + fw, y_back - fw, 0, gt)
         cr = P.get("glass_corner_radius")  # 한 장 유리의 네 모서리(세로 모서리) 둥글기, 있을 때만
         if cr:
             design.userParameters.add("glass_corner_r", VI.createByString(f"{cr['r']} mm"), "mm", cr["basis"])
@@ -93,6 +139,8 @@ def run(_context: str):
             fi = c.features.filletFeatures.createInput()
             fi.edgeSetInputs.addConstantRadiusEdgeSet(edges, VI.createByString("glass_corner_r"), True)
             c.features.filletFeatures.add(fi).name = "GlassCorners"
+        if fr:
+            frame(fr, gw, gd, gt)
 
     lb = P["lower_body"]
     off = P["lower_body_offset"]
