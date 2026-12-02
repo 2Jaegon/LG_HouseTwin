@@ -819,7 +819,7 @@
   {
    "family_id": "BEF3ASML-E",
    "order": 6,
-   "status": "대기",
+   "status": "완료",
    "skus": [
     {
      "sku": "BEF3ASMLE",
@@ -934,7 +934,30 @@
      "pdp_url": "https://www.lge.co.kr/product/electric-ranges/bef3asmloe?modelId=MD10885828&pdpType=PURCHASE"
     }
    ],
-   "notes": "order 4 geometry 공유 + order 3(와이드 화구선) 인쇄 방식 참고. 재질 variant 없음."
+   "notes": "order 4 geometry 공유 + order 3(와이드 화구선) 인쇄 방식 참고. 재질 variant 없음.",
+   "result": {
+    "completed_at": "2026-12-03",
+    "version": "v01",
+    "family_dir": "models/lg/induction/BEF3ASML-E",
+    "dimension_max_dev_mm": 0.05,
+    "installation_tests": "SKU당 25건, 기대 결과 16항목 모두 일치",
+    "appearance": {
+     "BEF3ASMLE": 90,
+     "BEF3ASMLOE": 90
+    },
+    "web_check": "브라우저 검수 생략(설치 구성 BEI3AN-E와 같음: M910 설치 그림 t_00152692_r11 = M909 t_00139383_r12 바이트 동일, 본체·타공·간격 같고 케이스 이름만 AA). 원점·축·variant 이름 규칙·variant 부위(유리 전체 CeramicGlass)가 BEI3ASML-OE와 같아 inspect 단계 GLB 검사로 대신 (qa/web-check.json)",
+    "replaces_file": {
+     "BEF3ASMLE": "BEF3A-team-r1-5f524b.glb (BEF3AMB4E 와 공유, 지우지 않음)",
+     "BEF3ASMLOE": "BEF3ASML-O-b24-67edf4.glb (이 키만 씀, variant 새로 넣음)"
+    },
+    "one_model": "나누지 않음: 두 SKU 공식 사진(m01·사선·옆·정면)이 바이트 동일, 글라스·색상·크기 같음, 차이는 WIDE 터보뿐 → 공용 GLB 하나(variant 2개, 값 같음)",
+    "geometry": "BEI3ASML-OE 형상·재질·인쇄 회색 60 그대로, 모서리 R9.5(이 SKU 사진이 BEI3ASMLOE 보다 약 1.07배), 인쇄는 와이드존 표시·WIDE 아이콘(사진값)",
+    "shared_script_change": "없음",
+    "zips": [
+     "_local/dist/HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip",
+     "_local/dist/HouseTwin-LG-Induction-BEF3ASML-E-source-v01.zip"
+    ]
+   }
   },
   {
    "family_id": "BEI3AMB4-E",
@@ -1280,9 +1303,10 @@
    "BEI3QK-OE",
    "BEF3ANHL-E",
    "BEI3QH-E",
-   "BEI3A-LOE"
+   "BEI3A-LOE",
+   "BEF3ASML-E"
   ],
-  "next": "BEF3ASML-E",
+  "next": "BEI3AMB4-E",
   "split_note": "BEI3A-LOE 는 BEI3AMBL-OE·BEI3ASML-OE 두 모델로 나눔(groups[].split_into)"
  }
 }
