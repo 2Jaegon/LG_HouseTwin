@@ -738,6 +738,72 @@ def patch_cabinet(pid: str, plid: str, body: CabinetPatch, s: Service = S):
     return s.set_cabinet(pid, plid, patch)
 
 
+# ---- 인덕션 설치 조건과 후드 (docs/specs/cooktop-hood.md) ----
+class SiteValueIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    mm: float = Field(ge=0, le=5000)
+    origin: Literal["measured", "scan", "design", "mock"] = Field(description="값이 어디서 왔는지: 실측·스캔·설계값·모의 입력")
+
+
+class SiteAnswerIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    state: Literal["ok", "bad", "recirc"]
+    origin: Literal["measured", "mock"]
+
+
+class CooktopValuesIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    cutout_w: Optional[SiteValueIn] = None
+    cutout_d: Optional[SiteValueIn] = None
+    depth_below_top: Optional[SiteValueIn] = None
+    countertop_t: Optional[SiteValueIn] = None
+    bottom_to_support: Optional[SiteValueIn] = None
+    bottom_to_below: Optional[SiteValueIn] = None
+    hood_gap: Optional[SiteValueIn] = None
+
+
+class HoodChecksIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    support: Optional[SiteAnswerIn] = None
+    duct: Optional[SiteAnswerIn] = None
+    power: Optional[SiteAnswerIn] = None
+
+
+class CooktopInstallIn(BaseModel):
+    """준 것만 바꾼다. null을 주면 그 값을 지운다."""
+    model_config = {"extra": "forbid"}
+    config: Optional[Literal["built_in", "freestanding_case", "built_in_case"]] = None
+    case_model: Optional[str] = Field(None, pattern=r"^[A-Z0-9]{4,12}$")
+    below: Optional[Literal["none", "oven", "dishwasher", "other"]] = None
+    hood_need: Optional[Literal["required", "optional"]] = Field(None, description="후드가 꼭 필요한지. null이면 '확인 필요'")
+    hood_need_basis: Optional[Literal["site", "official"]] = None
+    hood_plan: Optional[Literal["new", "none"]] = Field(None, description="new: 후드를 달 계획, none: 달지 않음")
+    hood_kind: Optional[Literal["wall", "island"]] = Field(None, description="후보 후드 방식: 벽부형·천장형")
+    values: Optional[CooktopValuesIn] = None
+    hood_checks: Optional[HoodChecksIn] = None
+
+
+class HoodAddIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    use: Optional[str] = Field(None, description="이미 놓여 있는 후드의 배치 id. 없으면 후보 자리에 새로 놓는다")
+
+
+@app.patch("/api/projects/{pid}/cooktops/{plid}/install")
+def patch_cooktop_install(pid: str, plid: str, body: CooktopInstallIn, s: Service = S):
+    ch = body.model_dump(exclude_unset=True)
+    for k in ("config", "hood_plan", "hood_kind"):
+        if k in ch and ch[k] is None:
+            raise HTTPException(422, f"{k}는 비울 수 없어요")
+    if any((v or {}).get("state") == "recirc" for k, v in (ch.get("hood_checks") or {}).items() if k != "duct"):
+        raise HTTPException(422, "순환식은 배기 경로에만 고를 수 있어요")
+    return s.cooktop_install(pid, plid, ch)
+
+
+@app.post("/api/projects/{pid}/cooktops/{plid}/hood")
+def add_cooktop_hood(pid: str, plid: str, body: HoodAddIn, s: Service = S):
+    return s.hood_add(pid, plid, body.use)
+
+
 @app.put("/api/projects/{pid}/cabinets/{plid}/appliance")
 def cabinet_appliance(pid: str, plid: str, body: CabApplianceIn, s: Service = S):
     return s.set_cabinet_appliance(pid, plid, body.sku, body.resize)

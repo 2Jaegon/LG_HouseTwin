@@ -1436,3 +1436,55 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .room-pick .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 13px; }
 .room-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .15); flex: none; }
 .room-tip { margin: 0 0 10px; font-size: 12.5px; color: var(--graphite); }
+
+/* 인덕션·후드 설치 판정 카드 (hoodcard.js), 후드 후보 미리 보기, 필수 구성 알림 */
+.need-banner { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+  border: 1px solid #efc4c0; border-radius: 999px; background: var(--nofit-bg); color: var(--nofit); font-size: 13.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px -8px rgba(60, 48, 30, .4); }
+.need-banner::before { content: "!"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--nofit); color: #fff; font-size: 12px; }
+.need-banner[hidden] { display: none; }
+.fit-badge:not([hidden]) + .need-banner { top: 76px; }
+.studio.app .need-banner { top: 8px; font-size: 12.5px; padding: 6px 12px; }
+.plan .hood-cand rect { fill: none; stroke: var(--unk); }
+.plan .hood-cand text { fill: var(--unk); font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: .02px; }
+.minimap .plan .hood-cand text { display: none; }
+.hood-card { margin-top: 12px; }
+.hood-card .hc-mock { margin: 10px 12px 0; padding: 6px 10px; border-radius: 8px; color: #8a5a00; background: #f6eedc; font-size: 12px; font-weight: 600; }
+.studio .side #insp .insp-photo.slim { height: 96px; min-height: 0; }
+.insp-photo.slim img { height: 100%; object-fit: contain; }
+.hc-links { display: flex; gap: 14px; margin-top: 8px !important; font-size: 12px; }
+.hc-links .linklike { padding: 2px 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 12px; font-weight: 600; color: var(--graphite); text-decoration: underline; text-underline-offset: 3px; }
+.hc-strip { margin: 10px 12px 0; padding: 10px; border-radius: 10px; background: var(--drafting); font-size: 13px; }
+.hc-strip.cand { border: 1.5px dashed #b9b2a6; background: transparent; }
+.hc-strip.warn { border: 1.5px dashed #d9b46a; background: #fdf7ea; }
+.hc-strip p { margin: 0; color: var(--graphite); }
+.hc-strip p b { color: var(--ink); }
+.hc-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hc-need { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 12px 4px; font-size: 13px; }
+.hc-seg { padding: 3px; }
+.hc-seg button { padding: 4px 10px; font-size: 12.5px; }
+.hc-sec { margin: 0 12px; border-top: 1px solid var(--line-soft); }
+.hc-sec summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; cursor: pointer; font-size: 13.5px; list-style: none; }
+.hc-sec summary::-webkit-details-marker { display: none; }
+.hc-sec summary b::before { content: "▸"; display: inline-block; width: 14px; color: var(--graphite); }
+.hc-sec[open] summary b::before { content: "▾"; }
+.hc-chip { padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700; color: var(--unk); background: var(--unk-bg); white-space: nowrap; }
+.hc-sec.v-fit .hc-chip { color: var(--fit); background: var(--fit-bg); }
+.hc-sec.v-conditional .hc-chip { color: #8a5a00; background: #f6eedc; }
+.hc-sec.v-no_fit .hc-chip { color: var(--nofit); background: var(--nofit-bg); }
+.hc-sec .bc-todo { margin: 0 0 8px; }
+.hc-sec .bc-todo li.v-fit .bc-tag { background: var(--fit); }
+.hc-sec .bc-todo li.v-unknown .bc-tag { background: #9aa0a8; }
+.hc-nums { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+.hc-org { font-style: normal; padding: 0 6px; border-radius: 99px; font-size: 11px; background: var(--unk-bg); color: var(--unk); }
+.hc-org.o-mock { background: #f6eedc; color: #8a5a00; }
+.hc-org.o-measured { background: var(--fit-bg); color: var(--fit); }
+.hc-src { font-size: 11.5px !important; }
+.hc-src a { color: var(--graphite); }
+.hc-empty { margin: 0 0 10px; font-size: 12.5px; color: var(--graphite); }
+.hc-form { margin: 0 0 12px; padding: 10px; border-radius: 10px; background: var(--drafting); display: grid; gap: 8px; font-size: 12.5px; }
+.hc-form label { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--graphite); }
+.hc-form select, .hc-form input { width: 132px; flex: 0 0 auto; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font: inherit; color: var(--ink); }
+.hc-form input { width: 84px; text-align: right; }
+.hc-form fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; }
+.hc-form legend { padding: 0; margin-bottom: 4px; font-weight: 600; color: var(--ink); }
+.hc-check { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--graphite); }

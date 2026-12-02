@@ -17,6 +17,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL, INSTALL_NOTE } from "./guide.js";
+import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, installCounts, matchesQuery, parseManwon, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
@@ -185,6 +186,7 @@ export async function customer(pid) {
           <section class="minimap" id="minimap" aria-label="도면" hidden></section>
           <p class="hint" id="hint" aria-live="polite"></p>
           <p class="fit-badge" id="fitBadge" aria-live="polite" hidden></p>
+          <button class="need-banner" id="needBanner" hidden></button>
           <div class="act-bar" id="actBar" role="toolbar" aria-label="고른 제품 조작" hidden></div>
           <div class="gap-tags" id="gapTags" aria-live="off"></div>
           <p class="need-tag" id="needTag" hidden><i aria-hidden="true"></i>점선 안은 제품과 문을 여는 데 필요한 공간이에요</p>
@@ -2210,6 +2212,12 @@ export async function customer(pid) {
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[x.verdict] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       fitBadge.innerHTML = `<b>${esc(head)}</b>${why ? `<span>${esc(why)}</span>` : ""}`;
+      // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
+      const cook = x.verdict !== "no_fit" && project.scene_state.cooktops?.[x.placement_id]?.review;
+      if (cook && cook.verdict !== "candidate") {
+        fitBadge.className = `fit-badge v-${cook.verdict === "fail" ? "no_fit" : "unknown"}`;
+        fitBadge.innerHTML = `<b>놓을 자리는 괜찮아요</b><span>설치 조건은 ${esc(cook.verdict_ko)} · 오른쪽 카드를 봐 주세요</span>`;
+      }
     }
     actBar.classList.remove("sizing", "colouring");
     if (walking) { actBar.hidden = true; showRing(null); return; }
@@ -2346,12 +2354,14 @@ export async function customer(pid) {
         <h2 class="insp-name">${esc(p.name)}</h2>
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${fv.price_krw.toLocaleString("ko-KR")}원 <span class="muted">LGE.COM 판매가</span></p>` : ""}
-        ${fitCardHtml(x)}
+        ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
         ${doorRowHtml(x.placement_id)}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${p.source_url && !p.demo_only ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
       box.querySelector("#inspClose").onclick = () => { selPl = null; draw(); renderInspector(); renderPlacements(); };
+      const cook = project.scene_state.cooktops?.[x.placement_id];
+      if (cook) renderHoodCard(box, x, cook);
       return;
     }
     const o = selObj && room.objects.find((q) => q.object_id === selObj);
@@ -2755,13 +2765,46 @@ export async function customer(pid) {
   const draw = () => {
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     pv = planView(svg, room, { zones, placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
-      selectedPl: selPl, selectedObj: selObj, overlay, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null });
+      selectedPl: selPl, selectedObj: selObj, overlay, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands() });
     drawDraft();
     svg.insertAdjacentHTML("beforeend", `<g id="stopDots"></g><defs><radialGradient id="camFade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#a50034" stop-opacity=".5"/><stop offset=".55" stop-color="#a50034" stop-opacity=".2"/><stop offset="1" stop-color="#a50034" stop-opacity="0"/></radialGradient></defs><polygon class="cam-mark" id="camMark" points="0,0 0,0 0,0" style="fill:url(#camFade);stroke:none"/><circle class="cam-dot" id="camDot" r="${pv.sw(5)}"/>`);
     drawStopDots();
     if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
+    viewer.setHoodCandidates(drag3d ? [] : hoodCands());
+    syncBanner();
     syncDoors();
     syncNeed();
+  };
+  // ---- 인덕션과 후드 (docs/specs/cooktop-hood.md): 후보는 미리 보기만, '후드 추가'를 눌러야 놓인다 ----
+  const CAND_KEY = "lgb.hoodcand.hide";
+  let hideCand = false;
+  try { hideCand = localStorage.getItem(CAND_KEY) === "1"; } catch { /* 저장소를 못 쓰면 켠 채로 */ }
+  const cookPlans = () => Object.values(project?.scene_state.cooktops || {});
+  const hoodCands = () => (hideCand ? [] : cookPlans().filter((c) => c.candidate?.state === "ok").map((c) => ({ id: c.cooktop_id, ...c.candidate })));
+  const syncBanner = () => {
+    const el = document.getElementById("needBanner");
+    const miss = cookPlans().find((c) => c.review.banner);
+    el.hidden = !miss || walking;
+    if (miss) { el.textContent = miss.review.banner; el.onclick = () => focusPlacement(miss.cooktop_id); el.title = "후드가 필요한 인덕션 보기"; }
+  };
+  const hoodOpen = new Set(); // 펼쳐 둔 칸 (다시 그려도 그대로)
+  const renderHoodCard = (box, x, plan) => {
+    studio.classList.add("cab-sel");
+    box.querySelector(".insp-photo")?.classList.add("slim"); // 카드가 길어서 사진은 낮게
+    const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cook === x.placement_id ? scroller.scrollTop : 0;
+    box.insertAdjacentHTML("beforeend", hoodCardHtml(plan, { hidden: hideCand }));
+    box.querySelectorAll(".hc-sec").forEach((d) => {
+      d.open = hoodOpen.has(d.dataset.sec);
+      d.addEventListener("toggle", () => { if (d.open) hoodOpen.add(d.dataset.sec); else hoodOpen.delete(d.dataset.sec); });
+    });
+    const cook = `projects/${pid}/cooktops/${x.placement_id}`;
+    wireHoodCard(box, plan, {
+      patch: (body) => cabCall(() => api(`/api/${cook}/install`, { method: "PATCH", body: JSON.stringify(body) })),
+      add: (use) => cabCall(() => post(`/api/${cook}/hood`, use ? { use } : {}), use ? "이 후드를 인덕션의 후드로 정했어요" : "후드를 놓았어요"),
+      hide: () => { hideCand = !hideCand; try { localStorage.setItem(CAND_KEY, hideCand ? "1" : "0"); } catch { /* 이번만 적용 */ } draw(); renderInspector(); },
+      look: (id) => focusPlacement(id),
+    });
+    if (scroller) { scroller.scrollTop = keep; scroller.dataset.cook = x.placement_id; }
   };
   // 맞춤장 안 가전의 문 열림 3D 근사 검사 (3°마다). 걸리면 3D에 빨간 문짝, 고른 장이면 열린 모습도 옅게
   const syncDoors = () => {
