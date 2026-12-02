@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "T873MEE111.CKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "fcef9f266acb2164405262c47664fb76f38ee2434f18355b5a6e4f47f1ca9ddb",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 287,
+  "mesh_count": 288,
+  "clips": 14,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 5,
+  "drawers": 8,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

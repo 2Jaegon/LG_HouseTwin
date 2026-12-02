@@ -1,11 +1,11 @@
 {
   "passed": true,
-  "stage": "closed_exterior_WIP",
-  "source_sha256": "b2358ec3c1d3c2db7e045f5852c70febea76937ec50856172aa8fb0b60eba029",
-  "shared_parts_checked": 25,
+  "stage": "interior_motion_revision",
+  "source_sha256": "81995a5d08c26d3d24c09cdb0f4d6875ab19b80930010ace62f1d2e338cf7f9c",
+  "shared_parts_checked": 108,
   "bounds_tolerance_mm": 0.05,
   "vertex_edit_revert": true,
-  "source_action_count": 0,
-  "editable_graphics": 0,
+  "source_action_count": 7,
+  "editable_graphics": 1,
   "source_overwritten": false
 }

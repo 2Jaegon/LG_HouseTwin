@@ -1,0 +1,190 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "PDFs": [
+    {
+      "file": "references/manual/ligy9hfMumSaMBuWNZFGrA.pdf",
+      "sha256": "cc34f96cf2077c3ef304d7047d956ce2b78adb6203dcb253c08b8c9e63b2c503",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ligy9hfMumSaMBuWNZFGrA",
+      "manual_id": [],
+      "installation_page": 22,
+      "reviewed_scope": "installation dimension diagram and stated spacings; selected interior/use sections; optional features filtered by exact model photos",
+      "entire_manual_claimed_reviewed": false,
+      "review_image": "qa/manual-install-p22.png"
+    }
+  ],
+  "online_topics": [
+    {
+      "original_topic": "ko-kr/topics/topic_10.html",
+      "title": "앱 설치 및 제품 등록하기",
+      "file": "references/manual/online/topics/topic_10.html",
+      "original_sha256": "c4e61639de12e28c23eed7c8250d549cb49b0924e7e2add164dfe9a3f10248b6",
+      "normalized_copy_sha256": "0aad8757ca5c02b081027de005a3b51c303882c249ee4f8d075bf3f27a0e8984",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00071287_r12/installing_thinq_app.svg",
+          "sha256": "427cb21f4f8f49a1a6d506de50f853acf651886f736571c3db68b97a2e2e694b"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00071287_r12/thinq_02.svg",
+          "sha256": "c785660599bb62b4b969adfbff9a913d66ae454299e6bd6b704c3353abaaa3cc"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_15.html",
+      "title": "냉장고 내부",
+      "file": "references/manual/online/topics/topic_15.html",
+      "original_sha256": "76e481c82a241cd788c147e47a27475970a81ec0645b05485d235fc234b8e342",
+      "normalized_copy_sha256": "c7e78bd7364422316ac01f0935af0e40d129ac0e5c33960b95c5045051317d7f",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00167731_r7/interior_rev3.svg",
+          "sha256": "7430a27793d4700f02de8233d7446a02971465b2c900ae0d660fa99d53dc7e86"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_2.html",
+      "title": "제품을 설치할 때",
+      "file": "references/manual/online/topics/topic_2.html",
+      "original_sha256": "9e91845f3d7318b2a01188d5c283c8efb6c602e6ae610f98516cb2902c86bff8",
+      "normalized_copy_sha256": "53c248d8e9bae3eebdc0360e782969409351fc877d29eec0ce11e501438c058d",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00018590_r12/installation_01.svg",
+          "sha256": "b76b0f31887c0475f52572347a0211901e7330691adbf66d3b09d977d87aa429"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_26.html",
+      "title": "매직 스페이스 사용하기",
+      "file": "references/manual/online/topics/topic_26.html",
+      "original_sha256": "26957421a8e3f5bfc4e776f29649c694c290ba1958c4088a1de41cb813be65c4",
+      "normalized_copy_sha256": "cf69dcbfaa8cf7ab78faa28e742a1bd4ff59ba6200208af8e295663b39dd95b6",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00031253_r4/using_did_01.svg",
+          "sha256": "114df8695f324b37f2d1ae0bd13e06bd86c027287c78d332cbaf2088e3e0a7de"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_27.html",
+      "title": "서랍 분리/조립하기",
+      "file": "references/manual/online/topics/topic_27.html",
+      "original_sha256": "699dc2668d66d107de990588cba3b8de0bbdad4c66f7cad8c9f2dc2d74b325c2",
+      "normalized_copy_sha256": "a9f008e82c0a0520106570c23b9b53820c80491c27b0a3ac6492dadbde3578ad",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00031260_r4/removing_assembling_drawer_01_rev1.svg",
+          "sha256": "a03e79dfd75f11c1021dd34226b875bfa650a8dbc5c9f9162906a486dd2bd3a4"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00031260_r4/removing_assembling_drawer_02_rev1.svg",
+          "sha256": "c298706e8cfba60aea6a03257797d91bf2e41322343bc90fa03d623164c2e6fd"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00031260_r4/removing_assembling_drawer_03_rev1.svg",
+          "sha256": "63d33253613e15111de60c0ed3c583d0533fd8b96b61d2c47569756eda013634"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_28.html",
+      "title": "선반 분리/조립하기",
+      "file": "references/manual/online/topics/topic_28.html",
+      "original_sha256": "fa9615c681663a3808f6a743191aa0610e6a2f9329df6f80ac66ecff73d39677",
+      "normalized_copy_sha256": "1c6db5579d9e08c6de974e8a772f48fff9b64187b93f610f80109612d831ef6c",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00168594_r1/removing_assembling_shelf_01.svg",
+          "sha256": "bbc32f3e562aee1fd11769fa7d0d52ea3c3d8396a9c3e017fb8fa357ebdd883a"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00168594_r1/removing_assembling_shelf_02.svg",
+          "sha256": "17ba2598c1bf33449435595754ffb2eae2f807c43c126014c748035587320205"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_29.html",
+      "title": "상칸 야채실 선반 분리/조립하기",
+      "file": "references/manual/online/topics/topic_29.html",
+      "original_sha256": "b3bc35302c4d9b7c3bde02a576f7628cb43827e6b1501b5dfaed125c2c33c41e",
+      "normalized_copy_sha256": "41317bbaf94febf1ba97386adfa573f10fd4ae49c96ca6c5db23e16cc9de2ade",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00175691_r3/remove_attach_vegetable_shelf_01_rev1-01.svg",
+          "sha256": "76a76eb2fd98d8275f1f6d3c884b0eb8b9955073115ab1e0843ebc5c4fa77a76"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00175691_r3/remove_attach_vegetable_shelf_02.svg",
+          "sha256": "b2bc8b8d4b770b2dc224ec0ae394bdb808e243f84514a7f5b85d800e46b2bb6f"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00175691_r3/remove_attach_vegetable_shelf_03.svg",
+          "sha256": "997efe41a6c7bdb8ace1f8792ba51273c245db85e47eaa35bd8d03cdde5ce9a9"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00175691_r3/remove_attach_vegetable_shelf_04.svg",
+          "sha256": "e5f56e709355b000fc44708f9ffdd04922077236845cf919149ab3a456984f67"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00175691_r3/remove_attach_vegetable_shelf_05_rev1.svg",
+          "sha256": "7a861c05c353661b1ac78da7c8a65381c4c716066bbfdb4aeac87f786056a624"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_30.html",
+      "title": "바구니 분리/조립하기",
+      "file": "references/manual/online/topics/topic_30.html",
+      "original_sha256": "241891ac278ed7a026cf36a428366fb191e50177a5f02617e3be7bbcb7358059",
+      "normalized_copy_sha256": "09bdd1264880e0d5fbd381691cdfd425f9c28c6443a9f67e8e87c5e22e0291e9",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00031257_r4/removing_assembling_door_bin_01.svg",
+          "sha256": "183449322314fec18970efbe3e8c3d097046c8047fead170e7667f5c7f43ea89"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_33.html",
+      "title": "내부 청소하기",
+      "file": "references/manual/online/topics/topic_33.html",
+      "original_sha256": "dd5e741cce72d8dca88aedef2d4655c070c70ac4c84ee8677178262c98b31464",
+      "normalized_copy_sha256": "dd5e741cce72d8dca88aedef2d4655c070c70ac4c84ee8677178262c98b31464",
+      "images": [],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_37.html",
+      "title": "설치할 때 알아두기",
+      "file": "references/manual/online/topics/topic_37.html",
+      "original_sha256": "0e1a8bfc317a00594f4f0b1008eed646bc4a52bbcf6415eb98bae87fb45ca379",
+      "normalized_copy_sha256": "1ad70357acf302b443cf2b811e7d1dd0ebfadbee6f62fbb0a1164d3750f209f3",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00023179_r8/installation_01.svg",
+          "sha256": "c8e12b732ab30cf298579a8d8ef3e4cc6de02047f41f97a7dd601bcbcdcf0e59"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00023179_r8/installation_02.svg",
+          "sha256": "ea47f9d1edc4e954bb067bf56e66544e6800a881ebcf8f8179396d70f2544a60"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    }
+  ],
+  "official_max_angle_not_inferred_from_diagram": true,
+  "no_reverse_fitting": true
+}

@@ -750,264 +750,280 @@
       }
     },
     "G646GBB021.AKOR": {
-      "status": "interior_motion_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "G646GBB021.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 31,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "G646MEE021.AKOR": {
-      "status": "interior_motion_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "G646MEE021.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 31,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "D646MEE021.CKOR": {
-      "status": "interior_motion_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "D646MEE021.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 22,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "H876GBB111.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "H876GBB111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 33,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "Q405MEE131.AKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "Q405MEE131.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 20,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "S836MDS002.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 90.625,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "S836MDS002.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 19,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "T876MEE012.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "T876MEE012.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 30,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "T876MQQ1H1.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "T876MQQ1H1.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 33,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "H876GBB011.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "H876GBB011.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 30,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "Q405MEE133.AKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "Q405MEE133.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 20,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "D646SLL041.CKOR": {
-      "status": "interior_motion_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 90.625,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "D646SLL041.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 23,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "S834MEE111.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "S834MEE111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 22,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "M876GBB231.AKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "M876GBB231.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 36,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "S836MEE022.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "S836MEE022.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 19,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "M616GBB0M1.AKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "M616GBB0M1.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 29,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     },
     "T873MEE111.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.75,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own or explicitly derived source closed revision saved; actual CAD/BLEND reopen/edit-revert and r160 metric checks passed",
+      "last_completed_stage": "Editable F3D/STEP/BLEND reopen passed; actual GLBs, final exact-photo rubric and live r160 UI completed",
       "remaining": [
-        "Freeze exact-photo criteria before revision",
-        "Revise closed exterior and SKU-specific interior/motion",
-        "Save editable sources/actual GLBs; compare and exercise actual r160",
-        "Individual/aggregate ZIP"
-      ]
+        "T873MEE111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "actual_r160_UI_steps": 32,
+      "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json"
     }
   },
-  "active_model": "G646GBB031.AKOR",
-  "workflow_preference": "Finish WIP through final review/handoff in the same request; save meaningful stages and preserve external blockers.",
+  "active_model": null,
+  "workflow_preference": "User requested all selected models through WIP, review and ZIP without per-model questions; selected visualization handoffs completed.",
   "packaging_policy": {
     "individual_and_consolidated_ZIPs": true,
     "refresh_after_each_model": true,

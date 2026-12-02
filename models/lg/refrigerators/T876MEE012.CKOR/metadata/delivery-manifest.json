@@ -1,0 +1,64 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "date": "2026-12-02",
+  "final_files": [
+    {
+      "path": "source/v2/T876MEE012-v2.blend",
+      "bytes": 4892083,
+      "sha256": "d7a785e3785b7e08ce8da73ff43b0ac4b1c8bface091c84a78b3bcffda7daa5b"
+    },
+    {
+      "path": "source/v2/T876MEE012-v2.f3d",
+      "bytes": 2430700,
+      "sha256": "2dc99e04087d86170de531106579c4ce8455235ee4889ba7648e0028b53385ef"
+    },
+    {
+      "path": "source/v2/T876MEE012-v2.step",
+      "bytes": 4012096,
+      "sha256": "a65213faf92423705df7a8fbf4bee19e40ef5f25318cda446c855c1b64148ce4"
+    },
+    {
+      "path": "web/T876MEE012-closed.glb",
+      "bytes": 7478720,
+      "sha256": "bf74cc2444091a1306bd3fc993af555b7d0a755a6e6be7a9812b7a477cf7198e"
+    },
+    {
+      "path": "web/T876MEE012-interactive.glb",
+      "bytes": 7489472,
+      "sha256": "7ac5675b1b9b63ee6a11ac5c8fdf0612bdbe71c6306b7bc7538b27c5498b1a2e"
+    },
+    {
+      "path": "web/T876MEE012-lower-open.glb",
+      "bytes": 7478824,
+      "sha256": "7d225d76ccc6bb6e4cff634098dab4abcd50b62658745766f442da76ba174b2e"
+    },
+    {
+      "path": "web/T876MEE012-open.glb",
+      "bytes": 7478956,
+      "sha256": "d90a9c9aed8d17c96813e437b7aad8a09a3b68cd3efaa66718fa752b10ab5feb"
+    },
+    {
+      "path": "web/T876MEE012-upper-open.glb",
+      "bytes": 7478852,
+      "sha256": "64afd39c126f4d1f8ac1f53455368d1705f351dcce2280830af9d13f3b7ac93f"
+    }
+  ],
+  "scores": {
+    "closed": 93.75,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "source_reopen_verified": true,
+  "actual_r160_UI_steps": 30,
+  "sampled_motion_states": 412,
+  "installation_sweep": "needs_verification",
+  "official_upper_max_deg": 135,
+  "all_other_unverified_ranges": "explicit visualization estimates in parts-motion.json",
+  "integration": [
+    "integration/README-KO.md",
+    "integration/selected-controller.mjs",
+    "integration/selected-installation.mjs",
+    "integration/installation-policy.json"
+  ],
+  "derivative_of": null
+}

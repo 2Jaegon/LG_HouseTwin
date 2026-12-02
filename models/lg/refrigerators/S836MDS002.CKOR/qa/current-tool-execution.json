@@ -1,0 +1,165 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "Fusion": {
+    "actually_used": true,
+    "native_runner": "tools/modeling/fusion/FridgeJobRunner/FridgeJobRunner.py",
+    "operations": [
+      "import preserved own baseline",
+      "retain original bodies/history, revise hollow solids and detail geometry",
+      "save F3D/STEP, reopen F3D, edit/revert dimension parameter, check timeline and bounds"
+    ],
+    "original_bodies": 23,
+    "original_history": 152,
+    "final_bodies": 138,
+    "evidence": {
+      "passed": true,
+      "stage": "interior_motion_revision",
+      "shared_parts_checked": 138,
+      "bounds_tolerance_mm": 0.05,
+      "parameter_edit_revert": true,
+      "timeline_issues": [],
+      "source_sha256": "6240a19030fb567077eef110b8c39a55834486adef66f1e42976dac6e6b89514",
+      "step_sha256": "66f7cb2bb09924aafe853b15298452d12d3cf4d6f1f2dd7b1fc51499141fac89",
+      "source_overwritten": false
+    }
+  },
+  "Blender": {
+    "actually_used": true,
+    "version": "5.3.0",
+    "operations": [
+      "open preserved own BLEND baseline",
+      "retain original meshes, hollow/detail meshes",
+      "PBR materials, door/drawer parenting, independent bounded actions",
+      "save BLEND, export actual static and animated GLBs",
+      "reopen saved BLEND and vertex edit/revert",
+      "fresh GLB imports for renders and sampled geometry review"
+    ],
+    "evidence": {
+      "passed": true,
+      "stage": "interior_motion_revision",
+      "source_sha256": "a14cf131a0533f7bf82568161e42b95f2cdc67e39e2177d7bd487eae9663ab89",
+      "shared_parts_checked": 138,
+      "bounds_tolerance_mm": 0.05,
+      "vertex_edit_revert": true,
+      "source_action_count": 6,
+      "editable_graphics": 1,
+      "source_overwritten": false
+    }
+  },
+  "Three": {
+    "actually_used": true,
+    "version": "0.160.0",
+    "scope": "GLTFLoader file checks and actual local browser runtime control/rotation/labels, installation pending gate; does not revise CAD or manufacture kinematics",
+    "file_evidence": {
+      "passed": true,
+      "sku": "S836MDS002.CKOR",
+      "stage": "interior_motion_revision",
+      "three_revision": 160,
+      "asset_sha256": "2d37424ffc0615d55d50e78d71619544c0854235e67dce768d6d3179167ed22c",
+      "closed_whd_m": [
+        0.9129999876022339,
+        1.7899999618530273,
+        0.9129999876022339
+      ],
+      "shared_parts_checked": 138,
+      "mesh_count": 139,
+      "clips": 6,
+      "physical_accuracy_percent": null,
+      "actual_browser_UI_verified": false,
+      "individual_doors": 2,
+      "drawers": 4,
+      "bounded_repeated_inputs": true,
+      "root_rotation_preserved": true
+    },
+    "browser_evidence": {
+      "passed": true,
+      "sku": "S836MDS002.CKOR",
+      "observed_date": "2026-12-02",
+      "three_revision": 160,
+      "actual_browser_UI_verified": true,
+      "asset_sha256": "2d37424ffc0615d55d50e78d71619544c0854235e67dce768d6d3179167ed22c",
+      "steps": 19,
+      "all_asset_versions_actually_loaded": [
+        "closed",
+        "left-open",
+        "right-open",
+        "open",
+        "interactive"
+      ],
+      "fixed_top_angles": [
+        0,
+        45,
+        90,
+        120
+      ],
+      "same_top_camera_GLB_m": [
+        0,
+        6,
+        0.15
+      ],
+      "individual_doors": 2,
+      "drawers": 4,
+      "observed_operations": [
+        "individual half/max/close; repeated720 cap",
+        "all main doors; all internal pullouts; optional one-stage shelf",
+        "root yaw0/90/180/270/360; close at rotated placement and stow/reset",
+        "actual closed GLB dimensions and official/temporary labels",
+        "three cabinet front positions; synthetic closed envelope met while sweep remains pending"
+      ],
+      "cabinet_offsets_mm": [
+        -100,
+        0,
+        100
+      ],
+      "sweep_verdict_each_case": "needs_verification",
+      "final_sequence_console_errors": [],
+      "production_installation_tested": false,
+      "production_deployed": false,
+      "evidence_capture": "Observed live selected.html final16-model result,430 rendered UI steps. Asset hashes transcribed from CUA output, not inferred from Node. The earlier transition null-control issue was corrected; final reloaded sequence had no new console errors."
+    }
+  },
+  "execution_logs": [
+    {
+      "path": "tmp/priority-20261202/S836MDS002.CKOR-full.log",
+      "sha256": "4eb0fddb6d9f9fd7dfe2f4dd5af9ffcb0ece4d0ff94e6600036fea8b0d53450b",
+      "excerpts": [
+        "INFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.shared\\bf_intern_draco_bridge.dll",
+        "INFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.shared\\bf_intern_meshopt_bridge.dll",
+        "00:07.531  image.write      | ERROR OpenImageIO write failed: Could not open file \"C:\\Users\\aicam\\.thumbnails\\large\\blender_26496_36816cad9a24364591d2da5ec50aec3e.png.png\"",
+        "Info: Saved as \"S836MDS002-v2.blend\"",
+        "SELECTED_SAVED S836MDS002.CKOR interior_motion_revision 138 1 6",
+        "Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/S836MDS002.CKOR-full-reopen.log",
+      "sha256": "80f7fc243c58415efde14aad9cc0c59304e6e76a23ebe5af012bec8b3a6d15d4",
+      "excerpts": [
+        "{\"passed\": true, \"stage\": \"interior_motion_revision\", \"source_sha256\": \"a14cf131a0533f7bf82568161e42b95f2cdc67e39e2177d7bd487eae9663ab89\", \"shared_parts_checked\": 138, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 6, \"editable_graphics\": 1, \"source_overwritten\": false}",
+        "Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/S836MDS002.CKOR-r160-file.log",
+      "sha256": "c0c27e45f40e257f4be2180369b3824682a0ed92424556d5131992cfaff2b125",
+      "excerpts": [
+        "{\"passed\":true,\"sku\":\"S836MDS002.CKOR\",\"stage\":\"interior_motion_revision\",\"three_revision\":160,\"asset_sha256\":\"2d37424ffc0615d55d50e78d71619544c0854235e67dce768d6d3179167ed22c\",\"closed_whd_m\":[0.9129999876022339,1.7899999618530273,0.9129999876022339],\"shared_parts_checked\":138,\"mesh_count\":139,\"clips\":6,\"physical_accuracy_percent\":null,\"actual_browser_UI_verified\":false,\"individual_doors\":2,\"drawers\":4,\"bounded_repeated_inputs\":true,\"root_rotation_preserved\":true}"
+      ]
+    }
+  ],
+  "thumbnail_warning": "Blender log may report inability to write the external user thumbnail cache. Saved BLEND/GLB success was separately verified by hashes and reopen; no thumbnail cache is packaged.",
+  "source_files": [
+    {
+      "path": "source/v2/S836MDS002-v2.blend",
+      "sha256": "a14cf131a0533f7bf82568161e42b95f2cdc67e39e2177d7bd487eae9663ab89"
+    },
+    {
+      "path": "source/v2/S836MDS002-v2.f3d",
+      "sha256": "6240a19030fb567077eef110b8c39a55834486adef66f1e42976dac6e6b89514"
+    },
+    {
+      "path": "source/v2/S836MDS002-v2.step",
+      "sha256": "66f7cb2bb09924aafe853b15298452d12d3cf4d6f1f2dd7b1fc51499141fac89"
+    }
+  ]
+}

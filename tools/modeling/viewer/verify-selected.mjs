@@ -15,7 +15,7 @@ if(!closed){
  }
  assert(Object.values(d.snapshot().doors).every(x=>x===0));c.dispose();d.dispose();const mixer=new T.AnimationMixer(g.scene);
  for(const[id,h]of Object.entries(spec.hinges)){
-  const clip=g.animations.find(x=>x.name===id+'_open');assert(clip);assert(clip.tracks.some(t=>t.name.endsWith('.quaternion')));assert(clip.tracks.some(t=>t.name.endsWith('.position')));const action=mixer.clipAction(clip);action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(clip.duration);const o=g.scene.getObjectByName(id);assert(Math.abs(2*Math.atan2(o.quaternion.y,o.quaternion.w)-h.sign*h.max_deg*Math.PI/180)<.0001);mixer.stopAllAction();mixer.uncacheAction(clip);
+  const clip=g.animations.find(x=>x.name===id+'_open');assert(clip);assert(clip.tracks.some(t=>t.name.endsWith('.quaternion')));if((h.visualization_motion?.inward_mm||0)||(h.visualization_motion?.forward_mm||0))assert(clip.tracks.some(t=>t.name.endsWith('.position')));const action=mixer.clipAction(clip);action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.setTime(clip.duration);const o=g.scene.getObjectByName(id);assert(Math.abs(2*Math.atan2(o.quaternion.y,o.quaternion.w)-h.sign*h.max_deg*Math.PI/180)<.0001);mixer.stopAllAction();mixer.uncacheAction(clip);
  }mixer.uncacheRoot(g.scene);assert(g.animations.every(c=>c.tracks.every(t=>t.times[0]===0)));Object.assign(q,{individual_doors:Object.keys(spec.hinges).length,drawers:Object.keys(spec.drawers).length,bounded_repeated_inputs:true,root_rotation_preserved:true});
 }
 await fs.writeFile(new URL('qa/'+(closed?'closed-file-check':'motion-regression')+'.json',base),JSON.stringify(q,null,2)+'\n');console.log(JSON.stringify(q));

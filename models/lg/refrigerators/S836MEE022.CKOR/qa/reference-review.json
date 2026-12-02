@@ -1,0 +1,760 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "date": "2026-12-02",
+  "method": "Manual visual review of exact gallery against final fresh-import GLB renders; fixed pre-revision32-item rubric, no changed denominator",
+  "frozen_criteria_sha256": "fff0ae26454604b3d5b3678b44b80ac97dc2ea066fefd994d024662a96a8586b",
+  "scores": {
+    "closed": 93.75,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "engineering_hinge_accuracy_scored": false,
+  "official_photo_paths": [
+    "references/gallery/01_medium01.jpg",
+    "references/gallery/08_medium08.jpg"
+  ],
+  "configuration_review": "two full-height main hinges, beige metal, four interior bins; no outer MagicSpace",
+  "render_evidence": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "065961bb7d7be63c9d5b9507eb4a89444af30669c379513407c1556adb8d8601",
+      "source_glb": "web/S836MEE022-closed.glb",
+      "source_glb_sha256": "7715d7f216658360e87b8eeba8ce5d1dad2cf2dee30b92158ac0f0399edfbb2c"
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "1fd7b8c383fc39abb2401bf88827e769110f46e81cb05260ec3a572a0bce69c1",
+      "source_glb": "web/S836MEE022-closed.glb",
+      "source_glb_sha256": "7715d7f216658360e87b8eeba8ce5d1dad2cf2dee30b92158ac0f0399edfbb2c"
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "cf53784d3398afffd95ff99dbee2740922b012e2eb3451c6f329c9b3afb0a4e9",
+      "source_glb": "web/S836MEE022-closed.glb",
+      "source_glb_sha256": "7715d7f216658360e87b8eeba8ce5d1dad2cf2dee30b92158ac0f0399edfbb2c"
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "197881eee206dbaa7b67544e60003f7623d428ae38797f4c3e17982be600960d",
+      "source_glb": "web/S836MEE022-open.glb",
+      "source_glb_sha256": "2219ab922d2c28c3bbea90a9d5ffadcbcadb99a34be08282c5ac4bf265f5d85c"
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "443707f20ac9e90453842d42e2e20e8788f0c0a5d82d9e56b287c5ac6e179c3b",
+      "source_glb": "web/S836MEE022-open.glb",
+      "source_glb_sha256": "2219ab922d2c28c3bbea90a9d5ffadcbcadb99a34be08282c5ac4bf265f5d85c"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "closed_1_1",
+      "state": "closed",
+      "criterion": "official width",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "closed_1_2",
+      "state": "closed",
+      "criterion": "official height",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_1_3",
+      "state": "closed",
+      "criterion": "official total depth",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_1_4",
+      "state": "closed",
+      "criterion": "own closed silhouette",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_2_1",
+      "state": "closed",
+      "criterion": "correct side-by-side two main doors",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "closed_2_2",
+      "state": "closed",
+      "criterion": "photo splits and center seams",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_2_3",
+      "state": "closed",
+      "criterion": "own hidden grips and feet",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_2_4",
+      "state": "closed",
+      "criterion": "top/side/rear details",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_3_1",
+      "state": "closed",
+      "criterion": "opaque face and frame separation",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "closed_3_2",
+      "state": "closed",
+      "criterion": "no unlisted KnockOn/dispenser",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_3_3",
+      "state": "closed",
+      "criterion": "exact material family",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_3_4",
+      "state": "closed",
+      "criterion": "closed file geometry datum",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_4_1",
+      "state": "closed",
+      "criterion": "official color photo reconstruction",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 3.125,
+      "review_note": "Photo tone differs under neutral render lighting; RGB is estimated, not colorimetrically measured."
+    },
+    {
+      "id": "closed_4_2",
+      "state": "closed",
+      "criterion": "gloss/roughness contrast",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 3.125,
+      "review_note": "Coat/metal response present, but studio highlight shape and brushed grain are simplified."
+    },
+    {
+      "id": "closed_4_3",
+      "state": "closed",
+      "criterion": "metal/plastic/seal distinction",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_4_4",
+      "state": "closed",
+      "criterion": "unbaked PBR lighting",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_1_1",
+      "state": "open",
+      "criterion": "exact shelf layout; fold=False",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 10.0,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "open_1_2",
+      "state": "open",
+      "criterion": "crisper/storage shapes and count",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 5.0,
+      "review_note": "Counts, hollow volumes and main front shapes match; small molded steps/ribs are simplified."
+    },
+    {
+      "id": "open_1_3",
+      "state": "open",
+      "criterion": "freezer bins and partition layout",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 10.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_1_4",
+      "state": "open",
+      "criterion": "ice tray and feature-specific small parts",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 10.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_2_1",
+      "state": "open",
+      "criterion": "white inner liners",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "open_2_2",
+      "state": "open",
+      "criterion": "exact door basket placement",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_2_3",
+      "state": "open",
+      "criterion": "continuous seals and molded profiles",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_2_4",
+      "state": "open",
+      "criterion": "MagicSpace independent carriers=0",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_3_1",
+      "state": "open",
+      "criterion": "bounded official/temporary angle labels",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "open_3_2",
+      "state": "open",
+      "criterion": "individual main/outer door controls",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_3_3",
+      "state": "open",
+      "criterion": "attached children and drawer stow",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_3_4",
+      "state": "open",
+      "criterion": "reset and root rotation",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_4_1",
+      "state": "open",
+      "criterion": "interior wall/filter finish",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 3.75,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; two full-height main hinges, beige metal, four interior bins; no outer MagicSpace"
+    },
+    {
+      "id": "open_4_2",
+      "state": "open",
+      "criterion": "glass/clear/smoky materials",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 1.875,
+      "review_note": "Distinct glass/clear/smoky materials present; exact tint/optical response is estimated."
+    },
+    {
+      "id": "open_4_3",
+      "state": "open",
+      "criterion": "lighting and display",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 3.75,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_4_4",
+      "state": "open",
+      "criterion": "fine molding and graphics",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_s836mee022.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 1.875,
+      "review_note": "Fine molding, tiny labels and control graphics are simplified."
+    }
+  ],
+  "limitations": [
+    "Lighting and photographed door pose differ; maximum-angle and intermediate physical path cannot be recovered from photographs.",
+    "Review covers requested web visualization quality, not manufacturer CAD or installation approval.",
+    "Fine molds, tiny graphics, brushed grain and exact optical tint remain simplified; recorded deductions apply."
+  ]
+}

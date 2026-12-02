@@ -35,7 +35,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "T876_web_handoff_evidence_gated_review_complete",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -313,7 +313,8 @@
       "official_snapshot_sha256": "75466650d47a69f060d23ab43eeda2afda11edeff93b4f27d27568b02f600ed0",
       "visual_review_complete": false,
       "closed_score": null,
-      "open_score": null
+      "open_score": null,
+      "delivery_complete": true
     },
     {
       "priority": 2,
@@ -326,7 +327,7 @@
         "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/blender/D646.blend",
         "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/web/D646.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "D646_web_handoff_complete_with_evidence_gated_physical_limits",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -628,8 +629,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
       "official_snapshot_sha256": "e9b61a3e224cb549aeda5548c95afc8d0f4183525eff22b38e3280916c051c2a",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.125,
+      "open_score": 93.125,
+      "delivery_complete": true
     },
     {
       "priority": 3,
@@ -642,7 +644,7 @@
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "G031_web_handoff_complete_with_evidence_gated_physical_limits",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -939,8 +941,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
       "official_snapshot_sha256": "8a63fffb669d7fa85d2cce5f7c4bb883865db552dfaea0b8fcf4a326f683070b",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.125,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 4,
@@ -953,7 +956,7 @@
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -1250,8 +1253,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
       "official_snapshot_sha256": "8a982a16ec22e141f4995fae31701b41d12c584012045aaaa140f8164cf12af3",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 5,
@@ -1264,7 +1268,7 @@
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -1561,8 +1565,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/g646mee021",
       "official_snapshot_sha256": "253d0d65ae8d416df63ea0a43c281bed0d7294bdc61d9dcee05936549005f276",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 6,
@@ -1575,7 +1580,7 @@
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -1877,8 +1882,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/d646mee021",
       "official_snapshot_sha256": "d0d5961237872518a53a9cef809d2f6b535a14e00632213837fc2d718d453a4c",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 7,
@@ -1891,7 +1897,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -2163,8 +2169,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/h876gbb111",
       "official_snapshot_sha256": "5949df0c516e41a9865b09dc62bbd34afdc92053573ce96658c92cf0068262f6",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 8,
@@ -2177,7 +2184,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -2439,8 +2446,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/q405mee131",
       "official_snapshot_sha256": "8069f6a1c8ba52cb59c348c08595fda84b51388f6292f3a367b570dbe1519324",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 9,
@@ -2453,7 +2461,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/blender/S836-002.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/web/S836-002.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -2715,8 +2723,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/s836mds002",
       "official_snapshot_sha256": "acec5966925b0760ffc667eb663ab776f98360e5b798e641a9d0ab023c20c0eb",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 90.625,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 10,
@@ -2729,7 +2738,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -3001,8 +3010,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/t876mee012",
       "official_snapshot_sha256": "db48ec775efb17f4887c7aa6454ca9bec3cdb5780e789b96957e092850758c67",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 11,
@@ -3010,7 +3020,7 @@
       "sku": "T876MQQ1H1.CKOR",
       "user_group": "2026 launch selection",
       "baseline": [],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "missing_requires_verified_master_relation",
       "official_fields": [
         {
@@ -3287,8 +3297,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1",
       "official_snapshot_sha256": "d17071861e614c8a9ac954a65dcb25cd775df50ebc4674d7b68e744fe1ee428e",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 12,
@@ -3301,7 +3312,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -3568,8 +3579,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
       "official_snapshot_sha256": "5cce388de28af631ce113aad65de5892360f7954bf28ca05b1091353a288dea2",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 13,
@@ -3582,7 +3594,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -3849,8 +3861,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/q405mee133",
       "official_snapshot_sha256": "8dc0476d224b5b61ba0189b8e4d461f55bd65cdc5ab2c3872726c7015a774e0f",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 14,
@@ -3863,7 +3876,7 @@
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -4165,8 +4178,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/d646sll041",
       "official_snapshot_sha256": "e98863f7fcb144aa5b226070fa0b292ee15e1e9e11ca26bd96a92aa93ae6bade",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 90.625,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 15,
@@ -4179,7 +4193,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/blender/S834.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/web/S834.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -4436,8 +4450,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
       "official_snapshot_sha256": "b539d2b8b79e0782e200f8c7eece0acfcd135a3ff446b93a19c7995f3d1f2ece",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 16,
@@ -4450,7 +4465,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -4727,8 +4742,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
       "official_snapshot_sha256": "a370564d660af7dc82718d7b4c404e749f561945bb394039d20feb1dfba99c4e",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 17,
@@ -4741,7 +4757,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/blender/S83-standard-metal.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/web/S83-standard-metal.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -4998,8 +5014,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/s836mee022",
       "official_snapshot_sha256": "ca9feccc32355b05b74c0a381c7b981af7604f109bc68b6de0d029f5932b27dd",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 18,
@@ -5012,7 +5029,7 @@
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
         "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -5284,8 +5301,9 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
       "official_snapshot_sha256": "7d3fb9bd471a7e0298a8fab369288e9764307d9dcfdf2bf3cd400bd478f4ab19",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     },
     {
       "priority": 19,
@@ -5298,7 +5316,7 @@
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
         "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
       ],
-      "status": "exact_official_page_acquired_not_modeled",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
       "baseline_status": "own_inventory_source_available",
       "official_fields": [
         {
@@ -5560,9 +5578,11 @@
       "official_product_url": "https://www.lge.co.kr/product/refrigerators/t873mee111",
       "official_snapshot_sha256": "6f9eb3f2d1fd22afc8ba3e05e6e60fe1cc55ae634498cc400ead6c520d679e7e",
       "visual_review_complete": false,
-      "closed_score": null,
-      "open_score": null
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "delivery_complete": true
     }
   ],
-  "no_physical_accuracy_claim": true
+  "no_physical_accuracy_claim": true,
+  "all_selected_visualization_handoffs_complete": true
 }

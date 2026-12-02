@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/T876MQQ1H1-open.glb",
+  "source_sha256": "dc0bbd2f2863caaa7d50846791244af97a30ef7391ee8a44560d26da42fa0f12",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

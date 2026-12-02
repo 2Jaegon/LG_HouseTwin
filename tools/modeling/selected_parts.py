@@ -31,6 +31,10 @@ def build(sku):
   S.AUX={'mullion_fold':dict(position_mm=[-8,-279,928],parent='door_upper_left',kind='rotation',axis=2,end=70)}
   if c['fold']:S.AUX['fold_shelf']=dict(position_mm=[0,0,0],parent=None,kind='translation',axis=1,end=210)
   S.FOLD=dict(available=c['fold'],node='fold_shelf' if c['fold'] else None,slide_mm=210 if c['fold'] else 0,stages=1 if c['fold'] else 0,status='manual one-stage style, distance estimated' if c['fold'] else 'official feature absent')
+  for p in S.PARTS:
+   if p['id']=='door_cooling_slot':p['lo'][1]=-275;p['hi'][1]=-269
+   if p['id']=='front_floor_plinth':p['lo'][2]=17;p['hi'][2]=24
+   if p['id'] in ['middle_light','lower_light']:p['lo'][1]=300;p['hi'][1]=305
   S.CONFIG=c;S.FAMILY=family;S.NOMINAL=c['whd']
   for id,h in S.DOORS.items():
    official=c['upper_official_max_deg'] if '_upper_' in id else None;h['official_max_deg']=official;h['evidence']['max_source']=c['product_url'] if official else None
@@ -80,7 +84,8 @@ def tall_four(c):
      q=dict(p);q['lo']=p['lo'].copy();q['hi']=p['hi'].copy();q['lo'][0],q['hi'][0]=-p['hi'][0],-p['lo'][0];q['id']='left_'+p['id'];q['parent']=p['parent'].replace('right','left');S.PARTS.append(q)
    for side,x0,x1 in [('left',-448,-14),('right',14,448)]:S.ring('outer_core_'+side,x0,x1,870,1776,-457,-417,8,'liner','door_magic_'+side)
    for side,x in [('left',-418),('right',414)]:S.add('side_LED_'+side,[x,-305,1150],[x+4,-298,1640],'light')
-   for side,x0,x1 in [('left',-399,-20),('right',20,399)]:S.bin('multi_corner_'+side,x0,x1,-180,-30,878,10,None)
+   for side,x0,x1 in [('left',-399,-20),('right',20,399)]:
+    for name,a,b in [('floor',[x0,-180,880],[x1,-30,882]),('front',[x0,-180,882],[x1,-178,889]),('back',[x0,-32,882],[x1,-30,889]),('left',[x0,-178,882],[x0+2,-32,889]),('right',[x1-2,-178,882],[x1,-32,889])]:S.add('multi_corner_'+side+'_'+name,a,b,'clear_bin',bevel=.2)
   # Narrow 698mm M616 has plain freezer door backs, four split shelves and no MagicSpace.
   if model.startswith('M616'):
    S.PARTS[:]=[p for p in S.PARTS if not p['id'].startswith('basket_lower_')]
@@ -92,6 +97,11 @@ def tall_four(c):
  for side in ['right','left']:
   if 'door_magic_'+side in S.DOORS:
    x0,x1=(-425,-40) if side=='left' else (40,425);S.add('magic_white_back_'+side,[x0,-413,900],[x1,-409,1730],'liner','door_magic_'+side,.8)
+ # Removable twelve-cell ice tray seen/identified by the exact ice-tray configuration.
+ for name,a,b in [('floor',[-360,60,608],[-190,220,611]),('front',[-360,60,611],[-190,63,632]),('back',[-360,217,611],[-190,220,632]),('left',[-360,63,611],[-357,217,632]),('right',[-193,63,611],[-190,217,632])]:S.add('ice_tray_'+name,a,b,'liner','drawer_freezer_left_3',.5)
+ for i in range(1,6):
+  x=-360+i*170/6;S.add('ice_cell_'+str(i),[x,63,611],[x+2,217,630],'liner','drawer_freezer_left_3',.3)
+ S.add('ice_cell_cross',[-357,139,611],[-193,141,630],'liner','drawer_freezer_left_3',.3)
  # Apply the exact model's height/depth layout mapping to newly authored detail geometry only.
  for p in S.PARTS:
   p['lo']=[p['lo'][0],ymap(p['lo'][1]),zmap(p['lo'][2])];p['hi']=[p['hi'][0],ymap(p['hi'][1]),zmap(p['hi'][2])]
@@ -104,6 +114,7 @@ def tall_four(c):
   h['pivot_mm']=[h['pivot_mm'][0],ymap(h['pivot_mm'][1]),zmap(h['pivot_mm'][2])];official=c['upper_official_max_deg'] if '_upper_' in id else None
   h.update(max_deg=official or (110 if 'magic' in id or '_lower_' in id else 135),official_max_deg=official,visualization_motion=dict(inward_mm=0,forward_mm=0,source='authored display proxy, not measured'),evidence=dict(max_category='official_spec' if official else 'visualization_estimate',max_source=c['product_url'] if official else None,path_verified=False,installation_eligible=False))
   h['pose_deg']=h['max_deg'] if 'magic' not in id else 100
+  h['range_status']=('official upper refrigerator '+str(h['max_deg']) if official else 'temporary visualization '+str(h['max_deg'])+'; official unconfirmed')
  for d in S.DRAWERS.values():d.update(parent=None,baseline=[],official_travel_mm=None)
  S.AUX={'mullion_fold':dict(position_mm=[-8,ymap(-348),zmap(889)],parent='door_upper_left',kind='rotation',axis=2,end=70)}
  if c['fold']:S.AUX['fold_shelf']=dict(position_mm=[0,0,0],parent=None,kind='translation',axis=1,end=210)
@@ -134,8 +145,8 @@ def stacked_or_side(c):
  if model.startswith('Q'):
   cavity('upper',-318,318,822,1828,-282,310);cavity('freezer',-318,318,45,748,-282,310)
   for tier,z0,z1 in [('upper',805,1860),('lower',22,764.5)]:
-   door('door_'+tier+'_right',[348.5,-343,z0],1,[tier.title()+'Seal',tier.title()+'DoorBack',tier.title()+'GlassPanel']);CUTS[tier.title()+'Seal']=[[[ -325,-500,z0+15],[325,-250,z1-15]]]
-   add(tier+'_door_liner',[-306,-285,z0+30],[306,-278,z1-32],'liner','door_'+tier+'_right',2)
+   door('door_'+tier+'_right',[348.5,-300,z0],1,[tier.title()+'Seal',tier.title()+'DoorBack',tier.title()+'GlassPanel']);CUTS[tier.title()+'Seal']=[[[ -325,-500,z0+15],[325,-250,z1-15]]]
+   add(tier+'_door_liner',[-306,-285,z0+30],[306,-278,1818 if tier=='upper' else z1-32],'liner','door_'+tier+'_right',2)
   for z in [1560,1370]:shelf('upper_shelf_'+str(z),-306,306,z,-169,303)
   drawer('drawer_veg','door_upper_right',-304,304,-172,300,1042,1220,200);drawer('drawer_storage','door_upper_right',-304,304,-172,300,855,1020,190)
   for z in [1230,1030]:shelf('crisper_cover_'+str(z),-306,306,z,-177,303)
@@ -152,7 +163,7 @@ def stacked_or_side(c):
     if id.endswith('DoorBack'):BASE[id][1][1]=-355
    magic=side=='right' and c['magic_count']>0
    if magic:names.remove('RightUpperPanel')
-   door('door_'+side,[(-456.5 if side=='left' else 456.5),-447,25],-1 if side=='left' else 1,names)
+   door('door_'+side,[(-456.5 if side=='left' else 456.5),-350,25],-1 if side=='left' else 1,names)
    sx0,sx1=(-438,-80) if side=='left' else (-43,438);CUTS[prefix+'Seal']=[[[sx0,-500,45],[sx1,-250,1768]]]
    if magic:
     door('door_magic_right',[448,-453,850],1,['RightUpperPanel']+(['MagicSpaceLever'] if 'MagicSpaceLever' in BASE else []),'door_right',110);CUTS['RightDoorBack']=[[[ -32,-500,880],[427,-300,1745]]]
@@ -165,11 +176,12 @@ def stacked_or_side(c):
    drawer('drawer_'+side+'_1','door_'+side,x0+12,x1-12,-182,401,342,600,260)
    drawer('drawer_'+side+'_2','door_'+side,x0+12,x1-12,-182,401,68,325,260)
    zs=[1450,1200,975,570,330] if side=='left' else [1450,1180,820,365]
-   for n,z in enumerate(zs):bucket('basket_'+side+'_'+str(n),x0+16,x1-16,-338,-231,z,z+108,'door_'+side)
+   for n,z in enumerate(zs):bucket('basket_'+side+'_'+str(n),x0+16 if side=='left' else -8,-118 if side=='left' else x1-16,-338,-231,z,z+108,'door_'+side)
    add('LED_'+side,[x0+35,-245,1736],[x1-35,-225,1741],'light')
    for n,z in enumerate([1640,1430,1170]):
     add('air_grille_'+side+'_'+str(n),[x0+40,407,z],[x1-40,414,z+9],'dark')
-  add('upper_display',[-180,-345,1756],[180,-336,1776],'dark',scope='exterior')
+  CUTS['BodyCaseReused'].append([[-184,-345,1752],[184,-322,1780]])
+  add('upper_display',[-180,-333,1756],[180,-324,1776],'dark',scope='exterior')
   if c['magic_count']:add('hidden_magic_button',[440,-451,857],[447,-439,876],'dark','door_magic_right',scope='exterior')
  def base_material(id):
   if 'Panel' in id or id in ['LeftDoor','RightDoor']:return 'face'

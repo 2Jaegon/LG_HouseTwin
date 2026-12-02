@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/Q405MEE133-open.glb",
+  "source_sha256": "fd0ffc31065362703201aba14b2d06b7c020fabf751b0b41e7f56ccb2313e67f",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

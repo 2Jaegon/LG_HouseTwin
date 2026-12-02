@@ -1,9 +1,15 @@
 {
   "saved": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "interior_motion_revision",
   "retained_original_bodies": 38,
   "retained_original_history": 182,
-  "total_bodies": 40,
-  "profile_count": 0,
-  "added_details_fully_parametric": false
+  "total_bodies": 287,
+  "profile_count": 84,
+  "added_details_fully_parametric": false,
+  "review_sync": {
+    "previous_bodies": 287,
+    "changed": [],
+    "added": [],
+    "header_recess_added": false
+  }
 }

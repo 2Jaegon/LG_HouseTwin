@@ -1,9 +1,10 @@
 {
   "source_glb": "web/D646MEE021-open.glb",
-  "source_sha256": "3aee39b03d33509f52e05045f0b3098cbbee2e220b94573e09263dc3643caf89",
+  "source_sha256": "c753243882ae23a0e88d4d23462aeb79daf5690e0947e35acf72fc52165c1476",
   "views": [
     "open-front",
-    "open-threequarter"
+    "open-threequarter",
+    "open-high-front"
   ],
   "actual_reimport": true,
   "source_file_unchanged": true,

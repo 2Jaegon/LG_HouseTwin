@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "T876MQQ1H1.CKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "76e597a9d4346c6af42952de727d79454a1b001ee6a612f0c7398f45ad380a0e",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 288,
+  "mesh_count": 289,
+  "clips": 15,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 5,
+  "drawers": 8,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

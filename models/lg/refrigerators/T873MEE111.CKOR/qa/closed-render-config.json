@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/T873MEE111-closed.glb",
+  "source_sha256": "c3b2fb51401f36c2fe16888828a7840527bbd6c3386ad372e31520cf103261be",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

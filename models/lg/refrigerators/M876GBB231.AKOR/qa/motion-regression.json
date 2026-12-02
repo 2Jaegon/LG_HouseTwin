@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "M876GBB231.AKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "84c62e91e25ceefdef293d0ea46077928b18a0093ebbe8e599a3815ca20a9e84",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 306,
+  "mesh_count": 307,
+  "clips": 16,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 6,
+  "drawers": 8,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

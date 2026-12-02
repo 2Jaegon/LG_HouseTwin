@@ -1,0 +1,104 @@
+{
+  "sku": "D646MEE021.CKOR",
+  "rules": [
+    {
+      "id": "rear_wall",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 33,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 39,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 39,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 39,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 15.0,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 33,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "source_review": "qa/manual-review.json",
+  "remaining_measurements": [
+    "D646MEE021.CKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "production_installation_tested": false
+}

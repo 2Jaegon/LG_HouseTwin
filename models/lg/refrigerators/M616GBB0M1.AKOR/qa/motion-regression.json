@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "M616GBB0M1.AKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "d5fa001d03d0f3fb3ebac1f4f884eae93c3693b3ff9cec3f8e8f62f037838af0",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.6980000138282776
+  ],
+  "shared_parts_checked": 224,
+  "mesh_count": 225,
+  "clips": 13,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 4,
+  "drawers": 8,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

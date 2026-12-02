@@ -1,0 +1,13 @@
+{
+  "sku": "T876MQQ1H1.CKOR",
+  "rules": [],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "source_review": "qa/manual-review.json",
+  "remaining_measurements": [
+    "T876MQQ1H1.CKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "production_installation_tested": false
+}

@@ -12,6 +12,7 @@ for sku in skus:
    bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.name=name;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(Vector((0,0,.9))-o.location).to_track_quat('-Z','Y').to_euler()
   bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO'
   views=[('closed-front',(0,-4,.95),2.25,(0,0,.89)),('closed-side',(4,0,.95),2.25,(0,0,.89)),('closed-threequarter',(-2,-3,2.3),2.6,(0,0,.89))] if kind=='closed' else [(kind+'-front',(0,-5,1.15),2.75,(0,0,.9)),(kind+'-threequarter',(-2.5,-3.5,2.4),3.2,(0,0,.9))]
+  if kind=='open' and model.startswith('D'):views.append(('open-high-front',(0,-3,3.2),2.8,(0,-.15,.9)))
   for name,pos,scale,target in views:
    cam.location=pos;cam.data.ortho_scale=scale;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();scene.render.filepath=str(M/'qa'/f'{name}.png');bpy.ops.render.render(write_still=True)
   assert hashlib.sha256(asset.read_bytes()).hexdigest()==digest

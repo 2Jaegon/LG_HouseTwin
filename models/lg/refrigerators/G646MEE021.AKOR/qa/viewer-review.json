@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "sku": "G646MEE021.AKOR",
+  "observed_date": "2026-12-02",
+  "three_revision": 160,
+  "actual_browser_UI_verified": true,
+  "asset_sha256": "f1e635ec926e81146c8cac256e0834c1c105ff5217a9f36f0c209285afed9482",
+  "steps": 31,
+  "all_asset_versions_actually_loaded": [
+    "closed",
+    "upper-open",
+    "lower-open",
+    "open",
+    "interactive"
+  ],
+  "fixed_top_angles": [
+    0,
+    45,
+    90,
+    110
+  ],
+  "same_top_camera_GLB_m": [
+    0,
+    6,
+    0.15
+  ],
+  "individual_doors": 4,
+  "drawers": 10,
+  "observed_operations": [
+    "individual half/max/close; repeated720 cap",
+    "all main doors; all internal pullouts; optional one-stage shelf",
+    "root yaw0/90/180/270/360; close at rotated placement and stow/reset",
+    "actual closed GLB dimensions and official/temporary labels",
+    "three cabinet front positions; synthetic closed envelope met while sweep remains pending"
+  ],
+  "cabinet_offsets_mm": [
+    -100,
+    0,
+    100
+  ],
+  "sweep_verdict_each_case": "needs_verification",
+  "final_sequence_console_errors": [],
+  "production_installation_tested": false,
+  "production_deployed": false,
+  "evidence_capture": "Observed live selected.html final16-model result,430 rendered UI steps. Asset hashes transcribed from CUA output, not inferred from Node. The earlier transition null-control issue was corrected; final reloaded sequence had no new console errors."
+}

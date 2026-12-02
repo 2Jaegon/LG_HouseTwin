@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/T873MEE111-open.glb",
+  "source_sha256": "cfeaafb475e4f9171b402500d1f02e2b31efc06e54751e2a258d425c44f04e7e",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

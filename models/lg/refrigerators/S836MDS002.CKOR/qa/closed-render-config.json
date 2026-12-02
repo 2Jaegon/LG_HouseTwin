@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/S836MDS002-closed.glb",
+  "source_sha256": "7e35b5aeba1430c648d7c1f0de3acf0c1e24c36033093ea3a29e88c6982b897e",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/S836MEE022-open.glb",
+  "source_sha256": "2219ab922d2c28c3bbea90a9d5ffadcbcadb99a34be08282c5ac4bf265f5d85c",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

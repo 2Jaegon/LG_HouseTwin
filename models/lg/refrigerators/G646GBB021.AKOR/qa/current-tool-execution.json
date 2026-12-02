@@ -1,0 +1,165 @@
+{
+  "sku": "G646GBB021.AKOR",
+  "Fusion": {
+    "actually_used": true,
+    "native_runner": "tools/modeling/fusion/FridgeJobRunner/FridgeJobRunner.py",
+    "operations": [
+      "import preserved own baseline",
+      "retain original bodies/history, revise hollow solids and detail geometry",
+      "save F3D/STEP, reopen F3D, edit/revert dimension parameter, check timeline and bounds"
+    ],
+    "original_bodies": 22,
+    "original_history": 147,
+    "final_bodies": 268,
+    "evidence": {
+      "passed": true,
+      "stage": "interior_motion_revision",
+      "shared_parts_checked": 268,
+      "bounds_tolerance_mm": 0.05,
+      "parameter_edit_revert": true,
+      "timeline_issues": [],
+      "source_sha256": "d58280f5c811dad4ac5c6c4770aceb29721ab820f9c22e7dcbb847eb06b67438",
+      "step_sha256": "fb952b09a65bddb43ac43106d156968123fe0fae24aea250def510152b762cb3",
+      "source_overwritten": false
+    }
+  },
+  "Blender": {
+    "actually_used": true,
+    "version": "5.3.0",
+    "operations": [
+      "open preserved own BLEND baseline",
+      "retain original meshes, hollow/detail meshes",
+      "PBR materials, door/drawer parenting, independent bounded actions",
+      "save BLEND, export actual static and animated GLBs",
+      "reopen saved BLEND and vertex edit/revert",
+      "fresh GLB imports for renders and sampled geometry review"
+    ],
+    "evidence": {
+      "passed": true,
+      "stage": "interior_motion_revision",
+      "source_sha256": "b615a3d82340da8231291eb3d2a64cb5df47f5fcf2d4fa280f135f3104e96de6",
+      "shared_parts_checked": 268,
+      "bounds_tolerance_mm": 0.05,
+      "vertex_edit_revert": true,
+      "source_action_count": 15,
+      "editable_graphics": 2,
+      "source_overwritten": false
+    }
+  },
+  "Three": {
+    "actually_used": true,
+    "version": "0.160.0",
+    "scope": "GLTFLoader file checks and actual local browser runtime control/rotation/labels, installation pending gate; does not revise CAD or manufacture kinematics",
+    "file_evidence": {
+      "passed": true,
+      "sku": "G646GBB021.AKOR",
+      "stage": "interior_motion_revision",
+      "three_revision": 160,
+      "asset_sha256": "b2064309534a9e45f7c8e2fcf5a5965675c4c939390dc6d3dd876685b23712c2",
+      "closed_whd_m": [
+        0.9139999747276306,
+        1.8600000143051147,
+        0.7089999914169312
+      ],
+      "shared_parts_checked": 268,
+      "mesh_count": 270,
+      "clips": 15,
+      "physical_accuracy_percent": null,
+      "actual_browser_UI_verified": false,
+      "individual_doors": 4,
+      "drawers": 10,
+      "bounded_repeated_inputs": true,
+      "root_rotation_preserved": true
+    },
+    "browser_evidence": {
+      "passed": true,
+      "sku": "G646GBB021.AKOR",
+      "observed_date": "2026-12-02",
+      "three_revision": 160,
+      "actual_browser_UI_verified": true,
+      "asset_sha256": "b2064309534a9e45f7c8e2fcf5a5965675c4c939390dc6d3dd876685b23712c2",
+      "steps": 31,
+      "all_asset_versions_actually_loaded": [
+        "closed",
+        "upper-open",
+        "lower-open",
+        "open",
+        "interactive"
+      ],
+      "fixed_top_angles": [
+        0,
+        45,
+        90,
+        110
+      ],
+      "same_top_camera_GLB_m": [
+        0,
+        6,
+        0.15
+      ],
+      "individual_doors": 4,
+      "drawers": 10,
+      "observed_operations": [
+        "individual half/max/close; repeated720 cap",
+        "all main doors; all internal pullouts; optional one-stage shelf",
+        "root yaw0/90/180/270/360; close at rotated placement and stow/reset",
+        "actual closed GLB dimensions and official/temporary labels",
+        "three cabinet front positions; synthetic closed envelope met while sweep remains pending"
+      ],
+      "cabinet_offsets_mm": [
+        -100,
+        0,
+        100
+      ],
+      "sweep_verdict_each_case": "needs_verification",
+      "final_sequence_console_errors": [],
+      "production_installation_tested": false,
+      "production_deployed": false,
+      "evidence_capture": "Observed live selected.html final16-model result,430 rendered UI steps. Asset hashes transcribed from CUA output, not inferred from Node. The earlier transition null-control issue was corrected; final reloaded sequence had no new console errors."
+    }
+  },
+  "execution_logs": [
+    {
+      "path": "tmp/priority-20261202/G646GBB021.AKOR-full.log",
+      "sha256": "0e5b08e7d5cda95ead920ba55aa7a6f6d44303dc0c8edad6a69dc9f6c02a31d8",
+      "excerpts": [
+        "INFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.shared\\bf_intern_draco_bridge.dll",
+        "INFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.shared\\bf_intern_meshopt_bridge.dll",
+        "00:12.984  image.write      | ERROR OpenImageIO write failed: Could not open file \"C:\\Users\\aicam\\.thumbnails\\large\\blender_29520_e08257898933e720b531df87d6a8ee3d.png.png\"",
+        "Info: Saved as \"G646GBB021-v2.blend\"",
+        "SELECTED_SAVED G646GBB021.AKOR interior_motion_revision 268 2 15",
+        "Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/G646GBB021.AKOR-full-reopen.log",
+      "sha256": "f6d269d2ddc959e08b38e98eb035d9ea0f06857d436567a306da8058694eb8d5",
+      "excerpts": [
+        "{\"passed\": true, \"stage\": \"interior_motion_revision\", \"source_sha256\": \"b615a3d82340da8231291eb3d2a64cb5df47f5fcf2d4fa280f135f3104e96de6\", \"shared_parts_checked\": 268, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 15, \"editable_graphics\": 2, \"source_overwritten\": false}",
+        "Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/G646GBB021.AKOR-r160-file.log",
+      "sha256": "01d6b73a744d945f6ea7206696fbcd410bc876cd1627dc8cb273c7eb71c8cf97",
+      "excerpts": [
+        "{\"passed\":true,\"sku\":\"G646GBB021.AKOR\",\"stage\":\"interior_motion_revision\",\"three_revision\":160,\"asset_sha256\":\"b2064309534a9e45f7c8e2fcf5a5965675c4c939390dc6d3dd876685b23712c2\",\"closed_whd_m\":[0.9139999747276306,1.8600000143051147,0.7089999914169312],\"shared_parts_checked\":268,\"mesh_count\":270,\"clips\":15,\"physical_accuracy_percent\":null,\"actual_browser_UI_verified\":false,\"individual_doors\":4,\"drawers\":10,\"bounded_repeated_inputs\":true,\"root_rotation_preserved\":true}"
+      ]
+    }
+  ],
+  "thumbnail_warning": "Blender log may report inability to write the external user thumbnail cache. Saved BLEND/GLB success was separately verified by hashes and reopen; no thumbnail cache is packaged.",
+  "source_files": [
+    {
+      "path": "source/v2/G646GBB021-v2.blend",
+      "sha256": "b615a3d82340da8231291eb3d2a64cb5df47f5fcf2d4fa280f135f3104e96de6"
+    },
+    {
+      "path": "source/v2/G646GBB021-v2.f3d",
+      "sha256": "d58280f5c811dad4ac5c6c4770aceb29721ab820f9c22e7dcbb847eb06b67438"
+    },
+    {
+      "path": "source/v2/G646GBB021-v2.step",
+      "sha256": "fb952b09a65bddb43ac43106d156968123fe0fae24aea250def510152b762cb3"
+    }
+  ]
+}

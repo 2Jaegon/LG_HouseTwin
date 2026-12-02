@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/H876GBB111-closed.glb",
+  "source_sha256": "8c0ef179be654fd727c06ef79f6c01e7a7701d8a60a2afd8070f85bfa7e6f4fd",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

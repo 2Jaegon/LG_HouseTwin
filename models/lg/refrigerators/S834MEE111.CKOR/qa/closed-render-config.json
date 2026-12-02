@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/S834MEE111-closed.glb",
+  "source_sha256": "694f9605937f6d2abd6fed9ce97a9e04aba8066199d560ee30e270a8c220ea81",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

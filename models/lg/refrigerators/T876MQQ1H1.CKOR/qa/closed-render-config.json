@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/T876MQQ1H1-closed.glb",
+  "source_sha256": "e53245e2a6d55b18e3d013f189e3609f9de71d390dc6499075202ff10a6a4390",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

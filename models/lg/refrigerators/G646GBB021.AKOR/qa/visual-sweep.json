@@ -1,0 +1,84 @@
+{
+  "sku": "G646GBB021.AKOR",
+  "passed": true,
+  "asset_sha256": "b2064309534a9e45f7c8e2fcf5a5965675c4c939390dc6d3dd876685b23712c2",
+  "total_samples": 454,
+  "runs": [
+    {
+      "mode": "door_upper_left",
+      "samples": 61,
+      "triangle_surface_tests": 499
+    },
+    {
+      "mode": "door_upper_right",
+      "samples": 61,
+      "triangle_surface_tests": 498
+    },
+    {
+      "mode": "door_lower_left",
+      "samples": 61,
+      "triangle_surface_tests": 23
+    },
+    {
+      "mode": "door_lower_right",
+      "samples": 61,
+      "triangle_surface_tests": 27
+    },
+    {
+      "mode": "drawer_veg_left",
+      "samples": 21,
+      "triangle_surface_tests": 115
+    },
+    {
+      "mode": "drawer_storage_left",
+      "samples": 21,
+      "triangle_surface_tests": 120
+    },
+    {
+      "mode": "drawer_freezer_left_1",
+      "samples": 21,
+      "triangle_surface_tests": 321
+    },
+    {
+      "mode": "drawer_freezer_left_2",
+      "samples": 21,
+      "triangle_surface_tests": 90
+    },
+    {
+      "mode": "drawer_freezer_left_3",
+      "samples": 21,
+      "triangle_surface_tests": 90
+    },
+    {
+      "mode": "drawer_veg_right",
+      "samples": 21,
+      "triangle_surface_tests": 115
+    },
+    {
+      "mode": "drawer_storage_right",
+      "samples": 21,
+      "triangle_surface_tests": 120
+    },
+    {
+      "mode": "drawer_freezer_right_1",
+      "samples": 21,
+      "triangle_surface_tests": 90
+    },
+    {
+      "mode": "drawer_freezer_right_2",
+      "samples": 21,
+      "triangle_surface_tests": 90
+    },
+    {
+      "mode": "drawer_freezer_right_3",
+      "samples": 21,
+      "triangle_surface_tests": 90
+    }
+  ],
+  "surface_crossing_count": 0,
+  "surface_crossings": [],
+  "maximum_vertex_step_mm": 14.839552602333725,
+  "continuous_physical_sweep_certified": false,
+  "installation_approval": false,
+  "scope": "Dense visible mesh surface samples versus authored fixed case/liners/shelves; excludes intended seals/hinges/rails/support contacts, door-to-door and drawer-to-drawer, volumetric containment, and unsampled times. Not a factory path or site installation test."
+}

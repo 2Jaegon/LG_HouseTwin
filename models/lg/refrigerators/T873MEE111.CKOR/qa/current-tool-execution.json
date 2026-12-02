@@ -1,0 +1,166 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "Fusion": {
+    "actually_used": true,
+    "native_runner": "tools/modeling/fusion/FridgeJobRunner/FridgeJobRunner.py",
+    "operations": [
+      "import preserved own baseline",
+      "retain original bodies/history, revise hollow solids and detail geometry",
+      "save F3D/STEP, reopen F3D, edit/revert dimension parameter, check timeline and bounds"
+    ],
+    "original_bodies": 38,
+    "original_history": 182,
+    "final_bodies": 287,
+    "evidence": {
+      "passed": true,
+      "stage": "interior_motion_revision",
+      "shared_parts_checked": 287,
+      "bounds_tolerance_mm": 0.05,
+      "parameter_edit_revert": true,
+      "timeline_issues": [],
+      "source_sha256": "ab02917f87707c93ed6775fec78e2d1d4aad70eb8cdfeac280ccc0d3c33ecdda",
+      "step_sha256": "e759c1ff3c16f9a3982e56a688c5bc14587263c9e5032e6133db67027db4d357",
+      "source_overwritten": false
+    }
+  },
+  "Blender": {
+    "actually_used": true,
+    "version": "5.3.0",
+    "operations": [
+      "open preserved own BLEND baseline",
+      "retain original meshes, hollow/detail meshes",
+      "PBR materials, door/drawer parenting, independent bounded actions",
+      "save BLEND, export actual static and animated GLBs",
+      "reopen saved BLEND and vertex edit/revert",
+      "fresh GLB imports for renders and sampled geometry review"
+    ],
+    "evidence": {
+      "passed": true,
+      "stage": "interior_motion_revision",
+      "source_sha256": "93aad0af17a2e05c97ee2c478094dacd6a03b5ee4f51c5c66ee56c8efb1995c5",
+      "shared_parts_checked": 287,
+      "bounds_tolerance_mm": 0.05,
+      "vertex_edit_revert": true,
+      "source_action_count": 14,
+      "editable_graphics": 1,
+      "source_overwritten": false
+    }
+  },
+  "Three": {
+    "actually_used": true,
+    "version": "0.160.0",
+    "scope": "GLTFLoader file checks and actual local browser runtime control/rotation/labels, installation pending gate; does not revise CAD or manufacture kinematics",
+    "file_evidence": {
+      "passed": true,
+      "sku": "T873MEE111.CKOR",
+      "stage": "interior_motion_revision",
+      "three_revision": 160,
+      "asset_sha256": "fcef9f266acb2164405262c47664fb76f38ee2434f18355b5a6e4f47f1ca9ddb",
+      "closed_whd_m": [
+        0.9139999747276306,
+        1.7869999408721924,
+        0.9179999828338623
+      ],
+      "shared_parts_checked": 287,
+      "mesh_count": 288,
+      "clips": 14,
+      "physical_accuracy_percent": null,
+      "actual_browser_UI_verified": false,
+      "individual_doors": 5,
+      "drawers": 8,
+      "bounded_repeated_inputs": true,
+      "root_rotation_preserved": true
+    },
+    "browser_evidence": {
+      "passed": true,
+      "sku": "T873MEE111.CKOR",
+      "observed_date": "2026-12-02",
+      "three_revision": 160,
+      "actual_browser_UI_verified": true,
+      "asset_sha256": "fcef9f266acb2164405262c47664fb76f38ee2434f18355b5a6e4f47f1ca9ddb",
+      "steps": 32,
+      "all_asset_versions_actually_loaded": [
+        "closed",
+        "upper-open",
+        "lower-open",
+        "open",
+        "magic-open",
+        "interactive"
+      ],
+      "fixed_top_angles": [
+        0,
+        45,
+        90,
+        135
+      ],
+      "same_top_camera_GLB_m": [
+        0,
+        6,
+        0.15
+      ],
+      "individual_doors": 5,
+      "drawers": 8,
+      "observed_operations": [
+        "individual half/max/close; repeated720 cap",
+        "all main doors; all internal pullouts; optional one-stage shelf",
+        "root yaw0/90/180/270/360; close at rotated placement and stow/reset",
+        "actual closed GLB dimensions and official/temporary labels",
+        "three cabinet front positions; synthetic closed envelope met while sweep remains pending"
+      ],
+      "cabinet_offsets_mm": [
+        -100,
+        0,
+        100
+      ],
+      "sweep_verdict_each_case": "needs_verification",
+      "final_sequence_console_errors": [],
+      "production_installation_tested": false,
+      "production_deployed": false,
+      "evidence_capture": "Observed live selected.html final16-model result,430 rendered UI steps. Asset hashes transcribed from CUA output, not inferred from Node. The earlier transition null-control issue was corrected; final reloaded sequence had no new console errors."
+    }
+  },
+  "execution_logs": [
+    {
+      "path": "tmp/priority-20261202/T873MEE111.CKOR-full.log",
+      "sha256": "07d0ee0df18dd6aef30f41d55e42e276c30e9a2b37a0b9b004d109b3efdab7a8",
+      "excerpts": [
+        "INFO Draco is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.shared\\bf_intern_draco_bridge.dll",
+        "INFO MeshOptimizer is available, use library at C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.shared\\bf_intern_meshopt_bridge.dll",
+        "00:15.844  image.write      | ERROR OpenImageIO write failed: Could not open file \"C:\\Users\\aicam\\.thumbnails\\large\\blender_32820_38969a588c9ba3b4dbf3d5535fe2ff8a.png.png\"",
+        "Info: Saved as \"T873MEE111-v2.blend\"",
+        "SELECTED_SAVED T873MEE111.CKOR interior_motion_revision 287 1 14",
+        "Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/T873MEE111.CKOR-full-reopen.log",
+      "sha256": "5cf7db1d29f84f9d6dabfb9b0f372a2c5431178df27f6456ac43fad3c7b916dc",
+      "excerpts": [
+        "{\"passed\": true, \"stage\": \"interior_motion_revision\", \"source_sha256\": \"93aad0af17a2e05c97ee2c478094dacd6a03b5ee4f51c5c66ee56c8efb1995c5\", \"shared_parts_checked\": 287, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 14, \"editable_graphics\": 1, \"source_overwritten\": false}",
+        "Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/T873MEE111.CKOR-r160-file.log",
+      "sha256": "7eed52d9f25bd07ac538a9eb1ec51b9c2b8d24bb4e83e364e271d532b3facd48",
+      "excerpts": [
+        "{\"passed\":true,\"sku\":\"T873MEE111.CKOR\",\"stage\":\"interior_motion_revision\",\"three_revision\":160,\"asset_sha256\":\"fcef9f266acb2164405262c47664fb76f38ee2434f18355b5a6e4f47f1ca9ddb\",\"closed_whd_m\":[0.9139999747276306,1.7869999408721924,0.9179999828338623],\"shared_parts_checked\":287,\"mesh_count\":288,\"clips\":14,\"physical_accuracy_percent\":null,\"actual_browser_UI_verified\":false,\"individual_doors\":5,\"drawers\":8,\"bounded_repeated_inputs\":true,\"root_rotation_preserved\":true}"
+      ]
+    }
+  ],
+  "thumbnail_warning": "Blender log may report inability to write the external user thumbnail cache. Saved BLEND/GLB success was separately verified by hashes and reopen; no thumbnail cache is packaged.",
+  "source_files": [
+    {
+      "path": "source/v2/T873MEE111-v2.blend",
+      "sha256": "93aad0af17a2e05c97ee2c478094dacd6a03b5ee4f51c5c66ee56c8efb1995c5"
+    },
+    {
+      "path": "source/v2/T873MEE111-v2.f3d",
+      "sha256": "ab02917f87707c93ed6775fec78e2d1d4aad70eb8cdfeac280ccc0d3c33ecdda"
+    },
+    {
+      "path": "source/v2/T873MEE111-v2.step",
+      "sha256": "e759c1ff3c16f9a3982e56a688c5bc14587263c9e5032e6133db67027db4d357"
+    }
+  ]
+}

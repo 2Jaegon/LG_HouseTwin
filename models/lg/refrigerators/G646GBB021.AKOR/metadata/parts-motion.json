@@ -289,7 +289,7 @@
         "Upper-1Panel"
       ],
       "parent": null,
-      "range_status": "official upper refrigerator110 only",
+      "range_status": "official upper refrigerator 110",
       "evidence": {
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
@@ -324,7 +324,7 @@
         "Upper1Panel"
       ],
       "parent": null,
-      "range_status": "official upper refrigerator110 only",
+      "range_status": "official upper refrigerator 110",
       "evidence": {
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
@@ -359,7 +359,7 @@
         "Lower-1Panel"
       ],
       "parent": null,
-      "range_status": "visualization temporary110; official freezer maximum unconfirmed",
+      "range_status": "visualization temporary 110; exact official maximum unconfirmed",
       "evidence": {
         "max_category": "visualization_estimate",
         "max_source": null,
@@ -394,7 +394,7 @@
         "Lower1Panel"
       ],
       "parent": null,
-      "range_status": "visualization temporary110; official freezer maximum unconfirmed",
+      "range_status": "visualization temporary 110; exact official maximum unconfirmed",
       "evidence": {
         "max_category": "visualization_estimate",
         "max_source": null,
@@ -757,12 +757,12 @@
       "lo": [
         -433,
         -307,
-        27
+        17
       ],
       "hi": [
         433,
         -288,
-        39
+        24
       ],
       "material": "dark",
       "parent": null,
@@ -1079,12 +1079,12 @@
       "id": "door_cooling_slot",
       "lo": [
         -380,
-        -281,
+        -275,
         1775
       ],
       "hi": [
         380,
-        -275,
+        -269,
         1780
       ],
       "material": "dark",

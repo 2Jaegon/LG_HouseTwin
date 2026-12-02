@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/M876GBB231-magic-open.glb",
+  "source_sha256": "39c58ba1178c6d517fd3a9d73ed4c3041481573f615dc5a79d2a52e89e9fcd54",
+  "views": [
+    "magic-open-front",
+    "magic-open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

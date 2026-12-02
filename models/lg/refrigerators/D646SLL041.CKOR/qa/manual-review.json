@@ -1,0 +1,192 @@
+{
+  "sku": "D646SLL041.CKOR",
+  "PDFs": [
+    {
+      "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+      "manual_id": [],
+      "installation_page": 33,
+      "reviewed_scope": "installation dimension diagram and stated spacings; selected interior/use sections; optional features filtered by exact model photos",
+      "entire_manual_claimed_reviewed": false,
+      "dimension_datum_note": "Shared PDF F696 does not replace current exact product handleless698 or full709. Other diagram configurations and G/H/I are reference annotations, not linkage calibration.",
+      "rear_recommendation_conflict": "Install page33 rear25; troubleshooting page41 rear100. Preserve both contexts and verify applicable installation profile.",
+      "review_image": "qa/manual-install-p33.png"
+    }
+  ],
+  "online_topics": [
+    {
+      "original_topic": "ko-kr/topics/topic_11.html",
+      "title": "앱 설치 및 제품 등록하기",
+      "file": "references/manual/online/topics/topic_11.html",
+      "original_sha256": "94430ff54b8ec82d3de610ddfb7282bb64ea4cfa6d913845b9ddd161c7c147be",
+      "normalized_copy_sha256": "ce8f97110ec0499dd1fbbe2391d0ed5852d5d683a8a8b93db4007524c02685c5",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00071289_r12/installing_lg_thinq.svg",
+          "sha256": "6edf450ae1ff43ebf7daa7f75374423e6fa610f0e651954f532de4cd35e0bcd7"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00071289_r12/thinq_02.svg",
+          "sha256": "9abdbf772d00382bb4987c3d8d509573093d6465221c9ee5366bb0c07f186704"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_16.html",
+      "title": "냉장고 내부",
+      "file": "references/manual/online/topics/topic_16.html",
+      "original_sha256": "be5fbbc35c7ad7fd0a13023ffa2f56a00dfb1afe1ffb94094f54f05eecf600b9",
+      "normalized_copy_sha256": "560264514696ede09839a277b7160f4f0495c3fab53fa682173333941b1198b8",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00210441_r5/interior.svg",
+          "sha256": "f63cfcd8bea839fa7733466bda7199009f58989c46ab14779189f5ce4fc7e9ed"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_2.html",
+      "title": "제품을 설치할 때",
+      "file": "references/manual/online/topics/topic_2.html",
+      "original_sha256": "ac01f73f6d9abb294f42fb1c8bfbd59a2b33ce555d897b32e3a5155949af0955",
+      "normalized_copy_sha256": "deff0a3bb55f89d095dff9d3712ac4e97fe64c8e8648f7c923ca30f05e4b4a3b",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00018590_r13/installation_01.svg",
+          "sha256": "b76b0f31887c0475f52572347a0211901e7330691adbf66d3b09d977d87aa429"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_25.html",
+      "title": "냉장실 접이식 선반 사용하기",
+      "file": "references/manual/online/topics/topic_25.html",
+      "original_sha256": "c83b0c69a4f7ff244e13a04def6fdd1ac61588283e3bbd22ea545a0824d73222",
+      "normalized_copy_sha256": "f43cf0e93eb6f8c64d563e047d893e7a4c826529048eae662e9e36668cde57fe",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_02.svg",
+          "sha256": "cd0e44bb3efdc14f20ceec785bd401ee418f5b6bccc1dd3a9449bf6d3f741e05"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_01.svg",
+          "sha256": "41d3c0924c65041f0c8b27d0a313e0eab662c8dbb20f0fe346d0024acc4b8c7a"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_26.html",
+      "title": "냉장실 선반 사용하기",
+      "file": "references/manual/online/topics/topic_26.html",
+      "original_sha256": "52db4cb4409d49e8ee2ef234c87d564504895a09654d7a24d8628bb4b438dd28",
+      "normalized_copy_sha256": "5066264bff11f6b8be29a7ea12107252ab72dd811b486711c2de9543d9d9d655",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00030451_r4/fridge_shelf_01.svg",
+          "sha256": "c03cbef2ffe296914b1ba2d73c6485e3a30acd1e6be1debccea2901e526c19a2"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00030451_r4/fridge_shelf_02.svg",
+          "sha256": "abf6e4f7c836a17ef9126b9347172dbe543c51fd0892f0e63e849a88be8c1f78"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_27.html",
+      "title": "냉장실 선반 분리/조립하기",
+      "file": "references/manual/online/topics/topic_27.html",
+      "original_sha256": "eb486beb27949346c63bab413f1e99a82b6d056928dcca039ae7af8b6cbde321",
+      "normalized_copy_sha256": "7cabac79e79cdfa03220fa12366290cd9f159796f25c8f99c0c9301e70c17723",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_1.svg",
+          "sha256": "f9931564fa14850fbe9639ddbfa56b9475a614701bb7b08837b992138b5aa91e"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_2.svg",
+          "sha256": "4c7eff135842dde57bcb1c554bd85b208a38613207a5e368b4de23fa3842a617"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_3.svg",
+          "sha256": "c5fbe701655f26d0eb7dba81d5d0669cd8f0559ebe425fc446a69b74fa67367d"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_4.svg",
+          "sha256": "c15dad8f5d3b5556e828706e3f968e2dcd31c68cdd2fb205d1f4bbce3b2fd16a"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_28.html",
+      "title": "신선 야채실 분리/조립하기",
+      "file": "references/manual/online/topics/topic_28.html",
+      "original_sha256": "71f2e024a394c45098b45c34efc2183554c661447f54aace703a4f660482bb1b",
+      "normalized_copy_sha256": "953623778ab3fc605352258c454ed990cabe6dc75afc6d725f3d059fb1c7eb5f",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00202952_r1/5_1.svg",
+          "sha256": "d387fb202df697d1bfd9eaccce0dddc43b92807f36f7949e19005e83fe5762b6"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202952_r1/5_2.svg",
+          "sha256": "857cecab483d748fb26e5e9b8b757a90b63b53f1ca96cb1bda659597bc240386"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_29.html",
+      "title": "신선맞춤실 사용하기",
+      "file": "references/manual/online/topics/topic_29.html",
+      "original_sha256": "d44f2b74b507edc565a0311cc6608ebf48c567134512f79b29b5b253ea907eb3",
+      "normalized_copy_sha256": "d44f2b74b507edc565a0311cc6608ebf48c567134512f79b29b5b253ea907eb3",
+      "images": [],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_30.html",
+      "title": "신선 맞춤실 분리/조립하기",
+      "file": "references/manual/online/topics/topic_30.html",
+      "original_sha256": "ce2c355c3db20a878cd0745cd4fdf606aa3703926681672a531ac312567cd6b6",
+      "normalized_copy_sha256": "e17f6c0d2b1d22953052ee6c37da179900fc5671672132c956a7f4b9a9b0ab45",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00202955_r1/6_1.svg",
+          "sha256": "7ed49749653f6eb3f8a9b0281a43f950e5c1821018b88fb251b62193787e152f"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202955_r1/6_2.svg",
+          "sha256": "52551d87a082117b0c2b5c348d7e158d1bf6f8e30c69ccf652130e94d60a069b"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    },
+    {
+      "original_topic": "ko-kr/topics/topic_32.html",
+      "title": "중칸 바구니 분리하기",
+      "file": "references/manual/online/topics/topic_32.html",
+      "original_sha256": "0abf7314add15dac4661215fef38231265f5147a8a30a7ced2b650a34da9995a",
+      "normalized_copy_sha256": "989230682ab924af26bc4be1813c346fe6c3fb78d4bd4cec5ae0663f0cae6ab8",
+      "images": [
+        {
+          "path": "references/manual/online/res/fig/t_00212841_r1/middle_shelf_disassembly_1.svg",
+          "sha256": "b2ced8747f1660dd473f2cf7b484bbd7401899838dac97ed6b5cb5c50daf1f13"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00212841_r1/middle_shelf_disassembly_2.svg",
+          "sha256": "975138d8e5f4d5aae592f9ac23e64f9102b2de1379ae0674b671f3a7ac684f7b"
+        }
+      ],
+      "scope": "shared online diagram; apply only exact-gallery-confirmed features"
+    }
+  ],
+  "official_max_angle_not_inferred_from_diagram": true,
+  "no_reverse_fitting": true
+}

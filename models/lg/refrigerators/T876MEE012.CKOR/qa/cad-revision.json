@@ -1,9 +1,27 @@
 {
   "saved": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "interior_motion_revision",
   "retained_original_bodies": 37,
   "retained_original_history": 180,
-  "total_bodies": 38,
-  "profile_count": 0,
-  "added_details_fully_parametric": false
+  "total_bodies": 274,
+  "profile_count": 84,
+  "added_details_fully_parametric": false,
+  "review_sync": {
+    "previous_bodies": 263,
+    "changed": [],
+    "added": [
+      "ice_tray_floor",
+      "ice_tray_front",
+      "ice_tray_back",
+      "ice_tray_left",
+      "ice_tray_right",
+      "ice_cell_1",
+      "ice_cell_2",
+      "ice_cell_3",
+      "ice_cell_4",
+      "ice_cell_5",
+      "ice_cell_cross"
+    ],
+    "header_recess_added": false
+  }
 }

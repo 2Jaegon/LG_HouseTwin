@@ -313,7 +313,7 @@
         "Upper-1Panel"
       ],
       "parent": null,
-      "range_status": "official upper refrigerator110 only",
+      "range_status": "official upper refrigerator 110",
       "evidence": {
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/d646mee021",
@@ -348,7 +348,7 @@
         "Upper1Panel"
       ],
       "parent": null,
-      "range_status": "official upper refrigerator110 only",
+      "range_status": "official upper refrigerator 110",
       "evidence": {
         "max_category": "official_spec",
         "max_source": "https://www.lge.co.kr/product/refrigerators/d646mee021",
@@ -717,12 +717,12 @@
       "lo": [
         -433,
         -307,
-        27
+        17
       ],
       "hi": [
         433,
         -288,
-        39
+        24
       ],
       "material": "dark",
       "parent": null,
@@ -1039,12 +1039,12 @@
       "id": "door_cooling_slot",
       "lo": [
         -380,
-        -281,
+        -275,
         1775
       ],
       "hi": [
         380,
-        -275,
+        -269,
         1780
       ],
       "material": "dark",
@@ -4357,12 +4357,12 @@
       "id": "middle_light",
       "lo": [
         -310,
-        175,
+        300,
         839
       ],
       "hi": [
         310,
-        180,
+        305,
         843
       ],
       "material": "light",
@@ -4374,12 +4374,12 @@
       "id": "lower_light",
       "lo": [
         -310,
-        175,
+        300,
         549
       ],
       "hi": [
         310,
-        180,
+        305,
         553
       ],
       "material": "light",

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "Q405MEE131.AKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "6256682c629a39e1f8459107e56f1f3c316011720af58d188301e51ca1975941",
+  "closed_whd_m": [
+    0.6970000267028809,
+    1.8600000143051147,
+    0.6959999799728394
+  ],
+  "shared_parts_checked": 108,
+  "mesh_count": 109,
+  "clips": 7,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 2,
+  "drawers": 5,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

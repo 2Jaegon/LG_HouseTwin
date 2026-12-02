@@ -1,7 +1,7 @@
 {
   "passed": true,
   "stage": "interior_motion_revision",
-  "source_sha256": "d74735a145f2cec7f0abf737ae73758e0dafb723573faa7e91023f18d6a97644",
+  "source_sha256": "d9b1e1295efb52591485f9845520d8baa1e74a9a0ccedf7d2b143acabc788170",
   "shared_parts_checked": 268,
   "bounds_tolerance_mm": 0.05,
   "vertex_edit_revert": true,

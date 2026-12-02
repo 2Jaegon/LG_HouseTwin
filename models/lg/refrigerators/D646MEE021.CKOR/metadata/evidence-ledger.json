@@ -47,7 +47,119 @@
     "hinge_axes_and_path": "not manufacturer verified; see parts-motion.json",
     "freezer_and_outer_door_max_deg": null,
     "drawer_travel_mm": null,
-    "internal_profiles_RGB_roughness": "photo reconstruction, not measured"
+    "internal_profiles_RGB_roughness": "photo reconstruction, not measured",
+    "hinges": {
+      "door_upper_left": {
+        "axis_CAD_mm": [
+          -418.5,
+          -336.5,
+          910
+        ],
+        "closed_position_GLB_parent_local_m": [
+          -0.41850000619888306,
+          0.9100000262260437,
+          0.33650001883506775
+        ],
+        "software_max_deg": 110,
+        "official_max_deg": 110,
+        "path": {
+          "inward_mm": 28,
+          "forward_mm": 24,
+          "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+          "source": "tools/modeling/d646_parts.py"
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_upper_left"
+      },
+      "door_upper_right": {
+        "axis_CAD_mm": [
+          418.5,
+          -336.5,
+          910
+        ],
+        "closed_position_GLB_parent_local_m": [
+          0.41850000619888306,
+          0.9100000262260437,
+          0.33650001883506775
+        ],
+        "software_max_deg": 110,
+        "official_max_deg": 110,
+        "path": {
+          "inward_mm": 28,
+          "forward_mm": 24,
+          "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+          "source": "tools/modeling/d646_parts.py"
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_upper_right"
+      }
+    },
+    "drawers": {
+      "drawer_middle": {
+        "software_travel_mm": 380,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": null,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_middle"
+      },
+      "drawer_lower": {
+        "software_travel_mm": 390,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": null,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_lower"
+      },
+      "drawer_veg_left": {
+        "software_travel_mm": 200,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_veg_left"
+      },
+      "drawer_veg_right": {
+        "software_travel_mm": 200,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_veg_right"
+      },
+      "drawer_storage_left": {
+        "software_travel_mm": 170,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_storage_left"
+      },
+      "drawer_storage_right": {
+        "software_travel_mm": 170,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_storage_right"
+      },
+      "tray_lower": {
+        "software_travel_mm": 180,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": null,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/tray_lower"
+      }
+    },
+    "auxiliaries": {
+      "mullion_fold": {
+        "position_mm": [
+          -8,
+          -279,
+          928
+        ],
+        "parent": "door_upper_left",
+        "kind": "rotation",
+        "axis": 2,
+        "end": 70
+      }
+    },
+    "internal_part_dimensions": "Every unmeasured part bound/profile/radius in parts-motion.json is a photo reconstruction estimate",
+    "material_constants": "RGB/roughness/transmission values in selected_parts.py are visual estimates, not measured material properties"
   },
   "installation_sweep": {
     "status": "needs_verification",
@@ -58,5 +170,98 @@
     "D646MEE021.CKOR model-specific hinge plan or measured top-view video",
     "Body-side maximum door/handle projection and whole physical sweep",
     "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "manual_review": "qa/manual-review.json",
+  "installation_rules": [
+    {
+      "id": "rear_wall",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 33,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 39,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 39,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 39,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 15.0,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "D646MEE021.CKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+        "file": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+        "page": 33,
+        "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+      }
+    }
   ]
 }

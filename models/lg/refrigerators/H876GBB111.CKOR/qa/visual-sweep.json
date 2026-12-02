@@ -1,0 +1,79 @@
+{
+  "sku": "H876GBB111.CKOR",
+  "passed": true,
+  "asset_sha256": "d294134d12dc985047ecb9bc9628b94cba60311da802cece290f6e28041988f6",
+  "total_samples": 473,
+  "runs": [
+    {
+      "mode": "door_upper_left",
+      "samples": 61,
+      "triangle_surface_tests": 302
+    },
+    {
+      "mode": "door_lower_left",
+      "samples": 61,
+      "triangle_surface_tests": 378
+    },
+    {
+      "mode": "door_upper_right",
+      "samples": 61,
+      "triangle_surface_tests": 300
+    },
+    {
+      "mode": "door_lower_right",
+      "samples": 61,
+      "triangle_surface_tests": 378
+    },
+    {
+      "mode": "door_magic_right",
+      "samples": 61,
+      "triangle_surface_tests": 0
+    },
+    {
+      "mode": "drawer_freezer_left_1",
+      "samples": 21,
+      "triangle_surface_tests": 123
+    },
+    {
+      "mode": "drawer_freezer_left_2",
+      "samples": 21,
+      "triangle_surface_tests": 123
+    },
+    {
+      "mode": "drawer_freezer_left_3",
+      "samples": 21,
+      "triangle_surface_tests": 354
+    },
+    {
+      "mode": "drawer_freezer_right_1",
+      "samples": 21,
+      "triangle_surface_tests": 123
+    },
+    {
+      "mode": "drawer_freezer_right_2",
+      "samples": 21,
+      "triangle_surface_tests": 123
+    },
+    {
+      "mode": "drawer_freezer_right_3",
+      "samples": 21,
+      "triangle_surface_tests": 123
+    },
+    {
+      "mode": "drawer_veg_left",
+      "samples": 21,
+      "triangle_surface_tests": 126
+    },
+    {
+      "mode": "drawer_veg_right",
+      "samples": 21,
+      "triangle_surface_tests": 126
+    }
+  ],
+  "surface_crossing_count": 0,
+  "surface_crossings": [],
+  "maximum_vertex_step_mm": 18.17289384858312,
+  "continuous_physical_sweep_certified": false,
+  "installation_approval": false,
+  "scope": "Dense visible mesh surface samples versus authored fixed case/liners/shelves; excludes intended seals/hinges/rails/support contacts, door-to-door and drawer-to-drawer, volumetric containment, and unsampled times. Not a factory path or site installation test."
+}

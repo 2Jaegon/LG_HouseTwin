@@ -1,0 +1,49 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "passed": true,
+  "asset_sha256": "188edd00493846a38be4cd3da90f2c0279df56df145bcc4f9da1bb0538d5e930",
+  "total_samples": 267,
+  "runs": [
+    {
+      "mode": "door_left",
+      "samples": 61,
+      "triangle_surface_tests": 645
+    },
+    {
+      "mode": "door_right",
+      "samples": 61,
+      "triangle_surface_tests": 504
+    },
+    {
+      "mode": "door_magic_right",
+      "samples": 61,
+      "triangle_surface_tests": 0
+    },
+    {
+      "mode": "drawer_left_1",
+      "samples": 21,
+      "triangle_surface_tests": 110
+    },
+    {
+      "mode": "drawer_left_2",
+      "samples": 21,
+      "triangle_surface_tests": 110
+    },
+    {
+      "mode": "drawer_right_1",
+      "samples": 21,
+      "triangle_surface_tests": 110
+    },
+    {
+      "mode": "drawer_right_2",
+      "samples": 21,
+      "triangle_surface_tests": 110
+    }
+  ],
+  "surface_crossing_count": 0,
+  "surface_crossings": [],
+  "maximum_vertex_step_mm": 18.35135184880808,
+  "continuous_physical_sweep_certified": false,
+  "installation_approval": false,
+  "scope": "Dense visible mesh surface samples versus authored fixed case/liners/shelves; excludes intended seals/hinges/rails/support contacts, door-to-door and drawer-to-drawer, volumetric containment, and unsampled times. Not a factory path or site installation test."
+}

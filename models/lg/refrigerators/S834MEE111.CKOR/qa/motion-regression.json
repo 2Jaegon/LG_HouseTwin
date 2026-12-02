@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "S834MEE111.CKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "188edd00493846a38be4cd3da90f2c0279df56df145bcc4f9da1bb0538d5e930",
+  "closed_whd_m": [
+    0.9129999876022339,
+    1.7899999860674143,
+    0.9129999876022339
+  ],
+  "shared_parts_checked": 155,
+  "mesh_count": 156,
+  "clips": 7,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 3,
+  "drawers": 4,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

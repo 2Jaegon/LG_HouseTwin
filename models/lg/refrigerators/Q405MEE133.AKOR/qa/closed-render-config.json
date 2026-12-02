@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/Q405MEE133-closed.glb",
+  "source_sha256": "6cbbfb85c2b1ea9227a8b4830b8f79738478d63338f84db89ae3b19d38dfef87",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

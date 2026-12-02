@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/H876GBB111-open.glb",
+  "source_sha256": "160a346e81601100479f449f0479430c692789cfc2094af9c8ceee1c3dfcf136",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "T876MEE012.CKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "7ac5675b1b9b63ee6a11ac5c8fdf0612bdbe71c6306b7bc7538b27c5498b1a2e",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
+  ],
+  "shared_parts_checked": 274,
+  "mesh_count": 275,
+  "clips": 14,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 4,
+  "drawers": 8,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

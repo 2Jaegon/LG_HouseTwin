@@ -1,0 +1,760 @@
+{
+  "sku": "G646GBB021.AKOR",
+  "date": "2026-12-02",
+  "method": "Manual visual review of exact gallery against final fresh-import GLB renders; fixed pre-revision32-item rubric, no changed denominator",
+  "frozen_criteria_sha256": "e7132aebf6057ecc96a64712241c80d4a479b7f3231e41a0197f9df597deebee",
+  "scores": {
+    "closed": 93.75,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "engineering_hinge_accuracy_scored": false,
+  "official_photo_paths": [
+    "references/gallery/01_medium01.jpg",
+    "references/gallery/05_medium05.jpg"
+  ],
+  "configuration_review": "4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn",
+  "render_evidence": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "77b26128be3a310d60dd2c310d6a18458ab04ff8396c478290d4a503bd2dca08",
+      "source_glb": "web/G646GBB021-closed.glb",
+      "source_glb_sha256": "7e0c768bc50d01c17008a7ba9fa3292c08ebbec176fd6574b7601ff9c0422c5a"
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "3f52bf251495d2c114f8245ab5d3aff10f98074b6b5ce5ab76168f821c23fe50",
+      "source_glb": "web/G646GBB021-closed.glb",
+      "source_glb_sha256": "7e0c768bc50d01c17008a7ba9fa3292c08ebbec176fd6574b7601ff9c0422c5a"
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "0b1605b0c40ea96189b0ac32019f00789201f1f70c6eb6aa69a3afcd0a949215",
+      "source_glb": "web/G646GBB021-closed.glb",
+      "source_glb_sha256": "7e0c768bc50d01c17008a7ba9fa3292c08ebbec176fd6574b7601ff9c0422c5a"
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "a21edf6a8702fd760bb17ebf2608531d846ce6a6702931ec58f4b461f7479eb8",
+      "source_glb": "web/G646GBB021-open.glb",
+      "source_glb_sha256": "778fd7f228d89dcde461b92421ad3e97bd509809a17b274a7efd383d59507f81"
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "70a20691d82b9377429f67739cbd52921a1f1c44d47b2ecbd05c7fb4129601c0",
+      "source_glb": "web/G646GBB021-open.glb",
+      "source_glb_sha256": "778fd7f228d89dcde461b92421ad3e97bd509809a17b274a7efd383d59507f81"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "closed_1_1",
+      "state": "closed",
+      "criterion": "official width",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "closed_1_2",
+      "state": "closed",
+      "criterion": "official height",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_1_3",
+      "state": "closed",
+      "criterion": "official total depth",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_1_4",
+      "state": "closed",
+      "criterion": "own closed silhouette",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_2_1",
+      "state": "closed",
+      "criterion": "correct four main hinged doors",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "closed_2_2",
+      "state": "closed",
+      "criterion": "photo splits and center seams",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_2_3",
+      "state": "closed",
+      "criterion": "own hidden grips and feet",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_2_4",
+      "state": "closed",
+      "criterion": "top/side/rear details",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 7.5,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_3_1",
+      "state": "closed",
+      "criterion": "opaque face and frame separation",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "closed_3_2",
+      "state": "closed",
+      "criterion": "no unlisted KnockOn/dispenser",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_3_3",
+      "state": "closed",
+      "criterion": "exact material family",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_3_4",
+      "state": "closed",
+      "criterion": "closed file geometry datum",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_4_1",
+      "state": "closed",
+      "criterion": "official color photo reconstruction",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 3.125,
+      "review_note": "Photo tone differs under neutral render lighting; RGB is estimated, not colorimetrically measured."
+    },
+    {
+      "id": "closed_4_2",
+      "state": "closed",
+      "criterion": "gloss/roughness contrast",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 3.125,
+      "review_note": "Coat/metal response present, but studio highlight shape and brushed grain are simplified."
+    },
+    {
+      "id": "closed_4_3",
+      "state": "closed",
+      "criterion": "metal/plastic/seal distinction",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "closed_4_4",
+      "state": "closed",
+      "criterion": "unbaked PBR lighting",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_1_1",
+      "state": "open",
+      "criterion": "exact shelf layout; fold=False",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 10.0,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "open_1_2",
+      "state": "open",
+      "criterion": "crisper/storage shapes and count",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 5.0,
+      "review_note": "Counts, hollow volumes and main front shapes match; small molded steps/ribs are simplified."
+    },
+    {
+      "id": "open_1_3",
+      "state": "open",
+      "criterion": "freezer bins and partition layout",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 10.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_1_4",
+      "state": "open",
+      "criterion": "ice tray and feature-specific small parts",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 10.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_2_1",
+      "state": "open",
+      "criterion": "white inner liners",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "open_2_2",
+      "state": "open",
+      "criterion": "exact door basket placement",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_2_3",
+      "state": "open",
+      "criterion": "continuous seals and molded profiles",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_2_4",
+      "state": "open",
+      "criterion": "MagicSpace independent carriers=0",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 6.25,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_3_1",
+      "state": "open",
+      "criterion": "bounded official/temporary angle labels",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "open_3_2",
+      "state": "open",
+      "criterion": "individual main/outer door controls",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_3_3",
+      "state": "open",
+      "criterion": "attached children and drawer stow",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_3_4",
+      "state": "open",
+      "criterion": "reset and root rotation",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 5.0,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_4_1",
+      "state": "open",
+      "criterion": "interior wall/filter finish",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 3.75,
+      "review_note": "Reviewed against exact-model photographs and applicable configuration; 4 hinged doors, full middle shelf, white back, two deep plus two shallow upper bins, six freezer bins; no unlisted Fresh Custom/fold/KnockOn"
+    },
+    {
+      "id": "open_4_2",
+      "state": "open",
+      "criterion": "glass/clear/smoky materials",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 1.875,
+      "review_note": "Distinct glass/clear/smoky materials present; exact tint/optical response is estimated."
+    },
+    {
+      "id": "open_4_3",
+      "state": "open",
+      "criterion": "lighting and display",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 1,
+      "points": 3.75,
+      "review_note": "Visible arrangement/structure or bounded software operation verified; does not certify physical mechanism."
+    },
+    {
+      "id": "open_4_4",
+      "state": "open",
+      "criterion": "fine molding and graphics",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/00_medium-interior01.jpg",
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg",
+        "references/gallery/07_medium07.jpg",
+        "references/gallery/08_medium08.jpg",
+        "references/gallery/09_medium09.jpg",
+        "references/gallery/10_g646gbb021.akor_2p.jpg"
+      ],
+      "score": 0.5,
+      "points": 1.875,
+      "review_note": "Fine molding, tiny labels and control graphics are simplified."
+    }
+  ],
+  "limitations": [
+    "Lighting and photographed door pose differ; maximum-angle and intermediate physical path cannot be recovered from photographs.",
+    "Review covers requested web visualization quality, not manufacturer CAD or installation approval.",
+    "Fine molds, tiny graphics, brushed grain and exact optical tint remain simplified; recorded deductions apply."
+  ]
+}

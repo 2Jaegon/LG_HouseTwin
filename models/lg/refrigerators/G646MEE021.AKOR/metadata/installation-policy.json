@@ -1,0 +1,104 @@
+{
+  "sku": "G646MEE021.AKOR",
+  "rules": [
+    {
+      "id": "rear_wall",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "G646MEE021.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+        "file": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+        "page": 26,
+        "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "G646MEE021.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+        "file": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+        "page": 32,
+        "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "G646MEE021.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+        "file": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+        "page": 32,
+        "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "G646MEE021.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+        "file": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+        "page": 32,
+        "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a"
+      }
+    },
+    {
+      "id": "overhead_cabinet",
+      "value": 15.0,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "door top to overhead cabinet",
+      "conditional": true,
+      "applies_to": "G646MEE021.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+        "file": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+        "page": 26,
+        "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a"
+      }
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "source_review": "qa/manual-review.json",
+  "remaining_measurements": [
+    "G646MEE021.AKOR model-specific hinge plan or measured top-view video",
+    "Body-side maximum door/handle projection and whole physical sweep",
+    "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "production_installation_tested": false
+}

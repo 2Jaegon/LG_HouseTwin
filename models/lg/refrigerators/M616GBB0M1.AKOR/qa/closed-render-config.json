@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/M616GBB0M1-closed.glb",
+  "source_sha256": "f4d54ea6573167549fa0fe6065287c98f44c28c03c8e829e2336421b46975a88",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

@@ -1,9 +1,18 @@
 {
   "saved": true,
-  "stage": "exact_source_revision",
+  "stage": "interior_motion_revision",
   "retained_original_bodies": 22,
   "retained_original_history": 147,
   "total_bodies": 268,
   "profile_count": 51,
-  "added_details_fully_parametric": false
+  "added_details_fully_parametric": false,
+  "review_sync": {
+    "previous_bodies": 268,
+    "changed": [
+      "front_floor_plinth",
+      "door_cooling_slot"
+    ],
+    "added": [],
+    "header_recess_added": false
+  }
 }

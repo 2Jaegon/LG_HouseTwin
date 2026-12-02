@@ -45,7 +45,89 @@
     "hinge_axes_and_path": "not manufacturer verified; see parts-motion.json",
     "freezer_and_outer_door_max_deg": null,
     "drawer_travel_mm": null,
-    "internal_profiles_RGB_roughness": "photo reconstruction, not measured"
+    "internal_profiles_RGB_roughness": "photo reconstruction, not measured",
+    "hinges": {
+      "door_upper_right": {
+        "axis_CAD_mm": [
+          348.5,
+          -300,
+          805
+        ],
+        "closed_position_GLB_parent_local_m": [
+          0.34850001335144043,
+          0.8050000667572021,
+          0.30000001192092896
+        ],
+        "software_max_deg": 120,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_upper_right"
+      },
+      "door_lower_right": {
+        "axis_CAD_mm": [
+          348.5,
+          -300,
+          22
+        ],
+        "closed_position_GLB_parent_local_m": [
+          0.34850001335144043,
+          0.02200000174343586,
+          0.30000001192092896
+        ],
+        "software_max_deg": 120,
+        "official_max_deg": null,
+        "path": {
+          "inward_mm": 0,
+          "forward_mm": 0
+        },
+        "category": "visualization_estimate except explicitly official upper limit",
+        "source": "metadata/parts-motion.json#/hinges/door_lower_right"
+      }
+    },
+    "drawers": {
+      "drawer_veg": {
+        "software_travel_mm": 200,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_veg"
+      },
+      "drawer_storage": {
+        "software_travel_mm": 190,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_storage"
+      },
+      "drawer_freezer_1": {
+        "software_travel_mm": 215,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_1"
+      },
+      "drawer_freezer_2": {
+        "software_travel_mm": 215,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_2"
+      },
+      "drawer_freezer_3": {
+        "software_travel_mm": 215,
+        "physical_travel_mm": null,
+        "software_open_guard_deg": 90,
+        "guard_is_not_installation_rule": true,
+        "source": "metadata/parts-motion.json#/drawers/drawer_freezer_3"
+      }
+    },
+    "auxiliaries": {},
+    "internal_part_dimensions": "Every unmeasured part bound/profile/radius in parts-motion.json is a photo reconstruction estimate",
+    "material_constants": "RGB/roughness/transmission values in selected_parts.py are visual estimates, not measured material properties"
   },
   "installation_sweep": {
     "status": "needs_verification",
@@ -56,5 +138,80 @@
     "Q405MEE133.AKOR model-specific hinge plan or measured top-view video",
     "Body-side maximum door/handle projection and whole physical sweep",
     "Independent freezer/outer-door maximum and measured drawer/removal clearance"
+  ],
+  "manual_review": "qa/manual-review.json",
+  "installation_rules": [
+    {
+      "id": "wall_general",
+      "value": 25,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product and stated wall plane; not a door sweep envelope",
+      "conditional": false,
+      "applies_to": "Q405MEE133.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+        "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+        "page": 22,
+        "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+      }
+    },
+    {
+      "id": "left_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "Q405MEE133.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+        "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+        "page": 25,
+        "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+      }
+    },
+    {
+      "id": "right_wall",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "Q405MEE133.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+        "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+        "page": 25,
+        "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+      }
+    },
+    {
+      "id": "ceiling",
+      "value": 100,
+      "unit": "mm",
+      "operator": ">=",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+      "conditional": false,
+      "applies_to": "Q405MEE133.AKOR",
+      "profile": "general_manual",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+        "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+        "page": 25,
+        "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+      }
+    }
   ]
 }
