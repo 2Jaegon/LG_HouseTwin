@@ -17,7 +17,10 @@
    "reuse_bei3an_e_geometry": ["BEI3HK-E", "BEI3QK-OE", "BEF3ANHL-E"],
    "needs_photo_check": ["BEI3AMB4-E", "BEF3AMB4-E"],
    "photos": "사용자 승인(2026-12-02) 후 17개 SKU 갤러리 91장(약 2.4MB)을 _local/lge/gallery/<SKU>_large-mNN.jpg 로 저장. 설명서 M910·M911 HTML과 도면 SVG는 _local/lge/manuals/ 에 저장. 모두 Git 밖.",
-   "next": "그룹별 제작 세션은 targets.json의 order 순서로 하나씩 시작. Fusion이 한 대라 동시에 돌리지 않음."
+   "next": "다음 그룹 BEI3QK-OE (targets.json order 2). 그룹별 제작 세션은 order 순서로 하나씩. Fusion이 한 대라 동시에 돌리지 않음.",
+   "done_groups": [
+    "BEI3HK-E"
+   ]
   }
  },
  "canonical_layout": "models/lg/induction/<family_id>/{source,web,metadata,references,qa,integration}",
@@ -114,18 +117,74 @@
    },
    "web_dev_feedback": "2026-12-02 웹개발자가 web v01 ZIP을 등록해 정상 표시 확인 (사용자 전달)",
    "source_v01_regenerated": "2026-12-02 공용 파이프라인으로 다시 만듦. BLEND 를 열면 바로 색·인쇄가 보이게(Material Preview·배경 조명·화면 색). GLB·웹 ZIP 내용은 그대로"
+  },
+  "BEI3HK-E": {
+   "skus": [
+    "BEI3HKHLE",
+    "BEI3HKBLE",
+    "BEI3HKSLE"
+   ],
+   "full_codes": [
+    "BEI3HKHLE.AKOR",
+    "BEI3HKBLE.AKOR",
+    "BEI3HKSLE.AKOR"
+   ],
+   "role": "그룹 1 (2026년 출시)",
+   "grouping_evidence": "같은 상세 페이지 색상 옵션 3개, 사양표 크기·타공·화력 동일, 같은 사용설명서 MFL71922911(BEI3HK*** 칸), 공식 사진 m01 정규화 비교",
+   "geometry": "BEI3AN-E geometry-spec 재사용. 인쇄만 다름(끓음 알림 블록 없음, 우측 표시선 x +145.1·뒤 229.5·길이 207.0 mm)",
+   "last_completed_stage": "delivered_v01_packaged",
+   "next_stage": "끝. 웹개발자 등록·화면 확인은 사용자 전달 후",
+   "inputs": [
+    "models/lg/induction/BEI3HK-E/metadata/geometry-spec.json",
+    "models/lg/induction/BEI3HK-E/metadata/build-config.json",
+    "tools/modeling/induction/prints/BEI3HK-E.py",
+    "tools/modeling/induction/bei3hk_e_install.py"
+   ],
+   "rebuild": "python tools/modeling/induction/bei3hk_e_install.py && python tools/modeling/induction/run_family.py BEI3HK-E (Fusion·MCP 켜 둘 것)",
+   "official_values": {
+    "product_mm": "580 W x 520 D x 59 H",
+    "embedded_body_mm": "550 W x 470 D x 55 H",
+    "cutout_mm": "560 W x 480 D, 상판 윗면~받침판 65 이상",
+    "source": "M911 #topic_35·#topic_9, PDP 사양표",
+    "cases": "프리스탠딩 HZ6085AD·HZ6150AD (M911 #topic_11 'BEI3QK****, BEI3HK*** 모델에 한함'), 빌트인 HZ6020AD·HZ6060AD(단위 없음, 확인 필요)",
+    "power": "220 V 60 Hz, 최대 3400 W, AC 220 V / 16 A 전용 콘센트 (M911 #topic_10)"
+   },
+   "qa": {
+    "fusion_reopen": "F3D(편집 이력 67, 변수 11)·STEP 다시 열기 부품 17개",
+    "glb": "580 x 59.05 x 520 mm, variant 3개 이름·순서·매핑 일치, 카메라·조명 없음, 텍스처 내장, 107,288 바이트",
+    "appearance": "HLE·BLE·SLE 각 90/100 (외곽 28·화구 23·조작부 17·유리 색 14·옆/하부 8, AI 채점 — 사람 확인 권장). 비교 이미지는 _local/work/BEI3HK-E/qa_compare",
+    "web": "브라우저 검수 생략(설치 방식 BEI3AN-E와 같음). inspect 단계 GLB 검사로 대신 (qa/web-check.json)",
+    "dimension": "공식 대비 최대 편차 0.05 mm (GLB 높이, 인쇄 면). 나머지 0.000",
+    "installation": "SKU당 25건, 기대 결과 16항목 모두 일치 (시험값은 만든 값)"
+   },
+   "color_measure": "공식 사진 m01 조작부 띠 중앙값 sRGB: HLE [236,237,234], BLE [236,232,227], SLE [234,238,242] (같은 방법으로 AN-E 값 재현 확인)",
+   "index_entry": "jiye 카탈로그(789b91e) 기존 임시 GLB BEI3HK-batch07-5989a1.glb 를 BEI3HK-E.glb 로 교체 (키·variant·layout·bbox 유지)",
+   "unverified": [
+    "웹 화면 로딩·색 전환 (브라우저 검수 생략)",
+    "타공 허용 범위·코너 반경 (공식 자료에 없음)",
+    "M911 설치 그림(t_00184035_r2) 글자는 직접 판독 못 함 — M909 그림과 크기·viewBox·번호 원 위치가 같아 같은 그림으로 보고 그 판독값(최소 25·40·5·600)을 옮김",
+    "빌트인 케이스 치수 단위",
+    "화구·조작부 인쇄 위치·환기구는 사진 추정(AN-E 값 재사용), 하부 본체 위치는 가운데 가정, 정면 사진(m06) 미측정"
+   ],
+   "delivery": {
+    "web_zip": "_local/dist/HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip (38개 파일, 2,771,239 바이트, Git 제외)",
+    "source_zip": "_local/dist/HouseTwin-LG-Induction-BEI3HK-E-source-v01.zip (19개 파일, 572,985 바이트, Git 제외)",
+    "rebuild": "python tools/modeling/induction/run_family.py BEI3HK-E package",
+    "shared_location": "미정 — 팀 공유 위치 결정 필요"
+   }
   }
  },
  "other_skus": "inventory.json의 modeling_status 참고 (모두 미착수)",
  "summary": {
   "target_skus_inventory": 52,
-  "skus_delivered": 3,
-  "unique_shapes_built": 1,
-  "appearance_pass": 3,
-  "official_dims_install_verified": 3,
+  "skus_delivered": 6,
+  "unique_shapes_built": 2,
+  "appearance_pass": 6,
+  "official_dims_install_verified": 6,
   "web_loading_pass": 3,
   "web_color_verified": 3,
-  "not_started_skus": 49
+  "not_started_skus": 46,
+  "web_loading_pass_note": "BEI3HK-E 3개는 브라우저 검수 생략(GLB 검사로 대신)이라 web_loading_pass·web_color_verified 에 넣지 않음"
  },
  "pipeline": {
   "runner": "tools/modeling/induction/run_family.py <FAMILY> [단계,...] [--out 폴더]",
