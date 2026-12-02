@@ -1,0 +1,261 @@
+{
+ "family_id": "BEI3AMB4-E",
+ "shape_class": "C1 검정 575×515 표준 3구 + 금속 프레임 (targets.json shape_class). 유리·본체·인쇄는 BEI3AMBL-OE 에서 출발, 유리 둘레 프레임을 더한다",
+ "units": "mm",
+ "cad_axes": "Fusion: X 오른쪽, Y 뒤(+Y), Z 위. 정면(조작부 쪽) = -Y",
+ "origin": "조리대 접촉면(상판 윗면 높이)에서 유리 바깥 테두리의 가운데. z=0 이 조리대 윗면",
+ "front": "-Y (조작부 쪽)",
+ "basis_legend": {
+  "official": "LG 공식 수치",
+  "derived": "공식 수치끼리 계산",
+  "photo_estimate": "공식 사진에서 비율로 잰 추정값. 타공·설치 판정에 쓰지 않는다",
+  "assumption": "근거 없음. 화면용 가정"
+ },
+ "glass_layout": "이음선 없는 검은 유리 한 장(CeramicGlass)을 금속 프레임(GlassFrame)이 둘러싼다. 제품 외형 575×515 는 프레임 바깥이고, 유리는 그 안쪽 552×492 (프레임 폭 11.5 mm 씩). control_glass_depth 가 없어 ControlGlass·ControlSeam 은 만들지 않는다. 근거: M909 #topic_17 그림(bi24_black.svg, BEI3AMB*** 칸)에는 프레임 표현이 없고, 공식 사진 BEI3AMB4E m01·m05 와 PDP 본문 이미지 설명 '금속성 테두리가 있습니다'(_local/lge/html/bei3amb4e.html, 24_induction_cover_12_BEI3AMB4.jpg alt)로 프레임을 확인. BEI3AMB4E PDP 에는 같은 계열 BEI3AMBLOE 의 '프레임리스' 문구가 없다",
+ "parts": {
+  "glass_outer": {
+   "w": 575,
+   "d": 515,
+   "basis": "official",
+   "src": "M909 #topic_34 BEI3AS*****(BEI3ASB2O*, BEI3ASMLOE 제외)·BEI3AB****(BEI3AB**O* 제외)·BEI3AMB4* 칸 '제품: 575 (W) × 515 (D) × 59 (H)', M909 #topic_9 표 b 515 mm·c 575 mm(BEI3AMB***·BEI3AS*****·BEI3AB**** 칸), PDP 사양표 '제품 크기' 575 x 59 x 515",
+   "check": "공식 사진 BEI3AMB4E m01 에서 프레임 바깥 외곽 px 비 폭/깊이 = 1228/1099 = 1.117 (575/515 = 1.117). 외형 575×515 는 프레임을 포함한 제품 바깥이다(설명서 규격표 '제품' 외형 치수, 사진 외곽 비가 그대로 맞음)",
+   "note": "fusion_build.py 는 glass_frame 이 있으면 유리(CeramicGlass)를 프레임 폭만큼 안쪽으로 줄이고(552×492), 이 바깥 치수는 프레임(GlassFrame)이 차지한다"
+  },
+  "glass_thickness_above_counter": {
+   "t": 4,
+   "basis": "derived",
+   "src": "높이 59 − 매립 깊이 55 (M909 #topic_9 'a 59 mm (제품 매립 깊이 : 55 mm)')"
+  },
+  "glass_frame": {
+   "w": 11.5,
+   "top_h": 4,
+   "edge_h": 2.0,
+   "outer_corner_r": 8.5,
+   "inner_corner": "각진 모서리 (반경 없음)",
+   "basis": "photo_estimate",
+   "w_src": "공식 사진 BEI3AMB4E large-m01(위, 2.135 px/mm)을 프레임 바깥 외곽 기준 4 px/mm 로 펴고, 각 변 가운데 60% 구간에서 프레임 색(바깥 3~7 mm)과 유리 색(16~24 mm)의 중간을 넘는 위치: 왼쪽 11.43·오른쪽 11.51·뒤 11.00·앞 12.07 mm(10~90 백분위 폭 0.5 mm 이하). 앞·뒤 차이는 사진 카메라가 앞쪽으로 조금 기울어 앞 비탈이 넓게 보이는 것으로 보고 앞뒤 평균 11.5·좌우 평균 11.5 를 쓴다. 설명서·사양표에 프레임 치수 없음(M909 #topic_9·#topic_11·#topic_17·#topic_18·#topic_34 확인)",
+   "top_h_src": "프레임 안쪽 끝 높이 = 유리 윗면(4 mm). 정면 낮은 사진 m05 가운데 열에서 유리→프레임 경계에 밝은 선이나 턱이 보이지 않아 단차 없음으로 둠(사진 추정)",
+   "edge_h_src": "프레임 바깥 끝 높이 2.0 mm (조리대 위). 사진 m01 네 모서리에 안쪽 꼭짓점에서 바깥 모서리로 가는 45° 맞댐선이 보이고 네 면 색이 각각 달라(왼쪽 은색 [172,178,181]·뒤 [83,57,50]·오른쪽 [117,109,105]·앞 [63,44,37]) 바깥으로 기울어진 비탈 면으로 본다. m05 가운데 열(앞 끝 2.18 px/mm, 깊이 515 가 459 px 라 내려다보는 각 약 25°)에서 앞 프레임 비탈 띠 15 px·바깥 세로 면 4~5 px: 비탈이 평평하면 띠가 약 10.7 px 여야 하므로 남는 4.3 px 에서 내려감 약 2.2 mm, 세로 면 약 2.0~2.5 mm (합 약 4.2~4.7 ≈ 위 두께 4). 1 px ≈ 0.5 mm 오차",
+   "outer_corner_r_src": "프레임 바깥 모서리 반경 8.5 mm. BEI3AMBL-OE 와 같은 방법(외곽 안쪽 픽셀 수에 원호 최소제곱, 흰 배경 대비 차 > 24·60)으로 m01 네 모서리를 재면 BEI3AMB4E 9.06·9.70, BEI3AMBLOE 7.08·7.06 mm(비 1.28~1.37). BEI3AMBL-OE 가 같은 방법 7.1 에 대해 6.5 를 쓰므로 6.5 × 1.32 ≈ 8.6 → 8.5. 차 > 120 은 왼쪽 은색 프레임이 배경과 갈리지 않아 쓰지 않음",
+   "inner_corner_src": "m01 모서리 확대(4배)에서 유리와 프레임 안쪽 경계가 직각으로 만나고 맞댐선이 그 꼭짓점에서 시작한다. 유리(552×492)도 같은 각진 모서리로 만든다(프레임에 가려 유리 자체 모서리는 안 보임)",
+   "material": "금속(청동빛 갈색). PDP 이미지 설명 '금속성 테두리'. 렌더 색은 build-config materials.base.frame_metal (사진 추정)",
+   "fusion": "fusion_build.py: 바깥 575×515(모서리 R8.5)·안쪽 552×492 고리를 0~4 mm 로 세운 뒤, 네 변마다 (안쪽 끝, 4 mm)~(바깥 끝, 2 mm) 비탈 위를 잘라낸다. 모서리에서 두 비탈이 만나 사진처럼 맞댐선이 생긴다",
+   "reuse": "BEF3AMB4-E(targets.json order 8)가 같은 프레임을 쓴다: 이 glass_frame 을 그대로 복사하고 BEF3AMB4E m01 사진에서 같은 방법으로 폭·모서리만 다시 확인한다"
+  },
+  "lower_body": {
+   "w": 550,
+   "d": 470,
+   "h": 55,
+   "basis": "official",
+   "src": "M909 #topic_34 BEI3AMB4* 칸 '제품 매입 치수: 550 (W) × 470 (D) × 55 (H)' (BEI3AN-E·BEI3QH-E 와 같은 값)"
+  },
+  "lower_body_offset": {
+   "x": 0,
+   "y": 0,
+   "basis": "assumption",
+   "src": "공식 위치 없음. BEI3AN-E·BEI3AMBL-OE 와 같게 가운데로 둠 (제품 외형이 본체보다 사방 12.5·22.5 mm 큼)"
+  },
+  "front_clips": {
+   "x": [
+    -230,
+    230
+   ],
+   "w": 12,
+   "d": 3,
+   "h": 6,
+   "z_top": -2,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3QH-E·BEI3AMBL-OE 와 같음). BEI3AMB4E m05 정면 사진에서 같은 위치에 보임(눈 비교, 따로 재지 않음)"
+  },
+  "burner_marks": {
+   "left_rear": {
+    "x": -160.9,
+    "y_from_back": 117.0,
+    "mark_len": 150.7,
+    "diameter_cm": 15,
+    "power_w": "1100 / 2200(터보) (M909 #topic_34 BEI3AMB4* 칸, PDP 사양표)"
+   },
+   "left_front": {
+    "x": -161.1,
+    "y_from_back": 309.5,
+    "mark_len": 175.4,
+    "diameter_cm": 18,
+    "power_w": "1400 / 2200(터보) (M909 #topic_34 BEI3AMB4* 칸, PDP 사양표)"
+   },
+   "right_large": {
+    "x": 144.3,
+    "y_from_back": 215.1,
+    "mark_len": 206.1,
+    "diameter_cm": 21,
+    "power_w": "2000 / 3400(터보) (M909 #topic_17·#topic_34)"
+   },
+   "tick": {
+    "half_len": 6.3,
+    "gap_half": 1.3,
+    "note": "가운데 세로선이 가로선과 붙지 않고 위·아래로 끊겨 있다 (가로선 ±1.3 mm 비움, 끝 ±6.3 mm). 선 굵기 약 0.6 mm"
+   },
+   "basis": "photo_estimate",
+   "src": "BEI3AMBL-OE 값(= BEI3QH-E 인쇄)에 이 SKU 사진 맞춤(control_print.transform)을 한 값. BEI3AMBL-OE 는 AMBLOE 사진이 인쇄 전체 0.99배로 찍힌 것을 사진 구도 차이로 보고 맞추지 않았는데, 이 SKU 사진도 같은 방법으로 0.99배(x 0.9894·y 0.9903)이고 BEI3AMBLOE 사진과 영역별 차이가 x −0.4~−0.1·y +0.3~+0.8 mm 라, 이 모델은 이 SKU 사진에 맞췄다. 비교: BEI3AMBLOE 사진 측정값 좌후 -160.6·116.6·150.4 / 좌전 -160.6·309.0·175.2 / 우 144.4·214.9·205.6",
+   "check": "BEI3AMB4E m01 과 화구 표시 3곳 상호상관 잔차 0.5 mm 이하 (맞춤 전 BEI3AMBL-OE 값과는 끝점 최대 약 2.7 mm)",
+   "print_coords": "인쇄 좌표(제품 = 프레임 왼쪽 끝 기준) = x + 287.5"
+  },
+  "warning_label": {
+   "x0": 188.0,
+   "x1": 265.0,
+   "y_from_back0": 22.5,
+   "y_from_back1": 30.8,
+   "basis": "photo_estimate",
+   "text": "잔열표시 경고 문구 2줄 + 경고 삼각형",
+   "src": "BEI3AMBL-OE 값에 control_print.transform 을 한 값"
+  },
+  "maker_mark": {
+   "modeled": false,
+   "per_sku": {
+    "BEI3AMB4E": "SCHOTT CERAN® + 필기체 Miradur (세 줄, 유리 왼쪽 위). BEI3AMBLOE 사진과 같은 자리"
+   },
+   "basis": "photo_estimate",
+   "src": "BEI3AMB4E m01 왼쪽 위(2026-12-03). BEI3AMBL-OE 처럼 인쇄에 넣지 않았다. 외관 감점 사유로 기록"
+  },
+  "control_print": {
+   "layout": "BEI3AMBL-OE 인쇄와 같은 구성(끓음 알림 블록 포함). 이 SKU 사진 m01 과 BEI3AMBLOE m01 을 같은 축척으로 펴 고역 통과로 겹쳐 보니 조작부·경고 문구·제작사 마크 요소가 하나하나 같음",
+   "check": "transform 후 영역별 잔차 0.5 mm 이하",
+   "led_note": "7세그먼트·표시등은 공식 사진에서 켜진 빨강으로 보인다. 사진과 맞추려고 빨강으로 인쇄했다(실물은 꺼지면 보이지 않을 수 있음, 확인 안 함)",
+   "basis": "photo_estimate",
+   "src": "공식 사진 BEI3AMB4E large-m01 (2026-12-03). 인쇄 좌표 = 제품(프레임) 왼쪽 끝·뒤 끝 기준 mm",
+   "colors": "선 회색 RGB 120(BEI3AMBL-OE 와 같음), 글자 135·로고 140(이 SKU 사진 글자 대비가 AMBLOE 의 약 1.1배), 7세그먼트·표시등 빨강 [185,50,56]. 회색은 렌더 대비를 사진에 맞춘 추정값(build-config color_measure.print_contrast)",
+   "transform": {
+    "x": "x_print = 0.9894 × x_AMBL + 2.97",
+    "y": "y_print = 0.9903 × y_AMBL + 2.58",
+    "size": "글자·7세그먼트 크기 × 0.98985",
+    "method": "사진 m01 을 프레임 바깥 외곽 기준 4 px/mm 로 펴고 고역 통과(밝기 − 3 mm 가우시안 흐림) 후, BEI3AMBL-OE 인쇄 텍스처 알파와 영역 10곳 상호상관(포물선 보간). 영역 가운데 좌표에 1차 맞춤, 잔차 x 0.26·y 0.46 mm 이하",
+    "regions_offset_mm": {
+     "burner_lr": [
+      1.67,
+      1.31
+     ],
+     "burner_lf": [
+      1.9,
+      -0.35
+     ],
+     "burner_r": [
+      -1.86,
+      0.67
+     ],
+     "warning": [
+      -2.3,
+      2.27
+     ],
+     "logo": [
+      2.54,
+      -2.63
+     ],
+     "power_select": [
+      0.57,
+      -1.72
+     ],
+     "boil": [
+      -0.37,
+      -1.59
+     ],
+     "scale": [
+      0.05,
+      -1.72
+     ],
+     "right_keys": [
+      -1.49,
+      -1.84
+     ],
+     "thinq": [
+      -2.69,
+      -2.52
+     ]
+    },
+    "same_method_BEI3AMBLOE": "x 0.9899·+3.11, y 0.9893·+2.25 (잔차 0.25·0.44). BEI3AMBL-OE geometry-spec 의 'AMBLOE 사진 0.99배' 기록과 같음",
+    "local": "_local/work/BEI3AMB4-E/meas/frame_print.json"
+   },
+   "positions_print_mm_note": "요소별 좌표는 BEI3AMBL-OE geometry-spec control_print.positions_print_mm 에 transform 을 한 값(prints/BEI3AMB4-E.py 가 계산). 프레임 안쪽 끝(11.5 mm)에 가장 가까운 인쇄는 LG 로고 왼쪽 약 23 mm·ThinQ 아래 약 492 mm(앞 프레임 안쪽 끝 503.5 mm)"
+  },
+  "side_vents": {
+   "sides": [
+    "right",
+    "left"
+   ],
+   "groups": [
+    {
+     "y_center": -85,
+     "slots": 13
+    },
+    {
+     "y_center": 105,
+     "slots": 10
+    }
+   ],
+   "slot_w": 5,
+   "slot_h": 14,
+   "pitch": 12.5,
+   "z_center": -30,
+   "depth": 20,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3QH-E·BEI3AMBL-OE 와 같음). BEI3AMB4E m04 옆 사진에서 묶음 2개·같은 배치로 보임(눈 비교). 본체가 공식 550×470×55 로 같다"
+  },
+  "screws": {
+   "size": [
+    3,
+    1.2,
+    3
+   ],
+   "z_center": -4.5,
+   "front_x": [
+    -250,
+    0,
+    250
+   ],
+   "side_y": [
+    -200,
+    200
+   ],
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3QH-E·BEI3AMBL-OE 와 같음, 개수·위치 어림)"
+  }
+ },
+ "check_bodies": {
+  "Check_Cutout": {
+   "w": 560,
+   "d": 480,
+   "z0": -65,
+   "z1": 0,
+   "basis": "official",
+   "src": "M909 #topic_34 '매입절취 : 560 (W) × 480 (D) × 65 (H)', #topic_9 e 65 mm (BEI3A****** 칸)"
+  },
+  "Check_UnderClearance": {
+   "w": 550,
+   "d": 470,
+   "z0": -65,
+   "z1": -55,
+   "basis": "official",
+   "src": "제품 바닥~받침판 10 이상 (M909 #topic_9 d 10 mm, BEI3A****** 칸)"
+  },
+  "Check_WallClearance": {
+   "w": 675,
+   "d": 615,
+   "z0": 0,
+   "z1": 0.5,
+   "basis": "official",
+   "src": "앞·옆·뒤 벽에서 50 이상 (575+2x50, 515+2x50) (M909 #topic_9)"
+  },
+  "Check_HoodClearance": {
+   "w": 575,
+   "d": 515,
+   "z0": 4,
+   "z1": 604,
+   "basis": "official",
+   "src": "제품 윗면~후드 600 이상 (M909 #topic_11)"
+  }
+ },
+ "derived_from": {
+  "family": "BEI3AMBL-OE (유리 외형·한 장 미라듀어 유리·본체·고정 부품·환기구·나사·높이·타공·인쇄 구성). 금속 프레임(glass_frame)을 더하고 유리를 프레임 안쪽으로 줄였으며 인쇄 좌표를 이 SKU 사진에 맞춤",
+  "shares_geometry_with": "BEI3QH-E·BEI3AMBL-OE (유리·본체 부분만)",
+  "next": "BEF3AMB4-E 가 glass_frame 을 다시 쓴다",
+  "note": "설명서 M909 BEI3AMB4* 칸 값(외형 575×515×59·매입 550×470×55·타공 560×480×65·d 10·e 65·케이스 AA)이 BEI3AMBL-OE 와 같다. 다른 점은 좌측 버너 터보(겉모양 영향 없음)와 프레임"
+ }
+}
