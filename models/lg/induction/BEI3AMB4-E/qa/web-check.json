@@ -1,0 +1,66 @@
+{
+ "checked_at": "2026-12-03",
+ "browser_check": {
+  "result": "생략",
+  "reason": "프레임 때문에 설치 방식(타공·높이)이 달라지지 않는다: 금속 프레임은 제품 외형 575×515 안(유리 둘레 11.5 mm)에 있고 높이도 유리 윗면(4 mm)을 넘지 않아(바깥 끝 2 mm), 외형 575×515×59·매입 본체 550×470×55·타공 560×480×65·받침판 d 10·e 65·벽 50·후드 600 이 BEI3AMBL-OE 와 같다(같은 설명서 M909 BEI3AMB4* 규격 칸, BEI3AMB*** 설치 칸). 설명서에 프레임에 관한 설치 조건이 따로 없다. 설치 그림 t_00139383_r12 는 BEI3AN-E 가 쓴 바로 그 그림이다(한 그림이 BEI3AN·AMB·AS·AB 를 같이 그림). 원점(조리대 접촉면)·좌표축·단위·variant 이름 규칙(전체 SKU)·index.json 항목 형식도 웹 등록과 개발 환경 검수를 마친 BEI3AN-E v01 과 같다. variant 부위가 유리(CeramicGlass)인 점은 BEI3QH-E·BEI3AMBL-OE 와 같고, 웹 viewer.js loadVariant 는 부위 이름을 보지 않고 모든 메시의 KHR_materials_variants 매핑을 찾는다(BEI3QH-E web-check). 새 부품 GlassFrame 은 variant 매핑이 없는 공통 재질(frame_metal)이다",
+  "decided_by": "조정 세션 지시(NEXT.md 규칙 5: 프레임 때문에 설치 방식(타공·높이)이 실제로 달라질 때만 브라우저 검수) — 설치 구성 비교 결과 같음",
+  "install_comparison": "models/lg/induction/BEI3AMB4-E/metadata/installation/BEI3AMB4E.json, references/sources.json M1 applies_pattern, models/lg/induction/BEI3AMBL-OE/metadata/installation/BEI3AMBLOE.json",
+  "reference": "models/lg/induction/BEI3AN-E/qa/web-check.json (2026-11-30, jiye 임시 실행 검수), models/lg/induction/BEI3QH-E/qa/web-check.json, models/lg/induction/BEI3AMBL-OE/qa/web-check.json"
+ },
+ "replacement_check": {
+  "method": "tools/modeling/induction/inspect_glb.py 결과(qa/glb-inspection.json)를 BEI3AN-E 개발 환경 검수 값과 대조",
+  "results": {
+   "BEI3AMB4E": {
+    "variant_index": 0,
+    "glass_material": "BEI3AMB4E.AKOR__glass_finish",
+    "glass_base_color": "#291126",
+    "glass_roughness": 0.08,
+    "size_mm": [575.0, 59.05, 515.0],
+    "y_min_mm": -55.0,
+    "y_max_mm": 4.05,
+    "glass_bbox_mm": {"min": [-276.0, 0, -246.0], "max": [276.0, 4.0, 246.0]},
+    "frame_bbox_mm": {"min": [-287.5, 0, -257.5], "max": [287.5, 4.0, 257.5]}
+   }
+  },
+  "variants": {
+   "result": "통과",
+   "detail": "이름·순서 ['BEI3AMB4E.AKOR'] 가 index.json 의 variant(전체 SKU)와 같음, CeramicGlass 에 재질 매핑 있음(BEI3AMB4E.AKOR__glass_finish)"
+  },
+  "size_origin": {
+   "result": "통과",
+   "detail": "크기 575.0 × 59.05 × 515.0 mm (인쇄 면 0.05 mm 포함), y -55.0 ~ +4.05 mm, 프레임 바깥 x ±287.5·z ±257.5 mm, 유리 x ±276·z ±246 mm. 원점·높이 기준이 BEI3AN-E 와 같다(위 4.05·아래 55)"
+  },
+  "placement_transform": {
+   "result": "계산 통과",
+   "detail": "앱 규칙(base_m 0.9 위 원점) 적용 시 본체 바닥 0.845 m, 유리 윗면 0.904 m. 화면 실측은 하지 않음"
+  },
+  "embedded_assets": {
+   "result": "통과",
+   "detail": "텍스처 내장(외부 uri 없음), 카메라 0·조명 0, 경고 0"
+  },
+  "surface_override": {
+   "result": "해당 없음",
+   "detail": "앱 surface.js 가 덮어쓰는 재질 이름(__case_finish, __door_finish, __trim_finish, __panel_)을 쓰지 않음(__glass_finish, frame_metal)"
+  }
+ },
+ "existing_catalog_entry": {
+  "checked": "2026-12-03 읽기 전용 (git show origin/jiye:apps/web/models/products/index.json, 커밋 e0b686b)",
+  "entries": {
+   "BEI3AMB4E": {
+    "file": "BEI3A-framed-b19-5720fd.glb",
+    "variant": "BEI3AMB4E.AKOR",
+    "shared_with": ["BEI3ASB4E"]
+   }
+  },
+  "layout": "handoff",
+  "bbox_mm": {"w": 575, "h": 59, "d": 515},
+  "note": "file 만 BEI3AMB4-E.glb 로 바꾼다. 키·variant·layout·bbox_mm 는 그대로. 기존 파일은 BEI3ASB4E(이번 대상 밖)가 계속 쓰므로 지우지 않는다"
+ },
+ "not_checked": [
+  "웹 화면 로딩·새로고침 유지 (브라우저 검수 생략)",
+  "검은 유리(metal 0.5, 거칠기 0.08)와 금속 프레임(metal 1.0, 거칠기 0.3)이 웹 조명에서 보이는 밝기",
+  "저장본(saves) 저장·복원 (로그인 필요)",
+  "앱 안 설치 규칙 JSON 조회 (앱에 연결 코드 없음)"
+ ],
+ "verdict": "GLB 검사 기준 교체 조건 통과. 브라우저 화면 검수는 생략했으며 웹 등록 뒤 확인 필요"
+}

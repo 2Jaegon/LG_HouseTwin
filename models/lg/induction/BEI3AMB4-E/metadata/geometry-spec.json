@@ -109,12 +109,17 @@
    "src": "BEI3AMBL-OE 값에 control_print.transform 을 한 값"
   },
   "maker_mark": {
-   "modeled": false,
+   "modeled": true,
    "per_sku": {
-    "BEI3AMB4E": "SCHOTT CERAN® + 필기체 Miradur (세 줄, 유리 왼쪽 위). BEI3AMBLOE 사진과 같은 자리"
+    "BEI3AMB4E": "SCHOTT / CERAN® / 필기체 Miradur 세 줄"
+   },
+   "positions_print_mm": {
+    "SCHOTT": "x 23.25~44.0·y 22.75~26.75",
+    "CERAN®": "x 23.25~46.75(® 포함)·y 27.2~31.0",
+    "Miradur": "x 23.0~44.5·y 32.25~36.5"
    },
    "basis": "photo_estimate",
-   "src": "BEI3AMB4E m01 왼쪽 위(2026-12-03). BEI3AMBL-OE 처럼 인쇄에 넣지 않았다. 외관 감점 사유로 기록"
+   "src": "BEI3AMB4E m01 왼쪽 위(2026-12-03, 4 px/mm 고역 통과 후 줄별 범위). SKU 하나뿐인 모델이라 넣었다(BEI3QH-E·BEI3AMBL-OE 는 SKU마다 다르거나 공용 방식에 맞춰 뺌). 글꼴은 Segoe UI Light·Freestyle Script 대용"
   },
   "control_print": {
    "layout": "BEI3AMBL-OE 인쇄와 같은 구성(끓음 알림 블록 포함). 이 SKU 사진 m01 과 BEI3AMBLOE m01 을 같은 축척으로 펴 고역 통과로 겹쳐 보니 조작부·경고 문구·제작사 마크 요소가 하나하나 같음",
@@ -122,7 +127,7 @@
    "led_note": "7세그먼트·표시등은 공식 사진에서 켜진 빨강으로 보인다. 사진과 맞추려고 빨강으로 인쇄했다(실물은 꺼지면 보이지 않을 수 있음, 확인 안 함)",
    "basis": "photo_estimate",
    "src": "공식 사진 BEI3AMB4E large-m01 (2026-12-03). 인쇄 좌표 = 제품(프레임) 왼쪽 끝·뒤 끝 기준 mm",
-   "colors": "선 회색 RGB 120(BEI3AMBL-OE 와 같음), 글자 135·로고 140(이 SKU 사진 글자 대비가 AMBLOE 의 약 1.1배), 7세그먼트·표시등 빨강 [185,50,56]. 회색은 렌더 대비를 사진에 맞춘 추정값(build-config color_measure.print_contrast)",
+   "colors": "선(화구 표시) 회색 RGB 75·폭 0.4 mm, 글자 100, 로고·ThinQ 132, 제작사 마크 72, 7세그먼트·표시등 빨강 [185,50,56]. 위 렌더와 사진을 같은 축척(1.06 px/mm)으로 줄여 대비를 맞춘 추정값 (build-config color_measure.print_contrast.same_scale)",
    "transform": {
     "x": "x_print = 0.9894 × x_AMBL + 2.97",
     "y": "y_print = 0.9903 × y_AMBL + 2.58",
