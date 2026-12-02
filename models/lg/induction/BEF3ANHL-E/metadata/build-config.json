@@ -1,0 +1,207 @@
+{
+ "family_id": "BEF3ANHL-E",
+ "note": "공용 스크립트(tools/modeling/induction/*.py <FAMILY>)가 읽는 모델별 설정. 치수는 geometry-spec.json, 설치 규칙은 installation/<SKU>.json 에 있다",
+ "skus": [
+  {
+   "sku": "BEF3ANHLE",
+   "full": "BEF3ANHLE.AKOR",
+   "photo_srgb": [
+    239,
+    239,
+    235
+   ],
+   "color_note": "조작부 미스트 에센스 화이트: 사진 측정값. 두 SKU 공식 사진이 바이트 단위로 같아 값도 같다(재질 variant 는 SKU 이름만 나뉨)"
+  },
+  {
+   "sku": "BEF3ANHLOE",
+   "full": "BEF3ANHLOE.AKOR",
+   "photo_srgb": [
+    239,
+    239,
+    235
+   ],
+   "color_note": "조작부 미스트 에센스 화이트: 사진 측정값. 두 SKU 공식 사진이 바이트 단위로 같아 값도 같다(재질 variant 는 SKU 이름만 나뉨)"
+  }
+ ],
+ "materials": {
+  "base": {
+   "glass_white": {
+    "rgb": [
+     246,
+     246,
+     246
+    ],
+    "rough": 0.12,
+    "coat": 0.6
+   },
+   "edge_dark": {
+    "rgb": [
+     70,
+     70,
+     72
+    ],
+    "rough": 0.35
+   },
+   "case_metal": {
+    "rgb": [
+     214,
+     215,
+     217
+    ],
+    "rough": 0.4,
+    "metal": 0.35
+   },
+   "clip_black": {
+    "rgb": [
+     28,
+     28,
+     30
+    ],
+    "rough": 0.55
+   }
+  },
+  "parts": {
+   "CeramicGlass": "glass_white",
+   "ControlGlass": null,
+   "ControlSeam": "edge_dark",
+   "LowerBody": "case_metal",
+   "FrontClips": "clip_black",
+   "Screws": "edge_dark"
+  },
+  "variant_part": "ControlGlass",
+  "variant_suffix": "__control_finish",
+  "variant_material": {
+   "rough": 0.12,
+   "coat": 0.6
+  },
+  "bevel_parts": [
+   "CeramicGlass",
+   "ControlGlass"
+  ],
+  "bevel_m": 0.0006
+ },
+ "print": {
+  "layout": "tools/modeling/induction/prints/BEF3ANHL-E.py",
+  "z_m": 0.00405,
+  "px_per_mm": 5
+ },
+ "photos": {
+  "top": "m01",
+  "oblique": "m03",
+  "side": "m04"
+ },
+ "texts": {
+  "shared_geometry": "조리부 세라믹 유리·조작부 유리·경계선·하부 본체·인쇄를 두 SKU가 같이 쓴다. 두 SKU 조작부 색이 같아(공식 '미스트 에센스 화이트', 사진 측정값 같음) variant 두 개가 같은 색이다. 형상은 BEI3AN-E 와 같고 인쇄의 화구 표시선이 와이드존(WIDE 22×18 cm 두 개 + 우측 직경 18 cm)이며 조작부에 WIDE 아이콘이 있다",
+  "grouping_evidence": "같은 사용설명서 MFL71922910(BEF3AN**** 칸), 사양표 크기·타공 동일, 공식 사진 m01~m05 가 두 SKU 바이트 동일, 차이는 터보 유무(화력, M910 #topic_34 BEF3ANHLO* 칸)뿐",
+  "product_source": "M910 #topic_34, PDP 사양표",
+  "product_dims_source": "PDP 사양표 + M910 #topic_34"
+ },
+ "product_mm": {
+  "w": 580,
+  "h": 59,
+  "d": 520
+ },
+ "mount": {
+  "point": "조리대와 닿는 면(유리 아랫면 = 조리대 윗면)의 가운데. GLB 원점 (0,0,0)",
+  "glb_axes": "m 단위, Y 위, 정면(조작부 쪽) +Z. 배율 1. 추가 단위 변환·축 회전 금지",
+  "above_counter_mm": 4.05,
+  "below_counter_mm": 55,
+  "configs": {
+   "built_in": "원점을 조리대 윗면 높이(앱 base_m)에 둔다. 본체는 조리대 아래로 55 mm 들어간다",
+   "freestanding_case": "케이스(HZ6085AD 85 mm / HZ6150AD 150 mm, M910 #topic_11 'BEF3AN**** 모델에 한함') 윗면이 접촉면이다. 케이스 형상은 이 GLB에 없다 (화면 배치용 높이는 케이스 높이만큼 올리는 추정)"
+  },
+  "basis": "높이 59·매립 깊이 55 는 공식, 위 4.05 는 공식 4 + 인쇄 면 0.05"
+ },
+ "installation": {
+  "rule_ids": [
+   "product_envelope.width",
+   "product_envelope.depth",
+   "product_envelope.height",
+   "product_envelope.embedded_body",
+   "countertop_cutout.width",
+   "countertop_cutout.depth",
+   "countertop_cutout.required_depth_below_top",
+   "countertop_cutout.countertop_thickness_min",
+   "under_space.product_bottom_to_support_min",
+   "under_space.support_board_thickness_min",
+   "under_space.with_oven_below",
+   "under_space.with_dishwasher_below",
+   "clearances.front_side_back_from_wall_min",
+   "clearances.hood_above_min",
+   "power.rated_voltage",
+   "power.max_power_w",
+   "case_configs.freestanding_case",
+   "case_configs.built_in_case"
+  ],
+  "missing": [
+   "countertop_cutout.tolerance",
+   "countertop_cutout.corner_radius"
+  ],
+  "test_base": {
+   "cutout_w": 560,
+   "cutout_d": 480,
+   "depth_below_top": 65,
+   "countertop_t": 25,
+   "bottom_to_support": 10,
+   "wall_gap": 50,
+   "hood_gap": 600,
+   "below": "none"
+  },
+  "below_min": {
+   "dishwasher": 20,
+   "oven": 10
+  },
+  "freestanding_case_ok": "HZ6085AD"
+ },
+ "dimension_sources": {
+  "product": "M910 #topic_34",
+  "height": "M910 #topic_34",
+  "body": "M910 #topic_34",
+  "embed_depth": "M910 #topic_9·#topic_34",
+  "cutout": "M910 #topic_34",
+  "cutout_depth": "M910 #topic_9 e"
+ },
+ "appearance": {
+  "_todo": "contact sheet 확인 후 채점"
+ },
+ "index_entry": {
+  "layout": "handoff",
+  "bbox_mm": {
+   "w": 580,
+   "h": 59,
+   "d": 520
+  },
+  "replaces_file": {
+   "BEF3ANHLE": "BEF3AN-b23-c113df.glb",
+   "BEF3ANHLOE": "BEF3AN-O-b24-f144bd.glb"
+  },
+  "replaces_note": {
+   "BEF3ANHLE": "키·variant(BEF3ANHLE.AKOR)·layout·bbox_mm 는 그대로. 기존 BEF3AN-b23-c113df.glb 는 BEF3ANBLE·BEF3ANPLE·BEF3ANSLE 가 계속 쓰므로 지우지 않는다",
+   "BEF3ANHLOE": "키·layout·bbox_mm 는 그대로, variant BEF3ANHLOE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEF3AN-O-b24-f144bd.glb 는 다른 키가 쓰지 않는다(789b91e 기준)"
+  },
+  "replaces_checked": "2026-12-02 읽기 전용 확인: origin/jiye(789b91e) apps/web/models/products/index.json 의 BEF3ANHLE 는 BEF3AN-b23-c113df.glb(variant BEF3ANHLE.AKOR, BLE·PLE·SLE 와 공유), BEF3ANHLOE 는 BEF3AN-O-b24-f144bd.glb(variant 없음, 단독). 둘 다 layout handoff, bbox 580×59×520"
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-02",
+  "web_zip": "HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip",
+  "source_zip": "HouseTwin-LG-Induction-BEF3ANHL-E-source-v01.zip",
+  "dimension_max_dev_mm": 0.05,
+  "web_verified": "브라우저 검수 생략: 설치 방식(빌트인 + 프리스탠딩 케이스 별도 판매, 같은 치수·문구·설치 그림)·원점·축·variant 구조가 BEI3AN-E(웹 등록 확인)와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함 (qa/glb-inspection.json, qa/web-check.json)",
+  "not_verified": [
+   "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
+   "저장본(saves) 저장·복원 (로그인 필요)",
+   "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
+   "타공 허용 범위·코너 반경 (공식 자료에 없음)",
+   "빌트인 케이스 HZ6020AD·HZ6060AD 조건 (설명서 단위 없음)",
+   "운영 배포 (하지 않음)"
+  ]
+ },
+ "color_measure": {
+  "method": "공식 사진 <SKU>_large-m01.jpg 에서 유리 외곽을 잡고, 조작부 띠의 인쇄 없는 곳(뒤 끝 기준 455~475 mm·x 60~120 mm) 픽셀 중앙값 sRGB",
+  "check": "같은 방법으로 BEI3QKHLOE·BEI3QKBLOE·BEI3HKHLE 를 다시 재 기존 설정값과 같음을 확인(2026-12-02). BEF 는 조작부 띠 다른 곳(뒤 끝 기준 500~512 mm·x 450~540 mm)도 같은 값",
+  "measured": "2026-12-02",
+  "basis": "photo_estimate. 공식 색상값이 아니다"
+ },
+ "appearance_note": "(채점 후 채움)"
+}
