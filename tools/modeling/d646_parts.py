@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];MODEL='D646GBB041';SKU=MODEL+'.CKOR';M=R/'
 BASE={b['name']:[b['lo'],b['hi']] for b in json.loads((M/'qa/baseline-cad.json').read_text('utf8'))['bodies']}
 for name in ['Upper-1Frame','Upper-1Panel','Upper1Frame','Upper1Panel']:BASE[name][0][2]=910
 for name in ['MiddleFrame','MiddlePanel']:BASE[name][1][2]=863
-BASE['HandlePocket0'][0][2]=863;BASE['HandlePocket0'][1][2]=901
+BASE['HandlePocket0'][0][2]=863;BASE['HandlePocket0'][1][2]=897
 BASE['HandleLowerLip0'][0][2]=859;BASE['HandleLowerLip0'][1][2]=863
 for side,sgn in [('-1',-1),('1',1)]:
  BASE['HingePlate0_'+side][0][2]=901;BASE['HingePlate0_'+side][1][2]=904
@@ -15,12 +15,13 @@ for side,sgn in [('-1',-1),('1',1)]:
  BASE['HingePin1_'+side]=[[-406 if sgn<0 else 402,-222,536],[-402 if sgn<0 else 406,-218,540]]
 CUTS={'BodyCase':[[[-421,-291,923],[421,318,1819]],[[-421,-291,626],[421,318,853]],[[-421,-291,44],[421,318,560]]]}
 MATERIALS={
- 'glass_face':[(.8796,.8550,.8148),.12,0,0,1],
+ 'glass_face':[(.72,.696,.651),.16,0,0,1],
  'case':[(.025,.026,.029),.43,.08,0,1],
- 'dark':[(.019,.021,.023),.30,.06,0,1],
+ 'dark':[(.007,.009,.011),.38,.03,0,1],
  'liner':[(.86,.89,.90),.29,0,0,1],
  'glass':[(.68,.80,.83),.10,0,.35,.34],
- 'clear':[(.68,.76,.79),.13,0,.25,.28],
+ 'clear':[(.35,.43,.47),.13,0,.25,.35],
+ 'bin_edge':[(.065,.085,.10),.24,.20,0,.65],
  'smoke':[(.19,.23,.26),.22,0,.13,.70],
  'metal':[(.46,.51,.53),.24,.72,0,1],
  'silver':[(.52,.57,.59),.24,.60,0,1],
@@ -34,8 +35,8 @@ for id,h in DOORS.items():h.update(parent=None,range_status='official upper refr
  evidence=dict(max_category='official_spec',max_source='https://www.lge.co.kr/product/refrigerators/d646gbb041',pivot_category='visualization_estimate',path_verified=False,installation_eligible=False),
  visualization_motion=dict(inward_mm=28,forward_mm=24,law='inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law',source='tools/modeling/d646_parts.py'))
 DRAWERS={
- 'drawer_middle':dict(travel_mm=380,official_travel_mm=None,parent=None,baseline=['MiddleFrame','MiddlePanel','HandlePocket0','HandleLowerLip0']),
- 'drawer_lower':dict(travel_mm=390,official_travel_mm=None,parent=None,baseline=['LowerFrame','LowerPanel','HandlePocket1','HandleLowerLip1']),
+ 'drawer_middle':dict(travel_mm=380,pose_fraction=.55,official_travel_mm=None,parent=None,baseline=['MiddleFrame','MiddlePanel','HandlePocket0','HandleLowerLip0']),
+ 'drawer_lower':dict(travel_mm=390,pose_fraction=1,official_travel_mm=None,parent=None,baseline=['LowerFrame','LowerPanel','HandlePocket1','HandleLowerLip1']),
  'drawer_veg_left':dict(travel_mm=200,official_travel_mm=None,parent_door='door_upper_left',minimum_door_open_deg=90,parent=None,baseline=[]),
  'drawer_veg_right':dict(travel_mm=200,official_travel_mm=None,parent_door='door_upper_right',minimum_door_open_deg=90,parent=None,baseline=[]),
  'drawer_fresh_left':dict(travel_mm=170,official_travel_mm=None,parent_door='door_upper_left',minimum_door_open_deg=90,parent=None,baseline=[]),
@@ -70,8 +71,8 @@ for id,z0,z1 in [('upper',923,1819),('middle',626,853),('lower',44,560)]:
  add(id+'_floor',[-421,-288.5,z0],[421,309,z0+7],'liner',bevel=1)
  add(id+'_ceiling',[-421,-288.5,z1-7],[421,309,z1],'liner',bevel=1)
  for side,x0,x1 in [('left',-421,-413),('right',413,421)]:add(id+'_'+side,[x0,-288.5,z0+7],[x1,309,z1-7],'liner',bevel=1)
-add('upper_control_header',[-404,-290,1784],[404,-279,1812],'silver',bevel=1)
-add('upper_display',[-64,-291.2,1791],[64,-290,1806],'dark')
+add('upper_control_header',[-404,-270,1784],[404,-259,1812],'silver',bevel=1)
+add('upper_display',[-64,-271.2,1791],[64,-270,1806],'dark')
 add('top_light_diffuser',[-381,-225,1808],[381,202,1811],'light',bevel=1)
 add('door_cooling_slot',[-380,-281,1775],[380,-275,1780],'dark')
 add('UV_filter_body',[-42,297,1557],[42,309,1578],'silver',bevel=1)
@@ -98,18 +99,19 @@ for side,x0,x1 in [('left',-408,-5),('right',5,408)]:
 
 for side,x0,x1 in [('left',-438,-20),('right',20,438)]:
  parent='door_upper_'+side
- add('door_'+side+'_white_liner',[x0,-288.5,925],[x1,-279,1832],'liner',parent,bevel=3)
+ add('door_'+side+'_white_liner',[max(x0,-409),-288.5,935],[min(x1,409),-279,1808],'liner',parent,bevel=3)
  for n,z in enumerate([1050,1370,1660]):
-  bucket('basket_'+side+'_'+str(n),x0+18,x1-18,-280,-164,z,z+98,parent,front='clear',body='clear',thick=4)
-  add('basket_'+side+'_'+str(n)+'_rim',[x0+18,-166,z+95],[x1-18,-162,z+100],'silver',parent)
+  bx0,bx1=max(x0+18,-409),min(x1-18,409)
+  bucket('basket_'+side+'_'+str(n),bx0,bx1,-280,-164,z,z+98,parent,front='clear',body='clear',thick=4)
+  add('basket_'+side+'_'+str(n)+'_rim',[bx0,-166,z+95],[bx1,-162,z+100],'bin_edge',parent)
   for x in [x0+30,x1-39]:add('basket_clip_'+side+'_'+str(n)+'_'+str(x),[x,-279,z+20],[x+9,-274,z+58],'liner',parent,bevel=1)
  # Seal rings and raised white channel edges follow the entire door.
- for mat,offset,t,y in [('dark',0,5,-292),('liner',7,4,-278)]:
+ for mat,offset,t,y in [('dark',0,5,-292),('liner',7,4,-291.8)]:
   add('door_'+side+'_'+mat+'_top',[x0-offset,y,1834],[x1+offset,y+3,1834+t],mat,parent)
   add('door_'+side+'_'+mat+'_bottom',[x0-offset,y,919],[x1+offset,y+3,919+t],mat,parent)
   for edge,x in [('L',x0-offset),('R',x1+offset-t)]:add('door_'+side+'_'+mat+'_'+edge,[x,y,924],[x+t,y+3,1834],mat,parent)
-add('cold_mullion',[-9,-279,928],[9,-267,1827],'liner','mullion_fold',bevel=1)
-add('cold_mullion_seal',[-2,-281,928],[2,-279,1827],'dark','mullion_fold')
+add('cold_mullion',[-9,-288,935],[9,-280,1807],'liner','mullion_fold',bevel=1)
+add('cold_mullion_seal',[-2,-290,935],[2,-288,1807],'dark','mullion_fold')
 
 bucket('middle_basket',-407,407,-274,283,642,844,'drawer_middle',front='liner')
 add('middle_divider',[-238,-261,650],[-232,273,842],'clear','drawer_middle',bevel=1)
@@ -121,7 +123,8 @@ add('ice_tray',[-342,76,545],[-196,242,551],'clear','tray_lower')
 for side,a,b in [('left',-416,-409),('right',409,416)]:
  for name,z,parent in [('middle',635,'drawer_middle'),('lower',76,'drawer_lower')]:
   add('rail_'+name+'_'+side+'_fixed',[a,-254,z],[b,281,z+13],'metal')
-  add('rail_'+name+'_'+side+'_moving',[a+1,-270,z+14],[b-1,270,z+25],'silver',parent)
+  ra,rb=(-411,-408) if side=='left' else (408,411)
+  add('rail_'+name+'_'+side+'_moving',[ra,-270,z+14],[rb,270,z+25],'silver',parent)
   for k,y in enumerate([-215,-40,170]):add('rail_fastener_'+name+'_'+side+'_'+str(k),[a-1,y,z+3],[b+1,y+5,z+8],'dark')
 for name,z in [('middle',839),('lower',549)]:add(name+'_light',[-310,175,z],[310,180,z+4],'light')
 

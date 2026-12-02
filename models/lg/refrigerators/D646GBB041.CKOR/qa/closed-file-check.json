@@ -1,17 +1,17 @@
 {
   "passed": true,
   "sku": "D646GBB041.CKOR",
-  "stage": "closed_exterior_WIP",
+  "stage": "exact_source_revision",
   "three_revision": 160,
-  "asset_sha256": "221ff1d808e79bc9a493713197af6f5fd89ff8fbe0e4fe128a8ba1351557c63b",
+  "asset_sha256": "ce4a82b155c4dd7109fa60c43c3fe9eca470eca182aedd201dc7468e53d54ee9",
   "closed_whd_m": [
     0.9139999747276306,
     1.8600000143051147,
     0.7089999914169312
   ],
   "depth_excluding_rear_handles_m": 0.6979999840259552,
-  "mesh_count": 40,
-  "shared_parts_checked": 40,
+  "mesh_count": 229,
+  "shared_parts_checked": 225,
   "hollow_case_rays": [
     {
       "x": 0,

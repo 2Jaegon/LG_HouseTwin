@@ -38,7 +38,7 @@ def label(id,text,x,y,z,size,parent=None,mat='dark'):
  c=bpy.data.curves.new(id,'FONT');c.body=text;c.font=font;c.size=size*.001;c.align_x='CENTER';c.extrude=.00002;c.materials.append(mats[mat]);o=bpy.data.objects.new(id,c);bpy.context.collection.objects.link(o);o.location=(x*.001,y*.001,z*.001);o.rotation_euler.x=math.pi/2;graphics.append(id)
  if parent:parent_keep(o,bpy.data.objects[parent])
 if not exterior:
- label('control_digits','냉장 3°   냉동 -18°',0,-291.5,1794,5,mat='liner')
+ label('control_digits','냉장 3°   냉동 -18°',0,-271.5,1794,5,mat='liner')
  label('filter_mark','UV청정탈취필터+',0,295.5,1540,8)
  for side,x in [('left',-204),('right',204)]:label('fresh_mark_'+side,'신선맞춤실',x,-143.3,977,7,'drawer_fresh_'+side)
 scene=bpy.context.scene;scene.frame_start=1;scene.frame_end=61;scene.render.fps=30
@@ -51,7 +51,7 @@ def pose(kind):
   deg=h['pose_deg'] if kind in ['open','upper-open'] else 0;pos,rot=S.hinge_pose(id,deg);o=bpy.data.objects[id];o.location=Vector(pos)*.001;o.rotation_euler.z=rot
  if kind in ['open','upper-open']:bpy.data.objects['mullion_fold'].rotation_euler.z=math.radians(70)
  if kind=='open':
-  for id in ['drawer_middle','drawer_lower']:bpy.data.objects[id].location.y=-S.DRAWERS[id]['travel_mm']*.001
+  for id in ['drawer_middle','drawer_lower']:bpy.data.objects[id].location.y=-S.DRAWERS[id]['travel_mm']*S.DRAWERS[id]['pose_fraction']*.001
  bpy.context.view_layer.update()
 def finish_action(o,name):
  a=o.animation_data.action;a.name=name

@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "sku": "D646GBB041.CKOR",
+  "cases": [
+    {
+      "offset": -100,
+      "visualization_collision": true,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "visualization_collision": false,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "visualization_collision": null,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "visualization_collision": true,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "visualization_collision": false,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "visualization_collision": null,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "visualization_collision": true,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "visualization_collision": false,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "visualization_collision": null,
+      "closed_body": "met",
+      "sweep": "needs_verification"
+    }
+  ],
+  "missing_data_stays_pending": true,
+  "caller_claimed_verification_ignored": true,
+  "profile_datums_separate": true,
+  "manual25_not_added_to_fit700": true,
+  "minimum_kit_conditions_separate": true,
+  "production_HouseTwin_connected_or_tested": false
+}

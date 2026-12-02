@@ -8,7 +8,7 @@ for name,loc,power,size in [('Key',(-3,-4,4),600,4),('Fill',(3,-3,3),350,3),('To
  bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.name=name;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(Vector((0,0,.9))-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO'
 if kind=='closed':views=[('closed-front',(0,-4,.95),2.25,(0,0,.89)),('closed-side',(4,0,.95),2.25,(0,0,.89)),('closed-threequarter',(-2,-3,2.3),2.6,(0,0,.89))]
-elif kind=='open':views=[('open-front',(0,-5,1.1),2.7,(0,0,.9)),('open-threequarter',(-2.5,-3.5,2.4),3.2,(0,0,.9))]
+elif kind=='open':views=[('open-front',(0,-5,1.1),2.7,(0,0,.9)),('open-threequarter',(-2.5,-3.5,2.4),3.2,(0,0,.9)),('open-high-front',(0,-3,3.2),2.8,(0,-.15,.9))]
 elif kind=='upper-open':views=[('upper-open-front',(0,-4,1.1),2.5,(0,0,.93)),('upper-open-threequarter',(-2.4,-3.5,2.5),3.0,(0,0,.93))]
 else:views=[('upper-detail',(0,-2.3,1.6),1.7,(0,-.05,1.34)),('drawer-detail',(1,-2.5,2),1.85,(0,-.25,.48))]
 for name,pos,scale,target in views:

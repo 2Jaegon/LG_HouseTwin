@@ -696,18 +696,18 @@
       }
     },
     "D646GBB041.CKOR": {
-      "status": "D646_closed_sources_saved_interior_WIP",
+      "status": "D646_sources_rig_and_export_review_complete_browser_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own28 retained bodies +12 exterior details;47/42mm splits and shaped grips; F3D/STEP/BLEND saved/reopened; actual closed GLB914x1860x709 and698 without handles verified",
+      "last_completed_stage": "225 matched CAD/BLEND solids+4 texts/229 GLB meshes;11 clips; actual GLB966 dense samples no selected surface crossings; local installation gate tests pass",
       "remaining": [
-        "Complete SKU-specific interior and moving drawer baskets",
-        "Add visualization-only compound upper hinge and bounded controls",
-        "Review final exported GLBs and actual r160 with installation evidence gate"
+        "Observe actual r160 UI sequence and confirm pending installation labels",
+        "Finish frozen reference scores and D646 handoff package",
+        "Physical hinge trajectory and actual runner travel remain unverified"
       ]
     }
   },

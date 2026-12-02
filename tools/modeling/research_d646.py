@@ -15,10 +15,11 @@ for n in [14,15,25,27,28,30,32,33,42,43]:
  rel=p.relative_to(src);dest=M/'references/manual/online'/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
  assets=[]
  for url in re.findall(r'(?:src|href)="([^"]+\.(?:svg|png|jpg))"',p.read_text('utf8')):
-  a=(p.parent/url).resolve()
+  a=(src/url[2:] if url.startswith('./res/') else p.parent/url).resolve()
   if a.is_relative_to(src.resolve()) and a.exists():
    out=M/'references/manual/online'/a.relative_to(src.resolve());out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(a,out);assets.append(dict(path=out.relative_to(M).as_posix(),sha256=sha(out)))
- selected.append(dict(path=dest.relative_to(M).as_posix(),sha256=sha(dest),assets=assets))
+ dest.write_text(dest.read_text('utf8').replace('src="./res/','src="../res/'),'utf8')
+ selected.append(dict(path=dest.relative_to(M).as_posix(),original_sha256=sha(p),sha256=sha(dest),assets=assets))
 sources=json.loads((M/'references/sources.json').read_text('utf8'))
 for x in sources['gallery']:x['review_status']='visually_reviewed_exact_gallery; layout/food separated'
 sources.update(review_complete=True,manual_revision='MFL05869105 Rev00_082526',

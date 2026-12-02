@@ -1,0 +1,126 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "date": "2026-12-02",
+  "Fusion": {
+    "executed": true,
+    "baseline_bodies": 28,
+    "retained_history": 130,
+    "revised_solids": 225,
+    "saved_F3D_STEP": true,
+    "reopened": true,
+    "job_response": {
+      "id": "d646-final-reopen-20261202-1",
+      "status": "success",
+      "script": "tools/modeling/verify_d646_sources.py"
+    },
+    "checks": {
+      "passed": true,
+      "stage": "exact_source_revision",
+      "shared_parts_checked": 225,
+      "bounds_tolerance_mm": 0.05,
+      "parameter_edit_revert": true,
+      "timeline_issues": [],
+      "source_sha256": "19ce6fa56c1513e4a2e2043f4a2e94834b698b5f6ea933667d8ad69a6dfee613",
+      "step_sha256": "e398d84d6dc0143aa7d92788ef3bebc3303b8556085fd6e44bf6fc372880703f",
+      "source_overwritten": false
+    }
+  },
+  "Blender": {
+    "executed": true,
+    "retained_meshes": 28,
+    "shared_solids": 225,
+    "editable_text": 4,
+    "GLB_meshes": 229,
+    "actions": 11,
+    "saved_source": true,
+    "exports": 4,
+    "checks": {
+      "passed": true,
+      "stage": "exact_source_revision",
+      "source_sha256": "f8b14740431bb1b74da7089dc79c3f4590c5188a9598f819e91ca88ab9786721",
+      "shared_parts_checked": 225,
+      "bounds_tolerance_mm": 0.05,
+      "vertex_edit_revert": true,
+      "source_action_count": 11,
+      "editable_graphics": 4,
+      "source_overwritten": false
+    },
+    "logs": [
+      {
+        "path": "tmp/priority-20261202/d646-baseline-inspect.log",
+        "sha256": "9c224f83ef8337f80c93236084ccfa1291a8510ce62a2f94ae03dfe196b91419",
+        "excerpts": []
+      },
+      {
+        "path": "tmp/priority-20261202/d646-closed.log",
+        "sha256": "9ab455a4d3eb2e7ca622351959eaac5ac169b88c9317da31f47809e9e5981d61",
+        "excerpts": [
+          "13:11:06 | INFO: Finished glTF 2.0 export in 0.31923437118530273 s",
+          "Info: Saved as \"D646GBB041-v2.blend\"",
+          "D646_SAVED closed_exterior_WIP 40 0"
+        ]
+      },
+      {
+        "path": "tmp/priority-20261202/d646-full.log",
+        "sha256": "838c0081387af235f12f81dcd702fb9465dae112613abcdd3bd0078925b7cf20",
+        "excerpts": [
+          "13:27:45 | INFO: Finished glTF 2.0 export in 0.542266845703125 s",
+          "13:27:45 | INFO: Finished glTF 2.0 export in 0.48743653297424316 s",
+          "13:27:46 | INFO: Finished glTF 2.0 export in 0.4408595561981201 s",
+          "13:27:47 | INFO: Finished glTF 2.0 export in 0.9901528358459473 s",
+          "Info: Saved as \"D646GBB041-v2.blend\"",
+          "D646_SAVED exact_source_revision 225 4"
+        ]
+      },
+      {
+        "path": "tmp/priority-20261202/d646-full-reopen.log",
+        "sha256": "1a64c49cd36c3594748e4c0d4fb80f7b4c7f9558d9ebc51f9425ba49f114cf3d",
+        "excerpts": [
+          "{\"passed\": true, \"stage\": \"exact_source_revision\", \"source_sha256\": \"f8b14740431bb1b74da7089dc79c3f4590c5188a9598f819e91ca88ab9786721\", \"shared_parts_checked\": 225, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 11, \"editable_graphics\": 4, \"source_overwritten\": false}"
+        ]
+      }
+    ]
+  },
+  "Three_js": {
+    "revision": 160,
+    "actual_asset_tests_passed": true,
+    "actual_browser_UI": "pending"
+  },
+  "files": [
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.blend",
+      "bytes": 2598568,
+      "sha256": "f8b14740431bb1b74da7089dc79c3f4590c5188a9598f819e91ca88ab9786721"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.f3d",
+      "bytes": 1374626,
+      "sha256": "19ce6fa56c1513e4a2e2043f4a2e94834b698b5f6ea933667d8ad69a6dfee613"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.step",
+      "bytes": 2327340,
+      "sha256": "e398d84d6dc0143aa7d92788ef3bebc3303b8556085fd6e44bf6fc372880703f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-closed.glb",
+      "bytes": 4914468,
+      "sha256": "ce4a82b155c4dd7109fa60c43c3fe9eca470eca182aedd201dc7468e53d54ee9"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-interactive.glb",
+      "bytes": 4926952,
+      "sha256": "db21b4ecb692798639236b591448ba9d394b7eee8eeffbd0718abf8c72e4b7d8"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-open.glb",
+      "bytes": 4914688,
+      "sha256": "9ad19f6c6968d6974652e0f1d7c42b15549df2f558bbabacc515454c7f8d04c6"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-upper-open.glb",
+      "bytes": 4914608,
+      "sha256": "32e15cff9b8b6a249e1f60c2d7b85731fd94b9ae95638e0c1bf995fcfd21c9ad"
+    }
+  ]
+}

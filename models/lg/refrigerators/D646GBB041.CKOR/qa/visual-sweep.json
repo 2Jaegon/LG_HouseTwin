@@ -1,0 +1,67 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "passed": true,
+  "asset_sha256": "db21b4ecb692798639236b591448ba9d394b7eee8eeffbd0718abf8c72e4b7d8",
+  "runs": [
+    {
+      "mode": "upper_left",
+      "samples": 221,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 1806
+    },
+    {
+      "mode": "upper_right",
+      "samples": 221,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 1802
+    },
+    {
+      "mode": "upper_both",
+      "samples": 221,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 3608
+    },
+    {
+      "mode": "drawer_middle",
+      "samples": 101,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 713
+    },
+    {
+      "mode": "drawer_lower",
+      "samples": 101,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 1328
+    },
+    {
+      "mode": "tray_lower",
+      "samples": 101,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 533
+    }
+  ],
+  "total_samples": 966,
+  "surface_crossings": [],
+  "maximum_vertex_step_mm": 4.04787642161387,
+  "continuous_physical_sweep_certified": false,
+  "installation_approval": false,
+  "scope": "Dense sampled visible mesh surfaces versus selected fixed case/liners/shelves. Excludes intended slide/hinge/seal contacts, door-to-door and drawer-to-drawer pairs, volumetric containment and unsampled times. No manufacturer path certification."
+}

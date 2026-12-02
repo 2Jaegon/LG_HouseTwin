@@ -1,13 +1,15 @@
-# D646GBB041.CKOR - source/reference review saved WIP
+# D646GBB041.CKOR - full source/GLB saved, actual browser review WIP
 
-Active requested model: D646 only. Existing T876 and other model files preserved.
-Original28 bodies /130 CAD history and28 Blender meshes opened without overwriting baseline.
-Own exact gallery13 images, MFL05869105 and D646 installation diagrams reviewed.
-Official914x1860x709mm; excluding rear handles698mm; upper110 degrees only.
-Exactly two upper rotation doors plus two full-width sliding drawers; no MagicSpace/KnockOn.
-Current guide upper/middle gap47mm (baseline42), middle top863mm, lower gap42mm.
-Next: modify own originals, hollow compartments, add shelves/liners/baskets and drawer baskets/rails.
-Keep hidden compound-hinge law and actual runner travel visualization-only.
-Guide annotations135/442/400 are not a continuous swept volume or universal fit rule.
-Actual cabinet door/drawer interference must remain needs_verification for all side-cabinet positions.
-No production deployment or common catalog modifications.
+Original28 bodies and130 CAD history retained.225 shared solids+4 editable texts;229 GLB meshes;11 clips.
+F3D/STEP/BLEND saved/reopened; final four GLBs reimported for comparison renders.
+966 sampled upper-door and drawer cases have no selected fixed-surface crossings; not a continuous physical sweep proof.
+Only upper0..110 degrees is an official door limit. Compound numeric path and all runner lengths remain visualization estimates.
+Main structure: two upper hinged doors + middle/lower sliding drawers, seven translation nodes including lower tray.
+One-stage shelf slide; no MagicSpace or KnockOn. Official709mm total versus698mm excluding rear handles.
+Local T876 remains unchanged. No common catalog or production deployment changes.
+Next: open http://127.0.0.1:8769/tools/modeling/viewer/d646.html and run27-step screen sequence,
+fixed top0/45/90/110, per-door/drawer controls and three side-cabinet examples.
+Local D646 installation module must keep door_and_drawer_sweep/overall needs_verification.
+Finish frozen scores, final review record and D646 handoff archive; commit/push each stage to origin/jiyeonson.
+Future engineering evidence: exact D646 compound-hinge plan/top-view video, maximum door/handle side projection,
+and actual middle/lower runner travel with installation datums.

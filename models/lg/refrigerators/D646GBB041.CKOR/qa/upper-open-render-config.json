@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/D646GBB041-upper-open.glb",
+  "source_sha256": "32e15cff9b8b6a249e1f60c2d7b85731fd94b9ae95638e0c1bf995fcfd21c9ad",
+  "source_file_unchanged_during_render": true,
+  "views": [
+    "upper-open-front",
+    "upper-open-threequarter"
+  ],
+  "samples": 32,
+  "resolution": [
+    640,
+    640
+  ],
+  "lighting": "neutral world and4 comparison area lights, no baked product light",
+  "exposure": -0.25
+}

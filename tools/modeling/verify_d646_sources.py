@@ -23,6 +23,9 @@ def blend():
   if d['parent']:assert bpy.data.objects[id].parent.name==d['parent']
  for p2 in q['parts']:
   if p2['parent']:assert bpy.data.objects[p2['id']].parent.name==p2['parent']
+ for id,d in q['drawers'].items():
+  for name in d['baseline']:assert bpy.data.objects[name].parent.name==id
+  if d['parent']:assert bpy.data.objects[id].parent.name==d['parent']
  assert len(bpy.data.actions)==q['clip_count'];v=bpy.data.objects['Upper-1Panel'].data.vertices[0];old=v.co.copy();v.co.x+=.001;assert abs(v.co.x-old.x-.001)<1e-6;v.co=old
  write('blend-reopen.json',dict(passed=True,stage=q['stage'],source_sha256=sha(p),shared_parts_checked=len(want),bounds_tolerance_mm=.05,vertex_edit_revert=True,source_action_count=len(bpy.data.actions),editable_graphics=sum(o.type=='FONT' for o in bpy.data.objects),source_overwritten=False))
 if __name__=='__main__':blend()

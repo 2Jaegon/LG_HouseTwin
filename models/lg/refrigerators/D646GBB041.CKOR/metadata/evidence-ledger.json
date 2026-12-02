@@ -198,5 +198,102 @@
     "model_specific_continuous_sweep_verified": false
   },
   "related_model_reference": [],
-  "no_other_model_rule_transfer": true
+  "no_other_model_rule_transfer": true,
+  "visualization_values": {
+    "door_upper_left": {
+      "inward_mm": 28,
+      "forward_mm": 24,
+      "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+      "source": "metadata/parts-motion.json#/hinges/door_upper_left",
+      "pivot_CAD_mm": [
+        -418.5,
+        -336.5,
+        910
+      ],
+      "closed_position_GLB_m": [
+        -0.41850000619888306,
+        0.9100000262260437,
+        0.33650001883506775
+      ],
+      "category": "visualization_estimate",
+      "not_reverse_fitted_to_guide_annotations": true
+    },
+    "door_upper_right": {
+      "inward_mm": 28,
+      "forward_mm": 24,
+      "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+      "source": "metadata/parts-motion.json#/hinges/door_upper_right",
+      "pivot_CAD_mm": [
+        418.5,
+        -336.5,
+        910
+      ],
+      "closed_position_GLB_m": [
+        0.41850000619888306,
+        0.9100000262260437,
+        0.33650001883506775
+      ],
+      "category": "visualization_estimate",
+      "not_reverse_fitted_to_guide_annotations": true
+    },
+    "drawer_middle": {
+      "travel_mm": 380,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_middle",
+      "photo_pose_fraction": 0.55
+    },
+    "drawer_lower": {
+      "travel_mm": 390,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_lower",
+      "photo_pose_fraction": 1
+    },
+    "drawer_veg_left": {
+      "travel_mm": 200,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_veg_left"
+    },
+    "drawer_veg_right": {
+      "travel_mm": 200,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_veg_right"
+    },
+    "drawer_fresh_left": {
+      "travel_mm": 170,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_fresh_left"
+    },
+    "drawer_fresh_right": {
+      "travel_mm": 170,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_fresh_right"
+    },
+    "tray_lower": {
+      "travel_mm": 180,
+      "official_travel_mm": null,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/tray_lower"
+    },
+    "mullion": {
+      "node": "mullion_fold",
+      "fold_deg": 70,
+      "status": "visualization estimate",
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/mullion"
+    },
+    "folding_shelf": {
+      "node": "fold_shelf",
+      "slide_mm": 210,
+      "stages": 1,
+      "status": "manual one-stage motion; distance visualization estimate",
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/folding_shelf"
+    }
+  }
 }

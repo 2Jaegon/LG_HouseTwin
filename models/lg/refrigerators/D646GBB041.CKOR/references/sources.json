@@ -286,53 +286,157 @@
   "online_selected": [
     {
       "path": "references/manual/online/topics/topic_14.html",
-      "sha256": "f9073ae15bf4ef95f4bf049f6fe1545b4d639010a6a0a08add00da610ee0921b",
-      "assets": []
+      "sha256": "2deb7bc08e6c58b0a76c0ef77a4d7ce214d4b055700517046e1ee44ae7662db4",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00107148_r2/upgrade_01.svg",
+          "sha256": "35d45815b073d9510d26edb58123cd3ff2f0a871da014bc983cdf0d4c5c2ed45"
+        }
+      ],
+      "original_sha256": "f9073ae15bf4ef95f4bf049f6fe1545b4d639010a6a0a08add00da610ee0921b"
     },
     {
       "path": "references/manual/online/topics/topic_15.html",
-      "sha256": "756ffc089f182ce6017e55102c80f422f2edf2b63c7a18997857070b814fcde1",
-      "assets": []
+      "sha256": "4345dedbb2ea54565e5599c928f88c23ba502ecb6c8d5bb116a25dee8a4789f4",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00210439_r1/exterior.svg",
+          "sha256": "43656732d14a6f7a60d5676e8fc7c80efdb0b97bafcec23035ea96634b1993c5"
+        }
+      ],
+      "original_sha256": "756ffc089f182ce6017e55102c80f422f2edf2b63c7a18997857070b814fcde1"
     },
     {
       "path": "references/manual/online/topics/topic_25.html",
-      "sha256": "c83b0c69a4f7ff244e13a04def6fdd1ac61588283e3bbd22ea545a0824d73222",
-      "assets": []
+      "sha256": "f43cf0e93eb6f8c64d563e047d893e7a4c826529048eae662e9e36668cde57fe",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_02.svg",
+          "sha256": "cd0e44bb3efdc14f20ceec785bd401ee418f5b6bccc1dd3a9449bf6d3f741e05"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_01.svg",
+          "sha256": "41d3c0924c65041f0c8b27d0a313e0eab662c8dbb20f0fe346d0024acc4b8c7a"
+        }
+      ],
+      "original_sha256": "c83b0c69a4f7ff244e13a04def6fdd1ac61588283e3bbd22ea545a0824d73222"
     },
     {
       "path": "references/manual/online/topics/topic_27.html",
-      "sha256": "eb486beb27949346c63bab413f1e99a82b6d056928dcca039ae7af8b6cbde321",
-      "assets": []
+      "sha256": "7cabac79e79cdfa03220fa12366290cd9f159796f25c8f99c0c9301e70c17723",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_1.svg",
+          "sha256": "f9931564fa14850fbe9639ddbfa56b9475a614701bb7b08837b992138b5aa91e"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_2.svg",
+          "sha256": "4c7eff135842dde57bcb1c554bd85b208a38613207a5e368b4de23fa3842a617"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_3.svg",
+          "sha256": "c5fbe701655f26d0eb7dba81d5d0669cd8f0559ebe425fc446a69b74fa67367d"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202948_r3/4_4.svg",
+          "sha256": "c15dad8f5d3b5556e828706e3f968e2dcd31c68cdd2fb205d1f4bbce3b2fd16a"
+        }
+      ],
+      "original_sha256": "eb486beb27949346c63bab413f1e99a82b6d056928dcca039ae7af8b6cbde321"
     },
     {
       "path": "references/manual/online/topics/topic_28.html",
-      "sha256": "71f2e024a394c45098b45c34efc2183554c661447f54aace703a4f660482bb1b",
-      "assets": []
+      "sha256": "953623778ab3fc605352258c454ed990cabe6dc75afc6d725f3d059fb1c7eb5f",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202952_r1/5_1.svg",
+          "sha256": "d387fb202df697d1bfd9eaccce0dddc43b92807f36f7949e19005e83fe5762b6"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202952_r1/5_2.svg",
+          "sha256": "857cecab483d748fb26e5e9b8b757a90b63b53f1ca96cb1bda659597bc240386"
+        }
+      ],
+      "original_sha256": "71f2e024a394c45098b45c34efc2183554c661447f54aace703a4f660482bb1b"
     },
     {
       "path": "references/manual/online/topics/topic_30.html",
-      "sha256": "ce2c355c3db20a878cd0745cd4fdf606aa3703926681672a531ac312567cd6b6",
-      "assets": []
+      "sha256": "e17f6c0d2b1d22953052ee6c37da179900fc5671672132c956a7f4b9a9b0ab45",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202955_r1/6_1.svg",
+          "sha256": "7ed49749653f6eb3f8a9b0281a43f950e5c1821018b88fb251b62193787e152f"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202955_r1/6_2.svg",
+          "sha256": "52551d87a082117b0c2b5c348d7e158d1bf6f8e30c69ccf652130e94d60a069b"
+        }
+      ],
+      "original_sha256": "ce2c355c3db20a878cd0745cd4fdf606aa3703926681672a531ac312567cd6b6"
     },
     {
       "path": "references/manual/online/topics/topic_32.html",
-      "sha256": "0abf7314add15dac4661215fef38231265f5147a8a30a7ced2b650a34da9995a",
-      "assets": []
+      "sha256": "989230682ab924af26bc4be1813c346fe6c3fb78d4bd4cec5ae0663f0cae6ab8",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00212841_r1/middle_shelf_disassembly_1.svg",
+          "sha256": "b2ced8747f1660dd473f2cf7b484bbd7401899838dac97ed6b5cb5c50daf1f13"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00212841_r1/middle_shelf_disassembly_2.svg",
+          "sha256": "975138d8e5f4d5aae592f9ac23e64f9102b2de1379ae0674b671f3a7ac684f7b"
+        }
+      ],
+      "original_sha256": "0abf7314add15dac4661215fef38231265f5147a8a30a7ced2b650a34da9995a"
     },
     {
       "path": "references/manual/online/topics/topic_33.html",
-      "sha256": "6fd52527e7090210176713ab339de5cd8918fcacf0c5fc2fc0525a498b6253c9",
-      "assets": []
+      "sha256": "2eb3fc95e94b7c4a102e51aa1874c67cea5784de5889d148e7d80c3de9742752",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00212842_r1/16_1.svg",
+          "sha256": "d281b9376ba86990afb5bbb9f13449484f86dcdff02c135b9eff03abfafaeb20"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00212842_r1/16_2.svg",
+          "sha256": "c99115bffe235412941afad07892400ded80cbb0c1a54c2f7a397d353278a1b8"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00212842_r1/16_4.svg",
+          "sha256": "97e615721fca9fd7f379632b90e2ebf6a349f97640e54b894fe579258f004fea"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00212842_r1/lower_shelf_disassembly_5.svg",
+          "sha256": "5d4734cd52b45b15a2a1e626e701d522dba54c0c668802a8b7b250dc7bc69c26"
+        }
+      ],
+      "original_sha256": "6fd52527e7090210176713ab339de5cd8918fcacf0c5fc2fc0525a498b6253c9"
     },
     {
       "path": "references/manual/online/topics/topic_42.html",
-      "sha256": "e2c6d6867fb86f2626b9b09abec052e6ce7f7f89101a4486a02d937f88704c35",
-      "assets": []
+      "sha256": "851cc13b0e8e80ce7941e0e8891f8b4ccd717270ec611c6539e402a279e3a6e8",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00211777_r3/dimensions.svg",
+          "sha256": "20354347fd146a743b60e8a5d29e0664085585d2311e95589d480a29894c20e7"
+        }
+      ],
+      "original_sha256": "e2c6d6867fb86f2626b9b09abec052e6ce7f7f89101a4486a02d937f88704c35"
     },
     {
       "path": "references/manual/online/topics/topic_43.html",
-      "sha256": "fd1f52eef74579506f74f8744fe547833c962ca20ccbde391957fb694f4f9e2e",
-      "assets": []
+      "sha256": "71e7682fcc377b27641b0184f387de93d7324dedc6a30ee18f8a1c3ab95986b9",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00190675_r1/installation_01.svg",
+          "sha256": "f61b520f193edd9aeb07e0c242431032db325dce7af74c7c8e75984c3478ecdd"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00190675_r1/installation_02.svg",
+          "sha256": "aa389699ce10cb76670841b5eb36c83f9d7b0034d6335b4baa3a485b426dd64f"
+        }
+      ],
+      "original_sha256": "fd1f52eef74579506f74f8744fe547833c962ca20ccbde391957fb694f4f9e2e"
     }
   ],
   "installation_guide": [
@@ -368,5 +472,12 @@
     "automatic ice maker"
   ],
   "support_page_live_browse_status": "web parser unavailable; exact support linkage retained in intake-reference-index and baseline metadata",
-  "engineering_motion_proof_found": false
+  "engineering_motion_proof_found": false,
+  "current_manual_download_check": {
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+    "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+    "local_reference_matches_current_download": true,
+    "date": "2026-12-02"
+  },
+  "current_D646_01_differs_from_legacy_hash": true
 }
