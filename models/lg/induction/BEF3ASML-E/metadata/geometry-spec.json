@@ -1,0 +1,366 @@
+{
+ "family_id": "BEF3ASML-E",
+ "shape_class": "B2 검정 575×515 와이드존 프레임리스 (targets.json shape_classes). BEI3ASML-OE 형상(매트라인, 유리 한 장)을 다시 쓴다. 유리 모서리 반경·화구 표시·WIDE 아이콘만 이 SKU 사진값",
+ "units": "mm",
+ "cad_axes": "Fusion: X 오른쪽, Y 뒤(+Y), Z 위. 정면(조작부 쪽) = -Y",
+ "origin": "조리대 접촉면(상판 윗면 높이)에서 유리 바깥 테두리의 가운데. z=0 이 조리대 윗면",
+ "front": "-Y (조작부 쪽)",
+ "basis_legend": {
+  "official": "LG 공식 수치",
+  "derived": "공식 수치끼리 계산",
+  "photo_estimate": "공식 사진에서 비율로 잰 추정값. 타공·설치 판정에 쓰지 않는다",
+  "assumption": "근거 없음. 화면용 가정"
+ },
+ "glass_layout": "이음선 없는 검은 유리 한 장 (CeramicGlass 하나가 575×515 전체). control_glass_depth·control_seam_depth 를 두지 않아 fusion_build.py 가 ControlGlass·ControlSeam 을 만들지 않는다. 근거: M910 #topic_17 그림 t_00152697_r15/black_flex_glass.svg(BEF3AMB**·BEF3ASM***·BEF3AB**** 칸), 공식 사진 BEF3ASMLE m01(BEF3ASMLOE m01 과 같은 파일)에 조작부 경계선·색 띠 없음, PDP 본문 '프레임리스'",
+ "parts": {
+  "glass_outer": {
+   "w": 575,
+   "d": 515,
+   "basis": "official",
+   "src": "M910 #topic_34 BEF3AMB**·BEF3ASM***(BEF3AS**O*제외) 칸과 BEF3AS**O* 칸 '제품: 575 (W) x 515 (D) x 59 (H)', M910 #topic_9 표 b 515 mm·c 575 mm(BEF3AMB**·BEF3ASM***·BEF3AB**** 칸), PDP 사양표 '제품 크기' 575 x 59 x 515 (두 SKU)",
+   "check": "공식 사진 BEF3ASMLE m01 에서 유리 외곽 px 비 폭/깊이 = 1.119 (575/515 = 1.117)"
+  },
+  "glass_thickness_above_counter": {
+   "t": 4,
+   "basis": "derived",
+   "src": "높이 59 − 매립 깊이 55 (M910 #topic_9 'a 59 mm (제품 매립 깊이 : 55 mm)')"
+  },
+  "glass_corner_radius": {
+   "r": 9.5,
+   "basis": "photo_estimate",
+   "src": "공식 치수 없음. BEI3ASML-OE(R9.0, 같은 매트라인)에서 출발해 이 SKU 사진으로 다시 잼(2026-12-03): 공식 사진 BEF3ASMLE m01 과 BEI3ASMLOE m01 은 유리 외곽 px/mm 가 2.148·2.144 로 같은 구도라 같은 방법(외곽 안쪽 픽셀 수에 원호 최소제곱, 흰 배경 대비 차 > 24·60·120)으로 바로 비교했다: BEF3ASMLE 12.5·13.2·15.5 mm, BEI3ASMLOE 10.6·12.4·14.5 mm(이 측정법 값, 같은 방법 BEI3AMBLOE 6.3·6.6·7.2). 임계값 60·120 에서 1.065·1.07배, 24 에서 1.18배(아래 두 모서리 그림자 영향)라 1.07배로 보고 9.0 × 1.07 ≈ 9.6 → 9.5 mm. BEI3ASML-OE 의 범위 8~11 mm 안이다. fusion_build.py 가 유리 네 세로 모서리를 이 반경으로 둥글린다(외곽 575×515 는 그대로)"
+  },
+  "lower_body": {
+   "w": 550,
+   "d": 470,
+   "h": 55,
+   "basis": "official",
+   "src": "M910 #topic_34 BEF3AMB**·BEF3ASM***·BEF3AS**O* 칸 '제품 매입 치수: 550 (W) × 470 (D) × 55 (H)' (BEI3ASML-OE 와 같은 값)"
+  },
+  "lower_body_offset": {
+   "x": 0,
+   "y": 0,
+   "basis": "assumption",
+   "src": "공식 위치 없음. BEI3AN-E 와 같게 가운데로 둠 (유리가 본체보다 사방 12.5·22.5 mm 큼)"
+  },
+  "front_clips": {
+   "x": [
+    -230,
+    230
+   ],
+   "w": 12,
+   "d": 3,
+   "h": 6,
+   "z_top": -2,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3QH-E·BEI3ASML-OE 와 같음). BEF3ASMLE m05 정면 사진(BEF3ASMLOE m06 과 같은 파일)에서 같은 위치에 보임(눈 비교, 따로 재지 않음)"
+  },
+  "burner_marks": {
+   "layout": "wide_zone",
+   "wide_zone_lines": {
+    "x0": -254.0,
+    "x1": -38.0,
+    "y_from_back": [
+     37.3,
+     214.9,
+     392.5
+    ],
+    "mark_len": 216.0,
+    "tick": null,
+    "note": "WIDE 구역 경계 가로선 3줄(가운데 세로선 없음). 선 간격 177.6·177.6 mm, 길이 216.0 mm (공식 WIDE 버너 22 cm × 18 cm 보다 1~2% 짧게 찍혀 있음, 사진 그대로 씀)",
+    "raw_measured": {
+     "x": [
+      33.5,
+      249.5
+     ],
+     "y_from_back": [
+      37.71,
+      215.87,
+      393.98
+     ],
+     "coords": "유리 왼쪽 끝·뒤 끝 기준 mm(보정 전, 반값 경계·행 무게중심)"
+    }
+   },
+   "wide_rear": {
+    "x": -145.9,
+    "y_from_back": 123.0,
+    "cross_mm": 13.2,
+    "size_cm": "22 × 18 (가로 × 세로)",
+    "power_w": "BEF3ASMLE 1400 / 2200(터보), BEF3ASMLOE 1400 (M910 #topic_17·#topic_34)",
+    "note": "+ 표시(가로선 13.2 mm 이어짐, 세로선은 가로선 ±1.3 mm 비우고 ±6.3 mm). 구역 경계선 가운데(126.1)보다 약 3 mm 뒤. 사진 원값 x 141.6·y 123.6"
+   },
+   "wide_front": {
+    "x": -145.9,
+    "y_from_back": 306.9,
+    "cross_mm": 13.2,
+    "size_cm": "22 × 18 (가로 × 세로)",
+    "power_w": "BEF3ASMLE 1400 / 2200(터보), BEF3ASMLOE 1400",
+    "note": "구역 경계선 가운데(303.7)보다 약 3 mm 앞. 사진 원값 x 141.6·y 308.1"
+   },
+   "wide_zone": {
+    "size_cm": "22 × 36 (가로 × 세로) = 전면 + 후면",
+    "power_w": "BEF3ASMLE 2800 / 3400(터보), BEF3ASMLOE 2800"
+   },
+   "right": {
+    "x": 145.5,
+    "y_from_back": 214.9,
+    "mark_len": 180.0,
+    "diameter_cm": 18,
+    "power_w": "2000 / 3400(터보) (두 SKU 같음, M910 #topic_17 'BEF3A*****')",
+    "note": "가로선 + 가로선과 떨어진 위·아래 세로선(BEI3ASML-OE 와 같은 모양). 선 길이 180.0 mm 가 공식 직경 18 cm 와 맞음. 사진 원값 x 343.0~523.0·y 215.9, 세로선 x 433.1"
+   },
+   "tick": {
+    "half_len": 6.3,
+    "gap_half": 1.3,
+    "note": "BEI3ASML-OE 와 같은 세로선 모양(같은 측정법으로 사진 세로선 전체 길이 13.5~13.75 mm, BEI3ASMLOE 사진 13.5 mm). 선 굵기 약 0.6 mm"
+   },
+   "basis": "photo_estimate",
+   "src": "공식 사진 BEF3ASMLE large-m01(BEF3ASMLOE large-m01 과 바이트 동일) 을 유리 외곽 기준 4 px/mm 로 맞춘 뒤(px/mm 2.148, 깊이 514.0 mm) 선 방향 평균 단면의 반값 경계·행 무게중심으로 잼(2026-12-03). 같은 방법으로 BEI3ASMLOE m01 을 재면 BEI3ASML-OE 인쇄값과 x 0.1 mm 안·y 는 +0.9~1.5 mm(사진 쪽이 아래)라 y_print = 0.9969 × y_photo − 0.52 로 맞추고, 두 사진 전체 조작부 상호상관 이동(BEF 가 0.25 mm 위)을 더해 인쇄 좌표로 옮겼다. 화구 크기·화력은 공식: M910 #topic_17 각 부 명칭(BEF3AMB**·BEF3ASM***·BEF3AB**** 칸 b·c WIDE 후면·전면 22 cm × 18 cm, b + c WIDE ZONE 22 cm × 36 cm, d 우측 직경 18 cm), #topic_34 정격 소비 전력. 화구 위치는 공식 치수 없음",
+   "check": "BEF3ANHL-E(580×520) 와이드존 값(x -254.0~-38.2·+ -145.8·우 145.8)과 x 가 0.4 mm 안에서 비슷하고, y 는 유리 깊이가 5 mm 작아 다름",
+   "print_coords": "인쇄 좌표(유리 왼쪽 끝 기준) = x + 287.5",
+   "differs_from": "BEI3ASML-OE 원형 3구(15·18·21 cm) 표시선과 다름"
+  },
+  "warning_label": {
+   "x0": 190.1,
+   "x1": 267.9,
+   "y_from_back0": 20.1,
+   "y_from_back1": 28.5,
+   "basis": "photo_estimate",
+   "text": "잔열표시 경고 문구 2줄 + 경고 삼각형",
+   "src": "BEI3ASML-OE 값 그대로. BEF3ASMLE m01 과 BEI3ASMLOE m01 의 경고 문구 영역 상호상관 이동 x 0.25·y 0 mm"
+  },
+  "maker_mark": {
+   "modeled": false,
+   "per_sku": {
+    "BEF3ASMLE": "SCHOTT CERAN® (두 줄, x 20~42·y 20~28)",
+    "BEF3ASMLOE": "SCHOTT CERAN® (BEF3ASMLE 와 같은 사진)"
+   },
+   "basis": "photo_estimate",
+   "src": "BEF3ASMLE m01 왼쪽 위 모서리(2026-12-03, BEI3ASMLOE 와 위치 같음, 상호상관 이동 0.25 mm). BEI3QH-E·BEI3ASML-OE 처럼 유리 제작사 마크는 인쇄에 넣지 않았다. 외관 감점 사유로 기록"
+  },
+  "control_print": {
+   "layout": "검은 유리 조작부: BEI3ASML-OE 배치(끓음 알림 블록 포함) 그대로 + 첫 선택 상자 왼쪽에 WIDE 선택 아이콘(상자 + 왼쪽 위·아래 점 2개 + 'WIDE' 글자 + 빨간 표시등)",
+   "positions_print_mm": {
+    "lg_symbol": [
+     26.6,
+     488.0,
+     "지름 약 14"
+    ],
+    "lg_text": [
+     44.2,
+     488.1,
+     "폭 약 15·높이 약 9"
+    ],
+    "power_text": [
+     155.0,
+     472.3
+    ],
+    "power_led": [
+     155.0,
+     464.6
+    ],
+    "select_boxes_x": [
+     202.2,
+     230.8,
+     259.1
+    ],
+    "select_boxes_y": 452.8,
+    "select_box_mm": 7.0,
+    "select_box_dots": [
+     [
+      200.6,
+      451.3
+     ],
+     [
+      229.2,
+      454.4
+     ],
+     [
+      260.5,
+      453.0
+     ]
+    ],
+    "select_leds_y": 444.8,
+    "seg_digits_x": [
+     214.0,
+     242.6,
+     271.3
+    ],
+    "seg_digits_y": 450.8,
+    "scale_lines_y": [
+     466.5,
+     478.2
+    ],
+    "scale_lines_x": [
+     178.9,
+     361.7
+    ],
+    "scale_digits": "0~9 가운데 x 184.8 부터 17.02 mm 간격, y 472.4. 터보 x 354.5",
+    "timer": "글자 x 374.8·y 472.5, 빨간 '10' x 373.1·379.1·y 450.8",
+    "auto_pause_x": 398.1,
+    "lock_wifi_x": 420.4,
+    "right_leds": "x 398.2·421.5, y 444.8·464.6",
+    "thinq": [
+     547.6,
+     492.6
+    ],
+    "boil_alert": {
+     "title": [
+      317.5,
+      433.3,
+      "'끓음 알림' 글자 x 310.4~324.6·높이 약 3.8"
+     ],
+     "subtitle": [
+      317.45,
+      437.5,
+      "'(뚜껑 열고 사용)' 글자 x 307.7~327.2"
+     ],
+     "line": [
+      [
+       294.5,
+       340.2
+      ],
+      440.3
+     ],
+     "leds_x": [
+      300.3,
+      317.3,
+      334.3
+     ],
+     "leds_y": 444.0,
+     "labels": [
+      [
+       300.3,
+       "0.5L"
+      ],
+      [
+       317.2,
+       "1.0L"
+      ],
+      [
+       334.5,
+       "1.5L"
+      ]
+     ],
+     "labels_y": 452.15,
+     "note": "BEI3ASMLOE m01 측정값(AMBLOE 는 0.99배 맞춤 후 같음)에서 이웃 요소(선택 표시등·상자)로 잰 사진→인쇄 차이 y -1.0 mm 를 뺀 값. 표시등은 다른 표시등처럼 켜진 빨강"
+    },
+    "wide_icon": {
+     "box": [
+      185.2,
+      452.0,
+      "상자 7.0 mm, 선택 상자와 같은 높이"
+     ],
+     "dots": [
+      [
+       183.75,
+       450.4
+      ],
+      [
+       183.75,
+       453.6
+      ],
+      "지름 2.3"
+     ],
+     "led": [
+      184.9,
+      444.0
+     ],
+     "text": [
+      185.2,
+      458.0,
+      "'WIDE' 글자 높이 약 2.25 (글꼴 2.7, 시험 인쇄를 같은 방법으로 재 0.5L 글자 대비 크기·위치 맞춤)"
+     ],
+     "note": "WIDE 표시등이 첫 선택 상자 표시등보다 17.0 mm 왼쪽(사진 185.1 / 202.1), 상자 가운데도 약 16.9 mm 왼쪽 → 선택 상자 x 202.2 − 17.0. 점·글자는 확대 사진에서 상자 가운데 기준 x −1.45·y ∓1.6, 글자 +6.5 mm 아래(0.5L 글자와 같은 글꼴 보정)"
+    }
+   },
+   "check": "BEF3ASMLE m01 과 BEI3ASMLOE m01 을 같은 4 px/mm 로 맞춰 영역별 2차원 상호상관: 조작부(WIDE 제외) x 0·y −0.25, LG 로고 0.25·−0.25, 전원 0·−0.25, ThinQ −0.25·−0.25, 경고 문구 −0.25·0, 끓음 알림 0·−0.25 mm(상관 0.88~0.95) → WIDE 아이콘 말고는 BEI3ASML-OE 인쇄와 같은 위치. 인쇄 대비(99백분위 − 중앙값) 눈금 33/32·타이머 50/50·경고 45/42·ThinQ 45/42, 우측 표시선 38/34, 유리 네 곳 중앙값 [48,71,31,40] 두 사진 같음",
+   "led_note": "7세그먼트·표시등은 공식 사진에서 켜진 빨강으로 보인다. 사진과 맞추려고 빨강으로 인쇄했다(실물은 꺼지면 보이지 않을 수 있음, 확인 안 함)",
+   "basis": "photo_estimate",
+   "src": "공식 사진 BEF3ASMLE large-m01 (2026-12-03). 나머지 배치는 BEI3ASML-OE 값. 인쇄 좌표 = 유리 왼쪽 끝·뒤 끝 기준 mm. WIDE 버튼은 M910 각 부 명칭",
+   "colors": "글자·선 회색 RGB 60 (로고 63), 7세그먼트·표시등 빨강 [185,50,56]. 회색은 BEI3ASML-OE 값(같은 매트라인, 사진 인쇄 대비 같음, prints/BEF3ASML-E.py)"
+  },
+  "side_vents": {
+   "sides": [
+    "right",
+    "left"
+   ],
+   "groups": [
+    {
+     "y_center": -85,
+     "slots": 13
+    },
+    {
+     "y_center": 105,
+     "slots": 10
+    }
+   ],
+   "slot_w": 5,
+   "slot_h": 14,
+   "pitch": 12.5,
+   "z_center": -30,
+   "depth": 20,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3QH-E·BEI3ASML-OE 와 같음). BEF3ASMLE m04 옆 사진에서 묶음 2개·같은 배치로 보임(눈 비교). 본체가 공식 550×470×55 로 같다"
+  },
+  "screws": {
+   "size": [
+    3,
+    1.2,
+    3
+   ],
+   "z_center": -4.5,
+   "front_x": [
+    -250,
+    0,
+    250
+   ],
+   "side_y": [
+    -200,
+    200
+   ],
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ASML-OE 와 같음)"
+  }
+ },
+ "check_bodies": {
+  "Check_Cutout": {
+   "w": 560,
+   "d": 480,
+   "z0": -65,
+   "z1": 0,
+   "basis": "official",
+   "src": "M910 #topic_34 '매입절취 : 560 (W) × 480 (D) × 65 (H)', #topic_9 e 65 mm (BEF3A***** 칸)"
+  },
+  "Check_UnderClearance": {
+   "w": 550,
+   "d": 470,
+   "z0": -65,
+   "z1": -55,
+   "basis": "official",
+   "src": "제품 바닥~받침판 10 이상 (M910 #topic_9 d 10 mm, BEF3A***** 칸)"
+  },
+  "Check_WallClearance": {
+   "w": 675,
+   "d": 615,
+   "z0": 0,
+   "z1": 0.5,
+   "basis": "official",
+   "src": "앞·옆·뒤 벽에서 50 이상 (575+2x50, 515+2x50) (M910 #topic_9)"
+  },
+  "Check_HoodClearance": {
+   "w": 575,
+   "d": 515,
+   "z0": 4,
+   "z1": 604,
+   "basis": "official",
+   "src": "제품 윗면~후드 600 이상 (M910 #topic_11)"
+  }
+ },
+ "derived_from": {
+  "family": "BEI3ASML-OE (유리 외형·한 장 유리·본체·고정 부품·환기구·나사·높이·타공·조작부 인쇄·매트라인 재질·인쇄 회색 그대로). 화구 표시를 와이드존으로 바꾸고 WIDE 아이콘을 더함. 유리 모서리 반경만 이 SKU 사진값",
+  "wide_zone_print": "BEF3ANHL-E 와이드존 표시 방식(경계선 3줄 + 전·후면 + 표시 + 우측 18 cm, 조작부 WIDE 아이콘), 위치는 이 SKU 사진으로 새로 잼",
+  "one_model": "두 SKU(BEF3ASMLE·BEF3ASMLOE)는 공용 GLB 하나(variant 2개). 공식 사진 m01·m03~m05 가 두 SKU 에서 바이트 동일(ASMLOE 는 m02 치수 그림이 하나 더 있어 번호가 하나씩 밀림), PDP 글라스·색상(매트라인 글라스·무광블랙)·크기·타공 같음, 설명서 규격표 차이는 WIDE 터보 유무뿐 → 모서리·인쇄·재질이 같아 나누지 않음",
+  "note": "설명서가 BEI3ASML-OE(M909)와 달리 M910 이지만 해당 칸 값(외형 575×515×59·매입 550×470×55·타공 560×480×65·d 10·e 65·케이스 AA)이 같다"
+ }
+}
