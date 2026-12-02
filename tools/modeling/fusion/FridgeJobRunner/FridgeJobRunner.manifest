@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "LG HouseTwin modeling",
+  "description": {"": "Run repository-local refrigerator CAD jobs and record explicit results."},
+  "supportedOS": "windows",
+  "runOnStartup": false
+}

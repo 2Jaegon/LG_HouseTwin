@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "branch": "jiyeonson",
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
@@ -668,6 +668,22 @@
         }
       ],
       "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json"
+    },
+    "T876MEE1H1.CKOR": {
+      "status": "original_reference_intake_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Exact official page and own preserved sources acquired; detailed review pending",
+      "remaining": [
+        "Freeze exact-photo criteria before revision",
+        "Revise closed exterior and SKU-specific interior/motion",
+        "Save editable sources/actual GLBs; compare and exercise actual r160",
+        "Individual/aggregate ZIP"
+      ]
     }
   },
   "active_model": "B103S14.AKOR",
@@ -678,5 +694,6 @@
     "aggregate_manifest": "docs/modeling/aggregate-package.json",
     "include_pending_UI_models_with_explicit_status": true,
     "exclude_input_baseline_full_ZIP_cache_auto_backups": true
-  }
+  },
+  "active_priority_batch": "docs/modeling/priority-20261202.json"
 }

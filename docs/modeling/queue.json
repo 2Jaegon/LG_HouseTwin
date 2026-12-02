@@ -3,9 +3,25 @@
   "candidate_count": 247,
   "not_full_current_LG_catalog": true,
   "priority": [
-    "G646GBB341.AKOR",
-    "M876GBB582",
-    "P606GBB092"
+    "T876MEE1H1.CKOR",
+    "D646GBB041.CKOR",
+    "G646GBB031.AKOR",
+    "G646GBB021.AKOR",
+    "G646MEE021.AKOR",
+    "D646MEE021.CKOR",
+    "H876GBB111.CKOR",
+    "Q405MEE131.AKOR",
+    "S836MDS002.CKOR",
+    "T876MEE012.CKOR",
+    "T876MQQ1H1.CKOR",
+    "H876GBB011.CKOR",
+    "Q405MEE133.AKOR",
+    "D646SLL041.CKOR",
+    "S834MEE111.CKOR",
+    "M876GBB231.AKOR",
+    "S836MEE022.CKOR",
+    "M616GBB0M1.AKOR",
+    "T873MEE111.CKOR"
   ],
   "items": [
     {
@@ -2962,5 +2978,6 @@
       ],
       "status": "not_started"
     }
-  ]
+  ],
+  "priority_request_date": "2026-12-02"
 }

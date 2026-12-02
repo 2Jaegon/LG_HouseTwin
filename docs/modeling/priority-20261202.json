@@ -1,0 +1,5568 @@
+{
+  "requested": "2026-12-02",
+  "existing_handoff": "G646GBB341.AKOR",
+  "selected_models": 19,
+  "order": [
+    "T876MEE1H1",
+    "D646GBB041",
+    "G646GBB031",
+    "G646GBB021",
+    "G646MEE021",
+    "D646MEE021",
+    "H876GBB111",
+    "Q405MEE131",
+    "S836MDS002",
+    "T876MEE012",
+    "T876MQQ1H1",
+    "H876GBB011",
+    "Q405MEE133",
+    "D646SLL041",
+    "S834MEE111",
+    "M876GBB231",
+    "S836MEE022",
+    "M616GBB0M1",
+    "T873MEE111"
+  ],
+  "items": [
+    {
+      "priority": 1,
+      "model": "T876MEE1H1",
+      "sku": "T876MEE1H1.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "870"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "503"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "146"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "매직스페이스"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HU071871-22012"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-T876MEE1H12603"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "43.7"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+      "official_snapshot_sha256": "75466650d47a69f060d23ab43eeda2afda11edeff93b4f27d27568b02f600ed0",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 2,
+      "model": "D646GBB041",
+      "sku": "D646GBB041.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/cad/D646.f3d",
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/cad/D646.step",
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/blender/D646.blend",
+        "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/web/D646.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "628"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "390"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "238"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "110˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "159"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "포켓핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "라이트 갤러리",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "웰컴 라이트",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상/중/하)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "35"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "스마트 디바이더",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선맞춤실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-26002"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-D646SLL0912605"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "30.1"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-07"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+      "official_snapshot_sha256": "e9b61a3e224cb549aeda5548c95afc8d0f4183525eff22b38e3280916c051c2a",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 3,
+      "model": "G646GBB031",
+      "sku": "G646GBB031.AKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "650"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "391"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "259"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "110˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "137"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "포켓 핸들 타입"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "라이트 갤러리",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "웰컴 라이트",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "37"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선맞춤실",
+          "value": "O"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HM07003-26123"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-G646GBB0912601"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "32.4"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "한국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+      "official_snapshot_sha256": "8a63fffb669d7fa85d2cce5f7c4bb883865db552dfaea0b8fcf4a326f683070b",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 4,
+      "model": "G646GBB021",
+      "sku": "G646GBB021.AKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b36/freestanding/G646/web/G646.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "650"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "391"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "259"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "110˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "137"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "포켓 핸들 타입"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "라이트 갤러리",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "웰컴 라이트",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "37"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선맞춤실",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HM07003-26123"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-G646GBB0912601"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "32.4"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "한국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
+      "official_snapshot_sha256": "8a982a16ec22e141f4995fae31701b41d12c584012045aaaa140f8164cf12af3",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 5,
+      "model": "G646MEE021",
+      "sku": "G646MEE021.AKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/cad/G646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/blender/G646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/G646/web/G646.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "650"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "391"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "259"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "110˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "132"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "포켓 핸들 타입"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "라이트 갤러리",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "웰컴 라이트",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "37"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선맞춤실",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HM07003-26123"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-G646GBB0912601"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "32.4"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "한국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+      "official_snapshot_sha256": "253d0d65ae8d416df63ea0a43c281bed0d7294bdc61d9dcee05936549005f276",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 6,
+      "model": "D646MEE021",
+      "sku": "D646MEE021.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "628"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "390"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "238"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "110˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "149"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "포켓핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "라이트 갤러리",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "웰컴 라이트",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "35"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "스마트 디바이더",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선맞춤실",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-26002"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-D646SLL0912605"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "30.1"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-07"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+      "official_snapshot_sha256": "d0d5961237872518a53a9cef809d2f6b535a14e00632213837fc2d718d453a4c",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 7,
+      "model": "H876GBB111",
+      "sku": "H876GBB111.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/cad/H87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/blender/H87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-magic/web/H87-magic.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "870"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "503"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "156"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "매직스페이스"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HU071871-22012"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-T873MWW1112205"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "43.7"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/h876gbb111",
+      "official_snapshot_sha256": "5949df0c516e41a9865b09dc62bbd34afdc92053573ce96658c92cf0068262f6",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 8,
+      "model": "Q405MEE131",
+      "sku": "Q405MEE131.AKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "일반 냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "412"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "273"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "139"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "96"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉장",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "초기온도 (냉장)",
+          "value": "3 ℃"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "초기온도 (냉동)",
+          "value": "-18 ℃"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "LED 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "좌/우 가변도어",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "잠금장치",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (1)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "와인랙",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "2"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실⁺",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선 멀티실",
+          "value": "O"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이 & 버킷"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-25005"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-Q405MEE1712509"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "19.4"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/q405mee131",
+      "official_snapshot_sha256": "8069f6a1c8ba52cb59c348c08595fda84b51388f6292f3a367b570dbe1519324",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 9,
+      "model": "S836MDS002",
+      "sku": "S836MDS002.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/cad/S836-002.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/blender/S836-002.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S836-002/web/S836-002.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "양문형"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "832"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "524"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "308"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "913 x 1,790 x 913"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "112"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "다크 그라파이트"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "X"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "36"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (1)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실⁺",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선 멀티실",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-25001"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-S836GBB1422501"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "2등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "49.0"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2025-06"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/s836mds002",
+      "official_snapshot_sha256": "acec5966925b0760ffc667eb663ab776f98360e5b798e641a9d0ab023c20c0eb",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 10,
+      "model": "T876MEE012",
+      "sku": "T876MEE012.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/cad/T87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/blender/T87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-standard/web/T87-standard.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "870"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "503"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "125"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HU071871-22012"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-T873MWW1112205"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "2등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "56.8"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/t876mee012",
+      "official_snapshot_sha256": "db48ec775efb17f4887c7aa6454ca9bec3cdb5780e789b96957e092850758c67",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 11,
+      "model": "T876MQQ1H1",
+      "sku": "T876MQQ1H1.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "missing_requires_verified_master_relation",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "870"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "503"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "146"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 에센스화이트"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "매직스페이스"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HU071871-22012"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-T876MEE1H12603"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "43.7"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1",
+      "official_snapshot_sha256": "d17071861e614c8a9ac954a65dcb25cd775df50ebc4674d7b68e744fe1ee428e",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 12,
+      "model": "H876GBB011",
+      "sku": "H876GBB011.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/cad/H87-standard.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/blender/H87-standard.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b90/freestanding/H87-standard/web/H87-standard.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "870"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "503"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "155"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HU071871-22012"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-T873MWW1112205"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "43.7"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
+      "official_snapshot_sha256": "5cce388de28af631ce113aad65de5892360f7954bf28ca05b1091353a288dea2",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 13,
+      "model": "Q405MEE133",
+      "sku": "Q405MEE133.AKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/cad/Q405.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/blender/Q405.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b101/freestanding/Q405/web/Q405.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "일반 냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "412"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "273"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "139"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "78"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉장",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "초기온도 (냉장)",
+          "value": "3 ℃"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "초기온도 (냉동)",
+          "value": "-18 ℃"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "LED 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "좌/우 가변도어",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "잠금장치",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "33"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (1)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "와인랙",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "2"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실⁺",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선 멀티실",
+          "value": "O"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이 & 버킷"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-25007"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-Q405MEE1332512"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "3등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "27.9"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-05"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/q405mee133",
+      "official_snapshot_sha256": "8dc0476d224b5b61ba0189b8e4d461f55bd65cdc5ab2c3872726c7015a774e0f",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 14,
+      "model": "D646SLL041",
+      "sku": "D646SLL041.CKOR",
+      "user_group": "2026 launch selection",
+      "baseline": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/cad/D646.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/blender/D646.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b35/freestanding/D646/web/D646.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "628"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "390"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "238"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "110˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "152"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 - 후면핸들 미포함 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 럭스 실버"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "스테인리스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "포켓핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레시",
+          "value": "X"
+        },
+        {
+          "section": "디자인",
+          "label": "라이트 갤러리",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "웰컴 라이트",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상/중/하)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "성능",
+          "label": "소음 (dB)",
+          "value": "35"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "스마트 디바이더",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선맞춤실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-26002"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-D646SLL0912605"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "30.1"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2026-07"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/d646sll041",
+      "official_snapshot_sha256": "e98863f7fcb144aa5b226070fa0b292ee15e1e9e11ca26bd96a92aa93ae6bade",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 15,
+      "model": "S834MEE111",
+      "sku": "S834MEE111.CKOR",
+      "user_group": "popular supplemental selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/cad/S834.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/blender/S834.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b88/freestanding/S834/web/S834.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "양문형"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "832"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "524"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "308"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "913 x 1,790 x 913"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "145"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레쉬",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "매직스페이스"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "X"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (1)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실⁺",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선 멀티실",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "무빙 도어 아이스메이커"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-21008"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-S834MC35E2201"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "40.2"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2024-04"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+      "official_snapshot_sha256": "b539d2b8b79e0782e200f8c7eece0acfcd135a3ff446b93a19c7995f3d1f2ece",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 16,
+      "model": "M876GBB231",
+      "sku": "M876GBB231.AKOR",
+      "user_group": "popular supplemental selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/cad/M876.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/blender/M876.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b123/freestanding/M876/web/M876.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "871"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "504"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "171"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레쉬",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "더블 매직스페이스"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (상/하)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "접이선반(1단)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "천장 + 측면 LED"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "이지 아이스메이커"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HM07003-24119"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-M875GBB5822405"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "43.0"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2025-06"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "한국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+      "official_snapshot_sha256": "a370564d660af7dc82718d7b4c404e749f561945bb394039d20feb1dfba99c4e",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 17,
+      "model": "S836MEE022",
+      "sku": "S836MEE022.CKOR",
+      "user_group": "popular supplemental selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/cad/S83-standard-metal.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/blender/S83-standard-metal.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b93/freestanding/S83-standard-metal/web/S83-standard-metal.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "양문형"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "832"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "524"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "308"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "913 x 1,790 x 913"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "120"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레쉬",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "O (좌/우)"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (1)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선보관야채실⁺",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선 멀티실",
+          "value": "X"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "3"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "무빙 도어 아이스메이커"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SU071625-25001"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-S836GBB1422501"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "2등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "49.0"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2025-06"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/s836mee022",
+      "official_snapshot_sha256": "ca9feccc32355b05b74c0a381c7b981af7604f109bc68b6de0d029f5932b27dd",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 18,
+      "model": "M616GBB0M1",
+      "sku": "M616GBB0M1.AKOR",
+      "user_group": "popular supplemental selection",
+      "baseline": [
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.f3d",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/cad/M616.step",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/blender/M616.blend",
+        "baseline/library/handoffs/LG-CONTINUATION-20261124-b22/freestanding/M616/web/M616.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "609"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "380"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "229"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "144"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "O"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "글라스"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "메탈 프레쉬",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "퓨어 프레시 필터"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "오토 클로징",
+          "value": "X"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "강화유리 선반",
+          "value": "4"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "강화유리 선반",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "SM07005-25004"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-M616GBB1J02506"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "29.5"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2025-07"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "한국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
+      "official_snapshot_sha256": "7d3fb9bd471a7e0298a8fab369288e9764307d9dcfdf2bf3cd400bd478f4ab19",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    },
+    {
+      "priority": 19,
+      "model": "T873MEE111",
+      "sku": "T873MEE111.CKOR",
+      "user_group": "popular supplemental selection",
+      "baseline": [
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.f3d",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/cad/T87-magic.step",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/blender/T87-magic.blend",
+        "baseline/library/handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b91/freestanding/T87-magic/web/T87-magic.glb"
+      ],
+      "status": "exact_official_page_acquired_not_modeled",
+      "baseline_status": "own_inventory_source_available",
+      "official_fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "용량",
+          "label": "전체 용량 (L)",
+          "value": "870"
+        },
+        {
+          "section": "용량",
+          "label": "냉장 용량 (L)",
+          "value": "503"
+        },
+        {
+          "section": "용량",
+          "label": "냉동 용량 (L)",
+          "value": "367"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        },
+        {
+          "section": "크기",
+          "label": "무게 (kg)",
+          "value": "146"
+        },
+        {
+          "section": "크기",
+          "label": "문열림 각도",
+          "value": "135˚ (냉장칸 기준)"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "특급냉동",
+          "value": "O"
+        },
+        {
+          "section": "디스플레이 조작부",
+          "label": "디스플레이",
+          "value": "고내 Top 디스플레이"
+        },
+        {
+          "section": "디자인",
+          "label": "색상",
+          "value": "오브제컬렉션 베이지 / 베이지"
+        },
+        {
+          "section": "디자인",
+          "label": "도어스타일/재질",
+          "value": "메탈"
+        },
+        {
+          "section": "디자인",
+          "label": "핸들",
+          "value": "스퀘어 핸들"
+        },
+        {
+          "section": "디자인",
+          "label": "멀티덕트",
+          "value": "화이트 디자인"
+        },
+        {
+          "section": "상세기능",
+          "label": "매직스페이스",
+          "value": "매직스페이스"
+        },
+        {
+          "section": "상세기능",
+          "label": "히든버튼",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "탈취",
+          "value": "O"
+        },
+        {
+          "section": "상세기능",
+          "label": "정온기능",
+          "value": "O (자동정온)"
+        },
+        {
+          "section": "상세기능",
+          "label": "노크온 기능",
+          "value": "X"
+        },
+        {
+          "section": "상세기능",
+          "label": "도어쿨링⁺",
+          "value": "X"
+        },
+        {
+          "section": "성능",
+          "label": "냉각방식",
+          "value": "멀티냉각방식"
+        },
+        {
+          "section": "성능",
+          "label": "컴프레서",
+          "value": "인버터 리니어 컴프레서"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "ThinQ (Wi-Fi)",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "스마트 진단",
+          "value": "O"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "음성인식",
+          "value": "X"
+        },
+        {
+          "section": "스마트 기능",
+          "label": "UP 가전",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "대용량 바스켓",
+          "value": "O"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선야채실",
+          "value": "O (2)"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "접이식 선반",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "UV청정탈취필터+",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "멀티수납코너",
+          "value": "X"
+        },
+        {
+          "section": "냉장실 사양",
+          "label": "신선플러스 트레이",
+          "value": "O"
+        },
+        {
+          "section": "냉동실 사양",
+          "label": "내부조명",
+          "value": "Top"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "디스펜서",
+          "value": "X"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "아이스메이커",
+          "value": "아이스 트레이"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "얼음 종류",
+          "value": "각얼음"
+        },
+        {
+          "section": "얼음/정수 시스템",
+          "label": "수도관 연결",
+          "value": "X"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC 인증 필 유무",
+          "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+        },
+        {
+          "section": "고지정보",
+          "label": "KC인증조회",
+          "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+        },
+        {
+          "section": "고지정보",
+          "label": "전기용품 안전인증(확인신고) 번호",
+          "value": "HU071871-22012"
+        },
+        {
+          "section": "고지정보",
+          "label": "전자파 적합성 인증(등록) 번호",
+          "value": "R-R-LGE-T873MWW1112205"
+        },
+        {
+          "section": "고지정보",
+          "label": "에너지 소비효율등급",
+          "value": "1등급"
+        },
+        {
+          "section": "고지정보",
+          "label": "정격전압 (V/Hz)",
+          "value": "220V / 60Hz"
+        },
+        {
+          "section": "고지정보",
+          "label": "소비전력 (kWh/월)",
+          "value": "43.7"
+        },
+        {
+          "section": "고지정보",
+          "label": "동일모델의 출시년월",
+          "value": "2022-07"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조자 (수입자)",
+          "value": "LG전자(주)"
+        },
+        {
+          "section": "고지정보",
+          "label": "제조국",
+          "value": "중국"
+        },
+        {
+          "section": "고지정보",
+          "label": "품질보증기준",
+          "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+        },
+        {
+          "section": "고지정보",
+          "label": "A/S 책임자와 전화번호",
+          "value": "LG전자서비스센터 / 1544-7777"
+        }
+      ],
+      "official_product_url": "https://www.lge.co.kr/product/refrigerators/t873mee111",
+      "official_snapshot_sha256": "6f9eb3f2d1fd22afc8ba3e05e6e60fe1cc55ae634498cc400ead6c520d679e7e",
+      "visual_review_complete": false,
+      "closed_score": null,
+      "open_score": null
+    }
+  ],
+  "no_physical_accuracy_claim": true
+}
