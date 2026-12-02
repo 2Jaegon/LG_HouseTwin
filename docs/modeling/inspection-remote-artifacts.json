@@ -13,7 +13,7 @@
   "all_model_boxes_have_unique_node_and_closed_transform": true,
   "operational_app_paths_unchanged": true,
   "individual_ZIPs_verified": 27,
-  "aggregate_ZIP_sha256": "adeb617e194f546e200b929be5aec43b4c7519e81e77bb55aca3aa334db406c8",
+  "aggregate_ZIP_sha256": "996126d1aacd98c4dfa1db7e56ca0bcd2a42d3109f2022c97462053a3162df4e",
   "files": [
     {
       "path": "models/lg/refrigerators/G646GBB341.AKOR/source/v3/G646GBB341-v3.f3d",
