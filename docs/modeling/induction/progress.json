@@ -56,13 +56,20 @@
     "BEF3AMB4-E"
    ],
    "photos": "사용자 승인(2026-12-02) 후 17개 SKU 갤러리 91장(약 2.4MB)을 _local/lge/gallery/<SKU>_large-mNN.jpg 로 저장. 설명서 M910·M911 HTML과 도면 SVG는 _local/lge/manuals/ 에 저장. 모두 Git 밖.",
-   "next": "다음 그룹 BEI3A-LOE (targets.json order 5, BEI3QH-E geometry-spec 재사용 + 끓음 알림 블록). 그룹별 제작 세션은 order 순서로 하나씩. Fusion이 한 대라 동시에 돌리지 않음.",
+   "next": "다음 그룹 BEF3ASML-E (targets.json order 6, 매트라인 와이드존: BEI3ASML-OE geometry-spec(모서리 R9.0)·재질·인쇄 회색 60 에서 시작 + BEF3ANHL-E 와이드존 인쇄 방식, 설명서 M910). 그룹별 제작 세션은 order 순서로 하나씩. Fusion이 한 대라 동시에 돌리지 않음.",
    "done_groups": [
     "BEI3HK-E",
     "BEI3QK-OE",
     "BEF3ANHL-E",
-    "BEI3QH-E"
-   ]
+    "BEI3QH-E",
+    "BEI3A-LOE"
+   ],
+   "split_groups": {
+    "BEI3A-LOE": [
+     "BEI3AMBL-OE",
+     "BEI3ASML-OE"
+    ]
+   }
   }
  },
  "canonical_layout": "models/lg/induction/<family_id>/{source,web,metadata,references,qa,integration}",
@@ -396,19 +403,145 @@
     "a6921b2 qa",
     "7dd2e4b release"
    ]
+  },
+  "BEI3AMBL-OE": {
+   "skus": [
+    "BEI3AMBLOE"
+   ],
+   "full_codes": [
+    "BEI3AMBLOE.AKOR"
+   ],
+   "role": "그룹 5 BEI3A-LOE 를 나눈 첫째 (인기 보완, 검정 575×515 미라듀어)",
+   "grouping_evidence": "targets.json 그룹 BEI3A-LOE(M909 MFL71922909 BEI3AMBLO*·BEI3ASMLOE 칸: 외형·매입·타공·케이스·그림 같음)를 나눔. 공용 GLB(variant 2개)로 먼저 만들어 보니 AMBLOE 90·ASMLOE 88. ASMLOE(매트라인) 사진은 유리 모서리가 약 1.4배 둥글고(같은 방법·임계값 24/60/120에서 일관) 인쇄 대비가 AMBLOE의 절반쯤(선 38/66, 글자 37/75)이다. variant는 유리 재질만 바꿔 모서리·인쇄를 SKU별로 바꿀 수 없어 BEI3AMBL-OE(모서리 R6.5·인쇄 회색 120)·BEI3ASML-OE(모서리 R9.0·인쇄 회색 60) 두 모델로 나눔 (geometry-spec derived_from.group_split)",
+   "geometry": "BEI3QH-E geometry-spec 복사(유리 575×515×4 한 장, 모서리 R6.5, 본체·타공·환기구·나사·화구 표시선 같음). 인쇄는 BEI3QH-E 배치에 끓음 알림 블록(제목·부제·가로선·표시등 3개·0.5L/1.0L/1.5L)을 더하고 회색 120",
+   "last_completed_stage": "delivered_v01_packaged",
+   "next_stage": "끝. 웹개발자 등록·화면 확인은 사용자 전달 후",
+   "inputs": [
+    "models/lg/induction/BEI3AMBL-OE/metadata/geometry-spec.json",
+    "models/lg/induction/BEI3AMBL-OE/metadata/build-config.json",
+    "tools/modeling/induction/prints/BEI3AMBL-OE.py",
+    "tools/modeling/induction/bei3a_loe_install.py"
+   ],
+   "rebuild": "python tools/modeling/induction/bei3a_loe_install.py && python tools/modeling/induction/run_family.py BEI3AMBL-OE (Fusion·MCP 켜 둘 것)",
+   "official_values": {
+    "product_mm": "575 W x 515 D x 59 H",
+    "embedded_body_mm": "550 W x 470 D x 55 H",
+    "cutout_mm": "560 W x 480 D, 상판 윗면~받침판 65 이상",
+    "source": "M909 #topic_34·#topic_9, PDP 사양표",
+    "burners": "좌후 직경 15·좌전 18·우 21 cm (M909 #topic_17)",
+    "cases": "프리스탠딩 HZ6085AA·HZ6150AA (M909 #topic_11 'BEI3AMB***, BEI3AS*****, BEI3AB**** 모델에 한함'), 빌트인 HZ6020AA·HZ6060AA (M909 #topic_18, 단위 없음)",
+    "power": "220 V 60 Hz, 최대 3400 W. 우 2000/3400·좌전 1400·좌후 1100 W (좌측 터보 없음, M909 #topic_34)"
+   },
+   "qa": {
+    "fusion_reopen": "F3D(편집 이력 60, 변수 10)·STEP 다시 열기 부품 15개",
+    "glb": "575 x 59.05 x 515 mm, variant 1개(BEI3AMBLOE.AKOR, 유리 전체 CeramicGlass) 이름·매핑 일치, 카메라·조명 없음, 텍스처 내장, 117,736 바이트",
+    "appearance": "90/100 (외곽 28·화구 24·조작부 17·유리 색 13·옆/하부 8, AI 채점 — 사람 확인 권장). 비교 이미지는 _local/work/BEI3AMBL-OE/qa_compare",
+    "web": "브라우저 검수 생략(설치 구성 BEI3AN-E와 같음: 같은 M909 설치 그림 t_00139383_r12·본체·타공·간격, 케이스 이름만 AA). 원점·축·variant 이름 규칙·variant 부위(유리 전체 CeramicGlass)가 BEI3QH-E와 같아 inspect 단계 GLB 검사로 대신 (qa/web-check.json)",
+    "dimension": "공식 대비 최대 편차 0.05 mm (GLB 높이, 인쇄 면). 나머지 0.000",
+    "installation": "SKU당 25건, 기대 결과 16항목 모두 일치 (시험값은 만든 값)"
+   },
+   "color_measure": "미라듀어 바탕 [41,25,41]·metal 0.5·거칠기 0.08 → 위 렌더 [56,47,56] (사진 [54,46,54]). 인쇄 회색 120 → 렌더 선 63·68 / 사진 72·60. 옆 구도는 렌더 흰 배경 반사로 사진보다 밝음(112 / 64)",
+   "index_entry": "jiye 카탈로그(789b91e) 기존 임시 GLB BEI3AMBLO-b20-9fb68f.glb(이 키만 씀, variant 없음) → BEI3AMBL-OE.glb, variant BEI3AMBLOE.AKOR 새로 넣음 (키·layout·bbox 유지)",
+   "unverified": [
+    "웹 화면 로딩·variant 전환, variant 를 새로 넣은 뒤 앱 동작 (브라우저 검수 생략)",
+    "검은 유리(metal 0.5)가 웹 조명에서 보이는 밝기",
+    "타공 허용 범위 (공식 자료에 없음)",
+    "빌트인 케이스 HZ6020AA·HZ6060AA 치수 단위",
+    "모서리 반경·화구 표시선·조작부·끓음 알림 블록·경고 문구는 사진 추정(±1.5 mm), 환기구·나사·고정 부품은 AN-E 값 재사용, 하부 본체 위치는 가운데 가정",
+    "유리 제작사 마크(SCHOTT CERAN 등)는 넣지 않음"
+   ],
+   "delivery": {
+    "web_zip": "_local/dist/HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip (22개 파일, 1,008,147 바이트, Git 제외)",
+    "source_zip": "_local/dist/HouseTwin-LG-Induction-BEI3AMBL-OE-source-v01.zip (19개 파일, 574,086 바이트, Git 제외)",
+    "rebuild": "python tools/modeling/induction/run_family.py BEI3AMBL-OE package",
+    "shared_location": "미정 — 팀 공유 위치 결정 필요"
+   },
+   "commits": [
+    "58c5cf4 docs(입력)",
+    "74976e2 tools(per_sku 추가)",
+    "2a393bf tools(per_sku 되돌림)",
+    "de7d10e docs(그룹 나눔)",
+    "876491d model",
+    "4acb6f8 qa",
+    "34b40d0 release"
+   ]
+  },
+  "BEI3ASML-OE": {
+   "skus": [
+    "BEI3ASMLOE"
+   ],
+   "full_codes": [
+    "BEI3ASMLOE.AKOR"
+   ],
+   "role": "그룹 5 BEI3A-LOE 를 나눈 둘째 (인기 보완, 검정 575×515 매트라인)",
+   "grouping_evidence": "targets.json 그룹 BEI3A-LOE(M909 MFL71922909 BEI3AMBLO*·BEI3ASMLOE 칸: 외형·매입·타공·케이스·그림 같음)를 나눔. 공용 GLB(variant 2개)로 먼저 만들어 보니 AMBLOE 90·ASMLOE 88. ASMLOE(매트라인) 사진은 유리 모서리가 약 1.4배 둥글고(같은 방법·임계값 24/60/120에서 일관) 인쇄 대비가 AMBLOE의 절반쯤(선 38/66, 글자 37/75)이다. variant는 유리 재질만 바꿔 모서리·인쇄를 SKU별로 바꿀 수 없어 BEI3AMBL-OE(모서리 R6.5·인쇄 회색 120)·BEI3ASML-OE(모서리 R9.0·인쇄 회색 60) 두 모델로 나눔 (geometry-spec derived_from.group_split)",
+   "geometry": "BEI3QH-E geometry-spec 복사, 유리 모서리만 R9.0(이 SKU 사진 추정 8~11, 렌더 보정). 인쇄는 BEI3AMBL-OE 와 같은 배치(끓음 알림 블록 포함)에 회색 60(매트라인 사진의 낮은 인쇄 대비)",
+   "last_completed_stage": "delivered_v01_packaged",
+   "next_stage": "끝. 웹개발자 등록·화면 확인은 사용자 전달 후",
+   "inputs": [
+    "models/lg/induction/BEI3ASML-OE/metadata/geometry-spec.json",
+    "models/lg/induction/BEI3ASML-OE/metadata/build-config.json",
+    "tools/modeling/induction/prints/BEI3ASML-OE.py",
+    "tools/modeling/induction/bei3a_loe_install.py"
+   ],
+   "rebuild": "python tools/modeling/induction/bei3a_loe_install.py && python tools/modeling/induction/run_family.py BEI3ASML-OE (Fusion·MCP 켜 둘 것)",
+   "official_values": {
+    "product_mm": "575 W x 515 D x 59 H",
+    "embedded_body_mm": "550 W x 470 D x 55 H",
+    "cutout_mm": "560 W x 480 D, 상판 윗면~받침판 65 이상",
+    "source": "M909 #topic_34·#topic_9, PDP 사양표",
+    "burners": "좌후 직경 15·좌전 18·우 21 cm (M909 #topic_17)",
+    "cases": "프리스탠딩 HZ6085AA·HZ6150AA (M909 #topic_11 'BEI3AMB***, BEI3AS*****, BEI3AB**** 모델에 한함'), 빌트인 HZ6020AA·HZ6060AA (M909 #topic_18, 단위 없음)",
+    "power": "220 V 60 Hz, 최대 3400 W. 우 2000/3400·좌전 1400·좌후 1100 W (좌측 터보 없음, M909 #topic_34)"
+   },
+   "qa": {
+    "fusion_reopen": "F3D(편집 이력 60, 변수 10)·STEP 다시 열기 부품 15개",
+    "glb": "575 x 59.05 x 515 mm, variant 1개(BEI3ASMLOE.AKOR, 유리 전체 CeramicGlass) 이름·매핑 일치, 카메라·조명 없음, 텍스처 내장, 117,764 바이트",
+    "appearance": "90/100 (외곽 28·화구 24·조작부 17·유리 색 13·옆/하부 8, AI 채점 — 사람 확인 권장). 비교 이미지는 _local/work/BEI3ASML-OE/qa_compare",
+    "web": "브라우저 검수 생략(설치 구성 BEI3AN-E와 같음: 같은 M909 설치 그림 t_00139383_r12·본체·타공·간격, 케이스 이름만 AA). 원점·축·variant 이름 규칙·variant 부위(유리 전체 CeramicGlass)가 BEI3QH-E와 같아 inspect 단계 GLB 검사로 대신 (qa/web-check.json)",
+    "dimension": "공식 대비 최대 편차 0.05 mm (GLB 높이, 인쇄 면). 나머지 0.000",
+    "installation": "SKU당 25건, 기대 결과 16항목 모두 일치 (시험값은 만든 값)"
+   },
+   "color_measure": "매트라인 바탕 [19,19,19]·metal 0.5·거칠기 0.45 → 위 렌더 43 (사진 44), 옆 77 (사진 69). 인쇄 회색 60 → 렌더 선 53·글자 57~72 / 사진 선 46·30·글자 31~40. 공용 인쇄 재질(거칠기 0.2·metal 0) 자체 반사 때문에 회색 0 이어도 렌더 대비 약 46 아래로 안 내려감",
+   "index_entry": "jiye 카탈로그(789b91e) 기존 임시 GLB BEI3ASML-O-b22-039a3c.glb(이 키만 씀, variant 없음) → BEI3ASML-OE.glb, variant BEI3ASMLOE.AKOR 새로 넣음 (키·layout·bbox 유지)",
+   "unverified": [
+    "웹 화면 로딩·variant 전환, variant 를 새로 넣은 뒤 앱 동작 (브라우저 검수 생략)",
+    "검은 유리(metal 0.5)가 웹 조명에서 보이는 밝기",
+    "타공 허용 범위 (공식 자료에 없음)",
+    "빌트인 케이스 HZ6020AA·HZ6060AA 치수 단위",
+    "모서리 반경·화구 표시선·조작부·끓음 알림 블록·경고 문구는 사진 추정(±1.5 mm), 환기구·나사·고정 부품은 AN-E 값 재사용, 하부 본체 위치는 가운데 가정",
+    "유리 제작사 마크(SCHOTT CERAN 등)는 넣지 않음",
+    "인쇄가 사진보다 밝음(렌더 대비 53·57~72 / 사진 30~46): 공용 인쇄 재질 반사 한계, 외관 감점으로 기록",
+    "모서리 R9.0 은 사진 추정 범위(8~11) 안의 값, 매트라인 표면 알갱이 결은 표현하지 않음"
+   ],
+   "delivery": {
+    "web_zip": "_local/dist/HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip (22개 파일, 875,438 바이트, Git 제외)",
+    "source_zip": "_local/dist/HouseTwin-LG-Induction-BEI3ASML-OE-source-v01.zip (19개 파일, 574,794 바이트, Git 제외)",
+    "rebuild": "python tools/modeling/induction/run_family.py BEI3ASML-OE package",
+    "shared_location": "미정 — 팀 공유 위치 결정 필요"
+   },
+   "commits": [
+    "58c5cf4 docs(입력)",
+    "74976e2 tools(per_sku 추가)",
+    "2a393bf tools(per_sku 되돌림)",
+    "de7d10e docs(그룹 나눔)",
+    "876491d model",
+    "4acb6f8 qa",
+    "34b40d0 release"
+   ]
   }
  },
  "other_skus": "inventory.json의 modeling_status 참고 (모두 미착수)",
  "summary": {
   "target_skus_inventory": 52,
-  "skus_delivered": 14,
-  "unique_shapes_built": 5,
-  "appearance_pass": 14,
-  "official_dims_install_verified": 14,
+  "skus_delivered": 16,
+  "unique_shapes_built": 7,
+  "appearance_pass": 16,
+  "official_dims_install_verified": 16,
   "web_loading_pass": 3,
   "web_color_verified": 3,
-  "not_started_skus": 38,
-  "web_loading_pass_note": "BEI3HK-E 3개·BEI3QK-OE 2개·BEF3ANHL-E 2개·BEI3QH-E 4개는 브라우저 검수 생략(GLB 검사로 대신)이라 web_loading_pass·web_color_verified 에 넣지 않음"
+  "not_started_skus": 36,
+  "web_loading_pass_note": "BEI3HK-E 3개·BEI3QK-OE 2개·BEF3ANHL-E 2개·BEI3QH-E 4개·BEI3AMBL-OE 1개·BEI3ASML-OE 1개는 브라우저 검수 생략(GLB 검사로 대신)이라 web_loading_pass·web_color_verified 에 넣지 않음"
  },
  "pipeline": {
   "runner": "tools/modeling/induction/run_family.py <FAMILY> [단계,...] [--out 폴더]",
@@ -422,7 +555,8 @@
   "token_policy": "모델 하나 = 새 세션 하나, 한 줄 요약 출력, 비교 이미지는 contact-sheet 한 장 (NEXT.md)",
   "shared_script_changes": [
    "2026-12-02 package_family.py: index_entry.replaces_file 을 문자열 또는 {SKU: 파일}(+ replaces_note {SKU: 설명})로 받음. BEF3ANHL-E 두 SKU 의 기존 임시 GLB 가 달라서. BEI3AN-E·BEI3HK-E·BEI3QK-OE 를 다시 묶어 레포 파일 변경 없음, 웹·원본 ZIP 6개 항목 내용 동일 확인 (c2ddaa8)",
-   "2026-12-02 BEI3QH-E: fusion_build(control_glass_depth 없으면 한 장 유리, glass_corner_radius 필렛), blender_render_qa(ControlGlass 없으면 variant 재질 가진 부품), qa_family(한 장 유리 깊이, 프리스탠딩 다른 모델 AA↔AD, photos.per_sku), run_family(compare 가 photos.per_sku 따름). BEI3AN-E·BEI3HK-E·BEI3QK-OE·BEF3ANHL-E 를 --out 으로 다시 만들어 Fusion 몸체·다시 열기·GLB 검사 같음, 렌더(HK·QK·BEF) 픽셀 차이 0, qa_family 다시 실행 시 레포 변경 없음 (8e74763, 18ae446)"
+   "2026-12-02 BEI3QH-E: fusion_build(control_glass_depth 없으면 한 장 유리, glass_corner_radius 필렛), blender_render_qa(ControlGlass 없으면 variant 재질 가진 부품), qa_family(한 장 유리 깊이, 프리스탠딩 다른 모델 AA↔AD, photos.per_sku), run_family(compare 가 photos.per_sku 따름). BEI3AN-E·BEI3HK-E·BEI3QK-OE·BEF3ANHL-E 를 --out 으로 다시 만들어 Fusion 몸체·다시 열기·GLB 검사 같음, 렌더(HK·QK·BEF) 픽셀 차이 0, qa_family 다시 실행 시 레포 변경 없음 (8e74763, 18ae446)",
+   "2026-12-02 BEI3A-LOE: blender_build variant_material.per_sku 추가(74976e2) 후 그룹을 BEI3AMBL-OE·BEI3ASML-OE 로 나눠 필요 없어져 되돌림(2a393bf). 추가 상태에서 BEI3AN-E·BEI3HK-E·BEI3QK-OE·BEF3ANHL-E·BEI3QH-E 를 --out 으로 다시 만들어 인쇄 PNG·GLB JSON 청크·텍스처·inspect 결과 같음(UV 값 5.7e-6 이하 차이는 같은 입력 두 번 실행에서도 생김). 최종 공용 스크립트 변경 없음"
   ]
  }
 }

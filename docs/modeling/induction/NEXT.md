@@ -5,6 +5,7 @@
 - **그룹 2 완료 (2026-12-02):** BEI3QK-OE v01(BEI3QKBLOE·QKHLOE). AN-E 형상·화구 표시선 그대로, 인쇄에서 끓음 알림 블록만 뺌. 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 브라우저 검수 생략(GLB 검사로 대신). ZIP은 `_local/dist/HouseTwin-LG-Induction-BEI3QK-OE-{web,source}-v01.zip`. 웹 카탈로그 기존 임시 GLB `BEI3QK-team-r1-335922.glb` 교체용. 웹개발자 전달·등록은 사용자 확인 대기.
 - **그룹 3 완료 (2026-12-02):** BEF3ANHL-E v01(BEF3ANHLE·ANHLOE). AN-E 형상 그대로, 인쇄만 와이드존 화구 표시(경계선 3줄 + 전·후면 + 표시 + 우측 18 cm)와 조작부 WIDE 아이콘. 같은 색 variant 2개도 그대로 처리됨(재질 2개로 따로 매핑). 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 설치 구성이 BEI3AN-E와 같아(M910·M909 설치 글 비교, 설치 그림 바이트 동일) 브라우저 검수 생략. ZIP은 `_local/dist/HouseTwin-LG-Induction-BEF3ANHL-E-{web,source}-v01.zip`. 기존 임시 GLB가 SKU마다 달라(HLE `BEF3AN-b23-c113df.glb`는 BLE·PLE·SLE와 공유라 남김, HLOE `BEF3AN-O-b24-f144bd.glb`) `package_family.py`가 `replaces_file`을 SKU별 dict로도 받게 고침(앞 3개 그룹 결과 같음 확인). 웹개발자 전달·등록은 사용자 확인 대기.
 - **그룹 4 완료 (2026-12-02):** BEI3QH-E v01(BEI3QEBLOE·QMBLOE·HRBLE·HSBLE). 검정 575×515 첫 형상: 이음선 없는 검은 유리 한 장(모서리 R6.5 사진 추정), 본체·타공·환기구는 AN-E 값. 유리 전체가 variant(세라믹 블랙 3·미라듀어 1, metal 0.5로 QM 보랏빛 반사). 유리 제작사 마크만 SKU별이라 인쇄에서 빼고 그룹은 나누지 않음. 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 브라우저 검수 생략(설치 구성 같음, viewer.js loadVariant 가 부위 무관함을 코드로 확인). ZIP은 `_local/dist/HouseTwin-LG-Induction-BEI3QH-E-{web,source}-v01.zip`. 기존 임시 GLB: QE·QM `BEI3QE-QM-b25-5d7e14.glb`, HR·HS 각 batch08 파일(variant 새로 넣음). 공용 스크립트: 한 장 유리·모서리 둥글기(fusion_build), variant 부위 자동(blender_render_qa), SKU별 비교 사진 `photos.per_sku`(run_family·qa_family), 프리스탠딩 '다른 모델' 시험 AA↔AD(qa_family). 앞 4개 그룹 다시 만들어 결과 같음. 웹개발자 전달·등록은 사용자 확인 대기.
+- **그룹 5 완료 (2026-12-02):** BEI3A-LOE 를 두 모델로 나눔: BEI3AMBL-OE v01(BEI3AMBLOE, 미라듀어)·BEI3ASML-OE v01(BEI3ASMLOE, 매트라인). BEI3QH-E 형상 그대로 + 인쇄에 끓음 알림 블록. 공용 GLB로 먼저 만들어 보니 ASMLOE 88점(매트라인 사진은 모서리가 약 1.4배 둥글고 인쇄 대비가 절반쯤인데 variant는 유리 재질만 바꿈)이라 나눔(geometry-spec `derived_from.group_split`). AMBL-OE 모서리 R6.5·인쇄 회색 120, ASML-OE 모서리 R9.0·인쇄 회색 60·거칠기 0.45. 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 브라우저 검수 생략(설치 구성 BEI3AN-E와 같음, M909 같은 그림). ZIP은 `_local/dist/HouseTwin-LG-Induction-{BEI3AMBL-OE,BEI3ASML-OE}-{web,source}-v01.zip`. 기존 임시 GLB: AMBLOE `BEI3AMBLO-b20-9fb68f.glb`, ASMLOE `BEI3ASML-O-b22-039a3c.glb`(둘 다 variant 새로 넣음). 공용 스크립트 변경 없음(SKU별 재질 per_sku 를 넣었다가 나눈 뒤 되돌림, 넣은 상태로 앞 5개 그룹 결과 같음 확인). 웹개발자 전달·등록은 사용자 확인 대기.
 - **이번 대상 (2026-12-02 사용자 지정):** 순수 인덕션 20개만 만든다. 하이라이트·하이브리드·포터블은 빼고, 이 목록 밖 SKU는 만들지 않는다.
   - 2026년 출시 3개: BEI3HKHLE, BEI3HKBLE, BEI3HKSLE
   - 기존 전달본 3개: BEI3ANHLE, BEI3ANBLE, BEI3ANPLE (BEI3AN-E, 공용 GLB 1개, 완료)
@@ -12,7 +13,7 @@
 - **진행 순서:**
   1. ✅ (2026-12-02 완료) 남은 17개를 공식 근거로 형상 그룹 8개로 묶어 `docs/modeling/induction/targets.json`에 기록했다(그룹·SKU·근거·순서·상태).
   2. 그룹 하나를 새 세션 하나에서 `run_family.py`로 만든다. 그룹 순서와 진행 상태는 targets.json의 `order`·`status`를 따른다. Fusion이 한 대라 동시에 돌리지 않는다.
-- **다음 그룹:** `BEI3A-LOE` (BEI3AMBLOE·ASMLOE). **BEI3QH-E 형상을 그대로 쓴다:** `models/lg/induction/BEI3QH-E/metadata/geometry-spec.json` 을 복사해 family_id·burner_marks·control_print·warning_label 만 자기 m01 사진으로 고친다(유리 575×515·한 장 유리·모서리 R6.5·본체·check_bodies 는 그대로, 측정은 유리 외곽 기준 같은 방법). 인쇄는 `prints/BEI3QH-E.py` 복사 + 끓음 알림 블록(QK-OE·AN-E 인쇄 참고). build-config·설치 스크립트도 BEI3QH-E 것을 복사(M909 설명서라 칸·그림 확인). 주의: variant_material 의 거칠기·metal 은 모든 SKU 공통이라 매트라인(무광)과 미라듀어(광택)를 한 GLB에 넣으려면 SKU별 재질 값 지원이 필요할 수 있다. BEF3ASML-E 도 같은 형상 + 와이드존 인쇄(BEF3ANHL-E 인쇄 참고).
+- **다음 그룹:** `BEF3ASML-E` (BEF3ASMLE·ASMLOE, 매트라인 검정 575×515 와이드존, 설명서 M910 MFL71922910). **BEI3ASML-OE 를 출발점으로 쓴다:** `models/lg/induction/BEI3ASML-OE/metadata/geometry-spec.json` 을 복사해(유리 575×515 한 장·매트라인 모서리 R9.0·본체·타공·환기구) family_id·burner_marks·control_print·warning_label 만 자기 m01 사진으로 고친다. 모서리 반경도 자기 사진으로 같은 방법(테두리 안쪽 원호 맞춤, 렌더로 보정)으로 확인. 인쇄는 와이드존 화구 표시·WIDE 아이콘(`prints/BEF3ANHL-E.py`) + 끓음 알림 블록·회색 60(`prints/BEI3ASML-OE.py`). 매트라인 사진은 인쇄 대비가 낮은데 공용 인쇄 재질 자체 반사 때문에 렌더 대비가 약 46 아래로 안 내려간다(감점으로 기록). 재질은 BEI3ASML-OE build-config(바탕 [19,19,19]·metal 0.5·거칠기 0.45). 설치 스크립트는 M910 이라 `bef3anhl_e_install.py` 가 더 가깝다. 두 SKU 차이는 터보 유무뿐이라 공용 GLB 하나(variant 2개)로 될 것으로 보지만, 두 사진의 모서리·인쇄 대비가 같은지 먼저 본다.
 - **첫 작업(그룹 제작 세션):** 해당 그룹의 사용설명서 설치·규격 항목만 읽는다. 설명서 HTML은 위처럼 `_local/lge/manuals/`에 있다(없을 때만 `https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾는다).
 - **그룹 표** (한 줄에 한 그룹). 자기 그룹의 근거·차이점은 targets.json에서 그 그룹만 읽는다: `python -X utf8 -c "import json;t=json.load(open('docs/modeling/induction/targets.json',encoding='utf-8'));print(json.dumps(t['groups'][0],ensure_ascii=False,indent=1))"` (괄호 안 숫자는 순서-1)
 
@@ -22,12 +23,12 @@
 | 2 | BEI3QK-OE | BEI3QKBLOE·QKHLOE (2) | 재사용 | 불필요 | **완료 v01** | AN-E와 같고 끓음 알림 블록만 없음 |
 | 3 | BEF3ANHL-E | BEF3ANHLE·ANHLOE (2) | 재사용 | 불필요 | **완료 v01** | 흰색 580×520 와이드존, WIDE 아이콘 |
 | 4 | BEI3QH-E | BEI3QEBLOE·QMBLOE·HRBLE·HSBLE (4) | 새 geometry | 불필요 | **완료 v01** | 검정 575×515 표준 3구(검정 계열 첫 그룹), 끓음 알림 없음 |
-| 5 | BEI3A-LOE | BEI3AMBLOE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | 대기 | 4번과 같은 형상, 끓음 알림 블록 있음 |
-| 6 | BEF3ASML-E | BEF3ASMLE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | 대기 | 검정 575×515 와이드존, 매트라인 |
+| 5 | BEI3A-LOE → BEI3AMBL-OE·BEI3ASML-OE | BEI3AMBLOE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | **완료 v01** (두 모델로 나눔) | 4번과 같은 형상, 끓음 알림 블록 있음. 매트라인은 모서리 R9·인쇄 회색 60 |
+| 6 | BEF3ASML-E | BEF3ASMLE·ASMLOE (2) | 새 geometry(5번 BEI3ASML-OE 공유) | 불필요 | 대기 | 검정 575×515 와이드존, 매트라인 |
 | 7 | BEI3AMB4-E | BEI3AMB4E (1) | 새 geometry | **필요** | 대기 | 검정 575×515 + 금속 프레임, 프레임 치수는 사진 추정뿐 |
 | 8 | BEF3AMB4-E | BEF3AMB4E (1) | 새 geometry(7번 프레임) | **필요** | 대기 | 프레임 + 와이드존 |
 
-- 그룹을 가르는 기준: 치수·화구 배치·조작부·설치 구성이 같으면 한 그룹. 다만 `run_family`는 가족 하나에 인쇄 하나만 쓰므로 인쇄(끓음 알림 블록·WIDE 아이콘·표시선)가 다르면 나눴다(5번은 원하면 4번과 합칠 수 있음, targets.json `merge_option`). 설치 구성(빌트인 + 케이스 별도 판매)은 BEI·BEF 모두 같아 기준이 되지 않았다.
+- 그룹을 가르는 기준: 치수·화구 배치·조작부·설치 구성이 같으면 한 그룹. 다만 `run_family`는 가족 하나에 인쇄 하나만 쓰므로 인쇄(끓음 알림 블록·WIDE 아이콘·표시선)가 다르면 나눴다(5번은 오히려 매트라인 모서리·인쇄 밝기 차이로 두 모델로 나눴다, targets.json `split_into`). 설치 구성(빌트인 + 케이스 별도 판매)은 BEI·BEF 모두 같아 기준이 되지 않았다.
 - 설명서·도면·사진은 이미 `_local/`에 받아 두었다: 설명서 `_local/lge/manuals/MFL71922909·910·911/`(HTML·도면 SVG), 사진 `_local/lge/gallery/<SKU>_large-mNN.jpg`(사용자 승인 후 91장). 새 세션은 다시 받지 않는다. 비교에 쓸 사진 번호는 targets.json `photo_needs`.
 
 ## 토큰 절약 방식 (2026-12-02 합의)
