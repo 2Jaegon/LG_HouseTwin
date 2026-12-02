@@ -1,0 +1,296 @@
+{
+ "file": "BEF3ANHL-E.glb",
+ "bytes": 108112,
+ "sha256": "8cd0a288709a27d122ddb18a315f7a9da81da63720c1e5a22c6f2c680521e2f8",
+ "extensionsUsed": [
+  "KHR_materials_clearcoat",
+  "KHR_materials_variants"
+ ],
+ "variants": [
+  "BEF3ANHLE.AKOR",
+  "BEF3ANHLOE.AKOR"
+ ],
+ "materials": [
+  {
+   "name": "glass_white",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.9215818643569946,
+    0.9215818643569946,
+    0.9215818643569946,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "BEF3ANHLE.AKOR__control_finish",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.8631572127342224,
+    0.8631572127342224,
+    0.8307698965072632,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "BEF3ANHLOE.AKOR__control_finish",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.8631572127342224,
+    0.8631572127342224,
+    0.8307698965072632,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "edge_dark",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.061246052384376526,
+    0.061246052384376526,
+    0.06480326503515244,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "clip_black",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.011612244881689548,
+    0.011612244881689548,
+    0.012983032502233982,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "printed_grey",
+   "alphaMode": "MASK",
+   "baseColorFactor": null,
+   "textured": true
+  },
+  {
+   "name": "case_metal",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.672443151473999,
+    0.6795424818992615,
+    0.6938717365264893,
+    1
+   ],
+   "textured": false
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "embedded": true,
+   "uri": null
+  }
+ ],
+ "nodes": [
+  {
+   "name": "CeramicGlass",
+   "primitives": [
+    {
+     "material": "glass_white",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     -260.0
+    ],
+    "max": [
+     290.0,
+     4.0,
+     181.3
+    ]
+   }
+  },
+  {
+   "name": "ControlGlass",
+   "primitives": [
+    {
+     "material": "BEF3ANHLE.AKOR__control_finish",
+     "variant_mappings": [
+      {
+       "material": "BEF3ANHLE.AKOR__control_finish",
+       "variants": [
+        "BEF3ANHLE.AKOR"
+       ]
+      },
+      {
+       "material": "BEF3ANHLOE.AKOR__control_finish",
+       "variants": [
+        "BEF3ANHLOE.AKOR"
+       ]
+      }
+     ]
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     183.7
+    ],
+    "max": [
+     290.0,
+     4.0,
+     260.0
+    ]
+   }
+  },
+  {
+   "name": "ControlSeam",
+   "primitives": [
+    {
+     "material": "edge_dark",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     181.3
+    ],
+    "max": [
+     290.0,
+     4.0,
+     183.7
+    ]
+   }
+  },
+  {
+   "name": "FrontClips",
+   "primitives": [
+    {
+     "material": "clip_black",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -236.0,
+     -8.0,
+     235.0
+    ],
+    "max": [
+     236.0,
+     -2.0,
+     238.0
+    ]
+   }
+  },
+  {
+   "name": "GlassPrint",
+   "primitives": [
+    {
+     "material": "printed_grey",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     4.05,
+     -260.0
+    ],
+    "max": [
+     290.0,
+     4.05,
+     260.0
+    ]
+   }
+  },
+  {
+   "name": "LowerBody",
+   "primitives": [
+    {
+     "material": "case_metal",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -275.0,
+     -55.0,
+     -235.0
+    ],
+    "max": [
+     275.0,
+     0,
+     235.0
+    ]
+   }
+  },
+  {
+   "name": "Screws",
+   "primitives": [
+    {
+     "material": "edge_dark",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -276.2,
+     -6.0,
+     -201.5
+    ],
+    "max": [
+     276.2,
+     -3.0,
+     236.2
+    ]
+   }
+  }
+ ],
+ "bbox_m": {
+  "min": [
+   -0.29,
+   -0.055,
+   -0.26
+  ],
+  "max": [
+   0.29,
+   0.00405,
+   0.26
+  ]
+ },
+ "size_mm": {
+  "x_w": 580.0,
+  "y_h": 59.05,
+  "z_d": 520.0
+ },
+ "cameras": 0,
+ "lights": 0,
+ "warnings": [],
+ "variant_check": {
+  "expected": [
+   "BEF3ANHLE.AKOR",
+   "BEF3ANHLOE.AKOR"
+  ],
+  "names_and_order_match": true,
+  "index_of": {
+   "BEF3ANHLE.AKOR": 0,
+   "BEF3ANHLOE.AKOR": 1
+  },
+  "every_variant_has_mapping": true,
+  "material_per_variant": {
+   "BEF3ANHLE.AKOR": [
+    "BEF3ANHLE.AKOR__control_finish"
+   ],
+   "BEF3ANHLOE.AKOR": [
+    "BEF3ANHLOE.AKOR__control_finish"
+   ]
+  }
+ }
+}
