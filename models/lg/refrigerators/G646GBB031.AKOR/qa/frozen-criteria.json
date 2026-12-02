@@ -1,0 +1,392 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "frozen_before_revision": true,
+  "criteria": [
+    {
+      "id": "closed_1_1",
+      "state": "closed",
+      "criterion": "914mm width",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_1_2",
+      "state": "closed",
+      "criterion": "1860mm height",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_1_3",
+      "state": "closed",
+      "criterion": "709mm total versus698mm handleless depth",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_1_4",
+      "state": "closed",
+      "criterion": "Slim Fit & Max silhouette",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_2_1",
+      "state": "closed",
+      "criterion": "Four opaque glass door panels and center seams",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_2_2",
+      "state": "closed",
+      "criterion": "Own G646 guide42mm split/lower860mm datum",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_2_3",
+      "state": "closed",
+      "criterion": "Individual hidden pocket grips",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_2_4",
+      "state": "closed",
+      "criterion": "Feet/rear handles/top hardware retained",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_3_1",
+      "state": "closed",
+      "criterion": "Thin glass skin and dark frame",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_3_2",
+      "state": "closed",
+      "criterion": "Case/top covers match own photos",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_3_3",
+      "state": "closed",
+      "criterion": "No KnockOn/MagicSpace aperture",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_3_4",
+      "state": "closed",
+      "criterion": "Closed exterior datum consistency",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_4_1",
+      "state": "closed",
+      "criterion": "Beige glass photo tone",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_4_2",
+      "state": "closed",
+      "criterion": "Gloss coat versus dark rough case",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_4_3",
+      "state": "closed",
+      "criterion": "Grip/gasket contrast",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "closed_4_4",
+      "state": "closed",
+      "criterion": "Separated metal highlights",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_1_1",
+      "state": "open",
+      "criterion": "Three glass levels with one-stage folding shelf",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_1_2",
+      "state": "open",
+      "criterion": "Two produce plus two fresh-custom drawers",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_1_3",
+      "state": "open",
+      "criterion": "Three freezer bins per side; deep lower profiles",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_1_4",
+      "state": "open",
+      "criterion": "Left upper freezer ice tray and central divider",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_2_1",
+      "state": "open",
+      "criterion": "White inner liners on four doors",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_2_2",
+      "state": "open",
+      "criterion": "Three transparent baskets per upper door",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_2_3",
+      "state": "open",
+      "criterion": "Black sealing rings and lower molded ribs",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_2_4",
+      "state": "open",
+      "criterion": "Folding cold-air mullion",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_3_1",
+      "state": "open",
+      "criterion": "Upper official0..110 degrees",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_3_2",
+      "state": "open",
+      "criterion": "Four independent hinged doors; freezer110 explicitly temporary",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_3_3",
+      "state": "open",
+      "criterion": "Attached panels/grips/baskets follow correct parent",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_3_4",
+      "state": "open",
+      "criterion": "Drawer/one-stage shelf control and stow/reset",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_4_1",
+      "state": "open",
+      "criterion": "Metal Fresh rear wall and UV/back rack",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_4_2",
+      "state": "open",
+      "criterion": "Smoky/clear/frosted materials distinguish bins",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_4_3",
+      "state": "open",
+      "criterion": "Top lights and interior display",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    },
+    {
+      "id": "open_4_4",
+      "state": "open",
+      "criterion": "Fine molding/graphics compared with exact photos",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": null
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "scoring": "manual source review1/partial0.5/missing0; each state100"
+}

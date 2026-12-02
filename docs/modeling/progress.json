@@ -721,6 +721,21 @@
         "local_zip": "output/lg-fridge-refined-20261202/D646GBB041-web-handoff.zip"
       },
       "door_and_drawer_sweep_status": "needs_verification"
+    },
+    "G646GBB031.AKOR": {
+      "status": "G031_exact_sources_reference_review_WIP",
+      "complete": false,
+      "delivery_complete": false,
+      "active_work": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "last_completed_stage": "Actual own Fusion22 bodies/103 history and saved BLEND inspected; exact gallery11 images/shared manual/current G646 guide reviewed;32 criteria frozen",
+      "remaining": [
+        "Continue own source closed details and SKU-specific interior",
+        "Build four independent bounded doors, ten drawers and one-stage shelf",
+        "Save/reopen sources, test actual r160 and evidence gate; update ZIPs"
+      ]
     }
   },
   "active_model": "B103S14.AKOR",

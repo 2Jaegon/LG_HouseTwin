@@ -1,0 +1,364 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "accessed": "2026-12-02",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+  "support_url": "https://www.lge.co.kr/support/product-G646GBB031",
+  "product_snapshot": "references/official-product.json",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium-interior01.jpg",
+      "sha256": "a65c8bc7e65da88e5b99e517193668b0794291753def7f6d5a0ea2236bd7b7b6",
+      "bytes": 39490,
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium01.jpg",
+      "sha256": "7621c01f60c08471c6faa48ac79e5d50bcded411933ff570120c96c5c7755787",
+      "bytes": 4468,
+      "path": "references/gallery/01_medium01.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium02.jpg",
+      "sha256": "17652a9867b5ee1ed725451aaba44ac8d0b4f64c62369869d620bb39a59196e1",
+      "bytes": 13836,
+      "path": "references/gallery/02_medium02.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium03.jpg",
+      "sha256": "b01f555cd625546d14f1f403d23251b73efd1937c5b205bea57c27b3c9b1bdec",
+      "bytes": 18232,
+      "path": "references/gallery/03_medium03.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium04.jpg",
+      "sha256": "8d37024ea12529af9c2061e7e1e91f364ce8907d9300563d02eeb098fd5d356e",
+      "bytes": 14690,
+      "path": "references/gallery/04_medium04.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium05.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium05.jpg",
+      "sha256": "f6fd72a7617c83bcb4999d73dddf63477fdf74dad2747b1142e9de807ab396be",
+      "bytes": 27668,
+      "path": "references/gallery/05_medium05.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium06.jpg",
+      "sha256": "82d6d38db17cb8ddadc662570fa43fec8cc4c2af03c6b3f76467d6844bda8a68",
+      "bytes": 37126,
+      "path": "references/gallery/06_medium06.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium07.jpg",
+      "sha256": "9b7ba818b5f306461368e9df22f5ae88f51aa2a1b4aef91cf2935074e78d4d76",
+      "bytes": 26804,
+      "path": "references/gallery/07_medium07.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium08.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium08.jpg",
+      "sha256": "f292f16a6ffdf7a01a36af762f7bf4451198e5379a6a5a17b611153835916c1d",
+      "bytes": 60140,
+      "path": "references/gallery/08_medium08.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium09.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium09.jpg",
+      "sha256": "6f72ccd0a6efef280b1906001637a37658ef536b289c3244ee067cc2f09eef65",
+      "bytes": 7036,
+      "path": "references/gallery/09_medium09.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/g646gbb031.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/g646gbb031.akor_2p.jpg",
+      "sha256": "3f8094ee7bbf849a0daff1e0014579bbbfbc76783a931d7234c57f51e9e3ae53",
+      "bytes": 19134,
+      "path": "references/gallery/10_g646gbb031.akor_2p.jpg",
+      "review_status": "exact gallery visually reviewed; food and generic FAQ excluded from structure evidence"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "NYAphZ9a82JCSLvQ7MY4Zw",
+      "applies_to_skus": [
+        "G646GBB021.AKOR",
+        "G646GBB031.AKOR",
+        "G646GBB032.AKOR",
+        "G646GBB071.AKOR",
+        "G646GBB081.AKOR",
+        "G646GBB091.AKOR",
+        "G646GGA032.AKOR",
+        "G646GGG341.AKOR",
+        "G646GQQ031.AKOR",
+        "G646GQQ081.AKOR",
+        "G646MEE021.AKOR",
+        "G646MEE032.AKOR",
+        "G646SLL031.AKOR",
+        "G646SLL091.AKOR",
+        "G646SVV031.AKOR",
+        "G646SVV091.AKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+      "bytes": 2515577,
+      "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=v9U7HO6zIkOzftsbXOEdg",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "v9U7HO6zIkOzftsbXOEdg",
+      "applies_to_skus": [
+        "G646GBB021.AKOR",
+        "G646GBB031.AKOR",
+        "G646GBB032.AKOR",
+        "G646GBB071.AKOR",
+        "G646GBB081.AKOR",
+        "G646GBB091.AKOR",
+        "G646GBB341.AKOR",
+        "G646GGA032.AKOR",
+        "G646GGG341.AKOR",
+        "G646GQQ031.AKOR",
+        "G646GQQ081.AKOR",
+        "G646MEE021.AKOR",
+        "G646MEE032.AKOR",
+        "G646SLL031.AKOR",
+        "G646SLL091.AKOR",
+        "G646SVV031.AKOR",
+        "G646SVV091.AKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/v9U7HO6zIkOzftsbXOEdg.zip",
+      "bytes": 25626162,
+      "sha256": "08a22ef9e9485b583a6b4c3dcdd97c551ac6e1ec62407d02c8d57fccee4f3594",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=v9U7HO6zIkOzftsbXOEdg",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "tmp/priority-20261202/G646GBB031/v9U7HO6zIkOzftsbXOEdg.zip"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_29.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "fe9aebe2dbcb28b7b6d0b292",
+      "applies_to_skus": [
+        "G646GBB031.AKOR",
+        "G646MEE021.AKOR",
+        "G646SVV031.AKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/fe9aebe2dbcb28b7b6d0b292.html",
+      "bytes": 1829,
+      "sha256": "c50b7a51023eb7228cb6e5930d33da5aa8ed6bf31e4814bbb641fa923c0dbde6",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_29.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_29.html",
+        "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_29.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/topic_29.html#section_12",
+        "https://gscs-manual.lge.com/CNZ/MFL05882501/ko-kr/topics/res/fig/t_00030449_r4/removing_assembling_freezer_drawer_01.svg"
+      ],
+      "path": "tmp/priority-20261202/G646GBB031/fe9aebe2dbcb28b7b6d0b292.html"
+    }
+  ],
+  "review_complete": true,
+  "full_manual_archive_committed": false,
+  "reviewed_manual_pages": [
+    13,
+    19,
+    20,
+    21,
+    26,
+    27,
+    32
+  ],
+  "manual_revision": "MFL05882501 Rev01_041726",
+  "online_selected": [
+    {
+      "path": "references/manual/online/topics/topic_15.html",
+      "original_sha256": "abaf44ea0227fefaeab18180e571df10208e4b7399398658dbe969d9416d15f8",
+      "sha256": "1de2b003f782200447a89dccf9b4e4aeb4d8e7b994b00380a25fc51446ddc2e1",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202930_r2/260303_00.svg",
+          "sha256": "9d48647c9f070a7ae8bf43685fc8d2697b9e7b5a76edcdba5fe6c9218749e343"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_16.html",
+      "original_sha256": "598ed5afffcb24a9b6213762d9be6c87f3e8643861a38527a15e7c0d91e7c81f",
+      "sha256": "273c6034dcdbb47dae602c73fdcf3a3a5070f6484e49f9e556b24f262b56e106",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202933_r5/vn3_swing_interior_260529_00.svg",
+          "sha256": "07172c5a998f6b2ddccc91665f9e6706c48dfebe899a1fd682c758debf72362c"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_25.html",
+      "original_sha256": "f9a8cdfd468b851e37ff9659997c24393abf94695a9846b12fec920711dad9f9",
+      "sha256": "da82512a17728eadec224b6fb30f8b0990df8185093620bed27329d5c8a14a1b",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202952_r1/5_1.svg",
+          "sha256": "d387fb202df697d1bfd9eaccce0dddc43b92807f36f7949e19005e83fe5762b6"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202952_r1/5_2.svg",
+          "sha256": "857cecab483d748fb26e5e9b8b757a90b63b53f1ca96cb1bda659597bc240386"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_27.html",
+      "original_sha256": "9ffdb943a9d6596cee35aa509fa85db50812513e8fa6dbcde4ebd80050a6d362",
+      "sha256": "8631699a6f032742fabd406687601a155d85e6505713688404caa653b7e67788",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202955_r1/6_1.svg",
+          "sha256": "7ed49749653f6eb3f8a9b0281a43f950e5c1821018b88fb251b62193787e152f"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00202955_r1/6_2.svg",
+          "sha256": "52551d87a082117b0c2b5c348d7e158d1bf6f8e30c69ccf652130e94d60a069b"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_28.html",
+      "original_sha256": "0fabc6dd82a45f2b0cadc2d0bc20b0ba58764d69073aad8587750e9e2af3aeb2",
+      "sha256": "0fabc6dd82a45f2b0cadc2d0bc20b0ba58764d69073aad8587750e9e2af3aeb2",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_29.html",
+      "original_sha256": "c50b7a51023eb7228cb6e5930d33da5aa8ed6bf31e4814bbb641fa923c0dbde6",
+      "sha256": "c7cae4bf565df35a1d64596ccb8d1180e497807befba08fe75edc5db13688b6b",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00030449_r4/removing_assembling_freezer_drawer_01.svg",
+          "sha256": "092394db8ab61a91d8621056697393d759ab350a46cb4c0c8fbd6d9e145990b3"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_30.html",
+      "original_sha256": "ff585baf42e5cd38766aedaa9e9e12584b38394b2a543f746021fa64c424b0fb",
+      "sha256": "87bdceed8e8d1ddae99ba3f1187e17df480431dc86e7cb7986c5b7ec0a318f36",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_02.svg",
+          "sha256": "cd0e44bb3efdc14f20ceec785bd401ee418f5b6bccc1dd3a9449bf6d3f741e05"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_01.svg",
+          "sha256": "41d3c0924c65041f0c8b27d0a313e0eab662c8dbb20f0fe346d0024acc4b8c7a"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_40.html",
+      "original_sha256": "f1c0f593532edcabb6f3ad031d5a255e08d890454129487234429e93116d11ce",
+      "sha256": "a3e045e4df780b5ed02fae0c30c8f318fe41fac2752f7f09bd1c55a32db0365d",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00202956_r5/dimension_f_modified.svg",
+          "sha256": "69ee5d801de1d9efb4d6aa05fb75ef6fbd09e62f9ea7dd9ddfaaa26a3a16208f"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_41.html",
+      "original_sha256": "da517d2ec625784858b1aff53e6fac4269bf8f11a44d2c72248c1463e7350664",
+      "sha256": "3ab8f0b14f27304f40dce1dcf095a40db27715fda59a60dcedb0dd8b76db773e",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00149574_r5/hinge_1.svg",
+          "sha256": "148f220ba7317ee81a9a9164ce2b85669333a52cd1e0d8a27bc99b8c1ffa245c"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00149574_r5/hinge_2.svg",
+          "sha256": "3b11d7b4dfe574d07ab12155c73895433b0e7b4177d007f724c2ede9560b2f0e"
+        }
+      ]
+    },
+    {
+      "path": "references/manual/online/topics/topic_48.html",
+      "original_sha256": "40504285f3039fd3107bee6a040aac919ef6a13fc498431cf0fbfaf5daa37687",
+      "sha256": "0299679219e0dfd4ccaa8a640e9dddc96837be88a6a74a43fe53b49a2c4abea8",
+      "assets": [
+        {
+          "path": "references/manual/online/res/fig/t_00048042_r10/adjusting_door_01.svg",
+          "sha256": "17665857e08d3e7e516eb556f695d03cd9dc647e191342cf5e7373a1155ff34f"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00048042_r10/adjusting_door_02.svg",
+          "sha256": "94a2f16130078713031487df470f5a35dbf12b394e083d54a5297b12e91bedf0"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00048042_r10/adjusting_door_03.svg",
+          "sha256": "0195a11d7ef077d8e60740255ec80e7144c2260696d9f623924f432305485ef4"
+        },
+        {
+          "path": "references/manual/online/res/fig/t_00048042_r10/adjusting_door_04.svg",
+          "sha256": "6b56ef6eac22b1dc74cf043b4f1970e1b88614bada7dc628c6381d7cfb76811f"
+        }
+      ]
+    }
+  ],
+  "installation_guide": [
+    {
+      "path": "references/installation/G646_01.png",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+      "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+      "visually_reviewed": true
+    },
+    {
+      "path": "references/installation/G646_02.png",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+      "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+      "visually_reviewed": true
+    },
+    {
+      "path": "references/installation/G646_03.png",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_03.png",
+      "sha256": "29eb016902690e3bd0f1ccfb439fd3fbbb90fb7188db5c12f26a94406aafa8e2",
+      "visually_reviewed": true
+    }
+  ],
+  "fresh_manual_sha256_verified": true,
+  "excluded_optional_features": [
+    "KnockOn",
+    "MagicSpace",
+    "water connection",
+    "automatic ice maker"
+  ],
+  "manufacturer_numerical_hinge_path_found": false
+}

@@ -1,0 +1,13 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "CAD_bodies": 22,
+  "CAD_history": 103,
+  "baseline_Blender_actions": 0,
+  "issues": [
+    "Solid case/no interior or motion",
+    "Top/hinge/grip details simplistic",
+    "Metal rear wall, shelves, four upper drawers, six freezer drawers and door storage missing"
+  ],
+  "official_upper110_only": true,
+  "freezer_limit_unverified": true
+}

@@ -1,0 +1,186 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "reviewed": "2026-12-02",
+  "categories": [
+    "official_spec",
+    "measured",
+    "related_model_reference",
+    "visualization_estimate"
+  ],
+  "measured": [],
+  "related_model_reference": [],
+  "official_spec": {
+    "nominal_whd_mm": {
+      "value": [
+        914,
+        1860,
+        709
+      ],
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+        "file": "references/official-product.json",
+        "locator": "제품 크기"
+      }
+    },
+    "excluding_rear_handle_whd_mm": {
+      "value": [
+        914,
+        1860,
+        698
+      ],
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+        "file": "references/official-product.json",
+        "locator": "후면 핸들 미포함"
+      }
+    },
+    "installation_type": {
+      "value": "Fit & Max",
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+        "file": "references/official-product.json",
+        "locator": "설치 타입"
+      }
+    },
+    "door_configuration": {
+      "value": "four independent hinged doors",
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+        "file": "references/gallery/05_medium05.jpg",
+        "locator": "exact photos03/04/05"
+      }
+    },
+    "upper_max_deg": {
+      "value": 110,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+        "file": "references/official-product.json",
+        "locator": "문 열림각도: 냉장칸 기준 only"
+      }
+    },
+    "door_face_width_mm": {
+      "value": 911,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/G646_01.png",
+        "locator": "도어부 너비"
+      }
+    },
+    "lower_front_top_mm": {
+      "value": 860,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/G646_01.png",
+        "locator": "바닥 기준860"
+      }
+    },
+    "door_gap_mm": {
+      "value": 42,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/G646_01.png",
+        "locator": "상하 문 틈42"
+      }
+    },
+    "guide_door_thickness_mm": {
+      "value": 66,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/G646_03.png",
+        "locator": "도어 두께66"
+      }
+    },
+    "features": {
+      "value": {
+        "MetalFresh": true,
+        "MagicSpace": false,
+        "KnockOn": false,
+        "automatic_icemaker": false,
+        "water_connection": false,
+        "one_stage_shelf": true
+      },
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+        "file": "references/official-product.json",
+        "locator": "해당 모델 기능"
+      }
+    }
+  },
+  "guide_annotations": {
+    "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+    "file": "references/installation/G646_03.png",
+    "angle_deg": 110,
+    "side_mm": 135,
+    "front_mm": 442,
+    "use": "Only with the illustrated cabinet and datums; not a continuous swept volume, universal side gap or pivot calibration target"
+  },
+  "manual_diagram": {
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+    "file": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+    "page": 26,
+    "G_mm": 1069,
+    "H_mm": 1189,
+    "use": "Shared manual annotations only; do not reverse-fit pivots or register full motion envelope"
+  },
+  "installation_profiles": {
+    "manual_general": {
+      "source": "references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NYAphZ9a82JCSLvQ7MY4Zw",
+      "rear_mm": 25,
+      "rear_page": 26,
+      "top_left_right_mm": 100,
+      "spacing_page": 32,
+      "conditional_sensor_top_mm": 15,
+      "sensor_page": 27,
+      "sensor_applicability": "unverified; not an exemption"
+    },
+    "fit_max_single": {
+      "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "source": "references/installation/G646_01.png",
+      "required_niche_whd_mm": [
+        919,
+        1869,
+        700
+      ],
+      "door_face_width_mm": 911,
+      "side_from_door_face_mm": 4,
+      "top_mm": 9,
+      "rear_from_698_reference_mm": 2,
+      "conditions": [
+        "Exact G646 guide and datums confirmed",
+        "Rear carry handles removed for700mm niche per exact dimension image footnote",
+        "FM-KIT1 for minimum-gap single installation",
+        "Floor level and cabinet tolerances verified"
+      ],
+      "do_not_add_general_25mm_to_guide700": true
+    }
+  },
+  "visualization_estimate": {
+    "lower_software_max_deg": 110,
+    "lower_official_max_deg": null,
+    "axis_and_compound_path": "Inherited draft hardware/proxy and authored display curve; unverified, not G646GBB341 engineering geometry",
+    "runner_travel": "Unconfirmed, photo estimate only",
+    "internal_geometry_and_RGB": "Photo reconstruction, not measured hardware/color"
+  },
+  "installation_sweep": {
+    "status": "needs_verification",
+    "label": "확인 필요",
+    "use_visualization_for_verdict": false
+  },
+  "engineering_gaps": [
+    "G646GBB031.AKOR upper/lower hinge plan or measured top-view video",
+    "Independent freezer maximum angle",
+    "Maximum lateral door/handle projection and entire physical sweep",
+    "Measured drawer travel and removal clearance"
+  ]
+}
