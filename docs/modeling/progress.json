@@ -750,14 +750,14 @@
       }
     },
     "G646GBB021.AKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "interior_motion_saved_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own source closed revision saved; actual CAD/BLEND reopen and r160 metric check passed",
+      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
       "remaining": [
         "Freeze exact-photo criteria before revision",
         "Revise closed exterior and SKU-specific interior/motion",
@@ -766,14 +766,14 @@
       ]
     },
     "G646MEE021.AKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "interior_motion_saved_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own source closed revision saved; actual CAD/BLEND reopen and r160 metric check passed",
+      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
       "remaining": [
         "Freeze exact-photo criteria before revision",
         "Revise closed exterior and SKU-specific interior/motion",
@@ -782,14 +782,14 @@
       ]
     },
     "D646MEE021.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "interior_motion_saved_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own source closed revision saved; actual CAD/BLEND reopen and r160 metric check passed",
+      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
       "remaining": [
         "Freeze exact-photo criteria before revision",
         "Revise closed exterior and SKU-specific interior/motion",
@@ -910,14 +910,14 @@
       ]
     },
     "D646SLL041.CKOR": {
-      "status": "closed_exterior_saved_WIP",
+      "status": "interior_motion_saved_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own source closed revision saved; actual CAD/BLEND reopen and r160 metric check passed",
+      "last_completed_stage": "Actual own CAD/BLEND full revision reopened/edit-reverted; bounded r160 file controls tested; fresh GLB renders saved; actual UI and final package review next",
       "remaining": [
         "Freeze exact-photo criteria before revision",
         "Revise closed exterior and SKU-specific interior/motion",

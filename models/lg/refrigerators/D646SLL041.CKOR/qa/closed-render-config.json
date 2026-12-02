@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/D646SLL041-closed.glb",
+  "source_sha256": "61a38f86c2a5c06c69a249174f0fd4fd3bd5b32f17ef385731041bf89c8403ec",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

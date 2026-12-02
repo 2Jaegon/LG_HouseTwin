@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/D646SLL041-open.glb",
+  "source_sha256": "1698532b292d905f9aa0f32c5ddbf3954d5facad9f8b436727a48270718ec1dd",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

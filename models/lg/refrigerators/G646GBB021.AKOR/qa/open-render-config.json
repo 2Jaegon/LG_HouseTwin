@@ -1,0 +1,16 @@
+{
+  "source_glb": "web/G646GBB021-open.glb",
+  "source_sha256": "0d01e087f428d2731b674957444364efa72f412fbc875208a0240c88cfdbb9dd",
+  "views": [
+    "open-front",
+    "open-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

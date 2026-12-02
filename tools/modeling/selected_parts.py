@@ -89,9 +89,13 @@ def tall_four(c):
    for h in S.DOORS.values():h['pivot_mm'][1]=-420 # maps to a front proxy axis; unverified
   for tier,z in [('upper',855),('lower',803)]:
    for side,a,b in [('left',-395,-35),('right',35,395)]:S.add('individual_grip_'+tier+'_'+side,[a,-457,z],[b,-428,z+4],'dark','door_'+tier+'_'+side,.5,'exterior')
+ for side in ['right','left']:
+  if 'door_magic_'+side in S.DOORS:
+   x0,x1=(-425,-40) if side=='left' else (40,425);S.add('magic_white_back_'+side,[x0,-413,900],[x1,-409,1730],'liner','door_magic_'+side,.8)
  # Apply the exact model's height/depth layout mapping to newly authored detail geometry only.
  for p in S.PARTS:
   p['lo']=[p['lo'][0],ymap(p['lo'][1]),zmap(p['lo'][2])];p['hi']=[p['hi'][0],ymap(p['hi'][1]),zmap(p['hi'][2])]
+  if model.startswith('M616') and p['id'].startswith('individual_grip_'):p['lo'][1]=-348.5;p['hi'][1]=-325
   if p.get('profile_mm'):p['profile_mm']=[[a if p['shape']=='profile_xz' else ymap(a),zmap(z)] for a,z in p['profile_mm']]
  for cuts in S.CUTS.values():
   for a,b in cuts:a[1],b[1],a[2],b[2]=ymap(a[1]),ymap(b[1]),zmap(a[2]),zmap(b[2])
@@ -107,3 +111,68 @@ def tall_four(c):
  if c['finish']=='글라스':S.MATERIALS['face']=[(.72,.696,.651),.16,0,0,1]
  if '화이트' in c['color']:S.MATERIALS['face']=[(.84,.85,.84),.35,.15,0,1]
  S.CONFIG=c;S.FAMILY='tall';S.NOMINAL=c['whd'];return S
+
+def stacked_or_side(c):
+ sku=c['sku'];model=c['model'];M=R/'models/lg/refrigerators'/sku;BASE={p['name']:[p['lo'],p['hi']] for p in read(M/'qa/baseline-cad.json')['bodies']};PARTS=[];DOORS={};DRAWERS={};CUTS={}
+ mats={'face':[(.72,.704,.666),.36,.15,0,1],'case':[(.025,.026,.029),.44,.08,0,1],'dark':[(.007,.009,.011),.38,.03,0,1],'liner':[(.86,.89,.90),.29,0,0,1],'glass':[(.68,.80,.83),.10,0,.35,.34],'clear':[(.35,.43,.47),.13,0,.25,.35],'bin_edge':[(.065,.085,.10),.24,.20,0,.65],'smoke':[(.19,.23,.26),.22,0,.13,.70],'metal':[(.46,.51,.53),.24,.72,0,1],'light':[(.95,.98,1),.25,0,0,1]}
+ if '그라파이트' in c['color']:mats['face']=[(.075,.085,.092),.34,.25,0,1]
+ def add(id,lo,hi,material='liner',parent=None,bevel=0,scope='interior',**kw):PARTS.append(dict(id=id,lo=lo,hi=hi,material=material,parent=parent,bevel_mm=bevel,scope=scope,**kw))
+ def bucket(id,x0,x1,y0,y1,z0,z1,parent,mat='clear',fh=None):
+  fh=z1 if fh is None else z0+fh;add(id+'_floor',[x0,y0,z0],[x1,y1,z0+5],mat,parent,1);add(id+'_back',[x0,y1-5,z0+5],[x1,y1,z1],mat,parent,1)
+  add(id+'_front',[x0,y0,z0+5],[x1,y0+5,fh],mat,parent,1)
+  for name,a,b in [('L',x0,x0+5),('R',x1-5,x1)]:
+   pts=[[y0,z0+5],[y1,z0+5],[y1,z1],[y0+18,z1],[y0,fh-5]];add(id+'_'+name,[a,y0,z0+5],[b,y1,z1],mat,parent,.6,shape='profile_yz',profile_mm=pts)
+  add(id+'_grip',[x0+6,y0-3,fh-10],[x1-6,y0+6,fh-4],'bin_edge',parent,.7)
+ def cavity(id,x0,x1,z0,z1,front,back):
+  CUTS.setdefault('BodyCaseReused',[]).append([[x0,front-3,z0],[x1,back+8,z1]])
+  for name,a,b in [('back',[x0,back,z0],[x1,back+8,z1]),('floor',[x0,front,z0],[x1,back,z0+6]),('ceiling',[x0,front,z1-6],[x1,back,z1]),('left',[x0,front,z0+6],[x0+6,back,z1-6]),('right',[x1-6,front,z0+6],[x1,back,z1-6])]:add(id+'_'+name,a,b,bevel=1)
+ def door(id,pivot,sign,names,parent=None,max_deg=120):
+  DOORS[id]=dict(pivot_mm=pivot,sign=sign,parent=parent,max_deg=max_deg,pose_deg=max_deg,official_max_deg=None,range_status='temporary visualization cap; exact official maximum unconfirmed',baseline=names,visualization_motion=dict(inward_mm=0,forward_mm=0),evidence=dict(max_category='visualization_estimate',max_source=None,path_verified=False,installation_eligible=False))
+ def drawer(id,parent_door,x0,x1,y0,y1,z0,z1,travel,mat='smoke',fh=None):
+  DRAWERS[id]=dict(parent=None,parent_door=parent_door,travel_mm=travel,official_travel_mm=None,minimum_door_open_deg=90,travel_status='visualization estimate, not measured',baseline=[]);bucket(id,x0,x1,y0,y1,z0,z1,id,mat,fh)
+ def shelf(id,x0,x1,z,y0,y1):add(id+'_glass',[x0,y0,z],[x1,y1,z+6],'glass',bevel=.5);add(id+'_edge',[x0,y0-4,z-2],[x1,y0+2,z+8],'metal',bevel=.7)
+ if model.startswith('Q'):
+  cavity('upper',-318,318,822,1828,-282,310);cavity('freezer',-318,318,45,748,-282,310)
+  for tier,z0,z1 in [('upper',805,1860),('lower',22,764.5)]:
+   door('door_'+tier+'_right',[348.5,-343,z0],1,[tier.title()+'Seal',tier.title()+'DoorBack',tier.title()+'GlassPanel']);CUTS[tier.title()+'Seal']=[[[ -325,-500,z0+15],[325,-250,z1-15]]]
+   add(tier+'_door_liner',[-306,-285,z0+30],[306,-278,z1-32],'liner','door_'+tier+'_right',2)
+  for z in [1560,1370]:shelf('upper_shelf_'+str(z),-306,306,z,-169,303)
+  drawer('drawer_veg','door_upper_right',-304,304,-172,300,1042,1220,200);drawer('drawer_storage','door_upper_right',-304,304,-172,300,855,1020,190)
+  for z in [1230,1030]:shelf('crisper_cover_'+str(z),-306,306,z,-177,303)
+  for n,z in enumerate([1650,1400,1110]):bucket('upper_basket_'+str(n),-298,298,-277,-176,z,z+102,'door_upper_right')
+  for n,z0,z1,fh in [(1,555,711,80),(2,318,536,195),(3,68,300,218)]:drawer('drawer_freezer_'+str(n),'door_lower_right',-304,304,-261,299,z0,z1,215,'clear',fh)
+  bucket('ice_tray',-270,-100,95,245,635,661,'drawer_freezer_1','liner')
+  for z in [575,625,675]:
+   for x in [-210,20]:add('back_molding_'+str(z)+'_'+str(x),[x,306,z],[x+155,310,z+4],'metal')
+  add('upper_filter',[-60,302,1510],[60,310,1540]);add('upper_LED',[-270,-240,1817],[270,-215,1821],'light');add('door_cooling',[-280,-277,1798],[280,-272,1803],'dark')
+ else:
+  for side,x0,x1 in [('left',-426,-87),('right',-35,426)]:
+   cavity('inside_'+side,x0,x1,45,1750,-341.5,414);prefix=side.title();names=[id for id in BASE if id.startswith(prefix) and ('Door' in id or 'Panel' in id or 'Seal' in id or 'Grip' in id)]
+   for id in names:
+    if id.endswith('DoorBack'):BASE[id][1][1]=-355
+   magic=side=='right' and c['magic_count']>0
+   if magic:names.remove('RightUpperPanel')
+   door('door_'+side,[(-456.5 if side=='left' else 456.5),-447,25],-1 if side=='left' else 1,names)
+   sx0,sx1=(-438,-80) if side=='left' else (-43,438);CUTS[prefix+'Seal']=[[[sx0,-500,45],[sx1,-250,1768]]]
+   if magic:
+    door('door_magic_right',[448,-453,850],1,['RightUpperPanel']+(['MagicSpaceLever'] if 'MagicSpaceLever' in BASE else []),'door_right',110);CUTS['RightDoorBack']=[[[ -32,-500,880],[427,-300,1745]]]
+    add('right_lower_liner',[x0+12,-355,60],[x1-12,-348,817],'liner','door_right',2)
+    for name,a,b in [('L',[-43,-400,854],[-28,-350,1760]),('R',[428,-400,854],[443,-350,1760]),('top',[-43,-400,1745],[443,-350,1760]),('base',[-43,-400,854],[443,-350,869])]:add('magic_carrier_'+name,a,b,'liner','door_right')
+    add('magic_back_white',[-32,-406,873],[427,-400,1742],'liner','door_magic_right',2)
+   else:add('door_liner_'+side,[x0+12,-355,60],[x1-12,-348,1740],'liner','door_'+side,2)
+   for z in [1420,1150,850]:shelf('shelf_'+side+'_'+str(z),x0+10,x1-10,z,-183,405)
+   shelf('produce_cover_'+side,x0+10,x1-10,615,-190,405)
+   drawer('drawer_'+side+'_1','door_'+side,x0+12,x1-12,-182,401,342,600,260)
+   drawer('drawer_'+side+'_2','door_'+side,x0+12,x1-12,-182,401,68,325,260)
+   zs=[1450,1200,975,570,330] if side=='left' else [1450,1180,820,365]
+   for n,z in enumerate(zs):bucket('basket_'+side+'_'+str(n),x0+16,x1-16,-338,-231,z,z+108,'door_'+side)
+   add('LED_'+side,[x0+35,-245,1736],[x1-35,-225,1741],'light')
+   for n,z in enumerate([1640,1430,1170]):
+    add('air_grille_'+side+'_'+str(n),[x0+40,407,z],[x1-40,414,z+9],'dark')
+  add('upper_display',[-180,-345,1756],[180,-336,1776],'dark',scope='exterior')
+  if c['magic_count']:add('hidden_magic_button',[440,-451,857],[447,-439,876],'dark','door_magic_right',scope='exterior')
+ def base_material(id):
+  if 'Panel' in id or id in ['LeftDoor','RightDoor']:return 'face'
+  if 'Seal' in id:return 'dark'
+  return 'case' if 'Case' in id or 'DoorBack' in id else 'metal' if 'Hinge' in id else 'dark'
+ return SimpleNamespace(M=M,MODEL=model,SKU=sku,BASE=BASE,PARTS=PARTS,DOORS=DOORS,DRAWERS=DRAWERS,CUTS=CUTS,MATERIALS=mats,AUX={},FOLD=dict(available=False,node=None,slide_mm=0,stages=0,status='absent'),CONFIG=c,FAMILY='Q' if model.startswith('Q') else 'side-by-side',NOMINAL=c['whd'],base_material=base_material)

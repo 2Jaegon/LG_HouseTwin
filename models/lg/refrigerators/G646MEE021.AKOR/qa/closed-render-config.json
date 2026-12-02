@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/G646MEE021-closed.glb",
+  "source_sha256": "1f160e26f2f740945e43f32c07cc05b39c7a31e269676fc937ab66ea49a9e06f",
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "actual_reimport": true,
+  "source_file_unchanged": true,
+  "samples": 12,
+  "resolution": [
+    480,
+    560
+  ],
+  "exposure": -0.25
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "G646MEE021.AKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "b161e8d8f3c376fa2d0b16391f5efb004c07d65cd9a0439fb3ff8f61e2e5189c",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.7089999914169312
+  ],
+  "shared_parts_checked": 268,
+  "mesh_count": 270,
+  "clips": 15,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 4,
+  "drawers": 10,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

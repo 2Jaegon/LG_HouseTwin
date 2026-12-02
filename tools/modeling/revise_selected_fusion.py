@@ -4,7 +4,7 @@ import json,sys,importlib,time
 R=Path(__file__).resolve().parents[2]
 def run(context):
  import adsk.core,adsk.fusion
- sys.path.insert(0,str(Path(__file__).parent));from selected_parts import build;S=build(JOB['sku'])
+ sys.path.insert(0,str(Path(__file__).parent));import selected_parts;importlib.reload(selected_parts);S=selected_parts.build(JOB['sku'])
  M=S.M;exterior=JOB.get('exterior',False);parts=[p for p in S.PARTS if not exterior or p.get('scope')=='exterior'];app=adsk.core.Application.get();app.importManager.importToNewDocument(app.importManager.createFusionArchiveImportOptions(str(next((M/'source/baseline').glob('*.f3d')))));d=adsk.fusion.Design.cast(app.activeProduct);root=d.rootComponent
  bodies={b.name:b for c in [root,*[o.component for o in root.allOccurrences]] for b in c.bRepBodies};assert set(bodies)==set(S.BASE);history=d.timeline.count
  def state(stage,n=0):(R/'tmp/priority-20261202/selected-cad-state.json').write_text(json.dumps(dict(stage=stage,processed=n,total=len(parts),time=time.time())),'utf8')

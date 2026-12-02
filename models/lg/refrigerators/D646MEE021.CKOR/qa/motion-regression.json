@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sku": "D646MEE021.CKOR",
+  "stage": "interior_motion_revision",
+  "three_revision": 160,
+  "asset_sha256": "81d24d2c27b5831bfb95fe1e913586c12e41a4ded00427edf7e800db69bed575",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.7089999914169312
+  ],
+  "shared_parts_checked": 218,
+  "mesh_count": 220,
+  "clips": 10,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "individual_doors": 2,
+  "drawers": 7,
+  "bounded_repeated_inputs": true,
+  "root_rotation_preserved": true
+}

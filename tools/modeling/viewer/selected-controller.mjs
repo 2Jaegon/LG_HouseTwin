@@ -1,0 +1,21 @@
+// Exact selected asset identity; visualization controls never certify physical installation.
+const bound=new WeakSet();
+export function createFridgeController(root,spec){
+ if(root.userData.sku!==spec.sku)throw Error('GLB SKU does not match metadata');if(bound.has(root))throw Error('Root already bound');
+ const node=id=>{const n=root.getObjectByName(id);if(!n)throw Error('Missing '+id);return n;};
+ for(const id of [...Object.keys(spec.hinges),...Object.keys(spec.drawers),...Object.keys(spec.auxiliaries)])node(id);bound.add(root);
+ const current=new Map(),targets=new Map(),drawers=new Map(),drawerTargets=new Map(),originals=new Map(),owned=[];let dead=false,shelf=0;
+ root.traverse(n=>{if(n.material){originals.set(n,n.material);const copy=m=>{const c=m.clone();if(c.transparent||c.transmission)c.depthWrite=false;owned.push(c);return c;};n.material=Array.isArray(n.material)?n.material.map(copy):copy(n.material);}});
+ const alive=()=>{if(dead)throw Error('Disposed');},clamp=(v,a,b)=>{const n=Number(v);if(!Number.isFinite(n))throw Error('Finite value required');return Math.max(a,Math.min(b,n));};
+ function applyDoor(id,v){const h=spec.hinges[id],p=[...h.closed_position_glb_m],t=v/h.max_deg,m=h.visualization_motion||{};p[0]-=h.sign*(m.inward_mm||0)/1000*Math.sin(Math.PI*t/2);p[2]+=(m.forward_mm||0)/1000*Math.sin(Math.PI*t);node(id).position.set(...p);node(id).rotation.set(0,h.sign*v*Math.PI/180,0);current.set(id,v);if(id==='door_upper_left'&&spec.auxiliaries.mullion_fold)node('mullion_fold').rotation.y=Math.min(v/25,1)*spec.auxiliaries.mullion_fold.end*Math.PI/180;}
+ function applyDrawer(id,v){node(id).position.z=v*spec.drawers[id].travel_mm/1000;drawers.set(id,v);}
+ function setDrawer(id,value,{animate=false}={}){alive();const d=spec.drawers[id];if(!d)throw Error('Unknown drawer');const v=clamp(value,0,1);if(v>0&&d.parent_door&&(current.get(d.parent_door)||0)<d.minimum_door_open_deg)throw Error('Open '+d.parent_door+' first');if(v>0&&d.parent&&(drawers.get(d.parent)||0)<d.minimum_parent_fraction)throw Error('Pull parent first');for(const[k,x]of Object.entries(spec.drawers))if(x.parent===id&&v<x.minimum_parent_fraction)setDrawer(k,0);drawerTargets.set(id,v);if(!animate)applyDrawer(id,v);return v;}
+ function setShelf(value){alive();const v=clamp(value,0,1);if(!spec.folding_shelf.available){if(v>0)throw Error('Folding shelf absent on this model');shelf=0;return 0;}if(v>0&&(current.get('door_upper_right')||0)<90)throw Error('Open door_upper_right first');shelf=v;node(spec.folding_shelf.node).position.z=-v*spec.folding_shelf.slide_mm/1000;return v;}
+ function setDoor(id,value,{animate=false}={}){alive();const h=spec.hinges[id];if(!h)throw Error('Unknown door');const v=clamp(value,0,h.max_deg);for(const[k,d]of Object.entries(spec.drawers))if(d.parent_door===id&&v<d.minimum_door_open_deg)setDrawer(k,0);for(const[k,x]of Object.entries(spec.hinges))if(x.parent===id&&v===0)setDoor(k,0);if(id==='door_upper_right'&&v<90&&shelf)setShelf(0);targets.set(id,v);if(!animate)applyDoor(id,v);return v;}
+ function update(dt){alive();const d=clamp(dt,0,1);for(const[id,end]of targets){const v=current.get(id)||0;applyDoor(id,v+Math.sign(end-v)*Math.min(Math.abs(end-v),220*d));}for(const[id,end]of drawerTargets){const v=drawers.get(id)||0;applyDrawer(id,v+Math.sign(end-v)*Math.min(Math.abs(end-v),2.5*d));}root.updateMatrixWorld(true);}
+ function closeAll(options={}){for(const id of Object.keys(spec.drawers))setDrawer(id,0,options);setShelf(0);for(const id of Object.keys(spec.hinges))setDoor(id,0,options);}
+ function reset(){alive();closeAll();}
+ function openAll({animate=false}={}){for(const[id,h]of Object.entries(spec.hinges))setDoor(id,h.max_deg,{animate});for(const[id,d]of Object.entries(spec.drawers))if(!d.parent_door&&!d.parent)setDrawer(id,d.pose_fraction||1,{animate});}
+ function dispose(){if(dead)return;for(const[n,m]of originals)n.material=m;owned.forEach(m=>m.dispose());bound.delete(root);dead=true;}
+ reset();return {setDoor,setDrawer,setShelf,update,openAll,closeAll,reset,dispose,snapshot:()=>({doors:Object.fromEntries(current),drawers:Object.fromEntries(drawers),shelf,official_limits:Object.fromEntries(Object.entries(spec.hinges).map(([id,h])=>[id,h.official_max_deg])),motion_purpose:'visualization_only_not_installation'})};
+}
