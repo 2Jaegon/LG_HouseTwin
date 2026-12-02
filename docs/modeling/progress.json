@@ -696,19 +696,31 @@
       }
     },
     "D646GBB041.CKOR": {
-      "status": "D646_sources_rig_and_export_review_complete_browser_WIP",
+      "status": "D646_web_handoff_complete_with_evidence_gated_physical_limits",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.125,
+      "open_score": 93.125,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "225 matched CAD/BLEND solids+4 texts/229 GLB meshes;11 clips; actual GLB966 dense samples no selected surface crossings; local installation gate tests pass",
+      "last_completed_stage": "Observed final r16027-step sequence and four GLB versions;0/45/90/110 top poses, labels/profile cases pass; actual editable sources and render/GLB hashes verified",
       "remaining": [
-        "Observe actual r160 UI sequence and confirm pending installation labels",
-        "Finish frozen reference scores and D646 handoff package",
-        "Physical hinge trajectory and actual runner travel remain unverified"
-      ]
+        "Exact numerical compound-hinge trajectory and maximum side projection require manufacturer drawing or measured top-view evidence",
+        "True middle/lower/nested runner travel remains visualization-only; guide400mm datum is not a certified runner length",
+        "Production HouseTwin installation integration is not present in this repository"
+      ],
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "next_resume": "D646 requested handoff complete. Resume for a requested fix or exact-SKU physical evidence; next model requires user direction.",
+      "web_handoff": {
+        "tested_three_revision": 160,
+        "actual_browser_UI": true,
+        "UI_steps": 27,
+        "local_installation_panel_verified": true,
+        "production_installation_tested": false,
+        "production_deployed": false,
+        "local_zip": "output/lg-fridge-refined-20261202/D646GBB041-web-handoff.zip"
+      },
+      "door_and_drawer_sweep_status": "needs_verification"
     }
   },
   "active_model": "B103S14.AKOR",

@@ -6,19 +6,21 @@ automatic backups, full archives, caches, user files and application code.
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 import json,hashlib,struct,subprocess
-r=Path(__file__).resolve().parents[2];progress=json.loads((r/'docs/modeling/progress.json').read_text('utf8'));dest=r.parent/'output/lg-fridge-refined-20261201/LG-fridges-all-handoff-20261201.zip'
+r=Path(__file__).resolve().parents[2];progress=json.loads((r/'docs/modeling/progress.json').read_text('utf8'));dest=r.parent/'output/lg-fridge-refined-20261202/LG-fridges-all-handoff-20261202.zip'
+tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=r).decode('utf8').split('\0'))
 def sha(b):return hashlib.sha256(b).hexdigest()
 allowed={'.md','.json','.f3d','.step','.blend','.glb','.pdf','.jpg','.png','.html','.svg','.mjs'}
 models=[];files=[]
 for sku,x in progress['models'].items():
- if x.get('closed_score') is None or x.get('open_score') is None:continue
+ if not x.get('delivery_complete') and (x.get('closed_score') is None or x.get('open_score') is None):continue
  m=r/'models/lg/refrigerators'/sku
  for folder in ['source/v2','web','metadata','integration','references','qa']:
-  files.extend(p for p in (m/folder).rglob('*') if p.is_file() and p.suffix.lower() in allowed and not any(t in ['cache','__pycache__','baseline'] for t in p.relative_to(m).parts))
- for p in m.glob('*.md'):files.append(p)
+  files.extend(p for p in (m/folder).rglob('*') if p.is_file() and p.relative_to(r).as_posix() in tracked and p.suffix.lower() in allowed and not any(t in ['cache','__pycache__','baseline'] for t in p.relative_to(m).parts))
+ for p in m.glob('*.md'):
+  if p.relative_to(r).as_posix() in tracked:files.append(p)
  models.append(dict(sku=sku,status=x['status'],delivery_complete=x.get('delivery_complete',False),closed_score=x['closed_score'],open_score=x['open_score'],physical_accuracy_percent=None,remaining=x.get('remaining',[]),developer_path=f'models/lg/refrigerators/{sku}/integration/'))
 assert len(models)>=5
-viewers={'G646GBB341.AKOR':'index.html','M876GBB582.AKOR':'m876.html','P606GBB092.CKOR':'p606.html','A202S.AKOR':'a202.html','A202W.AKOR':'a202w.html','B053S14.AKOR':'b053.html','B053W14.AKOR':'b053w.html','B103S14.AKOR':'b103.html'}
+viewers={'G646GBB341.AKOR':'index.html','M876GBB582.AKOR':'m876.html','P606GBB092.CKOR':'p606.html','A202S.AKOR':'a202.html','A202W.AKOR':'a202w.html','B053S14.AKOR':'b053.html','B053W14.AKOR':'b053w.html','B103S14.AKOR':'b103.html','T876MEE1H1.CKOR':'t876.html','D646GBB041.CKOR':'d646.html'}
 for x in models:x['viewer']='tools/modeling/viewer/'+viewers[x['sku']];files.append(r/x['viewer'])
 files.extend(r/p for p in ['tools/modeling/serve_viewer.py','tools/modeling/viewer/door-motion.mjs','docs/modeling/progress.json','docs/modeling/NEXT.md'])
 three=r/'tools/modeling/viewer/node_modules/three';assert json.loads((three/'package.json').read_text())['version']=='0.160.0'
@@ -28,10 +30,10 @@ for p in files:
  b=p.read_bytes();assert not b.startswith(b'version https://git-lfs.github.com/spec/v1'),p
  if p.suffix=='.glb':assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b),p
  rows.append(dict(path=p.relative_to(r).as_posix(),bytes=len(b),sha256=sha(b)))
-table='\n'.join(f'| {x["sku"]} | {x["closed_score"]}/{x["open_score"]} | {"전달 검수 완료(미확인값 별도)" if x["delivery_complete"] else "실제 브라우저 조작 검수 미완료"} |' for x in models)
+table='\n'.join(f'| {x["sku"]} | {x["closed_score"] if x["closed_score"] is not None else "미평가"}/{x["open_score"] if x["open_score"] is not None else "미평가"} | {"전달 검수 완료(미확인값 별도)" if x["delivery_complete"] else "실제 브라우저 조작 검수 미완료"} |' for x in models)
 readme=f'''# LG 냉장고 작업본 통합 전달 묶음
 
-2026-12-01 현재 {len(models)}개 모델의 최신 편집 원본(F3D/STEP/BLEND), 실제 GLB,
+2026-12-02 현재 {len(models)}개 모델의 최신 편집 원본(F3D/STEP/BLEND), 실제 GLB,
 개별 제어 모듈, 공식 참고자료, 검수 기록을 저장소 폴더 구조로 모았다.
 모델별 과거 ZIP을 중첩한 것이 아니다. source/baseline,자동 백업,중간 캐시,
 인수인계 전체 ZIP,개인 파일은 제외했다. PACKAGE-FILES.json이 실제 파일 해시 목록이다.
@@ -44,7 +46,9 @@ readme=f'''# LG 냉장고 작업본 통합 전달 묶음
 각 모델의 임시 최대각·서랍 이동량과 미확인 기구를 그대로 유지했다.
 qa에는 중간 검수 기록도 보존되어 있으므로 최종 delivery-audit와 전달 상태를 기준으로 읽는다.
 브라우저 검수 미완료 모델을 완료로 묶어 집계하지 않는다.
-MODEL-STATUS.json과 모델의 qa/delivery-audit.json 및 integration 문서를 읽는다.
+MODEL-STATUS.json과 모델별 최종 qa 검수 기록 및 integration 문서를 읽는다.
+점수가 미평가인 모델은 임의로90점 이상으로 집계하지 않았다. 다른 모델을 이번에 재검수했다는 의미가 아니다.
+Git에 추적한 파일만 묶어 관계없는 미추적 파일은 포함하지 않았다.
 
 로컬 실행: 이 압축을 푼 루트에서 python tools/modeling/serve_viewer.py --port 8767
 브라우저 주소: http://127.0.0.1:8767/ 뒤에 MODEL-STATUS.json의 viewer 경로를 붙인다.

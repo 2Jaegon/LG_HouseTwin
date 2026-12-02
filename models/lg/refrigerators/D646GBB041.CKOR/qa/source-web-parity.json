@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "sku": "D646GBB041.CKOR",
+  "shared_solids": 225,
+  "GLB_meshes": 229,
+  "Blender_only_editable_text": 4,
+  "bounds_tolerance_mm": 0.05,
+  "files": [
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.blend",
+      "bytes": 2598568,
+      "sha256": "f8b14740431bb1b74da7089dc79c3f4590c5188a9598f819e91ca88ab9786721"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.f3d",
+      "bytes": 1374626,
+      "sha256": "19ce6fa56c1513e4a2e2043f4a2e94834b698b5f6ea933667d8ad69a6dfee613"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/source/v2/D646GBB041-v2.step",
+      "bytes": 2327340,
+      "sha256": "e398d84d6dc0143aa7d92788ef3bebc3303b8556085fd6e44bf6fc372880703f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-closed.glb",
+      "bytes": 4914468,
+      "sha256": "ce4a82b155c4dd7109fa60c43c3fe9eca470eca182aedd201dc7468e53d54ee9"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-interactive.glb",
+      "bytes": 4926952,
+      "sha256": "db21b4ecb692798639236b591448ba9d394b7eee8eeffbd0718abf8c72e4b7d8"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-open.glb",
+      "bytes": 4914688,
+      "sha256": "9ad19f6c6968d6974652e0f1d7c42b15549df2f558bbabacc515454c7f8d04c6"
+    },
+    {
+      "path": "models/lg/refrigerators/D646GBB041.CKOR/web/D646GBB041-upper-open.glb",
+      "bytes": 4914608,
+      "sha256": "32e15cff9b8b6a249e1f60c2d7b85731fd94b9ae95638e0c1bf995fcfd21c9ad"
+    }
+  ],
+  "evidence": [
+    "qa/fusion-reopen.json",
+    "qa/blend-reopen.json",
+    "qa/closed-file-check.json",
+    "qa/motion-regression.json",
+    "qa/viewer-review.json"
+  ]
+}

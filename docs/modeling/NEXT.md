@@ -1,15 +1,17 @@
-# D646GBB041.CKOR - full source/GLB saved, actual browser review WIP
+# D646GBB041.CKOR - requested handoff completed with documented physical gaps
 
-Original28 bodies and130 CAD history retained.225 shared solids+4 editable texts;229 GLB meshes;11 clips.
-F3D/STEP/BLEND saved/reopened; final four GLBs reimported for comparison renders.
-966 sampled upper-door and drawer cases have no selected fixed-surface crossings; not a continuous physical sweep proof.
-Only upper0..110 degrees is an official door limit. Compound numeric path and all runner lengths remain visualization estimates.
-Main structure: two upper hinged doors + middle/lower sliding drawers, seven translation nodes including lower tray.
-One-stage shelf slide; no MagicSpace or KnockOn. Official709mm total versus698mm excluding rear handles.
-Local T876 remains unchanged. No common catalog or production deployment changes.
-Next: open http://127.0.0.1:8769/tools/modeling/viewer/d646.html and run27-step screen sequence,
-fixed top0/45/90/110, per-door/drawer controls and three side-cabinet examples.
-Local D646 installation module must keep door_and_drawer_sweep/overall needs_verification.
-Finish frozen scores, final review record and D646 handoff archive; commit/push each stage to origin/jiyeonson.
-Future engineering evidence: exact D646 compound-hinge plan/top-view video, maximum door/handle side projection,
-and actual middle/lower runner travel with installation datums.
+D646 existing originals preserved;225 shared solids/4 editable texts/229 actual GLB meshes/11 clips.
+Official914x1860x709mm including rear handles,698mm excluding them; upper refrigerator110 degrees.
+Two upper hinged doors + middle/lower main translation drawers; no MagicSpace or KnockOn.
+Fusion and BLEND reopen/edit-revert and actual current r16027-step UI sequence passed.
+Four GLB versions loaded; same-top0/45/90/110 and temporary path/travel labels observed.
+966 dense samples have no selected surface crossings. This is not continuous physical interference certification.
+Manual frozen-reference review closed93.125/open93.125; not a physical accuracy percentage.
+Local installation gate: cabinet behind/aligned/ahead, missing data and visual collision claims all remain needs_verification.
+General manual and D646 single-guide datums are separate; guide400 is not a certified runner length.
+Developer entry: models/lg/refrigerators/D646GBB041.CKOR/integration/README-KO.md.
+Current standalone viewer: http://127.0.0.1:8769/tools/modeling/viewer/d646.html.
+No production HouseTwin installation integration/test/deployment. No other model source was changed.
+Needed new evidence: exact-SKU upper compound-hinge plan/top-view video and maximum side projection;
+actual middle/lower runner travel and guide datums. Resume only for a requested fix or new evidence.
+D646 and aggregate ZIP records: model qa/package-manifest.json and docs/modeling/aggregate-package.json.

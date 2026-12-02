@@ -1,0 +1,538 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "frozen_criteria": "qa/frozen-criteria.json",
+  "reference_review_scores": {
+    "closed": 93.125,
+    "open": 93.125
+  },
+  "criteria": [
+    {
+      "id": "closed_1_1",
+      "state": "closed",
+      "criterion": "914mm width",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_1_2",
+      "state": "closed",
+      "criterion": "1860mm height",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_1_3",
+      "state": "closed",
+      "criterion": "709mm total versus698mm excluding rear handles",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_1_4",
+      "state": "closed",
+      "criterion": "Correct slim Fit & Max silhouette",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_2_1",
+      "state": "closed",
+      "criterion": "Two upper faces and two full-width drawer faces",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_2_2",
+      "state": "closed",
+      "criterion": "47/42mm gap and863mm middle top per own guide",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/installation/D646_01.png",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_2_3",
+      "state": "closed",
+      "criterion": "Pocket recesses and shaped black grips",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 0.5,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": "Pocket grip recess/curvature reconstructed; fine molding differs from photograph"
+    },
+    {
+      "id": "closed_2_4",
+      "state": "closed",
+      "criterion": "Feet/bottom edge and rear carry handles",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_3_1",
+      "state": "closed",
+      "criterion": "Thin underpainted glass face and frame",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_3_2",
+      "state": "closed",
+      "criterion": "Dark top cover/side housing",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_3_3",
+      "state": "closed",
+      "criterion": "No MagicSpace/KnockOn/dispenser additions",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_3_4",
+      "state": "closed",
+      "criterion": "Side/rear depth datum consistency",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_4_1",
+      "state": "closed",
+      "criterion": "Beige glass photo tone",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 0.5,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": "Photo-estimated beige tone varies with lighting; no colorimetry"
+    },
+    {
+      "id": "closed_4_2",
+      "state": "closed",
+      "criterion": "Glass smooth coat versus rough dark case",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_4_3",
+      "state": "closed",
+      "criterion": "Dark grip/gasket contrast",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "closed_4_4",
+      "state": "closed",
+      "criterion": "Metal rail/hinge finish separation",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/11_medium11.jpg",
+        "references/gallery/12_d646gbb041.akor_2p.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_1_1",
+      "state": "open",
+      "criterion": "Three glass shelf levels including one-stage folding section",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_1_2",
+      "state": "open",
+      "criterion": "Two produce and two fresh-custom drawers",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_1_3",
+      "state": "open",
+      "criterion": "Middle drawer open basket with left divider",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_1_4",
+      "state": "open",
+      "criterion": "Lower main basket plus sliding upper tray/containers",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 0.5,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": "Lower tray/container outline reconstructed; detailed separable tub molding approximated"
+    },
+    {
+      "id": "open_2_1",
+      "state": "open",
+      "criterion": "White molded door liners",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_2_2",
+      "state": "open",
+      "criterion": "Three transparent baskets on each upper door",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_2_3",
+      "state": "open",
+      "criterion": "Continuous black gaskets/trim",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_2_4",
+      "state": "open",
+      "criterion": "Folding cold-air mullion on left door",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_3_1",
+      "state": "open",
+      "criterion": "Upper door official0..110 degrees",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_3_2",
+      "state": "open",
+      "criterion": "Exactly2 rotation doors plus2 translation main drawers",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_3_3",
+      "state": "open",
+      "criterion": "Attached liners/baskets/handles move with correct parent",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_3_4",
+      "state": "open",
+      "criterion": "Independent controls and stow/reset behavior",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_4_1",
+      "state": "open",
+      "criterion": "Glass shelf and smoky transparent bin distinction",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_4_2",
+      "state": "open",
+      "criterion": "White open baskets and visible slides",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_4_3",
+      "state": "open",
+      "criterion": "Top light/display and UV filter/back rack",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 1,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": null
+    },
+    {
+      "id": "open_4_4",
+      "state": "open",
+      "criterion": "Fine molded shapes/graphics compared with exact photos",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg",
+        "references/gallery/06_medium06.jpg"
+      ],
+      "additional_source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "score": 0.5,
+      "review_basis": "Manual comparison of exact source photos with independently reimported actual GLB renders and observed final r160 controls",
+      "remaining_difference": "Fine molded textures/graphics simplified; source glyphs editable but not factory print artwork"
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "score_is_not_physical_accuracy": true,
+  "reviewed_actual_GLB_render_configs": [
+    "qa/closed-render-config.json",
+    "qa/upper-open-render-config.json",
+    "qa/open-render-config.json",
+    "qa/detail-render-config.json"
+  ],
+  "hard_gates": {
+    "exact_sku_and_feature_config": true,
+    "nominal_axes_within_1mm": true,
+    "correct_2hinges_2main_drawers": true,
+    "editable_sources_reopened": true,
+    "actual_final_r160_controls_verified": true
+  },
+  "unverified_physical_path_kept_separate": true
+}

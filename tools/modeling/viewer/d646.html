@@ -66,7 +66,7 @@ for(const[id,h]of Object.entries(spec.hinges)){
 }
 for(const[id,d]of Object.entries(spec.drawers)){
   const label=document.createElement('label');label.textContent=id+' 이동량 임시 '+d.travel_mm+'mm';const input=document.createElement('input');
-  Object.assign(input,{id,type:'range',min:'0',max:'1',step:'0.1',value:'0'});input.setAttribute('aria-label',id);input.oninput=()=>safe(()=>control.setDrawer(id,input.value));label.append(input);$('#drawers').append(label);
+  Object.assign(input,{id,type:'range',min:'0',max:'1',step:'0.01',value:'0'});input.setAttribute('aria-label',id);input.oninput=()=>safe(()=>control.setDrawer(id,input.value));label.append(input);$('#drawers').append(label);
 }
 function perspective(front=false){activeCam=cam;orbit.enabled=true;cam.position.set(...(front?[0,1,5.5]:[-2.5,2.4,3.8]));orbit.target.set(0,.9,0);orbit.update();$('#camera-mode').textContent=front?'정면 카메라':'사선 카메라';}
 function topPose(deg){control.reset();root.rotation.y=0;$('#yaw').value=0;$('#yawOut').value='0°';control.setDoor('door_upper_left',deg);control.setDoor('door_upper_right',deg);activeCam=topCam;orbit.enabled=false;$('#camera-mode').textContent='고정 상면 · 상부 '+deg+'° · 축·경로 임시';}

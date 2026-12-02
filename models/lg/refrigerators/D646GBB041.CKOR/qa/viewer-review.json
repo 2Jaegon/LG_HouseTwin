@@ -1,0 +1,141 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "reviewed": "2026-12-02",
+  "url": "http://127.0.0.1:8769/tools/modeling/viewer/d646.html",
+  "evidence": "Observed actual in-app browser AX result and rendered screenshots after final reload; result transcribed after completion, not inferred from script existence or Node tests",
+  "passed": true,
+  "three_revision": 160,
+  "asset_sha256": "db21b4ecb692798639236b591448ba9d394b7eee8eeffbd0718abf8c72e4b7d8",
+  "actual_rendered_viewer_sequence": true,
+  "steps": 27,
+  "door_count": 2,
+  "main_drawer_count": 2,
+  "drawer_count": 7,
+  "top_poses": [
+    {
+      "deg": 0,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    },
+    {
+      "deg": 45,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    },
+    {
+      "deg": 90,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    },
+    {
+      "deg": 110,
+      "camera": [
+        0,
+        6,
+        0.15
+      ],
+      "root_yaw": 0
+    }
+  ],
+  "installation_scenarios": [
+    {
+      "offset": -100,
+      "door_and_drawer_sweep": "확인 필요"
+    },
+    {
+      "offset": 0,
+      "door_and_drawer_sweep": "확인 필요"
+    },
+    {
+      "offset": 100,
+      "door_and_drawer_sweep": "확인 필요"
+    }
+  ],
+  "actual_closed_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    708.9999914169312
+  ],
+  "completed_steps": [
+    "reset",
+    "door_upper_left intermediate",
+    "door_upper_left bounded maximum",
+    "door_upper_left close",
+    "door_upper_right intermediate",
+    "door_upper_right bounded maximum",
+    "door_upper_right close",
+    "drawer_middle independent open",
+    "drawer_middle independent close",
+    "drawer_lower independent open",
+    "drawer_lower independent close",
+    "upper110 and two main drawers",
+    "drawer_middle pull",
+    "drawer_lower pull",
+    "drawer_veg_left pull",
+    "drawer_veg_right pull",
+    "drawer_fresh_left pull",
+    "drawer_fresh_right pull",
+    "tray_lower pull",
+    "one-stage shelf slide",
+    "root yaw 0",
+    "root yaw 90",
+    "root yaw 180",
+    "root yaw 270",
+    "root yaw 360",
+    "close at rotated placement",
+    "final reset"
+  ],
+  "latest": "final reset",
+  "temporary_path_and_travel_labels_observed": true,
+  "static_versions_loaded": [
+    "upper-open",
+    "closed",
+    "open",
+    "interactive"
+  ],
+  "browser_console_errors": [],
+  "manual_followup": {
+    "large_niche": [
+      1200,
+      2000,
+      1000
+    ],
+    "closed_body": "전체 외곽 수용",
+    "sweep": "확인 필요",
+    "guide_niche": [
+      919,
+      1869,
+      700
+    ],
+    "full709_envelope": "전체 외곽 수용 불가",
+    "guide_opening": "가이드 개구 수치 충족",
+    "remaining_guide_conditions": "키트/제거/수평 조건 확인 필요",
+    "general_profile": "일반 후면25mm 실측 및 상부15mm 적용 확인 필요",
+    "middle_photo_slider_after_fix": 0.55,
+    "final_inputs_cleared": true,
+    "final_all_motion_values_zero": true
+  },
+  "scope": {
+    "local_viewer": true,
+    "local_D646_installation_panel": true,
+    "production_HouseTwin_connected": false,
+    "production_HouseTwin_tested": false,
+    "deployed": false
+  },
+  "limits": [
+    "Dense samples are not continuous physical collision proof",
+    "Numerical compound hinge path and true runner travel remain unverified"
+  ]
+}

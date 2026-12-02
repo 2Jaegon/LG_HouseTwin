@@ -84,7 +84,9 @@
   "Three_js": {
     "revision": 160,
     "actual_asset_tests_passed": true,
-    "actual_browser_UI": "pending"
+    "actual_browser_UI": "verified",
+    "steps": 27,
+    "evidence": "qa/viewer-review.json"
   },
   "files": [
     {
