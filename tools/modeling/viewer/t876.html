@@ -1,20 +1,124 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><title>T876MEE1H1 r160 검수</title>
-<style>body{margin:0;background:#edf0f2;font:14px system-ui;color:#19252d}aside{position:fixed;left:0;top:0;bottom:0;width:320px;padding:20px;overflow:auto;background:#fff}h1{font-size:19px}label{display:block;margin:12px 0}input{width:100%}button,select{padding:7px;margin:2px;border:1px solid #bcc7cc;border-radius:4px;background:#fff}small,p{line-height:1.55}#viewport{position:fixed;left:370px;right:0;top:0;bottom:0}pre{font-size:10px;white-space:pre-wrap}#exercise-state{max-height:150px;overflow:auto}output{font-size:12px}</style>
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>T876MEE1H1 r160 검수</title>
+<style>
+body{margin:0;background:#edf0f2;font:14px system-ui;color:#19252d}aside{position:fixed;left:0;top:0;bottom:0;width:330px;padding:18px;overflow:auto;background:#fff}h1{font-size:19px}h2{font-size:15px;margin:20px 0 8px}label{display:block;margin:12px 0}input[type=range]{width:100%}input[type=number]{width:80px}button,select{padding:7px;margin:2px;border:1px solid #bcc7cc;border-radius:4px;background:#fff}small,p{line-height:1.55}#viewport{position:fixed;left:370px;right:0;top:0;bottom:0}pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.warning{background:#fff3d6;padding:10px;border-left:3px solid #a66d00}#exercise-state{max-height:180px;overflow:auto}output{font-size:12px}a{color:#245d91}
+</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
-<aside><h1>T876MEE1H1.CKOR</h1><p>914×1,787×918mm · 일반 설치형<br>상부 공식135° / 냉동문 임시135°<br>우측 매직스페이스 임시110°<br>숨은 고정축·서랍 이동량은 재현용 추정입니다.</p>
+<aside>
+<h1>T876MEE1H1.CKOR</h1>
+<p>프리스탠딩 · 4도어<br>공식 외형 914×1,787×918mm (폭×높이×깊이)<br><strong>상부 냉장문만 공식 최대 135°</strong></p>
+<p id="actual-size">GLB 닫힌 외곽 확인 중</p>
+<p class="warning">시각화용 임시값: 냉동문 135°·매직스페이스 110°.<br>모든 힌지 위치·이동 경로·문 두께·서랍 이동량은 실측 미확인입니다. 이 움직임으로 실제 설치 적합·불가를 판단하지 않습니다.</p>
+<p><a href="https://www.lge.co.kr/product/refrigerators/t876mee1h1" target="_blank">해당 모델 공식 스펙</a> · <a href="../../../models/lg/refrigerators/T876MEE1H1.CKOR/metadata/evidence-ledger.json" target="_blank">값별 근거</a></p>
 <select id="file" aria-label="파일"><option value="interactive">개폐형</option><option value="closed">닫힘</option><option value="open">전체 열림</option><option value="magic-open">매직스페이스 열림</option></select>
 <div><button id="all">모두 열기</button><button id="limits">제한까지</button><button id="magic">매직스페이스</button><button id="close">모두 닫기</button><button id="reset">초기화</button><button id="front">정면</button><button id="iso">사선</button></div>
-<button id="exercise">화면 동작 순서 검수</button><details open><summary>화면 동작 검수 기록</summary><pre id="exercise-state">아직 실행하지 않음</pre></details><div id="doors"></div><details><summary>서랍과 접이 선반</summary><div id="drawers"></div><label>접이 선반 <input id="shelf" aria-label="접이 선반" type="range" min="0" max="1" step="0.1" value="0"></label><small>해당 문을 먼저 열어 주세요. 닫을 때는 자동으로 수납합니다.</small></details>
+<h2>고정 상면 비교</h2>
+<p><small>두 상부 문만 변경합니다. 제품 회전 0°·같은 카메라를 유지합니다. 임시 경로 검토이며 실물 간섭 검증이 아닙니다.</small></p>
+<div id="top-poses"><button data-angle="0">상면 0°</button><button data-angle="45">상면 45°</button><button data-angle="90">상면 90°</button><button data-angle="135">상면 135°</button></div>
+<p id="camera-mode">사선 카메라</p>
+<button id="exercise">화면 동작 순서 검수</button>
+<details open><summary>화면 동작 검수 기록</summary><pre id="exercise-state">아직 실행하지 않음</pre></details>
+<div id="doors"></div>
+<details><summary>서랍과 접이 선반 (거리·조건 임시)</summary><div id="drawers"></div><label>접이 선반 <input id="shelf" aria-label="접이 선반" type="range" min="0" max="1" step="0.1" value="0"></label><small>문 90° 조건과 이동량은 시각화용입니다. 닫을 때 자동으로 수납합니다.</small></details>
 <label>제품 회전 <output id="yawOut">0°</output><input id="yaw" aria-label="제품 회전" type="range" min="0" max="360" step="90" value="0"></label>
-<p id="status">불러오는 중</p><p id="error" role="status"></p><details><summary>실제 파일·노드 상태</summary><pre id="state"></pre></details></aside><main id="viewport"></main>
+<h2>설치 항목별 확인 (T876 전용)</h2>
+<p class="warning">옆장 개폐 간섭: <strong id="door-verdict">확인 필요</strong><br>운영 HouseTwin 설치 화면에 연결되지 않은 로컬 전달용 검수입니다.</p>
+<label>옆장 전면 위치 (비교 예시)
+<select id="cabinet-position" aria-label="옆장 전면 위치"><option value="">실측 미입력</option><option value="-100">냉장고 전면보다 뒤 (예시 −100mm)</option><option value="0">냉장고 전면과 같은 선 (예시 0mm)</option><option value="100">냉장고 전면보다 앞 (예시 +100mm)</option></select></label>
+<p id="cabinet-description">위치 미확인</p>
+<label>닫힌 배치 공간 폭 <input id="niche-w" aria-label="배치 공간 폭 mm" type="number" min="0"> mm</label>
+<label>높이 <input id="niche-h" aria-label="배치 공간 높이 mm" type="number" min="0"> mm · 깊이 <input id="niche-d" aria-label="배치 공간 깊이 mm" type="number" min="0"> mm</label>
+<p id="placement-verdict">닫힌 본체 배치: 확인 필요</p>
+<p id="wall-verdict">벽·천장 여유: 확인 필요 (실측 미입력)</p>
+<p>벽·천장 100mm, 상부 가구가 있으면 문 위쪽 25mm 조건은 개폐 간섭과 별도입니다. G646의 4mm·키트·제로 클리어런스 조건은 적용하지 않습니다.</p>
+<details><summary>설치 항목과 근거</summary><pre id="installation-state"></pre></details>
+<p id="status">불러오는 중</p><p id="error" role="status"></p><details><summary>실제 파일·노드 상태</summary><pre id="state"></pre></details>
+</aside><main id="viewport"></main>
 <script type="module">
-import * as T from'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{OrbitControls}from'three/addons/controls/OrbitControls.js';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';import{createFridgeController}from'../../../models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-controller.mjs';
-import{exerciseViewer}from'../../../models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-viewer-qa.mjs';
-if(T.REVISION!=='160')throw Error('Requires exact r160');const $=s=>document.querySelector(s),base='../../../models/lg/refrigerators/T876MEE1H1.CKOR/',spec=await fetch(base+'metadata/parts-motion.json',{cache:'no-store'}).then(r=>r.json()),view=$('#viewport'),scene=new T.Scene();scene.background=new T.Color(0xedf0f2);const cam=new T.PerspectiveCamera(35,view.clientWidth/view.clientHeight,.01,100);cam.position.set(-2.5,2.4,3.8);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(devicePixelRatio);renderer.setSize(view.clientWidth,view.clientHeight);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;view.appendChild(renderer.domElement);const room=new RoomEnvironment(renderer),pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromScene(room,.04);scene.environment=env.texture;room.dispose();pmrem.dispose();scene.add(new T.HemisphereLight(0xffffff,0x737b82,1.4));for(const[p,intensity]of [[[0,3,3],2],[[3,2,-1],1.5],[[-3,1,2],1.5]]){const l=new T.DirectionalLight(0xffffff,intensity);l.position.set(...p);scene.add(l);}const orbit=new OrbitControls(cam,renderer.domElement);orbit.target.set(0,.9,0);orbit.update();let root,control,kind,hash,ticket=0;const errors=[];
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {createFridgeController} from '../../../models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-controller.mjs';
+import {exerciseViewer} from '../../../models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-viewer-qa.mjs';
+import {assessT876Installation,T876_SKU} from '../../../models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-installation.mjs';
+if(T.REVISION!=='160')throw Error('Requires exact r160');
+const $=s=>document.querySelector(s),base='../../../models/lg/refrigerators/T876MEE1H1.CKOR/';
+const spec=await fetch(base+'metadata/parts-motion.json',{cache:'no-store'}).then(r=>r.json());
+const view=$('#viewport'),scene=new T.Scene();scene.background=new T.Color(0xedf0f2);
+const cam=new T.PerspectiveCamera(35,view.clientWidth/view.clientHeight,.01,100);cam.position.set(-2.5,2.4,3.8);
+// Front (+Z) appears at the bottom. Fixed target and bounds for every angle.
+const topCam=new T.OrthographicCamera(-1.5,1.5,1.5,-1.5,.01,100);
+topCam.position.set(0,6,.15);topCam.up.set(0,0,-1);topCam.lookAt(0,0,.15);
+let activeCam=cam;
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(devicePixelRatio);renderer.setSize(view.clientWidth,view.clientHeight);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;view.appendChild(renderer.domElement);
+const room=new RoomEnvironment(renderer),pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromScene(room,.04);scene.environment=env.texture;room.dispose();pmrem.dispose();
+scene.add(new T.HemisphereLight(0xffffff,0x737b82,1.4));
+for(const[p,intensity]of [[[0,3,3],2],[[3,2,-1],1.5],[[-3,1,2],1.5]]){const l=new T.DirectionalLight(0xffffff,intensity);l.position.set(...p);scene.add(l);}
+const orbit=new OrbitControls(cam,renderer.domElement);orbit.target.set(0,.9,0);orbit.update();
+let root,control,kind,hash,ticket=0,actualSize;const errors=[];
 const safe=f=>{try{$('#error').textContent='';f();}catch(e){$('#error').textContent=e.message;}};
-for(const[id,h]of Object.entries(spec.hinges)){const label=document.createElement('label');label.textContent=id+' '+(h.official_max_deg==null?'임시':'공식')+h.max_deg+'° ';const out=document.createElement('output');out.id=id+'Out';const input=document.createElement('input');Object.assign(input,{id,type:'range',min:'0',max:String(h.max_deg),step:'1',value:'0'});input.setAttribute('aria-label',id);input.oninput=()=>safe(()=>control.setDoor(id,input.value));label.append(out,input);$('#doors').append(label);}
-for(const[id,d]of Object.entries(spec.drawers)){const label=document.createElement('label');label.textContent=id;const input=document.createElement('input');Object.assign(input,{id,type:'range',min:'0',max:'1',step:'0.1',value:'0'});input.setAttribute('aria-label',id);input.oninput=()=>safe(()=>control.setDrawer(id,input.value));label.append(input);$('#drawers').append(label);}
-async function load(name){const serial=++ticket,bytes=await fetch(base+'web/T876MEE1H1-'+name+'.glb',{cache:'no-store'}).then(r=>r.arrayBuffer()),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join(''),g=await new GLTFLoader().parseAsync(bytes,'');if(serial!==ticket)return;if(root){control.dispose();scene.remove(root);root.traverse(n=>{n.geometry?.dispose();if(n.material)(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>m.dispose());});}root=g.scene;control=createFridgeController(root,spec);root.rotation.y=+$('#yaw').value*Math.PI/180;scene.add(root);kind=name;hash=sha;if(name==='open')control.openAll();if(name==='magic-open')control.openMagic();$('#status').textContent=kind+' · Three.js r'+T.REVISION+' · '+g.animations.length+' clips';}
-$('#file').onchange=e=>load(e.target.value).catch(e=>$('#error').textContent=e.message);$('#all').onclick=()=>safe(()=>control.openAll({animate:true}));$('#limits').onclick=()=>safe(()=>control.openAll({toLimits:true,animate:true}));$('#magic').onclick=()=>safe(()=>control.openMagic('right',{animate:true}));$('#close').onclick=()=>safe(()=>control.closeAll({animate:true}));$('#reset').onclick=()=>safe(()=>control.reset());$('#shelf').oninput=e=>safe(()=>control.setShelf(e.target.value));$('#yaw').oninput=e=>{root.rotation.y=+e.target.value*Math.PI/180;$('#yawOut').value=e.target.value+'°';};$('#front').onclick=()=>{cam.position.set(0,1,5.5);orbit.target.set(0,.9,0);orbit.update();};$('#iso').onclick=()=>{cam.position.set(-2.5,2.4,3.8);orbit.target.set(0,.9,0);orbit.update();};addEventListener('error',e=>errors.push(e.message));$('#exercise').onclick=async()=>{const b=$('#exercise');b.disabled=true;try{if(kind!=='interactive'){await load('interactive');$('#file').value='interactive';}await exerciseViewer({root,control,spec,hash,show:q=>{const{trace,...meta}=q;$('#exercise-state').textContent=JSON.stringify({...meta,completed_steps:trace?.map(t=>t.step),latest:trace?.at(-1)},null,2);}});}catch(e){$('#exercise-state').textContent=JSON.stringify({passed:false,error:e.message});}finally{b.disabled=false;}};
-const clock=new T.Clock();await load('interactive');renderer.setAnimationLoop(()=>{control.update(clock.getDelta());const state=control.snapshot();for(const[id,v]of Object.entries(state.doors)){$('#'+id).value=v;$('#'+id+'Out').value=Math.round(v)+'°';}for(const[id,v]of Object.entries(state.drawers))$('#'+id).value=v;$('#shelf').value=state.shelf;$('#state').textContent=JSON.stringify({three:T.REVISION,kind,sha256:hash,...state,root_yaw:+$('#yaw').value,camera:cam.position.toArray(),errors},null,2);orbit.update();renderer.render(scene,cam);});addEventListener('resize',()=>{cam.aspect=view.clientWidth/view.clientHeight;cam.updateProjectionMatrix();renderer.setSize(view.clientWidth,view.clientHeight);});
+for(const[id,h]of Object.entries(spec.hinges)){
+  const label=document.createElement('label');label.textContent=id+' '+(h.official_max_deg==null?'시각화 임시':'공식 최대')+h.max_deg+'° ';
+  const out=document.createElement('output');out.id=id+'Out';const input=document.createElement('input');
+  Object.assign(input,{id,type:'range',min:'0',max:String(h.max_deg),step:'1',value:'0'});input.setAttribute('aria-label',id);
+  input.oninput=()=>safe(()=>control.setDoor(id,input.value));label.append(out,input);$('#doors').append(label);
+}
+for(const[id,d]of Object.entries(spec.drawers)){
+  const label=document.createElement('label');label.textContent=id+' 이동량 임시 '+d.travel_mm+'mm';const input=document.createElement('input');
+  Object.assign(input,{id,type:'range',min:'0',max:'1',step:'0.1',value:'0'});input.setAttribute('aria-label',id);input.oninput=()=>safe(()=>control.setDrawer(id,input.value));label.append(input);$('#drawers').append(label);
+}
+function perspective(front=false){activeCam=cam;orbit.enabled=true;cam.position.set(...(front?[0,1,5.5]:[-2.5,2.4,3.8]));orbit.target.set(0,.9,0);orbit.update();$('#camera-mode').textContent=front?'정면 카메라':'사선 카메라';}
+function topPose(deg){control.reset();root.rotation.y=0;$('#yaw').value=0;$('#yawOut').value='0°';control.setDoor('door_upper_left',deg);control.setDoor('door_upper_right',deg);activeCam=topCam;orbit.enabled=false;$('#camera-mode').textContent='고정 상면 · 상부 '+deg+'° · 축·경로 임시';}
+for(const b of document.querySelectorAll('[data-angle]'))b.onclick=()=>safe(()=>topPose(+b.dataset.angle));
+async function load(name){
+  const serial=++ticket,bytes=await fetch(base+'web/T876MEE1H1-'+name+'.glb',{cache:'no-store'}).then(r=>r.arrayBuffer());
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join(''),g=await new GLTFLoader().parseAsync(bytes,'');if(serial!==ticket)return;
+  if(root){control.dispose();scene.remove(root);root.traverse(n=>{n.geometry?.dispose();if(n.material)(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>m.dispose());});}
+  root=g.scene;control=createFridgeController(root,spec);control.reset();root.updateMatrixWorld(true);
+  actualSize=new T.Box3().setFromObject(root).getSize(new T.Vector3()).multiplyScalar(1000).toArray();
+  $('#actual-size').textContent='실제 GLB 닫힌 외곽 '+actualSize.map(n=>n.toFixed(1)).join(' × ')+'mm';
+  if(actualSize.some((n,i)=>Math.abs(n-spec.nominal_whd_mm[i])>.1))throw Error('GLB dimensions do not match official nominal');
+  root.rotation.y=+$('#yaw').value*Math.PI/180;scene.add(root);kind=name;hash=sha;
+  if(name==='open')control.openAll();if(name==='magic-open')control.openMagic();$('#status').textContent=kind+' · Three.js r'+T.REVISION+' · '+g.animations.length+' clips';
+}
+function installation(){
+  const number=id=>$(id).value===''?undefined:Number($(id).value),offset=$('#cabinet-position').value;
+  const result=assessT876Installation({sku:T876_SKU,cabinet_front_offset_mm:offset===''?undefined:Number(offset),measured_niche_whd_mm:['#niche-w','#niche-h','#niche-d'].map(number)});
+  $('#door-verdict').textContent=result.door_sweep.label;$('#cabinet-description').textContent=result.cabinet_front.label+' · 개폐 간섭 '+result.door_sweep.label;
+  $('#placement-verdict').textContent='닫힌 본체 배치: '+result.closed_body.label;
+  $('#installation-state').textContent=JSON.stringify(result,null,2);return result;
+}
+for(const id of ['#cabinet-position','#niche-w','#niche-h','#niche-d'])$(id).addEventListener('input',installation);
+installation();
+$('#file').onchange=e=>load(e.target.value).catch(e=>$('#error').textContent=e.message);
+$('#all').onclick=()=>safe(()=>control.openAll({animate:true}));$('#limits').onclick=()=>safe(()=>control.openAll({toLimits:true,animate:true}));$('#magic').onclick=()=>safe(()=>control.openMagic('right',{animate:true}));$('#close').onclick=()=>safe(()=>control.closeAll({animate:true}));$('#reset').onclick=()=>safe(()=>control.reset());
+$('#shelf').oninput=e=>safe(()=>control.setShelf(e.target.value));$('#yaw').oninput=e=>{root.rotation.y=+e.target.value*Math.PI/180;$('#yawOut').value=e.target.value+'°';};$('#front').onclick=()=>perspective(true);$('#iso').onclick=()=>perspective();
+addEventListener('error',e=>errors.push(e.message));
+$('#exercise').onclick=async()=>{
+  const b=$('#exercise');b.disabled=true;
+  try{
+    if(kind!=='interactive'){await load('interactive');$('#file').value='interactive';}
+    const topTrace=[];
+    for(const deg of [0,45,90,135]){
+      topPose(deg);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,700)));
+      const s=control.snapshot();if(s.doors.door_upper_left!==deg||s.doors.door_upper_right!==deg)throw Error('Top pose mismatch');
+      topTrace.push({deg,camera:topCam.position.toArray(),root_yaw:root.rotation.y});
+    }
+    const scenarios=[];
+    for(const offset of ['-100','0','100']){$('#cabinet-position').value=offset;const r=installation();if(r.door_sweep.label!=='확인 필요')throw Error('Installation evidence gate');scenarios.push({offset:+offset,door_sweep:r.door_sweep.label});}
+    $('#cabinet-position').value='';installation();perspective();
+    await exerciseViewer({root,control,spec,hash,show:q=>{const{trace,...meta}=q;$('#exercise-state').textContent=JSON.stringify({...meta,top_poses:topTrace,installation_scenarios:scenarios,actual_closed_whd_mm:actualSize,production_installation_tested:false,completed_steps:trace?.map(t=>t.step),latest:trace?.at(-1)?.step},null,2);}});
+  }catch(e){$('#exercise-state').textContent=JSON.stringify({passed:false,error:e.message});}finally{b.disabled=false;}
+};
+const clock=new T.Clock();await load('interactive');
+renderer.setAnimationLoop(()=>{
+  control.update(clock.getDelta());const state=control.snapshot();
+  for(const[id,v]of Object.entries(state.doors)){$('#'+id).value=v;$('#'+id+'Out').value=Math.round(v)+'°';}
+  for(const[id,v]of Object.entries(state.drawers))$('#'+id).value=v;$('#shelf').value=state.shelf;
+  $('#state').textContent=JSON.stringify({three:T.REVISION,kind,sha256:hash,...state,root_yaw:root.rotation.y*180/Math.PI,camera:activeCam.position.toArray(),errors},null,2);
+  if(orbit.enabled)orbit.update();renderer.render(scene,activeCam);
+});
+function resize(){const aspect=view.clientWidth/view.clientHeight;cam.aspect=aspect;cam.updateProjectionMatrix();topCam.left=-1.5*aspect;topCam.right=1.5*aspect;topCam.updateProjectionMatrix();renderer.setSize(view.clientWidth,view.clientHeight);}
+addEventListener('resize',resize);resize();
 </script></html>

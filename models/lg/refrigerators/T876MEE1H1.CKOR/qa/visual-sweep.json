@@ -1,0 +1,82 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "passed": true,
+  "source_glb": "web/T876MEE1H1-interactive.glb",
+  "source_sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+  "application": "Blender 5.3 actual GLB import",
+  "runs": [
+    {
+      "mode": "left_only",
+      "samples": 271,
+      "step_deg": 0.5,
+      "range_deg": [
+        0,
+        135
+      ],
+      "triangle_surface_tests": 1320,
+      "modeled_envelope_CAD_m": [
+        [
+          -0.7446840405464172,
+          -0.8802419304847717,
+          0.8539999723434448
+        ],
+        [
+          0.009241867810487747,
+          -0.23499999940395355,
+          1.7869999408721924
+        ]
+      ]
+    },
+    {
+      "mode": "right_only",
+      "samples": 271,
+      "step_deg": 0.5,
+      "range_deg": [
+        0,
+        135
+      ],
+      "triangle_surface_tests": 1320,
+      "modeled_envelope_CAD_m": [
+        [
+          -0.009241867810487747,
+          -0.8802419304847717,
+          0.8485000133514404
+        ],
+        [
+          0.7446839809417725,
+          -0.23499999940395355,
+          1.7869999408721924
+        ]
+      ]
+    },
+    {
+      "mode": "both",
+      "samples": 271,
+      "step_deg": 0.5,
+      "range_deg": [
+        0,
+        135
+      ],
+      "triangle_surface_tests": 2640,
+      "modeled_envelope_CAD_m": [
+        [
+          -0.7446840405464172,
+          -0.8802419304847717,
+          0.8485000133514404
+        ],
+        [
+          0.7446839809417725,
+          -0.23499999940395355,
+          1.7869999408721924
+        ]
+      ]
+    }
+  ],
+  "total_samples": 813,
+  "maximum_observed_vertex_step_mm": 3.8332168483805007,
+  "hinge_local_position_jumps": false,
+  "surface_crossings": [],
+  "continuous_physical_sweep_certified": false,
+  "installation_approval": false,
+  "scope": "Dense visualization samples across entire 0..135 interval; selected visible upper doors/storage versus fixed case/liner/shelf surfaces. Excludes seals, intended hinge contact, unsampled times, door-to-door contacts and site obstacles. No factory path evidence. Surface tests are not volumetric containment proof."
+}

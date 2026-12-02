@@ -1,0 +1,22 @@
+{
+  "source_glb": "web/T876MEE1H1-interactive.glb",
+  "source_sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+  "source_unchanged": true,
+  "angles_deg": [
+    0,
+    45,
+    90,
+    135
+  ],
+  "same_orthographic_camera": true,
+  "camera_CAD_m": [
+    0,
+    -0.15,
+    6
+  ],
+  "ortho_scale_m": 3,
+  "source_saved": false,
+  "glb_exported": false,
+  "hinge_path_category": "visualization_estimate",
+  "not_installation_validation": true
+}

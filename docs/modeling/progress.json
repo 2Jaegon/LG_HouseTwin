@@ -670,19 +670,19 @@
       "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json"
     },
     "T876MEE1H1.CKOR": {
-      "status": "T876_evidence_gate_saved_browser_review_WIP",
+      "status": "T876_top_motion_and_evidence_gate_complete_browser_UI_pending",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Existing Fusion/Blender/GLB provenance checked; official upper135 isolated; T876-only missing-evidence installation gate passes 9 side-position/visual-collision cases",
+      "last_completed_stage": "Original seven binaries unchanged; BLEND reopen verified; actual GLB fixed-top0/45/90/135 and 813 interval samples reviewed without selected surface crossings; T876 installation evidence gate tested",
       "remaining": [
-        "Current local r160 viewer UI verification and same-top-camera review",
-        "Model-specific physical hinge path and lower/MagicSpace limits remain unverified"
+        "Observe actual local r160 browser UI sequence and installation pending labels",
+        "Physical manufacturer/measured hinge trajectory remains unavailable; installation needs_verification"
       ],
-      "next_resume": "Only T876 scope: finish local top-view and UI verification; no next-model batch work or production deployment",
+      "next_resume": "Only T876: finish actual local browser review, preserve visualization-only installation gate; no next-model batch",
       "evidence_ledger": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/evidence-ledger.json",
       "installation_sweep_status": "needs_verification"
     }

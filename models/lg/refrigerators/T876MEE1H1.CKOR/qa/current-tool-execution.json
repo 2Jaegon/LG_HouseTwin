@@ -1,0 +1,62 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "date": "2026-12-02",
+  "Fusion": {
+    "executed_this_revision": false,
+    "prior_saved_execution_verified": true
+  },
+  "Blender": {
+    "executed_this_revision": true,
+    "work": [
+      "Saved BLEND reopen/vertex edit-revert without saving",
+      "Actual interactive GLB import",
+      "813 visualization samples and four fixed top camera renders"
+    ],
+    "materials_changed": false,
+    "doors_rebuilt": false,
+    "animation_rebuilt": false,
+    "GLB_exported": false,
+    "source_saved": false,
+    "logs": [
+      {
+        "path": "tmp/priority-20261202/t876-evidence-reopen.log",
+        "sha256": "a65682412057d107f57d1d7349f57f7047c74524882c126f280821e4a3f8cfdf",
+        "bytes": 563,
+        "excerpts": [
+          "00:01.953  blend            | Read blend: \"C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG_HouseTwin\\models\\lg\\refrigerators\\T876MEE1H1.CKOR\\source\\v2\\T876MEE1H1-v2.blend\"",
+          "{\"passed\": true, \"stage\": \"full_photo_reconstruction\", \"source_sha256\": \"59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242\", \"shared_parts_checked\": 276, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 16, \"editable_graphics\": 5, \"source_overwritten\": false}"
+        ]
+      },
+      {
+        "path": "tmp/priority-20261202/t876-top-motion.log",
+        "sha256": "e7000df2a1aff34c7631d39e307bef08dc201585aaf60bb1289522eb0812c77e",
+        "bytes": 17948,
+        "excerpts": [
+          "T876_SWEEP left_only 0.0 issues 0",
+          "T876_SWEEP left_only 45.0 issues 0",
+          "T876_SWEEP left_only 90.0 issues 0",
+          "T876_SWEEP left_only 135.0 issues 0",
+          "T876_SWEEP right_only 0.0 issues 0",
+          "T876_SWEEP right_only 45.0 issues 0",
+          "T876_SWEEP right_only 90.0 issues 0",
+          "T876_SWEEP right_only 135.0 issues 0",
+          "T876_SWEEP both 0.0 issues 0",
+          "T876_SWEEP both 45.0 issues 0",
+          "T876_SWEEP both 90.0 issues 0",
+          "T876_SWEEP both 135.0 issues 0",
+          "00:26.281  render           | Saved: 'C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG_HouseTwin\\models\\lg\\refrigerators\\T876MEE1H1.CKOR\\qa\\top-000.png'",
+          "00:31.781  render           | Saved: 'C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG_HouseTwin\\models\\lg\\refrigerators\\T876MEE1H1.CKOR\\qa\\top-045.png'",
+          "00:37.063  render           | Saved: 'C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG_HouseTwin\\models\\lg\\refrigerators\\T876MEE1H1.CKOR\\qa\\top-090.png'",
+          "00:42.500  render           | Saved: 'C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG_HouseTwin\\models\\lg\\refrigerators\\T876MEE1H1.CKOR\\qa\\top-135.png'",
+          "T876_EXISTING_GLB_TOP_REVIEW {\"surface_issues\": 0, \"renders\": 4, \"source_unchanged\": true}"
+        ]
+      }
+    ]
+  },
+  "Three_js": {
+    "revision": 160,
+    "actual_GLB_node_tests": true,
+    "actual_browser_UI": "pending"
+  },
+  "all_seven_source_and_web_binaries_unchanged": true
+}
