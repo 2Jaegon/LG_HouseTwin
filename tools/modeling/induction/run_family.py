@@ -9,6 +9,7 @@
   inspect  GLB 검사           qa/glb-inspection.json
   render   SKU별 3구도 렌더    qa/renders/<SKU>-{top,oblique,side}.png
   compare  공식 사진 비교      _local/work/<FAMILY>/qa_compare/*.jpg + contact-sheet.jpg (Claude는 이 한 장만 본다)
+           사진 번호는 build-config photos (SKU마다 다르면 photos.per_sku: {SKU: {side: "m05"}})
   qa       치수·설치·외관 기록  qa/dimension-check.json, installation-tests.json, appearance-score.json
   package  메타데이터·ZIP      metadata/*.json, integration/*.json, _local/dist/*.zip
 --out 을 주면 print·fusion·blender·inspect·render 결과를 그 폴더에 쓴다 (기존 파일과 비교할 때).
@@ -96,8 +97,12 @@ def main():
             if not gal.exists():
                 gal = ROOT / "_local" / "lge" / "gallery"
             ph = F.cfg["photos"]
-            sh([sys.executable, TOOLS / "make_compare.py", qa_out / "renders", gal, cmp_dir, ",".join(F.skus),
-                f"{ph['top']},{ph['oblique']},{ph['side']}"], st)
+            groups = {}  # 사진 번호가 같은 SKU끼리 (photos.per_sku 로 SKU별 번호를 바꿀 수 있다)
+            for s in F.skus:
+                p = {k: ph.get("per_sku", {}).get(s, {}).get(k, ph[k]) for k in ("top", "oblique", "side")}
+                groups.setdefault(f"{p['top']},{p['oblique']},{p['side']}", []).append(s)
+            for nums, ss in groups.items():
+                sh([sys.executable, TOOLS / "make_compare.py", qa_out / "renders", gal, cmp_dir, ",".join(ss), nums], st)
             from PIL import Image
             ims = sorted(cmp_dir.glob("*-compare.jpg"))
             sheet = Image.new("RGB", (900, 315 * len(ims) // 2 + 315), "white")

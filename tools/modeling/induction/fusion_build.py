@@ -4,6 +4,7 @@
   python tools/modeling/induction/fusion_mcp.py tools/modeling/induction/fusion_build.py \
         --set SPEC=<geometry-spec.json 절대경로> --set OUT=<source 폴더> --set OBJ=<OBJ 출력 폴더> --set SKUS=<전체 SKU,...>
 파일 이름은 spec 의 family_id. side_vents·front_clips·screws 는 spec 에 있을 때만 만든다.
+control_glass_depth 가 없으면 조작부 이음선 없는 한 장 유리(CeramicGlass 하나)로 만든다 (ControlGlass·ControlSeam 없음).
 Fusion 내부 길이 단위는 cm 이므로 mm 값을 10으로 나눠 넣는다.
 """
 import adsk.core
@@ -31,12 +32,14 @@ def run(_context: str):
 
     fid = spec["family_id"]
     cut = spec["check_bodies"]["Check_Cutout"]
+    split = "control_glass_depth" in P  # 없으면 이음선 없는 한 장 유리 (CeramicGlass 하나)
+    ctrl_params = [("control_d", P["control_glass_depth"]["d"], P["control_glass_depth"]["basis"]),
+                   ("seam_d", P["control_seam_depth"]["d"], P["control_seam_depth"]["basis"])] if split else []
     for name, val, basis in [("glass_w", P["glass_outer"]["w"], P["glass_outer"]["basis"]), ("glass_d", P["glass_outer"]["d"], P["glass_outer"]["basis"]),
                              ("glass_t", P["glass_thickness_above_counter"]["t"], P["glass_thickness_above_counter"]["basis"]),
                              ("body_w", P["lower_body"]["w"], P["lower_body"]["basis"]), ("body_d", P["lower_body"]["d"], P["lower_body"]["basis"]),
                              ("body_h", P["lower_body"]["h"], P["lower_body"]["basis"]),
-                             ("control_d", P["control_glass_depth"]["d"], P["control_glass_depth"]["basis"]),
-                             ("seam_d", P["control_seam_depth"]["d"], P["control_seam_depth"]["basis"]),
+                             *ctrl_params,
                              ("cutout_w", cut["w"], cut["basis"]), ("cutout_d", cut["d"], cut["basis"]), ("cutout_depth", -cut["z0"], cut["basis"])]:
         design.userParameters.add(name, VI.createByString(f"{val} mm"), "mm", basis)
     for k, v in [("front", "-Y (control strip side)"), ("origin", "counter contact plane (z=0) at glass outline centre"),
@@ -64,17 +67,20 @@ def run(_context: str):
         return b
 
     gw, gd, gt = P["glass_outer"]["w"], P["glass_outer"]["d"], P["glass_thickness_above_counter"]["t"]
-    cd, sd = P["control_glass_depth"]["d"], P["control_seam_depth"]["d"]
     y_front, y_back = -gd / 2, gd / 2
-    y_ctrl = y_front + cd
-    y_seam = y_ctrl + sd
-
-    _, c = component("CeramicGlass")
-    box(c, "CeramicGlass", -gw / 2, gw / 2, y_seam, y_back, 0, gt)
-    _, c = component("ControlGlass")
-    box(c, "ControlGlass", -gw / 2, gw / 2, y_front, y_ctrl, 0, gt)
-    _, c = component("ControlSeam")
-    box(c, "ControlSeam", -gw / 2, gw / 2, y_ctrl, y_seam, 0, gt)
+    if split:
+        cd, sd = P["control_glass_depth"]["d"], P["control_seam_depth"]["d"]
+        y_ctrl = y_front + cd
+        y_seam = y_ctrl + sd
+        _, c = component("CeramicGlass")
+        box(c, "CeramicGlass", -gw / 2, gw / 2, y_seam, y_back, 0, gt)
+        _, c = component("ControlGlass")
+        box(c, "ControlGlass", -gw / 2, gw / 2, y_front, y_ctrl, 0, gt)
+        _, c = component("ControlSeam")
+        box(c, "ControlSeam", -gw / 2, gw / 2, y_ctrl, y_seam, 0, gt)
+    else:
+        _, c = component("CeramicGlass")
+        box(c, "CeramicGlass", -gw / 2, gw / 2, y_front, y_back, 0, gt)
 
     lb = P["lower_body"]
     off = P["lower_body_offset"]

@@ -22,6 +22,12 @@ SRC = CFG["dimension_sources"]
 PM = CFG["product_mm"]
 
 
+def photos(sku):
+    """비교 사진 번호 {top, oblique, side}. build-config photos.per_sku 에 SKU별 다른 번호가 있으면 그것을 쓴다"""
+    ph = CFG["photos"]
+    return {k: ph.get("per_sku", {}).get(sku, {}).get(k, ph[k]) for k in ("top", "oblique", "side")}
+
+
 def bb_size(b):
     return [round(b[3] - b[0], 3), round(b[4] - b[1], 3), round(b[5] - b[2], 3)]
 
@@ -32,7 +38,7 @@ def dims():
     g = lambda name: [gl[name]["max"][i] - gl[name]["min"][i] for i in range(3)]  # GLB: x=W, y=H, z=D
     fus = lambda key: bb_size(fr[key])  # Fusion: x=W, y=D, z=H
     glass_w = fus("CeramicGlass/CeramicGlass")[0]
-    glass_d = round(fr["CeramicGlass/CeramicGlass"][4] - fr["ControlGlass/ControlGlass"][1], 3)
+    glass_d = round(fr["CeramicGlass/CeramicGlass"][4] - fr.get("ControlGlass/ControlGlass", fr["CeramicGlass/CeramicGlass"])[1], 3)  # 한 장 유리면 CeramicGlass 앞 끝
     total_h = round(fr["CeramicGlass/CeramicGlass"][5] - fr["LowerBody/LowerBody"][2], 3)
     glb_total = json.loads((QA / "glb-inspection.json").read_text(encoding="utf-8"))["size_mm"]
     rows = [
@@ -76,7 +82,7 @@ def install_tests():
             r = evaluate(rules, site)
             rows.append({"case": name, "site_test_values_mm": site, "verdict": r["verdict"], "items": [i for i in r["items"] if i["result"] != "적합 후보"]})
         ok = IC["freestanding_case_ok"]
-        bad = ok[:-2] + "AA"
+        bad = ok[:-2] + ("AD" if ok.endswith("AA") else "AA")  # 다른 크기 모델용 케이스 (580×520 은 AD, 575×515 는 AA)
         fs = evaluate(rules, {"case_model": ok, "wall_gap": base["wall_gap"], "hood_gap": base["hood_gap"]}, "freestanding_case")
         fs_bad = evaluate(rules, {"case_model": bad, "wall_gap": base["wall_gap"], "hood_gap": base["hood_gap"]}, "freestanding_case")
         bic = evaluate(rules, {}, "built_in_case")
@@ -99,9 +105,9 @@ def appearance():
     rubric = {"silhouette": 30, "burners": 25, "controls_logo": 20, "glass_frame_color": 15, "side_lower": 10}
     common = {k: tuple(v) for k, v in CFG["appearance"].items()}
     color = {s["sku"]: s["color_note"] for s in CFG["skus"]}
-    ph = CFG["photos"]
     out = {}
     for sku in SKUS:
+        ph = photos(sku)
         items = {k: {"score": v[0], "max": rubric[k], "reason": v[1]} for k, v in common.items()}
         items["glass_frame_color"]["reason"] += f" / {color[sku]}"
         total = sum(i["score"] for i in items.values())

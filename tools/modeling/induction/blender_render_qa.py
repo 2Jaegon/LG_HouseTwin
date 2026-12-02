@@ -3,6 +3,7 @@
 실행:
   blender --background --factory-startup --python tools/modeling/induction/blender_render_qa.py -- <glb> <out 폴더> <SKU.AKOR,...> [size]
 - GLB를 그대로 불러오므로 웹으로 가는 최종 파일을 렌더한다. 색상은 GLB 안 variant 재질(<SKU>__control_finish)을 조작부 유리에 입힌다.
+  조작부 유리가 없는 한 장 유리 모델은 variant 재질(<SKU>__*)을 가진 부품(예: CeramicGlass)에 입힌다.
 - 카메라는 공식 사진 구도에 맞춘 값: top = large-m01(위에서), oblique = large-m03(앞 왼쪽 위), side = large-m04(오른쪽 옆 낮게).
 - 배경은 투명으로 렌더한다 (비교 이미지에서 흰 배경에 붙인다).
 """
@@ -60,8 +61,11 @@ VIEWS = {
     "side": dict(lens=60, az=55, el=13, dist=1.5, target=(0.05, 0, -0.03), world=0.55, lamps=True),
 }
 ctrl = bpy.data.objects.get("ControlGlass")
+if ctrl is None:  # 한 장 유리 등: 첫 variant 재질(<SKU>__*)을 기본으로 가진 물체가 variant 부품
+    ctrl = next(o for o in bpy.data.objects if o.type == "MESH" and o.material_slots and o.material_slots[0].material
+                and o.material_slots[0].material.name.startswith(SKUS[0] + "__"))
 for sku in SKUS:
-    mat = bpy.data.materials.get(f"{sku}__control_finish")
+    mat = bpy.data.materials.get(f"{sku}__control_finish") or next(m for m in bpy.data.materials if m.name.startswith(sku + "__"))
     ctrl.material_slots[0].material = mat
     for view, v in VIEWS.items():
         world.node_tree.nodes["Background"].inputs["Strength"].default_value = v["world"]
