@@ -524,12 +524,13 @@ export async function customer(pid) {
     onClick: ({ hit, point, event }) => {
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
       if (measuring) { if (hit?.type === "wall") measureWall(hit.id); return; }
-      hit = cabHost(hit);
-      if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 세트 장을 누르면 그 장을 고른다
+      if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 장이나 냉장고(장 안 냉장고도)를 누르면 그것을 고른다
         if (hit?.type === "wall" && runEd.picking()) runEd.pickWall(hit.id);
         else if (hit?.type === "placement" && runEd.has(hit.id)) runEd.select(hit.id);
+        else if (hit?.type === "placement" && runEd.has(cabHost(hit).id)) runEd.select(cabHost(hit).id);
         return;
       }
+      hit = cabHost(hit);
       if (wallPicking) { if (hit?.type === "wall") removeWall(hit.id); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
@@ -793,6 +794,9 @@ export async function customer(pid) {
       placed: () => (realState || project.scene_state).placements,
       preview: (ss) => { project.scene_state = ss; draw(); },
       restore: (end) => { if (realState) project.scene_state = realState; draw(); if (end) endRun(); },
+      // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
+      saved: (resp) => { realState = resp.scene_state; project.scene_state = resp.scene_state; document.dispatchEvent(new Event("lgb:changed")); },
+      runs: () => (realState || project.scene_state).cab_runs || [],
       confirmed: async (_resp, msg) => {
         if (realState) project.scene_state = realState;
         endRun();
@@ -806,6 +810,7 @@ export async function customer(pid) {
       }),
       wallPick: (on) => { viewer.setWallPick(on, "hover"); setHint(on ? "3D에서 맞춤가구를 만들 벽을 눌러 주세요" : undefined); },
       lookWall: (wid) => { const w = room.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
+      look: (xz) => viewer.lookAt(xz),
     }, start);
   };
   // 제품 상세의 '맞춤장 만들기': 이미 놓은 가전이면 그 자리에서 감싸고(새로 놓지 않음), 아니면 벽을 골라 같이 미리 본다
