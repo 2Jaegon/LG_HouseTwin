@@ -1,0 +1,283 @@
+{
+  "schema": "homescape.product/1.1",
+  "family_id": "D646-team-r1",
+  "sku": "D646GBB041.CKOR",
+  "variant_index": 0,
+  "color_label": "오브제컬렉션 베이지",
+  "selection_label": "오브제컬렉션 베이지 · 글라스",
+  "official_material_label": "글라스",
+  "source_url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+  "support_url": "https://www.lge.co.kr/support/product-D646GBB041",
+  "material_overrides": {
+    "door_finish": [
+      [
+        241,
+        238,
+        233
+      ],
+      0.14,
+      0
+    ],
+    "case_finish": [
+      [
+        43,
+        43,
+        45
+      ],
+      0.45,
+      0.05
+    ]
+  },
+  "render_material_status": "photo_estimate_not_colorimetric_measurement",
+  "product_dimensions_mm": {
+    "width": 914,
+    "height": 1860,
+    "depth": 709
+  },
+  "dimensions_status": "official",
+  "accessed": "2026-11-24",
+  "support_exact_model_verified": true,
+  "manufacturer_cad_found": false,
+  "physical_color_accuracy_verified": false,
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+    "locator": "정확한 판매코드 > 스펙 > 크기/색상/도어재질",
+    "sha256": "88dc20d359aa619ac58ac6abfaa4e8f79cb0f20763ced5c3e877b009e501ce39",
+    "accessed": "2026-11-24"
+  },
+  "installation_class": "general",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "configuration": null,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+      "locator": "PDF p33-34",
+      "document": "MFL05869105 Rev.00_082526",
+      "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+      "accessed": "2026-11-24",
+      "exact_sku_support_link_verified": true
+    },
+    "notes": [
+      "Fit & Max 일반가전. 빌트인 전용 제품으로 분류하지 않음.",
+      "제품 전체 외형과 설치 도면의 제외 돌출부/깊이 기준을 분리. 적용 조건 확인 전 전체 설치 승인 불가.",
+      "설명서 후면25mm와 가이드의 필요 개구를 중복 가산하지 않음.",
+      "서랍의 인출 표시값과 실제 전체 경로·사람 공간은 서로 다른 항목."
+    ],
+    "profiles": [
+      {
+        "id": "manual_general",
+        "back_clearance_mm": 25,
+        "top_clearance_mm": 15,
+        "top_condition": "SKU 적용 조도 센서 확인 필요",
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+          "locator": "PDF p33-34",
+          "document": "MFL05869105 Rev.00_082526",
+          "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+          "accessed": "2026-11-24",
+          "exact_sku_support_link_verified": true
+        }
+      },
+      {
+        "id": "fit_max_single_guide",
+        "required_space_whd_mm": [
+          919,
+          1869,
+          700
+        ],
+        "depth_includes_clearance": true,
+        "door_plane_width_mm": 911,
+        "installation_reference_depth_mm": 698,
+        "side_each_from_door_mm": 4,
+        "top_mm": 9,
+        "rear_from_reference_mm": 2,
+        "source": {
+          "status": "official",
+          "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "locator": "D646 단독 설치 전면/상단/개방/측면",
+          "accessed": "2026-11-24",
+          "image_sources": [
+            {
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+              "sha256": "7e0d70b17367624161ecc1a755c6dd9f92691119d19e1ee1ffdd99c2c1584512"
+            },
+            {
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+              "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3"
+            },
+            {
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+              "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0"
+            },
+            {
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+              "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7"
+            }
+          ]
+        }
+      }
+    ],
+    "conflict_resolution": {
+      "status": "unresolved_applicability_and_excluded_protrusions",
+      "verdict": "판정 불가",
+      "reason": "Confirm model installation profile and exact datum; do not replace exterior depth with guide reference depth."
+    },
+    "opening": {
+      "angle_deg": 110,
+      "angle_scope": "상부 도어",
+      "door_thickness_mm": 66,
+      "guide_side_minimum_illustrated_mm": 135,
+      "guide_hinge_plane_to_front_extent_mm": 442,
+      "guide_drawer_annotated_mm": 400,
+      "drawer_annotation_note": "가이드 측면 그림의 지정 기준선 사이 인출 표시값. 이를 완전한 서랍 이동거리/사람 공간으로 대체하지 않음.",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "locator": "D646 단독 설치 전면/상단/개방/측면",
+        "accessed": "2026-11-24",
+        "image_sources": [
+          {
+            "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+            "sha256": "7e0d70b17367624161ecc1a755c6dd9f92691119d19e1ee1ffdd99c2c1584512"
+          },
+          {
+            "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+            "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3"
+          },
+          {
+            "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+            "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0"
+          },
+          {
+            "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+            "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7"
+          }
+        ]
+      },
+      "hinge_axis_mm": null,
+      "complete_swept_volume_mm": null,
+      "drawer_extension_mm": null,
+      "verdict": "판정 불가"
+    },
+    "maintenance": {
+      "procedures": [
+        {
+          "id": "topic_27",
+          "procedure": "냉장실 양쪽 문을 열고 선반을 기울이고 돌려 분리",
+          "reference": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_27.html",
+          "distance_mm": null,
+          "verdict": "판정 불가"
+        },
+        {
+          "id": "topic_32",
+          "procedure": "중칸 도어를 완전히 연 뒤 통째로 들어 앞으로 분리",
+          "reference": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_32.html",
+          "distance_mm": null,
+          "verdict": "판정 불가"
+        },
+        {
+          "id": "topic_33",
+          "procedure": "하칸을 열고 상단 서랍·하단 바구니를 기울여 분리",
+          "reference": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_33.html",
+          "distance_mm": null,
+          "verdict": "판정 불가"
+        }
+      ],
+      "work_volume_mm": null,
+      "verdict": "판정 불가",
+      "sku_filter_features": [
+        {
+          "label": "UV청정탈취필터+",
+          "value": "O"
+        }
+      ],
+      "filter_notes": "공용 설명서의 필터 안내는 정확한 SKU 적용을 확인해야 함.",
+      "conditional_water_filter_procedure": {
+        "reference": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_39.html",
+        "exact_sku_applicability_verified": true,
+        "applies_to_this_sku": false,
+        "reason": "수도관 연결 X 및 아이스 트레이. UV청정탈취필터+와 정수필터를 혼용하지 않음.",
+        "distance_mm": null,
+        "verdict": "해당 없음"
+      }
+    },
+    "single_user": {
+      "criteria": null,
+      "work_volume_mm": null,
+      "verdict": "판정 불가"
+    },
+    "passage": {
+      "criteria": null,
+      "work_volume_mm": null,
+      "verdict": "판정 불가"
+    },
+    "environment": {
+      "ambient_temperature_c": {
+        "greater_than": 5,
+        "less_than": 43
+      },
+      "firm_level_floor_required": true,
+      "grounding_and_power": "설명서의 220V 전용 접지 전원 및 배선 조건 확인 필요",
+      "not_spatially_verified": true
+    },
+    "conditional_water_supply": {
+      "applicability_verified": true,
+      "applies_to_this_sku": false,
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "locator": "스펙 > 얼음/정수 시스템 > 수도관 연결 X / 아이스 트레이",
+        "sha256": "88dc20d359aa619ac58ac6abfaa4e8f79cb0f20763ced5c3e877b009e501ce39",
+        "accessed": "2026-11-24"
+      },
+      "verdict": "해당 없음",
+      "shared_manual_note": "공용 설명서 p34의 급수관/자동 제빙 수압 안내는 이 SKU에 적용하지 않음."
+    }
+  },
+  "official_detail_dimensions_mm": {
+    "door_gap": 42,
+    "lower_top_from_floor": 860,
+    "bottom_top_from_floor": 573,
+    "door_thickness": 66,
+    "source": {
+      "status": "official",
+      "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "locator": "D646 단독 설치 전면/상단/개방/측면",
+      "accessed": "2026-11-24",
+      "image_sources": [
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+          "sha256": "7e0d70b17367624161ecc1a755c6dd9f92691119d19e1ee1ffdd99c2c1584512"
+        },
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+          "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3"
+        },
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+          "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0"
+        },
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+          "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7"
+        }
+      ]
+    }
+  },
+  "estimates": {
+    "case_top_drop_mm": 32,
+    "edge_radius_mm": 0.7,
+    "foot_height_mm": 27,
+    "skin_thickness_mm": 1.8,
+    "groove_depth_mm": 29,
+    "central_seam_mm": 5,
+    "hinge_hardware": "photo estimate, not motion authority",
+    "RGB_PBR": "photo estimate, no measured color/gloss",
+    "rear_hardware": "simplified"
+  },
+  "manufacturer_cad": false
+}

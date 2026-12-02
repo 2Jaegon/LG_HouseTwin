@@ -1,0 +1,19 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "baseline": {
+    "CAD_bodies": 28,
+    "CAD_history": 130,
+    "Blender_meshes": 28,
+    "Blender_actions": 0
+  },
+  "defects": [
+    "Closed draft has solid case and no working doors/drawers",
+    "Legacy lower hinge-looking solids must become drawer rail detail",
+    "Upper/middle split uses legacy42mm rather than current guide47mm",
+    "No shelf/basket/liner/open tray reconstruction"
+  ],
+  "reviewed_gallery": 13,
+  "manufacturer_axis_or_measured_motion_found": false,
+  "sources": "references/sources.json",
+  "exact_SKU_drawing_status": "Official installation endpoint diagrams found; numerical compound-hinge law/full measured path unavailable"
+}

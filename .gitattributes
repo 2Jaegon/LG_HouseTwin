@@ -20,3 +20,6 @@ models/lg/refrigerators/B103S14.AKOR/integration/*.mjs text eol=lf
 
 models/lg/refrigerators/T876MEE1H1.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
 models/lg/refrigerators/T876MEE1H1.CKOR/integration/*.mjs text eol=lf
+
+models/lg/refrigerators/D646GBB041.CKOR/references/**/*.svg filter=lfs diff=lfs merge=lfs -text
+models/lg/refrigerators/D646GBB041.CKOR/integration/*.mjs text eol=lf

@@ -1,0 +1,372 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "accessed": "2026-12-02",
+  "product_url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+  "support_url": "https://www.lge.co.kr/support/product-D646GBB041",
+  "product_snapshot": "references/official-product.json",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium-interior01.jpg",
+      "sha256": "1f6dc0b7d2625eccead3b3d723d6bd7ed445e4b5e6e44ec9f7a0bba9f9286adc",
+      "bytes": 28960,
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium01.jpg",
+      "sha256": "f7649cc177905efa25e48e8fcc13167083eb49650df91483e145380bf7da9064",
+      "bytes": 4180,
+      "path": "references/gallery/01_medium01.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium02.jpg",
+      "sha256": "7fc82fece7aa689f9fc03ab5512fcdfe6e67e86dc50dd85ca8191b89f7f87f15",
+      "bytes": 14712,
+      "path": "references/gallery/02_medium02.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium03.jpg",
+      "sha256": "8edde4ed1f3a30f3087963f2a03f750dada478ee8068fed84259aba212a46f66",
+      "bytes": 17924,
+      "path": "references/gallery/03_medium03.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium04.jpg",
+      "sha256": "647f108ff2437eef5cd1b103e1e0e7f9d46fa5fa2190166d30a1464448b6f7a8",
+      "bytes": 10548,
+      "path": "references/gallery/04_medium04.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium05.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium05.jpg",
+      "sha256": "8422338b643676ff84ed2133aa0e5aa39eaa5a773969e0806b5107d637a471ce",
+      "bytes": 12126,
+      "path": "references/gallery/05_medium05.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium06.jpg",
+      "sha256": "68e51189c949c3cb9ccbf2760123bee90ee4897f4be8c2f7eecdcaf569cf7b90",
+      "bytes": 45170,
+      "path": "references/gallery/06_medium06.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium07.jpg",
+      "sha256": "ce59a4b406348692da54b012ef3c71824b894a07a06ff75d076b5b1fba80b835",
+      "bytes": 36844,
+      "path": "references/gallery/07_medium07.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium08.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium08.jpg",
+      "sha256": "bd06b00f3a29ee9aa8d9965a0d35592613cf5bf58542abbb2094eb4edc0914fe",
+      "bytes": 25216,
+      "path": "references/gallery/08_medium08.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium09.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium09.jpg",
+      "sha256": "16321c885135560d3b9f0c618f8832cea242a25c129c785021cb4d237c423f7a",
+      "bytes": 26092,
+      "path": "references/gallery/09_medium09.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium10.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium10.jpg",
+      "sha256": "f02b1d0961eb5e44e54b52d8197926611251fe8e823e06ac41e14f90c0384671",
+      "bytes": 75156,
+      "path": "references/gallery/10_medium10.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium11.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/refrigerators/md10907835/gallery/medium11.jpg",
+      "sha256": "9db7c680b9b7d01cc7c509b195db7e3dcc4a99c18c3d987a68b7bde9bf0a7f1b",
+      "bytes": 7448,
+      "path": "references/gallery/11_medium11.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/d646gbb041.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/d646gbb041.akor_2p.jpg",
+      "sha256": "56742fdd7dea3eb4887beab04313f86f0e0978b3efed92ca96ac0925711906fb",
+      "bytes": 19114,
+      "path": "references/gallery/12_d646gbb041.akor_2p.jpg",
+      "review_status": "visually_reviewed_exact_gallery; layout/food separated"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=bB6gcmEuBAQUPi8GU0qxvw",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "bB6gcmEuBAQUPi8GU0qxvw",
+      "applies_to_skus": [
+        "D646GBB021.CKOR",
+        "D646GBB041.CKOR",
+        "D646GBB081.CKOR",
+        "D646GBB091.CKOR",
+        "D646MEE021.CKOR",
+        "D646SLL041.CKOR",
+        "D646SLL091.CKOR"
+      ],
+      "kind": "archive",
+      "file": "sources/documents/bB6gcmEuBAQUPi8GU0qxvw.zip",
+      "bytes": 30211082,
+      "sha256": "4a3dac52908b09d47166567d256be397e6467485bc8209725572289c627ceaf5",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=bB6gcmEuBAQUPi8GU0qxvw",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "tmp/priority-20261202/D646GBB041/bB6gcmEuBAQUPi8GU0qxvw.zip"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "NtQkkNBZjwkXSoAkcmC0w",
+      "applies_to_skus": [
+        "D646GBB021.CKOR",
+        "D646GBB041.CKOR",
+        "D646GBB081.CKOR",
+        "D646GBB091.CKOR",
+        "D646MEE021.CKOR",
+        "D646SLL041.CKOR",
+        "D646SLL091.CKOR"
+      ],
+      "kind": "pdf",
+      "file": "sources/documents/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "bytes": 3080014,
+      "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "path": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_27.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "6a643377b896159d18696cef",
+      "applies_to_skus": [
+        "D646GBB041.CKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/6a643377b896159d18696cef.html",
+      "bytes": 3236,
+      "sha256": "eb486beb27949346c63bab413f1e99a82b6d056928dcca039ae7af8b6cbde321",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_27.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_27.html",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_27.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_27.html#section_11",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00202948_r3/4_1.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00202948_r3/4_2.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00202948_r3/4_3.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00202948_r3/4_4.svg"
+      ],
+      "path": "tmp/priority-20261202/D646GBB041/6a643377b896159d18696cef.html"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_32.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "3455897014fe3d9df428f13a",
+      "applies_to_skus": [
+        "D646GBB041.CKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/3455897014fe3d9df428f13a.html",
+      "bytes": 1921,
+      "sha256": "0abf7314add15dac4661215fef38231265f5147a8a30a7ced2b650a34da9995a",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_32.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_32.html",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_32.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_32.html#section_13",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00212841_r1/middle_shelf_disassembly_1.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00212841_r1/middle_shelf_disassembly_2.svg"
+      ],
+      "path": "tmp/priority-20261202/D646GBB041/3455897014fe3d9df428f13a.html"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_33.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "9ded286e1ed4a9b15723a0d6",
+      "applies_to_skus": [
+        "D646GBB041.CKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/9ded286e1ed4a9b15723a0d6.html",
+      "bytes": 2699,
+      "sha256": "6fd52527e7090210176713ab339de5cd8918fcacf0c5fc2fc0525a498b6253c9",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_33.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_33.html",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_33.html#chapter_3",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_33.html#section_13",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00212842_r1/16_1.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00212842_r1/16_2.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00212842_r1/16_4.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00212842_r1/lower_shelf_disassembly_5.svg"
+      ],
+      "path": "tmp/priority-20261202/D646GBB041/9ded286e1ed4a9b15723a0d6.html"
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_39.html",
+      "accessed": "2026-11-30",
+      "status": "downloaded",
+      "key": "08abc4c817eda548afd782a2",
+      "applies_to_skus": [
+        "D646GBB041.CKOR"
+      ],
+      "kind": "web_manual_or_html",
+      "file": "sources/documents/08abc4c817eda548afd782a2.html",
+      "bytes": 9667,
+      "sha256": "2cb38018799d6383e2b0c8a117d2441c3a65245ba54e960f333ef61e2344f655",
+      "resolved_url": "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_39.html",
+      "content_visually_reviewed": false,
+      "exhaustive_documents_claim": false,
+      "linked_resources": [
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_39.html",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_39.html#chapter_4",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/topic_39.html#section_16",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/filter_1.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/3_1.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/3_2.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/replacing_water_filter_05.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/replacing_water_filter_06.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/replacing_water_filter_07-01.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/replacing_water_filter_08.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/replacing_water_filter_09.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/5_2.svg",
+        "https://gscs-manual.lge.com/CNZ/MFL05869105/ko-kr/topics/res/fig/t_00206258_r3/filter_3.svg",
+        "tel:1544-7777",
+        "http://www.lge.com"
+      ],
+      "path": "tmp/priority-20261202/D646GBB041/08abc4c817eda548afd782a2.html"
+    }
+  ],
+  "review_complete": true,
+  "full_manual_archive_committed": false,
+  "manual_revision": "MFL05869105 Rev00_082526",
+  "reviewed_pdf_pages": [
+    12,
+    13,
+    14,
+    24,
+    25,
+    26,
+    27,
+    28,
+    33,
+    34
+  ],
+  "online_selected": [
+    {
+      "path": "references/manual/online/topics/topic_14.html",
+      "sha256": "f9073ae15bf4ef95f4bf049f6fe1545b4d639010a6a0a08add00da610ee0921b",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_15.html",
+      "sha256": "756ffc089f182ce6017e55102c80f422f2edf2b63c7a18997857070b814fcde1",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_25.html",
+      "sha256": "c83b0c69a4f7ff244e13a04def6fdd1ac61588283e3bbd22ea545a0824d73222",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_27.html",
+      "sha256": "eb486beb27949346c63bab413f1e99a82b6d056928dcca039ae7af8b6cbde321",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_28.html",
+      "sha256": "71f2e024a394c45098b45c34efc2183554c661447f54aace703a4f660482bb1b",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_30.html",
+      "sha256": "ce2c355c3db20a878cd0745cd4fdf606aa3703926681672a531ac312567cd6b6",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_32.html",
+      "sha256": "0abf7314add15dac4661215fef38231265f5147a8a30a7ced2b650a34da9995a",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_33.html",
+      "sha256": "6fd52527e7090210176713ab339de5cd8918fcacf0c5fc2fc0525a498b6253c9",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_42.html",
+      "sha256": "e2c6d6867fb86f2626b9b09abec052e6ce7f7f89101a4486a02d937f88704c35",
+      "assets": []
+    },
+    {
+      "path": "references/manual/online/topics/topic_43.html",
+      "sha256": "fd1f52eef74579506f74f8744fe547833c962ca20ccbde391957fb694f4f9e2e",
+      "assets": []
+    }
+  ],
+  "installation_guide": [
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+      "path": "references/installation/D646_01.png",
+      "sha256": "66e158045d0e71f92d530ba9c2bd80147635084e9c63a998b939beff03715ca4",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+      "path": "references/installation/D646_02.png",
+      "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_03.png",
+      "path": "references/installation/D646_03.png",
+      "sha256": "7f825785583eecc2ec1b8f2661b97494f59a94f55175ad1ecd0cae6b8590dee0",
+      "review_status": "visually_reviewed"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_04.png",
+      "path": "references/installation/D646_04.png",
+      "sha256": "4ffba871db0c9d5686cb6a3f801a26d8dc3bfc4b69c7713c197385442bd55fe7",
+      "review_status": "visually_reviewed"
+    }
+  ],
+  "optional_features_excluded": [
+    "KnockOn",
+    "MagicSpace",
+    "water connection",
+    "automatic ice maker"
+  ],
+  "support_page_live_browse_status": "web parser unavailable; exact support linkage retained in intake-reference-index and baseline metadata",
+  "engineering_motion_proof_found": false
+}

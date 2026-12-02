@@ -1,0 +1,202 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "reviewed": "2026-12-02",
+  "categories": [
+    "official_spec",
+    "measured",
+    "related_model_reference",
+    "visualization_estimate"
+  ],
+  "measured": [],
+  "official_spec": {
+    "nominal_whd_mm": {
+      "value": [
+        914,
+        1860,
+        709
+      ],
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/official-product.json",
+        "locator": "크기"
+      }
+    },
+    "excluding_rear_handle_whd_mm": {
+      "value": [
+        914,
+        1860,
+        698
+      ],
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/official-product.json",
+        "locator": "후면핸들 미포함"
+      }
+    },
+    "door_face_width_mm": {
+      "value": 911,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/gallery/12_d646gbb041.akor_2p.jpg",
+        "locator": "도어부 너비"
+      }
+    },
+    "installation_type": {
+      "value": "Fit & Max",
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/official-product.json",
+        "locator": "설치타입; not built-in-only, not T876 freestanding path"
+      }
+    },
+    "front_configuration": {
+      "value": "2 upper hinged doors + middle and lower sliding drawers",
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/gallery/06_medium06.jpg",
+        "locator": "exact gallery03/04/05/06; PDF13/27"
+      }
+    },
+    "upper_max_deg": {
+      "value": 110,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/official-product.json",
+        "locator": "문열림 각도: 냉장칸 기준"
+      }
+    },
+    "glass_beige": {
+      "value": true,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/official-product.json",
+        "locator": "글라스 / 오브제컬렉션 베이지"
+      }
+    },
+    "features": {
+      "value": {
+        "MagicSpace": false,
+        "KnockOn": false,
+        "automatic_icemaker": false,
+        "water_connection": false,
+        "one_stage_fold_shelf": true
+      },
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+        "file": "references/official-product.json",
+        "locator": "해당 모델 스펙"
+      }
+    },
+    "upper_to_middle_gap_mm": {
+      "value": 47,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/D646_01.png",
+        "locator": "도어 사이47; fresh guide differs from legacy42"
+      }
+    },
+    "middle_to_lower_gap_mm": {
+      "value": 42,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/D646_01.png",
+        "locator": "도어 사이42"
+      }
+    },
+    "middle_front_top_mm": {
+      "value": 863,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/D646_01.png",
+        "locator": "바닥 기준863"
+      }
+    },
+    "guide_door_thickness_mm": {
+      "value": 66,
+      "category": "official_spec",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "references/installation/D646_03.png",
+        "locator": "도어 두께66; diagram reference, not measured hardware"
+      }
+    }
+  },
+  "official_guide_annotations": {
+    "source": "references/installation/D646_03.png",
+    "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+    "angle_deg": 110,
+    "side_distance_mm": 135,
+    "front_extent_mm": 442,
+    "use": "Interpret only with illustrated datum and cabinet geometry; not a general side-gap rule or complete swept volume"
+  },
+  "drawer_annotation": {
+    "source": "references/installation/D646_04.png",
+    "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+    "value_mm": 400,
+    "category": "official_spec",
+    "scope": "Illustrated drawer extension between guide lines; not proven runner travel or required person space",
+    "used_as_animation_travel": false
+  },
+  "installation_profiles": {
+    "manual_general": {
+      "source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
+      "page": 33,
+      "rear_gap_mm": 25,
+      "top_mm": 15,
+      "top_condition": "illuminance sensor applicable models; applicability unconfirmed here"
+    },
+    "fit_max_single": {
+      "source": "references/installation/D646_01.png",
+      "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "required_niche_whd_mm": [
+        919,
+        1869,
+        700
+      ],
+      "door_face_width_mm": 911,
+      "side_from_door_face_mm": 4,
+      "top_mm": 9,
+      "rear_from_698_reference_mm": 2,
+      "conditions": [
+        "Exact single-installation guide profile and datums confirmed",
+        "Rear carry handles removed for700mm niche per exact dimension image footnote",
+        "FM-KIT1 required for minimum-gap single installation",
+        "Floor level/cabinet tolerance verified"
+      ],
+      "do_not_add_general_25mm_to_guide_depth": true
+    }
+  },
+  "visualization_estimate": {
+    "hinge_axis": "inherited proxy pin position, not manufacturer axis",
+    "hinge_translation_law": "Inward/forward curve authored for visible motion, not reverse fitted to135/442 or manual G/H",
+    "hidden_linkage": "not numerically verified",
+    "drawer_travel": "set separately in parts-motion; never promote400mm annotation to actual runner travel",
+    "RGB_roughness_transparency": "photo reconstruction, not colorimeter values",
+    "all_internal_dimensions": "photo estimates unless individually listed official"
+  },
+  "engineering_gaps": [
+    "D646GBB041.CKOR actual upper hinge plan and full trajectory",
+    "Door/handle maximum projection and full swept volume",
+    "Actual middle/lower runner travel and nested tray limits"
+  ],
+  "installation_sweep": {
+    "status": "needs_verification",
+    "label": "확인 필요",
+    "use_animation_for_verdict": false,
+    "model_specific_continuous_sweep_verified": false
+  },
+  "related_model_reference": [],
+  "no_other_model_rule_transfer": true
+}

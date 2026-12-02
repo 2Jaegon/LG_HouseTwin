@@ -1,0 +1,29 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "inputs": [
+    {
+      "repo_path": "models/lg/refrigerators/D646GBB041.CKOR/source/baseline/D646.f3d",
+      "handoff_relative_path": "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/cad/D646.f3d",
+      "sha256": "aef0ba2d023bfd035d9145cc1fd1cbd75457939bb015e3a2ce3dbb2762343368"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/D646GBB041.CKOR/source/baseline/D646.step",
+      "handoff_relative_path": "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/cad/D646.step",
+      "sha256": "76c5da5db5bfb2326013f4c2247ab756b1c28f36decb2f17f92cf6bebeee4cb2"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/D646GBB041.CKOR/source/baseline/D646.blend",
+      "handoff_relative_path": "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/blender/D646.blend",
+      "sha256": "ade82a5b3d5aa5a2df9e680f0d6b9bdc71310e0b71d40b2fe698664ae3e763a9"
+    },
+    {
+      "repo_path": "models/lg/refrigerators/D646GBB041.CKOR/source/baseline/D646.glb",
+      "handoff_relative_path": "baseline/library/handoffs/03-LG-team-12SKU-r3/general/D646/web/D646.glb",
+      "sha256": "13b5d164e7490b517696ee86d1e16eec2a5362c5177d96fd3d474a044e1189b9"
+    }
+  ],
+  "input_handoff_preserved": true,
+  "baseline_is_closed_draft": true,
+  "selected_family": "D646-team-r1",
+  "new_source_relation_required": false
+}
