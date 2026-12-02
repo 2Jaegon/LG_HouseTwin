@@ -337,7 +337,29 @@
   {
    "family_id": "BEF3ANHL-E",
    "order": 3,
-   "status": "대기",
+   "status": "완료",
+   "result": {
+    "completed_at": "2026-12-02",
+    "version": "v01",
+    "family_dir": "models/lg/induction/BEF3ANHL-E",
+    "dimension_max_dev_mm": 0.05,
+    "installation_tests": "SKU당 25건, 기대 결과 16항목 모두 일치",
+    "appearance": {
+     "BEF3ANHLE": 90,
+     "BEF3ANHLOE": 90
+    },
+    "web_check": "브라우저 검수 생략(설치 구성 BEI3AN-E와 같음: M910·M909 설치 글 비교·설치 그림 바이트 동일), GLB 검사로 대신",
+    "replaces_file": {
+     "BEF3ANHLE": "BEF3AN-b23-c113df.glb (BLE·PLE·SLE 공유, 지우지 않음)",
+     "BEF3ANHLOE": "BEF3AN-O-b24-f144bd.glb (variant 새로 넣음)"
+    },
+    "same_color_variants": "두 SKU 같은 색(variant 재질 2개, 값 같음). blender_build·inspect_glb 그대로 처리됨 확인",
+    "shared_script_change": "package_family.py: index_entry.replaces_file 을 SKU별 dict 로도 받음 (AN-E·HK·QK 다시 묶어 결과 같음)",
+    "zips": [
+     "_local/dist/HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip",
+     "_local/dist/HouseTwin-LG-Induction-BEF3ANHL-E-source-v01.zip"
+    ]
+   },
    "skus": [
     {
      "sku": "BEF3ANHLE",
@@ -1196,8 +1218,9 @@
   "first": "BEI3HK-E",
   "done": [
    "BEI3HK-E",
-   "BEI3QK-OE"
+   "BEI3QK-OE",
+   "BEF3ANHL-E"
   ],
-  "next": "BEF3ANHL-E"
+  "next": "BEI3QH-E"
  }
 }

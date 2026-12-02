@@ -3,6 +3,7 @@
 - **상태 (2026-12-02):** BEI3AN-E v01(BEI3ANHLE·BLE·PLE) 전달 완료. 웹개발자가 등록해 정상 표시를 확인함(사용자 전달). 공용 파이프라인(`run_family.py`)으로 바꾸고 BEI3AN-E로 다시 만들어 같은 결과임을 확인함.
 - **그룹 1 완료 (2026-12-02):** BEI3HK-E v01(BEI3HKHLE·BLE·SLE). 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 브라우저 검수는 생략(GLB 검사로 대신). ZIP은 `_local/dist/HouseTwin-LG-Induction-BEI3HK-E-{web,source}-v01.zip`. 웹개발자 전달·등록은 사용자 확인 대기.
 - **그룹 2 완료 (2026-12-02):** BEI3QK-OE v01(BEI3QKBLOE·QKHLOE). AN-E 형상·화구 표시선 그대로, 인쇄에서 끓음 알림 블록만 뺌. 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 브라우저 검수 생략(GLB 검사로 대신). ZIP은 `_local/dist/HouseTwin-LG-Induction-BEI3QK-OE-{web,source}-v01.zip`. 웹 카탈로그 기존 임시 GLB `BEI3QK-team-r1-335922.glb` 교체용. 웹개발자 전달·등록은 사용자 확인 대기.
+- **그룹 3 완료 (2026-12-02):** BEF3ANHL-E v01(BEF3ANHLE·ANHLOE). AN-E 형상 그대로, 인쇄만 와이드존 화구 표시(경계선 3줄 + 전·후면 + 표시 + 우측 18 cm)와 조작부 WIDE 아이콘. 같은 색 variant 2개도 그대로 처리됨(재질 2개로 따로 매핑). 외관 각 90, 치수 최대 편차 0.05 mm, 설치 시험 통과, 설치 구성이 BEI3AN-E와 같아(M910·M909 설치 글 비교, 설치 그림 바이트 동일) 브라우저 검수 생략. ZIP은 `_local/dist/HouseTwin-LG-Induction-BEF3ANHL-E-{web,source}-v01.zip`. 기존 임시 GLB가 SKU마다 달라(HLE `BEF3AN-b23-c113df.glb`는 BLE·PLE·SLE와 공유라 남김, HLOE `BEF3AN-O-b24-f144bd.glb`) `package_family.py`가 `replaces_file`을 SKU별 dict로도 받게 고침(앞 3개 그룹 결과 같음 확인). 웹개발자 전달·등록은 사용자 확인 대기.
 - **이번 대상 (2026-12-02 사용자 지정):** 순수 인덕션 20개만 만든다. 하이라이트·하이브리드·포터블은 빼고, 이 목록 밖 SKU는 만들지 않는다.
   - 2026년 출시 3개: BEI3HKHLE, BEI3HKBLE, BEI3HKSLE
   - 기존 전달본 3개: BEI3ANHLE, BEI3ANBLE, BEI3ANPLE (BEI3AN-E, 공용 GLB 1개, 완료)
@@ -10,7 +11,7 @@
 - **진행 순서:**
   1. ✅ (2026-12-02 완료) 남은 17개를 공식 근거로 형상 그룹 8개로 묶어 `docs/modeling/induction/targets.json`에 기록했다(그룹·SKU·근거·순서·상태).
   2. 그룹 하나를 새 세션 하나에서 `run_family.py`로 만든다. 그룹 순서와 진행 상태는 targets.json의 `order`·`status`를 따른다. Fusion이 한 대라 동시에 돌리지 않는다.
-- **다음 그룹:** `BEF3ANHL-E` (BEF3ANHLE·ANHLOE). BEI3AN-E 형상(치수·본체·타공) 재사용, 화구는 와이드존(WIDE 22×18 cm 두 개 + 우측 18 cm)이라 `burner_marks`와 인쇄를 새로 잰다(WIDE 아이콘 추가, 끓음 알림 블록은 AN-E와 같음 → `prints/BEI3AN-E.py`에서 시작). 설명서는 M910(MFL71922910). targets.json 메모: 두 SKU 색이 같아 재질 variant가 없고 SKU 이름만 나뉜다 — `blender_build.py`·`inspect_glb.py`가 같은 색 variant 2개를 그대로 처리하는지 먼저 확인.
+- **다음 그룹:** `BEI3QH-E` (BEI3QEBLOE·QMBLOE·HRBLE·HSBLE). 검정 575×515 계열 첫 그룹이라 geometry-spec을 새로 만든다(유리 575×515, 높이 59·본체·타공은 같음, 조작부 이음선·색 띠 없는 검은 유리 한 장, AN-E 본체·환기구·나사 값은 복사). 화구 표시선 위치는 사진으로 새로 잰다(이번 그룹 방법: 유리 외곽으로 px/mm 잡고 AN-E 사진으로 보정 — 검정 유리는 유리 가장자리 기준, targets.json `photo_method_note`). 인쇄: 끓음 알림 없음, 제작사 마크 SKU별(targets.json notes). 재질 variant: 세라믹 블랙 / 미라듀어(QM). 설명서 M911(MFL71922911).
 - **첫 작업(그룹 제작 세션):** 해당 그룹의 사용설명서 설치·규격 항목만 읽는다. 설명서 HTML은 위처럼 `_local/lge/manuals/`에 있다(없을 때만 `https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾는다).
 - **그룹 표** (한 줄에 한 그룹). 자기 그룹의 근거·차이점은 targets.json에서 그 그룹만 읽는다: `python -X utf8 -c "import json;t=json.load(open('docs/modeling/induction/targets.json',encoding='utf-8'));print(json.dumps(t['groups'][0],ensure_ascii=False,indent=1))"` (괄호 안 숫자는 순서-1)
 
@@ -18,7 +19,7 @@
 |---|---|---|---|---|---|---|
 | 1 | BEI3HK-E | BEI3HKHLE·HKBLE·HKSLE (3) | 재사용 | 불필요 | **완료 v01** | 흰색 580×520, 끓음 알림 블록 없음, 우측 표시선 위치 다름 |
 | 2 | BEI3QK-OE | BEI3QKBLOE·QKHLOE (2) | 재사용 | 불필요 | **완료 v01** | AN-E와 같고 끓음 알림 블록만 없음 |
-| 3 | BEF3ANHL-E | BEF3ANHLE·ANHLOE (2) | 재사용 | 불필요 | 대기 | 흰색 580×520 와이드존, WIDE 아이콘 |
+| 3 | BEF3ANHL-E | BEF3ANHLE·ANHLOE (2) | 재사용 | 불필요 | **완료 v01** | 흰색 580×520 와이드존, WIDE 아이콘 |
 | 4 | BEI3QH-E | BEI3QEBLOE·QMBLOE·HRBLE·HSBLE (4) | 새 geometry | 불필요 | 대기 | 검정 575×515 표준 3구(검정 계열 첫 그룹), 끓음 알림 없음 |
 | 5 | BEI3A-LOE | BEI3AMBLOE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | 대기 | 4번과 같은 형상, 끓음 알림 블록 있음 |
 | 6 | BEF3ASML-E | BEF3ASMLE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | 대기 | 검정 575×515 와이드존, 매트라인 |
@@ -34,10 +35,10 @@
    - `models/lg/induction/<FAM>/metadata/geometry-spec.json`: 치수와 근거
    - `models/lg/induction/<FAM>/metadata/build-config.json`: SKU·색·재질·문구·검수 설정 (BEI3AN-E 파일을 복사해서 고친다)
    - `tools/modeling/induction/prints/<FAM>.py`: 유리 인쇄 배치 `draw(c)` (`print_lib.py` 도구 사용)
-   - 설치 규칙 `metadata/installation/<SKU>.json` 과 `references/sources.json`: `bei3an_e_install.py` 를 `<fam>_install.py` 로 복사해 값만 바꾼다 (M911 그룹은 `bei3hk_e_install.py` 가 더 가깝다)
+   - 설치 규칙 `metadata/installation/<SKU>.json` 과 `references/sources.json`: `bei3an_e_install.py` 를 `<fam>_install.py` 로 복사해 값만 바꾼다 (M911 그룹은 `bei3qk_oe_install.py`, M910(BEF) 그룹은 `bef3anhl_e_install.py` 가 더 가깝다)
    - `package` 단계 전에 손으로 쓰는 파일 4개가 있어야 한다: `integration/README.md`, `integration/WEB-DEVELOPER-KO.md`, `qa/web-check.json`, `source/README-SOURCE.md`. 앞 그룹 것을 복사해 SKU·파일명·검수 방식만 고친다
    - 조작부 색은 공식 사진 m01 조작부 띠(뒤 끝 기준 455~475 mm·x 60~120 mm) 중앙값 sRGB로 잰다(`build-config.json` `color_measure`, 같은 방법으로 AN-E 값 재현됨)
-   - M911 설치 그림(t_00184035_r2)은 `_local`에 없고 글자가 윤곽선이다. M909 그림과 같은 그림으로 확인해 판독값을 옮겼다(`bei3hk_e_install.py` FIG_NOTE). M910 그룹도 설치 그림이 `_local`에 없으면 같은 방식으로 대조한다
+   - M911 설치 그림(t_00184035_r2)은 `_local`에 없고 글자가 윤곽선이다. M909 그림과 같은 그림으로 확인해 판독값을 옮겼다(`bei3hk_e_install.py` FIG_NOTE). M910 설치 그림(t_00152692_r11)은 웹에서 메모리로만 읽어 M909 그림과 바이트까지 같음을 확인했다(`bef3anhl_e_install.py` FIG_NOTE)
 3. **실행은 한 줄로 한다.** 각 단계는 결과를 파일에 쓰고 한 줄 요약만 출력한다.
    - `python tools/modeling/induction/run_family.py <FAM>` (전부)
    - 단계만 골라서: `python tools/modeling/induction/run_family.py <FAM> print,blender,inspect`
