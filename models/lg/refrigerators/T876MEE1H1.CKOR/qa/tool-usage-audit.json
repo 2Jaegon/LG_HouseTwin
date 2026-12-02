@@ -1,0 +1,95 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "reviewed": "2026-12-02",
+  "preserved_git_revision": "1e137b5c73ec59e4df7d9f245e74bdcd4fc2a1c4",
+  "files_before_policy_revision": [
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v2/T876MEE1H1-v2.blend",
+      "bytes": 5050737,
+      "sha256": "59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242"
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v2/T876MEE1H1-v2.f3d",
+      "bytes": 2630002,
+      "sha256": "524f933014ea751c8a57f399ef3234ee019d39fe77b3f07029544b6f38fb4d45"
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/source/v2/T876MEE1H1-v2.step",
+      "bytes": 4057242,
+      "sha256": "ddcc5109dd7358e197835b3a2793eabe1abd126915906d8b3a3df7b0a79a36fd"
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-closed.glb",
+      "bytes": 8445304,
+      "sha256": "ba7bca2d20cbddd2a146ba78f4278ba1d66d37e4319262ac40410830135cd076"
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-interactive.glb",
+      "bytes": 8456380,
+      "sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90"
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-magic-open.glb",
+      "bytes": 8445364,
+      "sha256": "bbb8c0e7131998a3f1d33aab4a914221d9154eb779f770865ee5022dc5b09d89"
+    },
+    {
+      "path": "models/lg/refrigerators/T876MEE1H1.CKOR/web/T876MEE1H1-open.glb",
+      "bytes": 8445548,
+      "sha256": "07e18db17cc1cda04846f18bb639978ea8f8309a307fde0653d526eea99e0b8f"
+    }
+  ],
+  "installed_tools_are_not_usage_evidence": true,
+  "prior_execution": {
+    "Fusion": {
+      "status": "verified_saved_output_and_execution_result",
+      "work": "Own baseline imported; 38 bodies/182 history retained; hollow case and detail solids revised; F3D saved, STEP exported, reopened/edit-reverted.",
+      "script": "tools/modeling/revise_t876_fusion.py",
+      "evidence": [
+        "qa/cad-revision.json",
+        "qa/fusion-reopen.json"
+      ],
+      "checks": {
+        "passed": true,
+        "stage": "full_photo_reconstruction",
+        "shared_parts_checked": 276,
+        "bounds_tolerance_mm": 0.05,
+        "parameter_edit_revert": true,
+        "timeline_issues": [],
+        "source_sha256": "524f933014ea751c8a57f399ef3234ee019d39fe77b3f07029544b6f38fb4d45",
+        "step_sha256": "ddcc5109dd7358e197835b3a2793eabe1abd126915906d8b3a3df7b0a79a36fd",
+        "source_overwritten": false
+      }
+    },
+    "Blender": {
+      "status": "verified_execution_log_saved_source_and_exports",
+      "work": "Materials, five separated/nested door rigs, eight drawers, folding shelf, editable text, 16 animation actions and four GLB exports.",
+      "script": "tools/modeling/revise_t876_blender.py",
+      "evidence": [
+        "source/v2/T876MEE1H1-v2.blend",
+        "qa/blend-reopen.json",
+        "qa/prior-execution-excerpts.json"
+      ],
+      "checks": {
+        "passed": true,
+        "stage": "full_photo_reconstruction",
+        "source_sha256": "59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242",
+        "shared_parts_checked": 276,
+        "bounds_tolerance_mm": 0.05,
+        "vertex_edit_revert": true,
+        "source_action_count": 16,
+        "editable_graphics": 5,
+        "source_overwritten": false
+      }
+    },
+    "Three.js": {
+      "status": "verified_node_r160_asset_tests; prior_browser_full_sequence_unverified",
+      "work": "Runtime clamps, individual control, interlocks, nested MagicSpace, instance materials, yaw/orbit and viewer lighting; these are runtime behavior, not factory linkage.",
+      "evidence": [
+        "qa/motion-regression.json",
+        "integration/t876-controller.mjs",
+        "tools/modeling/viewer/t876.html"
+      ]
+    }
+  }
+}

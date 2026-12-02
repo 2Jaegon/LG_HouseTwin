@@ -670,19 +670,21 @@
       "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json"
     },
     "T876MEE1H1.CKOR": {
-      "status": "interior_motion_materials_saved_final_review_WIP",
+      "status": "T876_evidence_gate_saved_browser_review_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "276 matched source solids+5 texts/281 actual GLB meshes/16clips; independent5 doors,8 drawers and folding shelf;53 sampled clearance cases pass",
+      "last_completed_stage": "Existing Fusion/Blender/GLB provenance checked; official upper135 isolated; T876-only missing-evidence installation gate passes 9 side-position/visual-collision cases",
       "remaining": [
-        "Final frozen32 own reference comparison and actual browser UI sequence",
-        "Individual and aggregate ZIP; remote fresh LFS verification"
+        "Current local r160 viewer UI verification and same-top-camera review",
+        "Model-specific physical hinge path and lower/MagicSpace limits remain unverified"
       ],
-      "next_resume": "Complete first final QA and package, then D646GBB041.CKOR in the19-model batch"
+      "next_resume": "Only T876 scope: finish local top-view and UI verification; no next-model batch work or production deployment",
+      "evidence_ledger": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/evidence-ledger.json",
+      "installation_sweep_status": "needs_verification"
     }
   },
   "active_model": "B103S14.AKOR",

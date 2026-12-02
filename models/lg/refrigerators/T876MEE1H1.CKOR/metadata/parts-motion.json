@@ -489,7 +489,14 @@
         -0.4300000071525574,
         0.859000027179718,
         0.4410000145435333
-      ]
+      ],
+      "evidence": {
+        "max_category": "official_spec",
+        "max_source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      }
     },
     "door_lower_left": {
       "pivot_mm": [
@@ -513,7 +520,14 @@
         -0.4300000071525574,
         0.02500000037252903,
         0.4410000145435333
-      ]
+      ],
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": "metadata/evidence-ledger.json#/visualization_estimates/door_lower_left",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      }
     },
     "door_upper_right": {
       "pivot_mm": [
@@ -535,7 +549,14 @@
         0.4300000071525574,
         0.859000027179718,
         0.4410000145435333
-      ]
+      ],
+      "evidence": {
+        "max_category": "official_spec",
+        "max_source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      }
     },
     "door_lower_right": {
       "pivot_mm": [
@@ -559,7 +580,14 @@
         0.4300000071525574,
         0.02500000037252903,
         0.4410000145435333
-      ]
+      ],
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": "metadata/evidence-ledger.json#/visualization_estimates/door_lower_right",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      }
     },
     "door_magic_right": {
       "pivot_mm": [
@@ -582,7 +610,14 @@
         0.018000006675720215,
         0.0,
         0.01199999451637268
-      ]
+      ],
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": "metadata/evidence-ledger.json#/visualization_estimates/door_magic_right",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      }
     }
   },
   "drawers": {
@@ -9155,5 +9190,11 @@
     "rear_deg": 90,
     "range_status": "manual two-stage operation; geometric distances reconstructed"
   },
-  "source_scope": "Own original38 bodies/182 CAD history; added detail geometry is not fully parametric. No factory linkage certification."
+  "source_scope": "Own original38 bodies/182 CAD history; added detail geometry is not fully parametric. No factory linkage certification.",
+  "motion_usage": {
+    "purpose": "visualization_only",
+    "installation_eligible": false,
+    "evidence_ledger": "metadata/evidence-ledger.json",
+    "assessment": "integration/t876-installation.mjs"
+  }
 }

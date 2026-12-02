@@ -1,0 +1,295 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "reviewed": "2026-12-02",
+  "categories": [
+    "official_spec",
+    "measured",
+    "related_model_reference",
+    "visualization_estimate"
+  ],
+  "measured_values": [],
+  "official_spec": {
+    "installation_type": {
+      "value": "freestanding",
+      "label": "프리스탠딩",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+        "file": "references/official-product.json",
+        "locator": "제품 스펙"
+      }
+    },
+    "main_door_count": {
+      "value": 4,
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+        "file": "references/official-product.json",
+        "locator": "제품 스펙"
+      }
+    },
+    "nominal_whd_mm": {
+      "value": [
+        914,
+        1787,
+        918
+      ],
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+        "file": "references/official-product.json",
+        "locator": "제품 스펙"
+      }
+    },
+    "upper_refrigerator_max_deg": {
+      "value": 135,
+      "applies_only_to": [
+        "door_upper_left",
+        "door_upper_right"
+      ],
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+        "file": "references/official-product.json",
+        "locator": "스펙 / 크기·무게 / 도어 열림 각도 135˚ (냉장칸 기준)"
+      },
+      "does_not_verify": [
+        "hinge_position",
+        "motion_path",
+        "door_thickness",
+        "installation_sweep"
+      ]
+    }
+  },
+  "related_model_reference": [
+    {
+      "model": "T876MEE012",
+      "manual": "MFL71401547 Rev03_091025",
+      "printed_page": 20,
+      "file": "references/manual/MFL71401547-related-T876MEE012.pdf",
+      "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LuQhmLf8ZMxg8pHShCqA#page=20",
+      "freestanding_type1": {
+        "closed_whd_mm": [
+          914,
+          1787,
+          918
+        ],
+        "G_mm": 1293,
+        "H_mm": 1667
+      },
+      "applies_to_T876MEE1H1_motion": false,
+      "allowed_use": "Reference record only",
+      "forbidden_use": [
+        "pivot reverse calculation",
+        "installation rule",
+        "validated swept envelope"
+      ]
+    }
+  ],
+  "own_support_common_manual": {
+    "manual": "MFL71401557 Rev00_032526",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OKSVlmUDzoQqSyeRo6kwiw",
+    "file": "references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+    "scope": "Exact SKU support-linked shared manual; closed dimensions and stated general spacing only. Common G/H diagram is not proof of a measured T876 hinge path."
+  },
+  "unverified_physical_values": [
+    "upper hinge position and trajectory",
+    "door thickness",
+    "freezer maximum opening",
+    "MagicSpace maximum opening",
+    "drawer travel",
+    "maximum door/handle projection from body side"
+  ],
+  "visualization_estimates": {
+    "door_upper_left": {
+      "pivot_CAD_mm": [
+        -430,
+        -441,
+        859
+      ],
+      "closed_position_GLB_parent_local_m": [
+        -0.4300000071525574,
+        0.859000027179718,
+        0.4410000145435333
+      ],
+      "path": "fixed-axis rotation; visualization reconstruction",
+      "software_max_deg": 135,
+      "official_max_deg": 135,
+      "max_category": "official_spec",
+      "pivot_and_path_category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/hinges/door_upper_left",
+      "reconstruction_script": "tools/modeling/t876_parts.py",
+      "physical_path_verified": false
+    },
+    "door_lower_left": {
+      "pivot_CAD_mm": [
+        -430,
+        -441,
+        25
+      ],
+      "closed_position_GLB_parent_local_m": [
+        -0.4300000071525574,
+        0.02500000037252903,
+        0.4410000145435333
+      ],
+      "path": "fixed-axis rotation; visualization reconstruction",
+      "software_max_deg": 135,
+      "official_max_deg": null,
+      "max_category": "visualization_estimate",
+      "pivot_and_path_category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/hinges/door_lower_left",
+      "reconstruction_script": "tools/modeling/t876_parts.py",
+      "physical_path_verified": false
+    },
+    "door_upper_right": {
+      "pivot_CAD_mm": [
+        430,
+        -441,
+        859
+      ],
+      "closed_position_GLB_parent_local_m": [
+        0.4300000071525574,
+        0.859000027179718,
+        0.4410000145435333
+      ],
+      "path": "fixed-axis rotation; visualization reconstruction",
+      "software_max_deg": 135,
+      "official_max_deg": 135,
+      "max_category": "official_spec",
+      "pivot_and_path_category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/hinges/door_upper_right",
+      "reconstruction_script": "tools/modeling/t876_parts.py",
+      "physical_path_verified": false
+    },
+    "door_lower_right": {
+      "pivot_CAD_mm": [
+        430,
+        -441,
+        25
+      ],
+      "closed_position_GLB_parent_local_m": [
+        0.4300000071525574,
+        0.02500000037252903,
+        0.4410000145435333
+      ],
+      "path": "fixed-axis rotation; visualization reconstruction",
+      "software_max_deg": 135,
+      "official_max_deg": null,
+      "max_category": "visualization_estimate",
+      "pivot_and_path_category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/hinges/door_lower_right",
+      "reconstruction_script": "tools/modeling/t876_parts.py",
+      "physical_path_verified": false
+    },
+    "door_magic_right": {
+      "pivot_CAD_mm": [
+        448,
+        -453,
+        859
+      ],
+      "closed_position_GLB_parent_local_m": [
+        0.018000006675720215,
+        0.0,
+        0.01199999451637268
+      ],
+      "path": "fixed-axis rotation; visualization reconstruction",
+      "software_max_deg": 110,
+      "official_max_deg": null,
+      "max_category": "visualization_estimate",
+      "pivot_and_path_category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/hinges/door_magic_right",
+      "reconstruction_script": "tools/modeling/t876_parts.py",
+      "physical_path_verified": false
+    },
+    "drawer_freezer_left_1": {
+      "travel_mm": 280,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_freezer_left_1"
+    },
+    "drawer_freezer_left_2": {
+      "travel_mm": 280,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_freezer_left_2"
+    },
+    "drawer_freezer_left_3": {
+      "travel_mm": 280,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_freezer_left_3"
+    },
+    "drawer_freezer_right_1": {
+      "travel_mm": 280,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_freezer_right_1"
+    },
+    "drawer_freezer_right_2": {
+      "travel_mm": 280,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_freezer_right_2"
+    },
+    "drawer_freezer_right_3": {
+      "travel_mm": 280,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_freezer_right_3"
+    },
+    "drawer_veg_left": {
+      "travel_mm": 265,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_veg_left"
+    },
+    "drawer_veg_right": {
+      "travel_mm": 265,
+      "minimum_door_open_deg": 90,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/drawers/drawer_veg_right"
+    },
+    "folding_shelf": {
+      "front": "fold_front",
+      "rear": "fold_rear",
+      "slide_mm": 275,
+      "rear_deg": 90,
+      "range_status": "manual two-stage operation; geometric distances reconstructed",
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/folding_shelf"
+    },
+    "mullion": {
+      "node": "mullion_fold",
+      "fold_deg": 70,
+      "status": "reconstructed fold path",
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/mullion"
+    },
+    "door_thickness": {
+      "physical_mm": null,
+      "panel_proxy_mm": 45,
+      "category": "visualization_estimate",
+      "source": "metadata/parts-motion.json#/retained_original_parts/LeftUpperPanel",
+      "note": "45mm describes modeled face panel only, not measured complete door thickness."
+    }
+  },
+  "installation_sweep": {
+    "status": "needs_verification",
+    "label": "확인 필요",
+    "verified_model_specific_path": false,
+    "use_animation_for_fit_verdict": false,
+    "evidence_needed": [
+      "T876MEE1H1.CKOR 상부 냉장문 개폐 평면도 또는 실물 상면 영상",
+      "본체 측면 기준 문·손잡이 최대 돌출량",
+      "냉동문·매직스페이스 한계각과 서랍 실측 이동량"
+    ]
+  },
+  "comparison_only": {
+    "model": "G646GBB341",
+    "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+    "apply_to_T876": false,
+    "prohibited_transfers": [
+      "zero-clearance hinge",
+      "110 degree limit",
+      "4mm side gap",
+      "standalone installation kit"
+    ]
+  }
+}

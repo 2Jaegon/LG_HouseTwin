@@ -1,0 +1,30 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "logs": [
+    {
+      "original_path": "tmp/priority-20261202/t876-full.log",
+      "bytes": 108096,
+      "sha256": "2c2144d658786b36e847bb149b1913927c2550820818a357bda0ce669a67f54f",
+      "excerpts": [
+        "Info: Saved as \"T876MEE1H1-v2.blend\"",
+        "T876_SAVED full_photo_reconstruction 276 5"
+      ]
+    },
+    {
+      "original_path": "tmp/priority-20261202/t876-full-reopen.log",
+      "bytes": 563,
+      "sha256": "ee8da5dc4b480e5aea07c750d66fc8b9329468f27d34919114460a91d5348d85",
+      "excerpts": [
+        "{\"passed\": true, \"stage\": \"full_photo_reconstruction\", \"source_sha256\": \"59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242\", \"shared_parts_checked\": 276, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 16, \"editable_graphics\": 5, \"source_overwritten\": false}"
+      ]
+    },
+    {
+      "original_path": "tmp/priority-20261202/t876-render-open.log",
+      "bytes": 17858,
+      "sha256": "96f2ed80ffc7bd2b0fd91789617ba1842ea9f950f3760eca93680bd4f41149e0",
+      "excerpts": [
+        "T876_ACTUAL_GLB_RENDERED open"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,13 @@
-# T876MEE1H1 — interior/motion saved; final review WIP
+# T876MEE1H1.CKOR - evidence gate / current viewer review WIP
 
-Own38/182 retained,276 CAD/BLEND solids+5 texts/281 meshes/16 clips.
-Full source reopen/edit-revert,actual r160 file tests,53 selected door-angle
-clearance cases passed.5 independent/nested doors,8 drawers,2-stage folding shelf.
-Finish current actual browser UI and frozen32 comparison/ZIPs,then D646GBB041.
-Local native-viewer server8769; old sandbox8768 was inaccessible to browser.
-Upper135 official; lower135/outer110 and hidden paths/distances temporary.
+Latest user scope is T876 only. Do not continue the 19-model batch or modify a common catalog.
+Existing F3D/STEP/BLEND/four GLBs are preserved from 1e137b5.
+Actual prior Fusion and Blender work is documented in the model qa/TOOL-USAGE-AUDIT-KO.md.
+Official: freestanding 4 doors, 914 x 1787 x 918mm, upper refrigerator doors 135 degrees.
+Lower 135 / MagicSpace 110 / pivots / thickness / travel are visualization estimates.
+MFL71401547 p20 G1293/H1667: related T876MEE012 reference only; no pivot fitting/rules.
+T876 installation module keeps door sweep needs_verification for cabinet behind/aligned/ahead.
+Closed body, wall/ceiling 100mm and overhead-door gap25mm are separate checks.
+No production installation integration or deployment. Finish actual local r160 viewer review.
+Needed physical evidence: T876MEE1H1.CKOR upper-door opening plan or actual top-view video,
+and maximum door/handle projection relative to the body side. Never infer installation fit from this animation.

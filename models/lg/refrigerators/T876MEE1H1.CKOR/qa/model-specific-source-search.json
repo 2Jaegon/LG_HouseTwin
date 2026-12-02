@@ -1,0 +1,22 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "searches": [
+    {
+      "root": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-fridge-continuation-20261130\\LG-Refrigerator-Continuation-20261130",
+      "exact_sku_named_files": 2,
+      "engineering_or_measurement_filename_candidates": []
+    },
+    {
+      "root": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122",
+      "exact_sku_named_files": 34,
+      "engineering_or_measurement_filename_candidates": []
+    }
+  ],
+  "also_reviewed": [
+    "references/intake-reference-index.json",
+    "metadata/baseline-metadata.json",
+    "baseline/library/handoffs/LG-INSTALLATION-CABINET25-CORRECTION-20261126-r1/contracts/T876MEE1H1.CKOR.json"
+  ],
+  "result": "No verified model-specific hinge plan, measured video, door thickness or maximum lateral projection found in reviewed records. Existing CAD is a modeling proxy, not measured manufacturer CAD.",
+  "exhaustive_all_project_file_contents": false
+}

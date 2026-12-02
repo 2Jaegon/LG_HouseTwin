@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "sku": "T876MEE1H1.CKOR",
+  "cases": [
+    {
+      "offset": -100,
+      "visualization_collision": true,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "visualization_collision": false,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "visualization_collision": null,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "visualization_collision": true,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "visualization_collision": false,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "visualization_collision": null,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "visualization_collision": true,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "visualization_collision": false,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "visualization_collision": null,
+      "closed_body": "met",
+      "door_sweep": "needs_verification",
+      "overall": "needs_verification"
+    }
+  ],
+  "missing_invalid_measurements_stay_pending": true,
+  "rejected_caller_supplied_verification": true,
+  "only_upper_135_official": true,
+  "related_G_H_not_installation_rules": true,
+  "no_G646_rule_transfer": true,
+  "module_tested": true,
+  "production_HouseTwin_connected_or_tested": false
+}
