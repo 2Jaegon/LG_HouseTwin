@@ -5,41 +5,69 @@
   {
    "sku": "BEI3QEBLOE",
    "full": "BEI3QEBLOE.AKOR",
-   "photo_srgb": [18, 18, 19],
-   "color_note": "세라믹 글라스 블랙: 렌더용 바탕색. 사진 유리 중앙값(m01) 52~61 이 유리 반사(F0 0.04)를 더한 값과 맞도록 고름(build-config color_measure)"
+   "photo_srgb": [
+    42,
+    42,
+    43
+   ],
+   "color_note": "세라믹 글라스 블랙: 렌더용 바탕색. 사진(m01) 유리 중앙값 52~61 에 위 렌더가 맞도록 고름(build-config color_measure)"
   },
   {
    "sku": "BEI3QMBLOE",
    "full": "BEI3QMBLOE.AKOR",
-   "photo_srgb": [34, 12, 32],
-   "color_note": "미라듀어 글라스 블랙(보랏빛): 렌더용 바탕색. 사진 유리 중앙값(m01) R·B 가 G 보다 12~15 높은 보랏빛을 바탕색으로 줌(build-config color_measure)"
+   "photo_srgb": [
+    41,
+    17,
+    38
+   ],
+   "color_note": "미라듀어 글라스 블랙(보랏빛 반사): 렌더용 바탕색. 사진(m01) 유리 중앙값이 R·B 보다 G 가 12~15 낮은 보랏빛이라, metal 0.5 로 반사에도 이 색이 묻도록 함(build-config color_measure)"
   },
   {
    "sku": "BEI3HRBLE",
    "full": "BEI3HRBLE.AKOR",
-   "photo_srgb": [18, 18, 19],
-   "color_note": "세라믹 글라스 블랙: 렌더용 바탕색. 사진 유리 중앙값이 BEI3QEBLOE 와 같음(±1)"
+   "photo_srgb": [
+    42,
+    42,
+    43
+   ],
+   "color_note": "세라믹 글라스 블랙: 렌더용 바탕색. 사진(m01) 유리 중앙값 52~61 에 위 렌더가 맞도록 고름(build-config color_measure). 사진 유리 중앙값이 BEI3QEBLOE 와 같음(±1)"
   },
   {
    "sku": "BEI3HSBLE",
    "full": "BEI3HSBLE.AKOR",
-   "photo_srgb": [18, 18, 19],
-   "color_note": "세라믹 글라스 블랙: 렌더용 바탕색. 사진 유리 중앙값이 BEI3QEBLOE 와 같음(±1)"
+   "photo_srgb": [
+    42,
+    42,
+    43
+   ],
+   "color_note": "세라믹 글라스 블랙: 렌더용 바탕색. 사진(m01) 유리 중앙값 52~61 에 위 렌더가 맞도록 고름(build-config color_measure). 사진 유리 중앙값이 BEI3QEBLOE 와 같음(±1)"
   }
  ],
  "materials": {
   "base": {
    "edge_dark": {
-    "rgb": [70, 70, 72],
+    "rgb": [
+     70,
+     70,
+     72
+    ],
     "rough": 0.35
    },
    "case_metal": {
-    "rgb": [214, 215, 217],
+    "rgb": [
+     214,
+     215,
+     217
+    ],
     "rough": 0.4,
     "metal": 0.35
    },
    "clip_black": {
-    "rgb": [28, 28, 30],
+    "rgb": [
+     28,
+     28,
+     30
+    ],
     "rough": 0.55
    }
   },
@@ -52,7 +80,9 @@
   "variant_part": "CeramicGlass",
   "variant_suffix": "__glass_finish",
   "variant_material": {
-   "rough": 0.08
+   "rough": 0.08,
+   "metal": 0.5,
+   "note": "렌더용 값. metal 0.5 는 검은 유리 반사에 바탕색(QM 보랏빛)이 묻게 하려는 것이며 실제 재질이 금속이라는 뜻이 아니다. 네 variant 가 같은 거칠기·metal 을 쓰고 바탕색만 다르다"
   },
   "bevel_parts": [
    "CeramicGlass"
@@ -151,24 +181,24 @@
  },
  "appearance": {
   "silhouette": [
-   27,
-   "draft"
+   28,
+   "575×515 외곽·둥근 모서리(사진 추정 6.5 mm)·두께·하부 본체 비율이 위(m01)·옆 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
   ],
   "burners": [
-   23,
-   "draft"
+   24,
+   "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진(m01)과 맞음. 표시선이 사진보다 조금 굵고 밝음(-1)"
   ],
   "controls_logo": [
    17,
-   "draft"
+   "LG 로고·전원·선택 상자 3개(화구 점)·빨간 7세그먼트·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(QE eurokera, QM·HS SCHOTT CERAN, HR 없음)는 SKU마다 달라 공용 인쇄에서 뺌(-3)"
   ],
   "glass_frame_color": [
    13,
-   "draft"
+   "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 57(사진 52~61)·사선 61(사진 56), QM 위 [56,43,54](사진 [55,43,52])·사선 [60,52,59](사진 [52,40,49]). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(117 / 66), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2)"
   ],
   "side_lower": [
    8,
-   "draft"
+   "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(QE·QM m04, HS m05)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정, HR 은 옆 사진이 없어 치수 도면 m02 로 비교(-2)"
   ]
  },
  "index_entry": {
@@ -197,8 +227,8 @@
   "created": "2026-12-02",
   "web_zip": "HouseTwin-LG-Induction-BEI3QH-E-web-v01.zip",
   "source_zip": "HouseTwin-LG-Induction-BEI3QH-E-source-v01.zip",
-  "dimension_max_dev_mm": null,
-  "web_verified": "draft",
+  "dimension_max_dev_mm": 0.05,
+  "web_verified": "브라우저 검수 생략: 설치 방식(빌트인 + 빌트인 케이스 별도 + 프리스탠딩 케이스 별도 구매, 같은 본체·타공·간격·설치 그림)·원점·축·variant 이름 규칙이 BEI3AN-E(웹 등록 확인)와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함. variant 부위가 유리 전체(CeramicGlass)인 점은 viewer.js loadVariant 코드 읽기로 확인 (qa/glb-inspection.json, qa/web-check.json)",
   "not_verified": [
    "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
    "BEI3HRBLE·BEI3HSBLE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
@@ -207,22 +237,107 @@
    "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
    "타공 허용 범위·코너 반경 (공식 자료에 없음)",
    "빌트인 케이스 HZ6020AA·HZ6060AA 조건 (설명서 단위 없음)",
-   "유리 모서리 반경(사진 약 6.5 mm)·유리 제작사 마크 (모델에 넣지 않음)",
-   "운영 배포 (하지 않음)"
+   "운영 배포 (하지 않음)",
+   "유리 제작사 마크 (SKU마다 달라 공용 인쇄에 넣지 않음)",
+   "유리 모서리 반경 6.5 mm 는 사진 추정값 (공식 치수 없음)"
   ]
  },
  "color_measure": {
   "method": "공식 사진 <SKU>_large-m01.jpg 에서 유리 외곽을 잡고, 인쇄 없는 유리 네 곳(인쇄 좌표 x 250~320·y 120~190 / x 60~120·y 30~80 / x 480~540·y 380~420 / x 250~320·y 250~300 mm) 픽셀 중앙값 sRGB. 사진 유리는 왼쪽 위가 밝고 오른쪽 아래가 어두운 반사 그라데이션이 있다",
   "measured_photo": {
-   "BEI3QEBLOE": [[61, 61, 61], [85, 85, 85], [37, 37, 37], [52, 52, 52]],
-   "BEI3QMBLOE": [[63, 48, 60], [88, 68, 84], [11, 10, 10], [47, 37, 45]],
-   "BEI3HRBLE": [[61, 61, 61], [85, 85, 85], [38, 38, 38], [52, 52, 52]],
-   "BEI3HSBLE": [[61, 61, 61], [85, 85, 85], [38, 38, 38], [52, 52, 52]]
+   "BEI3QEBLOE": [
+    [
+     61,
+     61,
+     61
+    ],
+    [
+     85,
+     85,
+     85
+    ],
+    [
+     37,
+     37,
+     37
+    ],
+    [
+     52,
+     52,
+     52
+    ]
+   ],
+   "BEI3QMBLOE": [
+    [
+     63,
+     48,
+     60
+    ],
+    [
+     88,
+     68,
+     84
+    ],
+    [
+     11,
+     10,
+     10
+    ],
+    [
+     47,
+     37,
+     45
+    ]
+   ],
+   "BEI3HRBLE": [
+    [
+     61,
+     61,
+     61
+    ],
+    [
+     85,
+     85,
+     85
+    ],
+    [
+     38,
+     38,
+     38
+    ],
+    [
+     52,
+     52,
+     52
+    ]
+   ],
+   "BEI3HSBLE": [
+    [
+     61,
+     61,
+     61
+    ],
+    [
+     85,
+     85,
+     85
+    ],
+    [
+     38,
+     38,
+     38
+    ],
+    [
+     52,
+     52,
+     52
+    ]
+   ]
   },
   "render_rule": "검은 유리는 사진 값의 대부분이 유리 표면 반사라서 사진 중앙값을 바탕색으로 쓰지 않는다. 반사(유전체 F0 약 0.04)만으로 위 렌더 약 55 가 되므로 바탕색은 거의 검정으로 두고, 위 렌더의 같은 네 곳 중앙값이 사진 중앙(52~61)에 가깝도록 고른다(qa 단계 전 확인값은 color_check)",
-  "color_check": "draft",
+  "color_check": "2026-12-02 최종 GLB 렌더(qa/renders)의 같은 곳 중앙값: 세라믹(QE·HR·HS) 위 57·사선 61·옆 117, QM 위 [56,43,54]·사선 [60,52,59]·옆 [116,114,116]. 사진: QE 위 52~61·사선 56·옆 66, QM 위 중앙 [55,43,52]·사선 [52,40,49]·옆 [81,67,78]. 처음 값(metal 0, 세라믹 [18,18,19]·QM [34,12,32])은 QM 위 [65,57,64]로 보랏빛이 약해 metal 0.5·바탕색 [42,42,43]/[41,17,38] 로 바꿈. 옆 구도 차이는 렌더 배경(흰 world) 반사 때문이라 재질로 맞추지 않음",
   "measured": "2026-12-02",
   "basis": "photo_estimate. 공식 색상값이 아니다"
  },
- "appearance_note": "draft"
+ "appearance_note": "2026-12-02 Claude(AI)가 contact-sheet 와 위·옆 비교 확대를 보고 BEI3AN-E·BEI3HK-E·BEI3QK-OE·BEF3ANHL-E 와 같은 루브릭으로 채점. 네 SKU 형상·인쇄가 같아 같은 점수(QM 은 색 차이를 glass_frame_color 이유에 같이 적음). 사람 확인 권장"
 }

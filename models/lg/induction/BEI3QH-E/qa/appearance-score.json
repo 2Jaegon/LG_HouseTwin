@@ -1,0 +1,198 @@
+{
+ "rubric": {
+  "silhouette": 30,
+  "burners": 25,
+  "controls_logo": 20,
+  "glass_frame_color": 15,
+  "side_lower": 10
+ },
+ "scorer": "Claude (AI) 눈 비교. 사람이 한 번 더 봐 주는 것을 권함. 90은 경계 통과",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB를 Blender Cycles로 다시 불러와 렌더 (tools/modeling/induction/blender_render_qa.py)",
+ "skus": {
+  "BEI3QEBLOE": {
+   "photos": {
+    "top": "BEI3QEBLOE large-m01.jpg",
+    "oblique": "BEI3QEBLOE large-m03.jpg",
+    "side": "BEI3QEBLOE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3QEBLOE-top.png",
+    "qa/renders/BEI3QEBLOE-oblique.png",
+    "qa/renders/BEI3QEBLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3QEBLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QEBLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QEBLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 6.5 mm)·두께·하부 본체 비율이 위(m01)·옆 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진(m01)과 맞음. 표시선이 사진보다 조금 굵고 밝음(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "LG 로고·전원·선택 상자 3개(화구 점)·빨간 7세그먼트·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(QE eurokera, QM·HS SCHOTT CERAN, HR 없음)는 SKU마다 달라 공용 인쇄에서 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 57(사진 52~61)·사선 61(사진 56), QM 위 [56,43,54](사진 [55,43,52])·사선 [60,52,59](사진 [52,40,49]). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(117 / 66), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 세라믹 글라스 블랙: 렌더용 바탕색. 사진(m01) 유리 중앙값 52~61 에 위 렌더가 맞도록 고름(build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(QE·QM m04, HS m05)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정, HR 은 옆 사진이 없어 치수 도면 m02 로 비교(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "BEI3QMBLOE": {
+   "photos": {
+    "top": "BEI3QMBLOE large-m01.jpg",
+    "oblique": "BEI3QMBLOE large-m03.jpg",
+    "side": "BEI3QMBLOE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3QMBLOE-top.png",
+    "qa/renders/BEI3QMBLOE-oblique.png",
+    "qa/renders/BEI3QMBLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3QMBLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QMBLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QMBLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 6.5 mm)·두께·하부 본체 비율이 위(m01)·옆 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진(m01)과 맞음. 표시선이 사진보다 조금 굵고 밝음(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "LG 로고·전원·선택 상자 3개(화구 점)·빨간 7세그먼트·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(QE eurokera, QM·HS SCHOTT CERAN, HR 없음)는 SKU마다 달라 공용 인쇄에서 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 57(사진 52~61)·사선 61(사진 56), QM 위 [56,43,54](사진 [55,43,52])·사선 [60,52,59](사진 [52,40,49]). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(117 / 66), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 미라듀어 글라스 블랙(보랏빛 반사): 렌더용 바탕색. 사진(m01) 유리 중앙값이 R·B 보다 G 가 12~15 낮은 보랏빛이라, metal 0.5 로 반사에도 이 색이 묻도록 함(build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(QE·QM m04, HS m05)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정, HR 은 옆 사진이 없어 치수 도면 m02 로 비교(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "BEI3HRBLE": {
+   "photos": {
+    "top": "BEI3HRBLE large-m01.jpg",
+    "oblique": "BEI3HRBLE large-m03.jpg",
+    "side": "BEI3HRBLE large-m02.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3HRBLE-top.png",
+    "qa/renders/BEI3HRBLE-oblique.png",
+    "qa/renders/BEI3HRBLE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3HRBLE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3HRBLE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3HRBLE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 6.5 mm)·두께·하부 본체 비율이 위(m01)·옆 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진(m01)과 맞음. 표시선이 사진보다 조금 굵고 밝음(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "LG 로고·전원·선택 상자 3개(화구 점)·빨간 7세그먼트·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(QE eurokera, QM·HS SCHOTT CERAN, HR 없음)는 SKU마다 달라 공용 인쇄에서 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 57(사진 52~61)·사선 61(사진 56), QM 위 [56,43,54](사진 [55,43,52])·사선 [60,52,59](사진 [52,40,49]). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(117 / 66), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 세라믹 글라스 블랙: 렌더용 바탕색. 사진(m01) 유리 중앙값 52~61 에 위 렌더가 맞도록 고름(build-config color_measure). 사진 유리 중앙값이 BEI3QEBLOE 와 같음(±1)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(QE·QM m04, HS m05)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정, HR 은 옆 사진이 없어 치수 도면 m02 로 비교(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "BEI3HSBLE": {
+   "photos": {
+    "top": "BEI3HSBLE large-m01.jpg",
+    "oblique": "BEI3HSBLE large-m03.jpg",
+    "side": "BEI3HSBLE large-m05.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3HSBLE-top.png",
+    "qa/renders/BEI3HSBLE-oblique.png",
+    "qa/renders/BEI3HSBLE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3HSBLE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3HSBLE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3HSBLE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 6.5 mm)·두께·하부 본체 비율이 위(m01)·옆 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진(m01)과 맞음. 표시선이 사진보다 조금 굵고 밝음(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "LG 로고·전원·선택 상자 3개(화구 점)·빨간 7세그먼트·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(QE eurokera, QM·HS SCHOTT CERAN, HR 없음)는 SKU마다 달라 공용 인쇄에서 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 57(사진 52~61)·사선 61(사진 56), QM 위 [56,43,54](사진 [55,43,52])·사선 [60,52,59](사진 [52,40,49]). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(117 / 66), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 세라믹 글라스 블랙: 렌더용 바탕색. 사진(m01) 유리 중앙값 52~61 에 위 렌더가 맞도록 고름(build-config color_measure). 사진 유리 중앙값이 BEI3QEBLOE 와 같음(±1)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(QE·QM m04, HS m05)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정, HR 은 옆 사진이 없어 치수 도면 m02 로 비교(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}
