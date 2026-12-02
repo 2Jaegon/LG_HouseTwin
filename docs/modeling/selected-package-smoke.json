@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02",
+  "passed": true,
+  "test_kind": "Actual extracted single-model ZIP in isolated folder and live r160 UI",
+  "sku": "G646GBB021.AKOR",
+  "package": "output/lg-fridge-refined-20261202/G646GBB021-web-handoff.zip",
+  "package_sha256": "448f3c77612fbdcc237cee8fb3e7e6241ba712b2d4ff8903bb2a55e31ec69446",
+  "model_dropdown_count": 1,
+  "actual_rendered_steps": 31,
+  "all_asset_versions_loaded": 5,
+  "interactive_glb_sha256": "b2064309534a9e45f7c8e2fcf5a5965675c4c939390dc6d3dd876685b23712c2",
+  "actual_closed_whd_mm": [
+    914,
+    1860,
+    709
+  ],
+  "console_errors": [],
+  "cabinet_offsets_mm": [
+    -100,
+    0,
+    100
+  ],
+  "door_sweep_each": "needs_verification",
+  "loopback_test_port": 8771,
+  "production_deployed": false,
+  "scope": "Representative portable viewer and filtered one-SKU queue tested; all16 ZIP entries separately SHA256-verified. Does not claim all27 older models re-tested."
+}

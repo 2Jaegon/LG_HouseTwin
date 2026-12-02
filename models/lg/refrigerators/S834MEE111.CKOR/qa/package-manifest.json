@@ -1,0 +1,502 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "package": "output/lg-fridge-refined-20261202/S834MEE111-web-handoff.zip",
+  "bytes": 30534148,
+  "sha256": "7f07129f9419347ca92fa65572e45297a32ccb588ffcf0366a4ec5d0c767a2e1",
+  "entries": 100,
+  "all_entries_verified": true,
+  "three_revision": 160,
+  "ZIP_committed_to_Git": false,
+  "files": [
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/integration/README-KO.md",
+      "bytes": 3197,
+      "sha256": "791167f631f8fa604b23fb342ff51891b3fc56cb5207e393c0d43d78fc294c87"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/integration/selected-controller.mjs",
+      "bytes": 4319,
+      "sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/integration/selected-installation.mjs",
+      "bytes": 1384,
+      "sha256": "73e47739d003ca41a46af28eab1a0fc29bfe7b9a7c1424455957f900c33699a2"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/metadata/delivery-manifest.json",
+      "bytes": 2207,
+      "sha256": "1eba87db8bf6e7135acf652b282a6f59981ddb5a7c604bbe1cdc3c5db5e40246"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/metadata/evidence-ledger.json",
+      "bytes": 8707,
+      "sha256": "5195f294ebb28f7b299f2fa06c98937bd5d8777460792c221b545ce81f19fedf"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/metadata/installation-policy.json",
+      "bytes": 3776,
+      "sha256": "bad986ce7c48a6753ef893944311f2651c04ac5a416db127ceeb27fc2379f7ac"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/metadata/lineage.json",
+      "bytes": 1521,
+      "sha256": "dfff3fdfa91751d91fc0513ca509005c1f8de1442ffa2a623293ff0067c24e15"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/metadata/model-configuration.json",
+      "bytes": 1001,
+      "sha256": "0cd979b8a90777e4ebf2c9ab34792b4ef2cf0cfe24373218e33219c8a827b489"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/metadata/parts-motion.json",
+      "bytes": 56300,
+      "sha256": "27da5d02ae60b8b65f6321db04fe93cb3f4ca9c66aa71469273a4642c8d0679b"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/baseline-blend.json",
+      "bytes": 19109,
+      "sha256": "73e6b77bd983452ab1c4ea008219043cd85cdc4167b55dab35af492194a1f600"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/baseline-cad.json",
+      "bytes": 10080,
+      "sha256": "c67c0174d180172a81ba7d8393c3fca1f68d975857454aa5586626bac00f3b62"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/blend-reopen.json",
+      "bytes": 335,
+      "sha256": "81619f26108ece6ccba69a994182eb8510d6a722f48513aada6694ba089c0b3e"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/cad-revision.json",
+      "bytes": 354,
+      "sha256": "c22fb5ed0b2915e51265c664945be4ae0a950a98588f465e9f01f5f2d2490494"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/closed-file-check.json",
+      "bytes": 430,
+      "sha256": "a4adaf8cfc9c45b7e7f563df8086ee4f4dde573b1319c509014755608ebca835"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/closed-front.png",
+      "bytes": 231267,
+      "sha256": "9ab440c7589806190a0e41287246c9dfa3cd256a66b94cefdbc0578bfa6b58aa"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/closed-render-config.json",
+      "bytes": 373,
+      "sha256": "2bc8456d067e1a7da81a706f60124d37904c0b73874ecaa6d872da78694a8949"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/closed-side.png",
+      "bytes": 241881,
+      "sha256": "87573485f7ae1f9021d0a7b96e0cb1cb792d03912482dc46df730ea510130dd9"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/closed-threequarter.png",
+      "bytes": 253567,
+      "sha256": "fdaafc216bb24c9cb7a213e1e1a13be73b2ff31e657ca34666168ce8ee5eed08"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/current-tool-execution.json",
+      "bytes": 7309,
+      "sha256": "ca5fdb796a419953a45a7610d4a0b88fb50d726f9db4c470beaa9d668e6059f8"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/frozen-criteria.json",
+      "bytes": 27841,
+      "sha256": "4d1d861cdb38a8b3637d40d5d51594cf13f0e975edcaa374084f55a97b7f83b3"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/fusion-reopen.json",
+      "bytes": 394,
+      "sha256": "ec2441dc10f06dc7e412b4afe40779db84cf5a006b68097e4fb80a77559c43ba"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/magic-open-front.png",
+      "bytes": 235994,
+      "sha256": "85ef2540e381a06efe79665ba06309d6722e5ffa4dbe47dc90421516dfc67caa"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/magic-open-render-config.json",
+      "bytes": 365,
+      "sha256": "8afc8507680a892c5bd649b0af4c09e7589d386140983c7d32e351dd20919b0e"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/magic-open-threequarter.png",
+      "bytes": 250676,
+      "sha256": "813a33f66fea27933a5083a02fc66e76bb1df0270a7864bc82db45f667df9ef5"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/manual-install-p21.png",
+      "bytes": 203714,
+      "sha256": "ced63df05664821722822eb6eaaadda1e5865b01b8f5204231df52fbd8460459"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/manual-review.json",
+      "bytes": 8280,
+      "sha256": "1ff180baef1751f88cf16dd2c3accbec4f543e6de6fc59342f01e7e806fc9d19"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/motion-regression.json",
+      "bytes": 548,
+      "sha256": "7fddaea58fb0390d88229e133d031d070091360267c9df5f80923ceb0ac10b96"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/open-front.png",
+      "bytes": 275142,
+      "sha256": "17691f8617909bb8f23c0a52aeb77009a211dc4ab25e5b990a41eb90e36ee64a"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/open-render-config.json",
+      "bytes": 347,
+      "sha256": "9e69afb55e928a07cb6bc80dddcc6151926f3e6ab44cd4e283bcd4debcf15ddb"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/open-threequarter.png",
+      "bytes": 270180,
+      "sha256": "b7e2d0dc0874f385b7cab0cc44ca5d1b82e11274ddc8d9c8c9c6a9612a6c3584"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/reference-review.json",
+      "bytes": 36046,
+      "sha256": "57dd8d919d88475409e6825c2bb4a3bb503d1dbcd1f53d9f21e84139e10cd14f"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/TOOL-USAGE-AUDIT-KO.md",
+      "bytes": 1801,
+      "sha256": "16edf3da0efe32e49b3ee56040319875ce2c77342e19f2ea2b188b8b993bb8f3"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/viewer-review.json",
+      "bytes": 1476,
+      "sha256": "89627eb99be8b5cebb3d0ee5857d9f0405e2265e4acfa98e3fb51d987e89144a"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/qa/visual-sweep.json",
+      "bytes": 1387,
+      "sha256": "59f97e6a7aa62b04b84864adfbf04bddab1c387933ebba3b8226cff1f252cbd5"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/README-KO.md",
+      "bytes": 2824,
+      "sha256": "98787c3fb0c51afc797dc4bd24075d7531381ae11009cb090bc787e7311dd671"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/baseline-metadata.json",
+      "bytes": 45716,
+      "sha256": "42a4b855c685e10d0149e5dd0de2affde1b0f3b054f9eac83b0970ffc127e9eb"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/00_medium-interior01.jpg",
+      "bytes": 33674,
+      "sha256": "70fa49bf8f0d292f091c9d1e649c905f5f54c484070a39c9e0ed7cdd49903009"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/01_medium01.jpg",
+      "bytes": 4516,
+      "sha256": "fa5382ac6ccd15b407bb4a0f6a6f2be673e8c8a905f7c663b59d47b60cad72f8"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/02_medium02.jpg",
+      "bytes": 6910,
+      "sha256": "189b3e5c980366b30358b62a33d2f19c7973394d88c1cbdcbcd189f85711f553"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/03_medium03.jpg",
+      "bytes": 7042,
+      "sha256": "49e3c5890017fffa61fa0847bd69a5c7cd9b78d4ff659af58b3c93aa30d5d551"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/04_medium04.jpg",
+      "bytes": 9310,
+      "sha256": "71198ac8cc85705f2f5437f05dede61c15ca0db6a9e080b044ee8a1e475b7a55"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/05_medium05.jpg",
+      "bytes": 15818,
+      "sha256": "4b5657863357c0455a15046f7f9e1a4a53db2aaf79680cb0e6e5a4b98199cc73"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/06_medium06.jpg",
+      "bytes": 14720,
+      "sha256": "efcbedf7a00f9c3b2f3bb617ef6ae9b532bcd0a5a25586335ac806a4bbfaa012"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/07_medium07.jpg",
+      "bytes": 22330,
+      "sha256": "c75b73cb91f16abe5675c5deccc921a415c4ab701057ed261027ee731640703f"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/08_medium08.jpg",
+      "bytes": 17004,
+      "sha256": "0a91c46bf5b5ce3b73ae741704440a56d0fbe9cb2e8f102e1d2283079cc7764d"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/09_medium09.jpg",
+      "bytes": 31348,
+      "sha256": "dc95c31dacbbd785cc954fb1bbd0b1e0e4aa6903fc27c0569fb27f9fcd182cdd"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/10_medium10.jpg",
+      "bytes": 20098,
+      "sha256": "e1fed6e294de35dddc5382fd93b8b3267ff9f6d0d4e9d90e701e7d09e49ff954"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/11_medium11.jpg",
+      "bytes": 43500,
+      "sha256": "6b80add89d180c9db3e5105fb9e36b84f56e5af90866d6b0aebb300ccaf22581"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/12_medium12.jpg",
+      "bytes": 32272,
+      "sha256": "7dd51164cfe2ebcc885b59c99065993087ab45f8bece7e5d76d76775a315a4df"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/gallery/13_s834mee111.akor_2p.jpg",
+      "bytes": 9942,
+      "sha256": "bbec6cf9a5eec461e49f4bf1d09c9c01e548cf1bc52083e751dfe8443a9d9589"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/intake-reference-index.json",
+      "bytes": 9003,
+      "sha256": "88e3f1f67d14c522edabf6faf543eddf7b63f5459b1d2a1aca2835f2213dff3f"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "bytes": 1898301,
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00018590_r12/installation_01.svg",
+      "bytes": 372276,
+      "sha256": "b76b0f31887c0475f52572347a0211901e7330691adbf66d3b09d977d87aa429"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00023179_r8/installation_01.svg",
+      "bytes": 83676,
+      "sha256": "c8e12b732ab30cf298579a8d8ef3e4cc6de02047f41f97a7dd601bcbcdcf0e59"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00023179_r8/installation_02.svg",
+      "bytes": 81901,
+      "sha256": "ea47f9d1edc4e954bb067bf56e66544e6800a881ebcf8f8179396d70f2544a60"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031253_r4/using_did_01.svg",
+      "bytes": 320450,
+      "sha256": "114df8695f324b37f2d1ae0bd13e06bd86c027287c78d332cbaf2088e3e0a7de"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031257_r4/removing_assembling_door_bin_01.svg",
+      "bytes": 63447,
+      "sha256": "183449322314fec18970efbe3e8c3d097046c8047fead170e7667f5c7f43ea89"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031259_r6/removing_assembling_shelf_01.svg",
+      "bytes": 318237,
+      "sha256": "7295a7b43db872d71787a905649e84d2cbef0fed41bd45974feddd6dab0f34a5"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031259_r6/removing_assembling_shelf_02.svg",
+      "bytes": 318506,
+      "sha256": "df360817f2ae3ba82114e9e72cb61f5a29f0f83b25c8fe80b20e87723016c792"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031260_r4/removing_assembling_drawer_01_rev1.svg",
+      "bytes": 455223,
+      "sha256": "a03e79dfd75f11c1021dd34226b875bfa650a8dbc5c9f9162906a486dd2bd3a4"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031260_r4/removing_assembling_drawer_02_rev1.svg",
+      "bytes": 461800,
+      "sha256": "c298706e8cfba60aea6a03257797d91bf2e41322343bc90fa03d623164c2e6fd"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00031260_r4/removing_assembling_drawer_03_rev1.svg",
+      "bytes": 455263,
+      "sha256": "63d33253613e15111de60c0ed3c583d0533fd8b96b61d2c47569756eda013634"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00071287_r10/product_qr_link.svg",
+      "bytes": 446934,
+      "sha256": "6ad96cd27f7f47370c6e73cd3e5a117e0af79ade8db5afa9ce91a8eb8d10cfe9"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00071287_r10/thinq_02.svg",
+      "bytes": 428126,
+      "sha256": "c785660599bb62b4b969adfbff9a913d66ae454299e6bd6b704c3353abaaa3cc"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/res/fig/t_00092002_r6/interior_01.svg",
+      "bytes": 166689,
+      "sha256": "1b99fde748c100491e728af3aa13dde5d149d278971bba3ca059be47af5b1d4f"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_10.html",
+      "bytes": 5679,
+      "sha256": "2c715491265dc6ff243cfb6e96a7bc8a0f41cef914be9eafed1796d2ba0801e4"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_15.html",
+      "bytes": 4519,
+      "sha256": "db83f75bc6a7b759ad9591038b85beb45dfae4afd6a50b27ab7bf73bbe8bd130"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_2.html",
+      "bytes": 2919,
+      "sha256": "53c248d8e9bae3eebdc0360e782969409351fc877d29eec0ce11e501438c058d"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_26.html",
+      "bytes": 1730,
+      "sha256": "cf69dcbfaa8cf7ab78faa28e742a1bd4ff59ba6200208af8e295663b39dd95b6"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_27.html",
+      "bytes": 2443,
+      "sha256": "a9f008e82c0a0520106570c23b9b53820c80491c27b0a3ac6492dadbde3578ad"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_28.html",
+      "bytes": 2498,
+      "sha256": "92884a00f4a63638e4ad218a130da0d1a41a5e3f42809984594b405c97f42697"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_29.html",
+      "bytes": 1874,
+      "sha256": "09bdd1264880e0d5fbd381691cdfd425f9c28c6443a9f67e8e87c5e22e0291e9"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_32.html",
+      "bytes": 1205,
+      "sha256": "dd5e741cce72d8dca88aedef2d4655c070c70ac4c84ee8677178262c98b31464"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_36.html",
+      "bytes": 4267,
+      "sha256": "1ad70357acf302b443cf2b811e7d1dd0ebfadbee6f62fbb0a1164d3750f209f3"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/online/topics/topic_8.html",
+      "bytes": 976,
+      "sha256": "09a2ca071c9ca73547aeafcd4c1f1a9e4856eb393b40d8a483c3d022048ad085"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/official-product.json",
+      "bytes": 7956,
+      "sha256": "c7bdacade8f67ede4282a16bb8258e398545ae8e96c0eaf8094f5fd5eb435aa3"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/references/sources.json",
+      "bytes": 9776,
+      "sha256": "9e20655c62e530217d14e22e9372fa25096c2e759d681d7aa07af7ca609ebc9e"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/source/v2/S834MEE111-v2.blend",
+      "bytes": 4567150,
+      "sha256": "e1d09956a732f80e8aec9b88b555841672785d8dc1b99916c71b63085d0f1410"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/source/v2/S834MEE111-v2.f3d",
+      "bytes": 1415014,
+      "sha256": "73f0da3f1431aa45a8c7f00759c4a165a778cf86d9d04701ad1c1598241705cf"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/source/v2/S834MEE111-v2.step",
+      "bytes": 1974130,
+      "sha256": "3f05656b97ee7259572c282ac9246509c508d6c4ccf6e7d96e86fa0b98c9c19f"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/web/S834MEE111-closed.glb",
+      "bytes": 5887400,
+      "sha256": "694f9605937f6d2abd6fed9ce97a9e04aba8066199d560ee30e270a8c220ea81"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/web/S834MEE111-interactive.glb",
+      "bytes": 5893060,
+      "sha256": "188edd00493846a38be4cd3da90f2c0279df56df145bcc4f9da1bb0538d5e930"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/web/S834MEE111-left-open.glb",
+      "bytes": 5887448,
+      "sha256": "68351b96201f178febc16e06dbf5ed513cfc82f6b39b1b261d20813dff765c26"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/web/S834MEE111-magic-open.glb",
+      "bytes": 5887448,
+      "sha256": "bc949f42fc75bdde411d97ed4e9e3f633b764a5664522eb66b7a2b542eb7e3fb"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/web/S834MEE111-open.glb",
+      "bytes": 5887508,
+      "sha256": "149269311d32b2184574134189fe42ba3ef8d6cf65663db8d7ecff1e16cc5e95"
+    },
+    {
+      "path": "models/lg/refrigerators/S834MEE111.CKOR/web/S834MEE111-right-open.glb",
+      "bytes": 5887456,
+      "sha256": "6370648c81ec5b0e0ce912930169e80008d7e89612cb81d2850c2b92a1450d18"
+    },
+    {
+      "path": "tools/modeling/serve_viewer.py",
+      "bytes": 1172,
+      "sha256": "e67952074914f09e709a9033f1bc3de163af0af0b813ca61859d5f314de7e239"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3735,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/package.json",
+      "bytes": 3997,
+      "sha256": "f0392af130d7a636b1ebf086509ae2d71d69a3d89e93b2e081c1b556b94dc266"
+    },
+    {
+      "path": "tools/modeling/viewer/selected-controller.mjs",
+      "bytes": 4319,
+      "sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a"
+    },
+    {
+      "path": "tools/modeling/viewer/selected-installation.mjs",
+      "bytes": 1384,
+      "sha256": "73e47739d003ca41a46af28eab1a0fc29bfe7b9a7c1424455957f900c33699a2"
+    },
+    {
+      "path": "tools/modeling/viewer/selected.html",
+      "bytes": 15832,
+      "sha256": "1485202bafee34af3087523a232d578a33ab273da00b30014fb2034da41c8c3f"
+    },
+    {
+      "path": "docs/modeling/priority-20261202.json",
+      "bytes": 35537,
+      "sha256": "8e30e31bf08a8fb951e60969df9628fb12e2dd08817bd6ea080241066b62af97"
+    }
+  ]
+}

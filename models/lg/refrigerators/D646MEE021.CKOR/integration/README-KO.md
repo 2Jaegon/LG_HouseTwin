@@ -2,7 +2,7 @@
 
 단위 m, Y-up, +Z 전면, 바닥 중앙 기준점, scale1이다.
 D646MEE021-interactive.glb와 metadata/parts-motion.json, selected-controller.mjs,
-selected-installation.mjs, installation-policy.json, evidence-ledger.json을 함께 사용한다.
+selected-installation.mjs, metadata/installation-policy.json, metadata/evidence-ledger.json을 함께 사용한다.
 GLB 내부 SKU가 맞는지 제어기가 검사한다. 같은 루트에 제어기를 중복 연결하지 않는다.
 
 ```js
@@ -42,7 +42,7 @@ AnimationMixer와 제어기를 같은 노드에 동시에 적용하지 않는다
 selected-installation.mjs의 assessInstallation(spec,policy,input)은 닫힌 외곽 배치와
 개폐 간섭을 분리한다. 문/서랍 간섭은 항상 needs_verification/확인 필요다.
 임시 메시 충돌이나 누락 데이터·임의 검증 플래그로 설치 적합/불가를 확정하지 않는다.
-공식 일반 이격과 조건별 근거는 installation-policy.json의 rules를 별도로 표시한다.
+공식 일반 이격과 조건별 근거는 metadata/installation-policy.json의 rules를 별도로 표시한다.
 0mm나 확정값으로 대체하지 않는다. 운영 설치 서비스 연결은 호스트 개발자가 수행한다.
 
 로컬 검수: 압축을 푼 루트에서 python tools/modeling/serve_viewer.py --port 8769

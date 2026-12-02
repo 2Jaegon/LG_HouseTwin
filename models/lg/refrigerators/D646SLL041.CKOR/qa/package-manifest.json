@@ -1,0 +1,507 @@
+{
+  "sku": "D646SLL041.CKOR",
+  "package": "output/lg-fridge-refined-20261202/D646SLL041-web-handoff.zip",
+  "bytes": 23971351,
+  "sha256": "ac9933597bec70ceb823fd14410f5d9025bea25a70c245829544f5aa399e8e91",
+  "entries": 101,
+  "all_entries_verified": true,
+  "three_revision": 160,
+  "ZIP_committed_to_Git": false,
+  "files": [
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/integration/README-KO.md",
+      "bytes": 3266,
+      "sha256": "7169f83343a7d9de81ace844c7ccca9fee0f5364cacd7294187cc48dbb4da5d6"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/integration/selected-controller.mjs",
+      "bytes": 4319,
+      "sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/integration/selected-installation.mjs",
+      "bytes": 1384,
+      "sha256": "73e47739d003ca41a46af28eab1a0fc29bfe7b9a7c1424455957f900c33699a2"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/metadata/delivery-manifest.json",
+      "bytes": 2036,
+      "sha256": "c4142cf8f5e6a81ade4e7fbb8105c2514390606cb3271619856a588523ce45de"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/metadata/evidence-ledger.json",
+      "bytes": 9689,
+      "sha256": "2f5721badf8a8428165cf6b7552b9bb9815dd6be05258f34cdd63967b1fad565"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/metadata/installation-policy.json",
+      "bytes": 3766,
+      "sha256": "60f8d59133a741edb70495fbcf91bbea84fc49ec85f80dcecbb70472199e2213"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/metadata/lineage.json",
+      "bytes": 1445,
+      "sha256": "1c471a5c8d14ac72188506f2fda7b603e7150cc4a40fc0867b9a04a3a707c0fd"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/metadata/model-configuration.json",
+      "bytes": 959,
+      "sha256": "ec1874d9ab96a44504349bac0e14bd351fe5b9b9759dd24db96dd97fef9cbfce"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/metadata/parts-motion.json",
+      "bytes": 78777,
+      "sha256": "30b5bd53561f6dc0673e0058c50e62c701c1eba5a46b2a3170abeba73a93a64f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/baseline-blend.json",
+      "bytes": 13402,
+      "sha256": "e72f26f1a9050b497a4ccb4bf9bd9a837811943ed8c453e7fbf787e26d03be50"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/baseline-cad.json",
+      "bytes": 7881,
+      "sha256": "f543ce75ca1d65eef01f799e548de6e90fd91551e703a0e162cfacb417433910"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/blend-reopen.json",
+      "bytes": 336,
+      "sha256": "554485f3480889f40a841fd809ef1d7b168556cfc60d2ae6b28933f7f5cdcf15"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/cad-revision.json",
+      "bytes": 505,
+      "sha256": "b57f20b9310b77d7fbd785707082a3d2d7301948ea43d06c9a2c8fa3435821d7"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/closed-file-check.json",
+      "bytes": 430,
+      "sha256": "e519aaf4001532e028842796d4716e0d06208bc7dedb5a4f0324f38e48795bde"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/closed-front.png",
+      "bytes": 243838,
+      "sha256": "a414f9190b6f0ea63f06eea33a2eb7e837ec5dcb91ecfe42a271881e18605822"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/closed-render-config.json",
+      "bytes": 373,
+      "sha256": "002c076d9cb730c7559b8a85772b91b92499fff0cca1753436f0a6613fdc2fd5"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/closed-side.png",
+      "bytes": 237302,
+      "sha256": "e14dfd273f2cc11506a87de5016cdef584ca152a8e36d88fb39ca9b21bc3fbd7"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/closed-threequarter.png",
+      "bytes": 254844,
+      "sha256": "d3cdae5911933d25829f67c783d9316b9f9ddafefe53c263b69b282312497104"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/current-tool-execution.json",
+      "bytes": 7293,
+      "sha256": "d97612fe5ed7adf1e06de35b6149790492e100fd7aaa12563fa3c758f695e370"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/frozen-criteria.json",
+      "bytes": 26354,
+      "sha256": "33b1d16540631b93013faf6d4ded6a9b2c3b87d885ed70f1934782b97c80d962"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/fusion-reopen.json",
+      "bytes": 394,
+      "sha256": "98de03dcea7e07576d36f8539c23229a255a4beb1f0e5fc206a284c53d11b5cc"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/manual-install-p33.png",
+      "bytes": 199067,
+      "sha256": "c50701a0249cd58b5d67c96fb132f246b667b28d8ece94b4982ee6383bec41ee"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/manual-review.json",
+      "bytes": 9596,
+      "sha256": "a4f468037ea00a59f058dbfe746f8d6afa315b718a421d329ce232dc5b3fb575"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/motion-regression.json",
+      "bytes": 549,
+      "sha256": "52be051bac6f37cecaa5f915c25896c9c0559a98a16a8ad82ff18b4081364928"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/open-front.png",
+      "bytes": 250134,
+      "sha256": "639dffefc0aa5dcc297bb128f154fe1b55a24fd0b8d8f6db965ed683cbbc6fc1"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/open-high-front.png",
+      "bytes": 257752,
+      "sha256": "a5b5e78e9bc190d53c417cfc6ba01df5355a95040bb82038fe28e5410080e8ec"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/open-render-config.json",
+      "bytes": 371,
+      "sha256": "42c70505140ba213782211b4a0857bfbbcba76055151557d1f7e660fe59eba87"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/open-threequarter.png",
+      "bytes": 269371,
+      "sha256": "819f74fe25d23ac25a6cf2ca45dcc1caf486bb7e881bf0af709523bc897d1d2a"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/reference-review.json",
+      "bytes": 34256,
+      "sha256": "2de9d4de2a864b16f838dbfb077cdc703c2bee75acd4d2082526d42ddba5a501"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/TOOL-USAGE-AUDIT-KO.md",
+      "bytes": 1802,
+      "sha256": "f5fab3e89167b8c5ef8f460d29d441cade94ea336fb3ae6db3a1378832359368"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/viewer-review.json",
+      "bytes": 1458,
+      "sha256": "2f83edd0f1b34f784388405e9683dd5a064ecc64fc3ced8e7c647a15d3554aa4"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/qa/visual-sweep.json",
+      "bytes": 1619,
+      "sha256": "3417fe0431626727d46a694e4558cb04f3ed9adf6ea2eaf5411850a2c93f548a"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/README-KO.md",
+      "bytes": 2806,
+      "sha256": "4d32436d9e8c36659c763d066502529ef83fd63335f43e26c1b55a15ed6a19cf"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/baseline-metadata.json",
+      "bytes": 47724,
+      "sha256": "a25c06ff33dabf0f10a56001ff90bb00730ba5fb3636011bfd23039c4d020852"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/00_medium-interior01.jpg",
+      "bytes": 34148,
+      "sha256": "990bb3d786ad81c28ebf89d5ccdc6d701b9248a873b66a6754c2ad02b2e840a3"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/01_medium01.jpg",
+      "bytes": 7970,
+      "sha256": "16831cd317ba0e95d6a723d2c36ce3b1f381a075ed1179fa95dcd57a9c6dbee7"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/02_medium02.jpg",
+      "bytes": 16948,
+      "sha256": "94bc1605f3a286f14227eeb6e1d8c490bc62a88d8a959a159d6158e8cfe7f9ae"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/03_medium03.jpg",
+      "bytes": 20104,
+      "sha256": "13c93797b91adf81faf9229faf9787611b023e08a9b9d4068e7e374184b7435d"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/04_medium04.jpg",
+      "bytes": 11364,
+      "sha256": "df0a09f5dc2bc3770bb2518e8a85ad8f6fc582f3bbc37c8d86b9445d87fb3a2f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/05_medium05.jpg",
+      "bytes": 12970,
+      "sha256": "1601a528485e2d79090d480e6bfb286f5ee076456f9b644cd239a786447f25bf"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/06_medium06.jpg",
+      "bytes": 47312,
+      "sha256": "26c38a594f29c841b84a01b9be49e6d9513811063d9ba2a361d30498a2729633"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/07_medium07.jpg",
+      "bytes": 39012,
+      "sha256": "c7419552b0234a96e74e582262ce46715b3b4343ddc30e21f250b34ef2a54878"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/08_medium08.jpg",
+      "bytes": 27342,
+      "sha256": "d05a1c9466d31433fb7202ce64c9215bef40722de69b36bab0f582ca01904971"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/09_medium09.jpg",
+      "bytes": 26904,
+      "sha256": "77a9c4c567a79ca58d5173aa502f13c98d35e2debd973c600228cff88016f622"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/10_medium10.jpg",
+      "bytes": 77548,
+      "sha256": "064375099676c0cae09f647f9da1a68ec1ad8ccc75284d430313400c1be578e8"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/11_medium11.jpg",
+      "bytes": 10078,
+      "sha256": "ef66e817d7696b531354abd98645c6a3bb2cf80420fdbc975e16058f8c9af0f8"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/gallery/12_d646sll041.akor_2p.jpg",
+      "bytes": 20380,
+      "sha256": "b985f22e11f041f721d85d9df51997df4471ae12ab18dc2fa738c66826a1a7fd"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/intake-reference-index.json",
+      "bytes": 8613,
+      "sha256": "15d6b1242ad1685cbdb4a596f22cedd49e42dc2518c9218e8f884c4209420f94"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "bytes": 3080014,
+      "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00018590_r13/installation_01.svg",
+      "bytes": 372276,
+      "sha256": "b76b0f31887c0475f52572347a0211901e7330691adbf66d3b09d977d87aa429"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_01.svg",
+      "bytes": 115812,
+      "sha256": "41d3c0924c65041f0c8b27d0a313e0eab662c8dbb20f0fe346d0024acc4b8c7a"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00030450_r6/removing_assembling_fridge_folding_shelf_02.svg",
+      "bytes": 352228,
+      "sha256": "cd0e44bb3efdc14f20ceec785bd401ee418f5b6bccc1dd3a9449bf6d3f741e05"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00030451_r4/fridge_shelf_01.svg",
+      "bytes": 114334,
+      "sha256": "c03cbef2ffe296914b1ba2d73c6485e3a30acd1e6be1debccea2901e526c19a2"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00030451_r4/fridge_shelf_02.svg",
+      "bytes": 715306,
+      "sha256": "abf6e4f7c836a17ef9126b9347172dbe543c51fd0892f0e63e849a88be8c1f78"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00071289_r12/installing_lg_thinq.svg",
+      "bytes": 1255797,
+      "sha256": "6edf450ae1ff43ebf7daa7f75374423e6fa610f0e651954f532de4cd35e0bcd7"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00071289_r12/thinq_02.svg",
+      "bytes": 428090,
+      "sha256": "9abdbf772d00382bb4987c3d8d509573093d6465221c9ee5366bb0c07f186704"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202948_r3/4_1.svg",
+      "bytes": 439064,
+      "sha256": "f9931564fa14850fbe9639ddbfa56b9475a614701bb7b08837b992138b5aa91e"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202948_r3/4_2.svg",
+      "bytes": 457839,
+      "sha256": "4c7eff135842dde57bcb1c554bd85b208a38613207a5e368b4de23fa3842a617"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202948_r3/4_3.svg",
+      "bytes": 440202,
+      "sha256": "c5fbe701655f26d0eb7dba81d5d0669cd8f0559ebe425fc446a69b74fa67367d"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202948_r3/4_4.svg",
+      "bytes": 502348,
+      "sha256": "c15dad8f5d3b5556e828706e3f968e2dcd31c68cdd2fb205d1f4bbce3b2fd16a"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202952_r1/5_1.svg",
+      "bytes": 476516,
+      "sha256": "d387fb202df697d1bfd9eaccce0dddc43b92807f36f7949e19005e83fe5762b6"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202952_r1/5_2.svg",
+      "bytes": 435729,
+      "sha256": "857cecab483d748fb26e5e9b8b757a90b63b53f1ca96cb1bda659597bc240386"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202955_r1/6_1.svg",
+      "bytes": 476524,
+      "sha256": "7ed49749653f6eb3f8a9b0281a43f950e5c1821018b88fb251b62193787e152f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00202955_r1/6_2.svg",
+      "bytes": 436970,
+      "sha256": "52551d87a082117b0c2b5c348d7e158d1bf6f8e30c69ccf652130e94d60a069b"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00210441_r5/interior.svg",
+      "bytes": 556429,
+      "sha256": "f63cfcd8bea839fa7733466bda7199009f58989c46ab14779189f5ce4fc7e9ed"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00212841_r1/middle_shelf_disassembly_1.svg",
+      "bytes": 455631,
+      "sha256": "b2ced8747f1660dd473f2cf7b484bbd7401899838dac97ed6b5cb5c50daf1f13"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/res/fig/t_00212841_r1/middle_shelf_disassembly_2.svg",
+      "bytes": 457045,
+      "sha256": "975138d8e5f4d5aae592f9ac23e64f9102b2de1379ae0674b671f3a7ac684f7b"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_11.html",
+      "bytes": 5714,
+      "sha256": "ce8f97110ec0499dd1fbbe2391d0ed5852d5d683a8a8b93db4007524c02685c5"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_16.html",
+      "bytes": 4448,
+      "sha256": "560264514696ede09839a277b7160f4f0495c3fab53fa682173333941b1198b8"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_2.html",
+      "bytes": 2980,
+      "sha256": "deff0a3bb55f89d095dff9d3712ac4e97fe64c8e8648f7c923ca30f05e4b4a3b"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_25.html",
+      "bytes": 2470,
+      "sha256": "f43cf0e93eb6f8c64d563e047d893e7a4c826529048eae662e9e36668cde57fe"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_26.html",
+      "bytes": 2719,
+      "sha256": "5066264bff11f6b8be29a7ea12107252ab72dd811b486711c2de9543d9d9d655"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_27.html",
+      "bytes": 3240,
+      "sha256": "7cabac79e79cdfa03220fa12366290cd9f159796f25c8f99c0c9301e70c17723"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_28.html",
+      "bytes": 1839,
+      "sha256": "953623778ab3fc605352258c454ed990cabe6dc75afc6d725f3d059fb1c7eb5f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_29.html",
+      "bytes": 4916,
+      "sha256": "d44f2b74b507edc565a0311cc6608ebf48c567134512f79b29b5b253ea907eb3"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_30.html",
+      "bytes": 1839,
+      "sha256": "e17f6c0d2b1d22953052ee6c37da179900fc5671672132c956a7f4b9a9b0ab45"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/manual/online/topics/topic_32.html",
+      "bytes": 1923,
+      "sha256": "989230682ab924af26bc4be1813c346fe6c3fb78d4bd4cec5ae0663f0cae6ab8"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/official-product.json",
+      "bytes": 8876,
+      "sha256": "e7d467983c950da2f56e84599a1019cfe233c4e51bd42df76a95624e0f500328"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/references/sources.json",
+      "bytes": 9357,
+      "sha256": "2092f0e86ced3a08217d91b7af41bb2e4d34fe1ebe9ec01fbaadba0ff8f64ce1"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/source/v2/D646SLL041-v2.blend",
+      "bytes": 2355276,
+      "sha256": "e82792fe39f9e0770f79d9019277c2db87e215c654c16e8c249a10543d084387"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/source/v2/D646SLL041-v2.f3d",
+      "bytes": 1403216,
+      "sha256": "8f176b7d078fcd2ca26b63ec3e11a214b86a97b796def77c48f11a5b1640ba0f"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/source/v2/D646SLL041-v2.step",
+      "bytes": 2161656,
+      "sha256": "d4aa4103a40ee491e3856f4b982520bc5872d1768bffddf4d6da916795ab4968"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/web/D646SLL041-closed.glb",
+      "bytes": 4301668,
+      "sha256": "629f9b04bb98b8ab4f9308650f549b4b924555e3fd6b75be52889df73b7bdfd9"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/web/D646SLL041-interactive.glb",
+      "bytes": 4314152,
+      "sha256": "308f5e1f2cad173588d2e91895d64471f619ef6da5b9d39bc3bfbfcc69258c86"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/web/D646SLL041-lower-open.glb",
+      "bytes": 4301668,
+      "sha256": "545351607959d15aa77ab710b3846adbaa9610f2cd808c3fcada9a242360202c"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/web/D646SLL041-open.glb",
+      "bytes": 4301888,
+      "sha256": "f148ad409f172ebfab646e8bfd027bf3000dd63c36d3a2a7b6fce5bf1f269a60"
+    },
+    {
+      "path": "models/lg/refrigerators/D646SLL041.CKOR/web/D646SLL041-upper-open.glb",
+      "bytes": 4301808,
+      "sha256": "d8c7289099612e82897963cc3fbe63f57e12c70061d08e1dafa84ba4d7f127d4"
+    },
+    {
+      "path": "tools/modeling/serve_viewer.py",
+      "bytes": 1172,
+      "sha256": "e67952074914f09e709a9033f1bc3de163af0af0b813ca61859d5f314de7e239"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3735,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/package.json",
+      "bytes": 3997,
+      "sha256": "f0392af130d7a636b1ebf086509ae2d71d69a3d89e93b2e081c1b556b94dc266"
+    },
+    {
+      "path": "tools/modeling/viewer/selected-controller.mjs",
+      "bytes": 4319,
+      "sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a"
+    },
+    {
+      "path": "tools/modeling/viewer/selected-installation.mjs",
+      "bytes": 1384,
+      "sha256": "73e47739d003ca41a46af28eab1a0fc29bfe7b9a7c1424455957f900c33699a2"
+    },
+    {
+      "path": "tools/modeling/viewer/selected.html",
+      "bytes": 15832,
+      "sha256": "1485202bafee34af3087523a232d578a33ab273da00b30014fb2034da41c8c3f"
+    },
+    {
+      "path": "docs/modeling/priority-20261202.json",
+      "bytes": 36594,
+      "sha256": "bc0c70fa8df108f12e08cec7960e3bd5d484f576e3e8a7a7b5386b522bb7a2bc"
+    }
+  ]
+}

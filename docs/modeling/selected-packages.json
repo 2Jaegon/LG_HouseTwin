@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-02",
+  "individual_packages": [
+    {
+      "sku": "G646GBB021.AKOR",
+      "package": "output/lg-fridge-refined-20261202/G646GBB021-web-handoff.zip",
+      "bytes": 22440772,
+      "sha256": "448f3c77612fbdcc237cee8fb3e7e6241ba712b2d4ff8903bb2a55e31ec69446",
+      "entries": 93,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "package": "output/lg-fridge-refined-20261202/G646MEE021-web-handoff.zip",
+      "bytes": 22285977,
+      "sha256": "65ee244b0e0b762d55ed83ab458b90b5bde4b97646378d3d83837381f39ee8d9",
+      "entries": 93,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "package": "output/lg-fridge-refined-20261202/D646MEE021-web-handoff.zip",
+      "bytes": 23884085,
+      "sha256": "d91126186371b26318373e694aca6c3dece218df76a22e5b29bd7b8fcaae5a93",
+      "entries": 101,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "package": "output/lg-fridge-refined-20261202/H876GBB111-web-handoff.zip",
+      "bytes": 39071541,
+      "sha256": "f45fbb0b60796817f8aa18cb17268319830c4389df825daa9e44957f1c2ad6ef",
+      "entries": 104,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "package": "output/lg-fridge-refined-20261202/Q405MEE131-web-handoff.zip",
+      "bytes": 34747947,
+      "sha256": "33ef814ba1c6a70e5b7a37b63cdc5c70c5c2eb296d8fa6a7b0fa77dbb1f6b6a1",
+      "entries": 103,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "package": "output/lg-fridge-refined-20261202/S836MDS002-web-handoff.zip",
+      "bytes": 25061780,
+      "sha256": "94ace74f0f2648f21471591d32c9f5f71819191c123bace0f7ca13d0b3972ded",
+      "entries": 93,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "package": "output/lg-fridge-refined-20261202/T876MEE012-web-handoff.zip",
+      "bytes": 34214364,
+      "sha256": "6050b6e15b0c5fc37316a52b676f5037ebec81aac2ed9ef6f3aa29996a8cabfe",
+      "entries": 99,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "package": "output/lg-fridge-refined-20261202/T876MQQ1H1-web-handoff.zip",
+      "bytes": 31408810,
+      "sha256": "22922899071fc623ad6844eddcde86b2ae75fcefcede4eb86cf2931d35b8986b",
+      "entries": 73,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "package": "output/lg-fridge-refined-20261202/H876GBB011-web-handoff.zip",
+      "bytes": 34288583,
+      "sha256": "5a265741aa40a31e0396b995c13536f3291a9fcc2a0cd3b09b26c5d7c9544b22",
+      "entries": 99,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "package": "output/lg-fridge-refined-20261202/Q405MEE133-web-handoff.zip",
+      "bytes": 34722714,
+      "sha256": "546ccc239ad99e18456ed0cb35c5185ed6866f45bd119df0e14e631d1772321d",
+      "entries": 100,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "package": "output/lg-fridge-refined-20261202/D646SLL041-web-handoff.zip",
+      "bytes": 23971351,
+      "sha256": "ac9933597bec70ceb823fd14410f5d9025bea25a70c245829544f5aa399e8e91",
+      "entries": 101,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "package": "output/lg-fridge-refined-20261202/S834MEE111-web-handoff.zip",
+      "bytes": 30534148,
+      "sha256": "7f07129f9419347ca92fa65572e45297a32ccb588ffcf0366a4ec5d0c767a2e1",
+      "entries": 100,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "package": "output/lg-fridge-refined-20261202/M876GBB231-web-handoff.zip",
+      "bytes": 22004376,
+      "sha256": "c9c5a579640b454ec6d767e625c7342ae105e54b5a359d1cd3137b03ec773cbe",
+      "entries": 102,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "package": "output/lg-fridge-refined-20261202/S836MEE022-web-handoff.zip",
+      "bytes": 31102945,
+      "sha256": "9562dec85e8238ffd9c6ba18bafd09ab1e2f5c578e7120cab3bc149ede52f4c6",
+      "entries": 98,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "package": "output/lg-fridge-refined-20261202/M616GBB0M1-web-handoff.zip",
+      "bytes": 21073964,
+      "sha256": "1689e11da11f31135014dfe09175d29521904b7aa62438acb209e54d85ec228f",
+      "entries": 94,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "package": "output/lg-fridge-refined-20261202/T873MEE111-web-handoff.zip",
+      "bytes": 38917940,
+      "sha256": "5855a690067981a85e5876cfa3f51efb9154746c7944083aac15c1e12acc4646",
+      "entries": 105,
+      "all_entries_verified": true,
+      "three_revision": 160,
+      "ZIP_committed_to_Git": false
+    }
+  ],
+  "package_count": 16
+}

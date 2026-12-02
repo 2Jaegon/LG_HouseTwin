@@ -63,7 +63,7 @@
     "integration/README-KO.md",
     "integration/selected-controller.mjs",
     "integration/selected-installation.mjs",
-    "integration/installation-policy.json"
+    "metadata/installation-policy.json"
   ],
   "derivative_of": null
 }
