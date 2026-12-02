@@ -1,5 +1,5 @@
 """공식 사진과 최종 GLB 렌더를 나란히 붙인 비교 이미지를 만든다.
-사용: python tools/modeling/induction/make_compare.py <renders 폴더> <gallery 폴더> <out 폴더> SKU1,SKU2,...
+사용: python tools/modeling/induction/make_compare.py <renders 폴더> <gallery 폴더> <out 폴더> SKU1,SKU2,... [m01,m03,m04]
 공식 사진이 들어가므로 출력은 레포에 커밋하지 않고 _local/ 과 전달 ZIP에만 둔다.
 """
 import sys
@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw
 
 REN, GAL, OUT = map(Path, sys.argv[1:4])
 SKUS = sys.argv[4].split(",")
-PAIRS = [("top", "m01"), ("oblique", "m03"), ("side", "m04")]
+PH = sys.argv[5].split(",") if len(sys.argv) > 5 else ["m01", "m03", "m04"]  # 공식 사진 번호 (상면·사선·측면)
+PAIRS = list(zip(("top", "oblique", "side"), PH))
 OUT.mkdir(parents=True, exist_ok=True)
 for sku in SKUS:
     for view, m in PAIRS:

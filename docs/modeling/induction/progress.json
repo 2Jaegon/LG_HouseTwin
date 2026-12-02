@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "branch": "taeboshim",
  "canonical_layout": "models/lg/induction/<family_id>/{source,web,metadata,references,qa,integration}",
  "local_only": "_local/ (내려받은 LG 원문 HTML·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
@@ -33,8 +33,8 @@
    ],
    "role": "대표 1종",
    "grouping_evidence": "같은 상세 페이지의 색상 옵션 3개, 사양표 크기·타공 동일, 같은 사용설명서 MFL71922909, 공식 사진 15장 대조 결과 조리부·테두리·하부 본체 모양 같고 조작부 띠 색만 다름 → 형상 1개 공유 확정",
-   "last_completed_stage": "delivered_v01",
-   "next_stage": "웹개발자 피드백 반영 · 설치 구성이 다른 모델(케이스형 또는 BEF 와이드존)로 방식 확인",
+   "last_completed_stage": "delivered_v01_web_registered",
+   "next_stage": "끝. 다음 모델은 새 세션에서 NEXT.md 후보 중 사용자 선택",
    "outputs": [
     "models/lg/induction/BEI3AN-E/references/sources.json",
     "models/lg/induction/BEI3AN-E/metadata/installation/BEI3ANHLE.json",
@@ -92,7 +92,9 @@
     "source_zip": "_local/dist/HouseTwin-LG-Induction-source-v01.zip (Git 제외)",
     "rebuild": "python tools/modeling/induction/package_bei3an_e.py",
     "shared_location": "미정 — 팀 공유 위치 결정 필요"
-   }
+   },
+   "web_dev_feedback": "2026-12-02 웹개발자가 web v01 ZIP을 등록해 정상 표시 확인 (사용자 전달)",
+   "source_v01_regenerated": "2026-12-02 공용 파이프라인으로 다시 만듦. BLEND 를 열면 바로 색·인쇄가 보이게(Material Preview·배경 조명·화면 색). GLB·웹 ZIP 내용은 그대로"
   }
  },
  "other_skus": "inventory.json의 modeling_status 참고 (모두 미착수)",
@@ -105,5 +107,16 @@
   "web_loading_pass": 3,
   "web_color_verified": 3,
   "not_started_skus": 49
+ },
+ "pipeline": {
+  "runner": "tools/modeling/induction/run_family.py <FAMILY> [단계,...] [--out 폴더]",
+  "per_family_inputs": [
+   "metadata/geometry-spec.json",
+   "metadata/build-config.json",
+   "tools/modeling/induction/prints/<FAMILY>.py",
+   "metadata/installation/<SKU>.json (+ references/sources.json)"
+  ],
+  "verified_with": "BEI3AN-E: 인쇄 PNG 픽셀 동일, Fusion 17개 부품 치수 차 0, GLB 검사 결과 동일(바이너리 차이 최대 3.8e-6), 메타데이터·QA JSON 변경 없음, 웹 ZIP 38개 파일 같은 크기",
+  "token_policy": "모델 하나 = 새 세션 하나, 한 줄 요약 출력, 비교 이미지는 contact-sheet 한 장 (NEXT.md)"
  }
 }

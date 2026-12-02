@@ -1,7 +1,9 @@
-"""Fusion 안에서 실행: BEI3AN-E 편집 원본(F3D·STEP)과 Blender로 넘길 OBJ를 만든다.
+"""Fusion 안에서 실행: 모델(형상 그룹)의 편집 원본(F3D·STEP)과 Blender로 넘길 OBJ를 geometry-spec.json 으로 만든다.
 
-실행: python tools/modeling/induction/fusion_mcp.py tools/modeling/induction/fusion_build_bei3an_e.py \
-        --set SPEC=<geometry-spec.json 절대경로> --set OUT=<source 폴더 절대경로> --set OBJ=<OBJ 출력 폴더 절대경로>
+보통은 run_family.py 가 부른다. 직접 실행:
+  python tools/modeling/induction/fusion_mcp.py tools/modeling/induction/fusion_build.py \
+        --set SPEC=<geometry-spec.json 절대경로> --set OUT=<source 폴더> --set OBJ=<OBJ 출력 폴더> --set SKUS=<전체 SKU,...>
+파일 이름은 spec 의 family_id. side_vents·front_clips·screws 는 spec 에 있을 때만 만든다.
 Fusion 내부 길이 단위는 cm 이므로 mm 값을 10으로 나눠 넣는다.
 """
 import adsk.core
@@ -12,6 +14,7 @@ import os
 SPEC = r"@@SPEC@@"
 OUT = r"@@OUT@@"
 OBJ = r"@@OBJ@@"
+SKUS = r"@@SKUS@@"
 CM = 0.1  # mm -> cm
 
 
@@ -26,13 +29,18 @@ def run(_context: str):
     root = design.rootComponent
     VI = adsk.core.ValueInput
 
-    for name, expr, note in [("glass_w", "580 mm", "official"), ("glass_d", "520 mm", "official"), ("glass_t", "4 mm", "derived 59-55"),
-                             ("body_w", "550 mm", "official"), ("body_d", "470 mm", "official"), ("body_h", "55 mm", "official"),
-                             ("control_d", "76.3 mm", "photo_estimate"), ("seam_d", "2.4 mm", "photo_estimate"),
-                             ("cutout_w", "560 mm", "official"), ("cutout_d", "480 mm", "official"), ("cutout_depth", "65 mm", "official")]:
-        design.userParameters.add(name, VI.createByString(expr), "mm", note)
+    fid = spec["family_id"]
+    cut = spec["check_bodies"]["Check_Cutout"]
+    for name, val, basis in [("glass_w", P["glass_outer"]["w"], P["glass_outer"]["basis"]), ("glass_d", P["glass_outer"]["d"], P["glass_outer"]["basis"]),
+                             ("glass_t", P["glass_thickness_above_counter"]["t"], P["glass_thickness_above_counter"]["basis"]),
+                             ("body_w", P["lower_body"]["w"], P["lower_body"]["basis"]), ("body_d", P["lower_body"]["d"], P["lower_body"]["basis"]),
+                             ("body_h", P["lower_body"]["h"], P["lower_body"]["basis"]),
+                             ("control_d", P["control_glass_depth"]["d"], P["control_glass_depth"]["basis"]),
+                             ("seam_d", P["control_seam_depth"]["d"], P["control_seam_depth"]["basis"]),
+                             ("cutout_w", cut["w"], cut["basis"]), ("cutout_d", cut["d"], cut["basis"]), ("cutout_depth", -cut["z0"], cut["basis"])]:
+        design.userParameters.add(name, VI.createByString(f"{val} mm"), "mm", basis)
     for k, v in [("front", "-Y (control strip side)"), ("origin", "counter contact plane (z=0) at glass outline centre"),
-                 ("units", "mm"), ("family_id", "BEI3AN-E"), ("skus", "BEI3ANHLE.AKOR,BEI3ANBLE.AKOR,BEI3ANPLE.AKOR")]:
+                 ("units", "mm"), ("family_id", fid), ("skus", SKUS)]:
         design.attributes.add("HouseTwin", k, v)
 
     def component(name):
@@ -72,7 +80,7 @@ def run(_context: str):
     off = P["lower_body_offset"]
     _, body_comp = component("LowerBody")
     body = box(body_comp, "LowerBody", off["x"] - lb["w"] / 2, off["x"] + lb["w"] / 2, off["y"] - lb["d"] / 2, off["y"] + lb["d"] / 2, -lb["h"], 0)
-    v = P["side_vents"]
+    v = P.get("side_vents", {"sides": []})
     for side in v["sides"]:
         sgn = 1 if side == "right" else -1
         x_face = off["x"] + sgn * lb["w"] / 2
@@ -93,14 +101,16 @@ def run(_context: str):
         cut.participantBodies = [body]
         body_comp.features.extrudeFeatures.add(cut).name = f"{side.title()}Vents"
 
-    fc = P["front_clips"]
-    _, c = component("FrontClips")
     yb = off["y"] - lb["d"] / 2
-    for i, x in enumerate(fc["x"]):
-        box(c, f"FrontClip_{i + 1}", x - fc["w"] / 2, x + fc["w"] / 2, yb - fc["d"], yb, fc["z_top"] - fc["h"], fc["z_top"])
+    fc = P.get("front_clips")
+    if fc:
+        _, c = component("FrontClips")
+        for i, x in enumerate(fc["x"]):
+            box(c, f"FrontClip_{i + 1}", x - fc["w"] / 2, x + fc["w"] / 2, yb - fc["d"], yb, fc["z_top"] - fc["h"], fc["z_top"])
 
-    sc = P["screws"]
-    _, c = component("Screws")
+    sc = P.get("screws", {"size": [0, 0, 0], "front_x": [], "side_y": [], "z_center": 0})
+    if sc["front_x"] or sc["side_y"]:
+        _, c = component("Screws")
     sx, sy, sz = sc["size"]
     k = 0
     for x in sc["front_x"]:  # 앞면 (y = 본체 앞)
@@ -120,8 +130,8 @@ def run(_context: str):
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(OBJ, exist_ok=True)
     ex = design.exportManager
-    f3d = os.path.join(OUT, "BEI3AN-E.f3d")
-    stp = os.path.join(OUT, "BEI3AN-E.step")
+    f3d = os.path.join(OUT, fid + ".f3d")
+    stp = os.path.join(OUT, fid + ".step")
     assert ex.execute(ex.createFusionArchiveExportOptions(f3d))
     assert ex.execute(ex.createSTEPExportOptions(stp))
     report = {"files": {}, "bodies": {}}
