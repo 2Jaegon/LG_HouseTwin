@@ -5,6 +5,7 @@
         --set SPEC=<geometry-spec.json 절대경로> --set OUT=<source 폴더> --set OBJ=<OBJ 출력 폴더> --set SKUS=<전체 SKU,...>
 파일 이름은 spec 의 family_id. side_vents·front_clips·screws 는 spec 에 있을 때만 만든다.
 control_glass_depth 가 없으면 조작부 이음선 없는 한 장 유리(CeramicGlass 하나)로 만든다 (ControlGlass·ControlSeam 없음).
+한 장 유리에 glass_corner_radius 가 있으면 네 세로 모서리를 그 반경으로 둥글린다.
 Fusion 내부 길이 단위는 cm 이므로 mm 값을 10으로 나눠 넣는다.
 """
 import adsk.core
@@ -80,7 +81,18 @@ def run(_context: str):
         box(c, "ControlSeam", -gw / 2, gw / 2, y_ctrl, y_seam, 0, gt)
     else:
         _, c = component("CeramicGlass")
-        box(c, "CeramicGlass", -gw / 2, gw / 2, y_front, y_back, 0, gt)
+        g = box(c, "CeramicGlass", -gw / 2, gw / 2, y_front, y_back, 0, gt)
+        cr = P.get("glass_corner_radius")  # 한 장 유리의 네 모서리(세로 모서리) 둥글기, 있을 때만
+        if cr:
+            design.userParameters.add("glass_corner_r", VI.createByString(f"{cr['r']} mm"), "mm", cr["basis"])
+            edges = adsk.core.ObjectCollection.create()
+            for e in g.edges:
+                p, q = e.startVertex.geometry, e.endVertex.geometry
+                if abs(p.x - q.x) < 1e-6 and abs(p.y - q.y) < 1e-6:
+                    edges.add(e)
+            fi = c.features.filletFeatures.createInput()
+            fi.edgeSetInputs.addConstantRadiusEdgeSet(edges, VI.createByString("glass_corner_r"), True)
+            c.features.filletFeatures.add(fi).name = "GlassCorners"
 
     lb = P["lower_body"]
     off = P["lower_body_offset"]
