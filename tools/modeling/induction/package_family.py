@@ -102,6 +102,19 @@ TOOLS = ["family.py", "run_family.py", "fusion_mcp.py", "fusion_build.py", "fusi
          f"prints/{FAMILY}.py", "blender_build.py", "blender_render_qa.py", "inspect_glb.py", "install_check.py"]
 
 
+def print_deps(name, seen):
+    """prints/<name> 가 불러 쓰는 다른 인쇄 배치(prints 안 "X.py" 문자열, 예: BEI3AMB4-E → BEI3AMBL-OE)도 원본 ZIP 에 넣는다"""
+    pdir = ROOT / "tools/modeling/induction/prints"
+    for dep in re.findall(r'"([\w-]+\.py)"', (pdir / name).read_text(encoding="utf-8")):
+        if dep not in seen and dep != name and (pdir / dep).exists():
+            seen.append(dep)
+            print_deps(dep, seen)
+    return seen
+
+
+TOOLS += [f"prints/{d}" for d in print_deps(f"{FAMILY}.py", [])]
+
+
 def manifest(compare):
     files = []
     for rel in WEB_FILES:
