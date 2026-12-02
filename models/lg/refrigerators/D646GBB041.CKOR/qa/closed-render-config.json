@@ -1,0 +1,17 @@
+{
+  "source_glb": "web/D646GBB041-closed.glb",
+  "source_sha256": "221ff1d808e79bc9a493713197af6f5fd89ff8fbe0e4fe128a8ba1351557c63b",
+  "source_file_unchanged_during_render": true,
+  "views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter"
+  ],
+  "samples": 32,
+  "resolution": [
+    640,
+    640
+  ],
+  "lighting": "neutral world and4 comparison area lights, no baked product light",
+  "exposure": -0.25
+}

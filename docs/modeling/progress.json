@@ -696,18 +696,18 @@
       }
     },
     "D646GBB041.CKOR": {
-      "status": "D646_exact_source_and_reference_review_WIP",
+      "status": "D646_closed_sources_saved_interior_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Actual Fusion/Blender baseline opened:28 bodies/130 CAD history,28 meshes/no actions; own official gallery, manual and D646 guide reviewed;32 criteria frozen",
+      "last_completed_stage": "Own28 retained bodies +12 exterior details;47/42mm splits and shaped grips; F3D/STEP/BLEND saved/reopened; actual closed GLB914x1860x709 and698 without handles verified",
       "remaining": [
-        "Revise own closed source:current guide47mm upper gap versus legacy42mm",
-        "Hollow case and add exact upper shelves/baskets and two main sliding drawers",
-        "Save/reopen CAD and BLEND, actual GLB/r160 QA; keep installation sweep pending"
+        "Complete SKU-specific interior and moving drawer baskets",
+        "Add visualization-only compound upper hinge and bounded controls",
+        "Review final exported GLBs and actual r160 with installation evidence gate"
       ]
     }
   },
