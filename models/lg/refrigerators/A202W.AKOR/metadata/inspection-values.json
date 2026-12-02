@@ -1,0 +1,345 @@
+{
+  "sku": "A202W.AKOR",
+  "revision": "inspection-v1",
+  "values": [
+    {
+      "id": "width",
+      "value_ref": "metadata/inspection-contract.json#/nominal_whd_mm/0",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer full outer product envelope; depth includes stated rear handles",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "height",
+      "value_ref": "metadata/inspection-contract.json#/nominal_whd_mm/1",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer full outer product envelope; depth includes stated rear handles",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "depth",
+      "value_ref": "metadata/inspection-contract.json#/nominal_whd_mm/2",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer full outer product envelope; depth includes stated rear handles",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_main_max",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_main/official_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "relative main or outer door angle; not hidden hinge geometry",
+      "category": "unknown",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_main_software_cap",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_main/software_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "software absolute clamp; physical stop unconfirmed unless separate official max",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_main"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_main_photo_pose",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_main/photo_pose_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "photo comparison posture, not manufacturer angle measurement",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_main"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_ice_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_ice/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_ice"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_1_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_1/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_1"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_2_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_2/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_2"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_3_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_3/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_3"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_4_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_4/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_4"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_5_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_5/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_5"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_6_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_6/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_6"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "body_front_z_m",
+      "value_ref": "metadata/inspection-contract.json#/datums/body_front_z_m",
+      "unit": "m",
+      "operator": "=",
+      "datum": "reconstructed mesh plane in GLB product local +Z; not verified manufacturer installation datum",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/inspection-shapes.json",
+        "page_or_figure": "actual geometry bounds"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_face_z_m",
+      "value_ref": "metadata/inspection-contract.json#/datums/door_face_z_m",
+      "unit": "m",
+      "operator": "=",
+      "datum": "reconstructed mesh plane in GLB product local +Z; not verified manufacturer installation datum",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/inspection-shapes.json",
+        "page_or_figure": "actual geometry bounds"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "handle_front_z_m",
+      "value_ref": "metadata/inspection-contract.json#/datums/handle_front_z_m",
+      "unit": "m",
+      "operator": "=",
+      "datum": "reconstructed mesh plane in GLB product local +Z; not verified manufacturer installation datum",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/inspection-shapes.json",
+        "page_or_figure": "actual geometry bounds"
+      },
+      "applies_to": "A202W.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    }
+  ],
+  "canonical_numbers_not_duplicated": true,
+  "unknowns_remain_null": true,
+  "reference_categories": [
+    "official_spec",
+    "reconstructed_estimate",
+    "design",
+    "customer_measured",
+    "scan",
+    "field_confirmed",
+    "unknown"
+  ]
+}

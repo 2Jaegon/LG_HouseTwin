@@ -1,0 +1,15 @@
+{
+  "sku": "T876MQQ1H1.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "d87f25db6e79703c9c193d2fd49669fefb25f9962421fb2e32a488790510e750",
+  "source_v3_sha256": "7e55a5ae65728bd1952bfecd6af0fceb7f9b1ec0dd70926c83812cb1456c0ccd",
+  "mesh_count": 288,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 15,
+  "materials": 56,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

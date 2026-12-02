@@ -1,0 +1,15 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "e1f5a5c89a11bfe6376fdd9e697638ca0f89696e269e2352b7d48cfe9b77c650",
+  "source_v3_sha256": "eb7207e630f45f71d0cec5c297a5c70eda24be1e9731a2e8a9f670f23b80fc96",
+  "mesh_count": 368,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 15,
+  "materials": 30,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

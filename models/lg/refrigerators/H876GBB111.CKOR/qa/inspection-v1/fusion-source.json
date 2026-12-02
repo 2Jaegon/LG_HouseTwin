@@ -1,0 +1,15 @@
+{
+  "sku": "H876GBB111.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "9aac9e8ac5c46e9d37cb9db84e3f8e9416b47a36ebf0033614ff2f607f948d9f",
+  "source_v3_sha256": "444af4dcc356982d3be486ad484e86d5a156aa7af7976b166fab78da4c7bfb7b",
+  "step_v3_sha256": "79f23e841d3f155a03a98c6288566f551b7303ecbb1526d3f592747f2f16f80d",
+  "original_body_count": 288,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 409,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

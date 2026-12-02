@@ -1,0 +1,15 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "73f0da3f1431aa45a8c7f00759c4a165a778cf86d9d04701ad1c1598241705cf",
+  "source_v3_sha256": "c9dafe401b82e0340d6518bfee9253ff6e1d5bccb0a7dc8c9f538e88c0456345",
+  "step_v3_sha256": "2cec8882d5cf209ab4fe10fc2abc23a03f45903ba607bd1ad43eaf2d6aed9519",
+  "original_body_count": 155,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 248,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

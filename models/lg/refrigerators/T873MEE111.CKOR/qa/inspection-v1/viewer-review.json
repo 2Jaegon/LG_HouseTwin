@@ -1,0 +1,23 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "passed": true,
+  "actual_browser_UI_verified": true,
+  "observed_date": "2026-12-02",
+  "three_revision": 160,
+  "asset_sha256": "8db37ef8625d28b1ab9e526b8f662c49e023eae579da518208c5cba38f38e042",
+  "steps": 38,
+  "source": "Live inspection.html27/27 batch result read through CUA; hashes and steps transcribed from rendered DOM, not inferred from Node",
+  "operations": [
+    "each door45/max720 clamp/close",
+    "individual drawers with parent guards",
+    "two clones independent; B movement does not alter A and vice versa",
+    "root yaw0/90/180/270/360 and explicit forward50mm; reset preserves placement",
+    "six independently rendered cabinet/obstacle/neighbor scenes; physical verdict pending",
+    "actual complete reconstructed interval enclosure and stale-result invalidation"
+  ],
+  "same_top_camera_additional_manual_review": null,
+  "console_errors": [],
+  "production_connected": false,
+  "field_verified": false,
+  "physical_installation": "needs_verification"
+}

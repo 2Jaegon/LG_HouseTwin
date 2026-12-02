@@ -1,0 +1,15 @@
+{
+  "sku": "Q405MEE131.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "a85be2d79aa6a6044b98d330f0c622f85c2c1edcfaac765baf04f5aec39876c4",
+  "source_v3_sha256": "5cb019fc937e0260728afc578417332d8f25842459c19a3fdb3e450833d1d4e6",
+  "mesh_count": 108,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 7,
+  "materials": 66,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

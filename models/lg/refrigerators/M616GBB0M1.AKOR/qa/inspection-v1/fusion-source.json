@@ -1,0 +1,15 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "27246b27e2aa6460246987ffc37213ae9e4084a322ba128978abca03034f60bc",
+  "source_v3_sha256": "cf3b410db9458bd5331e33a6d1561ba5ad6d2c17c006b264bebf853097421387",
+  "step_v3_sha256": "b28d18817cda7e403ca0f32f6db55566961807587b682f2a4baad2c7d3ad743e",
+  "original_body_count": 224,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 274,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

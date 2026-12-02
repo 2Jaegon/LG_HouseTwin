@@ -1,0 +1,15 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "ab02917f87707c93ed6775fec78e2d1d4aad70eb8cdfeac280ccc0d3c33ecdda",
+  "source_v3_sha256": "3c66de8924e1fe20654af764bc0a88e37762c8cb8f43c928ae222613f2d9f306",
+  "step_v3_sha256": "f9c259f89f19b987192668fbae5096df8938076b94d72f605996b36d5dccee1e",
+  "original_body_count": 287,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 400,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

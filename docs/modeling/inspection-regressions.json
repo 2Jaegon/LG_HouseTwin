@@ -1,0 +1,167 @@
+{
+  "results": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5011
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6106
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6311
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5344
+    },
+    {
+      "sku": "A202S.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 2151
+    },
+    {
+      "sku": "A202W.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 2151
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 1249
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 1249
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 1667
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5026
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 4903
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 4903
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 4903
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5026
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6384
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 3040
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 2661
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5766
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6106
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6174
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 3040
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5026
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 4775
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6387
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 2661
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 5924
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "passed": true,
+      "regressions": 12,
+      "intervals": 6106
+    }
+  ],
+  "actual_browser_UI_verified": false
+}

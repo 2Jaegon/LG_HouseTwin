@@ -1,0 +1,44 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "source_glb": "web/G646GBB341-inspection.glb",
+  "source_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/inspection-v1/closed-front.png",
+      "sha256": "e28c237f1e5ccfad6a97f3dfb00e8b898a842da10a77b9b4477b2d7e530098f9",
+      "source_glb_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/closed-side.png",
+      "sha256": "515f438ddd2b085ae85a2469c5419abd46bbb9eb35ea65711b4f8e35d7bf489c",
+      "source_glb_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/closed-threequarter.png",
+      "sha256": "889b793e5debca0f96a9381bf4026dd4f8856edf2715409485f731440274f0e8",
+      "source_glb_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/open-front.png",
+      "sha256": "966f85a288faf7f6ced75b2e6dc58bfda73a73b16d80329d439dad6f86da62ed",
+      "source_glb_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 8.928998096457974e-05
+    },
+    {
+      "path": "qa/inspection-v1/open-threequarter.png",
+      "sha256": "8e76788d445e90c5133294c71d5f62df323500a27b9c81973eb339adf283d213",
+      "source_glb_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 8.928998096457974e-05
+    }
+  ]
+}

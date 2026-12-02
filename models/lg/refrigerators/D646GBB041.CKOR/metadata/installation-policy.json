@@ -3,35 +3,28 @@
   "door_and_drawer_sweep_status": "needs_verification",
   "approved_numerical_hinge_path": null,
   "use_visualization_for_installation_verdict": false,
-  "profiles": {
-    "manual_general": {
-      "source": "references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
-      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NtQkkNBZjwkXSoAkcmC0w",
-      "page": 33,
-      "rear_gap_mm": 25,
-      "top_mm": 15,
-      "top_condition": "illuminance sensor applicable models; applicability unconfirmed here"
-    },
-    "fit_max_single": {
-      "source": "references/installation/D646_01.png",
-      "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
-      "required_niche_whd_mm": [
-        919,
-        1869,
-        700
-      ],
-      "door_face_width_mm": 911,
-      "side_from_door_face_mm": 4,
-      "top_mm": 9,
-      "rear_from_698_reference_mm": 2,
-      "conditions": [
-        "Exact single-installation guide profile and datums confirmed",
-        "Rear carry handles removed for700mm niche per exact dimension image footnote",
-        "FM-KIT1 required for minimum-gap single installation",
-        "Floor level/cabinet tolerance verified"
-      ],
-      "do_not_add_general_25mm_to_guide_depth": true
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": null
     }
-  },
-  "guide_annotations_are_not_full_swept_volume": true
+  ],
+  "guide_annotations_are_not_full_swept_volume": true,
+  "schema_version": 2,
+  "product_type": "fit_max",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
 }

@@ -1,0 +1,23 @@
+{
+  "topics": {
+    "width_height_depth": "Multiple-height/depth/width measurements; actual usable inner surfaces, not cabinet outer size",
+    "front_datums": "Cabinet inside rear plane, side-panel leading edge, finish plane and adjacent-wall end independently positioned",
+    "level_plumb_sag": "Measured ranges and source/time; no invented construction tolerance",
+    "electrical": "Socket, inserted plug, cable path as occupied positioned volumes; no automatic sum/max of rear gap and plug depth",
+    "ventilation_management": "Official keep-clear conditions are requirements, not thermal simulation results; cleaning/service clearance separately unknown",
+    "delivery": "Product vs packaged vs officially removable-door dimensions; doorway/lift/turning route and ladder vehicle applicability need separate evidence",
+    "multiple_products": "Exact compatible combination/kit/configuration plus independently moving neighbor; no freestanding pair permission inferred",
+    "cabinet_modification": "Compare explicit design alternatives and recalculate protrusion/aisle/path; no inferred minimum adjustment or promise of feasibility",
+    "water_power_panel": "Record exact model applicability and evidence; never copy water/panel/kit conditions from adjacent guide blocks",
+    "final_record": "Public condition comparison, reconstructed preview, operational registration, production engine and field signoff are separate statuses",
+    "cost_schedule_purchase_return": "null until actual verified operational information is supplied"
+  },
+  "facts_never_fabricated": [
+    "actual home scan",
+    "technician approval",
+    "LG internal CAD",
+    "physical manufacturing/site tolerance",
+    "unpublished hinge dimensions"
+  ],
+  "operational_services_modified": false
+}

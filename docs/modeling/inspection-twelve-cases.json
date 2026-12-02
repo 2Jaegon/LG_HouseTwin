@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "scope": "Numerical synthetic regressions; each modeled GLB also has independent per-model actual-file and scene checks",
+  "cases": [
+    {
+      "id": 1,
+      "label": "Closed envelope fits while open path is obstructed",
+      "passed": true,
+      "evidence": {
+        "closed": "met_nominal",
+        "open": "potential_interference",
+        "overall": "needs_verification"
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 2,
+      "label": "Clear through90, potential interference after90",
+      "passed": true,
+      "evidence": {
+        "first90": "no_interference_detected_in_reconstructed_enclosure",
+        "full135": "potential_interference"
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 3,
+      "label": "Door path and drawer use/removal are separate",
+      "passed": true,
+      "evidence": {
+        "drawer": "potential_interference",
+        "removal": "needs_verification"
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 4,
+      "label": "Both adjacent products move with their own controller",
+      "passed": true,
+      "evidence": {
+        "status": "potential_interference",
+        "candidate": {
+          "interval": [
+            0.02781456953642384,
+            0.02913907284768212
+          ],
+          "a": "panel",
+          "b": "panel"
+        },
+        "intervals": 755,
+        "method": "synchronized per-mesh interval enclosures using analytic displacement bounds for both products",
+        "physical_verdict": "needs_verification",
+        "continuous_reconstruction_enclosure": true,
+        "all_intervals_examined": false,
+        "stopped_after_first_potential": true
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 5,
+      "label": "Plug/plinth/brace occupy positioned volumes, not summed depths",
+      "passed": true,
+      "evidence": {
+        "original_mm": 0,
+        "explicit_design_forward_mm": 200,
+        "automatic_required_forward_mm": null,
+        "depths_blindly_added": false
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 6,
+      "label": "Multi-location measurement intervals straddle nominal requirement",
+      "passed": true,
+      "evidence": {
+        "id": "closed_width",
+        "status": "needs_verification",
+        "label": "미확인",
+        "reason": "경계 또는 측정 범위가 기준을 넘나듦; 제품 실공차 미확인",
+        "effective_range_mm": [
+          990,
+          1010
+        ],
+        "nominal_product_mm": 1000,
+        "scope": "closed nominal envelope, not door sweep",
+        "product_tolerance_mm": null
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 7,
+      "label": "Flush front gives zero protrusion but never installation approval",
+      "passed": true,
+      "evidence": {
+        "status": "needs_verification",
+        "label": "미확인",
+        "reason": "적용 필수 항목 미확인. 시각화·공개 조건 비교는 실물 설치 승인이 아님"
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 8,
+      "label": "Official maximum alone and forged verification flags cannot approve",
+      "passed": true,
+      "evidence": {
+        "official_max": 135,
+        "physical_path": false,
+        "overall": "needs_verification"
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 9,
+      "label": "Wrong datum/other SKU do not pass; correct public gap comparison remains separate",
+      "passed": true,
+      "evidence": {
+        "wrong_datum": "needs_verification",
+        "matching_public_comparison": "met",
+        "other_sku": "needs_verification",
+        "overall": "needs_verification"
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 10,
+      "label": "0.1mm obstacle lies between coarse angle samples",
+      "passed": true,
+      "evidence": {
+        "coarse_samples_miss": true,
+        "complete_enclosure_detects": true,
+        "intervals": 755,
+        "fixture_angle": 96.127,
+        "fixture_thickness_mm": 0.1
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 11,
+      "label": "All relevant input/version changes invalidate a previous result key",
+      "passed": true,
+      "evidence": {
+        "independent_mutations_verified": 10
+      },
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    },
+    {
+      "id": 12,
+      "label": "Modification proposals re-run path/protrusion and retain aisle uncertainty",
+      "passed": true,
+      "evidence": [
+        {
+          "design_forward_mm": 0,
+          "protrusion_mm": 0,
+          "preview": "potential_interference",
+          "remaining_aisle_mm": null,
+          "physical_status": "needs_verification",
+          "is_required_minimum": false
+        },
+        {
+          "design_forward_mm": 50,
+          "protrusion_mm": 50,
+          "preview": "potential_interference",
+          "remaining_aisle_mm": null,
+          "physical_status": "needs_verification",
+          "is_required_minimum": false
+        },
+        {
+          "design_forward_mm": 100,
+          "protrusion_mm": 100,
+          "preview": "no_interference_detected_in_reconstructed_enclosure",
+          "remaining_aisle_mm": null,
+          "physical_status": "needs_verification",
+          "is_required_minimum": false
+        }
+      ],
+      "scope": "synthetic numerical test, not a modeled LG product or real installation"
+    }
+  ]
+}

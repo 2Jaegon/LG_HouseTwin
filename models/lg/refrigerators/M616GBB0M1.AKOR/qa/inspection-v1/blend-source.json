@@ -1,0 +1,15 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "cd57ffa8b22ecef81a115d7f5fdcfa9f34844ef58b80f8efac30e005304a9581",
+  "source_v3_sha256": "8a318a5b4aaa227736bd03c47698ee074719c3570a06a03101611a02a07ac7e4",
+  "mesh_count": 224,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 13,
+  "materials": 20,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

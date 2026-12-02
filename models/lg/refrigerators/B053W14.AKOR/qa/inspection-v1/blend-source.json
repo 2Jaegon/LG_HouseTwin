@@ -1,0 +1,15 @@
+{
+  "sku": "B053W14.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "ee1cea19d461a4ac653caaa5c01f4a86b6d61825b9384709cdcd8a582e249322",
+  "source_v3_sha256": "2684dfd0f28165666a2bf20ac021f735d78c3ee560c14e92a91f0a765b9957c4",
+  "mesh_count": 99,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 1,
+  "materials": 19,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

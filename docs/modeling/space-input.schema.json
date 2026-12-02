@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "housetwin://modeling/space-input/inspection-v1",
+  "title": "Spatial input and provenance, separate from LG product data",
+  "type": "object",
+  "required": [
+    "canonical_sku",
+    "model_revision",
+    "installation_profile_id",
+    "situation",
+    "measurements",
+    "obstacles",
+    "placement"
+  ],
+  "properties": {
+    "canonical_sku": {
+      "type": "string"
+    },
+    "model_revision": {
+      "type": "string"
+    },
+    "installation_profile_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "situation": {
+      "enum": [
+        "standalone",
+        "existing_niche",
+        "new_cabinet_design",
+        "multiple_products"
+      ]
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "value",
+          "unit",
+          "datum",
+          "category",
+          "confirmed_by",
+          "confirmed_at",
+          "uncertainty"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "array",
+              "boolean",
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "datum": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "enum": [
+              "official_spec",
+              "reconstructed_estimate",
+              "design",
+              "customer_measured",
+              "scan",
+              "field_confirmed",
+              "unknown"
+            ]
+          },
+          "confirmed_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uncertainty": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "range": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          },
+          "source": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "file": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "page_or_figure": {
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "obstacles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "enabled",
+          "position_fact",
+          "shape_fact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "position_fact": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "datum",
+              "category",
+              "confirmed_by",
+              "confirmed_at",
+              "uncertainty"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "array",
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "official_spec",
+                  "reconstructed_estimate",
+                  "design",
+                  "customer_measured",
+                  "scan",
+                  "field_confirmed",
+                  "unknown"
+                ]
+              },
+              "confirmed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "uncertainty": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "range": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              },
+              "source": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "file": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page_or_figure": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "shape_fact": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "datum",
+              "category",
+              "confirmed_by",
+              "confirmed_at",
+              "uncertainty"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "array",
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "official_spec",
+                  "reconstructed_estimate",
+                  "design",
+                  "customer_measured",
+                  "scan",
+                  "field_confirmed",
+                  "unknown"
+                ]
+              },
+              "confirmed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "uncertainty": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "range": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              },
+              "source": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "file": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page_or_figure": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "translation": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit",
+            "datum",
+            "category",
+            "confirmed_by",
+            "confirmed_at",
+            "uncertainty"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "array",
+                "boolean",
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "datum": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "category": {
+              "enum": [
+                "official_spec",
+                "reconstructed_estimate",
+                "design",
+                "customer_measured",
+                "scan",
+                "field_confirmed",
+                "unknown"
+              ]
+            },
+            "confirmed_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "confirmed_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uncertainty": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "range": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            },
+            "source": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "file": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "page_or_figure": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "yaw": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit",
+            "datum",
+            "category",
+            "confirmed_by",
+            "confirmed_at",
+            "uncertainty"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "array",
+                "boolean",
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "datum": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "category": {
+              "enum": [
+                "official_spec",
+                "reconstructed_estimate",
+                "design",
+                "customer_measured",
+                "scan",
+                "field_confirmed",
+                "unknown"
+              ]
+            },
+            "confirmed_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "confirmed_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uncertainty": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "range": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            },
+            "source": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "file": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "page_or_figure": {
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kit": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "datum",
+        "category",
+        "confirmed_by",
+        "confirmed_at",
+        "uncertainty"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "array",
+            "boolean",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "enum": [
+            "official_spec",
+            "reconstructed_estimate",
+            "design",
+            "customer_measured",
+            "scan",
+            "field_confirmed",
+            "unknown"
+          ]
+        },
+        "confirmed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confirmed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "range": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "source": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page_or_figure": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "field_signoff": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "datum",
+        "category",
+        "confirmed_by",
+        "confirmed_at",
+        "uncertainty"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "array",
+            "boolean",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "enum": [
+            "official_spec",
+            "reconstructed_estimate",
+            "design",
+            "customer_measured",
+            "scan",
+            "field_confirmed",
+            "unknown"
+          ]
+        },
+        "confirmed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confirmed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "range": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "source": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page_or_figure": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "Unknown values are null, not0. Schema describes required handoff provenance; runtime comparison additionally checks exact datum/profile and interval validity. It is not a physical installation approval API."
+}

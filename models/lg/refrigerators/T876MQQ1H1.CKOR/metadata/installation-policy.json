@@ -9,5 +9,26 @@
     "Body-side maximum door/handle projection and whole physical sweep",
     "Independent freezer/outer-door maximum and measured drawer/removal clearance"
   ],
-  "production_installation_tested": false
+  "production_installation_tested": false,
+  "schema_version": 2,
+  "product_type": "freestanding",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": "qa/manual-review.json"
+    }
+  ],
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
 }

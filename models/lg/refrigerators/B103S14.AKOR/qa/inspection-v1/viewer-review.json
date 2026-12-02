@@ -1,0 +1,23 @@
+{
+  "sku": "B103S14.AKOR",
+  "passed": true,
+  "actual_browser_UI_verified": true,
+  "observed_date": "2026-12-02",
+  "three_revision": 160,
+  "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+  "steps": 18,
+  "source": "Live inspection.html27/27 batch result read through CUA; hashes and steps transcribed from rendered DOM, not inferred from Node",
+  "operations": [
+    "each door45/max720 clamp/close",
+    "individual drawers with parent guards",
+    "two clones independent; B movement does not alter A and vice versa",
+    "root yaw0/90/180/270/360 and explicit forward50mm; reset preserves placement",
+    "six independently rendered cabinet/obstacle/neighbor scenes; physical verdict pending",
+    "actual complete reconstructed interval enclosure and stale-result invalidation"
+  ],
+  "same_top_camera_additional_manual_review": null,
+  "console_errors": [],
+  "production_connected": false,
+  "field_verified": false,
+  "physical_installation": "needs_verification"
+}

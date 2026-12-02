@@ -1,0 +1,140 @@
+{
+  "sku": "D646MEE021.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "fit_max",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/D646MEE021.CKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "cfd32105b1e247c58bceef43fdcc66e2ab4b223418035135e3024a94c3bea323",
+  "asset": "web/D646MEE021-inspection.glb",
+  "asset_sha256": "9eed25c358190290f7b27fe1e9a303ad2875e220adbdf8f714f82526e0a1d7ef",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "065ff6f81f0594fff28e371b27ed6a232de04cc641440bda588213590826e15f",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "5bd716bda73a03ec1edc74af11f9e0a88efbc33df171fa90ca2d370159931058",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "bfa942d38c1f5f5f2dc6d4a7e3e52440a7904ff5f1dece17af3bfacdf871af14",
+  "shapes_semantic_sha256": "63d1f1634d2cdf6727b167ac561536925b02cbd12398c7f5cc8baee4a746e176",
+  "policy_semantic_sha256": "cbdd88701fdf2c071a93df6e406e2b01132ef609352b08cbdefa2136d44af60d",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    709
+  ],
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    708.9999914169312
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4569999873638153,
+      0,
+      -0.3544999957084656
+    ],
+    "max": [
+      0.4569999873638153,
+      1.8600000143051147,
+      0.3544999957084656
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.28850001096725464,
+    "door_face_z_m": 0.3544999957084656,
+    "handle_front_z_m": 0.3544999957084656
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": 110,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/d646mee021"
+    },
+    "door_upper_right": {
+      "official_max_deg": 110,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/d646mee021"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_middle": {
+      "software_travel_mm": 380,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_lower": {
+      "software_travel_mm": 390,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_left": {
+      "software_travel_mm": 200,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_right": {
+      "software_travel_mm": 200,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_storage_left": {
+      "software_travel_mm": 170,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_storage_right": {
+      "software_travel_mm": 170,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "tray_lower": {
+      "software_travel_mm": 180,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "b6620940d8b91d2fe38a91a440029d6eb24fe749fa6a4bc7107f411cbbb6424f",
+    "original_interactive_glb": "web/D646MEE021-interactive.glb",
+    "original_sha256": "46a68622cfd6365e3dcd76d5e327981c2f9389e84287b61ea51716985ee1efa7",
+    "preserved_node_count": 230
+  },
+  "editable_sources": {
+    "CAD": "source/v3/D646MEE021-v3.f3d",
+    "STEP": "source/v3/D646MEE021-v3.step",
+    "BLEND": "source/v3/D646MEE021-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

@@ -1,0 +1,166 @@
+{
+  "sku": "H876GBB011.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/H876GBB011.CKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "9cc9d9353654928c8bfc9f99bb3bd46d81045d6673e296125e92d56a81dafe44",
+  "asset": "web/H876GBB011-inspection.glb",
+  "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "f09e2b52f306f3475cb2eb40ff22bb6244c0cef98731d9780fda6200b8738d6b",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "df569666fb8ee45603f21d75c962b4b5387d012fe2039cee1d7a74838434c2ca",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "dcf86b7dbf08bbbe90fe783039659f0e7f8d59f94f2bcf52999a054da536567d",
+  "shapes_semantic_sha256": "0a6ba3e3f670cb5f2c5d2580f815f484adc03013033d262a613648acb8b8bba4",
+  "policy_semantic_sha256": "0ef80506c4c0640586bf7ef6c8b4ebf45bd95a6574280e7345034be282e63160",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    918
+  ],
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    917.9999828338623
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4569999873638153,
+      0,
+      -0.45899999141693115
+    ],
+    "max": [
+      0.4569999873638153,
+      1.8600000143051147,
+      0.45899999141693115
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.3490000069141388,
+    "door_face_z_m": 0.45899999141693115,
+    "handle_front_z_m": 0.45649999380111694
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/h876gbb011"
+    },
+    "door_lower_left": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/h876gbb011"
+    },
+    "door_upper_right": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/h876gbb011"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/h876gbb011"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_freezer_left_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_left": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_right": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "b1fe516d6cb14af12de9ce0495f5968b344dda13db631d67b6bd83933920b7fc",
+    "original_interactive_glb": "web/H876GBB011-interactive.glb",
+    "original_sha256": "27bfd492e658630366323c567d3228957378ccd9a917ea29c84677ee8e956e94",
+    "preserved_node_count": 289
+  },
+  "editable_sources": {
+    "CAD": "source/v3/H876GBB011-v3.f3d",
+    "STEP": "source/v3/H876GBB011-v3.step",
+    "BLEND": "source/v3/H876GBB011-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

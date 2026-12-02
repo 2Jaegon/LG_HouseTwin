@@ -1,0 +1,166 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "revision": "inspection-v1",
+  "product_type": "fit_max",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/M616GBB0M1.AKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "134e2acd766987d1915c4f81abca556b9b4b77aeec1b8fadf26cb974614ffca1",
+  "asset": "web/M616GBB0M1-inspection.glb",
+  "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "07572df64f6fb432d53276917d5945afe1f68cbbbdc6e2b0b3d5ebbe32303812",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "239a26f3008be3b9b3eba34d6fe0dff2d5a55b7636628e498995618e65e0dd74",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "5daf10c58157617275ad4b9f9c442ae07088ea3f5b0d7005b31a8565ee87d200",
+  "shapes_semantic_sha256": "0faebb3dfa7dda56dbebae4b4c071aff08c483a11c7ccaae573bd95a09d28410",
+  "policy_semantic_sha256": "29c8b9757ae46cb19741b3491c1c02249632480ddba17f714d4dd2b0773cc7aa",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    698
+  ],
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    698.0000138282776
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4569999873638153,
+      0,
+      -0.3490000069141388
+    ],
+    "max": [
+      0.4569999873638153,
+      1.8600000143051147,
+      0.3490000069141388
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.28299999237060547,
+    "door_face_z_m": 0.3490000069141388,
+    "handle_front_z_m": 0.3490000069141388
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1"
+    },
+    "door_lower_left": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1"
+    },
+    "door_upper_right": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_freezer_left_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_left": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_right": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "d7a9124a80e335536b12777f5ae305899185849affd1ace3535151356cd3e66e",
+    "original_interactive_glb": "web/M616GBB0M1-interactive.glb",
+    "original_sha256": "d5fa001d03d0f3fb3ebac1f4f884eae93c3693b3ff9cec3f8e8f62f037838af0",
+    "preserved_node_count": 238
+  },
+  "editable_sources": {
+    "CAD": "source/v3/M616GBB0M1-v3.f3d",
+    "STEP": "source/v3/M616GBB0M1-v3.step",
+    "BLEND": "source/v3/M616GBB0M1-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

@@ -1,0 +1,15 @@
+{
+  "sku": "B053W14.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "72c3bf4878a6dd30abdacdb0a7495d0834886b68007470cbf223362465ed1af3",
+  "source_v3_sha256": "2a17130846e3a9b12b10556031903a1cc2a8d87502ab1ac0e1448946b57a5a64",
+  "step_v3_sha256": "ef34cc6cca084f118752542e12552a8e22acb2164a4801ea35d72c52ea64e128",
+  "original_body_count": 99,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 177,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

@@ -75,7 +75,7 @@
     },
     {
       "id": "overhead_cabinet",
-      "value": 15.0,
+      "value": 15,
       "unit": "mm",
       "operator": ">=",
       "category": "official_spec",
@@ -100,5 +100,117 @@
     "Body-side maximum door/handle projection and whole physical sweep",
     "Independent freezer/outer-door maximum and measured drawer/removal clearance"
   ],
-  "production_installation_tested": false
+  "production_installation_tested": false,
+  "schema_version": 2,
+  "product_type": "fit_max",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [
+        {
+          "id": "rear_wall",
+          "value": 25,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product and stated wall plane; not a door sweep envelope",
+          "conditional": false,
+          "applies_to": "M616GBB0M1.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+            "file": "references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+            "page": 25,
+            "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3"
+          }
+        },
+        {
+          "id": "left_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "M616GBB0M1.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+            "file": "references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+            "page": 31,
+            "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3"
+          }
+        },
+        {
+          "id": "right_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "M616GBB0M1.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+            "file": "references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+            "page": 31,
+            "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3"
+          }
+        },
+        {
+          "id": "ceiling",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "M616GBB0M1.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+            "file": "references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+            "page": 31,
+            "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3"
+          }
+        },
+        {
+          "id": "overhead_cabinet",
+          "value": 15,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "door top to overhead cabinet",
+          "conditional": true,
+          "applies_to": "M616GBB0M1.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+            "file": "references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+            "page": 25,
+            "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3"
+          }
+        }
+      ],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": "qa/manual-review.json"
+    }
+  ],
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
 }

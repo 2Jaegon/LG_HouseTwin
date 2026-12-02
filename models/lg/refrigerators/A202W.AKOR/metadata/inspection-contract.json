@@ -1,0 +1,130 @@
+{
+  "sku": "A202W.AKOR",
+  "revision": "inspection-v1",
+  "product_type": "unknown",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/A202W.AKOR/integration/a202-controller.mjs",
+  "controller_factory": "createA202Controller",
+  "controller_sha256": "5ca05cb83b8dec88b2bd306cdbb286a83b4d4f37a37b72663ff6fdfe5ee6ff66",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "e98f05c605db605b714024309f3e52f09bb8793fad8b017beeeb94b405ed128d",
+  "asset": "web/A202W-inspection.glb",
+  "asset_sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "692f9793c6012747d7de142278692e80e669f57aa7801562a268ec9cf36f28ba",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "b4afb6ed2685cde2c83bbd35dccc4b7a2cc3d73c624587d42d4399139e7969a8",
+  "controller_code_sha256_LF": "5ca05cb83b8dec88b2bd306cdbb286a83b4d4f37a37b72663ff6fdfe5ee6ff66",
+  "motion_semantic_sha256": "2325c0768a6b00f1f8ddd4f40e107ad4e40b9ebabd7a8a34b1c968c3ba2c87be",
+  "shapes_semantic_sha256": "65241d5228080459706bceb742cdf05504fd67628f4242b1d5312d1e8dd2e5fa",
+  "policy_semantic_sha256": "3a454eb540205eea8e6996991b4f1246c86cedcdc03bfcc74e947558422e869f",
+  "nominal_whd_mm": [
+    600,
+    1383,
+    629
+  ],
+  "closed_actual_whd_mm": [
+    600.0000238418579,
+    1383.0000162124634,
+    629.1699906165215
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.30000001192092896,
+      0,
+      -0.31450000405311584
+    ],
+    "max": [
+      0.30000001192092896,
+      1.3830000162124634,
+      0.3146699865634058
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.2605000138282776,
+    "door_face_z_m": 0.31450000548362733,
+    "handle_front_z_m": 0.31450000548362733
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_main": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 125,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/a202w"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_ice": {
+      "software_travel_mm": 220,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_1": {
+      "software_travel_mm": 275,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_2": {
+      "software_travel_mm": 275,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_3": {
+      "software_travel_mm": 275,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_4": {
+      "software_travel_mm": 275,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_5": {
+      "software_travel_mm": 275,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_6": {
+      "software_travel_mm": 245,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "36e1002d445c04e2fd371947007864e6c0d9ca1fb3c40dd39f33109396bef102",
+    "original_interactive_glb": "web/A202W-interactive.glb",
+    "original_sha256": "db7ad457fbef31bebdfde3ce9542d6a918a3068cda20b22945e6e31d80adce47",
+    "preserved_node_count": 296
+  },
+  "editable_sources": {
+    "CAD": "source/v3/A202W-v3.f3d",
+    "STEP": "source/v3/A202W-v3.step",
+    "BLEND": "source/v3/A202W-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

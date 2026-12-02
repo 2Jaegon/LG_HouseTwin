@@ -1,0 +1,15 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "0159eaf999b4fbaded2b80bd6ce2b7627f0a2f54d171090ecb38fd18a9fc85c6",
+  "source_v3_sha256": "6e103a3d2ebfa01c7b1c3f66a78613d7b21e06de101976d3968d292f8f2c80af",
+  "step_v3_sha256": "fc6ee522063caa8ab102b0b03538e54fabda9ff0965eec6e0584e51808d1860c",
+  "original_body_count": 271,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 299,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

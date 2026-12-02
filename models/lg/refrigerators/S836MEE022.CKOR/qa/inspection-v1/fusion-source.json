@@ -1,0 +1,15 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "8a85ea1ab90d3fec59f0acd9e8ca4b5f75c3c9ac1281c1f2e947ad4690bb871d",
+  "source_v3_sha256": "b16e397018e246742cdb6dbadcda06fe0a53f2d808490889dfba1b5c84dc0d49",
+  "step_v3_sha256": "c892ec60eec13508590b1c79d796ab0cc77bad308187e821ff91375314995d1e",
+  "original_body_count": 148,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 241,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

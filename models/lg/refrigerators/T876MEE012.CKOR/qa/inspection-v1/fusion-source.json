@@ -1,0 +1,15 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "2dc99e04087d86170de531106579c4ce8455235ee4889ba7648e0028b53385ef",
+  "source_v3_sha256": "a3203c56dd0416c43235685fc109fad7ac370b93a5500873b7b7fafdb134c0e7",
+  "step_v3_sha256": "18a45ba4118d1cafe4afd19b1f7363068ac49680e486d23b9a77a28f224300db",
+  "original_body_count": 274,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 396,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

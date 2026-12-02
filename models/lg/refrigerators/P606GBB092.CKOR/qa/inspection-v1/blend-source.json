@@ -1,0 +1,15 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "2f32d9a9d551dbc748a774065ddf93e1dafa80c44692b6fb443d244860bf5309",
+  "source_v3_sha256": "874d2369d850caafaf3d2560b0159a6a4b68d77f84d41fe9bc7f0c15a45d6139",
+  "mesh_count": 271,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 11,
+  "materials": 17,
+  "datum_nodes_added": 2,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

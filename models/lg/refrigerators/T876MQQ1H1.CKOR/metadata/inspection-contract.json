@@ -1,0 +1,176 @@
+{
+  "sku": "T876MQQ1H1.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/T876MQQ1H1.CKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "c234d679abb09dd076a4b10fa4ce9080622a05c2d0e7b5fac0a60885525ef79c",
+  "asset": "web/T876MQQ1H1-inspection.glb",
+  "asset_sha256": "6ec160d5aaabb9e5169b072debf6cf5e02634d79b85e6fdce441cb4de86ba059",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "3e1b091cff3ab1a88cb02bdfd175157107bb01ddf88513d6eec03a7ff81fd370",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "c4bbbbbf0d1dc436f500eb7fb3f91a7eb6978a31ded22b14679e2d2fd2f14caf",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "5d0e62aa3bf90c5d8cdd10badad9405b11ff0ef561ccd9fa0eb986ed7d4e1bd7",
+  "shapes_semantic_sha256": "b892fa259b336ed89b78df99eceba954880fa7ec3908b0e0d5f801a264f3da5e",
+  "policy_semantic_sha256": "b5663f07daafc3efc99b237a770a57064101ac0db966cc46d647b877e78e7ef1",
+  "nominal_whd_mm": [
+    914,
+    1787,
+    918
+  ],
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1786.9999408721924,
+    917.9999828338623
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4569999873638153,
+      0,
+      -0.45899999141693115
+    ],
+    "max": [
+      0.4569999873638153,
+      1.7869999408721924,
+      0.45899999141693115
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.3490000069141388,
+    "door_face_z_m": 0.45899999141693115,
+    "handle_front_z_m": 0.45649999380111694
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1"
+    },
+    "door_lower_left": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1"
+    },
+    "door_upper_right": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1"
+    },
+    "door_magic_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 100,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_freezer_left_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_left": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_right": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "a1c48cb6e578412aec024ef9344e56311c0c11727088d6dfdda43fdc15a09517",
+    "original_interactive_glb": "web/T876MQQ1H1-interactive.glb",
+    "original_sha256": "76e597a9d4346c6af42952de727d79454a1b001ee6a612f0c7398f45ad380a0e",
+    "preserved_node_count": 304
+  },
+  "editable_sources": {
+    "CAD": "source/v3/T876MQQ1H1-v3.f3d",
+    "STEP": "source/v3/T876MQQ1H1-v3.step",
+    "BLEND": "source/v3/T876MQQ1H1-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

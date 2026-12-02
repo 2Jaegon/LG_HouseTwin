@@ -1,0 +1,15 @@
+{
+  "sku": "Q405MEE131.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "cf2526fcaf852a7ace149cf669e068c4c8848c05d32d56c0597f2be1c0f5afe7",
+  "source_v3_sha256": "b09756fb4ec1dbedb39bd4acaa962ca0f3f77ade713e9e27a910dd8b04627481",
+  "step_v3_sha256": "11cd419052be454515cca5742776b0fa53061cc8a7bbbc7b9124d0a07b000871",
+  "original_body_count": 108,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 236,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

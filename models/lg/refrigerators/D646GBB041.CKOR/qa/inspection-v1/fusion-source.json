@@ -1,0 +1,15 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "19ce6fa56c1513e4a2e2043f4a2e94834b698b5f6ea933667d8ad69a6dfee613",
+  "source_v3_sha256": "4244eb6d1a2f0bdce74ff090ee0d5a7b0568bb216dd551fe512e78662321e374",
+  "step_v3_sha256": "38b4feb140e384c808626072e713e074687bc871b7d46f539fbc54dd5917432e",
+  "original_body_count": 225,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 274,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

@@ -1,0 +1,87 @@
+{
+  "sku": "B103S14.AKOR",
+  "revision": "inspection-v1",
+  "product_type": "unknown",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/B103S14.AKOR/integration/b103-controller.mjs",
+  "controller_factory": "createB103Controller",
+  "controller_sha256": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "77c102f69e54edc5e6392379c9bc064b1f3e40480a7617fa26d52d31f9b58614",
+  "asset": "web/B103S14-inspection.glb",
+  "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "bb3cab4f2691a0adf5e9be63acb939d504f9018767f200411a2106e28061c7b4",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "eb230a51fe9b93b5e033adfde7fd7e9f9835bb84a88191ac7d75dad78708a112",
+  "controller_code_sha256_LF": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70",
+  "motion_semantic_sha256": "545b88ca738286c2594ab077f7289b59a8f7213c77a02e84e895aa765345c40f",
+  "shapes_semantic_sha256": "2228c12bd71b96790f72703bae295075b7e0c26d4e6c3a1c03ad6ffa63f06e9c",
+  "policy_semantic_sha256": "2789d960a1ace05eacba0c209ec8b0feaa6d07f0cd56aff568a01be2cb3c3881",
+  "nominal_whd_mm": [
+    463,
+    820,
+    482
+  ],
+  "closed_actual_whd_mm": [
+    462.99999952316284,
+    819.9999928474426,
+    482.16501871619687
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.23149999976158142,
+      0,
+      -0.2410000115633011
+    ],
+    "max": [
+      0.23149999976158142,
+      0.8199999928474426,
+      0.24116500715289582
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.19099999964237213,
+    "door_face_z_m": 0.2409999966621399,
+    "handle_front_z_m": 0.2409999966621399
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_main": {
+      "official_max_deg": null,
+      "software_max_deg": 160,
+      "photo_pose_deg": 150,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/b103s14"
+    }
+  },
+  "drawer_ranges": {},
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "95413708dcda043ffa6f1eddd25130d109b0aee4f5be4c94dac2fccc701b0c59",
+    "original_interactive_glb": "web/B103S14-interactive.glb",
+    "original_sha256": "514b03a1257086ac5b900a4373265cba24162ccb13b7a65fff64c7355b0bfd29",
+    "preserved_node_count": 155
+  },
+  "editable_sources": {
+    "CAD": "source/v3/B103S14-v3.f3d",
+    "STEP": "source/v3/B103S14-v3.step",
+    "BLEND": "source/v3/B103S14-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

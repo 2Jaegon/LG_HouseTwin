@@ -9177,7 +9177,7 @@
     "veg_mark_left",
     "veg_mark_right"
   ],
-  "clip_count": 16,
+  "clip_count": 15,
   "mullion": {
     "node": "mullion_fold",
     "fold_deg": 70,
@@ -9187,8 +9187,12 @@
     "front": "fold_front",
     "rear": "fold_rear",
     "slide_mm": 275,
-    "rear_deg": 90,
-    "range_status": "manual two-stage operation; geometric distances reconstructed"
+    "rear_deg": 0,
+    "range_status": "one-stage front sliding shelf; rear fixed;275mm travel reconstructed, not measured",
+    "stages": 1,
+    "official_feature": "접이선반(1단)",
+    "feature_source": "references/inspection-v1/official-product.json",
+    "operation_source": "references/manual/online/topics/topic_29.html"
   },
   "source_scope": "Own original38 bodies/182 CAD history; added detail geometry is not fully parametric. No factory linkage certification.",
   "motion_usage": {

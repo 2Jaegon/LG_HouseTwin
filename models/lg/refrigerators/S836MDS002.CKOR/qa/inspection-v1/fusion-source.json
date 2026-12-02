@@ -1,0 +1,15 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "6240a19030fb567077eef110b8c39a55834486adef66f1e42976dac6e6b89514",
+  "source_v3_sha256": "f85d45b734346b41021c0d8221d0e09b0f31215e9eb628347850416269d5eb99",
+  "step_v3_sha256": "b6b933c5abcea4a9ac24d7f90fb7ecd7a65df69394908af2a18b4f8aca87f241",
+  "original_body_count": 138,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 299,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

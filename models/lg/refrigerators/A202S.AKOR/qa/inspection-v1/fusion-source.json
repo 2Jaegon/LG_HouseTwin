@@ -1,0 +1,15 @@
+{
+  "sku": "A202S.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "e0593032ff86a52b2d37bc7caeb1ddfd5566cc39d30ed1471e0804a202b8200c",
+  "source_v3_sha256": "25cf3499755df80df77c095aa06b2237241395ad1cf5083aa7980796b787aa92",
+  "step_v3_sha256": "14aab93fb293833bceddb540eb8ccd5cfe4e322f86aa0e83a510f4f3ea5e836c",
+  "original_body_count": 283,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 606,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

@@ -1,0 +1,15 @@
+{
+  "sku": "D646MEE021.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "fb1a33cc63db16b42742e40f24d8b7fdb34cc95c6a593dafae2f7b99aa01c05a",
+  "source_v3_sha256": "43639aa73df53f4f46378588a3f70ac516ba4697dfee47eb97f4b9ff786ea15d",
+  "step_v3_sha256": "505c633f28ebae9a28ca45db46c2ad36be15e754ee23618f3beff80d4b185741",
+  "original_body_count": 218,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 301,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

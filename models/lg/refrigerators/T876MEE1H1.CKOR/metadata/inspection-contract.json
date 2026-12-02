@@ -1,0 +1,176 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/T876MEE1H1.CKOR/integration/t876-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "519fac36e1f4bf95040de801aa1e9f43ffa6b74ce38f9375fee98247f9b29f5f",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "9115c8f537a2af3f0a0756636661ef4ea614e5dd20e53a509a52159ea039930f",
+  "asset": "web/T876MEE1H1-inspection.glb",
+  "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "051ef78f1e7f420ad461889575495505ea39163aa0ef7e1b0c3138ba8a44dcb7",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "9381f0784a46c54fd19a4da04c9e632c2244692d15cb0fa1c7808ed83ee170e4",
+  "controller_code_sha256_LF": "8752559000e964a108390bf8adecbf7d6fa3a09f53bcb5c618ed4fb1097abb9b",
+  "motion_semantic_sha256": "661acba0cf9ab7ead8b24fff9ecbee108c0d293fb557107b19ded5e69def6d88",
+  "shapes_semantic_sha256": "401188cc5ca7dd3dbd0372d7849816d24fd866eba996d6765b428c21522e52c6",
+  "policy_semantic_sha256": "2506ba88411a5ed3c3013809137aa9d73bb689f4d861dd4c6dcc7e8a7ad83268",
+  "nominal_whd_mm": [
+    914,
+    1787,
+    918
+  ],
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1786.9999408721924,
+    917.9999828338623
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4569999873638153,
+      0,
+      -0.45899999141693115
+    ],
+    "max": [
+      0.4569999873638153,
+      1.7869999408721924,
+      0.45899999141693115
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.3490000069141388,
+    "door_face_z_m": 0.45899999141693115,
+    "handle_front_z_m": 0.45649999380111694
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1"
+    },
+    "door_lower_left": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1"
+    },
+    "door_upper_right": {
+      "official_max_deg": 135,
+      "software_max_deg": 135,
+      "photo_pose_deg": 135,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 135,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1"
+    },
+    "door_magic_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 100,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/t876mee1h1"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_freezer_left_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_1": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_2": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_3": {
+      "software_travel_mm": 280,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_left": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_right": {
+      "software_travel_mm": 265,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": false,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": "Remove unsupported rear-fold clip; one-stage front slide retained",
+    "BIN_chunk_sha256": "fb566c079bc8100395f56d251c32155a782f5a55bc73e2b0437eaa73c5e4f3ee",
+    "original_interactive_glb": "web/T876MEE1H1-interactive.glb",
+    "original_sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+    "preserved_node_count": 297
+  },
+  "editable_sources": {
+    "CAD": "source/v3/T876MEE1H1-v3.f3d",
+    "STEP": "source/v3/T876MEE1H1-v3.step",
+    "BLEND": "source/v3/T876MEE1H1-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

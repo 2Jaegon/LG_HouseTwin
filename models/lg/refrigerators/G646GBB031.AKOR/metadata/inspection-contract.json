@@ -1,0 +1,178 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "revision": "inspection-v1",
+  "product_type": "fit_max",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/G646GBB031.AKOR/integration/g031-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "2b1a80ef8383d854a880b6fb91b8e00f6424efda8cc5664a467877a2e4c3494e",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "edbee8c58d2c4f7e3733247606fdce2c6c5cade6cc9033878184026f8e291114",
+  "asset": "web/G646GBB031-inspection.glb",
+  "asset_sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "9b863c36bf31d2030ea8822240a2468f0415b2e529732dfc574021f4412a8238",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "ed64cad7412e9f9a2595a5f939cb52d9470b51d7fd6749f8519b1e6c708c3219",
+  "controller_code_sha256_LF": "f59d2fcf2c96c27fe2de4da76d1805ebae5a5a0b6c69a59ed5ca853803b3d45a",
+  "motion_semantic_sha256": "220fc44342831510b02a555c71924170d42274bb829f1d1aac8912868e948efc",
+  "shapes_semantic_sha256": "eea082e38bbb4b8d122cf3b60b614b862eba7ea309eacc58b22b947f9361bf91",
+  "policy_semantic_sha256": "6c47fb00fc31631c54e8a1e399d28ea3dc22c82716af196dd3dc428f9ee7a2b5",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    709
+  ],
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    708.9999914169312
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.4569999873638153,
+      0,
+      -0.3544999957084656
+    ],
+    "max": [
+      0.4569999873638153,
+      1.8600000143051147,
+      0.3544999957084656
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.28850001096725464,
+    "door_face_z_m": 0.3544999957084656,
+    "handle_front_z_m": 0.3544999957084656
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_left": {
+      "official_max_deg": 110,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/g646gbb031"
+    },
+    "door_upper_right": {
+      "official_max_deg": 110,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/g646gbb031"
+    },
+    "door_lower_left": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/g646gbb031"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/g646gbb031"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_veg_left": {
+      "software_travel_mm": 200,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_fresh_left": {
+      "software_travel_mm": 170,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_left_3": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_veg_right": {
+      "software_travel_mm": 200,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_fresh_right": {
+      "software_travel_mm": 170,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_right_3": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "8fb41c2a0dbc171e289a7dbba55108aada6ef00e516b7aadb3dbad5b78c47474",
+    "original_interactive_glb": "web/G646GBB031-interactive.glb",
+    "original_sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e",
+    "preserved_node_count": 291
+  },
+  "editable_sources": {
+    "CAD": "source/v3/G646GBB031-v3.f3d",
+    "STEP": "source/v3/G646GBB031-v3.step",
+    "BLEND": "source/v3/G646GBB031-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

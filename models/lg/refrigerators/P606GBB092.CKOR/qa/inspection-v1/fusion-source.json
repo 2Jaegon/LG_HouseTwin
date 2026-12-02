@@ -1,0 +1,15 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "f7f84a70d7e7c3fa9e3f79071e12e064915b1acc61e811279be9c0510fcf1764",
+  "source_v3_sha256": "bccbbfa371a6e1ea0b2d171cfcd6e5b5f876745ab60c855d8313275f3b898ab4",
+  "step_v3_sha256": "7d5166ca5bf787b05293f86b25eda469828e82cf86de96004c04c63eac43638b",
+  "original_body_count": 271,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 321,
+  "datum_planes_added": 2,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

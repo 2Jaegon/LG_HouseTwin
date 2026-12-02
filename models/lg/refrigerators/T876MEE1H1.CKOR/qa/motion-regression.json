@@ -2,7 +2,7 @@
   "passed": true,
   "stage": "full_photo_reconstruction",
   "three_revision": 160,
-  "asset_sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+  "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
   "mesh_count": 281,
   "shared_parts_checked": 276,
   "closed_whd_m": [
@@ -29,7 +29,7 @@
   ],
   "physical_accuracy_percent": null,
   "actual_browser_UI_verified": false,
-  "animation_clips": 16,
+  "animation_clips": 15,
   "door_clips_checked": [
     "door_upper_left",
     "door_lower_left",
@@ -44,5 +44,5 @@
   "independent_instances": true,
   "root_yaw_placement_preserved": true,
   "folding_shelf_controller_verified": true,
-  "controller_sha256": "2f0e7bb306cb2ef48175047475db66a9e7969c70594d25d1b302df653ffffe0e"
+  "controller_sha256": "519fac36e1f4bf95040de801aa1e9f43ffa6b74ce38f9375fee98247f9b29f5f"
 }

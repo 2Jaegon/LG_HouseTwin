@@ -1,0 +1,132 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/S834MEE111.CKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "27da5d02ae60b8b65f6321db04fe93cb3f4ca9c66aa71469273a4642c8d0679b",
+  "asset": "web/S834MEE111-inspection.glb",
+  "asset_sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "f63c449edb58be6d8dca98e151e2d735bc94f1836db1e419ae642db8151e7850",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "8ea02177e16b4178f0a7b524b535f0733fc33f00b9a2fb495cdcb0e7f1fb0b76",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "cb156908c848c5dedca43fce32881dfee04699d90171180b8efc95e5d72526b1",
+  "shapes_semantic_sha256": "16d18656c7918a6a57cde9c16636817c55051c739235a8fba3859c31b7dec0a2",
+  "policy_semantic_sha256": "1a1dfd6e2ec7a34917c8b7b2da050a3548c557535447909e8721c32180f1fd09",
+  "nominal_whd_mm": [
+    913,
+    1790,
+    913
+  ],
+  "closed_actual_whd_mm": [
+    912.9999876022339,
+    1789.9999860674143,
+    912.9999876022339
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.45649999380111694,
+      0,
+      -0.45649999380111694
+    ],
+    "max": [
+      0.45649999380111694,
+      1.7899999860674143,
+      0.45649999380111694
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.34150001406669617,
+    "door_face_z_m": 0.45649999380111694,
+    "handle_front_z_m": 0.45350000262260437
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_left": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s834mee111"
+    },
+    "door_right": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s834mee111"
+    },
+    "door_magic_right": {
+      "official_max_deg": null,
+      "software_max_deg": 110,
+      "photo_pose_deg": 110,
+      "required_use_deg": null,
+      "drawer_guard_deg": null,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s834mee111"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_left_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_left_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_right_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_right_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "7f97c450f29a4bd7bd699542fd04a862fc91a5dfd1026a9978e64f9167bfed9b",
+    "original_interactive_glb": "web/S834MEE111-interactive.glb",
+    "original_sha256": "188edd00493846a38be4cd3da90f2c0279df56df145bcc4f9da1bb0538d5e930",
+    "preserved_node_count": 163
+  },
+  "editable_sources": {
+    "CAD": "source/v3/S834MEE111-v3.f3d",
+    "STEP": "source/v3/S834MEE111-v3.step",
+    "BLEND": "source/v3/S834MEE111-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

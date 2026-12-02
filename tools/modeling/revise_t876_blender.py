@@ -51,7 +51,6 @@ for id,d in S.DOORS.items():track(id,id+'_open','rotation_euler',Vector((0,0,mat
 if not exterior:
  for id,d in S.DRAWERS.items():track(id,id+'_pull','location',Vector((0,-d['travel_mm']*.001,0)))
  track('fold_front','shelf_front_slide','location',rest['fold_front'][0]+Vector((0,.275,0)))
- track('fold_rear','shelf_rear_fold','rotation_euler',Vector((-math.pi/2,0,0)))
  track('mullion_fold','mullion_fold','rotation_euler',Vector((0,0,math.radians(70))))
 def pose(name):
  for id,(loc,rot) in rest.items():o=bpy.data.objects[id];o.location=loc;o.rotation_euler=rot
@@ -74,5 +73,5 @@ if not exterior:
    for t in o.animation_data.nla_tracks:t.mute=True
 pose('closed');bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(M/'source/v2'/f'{S.MODEL}-v2.blend'))
 doors={id:dict(d,closed_position_glb_m=[bpy.data.objects[id].location.x,bpy.data.objects[id].location.z,-bpy.data.objects[id].location.y]) for id,d in S.DOORS.items()}
-spec=dict(sku=S.SKU,stage='closed_exterior_WIP' if exterior else 'full_photo_reconstruction',nominal_whd_mm=[914,1787,918],installation_type='freestanding',coordinate_system='m Y-up +Z-front floor-center scale1',retained_original_parts=S.BASE,hinges=doors,drawers={} if exterior else S.DRAWERS,parts=parts,editable_graphics=graphics,clip_count=5 if exterior else 16,mullion=dict(node='mullion_fold',fold_deg=70,status='reconstructed fold path'),folding_shelf=dict(front='fold_front',rear='fold_rear',slide_mm=275,rear_deg=90,range_status='manual two-stage operation; geometric distances reconstructed'),source_scope='Own original38 bodies/182 CAD history; added detail geometry is not fully parametric. No factory linkage certification.')
+spec=dict(sku=S.SKU,stage='closed_exterior_WIP' if exterior else 'full_photo_reconstruction',nominal_whd_mm=[914,1787,918],installation_type='freestanding',coordinate_system='m Y-up +Z-front floor-center scale1',retained_original_parts=S.BASE,hinges=doors,drawers={} if exterior else S.DRAWERS,parts=parts,editable_graphics=graphics,clip_count=5 if exterior else 15,mullion=dict(node='mullion_fold',fold_deg=70,status='reconstructed fold path'),folding_shelf=dict(front='fold_front',rear='fold_rear',slide_mm=275,rear_deg=0,stages=1,range_status='exact-model one-stage shelf; geometric distances reconstructed'),source_scope='Own original38 bodies/182 CAD history; added detail geometry is not fully parametric. No factory linkage certification.')
 (M/'metadata/parts-motion.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2)+'\n','utf8');print('T876_SAVED',spec['stage'],len(S.BASE)+len(parts),len(graphics),flush=True)

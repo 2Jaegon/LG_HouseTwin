@@ -1,0 +1,15 @@
+{
+  "sku": "H876GBB011.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "7bd5245279d099044737a9f2d72c3748caa98f4179448dc84719190546a6a15e",
+  "source_v3_sha256": "5045cc0936cfb3268c3ce4818dbb57b150c32461f715915197b0c9812476177c",
+  "mesh_count": 274,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 14,
+  "materials": 51,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

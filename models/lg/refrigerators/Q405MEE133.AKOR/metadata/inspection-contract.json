@@ -1,0 +1,128 @@
+{
+  "sku": "Q405MEE133.AKOR",
+  "revision": "inspection-v1",
+  "product_type": "fit_max",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/Q405MEE133.AKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "51c0a1529ab63f9ccd3f962d18dc4e9bd7eb407bb9656493192a45335d1f1c86",
+  "asset": "web/Q405MEE133-inspection.glb",
+  "asset_sha256": "7f4b5b406dc7b2aabfce0f9203d33fc2ba409679f864274e8237555f6168384a",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "23c26be59df54e0481359935b7ba6fc7aa3f337ea738b17249d47880ef7363b6",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "9a51fab393b98b8169000e40c2582241faa414a3f8de44ecae4bdb7d6fab1dcc",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "d5260a6d00608cc6dd28b2d619eba90730da326acb8f6dae6f12cbef5676de57",
+  "shapes_semantic_sha256": "c1c9c06e31b8fbe7d1786fdddf9eb97bc6bcc2e1e67cbce86bee126111bb11d0",
+  "policy_semantic_sha256": "ccce5b78884ca5d9ca79072bca7039435f8ba3b7f63b54b678210d426e5631ab",
+  "nominal_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "closed_actual_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.34850001335144043,
+      0,
+      -0.3479999899864197
+    ],
+    "max": [
+      0.34850001335144043,
+      1.8600000143051147,
+      0.3479999899864197
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.28200000524520874,
+    "door_face_z_m": 0.3479999899864197,
+    "handle_front_z_m": 0.3440000116825104
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_upper_right": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/q405mee133"
+    },
+    "door_lower_right": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/q405mee133"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_veg": {
+      "software_travel_mm": 200,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_storage": {
+      "software_travel_mm": 190,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_1": {
+      "software_travel_mm": 215,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_2": {
+      "software_travel_mm": 215,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_freezer_3": {
+      "software_travel_mm": 215,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "83bb21e9521abcfe3c6b2693cf6bce1922e8aea6a65d9681e16dd5273f0e423a",
+    "original_interactive_glb": "web/Q405MEE133-interactive.glb",
+    "original_sha256": "3f69c53d239c5855711d12ee4cf00d888fd594717f3e2fa2e8de7ecd375637c5",
+    "preserved_node_count": 116
+  },
+  "editable_sources": {
+    "CAD": "source/v3/Q405MEE133-v3.f3d",
+    "STEP": "source/v3/Q405MEE133-v3.step",
+    "BLEND": "source/v3/Q405MEE133-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

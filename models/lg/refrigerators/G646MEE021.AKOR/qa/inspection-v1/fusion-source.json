@@ -1,0 +1,15 @@
+{
+  "sku": "G646MEE021.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "48e5d11253acfb000cd065f6753065153859b2b8d022c42fac10e154d5c0ae98",
+  "source_v3_sha256": "7a46c345f4a8afe319f77c2051cf2469dc0fb166ec63e839f6652777842f9520",
+  "step_v3_sha256": "f8b6e81cfc273d329d6f773e83bfafbb7af3e74ccf44c3d65d49b8949e908eb9",
+  "original_body_count": 268,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 264,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

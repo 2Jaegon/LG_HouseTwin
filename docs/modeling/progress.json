@@ -172,10 +172,13 @@
       },
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "M876GBB582.AKOR": {
@@ -281,10 +284,13 @@
       "delivery_manifest": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "P606GBB092.CKOR": {
@@ -369,10 +375,13 @@
       "delivery_manifest": "models/lg/refrigerators/P606GBB092.CKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "A202S.AKOR": {
@@ -443,10 +452,13 @@
       "delivery_manifest": "models/lg/refrigerators/A202S.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "A202W.AKOR": {
@@ -516,10 +528,13 @@
       "delivery_manifest": "models/lg/refrigerators/A202W.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "B053S14.AKOR": {
@@ -583,10 +598,13 @@
       "delivery_manifest": "models/lg/refrigerators/B053S14.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "B053W14.AKOR": {
@@ -651,10 +669,13 @@
       "delivery_manifest": "models/lg/refrigerators/B053W14.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "B103S14.AKOR": {
@@ -719,10 +740,13 @@
       "delivery_manifest": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "T876MEE1H1.CKOR": {
@@ -752,10 +776,13 @@
       },
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "D646GBB041.CKOR": {
@@ -786,10 +813,13 @@
       "door_and_drawer_sweep_status": "needs_verification",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "G646GBB031.AKOR": {
@@ -820,10 +850,13 @@
       },
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "G646GBB021.AKOR": {
@@ -844,10 +877,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "G646MEE021.AKOR": {
@@ -868,10 +904,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "D646MEE021.CKOR": {
@@ -892,10 +931,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "H876GBB111.CKOR": {
@@ -916,10 +958,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "Q405MEE131.AKOR": {
@@ -940,10 +985,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "S836MDS002.CKOR": {
@@ -964,10 +1012,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "T876MEE012.CKOR": {
@@ -988,10 +1039,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "T876MQQ1H1.CKOR": {
@@ -1012,10 +1066,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "H876GBB011.CKOR": {
@@ -1036,10 +1093,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "Q405MEE133.AKOR": {
@@ -1060,10 +1120,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "D646SLL041.CKOR": {
@@ -1084,10 +1147,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "S834MEE111.CKOR": {
@@ -1108,10 +1174,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "M876GBB231.AKOR": {
@@ -1132,10 +1201,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "S836MEE022.CKOR": {
@@ -1156,10 +1228,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "M616GBB0M1.AKOR": {
@@ -1180,10 +1255,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     },
     "T873MEE111.CKOR": {
@@ -1204,10 +1282,13 @@
       "packaging": "Individual and aggregate ZIP manifests in qa/package-manifest.json and docs/modeling/aggregate-package.json",
       "additional_inspection": {
         "revision": "inspection-v1",
-        "status": "WIP",
+        "status": "sources_and_spatial_revision_saved_WIP_final_QA",
         "delivery_complete": false,
         "production_connected": false,
-        "site_verified": false
+        "site_verified": false,
+        "editable_sources_reopen": true,
+        "GLB_actual_geometry_preserved": true,
+        "physical_approval": false
       }
     }
   },

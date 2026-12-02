@@ -1,0 +1,58 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "source_glb": "web/T876MEE1H1-inspection.glb",
+  "source_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/inspection-v1/closed-front.png",
+      "sha256": "f8fc97af02fb30f1e8e986a9911ada774c3d1e7f9330e2c333594bac5df20a00",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/closed-side.png",
+      "sha256": "5315a9e8fe5ffff605e172cced6e96e99a9b854be40a845492d2cfe69559a09a",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/closed-threequarter.png",
+      "sha256": "9445910c087be173f4422e6917ee165cc5beb49729108ea43552e7aea93a13b6",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/open-front.png",
+      "sha256": "2dada41a776ed27cf4fa3c1920f2f0fbb31935eba10a57ce2194568a1fce5183",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 0.00017624257764303763
+    },
+    {
+      "path": "qa/inspection-v1/open-threequarter.png",
+      "sha256": "19e54df6db41c112c4d6b51cedae60a2283855e21635856f0e667d55ad865c5c",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 0.00017624257764303763
+    },
+    {
+      "path": "qa/inspection-v1/magic-front.png",
+      "sha256": "e292df94af478fa3e726217a3b8a49e39f9609c0bb4af17893dcae923ea3c135",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "magic",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/inspection-v1/magic-threequarter.png",
+      "sha256": "f2f3a45d219c247af7fde7e069fbbcd6ec9472dbc5db02f85f8c436af06631b2",
+      "source_glb_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "pose": "magic",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    }
+  ]
+}

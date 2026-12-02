@@ -1,0 +1,507 @@
+{
+  "sku": "B053W14.AKOR",
+  "passed": true,
+  "kind": "Node actual GLB and conservative reconstruction calculations; not actual browser UI",
+  "actual_browser_UI_verified": false,
+  "asset_sha256": "13bbde298a933e1adb87a479f0c1e210d6252763ecb72e69095ce93a22b32f97",
+  "three_revision": 160,
+  "mesh_count": 105,
+  "all_meshes_in_inspection": true,
+  "closed_whd_mm": [
+    442.9999887943268,
+    500.99998712539673,
+    450.1650060037615
+  ],
+  "clone_independence": true,
+  "root_placement_preserved": true,
+  "door_enclosure": {
+    "status": "no_interference_detected_in_reconstructed_enclosure",
+    "label": "재현 모델 기준 간섭 미검출",
+    "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+    "intervals": 624,
+    "max_numerical_inflation_mm": 2.0000069247025682,
+    "parts": 105,
+    "omitted_meshes": [],
+    "potential_contacts": [],
+    "swept_min_m": [
+      -0.22339488982274358,
+      -1e-8,
+      -0.22500001149011611
+    ],
+    "swept_max_m": [
+      0.6321885485877194,
+      0.5009999971253968,
+      0.6583949071080906
+    ],
+    "physical_verdict": "needs_verification",
+    "physical_tolerance_mm": null,
+    "limitations": [
+      "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+      "Numerical enclosure target is not product/site manufacturing tolerance.",
+      "Only requested display trajectories covered, not every independent multi-door phase combination.",
+      "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+    ]
+  },
+  "drawer_enclosure": {
+    "status": "no_interference_detected_in_reconstructed_enclosure",
+    "label": "재현 모델 기준 간섭 미검출",
+    "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+    "intervals": 1,
+    "max_numerical_inflation_mm": 0.00001,
+    "parts": 105,
+    "omitted_meshes": [],
+    "potential_contacts": [],
+    "swept_min_m": [
+      -0.22150000439716339,
+      -1e-8,
+      -0.22500001149011611
+    ],
+    "swept_max_m": [
+      0.6305096888878912,
+      0.5009999971253968,
+      0.4709879552639919
+    ],
+    "physical_verdict": "needs_verification",
+    "physical_tolerance_mm": null,
+    "limitations": [
+      "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+      "Numerical enclosure target is not product/site manufacturing tolerance.",
+      "Only requested display trajectories covered, not every independent multi-door phase combination.",
+      "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+    ]
+  },
+  "pair_enclosure": {
+    "status": "no_interference_detected_in_reconstructed_enclosure",
+    "candidate": null,
+    "intervals": 624,
+    "method": "synchronized per-mesh interval enclosures using analytic displacement bounds for both products",
+    "physical_verdict": "needs_verification",
+    "continuous_reconstruction_enclosure": true,
+    "all_intervals_examined": true,
+    "stopped_after_first_potential": false
+  },
+  "scenes": [
+    {
+      "id": "side_behind",
+      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "door_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "physical_installation": "needs_verification",
+      "front_projection": {
+        "unit": "mm",
+        "positive": "toward product front",
+        "reference": "cabinet finish plane; distance along current product forward direction",
+        "door_face": 19.99999999999999,
+        "body_front": -24.99998688697816,
+        "handle_front": 19.99999999999999,
+        "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+        "parallel_direction_requires_check": false
+      }
+    },
+    {
+      "id": "side_aligned",
+      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "door_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "physical_installation": "needs_verification",
+      "front_projection": {
+        "unit": "mm",
+        "positive": "toward product front",
+        "reference": "cabinet finish plane; distance along current product forward direction",
+        "door_face": 19.99999999999999,
+        "body_front": -24.99998688697816,
+        "handle_front": 19.99999999999999,
+        "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+        "parallel_direction_requires_check": false
+      }
+    },
+    {
+      "id": "side_ahead",
+      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "door_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "physical_installation": "needs_verification",
+      "front_projection": {
+        "unit": "mm",
+        "positive": "toward product front",
+        "reference": "cabinet finish plane; distance along current product forward direction",
+        "door_face": 19.99999999999999,
+        "body_front": -24.99998688697816,
+        "handle_front": 19.99999999999999,
+        "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+        "parallel_direction_requires_check": false
+      }
+    },
+    {
+      "id": "long_wall",
+      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "door_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "physical_installation": "needs_verification",
+      "front_projection": {
+        "unit": "mm",
+        "positive": "toward product front",
+        "reference": "cabinet finish plane; distance along current product forward direction",
+        "door_face": 19.99999999999999,
+        "body_front": -24.99998688697816,
+        "handle_front": 19.99999999999999,
+        "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+        "parallel_direction_requires_check": false
+      }
+    },
+    {
+      "id": "front_island",
+      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "door_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "physical_installation": "needs_verification",
+      "front_projection": {
+        "unit": "mm",
+        "positive": "toward product front",
+        "reference": "cabinet finish plane; distance along current product forward direction",
+        "door_face": 19.99999999999999,
+        "body_front": -24.99998688697816,
+        "handle_front": 19.99999999999999,
+        "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+        "parallel_direction_requires_check": false
+      }
+    },
+    {
+      "id": "simultaneous_neighbor",
+      "closed_envelope": "nominal dimensions checked separately; synthetic scene is not customer measurement",
+      "door_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "drawer_preview": "no_interference_detected_in_reconstructed_enclosure",
+      "physical_installation": "needs_verification",
+      "front_projection": {
+        "unit": "mm",
+        "positive": "toward product front",
+        "reference": "cabinet finish plane; distance along current product forward direction",
+        "door_face": 19.99999999999999,
+        "body_front": -24.99998688697816,
+        "handle_front": 19.99999999999999,
+        "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+        "parallel_direction_requires_check": false
+      }
+    }
+  ],
+  "regressions": [
+    {
+      "id": 1,
+      "passed": true,
+      "evidence": {
+        "closed_size_gate": "passed",
+        "sidewall_candidates": []
+      }
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "evidence": {
+        "full_software_ranges": {
+          "door_main": {
+            "official_max_deg": null,
+            "software_max_deg": 160,
+            "photo_pose_deg": 150,
+            "required_use_deg": null,
+            "drawer_guard_deg": null,
+            "axis_category": "reconstructed_visualization",
+            "physical_path_verified": false,
+            "source": "https://www.lge.co.kr/product/refrigerators/b053w14"
+          }
+        },
+        "after90_scope": "full normalized path enclosed; official required-use angles remain null"
+      }
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "evidence": {
+        "drawerRun": {
+          "status": "no_interference_detected_in_reconstructed_enclosure",
+          "label": "재현 모델 기준 간섭 미검출",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 1,
+          "max_numerical_inflation_mm": 0.00001,
+          "parts": 105,
+          "omitted_meshes": [],
+          "potential_contacts": [],
+          "swept_min_m": [
+            -0.22150000439716339,
+            -1e-8,
+            -0.22500001149011611
+          ],
+          "swept_max_m": [
+            0.6305096888878912,
+            0.5009999971253968,
+            0.4709879552639919
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        },
+        "pullout_and_removal_physical_verified": false
+      }
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "evidence": {
+        "pair": {
+          "status": "no_interference_detected_in_reconstructed_enclosure",
+          "candidate": null,
+          "intervals": 624,
+          "method": "synchronized per-mesh interval enclosures using analytic displacement bounds for both products",
+          "physical_verdict": "needs_verification",
+          "continuous_reconstruction_enclosure": true,
+          "all_intervals_examined": true,
+          "stopped_after_first_potential": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "passed": true,
+      "evidence": {
+        "obstacles": [
+          {
+            "id": "side_panel",
+            "min_m": [
+              -0.2815,
+              0,
+              -0.325
+            ],
+            "max_m": [
+              -0.2615,
+              0.601,
+              0.12499999403953552
+            ],
+            "enabled": true
+          },
+          {
+            "id": "plinth",
+            "min_m": [
+              -0.6,
+              0,
+              -0.245
+            ],
+            "max_m": [
+              0.6,
+              0.12,
+              -0.165
+            ],
+            "enabled": true
+          },
+          {
+            "id": "brace",
+            "min_m": [
+              -0.6,
+              0.7,
+              -0.245
+            ],
+            "max_m": [
+              0.6,
+              0.76,
+              -0.185
+            ],
+            "enabled": true
+          },
+          {
+            "id": "plug_and_cable",
+            "min_m": [
+              -0.2,
+              0.25,
+              -0.305
+            ],
+            "max_m": [
+              -0.08,
+              0.4,
+              -0.2
+            ],
+            "enabled": true
+          }
+        ],
+        "no_blind_addition_of_depths": true
+      }
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "evidence": {
+        "id": "closed_width",
+        "status": "needs_verification",
+        "label": "미확인",
+        "reason": "경계 또는 측정 범위가 기준을 넘나듦; 제품 실공차 미확인",
+        "effective_range_mm": [
+          442,
+          444
+        ],
+        "nominal_product_mm": 443,
+        "scope": "closed nominal envelope, not door sweep",
+        "product_tolerance_mm": null
+      }
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "evidence": {
+        "status": "needs_verification",
+        "label": "미확인",
+        "reason": "적용 필수 항목 미확인. 시각화·공개 조건 비교는 실물 설치 승인이 아님"
+      }
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "evidence": {
+        "limits": {
+          "door_main": {
+            "official_max_deg": null,
+            "software_max_deg": 160,
+            "photo_pose_deg": 150,
+            "required_use_deg": null,
+            "drawer_guard_deg": null,
+            "axis_category": "reconstructed_visualization",
+            "physical_path_verified": false,
+            "source": "https://www.lge.co.kr/product/refrigerators/b053w14"
+          }
+        },
+        "overall": {
+          "status": "needs_verification",
+          "label": "미확인",
+          "reason": "적용 필수 항목 미확인. 시각화·공개 조건 비교는 실물 설치 승인이 아님"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "evidence": {
+        "different_datums_must_remain_pending": [
+          {
+            "id": "general_manual",
+            "datum_mapping_verified": null
+          }
+        ],
+        "no_other_SKU_path_transferred": true
+      }
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "evidence": {
+        "fixture_thickness_mm": 0.1,
+        "fixture_angle_deg": 82.72,
+        "thinRun": {
+          "status": "potential_interference",
+          "label": "근사 검사 형상 중첩 — 실물 판정 아님",
+          "method": "analytic Lipschitz bound over complete normalized0..1 path; actual per-mesh local AABBs",
+          "intervals": 624,
+          "max_numerical_inflation_mm": 2.0000069247025682,
+          "parts": 105,
+          "omitted_meshes": [],
+          "potential_contacts": [
+            {
+              "obstacle": "thin_between_samples",
+              "part": "UpperPocketTrim",
+              "normalized_interval": [
+                0.10256410256410256,
+                0.10416666666666667
+              ],
+              "evidence": "continuous conservative mesh-AABB enclosure overlaps obstacle; may be AABB empty space"
+            }
+          ],
+          "swept_min_m": [
+            -0.22339488982274358,
+            -1e-8,
+            -0.22500001149011611
+          ],
+          "swept_max_m": [
+            0.6321885485877194,
+            0.5009999971253968,
+            0.6583949071080906
+          ],
+          "physical_verdict": "needs_verification",
+          "physical_tolerance_mm": null,
+          "limitations": [
+            "AABBs over-enclose curved/hollow parts; a contact is a candidate, not a triangle or physical collision.",
+            "Numerical enclosure target is not product/site manufacturing tolerance.",
+            "Only requested display trajectories covered, not every independent multi-door phase combination.",
+            "Unmeasured geometry and reconstructed motion prevent any real installation verdict."
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "evidence": {
+        "placement_and_asset_change_invalidated": true
+      }
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "evidence": {
+        "alternatives": [
+          {
+            "id": "forward_50_example",
+            "projection": {
+              "unit": "mm",
+              "positive": "toward product front",
+              "reference": "cabinet finish plane; distance along current product forward direction",
+              "door_face": 69.99999999999999,
+              "body_front": 25.00001311302183,
+              "handle_front": 69.99999999999999,
+              "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+              "parallel_direction_requires_check": false
+            },
+            "preview": "no_interference_detected_in_reconstructed_enclosure",
+            "is_minimum_required": false,
+            "remaining_aisle_to_island_mm": null,
+            "physical_status": "needs_verification"
+          },
+          {
+            "id": "right_30_example",
+            "projection": {
+              "unit": "mm",
+              "positive": "toward product front",
+              "reference": "cabinet finish plane; distance along current product forward direction",
+              "door_face": 19.99999999999999,
+              "body_front": -24.99998688697816,
+              "handle_front": 19.99999999999999,
+              "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+              "parallel_direction_requires_check": false
+            },
+            "preview": "no_interference_detected_in_reconstructed_enclosure",
+            "is_minimum_required": false,
+            "remaining_aisle_to_island_mm": null,
+            "physical_status": "needs_verification"
+          },
+          {
+            "id": "shorten_side_100_example",
+            "projection": {
+              "unit": "mm",
+              "positive": "toward product front",
+              "reference": "cabinet finish plane; distance along current product forward direction",
+              "door_face": 19.99999999999999,
+              "body_front": -24.99998688697816,
+              "handle_front": 19.99999999999999,
+              "source_category": "reconstructed model plus supplied scene plane; not field measurement",
+              "parallel_direction_requires_check": false
+            },
+            "preview": "no_interference_detected_in_reconstructed_enclosure",
+            "is_minimum_required": false,
+            "remaining_aisle_to_island_mm": null,
+            "physical_status": "needs_verification"
+          }
+        ]
+      }
+    }
+  ],
+  "physical_installation": "needs_verification"
+}

@@ -1,0 +1,1691 @@
+{
+  "sku": "B053S14.AKOR",
+  "revision": "inspection-v1",
+  "source_glb": "web/B053S14-inspection.glb",
+  "source_sha256": "f9e0290eb332e246fc85f49ca53f7d34a86873ca88c5b7e95479b4b47ce5d5fb",
+  "method": "Per-mesh actual accessor local AABB, transformed by the SAME original controller node hierarchy; all meshes included",
+  "omitted_meshes": [],
+  "geometric_approximation": "box empty space may overestimate collision; no physical tolerance asserted",
+  "parts": [
+    {
+      "node": "BodyCase",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.2214999943971634,
+        0.014000000432133675,
+        -0.2150000035762787
+      ],
+      "local_max_m": [
+        0.2214999943971634,
+        0.49399998784065247,
+        0.18000000715255737
+      ],
+      "position_attribute_count": 16576,
+      "box_empty_space_error_upper_bound_m": 0.7633308499331941
+    },
+    {
+      "node": "cooling_back",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.19200000166893005,
+        0.382999986410141,
+        -0.15399999916553497
+      ],
+      "local_max_m": [
+        0.13099999725818634,
+        0.4740000069141388,
+        -0.14800000190734863
+      ],
+      "position_attribute_count": 360,
+      "box_empty_space_error_upper_bound_m": 0.33562777448498426
+    },
+    {
+      "node": "cooling_floor",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.1615000069141388,
+        -0.001999989151954651,
+        -0.15850001573562622
+      ],
+      "local_max_m": [
+        0.1615000069141388,
+        0.001999989151954651,
+        0.15850001573562622
+      ],
+      "position_attribute_count": 282,
+      "box_empty_space_error_upper_bound_m": 0.4525859351684211
+    },
+    {
+      "node": "cooling_front_rim",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.19499999284744263,
+        0.3790000081062317,
+        0.16099999845027924
+      ],
+      "local_max_m": [
+        0.1340000033378601,
+        0.47600001096725464,
+        0.16500000655651093
+      ],
+      "position_attribute_count": 818,
+      "box_empty_space_error_upper_bound_m": 0.3430247776907925
+    },
+    {
+      "node": "cooling_side_131",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0014999955892562866,
+        -0.0455000102519989,
+        -0.15850001573562622
+      ],
+      "local_max_m": [
+        0.0014999955892562866,
+        0.0455000102519989,
+        0.15850001573562622
+      ],
+      "position_attribute_count": 280,
+      "box_empty_space_error_upper_bound_m": 0.3298166515377509
+    },
+    {
+      "node": "cooling_side_-195",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0015000030398368835,
+        -0.0455000102519989,
+        -0.15850001573562622
+      ],
+      "local_max_m": [
+        0.0015000030398368835,
+        0.0455000102519989,
+        0.15850001573562622
+      ],
+      "position_attribute_count": 268,
+      "box_empty_space_error_upper_bound_m": 0.3298166516732913
+    },
+    {
+      "node": "dial_pointer",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.001100003719329834,
+        -0.0040000081062316895,
+        -0.00015000253915786743
+      ],
+      "local_max_m": [
+        0.001100003719329834,
+        0.0040000081062316895,
+        0.00015000253915786743
+      ],
+      "position_attribute_count": 315,
+      "box_empty_space_error_upper_bound_m": 0.008302427065433939
+    },
+    {
+      "node": "dial_tick_0",
+      "parent": "Scene",
+      "local_min_m": [
+        0.1464175432920456,
+        0.4303249716758728,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.14751753211021423,
+        0.43142497539520264,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 897,
+      "box_empty_space_error_upper_bound_m": 0.0015842909104784773
+    },
+    {
+      "node": "dial_tick_1",
+      "parent": "Scene",
+      "local_min_m": [
+        0.15252110362052917,
+        0.4379982352256775,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.153621107339859,
+        0.4390982389450073,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 901,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_2",
+      "parent": "Scene",
+      "local_min_m": [
+        0.16144300997257233,
+        0.44206416606903076,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.16254301369190216,
+        0.4431641697883606,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 910,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_3",
+      "parent": "Scene",
+      "local_min_m": [
+        0.17123837769031525,
+        0.44163650274276733,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.17233838140964508,
+        0.44273650646209717,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 940,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_4",
+      "parent": "Scene",
+      "local_min_m": [
+        0.17977195978164673,
+        0.43680843710899353,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.18087196350097656,
+        0.43790844082832336,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 914,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_5",
+      "parent": "Scene",
+      "local_min_m": [
+        0.1851835399866104,
+        0.4286324083805084,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.18628354370594025,
+        0.42973241209983826,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 910,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_6",
+      "parent": "Scene",
+      "local_min_m": [
+        0.18629346787929535,
+        0.41889074444770813,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.18739347159862518,
+        0.41999074816703796,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 917,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_7",
+      "parent": "Scene",
+      "local_min_m": [
+        0.18285979330539703,
+        0.4097069501876831,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.18395978212356567,
+        0.41080695390701294,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 885,
+      "box_empty_space_error_upper_bound_m": 0.0015842909104784773
+    },
+    {
+      "node": "dial_tick_8",
+      "parent": "Scene",
+      "local_min_m": [
+        0.17563100159168243,
+        0.4030829966068268,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.17673100531101227,
+        0.4041830003261566,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 906,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "dial_tick_9",
+      "parent": "Scene",
+      "local_min_m": [
+        0.16618289053440094,
+        0.400462806224823,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.16728289425373077,
+        0.40156278014183044,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 911,
+      "box_empty_space_error_upper_bound_m": 0.001584280564491462
+    },
+    {
+      "node": "dial_tick_10",
+      "parent": "Scene",
+      "local_min_m": [
+        0.156575009226799,
+        0.40241754055023193,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.15767501294612885,
+        0.40351754426956177,
+        0.1712999939918518
+      ],
+      "position_attribute_count": 914,
+      "box_empty_space_error_upper_bound_m": 0.001584301256538083
+    },
+    {
+      "node": "bottle_floor",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.18000000715255737,
+        -0.0030000023543834686,
+        -0.04350000247359276
+      ],
+      "local_max_m": [
+        0.18000000715255737,
+        0.0030000023543834686,
+        0.04350000247359276
+      ],
+      "position_attribute_count": 278,
+      "box_empty_space_error_upper_bound_m": 0.37041194799438953
+    },
+    {
+      "node": "bottle_front",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.17800000309944153,
+        0.1080000028014183,
+        0.09399999678134918
+      ],
+      "local_max_m": [
+        0.17800000309944153,
+        0.15600000321865082,
+        0.10100000351667404
+      ],
+      "position_attribute_count": 392,
+      "box_empty_space_error_upper_bound_m": 0.3592895831330957
+    },
+    {
+      "node": "bottle_side_175",
+      "parent": "door_main",
+      "local_min_m": [
+        0.17499999701976776,
+        0.06599999964237213,
+        0.09399999678134918
+      ],
+      "local_max_m": [
+        0.18199999630451202,
+        0.17497116327285767,
+        0.1809999942779541
+      ],
+      "position_attribute_count": 345,
+      "box_empty_space_error_upper_bound_m": 0.1396163101409636
+    },
+    {
+      "node": "bottle_side_-182",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.18199999630451202,
+        0.06599999964237213,
+        0.09399999678134918
+      ],
+      "local_max_m": [
+        -0.17499999701976776,
+        0.17497116327285767,
+        0.1809999942779541
+      ],
+      "position_attribute_count": 347,
+      "box_empty_space_error_upper_bound_m": 0.1396163101409636
+    },
+    {
+      "node": "brand_LG",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.0024376811925321817,
+        -0.000014999999621068127,
+        -0.003592877881601453
+      ],
+      "local_max_m": [
+        0.0025457553565502167,
+        0.000014999999621068127,
+        0.000060041409597033635
+      ],
+      "position_attribute_count": 244,
+      "box_empty_space_error_upper_bound_m": 0.006178944827937442
+    },
+    {
+      "node": "door_inner_liner",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.20499999821186066,
+        0.028999999165534973,
+        0.18199999630451202
+      ],
+      "local_max_m": [
+        0.20499999821186066,
+        0.48100000619888306,
+        0.1889999955892563
+      ],
+      "position_attribute_count": 435,
+      "box_empty_space_error_upper_bound_m": 0.610289278470124
+    },
+    {
+      "node": "door_side_molding_175",
+      "parent": "door_main",
+      "local_min_m": [
+        0.17499999701976776,
+        0.0430000014603138,
+        0.10599999874830246
+      ],
+      "local_max_m": [
+        0.18400000035762787,
+        0.47200000286102295,
+        0.18199999630451202
+      ],
+      "position_attribute_count": 468,
+      "box_empty_space_error_upper_bound_m": 0.4357728776443456
+    },
+    {
+      "node": "door_side_molding_-184",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.18400000035762787,
+        0.0430000014603138,
+        0.10599999874830246
+      ],
+      "local_max_m": [
+        -0.17499999701976776,
+        0.47200000286102295,
+        0.18199999630451202
+      ],
+      "position_attribute_count": 471,
+      "box_empty_space_error_upper_bound_m": 0.4357728776443456
+    },
+    {
+      "node": "DoorPanel",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.22050000727176666,
+        0.019999999552965164,
+        0.1899999976158142
+      ],
+      "local_max_m": [
+        0.22050000727176666,
+        0.4869999885559082,
+        0.22499999403953552
+      ],
+      "position_attribute_count": 16052,
+      "box_empty_space_error_upper_bound_m": 0.6432689968479797
+    },
+    {
+      "node": "DoorSeal",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.21950000524520874,
+        0.01600000075995922,
+        0.18000000715255737
+      ],
+      "local_max_m": [
+        0.21950000524520874,
+        0.492000013589859,
+        0.1899999976158142
+      ],
+      "position_attribute_count": 48,
+      "box_empty_space_error_upper_bound_m": 0.647608694532367
+    },
+    {
+      "node": "egg_insert",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.1120000034570694,
+        0.42399999499320984,
+        0.12999999523162842
+      ],
+      "local_max_m": [
+        0.1120000034570694,
+        0.4269999861717224,
+        0.17900000512599945
+      ],
+      "position_attribute_count": 3801,
+      "box_empty_space_error_upper_bound_m": 0.22931638409466917
+    },
+    {
+      "node": "LowerDoorTrim",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.22050000727176666,
+        0.014000000432133675,
+        0.1899999976158142
+      ],
+      "local_max_m": [
+        0.22050000727176666,
+        0.019999999552965164,
+        0.22499999403953552
+      ],
+      "position_attribute_count": 16049,
+      "box_empty_space_error_upper_bound_m": 0.4424274093752636
+    },
+    {
+      "node": "pocket_end_141",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.0005000010132789612,
+        -0.002749994397163391,
+        -0.0130000039935112
+      ],
+      "local_max_m": [
+        0.0005000010132789612,
+        0.002749994397163391,
+        0.0130000039935112
+      ],
+      "position_attribute_count": 296,
+      "box_empty_space_error_upper_bound_m": 0.02659417786125506
+    },
+    {
+      "node": "pocket_end_203",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.0005000010132789612,
+        -0.002749994397163391,
+        -0.0130000039935112
+      ],
+      "local_max_m": [
+        0.0005000010132789612,
+        0.002749994397163391,
+        0.0130000039935112
+      ],
+      "position_attribute_count": 296,
+      "box_empty_space_error_upper_bound_m": 0.02659417786125506
+    },
+    {
+      "node": "pocket_front_lip",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.031000003218650818,
+        -0.0017499923706054688,
+        -0.0012500062584877014
+      ],
+      "local_max_m": [
+        0.031000003218650818,
+        0.0017499923706054688,
+        0.0012500062584877014
+      ],
+      "position_attribute_count": 266,
+      "box_empty_space_error_upper_bound_m": 0.06214902053933905
+    },
+    {
+      "node": "PocketShadow",
+      "parent": "door_main",
+      "local_min_m": [
+        0.14399999380111694,
+        0.48899999260902405,
+        0.19499999284744263
+      ],
+      "local_max_m": [
+        0.20200000703334808,
+        0.49000000953674316,
+        0.21699999272823334
+      ],
+      "position_attribute_count": 24,
+      "box_empty_space_error_upper_bound_m": 0.06204032207806068
+    },
+    {
+      "node": "upper_pocket_floor",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.12400000542402267,
+        -0.002499997615814209,
+        -0.02900000289082527
+      ],
+      "local_max_m": [
+        0.12400000542402267,
+        0.002499997615814209,
+        0.02900000289082527
+      ],
+      "position_attribute_count": 269,
+      "box_empty_space_error_upper_bound_m": 0.2547410567686693
+    },
+    {
+      "node": "upper_pocket_front",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.12399999797344208,
+        0.4050000011920929,
+        0.12200000137090683
+      ],
+      "local_max_m": [
+        0.12399999797344208,
+        0.4690000116825104,
+        0.12800000607967377
+      ],
+      "position_attribute_count": 793,
+      "box_empty_space_error_upper_bound_m": 0.25619523685840323
+    },
+    {
+      "node": "upper_pocket_side_119",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.0025000013411045074,
+        -0.028999999165534973,
+        -0.02900000289082527
+      ],
+      "local_max_m": [
+        0.0025000013411045074,
+        0.028999999165534973,
+        0.02900000289082527
+      ],
+      "position_attribute_count": 259,
+      "box_empty_space_error_upper_bound_m": 0.08217664208214953
+    },
+    {
+      "node": "upper_pocket_side_-124",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.0025000013411045074,
+        -0.028999999165534973,
+        -0.02900000289082527
+      ],
+      "local_max_m": [
+        0.0025000013411045074,
+        0.028999999165534973,
+        0.02900000289082527
+      ],
+      "position_attribute_count": 259,
+      "box_empty_space_error_upper_bound_m": 0.08217664208214953
+    },
+    {
+      "node": "UpperPocketTrim",
+      "parent": "door_main",
+      "local_min_m": [
+        -0.22050000727176666,
+        0.4869999885559082,
+        0.1899999976158142
+      ],
+      "local_max_m": [
+        0.22050000727176666,
+        0.49399998784065247,
+        0.22499999403953552
+      ],
+      "position_attribute_count": 16078,
+      "box_empty_space_error_upper_bound_m": 0.44244210080760116
+    },
+    {
+      "node": "drip_tray_back",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.15299999713897705,
+        -0.003999993205070496,
+        -0.0020000040531158447
+      ],
+      "local_max_m": [
+        0.15299999713897705,
+        0.003999993205070496,
+        0.0020000040531158447
+      ],
+      "position_attribute_count": 277,
+      "box_empty_space_error_upper_bound_m": 0.30613068507668467
+    },
+    {
+      "node": "drip_tray_floor",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.1510000079870224,
+        -0.0010000020265579224,
+        -0.14900001883506775
+      ],
+      "local_max_m": [
+        0.1510000079870224,
+        0.0010000020265579224,
+        0.14900001883506775
+      ],
+      "position_attribute_count": 291,
+      "box_empty_space_error_upper_bound_m": 0.42427824845959045
+    },
+    {
+      "node": "drip_tray_front",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.15299999713897705,
+        -0.004999995231628418,
+        -0.001999996602535248
+      ],
+      "local_max_m": [
+        0.15299999713897705,
+        0.004999995231628418,
+        0.001999996602535248
+      ],
+      "position_attribute_count": 277,
+      "box_empty_space_error_upper_bound_m": 0.30618947769806487
+    },
+    {
+      "node": "drip_tray_left",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0014999955892562866,
+        -0.003999993205070496,
+        -0.14900001883506775
+      ],
+      "local_max_m": [
+        0.0014999955892562866,
+        0.003999993205070496,
+        0.14900001883506775
+      ],
+      "position_attribute_count": 281,
+      "box_empty_space_error_upper_bound_m": 0.29812249526165546
+    },
+    {
+      "node": "drip_tray_right",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.001499999314546585,
+        -0.003999993205070496,
+        -0.14900001883506775
+      ],
+      "local_max_m": [
+        0.001499999314546585,
+        0.003999993205070496,
+        0.14900001883506775
+      ],
+      "position_attribute_count": 285,
+      "box_empty_space_error_upper_bound_m": 0.2981224953366303
+    },
+    {
+      "node": "Foot_1_1",
+      "parent": "Scene",
+      "local_min_m": [
+        0.1860000044107437,
+        0,
+        -0.2004999965429306
+      ],
+      "local_max_m": [
+        0.2070000022649765,
+        0.014000000432133675,
+        -0.17949999868869781
+      ],
+      "position_attribute_count": 2882,
+      "box_empty_space_error_upper_bound_m": 0.03283290775815183
+    },
+    {
+      "node": "Foot_1_-1",
+      "parent": "Scene",
+      "local_min_m": [
+        0.1860000044107437,
+        0,
+        0.17949999868869781
+      ],
+      "local_max_m": [
+        0.2070000022649765,
+        0.014000000432133675,
+        0.2004999965429306
+      ],
+      "position_attribute_count": 2882,
+      "box_empty_space_error_upper_bound_m": 0.03283290775815183
+    },
+    {
+      "node": "Foot_-1_1",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.2070000022649765,
+        0,
+        -0.2004999965429306
+      ],
+      "local_max_m": [
+        -0.1860000044107437,
+        0.014000000432133675,
+        -0.17949999868869781
+      ],
+      "position_attribute_count": 2882,
+      "box_empty_space_error_upper_bound_m": 0.03283290775815183
+    },
+    {
+      "node": "Foot_-1_-1",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.2070000022649765,
+        0,
+        0.17949999868869781
+      ],
+      "local_max_m": [
+        -0.1860000044107437,
+        0.014000000432133675,
+        0.2004999965429306
+      ],
+      "position_attribute_count": 2882,
+      "box_empty_space_error_upper_bound_m": 0.03283290775815183
+    },
+    {
+      "node": "front_return_201",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.004500001668930054,
+        -0.22699999809265137,
+        -0.006999999284744263
+      ],
+      "local_max_m": [
+        0.004500001668930054,
+        0.22699999809265137,
+        0.006999999284744263
+      ],
+      "position_attribute_count": 280,
+      "box_empty_space_error_upper_bound_m": 0.45430495986317615
+    },
+    {
+      "node": "front_return_-210",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.004500001668930054,
+        -0.22699999809265137,
+        -0.006999999284744263
+      ],
+      "local_max_m": [
+        0.004500001668930054,
+        0.22699999809265137,
+        0.006999999284744263
+      ],
+      "position_attribute_count": 280,
+      "box_empty_space_error_upper_bound_m": 0.45430495986317615
+    },
+    {
+      "node": "ice_tray_back",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.052000004798173904,
+        -0.005000010132789612,
+        -0.0010000000474974513
+      ],
+      "local_max_m": [
+        0.052000004798173904,
+        0.005000010132789612,
+        0.0010000000474974513
+      ],
+      "position_attribute_count": 309,
+      "box_empty_space_error_upper_bound_m": 0.1044988153125786
+    },
+    {
+      "node": "ice_tray_floor",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.052000004798173904,
+        -0.0010000020265579224,
+        -0.07750000059604645
+      ],
+      "local_max_m": [
+        0.052000004798173904,
+        0.0010000020265579224,
+        0.07750000059604645
+      ],
+      "position_attribute_count": 316,
+      "box_empty_space_error_upper_bound_m": 0.18666816113574836
+    },
+    {
+      "node": "ice_tray_front",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.052000004798173904,
+        -0.005000010132789612,
+        -0.0010000020265579224
+      ],
+      "local_max_m": [
+        0.052000004798173904,
+        0.005000010132789612,
+        0.0010000020265579224
+      ],
+      "position_attribute_count": 309,
+      "box_empty_space_error_upper_bound_m": 0.10449881538833304
+    },
+    {
+      "node": "ice_tray_left",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0010000020265579224,
+        -0.005000010132789612,
+        -0.07750000059604645
+      ],
+      "local_max_m": [
+        0.0010000020265579224,
+        0.005000010132789612,
+        0.07750000059604645
+      ],
+      "position_attribute_count": 277,
+      "box_empty_space_error_upper_bound_m": 0.15533512413833928
+    },
+    {
+      "node": "ice_tray_mid",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0009999945759773254,
+        -0.004500001668930054,
+        -0.0755000039935112
+      ],
+      "local_max_m": [
+        0.0009999945759773254,
+        0.004500001668930054,
+        0.0755000039935112
+      ],
+      "position_attribute_count": 276,
+      "box_empty_space_error_upper_bound_m": 0.1512812031574652
+    },
+    {
+      "node": "ice_tray_right",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.000999998301267624,
+        -0.005000010132789612,
+        -0.07750000059604645
+      ],
+      "local_max_m": [
+        0.000999998301267624,
+        0.005000010132789612,
+        0.07750000059604645
+      ],
+      "position_attribute_count": 273,
+      "box_empty_space_error_upper_bound_m": 0.15533512404241015
+    },
+    {
+      "node": "ice_tray_row_1",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.05000000447034836,
+        -0.004500001668930054,
+        -0.000999998301267624
+      ],
+      "local_max_m": [
+        0.05000000447034836,
+        0.004500001668930054,
+        0.000999998301267624
+      ],
+      "position_attribute_count": 285,
+      "box_empty_space_error_upper_bound_m": 0.10042410982742675
+    },
+    {
+      "node": "ice_tray_row_2",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.05000000447034836,
+        -0.004500001668930054,
+        -0.000999998301267624
+      ],
+      "local_max_m": [
+        0.05000000447034836,
+        0.004500001668930054,
+        0.000999998301267624
+      ],
+      "position_attribute_count": 285,
+      "box_empty_space_error_upper_bound_m": 0.10042410982742675
+    },
+    {
+      "node": "ice_tray_row_3",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.05000000447034836,
+        -0.004500001668930054,
+        -0.0010000001639127731
+      ],
+      "local_max_m": [
+        0.05000000447034836,
+        0.004500001668930054,
+        0.0010000001639127731
+      ],
+      "position_attribute_count": 289,
+      "box_empty_space_error_upper_bound_m": 0.10042410990161785
+    },
+    {
+      "node": "ice_tray_row_4",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.05000000447034836,
+        -0.004500001668930054,
+        -0.0010000001639127731
+      ],
+      "local_max_m": [
+        0.05000000447034836,
+        0.004500001668930054,
+        0.0010000001639127731
+      ],
+      "position_attribute_count": 289,
+      "box_empty_space_error_upper_bound_m": 0.10042410990161785
+    },
+    {
+      "node": "liner_back",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.20100000500679016,
+        -0.22200000286102295,
+        -0.0034999996423721313
+      ],
+      "local_max_m": [
+        0.20100000500679016,
+        0.22200000286102295,
+        0.0034999996423721313
+      ],
+      "position_attribute_count": 273,
+      "box_empty_space_error_upper_bound_m": 0.5989899941752632
+    },
+    {
+      "node": "liner_ceiling",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.20100000500679016,
+        -0.0029999911785125732,
+        -0.17800000309944153
+      ],
+      "local_max_m": [
+        0.20100000500679016,
+        0.0029999911785125732,
+        0.17800000309944153
+      ],
+      "position_attribute_count": 279,
+      "box_empty_space_error_upper_bound_m": 0.5370065290597574
+    },
+    {
+      "node": "liner_floor",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.20100000500679016,
+        -0.003500000573694706,
+        -0.17800000309944153
+      ],
+      "local_max_m": [
+        0.20100000500679016,
+        0.003500000573694706,
+        0.17800000309944153
+      ],
+      "position_attribute_count": 257,
+      "box_empty_space_error_upper_bound_m": 0.537018633271311
+    },
+    {
+      "node": "liner_left",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0034999996423721313,
+        -0.22300000488758087,
+        -0.17800000309944153
+      ],
+      "local_max_m": [
+        0.0034999996423721313,
+        0.22300000488758087,
+        0.17800000309944153
+      ],
+      "position_attribute_count": 257,
+      "box_empty_space_error_upper_bound_m": 0.5707022105468276
+    },
+    {
+      "node": "liner_right",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0034999996423721313,
+        -0.22300000488758087,
+        -0.17800000309944153
+      ],
+      "local_max_m": [
+        0.0034999996423721313,
+        0.22300000488758087,
+        0.17800000309944153
+      ],
+      "position_attribute_count": 257,
+      "box_empty_space_error_upper_bound_m": 0.5707022105468276
+    },
+    {
+      "node": "lower_back_rib_49",
+      "parent": "Scene",
+      "local_min_m": [
+        0.04899999871850014,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        0.052000001072883606,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 369,
+      "box_empty_space_error_upper_bound_m": 0.17109938259085136
+    },
+    {
+      "node": "lower_back_rib_99",
+      "parent": "Scene",
+      "local_min_m": [
+        0.0989999994635582,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        0.10199999809265137,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 382,
+      "box_empty_space_error_upper_bound_m": 0.17109938252553333
+    },
+    {
+      "node": "lower_back_rib_149",
+      "parent": "Scene",
+      "local_min_m": [
+        0.14900000393390656,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        0.15199999511241913,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 373,
+      "box_empty_space_error_upper_bound_m": 0.17109938239489755
+    },
+    {
+      "node": "lower_back_rib_-1",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0010000000474974513,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        0.0020000000949949026,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 384,
+      "box_empty_space_error_upper_bound_m": 0.17109938255206877
+    },
+    {
+      "node": "lower_back_rib_-51",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.050999999046325684,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        -0.04800000041723251,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 386,
+      "box_empty_space_error_upper_bound_m": 0.17109938252553333
+    },
+    {
+      "node": "lower_back_rib_-101",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.10100000351667404,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        -0.09799999743700027,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 380,
+      "box_empty_space_error_upper_bound_m": 0.17109938265616945
+    },
+    {
+      "node": "lower_back_rib_-151",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.1509999930858612,
+        0.06300000101327896,
+        -0.18299999833106995
+      ],
+      "local_max_m": [
+        -0.14800000190734863,
+        0.23399999737739563,
+        -0.17800000309944153
+      ],
+      "position_attribute_count": 388,
+      "box_empty_space_error_upper_bound_m": 0.17109938239489755
+    },
+    {
+      "node": "lower_hinge_pin",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.004500001668930054,
+        -0.0020000003278255463,
+        -0.006999999284744263
+      ],
+      "local_max_m": [
+        0.004500001668930054,
+        0.0020000003278255463,
+        0.006999999284744263
+      ],
+      "position_attribute_count": 234,
+      "box_empty_space_error_upper_bound_m": 0.017117243506837864
+    },
+    {
+      "node": "LowerBodyRecess",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.20250000059604645,
+        0.014000000432133675,
+        0.17499999701976776
+      ],
+      "local_max_m": [
+        0.20250000059604645,
+        0.024000000208616257,
+        0.17599999904632568
+      ],
+      "position_attribute_count": 24,
+      "box_empty_space_error_upper_bound_m": 0.40512467336016206
+    },
+    {
+      "node": "rear_cover_proxy",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.20100000500679016,
+        -0.21450001001358032,
+        -0.005000002682209015
+      ],
+      "local_max_m": [
+        0.20100000500679016,
+        0.21450001001358032,
+        0.005000002682209015
+      ],
+      "position_attribute_count": 298,
+      "box_empty_space_error_upper_bound_m": 0.5880008718883938
+    },
+    {
+      "node": "rear_step",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.19599999487400055,
+        0.05000000074505806,
+        -0.18400000035762787
+      ],
+      "local_max_m": [
+        0.19599999487400055,
+        0.06199999898672104,
+        -0.14499999582767487
+      ],
+      "position_attribute_count": 335,
+      "box_empty_space_error_upper_bound_m": 0.3941179928315494
+    },
+    {
+      "node": "RightUpperHinge",
+      "parent": "Scene",
+      "local_min_m": [
+        0.16850000619888306,
+        0.49399998784065247,
+        0.15600000321865082
+      ],
+      "local_max_m": [
+        0.21649999916553497,
+        0.5009999871253967,
+        0.20800000429153442
+      ],
+      "position_attribute_count": 16052,
+      "box_empty_space_error_upper_bound_m": 0.07111258275695624
+    },
+    {
+      "node": "shelf_edge_back",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.1980000138282776,
+        -0.003000006079673767,
+        -0.001999996602535248
+      ],
+      "local_max_m": [
+        0.1980000138282776,
+        0.003000006079673767,
+        0.001999996602535248
+      ],
+      "position_attribute_count": 259,
+      "box_empty_space_error_upper_bound_m": 0.39606567889119776
+    },
+    {
+      "node": "shelf_edge_front",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.1980000138282776,
+        -0.005000010132789612,
+        -0.00299999862909317
+      ],
+      "local_max_m": [
+        0.1980000138282776,
+        0.005000010132789612,
+        0.00299999862909317
+      ],
+      "position_attribute_count": 250,
+      "box_empty_space_error_upper_bound_m": 0.3961717080716425
+    },
+    {
+      "node": "shelf_edge_left",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0020000040531158447,
+        -0.003000006079673767,
+        -0.15550000965595245
+      ],
+      "local_max_m": [
+        0.0020000040531158447,
+        0.003000006079673767,
+        0.15550000965595245
+      ],
+      "position_attribute_count": 247,
+      "box_empty_space_error_upper_bound_m": 0.311083609698048
+    },
+    {
+      "node": "shelf_edge_right",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0020000040531158447,
+        -0.003000006079673767,
+        -0.15550000965595245
+      ],
+      "local_max_m": [
+        0.0020000040531158447,
+        0.003000006079673767,
+        0.15550000965595245
+      ],
+      "position_attribute_count": 247,
+      "box_empty_space_error_upper_bound_m": 0.311083609698048
+    },
+    {
+      "node": "shelf_plastic",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.1980000138282776,
+        -0.0014999955892562866,
+        -0.1574999988079071
+      ],
+      "local_max_m": [
+        0.1980000138282776,
+        0.0014999955892562866,
+        0.1574999988079071
+      ],
+      "position_attribute_count": 312,
+      "box_empty_space_error_upper_bound_m": 0.5060138539101736
+    },
+    {
+      "node": "shelf_right_rib_14",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.0015000002458691597
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.0015000002458691597
+      ],
+      "position_attribute_count": 299,
+      "box_empty_space_error_upper_bound_m": 0.06609841870599266
+    },
+    {
+      "node": "shelf_right_rib_36",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_58",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.0015000011771917343
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.0015000011771917343
+      ],
+      "position_attribute_count": 299,
+      "box_empty_space_error_upper_bound_m": 0.06609841879053233
+    },
+    {
+      "node": "shelf_right_rib_80",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_102",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_124",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_-8",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001500000013038516
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001500000013038516
+      ],
+      "position_attribute_count": 285,
+      "box_empty_space_error_upper_bound_m": 0.06609841868485775
+    },
+    {
+      "node": "shelf_right_rib_-30",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.0015000002458691597
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.0015000002458691597
+      ],
+      "position_attribute_count": 299,
+      "box_empty_space_error_upper_bound_m": 0.06609841870599266
+    },
+    {
+      "node": "shelf_right_rib_-52",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_-74",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_-96",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.001499999314546585
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.001499999314546585
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841862145305
+    },
+    {
+      "node": "shelf_right_rib_-118",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.0015000030398368835
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.0015000030398368835
+      ],
+      "position_attribute_count": 295,
+      "box_empty_space_error_upper_bound_m": 0.06609841895961181
+    },
+    {
+      "node": "shelf_right_rib_-140",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.033000003546476364,
+        -0.0010000020265579224,
+        -0.0014999955892562866
+      ],
+      "local_max_m": [
+        0.033000003546476364,
+        0.0010000020265579224,
+        0.0014999955892562866
+      ],
+      "position_attribute_count": 299,
+      "box_empty_space_error_upper_bound_m": 0.06609841828329513
+    },
+    {
+      "node": "shelf_support_196",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.002499997615814209,
+        -0.00299999862909317,
+        -0.15700000524520874
+      ],
+      "local_max_m": [
+        0.002499997615814209,
+        0.00299999862909317,
+        0.15700000524520874
+      ],
+      "position_attribute_count": 280,
+      "box_empty_space_error_upper_bound_m": 0.31409712909766757
+    },
+    {
+      "node": "shelf_support_-201",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.002499997615814209,
+        -0.00299999862909317,
+        -0.15700000524520874
+      ],
+      "local_max_m": [
+        0.002499997615814209,
+        0.00299999862909317,
+        0.15700000524520874
+      ],
+      "position_attribute_count": 280,
+      "box_empty_space_error_upper_bound_m": 0.31409712909766757
+    },
+    {
+      "node": "temp_defrost",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.005710144992917776,
+        -0.000014999999621068127,
+        -0.0025347827468067408
+      ],
+      "local_max_m": [
+        0.00545507250353694,
+        0.000014999999621068127,
+        0.00026086956495419145
+      ],
+      "position_attribute_count": 1052,
+      "box_empty_space_error_upper_bound_m": 0.011509937167132897
+    },
+    {
+      "node": "temp_mid",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0014824016252532601,
+        -0.000014999999621068127,
+        -0.002809109864756465
+      ],
+      "local_max_m": [
+        0.001482401741668582,
+        0.000014999999621068127,
+        0.00026501037064008415
+      ],
+      "position_attribute_count": 446,
+      "box_empty_space_error_upper_bound_m": 0.004270968769042938
+    },
+    {
+      "node": "temp_off",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.004896894562989473,
+        -0.000014999999621068127,
+        -0.002172670792788267
+      ],
+      "local_max_m": [
+        0.0046857139095664024,
+        0.000014999999621068127,
+        0.00022360248840413988
+      ],
+      "position_attribute_count": 1028,
+      "box_empty_space_error_upper_bound_m": 0.009877722955034264
+    },
+    {
+      "node": "temp_strong",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0014525880105793476,
+        -0.000014999999621068127,
+        -0.0028968947008252144
+      ],
+      "local_max_m": [
+        0.0015022775623947382,
+        0.000014999999621068127,
+        0.00024016565294004977
+      ],
+      "position_attribute_count": 376,
+      "box_empty_space_error_upper_bound_m": 0.004309672634605539
+    },
+    {
+      "node": "temp_weak",
+      "parent": "Scene",
+      "local_min_m": [
+        -0.0013664596481248736,
+        -0.000014999999621068127,
+        -0.0028968947008252144
+      ],
+      "local_max_m": [
+        0.0015022775623947382,
+        0.000014999999621068127,
+        0.0002981366706080735
+      ],
+      "position_attribute_count": 336,
+      "box_empty_space_error_upper_bound_m": 0.004294039898209756
+    },
+    {
+      "node": "thermostat_dial",
+      "parent": "Scene",
+      "local_min_m": [
+        0.15000000596046448,
+        0.4059999883174896,
+        0.17100000381469727
+      ],
+      "local_max_m": [
+        0.18199999630451202,
+        0.43799999356269836,
+        0.17599999904632568
+      ],
+      "position_attribute_count": 843,
+      "box_empty_space_error_upper_bound_m": 0.04553020612767781
+    },
+    {
+      "node": "thermostat_face",
+      "parent": "Scene",
+      "local_min_m": [
+        0.15320000052452087,
+        0.4092000126838684,
+        0.17599999904632568
+      ],
+      "local_max_m": [
+        0.17880000174045563,
+        0.43479999899864197,
+        0.1762000024318695
+      ],
+      "position_attribute_count": 1009,
+      "box_empty_space_error_upper_bound_m": 0.036204410821427314
+    },
+    {
+      "node": "thermostat_housing",
+      "parent": "Scene",
+      "local_min_m": [
+        0.13699999451637268,
+        0.37599998712539673,
+        0.15299999713897705
+      ],
+      "local_max_m": [
+        0.19499999284744263,
+        0.4749999940395355,
+        0.17100000381469727
+      ],
+      "position_attribute_count": 369,
+      "box_empty_space_error_upper_bound_m": 0.11614216037137254
+    }
+  ]
+}

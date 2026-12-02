@@ -1,0 +1,122 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "revision": "inspection-v1",
+  "product_type": "freestanding",
+  "full_sku_identity_verified": true,
+  "source_product": "references/inspection-v1/official-product.json",
+  "controller_path": "models/lg/refrigerators/S836MEE022.CKOR/integration/selected-controller.mjs",
+  "controller_factory": "createFridgeController",
+  "controller_sha256": "77ce12c52dd67b7c19ab2bf32e0f1e14af5ac47a267b8f54a04613333723873a",
+  "motion_path": "metadata/parts-motion.json",
+  "motion_sha256": "40f67371361d9e5efcaee8f7d77cb5c87cf1b4517b7c195aa0189857159bbe4f",
+  "asset": "web/S836MEE022-inspection.glb",
+  "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
+  "shapes_path": "metadata/inspection-shapes.json",
+  "shapes_sha256": "1af6932218ce2025e2934eab6f679e9eafaaaa7556beb567c97d7c6dba3b7243",
+  "policy_path": "metadata/installation-policy.json",
+  "policy_sha256": "b6d57d4f7d4a434ba32f3d7091cec392196a356db65d636abcde4090fed293f3",
+  "controller_code_sha256_LF": "dc7b6995fe6c53efb0db247d6845e5e52352220669d2c8ab935fa7833ab86249",
+  "motion_semantic_sha256": "87db4e0a14dfbadd96766c2f1468f62acdef8102155402efad3c049e116b7729",
+  "shapes_semantic_sha256": "4910d5c6f5fe78918e31396f86215318314e63651da8a40df33a91136324ed52",
+  "policy_semantic_sha256": "992050903972d28b24a5c55307915fd96ec77299836ac49c7dea1c9eac211289",
+  "nominal_whd_mm": [
+    913,
+    1790,
+    913
+  ],
+  "closed_actual_whd_mm": [
+    912.9999876022339,
+    1789.9999618530273,
+    912.9999876022339
+  ],
+  "closed_bounds_m": {
+    "min": [
+      -0.45649999380111694,
+      0,
+      -0.45649999380111694
+    ],
+    "max": [
+      0.45649999380111694,
+      1.7899999618530273,
+      0.45649999380111694
+    ]
+  },
+  "datums": {
+    "body_front_z_m": 0.34150001406669617,
+    "door_face_z_m": 0.45649999380111694,
+    "handle_front_z_m": 0.45350000262260437
+  },
+  "datum_category": "actual reconstructed mesh planes, not verified physical installation datums",
+  "door_limits": {
+    "door_left": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s836mee022"
+    },
+    "door_right": {
+      "official_max_deg": null,
+      "software_max_deg": 120,
+      "photo_pose_deg": 120,
+      "required_use_deg": null,
+      "drawer_guard_deg": 90,
+      "axis_category": "reconstructed_visualization",
+      "physical_path_verified": false,
+      "source": "https://www.lge.co.kr/product/refrigerators/s836mee022"
+    }
+  },
+  "drawer_ranges": {
+    "drawer_left_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_left_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_right_1": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    },
+    "drawer_right_2": {
+      "software_travel_mm": 260,
+      "official_travel_mm": null,
+      "removal_clearance_mm": null,
+      "category": "visualization_estimate"
+    }
+  },
+  "before": "qa/inspection-v1/before.json",
+  "preservation": {
+    "geometry_material_animation_binary_unchanged": true,
+    "all_mesh_material_and_door_drawer_animations_preserved": true,
+    "shelf_animation_correction": null,
+    "BIN_chunk_sha256": "99a0f7845999a8054ed6a0b8c8a7e18b3d1626e2df8045d370f5629c15133480",
+    "original_interactive_glb": "web/S836MEE022-interactive.glb",
+    "original_sha256": "a9932dd17e7061830e601662c8f8592534c7afb4288d6eb0edb0941e8d2dc102",
+    "preserved_node_count": 155
+  },
+  "editable_sources": {
+    "CAD": "source/v3/S836MEE022-v3.f3d",
+    "STEP": "source/v3/S836MEE022-v3.step",
+    "BLEND": "source/v3/S836MEE022-v3.blend"
+  },
+  "invalidates_on": [
+    "asset/motion/shapes/policy/controller hash",
+    "canonical SKU/profile/version",
+    "placement translation/rotation",
+    "cabinet/obstacle/neighbor transforms and activation",
+    "measurement ranges, datum, kit/configuration and uncertainty"
+  ],
+  "physical_installation_approval_supported": false,
+  "measured": []
+}

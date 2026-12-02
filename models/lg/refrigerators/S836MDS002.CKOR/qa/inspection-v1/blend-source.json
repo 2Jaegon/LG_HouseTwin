@@ -1,0 +1,15 @@
+{
+  "sku": "S836MDS002.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "a14cf131a0533f7bf82568161e42b95f2cdc67e39e2177d7bd487eae9663ab89",
+  "source_v3_sha256": "dcf7e26571f89c0e1869045b37c6064d481af1df862bf8d8f3e69ded1b53365a",
+  "mesh_count": 138,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 6,
+  "materials": 24,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

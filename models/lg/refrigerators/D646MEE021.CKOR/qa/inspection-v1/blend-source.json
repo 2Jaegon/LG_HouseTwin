@@ -1,0 +1,15 @@
+{
+  "sku": "D646MEE021.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "2f3d09c6f65f176ca05bc6d24e31960ad036f79ed99280ac6cb256e25851e315",
+  "source_v3_sha256": "3af9d67ca3ba858f9cac00671b33a243988da7db17941bfad8a8953114adafac",
+  "mesh_count": 218,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 10,
+  "materials": 41,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

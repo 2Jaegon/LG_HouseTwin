@@ -82,5 +82,99 @@
     "Body-side maximum door/handle projection and whole physical sweep",
     "Independent freezer/outer-door maximum and measured drawer/removal clearance"
   ],
-  "production_installation_tested": false
+  "production_installation_tested": false,
+  "schema_version": 2,
+  "product_type": "fit_max",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [
+        {
+          "id": "wall_general",
+          "value": 25,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product and stated wall plane; not a door sweep envelope",
+          "conditional": false,
+          "applies_to": "Q405MEE131.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+            "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+            "page": 22,
+            "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+          }
+        },
+        {
+          "id": "left_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "Q405MEE131.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+            "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+            "page": 25,
+            "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+          }
+        },
+        {
+          "id": "right_wall",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "Q405MEE131.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+            "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+            "page": 25,
+            "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+          }
+        },
+        {
+          "id": "ceiling",
+          "value": 100,
+          "unit": "mm",
+          "operator": ">=",
+          "category": "official_spec",
+          "requirement": "minimum",
+          "datum": "product to named wall/ceiling; independent from overhead cabinet datum",
+          "conditional": false,
+          "applies_to": "Q405MEE131.AKOR",
+          "profile": "general_manual",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+            "file": "references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+            "page": 25,
+            "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269"
+          }
+        }
+      ],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": "qa/manual-review.json"
+    }
+  ],
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
 }

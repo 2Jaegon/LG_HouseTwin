@@ -1,0 +1,15 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "80fa3389c46ff393b99b4824c9a543c80a6dbd1b3c3dededc62ead8c9e883fe1",
+  "source_v3_sha256": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda",
+  "step_v3_sha256": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3",
+  "original_body_count": 447,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 496,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

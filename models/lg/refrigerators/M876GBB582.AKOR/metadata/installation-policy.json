@@ -1,0 +1,54 @@
+{
+  "sku": "M876GBB582.AKOR",
+  "rules": [],
+  "schema_version": 2,
+  "product_type": "freestanding",
+  "product_type_source": "references/inspection-v1/official-product.json",
+  "installation_situations": [
+    "standalone",
+    "existing_niche",
+    "new_cabinet_design",
+    "multiple_products"
+  ],
+  "selected_profile": "not_selected",
+  "profiles": [
+    {
+      "id": "general_manual",
+      "rules": [],
+      "application": "Only exact support-linked document and stated configuration, independent from FitMax guide",
+      "source": null
+    },
+    {
+      "id": "M876_2025_freestanding_guide",
+      "category": "official_family_guide",
+      "source": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "local_source": "docs/modeling/inspection-references/installation-guide.html",
+      "section": "STEM 베이직800L(25년형M876)",
+      "date": "2026-12-02",
+      "values": {
+        "min_niche_height_mm": 1880,
+        "min_niche_depth_mm": 968,
+        "door_top_to_cabinet_mm": 20,
+        "left_wall_mm": 50,
+        "right_wall_mm": 50,
+        "rear_wall_mm": 50,
+        "illustrated_door_thickness_mm": 111,
+        "illustrated_open_angles_deg": [
+          135,
+          145
+        ]
+      },
+      "conditions": [
+        "Not compatible with pair/set installation in this guide",
+        "Do not merge50mm guide with100mm shared-manual rules; retain both profiles pending configuration resolution"
+      ],
+      "datum_mapping_verified": false,
+      "angle_conflict": "Exact M876GBB582 product upper135 retained. Family135/145 illustrations do not establish independent lower/outer max or hidden path."
+    }
+  ],
+  "door_and_drawer_sweep": "needs_verification",
+  "use_visualization_for_verdict": false,
+  "physical_tolerance_mm": null,
+  "water_supply_applicability": null,
+  "ventilation_performance_verified": false
+}

@@ -1,0 +1,15 @@
+{
+  "sku": "D646SLL041.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "8f176b7d078fcd2ca26b63ec3e11a214b86a97b796def77c48f11a5b1640ba0f",
+  "source_v3_sha256": "e4eba69bd423c7495ae41ea4606789f140a19156d59dbba47ad2bef5f0b15ea6",
+  "step_v3_sha256": "c5ec781c4839b3413ee0ee98988eceeb5859979823b3b20e20efeed7a8c3aa12",
+  "original_body_count": 221,
+  "all_original_body_names_and_bounds_preserved": true,
+  "original_history_count": 303,
+  "datum_planes_added": 3,
+  "parameter_edit_revert": true,
+  "parameter_edit_status": "passed",
+  "source_v2_unchanged": true
+}

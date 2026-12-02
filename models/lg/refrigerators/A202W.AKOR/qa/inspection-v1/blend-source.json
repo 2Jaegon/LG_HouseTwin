@@ -1,0 +1,15 @@
+{
+  "sku": "A202W.AKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "4ac95bedc699cb4f22a0aea65ddc41fcf8c3a289dafaedfa217b1e67b7043d38",
+  "source_v3_sha256": "d962fa64fd3b85137cd16f61129401568152a60250b93bfa905d5241f2fa4ff7",
+  "mesh_count": 275,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 8,
+  "materials": 29,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

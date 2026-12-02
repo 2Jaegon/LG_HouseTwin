@@ -1,0 +1,28 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "passed": true,
+  "actual_browser_UI_verified": true,
+  "observed_date": "2026-12-02",
+  "three_revision": 160,
+  "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+  "steps": 37,
+  "source": "Live inspection.html27/27 batch result read through CUA; hashes and steps transcribed from rendered DOM, not inferred from Node",
+  "operations": [
+    "each door45/max720 clamp/close",
+    "individual drawers with parent guards",
+    "two clones independent; B movement does not alter A and vice versa",
+    "root yaw0/90/180/270/360 and explicit forward50mm; reset preserves placement",
+    "six independently rendered cabinet/obstacle/neighbor scenes; physical verdict pending",
+    "actual complete reconstructed interval enclosure and stale-result invalidation"
+  ],
+  "same_top_camera_additional_manual_review": [
+    0,
+    45,
+    90,
+    110
+  ],
+  "console_errors": [],
+  "production_connected": false,
+  "field_verified": false,
+  "physical_installation": "needs_verification"
+}

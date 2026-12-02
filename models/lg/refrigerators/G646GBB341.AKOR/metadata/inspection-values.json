@@ -1,0 +1,1007 @@
+{
+  "sku": "G646GBB341.AKOR",
+  "revision": "inspection-v1",
+  "values": [
+    {
+      "id": "width",
+      "value_ref": "metadata/inspection-contract.json#/nominal_whd_mm/0",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer full outer product envelope; depth includes stated rear handles",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "height",
+      "value_ref": "metadata/inspection-contract.json#/nominal_whd_mm/1",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer full outer product envelope; depth includes stated rear handles",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "depth",
+      "value_ref": "metadata/inspection-contract.json#/nominal_whd_mm/2",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer full outer product envelope; depth includes stated rear handles",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_upper_left_max",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_upper_left/official_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "relative main or outer door angle; not hidden hinge geometry",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_upper_left_software_cap",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_upper_left/software_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "software absolute clamp; physical stop unconfirmed unless separate official max",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_upper_left"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_upper_left_photo_pose",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_upper_left/photo_pose_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "photo comparison posture, not manufacturer angle measurement",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_upper_left"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_upper_right_max",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_upper_right/official_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "relative main or outer door angle; not hidden hinge geometry",
+      "category": "official_spec",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_upper_right_software_cap",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_upper_right/software_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "software absolute clamp; physical stop unconfirmed unless separate official max",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_upper_right"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_upper_right_photo_pose",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_upper_right/photo_pose_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "photo comparison posture, not manufacturer angle measurement",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_upper_right"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_lower_left_max",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_lower_left/official_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "relative main or outer door angle; not hidden hinge geometry",
+      "category": "unknown",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_lower_left_software_cap",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_lower_left/software_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "software absolute clamp; physical stop unconfirmed unless separate official max",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_lower_left"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_lower_left_photo_pose",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_lower_left/photo_pose_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "photo comparison posture, not manufacturer angle measurement",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_lower_left"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_lower_right_max",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_lower_right/official_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "relative main or outer door angle; not hidden hinge geometry",
+      "category": "unknown",
+      "requirement": "descriptive",
+      "source": {
+        "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+        "file": "references/inspection-v1/official-product.json",
+        "page_or_figure": "크기/기본 사양",
+        "document_revision": null
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_lower_right_software_cap",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_lower_right/software_max_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "software absolute clamp; physical stop unconfirmed unless separate official max",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_lower_right"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_lower_right_photo_pose",
+      "value_ref": "metadata/inspection-contract.json#/door_limits/door_lower_right/photo_pose_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "photo comparison posture, not manufacturer angle measurement",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "door_lower_right"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_upper_left_produce_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_upper_left_produce/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_upper_left_produce"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_upper_left_fresh_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_upper_left_fresh/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_upper_left_fresh"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_upper_right_produce_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_upper_right_produce/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_upper_right_produce"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_upper_right_fresh_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_upper_right_fresh/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_upper_right_fresh"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_left_1_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_left_1/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_left_1"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_left_2_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_left_2/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_left_2"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_left_3_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_left_3/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_left_3"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_right_1_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_right_1/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_right_1"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_right_2_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_right_2/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_right_2"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "drawer_freezer_right_3_travel",
+      "value_ref": "metadata/inspection-contract.json#/drawer_ranges/drawer_freezer_right_3/software_travel_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "modeled drawer translation, not measured runner travel/removal allowance",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/parts-motion.json",
+        "page_or_figure": "drawer_freezer_right_3"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "body_front_z_m",
+      "value_ref": "metadata/inspection-contract.json#/datums/body_front_z_m",
+      "unit": "m",
+      "operator": "=",
+      "datum": "reconstructed mesh plane in GLB product local +Z; not verified manufacturer installation datum",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/inspection-shapes.json",
+        "page_or_figure": "actual geometry bounds"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "door_face_z_m",
+      "value_ref": "metadata/inspection-contract.json#/datums/door_face_z_m",
+      "unit": "m",
+      "operator": "=",
+      "datum": "reconstructed mesh plane in GLB product local +Z; not verified manufacturer installation datum",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/inspection-shapes.json",
+        "page_or_figure": "actual geometry bounds"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "handle_front_z_m",
+      "value_ref": "metadata/inspection-contract.json#/datums/handle_front_z_m",
+      "unit": "m",
+      "operator": "=",
+      "datum": "reconstructed mesh plane in GLB product local +Z; not verified manufacturer installation datum",
+      "category": "reconstructed_estimate",
+      "requirement": "descriptive",
+      "source": {
+        "file": "metadata/inspection-shapes.json",
+        "page_or_figure": "actual geometry bounds"
+      },
+      "applies_to": "G646GBB341.AKOR",
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/plan_width_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/plan_width_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / plan_width_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/plan_niche_width_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/plan_niche_width_mm",
+      "unit": "mm",
+      "operator": ">=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / plan_niche_width_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/overall_product_width_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/overall_product_width_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / overall_product_width_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/min_niche_depth_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/min_niche_depth_mm",
+      "unit": "mm",
+      "operator": ">=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / min_niche_depth_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/recommended_niche_depth_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/recommended_niche_depth_mm",
+      "unit": "mm",
+      "operator": ">=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "recommended",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / recommended_niche_depth_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/min_niche_height_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/min_niche_height_mm",
+      "unit": "mm",
+      "operator": ">=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / min_niche_height_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/door_top_to_cabinet_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/door_top_to_cabinet_mm",
+      "unit": "mm",
+      "operator": ">=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / door_top_to_cabinet_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/side_body_to_panel_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/side_body_to_panel_mm",
+      "unit": "mm",
+      "operator": ">=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / side_body_to_panel_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/handle_excluded_depth_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/handle_excluded_depth_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "minimum",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / handle_excluded_depth_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/upper_angle_deg",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/upper_angle_deg",
+      "unit": "deg",
+      "operator": "=",
+      "datum": "manufacturer family-guide named product/cabinet/wall/door-top planes; excluded projections differ from full envelope",
+      "category": "official_spec",
+      "requirement": "diagram_reference",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / upper_angle_deg",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/opened_side_space_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/opened_side_space_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "published opened door pose, preserving illustrated start plane",
+      "category": "official_spec",
+      "requirement": "diagram_reference",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / opened_side_space_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/opened_forward_from_rear_door_line_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/opened_forward_from_rear_door_line_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "published opened door pose, preserving illustrated start plane",
+      "category": "official_spec",
+      "requirement": "diagram_reference",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / opened_forward_from_rear_door_line_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    },
+    {
+      "id": "G646_2026_fit_max_guide/illustrated_upper_door_thickness_mm",
+      "value_ref": "metadata/installation-policy.json#/profiles/1/values/illustrated_upper_door_thickness_mm",
+      "unit": "mm",
+      "operator": "=",
+      "datum": "illustrated upper door slab faces; applicability not established for lower/outer",
+      "category": "official_spec",
+      "requirement": "diagram_reference",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "file": "docs/modeling/inspection-references/installation-guide.html",
+        "page_or_figure": "상냉장/하냉동600L(26년형G646) / illustrated_upper_door_thickness_mm",
+        "document_revision": "family/year stated in profile; web revision not declared",
+        "applicability": "family reference; do not automatically match unknown SKU/variant/datum"
+      },
+      "applies_to": {
+        "sku": "G646GBB341.AKOR",
+        "profile_id": "G646_2026_fit_max_guide",
+        "conditions": [
+          "700mm niche requires removal of rear carrying handles; current preserved model includes handles",
+          "2026 single tight installation requires FM-KIT1; >=15mm door-to-cabinet condition may waive single kit, subject to applicable guide",
+          "Pair needs separate compatible kit/profile"
+        ],
+        "datum_mapping_verified": false
+      },
+      "checked_by": "modeling source review",
+      "checked_at": "2026-12-02",
+      "physical_tolerance": null,
+      "uncertainty": null,
+      "measured_by": null,
+      "measured_at": null
+    }
+  ],
+  "canonical_numbers_not_duplicated": true,
+  "unknowns_remain_null": true,
+  "reference_categories": [
+    "official_spec",
+    "reconstructed_estimate",
+    "design",
+    "customer_measured",
+    "scan",
+    "field_confirmed",
+    "unknown"
+  ]
+}

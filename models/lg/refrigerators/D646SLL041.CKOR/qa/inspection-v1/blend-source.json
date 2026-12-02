@@ -1,0 +1,15 @@
+{
+  "sku": "D646SLL041.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "e82792fe39f9e0770f79d9019277c2db87e215c654c16e8c249a10543d084387",
+  "source_v3_sha256": "9de4034eecbe276dfead93658252d441b7535e0e8455ffd1309999c2a4d2ab36",
+  "mesh_count": 221,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 11,
+  "materials": 41,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}

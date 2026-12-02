@@ -1,0 +1,15 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "passed": true,
+  "actually_opened_saved_reopened": true,
+  "source_v2_sha256": "323c3b20e30ca4f9836b3ab444fbc82aa4ec546d55ea35691a739b10660093ec",
+  "source_v3_sha256": "0376efb50455cfaedb6e69ee0a3080485416bb7be65dcd2aa2f40e194fa1d646",
+  "mesh_count": 148,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "actions": 6,
+  "materials": 34,
+  "datum_nodes_added": 3,
+  "vertex_edit_revert": true,
+  "GLB_export_method": "Existing exported geometry/material/animation content and BIN preserved; inspection-only nodes/extras appended to actual GLB. This pass did not rebuild/exchange finished meshes.",
+  "source_v2_unchanged": true
+}
