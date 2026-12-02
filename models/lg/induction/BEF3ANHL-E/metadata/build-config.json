@@ -209,6 +209,7 @@
   "web_verified": "브라우저 검수 생략: 설치 방식(빌트인 + 프리스탠딩 케이스 별도 판매, 같은 치수·문구·설치 그림)·원점·축·variant 구조가 BEI3AN-E(웹 등록 확인)와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함 (qa/glb-inspection.json, qa/web-check.json)",
   "not_verified": [
    "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
+   "BEF3ANHLOE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
    "저장본(saves) 저장·복원 (로그인 필요)",
    "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
    "타공 허용 범위·코너 반경 (공식 자료에 없음)",
