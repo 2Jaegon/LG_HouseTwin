@@ -143,24 +143,24 @@
  },
  "appearance": {
   "silhouette": [
-   0,
-   "채점 전"
+   28,
+   "575×515 외곽·둥근 모서리(사진 추정 6.5 mm, 같은 방법으로 렌더·사진 7.2 / 7.1)·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
   ],
   "burners": [
-   0,
-   "채점 전"
+   24,
+   "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진과 맞음(AMBLOE 사진은 인쇄 전체가 0.99배로 찍혀 맞춤 후 ±0.3 mm). 표시선이 사진보다 조금 굵음(-1)"
   ],
   "controls_logo": [
-   0,
-   "채점 전"
+   17,
+   "LG 로고·전원·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록(제목·부제·가로선·표시등 3개·0.5L·1.0L·1.5L)·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 인쇄 대비(렌더 선 63·68, 글자 65~80 / 사진 선 72·60, 글자 59~99) 맞음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(SCHOTT CERAN Miradur) 뺌(-3)"
   ],
   "glass_frame_color": [
-   0,
-   "채점 전"
+   13,
+   "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 [56,47,56](사진 [54,46,54]) 보랏빛 맞음, 사선 [59,52,59](사진 [71,64,72], 구도 다름). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(112 / 64), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2)"
   ],
   "side_lower": [
-   0,
-   "채점 전"
+   8,
+   "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
   ]
  },
  "index_entry": {
@@ -184,7 +184,7 @@
   "web_zip": "HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip",
   "source_zip": "HouseTwin-LG-Induction-BEI3AMBL-OE-source-v01.zip",
   "dimension_max_dev_mm": 0.05,
-  "web_verified": "채점 후 기록",
+  "web_verified": "브라우저 검수 생략: 설치 방식(빌트인 + 빌트인 케이스 별도 + 프리스탠딩 케이스 별도 구매, 같은 본체·타공·간격)과 설치 그림(M909 t_00139383_r12)이 BEI3AN-E(웹 등록 확인)와 같은 설명서·같은 그림이고, 원점·축·variant 이름 규칙·variant 부위(유리 전체 CeramicGlass)가 BEI3QH-E 와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함 (qa/glb-inspection.json, qa/web-check.json)",
   "not_verified": [
    "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
    "BEI3AMBLOE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
@@ -227,7 +227,7 @@
   },
   "measured_photo_note": "같은 방법으로 BEI3QMBLOE·BEI3QEBLOE 를 다시 재면 BEI3QH-E 기록값과 같다. ASMLOE 는 무광 결 때문에 네 곳 표준편차가 3.5~5.9 로 다른 SKU(0.5~3.4)보다 크다. 중앙 = 첫째·넷째 곳 평균: AMBLOE [55,46,55], ASMLOE 44, (참고) QMBLOE [55,43,52], QEBLOE 57",
   "render_rule": "검은 유리는 사진 값의 대부분이 유리 표면 반사라서 사진 중앙값을 바탕색으로 쓰지 않는다. 위 구도 렌더는 흰 world 만 비추므로 밝기 ≈ 0.95 × (0.04×(1−metal) + 바탕 선형값×(0.96+0.04×metal)). metal 0.5 에서 AMBLOE 는 BEI3QMBLOE 값의 G 를 올려 보랏빛을 줄이고, ASMLOE 는 위 렌더 약 44 가 되도록 바탕을 [19,19,19] 로 낮춤. 확인값은 color_check",
-  "color_check": "렌더 후 기록",
+  "color_check": "2026-12-02 최종 GLB 렌더(qa/renders)의 같은 곳 중앙값: 위 [56,47,56]·사선 [59,52,59]·옆 [112,110,113]. 사진: 위 중앙 [54,46,54]·사선 [71,64,72]·옆 [64,58,63]. 바탕색은 BEI3QH-E 의 QM 값 [41,17,38] 에서 G 를 올린 [41,25,41](사진이 QM 보다 보랏빛이 약함). 옆 구도 차이는 렌더 배경(흰 world) 반사 때문이라 재질로 맞추지 않음",
   "measured": "2026-12-02",
   "basis": "photo_estimate. 공식 색상값이 아니다",
   "print_contrast": {
@@ -270,9 +270,9 @@
      ]
     }
    },
-   "render_check": "렌더 후 기록",
+   "render_check": "인쇄 회색 120: 렌더 선 [63,68]·글자 [73,80,65,74] (사진 선 [72,60]·글자 [59,78,63,99]). 처음 BEI3QH-E 값 150 은 렌더 글자 약 87 로 사진보다 셈",
    "basis": "photo_estimate"
   }
  },
- "appearance_note": "채점 전"
+ "appearance_note": "2026-12-02 Claude(AI)가 contact-sheet 와 위 구도 모서리·조작부 확대 비교를 보고 BEI3AN-E·BEI3HK-E·BEI3QK-OE·BEF3ANHL-E·BEI3QH-E 와 같은 루브릭으로 채점. targets.json 그룹 BEI3A-LOE 를 공용 GLB 하나로 만들었을 때는 AMBLOE 90·ASMLOE 88 이라 나눴다(geometry-spec derived_from.group_split). 사람 확인 권장"
 }
