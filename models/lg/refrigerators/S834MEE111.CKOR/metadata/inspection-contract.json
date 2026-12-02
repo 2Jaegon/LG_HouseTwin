@@ -138,6 +138,6 @@
   "inspection_values_sha256": "3d76a243fc2e077dad74071258921da488cee12f7421a5eb730b22ef71e9c7e6",
   "space_input_schema": "docs/modeling/space-input.schema.json",
   "inspection_engine": "tools/modeling/viewer/inspection-engine.mjs",
-  "inspection_engine_sha256_LF": "a9cd2014257b7f46780c1db4c01a388795d9b793fe1577233133b43637c32e8a",
+  "inspection_engine_sha256_LF": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f",
   "delivery_state": "additional_inspection_complete_public_physical_gaps_separated"
 }

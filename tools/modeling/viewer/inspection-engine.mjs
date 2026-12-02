@@ -77,11 +77,13 @@ export function independentAndAuxiliarySweeps(rig,shapes,obstacles){
 }
 function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])]));return v;}
 export const requestKey=x=>JSON.stringify(stable(x));
+function measurementRange(m){if(!m)return null;if(m.unit&&m.unit!=='mm')return null;return m.range_mm||m.uncertainty?.range||(finite(m.value_mm)?[m.value_mm,m.value_mm]:finite(m.value)?[m.value,m.value]:null);}
 export function assessSpatial(contract,policy,input={},preview=null){
- if(contract.sku!==policy.sku)return{sku:contract.sku,requirements:[],overall:pending('제품과 설치 프로필 SKU 불일치'),production_connected:false,field_verified:false};
+ if(contract.sku!==policy.sku||(input.canonical_sku&&input.canonical_sku!==contract.sku))return{sku:contract.sku,requirements:[],overall:pending('제품과 설치 프로필 SKU 불일치'),production_connected:false,field_verified:false};
+ const selectedProfile=input.installation_profile_id??input.selected_profile_id??input.profile??null;
  const requirements=[];const nominal=contract.nominal_whd_mm;
  for(const[id,axis]of [['width',0],['height',1],['depth',2]]){
-  const records=input.niche_measurements?.[id],values=records?.map(x=>x.range_mm||[x.value_mm,x.value_mm]);let result=pending('여러 위치의 유효 치수·기준면·불확실성 미입력');
+  const records=input.niche_measurements?.[id]||(input.measurements?.['niche_'+id]?[input.measurements['niche_'+id]]:null),values=records?.map(measurementRange);let result=pending('여러 위치의 유효 치수·기준면·불확실성 미입력');
   if(values?.length&&values.every(a=>a?.length===2&&a.every(v=>finite(v)&&v>=0)&&a[0]<=a[1])){
    const lo=Math.min(...values.map(a=>a[0])),hi=Math.min(...values.map(a=>a[1])),need=nominal[axis];result=hi<need?{status:'not_met',label:'미충족',reason:'Supplied nominal closed envelope exceeds effective interval'}:lo<=need?pending('경계 또는 측정 범위가 기준을 넘나듦; 제품 실공차 미확인'):{status:'met',label:'충족',reason:'Nominal closed-envelope design comparison only; physical product tolerance unconfirmed'};
    result.effective_range_mm=[lo,hi];result.nominal_product_mm=need;
@@ -89,15 +91,15 @@ export function assessSpatial(contract,policy,input={},preview=null){
   requirements.push({id:'closed_'+id,...result,scope:'closed nominal envelope, not door sweep',product_tolerance_mm:null});
  }
  for(const r of policy.rules||[]){
-  const m=input.measurements?.[r.id],range=m?.range_mm;let result=pending('적용 프로필·기준면·실측·공차 확인 필요; 다른 규칙과 자동 병합 안 함');
-  const scopeOK=input.selected_profile_id==='general_manual'&&(!r.applies_to||r.applies_to===contract.sku)&&m?.datum===r.datum;
-  const provenanceOK=['customer_measured','scan','field_confirmed','design'].includes(m?.source_category)&&m?.confirmed_by&&m?.confirmed_at;
+  const m=input.measurements?.[r.id],range=measurementRange(m);let result=pending('적용 프로필·기준면·실측·공차 확인 필요; 다른 규칙과 자동 병합 안 함');
+  const scopeOK=selectedProfile==='general_manual'&&(!r.applies_to||r.applies_to===contract.sku)&&m?.datum===r.datum;
+  const provenanceOK=['customer_measured','scan','field_confirmed','design'].includes(m?.source_category??m?.category)&&m?.confirmed_by&&m?.confirmed_at;
   if(scopeOK&&provenanceOK&&Array.isArray(range)&&range.length===2&&range.every(finite)&&range[0]<=range[1]&&finite(r.value)&&(!r.conditional||input.condition_applicability?.[r.id]===true))result=range[0]>=r.value?{status:'met',label:'충족',reason:'선택한 공식 프로필과 같은 기준면의 입력 구간 비교; 현장 승인 아님'}:range[1]<r.value?{status:'not_met',label:'미충족',reason:'선택한 공식 기준을 입력 구간이 만족하지 못함'}:pending('측정 구간이 공식 기준을 넘나듦');
   requirements.push({...r,...result,comparison_measurement:m||null});
  }
  for(const id of ['door_sweep','drawer_use_removal','ventilation_performance','electrical_plug_cable','water_supply','level_plumb_sag','delivery_route_packaging','multiple_products','cabinet_modification','final_site_confirmation']){
   const applicable=id==='water_supply'?policy.water_supply_applicability:null;
-  requirements.push({id,...(applicable===false?{status:'not_applicable',label:'해당 없음',reason:policy.water_supply_exclusion_source}:pending('정확한 구성·현장 입력 또는 실물 근거 미확인'))});
+  requirements.push({id,...(applicable===false&&policy.water_supply_exclusion_source?{status:'not_applicable',label:'해당 없음',reason:policy.water_supply_exclusion_source}:pending('정확한 구성·현장 입력 또는 실물 근거 미확인'))});
  }
- return{sku:contract.sku,inspection_revision:REVISION,request_key:requestKey({contract,policy,input}),requirements,approximate_preview:preview,overall:pending('적용 필수 항목 미확인. 시각화·공개 조건 비교는 실물 설치 승인이 아님'),production_connected:false,field_verified:false};
+ return{sku:contract.sku,inspection_revision:REVISION,selected_installation_profile:policy.profiles?.find(p=>p.id===selectedProfile)||null,selected_profile_id:selectedProfile,request_key:requestKey({contract,policy,input}),requirements,approximate_preview:preview,overall:pending('적용 필수 항목 미확인. 시각화·공개 조건 비교는 실물 설치 승인이 아님'),production_connected:false,field_verified:false};
 }

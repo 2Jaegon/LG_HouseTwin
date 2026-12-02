@@ -333,5 +333,5 @@
   "operational_registration": false,
   "production_connected": false,
   "field_verified": false,
-  "awaiting": "ZIP packaging and final remote verification"
+  "packaging_record": "Archive verification is recorded separately in aggregate-package.json/inspection-packages.json; avoids self-referential archive hashes"
 }

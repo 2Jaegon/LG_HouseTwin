@@ -1,0 +1,583 @@
+{
+  "package": "output/lg-fridge-refined-20261202/inspection-v1/M876GBB582-web-handoff.zip",
+  "bytes": 25141096,
+  "sha256": "945e6984aa5f974fedc7290389b3d92cc15165f7cd65aeee3f699c5696224342",
+  "entries": 115,
+  "all_entries_verified": true,
+  "baseline_and_v2_sources_and_old_interactive_not_duplicated": true,
+  "three_revision": 160,
+  "ZIP_committed_to_Git": false,
+  "files": [
+    {
+      "path": "docs/modeling/inspection-references/hinge-principle.html",
+      "bytes": 303207,
+      "sha256": "3be45bafe3797de34f6213640b68b4192e7286bcde8dd5aa1433d61734b269f4"
+    },
+    {
+      "path": "docs/modeling/inspection-references/installation-guide.html",
+      "bytes": 1276900,
+      "sha256": "2679f772e0e409c21a351b8c12d436d043786b8790f6b7b2fafc4f72bf9f0be2"
+    },
+    {
+      "path": "docs/modeling/inspection-references/integrated-example.pdf",
+      "bytes": 1549435,
+      "sha256": "bc81c01191e93b015a9c95a0de9943aa631a7f3ccc96004b14a390f0ab608d23"
+    },
+    {
+      "path": "docs/modeling/inspection-references/sources.json",
+      "bytes": 2156,
+      "sha256": "4a3a8eb3d7d591ae72bbf9038c4c476054f5010184712b2a5bdfaf91a26c6a4f"
+    },
+    {
+      "path": "docs/modeling/inspection-references/type-comparison.html",
+      "bytes": 270750,
+      "sha256": "86807dacbc1505a29e2acbdb43022c29f5926583695ab1f625e0f0e959cf06a6"
+    },
+    {
+      "path": "docs/modeling/inspection-twelve-cases.json",
+      "bytes": 6066,
+      "sha256": "eb6f37489f753fef187740903230a6b7efb9191771f487c606e3d589cbeb9c72"
+    },
+    {
+      "path": "docs/modeling/space-input-example.json",
+      "bytes": 1900,
+      "sha256": "f9d5f2d0b58216cdf4febde46b35c39804ae74bc1b4e4fdcd85ec60ea04d8864"
+    },
+    {
+      "path": "docs/modeling/space-input-topics.json",
+      "bytes": 1804,
+      "sha256": "f2da9168df6b10021dc2f9dca4725b30ed864dc01c52e874919f9e5cc27a6cc8"
+    },
+    {
+      "path": "docs/modeling/space-input.schema.json",
+      "bytes": 27059,
+      "sha256": "177dd3b8125320c5d16de99a5c9ed60bc62be48bc5eb3f85c06677cc9937df1d"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/integration/INSPECTION-KO.md",
+      "bytes": 5073,
+      "sha256": "6c093472bb6b5db369e761c8b924a526fb36aac0f1eabc3412f51e613460a887"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/integration/m876-controller.mjs",
+      "bytes": 3505,
+      "sha256": "9076b28eecd0bd476123676dcfe49c63667ab52fffb3a5d27608c3860a9eb345"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/delivery-manifest.json",
+      "bytes": 2355,
+      "sha256": "20921e9986170c0381beae3e042e01ae3d06a1f815d25c3c7d5f200c956d8161"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/existing-metadata.json",
+      "bytes": 50377,
+      "sha256": "578992a9e563dd11b186e792ebbe3754f2e625d51424b54bc3fb4d8e7622a539"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/inspection-contract.json",
+      "bytes": 7860,
+      "sha256": "d662a050d65ab5a3087246ffcd206b8b994ad0055cf9a80687c8f69c7a1a0055"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/inspection-scenes.json",
+      "bytes": 26773,
+      "sha256": "4e73d8d2afa8066fb77d33a3c15c86b6b389f1878d89a03321e814459f17137c"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/inspection-shapes.json",
+      "bytes": 473780,
+      "sha256": "17bc8a313f67252c25f45e694b32f30fb6db27ef81c16efe82f6b2820f32ae46"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/inspection-values.json",
+      "bytes": 37787,
+      "sha256": "598ba0cc96c76ad5bff4e91c806ec3589ca3fe92656d6885d7367beee5271c21"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/installation-policy.json",
+      "bytes": 1886,
+      "sha256": "6ab805285a279916eb27e575265bbf935571e6e0eff7dcf56379b43269094151"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/lineage.json",
+      "bytes": 1832,
+      "sha256": "9690c958383cfe1f55fe4416b126e66a599df554b296b80972327774c460673d"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/materials.json",
+      "bytes": 4266,
+      "sha256": "05312c49688c42108eca3a7b7ee95a4ffa278bb128a0f19aa3f5ed01d8137775"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/parts-motion.json",
+      "bytes": 273581,
+      "sha256": "ed8e4afdcb3cdaf71e4c68cd06414bacb20f2d9e7437180b52933f4ca0a44883"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/release-record.json",
+      "bytes": 1561,
+      "sha256": "e79daf44162ade1f39272cfaae94da4cec70f166659b71658d7d5ea20d4e9647"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/metadata/unconfirmed.json",
+      "bytes": 572,
+      "sha256": "da5d73721d3f93da5e4d1ea227774496f589944c52d7f926fd3bc560d8ab556b"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/baseline-defects.json",
+      "bytes": 1461,
+      "sha256": "2fe054564322587b21a9a9ceb34d896786575c199d8f9d3b6a2c77a03b27ef4f"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/baseline-inspection.json",
+      "bytes": 13573,
+      "sha256": "445f5fc04dcb9695d5ce3acbaf3f9cc9179dcedd369b3fb79aee43fa74a4a848"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/blend-reopen.json",
+      "bytes": 471,
+      "sha256": "011490ab8bcf9e9f2c20c45611148e0629f8cea5eb2134a7494452a65d04205e"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/cad-revision.json",
+      "bytes": 665,
+      "sha256": "5f209d02d9d898a2d59cb7cce76d08aeaacbd3468765f3a33cefb316df526338"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/checklist.json",
+      "bytes": 16016,
+      "sha256": "cda758205c1268ab1af584704e29b56c87943bd5c2db047e019deeccfaa750d6"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/closed-front.png",
+      "bytes": 560506,
+      "sha256": "2a377806985f2c33f4d9b967e5df76c3c5f4b5fe5d413666e98a2385e4f3a8c2"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/closed-render-config.json",
+      "bytes": 625,
+      "sha256": "56733544a96f7fa47c6f2c388a73f5da7500a32c084013049101dedff0a42968"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/closed-side.png",
+      "bytes": 495270,
+      "sha256": "55b5f9ed0f75e0ba0099bc6d18af3a70bbff2b9fbd537005e1aef6dfc2b08815"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/closed-threequarter.png",
+      "bytes": 635044,
+      "sha256": "42e50c7d5028cb7b36b085b77d9f8d237be5b759244cd396ef68dce7d8732f5a"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/delivery-audit.json",
+      "bytes": 952,
+      "sha256": "b81c00717e70435f03e656f2923cb590faf2d0d732a468512b0b181f605c7a2b"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/detail-checkpoint.json",
+      "bytes": 964,
+      "sha256": "ffcbd1c871213af12b669c77841692d78fd29ec19844c272c085e89d06222504"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/fusion-reopen.json",
+      "bytes": 512,
+      "sha256": "974cc6fadda4974a273b699d9eb1275e8b0e65c54c43273e6f6cb067d1722413"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/before.json",
+      "bytes": 1338,
+      "sha256": "2157e082e68c65e9c61bc7a8efbd5ebd380442b34ebf57d1302831539566bf51"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/blend-source.json",
+      "bytes": 720,
+      "sha256": "a85e546fa6bdfce2e7163fa0ae5b70679a178e9d09fa5ec2985bb294f581c019"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/closed-front.png",
+      "bytes": 244447,
+      "sha256": "6dae00baa4faa0f28941ecc5d8589a63aa7098f43df3bd0e79a6f122ecb35437"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/closed-side.png",
+      "bytes": 233545,
+      "sha256": "47304ad2ea6077a96bdcc7e961dfa155df99164b85bcff90a7d4df44317becaa"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/closed-threequarter.png",
+      "bytes": 265283,
+      "sha256": "89f88a363ef1dc94145f7c2bacebd28416139577ee307c0f78f6c5156e23c508"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/delta-review.json",
+      "bytes": 1831,
+      "sha256": "b250c04666766593977293dd1e4506e4469a5717429cc12fa3f37ae16c39e698"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/fusion-source.json",
+      "bytes": 621,
+      "sha256": "b4407c7d455755e95bbca4c8920609ecad855867609bafa98da92d7e4a02d98d"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/magic-front.png",
+      "bytes": 248352,
+      "sha256": "5908b6b6054dcc5b9492c8ecbddf200faca9d88d18ed3f7d55b6a578b09cce3a"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/magic-threequarter.png",
+      "bytes": 262715,
+      "sha256": "07e27432f98055ee6dd80ce70e077a8c89284858ac3badd7f2e3da124c0cbfe6"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/manual-topic-index.json",
+      "bytes": 4610,
+      "sha256": "f20d61a718c546e882e0161fcbecbe4ea89df68bccc9f640c0c766c32f7d9142"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/open-front.png",
+      "bytes": 285529,
+      "sha256": "639b1535e2a55edd545e7daf62f6966a770977a8d87fba71d0e0448fa7236ef1"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/open-threequarter.png",
+      "bytes": 290732,
+      "sha256": "7779e3e922b2a443a8049f1208ef9b2b8bb57cad7092f9e6dcd06fb8d6a2f0dc"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/previous-delivery-manifest.json",
+      "bytes": 2128,
+      "sha256": "175ab01d4e9b3160e6c772a54c7419ad9f020262d6d5700ba66b09e8ab802455"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/regression.json",
+      "bytes": 46247,
+      "sha256": "80bc5566ad6597da86d9cf814c93b28acf100fc4322aec64bb8e893c9238c456"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/render-poses.json",
+      "bytes": 412693,
+      "sha256": "1e31f7c7c06b766260eedb194dae4c01b1067a6825887ab440853ace7086c4bc"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/render-review.json",
+      "bytes": 2728,
+      "sha256": "df1eab042e1b771ea3449b8ac7afdcd41d7563d995c0a0804143d240a19f959f"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/viewer-review.json",
+      "bytes": 1039,
+      "sha256": "c02ccad68089a2261ffc7499299f2a9a66e2d595a33698f2bac3e095c4fa17d5"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/inspection-v1/visual-continuity.json",
+      "bytes": 511,
+      "sha256": "637d7212d494d6a442ede8e79fa0e89fc1a9a780eb934ccee9f44839337d916e"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/magic-open-front.png",
+      "bytes": 613998,
+      "sha256": "b6f36f2846c9b6013540da971ad2c32f36dd118f1287a70d219dd49daee24cbb"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/magic-open-render-config.json",
+      "bytes": 629,
+      "sha256": "d467ff79a0be366ef7139984e18f6ecca146a9cbb2e5ae3cf33bf41456dbad89"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/magic-open-threequarter.png",
+      "bytes": 590385,
+      "sha256": "614633ad468a9866eddba7359675d48300cfe87ffc44c1c30aeab3d26a8a8211"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/material-checkpoint.json",
+      "bytes": 673,
+      "sha256": "228268373cc2a1551e674792ad30d48ae9ccba862ec23b68e56a99c022a85cde"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/motion-regression.json",
+      "bytes": 1981,
+      "sha256": "07741f8b9e46be6e13d3f5df254d072a287beb384c146a4bc8f90b92373a90f8"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/open-front.png",
+      "bytes": 832357,
+      "sha256": "373e3ecd03e0753e392fe9a0238c794dd77adc9e9b51c7a4107ac7bd1f46aa50"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/open-render-config.json",
+      "bytes": 623,
+      "sha256": "9197ac6f949e1112ad328a00cca24a5c776d22d5a53f0f9247e6bdae1b8e5c34"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/open-threequarter.png",
+      "bytes": 749743,
+      "sha256": "f32e9d436e7b60c9ba3489383fd8f566b062c88adbf0f0d311bc5f4fc3a37979"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/revision-scope.json",
+      "bytes": 799,
+      "sha256": "4d7d1b129a6ce4ad7a0a6dc272315e0edbb3f976c783129e0587efbe36d46ba9"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-closed.jpg",
+      "bytes": 55989,
+      "sha256": "094a3baa8c0ef185bbf943f3a5e8f864ae499b53c17f49311347257c6c6fc525"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-closed.png",
+      "bytes": 60624,
+      "sha256": "cf8fdfc3ca8469a1d2c6ccfd37e617bad2b518056331ff48cb79b056038af03b"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-final-observations.json",
+      "bytes": 45072,
+      "sha256": "79443cc0c8847b72fe7828101f11f8a3a4baf13dfc0305812b8db0d812b12001"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-magic-right.jpg",
+      "bytes": 63697,
+      "sha256": "f838fad38a2b379767386e1ac509b4ba5eb8c82685b703ac3247b91ffe05b916"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-magic-right.png",
+      "bytes": 63474,
+      "sha256": "ca582253c3f3196dbeb7fc3afca47b58b0571007282977cdd83b67a9b58d3008"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-observations.json",
+      "bytes": 15917,
+      "sha256": "1948433662640cc9c549e01f9973e7e3474030fecd718a0fea852f5299901652"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-open.jpg",
+      "bytes": 79390,
+      "sha256": "e4c14175848c9909191df62f1fced003c67f135c4001058a131427a0dd341413"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-r160-open.png",
+      "bytes": 82349,
+      "sha256": "ee0c633c2914caca758397e6258106417cecfdf864fce81bf373f7acbd3026df"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/viewer-review.json",
+      "bytes": 1499,
+      "sha256": "baa0bbdad5bf83c68927335ce35c69acd57ceb34fd60ac56e489bc0a46d51511"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/qa/visual-foundation-review.json",
+      "bytes": 1333,
+      "sha256": "dee50365e0bd3231daff75a277e80d1b210d3736d994dd6c69a9d08d9e197d0f"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/README-KO.md",
+      "bytes": 2253,
+      "sha256": "65164db7dfd5e996bc1336b345eae9aef29e5411c60b2e218e1dc5dcd2778e9f"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/00_medium-interior01.jpg",
+      "bytes": 34494,
+      "sha256": "77859253a35dc3a432c8726c31933dc63323e810d7d27ee3a3ddb8d7527fde2d"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/01_medium01.jpg",
+      "bytes": 7390,
+      "sha256": "52024306a36d9a3f7a13695d473f719b53493ec4f606c9c6eabb4df33ca07a72"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/02_medium02.jpg",
+      "bytes": 10344,
+      "sha256": "20d50d5355596232e867d0807b070411215e94e4d2563a994f7ed15facfcf873"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/03_medium03.jpg",
+      "bytes": 11704,
+      "sha256": "cb38fffaed19a983cddb6c5bb14a2c711aa615b7d87549bc30275aa6f17fa0dc"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/04_medium04.jpg",
+      "bytes": 10928,
+      "sha256": "e4428c45e02e3e7f521cd81dba73b067e5491a693e43b30480c841eb36378a8f"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/05_medium05.jpg",
+      "bytes": 16266,
+      "sha256": "c58e1e9de4daa0dde50cc7ad1ce805c8b4c4227db808d5384c6e2238074a8e95"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/06_medium06.jpg",
+      "bytes": 26072,
+      "sha256": "b638e3353b524e90dba7e294f9c5a0519984a4efc860e35c90ee49eac8169e70"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/07_medium07.jpg",
+      "bytes": 33452,
+      "sha256": "9b0dbcd2a06e4c923ef03d2b4bf7e2da388976e098b7f51a2464a1ec66b56ba9"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/08_medium08.jpg",
+      "bytes": 50856,
+      "sha256": "4654478e03d5f5098a1cc98da8e2e22c7354108414402e7e4995cb5a9e890307"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/09_medium09.jpg",
+      "bytes": 28222,
+      "sha256": "b4da984642c76f7264dc849eb8982f7871dd9435014349202ae23ed07169c6a0"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/10_medium10.jpg",
+      "bytes": 56386,
+      "sha256": "dca1771de5ac3d077308fadf3334cbd72464110ab536cbd566c1f3ecfe2cd6ee"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/11_medium11.jpg",
+      "bytes": 26836,
+      "sha256": "8e7ffd6f802ee0c16e175770dfeae2c1e2c57fba901c39dfd79fe76906afd8d6"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/12_medium12.jpg",
+      "bytes": 98450,
+      "sha256": "0ea8dd45725c692e45f17e0e26489c3a6adb9e614c0be45e7e04df8e8ac1c5bd"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/13_medium13.jpg",
+      "bytes": 47810,
+      "sha256": "e5848d12148a53c4502f4aaa9f442f2bdf0d15e6db0662d242546c89e66116d7"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/gallery/14_m876gbb582.akor_2p.jpg",
+      "bytes": 13738,
+      "sha256": "a7848f4a20564eddf6a14450f1200f94c9eb2ad5426e309d0d07ec6efbe69a83"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/inspection-v1/official-product.json",
+      "bytes": 9086,
+      "sha256": "9a6a858885edcb9d059efaa35443eb6be2d23e19aed92cb29fcb779975cb9a7d"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "bytes": 2441652,
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/reference-index.json",
+      "bytes": 9306,
+      "sha256": "5b07a843a1db6ced0782b7830b093bba26a7b968bb2b4dd1099be1c9613927d2"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/references/sources.json",
+      "bytes": 4740,
+      "sha256": "1ababb6126bf0c56c45dc02e51f33d85b5c34b3cafd1eb108f716475443a9012"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v3/M876GBB582-v3.blend",
+      "bytes": 1616595,
+      "sha256": "bfe4ce2e050ffbee5eb9eb4f63992e0eae5a45138e930120bf5a68f1d98c9863"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v3/M876GBB582-v3.f3d",
+      "bytes": 3244687,
+      "sha256": "d997548e4f474d5242c241740d0e097280612f055c564b3c2181f2c01995cdda"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v3/M876GBB582-v3.step",
+      "bytes": 5701333,
+      "sha256": "7b8786f34816e8f4b936b9f9615b092f089e7c5c387f23e2c389e5a353a9eaa3"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/source/v3/README-KO.md",
+      "bytes": 1003,
+      "sha256": "fa2c6776e128b0e6adc1dcbae4bc8d74594da9dfb1d6ccba5aab207a7ea7be9e"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-closed.glb",
+      "bytes": 6918192,
+      "sha256": "601cf2f898e50ee29a34a898fec285f5ff6cd22c72eee71e2890405255d69b80"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-inspection.glb",
+      "bytes": 6902920,
+      "sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-magic-open.glb",
+      "bytes": 6918244,
+      "sha256": "6bc4355845c9a36b65c0c2073f54fd3fe4e177a0bf5b184a4996e281743e4617"
+    },
+    {
+      "path": "models/lg/refrigerators/M876GBB582.AKOR/web/M876GBB582-open.glb",
+      "bytes": 6918500,
+      "sha256": "ac9fca79b1c39af1c56b05bfb7b64df6c451d2a7fc1acd2d19ae2ba2aebb11cb"
+    },
+    {
+      "path": "tools/modeling/serve_viewer.py",
+      "bytes": 1172,
+      "sha256": "e67952074914f09e709a9033f1bc3de163af0af0b813ca61859d5f314de7e239"
+    },
+    {
+      "path": "tools/modeling/viewer/inspection-adapter.mjs",
+      "bytes": 1024,
+      "sha256": "7181de72313035ed70fff5a0b1cd6c2d6a407169972a50f3723acf6e5b43b512"
+    },
+    {
+      "path": "tools/modeling/viewer/inspection-engine.mjs",
+      "bytes": 15839,
+      "sha256": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f"
+    },
+    {
+      "path": "tools/modeling/viewer/inspection.html",
+      "bytes": 24528,
+      "sha256": "07fc7a1818c75dc07b8908c24a24caddde77a1a78c26aedc60231b170a0627b1"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3735,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/package.json",
+      "bytes": 3997,
+      "sha256": "f0392af130d7a636b1ebf086509ae2d71d69a3d89e93b2e081c1b556b94dc266"
+    },
+    {
+      "path": "docs/modeling/inspection-models.json",
+      "bytes": 7192,
+      "sha256": "0acfbbdcf8fccb45c507bed77cf17d2756b4ece96709c2aef686f3fbb18e751a"
+    },
+    {
+      "path": "START-HERE-KO.md",
+      "bytes": 2348,
+      "sha256": "99fc8588223402ff1081356e3b014fc11e59119281097e769b2fa3c7a8aa74cc"
+    },
+    {
+      "path": "MODEL-STATUS.json",
+      "bytes": 444,
+      "sha256": "71df425651b4e4c8079f018346688c3581f6f7089432b550bc5f197bf007a23a"
+    }
+  ],
+  "sku": "M876GBB582.AKOR"
+}

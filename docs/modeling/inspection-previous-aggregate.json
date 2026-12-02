@@ -1,0 +1,431 @@
+{
+  "package": "output/lg-fridge-refined-20261202/LG-fridges-all-handoff-20261202.zip",
+  "bytes": 730521374,
+  "sha256": "0b4726e5508b2fca6168a5b2d0cf041ed192624d4e3f4a6dc79a8f86dc78cca1",
+  "model_count": 27,
+  "models": [
+    {
+      "sku": "G646GBB341.AKOR",
+      "status": "web_handoff_accepted_with_documented_limits",
+      "delivery_complete": true,
+      "closed_score": 90.625,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Manufacturer confirmation: independent G646 freezer maximum opening angle",
+        "Manufacturer numerical linkage geometry/intermediate motion law, if engineering-level fidelity is required"
+      ],
+      "developer_path": "models/lg/refrigerators/G646GBB341.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/index.html"
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "status": "web_handoff_ready_with_documented_limits",
+      "delivery_complete": true,
+      "closed_score": 91.25,
+      "open_score": 90.625,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Freezer official maximum opening angle; software cap135 retained",
+        "Outer MagicSpace official maximum angle; software cap110 retained",
+        "Manufacturer hidden hinge axes/linkage, damping and drawer runner geometry",
+        "Photo-estimated internal depths/radii and material colors are not measured physical values"
+      ],
+      "developer_path": "models/lg/refrigerators/M876GBB582.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/m876.html"
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 90.625,
+      "open_score": 90.625,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Full actual r160 UI verification blocked by computer-use service_info connection timeout",
+        "All drawer strokes360/398/240mm, extra tray170mm and208mm compensation are temporary estimates",
+        "Hidden Fit&Max hinge axes/path and mullion70/25 law are reconstructed, not factory linkage",
+        "Folding shelf195mm/8mm and90-degree drawer guard are provisional",
+        "Undimensioned internal radii/depths and material colors are photo estimates"
+      ],
+      "developer_path": "models/lg/refrigerators/P606GBB092.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/p606.html"
+    },
+    {
+      "sku": "A202S.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.25,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 browser UI review blocked by computer-use bridge connection failure",
+        "Official maximum door opening angle: unconfirmed;135 software cap and125 photo pose retained",
+        "All runner strokes275/245/220mm and100-degree guard are temporary",
+        "Fixed hinge axis, case relief depth and liner return are reconstructed, not factory linkage/section",
+        "Small radii, internal depths, photo colors/opacity and hidden ice-form count/grid are not measured values"
+      ],
+      "developer_path": "models/lg/refrigerators/A202S.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/a202.html"
+    },
+    {
+      "sku": "A202W.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.25,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 UI blocked: browser bridge failed and Windows URL-confidence policy stopped navigation",
+        "Official maximum door angle unconfirmed;135deg software cap and125deg photo pose",
+        "All drawer275/245/220mm strokes and100deg guard are provisional",
+        "Fixed pivot, hinge-side relief and liner return are reconstructed, not manufacturer linkage/sections",
+        "Small radii, material colors/gloss/alpha, hidden ice-form count/grid remain photo estimates"
+      ],
+      "developer_path": "models/lg/refrigerators/A202W.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/a202w.html"
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.875,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
+        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
+        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
+      ],
+      "developer_path": "models/lg/refrigerators/B053S14.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/b053.html"
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.875,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 UI bridge failed; final door/orbit/yaw/file-switch/console review pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot, back-cover proxy and fine profile depths are reconstructed",
+        "Older/online E450 differs from newer Rev06 E405; closed nominal450 independently confirmed",
+        "Small radii, photo PBR/alpha, tiny printing and ice/egg tray grids not measured"
+      ],
+      "developer_path": "models/lg/refrigerators/B053W14.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/b053w.html"
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "status": "web_assets_ready_full_browser_review_blocked",
+      "delivery_complete": false,
+      "closed_score": 91.875,
+      "open_score": 90.0,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Actual r160 UI bridge unavailable; canvas controls/orbit/file-switch/console pending",
+        "Official maximum door angle unconfirmed;160 software cap and150 approximate photo pose",
+        "Hidden fixed pivot/back-cover/fine profile depths are reconstructed",
+        "Rev06 type2 D420/E432 differs from older/online E482; nominal482 independently confirmed",
+        "Lower storage sliding/removal and independent cooling flap motion unconfirmed; not animated",
+        "Fine radii/PBR/printing/ice and egg grids are photo estimates"
+      ],
+      "developer_path": "models/lg/refrigerators/B103S14.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/b103.html"
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "status": "T876_web_handoff_evidence_gated_review_complete",
+      "delivery_complete": true,
+      "closed_score": null,
+      "open_score": null,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Physical T876 hinge trajectory/thickness/door-handle projection not verified; freezer/MagicSpace limits and drawer travel remain visualization estimates",
+        "Production HouseTwin installation integration not present in this repository; host developer must wire the T876 evidence gate before release"
+      ],
+      "developer_path": "models/lg/refrigerators/T876MEE1H1.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/t876.html"
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "status": "D646_web_handoff_complete_with_evidence_gated_physical_limits",
+      "delivery_complete": true,
+      "closed_score": 93.125,
+      "open_score": 93.125,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Exact numerical compound-hinge trajectory and maximum side projection require manufacturer drawing or measured top-view evidence",
+        "True middle/lower/nested runner travel remains visualization-only; guide400mm datum is not a certified runner length",
+        "Production HouseTwin installation integration is not present in this repository"
+      ],
+      "developer_path": "models/lg/refrigerators/D646GBB041.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/d646.html"
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "status": "G031_web_handoff_complete_with_evidence_gated_physical_limits",
+      "delivery_complete": true,
+      "closed_score": 93.125,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Exact G646GBB031.AKOR upper/lower hinge trajectory and maximum side projection require model-specific drawing or measured top-view evidence",
+        "Independent freezer maximum opening angle and actual drawer travel/removal clearance unconfirmed; software110 and170/200/260mm remain temporary",
+        "Production HouseTwin installation integration is not present in this repository"
+      ],
+      "developer_path": "models/lg/refrigerators/G646GBB031.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/g031.html"
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "G646GBB021.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/G646GBB021.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=G646GBB021.AKOR"
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "G646MEE021.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/G646MEE021.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=G646MEE021.AKOR"
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "D646MEE021.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/D646MEE021.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=D646MEE021.CKOR"
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "H876GBB111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/H876GBB111.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=H876GBB111.CKOR"
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Q405MEE131.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/Q405MEE131.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=Q405MEE131.AKOR"
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 90.625,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "S836MDS002.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/S836MDS002.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=S836MDS002.CKOR"
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "T876MEE012.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/T876MEE012.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=T876MEE012.CKOR"
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "T876MQQ1H1.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/T876MQQ1H1.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=T876MQQ1H1.CKOR"
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "H876GBB011.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/H876GBB011.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=H876GBB011.CKOR"
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Q405MEE133.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/Q405MEE133.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=Q405MEE133.AKOR"
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 90.625,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "D646SLL041.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/D646SLL041.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=D646SLL041.CKOR"
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "S834MEE111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/S834MEE111.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=S834MEE111.CKOR"
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "M876GBB231.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/M876GBB231.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=M876GBB231.AKOR"
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "S836MEE022.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/S836MEE022.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=S836MEE022.CKOR"
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "M616GBB0M1.AKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/M616GBB0M1.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=M616GBB0M1.AKOR"
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "status": "developer_handoff_complete_unverified_engineering_separated",
+      "delivery_complete": true,
+      "closed_score": 93.75,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "T873MEE111.CKOR model-specific hinge plan or measured top-view video and body-side maximum projection",
+        "Unconfirmed independent door limits and measured drawer travel/removal clearance; visualization labels retained",
+        "Physical whole-sweep installation verification and production host integration are outside completed visualization handoff"
+      ],
+      "developer_path": "models/lg/refrigerators/T873MEE111.CKOR/integration/",
+      "viewer": "tools/modeling/viewer/selected.html?sku=T873MEE111.CKOR"
+    }
+  ],
+  "entries": 2300,
+  "all_entries_verified": true,
+  "current_repo_files_not_nested_old_ZIPs": true,
+  "baseline_cache_auto_backup_excluded": true,
+  "ZIP_committed_to_Git": false,
+  "git_HEAD_at_packaging": "8450c213b669a7d81e82ff02c4188433004212e3"
+}

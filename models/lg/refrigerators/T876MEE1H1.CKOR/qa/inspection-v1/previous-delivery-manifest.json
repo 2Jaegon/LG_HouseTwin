@@ -1,65 +1,6 @@
 {
   "sku": "T876MEE1H1.CKOR",
-  "revision": "inspection-v1",
-  "date": "2026-12-02",
-  "latest_source_revision": "v3",
-  "interactive_asset": "web/T876MEE1H1-inspection.glb",
-  "final_files": [
-    {
-      "path": "source/v3/T876MEE1H1-v3.f3d",
-      "bytes": 2558215,
-      "sha256": "4062783c962c957d324d6f8b9eeab2cdf134268682ee2e536664be2cd96e45e6"
-    },
-    {
-      "path": "source/v3/T876MEE1H1-v3.step",
-      "bytes": 4057242,
-      "sha256": "27c586a287ea583ac30445f96bf85bd48786ef81528cbe2816034f6d4049fab0"
-    },
-    {
-      "path": "source/v3/T876MEE1H1-v3.blend",
-      "bytes": 5050544,
-      "sha256": "2f4df68a4407255808e07d2cc86d027202751ad9dfbe97a6239d6735ca7003ad"
-    },
-    {
-      "path": "web/T876MEE1H1-inspection.glb",
-      "bytes": 8392816,
-      "sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9"
-    },
-    {
-      "path": "web/T876MEE1H1-closed.glb",
-      "bytes": 8445304,
-      "sha256": "ba7bca2d20cbddd2a146ba78f4278ba1d66d37e4319262ac40410830135cd076"
-    },
-    {
-      "path": "web/T876MEE1H1-magic-open.glb",
-      "bytes": 8445364,
-      "sha256": "bbb8c0e7131998a3f1d33aab4a914221d9154eb779f770865ee5022dc5b09d89"
-    },
-    {
-      "path": "web/T876MEE1H1-open.glb",
-      "bytes": 8445548,
-      "sha256": "07e18db17cc1cda04846f18bb639978ea8f8309a307fde0653d526eea99e0b8f"
-    }
-  ],
-  "inspection_contract": "metadata/inspection-contract.json",
-  "inspection_shapes": "metadata/inspection-shapes.json",
-  "inspection_scenes": "metadata/inspection-scenes.json",
-  "installation_policy": "metadata/installation-policy.json",
-  "value_provenance": "metadata/inspection-values.json",
-  "source_audit": "qa/inspection-v1/fusion-source.json + blend-source.json",
-  "node_QA": "qa/inspection-v1/regression.json",
-  "actual_UI_QA": "qa/inspection-v1/viewer-review.json",
-  "scores": {
-    "closed_score": 91.875,
-    "open_score": 91.25
-  },
-  "physical_accuracy_percent": null,
-  "installation_sweep": "needs_verification",
-  "operational_registration": false,
-  "production_connected": false,
-  "field_verified": false,
-  "original_source_and_assets_preserved": true,
-  "old_interactive_asset": "web/T876MEE1H1-interactive.glb",
-  "old_interactive_asset_superseded_for_current_handoff": true,
-  "derived_master_note": null
+  "previous_canonical_delivery_manifest_existed": false,
+  "prior_files_preserved_in": "qa/inspection-v1/before.json and Git history",
+  "note": "This SKU did not have metadata/delivery-manifest.json at intake; no previous manifest fabricated."
 }

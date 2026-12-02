@@ -767,6 +767,324 @@
           }
         }
       }
+    },
+    "niche_measurements": {
+      "type": "object",
+      "description": "Optional multiple measured/design locations; same provenance facts, unit mm. Engine also accepts measurements.niche_width/niche_height/niche_depth.",
+      "properties": {
+        "width": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "datum",
+              "category",
+              "confirmed_by",
+              "confirmed_at",
+              "uncertainty"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "array",
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "official_spec",
+                  "reconstructed_estimate",
+                  "design",
+                  "customer_measured",
+                  "scan",
+                  "field_confirmed",
+                  "unknown"
+                ]
+              },
+              "confirmed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "uncertainty": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "range": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              },
+              "source": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "file": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page_or_figure": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "height": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "datum",
+              "category",
+              "confirmed_by",
+              "confirmed_at",
+              "uncertainty"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "array",
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "official_spec",
+                  "reconstructed_estimate",
+                  "design",
+                  "customer_measured",
+                  "scan",
+                  "field_confirmed",
+                  "unknown"
+                ]
+              },
+              "confirmed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "uncertainty": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "range": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              },
+              "source": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "file": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page_or_figure": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "depth": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "unit",
+              "datum",
+              "category",
+              "confirmed_by",
+              "confirmed_at",
+              "uncertainty"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "array",
+                  "boolean",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "datum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "official_spec",
+                  "reconstructed_estimate",
+                  "design",
+                  "customer_measured",
+                  "scan",
+                  "field_confirmed",
+                  "unknown"
+                ]
+              },
+              "confirmed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "uncertainty": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "range": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              },
+              "source": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "file": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page_or_figure": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "description": "Unknown values are null, not0. Schema describes required handoff provenance; runtime comparison additionally checks exact datum/profile and interval validity. It is not a physical installation approval API."

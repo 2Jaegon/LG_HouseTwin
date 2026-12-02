@@ -1,0 +1,70 @@
+{
+  "canonical_sku": "T876MEE1H1.CKOR",
+  "model_revision": "inspection-v1",
+  "installation_profile_id": "general_manual",
+  "situation": "existing_niche",
+  "measurements": {
+    "niche_width": {
+      "value": null,
+      "unit": "mm",
+      "datum": "effective inner width at measured location",
+      "category": "unknown",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "uncertainty": null,
+      "source": null
+    },
+    "niche_height": {
+      "value": null,
+      "unit": "mm",
+      "datum": "floor to lowest cabinet underside",
+      "category": "unknown",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "uncertainty": null,
+      "source": null
+    },
+    "niche_depth": {
+      "value": null,
+      "unit": "mm",
+      "datum": "inside rear plane to finish plane",
+      "category": "unknown",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "uncertainty": null,
+      "source": null
+    },
+    "rear_wall": {
+      "value": null,
+      "unit": "mm",
+      "datum": "copy exact selected rule datum before supplying a fact",
+      "category": "unknown",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "uncertainty": null,
+      "source": null
+    }
+  },
+  "obstacles": [],
+  "placement": {
+    "translation": {
+      "value": null,
+      "unit": "m",
+      "datum": "product floor-center world translation",
+      "category": "unknown",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "uncertainty": null
+    },
+    "yaw": {
+      "value": null,
+      "unit": "deg",
+      "datum": "world vertical yaw",
+      "category": "unknown",
+      "confirmed_by": null,
+      "confirmed_at": null,
+      "uncertainty": null
+    }
+  },
+  "note": "No home/site measurement supplied. Nulls intentionally produce needs_verification; never replace with0."
+}

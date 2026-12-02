@@ -5,11 +5,13 @@
   "source_v2_sha256": "59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242",
   "source_v3_sha256": "2f4df68a4407255808e07d2cc86d027202751ad9dfbe97a6239d6735ca7003ad",
   "mesh_count": 276,
-  "all_original_vertices_transforms_material_count_and_action_count_preserved": true,
+  "all_original_vertices_transforms_material_count_and_action_count_preserved": false,
   "actions": 15,
   "materials": 56,
   "datum_nodes_added": 3,
   "vertex_edit_revert": true,
   "GLB_export_method": "Existing geometry/material/door and drawer content and BIN preserved; inspection nodes/extras appended. T876 one-stage shelf correction removes unsupported rear-fold action/GLB clip; other finished content retained.",
-  "source_v2_unchanged": true
+  "source_v2_unchanged": true,
+  "original_vertices_transforms_and_material_count_preserved": true,
+  "action_change": "16 to15: remove unsupported rear-fold action"
 }

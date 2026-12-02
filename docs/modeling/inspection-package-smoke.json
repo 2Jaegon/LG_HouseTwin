@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "actual_browser_UI_verified": true,
+  "source": "Actual extracted final portable ZIP served alone on127.0.0.1:8772",
+  "package": "output/lg-fridge-refined-20261202/inspection-v1/G646GBB341-web-handoff.zip",
+  "package_sha256": "24913bf7a0ff707ba4b39db89a3f57ab66d281a21d2b82dda65657e315d95144",
+  "model_dropdown_count": 1,
+  "sku": "G646GBB341.AKOR",
+  "three_revision": 160,
+  "actual_UI_steps": 37,
+  "two_clones_independent": true,
+  "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+  "extra_verified": {
+    "selected_profile": "G646_2026_fit_max_guide",
+    "forward_design_mm": 50,
+    "front_protrusion_mm": 70,
+    "projected_front_remainder_mm": 179.52135443383736,
+    "usable_human_aisle_mm": null,
+    "individual_doors": 4,
+    "physical_result": "needs_verification",
+    "input_provenance": "synthetic_design_example"
+  },
+  "console_errors": [],
+  "production_connected": false,
+  "field_verified": false
+}

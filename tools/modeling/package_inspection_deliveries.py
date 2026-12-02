@@ -6,7 +6,7 @@ from inspection_intake import R,read,write,sha
 items=read(R/'docs/modeling/inspection-models.json')['models'];tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=R).decode('utf8').split('\0'));DEST=R.parent/'output/lg-fridge-refined-20261202/inspection-v1';DEST.mkdir(exist_ok=True,parents=True)
 digest=lambda b:hashlib.sha256(b).hexdigest();aggregate_only='--aggregate-only' in sys.argv
 allowed={'.md','.json','.f3d','.step','.blend','.glb','.pdf','.jpg','.png','.html','.svg','.mjs'}
-common=[R/p for p in ['tools/modeling/serve_viewer.py','tools/modeling/viewer/inspection.html','tools/modeling/viewer/inspection-adapter.mjs','tools/modeling/viewer/inspection-engine.mjs','docs/modeling/space-input.schema.json','docs/modeling/space-input-topics.json','docs/modeling/inspection-twelve-cases.json']]
+common=[R/p for p in ['tools/modeling/serve_viewer.py','tools/modeling/viewer/inspection.html','tools/modeling/viewer/inspection-adapter.mjs','tools/modeling/viewer/inspection-engine.mjs','docs/modeling/space-input.schema.json','docs/modeling/space-input-example.json','docs/modeling/space-input-topics.json','docs/modeling/inspection-twelve-cases.json']]
 three=R/'tools/modeling/viewer/node_modules/three';assert read(three/'package.json')['version']=='0.160.0';common += [three/p for p in ['package.json','LICENSE','build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/controls/OrbitControls.js','examples/jsm/utils/BufferGeometryUtils.js','examples/jsm/environments/RoomEnvironment.js']]
 common += [p for p in (R/'docs/modeling/inspection-references').iterdir() if p.is_file() and p.relative_to(R).as_posix() in tracked]
 def model_files(item):
@@ -58,11 +58,14 @@ T876MEE1H1의 선반은 공식1단에 맞춰 앞 선반만 인입하도록 수�
 '''
 def status(it):
  m=R/'models/lg/refrigerators'/it['sku'];manifest=read(m/'metadata/delivery-manifest.json');return dict(sku=it['sku'],revision='inspection-v1',viewer='tools/modeling/viewer/inspection.html?sku='+it['sku'],manifest='models/lg/refrigerators/'+it['sku']+'/metadata/delivery-manifest.json',scores=manifest['scores'],physical_accuracy_percent=None,physical_installation='needs_verification',production_connected=False)
-packages=[]
+only_sku=sys.argv[sys.argv.index('--sku')+1] if '--sku' in sys.argv else None
+packages=read(R/'docs/modeling/inspection-packages.json')['individual_packages'] if only_sku else []
 if not aggregate_only:
  for item in items:
+  if only_sku and item['sku']!=only_sku:continue
   registry=dict(read(R/'docs/modeling/inspection-models.json'),models=[item],canonical_count=1,packaged_selection_only=True);extra={'docs/modeling/inspection-models.json':json.dumps(registry,ensure_ascii=False,indent=2)+'\n','START-HERE-KO.md':text(item),'MODEL-STATUS.json':json.dumps([status(item)],ensure_ascii=False,indent=2)+'\n'}
-  q=make(DEST/(item['model']+'-web-handoff.zip'),model_files(item)+common,extra);q['sku']=item['sku'];write(R/'models/lg/refrigerators'/item['sku']/'qa/inspection-v1/package-manifest.json',q);packages.append({k:v for k,v in q.items() if k!='files'});print('INSPECTION_ZIP',item['sku'],round(q['bytes']/1048576,2),flush=True)
+  q=make(DEST/(item['model']+'-web-handoff.zip'),model_files(item)+common,extra);q['sku']=item['sku'];write(R/'models/lg/refrigerators'/item['sku']/'qa/inspection-v1/package-manifest.json',q);packages=[x for x in packages if x['sku']!=item['sku']];packages.append({k:v for k,v in q.items() if k!='files'});print('INSPECTION_ZIP',item['sku'],round(q['bytes']/1048576,2),flush=True)
+ packages.sort(key=lambda x:next(i for i,v in enumerate(items) if v['sku']==x['sku']))
  write(R/'docs/modeling/inspection-packages.json',dict(date='2026-12-02',revision='inspection-v1',individual_packages=packages,package_count=len(packages)))
 else:packages=read(R/'docs/modeling/inspection-packages.json')['individual_packages']
 files=common+[p for item in items for p in model_files(item)];files += [R/p for p in ['docs/modeling/README.md','docs/modeling/progress.json','docs/modeling/NEXT.md','docs/modeling/priority-20261202.json','docs/modeling/inspection-models.json','docs/modeling/inspection-delivery-summary.json','docs/modeling/inspection-viewer-review.json','docs/modeling/inspection-regressions.json']]

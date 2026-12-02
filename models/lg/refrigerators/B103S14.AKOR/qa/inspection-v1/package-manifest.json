@@ -1,0 +1,563 @@
+{
+  "package": "output/lg-fridge-refined-20261202/inspection-v1/B103S14-web-handoff.zip",
+  "bytes": 28331364,
+  "sha256": "2c8a3d384a9809c0a54c3f401804747d49de12d8e68b4e9974c8e88b958c474a",
+  "entries": 111,
+  "all_entries_verified": true,
+  "baseline_and_v2_sources_and_old_interactive_not_duplicated": true,
+  "three_revision": 160,
+  "ZIP_committed_to_Git": false,
+  "files": [
+    {
+      "path": "docs/modeling/inspection-references/hinge-principle.html",
+      "bytes": 303207,
+      "sha256": "3be45bafe3797de34f6213640b68b4192e7286bcde8dd5aa1433d61734b269f4"
+    },
+    {
+      "path": "docs/modeling/inspection-references/installation-guide.html",
+      "bytes": 1276900,
+      "sha256": "2679f772e0e409c21a351b8c12d436d043786b8790f6b7b2fafc4f72bf9f0be2"
+    },
+    {
+      "path": "docs/modeling/inspection-references/integrated-example.pdf",
+      "bytes": 1549435,
+      "sha256": "bc81c01191e93b015a9c95a0de9943aa631a7f3ccc96004b14a390f0ab608d23"
+    },
+    {
+      "path": "docs/modeling/inspection-references/sources.json",
+      "bytes": 2156,
+      "sha256": "4a3a8eb3d7d591ae72bbf9038c4c476054f5010184712b2a5bdfaf91a26c6a4f"
+    },
+    {
+      "path": "docs/modeling/inspection-references/type-comparison.html",
+      "bytes": 270750,
+      "sha256": "86807dacbc1505a29e2acbdb43022c29f5926583695ab1f625e0f0e959cf06a6"
+    },
+    {
+      "path": "docs/modeling/inspection-twelve-cases.json",
+      "bytes": 6066,
+      "sha256": "eb6f37489f753fef187740903230a6b7efb9191771f487c606e3d589cbeb9c72"
+    },
+    {
+      "path": "docs/modeling/space-input-example.json",
+      "bytes": 1900,
+      "sha256": "f9d5f2d0b58216cdf4febde46b35c39804ae74bc1b4e4fdcd85ec60ea04d8864"
+    },
+    {
+      "path": "docs/modeling/space-input-topics.json",
+      "bytes": 1804,
+      "sha256": "f2da9168df6b10021dc2f9dca4725b30ed864dc01c52e874919f9e5cc27a6cc8"
+    },
+    {
+      "path": "docs/modeling/space-input.schema.json",
+      "bytes": 27059,
+      "sha256": "177dd3b8125320c5d16de99a5c9ed60bc62be48bc5eb3f85c06677cc9937df1d"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/integration/b103-controller.mjs",
+      "bytes": 1805,
+      "sha256": "bb09dd9f14991dc81975481d082131e73742e694d3036518f880baf5d3ffdc70"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/integration/INSPECTION-KO.md",
+      "bytes": 5063,
+      "sha256": "6a7948157b3c5810e9d0768e9693ee36a5941777f6b815680de18fc8028294fb"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/delivery-manifest.json",
+      "bytes": 2155,
+      "sha256": "f49f91032fd0c82c3047b0cb422fc8e562b381398fc8370c3778a2d0b81adba7"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/inspection-contract.json",
+      "bytes": 4282,
+      "sha256": "5f7f5445d52a8cd1317bc21278e061baa880dcf9adc8baf9b41fa7306cded0a2"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/inspection-scenes.json",
+      "bytes": 26731,
+      "sha256": "512d2e2ed176c91355e68942105584378596d493efd4ef1bff3b6039d7e6c0c0"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/inspection-shapes.json",
+      "bytes": 152357,
+      "sha256": "c03697b927b96d7e6c45f6b28df1f05083d050d3099c96e82fd3aa57fa28e64e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/inspection-values.json",
+      "bytes": 7263,
+      "sha256": "706bc1493e40602f4d1ad49c6f9194ace335e89f95d3c3b9193cd3bcfebc9b5a"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/installation-policy.json",
+      "bytes": 759,
+      "sha256": "eb230a51fe9b93b5e033adfde7fd7e9f9835bb84a88191ac7d75dad78708a112"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/lineage.json",
+      "bytes": 1319,
+      "sha256": "1b9f582baa321eac0296aa0542cad534ccfed3ffeff3c1e7340c3a6884dba1ed"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/materials.json",
+      "bytes": 1941,
+      "sha256": "628c2ca8732f8166da816c69c62ba781efb2bd7935b683c112e4b2563ddd5cae"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/parts-motion.json",
+      "bytes": 198509,
+      "sha256": "77c102f69e54edc5e6392379c9bc064b1f3e40480a7617fa26d52d31f9b58614"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/metadata/unconfirmed.json",
+      "bytes": 593,
+      "sha256": "c6859087abd380d97699d7aa85ae1a74fde667b7a0b8b0460c1de700741a16f5"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/baseline-blend.json",
+      "bytes": 4449,
+      "sha256": "203d959e410a6dfdd0fa58e18439c4ab091840058f2fc0014451f6ddae628e02"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/baseline-cad.json",
+      "bytes": 3796,
+      "sha256": "7d2633c812b59a21771d9d86d3edf37f01e0c51df41655772b1b6f9af51971bb"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/basket-detail.png",
+      "bytes": 399387,
+      "sha256": "71dadc225e2a041cf3c1225cadce648c7a1235c29865f2d8401ca65568a83c97"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/blend-reopen.json",
+      "bytes": 331,
+      "sha256": "b78cacb284c1e86e491535a8577277bb1609dab8d712ed4e9173d5e723b4fb42"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/browser-blocker.json",
+      "bytes": 565,
+      "sha256": "470933feee8f29e8c5e1c4252bf1a5f585d39fada766f8ec1cb53804c543df89"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/cad-revision.json",
+      "bytes": 458,
+      "sha256": "7fff469de0200290c5a8d4e14b75e8f964c9ac63b75fc377d5897209a6f4e63e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/checklist.json",
+      "bytes": 16914,
+      "sha256": "0fa0f998ac716ab0f3a42e677392f7866b94a25a79346df86aa88f0e4087df6f"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/clearance-review.json",
+      "bytes": 1623,
+      "sha256": "083f1deee4f156a2a0ca457f89e2696553814d72d45c5d55695ecc708b0940f2"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/closed-file-check.json",
+      "bytes": 571,
+      "sha256": "004842bf7ddf93bd170428c727e4e2b2788978e864c33a3c3b58d487ba1f2b2d"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/closed-front.png",
+      "bytes": 323602,
+      "sha256": "a112aea63fdddd3f7f734afd42d734ad84f019e964fdc3b02aca58ac324c91d2"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/closed-render-config.json",
+      "bytes": 567,
+      "sha256": "dc6e1752ad8556a08ae44aa6469d3c10c5432f56b8bf64fa62c784fa3c4af83c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/closed-side.png",
+      "bytes": 336220,
+      "sha256": "1c2fb4fe627bc1e6aec917f983b8102de276eb2dbe85259c1f63c635cecf2de2"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/closed-threequarter.png",
+      "bytes": 347204,
+      "sha256": "fb33f4323b74e410bfa73a6d57d1038dc8da351c18d24fe99a8db30d6ca90b7a"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/cooling-detail.png",
+      "bytes": 393514,
+      "sha256": "7a8bbc846776e0abace897d6e618dd69c05224b24f2d15c9637b6b3df14055a0"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/delivery-audit.json",
+      "bytes": 1060,
+      "sha256": "715ed80f67751919db8cf32d68253e57f9c215fb2b00394738ca9f43f65fc270"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/detail-render-config.json",
+      "bytes": 548,
+      "sha256": "cbead6d89ee43fc8ca947e452d8f18921cf9c7a90647e2560c2644b736807f9e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/fusion-reopen.json",
+      "bytes": 395,
+      "sha256": "796d0ed92e0105d6f74d349b6500840d40c2c59d254b449760c84fab2e5b5e4b"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/http-dependencies.json",
+      "bytes": 2460,
+      "sha256": "2ec36548829cb3fffd68e35366d77af069fdd1efc84f1360bac320508b45cf08"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/before.json",
+      "bytes": 1169,
+      "sha256": "b06f3d54abdaf7fa53e92bb07ef3b15a03f68f7be801cb0ebff70eb4cf3a0691"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/blend-source.json",
+      "bytes": 716,
+      "sha256": "a606407458e4d4a5b6c95219fe27035b22027c523047e82426862e9b78638628"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/delta-review.json",
+      "bytes": 1828,
+      "sha256": "84774b4538b46568315c27bc7fc3324c791b670f2854368b63bb8b777056800c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/fusion-source.json",
+      "bytes": 618,
+      "sha256": "e0e09b115c9cb3d9ae2bc4239ccbff06b329594dbfc221852f19761fefa92b9c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/manual-topic-index.json",
+      "bytes": 6257,
+      "sha256": "84444dcc110203c329f82e709abcd50c489382ed97f812b253595aa555015302"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/previous-delivery-manifest.json",
+      "bytes": 1810,
+      "sha256": "128e8b180a253c650a07f708125c7e3fcfc13139d87d19cf3e1f5231eafcecf7"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/regression.json",
+      "bytes": 26927,
+      "sha256": "33364c6072f315df3173d40e706528fe941dba4d8139c34893ab73041dd7d010"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/viewer-review.json",
+      "bytes": 1036,
+      "sha256": "c4dc847a001a34fa87144083a8562b2551f1ac0f2f8ae3c2b0934399db4be75f"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/inspection-v1/visual-continuity.json",
+      "bytes": 473,
+      "sha256": "a1057fe57015d0a8f4c636d3de3fdeb928014853bbff7ae50fc266067c3eb9dc"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/motion-regression.json",
+      "bytes": 898,
+      "sha256": "71d617b28e23775879e0b94e8971cb9a38205688d78f542702f24674d940edd0"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/open-file-check.json",
+      "bytes": 413,
+      "sha256": "86f3d80cb86b263db4ed35023b8eabfbe2fd93e2276b257865cc1b35c250864a"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/open-front.png",
+      "bytes": 358984,
+      "sha256": "7c2d58208ebbf2b6341fcca1a154b3879d58b457e3f466e63f8b7ba0d785ddbf"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/open-render-config.json",
+      "bytes": 541,
+      "sha256": "beaf67134f70f7dcae2bb9c4217950ee9260b99f748f0d4cce9811273bb6dd4c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/open-threequarter.png",
+      "bytes": 384533,
+      "sha256": "565d713cd8ec00ef92805e8f0c109b2e0e041a32b3b27004894ba790269fc6de"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/revision-scope.json",
+      "bytes": 351,
+      "sha256": "881b83134c4fccf2b3d0a2f574dac4e4eee196e63b0a22d5ff385b9c2540312c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/qa/viewer-review.json",
+      "bytes": 1495,
+      "sha256": "d21cd17107c87726e9fa839140cddd7c7239fbc51d82fddbc02cf185427035f4"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/README-KO.md",
+      "bytes": 2102,
+      "sha256": "8a24fefa3d2cd2d149f7c2e94d8937be0ad5109e9ae2e423c556a12ff20847f9"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/baseline-metadata.json",
+      "bytes": 17005,
+      "sha256": "92984445dab7fc4cac48b1e114e0edf5bba6b947e4ac944a1cb65d3c8da667c3"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/00_medium-interior01.jpg",
+      "bytes": 19192,
+      "sha256": "860ad16900d6221a30d3bfab8ad41351591eb774674f23c964efce95832bd582"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/01_medium-interior02.jpg",
+      "bytes": 19192,
+      "sha256": "860ad16900d6221a30d3bfab8ad41351591eb774674f23c964efce95832bd582"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/02_medium01.jpg",
+      "bytes": 7836,
+      "sha256": "827b8abf3ec7a77efd51d8862ef99b142f99706a632726ef3caa08977dbc8424"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/03_medium02.jpg",
+      "bytes": 11098,
+      "sha256": "5b1c40a5ec066b730b9962b985bb192c89c28e549fd4450a0edc2ce48648c7f8"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/04_medium03.jpg",
+      "bytes": 9804,
+      "sha256": "e30bd50428dfcd6c8510617a84806c6463daedef809ce93b339187e95df58607"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/05_medium04.jpg",
+      "bytes": 15740,
+      "sha256": "016886c2e38504eeed3ea70a0c8611bf590d03388906d2626273eca086b356a4"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/06_medium05.jpg",
+      "bytes": 18046,
+      "sha256": "21f4b765700fe26110662e1e5ca2784787eeb87feec26822f21a5518b8a63d32"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/07_medium06.jpg",
+      "bytes": 46628,
+      "sha256": "e88e4d7ae52d78a276e19e14f7a390ac7c842fd8ff8d18de2167fefdfc72fd5e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/gallery/08_b103s14.akor_2p.jpg",
+      "bytes": 10282,
+      "sha256": "984f3a601b458271e3fa44c8ff1ac98eeca5ae2f9273c6d946383ad768df3483"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/inspection-v1/official-product.json",
+      "bytes": 4499,
+      "sha256": "9259dff01b6b6c600c91af5ffe10d0333991cd16ee977c2d90eb9b256940d2d6"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/intake-reference-index.json",
+      "bytes": 8415,
+      "sha256": "b733b2b0afde4f08e08a642e6ee045303fa595653f580a147009d2eee0ea1dcc"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf",
+      "bytes": 2978396,
+      "sha256": "c533a0d9ddbd3d54fac3182826935beb25eec3a32ad67be59f2e9f70f7ae1494"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/MZtKFUFDpyYUOg55iw.pdf",
+      "bytes": 3213842,
+      "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00023046_r5/adjusting_the_levelling_leg_01.svg",
+      "bytes": 453042,
+      "sha256": "c6b8560bc7684e15699a59c1227c159809fe14debeaea99047663b28bb889510"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060407_r4/dimensions_01.svg",
+      "bytes": 342500,
+      "sha256": "598515f87ebafe272770af97fc98dcf848eea54f859a0c3cef4527b4cc0ff878"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060507_r2/exterior_interior_01.svg",
+      "bytes": 419045,
+      "sha256": "636f611655ada6eaf806da71683c7793e1acf0a7f2f60ad4ca952f930839a8a7"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060517_r4/adjusting_temperature_01.svg",
+      "bytes": 420661,
+      "sha256": "b88dd0c79aa420213b3bdc701b3d67e864056b3ae322e34dcb81119251513b8c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060519_r3/defrosting_01.svg",
+      "bytes": 420427,
+      "sha256": "32b26e0a25ec11e182270af5a1a728d1522e0c1e9c322ed44aed2029f384c0a1"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060520_r2/using_ice_maker_01.svg",
+      "bytes": 315477,
+      "sha256": "1ce61082042c35281eb1f062a25c7c87f7b2dc1fd6bcfa9eafecf60fdcbb2734"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060520_r2/using_ice_maker_02.svg",
+      "bytes": 334927,
+      "sha256": "79c1c6d23cce0d87214f45e39eeb8b96f8594c8da4e1cd834a863fd2765afe1c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060524_r2/accessories_01.svg",
+      "bytes": 290348,
+      "sha256": "1a36a6b99c81d94e549780c28bff1ff6e5b5e6e916e788eeb094d4246134f8fc"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/res/fig/t_00060524_r2/accessories_02.svg",
+      "bytes": 300026,
+      "sha256": "98d715f9fad12eb55aaa444b6592c0cdc16d58ba788b806c5d88effc0e1eced1"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_10.html",
+      "bytes": 2321,
+      "sha256": "7600ae701a80a9587c4cdd8297eebc70722f038609702d09d24828e9a03a406c"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_11.html",
+      "bytes": 1364,
+      "sha256": "ce3ba6fe39534540ed73e5b815a9136e96dfff6a7a0e2a7560c3a6362a80f566"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_14.html",
+      "bytes": 1782,
+      "sha256": "ecf3b21b1ccf500d8191b50c3be96cacabe7ab98f1a6fb34046b33c3acce5e46"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_15.html",
+      "bytes": 2414,
+      "sha256": "ceeb7306cfce7b47945844e9c4ea1f85ea50127690fac0b6aa17d0f44bb81b44"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_16.html",
+      "bytes": 2164,
+      "sha256": "b44c0269a9eb7eeed6d11a0e964b253546acb9482b5ad87ddfeb1b7187095aa5"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_21.html",
+      "bytes": 3251,
+      "sha256": "2aa1d97ad98096fc2bdce1aaeea71acdc5480c81e78b588ee48d67abc12c4f29"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_22.html",
+      "bytes": 2855,
+      "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/manual/online/topics/topic_24.html",
+      "bytes": 1273,
+      "sha256": "0af62c0d338b8775945ffc3131772d31ab4bd9f856d41aa4878d16bec7b5c6da"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/REVIEW-KO.md",
+      "bytes": 2001,
+      "sha256": "906329aa73dfe3babd899828939c786993afefffd896e919eb039fa3c8b84530"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/references/sources.json",
+      "bytes": 11555,
+      "sha256": "db2890bd71c38a460445a873ecb37453a2b20cab8006dd2a8f50c4bfece0bea3"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/source/v3/B103S14-v3.blend",
+      "bytes": 4148577,
+      "sha256": "c10e6343efee91fbddd5586feb4ecaf9935e1c7a62b7f3397ecf06273f8eaa73"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/source/v3/B103S14-v3.f3d",
+      "bytes": 2082045,
+      "sha256": "233461ccb85ecd412cf461b509042e9c9d3b26bd71ae8b2b24353945b6302e65"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/source/v3/B103S14-v3.step",
+      "bytes": 3677056,
+      "sha256": "f62f245269177ab031eff1ab85c610f2571006dac3e894afebe626aa5366910f"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/source/v3/README-KO.md",
+      "bytes": 1000,
+      "sha256": "1cb9d494b3e04a55c91502f0e2ac4d8c21c6fa64b046d8758706363c3145c93e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/web/B103S14-closed.glb",
+      "bytes": 5414944,
+      "sha256": "0e09aee49b02ff0b8e2a8f8d07b458e2c5a28e7837c67fb683e370e002d5457e"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/web/B103S14-inspection.glb",
+      "bytes": 5417148,
+      "sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54"
+    },
+    {
+      "path": "models/lg/refrigerators/B103S14.AKOR/web/B103S14-open.glb",
+      "bytes": 5415004,
+      "sha256": "b8fe802aaca3943408fdf3ebace4ea426cceaf4b9c25eac6ca70f157b7d43344"
+    },
+    {
+      "path": "tools/modeling/serve_viewer.py",
+      "bytes": 1172,
+      "sha256": "e67952074914f09e709a9033f1bc3de163af0af0b813ca61859d5f314de7e239"
+    },
+    {
+      "path": "tools/modeling/viewer/inspection-adapter.mjs",
+      "bytes": 1024,
+      "sha256": "7181de72313035ed70fff5a0b1cd6c2d6a407169972a50f3723acf6e5b43b512"
+    },
+    {
+      "path": "tools/modeling/viewer/inspection-engine.mjs",
+      "bytes": 15839,
+      "sha256": "e1896cbfc5a19d780159f0a97607d2a1fac03c7d4bdaaa80a18f45e5170e5f1f"
+    },
+    {
+      "path": "tools/modeling/viewer/inspection.html",
+      "bytes": 24528,
+      "sha256": "07fc7a1818c75dc07b8908c24a24caddde77a1a78c26aedc60231b170a0627b1"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/build/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "bytes": 29868,
+      "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3735,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31906,
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "tools/modeling/viewer/node_modules/three/package.json",
+      "bytes": 3997,
+      "sha256": "f0392af130d7a636b1ebf086509ae2d71d69a3d89e93b2e081c1b556b94dc266"
+    },
+    {
+      "path": "docs/modeling/inspection-models.json",
+      "bytes": 7052,
+      "sha256": "83ff8fbbe212b5fa4c780a31ba648d556cd82c1079978310fb352485aeec2fa4"
+    },
+    {
+      "path": "START-HERE-KO.md",
+      "bytes": 2342,
+      "sha256": "95c90f14af3734aea9573b569a47f3401742afbcf73639514492f5a6889e6dbe"
+    },
+    {
+      "path": "MODEL-STATUS.json",
+      "bytes": 434,
+      "sha256": "c5b975363e5cf796ed0ea810603b3d488e860bdae5ae367639a8b0ef8189c4b7"
+    }
+  ],
+  "sku": "B103S14.AKOR"
+}
