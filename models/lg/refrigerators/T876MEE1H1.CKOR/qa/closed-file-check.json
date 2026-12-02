@@ -1,14 +1,14 @@
 {
   "passed": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "full_photo_reconstruction",
   "three_revision": 160,
-  "asset_sha256": "2a411a896b9f8e415724ed6aaf42898958ff0208b2c16dc74354054023866af8",
-  "mesh_count": 42,
-  "shared_parts_checked": 40,
+  "asset_sha256": "ba7bca2d20cbddd2a146ba78f4278ba1d66d37e4319262ac40410830135cd076",
+  "mesh_count": 281,
+  "shared_parts_checked": 276,
   "closed_whd_m": [
-    0.9140000343322754,
-    1.787000060081482,
-    0.9180000424385071
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
   ],
   "hollow_case_rays": [
     {

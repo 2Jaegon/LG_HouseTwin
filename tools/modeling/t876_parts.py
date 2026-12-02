@@ -5,6 +5,8 @@ from pathlib import Path
 import json,math
 R=Path(__file__).resolve().parents[2];SKU='T876MEE1H1.CKOR';MODEL='T876MEE1H1';M=R/'models/lg/refrigerators'/SKU
 BASE={p['name']:[p['lo'],p['hi']] for p in json.loads((M/'qa/baseline-cad.json').read_text('utf8'))['bodies']}
+for id in BASE:
+ if id.endswith('DoorBack'):BASE[id][1][1]=-360
 PARTS=[];DOORS={};DRAWERS={};CUTS={'BodyCaseReused':[[[-418,-500,874],[418,418,1740]],[[-418,-500,48],[-12,418,789]],[[12,-500,48],[418,418,789]]]}
 for side,sign in [('left',-1),('right',1)]:
  prefix=side.title();x0,x1=(-455,-5) if sign<0 else (5,455)
@@ -60,12 +62,12 @@ bin('fresh_tray',-380,-190,-170,150,1388,65,None);add('fresh_tray_handle',[-380,
 # Inner full-door carrier and outer MagicSpace face are distinct on the right.
 for side,sign in [('left',-1),('right',1)]:
  x0,x1=(-448,-14) if sign<0 else (14,448);main='door_upper_'+side;lower='door_lower_'+side
- if side=='right':ring('magic_carrier',x0,x1,887,1742,-412,-339,18,'liner',main);ring('magic_outer_back',x0,x1,870,1776,-417,-410,8,'liner','door_magic_right')
- else:add('upper_left_door_liner',[x0,-349,886],[x1,-338,1742],'liner',main,.8)
- add('lower_'+side+'_door_liner',[x0,-349,45],[x1,-338,788],'liner',lower,.8)
+ if side=='right':ring('magic_carrier',x0,x1,887,1742,-412,-355,18,'liner',main);ring('magic_outer_back',x0,x1,870,1776,-417,-410,8,'liner','door_magic_right')
+ else:add('upper_left_door_liner',[x0,-359,886],[x1,-355,1738],'liner',main,.8)
+ add('lower_'+side+'_door_liner',[x0,-359,45],[x1,-355,788],'liner',lower,.8)
  bx0,bx1=(-401,-42) if sign<0 else (42,401)
  for i,(z,h) in enumerate([(930,100),(1280,110),(1570,105)]):bin('basket_upper_'+side+'_'+str(i+1),bx0,bx1,-339,-235,z,h,main)
- for i,(z,h) in enumerate([(75,85),(331,85),(584,85)]):bin('basket_lower_'+side+'_'+str(i+1),bx0,bx1,-333,-241,z,h,lower)
+ for i,(z,h) in enumerate([(75,85),(331,85),(584,85)]):bin('basket_lower_'+side+'_'+str(i+1),bx0 if side=='left' else 78,bx1 if side=='right' else -78,-333,-241,z,h,lower)
 ring('magic_inner_seal',30,430,895,1735,-416,-412,4,'gasket','door_upper_right')
 add('mullion_white',[-15,-350,889],[-5,-334,1735],'liner','mullion_fold')
 add('mullion_rubber',[-18,-353,889],[-15,-334,1735],'gasket','mullion_fold')

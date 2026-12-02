@@ -1,0 +1,326 @@
+{
+  "passed": true,
+  "source_sha256": "59dbed3b1f2608e389096c851b0577d04ad3451d1d2067598906ef1819651242",
+  "samples": [
+    {
+      "door": "door_upper_left",
+      "deg": 0,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 1,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 3,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 5,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 10,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 15,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 30,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 60,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 90,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_left",
+      "deg": 135,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 0,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 1,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 3,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 5,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 10,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 15,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 30,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 60,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 90,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 110,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_left",
+      "deg": 135,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 0,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 1,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 3,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 5,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 10,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 15,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 30,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 60,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 90,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_upper_right",
+      "deg": 135,
+      "moving_parts": 35,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 0,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 1,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 3,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 5,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 10,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 15,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 30,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 60,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 90,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 110,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_lower_right",
+      "deg": 135,
+      "moving_parts": 22,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 0,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 1,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 3,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 5,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 10,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 15,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 30,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 60,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 90,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 100,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    },
+    {
+      "door": "door_magic_right",
+      "deg": 110,
+      "moving_parts": 7,
+      "fixed_parts": 61
+    }
+  ],
+  "surface_crossings": [],
+  "scope": "Selected visible body/liner/shelf panels versus door/attached storage at sampled independent angles; excludes compressible seals/small hinge contacts/service removal/site installation. Not factory linkage certification."
+}

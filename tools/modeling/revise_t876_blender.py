@@ -4,7 +4,7 @@ import sys,bpy,json,math
 from mathutils import Vector
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 import t876_parts as S
-from blender_fridge_parts import material,box,subtract,parent_keep,detail
+from blender_fridge_parts import material,box,subtract,parent_keep,detail,fit_existing
 M=S.M;exterior='--exterior' in sys.argv;parts=[p for p in S.PARTS if not exterior or p.get('scope')=='exterior']
 bpy.ops.wm.open_mainfile(filepath=str(M/'source/baseline/T87-magic.blend'))
 for o in list(bpy.data.objects):
@@ -12,7 +12,7 @@ for o in list(bpy.data.objects):
 mats={k:material('T876_'+k,v) for k,v in S.MATERIALS.items()}
 mats['light'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.9,.97,1,1);mats['light'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=2
 for id in S.BASE:
- o=bpy.data.objects[id];o.data.materials.clear();o.data.materials.append(mats[S.base_material(id)]);o['retained_b91_original']=True
+ o=bpy.data.objects[id];fit_existing(o,*S.BASE[id]);o.data.materials.clear();o.data.materials.append(mats[S.base_material(id)]);o['retained_b91_original']=True
 for id,cuts in S.CUTS.items():
  for a,b in cuts:subtract(bpy.data.objects[id],box('TEMP_CUT',a,b))
 for id,d in S.DOORS.items():

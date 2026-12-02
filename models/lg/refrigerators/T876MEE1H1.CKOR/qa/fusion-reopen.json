@@ -1,11 +1,11 @@
 {
   "passed": true,
-  "stage": "closed_exterior_WIP",
-  "shared_parts_checked": 40,
+  "stage": "full_photo_reconstruction",
+  "shared_parts_checked": 276,
   "bounds_tolerance_mm": 0.05,
   "parameter_edit_revert": true,
   "timeline_issues": [],
-  "source_sha256": "615fcfaf49ca8b242b25b66ed6bb5a878175f2b4eef8bfd385ea9b03206da9c4",
-  "step_sha256": "b1a5891dbe7ef76df324365f09bf73c1faee6fcbe5fa781c257137ed6057c327",
+  "source_sha256": "524f933014ea751c8a57f399ef3234ee019d39fe77b3f07029544b6f38fb4d45",
+  "step_sha256": "ddcc5109dd7358e197835b3a2793eabe1abd126915906d8b3a3df7b0a79a36fd",
   "source_overwritten": false
 }

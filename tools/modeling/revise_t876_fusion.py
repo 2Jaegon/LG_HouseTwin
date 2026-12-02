@@ -8,6 +8,14 @@ def run(context):
  M=S.M;exterior=JOB.get('exterior',False);parts=[p for p in S.PARTS if not exterior or p.get('scope')=='exterior'];app=adsk.core.Application.get();app.importManager.importToNewDocument(app.importManager.createFusionArchiveImportOptions(str(M/'source/baseline/T87-magic.f3d')));d=adsk.fusion.Design.cast(app.activeProduct);root=d.rootComponent
  bodies={b.name:b for c in [root,*[o.component for o in root.allOccurrences]] for b in c.bRepBodies};assert set(bodies)==set(S.BASE);history=d.timeline.count
  def state(stage,n=0):(R/'tmp/priority-20261202/t876-cad-state.json').write_text(json.dumps(dict(stage=stage,processed=n,total=len(parts),time=time.time())),'utf8')
+
+ for id,(lo,hi) in S.BASE.items():
+  body=bodies[id];c=body.parentComponent;bb=body.boundingBox;a=[v*10 for v in [bb.minPoint.x,bb.minPoint.y,bb.minPoint.z]];b=[v*10 for v in [bb.maxPoint.x,bb.maxPoint.y,bb.maxPoint.z]];ratios=[(hi[i]-lo[i])/(b[i]-a[i]) for i in range(3)];items=adsk.core.ObjectCollection.create();items.add(body)
+  if max(abs(v-1) for v in ratios)>1e-7:
+   inp=c.features.scaleFeatures.createInput(items,c.originConstructionPoint,adsk.core.ValueInput.createByReal(1));assert inp.setToNonUniform(*[adsk.core.ValueInput.createByReal(v) for v in ratios]);c.features.scaleFeatures.add(inp).name='T876_inner_back_clearance_'+id
+  offset=[(lo[i]-a[i]*ratios[i])/10 for i in range(3)]
+  if max(abs(v) for v in offset)>1e-8:
+   tr=adsk.core.Matrix3D.create();tr.translation=adsk.core.Vector3D.create(*offset);inp=c.features.moveFeatures.createInput2(items);inp.defineAsFreeMove(tr);c.features.moveFeatures.add(inp).name='T876_back_placement_'+id
  state('cutting original case/door portals')
  def cut(body,id,a,b):
   c=body.parentComponent;inp=c.constructionPlanes.createInput();inp.setByOffset(c.xYConstructionPlane,adsk.core.ValueInput.createByReal(a[2]/10));plane=c.constructionPlanes.add(inp);sk=c.sketches.add(plane);sk.sketchCurves.sketchLines.addTwoPointRectangle(adsk.core.Point3D.create(a[0]/10,a[1]/10,0),adsk.core.Point3D.create(b[0]/10,b[1]/10,0));inp=c.features.extrudeFeatures.createInput(sk.profiles.item(0),adsk.fusion.FeatureOperations.CutFeatureOperation);inp.setDistanceExtent(False,adsk.core.ValueInput.createByReal((b[2]-a[2])/10));inp.participantBodies=[body];feat=c.features.extrudeFeatures.add(inp);feat.name=id;plane.isLightBulbOn=False;sk.isVisible=False

@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "stage": "full_photo_reconstruction",
+  "three_revision": 160,
+  "asset_sha256": "ec2541221e9496a668c7dcbc7c07ec1f9e0900369a1797e3f48dce6a306eae90",
+  "mesh_count": 281,
+  "shared_parts_checked": 276,
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.7869999408721924,
+    0.9179999828338623
+  ],
+  "hollow_case_rays": [
+    {
+      "x": 0,
+      "y": 1.3,
+      "first_case_z": -0.4179999828338623
+    },
+    {
+      "x": -0.2,
+      "y": 0.4,
+      "first_case_z": -0.4179999828338623
+    },
+    {
+      "x": 0.2,
+      "y": 0.4,
+      "first_case_z": -0.4179999828338623
+    }
+  ],
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false,
+  "animation_clips": 16,
+  "door_clips_checked": [
+    "door_upper_left",
+    "door_lower_left",
+    "door_upper_right",
+    "door_lower_right",
+    "door_magic_right"
+  ],
+  "drawers_checked": 8,
+  "all_clips_start_at_zero": true,
+  "repeated_clamps": true,
+  "nested_magicspace_verified": true,
+  "independent_instances": true,
+  "root_yaw_placement_preserved": true,
+  "folding_shelf_controller_verified": true,
+  "controller_sha256": "2f0e7bb306cb2ef48175047475db66a9e7969c70594d25d1b302df653ffffe0e"
+}
