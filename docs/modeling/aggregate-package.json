@@ -1,8 +1,8 @@
 {
   "package": "output/lg-fridge-refined-20261202/LG-fridges-all-handoff-20261202.zip",
-  "bytes": 239885746,
-  "sha256": "107346eda37e6985943389ab7e2b1e14814357bf65b8d66d32c5aef24501740d",
-  "model_count": 10,
+  "bytes": 265725887,
+  "sha256": "f0e55ed4ffca349eed4d3daac9aa695414ba3a4c6c9e0c4ec1a6145996289854",
+  "model_count": 11,
   "models": [
     {
       "sku": "G646GBB341.AKOR",
@@ -165,12 +165,27 @@
       ],
       "developer_path": "models/lg/refrigerators/D646GBB041.CKOR/integration/",
       "viewer": "tools/modeling/viewer/d646.html"
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "status": "G031_web_handoff_complete_with_evidence_gated_physical_limits",
+      "delivery_complete": true,
+      "closed_score": 93.125,
+      "open_score": 91.25,
+      "physical_accuracy_percent": null,
+      "remaining": [
+        "Exact G646GBB031.AKOR upper/lower hinge trajectory and maximum side projection require model-specific drawing or measured top-view evidence",
+        "Independent freezer maximum opening angle and actual drawer travel/removal clearance unconfirmed; software110 and170/200/260mm remain temporary",
+        "Production HouseTwin installation integration is not present in this repository"
+      ],
+      "developer_path": "models/lg/refrigerators/G646GBB031.AKOR/integration/",
+      "viewer": "tools/modeling/viewer/g031.html"
     }
   ],
-  "entries": 842,
+  "entries": 945,
   "all_entries_verified": true,
   "current_repo_files_not_nested_old_ZIPs": true,
   "baseline_cache_auto_backup_excluded": true,
   "ZIP_committed_to_Git": false,
-  "git_HEAD_at_packaging": "0a423f8a1199cfabe5686d63528818a68bab6043"
+  "git_HEAD_at_packaging": "f190773ebce4d54b253e7aabfd28866397b95176"
 }

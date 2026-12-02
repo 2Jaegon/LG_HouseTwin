@@ -1,0 +1,25 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "door_and_drawer_sweep": "needs_verification",
+  "overall": "needs_verification",
+  "physical_sweep_verified": false,
+  "visualization_must_not_approve_or_reject_installation": true,
+  "closed_body_separate": true,
+  "cabinet_positions": [
+    "behind",
+    "aligned",
+    "protruding"
+  ],
+  "separate_profiles": [
+    "manual_general",
+    "fit_max_single"
+  ],
+  "evidence": "metadata/evidence-ledger.json",
+  "implementation": "integration/g031-installation.mjs",
+  "required_measurements": [
+    "G646GBB031.AKOR upper/lower hinge plan or measured top-view video",
+    "Independent freezer maximum angle",
+    "Maximum lateral door/handle projection and entire physical sweep",
+    "Measured drawer travel and removal clearance"
+  ]
+}

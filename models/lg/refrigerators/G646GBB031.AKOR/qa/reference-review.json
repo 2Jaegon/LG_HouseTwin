@@ -1,0 +1,450 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "reviewed": "2026-12-02",
+  "frozen_criteria_sha256": "8951e4fab62219650c1136cfd38bac1bca54f9ed5e3901e02a4664048575385e",
+  "denominators": {
+    "closed": 100,
+    "open": 100
+  },
+  "scores": {
+    "closed": 93.125,
+    "open": 91.25
+  },
+  "physical_accuracy_percent": null,
+  "manual_visual_review": true,
+  "observed_views": [
+    "closed-front",
+    "closed-side",
+    "closed-threequarter",
+    "open-front",
+    "open-threequarter",
+    "freezer-detail",
+    "upper-detail",
+    "top-110",
+    "actual r160 front closed/open and independent32-step sequence"
+  ],
+  "criteria": [
+    {
+      "id": "closed_1_1",
+      "state": "closed",
+      "criterion": "914mm width",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_1_2",
+      "state": "closed",
+      "criterion": "1860mm height",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_1_3",
+      "state": "closed",
+      "criterion": "709mm total versus698mm handleless depth",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_1_4",
+      "state": "closed",
+      "criterion": "Slim Fit & Max silhouette",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_2_1",
+      "state": "closed",
+      "criterion": "Four opaque glass door panels and center seams",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_2_2",
+      "state": "closed",
+      "criterion": "Own G646 guide42mm split/lower860mm datum",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_2_3",
+      "state": "closed",
+      "criterion": "Individual hidden pocket grips",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 0.5,
+      "assessment": "Individual pocket grips reproduce the recess and follow each door; exact hidden molding not measured."
+    },
+    {
+      "id": "closed_2_4",
+      "state": "closed",
+      "criterion": "Feet/rear handles/top hardware retained",
+      "weight": 7.5,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_3_1",
+      "state": "closed",
+      "criterion": "Thin glass skin and dark frame",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_3_2",
+      "state": "closed",
+      "criterion": "Case/top covers match own photos",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_3_3",
+      "state": "closed",
+      "criterion": "No KnockOn/MagicSpace aperture",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_3_4",
+      "state": "closed",
+      "criterion": "Closed exterior datum consistency",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_4_1",
+      "state": "closed",
+      "criterion": "Beige glass photo tone",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 0.5,
+      "assessment": "Warm off-white/beige tone approximated from official photos; no calibrated color measurement."
+    },
+    {
+      "id": "closed_4_2",
+      "state": "closed",
+      "criterion": "Gloss coat versus dark rough case",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_4_3",
+      "state": "closed",
+      "criterion": "Grip/gasket contrast",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "closed_4_4",
+      "state": "closed",
+      "criterion": "Separated metal highlights",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/01_medium01.jpg",
+        "references/gallery/02_medium02.jpg",
+        "references/gallery/09_medium09.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_1_1",
+      "state": "open",
+      "criterion": "Three glass levels with one-stage folding shelf",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_1_2",
+      "state": "open",
+      "criterion": "Two produce plus two fresh-custom drawers",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_1_3",
+      "state": "open",
+      "criterion": "Three freezer bins per side; deep lower profiles",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 0.5,
+      "assessment": "Three bins per side and height hierarchy are present; exact molded fronts/wall profiles are approximations."
+    },
+    {
+      "id": "open_1_4",
+      "state": "open",
+      "criterion": "Left upper freezer ice tray and central divider",
+      "weight": 10.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_2_1",
+      "state": "open",
+      "criterion": "White inner liners on four doors",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_2_2",
+      "state": "open",
+      "criterion": "Three transparent baskets per upper door",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_2_3",
+      "state": "open",
+      "criterion": "Black sealing rings and lower molded ribs",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_2_4",
+      "state": "open",
+      "criterion": "Folding cold-air mullion",
+      "weight": 6.25,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_3_1",
+      "state": "open",
+      "criterion": "Upper official0..110 degrees",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_3_2",
+      "state": "open",
+      "criterion": "Four independent hinged doors; freezer110 explicitly temporary",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_3_3",
+      "state": "open",
+      "criterion": "Attached panels/grips/baskets follow correct parent",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_3_4",
+      "state": "open",
+      "criterion": "Drawer/one-stage shelf control and stow/reset",
+      "weight": 5.0,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_4_1",
+      "state": "open",
+      "criterion": "Metal Fresh rear wall and UV/back rack",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 0.5,
+      "assessment": "Metal Fresh material and UV/rack present; brushed grain and microscopic finish simplified."
+    },
+    {
+      "id": "open_4_2",
+      "state": "open",
+      "criterion": "Smoky/clear/frosted materials distinguish bins",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_4_3",
+      "state": "open",
+      "criterion": "Top lights and interior display",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 1,
+      "assessment": "Observed criterion met in actual GLB views, file checks or actual r160 UI; not a physical measurement."
+    },
+    {
+      "id": "open_4_4",
+      "state": "open",
+      "criterion": "Fine molding/graphics compared with exact photos",
+      "weight": 3.75,
+      "source": [
+        "references/gallery/03_medium03.jpg",
+        "references/gallery/04_medium04.jpg",
+        "references/gallery/05_medium05.jpg"
+      ],
+      "score": 0.5,
+      "assessment": "Readable control/fresh labels and principal molding included; fine embossing/fastener details simplified."
+    }
+  ],
+  "remaining_engineering": [
+    "G646GBB031.AKOR upper/lower hinge plan or measured top-view video",
+    "Independent freezer maximum angle",
+    "Maximum lateral door/handle projection and entire physical sweep",
+    "Measured drawer travel and removal clearance"
+  ]
+}

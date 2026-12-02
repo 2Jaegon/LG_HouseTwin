@@ -1,0 +1,158 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "Fusion": {
+    "actual_native_application_execution": true,
+    "runner": "tools/modeling/fusion/FridgeJobRunner/FridgeJobRunner.py",
+    "scripts": [
+      "inspect_priority_fusion.py",
+      "revise_g031_fusion.py",
+      "verify_g031_sources.py"
+    ],
+    "saved_source": "source/v2/G646GBB031-v2.f3d",
+    "native_success_response": {
+      "id": "g031-full-reopen-20261202-1",
+      "status": "success",
+      "script": "tools/modeling/verify_g031_sources.py"
+    },
+    "revision_response": {
+      "id": "g031-full-20261202-1",
+      "status": "success",
+      "script": "tools/modeling/revise_g031_fusion.py"
+    },
+    "motion_in_Fusion": false
+  },
+  "Blender": {
+    "actual_cli_execution": true,
+    "version": "5.3.0",
+    "used_for": [
+      "source mesh continuation",
+      "materials",
+      "separate door/drawer hierarchy",
+      "16 actions",
+      "5 real GLB exports",
+      "saved blend reopen",
+      "actual GLB reimport/render and dense visual review"
+    ]
+  },
+  "ThreeJS": {
+    "version": "0.160.0",
+    "actual_browser_UI": true,
+    "steps": 32,
+    "production_installation_UI_tested": false
+  },
+  "logs": [
+    {
+      "path": "tmp/priority-20261202/g031-baseline-inspect.log",
+      "sha256": "c31765d0b51f3783a1655eca96345ad9cfdfa353dc9bd6551eeb7f19a0688872",
+      "bytes": 7197,
+      "excerpts": []
+    },
+    {
+      "path": "tmp/priority-20261202/g031-closed-blender.log",
+      "sha256": "1b287e18751da3fc1727d6316394a8101834dcfb73f58884a2aaaa39eb17e5dc",
+      "bytes": 4162,
+      "excerpts": [
+        "14:30:32 | INFO: Finished glTF 2.0 export in 0.2218921184539795 s",
+        "Info: Saved as \"G646GBB031-v2.blend\"",
+        "G031_SAVED closed_exterior_WIP 36 0"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-closed-render.log",
+      "sha256": "260cf0a1e93adec2d065daba4cd44a1bf4b65c2648c88c5d4f4959b0a30a265f",
+      "bytes": 3653,
+      "excerpts": [
+        "G031_ACTUAL_GLB_RENDERED closed"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-closed-reopen.log",
+      "sha256": "9221f6ba654cf7d351f1ed7f43a0e15aa313e5297e2495cc2f0f06798b72c330",
+      "bytes": 555,
+      "excerpts": [
+        "{\"passed\": true, \"stage\": \"closed_exterior_WIP\", \"source_sha256\": \"e638cf6360f3b1bc08378a2c77555285d25803b56429419073016ecb1fcda553\", \"shared_parts_checked\": 36, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 0, \"editable_graphics\": 0, \"source_overwritten\": false}"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-detail-render.log",
+      "sha256": "6a88cbf7dbc406eaf31a32afac67d9d15be5e359bba4ceed38b5a7e0211658cb",
+      "bytes": 16459,
+      "excerpts": [
+        "G031_ACTUAL_GLB_RENDERED detail"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-final-closed-render.log",
+      "sha256": "d92108bba23e4b257dd052bc9681a9abdad45073f2d5812858afae7380c3e7d9",
+      "bytes": 16628,
+      "excerpts": [
+        "G031_ACTUAL_GLB_RENDERED closed"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-full-blender.log",
+      "sha256": "c9dfa44f777e939a1c8f1118012aed1381a2d637fdae83b285ffaf7f71302458",
+      "bytes": 126809,
+      "excerpts": [
+        "14:33:12 | INFO: Finished glTF 2.0 export in 2.183340072631836 s",
+        "14:33:14 | INFO: Finished glTF 2.0 export in 1.8442332744598389 s",
+        "14:33:16 | INFO: Finished glTF 2.0 export in 1.8392055034637451 s",
+        "14:33:18 | INFO: Finished glTF 2.0 export in 2.243473768234253 s",
+        "14:33:30 | INFO: Finished glTF 2.0 export in 11.608930826187134 s",
+        "Info: Saved as \"G646GBB031-v2.blend\"",
+        "G031_SAVED exact_source_revision 271 4"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-full-reopen.log",
+      "sha256": "2d145b996334f77bd1f03f72c08e8efc5f1a92f80c7226238da559afcf262998",
+      "bytes": 559,
+      "excerpts": [
+        "{\"passed\": true, \"stage\": \"exact_source_revision\", \"source_sha256\": \"b03190aea97009eb5a12d0f8054c2cd026fa9fc7eef74c916a938087dcfa15b0\", \"shared_parts_checked\": 271, \"bounds_tolerance_mm\": 0.05, \"vertex_edit_revert\": true, \"source_action_count\": 16, \"editable_graphics\": 4, \"source_overwritten\": false}"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-lower-render.log",
+      "sha256": "77cdf6e176aa4b3c68e396c4bcd5114d94224bc5f2e298211e7bf6477df7b6b9",
+      "bytes": 16468,
+      "excerpts": [
+        "G031_ACTUAL_GLB_RENDERED lower-open"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-motion-review.log",
+      "sha256": "5457451f5650d7d2b7b545663e31d631f4ae9f02711e17a43171d1e8fe235a92",
+      "bytes": 17041,
+      "excerpts": [
+        "G031_SWEEP lower_both 100 issues 0",
+        "G031_SWEEP drawer_veg_left 0 issues 0",
+        "G031_SWEEP drawer_fresh_left 0 issues 0",
+        "G031_SWEEP drawer_freezer_left_1 0 issues 0",
+        "G031_SWEEP drawer_freezer_left_2 0 issues 0",
+        "G031_SWEEP drawer_freezer_left_3 0 issues 0",
+        "G031_SWEEP drawer_veg_right 0 issues 0",
+        "G031_SWEEP drawer_fresh_right 0 issues 0",
+        "G031_SWEEP drawer_freezer_right_1 0 issues 0",
+        "G031_SWEEP drawer_freezer_right_2 0 issues 0",
+        "G031_SWEEP drawer_freezer_right_3 0 issues 0",
+        "G031_ACTUAL_GLB_MOTION_REVIEW {\"surface_issues\": 0, \"renders\": 4}"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-open-render.log",
+      "sha256": "3687e053317a54e534c8f08c2ecd4627d06bf47a628602dc7334fd6a21086a1d",
+      "bytes": 16626,
+      "excerpts": [
+        "G031_ACTUAL_GLB_RENDERED open"
+      ]
+    },
+    {
+      "path": "tmp/priority-20261202/g031-upper-render.log",
+      "sha256": "e46b6165b2f6680ae7ac0857b919f44784ae6711824f36772abff2736502a98c",
+      "bytes": 16477,
+      "excerpts": [
+        "G031_ACTUAL_GLB_RENDERED upper-open"
+      ]
+    }
+  ]
+}

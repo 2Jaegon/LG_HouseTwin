@@ -723,19 +723,31 @@
       "door_and_drawer_sweep_status": "needs_verification"
     },
     "G646GBB031.AKOR": {
-      "status": "G031_interior_motion_saved_final_QA_WIP",
+      "status": "G031_web_handoff_complete_with_evidence_gated_physical_limits",
       "complete": false,
-      "delivery_complete": false,
-      "active_work": true,
-      "closed_score": null,
-      "open_score": null,
+      "delivery_complete": true,
+      "active_work": false,
+      "closed_score": 93.125,
+      "open_score": 91.25,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "271 common CAD/BLEND solids reopened/edit-reverted;275GLB meshes,16clips/fiveposes; actual r16032-step sequence and dense1176 visual samples pass",
+      "last_completed_stage": "Saved/reopened/edit-reverted own Fusion/BLEND271 shared solids;275GLB meshes/fiveposes16clips; actual r16032steps, dense1176 display samples, fixed rubric closed93.125/open91.25",
       "remaining": [
-        "Finish final photo rubric and verify all final render/source hashes",
-        "Complete developer handoff and refresh verified individual/integrated ZIPs",
-        "Preserve physical path/freezer max/runner gaps as needs_verification"
-      ]
+        "Exact G646GBB031.AKOR upper/lower hinge trajectory and maximum side projection require model-specific drawing or measured top-view evidence",
+        "Independent freezer maximum opening angle and actual drawer travel/removal clearance unconfirmed; software110 and170/200/260mm remain temporary",
+        "Production HouseTwin installation integration is not present in this repository"
+      ],
+      "scores_are_reference_review_not_physical_accuracy": true,
+      "next_resume": "Requested G031 modeling WIP finished. Resume only for a requested fix or exact-SKU engineering evidence; next model requires user direction.",
+      "door_and_drawer_sweep_status": "needs_verification",
+      "web_handoff": {
+        "tested_three_revision": 160,
+        "actual_browser_UI": true,
+        "UI_steps": 32,
+        "local_installation_panel_verified": true,
+        "production_installation_tested": false,
+        "production_deployed": false,
+        "local_zip": "output/lg-fridge-refined-20261202/G646GBB031-web-handoff.zip"
+      }
     }
   },
   "active_model": "G646GBB031.AKOR",
