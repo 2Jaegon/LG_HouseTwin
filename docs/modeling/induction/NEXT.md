@@ -1,11 +1,14 @@
 # 다음 작업
 
 - **상태 (2026-12-02):** BEI3AN-E v01(BEI3ANHLE·BLE·PLE) 전달 완료. 웹개발자가 등록해 정상 표시를 확인함(사용자 전달). 공용 파이프라인(`run_family.py`)으로 바꾸고 BEI3AN-E로 다시 만들어 같은 결과임을 확인함.
-- **다음 모델 후보:** 아래 "남은 SKU 묶음" 참고. 사용자에게 어느 쪽부터 할지 묻고 시작한다.
-  - A. 580×520 세라믹+강화 15개 묶음(BEI3ANBL·BEF3ANHL 등): BEI3AN-E 형상을 그대로 쓰고 인쇄·색만 다를 가능성이 있다. 적은 비용으로 SKU 수를 많이 늘릴 수 있다
-  - B. BEF3ANHLE 와이드존 5개: 설치 구성(BEF)과 화구 배치가 다르다
-  - C. BEI3AMB4E 575×515 미라듀어 6개: 크기와 설명서가 다르다
-- **첫 작업:** 고른 후보의 사용설명서를 `https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾고, 설치·규격 항목만 읽는다.
+- **이번 대상 (2026-12-02 사용자 지정):** 순수 인덕션 20개만 만든다. 하이라이트·하이브리드·포터블은 빼고, 이 목록 밖 SKU는 만들지 않는다.
+  - 2026년 출시 3개: BEI3HKHLE, BEI3HKBLE, BEI3HKSLE
+  - 기존 전달본 3개: BEI3ANHLE, BEI3ANBLE, BEI3ANPLE (BEI3AN-E, 공용 GLB 1개, 완료)
+  - 인기 보완 14개: BEF3AMB4E, BEF3ASMLE, BEI3QKBLOE, BEI3AMBLOE, BEI3QEBLOE, BEI3ASMLOE, BEF3ANHLE, BEF3ANHLOE, BEI3QMBLOE, BEI3HRBLE, BEF3ASMLOE, BEI3AMB4E, BEI3HSBLE, BEI3QKHLOE
+- **진행 순서:**
+  1. 남은 17개를 공식 근거로 형상 그룹으로 묶어 `docs/modeling/induction/targets.json`에 기록한다(그룹·SKU·근거·순서·상태).
+  2. 그룹 하나를 새 세션 하나에서 `run_family.py`로 만든다. 그룹 순서와 진행 상태는 targets.json을 따른다.
+- **첫 작업:** 해당 그룹의 사용설명서를 `https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾고, 설치·규격 항목만 읽는다.
 
 ## 토큰 절약 방식 (2026-12-02 합의)
 1. **모델(형상) 하나 = 새 세션 하나.** 이 파일과 `progress.json`만 읽고 시작한다. 대화가 길어지면 다시 읽는 비용이 가장 크다.
@@ -23,7 +26,7 @@
 6. **공식 사양 수집처럼 단순 반복은 저렴한 모델의 서브에이전트에 맡긴다.** 결과는 JSON 파일로 받는다.
 7. 이번 작업과 관계없는 커넥터·플러그인은 꺼 두면 매 답변 고정 비용이 준다 (앱 설정, 사용자 선택).
 
-## 남은 SKU 묶음 (사양표 기준 어림, 사진 대조 전)
+## 전체 카탈로그 SKU 묶음 (참고용. 사양표 기준 어림, 사진 대조 전. 이번 대상은 위 20개뿐)
 | 크기 | 화구 | 유리 | SKU 수 | 예 |
 |---|---|---|---|---|
 | 580×520 | 3구 | 세라믹+강화 | 15 | BEF3ANBL, BEF3ANHL, BEF3ANPL, BEF3WBQT, BEI3ANBL, BEI3ANBLO … |

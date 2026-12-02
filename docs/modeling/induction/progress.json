@@ -1,6 +1,14 @@
 {
  "updated": "2026-12-02",
  "branch": "taeboshim",
+ "target_scope": {
+  "set_at": "2026-12-02",
+  "by": "사용자 지정. 순수 인덕션 20개만 만든다 (하이라이트·하이브리드·포터블 제외). 이 목록 밖 SKU는 만들지 않는다.",
+  "released_2026": ["BEI3HKHLE", "BEI3HKBLE", "BEI3HKSLE"],
+  "delivered": ["BEI3ANHLE", "BEI3ANBLE", "BEI3ANPLE"],
+  "popular_fill": ["BEF3AMB4E", "BEF3ASMLE", "BEI3QKBLOE", "BEI3AMBLOE", "BEI3QEBLOE", "BEI3ASMLOE", "BEF3ANHLE", "BEF3ANHLOE", "BEI3QMBLOE", "BEI3HRBLE", "BEF3ASMLOE", "BEI3AMB4E", "BEI3HSBLE", "BEI3QKHLOE"],
+  "groups_file": "docs/modeling/induction/targets.json (형상 그룹·순서·상태. 그룹 묶기 세션이 만든다)"
+ },
  "canonical_layout": "models/lg/induction/<family_id>/{source,web,metadata,references,qa,integration}",
  "local_only": "_local/ (내려받은 LG 원문 HTML·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
  "stages": {
