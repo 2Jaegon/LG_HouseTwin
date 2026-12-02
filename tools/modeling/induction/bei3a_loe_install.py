@@ -1,11 +1,12 @@
-"""BEI3A-LOE (BEI3AMBLOE · BEI3ASMLOE) 공식 출처와 SKU별 설치 규칙 JSON을 만든다.
+"""targets.json 그룹 BEI3A-LOE (BEI3AMBLOE · BEI3ASMLOE) 공식 출처와 SKU별 설치 규칙 JSON을 만든다.
+그룹은 모서리 반경·인쇄 밝기가 SKU마다 달라 모델 두 개(BEI3AMBL-OE · BEI3ASML-OE)로 나눴고, 설치 규칙(같은 설명서·같은 칸)은 이 파일 하나로 만든다.
 
 사용: python tools/modeling/induction/bei3a_loe_install.py
 (bei3qh_e_install.py 를 복사해 SKU·설명서(M909)·적용 칸·topic 번호·그림 파일명만 바꿨다. 설명서는 이 SKU 들의 M1 = MFL71922909,
  규격표 BEI3AMBLO*·BEI3ASB2O*·BEI3ASMLOE·BEI3AB**O* 칸, 설치 표 BEI3AMB***·BEI3AS*****·BEI3AB**** 칸, 케이스 BEI3AMB***·BEI3AS*****·BEI3AB**** 칸.
  값(외형 575×515×59·매입 550×470×55·타공 560×480×65·d 10·e 65·케이스 AA)은 BEI3QH-E(M911)와 같다)
-출력: models/lg/induction/BEI3A-LOE/references/sources.json
-      models/lg/induction/BEI3A-LOE/metadata/installation/<SKU>.json
+출력: models/lg/induction/<FAM>/references/sources.json      (FAM = BEI3AMBL-OE, BEI3ASML-OE)
+      models/lg/induction/<FAM>/metadata/installation/<SKU>.json
 
 값은 아래 출처 문구를 그대로 옮긴 것이다. 추정·유사 모델 수치·임의 여유를 넣지 않는다.
 도면에서 읽은 값은 basis="figure"로, 의미나 기준면이 분명하지 않은 값은 status="확인 필요"로 남긴다.
@@ -14,7 +15,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-FAM = ROOT / "models" / "lg" / "induction" / "BEI3A-LOE"
+FAMS = {"BEI3AMBL-OE": ["BEI3AMBLOE"], "BEI3ASML-OE": ["BEI3ASMLOE"]}
+FAM_OF = {s: f for f, ss in FAMS.items() for s in ss}
 CHECKED = "2026-12-02"
 PDP_FETCHED = "2026-11-30"
 FIG_NOTE = ("M1 그림 t_00139383_r12 는 _local/lge/manuals/MFL71922909/fig/ 에 보관한 BEI3AN-E 작업 때 받은 파일이다. "
@@ -76,7 +78,7 @@ def rules(sku):
     return {
         "sku": sku,
         "full_code": SKUS[sku]["full"],
-        "family_id": "BEI3A-LOE",
+        "family_id": FAM_OF[sku],
         "checked_at": CHECKED,
         "sources": ["PDP", "M1", "G1"],
         "notice": "공식 출처 값만 담았다. 화면 배치용 추정값은 이 파일에 넣지 않는다. 앱 판정 결과는 최종 설치 승인이 아니다.",
@@ -183,12 +185,19 @@ def rules(sku):
 
 
 def main():
-    (FAM / "references").mkdir(parents=True, exist_ok=True)
-    (FAM / "metadata" / "installation").mkdir(parents=True, exist_ok=True)
-    (FAM / "references" / "sources.json").write_text(json.dumps(SOURCES, ensure_ascii=False, indent=1), encoding="utf-8")
-    for sku in SKUS:
-        (FAM / "metadata" / "installation" / f"{sku}.json").write_text(json.dumps(rules(sku), ensure_ascii=False, indent=1), encoding="utf-8")
-    print("wrote", len(SKUS), "installation files")
+    import copy
+    for fam, skus in FAMS.items():
+        d = ROOT / "models" / "lg" / "induction" / fam
+        (d / "references").mkdir(parents=True, exist_ok=True)
+        (d / "metadata" / "installation").mkdir(parents=True, exist_ok=True)
+        src = copy.deepcopy(SOURCES)  # 이 모델의 SKU만 남긴다
+        src["PDP"]["urls"] = {k: v for k, v in src["PDP"]["urls"].items() if k in skus}
+        src["PDP"]["applies_to"] = list(skus)
+        src["M1"]["listed_for"] = list(skus)
+        (d / "references" / "sources.json").write_text(json.dumps(src, ensure_ascii=False, indent=1), encoding="utf-8")
+        for sku in skus:
+            (d / "metadata" / "installation" / f"{sku}.json").write_text(json.dumps(rules(sku), ensure_ascii=False, indent=1), encoding="utf-8")
+    print("wrote", sum(len(v) for v in FAMS.values()), "installation files")
 
 
 if __name__ == "__main__":

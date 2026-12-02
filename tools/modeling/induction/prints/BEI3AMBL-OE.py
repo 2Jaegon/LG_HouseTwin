@@ -1,17 +1,20 @@
-"""BEI3A-LOE 검은 유리(575×515) 위 인쇄(화구 표시·조작부 글자·경고 문구) 배치. make_print.py 가 draw(c) 를 부른다.
+"""BEI3AMBL-OE(BEI3AMBLOE, 미라듀어) 검은 유리(575×515) 위 인쇄(화구 표시·조작부 글자·경고 문구) 배치. make_print.py 가 draw(c) 를 부른다.
 
-prints/BEI3QH-E.py 를 복사하고 끓음 알림 블록만 더했다(공식 사진 BEI3AMBLOE·BEI3ASMLOE large-m01, 2026-12-02.
-geometry-spec.json control_print.positions_print_mm.boil_alert). 나머지 배치는 BEI3QH-E 값이 ASMLOE 사진과 ±1.0 mm 안에서 맞아 그대로 쓴다.
-- 검은 유리라 글자·선은 밝은 회색, 7세그먼트 숫자·표시등은 사진처럼 켜진 빨강.
+prints/BEI3QH-E.py 를 복사하고 끓음 알림 블록을 더했다(공식 사진 BEI3AMBLOE·BEI3ASMLOE large-m01, 2026-12-02.
+geometry-spec.json control_print.positions_print_mm.boil_alert). 나머지 배치는 BEI3QH-E 값이 ASMLOE 사진과 ±1.0 mm 안에서 맞고
+AMBLOE 사진(인쇄가 0.99배로 찍힘)과도 맞춤 후 같아 그대로 쓴다. targets.json 그룹 BEI3A-LOE 를 둘로 나눈 것 중 하나(prints/BEI3ASML-OE.py 와 배치 같음, 회색만 다름).
+- 검은 유리라 글자·선은 회색, 7세그먼트 숫자·표시등은 사진처럼 켜진 빨강.
 - 끓음 알림 블록: '끓음 알림'·'(뚜껑 열고 사용)'·가로선·빨간 표시등 3개·0.5L·1.0L·1.5L (BEI3AN-E 인쇄와 같은 구성, 위치·크기는 새로 잼).
 - 잠금·Wi-Fi 아이콘 대신 '*잠금'·'*Wi-Fi' 글자.
 - 화구 표시: 가로선 + 가로선과 떨어진 위·아래 짧은 세로선.
-- 유리 제작사 마크(AMBLOE SCHOTT CERAN Miradur / ASMLOE SCHOTT CERAN)는 SKU마다 달라 넣지 않았다 (geometry-spec.json maker_mark).
+- 유리 제작사 마크(SCHOTT CERAN + 필기체 Miradur)는 BEI3QH-E 처럼 넣지 않았다 (geometry-spec.json maker_mark).
 좌표는 mm, x = 유리 왼쪽 끝에서, y = 유리 뒤쪽 끝에서. 모두 사진 추정값(basis=photo_estimate).
 """
-TEXT = (150, 150, 152, 255)
-MARK = (150, 150, 152, 255)
-LOGO = (158, 158, 160, 255)
+# 글자·선 회색: BEI3QH-E(150·158)보다 낮춤. AMBLOE 사진 m01 의 인쇄 대비(인쇄 − 주변 유리)가 선 약 66·글자 약 75 로
+# BEI3QEBLOE(약 85)보다 작아, 위 렌더 대비가 이 값에 맞도록 고른 추정값이다 (build-config color_measure.print_contrast)
+TEXT = (120, 120, 122, 255)
+MARK = (120, 120, 122, 255)
+LOGO = (126, 126, 128, 255)
 RED = (185, 50, 56, 255)
 
 

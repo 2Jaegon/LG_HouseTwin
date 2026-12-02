@@ -5,8 +5,7 @@
   "checked_at": "2026-11-30",
   "local_copy": "_local/lge/html/<sku>.html (2026-12-02 다시 읽음)",
   "urls": {
-   "BEI3AMBLOE": "https://www.lge.co.kr/product/electric-ranges/bei3ambloe?modelId=MD10630839&pdpType=PURCHASE",
-   "BEI3ASMLOE": "https://www.lge.co.kr/product/electric-ranges/bei3asmloe?modelId=MD10643837&pdpType=PURCHASE"
+   "BEI3AMBLOE": "https://www.lge.co.kr/product/electric-ranges/bei3ambloe?modelId=MD10630839&pdpType=PURCHASE"
   },
   "fields": [
    "크기/무게 > 제품 크기 (WXHXD,mm) = 575 x 59 x 515",
@@ -15,8 +14,7 @@
    "고지정보 > 소비전력 (W) = 3,400"
   ],
   "applies_to": [
-   "BEI3AMBLOE",
-   "BEI3ASMLOE"
+   "BEI3AMBLOE"
   ]
  },
  "M1": {
@@ -28,8 +26,7 @@
   "checked_at": "2026-12-02",
   "url": "http://gscs-manual.lge.com/CVZ/MFL71922909/ko-kr/main.html",
   "listed_for": [
-   "BEI3AMBLOE",
-   "BEI3ASMLOE"
+   "BEI3AMBLOE"
   ],
   "list_api": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual",
   "applies_pattern": "규격표(#topic_34)는 BEI3AMBLO*·BEI3ASB2O*·BEI3ASMLOE·BEI3AB**O* 칸(575×515, 좌측 버너 터보 없음). 설치 표(#topic_9) b·c 는 BEI3AMB***·BEI3AS*****·BEI3AB**** 칸, d·e 는 BEI3A****** 한 칸. 케이스 목록(#topic_11·#topic_18)은 BEI3AMB***·BEI3AS*****·BEI3AB**** 칸. 같은 설명서의 BEI3AN*****(580×520, 케이스 AD) 칸은 쓰지 않음",

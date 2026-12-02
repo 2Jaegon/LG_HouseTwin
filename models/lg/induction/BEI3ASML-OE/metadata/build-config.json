@@ -1,17 +1,7 @@
 {
- "family_id": "BEI3A-LOE",
- "note": "공용 스크립트(tools/modeling/induction/*.py <FAMILY>)가 읽는 모델별 설정. 치수는 geometry-spec.json, 설치 규칙은 installation/<SKU>.json 에 있다. BEI3QH-E 파일을 복사해 고쳤다. 검은 유리 한 장이라 variant 는 유리 전체(CeramicGlass) 재질이고, 매트라인은 거칠기를 SKU별로 따로 준다(materials.variant_material.per_sku)",
+ "family_id": "BEI3ASML-OE",
+ "note": "공용 스크립트(tools/modeling/induction/*.py <FAMILY>)가 읽는 모델별 설정. 치수는 geometry-spec.json, 설치 규칙은 installation/<SKU>.json 에 있다. BEI3QH-E 파일을 복사해 고쳤다. 검은 유리 한 장이라 variant 는 유리 전체(CeramicGlass) 재질이다. targets.json 그룹 BEI3A-LOE 를 둘로 나눈 것 중 하나(geometry-spec derived_from.group_split)",
  "skus": [
-  {
-   "sku": "BEI3AMBLOE",
-   "full": "BEI3AMBLOE.AKOR",
-   "photo_srgb": [
-    41,
-    25,
-    41
-   ],
-   "color_note": "미라듀어 글라스 블랙(보랏빛 반사, PDP '디자인/글라스' 미라듀어): 렌더용 바탕색. 사진(m01) 유리 중앙값이 BEI3QMBLOE(미라듀어)와 비슷하나 보랏빛이 조금 약해(G 가 R·B 보다 약 9 낮음, QM 은 약 11), BEI3QH-E 의 QM 값 [41,17,38]에서 G 를 올림(build-config color_measure)"
-  },
   {
    "sku": "BEI3ASMLOE",
    "full": "BEI3ASMLOE.AKOR",
@@ -60,14 +50,9 @@
   "variant_part": "CeramicGlass",
   "variant_suffix": "__glass_finish",
   "variant_material": {
-   "rough": 0.08,
+   "rough": 0.45,
    "metal": 0.5,
-   "per_sku": {
-    "BEI3ASMLOE": {
-     "rough": 0.45
-    }
-   },
-   "note": "렌더용 값. metal 0.5 는 검은 유리 반사에 바탕색(미라듀어 보랏빛)이 묻게 하고 반사 세기를 바탕색으로 조절하려는 것이며 실제 재질이 금속이라는 뜻이 아니다. AMBLOE(미라듀어, 광택)는 BEI3QH-E 와 같은 거칠기 0.08, ASMLOE(매트라인, 무광)는 per_sku 로 거칠기 0.45 (사진에서 반사가 퍼지고 결이 보이는 것에 맞춘 추정, 공식 값 없음). per_sku 는 blender_build.py 가 SKU별 거칠기·metal·coat 를 덮어쓰는 칸(없으면 공통 값)"
+   "note": "렌더용 값. metal 0.5 는 검은 유리 반사에 바탕색(미라듀어 보랏빛)이 묻게 하고 반사 세기를 바탕색으로 조절하려는 것이며 실제 재질이 금속이라는 뜻이 아니다. 거칠기 0.45 는 매트라인(무광) 사진에서 반사가 퍼지고 결이 보이는 것에 맞춘 추정(공식 값 없음). 무광 결(알갱이)은 표현하지 않음"
   },
   "bevel_parts": [
    "CeramicGlass"
@@ -75,7 +60,7 @@
   "bevel_m": 0.0006
  },
  "print": {
-  "layout": "tools/modeling/induction/prints/BEI3A-LOE.py",
+  "layout": "tools/modeling/induction/prints/BEI3ASML-OE.py",
   "z_m": 0.00405,
   "px_per_mm": 5
  },
@@ -83,11 +68,11 @@
   "top": "m01",
   "oblique": "m03",
   "side": "m04",
-  "note": "두 SKU 모두 BEI3QEBLOE 와 같은 구도(m01 위, m03 사선, m04 오른쪽 옆 낮은 사진, m05 정면 낮은 사진)"
+  "note": "BEI3QEBLOE 와 같은 구도(m01 위, m03 사선, m04 오른쪽 옆 낮은 사진, m05 정면 낮은 사진)"
  },
  "texts": {
-  "shared_geometry": "검은 유리 한 장(575×515, 조작부 이음선·색 띠 없음)·하부 본체·인쇄를 두 SKU가 같이 쓴다(형상은 BEI3QH-E 와 같고 인쇄에 끓음 알림 블록이 있다). SKU별 차이는 유리 재질 variant(미라듀어 블랙 광택 / 매트라인 무광블랙)뿐이다. 유리 제작사 마크(SCHOTT CERAN Miradur / SCHOTT CERAN)는 SKU마다 달라 인쇄에서 뺐다",
-  "grouping_evidence": "같은 사용설명서 MFL71922909 규격표 한 칸(BEI3AMBLO*·BEI3ASB2O*·BEI3ASMLOE·BEI3AB**O*: 외형 575×515×59·매입 550×470×55·타공 560×480×65·좌측 버너 터보 없음), 설치 표 같은 칸(BEI3AMB***·BEI3AS*****·BEI3AB****: b 515·c 575, BEI3A******: d 10·e 65), 케이스 HZ6085AA·HZ6150AA 같은 칸, 각 부 명칭 그림 bi24_black.svg 같은 칸, 사양표 크기·타공 동일, 공식 사진 m01 두 장의 화구 표시선·조작부·끓음 알림 블록 배치가 같음(AMBLOE 사진은 인쇄가 0.99배로 찍힘). 차이는 유리(미라듀어 / 매트라인)와 유리 제작사 마크",
+  "shared_geometry": "검은 유리 한 장(575×515, 조작부 이음선·색 띠 없음, 모서리 R9 사진 추정)·하부 본체·인쇄. 형상은 BEI3QH-E 와 같고(모서리만 다름) 인쇄에 끓음 알림 블록이 있다. 한 SKU(매트라인 무광블랙) 모델이다. 유리 제작사 마크(SCHOTT CERAN)는 BEI3QH-E 처럼 인쇄에서 뺐다",
+  "grouping_evidence": "같은 사용설명서 MFL71922909 규격표 한 칸(BEI3AMBLO*·BEI3ASB2O*·BEI3ASMLOE·BEI3AB**O*: 외형 575×515×59·매입 550×470×55·타공 560×480×65·좌측 버너 터보 없음), 설치 표 같은 칸(BEI3AMB***·BEI3AS*****·BEI3AB****: b 515·c 575, BEI3A******: d 10·e 65), 케이스 HZ6085AA·HZ6150AA 같은 칸, 각 부 명칭 그림 bi24_black.svg 같은 칸, 사양표 크기·타공 동일, 공식 사진 m01 두 장의 화구 표시선·조작부·끓음 알림 블록 배치가 같음(AMBLOE 사진은 인쇄가 0.99배로 찍힘). 다만 targets.json 그룹 BEI3A-LOE(BEI3AMBLOE·BEI3ASMLOE)를 모델 두 개로 나눴다: 같은 공용 GLB(variant 2개)로 먼저 만들어 보니(2026-12-02, _local/work/BEI3A-LOE/shared-try) (1) ASMLOE 사진 유리 모서리가 더 둥글고(같은 방법·임계값 24/60/120 에서 AMBLOE·QEBLOE·QMBLOE 의 약 1.4배, geometry-spec glass_corner_radius) (2) ASMLOE 사진 인쇄 대비가 AMBLOE 의 절반쯤(선 38 / 66, 글자 37 / 75)이라 공용 인쇄 한 장으로는 한쪽이 2배 차이가 났다. variant 는 유리 재질만 바꿔 모서리·인쇄를 SKU별로 바꿀 수 없다. 공용 GLB 외관은 AMBLOE 90·ASMLOE 88(모서리 -1, 인쇄 밝기 -2)로 ASMLOE 가 기준(90)에 못 미쳤다",
   "product_source": "M909 #topic_34, PDP 사양표",
   "product_dims_source": "PDP 사양표 + M909 #topic_34"
  },
@@ -186,25 +171,23 @@
    "d": 515
   },
   "replaces_file": {
-   "BEI3AMBLOE": "BEI3AMBLO-b20-9fb68f.glb",
    "BEI3ASMLOE": "BEI3ASML-O-b22-039a3c.glb"
   },
   "replaces_note": {
-   "BEI3AMBLOE": "키·layout·bbox_mm 는 그대로, variant BEI3AMBLOE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEI3AMBLO-b20-9fb68f.glb 는 다른 키가 쓰지 않는다(789b91e 기준)",
    "BEI3ASMLOE": "키·layout·bbox_mm 는 그대로, variant BEI3ASMLOE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEI3ASML-O-b22-039a3c.glb 는 다른 키가 쓰지 않는다(789b91e 기준)"
   },
-  "replaces_checked": "2026-12-02 읽기 전용 확인: origin/jiye(789b91e) apps/web/models/products/index.json 의 BEI3AMBLOE 는 BEI3AMBLO-b20-9fb68f.glb, BEI3ASMLOE 는 BEI3ASML-O-b22-039a3c.glb (둘 다 variant 없음, 단독). 모두 layout handoff, bbox 575×59×515"
+  "replaces_checked": "2026-12-02 읽기 전용 확인: origin/jiye(789b91e) apps/web/models/products/index.json 의 BEI3ASMLOE 는 BEI3ASML-O-b22-039a3c.glb (variant 없음, 단독). layout handoff, bbox 575×59×515"
  },
  "package": {
   "version": "v01",
   "created": "2026-12-02",
-  "web_zip": "HouseTwin-LG-Induction-BEI3A-LOE-web-v01.zip",
-  "source_zip": "HouseTwin-LG-Induction-BEI3A-LOE-source-v01.zip",
+  "web_zip": "HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip",
+  "source_zip": "HouseTwin-LG-Induction-BEI3ASML-OE-source-v01.zip",
   "dimension_max_dev_mm": 0.05,
   "web_verified": "채점 후 기록",
   "not_verified": [
    "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
-   "BEI3AMBLOE·BEI3ASMLOE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
+   "BEI3ASMLOE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
    "검은 유리 반사·매트라인 무광 질감이 웹 조명에서 사진처럼 보이는지 (Blender Cycles 렌더로만 비교, 매트라인 결은 표현 안 함)",
    "저장본(saves) 저장·복원 (로그인 필요)",
    "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
@@ -212,35 +195,13 @@
    "빌트인 케이스 HZ6020AA·HZ6060AA 조건 (설명서 단위 없음)",
    "운영 배포 (하지 않음)",
    "유리 제작사 마크 (SKU마다 달라 공용 인쇄에 넣지 않음)",
-   "유리 모서리 반경 6.5 mm 는 사진 추정값 (공식 치수 없음, ASMLOE 사진은 더 크게 재짐)",
-   "매트라인 거칠기 0.45 는 렌더용 추정값 (공식 값 없음)"
+   "유리 모서리 반경 9.0 mm 는 사진 추정값 (공식 치수 없음, 범위 8~11 mm)",
+   "매트라인 거칠기 0.45·인쇄 회색 84 는 렌더용 추정값 (공식 값 없음)"
   ]
  },
  "color_measure": {
   "method": "공식 사진 <SKU>_large-m01.jpg 에서 유리 외곽을 잡고, 인쇄 없는 유리 네 곳(인쇄 좌표 x 250~320·y 120~190 / x 60~120·y 30~80 / x 480~540·y 380~420 / x 250~320·y 250~300 mm) 픽셀 중앙값 sRGB. 사진 유리는 왼쪽 위가 밝고 오른쪽 아래가 어두운 반사 그라데이션이 있다",
   "measured_photo": {
-   "BEI3AMBLOE": [
-    [
-     61,
-     50,
-     61
-    ],
-    [
-     84,
-     70,
-     86
-    ],
-    [
-     19,
-     19,
-     19
-    ],
-    [
-     48,
-     42,
-     48
-    ]
-   ],
    "BEI3ASMLOE": [
     [
      48,
@@ -268,7 +229,50 @@
   "render_rule": "검은 유리는 사진 값의 대부분이 유리 표면 반사라서 사진 중앙값을 바탕색으로 쓰지 않는다. 위 구도 렌더는 흰 world 만 비추므로 밝기 ≈ 0.95 × (0.04×(1−metal) + 바탕 선형값×(0.96+0.04×metal)). metal 0.5 에서 AMBLOE 는 BEI3QMBLOE 값의 G 를 올려 보랏빛을 줄이고, ASMLOE 는 위 렌더 약 44 가 되도록 바탕을 [19,19,19] 로 낮춤. 확인값은 color_check",
   "color_check": "렌더 후 기록",
   "measured": "2026-12-02",
-  "basis": "photo_estimate. 공식 색상값이 아니다"
+  "basis": "photo_estimate. 공식 색상값이 아니다",
+  "print_contrast": {
+   "method": "공식 사진 m01·위 렌더를 유리 외곽 기준 4 px/mm 로 맞춘 뒤, 화구 표시선(좌후·우) 행 중앙값 최대 − 주변 유리, 글자(눈금 숫자·타이머/자동 감지·경고 문구·ThinQ) 99백분위 − 중앙값",
+   "photo": {
+    "BEI3AMBLOE": {
+     "lines": [
+      72,
+      60
+     ],
+     "text": [
+      59,
+      78,
+      63,
+      99
+     ]
+    },
+    "BEI3ASMLOE": {
+     "lines": [
+      46,
+      30
+     ],
+     "text": [
+      31,
+      35,
+      40,
+      40
+     ]
+    },
+    "BEI3QEBLOE_ref": {
+     "lines": [
+      79,
+      95
+     ],
+     "text": [
+      77,
+      89,
+      80,
+      106
+     ]
+    }
+   },
+   "render_check": "렌더 후 기록",
+   "basis": "photo_estimate"
+  }
  },
  "appearance_note": "채점 전"
 }

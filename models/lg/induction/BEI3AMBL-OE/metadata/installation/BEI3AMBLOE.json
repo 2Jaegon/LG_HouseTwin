@@ -1,7 +1,7 @@
 {
- "sku": "BEI3ASMLOE",
- "full_code": "BEI3ASMLOE.AKOR",
- "family_id": "BEI3A-LOE",
+ "sku": "BEI3AMBLOE",
+ "full_code": "BEI3AMBLOE.AKOR",
+ "family_id": "BEI3AMBL-OE",
  "checked_at": "2026-12-02",
  "sources": [
   "PDP",
@@ -15,7 +15,7 @@
    "unit": "mm",
    "raw": "575 (W)",
    "source": "PDP+M1",
-   "locator": "PDP 사양표 575 x 59 x 515; M1 #topic_34 '제품: 575 (W) × 515 (D) × 59 (H)' (BEI3ASMLOE 칸); M1 #topic_9 표 c 575 mm (BEI3AMB***·BEI3AS*****·BEI3AB**** 칸)",
+   "locator": "PDP 사양표 575 x 59 x 515; M1 #topic_34 '제품: 575 (W) × 515 (D) × 59 (H)' (BEI3AMBLO* 칸); M1 #topic_9 표 c 575 mm (BEI3AMB***·BEI3AS*****·BEI3AB**** 칸)",
    "basis": "text",
    "status": "공식"
   },
