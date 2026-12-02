@@ -6,9 +6,25 @@
   - 기존 전달본 3개: BEI3ANHLE, BEI3ANBLE, BEI3ANPLE (BEI3AN-E, 공용 GLB 1개, 완료)
   - 인기 보완 14개: BEF3AMB4E, BEF3ASMLE, BEI3QKBLOE, BEI3AMBLOE, BEI3QEBLOE, BEI3ASMLOE, BEF3ANHLE, BEF3ANHLOE, BEI3QMBLOE, BEI3HRBLE, BEF3ASMLOE, BEI3AMB4E, BEI3HSBLE, BEI3QKHLOE
 - **진행 순서:**
-  1. 남은 17개를 공식 근거로 형상 그룹으로 묶어 `docs/modeling/induction/targets.json`에 기록한다(그룹·SKU·근거·순서·상태).
-  2. 그룹 하나를 새 세션 하나에서 `run_family.py`로 만든다. 그룹 순서와 진행 상태는 targets.json을 따른다.
-- **첫 작업:** 해당 그룹의 사용설명서를 `https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾고, 설치·규격 항목만 읽는다.
+  1. ✅ (2026-12-02 완료) 남은 17개를 공식 근거로 형상 그룹 8개로 묶어 `docs/modeling/induction/targets.json`에 기록했다(그룹·SKU·근거·순서·상태).
+  2. 그룹 하나를 새 세션 하나에서 `run_family.py`로 만든다. 그룹 순서와 진행 상태는 targets.json의 `order`·`status`를 따른다. Fusion이 한 대라 동시에 돌리지 않는다.
+- **첫 그룹:** `BEI3HK-E` (BEI3HKHLE·BLE·SLE, 2026년 출시). BEI3AN-E 형상을 재사용하고 인쇄(끓음 알림 블록 없음)와 우측 화구 표시선 위치만 바꾼다. 설명서는 M911(MFL71922911, topic_9·11·12·18·35).
+- **첫 작업(그룹 제작 세션):** 해당 그룹의 사용설명서 설치·규격 항목만 읽는다. 설명서 HTML은 위처럼 `_local/lge/manuals/`에 있다(없을 때만 `https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual` 로 찾는다).
+- **그룹 표** (한 줄에 한 그룹). 자기 그룹의 근거·차이점은 targets.json에서 그 그룹만 읽는다: `python -X utf8 -c "import json;t=json.load(open('docs/modeling/induction/targets.json',encoding='utf-8'));print(json.dumps(t['groups'][0],ensure_ascii=False,indent=1))"` (괄호 안 숫자는 순서-1)
+
+| 순서 | family_id | SKU(수) | BEI3AN-E 형상 재사용 | 사진 대조 필요 | 상태 | 한 줄 요약 |
+|---|---|---|---|---|---|---|
+| 1 | BEI3HK-E | BEI3HKHLE·HKBLE·HKSLE (3) | 재사용 | 불필요 | 대기 | 흰색 580×520, 끓음 알림 블록 없음, 우측 표시선 위치 다름 |
+| 2 | BEI3QK-OE | BEI3QKBLOE·QKHLOE (2) | 재사용 | 불필요 | 대기 | AN-E와 같고 끓음 알림 블록만 없음 |
+| 3 | BEF3ANHL-E | BEF3ANHLE·ANHLOE (2) | 재사용 | 불필요 | 대기 | 흰색 580×520 와이드존, WIDE 아이콘 |
+| 4 | BEI3QH-E | BEI3QEBLOE·QMBLOE·HRBLE·HSBLE (4) | 새 geometry | 불필요 | 대기 | 검정 575×515 표준 3구(검정 계열 첫 그룹), 끓음 알림 없음 |
+| 5 | BEI3A-LOE | BEI3AMBLOE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | 대기 | 4번과 같은 형상, 끓음 알림 블록 있음 |
+| 6 | BEF3ASML-E | BEF3ASMLE·ASMLOE (2) | 새 geometry(4번 공유) | 불필요 | 대기 | 검정 575×515 와이드존, 매트라인 |
+| 7 | BEI3AMB4-E | BEI3AMB4E (1) | 새 geometry | **필요** | 대기 | 검정 575×515 + 금속 프레임, 프레임 치수는 사진 추정뿐 |
+| 8 | BEF3AMB4-E | BEF3AMB4E (1) | 새 geometry(7번 프레임) | **필요** | 대기 | 프레임 + 와이드존 |
+
+- 그룹을 가르는 기준: 치수·화구 배치·조작부·설치 구성이 같으면 한 그룹. 다만 `run_family`는 가족 하나에 인쇄 하나만 쓰므로 인쇄(끓음 알림 블록·WIDE 아이콘·표시선)가 다르면 나눴다(5번은 원하면 4번과 합칠 수 있음, targets.json `merge_option`). 설치 구성(빌트인 + 케이스 별도 판매)은 BEI·BEF 모두 같아 기준이 되지 않았다.
+- 설명서·도면·사진은 이미 `_local/`에 받아 두었다: 설명서 `_local/lge/manuals/MFL71922909·910·911/`(HTML·도면 SVG), 사진 `_local/lge/gallery/<SKU>_large-mNN.jpg`(사용자 승인 후 91장). 새 세션은 다시 받지 않는다. 비교에 쓸 사진 번호는 targets.json `photo_needs`.
 
 ## 토큰 절약 방식 (2026-12-02 합의)
 1. **모델(형상) 하나 = 새 세션 하나.** 이 파일과 `progress.json`만 읽고 시작한다. 대화가 길어지면 다시 읽는 비용이 가장 크다.

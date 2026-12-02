@@ -7,7 +7,18 @@
   "released_2026": ["BEI3HKHLE", "BEI3HKBLE", "BEI3HKSLE"],
   "delivered": ["BEI3ANHLE", "BEI3ANBLE", "BEI3ANPLE"],
   "popular_fill": ["BEF3AMB4E", "BEF3ASMLE", "BEI3QKBLOE", "BEI3AMBLOE", "BEI3QEBLOE", "BEI3ASMLOE", "BEF3ANHLE", "BEF3ANHLOE", "BEI3QMBLOE", "BEI3HRBLE", "BEF3ASMLOE", "BEI3AMB4E", "BEI3HSBLE", "BEI3QKHLOE"],
-  "groups_file": "docs/modeling/induction/targets.json (형상 그룹·순서·상태. 그룹 묶기 세션이 만든다)"
+  "groups_file": "docs/modeling/induction/targets.json (형상 그룹·순서·상태)",
+  "targets_json": {
+   "status": "done",
+   "completed_at": "2026-12-02",
+   "result": "남은 17개 SKU를 8개 그룹으로 묶음. run_family는 가족 하나에 인쇄 하나라 인쇄 레이아웃이 다르면 그룹을 나눔(형상 계열은 shape_class).",
+   "order": ["BEI3HK-E", "BEI3QK-OE", "BEF3ANHL-E", "BEI3QH-E", "BEI3A-LOE", "BEF3ASML-E", "BEI3AMB4-E", "BEF3AMB4-E"],
+   "first_group": "BEI3HK-E",
+   "reuse_bei3an_e_geometry": ["BEI3HK-E", "BEI3QK-OE", "BEF3ANHL-E"],
+   "needs_photo_check": ["BEI3AMB4-E", "BEF3AMB4-E"],
+   "photos": "사용자 승인(2026-12-02) 후 17개 SKU 갤러리 91장(약 2.4MB)을 _local/lge/gallery/<SKU>_large-mNN.jpg 로 저장. 설명서 M910·M911 HTML과 도면 SVG는 _local/lge/manuals/ 에 저장. 모두 Git 밖.",
+   "next": "그룹별 제작 세션은 targets.json의 order 순서로 하나씩 시작. Fusion이 한 대라 동시에 돌리지 않음."
+  }
  },
  "canonical_layout": "models/lg/induction/<family_id>/{source,web,metadata,references,qa,integration}",
  "local_only": "_local/ (내려받은 LG 원문 HTML·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
