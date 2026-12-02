@@ -1,9 +1,9 @@
 {
   "saved": true,
-  "stage": "closed_exterior_WIP",
+  "stage": "exact_source_revision",
   "retained_original_bodies": 22,
   "retained_original_history": 103,
-  "total_bodies": 36,
-  "profile_count": 0,
+  "total_bodies": 271,
+  "profile_count": 51,
   "added_details_fully_parametric": false
 }

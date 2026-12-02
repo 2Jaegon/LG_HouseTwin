@@ -170,7 +170,26 @@
     "lower_official_max_deg": null,
     "axis_and_compound_path": "Inherited draft hardware/proxy and authored display curve; unverified, not G646GBB341 engineering geometry",
     "runner_travel": "Unconfirmed, photo estimate only",
-    "internal_geometry_and_RGB": "Photo reconstruction, not measured hardware/color"
+    "internal_geometry_and_RGB": "Photo reconstruction, not measured hardware/color",
+    "hinge_inward_mm": 28,
+    "hinge_forward_peak_mm": 24,
+    "mullion_fold_deg": 70,
+    "fold_shelf_slide_mm": 210,
+    "drawer_travel_mm": {
+      "drawer_veg_left": 200,
+      "drawer_fresh_left": 170,
+      "drawer_freezer_left_1": 260,
+      "drawer_freezer_left_2": 260,
+      "drawer_freezer_left_3": 260,
+      "drawer_veg_right": 200,
+      "drawer_fresh_right": 170,
+      "drawer_freezer_right_1": 260,
+      "drawer_freezer_right_2": 260,
+      "drawer_freezer_right_3": 260
+    },
+    "drawer_door_guard_deg": 90,
+    "source": "metadata/parts-motion.json;tools/modeling/g031_parts.py",
+    "scope": "Software display settings. Not manufacturer path, runner length, or physical removal clearance."
   },
   "installation_sweep": {
     "status": "needs_verification",
@@ -182,5 +201,12 @@
     "Independent freezer maximum angle",
     "Maximum lateral door/handle projection and entire physical sweep",
     "Measured drawer travel and removal clearance"
-  ]
+  ],
+  "geometry_evidence": {
+    "own_source": "metadata/lineage.json;qa/baseline-cad.json;qa/baseline-blend.json",
+    "layout": "references/gallery/03_medium03.jpg;04_medium04.jpg;05_medium05.jpg;references/manual/online/topics/topic_15.html;topic_16.html;topic_25.html;topic_28.html;topic_29.html;topic_30.html",
+    "dimensions": "Official outer dimensions/split/thickness in official_spec; all unmeasured interior part bounds/radii in parts-motion.json are visualization_estimate",
+    "materials": "MATERIALS in tools/modeling/g031_parts.py are photo-reconstruction RGB/roughness/transparency, not measured optical constants",
+    "no_real_measurements_available": true
+  }
 }

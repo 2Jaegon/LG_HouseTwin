@@ -1,0 +1,490 @@
+{
+  "passed": true,
+  "sku": "G646GBB031.AKOR",
+  "cases": 48,
+  "scenario_trace": [
+    {
+      "offset": null,
+      "profile": null,
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": null,
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": null,
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": null,
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "manual_general",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "manual_general",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "manual_general",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "manual_general",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "fit_max_single",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "fit_max_single",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "fit_max_single",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": null,
+      "profile": "fit_max_single",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": null,
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": null,
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": null,
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": null,
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "manual_general",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "manual_general",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "manual_general",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "manual_general",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "fit_max_single",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "fit_max_single",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "fit_max_single",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": -100,
+      "profile": "fit_max_single",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": null,
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": null,
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": null,
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": null,
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "manual_general",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "manual_general",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "manual_general",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "manual_general",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "fit_max_single",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "fit_max_single",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "fit_max_single",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 0,
+      "profile": "fit_max_single",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": null,
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": null,
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": null,
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": null,
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "manual_general",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "manual_general",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "manual_general",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "manual_general",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "fit_max_single",
+      "niche": null,
+      "closed": "needs_verification",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "fit_max_single",
+      "niche": [
+        100,
+        100,
+        100
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "fit_max_single",
+      "niche": [
+        919,
+        1869,
+        700
+      ],
+      "closed": "not_met",
+      "door": "needs_verification"
+    },
+    {
+      "offset": 100,
+      "profile": "fit_max_single",
+      "niche": [
+        1200,
+        2100,
+        1000
+      ],
+      "closed": "met",
+      "door": "needs_verification"
+    }
+  ],
+  "general_spacing_checked": true,
+  "no_caller_flag_can_unlock_sweep": true,
+  "production_installation_UI_tested": false
+}

@@ -723,17 +723,18 @@
       "door_and_drawer_sweep_status": "needs_verification"
     },
     "G646GBB031.AKOR": {
-      "status": "G031_closed_exterior_saved_WIP",
+      "status": "G031_interior_motion_saved_final_QA_WIP",
       "complete": false,
       "delivery_complete": false,
       "active_work": true,
       "closed_score": null,
       "open_score": null,
       "physical_accuracy_percent": null,
-      "last_completed_stage": "Own Fusion22 original bodies/103 history retained;36 shared solids reopened and edit/reverted; actual r160 closed GLB914x1860x709 and handleless698 checked",
+      "last_completed_stage": "271 common CAD/BLEND solids reopened/edit-reverted;275GLB meshes,16clips/fiveposes; actual r16032-step sequence and dense1176 visual samples pass",
       "remaining": [
-        "Finish interior and four hinged doors/ten internal drawers",
-        "Dense visual path review, final source/GLB/r160UI check and ZIP update"
+        "Finish final photo rubric and verify all final render/source hashes",
+        "Complete developer handoff and refresh verified individual/integrated ZIPs",
+        "Preserve physical path/freezer max/runner gaps as needs_verification"
       ]
     }
   },

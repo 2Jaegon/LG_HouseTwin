@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "actual_GLTFLoader_parse": true,
+  "assets": [
+    {
+      "kind": "closed",
+      "sha256": "24c58951e95e3ed6a41deb7bbff768c12026b7d2863bbca20f7927ce43c6cba1",
+      "bytes": 4683860,
+      "clips": 0,
+      "exported_door_angles_deg": {
+        "door_upper_left": 0,
+        "door_upper_right": 0,
+        "door_lower_left": 0,
+        "door_lower_right": 0
+      }
+    },
+    {
+      "kind": "upper-open",
+      "sha256": "e75d085dcd3b44a4a31098e96db1bab0bb9969617e173eafc1a7f8b941847fbe",
+      "bytes": 4684008,
+      "clips": 0,
+      "exported_door_angles_deg": {
+        "door_upper_left": -109.99999953283186,
+        "door_upper_right": 109.99999953283186,
+        "door_lower_left": 0,
+        "door_lower_right": 0
+      }
+    },
+    {
+      "kind": "lower-open",
+      "sha256": "83a66fd79928f9702c6efa364d97d153c34bdffe1cf27c94d01282f73fa3a9ea",
+      "bytes": 4683968,
+      "clips": 0,
+      "exported_door_angles_deg": {
+        "door_upper_left": 0,
+        "door_upper_right": 0,
+        "door_lower_left": -109.99999953283186,
+        "door_lower_right": 109.99999953283186
+      }
+    },
+    {
+      "kind": "open",
+      "sha256": "791f865fc1483ae21b2acd62bf4519fdab795a0f839d8d04db1d11bd1dc05748",
+      "bytes": 4684116,
+      "clips": 0,
+      "exported_door_angles_deg": {
+        "door_upper_left": -109.99999953283186,
+        "door_upper_right": 109.99999953283186,
+        "door_lower_left": -109.99999953283186,
+        "door_lower_right": 109.99999953283186
+      }
+    },
+    {
+      "kind": "interactive",
+      "sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e",
+      "bytes": 4697444,
+      "clips": 16,
+      "exported_door_angles_deg": {
+        "door_upper_left": 0,
+        "door_upper_right": 0,
+        "door_lower_left": 0,
+        "door_lower_right": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "sku": "G646GBB031.AKOR",
+  "observed_date": "2026-12-02",
+  "URL": "http://127.0.0.1:8769/tools/modeling/viewer/g031.html",
+  "actual_browser_UI_verified": true,
+  "three_revision": 160,
+  "asset_sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e",
+  "steps": 32,
+  "doors": 4,
+  "drawers": 10,
+  "observed_operations": [
+    "Four doors: intermediate55, repeated720 clamped110, individualclose",
+    "All four open, ten drawers separately pulled, one-stage shelf slide",
+    "Root yaw0/90/180/270/360; close at rotated placement; automatic internal stow; final reset",
+    "Fixed top0/45/90/110 with identical camera[0,6,.15], product yaw0",
+    "Five GLBs actually loaded:interactive16clips,closed/open/upper-open/lower-open0clips",
+    "GLB914.0x1860.0x709.0mm; upper110 official,lower110 temporary labels visible",
+    "Cabinet front offsets-100/0/+100 retain needs_verification",
+    "Niche1200x2100x1000 accepts closed envelope; guide numeric fit separate; interference remains pending",
+    "General guide25mm rear/100mm sides and ceiling and sensor condition shown separately"
+  ],
+  "console_errors": [],
+  "production_installation_UI_tested": false,
+  "production_deployed": false,
+  "evidence_capture": "Observed live CUA accessibility output and screenshots. This is not inferred from Node checks or code existence."
+}

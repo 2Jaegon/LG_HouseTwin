@@ -1,0 +1,158 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "passed": true,
+  "asset_sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e",
+  "runs": [
+    {
+      "mode": "door_upper_left",
+      "samples": 111,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 916
+    },
+    {
+      "mode": "door_upper_right",
+      "samples": 111,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 913
+    },
+    {
+      "mode": "door_lower_left",
+      "samples": 111,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 49
+    },
+    {
+      "mode": "door_lower_right",
+      "samples": 111,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 49
+    },
+    {
+      "mode": "upper_both",
+      "samples": 111,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 1829
+    },
+    {
+      "mode": "lower_both",
+      "samples": 111,
+      "range": [
+        0,
+        110
+      ],
+      "triangle_surface_tests": 98
+    },
+    {
+      "mode": "drawer_veg_left",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 280
+    },
+    {
+      "mode": "drawer_fresh_left",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 336
+    },
+    {
+      "mode": "drawer_freezer_left_1",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 778
+    },
+    {
+      "mode": "drawer_freezer_left_2",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 217
+    },
+    {
+      "mode": "drawer_freezer_left_3",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 217
+    },
+    {
+      "mode": "drawer_veg_right",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 280
+    },
+    {
+      "mode": "drawer_fresh_right",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 336
+    },
+    {
+      "mode": "drawer_freezer_right_1",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 217
+    },
+    {
+      "mode": "drawer_freezer_right_2",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 217
+    },
+    {
+      "mode": "drawer_freezer_right_3",
+      "samples": 51,
+      "range": [
+        0,
+        1
+      ],
+      "triangle_surface_tests": 217
+    }
+  ],
+  "total_samples": 1176,
+  "surface_crossings": [],
+  "maximum_vertex_step_mm": 8.095288631939848,
+  "all_four_doors_in_fixed_top": true,
+  "continuous_physical_sweep_certified": false,
+  "installation_approval": false,
+  "scope": "Dense sampled visible mesh surfaces versus selected fixed case/liners/shelves. Excludes intended slide/hinge/seal contacts, door-to-door and drawer-to-drawer pairs, volumetric containment and unsampled times. No manufacturer path certification."
+}

@@ -1,17 +1,17 @@
 {
   "passed": true,
   "sku": "G646GBB031.AKOR",
-  "stage": "closed_exterior_WIP",
+  "stage": "exact_source_revision",
   "three_revision": 160,
-  "asset_sha256": "a74067212a8029ec9025ac2e8b4e1b45e62aec8100c7c72c018581f51a476a8a",
+  "asset_sha256": "24c58951e95e3ed6a41deb7bbff768c12026b7d2863bbca20f7927ce43c6cba1",
   "closed_whd_m": [
     0.9139999747276306,
     1.8600000143051147,
     0.7089999914169312
   ],
   "depth_excluding_rear_handles_m": 0.6979999840259552,
-  "mesh_count": 36,
-  "shared_parts_checked": 36,
+  "mesh_count": 275,
+  "shared_parts_checked": 271,
   "hollow_case_rays": [
     {
       "x": 0,

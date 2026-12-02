@@ -1,0 +1,20 @@
+{
+  "asset_sha256": "cfb6e50d2257cdeff292b398c3ef91aca64b1e891bf9e1be38c41672b358c90e",
+  "angles": [
+    0,
+    45,
+    90,
+    110
+  ],
+  "same_camera": true,
+  "camera_CAD_m": [
+    0,
+    -0.15,
+    6
+  ],
+  "scale_m": 2.6,
+  "hinge_path_category": "visualization_estimate",
+  "source_saved": false,
+  "GLB_exported": false,
+  "not_installation_validation": true
+}
