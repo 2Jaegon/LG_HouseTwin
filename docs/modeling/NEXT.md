@@ -1,8 +1,7 @@
-# G646GBB031.AKOR - originals/references reviewed, revision WIP
+# G646GBB031.AKOR — 2026-12-02
 
-Only G646GBB031 active. Own22-body/103-history original preserved.
-Four hinged doors, upper110 official/lower110 temporary; no KnockOn/MagicSpace.
-Official914x1860x709, handleless698, own guide42mm split and lower860mm datum.
-Next: revise closed details and hollow own case; build MetalFresh/shelves/baskets/freezer bins.
-Keep numerical compound path/drawer travel visualization-only and installation interference needs_verification.
-Finish editable source/GLB parity, actual r160, individual and aggregate ZIP; commit/push stages.
+닫힘 외형 저장/원본 재열기 검수 완료. 내부·개별 개폐·실제 r160 UI·통합 ZIP까지 현재 요청 안에서 계속 진행한다.
+
+공식:914×1860×709mm, 후면 손잡이 제외698mm, 상부110°. 냉동문110°와 모든 축·경로·서랍 이동량은 시각화 임시값. 개폐 간섭은 확인 필요.
+
+기존 다른 모델과 미추적 파일은 보존한다. 운영 배포 없음.
