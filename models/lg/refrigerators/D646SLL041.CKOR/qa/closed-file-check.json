@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "D646SLL041.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "96917acfac3aaab164e912b7ed6b8612d4719b01a4df7cdd6eaa9c54ac13e3a9",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.7089999914169312
+  ],
+  "shared_parts_checked": 36,
+  "mesh_count": 36,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

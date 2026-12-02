@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "D646MEE021.CKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "4d2cffb6901ff3eede6f4d13eddd01d8516f18fe600af20ed6ed76e35ead486e",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.7089999914169312
+  ],
+  "shared_parts_checked": 36,
+  "mesh_count": 36,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

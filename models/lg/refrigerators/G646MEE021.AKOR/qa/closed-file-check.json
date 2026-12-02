@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sku": "G646MEE021.AKOR",
+  "stage": "closed_exterior_WIP",
+  "three_revision": 160,
+  "asset_sha256": "81e3efd6d80e7e4ea3efc2cb190d87d9914797d21bea62578d9edc0030db6238",
+  "closed_whd_m": [
+    0.9139999747276306,
+    1.8600000143051147,
+    0.7089999914169312
+  ],
+  "shared_parts_checked": 36,
+  "mesh_count": 36,
+  "clips": 0,
+  "physical_accuracy_percent": null,
+  "actual_browser_UI_verified": false
+}

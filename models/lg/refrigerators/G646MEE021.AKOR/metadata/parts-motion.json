@@ -1,0 +1,719 @@
+{
+  "sku": "G646MEE021.AKOR",
+  "model": "G646MEE021",
+  "stage": "closed_exterior_WIP",
+  "nominal_whd_mm": [
+    914,
+    1860,
+    709
+  ],
+  "retained_original_parts": {
+    "BodyCase": [
+      [
+        -457.0,
+        -288.50000000000006,
+        27.0
+      ],
+      [
+        457.0,
+        343.5000000000001,
+        1828.0
+      ]
+    ],
+    "TopCap": [
+      [
+        -442.0,
+        -286.5,
+        1828.0
+      ],
+      [
+        442.0,
+        -266.5,
+        1840.0
+      ]
+    ],
+    "Upper-1Frame": [
+      [
+        -455.50000000000006,
+        -352.70000000000005,
+        902.0
+      ],
+      [
+        -2.5,
+        -288.5,
+        1860.0
+      ]
+    ],
+    "Upper-1Panel": [
+      [
+        -455.50000000000006,
+        -354.5,
+        902.0
+      ],
+      [
+        -2.5,
+        -352.70000000000005,
+        1860.0
+      ]
+    ],
+    "Lower-1Frame": [
+      [
+        -455.50000000000006,
+        -352.70000000000005,
+        27.0
+      ],
+      [
+        -2.5,
+        -288.5,
+        860.0
+      ]
+    ],
+    "Lower-1Panel": [
+      [
+        -455.50000000000006,
+        -354.5,
+        27.0
+      ],
+      [
+        -2.5,
+        -352.70000000000005,
+        860.0
+      ]
+    ],
+    "Upper1Frame": [
+      [
+        2.5,
+        -352.70000000000005,
+        902.0
+      ],
+      [
+        455.50000000000006,
+        -288.5,
+        1860.0
+      ]
+    ],
+    "Upper1Panel": [
+      [
+        2.5,
+        -354.5,
+        902.0
+      ],
+      [
+        455.50000000000006,
+        -352.70000000000005,
+        1860.0
+      ]
+    ],
+    "Lower1Frame": [
+      [
+        2.5,
+        -352.70000000000005,
+        27.0
+      ],
+      [
+        455.50000000000006,
+        -288.5,
+        860.0
+      ]
+    ],
+    "Lower1Panel": [
+      [
+        2.5,
+        -354.5,
+        27.0
+      ],
+      [
+        455.50000000000006,
+        -352.70000000000005,
+        860.0
+      ]
+    ],
+    "HandlePocket0": [
+      [
+        -452.50000000000006,
+        -325.50000000000006,
+        860.0
+      ],
+      [
+        452.50000000000006,
+        -288.50000000000006,
+        902.0
+      ]
+    ],
+    "HandleLowerLip0": [
+      [
+        -452.50000000000006,
+        -354.5,
+        856.0
+      ],
+      [
+        452.50000000000006,
+        -327.5,
+        860.0
+      ]
+    ],
+    "HingePlate0_-1": [
+      [
+        -434.5,
+        -345.50000000000006,
+        894.0
+      ],
+      [
+        -380.50000000000006,
+        -327.50000000000006,
+        897.0
+      ]
+    ],
+    "HingePin0_-1": [
+      [
+        -422.5,
+        -340.50000000000006,
+        892.0
+      ],
+      [
+        -414.5,
+        -332.50000000000006,
+        899.0
+      ]
+    ],
+    "HingePlate0_1": [
+      [
+        380.5,
+        -345.50000000000006,
+        894.0
+      ],
+      [
+        434.49999999999994,
+        -327.50000000000006,
+        897.0
+      ]
+    ],
+    "HingePin0_1": [
+      [
+        414.5,
+        -340.50000000000006,
+        892.0
+      ],
+      [
+        422.5,
+        -332.50000000000006,
+        899.0
+      ]
+    ],
+    "Foot-1_-1": [
+      [
+        -437.0,
+        -318.5,
+        0.0
+      ],
+      [
+        -413.0,
+        -294.5,
+        27.0
+      ]
+    ],
+    "Foot-1_1": [
+      [
+        -437.0,
+        294.5,
+        0.0
+      ],
+      [
+        -413.0,
+        318.5,
+        27.0
+      ]
+    ],
+    "RearCarryHandle-1": [
+      [
+        -394.5,
+        343.5000000000001,
+        1640.0
+      ],
+      [
+        -329.5,
+        354.5000000000001,
+        1682.0
+      ]
+    ],
+    "Foot1_-1": [
+      [
+        413.0,
+        -318.5,
+        0.0
+      ],
+      [
+        437.0,
+        -294.5,
+        27.0
+      ]
+    ],
+    "Foot1_1": [
+      [
+        413.0,
+        294.5,
+        0.0
+      ],
+      [
+        437.0,
+        318.5,
+        27.0
+      ]
+    ],
+    "RearCarryHandle1": [
+      [
+        329.5,
+        343.5000000000001,
+        1640.0
+      ],
+      [
+        394.5,
+        354.5000000000001,
+        1682.0
+      ]
+    ]
+  },
+  "hinges": {
+    "door_upper_left": {
+      "pivot_mm": [
+        -418.5,
+        -336.5,
+        902
+      ],
+      "sign": -1,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "pose_deg": 110,
+      "baseline": [
+        "Upper-1Frame",
+        "Upper-1Panel"
+      ],
+      "parent": null,
+      "range_status": "official upper refrigerator110 only",
+      "evidence": {
+        "max_category": "official_spec",
+        "max_source": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "visualization_motion": {
+        "inward_mm": 28,
+        "forward_mm": 24,
+        "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+        "source": "tools/modeling/g031_parts.py"
+      },
+      "closed_position_glb_m": [
+        -0.41850000619888306,
+        0.9020000696182251,
+        0.33650001883506775
+      ]
+    },
+    "door_upper_right": {
+      "pivot_mm": [
+        418.5,
+        -336.5,
+        902
+      ],
+      "sign": 1,
+      "max_deg": 110,
+      "official_max_deg": 110,
+      "pose_deg": 110,
+      "baseline": [
+        "Upper1Frame",
+        "Upper1Panel"
+      ],
+      "parent": null,
+      "range_status": "official upper refrigerator110 only",
+      "evidence": {
+        "max_category": "official_spec",
+        "max_source": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "visualization_motion": {
+        "inward_mm": 28,
+        "forward_mm": 24,
+        "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+        "source": "tools/modeling/g031_parts.py"
+      },
+      "closed_position_glb_m": [
+        0.41850000619888306,
+        0.9020000696182251,
+        0.33650001883506775
+      ]
+    },
+    "door_lower_left": {
+      "pivot_mm": [
+        -418.5,
+        -336.5,
+        27
+      ],
+      "sign": -1,
+      "max_deg": 110,
+      "official_max_deg": null,
+      "pose_deg": 110,
+      "baseline": [
+        "Lower-1Frame",
+        "Lower-1Panel"
+      ],
+      "parent": null,
+      "range_status": "visualization temporary110; official freezer maximum unconfirmed",
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "visualization_motion": {
+        "inward_mm": 28,
+        "forward_mm": 24,
+        "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+        "source": "tools/modeling/g031_parts.py"
+      },
+      "closed_position_glb_m": [
+        -0.41850000619888306,
+        0.027000000700354576,
+        0.33650001883506775
+      ]
+    },
+    "door_lower_right": {
+      "pivot_mm": [
+        418.5,
+        -336.5,
+        27
+      ],
+      "sign": 1,
+      "max_deg": 110,
+      "official_max_deg": null,
+      "pose_deg": 110,
+      "baseline": [
+        "Lower1Frame",
+        "Lower1Panel"
+      ],
+      "parent": null,
+      "range_status": "visualization temporary110; official freezer maximum unconfirmed",
+      "evidence": {
+        "max_category": "visualization_estimate",
+        "max_source": null,
+        "pivot_category": "visualization_estimate",
+        "path_verified": false,
+        "installation_eligible": false
+      },
+      "visualization_motion": {
+        "inward_mm": 28,
+        "forward_mm": 24,
+        "law": "inward*sin(pi*t/2), forward*sin(pi*t), t=angle/110; visualization estimate, not factory law",
+        "source": "tools/modeling/g031_parts.py"
+      },
+      "closed_position_glb_m": [
+        0.41850000619888306,
+        0.027000000700354576,
+        0.33650001883506775
+      ]
+    }
+  },
+  "drawers": {},
+  "auxiliaries": {
+    "mullion_fold": {
+      "position_mm": [
+        -8,
+        -279,
+        928
+      ],
+      "parent": "door_upper_left",
+      "kind": "rotation",
+      "axis": 2,
+      "end": 70
+    }
+  },
+  "parts": [
+    {
+      "id": "top_main_cover",
+      "lo": [
+        -431,
+        -287,
+        1831
+      ],
+      "hi": [
+        431,
+        310,
+        1851
+      ],
+      "material": "case",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 2
+    },
+    {
+      "id": "top_rib_-390",
+      "lo": [
+        -390,
+        -200,
+        1851
+      ],
+      "hi": [
+        -386,
+        230,
+        1854
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    },
+    {
+      "id": "top_rib_-300",
+      "lo": [
+        -300,
+        -200,
+        1851
+      ],
+      "hi": [
+        -296,
+        230,
+        1854
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    },
+    {
+      "id": "top_rib_-210",
+      "lo": [
+        -210,
+        -200,
+        1851
+      ],
+      "hi": [
+        -206,
+        230,
+        1854
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    },
+    {
+      "id": "top_rib_210",
+      "lo": [
+        210,
+        -200,
+        1851
+      ],
+      "hi": [
+        214,
+        230,
+        1854
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    },
+    {
+      "id": "top_rib_300",
+      "lo": [
+        300,
+        -200,
+        1851
+      ],
+      "hi": [
+        304,
+        230,
+        1854
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    },
+    {
+      "id": "top_rib_390",
+      "lo": [
+        390,
+        -200,
+        1851
+      ],
+      "hi": [
+        394,
+        230,
+        1854
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    },
+    {
+      "id": "upper_hinge_cover_left",
+      "lo": [
+        -433,
+        -348,
+        888
+      ],
+      "hi": [
+        -411,
+        -301,
+        900
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 2
+    },
+    {
+      "id": "upper_hinge_cover_right",
+      "lo": [
+        411,
+        -348,
+        888
+      ],
+      "hi": [
+        433,
+        -301,
+        900
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 2
+    },
+    {
+      "id": "grip_recess_upper_left",
+      "lo": [
+        -397,
+        -348,
+        902
+      ],
+      "hi": [
+        -35,
+        -327,
+        906
+      ],
+      "material": "dark",
+      "parent": "door_upper_left",
+      "scope": "exterior",
+      "bevel_mm": 1
+    },
+    {
+      "id": "grip_recess_upper_right",
+      "lo": [
+        35,
+        -348,
+        902
+      ],
+      "hi": [
+        397,
+        -327,
+        906
+      ],
+      "material": "dark",
+      "parent": "door_upper_right",
+      "scope": "exterior",
+      "bevel_mm": 1
+    },
+    {
+      "id": "grip_recess_lower_left",
+      "lo": [
+        -397,
+        -348,
+        856
+      ],
+      "hi": [
+        -35,
+        -327,
+        860
+      ],
+      "material": "dark",
+      "parent": "door_lower_left",
+      "scope": "exterior",
+      "bevel_mm": 1
+    },
+    {
+      "id": "grip_recess_lower_right",
+      "lo": [
+        35,
+        -348,
+        856
+      ],
+      "hi": [
+        397,
+        -327,
+        860
+      ],
+      "material": "dark",
+      "parent": "door_lower_right",
+      "scope": "exterior",
+      "bevel_mm": 1
+    },
+    {
+      "id": "front_floor_plinth",
+      "lo": [
+        -433,
+        -307,
+        27
+      ],
+      "hi": [
+        433,
+        -288,
+        39
+      ],
+      "material": "dark",
+      "parent": null,
+      "scope": "exterior",
+      "bevel_mm": 0
+    }
+  ],
+  "editable_graphics": [],
+  "clip_count": 0,
+  "folding_shelf": {
+    "available": false,
+    "node": null,
+    "slide_mm": 0,
+    "stages": 0,
+    "status": "official feature absent"
+  },
+  "configuration": {
+    "sku": "G646MEE021.AKOR",
+    "model": "G646MEE021",
+    "whd": [
+      914,
+      1860,
+      709
+    ],
+    "upper_official_max_deg": 110,
+    "magic_count": 0,
+    "fold": false,
+    "finish": "메탈",
+    "color": "오브제컬렉션 베이지",
+    "metal_back": false,
+    "product_url": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+    "gallery": [
+      "references/gallery/00_medium-interior01.jpg",
+      "references/gallery/01_medium01.jpg",
+      "references/gallery/02_medium02.jpg",
+      "references/gallery/03_medium03.jpg",
+      "references/gallery/04_medium04.jpg",
+      "references/gallery/05_medium05.jpg",
+      "references/gallery/06_medium06.jpg",
+      "references/gallery/07_medium07.jpg",
+      "references/gallery/08_medium08.jpg",
+      "references/gallery/09_medium09.jpg",
+      "references/gallery/10_g646mee021.akor_2p.jpg"
+    ]
+  },
+  "coordinate_system": "m Y-up +Z-front floor-center scale1",
+  "motion_usage": {
+    "purpose": "visualization_only",
+    "installation_eligible": false
+  },
+  "asset_kinds": [
+    "closed"
+  ],
+  "source_scope": "Own preserved source meshes/history continued; all unmeasured details/axes/travel estimated; not factory linkage or full parametric manufacturing CAD"
+}
