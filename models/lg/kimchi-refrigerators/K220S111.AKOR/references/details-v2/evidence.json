@@ -1,0 +1,170 @@
+{
+  "sku": "K220S111.AKOR",
+  "product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
+  "small_container_count": 0,
+  "official_small_count_text": null,
+  "small_location": null,
+  "reference_status": "visually_reviewed_print_regions_and_container_configuration",
+  "images": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m01.jpg",
+      "path": "references/details-v2/large-m01.jpg",
+      "sha256": "6e62b93c9d0bb1eda0b9ed141f9ae89140bb93727cb91e19c11ea18173224ed1",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "source": "URL explicitly present in saved exact-SKU official gallery JSON; not guessed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m02.jpg",
+      "path": "references/details-v2/large-m02.jpg",
+      "sha256": "7ba6375b1b4cd83193d569bdbc0ef6ee8b426c596372748a56120fab84753c77",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "source": "URL explicitly present in saved exact-SKU official gallery JSON; not guessed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m03.jpg",
+      "path": "references/details-v2/large-m03.jpg",
+      "sha256": "f769e3e7ea07a135ce4a910ccb2b7219b15316294a0e16876c792629819e5f8c",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "source": "URL explicitly present in saved exact-SKU official gallery JSON; not guessed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m04.jpg",
+      "path": "references/details-v2/large-m04.jpg",
+      "sha256": "ce0b6e86435a595545aa023d0131d4f7618af822a782b321a23f928a1ecda18a",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "source": "URL explicitly present in saved exact-SKU official gallery JSON; not guessed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m05.jpg",
+      "path": "references/details-v2/large-m05.jpg",
+      "sha256": "46574295b36ea9b346e7e676d666878a5f4c21554ec6d28b4feeb42e0105f93d",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "source": "URL explicitly present in saved exact-SKU official gallery JSON; not guessed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m06.jpg",
+      "path": "references/details-v2/large-m06.jpg",
+      "sha256": "8cee844cd2087be88e87f3196da49011277968b1fc35ddd7d37a418c34c89652",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "source": "URL explicitly present in saved exact-SKU official gallery JSON; not guessed"
+    }
+  ],
+  "small_included_in_total": true,
+  "source_geometry_dimensions": "photo estimates; count official",
+  "prints": [
+    {
+      "id": "print_controls",
+      "image": "large-m03.jpg",
+      "crop_px": [
+        638,
+        713,
+        843,
+        768
+      ],
+      "target": [
+        2.842170943040401e-14,
+        -342.54997583898705,
+        816.9999793362203,
+        189.88800658035268,
+        32.40000994876205
+      ],
+      "axis": "front",
+      "parent": null,
+      "label": "LG / modes / lock / status icons",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_controls.png",
+      "sha256": "e6bb21caa010dbeceab6b1af8783be2a2c7c36ad9a6e1108415c7c8e9105f3bc",
+      "source_sha256": "f769e3e7ea07a135ce4a910ccb2b7219b15316294a0e16876c792629819e5f8c",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m03.jpg",
+      "pixels": [
+        205,
+        55
+      ],
+      "source_image_area_fraction": 0.005011111111111111
+    },
+    {
+      "id": "print_lid_filter_0",
+      "image": "large-m03.jpg",
+      "crop_px": [
+        512,
+        272,
+        626,
+        411
+      ],
+      "target": [
+        -230.74999999291384,
+        0.0,
+        890.7000069716704,
+        70.56,
+        66.64
+      ],
+      "axis": "underside",
+      "parent": "lid_1",
+      "label": "듀얼탈취",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_lid_filter_0.png",
+      "sha256": "ef57048ac2645802e54122a01ee7dc260fc934475f15f287f811d78099f861e5",
+      "source_sha256": "f769e3e7ea07a135ce4a910ccb2b7219b15316294a0e16876c792629819e5f8c",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m03.jpg",
+      "pixels": [
+        114,
+        139
+      ],
+      "source_image_area_fraction": 0.007042666666666667
+    },
+    {
+      "id": "print_lid_filter_1",
+      "image": "large-m03.jpg",
+      "crop_px": [
+        855,
+        272,
+        969,
+        411
+      ],
+      "target": [
+        230.74999999291384,
+        0.0,
+        890.7000069716704,
+        70.56,
+        66.64
+      ],
+      "axis": "underside",
+      "parent": "lid_2",
+      "label": "듀얼탈취",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_lid_filter_1.png",
+      "sha256": "58c383bc807c637102a1404cd945886c821db3839961f48f2d6205d75cb4b8dd",
+      "source_sha256": "f769e3e7ea07a135ce4a910ccb2b7219b15316294a0e16876c792629819e5f8c",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675836/gallery/large-m03.jpg",
+      "pixels": [
+        114,
+        139
+      ],
+      "source_image_area_fraction": 0.007042666666666667
+    }
+  ]
+}

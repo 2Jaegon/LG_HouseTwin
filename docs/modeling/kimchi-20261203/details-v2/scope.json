@@ -1,0 +1,128 @@
+{
+  "models": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "small_count": 0,
+      "total_count": 10,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "small_count": 0,
+      "total_count": 10,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "small_count": 0,
+      "total_count": 10,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "small_count": 0,
+      "total_count": 6,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "small_count": 0,
+      "total_count": 2,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "small_count": 0,
+      "total_count": 2,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "small_count": 0,
+      "total_count": 6,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "small_count": 0,
+      "total_count": 6,
+      "print_count": 4
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "small_count": 0,
+      "total_count": 6,
+      "print_count": 4
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "small_count": 0,
+      "total_count": 4,
+      "print_count": 3
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "small_count": 0,
+      "total_count": 8,
+      "print_count": 5
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "small_count": 2,
+      "total_count": 9,
+      "print_count": 3
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "small_count": 0,
+      "total_count": 8,
+      "print_count": 3
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "small_count": 8,
+      "total_count": 16,
+      "print_count": 1
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "small_count": 2,
+      "total_count": 9,
+      "print_count": 3
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "small_count": 8,
+      "total_count": 14,
+      "print_count": 4
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "small_count": 0,
+      "total_count": 6,
+      "print_count": 2
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "small_count": 0,
+      "total_count": 6,
+      "print_count": 2
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "small_count": 8,
+      "total_count": 14,
+      "print_count": 4
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "small_count": 4,
+      "total_count": 12,
+      "print_count": 1
+    }
+  ],
+  "small_count": 32,
+  "small_is_subset": true,
+  "prints": 67,
+  "physical_installation": "needs_verification"
+}
