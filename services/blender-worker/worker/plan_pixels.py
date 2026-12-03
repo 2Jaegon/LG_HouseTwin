@@ -32,7 +32,10 @@ TREAD_THIN = 0.6     # 디딤판은 벽 두께(중앙값)의 이만큼보다 얇
 TREAD_GAP = 0.4      # 디딤판 사이는 디딤판 길이의 이만큼보다 가깝다
 TREAD_STEP = 3.0     # 그리고 벽 두께의 이만큼보다 가깝다 (디딤판 250~300 mm, 방 사이 벽은 1 m 넘게 떨어진다)
 TREAD_SPAN = 0.4     # 가운데 난간으로 반쯤 끊긴 디딤판도 같은 계단으로 본다
-CENTER_JUMP_PX = 1.0  # 한 띠 안에서 중심이 이만큼 넘게 바뀌면 다른 벽으로 나눈다
+CENTER_JUMP_PX = 1.0
+SKEW_MAX = 5.0       # 스캔·사진 도면이 이만큼(도)까지 기울어도 바로 세운다
+SKEW_PX = 800        # 기울기는 이만큼(긴 변 px)으로 줄인 그림에서 잰다
+SKEW_MIN = 0.05      # 이보다 덜 기울었으면 그대로 둔다  # 한 띠 안에서 중심이 이만큼 넘게 바뀌면 다른 벽으로 나눈다
 
 
 @dataclass
@@ -220,6 +223,30 @@ def _treads(walls: list[PxWall], median: float) -> set[int]:
                     out |= set(run)
                 run = [j] if j is not None else []
     return out
+
+
+def _sharpness(mask: Image.Image, deg: float) -> float:
+    m = np.asarray(mask.rotate(deg, resample=Image.BILINEAR, expand=True), dtype=np.float32)
+    return float((m.sum(axis=1) ** 2).sum() + (m.sum(axis=0) ** 2).sum())
+
+
+def skew(img: Image.Image) -> float:
+    """도면이 기운 각도(도, 반시계가 +). 벽·치수선이 가로·세로로 바로 서면 줄마다 잉크 합이 가장 뾰족해진다"""
+    mask = Image.fromarray((dark_mask(img) * 255).astype(np.uint8))
+    k = SKEW_PX / max(mask.size)
+    if k < 1:
+        mask = mask.resize((max(1, round(mask.width * k)), max(1, round(mask.height * k))), Image.BILINEAR)
+    best = max(np.arange(-SKEW_MAX, SKEW_MAX + 1e-6, 0.5), key=lambda d: _sharpness(mask, d))
+    best = max(np.arange(best - 0.5, best + 0.5 + 1e-6, 0.05), key=lambda d: _sharpness(mask, d))
+    return -float(best)
+
+
+def straighten(img: Image.Image) -> Image.Image:
+    """기운 도면을 바로 세운다. 거의 바르면 그대로 돌려준다"""
+    deg = skew(img)
+    if abs(deg) < SKEW_MIN:
+        return img
+    return img.convert("RGB").rotate(-deg, resample=Image.BICUBIC, expand=True, fillcolor="white")
 
 
 def find_walls(img: Image.Image) -> list[PxWall]:

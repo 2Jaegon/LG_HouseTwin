@@ -58,7 +58,7 @@ DIM_SYSTEM = """집 평면도 둘레의 치수선에 적힌 숫자만 옮겨 적
 
 - 변(top·bottom·left·right)마다, 집에 가장 가까운 치수 줄부터 바깥 줄 차례로 적는다. 전체 길이 한 칸짜리 줄도 한 줄이다.
 - 한 줄 안에서는 위·아래 줄은 왼쪽→오른쪽, 왼쪽·오른쪽 줄은 위→아래 차례로 적는다.
-- 숫자는 쉼표를 빼고 mm 정수로 적는다 (5,970 → 5970). 적힌 그대로 옮기고, 고치거나 더해서 맞추지 않는다.
+- 숫자는 쉼표만 빼고 적힌 그대로 적는다 (5,970 → 5970, 5.97 → 5.97). 단위를 바꾸거나, 고치거나, 더해서 맞추지 않는다.
 - 방 안에 적힌 치수, 면적(㎡·평), 방 이름은 적지 않는다.
 - 치수선이 없는 변은 빼고, 하나도 없으면 sides를 비운다."""
 DIM_ASK = "이 도면 둘레 치수선의 숫자를 변마다 줄마다 옮겨 적어 주세요."
@@ -67,7 +67,7 @@ DIM_MIN_SIDE = 1600   # 숫자 글자가 작은 도면은 키워서 보낸다 (�
 
 class DimSide(BaseModel):
     side: Literal["top", "bottom", "left", "right"]
-    rows: list[list[int]] = Field(description="집에 가까운 줄부터. 줄마다 적힌 숫자(mm) 차례대로")
+    rows: list[list[float]] = Field(description="집에 가까운 줄부터. 줄마다 적힌 숫자 그대로 차례대로")
 
 
 class DimRead(BaseModel):
@@ -82,7 +82,7 @@ class DimRead(BaseModel):
 
 ROW_SYSTEM = """집 평면도의 치수선을 한 줄씩 잘라 낸 그림들이다. 그림마다 빨갛게 칠한 치수선이 하나 있다.
 그림마다 빨간 선에 딸린 치수 숫자만 왼쪽에서 오른쪽 차례로 옮겨 적는다.
-- 숫자는 쉼표를 빼고 mm 정수로 적는다 (5,970 → 5970). 적힌 그대로 옮기고, 고치거나 더해서 맞추지 않는다.
+- 숫자는 쉼표만 빼고 적힌 그대로 적는다 (5,970 → 5970, 5.97 → 5.97). 단위를 바꾸거나, 고치거나, 더해서 맞추지 않는다.
 - 회색 선에 딸린 숫자, 잘려서 반만 보이는 글자, 방 이름, 면적은 적지 않는다.
 - 숫자가 안 보이면 그 그림의 values를 비운다. 그림 번호(row)는 그림 앞에 적힌 번호를 그대로 쓴다."""
 ROW_ASK = "그림마다 빨간 선의 치수 숫자를 왼쪽부터 차례로 옮겨 적어 주세요."
@@ -90,7 +90,7 @@ ROW_ASK = "그림마다 빨간 선의 치수 숫자를 왼쪽부터 차례로 �
 
 class RowNums(BaseModel):
     row: int = Field(description="그림 번호 (1부터)")
-    values: list[int] = Field(default_factory=list, description="빨간 선의 숫자(mm), 왼쪽→오른쪽 차례")
+    values: list[float] = Field(default_factory=list, description="빨간 선의 숫자 적힌 그대로, 왼쪽→오른쪽 차례")
 
 
 class RowRead(BaseModel):
@@ -248,7 +248,7 @@ def _from_pixels(data: bytes, content_type: str, filename: str, client, provider
         return None
     from PIL import Image
 
-    from worker.plan_pixels import find_walls
+    from worker.plan_pixels import find_walls, straighten
     from worker.plan_ticks import find_chains
 
     try:
@@ -257,6 +257,7 @@ def _from_pixels(data: bytes, content_type: str, filename: str, client, provider
         img = img.convert("RGB")
     except Exception:  # noqa: BLE001 - 열 수 없는 그림은 예전 길로
         return None
+    img = straighten(img)   # 스캔·사진처럼 기운 도면은 바로 세운 그림에서 벽·눈금을 찾고 잘라 묻는다
     walls = find_walls(img)
     chains = find_chains(img, walls) if len(walls) >= MIN_PIXEL_WALLS else []
     if not chains:

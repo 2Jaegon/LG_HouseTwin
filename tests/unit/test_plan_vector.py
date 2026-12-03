@@ -135,3 +135,30 @@ def test_rows_read_in_reverse_order_still_fit():
     for t in (1000, 5120, 9620, 13440, 15540):
         assert min(abs(y - dy - t) for y in ys) <= MM, t
     assert not any("찾지 못했어요" in w for w in res.warnings)
+
+
+@pytest.mark.parametrize("name,deg", [("c", 0.5), ("c", -1.5), ("a", 1.0), ("b", 3.0)])
+def test_tilted_scan_is_straightened_first(name, deg):
+    # 스캔·사진 도면은 살짝 기울어 있다. 바로 세운 뒤 재면 치수 구간은 그대로 10 mm 안
+    res, truth = build(name, rotate_deg=deg)
+    assert res is not None
+    plan = res.plan
+    dx, dy = shifted(plan, truth)
+    xs, ys = coords(plan, "x"), coords(plan, "y")
+    wx, wy = wall_coords(truth)
+    for t in sorted(set(truth["xs"]) & wx):
+        assert min(abs(x - dx - t) for x in xs) <= MM, ("x", t)
+    for t in sorted(set(truth["ys"]) & wy):
+        if not (name == "c" and t == 15290):
+            assert min(abs(y - dy - t) for y in ys) <= MM, ("y", t)
+
+
+@pytest.mark.parametrize("unit", [10, 1000])
+def test_numbers_written_in_cm_or_m_become_mm(unit):
+    # 집은 가로세로 수 m~수십 m다. 줄 합이 너무 작으면 cm(×10)나 m(×1000)로 적은 도면이다
+    data, truth = draw_plan("a")
+    vals = {s: [[v / unit for v in row] for row in rows] for s, rows in truth["values"].items()}
+    res = vectorize(Image.open(io.BytesIO(data)), vals)
+    room = room_from_plan(res.plan)
+    xs = [p[0] for w in room.walls for p in (w.start, w.end)]
+    assert round(max(xs) - min(xs), 3) == 11.4

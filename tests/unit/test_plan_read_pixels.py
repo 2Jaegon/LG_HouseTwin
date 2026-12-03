@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 from core.plan_read import DimRead, DimSide, RowNums, RowRead, read_plan
 from plan_synth import draw_plan
-from worker.plan_pixels import find_walls
+from worker.plan_pixels import find_walls, straighten
 from worker.plan_room import PlanRead, PlanWall, room_from_plan
 from worker.plan_ticks import find_chains
 
@@ -28,7 +28,7 @@ def dims_of(values):
 
 def rows_of(data, values):
     """잘라 보낸 차례대로 그 줄에 적힌 숫자. 왼쪽·오른쪽 줄은 돌린 그림이라 왼쪽→오른쪽 = 아래→위"""
-    im = Image.open(io.BytesIO(data)).convert("RGB")
+    im = straighten(Image.open(io.BytesIO(data)).convert("RGB"))
     chains = find_chains(im, find_walls(im))
     seen: dict[str, int] = {}
     out = []
@@ -82,6 +82,16 @@ def test_each_dimension_row_is_read_from_its_own_crop():
     assert any("15,290" in n for n in read.notes)
     assert read.dim_values["top"][0] == [5000, 5970, 3550, 2540, 2800]
     assert read.dim_values["left"][0] == [1000, 4120, 4500, 3820, 2100]   # 위→아래 차례로 돌려 놓는다
+
+
+def test_tilted_scan_is_straightened_before_cropping_rows():
+    data, truth = draw_plan("c", rotate_deg=1.5)
+    c = Fake(rows=rows_of(data, truth["values"]))
+    read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
+    assert c.asked == ["RowRead"] and read.exact
+    room = room_from_plan(read)
+    xs = [p[0] for w in room.walls for p in (w.start, w.end)]
+    assert round(max(xs) - min(xs), 3) == 19.86
 
 
 def test_row_crops_are_enlarged():

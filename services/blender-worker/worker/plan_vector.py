@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_pixels import PxWall, find_walls
+from worker.plan_pixels import PxWall, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanWall
 from worker.plan_ticks import PxChain, find_chains, house_box
 
@@ -32,6 +32,8 @@ SCALE_DRIFT = 0.05   # 가로·세로 축척이 이만큼 넘게 다르면 알�
 EXTERIOR = 0.75      # 가장 두꺼운 벽 두께의 이만큼 넘으면 바깥벽
 SLIDING_MIN_MM = 1500  # 안쪽 벽의 창 자리가 이만큼 넓으면 발코니로 나가는 유리문
 JOG_MM = 400         # 나란한 두 벽 끝이 이만큼 안에서 비껴 있으면 짧은 벽으로 잇는다
+UNIT_M_BELOW = 100    # 가장 긴 줄 합이 이보다 작으면 m로 적은 도면 (집은 수 m~수십 m)
+UNIT_CM_BELOW = 2500  # 이보다 작으면 cm로 적은 도면 (mm라면 2.5 m보다 작은 집이 된다)
 REVERSED = 0.3       # 거꾸로 읽은 차례로 맞출 때 더하는 값 (바로 읽은 쪽을 조금 더 믿는다)
 
 SIDE_AXIS = {"top": "x", "bottom": "x", "left": "y", "right": "y"}
@@ -283,13 +285,26 @@ def _touches(out: list[PlanWall], p: tuple[float, float], skip: int) -> bool:
     return False
 
 
+def to_mm(values: dict[str, list[list[float]]], warn: list[str]) -> dict[str, list[list[float]]]:
+    """cm나 m로 적은 치수를 mm로. 가장 긴 줄 합으로 가린다"""
+    longest = max((sum(r) for rows in values.values() for r in rows), default=0.0)
+    unit = 1000 if 0 < longest < UNIT_M_BELOW else (10 if 0 < longest < UNIT_CM_BELOW else 1)
+    if unit == 1:
+        return values
+    warn.append(f"치수가 {'m' if unit == 1000 else 'cm'}로 적혀 있어 mm로 바꿨어요")
+    return {s: [[v * unit for v in r] for r in rows] for s, rows in values.items()}
+
+
 def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: list[PxWall] | None = None) -> Vectorized | None:
     """그림 + 변마다 읽은 치수 숫자 → mm 평면. 벽이나 치수를 못 찾으면 None (AI가 좌표를 읽는 예전 방식으로)"""
-    walls = find_walls(img) if walls is None else walls
+    if walls is None:  # 벽을 따로 받지 않았으면 기운 도면부터 바로 세운다 (받았으면 그 그림 그대로)
+        img = straighten(img)
+        walls = find_walls(img)
     if len(walls) < 3 or not values:
         return None
     chains = find_chains(img, walls)
     warn: list[str] = []
+    values = to_mm(values, warn)
     pairs = _pair(chains, values, warn)
     kx = _axis([p for p in pairs if SIDE_AXIS[p[0]] == "x"], warn)
     ky = _axis([p for p in pairs if SIDE_AXIS[p[0]] == "y"], warn)

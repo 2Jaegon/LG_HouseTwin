@@ -133,3 +133,16 @@ def test_short_strokes_touching_only_each_other_are_not_walls():
     walls = find_walls(im)
     near = [w for w in walls if abs(w.pos - (y + 27.5)) < 4 or abs(w.pos - (x + 2.5)) < 4]
     assert all(w.length > 60 for w in near), near
+
+
+@pytest.mark.xfail(reason="빗금 벽은 아직 바깥 면 두 선으로 나온다 (치수 구간 좌표는 맞음). 창·모서리에서 테두리가 끊겨 짝짓기가 어렵다", strict=True)
+@pytest.mark.parametrize("name,kw", [("a", dict(wall="hatch")), ("c", dict(wall="hatch")), ("b", dict(wall="hatch", jpeg=70))])
+def test_hatched_wall_is_one_wall_at_its_centerline_not_two_outlines(name, kw):
+    walls, truth = run(name, **kw)
+    lines = truth_px(truth)
+    for horiz, pos, a, b in lines:
+        if (b - a) / truth["k"] >= 250:
+            assert covered(walls, horiz, pos, a, b, tol=2) >= 0.9, (horiz, pos, a, b)
+    # 찾은 벽은 모두 어느 정답 벽 중심선 위에 있다 (바깥 면 테두리 선을 따로 벽으로 세우지 않는다)
+    for w in walls:
+        assert any(h == w.horiz and abs(p - w.pos) <= 2 and a - 15 <= w.a and w.b <= b + 15 for h, p, a, b in lines), w
