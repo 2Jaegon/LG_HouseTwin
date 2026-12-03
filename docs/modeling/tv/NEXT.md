@@ -2,6 +2,7 @@
 
 - **상태 (2026-12-03):** 그룹 1 `LCD-STD-75` v01 완료(GLB 2개, SKU 5개). TV 파이프라인 `tools/modeling/tv/` 첫 판 완성. 설명서·사진은 `_local/lge/tv/` 에 저장해 두었다.
 - **다음 그룹:** 2번 `LCD-STD-55-65-85` (같은 몸체 55·65·85형, SKU 9개, GLB 5개 예상). 받아 둔 파일은 아래 '저장해 둔 파일' 참고.
+- **그룹 2 진행 중 (2026-12-04, 인계 메모):** 공용 스크립트 여러 크기 지원 커밋(72acba80, 그룹 1 재실행 결과 같음), spec·build-config 커밋(558e7141). 측정 스크립트·값은 `_local/work/LCD-STD-55-65-85/meas/`. 남은 단계: `run_family.py LCD-STD-55-65-85 fusion,reopen,blender,inspect,render,compare` → `_local/work/LCD-STD-55-65-85/web_check.py` → 외관 점수(build-config appearance) → `qa,package`.
 
 ## 그룹 1 결과 (LCD-STD-75 v01, 2026-12-03)
 - GLB: `LCD-STD-75-stand.glb` 1669×1026×361 mm (87 KB, variant 75NU850BES·75QNED8MBES), `LCD-STD-75-wall.glb` 1669×963×72.15 mm (74 KB, variant 75NU850BEW·75QNED8MBEW·75QNED65BBW). 벽걸이 깊이 +0.05 는 로고 데칼, 몸체 편차 0.
