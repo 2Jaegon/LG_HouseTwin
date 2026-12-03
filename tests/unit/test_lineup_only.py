@@ -16,8 +16,8 @@ def catalog(lineup=LINEUP) -> Catalog:
 def test_lineup_is_the_handed_over_models_on_sale_and_all_are_in_the_catalog():
     cat = catalog()
     # 485 SKU 묶음 가운데 2026-11-25에 LGE.COM에서 팔던 412개 + 2026-12-03 냉장고 전달본(27개)으로 새로 올린 16개
-    # + 2026-12-03 세탁 전달본으로 새로 올린 FG24EN
-    assert len(MODELS) == 429
+    # + 2026-12-03 김치냉장고 6개 다시 올림, MLJ32PWSO 추가, 세탁 전달본으로 새로 올린 FG24EN
+    assert len(MODELS) == 436
     assert set(MODELS) <= {p.sku for p in cat.products}
     assert {p.sku for p in cat.products if p.listed} == set(MODELS)
 
@@ -61,8 +61,8 @@ def test_families_follow_the_handed_over_grouping():
         groups = {MODELS[v["sku"]]["family_id"] for v in f["variants"]}
         assert len(groups) == 1, f["family_id"]  # 치수가 같아도 다른 제품군은 섞이지 않는다
         by_first[groups.pop()] = f
-    # 냉장고 전달본(2026-12-03)은 모델마다 하나, 식기세척기·세탁 전달본은 형상 그룹(DW-01~14, LW-FX25 등)마다 하나
-    assert len(by_first) == 233
+    # 냉장고·김치냉장고·광파오븐 전달본(2026-12-03)은 모델마다 하나, 식기세척기·세탁 전달본은 형상 그룹(DW-01~14, LW-FX25 등)마다 하나
+    assert len(by_first) == 261
     dw03 = {v["sku"] for v in by_first["LG-dishwashers-21-web-20261203:DW-03"]["variants"]}
     assert dw03 == {"DUE6BGE", "DUE6GLE"}  # 색만 다른 모델은 한 제품군
     fx25 = {v["sku"] for v in by_first["HouseTwin-LG-laundry-web-20261203:LW-FX25"]["variants"]}

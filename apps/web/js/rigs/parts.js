@@ -15,7 +15,7 @@ const FIXED = {
   door_main: "문", door_left: "왼쪽 문", door_right: "오른쪽 문",
   door_upper_left: "왼쪽 위 문", door_upper_right: "오른쪽 위 문", door_lower_left: "왼쪽 아래 문", door_lower_right: "오른쪽 아래 문",
   door_magic_left: "왼쪽 매직스페이스", door_magic_right: "오른쪽 매직스페이스",
-  DoorHinge: "문 (아래로 열림)", Rack_lower: "아래 래크", Rack_upper: "위 래크", Rack_cutlery: "수저 래크", tray_lower: "아래 트레이",
+  DoorHinge: "문 (아래로 열림)", OvenDoorHinge: "문 (아래로 열림)", Rack_lower: "아래 래크", Rack_upper: "위 래크", Rack_cutlery: "수저 래크", tray_lower: "아래 트레이",
 };
 const WORD = { freezer: "냉동", veg: "채소", produce: "채소", fresh: "신선", storage: "보관", convertible: "변온", ice: "얼음", middle: "가운데" };
 const SIDE = { left: "왼쪽", right: "오른쪽" };
@@ -24,6 +24,8 @@ const LEVEL = { upper: "위", lower: "아래" };
 /** 부위 id → 사람이 읽는 이름. 모르는 이름은 id 그대로 */
 export function partLabel(id) {
   if (FIXED[id]) return FIXED[id];
+  const lid = /^lid_(\d+)$/.exec(id);
+  if (lid) return `뚜껑 ${lid[1]}`;
   const m = /^(drawer|tray)_(.+)$/.exec(id);
   if (!m) return id;
   const toks = m[2].split("_"), noun = m[1] === "tray" ? "트레이" : "서랍";

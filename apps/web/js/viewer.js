@@ -142,8 +142,9 @@ function loadModel(sku) {
       loadVariant(entry.file, entry.variant),
       comp ? loadVariant(comp.file, comp.variant).catch(() => null) : null,
       entry.rig && RIG_MAKERS[sku] ? fetch(MODEL_DIR + entry.rig).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null,
-    ]).then(([scene, part, rig]) => {
-      if (rig) rigSpecs.set(sku, rig);
+    ]).then(async ([scene, part, rig]) => {
+      // 클립으로 움직이는 모델(김치냉장고)의 컨트롤러가 GLB 클립을 받는다
+      if (rig) rigSpecs.set(sku, Object.assign(rig, { clips: (await files.get(entry.file)).animations }));
       if (part) {
         part.position.fromArray(comp.offset_m);
         part.userData.companion = true;

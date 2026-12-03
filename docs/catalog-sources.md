@@ -274,6 +274,21 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다.
 - 지운 옛 파일: 이 21개만 쓰던 13개. 목록의 다른 식기세척기(DUE6BG·DFE5BGE·DFE6BGE·DFE6BGHE·DUE2BGE)가 쓰는 옛 모델은 남겼다.
 
+## 2026-12-03 교체: 김치냉장고 20개 (LG-fridges-and-kimchi-47-handoff-20261203)
+- 같은 묶음의 냉장고 27개는 지난 전달본 그대로 두고 김치냉장고 20개만 바꿨다. 다시 하는 법: `node tools/catalog/import_kimchi_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_kimchi_handoff.py`
+- 모델마다 `web/<모델>-interactive.glb`를 노드·클립 그대로 meshopt로 눌러 담았다(20개 합계 약 85 MB → 33 MB). 김치냉장고 컨트롤러는 GLB 클립(`<노드>_open`)을 감아 움직여서 냉장고·식기세척기와 달리 클립을 남겼다. 닫힌 외형은 20개 모두 카탈로그 치수와 같다.
+- 컨트롤러는 전달본 `tools/modeling/kimchi/viewer/kimchi-controller.mjs`를 three 경로만 바꿔 `apps/web/js/rigs/kimchi-controller.js`에 두고, 화면 쪽 모양은 `rigs/kimchi.js`에서 맞췄다. 화면(viewer.js)은 문 열리는 모델의 GLB 클립을 컨트롤러에 넘긴다. 움직이는 부분은 `metadata/parts-motion.json`의 `nodes` 그대로 `models/products/rigs/<모델>.json`.
+- 문·뚜껑 최대각은 공식 값이 있는 것만 공식(`official_max_deg`, 예: Z386GBB221 108°)이고, 뚜껑 90°·서랍 이동량은 전달본이 밝힌 시각화 임시값이다. 설치 판정에 쓰지 않는다. 전달본의 설치 조건 검사(`assessInstallation`, `installation-policy.json`)는 넣지 않았다.
+- 판매 상태·가격: 목록에 없던 6개(K135LW123, K220S111, K225MB131, Z135MEE123, Z225MEE151, Z490MPSF11)는 2026-12-03 제품 페이지에서 판매 중이라 그날 값으로 고쳐 목록에 올렸다(`tools/catalog/lgecom_kimchi_20261203.json`). 이미 목록에 있던 14개 가격은 그대로다. 목록 434개.
+- 썸네일은 전달본 `qa/closed-threequarter.png`. 지운 옛 파일은 이 20개만 쓰던 `Z386-b35-52ce76.glb` 하나다. 다른 색(Z386MEE221·Z495GBB212 등)이 쓰는 옛 모델은 남겼다.
+
+## 2026-12-03 교체: 광파오븐 14개 (LG-ovens-20-web-20261203-r2)
+- 묶음 20개 가운데 LGE.COM에서 판매 중인 14개만 옮겼다. 빌트인 6개(MZO38EBT·MZL94HBT 비매품, MZ941CLCAT·MZ385EBTA·MZ385EBT1 B2B, MZ3217BGS SKS 전용)는 팔지 않아 카탈로그에 넣지 않았다(전달본 `contract.json`의 판매 상태와 같다). 다시 하는 법: `node tools/catalog/import_oven_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_oven_handoff.py`
+- 모델마다 `web/<모델>.glb`를 클립만 빼고 meshopt로 눌러 담았다(14개 합계 약 72 MB → 27 MB). 닫힌 외형은 카탈로그 치수와 같다.
+- 문 내리기·트레이 빼기는 전달본 `oven-controls.js`의 `applyOvenPose` 규칙(문은 아래 경첩에서 앞으로 90°, 85° 이상이면 트레이가 0.2 m 앞으로)을 `apps/web/js/rigs/oven.js`로 옮겼다. 전달본 파일은 다른 저장소 구조(`core.js`)를 불러서 그대로 쓰지 못한다. 사진 기반 미리보기 값이라 설치 판정에 쓰지 않는다. 전달본의 설치 판정·현장 입력 화면은 넣지 않았다.
+- 카탈로그에 없던 MLJ32PWSO는 2026-12-03 제품 페이지 값(이름·가격·치수·용량·도어 색·도어 형태)만 넣었다(`tools/catalog/lgecom_ovens_20261203.json`). 종류·설치 방식은 MLJ32EWSO를 따랐고 설치 공간·이격은 `null`이다. 목록 435개.
+- 재질 이름 `finish`·`glass`는 화면이 덧칠하는 이름이라 `handoff_finish`·`handoff_glass`로 바꿨다. 썸네일은 전달본 `qa/oblique.png`. 이 14개만 쓰던 옛 GLB 5개를 지웠다.
+
 ## 2026-12-03 교체: 세탁기·건조기 4개 (HouseTwin-LG-laundry R2 외관 + R3 변경분)
 - R2 웹 ZIP(`HouseTwin-LG-laundry-web-appearance-r2-20261203`)을 풀고 같은 폴더에 R3 변경분(`HouseTwin-LG-laundry-commerce-web-delta-r3-20261203`)을 덮어 푼 묶음으로 바꿨다. 다시 하는 법: `node tools/catalog/import_laundry_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_laundry_handoff.py`
 - 대상: FX25GAR.AKOR2 · FX25EAR.AKOR2 (형상 LW-FX25, 색만 다름) · RD20ENER.AKOR (LD-RD20ENER-824) · FG24EN.AKOR2 (LW-FG24EN). 문 열리는 모델(`web/<모델>-interactive.glb`)을 클립(DoorOpen)만 빼고 meshopt로 눌러 담았다(4개 합계 약 9.2 MB → 4.2 MB). 노드(`DoorHinge`)와 위치 값은 그대로이고, 닫힌 외형은 카탈로그 치수(700×990×830, RD20ENER 700×990×824)와 같다.

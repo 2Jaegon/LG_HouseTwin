@@ -88,6 +88,12 @@ test("이름표: 알 수 없는 부위도 빈 이름이 되지 않는다", () =>
   assert.equal(partLabel("weird_part"), "weird_part");
 });
 
+test("이름표: 광파오븐 문과 김치냉장고 뚜껑", () => {
+  assert.equal(partLabel("OvenDoorHinge"), "문 (아래로 열림)");
+  assert.equal(partLabel("lid_1"), "뚜껑 1");
+  assert.equal(partLabel("lid_2"), "뚜껑 2");
+});
+
 // 컨트롤러 흉내: 문이 덜 열렸으면 서랍을 거부하고, 문은 update로 천천히 움직인다
 const fake = (sp) => {
   const now = {}, goal = {}, drawers = {};
