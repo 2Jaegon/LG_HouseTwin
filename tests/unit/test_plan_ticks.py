@@ -20,8 +20,18 @@ def run(name, **kw):
 CASES = [("a", {}), ("b", {}), ("c", {}), ("c", dict(k=0.03, jpeg=60, floor=(205, 140, 70), watermark=True))]
 
 
+@pytest.fixture(params=["font", "no_font"])
+def fonts(request, monkeypatch):
+    # 글꼴이 없는 환경(리눅스 CI)에서는 기본 글꼴로 그린다. 글자 크기·자리가 달라도 결과가 같아야 한다
+    if request.param == "no_font":
+        import plan_synth
+
+        monkeypatch.setattr(plan_synth, "FONT", "no-such-font.ttf")
+    return request.param
+
+
 @pytest.mark.parametrize("name,kw", CASES)
-def test_every_dimension_row_and_tick_is_found(name, kw):
+def test_every_dimension_row_and_tick_is_found(name, kw, fonts):
     chains, truth = run(name, **kw)
     k, pad = truth["k"], truth["pad"]
     for side, rows in truth["dims"].items():

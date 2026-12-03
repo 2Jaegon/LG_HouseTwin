@@ -140,8 +140,15 @@ def _axis(rows, warn: list[str]) -> list[Knot]:
         if knots:
             shared = [(abs(k.px - t), k.mm - rel[j]) for j, t in enumerate(ticks) for k in knots if abs(k.px - t) <= SHARE_PX]
             if shared:
-                # 겹치는 눈금 여럿이 말하는 자리 중 가장 많이 맞는 것 (70 mm 떨어진 다른 보조선 하나에 끌려가지 않게)
-                offset = max(shared, key=lambda s: (sum(abs(o - s[1]) <= SAME_MM for _, o in shared), -s[0]))[1]
+                # 겹치는 눈금 여럿이 말하는 자리 중 가장 많이 맞는 것 (70 mm 떨어진 다른 보조선 하나에 끌려가지 않게).
+                # 표가 같으면 줄 눈금 전체가 이미 정한 축과 더 잘 맞는 쪽 (한 칸 숫자가 틀린 줄은 틀린 칸 반대쪽 끝에 맞춘다)
+                mono = _monotone(knots)
+
+                def misfit(o: float) -> float:
+                    inside = [j for j, t in enumerate(ticks) if mono[0].px <= t <= mono[-1].px] if len(mono) > 1 else []
+                    return sum(abs(_interp(mono, ticks[j]) - (o + rel[j])) for j in inside) / max(len(inside), 1)
+
+                offset = max(shared, key=lambda s: (sum(abs(o - s[1]) <= SAME_MM for _, o in shared), -misfit(s[1]), -s[0]))[1]
             else:
                 offset = _interp(_monotone(knots), ticks[0]) - rel[0]
         else:

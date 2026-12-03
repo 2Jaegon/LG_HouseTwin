@@ -162,3 +162,20 @@ def test_numbers_written_in_cm_or_m_become_mm(unit):
     room = room_from_plan(res.plan)
     xs = [p[0] for w in room.walls for p in (w.start, w.end)]
     assert round(max(xs) - min(xs), 3) == 11.4
+
+
+def test_part_row_that_disagrees_with_the_total_is_anchored_where_most_of_it_fits():
+    # 오른쪽 나눈 줄은 처음은 왼쪽 0과, 끝은 전체 15,290과 겹친다 (한 칸 숫자가 틀려 합이 15,200).
+    # 둘 중 하나를 고를 때는 눈금 거의 다가 이미 정한 축과 맞는 쪽(위에서부터)을 따른다. 끝 눈금 px가 조금 흔들려도 같아야 한다
+    from worker.plan_vector import _axis
+
+    k, pad = 0.075, 2600
+    px = lambda mm: (mm + pad) * k  # noqa: E731
+    left = ("left", [px(v) + 0.5 for v in (0, 1000, 5120, 9620, 13440, 15540)], [1000, 4120, 4500, 3820, 2100])  # 다른 변 눈금은 0.5 px 비껴 찾힌다
+    whole = ("right", [px(0), px(15290)], [15290])
+    for wobble in (-0.4, 0.0, 0.4):
+        parts = ("right", [px(v) for v in (0, 800, 4330, 6630, 8980, 13400)] + [px(15290) + wobble],
+                 [800, 3530, 2300, 2350, 4420, 1800])
+        knots = _axis([left, whole, parts], [])
+        near = min(knots, key=lambda kn: abs(kn.px - px(4330)))
+        assert abs(near.mm - 4330) <= 10, (wobble, near)

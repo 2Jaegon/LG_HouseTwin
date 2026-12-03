@@ -22,6 +22,7 @@ TICK_REACH = 3       # 선에서 이만큼 위아래까지 눈금 잉크를 본�
 TICK_JOIN = 6        # 눈금끼리는 이만큼보다 떨어져 있다 (빗금 폭까지 넓힌 봉우리 하나를 둘로 세지 않게)
 TICK_SLANT = 2       # 빗금 눈금: 선 위아래 잉크가 이만큼까지 엇갈려도 된다
 TICK_DELTA = 12      # 바탕보다 이만큼 넘게 어두우면 눈금 잉크 (JPEG 얼룩은 이보다 옅다)
+TICK_REL = 0.25      # 그리고 같은 선에서 두 번째로 진한 눈금의 이만큼은 돼야 한다 (선에 붙은 숫자의 JPEG 얼룩 빼기)
 
 
 @dataclass
@@ -112,6 +113,11 @@ def _ticks(lum: np.ndarray, r0: int, r1: int, c0: int, c1: int) -> list[float]:
             break
         if all(abs(c - o) > TICK_JOIN for o in out):
             out.append(int(c))
+    # 눈금은 한 선 안에서 진하기가 비슷하다 (집도면 25~79, 합성 210~250). 얼룩은 그보다 훨씬 옅다 (12~26).
+    # 선 양 끝 눈금은 늘 있으니 두 번째로 진한 것을 기준으로 삼는다 (벽 선과 겹친 아주 진한 눈금 하나에 끌려가지 않게)
+    if len(out) >= 2:
+        floor = TICK_REL * score[out[1]]
+        out = [c for c in out if score[c] >= floor]
     # 가장 센 열 둘레에서 대비가 반 넘는 열들의 가운데
     ticks = []
     for c in out:
@@ -121,7 +127,14 @@ def _ticks(lum: np.ndarray, r0: int, r1: int, c0: int, c1: int) -> list[float]:
         while b + 1 < hi and score[b + 1] >= score[c] / 2 and b - c < TICK_JOIN:
             b += 1
         ticks.append((a + b + 1) / 2)
-    return sorted(ticks)
+    # 넓힌 봉우리가 TICK_JOIN보다 넓으면 한 눈금에서 가운데가 둘 나온다. 가까운 것끼리 하나로
+    out = []
+    for t in sorted(ticks):
+        if out and t - out[-1][-1] <= TICK_JOIN:
+            out[-1].append(t)
+        else:
+            out.append([t])
+    return [sum(g) / len(g) for g in out]
 
 
 def _side(lum: np.ndarray, side: str, box, min_len: int) -> list[PxChain]:
