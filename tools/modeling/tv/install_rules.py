@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from family import ROOT, Family  # noqa: E402
+from family import ROOT, Family, glb_frame  # noqa: E402
 
 F = Family(sys.argv[1])
 T = {s["sku"]: s for g in json.loads((ROOT / "docs/modeling/tv/targets.json").read_text(encoding="utf-8"))["groups"] for s in g["skus"]}
@@ -17,7 +17,10 @@ MP = F.cfg["installation"]["manual_pages"]
 for sku in F.skus:
     sc, t = F.sku_cfg(sku), T[sku]
     O = F.output_of(sku)
-    off = F.size(O["size"])["official"]
+    P = F.size(O["size"])
+    off = P["official"]
+    c, lift, bb = glb_frame(P, O["install"])
+    g = lambda v: f"{round(v, 3):g}"  # noqa: E731
     pg = MP[sc["model_name"]]
     man = {"title": f"{sc['model_name']} 사용설명서", "date": t["manual"]["user_manual_pdf"]["date"], "url": t["manual"]["user_manual_pdf"]["url"],
            "local": t["local_files"]["user_manual_pdf"]}
@@ -37,8 +40,11 @@ for sku in F.skus:
                                 "note": "설명서 '(모델별로 상이할 수 있습니다.)'", "source": dict(man, page=pg["stand"], section="스탠드로 설치하기")},
                  "weight_kg": {"value": off["weight_kg"]["with_stand"], "status": "공식", "source": spec_src,
                                "furniture_load_rule": "가구 하중 기준 숫자는 공식 자료에 없음. 앱은 가구 허용 하중이 제품 무게보다 작으면 부적합, 값이 없으면 확인 필요로만 판정"},
-                 "reference_surfaces": {"floor": "GLB y=0 = 다리 밑면 = 가구 윗면", "stand_back": "GLB z = -180.5 mm (뒤 발끝)", "tv_sides": "GLB x = ±834.5 mm", "tv_top": "GLB y = 1026 mm"}}
+                 "reference_surfaces": {"floor": "GLB y=0 = 다리 밑면 = 가구 윗면", "stand_back": f"GLB z = {g(c - P['stand']['toe_back_z'])} mm (뒤 발끝)",
+                                        "tv_sides": f"GLB x = ±{g(bb['w'] / 2)} mm", "tv_top": f"GLB y = {g(bb['h'])} mm"}}
     else:
+        bracket = off["wall_part"].split()[0]
+        back_z = g(c - P["rear_plate"]["d"])
         rules = {"sku": sku, "full_code": sc["full"], "install_type": "벽걸이형", **{k: v for k, v in common.items() if k == "product_mm"},
                  "vesa": {"w": {"value": off["vesa_mm"]["w"], "status": "공식"}, "h": {"value": off["vesa_mm"]["h"], "status": "공식"}, "source": spec_src,
                           "screw": {"value": None, "status": "확인 필요", "reason": "나사 규격이 사양표·저장한 설명서에 없음"},
@@ -48,9 +54,10 @@ for sku in F.skus:
                  "wall_material": {"ok_examples": ["concrete", "natural_stone", "brick"], "text": "벽면이 콘크리트, 자연석, 조적 벽돌과 같이 TV의 무게를 충분히 견딜 수 있는 재질인지 확인",
                                    "status": "공식(예시 목록)", "source": dict(man, page=pg["wall"])},
                  "clearance": {"value": None, "status": "확인 필요", "text": "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치", "reason": "숫자 없음 → 판정에 쓰지 않음"},
-                 "wall_projection_depth_mm": {"value": None, "status": "확인 필요", "reason": "WB24GCA 장착 시 벽~뒷면 거리가 공식 자료에 없음. 웹 GLB 는 뒷면을 벽에 붙인 상태"},
+                 "wall_projection_depth_mm": {"value": None, "status": "확인 필요", "reason": f"{bracket} 장착 시 벽~뒷면 거리가 공식 자료에 없음. 웹 GLB 는 뒷면을 벽에 붙인 상태"},
                  "weight_kg": {"value": off["weight_kg"]["without_stand"], "status": "공식", "source": spec_src},
-                 "reference_surfaces": {"wall": "GLB z = -36.05 mm (뒤 가운데 판 = 벽면)", "body_bottom": "GLB y = 0", "vesa_center": "GLB (0, 280, -36.05) mm (사진 추정)"}}
+                 "reference_surfaces": {"wall": f"GLB z = {back_z} mm (뒤 가운데 판 = 벽면)", "body_bottom": "GLB y = 0",
+                                        "vesa_center": f"GLB (0, {g(P['vesa_holes']['center_h_b'])}, {back_z}) mm (사진 추정)"}}
     rules["policy"] = "결과는 '적합 후보'가 최고이며 설치 승인이 아니다. 최종 확인은 설치 기사"
     F.write(f"metadata/installation/{sku}.json", rules)
 print("install rules", F.skus)

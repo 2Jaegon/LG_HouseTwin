@@ -38,6 +38,23 @@ INSTALL_KO = {"stand": "스탠드형", "wall": "벽걸이형"}
 VIEWS = ("front", "side", "back", "oblique", "logo")
 
 
+def g(v):
+    return f"{round(v, 3):g}"
+
+
+def outs_of(kind):
+    return [o for o in F.outputs if o["install"] == kind]
+
+
+def joined(vals):
+    """크기마다 값이 같으면 하나, 다르면 '·' 로 잇는다 (순서 유지)"""
+    seen = []
+    for v in vals:
+        if v not in seen:
+            seen.append(v)
+    return "·".join(seen)
+
+
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -138,7 +155,8 @@ def sources():
                      "install_quick_guide_pdf": man.get("install_quick_guide_pdf"), "eguide_html": man.get("eguide_html"),
                      "gallery_dir": tg.get("gallery_dir"), "photos_used": {k: f"{sc['photo_model']}_large-{v}.jpg" for k, v in
                                                                           {"front": "m04", "side": "m05", "back": "m06", "oblique": "m07"}.items()},
-                     "photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"})
+                     **({"logo_photo": f"{F.logo_photo(sku, F.output_of(sku)['size'])[0]}_large-m04.jpg"} if "logo_photo_model" in sc else {}),
+                     "photo_note": TX.get("sources_photo_note", "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만")})
     F.write("references/sources.json", {"family_id": FID, "checked_at": PK["created"], "general": TARGETS["sources"],
                                         "manual_pages": CFG["installation"]["manual_pages"], "skus": skus,
                                         "local_only": "PDF·사진 원본은 _local/ (Git·ZIP 제외)"})
@@ -169,6 +187,8 @@ def docs():
     idx_lines = ",\n".join(f'"{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in idx["models"].items())
     appear = ", ".join(f"{s} {APPEAR['skus'][s]['total']}" for s in F.skus)
     web = WEB["browser_check"]
+    wd = [F.size(o["size"])["official"]["without_stand_mm"]["d"] for o in outs_of("wall")]
+    wall_depth_note = (f"(벽걸이형 깊이 {joined([g(d + 0.05) for d in wd])} 는 로고 데칼 0.05 mm 포함, 몸체는 {joined([g(d) for d in wd])})" if wd else "")
     write_text("integration/README.md", f"""# {FID} 전달 묶음 (v{VERSION.lstrip('v')})
 
 LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개발자 안내는 `WEB-DEVELOPER-KO.md` 를 보세요.
@@ -177,15 +197,25 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 |---|---|---|---|---|
 {rows_out}
 
-- 크기는 사양표 공식값입니다(벽걸이형 깊이 72.15 는 로고 데칼 0.05 mm 포함, 몸체는 72.1).
+- 크기는 사양표 공식값입니다{wall_depth_note}.
 - 치수 최대 편차 {max_dev():g} mm, 외관 점수 {appear} (90점 이상 기준).
 - 웹 검수: {web['result']}. 자세한 내용은 `qa/web-check.json`.
 - index.json 등록 방법은 **제안**입니다(`housetwin-index-entry.json`). 키 규칙은 웹개발자가 정합니다.
 """)
-    wall_out = next((o for o in F.outputs if o["install"] == "wall"), None)
-    stand_out = next((o for o in F.outputs if o["install"] == "stand"), None)
-    WP = F.size(wall_out["size"]) if wall_out else None
-    rp_z = round(glb_frame(WP, "wall")[0] - WP["rear_plate"]["d"], 3) if WP else None
+    wall_outs, stand_outs = outs_of("wall"), outs_of("stand")
+    rp = [(o["size"], g(glb_frame(F.size(o["size"]), "wall")[0] - F.size(o["size"])["rear_plate"]["d"])) for o in wall_outs]
+    rp_z = (f"{rp[0][1]} mm" if len(rp) == 1 else " · ".join(f"{z} mm({sz}형)" for sz, z in rp)) if rp else "null"
+    stand_d = joined([g(F.size(o["size"])["official"]["stand_wd_mm"]["d"]) for o in stand_outs])
+    wparts = []
+    for o in wall_outs:
+        wp = F.size(o["size"])["official"]["wall_part"]
+        t = wp.split()[0] + (", 벽밀착" if "벽밀착 벽걸이" in wp else "")
+        if t not in wparts:
+            wparts.append(t)
+    vesa = joined([f"{F.size(o['size'])['official']['vesa_mm']['w']}×{F.size(o['size'])['official']['vesa_mm']['h']}" for o in F.outputs])
+    ex_s = next((o["skus"][0] for o in stand_outs), None)
+    ex_w = next((o["skus"][-1] for o in wall_outs), None)
+    m3 = lambda b: "×".join(f"{b[k] / 1000:.3f}" for k in ("w", "h", "d"))  # noqa: E731
     write_text("integration/WEB-DEVELOPER-KO.md", f"""# LG TV {FID} — 웹개발자 적용 안내 (v{VERSION.lstrip('v')})
 
 이 묶음은 **개발 환경 검수용 전달본**입니다. 운영(housetwin 배포)·index.json 에는 반영하지 않았습니다.
@@ -212,14 +242,14 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 ```
 
 - model_name 키를 그대로 쓰려면 키당 하나만 둘 수 있으니 스탠드형을 기본으로 두고 벽걸이형은 따로 정해 주세요.
-- 기존 `75QNED65BBA` 항목(`QNED75-65B-b29-8fcc61.glb`, 스탠드형)은 `75QNED65BNA` 와 파일을 같이 쓰므로 **바꾸지 않았습니다**. 이번 대상은 벽걸이형 75QNED65BBW 뿐입니다.
+{IE.get("existing_note_md", "")}
 - 앱은 카탈로그 이름에 "벽걸이"가 있으면 벽 부착(mount_kind wall)으로 놓습니다. 벽걸이형 SKU 를 카탈로그에 넣을 때 이름을 확인하세요.
 
 ## 2. 좌표·단위
 - GLB: m, Y 위, 정면(화면) +Z, 배율 1. **단위 변환이나 축 회전을 더 하지 마세요.**
-- 스탠드형: 원점 = 바닥(다리 밑면) 가운데. 다리만 y=0 에 닿습니다. 다리 발판 앞뒤 361 mm 의 가운데가 z=0 이라 몸체는 z 로 치우쳐 있습니다(사양표 깊이 361 = 다리 앞뒤 끝).
-- 벽걸이형: 원점 = 본체 아래 끝 가운데, 뒤 가운데 판(벽에 닿는 면)이 z = {rp_z if rp_z is not None else 'null'} mm. 앱 wallmount.js 가 물건 가운데를 벽 + d/2 에 두므로 뒷면이 벽에 붙습니다.
-- 벽걸이 거치대(WB24GCA, 벽밀착) 형상과 벽~뒷면 거리는 공식 자료에 없어 넣지 않았습니다(`wall_projection_depth_mm: null`).
+- 스탠드형: 원점 = 바닥(다리 밑면) 가운데. 다리만 y=0 에 닿습니다. 다리 발판 앞뒤 {stand_d} mm 의 가운데가 z=0 이라 몸체는 z 로 치우쳐 있습니다(사양표 깊이 {stand_d} = 다리 앞뒤 끝).
+- 벽걸이형: 원점 = 본체 아래 끝 가운데, 뒤 가운데 판(벽에 닿는 면)이 z = {rp_z}. 앱 wallmount.js 가 물건 가운데를 벽 + d/2 에 두므로 뒷면이 벽에 붙습니다.
+- 벽걸이 거치대({'; '.join(wparts)}) 형상과 벽~뒷면 거리는 공식 자료에 없어 넣지 않았습니다(`wall_projection_depth_mm: null`).
 
 ## 3. 색·로고 연결
 - GLB 마다 `KHR_materials_variants` 이름 = 전체 SKU. 순서는 `metadata/family.json` 의 outputs[].variants.
@@ -227,15 +257,15 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 - 재질 이름은 앱 `surface.js` 가 덮어쓰는 패턴(`glass`, `finish`, `__case_finish`, `__door_finish`, `__trim_finish`, `__panel_`)과 겹치지 않습니다.
 
 ## 4. 설치 규칙 연결
-- `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA 300×300, 설명서(쪽 번호 포함) 문구. 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기. 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대.
+- `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA {vesa}, 설명서(쪽 번호 포함) 문구. 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기. 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대.
 - 공식 자료에 없는 값은 `value: null` + `reason` (VESA 나사 규격, 벽 돌출 깊이, 벽걸이 주변 간격 숫자). 추정값으로 채우지 마세요. VESA 구멍 높이는 사진 추정으로 표시했습니다.
 - 판정 참고 구현: `integration/install_check.py` (`evaluate(rules, site, config)`). 결과는 **'적합 후보'가 최고**입니다. 시험 결과는 `qa/installation-tests.json`.
 
 ## 5. 테스트 방법
-1. 샘플 집 거실 가구 위에 스탠드형(예: 75NU850BES)을 놓고 크기 1.669×1.026×0.361 m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.
-2. 벽에 벽걸이형(예: 75QNED65BBW)을 붙이고 크기 1.669×0.963×0.072 m, 뒷면이 벽에 붙는지 봅니다.
+1. 샘플 집 거실 가구 위에 스탠드형(예: {ex_s})을 놓고 크기 {m3(bbox_mm(F.output_of(ex_s))) if ex_s else '-'} m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.
+2. 벽에 벽걸이형(예: {ex_w})을 붙이고 크기 {m3(bbox_mm(F.output_of(ex_w))) if ex_w else '-'} m, 뒷면이 벽에 붙는지 봅니다.
 3. SKU 를 바꿔 턱 오른쪽 로고(LG 마크 / LG QNED)가 바뀌는지, 새로고침 뒤 SKU 가 유지되는지 봅니다.
-4. 로더 검사는 통과했지만 편집기 배치는 하지 못했습니다(로컬에 usd-core 없음). 위 1~3을 등록 뒤 확인해 주세요.
+4. {TX.get("web_test_note", "로더 검사는 통과했지만 편집기 배치는 하지 못했습니다(로컬에 usd-core 없음). 위 1~3을 등록 뒤 확인해 주세요.")}
 
 ## 6. 되돌리기
 - index.json 에 더한 키를 지우고 GLB 파일을 지우면 끝입니다(기존 항목은 바꾸지 않았음).

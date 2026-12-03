@@ -58,7 +58,7 @@ def evaluate(rules, site, config=None):
             items.append(("적합 후보", f"TV {P['w']}×{P['h']} 가 벽 {site['wall_w']}×{site['wall_h']} 안") if fits
                          else ("부적합", f"TV {P['w']}×{P['h']} 가 벽 {site['wall_w']}×{site['wall_h']} 밖으로 나감 (x {x0}, 밑 {y0})"))
         ref.append(rules["clearance"]["text"] + " (숫자 없음, 참고)")
-        ref.append("벽 돌출 깊이 공식 값 없음 (WB24GCA)")
+        ref.append(f"벽 돌출 깊이 공식 값 없음 ({rules['bracket']['included'].split()[0]})")
     worst = min(items, key=lambda x: ORDER[x[0]])[0]
     return {"verdict": worst, "items": [{"result": r, "detail": d} for r, d in items], "reference": ref,
             "note": "앱 판정은 공식 수치 대조일 뿐이며 설치 승인이 아니다. 최종 확인은 설치 기사."}

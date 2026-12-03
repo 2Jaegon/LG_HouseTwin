@@ -54,32 +54,36 @@ for O in F.outputs:
             rows[(sku, v)] = x
 
 # contact sheet
-P = F.size(F.outputs[0]["size"])
 tiles = []
 for O in F.outputs:
     s0 = O["skus"][0]
     for v in VIEWS:
         tiles.append((Image.open(OUT / f"{s0}-{v}-compare.jpg"), f"{O['id']} {v}"))
-lg = P["logo"]
 for O in F.outputs:
-    c, lift, _ = glb_frame(P, O["install"])
     for sku in O["skus"]:
-        sc = F.sku_cfg(sku)
-        ph = Image.open(GAL / f"{sc['photo_model']}_large-{PH['front']}.jpg").convert("RGB")
-        k = F.cfg["photos"]["frame"]["ortho_front_back_px_per_mm"]
-        ctr = F.cfg["photos"]["frame"]["stand_center" if O["install"] == "stand" else "wall_center"]
-        # 로고 주변 (x 760~840, 턱 높이) 을 사진·렌더 같은 자리에서 잘라 확대
-        def crop(im, scale):
+        # 로고 사진: 보통 photo_model·출력 크기, 사진이 다른 크기 것이면 build-config skus[].logo_photo_model·logo_photo_size
+        lm, ls = F.logo_photo(sku, O["size"])
+        LP = F.size(ls)
+        lfr, _ = F.photo_view(ls)
+        same_out = next((o for o in F.outputs if o["size"] == ls and o["install"] == O["install"]), O)
+        l_lift = glb_frame(LP, same_out["install"])[1]
+        ph = Image.open(GAL / f"{lm}_large-{PH['front']}.jpg").convert("RGB")
+        k = lfr["ortho_front_back_px_per_mm"]
+        ctr = lfr["stand_center" if same_out["install"] == "stand" else "wall_center"]
+        lgp = LP["logo"]
+
+        # 로고 주변 (x_right-88 ~ x_right+17 mm, 턱 높이 ±25 mm) 을 사진·렌더 같은 자리에서 잘라 확대 (75형: 740~845)
+        def crop(im):
             cx, cy = im.size[0] / 2, im.size[1] / 2
-            y_mm = lg["center_h_b"] + lift
-            x0, x1 = cx + 740 * k * scale, cx + 845 * k * scale
-            yc = cy - (y_mm - ctr["y"]) * k * scale
-            return im.crop((int(x0), int(yc - 25 * k * scale), int(x1), int(yc + 25 * k * scale))).resize((450, 214))
+            y_mm = lgp["center_h_b"] + l_lift
+            x0, x1 = cx + (lgp["x_right"] - 88) * k, cx + (lgp["x_right"] + 17) * k
+            yc = cy - (y_mm - ctr["y"]) * k
+            return im.crop((int(x0), int(yc - 25 * k), int(x1), int(yc + 25 * k))).resize((450, 214))
         rd = render_on_white(REN / f"{sku}-logo.png").resize((450, 214))
         t = Image.new("RGB", (900, 244), "white")
-        t.paste(crop(ph, 1.0), (0, 30))
+        t.paste(crop(ph), (0, 30))
         t.paste(rd, (450, 30))
-        ImageDraw.Draw(t).text((8, 8), f"{sku} logo | left photo {sc['photo_model']} | right render", fill=(0, 0, 0))
+        ImageDraw.Draw(t).text((8, 8), f"{sku} logo | left photo {lm}" + (f" ({ls})" if ls != str(O["size"]) else "") + " | right render", fill=(0, 0, 0))
         tiles.append((t, sku))
 sheet = Image.new("RGB", (900, ((len(tiles) + 1) // 2) * 240), "white")
 for i, (im, _) in enumerate(tiles):

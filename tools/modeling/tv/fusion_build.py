@@ -5,7 +5,7 @@
         --set INSTALL=stand|wall --set NAME=<출력 id> --set OUT=<source 폴더> --set OBJ=<OBJ 폴더> --set SKUS=<전체 SKU,...>
 좌표: Fusion X = 폭(정면에서 오른쪽 +), Y = 깊이(정면 -Y), Z = 위. 원점 = 출력 bbox 바닥 가운데, bbox 깊이 가운데 Y=0.
   spec 의 z_s(화면 앞면 0, 뒤 +) → Y = z_s - c, h_b(본체 밑 0) → Z = h_b + lift. c·lift 는 출력마다 (family.glb_frame 과 같은 식).
-부품(컴포넌트): Screen, FrontFrame, Chin, Housing, Ribs, RearPlate(VESA 구멍·단자 홈), BottomBand(다리 덮개 홈), PortPanel, Joystick, Stand(스탠드형만).
+부품(컴포넌트): Screen, FrontFrame, Chin, Housing, Ribs, RearPlate(VESA 구멍·단자 홈), BottomBand(다리 덮개 홈, 선택 notches), PortPanel, Joystick, Stand(스탠드형만).
 Fusion 내부 길이 단위는 cm 라 mm 값을 10 으로 나눠 넣는다.
 """
 import adsk.core
@@ -223,6 +223,10 @@ def run(_context: str):
     for sgn in (1, -1):
         rect_xz(sk, BD["d"], sgn * LC["x_center"] - LC["w"] / 2, sgn * LC["x_center"] + LC["w"] / 2, LC["h0"], LC["h1"])
     sym_extrude(bc, all_profiles(sk), 2 * LC["depth"], CUT, "LegCovers", [band])
+    for i, nt in enumerate(BD.get("notches", [])):  # 선택: 아래 띠가 파인 자리(덮개 core_d 면이 드러남). 85형 뒷면 단자 옆 (사진 m06)
+        sk = xz_sketch(bc, f"BandNotch{i + 1}_sketch", BD["d"])
+        rect_xz(sk, BD["d"], nt["x0"], nt["x1"], H - nt["bottom_from_top"], btop + 1.0)
+        sym_extrude(bc, sk.profiles.item(0), 2 * (BD["d"] - HS["core_d"]), CUT, f"BandNotch{i + 1}", [band])
 
     c_ = component("Joystick")
     box(c_, "Joystick", JS["x_center"] - JS["w"] / 2, JS["x_center"] + JS["w"] / 2, JS["z0"], JS["z1"], 0, h0 + 0.5)

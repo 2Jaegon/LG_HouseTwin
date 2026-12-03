@@ -104,8 +104,9 @@ def install_tests():
     for sku in F.skus:
         rules = json.loads((F.dir / "metadata" / "installation" / f"{sku}.json").read_text(encoding="utf-8"))
         rows, expect = [], {}
+        size = F.output_of(sku)["size"]
         if rules["install_type"] == "스탠드형":
-            base = dict(IC["stand_test_base"])
+            base = dict(IC.get("stand_test_base_by_size", {}).get(size, IC.get("stand_test_base")))  # 크기별 시험 기준값이 있으면 그것
             fp, cl = rules["stand_footprint"], rules["clearances"]
             cases = [("기준값 그대로", {}, "적합 후보"),
                      ("가구 폭 = 스탠드 폭", {"furniture_w": fp["w"]["value"]}, "적합 후보"), ("가구 폭 = 스탠드 폭 -1", {"furniture_w": fp["w"]["value"] - 1}, "부적합"),
@@ -117,14 +118,16 @@ def install_tests():
                      ("가구 하중 < 제품 무게", {"furniture_load_kg": rules["weight_kg"]["value"] - 0.1}, "부적합"),
                      ("가구 하중 값 누락", {"furniture_load_kg": None}, "확인 필요"), ("뒤 벽 값 누락", {"back_gap": None}, "확인 필요")]
         else:
-            base = dict(IC["wall_test_base"])
+            base = dict(IC.get("wall_test_base_by_size", {}).get(size, IC.get("wall_test_base")))
             ww, wh = base["wall_w"], base["wall_h"]
-            cases = [("기준값 그대로 (콘크리트·WB24GCA)", {}, "적합 후보"), ("벽 재질 자연석", {"wall_material": "natural_stone"}, "적합 후보"),
+            vw, vh = rules["vesa"]["w"]["value"], rules["vesa"]["h"]["value"]  # 사양표 VESA, 안 맞는 거치대는 각 +100
+            tw, th = rules["product_mm"]["without_stand"]["w"], rules["product_mm"]["without_stand"]["h"]
+            cases = [(f"기준값 그대로 (콘크리트·{base['bracket']})", {}, "적합 후보"), ("벽 재질 자연석", {"wall_material": "natural_stone"}, "적합 후보"),
                      ("벽 재질 석고보드", {"wall_material": "gypsum_board"}, "확인 필요"), ("벽 재질 값 누락", {"wall_material": None}, "확인 필요"),
-                     ("다른 거치대 VESA 300×300", {"bracket": "OTHER-300", "bracket_vesa_w": 300, "bracket_vesa_h": 300}, "확인 필요"),
-                     ("다른 거치대 VESA 400×400", {"bracket": "OTHER-400", "bracket_vesa_w": 400, "bracket_vesa_h": 400}, "부적합"),
-                     ("벽 폭 = TV 폭 (왼쪽 0)", {"wall_w": 1669, "tv_x_from_left": 0}, "적합 후보"), ("벽 폭 = TV 폭 -1", {"wall_w": 1668, "tv_x_from_left": 0}, "부적합"),
-                     ("TV 위끝 = 벽 위끝", {"mount_bottom": wh - 963}, "적합 후보"), ("TV 위끝 = 벽 위끝 +1", {"mount_bottom": wh - 962}, "부적합"),
+                     (f"다른 거치대 VESA {vw}×{vh}", {"bracket": f"OTHER-{vw}", "bracket_vesa_w": vw, "bracket_vesa_h": vh}, "확인 필요"),
+                     (f"다른 거치대 VESA {vw + 100}×{vh + 100}", {"bracket": f"OTHER-{vw + 100}", "bracket_vesa_w": vw + 100, "bracket_vesa_h": vh + 100}, "부적합"),
+                     ("벽 폭 = TV 폭 (왼쪽 0)", {"wall_w": tw, "tv_x_from_left": 0}, "적합 후보"), ("벽 폭 = TV 폭 -1", {"wall_w": tw - 1, "tv_x_from_left": 0}, "부적합"),
+                     ("TV 위끝 = 벽 위끝", {"mount_bottom": wh - th}, "적합 후보"), ("TV 위끝 = 벽 위끝 +1", {"mount_bottom": wh - th + 1}, "부적합"),
                      ("벽 크기 값 누락", {"wall_w": None}, "확인 필요")]
         for name, ch, exp in cases:
             site = dict(base, **ch)
@@ -146,7 +149,8 @@ def appearance():
     out = {}
     for sku in F.skus:
         sc = F.sku_cfg(sku)
-        items = {k: {"score": v[0], "max": rubric[k], "reason": v[1]} for k, v in A["common"].items()}
+        sc_items = dict(A["common"], **A.get("by_output", {}).get(F.output_of(sku)["id"], {}))  # 출력(크기×설치)별로 다른 항목만 덮어씀
+        items = {k: {"score": v[0], "max": rubric[k], "reason": v[1]} for k, v in sc_items.items()}
         total = sum(i["score"] for i in items.values())
         out[sku] = {"photos": {v: f"{sc['photo_model']} large-{ph[v]}.jpg" for v in ("front", "side", "back", "oblique")},
                     "renders": [f"qa/renders/{sku}-{v}.png" for v in ("front", "side", "back", "oblique", "logo")],

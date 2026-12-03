@@ -44,6 +44,17 @@ class Family:
     def size(self, size):
         return self.spec["sizes"][str(size)]
 
+    def photo_view(self, size):
+        """크기별 사진 구도: build-config photos.by_size.<size> 의 frame·oblique_cam, 없으면 photos.frame·oblique_cam (그룹 1 형식)"""
+        ph = self.cfg["photos"]
+        bs = ph.get("by_size", {}).get(str(size), {})
+        return bs.get("frame", ph.get("frame")), bs.get("oblique_cam", ph.get("oblique_cam"))
+
+    def logo_photo(self, sku, size):
+        """로고 비교 사진: skus[].logo_photo_model·logo_photo_size 가 있으면 그것(다른 SKU·크기의 같은 로고 사진), 없으면 photo_model·출력 크기"""
+        sc = self.sku_cfg(sku)
+        return sc.get("logo_photo_model", sc["photo_model"]), str(sc.get("logo_photo_size", size))
+
 
 def glb_frame(P, install):
     """출력 좌표: GLB z = c - z_s, GLB y = h_b + lift. (c, lift, bbox) 를 돌려준다. bbox 는 사양표 값(mm)"""

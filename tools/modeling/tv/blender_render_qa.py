@@ -25,9 +25,7 @@ F = Family(FID)
 O = F.output(OID)
 P = F.size(O["size"])
 c, lift, _ = glb_frame(P, O["install"])
-PH = F.cfg["photos"]
-FR = PH["frame"]
-OB = PH["oblique_cam"]
+FR, OB = F.photo_view(O["size"])  # 크기별 사진 구도 (photos.by_size, 없으면 photos.frame)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
@@ -82,6 +80,7 @@ scene.camera = cam
 
 ctr = FR["stand_center"] if O["install"] == "stand" else FR["wall_center"]
 cy, cz = -ctr["z"] / 1000, ctr["y"] / 1000  # GLB (y 위, z 앞) → Blender (z 위, -y 앞)
+cz_side = ctr.get("y_side", ctr["y"]) / 1000  # 옆 사진 가운데 높이가 정면과 다를 때만 따로 (크기별 사진)
 fb = FR["image_px"] / FR["ortho_front_back_px_per_mm"] / 1000
 sd = FR["image_px"] / FR["ortho_side_px_per_mm"] / 1000
 H = P["body"]["h"]
@@ -89,11 +88,11 @@ tgt = Vector((0, -(c - 0) / 1000, (lift + H / 2) / 1000))  # 화면 앞면 가�
 az = math.radians(OB["az_deg"])
 VIEWS = {
     "front": dict(ortho=fb, loc=(0, -5, cz), rot=(90, 0, 0), world=WORLD),
-    "side": dict(ortho=sd, loc=(5, cy, cz), rot=(90, 0, 90), world=WORLD),
+    "side": dict(ortho=sd, loc=(5, cy, cz_side), rot=(90, 0, 90), world=WORLD),
     "back": dict(ortho=fb, loc=(0, 5, cz), rot=(90, 0, 180), world=WORLD),
     "oblique": dict(world=WORLD, world_glossy=True),  # 사선은 반사판이 화면에 안 비치므로 흰 배경 반사를 켠다
-    # 로고 확대: 턱 오른쪽 x 740~845 mm, 높이 50 mm (make_compare 의 사진 자르기와 같은 범위)
-    "logo": dict(ortho=0.105, loc=(0.7925, -5, (lift + P["logo"]["center_h_b"]) / 1000), rot=(90, 0, 0), world=WORLD, res=(600, 286)),
+    # 로고 확대: 턱 오른쪽 x (x_right-88)~(x_right+17) mm, 높이 50 mm (make_compare 의 사진 자르기와 같은 범위. 75형: 740~845)
+    "logo": dict(ortho=0.105, loc=((P["logo"]["x_right"] - 35.5) / 1000, -5, (lift + P["logo"]["center_h_b"]) / 1000), rot=(90, 0, 0), world=WORLD, res=(600, 286)),
 }
 logo = bpy.data.objects["Logo"]
 for full in [F.full(s) for s in O["skus"]]:

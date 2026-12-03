@@ -73,6 +73,7 @@
  "index_entry": {
   "layout": "handoff",
   "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+  "existing_note_md": "- 기존 `75QNED65BBA` 항목(`QNED75-65B-b29-8fcc61.glb`, 스탠드형)은 `75QNED65BNA` 와 파일을 같이 쓰므로 **바꾸지 않았습니다**. 이번 대상은 벽걸이형 75QNED65BBW 뿐입니다.",
   "existing": {"75QNED65BBA": {"file": "QNED75-65B-b29-8fcc61.glb", "variant": "75QNED65BBS.AKRG", "note": "기존 스탠드형 항목. 75QNED65BNA 와 파일 공유라 지우지 않는다. 이번 대상은 벽걸이 75QNED65BBW 뿐이라 이 항목은 바꾸지 않는다"}}
  },
  "package": {
