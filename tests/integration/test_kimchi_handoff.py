@@ -72,4 +72,5 @@ def test_old_kimchi_glbs_kept_only_when_still_used(index):
     # 목록의 다른 김치냉장고(Z386MEE221 등)가 쓰는 옛 모델은 남긴다
     assert index["Z386MEE221"]["file"] in used and (MODELS / index["Z386MEE221"]["file"]).exists()
     # 이 20개만 쓰던 옛 모델은 지웠다
-    assert not (MODELS / "Z495-b37-31bc04.glb").exists() and "Z495-b37-31bc04.glb" not in used
+    assert not (MODELS / "Z386-b35-52ce76.glb").exists() and "Z386-b35-52ce76.glb" not in used
+    assert index["Z495GBB212"]["file"] == "Z495-b37-31bc04.glb"  # 다른 색 Z495가 계속 쓴다
