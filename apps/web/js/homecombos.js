@@ -1,7 +1,7 @@
 // 우리 집 추천 조합 (docs/builtin-layout/PLAN.md Phase 4): 주방 탭 맨 위. 하우니·AI 없이 서버 규칙 엔진이 만든 조합 카드.
 // 카드 → 미리보기(저장 안 함, 지금 설계는 그대로) → 적용(그 조합이 쓰는 벽 세트만 바꾸고 독립 설계안으로 저장).
 // 가격은 카탈로그에 있는 값만 더한다. 없으면 금액을 지어내지 않고 '가격 정보 없음'. 할인은 서버가 준 할인 시트 값만 (benefit.js).
-import { sumBenefits, totalHtml } from "./benefit.js";
+import { cartHtml, cartOf, payPref } from "./benefit.js";
 // core.js는 문서(document)를 바로 읽어 node 테스트에서 못 불러온다: 같은 규칙의 esc를 여기 둔다
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -31,7 +31,7 @@ export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefi
       ${(c.notes || []).map((n) => `<p class="hc-row hc-note">${esc(n)}</p>`).join("")}
       <ul class="hc-apps">${apps.map((a) => `<li>${esc(nameOf(a.sku))}${a.recommended ? ` <span class="re-badge">추천 제품</span>` : ""}</li>`).join("")}</ul>
       <p class="hc-row">예상 가전 금액: ${esc(price)}${known.length ? ` <small>(판매가 기준)</small>` : ""}</p>
-      ${known.length ? totalHtml(sumBenefits(apps.map((a) => ({ price: priceOf(a.sku), b: benefitOf(a.sku) })), benefitMeta), benefitMeta) || `<p class="hint-sm">이 조합 가전은 할인 정보 없음</p>` : ""}
+      ${known.length ? cartHtml(cartOf(apps.map((a) => ({ sku: a.sku, price: priceOf(a.sku), b: benefitOf(a.sku) })), benefitMeta, payPref), benefitMeta) || `<p class="hint-sm">이 조합 가전은 할인 정보 없음</p>` : ""}
       <details><summary>추천 이유 · 확인할 것 ${c.checks.length}개</summary><ul class="hc-why">${why}</ul>
         ${c.checks.length ? `<ul class="hc-checks">${c.checks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</details>
       <div class="re-acts">${on ? `<button class="primary small" data-hc-apply>이 조합 적용</button><button class="ghost small" data-hc-cancel>미리보기 끄기</button>`
