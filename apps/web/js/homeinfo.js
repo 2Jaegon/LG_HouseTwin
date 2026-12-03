@@ -15,6 +15,20 @@ const PIN_ICON = { power: "M9 4v5M15 4v5M7 9h10v3a5 5 0 0 1-10 0zM12 17v3", wate
 const iconSvg = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${PIN_ICON[k]}"/></svg>`;
 
 // ---------------- 온보딩 ----------------
+const LIVING_SKIP = new Set(["kitchen", "veranda"]);
+/** 공간별 연결점 질문. 그 공간에 놓을 가전(보유·구매 예정)을 고르지 않았으면 null(묻지 않음).
+ *  고른 가전이 전원만 쓰면 급배수 문구를 뺀다. needs·spaceCats는 서버(GET /home)가 준 표 */
+export function utilityQuestion(space, cats, needs, spaceCats) {
+  const inSpace = (c) => {
+    if (space === "other") return true;
+    if (space === "living") return ![...LIVING_SKIP].some((s) => (spaceCats[s] || []).includes(c));
+    return (spaceCats[space] || []).includes(c);
+  };
+  const mine = cats.filter(inSpace);
+  if (!mine.length) return null;
+  const water = mine.some((c) => (needs[c] || ["power"]).some((k) => k !== "power"));
+  return water ? "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?" : "기존 콘센트를 그대로 사용할 예정인가요?";
+}
 const STEPS = ["people", "owned", "planned", "remodel", "spaces", "works"];
 
 /** 새 집을 만든 뒤(또는 '우리 집 정보'를 눌렀을 때) 묻는다. 좌표·배관 길이·회로는 묻지 않는다. 안 고르면 '아직 모름'. */
@@ -44,8 +58,8 @@ export function openOnboarding({ pid, home, catalog, onDone }) {
         <span>${esc(catKo(x.category))}</span><select data-model="${i}"><option value="">모델 모름</option>${models(x.category).map((p) =>
           `<option value="${esc(p.sku)}"${p.sku === x.sku ? " selected" : ""}>${esc(p.name)} · ${esc(p.sku)}</option>`).join("")}</select></label>`).join("")}</div>` : "");
   };
-  const utilQ = (s) => s === "kitchen" || s === "veranda"
-    ? "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?" : "기존 콘센트를 그대로 사용할 예정인가요?";
+  const chosen = () => [...new Set([...st.owned, ...st.planned].map((x) => x.category))];
+  const utilQ = (s) => utilityQuestion(s, chosen(), home.utility_needs || {}, home.space_cats || {});
   const body = () => {
     const k = STEPS[step];
     if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${["1인", "2인", "3인", "4인 이상"].map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div>`;
@@ -60,8 +74,9 @@ export function openOnboarding({ pid, home, catalog, onDone }) {
     return `<h2>공간별 공사 계획</h2><p class="sub">답하지 않은 질문은 '아직 모름'으로 둬요.</p>${on.map((s) => `<fieldset class="onb-space"><legend>${SPACE[s]}</legend>
       ${s === "kitchen" ? `<p class="q">싱크대 위치를 바꿀 계획인가요?</p><div class="onb-chips">${[["keep", "유지"], ["move", "이동 고려"], ["unknown", "아직 모르겠어요"]]
         .map(([v, l]) => chip(st.spaces[s].sink === v, `data-sink="${s}" data-v="${v}"`, l)).join("")}</div>` : ""}
-      <p class="q">${utilQ(s)}</p><div class="onb-chips">${[["existing", "그대로 사용"], ["consider", "필요한 공사도 고려"], ["unknown", "아직 모르겠어요"]]
-        .map(([v, l]) => chip(st.spaces[s].utility === v, `data-util="${s}" data-v="${v}"`, l)).join("")}</div></fieldset>`).join("")}`;
+      ${utilQ(s) ? `<p class="q">${utilQ(s)}</p><div class="onb-chips">${[["existing", "그대로 사용"], ["consider", "필요한 공사도 고려"], ["unknown", "아직 모르겠어요"]]
+        .map(([v, l]) => chip(st.spaces[s].utility === v, `data-util="${s}" data-v="${v}"`, l)).join("")}</div>`
+        : s === "kitchen" ? "" : `<p class="sub">이 공간에 놓을 가전을 고르지 않아서 연결점은 묻지 않을게요.</p>`}</fieldset>`).join("")}`;
   };
   const render = () => {
     box.innerHTML = `<div class="onb-card">
@@ -100,8 +115,8 @@ export function openOnboarding({ pid, home, catalog, onDone }) {
 // ---------------- 3D 표시용 ----------------
 export function homeMarks(home) {
   const owned = (home?.owned || []).filter((o) => o.place).map((o) => ({
-    id: o.id, center_xz: o.place.center_xz, yaw_rad: o.place.yaw_rad, size_m: o.size_m, keep: o.keep,
-    label: `기존 ${catKo(o.category)}${o.place.precision === "approx" ? " (대략)" : ""}${o.keep ? "" : " · 이동 가능"}`,
+    id: o.id, center_xz: o.place.center_xz, yaw_rad: o.place.yaw_rad, size_m: o.size_m, keep: o.keep, sku: o.sku || null,
+    label: `보유 ${catKo(o.category)}${o.place.precision === "approx" ? " (대략)" : ""}${o.keep ? "" : " · 이동 가능"}`,
   }));
   const pins = (home?.pins || []).map((p) => ({ ...p, label: `${PIN_KIND[p.kind]} · ${PIN_SHORT[p.status]}` }));
   return { owned, pins };
@@ -146,6 +161,26 @@ export function openHomePanel({ pid, room, placements, onChange }) {
     const off = (b.w.thickness_m || 0.1) / 2 + depth / 2 + 0.02;
     return { center_xz: [+(b.px + nx * off).toFixed(3), +(b.pz + nz * off).toFixed(3)], yaw_rad: Math.atan2(nz, nx), wall_id: b.w.wall_id };
   };
+  // 가구 칸에 넣기: 누른 자리가 놓은 가구(장·수납장) 안이면 그 가구 폭 안에서 가전 폭만큼 칸을 잡고 가구 방향을 따른다
+  const onCell = (xz, o) => {
+    for (const h of placements || []) {
+      if (!h.size_m || !String(h.sku || "").startsWith("decor:")) continue;
+      const [hw, , hd] = h.size_m, [cx, cz] = h.center_xz, yaw = h.yaw_rad ?? 0;
+      const ux = -Math.sin(yaw), uz = Math.cos(yaw), fx = Math.cos(yaw), fz = Math.sin(yaw);
+      const dx = xz[0] - cx, dz = xz[1] - cz, along = dx * ux + dz * uz, depth = dx * fx + dz * fz;
+      if (Math.abs(along) > hw / 2 || Math.abs(depth) > hd / 2) continue;
+      const half = Math.max(0, hw / 2 - o.size_m[0] / 2), u = Math.max(-half, Math.min(half, along));
+      return { center_xz: [+(cx + ux * u).toFixed(3), +(cz + uz * u).toFixed(3)], yaw_rad: yaw, wall_id: h.wall_id || null, host_id: h.placement_id };
+    }
+    return null;
+  };
+  const spot = (xz, o) => onCell(xz, o) || { ...onWall(xz, o.size_m[2]), host_id: null };
+  // 서버에 보내는 위치: 영역·공간은 서버가 자리로 다시 정한다
+  const placeBody = (pl, extra) => {
+    const b = { ...pl, ...extra };
+    return { center_xz: b.center_xz, yaw_rad: b.yaw_rad, wall_id: b.wall_id ?? null, precision: b.precision || "exact",
+      approx_label: b.approx_label ?? null, source: b.source || "user", host_id: b.host_id ?? null };
+  };
   const pinOnWall = (xz) => {
     const b = nearWall(xz);
     if (!b || b.d > 0.35) return { xz, wall_id: null };
@@ -180,7 +215,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
   const ownedRow = (o) => {
     const on = sel?.type === "owned" && sel.id === o.id;
     const where = !o.place ? `<span class="hp-tag warn">위치 미확인</span>`
-      : `<span class="hp-tag">${o.place.precision === "approx" ? `대략 위치${o.place.approx_label ? ` · ${esc(o.place.approx_label)}` : ""}` : "위치 표시됨"} · ${esc(SOURCE[o.place.source] || o.place.source)}</span>`;
+      : `<span class="hp-tag">${o.place.precision === "approx" ? `대략 위치${o.place.approx_label ? ` · ${esc(o.place.approx_label)}` : ""}` : "위치 표시됨"}${o.place.host_id ? " · 가구 칸 안" : ""} · ${esc(SPACE[o.place.space] || "공간 미확인")} · ${esc(SOURCE[o.place.source] || o.place.source)}</span>`;
     return `<li class="hp-own-row${on ? " on" : ""}"><button type="button" class="hp-row-btn" data-pick-own="${esc(o.id)}"><b>기존 ${esc(catKo(o.category))}</b>
       <small>${o.sku ? esc(o.sku) : "모델 모름"}${o.dims_known ? "" : " · 치수 미확인 (같은 종류 평균 크기로 그려요)"}</small></button>${where}
       ${o.place ? "" : `<button type="button" class="small" data-place-own="${esc(o.id)}">${placing === o.id ? "도면을 눌러 놓기…" : "도면에 놓기"}</button>`}</li>`;
@@ -202,7 +237,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
     if (!p) return "";
     const from = p.from_pin && home.pins.find((q) => q.pin_id === p.from_pin);
     return `<h4>${iconSvg(p.kind)} ${PIN_KIND[p.kind]} · ${PIN_STATUS[p.status]}</h4>
-      <p class="hint-sm">출처: ${esc(SOURCE[p.source] || p.source)}${from ? ` · 원래 자리(${PIN_STATUS[from.status]})는 그대로 남아요` : ""}</p>
+      <p class="hint-sm">${esc(SPACE[p.space] || "공간 미확인")} · 출처: ${esc(SOURCE[p.source] || p.source)}${from ? ` · 원래 자리(${PIN_STATUS[from.status]})는 그대로 남아요` : ""}</p>
       ${p.status === "estimated" && p.source !== "estimate" ? `<button type="button" class="small" id="hpConfirm">직접 확인했어요 → 기존 위치 확인</button>` : ""}
       ${p.status === "estimated" && p.source === "estimate" ? `<p class="hint-sm">앱이 짐작한 자리라 '기존 위치 확인'으로 바꿀 수 없어요. 직접 확인한 자리에 새로 찍어 주세요.</p>` : ""}
       ${p.status === "candidate" ? `<p class="hint-sm">신설·이설 후보는 기존 설비로 바뀌지 않아요. 공사가 필요한 안으로 따로 보여 드려요.</p>` : ""}
@@ -227,7 +262,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
   const render = () => {
     const unl = home.owned.filter((o) => !o.place);
     el.innerHTML = `<div class="hp-card">
-      <header class="hp-head"><div><h2>설비 위치·기존 가전</h2><p class="sub">도면에 콘센트·급수·배수와 지금 쓰는 가전 자리를 표시해요. 모르는 곳은 비워 둬도 돼요.</p></div>
+      <header class="hp-head"><div><h2>설비 위치·기존 가전</h2><p class="sub">도면에 콘센트·급수·배수와 지금 쓰는 가전 자리를 표시해요. 가전은 벽이나 놓은 가구 칸 안에 놓을 수 있어요. 모르는 곳은 비워 둬도 돼요.</p></div>
         <button type="button" class="ghost small" id="hpClose">닫기</button></header>
       <div class="hp-tools" role="toolbar" aria-label="표시할 것">
         <button type="button" class="${tool === "select" ? "on" : ""}" data-tool="select">고르기·옮기기</button>
@@ -281,11 +316,11 @@ export function openHomePanel({ pid, room, placements, onChange }) {
       el.querySelectorAll("[data-keep]").forEach((b) => (b.onclick = guard(async () => { await patchOwned(o.id, { keep: b.dataset.keep === "1" }); await changed(); })));
       const ap = q("#hpApprox"), al = q("#hpApproxLabel");
       const savePrec = guard(async () => {
-        await patchOwned(o.id, { place: { ...o.place, precision: ap.checked ? "approx" : "exact", approx_label: ap.checked ? al.value.trim() || null : null } });
+        await patchOwned(o.id, { place: placeBody(o.place, { precision: ap.checked ? "approx" : "exact", approx_label: ap.checked ? al.value.trim() || null : null }) });
         await changed();
       });
       if (ap) { ap.onchange = savePrec; al.onchange = savePrec; }
-      q("#hpRot")?.addEventListener("click", guard(async () => { await patchOwned(o.id, { place: { ...o.place, yaw_rad: o.place.yaw_rad + Math.PI / 2 } }); await changed(); }));
+      q("#hpRot")?.addEventListener("click", guard(async () => { await patchOwned(o.id, { place: placeBody(o.place, { yaw_rad: o.place.yaw_rad + Math.PI / 2, host_id: null }) }); await changed(); }));
       q("#hpUnplace")?.addEventListener("click", guard(async () => { await patchOwned(o.id, { place: null }); await changed(); }));
       return;
     }
@@ -328,15 +363,14 @@ export function openHomePanel({ pid, room, placements, onChange }) {
       if (d) {
         if (!d.moved) { render(); return; }
         if (d.type === "pin") { const w = pinOnWall(d.at); await patchPin(d.id, { xz: w.xz, wall_id: w.wall_id }); }
-        else { const o = home.owned.find((x) => x.id === d.id); const w = onWall(d.at, o.size_m[2]); await patchOwned(o.id, { place: { ...o.place, ...w } }); }
+        else { const o = home.owned.find((x) => x.id === d.id); await patchOwned(o.id, { place: placeBody(o.place, spot(d.at, o)) }); }
         await changed();
         return;
       }
       const at = pv.toWorld(e);
       if (placing) {
         const o = home.owned.find((x) => x.id === placing);
-        const w = onWall(at, o.size_m[2]);
-        await patchOwned(o.id, { place: { ...w, precision: "exact", source: "user" } });
+        await patchOwned(o.id, { place: placeBody(spot(at, o), { precision: "exact", source: "user" }) });
         placing = null;
         await changed();
         return;
@@ -357,6 +391,21 @@ export function openHomePanel({ pid, room, placements, onChange }) {
 
 // ---------------- 구매 모달: 제품별 판정 ----------------
 const itemLi = (i) => `<li class="uc-i ${ST_CLS[i.status]}"><span class="uc-st">${esc(i.status_ko)}</span><b>${esc(i.label)}</b><small>${esc(i.why)}</small></li>`;
+
+/** 편집기 오른쪽(배치 화면): 놓은 제품마다 설비 판정 한 줄과 아직 남은 확인 항목만. 자세한 건 구매 창에서 */
+export function utilitySideHtml(chk, nameOf) {
+  const list = chk?.products || [], unl = chk?.owned_unlocated || [];
+  if (!list.length && !unl.length) return "";
+  const open = (u) => u.items.filter((i) => i.status !== "met" && i.status !== "na");
+  const water = list.some((p) => (p.utility.needs || []).some((k) => k !== "power"));
+  return `<div class="uc uc-side"><p class="uc-side-h"><b>${water ? "전원·급배수 연결" : "전원 연결"}</b><small>놓은 자리 기준으로 다시 계산해요</small></p>
+    ${unl.length ? `<p class="uc-warn">${unl.map((o) => esc(o.label)).join(" · ")}</p>` : ""}
+    <ul class="uc-side-list">${list.map((p) => {
+      const u = p.utility, left = open(u);
+      return `<li data-uc-pl="${esc(p.placement_id || "")}"><b>${esc(nameOf(p.sku) || p.name)}</b><span class="uc-h">${esc(p.headline)}</span>
+        ${left.length ? `<small>${left.map((i) => esc(i.label)).join(" · ")}</small>` : `<small>${esc(u.summary)}</small>`}</li>`;
+    }).join("")}</ul></div>`;
+}
 
 /** 제품마다: 공간 판정 · 설비 판정을 나눠서, 남은 확인 항목까지. 공기청정기만 있으면 급배수 이야기는 나오지 않는다. */
 export function utilityOrderHtml(chk, nameOf) {

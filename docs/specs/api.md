@@ -152,11 +152,11 @@ products: {
 
 | 메서드 | 경로 | 하는 일 |
 | --- | --- | --- |
-| GET | `/api/projects/{pid}/home` | `{pending, profile, owned, pins, suggestions}`. 예전 집은 빈 값(아직 모름) |
+| GET | `/api/projects/{pid}/home` | `{pending, profile, owned, pins, suggestions, utility_needs, space_cats}`. 예전 집은 빈 값(아직 모름) |
 | PUT | `/api/projects/{pid}/home/profile` | 온보딩 답 저장 `{people, owned[{category, sku?}], planned[...], remodel, spaces{kitchen{on, sink, utility}, living, veranda, other}}`. 모르는 값은 422 |
 | POST | `/api/projects/{pid}/home/skip` | 온보딩 건너뛰기 (모두 아직 모름) |
-| PATCH | `/api/projects/{pid}/owned/{id}` | `{place{center_xz, yaw_rad, wall_id?, precision, approx_label?, source} \| null, plan_place?, keep?}` → `{item}` |
-| POST | `/api/projects/{pid}/pins` | `{kind, status, source, xz, wall_id?, height_m?, route{length_m}?, conn_checked?, for_id?, from_pin?}` → `{pin}` |
+| PATCH | `/api/projects/{pid}/owned/{id}` | `{place{center_xz, yaw_rad, wall_id?, precision, approx_label?, source, host_id?, space?} \| null, plan_place?, keep?}` → `{item}` (place에 zone_id·space가 붙는다) |
+| POST | `/api/projects/{pid}/pins` | `{kind, status, source, xz, wall_id?, height_m?, route{length_m}?, conn_checked?, for_id?, from_pin?, space?}` → `{pin}` (zone_id·space가 붙는다) |
 | PATCH | `/api/projects/{pid}/pins/{id}` | 옮기기·높이·경로·연결 조건 확인. 상태는 estimated→existing(`confirm: true`)만 |
 | DELETE | `/api/projects/{pid}/pins/{id}` | 이설 후보가 남아 있으면 422 |
 | GET | `/api/projects/{pid}/utility-check` | 놓은 LG 제품마다 `{placement_id, verdict, headline, utility{items, summary, plan_kind, work_ko, missing}, default_hidden, owned_moves}` + `owned_unlocated` |

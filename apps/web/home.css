@@ -1,6 +1,6 @@
 /* 우리 집 정보: 온보딩 · 설비 위치·기존 가전 창 · 구매 창 연결 조건 (js/homeinfo.js) */
 /* 편집기(.studio)는 '조건부'를 초록으로 다시 칠한다. 여기 '현장 확인 필요'는 통과가 아니라서 따로 호박색으로 둔다 */
-.onb, .hp, .uc { --site: #9a6400; --site-bg: #fbefd6; --site-ink: #5c3c00; }
+.onb, .hp, .uc, .uc-side { --site: #9a6400; --site-bg: #fbefd6; --site-ink: #5c3c00; }
 
 /* ---- 온보딩 ---- */
 .onb { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(29, 28, 26, .42); }
@@ -115,3 +115,13 @@
   background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: 0 2px 8px rgba(29, 28, 26, .06); }
 .toolbar #pinBtn:hover, .toolbar #homeBtn:hover { border-color: var(--graphite); }
 .toolbar #pinBtn .ic, .toolbar #homeBtn .ic { width: 16px; height: 16px; }
+/* 편집기 오른쪽: 놓은 제품마다 전원·급배수 연결 한 줄 + 남은 확인 항목 */
+.uc-side { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); font-size: 13px; }
+.uc-side-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+.uc-side-h small { color: var(--graphite); font-size: 12px; }
+.uc-side-list { list-style: none; margin: 0; padding: 0; }
+.uc-side-list li { display: grid; gap: 2px; padding: 7px 0; border-top: 1px solid var(--line-soft); cursor: pointer; }
+.uc-side-list li:first-child { border-top: 0; }
+.uc-side-list li:hover b { color: var(--lg); }
+.uc-side-list small { color: var(--site-ink); }
+.uc-side .uc-warn { margin-bottom: 6px; }

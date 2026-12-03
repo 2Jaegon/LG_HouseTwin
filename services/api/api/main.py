@@ -1568,6 +1568,8 @@ class OwnedPlaceIn(_Strict):
     precision: Literal["exact", "approx"] = "exact"
     approx_label: Optional[str] = Field(default=None, max_length=40)
     source: Literal["user", "measured", "floorplan", "scan"] = "user"
+    host_id: Optional[str] = Field(default=None, max_length=40, description="가구 칸에 넣었으면 그 가구 배치 id")
+    space: Optional[Literal["kitchen", "living", "veranda", "other"]] = Field(default=None, description="온보딩 공간. 영역 안이면 영역 용도를 따른다")
 
 
 class PlanPlaceIn(_Strict):
@@ -1597,6 +1599,7 @@ class PinIn(_Strict):
     conn_checked: bool = False
     for_id: Optional[str] = Field(default=None, max_length=40)
     from_pin: Optional[str] = Field(default=None, max_length=40)
+    space: Optional[Literal["kitchen", "living", "veranda", "other"]] = Field(default=None, description="온보딩 공간. 영역 안이면 영역 용도를 따른다")
 
 
 class PinPatch(_Strict):
@@ -1608,6 +1611,7 @@ class PinPatch(_Strict):
     route: Optional[RouteIn] = None
     conn_checked: Optional[bool] = None
     for_id: Optional[str] = Field(default=None, max_length=40)
+    space: Optional[Literal["kitchen", "living", "veranda", "other"]] = None
 
 
 @app.get("/api/projects/{pid}/home")

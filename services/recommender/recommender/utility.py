@@ -27,7 +27,10 @@ NEED_KO = {"power": "전원", "water": "급배수", "drain": "급배수"}
 STATUS_KO = {"met": "충족", "unmet": "미충족", "site": "현장 확인 필요", "na": "해당 없음"}
 PIN_KO = {"existing": "기존 위치 확인", "estimated": "기존 위치 추정", "candidate": "신설·이설 후보"}
 WORK_KO = {"add_outlet": "콘센트·회로 추가", "move_plumbing": "급배수관 신설", "relocate_plumbing": "급배수관 이설",
-           "relocate_outlet": "콘센트 이설", "move_sink": "싱크대 위치 변경"}
+           "relocate_outlet": "콘센트 이설", "move_sink": "싱크대 위치 변경", "hose_extend": "호스 연결·연장"}
+# 공사 묶음: 호스 연결·연장은 배관 공사가 아니고, 급배수관·싱크대 이동과 콘센트·회로 추가도 서로 다른 공사다
+WORK_GROUP = {"add_outlet": "콘센트", "relocate_outlet": "콘센트", "move_plumbing": "급배수", "relocate_plumbing": "급배수",
+              "move_sink": "싱크대", "hose_extend": "호스"}
 
 
 @lru_cache(maxsize=1)
@@ -146,7 +149,10 @@ def judge(product: dict, at: dict, pins: list[dict], hose_limit_mm: dict | None 
         out.append(_loc(kind, p))
         out.append(_cond(kind, p, official_cond))
         if n["hose"] and kind in ("water", "drain"):
-            out.append(_hose(kind, p, (hose_limit_mm or {}).get(kind)))
+            h = _hose(kind, p, (hose_limit_mm or {}).get(kind))
+            out.append(h)
+            if h["status"] == "unmet":  # 입력한 실제 경로가 공식 호스 길이보다 길 때만 (공식 값이 없으면 연장이라고도 하지 않는다)
+                work.append("hose_extend")
         if p is not None and p.get("status") == "candidate":
             if kind == "power":
                 work.append("relocate_outlet" if p.get("from_pin") else "add_outlet")
@@ -168,9 +174,10 @@ def headline(space_verdict: str | None, r: dict) -> str:
     space = {"fit": "공간 배치 가능", "conditional": "공간 배치 가능(조건부)", "no_fit": "공간 배치 어려움"}.get(
         space_verdict or "", "공간 확인 필요")
     if r["work"]:
-        what = "콘센트" if all(w in ("add_outlet", "relocate_outlet") for w in r["work"]) else "급배수" \
-            if all(w in ("move_plumbing", "relocate_plumbing") for w in r["work"]) else "설비"
-        return f"{space} · {what} 공사 필요"
+        groups = list(dict.fromkeys(WORK_GROUP[w] for w in r["work"]))
+        if groups == ["호스"]:
+            return f"{space} · 호스 연결·연장 검토 필요"
+        return f"{space} · {'·'.join(g for g in groups if g != '호스')} 공사 필요"
     open_needs = []
     for i in r["items"]:
         if i["status"] in ("met", "na"):

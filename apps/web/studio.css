@@ -1793,3 +1793,33 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .chk .mk.need { background: var(--cond); }
 .chk-list.need span { color: var(--cond); }
 .chk-list.need button:hover { border-color: var(--cond); }
+
+/* 가전 기준 장 설계: 제품 선택을 먼저, 치수 조정을 목록보다 먼저 보여 준다. */
+.re-target { padding: 14px; border: 1px solid #d9b4c0; border-radius: 12px; background: #fff8fa; display: flex; flex-direction: column; gap: 8px; }
+.re-target label { font-size: 16px; }
+.re-target select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet, white); color: var(--ink); font: inherit; font-size: 14px; }
+.re-target p { margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.re-target small { font-size: 13px; line-height: 1.5; color: var(--graphite); }
+.re-target-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.re-target-acts button, .pfl-existing button { min-height: 44px; font-size: 14px; }
+.re-target select:focus-visible, .re-target button:focus-visible, .pfl-catalog summary:focus-visible { outline: 3px solid var(--lg, #a50034); outline-offset: 2px; }
+.re-validation { flex-basis: 100%; margin: 0; font-size: 14px; line-height: 1.5; color: #8b1538; }
+.re-checks { padding: 12px; border: 1px solid var(--line-soft); border-radius: 12px; }
+.re-checks > summary, .pfl-catalog > summary { cursor: pointer; min-height: 36px; font-size: 14px; font-weight: 600; }
+.re-checks[open] > summary, .pfl-catalog[open] > summary { margin-bottom: 10px; }
+.run-ed .re-props .cab-num input { min-height: 36px; font-size: 16px; }
+.run-ed .re-props .cab-num > span, .run-ed .re-props .re-row > span { font-size: 14px; }
+.run-ed .re-ph small { font-size: 13px; line-height: 1.5; }
+.run-ed .pfl-step h4 { font-size: 16px; }
+.run-ed .pfl-step p, .run-ed .pfl-list li, .run-ed .pfl-picked { font-size: 14px; line-height: 1.5; }
+.run-ed .pfl-list small, .run-ed .pfl-picked small { font-size: 13px; }
+.pfl-existing { max-height: 270px; }
+.pfl-existing li { gap: 12px; padding: 12px; }
+.pfl-existing button { flex: none; }
+.pfl-catalog { border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px; }
+@media (max-width: 720px) {
+  .re-target { padding: 12px; }
+  .re-target-acts button { flex: 1 1 140px; }
+  .pfl-existing li { flex-wrap: wrap; }
+  .pfl-existing button { width: 100%; }
+}

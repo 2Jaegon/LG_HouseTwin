@@ -333,3 +333,122 @@ def test_work_plans_marked_not_default_when_user_keeps_existing(env):
     r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "wall", "wall_id": "w1", "skus": [DW]}).json()
     for cand in r["candidates"]:
         assert all("공사 가능" not in n for n in cand["notes"])
+
+
+# ---- 다시 받은 스펙 보완 ----
+def _room_box(c, pid):
+    room = c.get(f"/api/projects/{pid}/room").json()
+    xs = [v for q in room["walls"] for v in (q["start"][0], q["end"][0])]
+    zs = [v for q in room["walls"] for v in (q["start"][1], q["end"][1])]
+    return min(xs), max(xs), min(zs), max(zs)
+
+
+def test_pin_and_owned_place_record_space_and_zone(env):
+    c, home, _ = env
+    pid = home()
+    x0, x1, z0, z1 = _room_box(c, pid)
+    xm = (x0 + x1) / 2
+    z = c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": [[x0, z0], [xm, z0], [xm, z1], [x0, z1]]})
+    assert z.status_code == 201, z.text
+    zid = z.json()["zone_id"]
+    a = pin(c, pid, kind="power", status="existing", xz=[x0 + 0.3, (z0 + z1) / 2], wall_id="w1")
+    assert a["space"] == "kitchen" and a["zone_id"] == zid
+    b = pin(c, pid, kind="power", status="existing", xz=[x1 - 0.3, (z0 + z1) / 2], space="living")
+    assert b["space"] == "living" and b["zone_id"] is None
+    n = pin(c, pid, kind="water", status="candidate", xz=[x1 - 0.3, z0 + 0.3])
+    assert n["space"] is None  # 영역도 없고 알려 주지도 않았으면 모른다고 둔다
+    moved = c.patch(f"/api/projects/{pid}/pins/{b['pin_id']}", json={"xz": [x0 + 0.4, (z0 + z1) / 2]}).json()["pin"]
+    assert moved["zone_id"] == zid and moved["space"] == "kitchen"
+    own, at, yaw = _own_fridge(c, pid, wid="w1")
+    assert own["place"]["space"] in ("kitchen", None)
+    r = c.patch(f"/api/projects/{pid}/owned/{own['id']}", json={"place": {"center_xz": [x0 + 0.5, (z0 + z1) / 2], "yaw_rad": yaw}})
+    assert r.json()["item"]["place"]["zone_id"] == zid and r.json()["item"]["place"]["space"] == "kitchen"
+
+
+def test_pin_rejects_unknown_space(env):
+    c, home, _ = env
+    pid = home()
+    r = c.post(f"/api/projects/{pid}/pins", json={"kind": "power", "status": "existing", "xz": [1, 1], "space": "garage"})
+    assert r.status_code == 422
+
+
+def test_owned_in_furniture_cell_records_host(env):
+    c, home, _ = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.35)
+    cab = place(c, pid, "decor:basecab", at, yaw)
+    c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "dishwasher"}]})
+    oid = get_home(c, pid)["owned"][0]["id"]
+    r = c.patch(f"/api/projects/{pid}/owned/{oid}", json={"place": {"center_xz": at, "yaw_rad": yaw, "host_id": cab["placement_id"],
+                                                                  "precision": "approx", "approx_label": "하부장 왼쪽 칸"}})
+    assert r.status_code == 200, r.text
+    assert r.json()["item"]["place"]["host_id"] == cab["placement_id"]
+    bad = c.patch(f"/api/projects/{pid}/owned/{oid}", json={"place": {"center_xz": at, "yaw_rad": yaw, "host_id": "pl_none"}})
+    assert bad.status_code == 422
+
+
+def test_cell_with_kept_owned_appliance_is_not_empty_for_new_builtin(env):
+    c, home, _ = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.35)
+    place(c, pid, "decor:basecab", at, yaw)
+    c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "dishwasher"}]})
+    oid = get_home(c, pid)["owned"][0]["id"]
+    c.patch(f"/api/projects/{pid}/owned/{oid}", json={"place": {"center_xz": at, "yaw_rad": yaw}, "keep": True})
+    x = place(c, pid, DW, at, yaw)
+    assert x["verdict"] == "no_fit"
+    assert any(r["code"] == "overlaps_placement" for r in x["reasons"])
+
+
+def test_plan_cards_show_space_and_utility_per_appliance(env):
+    c, home, _ = env
+    pid = home()
+    c.put(f"/api/projects/{pid}/home/profile", json={"spaces": {"kitchen": {"on": True, "sink": "keep", "utility": "consider"}}})
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": [DW]}).json()
+    cands = r["candidates"] + r["partial"]
+    assert cands, r
+    for cand in cands:
+        lines = [n for n in cand["notes"] if n.startswith("식기세척기")]
+        assert lines, cand["notes"]
+        assert " · " in lines[0] and lines[0].split(": ", 1)[1].startswith("공간 배치")
+        assert all("%" not in n for n in cand["notes"])
+
+
+def test_plan_names_hose_extension_separately(env):
+    c, home, svc = env
+    pid = home()
+    at, _ = wall_point(c, pid, "w1", 0.5, 0.05)
+    for k in ("power", "water", "drain"):
+        pin(c, pid, kind=k, status="existing", xz=at, wall_id="w1", route={"length_m": 9.0} if k != "power" else None)
+    from recommender import utility as U
+    real = U.judge
+    U_judge = lambda prod, at, pins, hose_limit_mm=None: real(prod, at, pins, {"water": 1500, "drain": 1500})
+    import core.service_home as SH
+    old = SH.U.judge
+    SH.U.judge = U_judge
+    try:
+        r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": [DW]}).json()
+    finally:
+        SH.U.judge = old
+    notes = [n for cand in r["candidates"] + r["partial"] + r["work_plans"] for n in cand["notes"]]
+    assert any("별도 공사 검토안" in n and "호스 연결·연장" in n for n in notes), notes
+    assert not any("급배수관" in n for n in notes if "별도 공사 검토안" in n)
+
+
+def test_kept_owned_known_model_brings_official_side_gap(env):
+    c, home, svc = env
+    pid = home()
+    c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "refrigerator", "sku": FRIDGE}]})
+    oid = get_home(c, pid)["owned"][0]["id"]
+    at, yaw = wall_point(c, pid, "w1", 0.5, 0.4)
+    c.patch(f"/api/projects/{pid}/owned/{oid}", json={"place": {"center_xz": at, "yaw_rad": yaw}, "keep": True})
+    gap = [x for x in svc._gap_others(svc.get_project(pid)) if x.get("owned")]
+    assert gap and gap[0]["side_mm"] == svc.catalog.get(FRIDGE).clearance_mm.side
+
+
+def test_home_carries_needs_table_for_onboarding_questions(env):
+    c, home, _ = env
+    h = get_home(c, home())
+    assert h["utility_needs"]["dishwasher"] == ["power", "water", "drain"]
+    assert h["utility_needs"]["air_purifier"] == ["power"]
+    assert "dishwasher" in h["space_cats"]["kitchen"] and "washer" in h["space_cats"]["veranda"]
