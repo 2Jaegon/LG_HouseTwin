@@ -1,6 +1,6 @@
 """광파오븐 전달본(LG-ovens-20-web-20261203-r2)으로 바꾼 것을 확인한다.
 
-- 판매 중인 15개만 옮긴다. 묶음의 빌트인 6개(MZO38EBT·MZL94HBT 비매품, MZ941CLCAT·MZ385EBTA·MZ385EBT1 B2B, MZ3217BGS SKS 전용)는
+- 판매 중인 14개만 옮긴다. 묶음의 빌트인 6개(MZO38EBT·MZL94HBT 비매품, MZ941CLCAT·MZ385EBTA·MZ385EBT1 B2B, MZ3217BGS SKS 전용)는
   LGE.COM에서 팔지 않아 카탈로그에 넣지 않는다 (냉장고 때 정한 규칙)
 - 카탈로그에 없던 MLJ32PWSO는 2026-12-03 제품 페이지 값만 넣는다
 - 문(OvenDoorHinge)이 아래로 내려오고 90° 가까이 열면 트레이(OvenTray)가 앞으로 나온다. 화면 미리보기 값이라 설치 판정에 쓰지 않는다

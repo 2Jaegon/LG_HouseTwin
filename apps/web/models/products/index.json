@@ -52,13 +52,14 @@
    }
   },
   "MLJ39EW": {
-   "file": "MLJ39-c2f00c.glb",
+   "file": "MLJ39EW-13441d.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39EW.json"
   },
   "MW23BDI": {
    "file": "MW23-mirror-1ef5c2.glb",
@@ -929,24 +930,24 @@
    }
   },
   "MLJ32ERS": {
-   "file": "MLJ32ERS-reuse-r1-b244f5.glb",
-   "variant": "MLJ32ERS.CKOR",
+   "file": "MLJ32ERS-7f02c9.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 527,
     "h": 394,
     "d": 480
-   }
+   },
+   "rig": "rigs/MLJ32ERS.json"
   },
   "MLJ32MRS": {
-   "file": "MLJ32ERS-reuse-r1-b244f5.glb",
-   "variant": "MLJ32MRS.CKOR",
+   "file": "MLJ32MRS-2258ab.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 527,
     "h": 394,
     "d": 480
-   }
+   },
+   "rig": "rigs/MLJ32MRS.json"
   },
   "MLJ32PRS": {
    "file": "MLJ32ERS-reuse-r1-b244f5.glb",
@@ -959,54 +960,54 @@
    }
   },
   "MLJ32HWS": {
-   "file": "MLJ32ERS-reuse-r1-b244f5.glb",
-   "variant": "MLJ32HWS.CKOR",
+   "file": "MLJ32HWS-efd990.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 527,
     "h": 394,
     "d": 480
-   }
+   },
+   "rig": "rigs/MLJ32HWS.json"
   },
   "MLJ32HRS": {
-   "file": "MLJ32ERS-reuse-r1-b244f5.glb",
-   "variant": "MLJ32HRS.CKOR",
+   "file": "MLJ32HRS-8720f4.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 527,
     "h": 394,
     "d": 480
-   }
+   },
+   "rig": "rigs/MLJ32HRS.json"
   },
   "MLJ39ER": {
-   "file": "MLJ39ER-reuse-r1-b96727.glb",
-   "variant": "MLJ39ER.CKOR",
+   "file": "MLJ39ER-7a0c3e.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39ER.json"
   },
   "MLJ39PR": {
-   "file": "MLJ39ER-reuse-r1-b96727.glb",
-   "variant": "MLJ39PR.CKOR",
+   "file": "MLJ39PR-50887c.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39PR.json"
   },
   "MLJ39KR": {
-   "file": "MLJ39ER-reuse-r1-b96727.glb",
-   "variant": "MLJ39KR.CKOR",
+   "file": "MLJ39KR-21795f.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39KR.json"
   },
   "FH25KA": {
    "file": "FH25KA-reuse-r1-8babfd.glb",
@@ -2127,34 +2128,34 @@
    }
   },
   "ML39BW": {
-   "file": "ML39-Classic-b34-ad45fa.glb",
-   "variant": "ML39BW.CKOR",
+   "file": "ML39BW-fd6e71.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/ML39BW.json"
   },
   "MLJ39EWO": {
-   "file": "ML39-Classic-b34-ad45fa.glb",
-   "variant": "MLJ39EWO.CKOR",
+   "file": "MLJ39EWO-dfef5c.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39EWO.json"
   },
   "MLJ39WW": {
-   "file": "ML39-Classic-b34-ad45fa.glb",
-   "variant": "MLJ39WW.CKOR",
+   "file": "MLJ39WW-cfc5f6.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39WW.json"
   },
   "MLJ28ERN": {
    "file": "MLJ28-b34-429a60.glb",
@@ -2166,22 +2167,24 @@
    }
   },
   "MLJ39HW": {
-   "file": "MLJ39-HW-b34-fa4c27.glb",
+   "file": "MLJ39HW-90adf2.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 540,
     "h": 325,
     "d": 523
-   }
+   },
+   "rig": "rigs/MLJ39HW.json"
   },
   "MLJ32EWSO": {
-   "file": "MLJ32-b34-086fb3.glb",
+   "file": "MLJ32EWSO-918404.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 527,
     "h": 394,
     "d": 480
-   }
+   },
+   "rig": "rigs/MLJ32EWSO.json"
   },
   "MW23BPI": {
    "file": "MW23-b34-1b6758.glb",
@@ -4251,6 +4254,16 @@
     "d": 838
    },
    "rig": "rigs/Z490MPSF11.json"
+  },
+  "MLJ32PWSO": {
+   "file": "MLJ32PWSO-22b4de.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 527,
+    "h": 394,
+    "d": 480
+   },
+   "rig": "rigs/MLJ32PWSO.json"
   }
  }
 }

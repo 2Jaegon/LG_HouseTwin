@@ -64751,6 +64751,64 @@
       "demo_only": false
     },
     {
+      "sku": "MLJ32PWSO",
+      "name": "LG 디오스 오브제컬렉션 광파오븐",
+      "category": "oven",
+      "zone_fit": [
+        "kitchen"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 527,
+        "h": 394,
+        "d": 480
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "제품 크기 (WXHXD,mm) 527 x 394 x 480: 제품 페이지 스펙 표",
+        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+      ],
+      "options": {
+        "kind": "광파오븐",
+        "door_type": "상하도어",
+        "capacity_l": 32
+      },
+      "cmf_options": [
+        {
+          "color": "카밍 핑크",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#E8C4BE"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32pwso",
+      "source_checked_at": "2026-12-03",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 689000,
+      "price_checked_at": "2026-12-03",
+      "energy_grade": null,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-03",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
       "sku": "MLJ28ERN",
       "name": "LG 디오스 오브제컬렉션 광파오븐",
       "category": "oven",

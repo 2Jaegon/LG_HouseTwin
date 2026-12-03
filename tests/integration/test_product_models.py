@@ -71,7 +71,7 @@ def bbox_mm(gltf: dict) -> dict:
 
 LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
 SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
-MAX_TOTAL_MB = 185  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)·김치냉장고 20개(약 33 MB)는 부품을 합치지 않아 크다
+MAX_TOTAL_MB = 210  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)·김치냉장고 20개(약 33 MB)·광파오븐 14개(약 27 MB)는 부품을 합치지 않아 크다
 
 
 @pytest.fixture(scope="module")
@@ -180,7 +180,7 @@ def test_rigged_models_keep_their_moving_parts(index):
     """문이 열리는 모델(index.json의 rig): 경첩·서랍·노크온 부품 이름이 GLB에 그대로 있고, 닫힌 모습이 카탈로그 치수다.
     문 각도 상한은 전달본 값 그대로다 (공식 110°·135°, 공식 값이 없는 문은 임시 상한). 자세한 확인은 test_fridge_induction_handoff.py"""
     rigged = {sku: e for sku, e in index["models"].items() if e.get("rig")}
-    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and len(rigged) == 68  # 냉장고 27 + 식기세척기 21 + 김치냉장고 20
+    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and len(rigged) == 82  # 냉장고 27 + 식기세척기 21 + 김치냉장고 20 + 광파오븐 14
     for sku, e in rigged.items():
         spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
         names = {n.get("name") for n in read_glb(MODELS / e["file"])["nodes"]}

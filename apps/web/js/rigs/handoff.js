@@ -4,6 +4,7 @@
 // 문 하나짜리(냉동고 A202, 일반냉장고 B053·B103)는 컨트롤러가 setDoor(도)만 받는다. 화면은 문 id를 door_main으로 부른다 (rigs/<모델>.json의 hinges)
 // 식기세척기 21개(LG-dishwashers-21-web-20261203)는 문 id DoorHinge 하나와 래크(drawers)를 dishwasher.js가 움직인다
 // 김치냉장고 20개(LG-fridges-and-kimchi-47-handoff-20261203)는 GLB 클립으로 움직이는 kimchi.js. 문 id는 rigs/<모델>.json의 nodes 이름 그대로
+// 광파오븐 14개(LG-ovens-20-web-20261203-r2)는 문 id OvenDoorHinge 하나와 트레이를 oven.js가 움직인다
 // 문 각도·서랍 이동량은 전달본의 화면 재현값이다. 설치 판정에는 쓰지 않는다
 import { createG646Controller } from "./g646.js";
 import { createM876Controller } from "./m876.js";
@@ -18,6 +19,7 @@ import { createFridgeController as createG031 } from "./g031.js";
 import { createFridgeController as createSelected } from "./selected.js";
 import { createDishwasherController } from "./dishwasher.js";
 import { createKimchiController } from "./kimchi.js";
+import { createOvenController } from "./oven.js";
 
 /** 다시 그릴 때 열어 둔 각도를 되살리다가 순서 조건(바깥 문 먼저 등)에 걸려도 컨트롤러 전체를 잃지 않게 한다 */
 const host = (c, setDoor) => ({
@@ -51,4 +53,7 @@ export const RIG_MAKERS = {
     "Z386MEE241", "Z386MQQ221", "Z386SLL261", "Z386SLL281", "Z386SVV261", "Z386SVV281", "Z484GBB172", "Z484GBB173", "Z490MPSF11",
     "Z495GBB261", "Z495GBB271"]
     .map((sku) => [sku, many(createKimchiController)])),
+  ...Object.fromEntries(["MLJ39HW", "MLJ39KR", "MLJ39PR", "MLJ39ER", "MLJ32EWSO", "MLJ32PWSO", "MLJ32HWS", "MLJ32ERS", "MLJ32HRS", "MLJ32MRS",
+    "MLJ39EWO", "MLJ39WW", "MLJ39EW", "ML39BW"]
+    .map((sku) => [sku, oneDoor(createOvenController)])),
 };

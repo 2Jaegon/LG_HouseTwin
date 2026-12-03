@@ -282,6 +282,13 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 판매 상태·가격: 목록에 없던 6개(K135LW123, K220S111, K225MB131, Z135MEE123, Z225MEE151, Z490MPSF11)는 2026-12-03 제품 페이지에서 판매 중이라 그날 값으로 고쳐 목록에 올렸다(`tools/catalog/lgecom_kimchi_20261203.json`). 이미 목록에 있던 14개 가격은 그대로다. 목록 434개.
 - 썸네일은 전달본 `qa/closed-threequarter.png`. 지운 옛 파일은 이 20개만 쓰던 `Z386-b35-52ce76.glb` 하나다. 다른 색(Z386MEE221·Z495GBB212 등)이 쓰는 옛 모델은 남겼다.
 
+## 2026-12-03 교체: 광파오븐 14개 (LG-ovens-20-web-20261203-r2)
+- 묶음 20개 가운데 LGE.COM에서 판매 중인 14개만 옮겼다. 빌트인 6개(MZO38EBT·MZL94HBT 비매품, MZ941CLCAT·MZ385EBTA·MZ385EBT1 B2B, MZ3217BGS SKS 전용)는 팔지 않아 카탈로그에 넣지 않았다(전달본 `contract.json`의 판매 상태와 같다). 다시 하는 법: `node tools/catalog/import_oven_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_oven_handoff.py`
+- 모델마다 `web/<모델>.glb`를 클립만 빼고 meshopt로 눌러 담았다(14개 합계 약 72 MB → 27 MB). 닫힌 외형은 카탈로그 치수와 같다.
+- 문 내리기·트레이 빼기는 전달본 `oven-controls.js`의 `applyOvenPose` 규칙(문은 아래 경첩에서 앞으로 90°, 85° 이상이면 트레이가 0.2 m 앞으로)을 `apps/web/js/rigs/oven.js`로 옮겼다. 전달본 파일은 다른 저장소 구조(`core.js`)를 불러서 그대로 쓰지 못한다. 사진 기반 미리보기 값이라 설치 판정에 쓰지 않는다. 전달본의 설치 판정·현장 입력 화면은 넣지 않았다.
+- 카탈로그에 없던 MLJ32PWSO는 2026-12-03 제품 페이지 값(이름·가격·치수·용량·도어 색·도어 형태)만 넣었다(`tools/catalog/lgecom_ovens_20261203.json`). 종류·설치 방식은 MLJ32EWSO를 따랐고 설치 공간·이격은 `null`이다. 목록 435개.
+- 재질 이름 `finish`·`glass`는 화면이 덧칠하는 이름이라 `handoff_finish`·`handoff_glass`로 바꿨다. 썸네일은 전달본 `qa/oblique.png`. 이 14개만 쓰던 옛 GLB 5개를 지웠다.
+
 ## 할인 (`data/catalog/discounts.json`)
 
 재곤이 n8n으로 LGE.COM(기획전·제품 페이지)에서 모아 검증한 할인 시트를 받아 둔 것. 시트를 손으로 옮기지 않고 스크립트로 받는다.

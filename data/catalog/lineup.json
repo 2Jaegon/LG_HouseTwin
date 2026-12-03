@@ -1,5 +1,5 @@
 {
- "_note": "화면에 내놓는 모델. 전달받은 묶음(LG-WEB-DEVELOPER-01)에 3D 모델이 있고 LGE.COM에서 지금 파는 것만 적는다. 여기 없는 카탈로그 제품은 목록·추천에 나오지 않는다 (.env CATALOG_LINEUP). family_id는 묶음의 제품군(group_id) 2026-12-03: 냉장고 27개는 LG-fridges-all-handoff-20261202, 인덕션 17개는 HouseTwin-LG-Induction-v01 전달본으로 바꿈 (그날 LGE.COM에서 판매 중 확인) 식기세척기 21개는 LG-dishwashers-21-web-20261203 전달본으로 바꿈 김치냉장고 20개는 LG-fridges-and-kimchi-47-handoff-20261203 전달본으로 바꿈 (목록에 없던 6개는 그날 LGE.COM에서 판매 중 확인)",
+ "_note": "화면에 내놓는 모델. 전달받은 묶음(LG-WEB-DEVELOPER-01)에 3D 모델이 있고 LGE.COM에서 지금 파는 것만 적는다. 여기 없는 카탈로그 제품은 목록·추천에 나오지 않는다 (.env CATALOG_LINEUP). family_id는 묶음의 제품군(group_id) 2026-12-03: 냉장고 27개는 LG-fridges-all-handoff-20261202, 인덕션 17개는 HouseTwin-LG-Induction-v01 전달본으로 바꿈 (그날 LGE.COM에서 판매 중 확인) 식기세척기 21개는 LG-dishwashers-21-web-20261203 전달본으로 바꿈 김치냉장고 20개는 LG-fridges-and-kimchi-47-handoff-20261203 전달본으로 바꿈 (목록에 없던 6개는 그날 LGE.COM에서 판매 중 확인) 광파오븐 14개는 LG-ovens-20-web-20261203-r2 전달본으로 바꿈 (MLJ32PWSO는 그날 LGE.COM에서 판매 중 확인 후 추가)",
  "package_id": "LG-WEB-DEVELOPER-01-20261125-485SKU",
  "models": {
   "DUE6BGE": {
@@ -28,7 +28,7 @@
    "note": null
   },
   "MLJ39EW": {
-   "family_id": "deliverables/color-library-batch01:MLJ39",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39EW",
    "handoff_sku": "MLJ39EW.CKOR",
    "note": null
   },
@@ -418,12 +418,12 @@
    "note": null
   },
   "MLJ32ERS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ32ERS-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ32ERS",
    "handoff_sku": "MLJ32ERS.CKOR",
    "note": null
   },
   "MLJ39ER": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ39ER-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39ER",
    "handoff_sku": "MLJ39ER.CKOR",
    "note": null
   },
@@ -493,7 +493,7 @@
    "note": null
   },
   "MLJ32MRS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ32ERS-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ32MRS",
    "handoff_sku": "MLJ32MRS.CKOR",
    "note": null
   },
@@ -503,7 +503,7 @@
    "note": null
   },
   "MLJ32HWS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ32ERS-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ32HWS",
    "handoff_sku": "MLJ32HWS.CKOR",
    "note": null
   },
@@ -523,17 +523,17 @@
    "note": null
   },
   "MLJ32HRS": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ32ERS-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ32HRS",
    "handoff_sku": "MLJ32HRS.CKOR",
    "note": null
   },
   "MLJ39PR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ39ER-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39PR",
    "handoff_sku": "MLJ39PR.CKOR",
    "note": null
   },
   "MLJ39KR": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:MLJ39ER-reuse-r1",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39KR",
    "handoff_sku": "MLJ39KR.CKOR",
    "note": null
   },
@@ -1088,17 +1088,17 @@
    "note": null
   },
   "ML39BW": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b34:ML39-Classic-b34",
+   "family_id": "LG-ovens-20-web-20261203-r2:ML39BW",
    "handoff_sku": "ML39BW.CKOR",
    "note": null
   },
   "MLJ39EWO": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b34:ML39-Classic-b34",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39EWO",
    "handoff_sku": "MLJ39EWO.CKOR",
    "note": null
   },
   "MLJ39WW": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b34:ML39-Classic-b34",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39WW",
    "handoff_sku": "MLJ39WW.CKOR",
    "note": null
   },
@@ -1108,12 +1108,12 @@
    "note": null
   },
   "MLJ39HW": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b34:MLJ39-HW-b34",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ39HW",
    "handoff_sku": "MLJ39HW.CKOR",
    "note": null
   },
   "MLJ32EWSO": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b34:MLJ32-b34",
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ32EWSO",
    "handoff_sku": "MLJ32EWSO.CKOR",
    "note": null
   },
@@ -2170,6 +2170,11 @@
   "Z490MPSF11": {
    "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z490MPSF11-interactive",
    "handoff_sku": "Z490MPSF11.AKOR",
+   "note": null
+  },
+  "MLJ32PWSO": {
+   "family_id": "LG-ovens-20-web-20261203-r2:MLJ32PWSO",
+   "handoff_sku": "MLJ32PWSO.CKOR",
    "note": null
   }
  }

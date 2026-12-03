@@ -16,7 +16,7 @@ def catalog(lineup=LINEUP) -> Catalog:
 def test_lineup_is_the_handed_over_models_on_sale_and_all_are_in_the_catalog():
     cat = catalog()
     # 485 SKU 묶음 가운데 2026-11-25에 LGE.COM에서 팔던 412개 + 2026-12-03 냉장고 전달본(27개)으로 새로 올린 16개
-    assert len(MODELS) == 434  # 2026-12-03 김치냉장고 6개 다시 올림
+    assert len(MODELS) == 435  # 2026-12-03 김치냉장고 6개 다시 올림
     assert set(MODELS) <= {p.sku for p in cat.products}
     assert {p.sku for p in cat.products if p.listed} == set(MODELS)
 
@@ -60,7 +60,7 @@ def test_families_follow_the_handed_over_grouping():
         groups = {MODELS[v["sku"]]["family_id"] for v in f["variants"]}
         assert len(groups) == 1, f["family_id"]  # 치수가 같아도 다른 제품군은 섞이지 않는다
         by_first[groups.pop()] = f
-    assert len(by_first) == 249  # 냉장고·김치냉장고 전달본(2026-12-03)은 모델마다 하나, 식기세척기 전달본은 형상 그룹(DW-01~14)마다 하나
+    assert len(by_first) == 258  # 냉장고·김치냉장고·광파오븐 전달본(2026-12-03)은 모델마다 하나, 식기세척기 전달본은 형상 그룹(DW-01~14)마다 하나
     dw03 = {v["sku"] for v in by_first["LG-dishwashers-21-web-20261203:DW-03"]["variants"]}
     assert dw03 == {"DUE6BGE", "DUE6GLE"}  # 색만 다른 모델은 한 제품군
     # 글라이드 레일 유무로 형상이 달라 제품군이 나뉘어도, 다른 점은 메모로 남는다
