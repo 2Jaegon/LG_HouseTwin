@@ -506,13 +506,13 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b22"
   },
   "Z386GBB281": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-team-r1",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386GBB281-interactive",
    "handoff_sku": "Z386GBB281.AKOR",
    "color": "오브제컬렉션 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386MEE221": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -524,13 +524,13 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b22"
   },
   "Z386SLL281": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-team-r1",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SLL281-interactive",
    "handoff_sku": "Z386SLL281.AKOR",
    "color": "오브제컬렉션 럭스 실버",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386GQQ281": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -542,13 +542,13 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b22"
   },
   "Z386SVV281": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-team-r1",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SVV281-interactive",
    "handoff_sku": "Z386SVV281.AKOR",
    "color": "오브제컬렉션 실버",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b22"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "M616GBB0M1": {
    "package_id": "LG-fridges-all-handoff-20261202",
@@ -569,13 +569,13 @@
    "revision": "LG-fridges-all-handoff-20261202 (D646_web_handoff_complete_with_evidence_gated_physical_limits)"
   },
   "Z484GBB172": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z484-team-r1",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z484GBB172-interactive",
    "handoff_sku": "Z484GBB172.AKOR",
    "color": "오브제컬렉션 베이지 / 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b21"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z484GGG172S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2074,58 +2074,58 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b35"
   },
   "Z386GBB221": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386GBB221-interactive",
    "handoff_sku": "Z386GBB221.AKOR",
    "color": "오브제컬렉션 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386GQQ261": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386GQQ261-interactive",
    "handoff_sku": "Z386GQQ261.AKOR",
    "color": "오브제컬렉션 에센스화이트",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386MEE241": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386MEE241-interactive",
    "handoff_sku": "Z386MEE241.AKOR",
    "color": "오브제컬렉션 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386MQQ221": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386MQQ221-interactive",
    "handoff_sku": "Z386MQQ221.AKOR",
    "color": "오브제컬렉션 에센스화이트",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386SLL261": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SLL261-interactive",
    "handoff_sku": "Z386SLL261.AKOR",
    "color": "오브제컬렉션 럭스 실버",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z386SVV261": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z386-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z386SVV261-interactive",
    "handoff_sku": "Z386SVV261.AKOR",
    "color": "오브제컬렉션 실버",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z484GBB123": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2146,13 +2146,13 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b35"
   },
   "Z484GBB173": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z484-b35",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z484GBB173-interactive",
    "handoff_sku": "Z484GBB173.AKOR",
    "color": "오브제컬렉션 베이지 / 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b35"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z484GQQ123S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2299,22 +2299,22 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b37"
   },
   "Z495GBB261": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z495-b37",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z495GBB261-interactive",
    "handoff_sku": "Z495GBB261.AKOR",
    "color": "오브제컬렉션 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z495GBB271": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z495-b37",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z495GBB271-interactive",
    "handoff_sku": "Z495GBB271.AKOR",
    "color": "오브제컬렉션 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b37"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z495GQQ251": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2353,13 +2353,13 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b37"
   },
   "Z330MEEF11": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "Z330-b38",
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z330MEEF11-interactive",
    "handoff_sku": "Z330MEEF11.AKOR",
    "color": "오브제컬렉션 베이지 / 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b38"
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   },
   "Z330MQQF21": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -3862,6 +3862,60 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "K135LW123": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "K135LW123-interactive",
+   "handoff_sku": "K135LW123.AKOR",
+   "color": "린넨 화이트",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "K220S111": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "K220S111-interactive",
+   "handoff_sku": "K220S111.AKOR",
+   "color": "퓨어",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "K225MB131": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "K225MB131-interactive",
+   "handoff_sku": "K225MB131.AKOR",
+   "color": "몽블랑 네이처",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z135MEE123": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z135MEE123-interactive",
+   "handoff_sku": "Z135MEE123.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z225MEE151": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z225MEE151-interactive",
+   "handoff_sku": "Z225MEE151.AKOR",
+   "color": "오브제컬렉션 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
+  },
+  "Z490MPSF11": {
+   "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+   "family_id": "Z490MPSF11-interactive",
+   "handoff_sku": "Z490MPSF11.AKOR",
+   "color": "프라임 실버",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "LG-fridges-and-kimchi-47-handoff-20261203 (kimchi-v2-details-20261203)"
   }
  }
 }

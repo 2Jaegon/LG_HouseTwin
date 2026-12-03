@@ -1,0 +1,46 @@
+{
+ "sku": "K225MB131.AKOR",
+ "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+ "installation_type": "freestanding",
+ "nodes": {
+  "lid_1": {
+   "kind": "rotation",
+   "axis": 0,
+   "sign": -1,
+   "anchor_mm": [
+    -230.74999999291384,
+    333.5,
+    907.0000069716704
+   ],
+   "max_deg": 90,
+   "official_max_deg": null,
+   "software_limit_status": "temporary_visualization",
+   "travel_mm": null
+  },
+  "lid_2": {
+   "kind": "rotation",
+   "axis": 0,
+   "sign": -1,
+   "anchor_mm": [
+    230.74999999291384,
+    333.5,
+    907.0000069716704
+   ],
+   "max_deg": 90,
+   "official_max_deg": null,
+   "software_limit_status": "temporary_visualization",
+   "travel_mm": null
+  }
+ },
+ "hinges": {
+  "lid_1": {
+   "min_deg": 0,
+   "max_deg": 90
+  },
+  "lid_2": {
+   "min_deg": 0,
+   "max_deg": 90
+  }
+ },
+ "note": "문·뚜껑 최대각 중 공식 값은 official_max_deg, 서랍 이동량과 나머지는 전달본 시각화 임시값. 설치 판정에 쓰지 않는다"
+}

@@ -554,14 +554,14 @@
    }
   },
   "Z386GBB281": {
-   "file": "Z386-team-r1-81e399.glb",
-   "variant": "Z386GBB281.AKOR",
+   "file": "Z386GBB281-interactive-98bc25.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386GBB281.json"
   },
   "Z386MEE221": {
    "file": "Z386-team-r1-81e399.glb",
@@ -574,14 +574,14 @@
    }
   },
   "Z386SLL281": {
-   "file": "Z386-team-r1-81e399.glb",
-   "variant": "Z386SLL281.AKOR",
+   "file": "Z386SLL281-interactive-ff086a.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386SLL281.json"
   },
   "Z386GQQ281": {
    "file": "Z386-team-r1-81e399.glb",
@@ -594,14 +594,14 @@
    }
   },
   "Z386SVV281": {
-   "file": "Z386-team-r1-81e399.glb",
-   "variant": "Z386SVV281.AKOR",
+   "file": "Z386SVV281-interactive-d223f8.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386SVV281.json"
   },
   "M616GBB0M1": {
    "file": "M616GBB0M1-interactive-36f7aa.glb",
@@ -624,14 +624,14 @@
    "rig": "rigs/D646GBB041.json"
   },
   "Z484GBB172": {
-   "file": "Z484-team-r1-c534f3.glb",
-   "variant": "Z484GBB172.AKOR",
+   "file": "Z484GBB172-interactive-cf2cc9.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 835,
     "h": 1860,
     "d": 685
-   }
+   },
+   "rig": "rigs/Z484GBB172.json"
   },
   "Z484GGG172S": {
    "file": "Z484-team-r1-c534f3.glb",
@@ -2252,64 +2252,64 @@
    }
   },
   "Z386GBB221": {
-   "file": "Z386-b35-52ce76.glb",
-   "variant": "Z386GBB221.AKOR",
+   "file": "Z386GBB221-interactive-cfe0b2.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386GBB221.json"
   },
   "Z386GQQ261": {
-   "file": "Z386-b35-52ce76.glb",
-   "variant": "Z386GQQ261.AKOR",
+   "file": "Z386GQQ261-interactive-493e1f.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386GQQ261.json"
   },
   "Z386MEE241": {
-   "file": "Z386-b35-52ce76.glb",
-   "variant": "Z386MEE241.AKOR",
+   "file": "Z386MEE241-interactive-93a60d.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386MEE241.json"
   },
   "Z386MQQ221": {
-   "file": "Z386-b35-52ce76.glb",
-   "variant": "Z386MQQ221.AKOR",
+   "file": "Z386MQQ221-interactive-c550dc.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386MQQ221.json"
   },
   "Z386SLL261": {
-   "file": "Z386-b35-52ce76.glb",
-   "variant": "Z386SLL261.AKOR",
+   "file": "Z386SLL261-interactive-19f5d8.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386SLL261.json"
   },
   "Z386SVV261": {
-   "file": "Z386-b35-52ce76.glb",
-   "variant": "Z386SVV261.AKOR",
+   "file": "Z386SVV261-interactive-08d730.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 697,
     "h": 1860,
     "d": 696
-   }
+   },
+   "rig": "rigs/Z386SVV261.json"
   },
   "Z484GBB123": {
    "file": "Z484-b35-57735b.glb",
@@ -2332,14 +2332,14 @@
    }
   },
   "Z484GBB173": {
-   "file": "Z484-b35-57735b.glb",
-   "variant": "Z484GBB173.AKOR",
+   "file": "Z484GBB173-interactive-4b3b06.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 835,
     "h": 1860,
     "d": 685
-   }
+   },
+   "rig": "rigs/Z484GBB173.json"
   },
   "Z484GQQ123S": {
    "file": "Z484-b35-57735b.glb",
@@ -2502,24 +2502,24 @@
    }
   },
   "Z495GBB261": {
-   "file": "Z495-b37-31bc04.glb",
-   "variant": "Z495GBB261.AKOR",
+   "file": "Z495GBB261-interactive-cdc1ed.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 835,
     "h": 1860,
     "d": 838
-   }
+   },
+   "rig": "rigs/Z495GBB261.json"
   },
   "Z495GBB271": {
-   "file": "Z495-b37-31bc04.glb",
-   "variant": "Z495GBB271.AKOR",
+   "file": "Z495GBB271-interactive-e6db9c.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 835,
     "h": 1860,
     "d": 838
-   }
+   },
+   "rig": "rigs/Z495GBB271.json"
   },
   "Z495GQQ251": {
    "file": "Z495-b37-31bc04.glb",
@@ -2562,14 +2562,14 @@
    }
   },
   "Z330MEEF11": {
-   "file": "Z330-b38-9b0608.glb",
-   "variant": "Z330MEEF11.AKOR",
+   "file": "Z330MEEF11-interactive-d96f13.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 666,
     "h": 1787,
     "d": 737
-   }
+   },
+   "rig": "rigs/Z330MEEF11.json"
   },
   "Z330MQQF21": {
    "file": "Z330-b38-9b0608.glb",
@@ -4191,6 +4191,66 @@
     "d": 918
    },
    "rig": "rigs/T873MEE111.json"
+  },
+  "K135LW123": {
+   "file": "K135LW123-interactive-4bc427.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 666,
+    "h": 900,
+    "d": 612
+   },
+   "rig": "rigs/K135LW123.json"
+  },
+  "K220S111": {
+   "file": "K220S111-interactive-619933.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 920,
+    "h": 949,
+    "d": 691
+   },
+   "rig": "rigs/K220S111.json"
+  },
+  "K225MB131": {
+   "file": "K225MB131-interactive-9c4745.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 920,
+    "h": 949,
+    "d": 691
+   },
+   "rig": "rigs/K225MB131.json"
+  },
+  "Z135MEE123": {
+   "file": "Z135MEE123-interactive-703858.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 666,
+    "h": 900,
+    "d": 612
+   },
+   "rig": "rigs/Z135MEE123.json"
+  },
+  "Z225MEE151": {
+   "file": "Z225MEE151-interactive-acb2a8.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 920,
+    "h": 949,
+    "d": 691
+   },
+   "rig": "rigs/Z225MEE151.json"
+  },
+  "Z490MPSF11": {
+   "file": "Z490MPSF11-interactive-b13fbb.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 835,
+    "h": 1795,
+    "d": 838
+   },
+   "rig": "rigs/Z490MPSF11.json"
   }
  }
 }

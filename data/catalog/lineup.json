@@ -1,5 +1,5 @@
 {
- "_note": "화면에 내놓는 모델. 전달받은 묶음(LG-WEB-DEVELOPER-01)에 3D 모델이 있고 LGE.COM에서 지금 파는 것만 적는다. 여기 없는 카탈로그 제품은 목록·추천에 나오지 않는다 (.env CATALOG_LINEUP). family_id는 묶음의 제품군(group_id) 2026-12-03: 냉장고 27개는 LG-fridges-all-handoff-20261202, 인덕션 17개는 HouseTwin-LG-Induction-v01 전달본으로 바꿈 (그날 LGE.COM에서 판매 중 확인) 식기세척기 21개는 LG-dishwashers-21-web-20261203 전달본으로 바꿈",
+ "_note": "화면에 내놓는 모델. 전달받은 묶음(LG-WEB-DEVELOPER-01)에 3D 모델이 있고 LGE.COM에서 지금 파는 것만 적는다. 여기 없는 카탈로그 제품은 목록·추천에 나오지 않는다 (.env CATALOG_LINEUP). family_id는 묶음의 제품군(group_id) 2026-12-03: 냉장고 27개는 LG-fridges-all-handoff-20261202, 인덕션 17개는 HouseTwin-LG-Induction-v01 전달본으로 바꿈 (그날 LGE.COM에서 판매 중 확인) 식기세척기 21개는 LG-dishwashers-21-web-20261203 전달본으로 바꿈 김치냉장고 20개는 LG-fridges-and-kimchi-47-handoff-20261203 전달본으로 바꿈 (목록에 없던 6개는 그날 LGE.COM에서 판매 중 확인)",
  "package_id": "LG-WEB-DEVELOPER-01-20261125-485SKU",
  "models": {
   "DUE6BGE": {
@@ -278,7 +278,7 @@
    "note": null
   },
   "Z386GBB281": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b22:Z386-team-r1",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386GBB281-interactive",
    "handoff_sku": "Z386GBB281.AKOR",
    "note": null
   },
@@ -288,7 +288,7 @@
    "note": null
   },
   "Z386SLL281": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b22:Z386-team-r1",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386SLL281-interactive",
    "handoff_sku": "Z386SLL281.AKOR",
    "note": null
   },
@@ -303,7 +303,7 @@
    "note": null
   },
   "Z484GBB172": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b21:Z484-team-r1",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z484GBB172-interactive",
    "handoff_sku": "Z484GBB172.AKOR",
    "note": null
   },
@@ -613,7 +613,7 @@
    "note": null
   },
   "Z386SVV281": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b22:Z386-team-r1",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386SVV281-interactive",
    "handoff_sku": "Z386SVV281.AKOR",
    "note": null
   },
@@ -1153,32 +1153,32 @@
    "note": null
   },
   "Z386GBB221": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z386-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386GBB221-interactive",
    "handoff_sku": "Z386GBB221.AKOR",
    "note": null
   },
   "Z386GQQ261": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z386-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386GQQ261-interactive",
    "handoff_sku": "Z386GQQ261.AKOR",
    "note": null
   },
   "Z386MEE241": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z386-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386MEE241-interactive",
    "handoff_sku": "Z386MEE241.AKOR",
    "note": null
   },
   "Z386MQQ221": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z386-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386MQQ221-interactive",
    "handoff_sku": "Z386MQQ221.AKOR",
    "note": null
   },
   "Z386SLL261": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z386-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386SLL261-interactive",
    "handoff_sku": "Z386SLL261.AKOR",
    "note": null
   },
   "Z386SVV261": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z386-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386SVV261-interactive",
    "handoff_sku": "Z386SVV261.AKOR",
    "note": null
   },
@@ -1193,7 +1193,7 @@
    "note": null
   },
   "Z484GBB173": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z484-b35",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z484GBB173-interactive",
    "handoff_sku": "Z484GBB173.AKOR",
    "note": null
   },
@@ -1278,12 +1278,12 @@
    "note": null
   },
   "Z495GBB261": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b37:Z495-b37",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z495GBB261-interactive",
    "handoff_sku": "Z495GBB261.AKOR",
    "note": null
   },
   "Z495GBB271": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b37:Z495-b37",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z495GBB271-interactive",
    "handoff_sku": "Z495GBB271.AKOR",
    "note": null
   },
@@ -1308,7 +1308,7 @@
    "note": null
   },
   "Z330MEEF11": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b38:Z330-b38",
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z330MEEF11-interactive",
    "handoff_sku": "Z330MEEF11.AKOR",
    "note": null
   },
@@ -2140,6 +2140,36 @@
   "T873MEE111": {
    "family_id": "LG-fridges-all-handoff-20261202:T873MEE111-interactive",
    "handoff_sku": "T873MEE111.CKOR",
+   "note": null
+  },
+  "K135LW123": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:K135LW123-interactive",
+   "handoff_sku": "K135LW123.AKOR",
+   "note": null
+  },
+  "K220S111": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:K220S111-interactive",
+   "handoff_sku": "K220S111.AKOR",
+   "note": null
+  },
+  "K225MB131": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:K225MB131-interactive",
+   "handoff_sku": "K225MB131.AKOR",
+   "note": null
+  },
+  "Z135MEE123": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z135MEE123-interactive",
+   "handoff_sku": "Z135MEE123.AKOR",
+   "note": null
+  },
+  "Z225MEE151": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z225MEE151-interactive",
+   "handoff_sku": "Z225MEE151.AKOR",
+   "note": null
+  },
+  "Z490MPSF11": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z490MPSF11-interactive",
+   "handoff_sku": "Z490MPSF11.AKOR",
    "note": null
   }
  }

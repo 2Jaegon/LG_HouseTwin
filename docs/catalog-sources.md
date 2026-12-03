@@ -274,6 +274,14 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다.
 - 지운 옛 파일: 이 21개만 쓰던 13개. 목록의 다른 식기세척기(DUE6BG·DFE5BGE·DFE6BGE·DFE6BGHE·DUE2BGE)가 쓰는 옛 모델은 남겼다.
 
+## 2026-12-03 교체: 김치냉장고 20개 (LG-fridges-and-kimchi-47-handoff-20261203)
+- 같은 묶음의 냉장고 27개는 지난 전달본 그대로 두고 김치냉장고 20개만 바꿨다. 다시 하는 법: `node tools/catalog/import_kimchi_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_kimchi_handoff.py`
+- 모델마다 `web/<모델>-interactive.glb`를 노드·클립 그대로 meshopt로 눌러 담았다(20개 합계 약 85 MB → 33 MB). 김치냉장고 컨트롤러는 GLB 클립(`<노드>_open`)을 감아 움직여서 냉장고·식기세척기와 달리 클립을 남겼다. 닫힌 외형은 20개 모두 카탈로그 치수와 같다.
+- 컨트롤러는 전달본 `tools/modeling/kimchi/viewer/kimchi-controller.mjs`를 three 경로만 바꿔 `apps/web/js/rigs/kimchi-controller.js`에 두고, 화면 쪽 모양은 `rigs/kimchi.js`에서 맞췄다. 화면(viewer.js)은 문 열리는 모델의 GLB 클립을 컨트롤러에 넘긴다. 움직이는 부분은 `metadata/parts-motion.json`의 `nodes` 그대로 `models/products/rigs/<모델>.json`.
+- 문·뚜껑 최대각은 공식 값이 있는 것만 공식(`official_max_deg`, 예: Z386GBB221 108°)이고, 뚜껑 90°·서랍 이동량은 전달본이 밝힌 시각화 임시값이다. 설치 판정에 쓰지 않는다. 전달본의 설치 조건 검사(`assessInstallation`, `installation-policy.json`)는 넣지 않았다.
+- 판매 상태·가격: 목록에 없던 6개(K135LW123, K220S111, K225MB131, Z135MEE123, Z225MEE151, Z490MPSF11)는 2026-12-03 제품 페이지에서 판매 중이라 그날 값으로 고쳐 목록에 올렸다(`tools/catalog/lgecom_kimchi_20261203.json`). 이미 목록에 있던 14개 가격은 그대로다. 목록 434개.
+- 썸네일은 전달본 `qa/closed-threequarter.png`. 지운 옛 파일은 이 20개만 쓰던 `Z386-b35-52ce76.glb` 하나다. 다른 색(Z386MEE221·Z495GBB212 등)이 쓰는 옛 모델은 남겼다.
+
 ## 할인 (`data/catalog/discounts.json`)
 
 재곤이 n8n으로 LGE.COM(기획전·제품 페이지)에서 모아 검증한 할인 시트를 받아 둔 것. 시트를 손으로 옮기지 않고 스크립트로 받는다.

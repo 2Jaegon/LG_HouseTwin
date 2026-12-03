@@ -3,6 +3,7 @@
 //   화면이 쓰는 것: setDoor(문 id, 도), openAll/closeAll({animate}), update(초), dispose(), setKnockOn(켬) (노크온 있는 모델만)
 // 문 하나짜리(냉동고 A202, 일반냉장고 B053·B103)는 컨트롤러가 setDoor(도)만 받는다. 화면은 문 id를 door_main으로 부른다 (rigs/<모델>.json의 hinges)
 // 식기세척기 21개(LG-dishwashers-21-web-20261203)는 문 id DoorHinge 하나와 래크(drawers)를 dishwasher.js가 움직인다
+// 김치냉장고 20개(LG-fridges-and-kimchi-47-handoff-20261203)는 GLB 클립으로 움직이는 kimchi.js. 문 id는 rigs/<모델>.json의 nodes 이름 그대로
 // 문 각도·서랍 이동량은 전달본의 화면 재현값이다. 설치 판정에는 쓰지 않는다
 import { createG646Controller } from "./g646.js";
 import { createM876Controller } from "./m876.js";
@@ -16,6 +17,7 @@ import { createFridgeController as createD646 } from "./d646.js";
 import { createFridgeController as createG031 } from "./g031.js";
 import { createFridgeController as createSelected } from "./selected.js";
 import { createDishwasherController } from "./dishwasher.js";
+import { createKimchiController } from "./kimchi.js";
 
 /** 다시 그릴 때 열어 둔 각도를 되살리다가 순서 조건(바깥 문 먼저 등)에 걸려도 컨트롤러 전체를 잃지 않게 한다 */
 const host = (c, setDoor) => ({
@@ -45,4 +47,8 @@ export const RIG_MAKERS = {
   ...Object.fromEntries(["DEE6BGE", "DEE6EWE", "DUB61TBE", "DUE1BGL1E", "DUE1BGLE", "DUE4BGE", "DUE4BGL1E", "DUE5BGE", "DUE5BGHE", "DUE5BGL1E",
     "DUE5BGL2E", "DUE5MBL2E", "DUE6BGE", "DUE6BGL1E", "DUE6BGL2E", "DUE6BGL3E", "DUE6BGLE", "DUE6EWL2E", "DUE6GLE", "DUE6GLHE", "DUE6PFL3E"]
     .map((sku) => [sku, oneDoor(createDishwasherController)])),
+  ...Object.fromEntries(["K135LW123", "K220S111", "K225MB131", "Z135MEE123", "Z225MEE151", "Z330MEEF11", "Z386GBB221", "Z386GBB281", "Z386GQQ261",
+    "Z386MEE241", "Z386MQQ221", "Z386SLL261", "Z386SLL281", "Z386SVV261", "Z386SVV281", "Z484GBB172", "Z484GBB173", "Z490MPSF11",
+    "Z495GBB261", "Z495GBB271"]
+    .map((sku) => [sku, many(createKimchiController)])),
 };
