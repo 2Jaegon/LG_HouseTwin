@@ -81,13 +81,14 @@ def _bundles(bundle_rows, ours: set[str]) -> list:
 
 
 def _offers(master_rows, day: str) -> list:
-    out = []
+    out, titles = [], set()
     for r in master_rows:
         title, cls = r.get("제목", "").strip(), r.get("분류", "").strip()
         end = r.get("종료일", "").strip()
-        if (cls == "구독" or title.startswith("구독") or "단짝" in title or "무이자" in title
-                or (cls == "카드·결제" and "결제일 할인" in title)):
-            continue  # 구독·단짝 번들·카드 결제일 할인·무이자는 다른 곳에서 다루거나 우리 서비스와 상관없다
+        if (cls == "구독" or ("구독" in title and "구매" not in title) or "베스트샵" in r.get("채널", "")
+                or "단짝" in title or "무이자" in title or title in titles
+                or (cls == "카드·결제" and not _int(r.get("최대_금액")))):
+            continue  # 구독 전용·베스트샵 매장·무이자는 LGE.COM 구매와 상관없고, 단짝 번들·결제 수단 할인율은 다른 곳에서 계산한다
         if day and re.fullmatch(r"\d{4}-\d{2}-\d{2}", end) and end < day:
             continue
         labels = [x.strip() for x in r.get("대상_가전", "").split(",") if x.strip()]
@@ -95,6 +96,7 @@ def _offers(master_rows, day: str) -> list:
         if labels and not cats:
             continue
         multi = cls == "다품목·패키지" or "다품목" in title
+        titles.add(title)
         out.append({"id": r.get("benefit_id"), "title": title, "kind": "다품목" if multi else "조건부", "cats": cats,
                     "max_krw": _int(r.get("최대_금액")), "rate": _int(r.get("최대_할인율(%)")), "end": end or None,
                     "condition": r.get("받는_조건", "").strip(), "source_url": r.get("대표_URL")})

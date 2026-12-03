@@ -168,3 +168,23 @@ def test_offers_are_listed_without_amounts_in_the_total():
 def test_old_three_tab_import_still_works():
     s = snap()
     assert s["payments"] == {} and s["bundles"] == [] and s["offers"] == []
+
+
+def test_offers_skip_bestshop_subscription_only_and_card_rows_already_in_payments():
+    extra = [
+        {"benefit_id": "bs", "제목": "베스트샵 · 쿠폰팩", "분류": "제휴·회원·이벤트", "채널": "베스트샵", "대상_범위": "전 제품", "대상_가전": "",
+         "최대_금액": "100000", "종료일": "상시", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/b"},
+        {"benefit_id": "subonly", "제목": "2품목 이상 구독시 최대 12% 할인", "분류": "다품목·패키지", "채널": "LGE.COM", "대상_범위": "전 제품",
+         "대상_가전": "", "최대_금액": "", "종료일": "상시", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/s2"},
+        {"benefit_id": "buysub", "제목": "제품 구매/구독 시 3만P", "분류": "사용 보상", "채널": "LGE.COM", "대상_범위": "전 제품",
+         "대상_가전": "", "최대_금액": "30000", "종료일": "상시", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/s3"},
+        {"benefit_id": "kakao", "제목": "카카오페이 X 비씨카드 8% 할인", "분류": "카드·결제", "채널": "LGE.COM", "대상_범위": "전 제품",
+         "대상_가전": "", "최대_금액": "", "종료일": "상시", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/k"},
+        {"benefit_id": "lotte", "제목": "롯데카드 20만원 이상 결제 시 18만 캐시백", "분류": "카드·결제", "채널": "LGE.COM", "대상_범위": "전 제품",
+         "대상_가전": "", "최대_금액": "180000", "종료일": "상시", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/l"},
+        {"benefit_id": "lotte2", "제목": "롯데카드 20만원 이상 결제 시 18만 캐시백", "분류": "카드·결제", "채널": "LGE.COM", "대상_범위": "전 제품",
+         "대상_가전": "", "최대_금액": "180000", "종료일": "상시", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/l2"},
+    ]
+    ids = {o["id"] for o in build_snapshot(SUMMARY, OFFERS + extra, CAT, OURS)["offers"]}
+    assert {"bs", "subonly", "kakao", "lotte2"}.isdisjoint(ids)  # 같은 제목은 하나만
+    assert {"buysub", "lotte"} <= ids
