@@ -1388,13 +1388,13 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
   },
   "RD20ENER": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "RD20-b26",
+   "package_id": "HouseTwin-LG-laundry-web-20261203",
+   "family_id": "RD20ENER-interactive",
    "handoff_sku": "RD20ENER.AKOR",
    "color": "네이처 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b26-r1"
+   "revision": "HouseTwin-LG-laundry-web-20261203 LD-RD20ENER-824"
   },
   "RD20GNGR": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -1478,22 +1478,22 @@
    "revision": "handoffs/LG-CONTINUATION-20261124-b27"
   },
   "FX25EAR": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "FX25-b27",
+   "package_id": "HouseTwin-LG-laundry-web-20261203",
+   "family_id": "FX25EAR-interactive",
    "handoff_sku": "FX25EAR.AKOR2",
    "color": "네이처 베이지",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+   "revision": "HouseTwin-LG-laundry-web-20261203 LW-FX25"
   },
   "FX25GAR": {
-   "package_id": "LG-WEB-DEVELOPER-01",
-   "family_id": "FX25-b27",
+   "package_id": "HouseTwin-LG-laundry-web-20261203",
+   "family_id": "FX25GAR-interactive",
    "handoff_sku": "FX25GAR.AKOR2",
    "color": "네이처 그린",
    "datum": "floor_center",
    "y0_mm": 0,
-   "revision": "handoffs/LG-CONTINUATION-20261124-b27"
+   "revision": "HouseTwin-LG-laundry-web-20261203 LW-FX25"
   },
   "SC5GMR4ES": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -3862,6 +3862,15 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "LG-fridges-all-handoff-20261202 (developer_handoff_complete_unverified_engineering_separated)"
+  },
+  "FG24EN": {
+   "package_id": "HouseTwin-LG-laundry-web-20261203",
+   "family_id": "FG24EN-interactive",
+   "handoff_sku": "FG24EN.AKOR2",
+   "color": "네이처 베이지",
+   "datum": "floor_center",
+   "y0_mm": 0,
+   "revision": "HouseTwin-LG-laundry-web-20261203 LW-FG24EN"
   }
  }
 }
