@@ -139,15 +139,18 @@ flowchart LR
   - `제품별 예상가 내역`에 `· 다품목대상` 표시, `remodel.js` 혜택 캐시 키에 `includeAffiliate` 반영 및 `fW`/`fH`/`sortBy` null guard 추가.
 
 ### 3.4 검증 완료 내역
-- **LG_HouseTwin Python 테스트 (`34/34 PASS`)**: `tests/unit/test_benefits.py` (29개) + `tests/integration/test_benefits_api.py` (5개)
-- **LG_HouseTwin Web UI 테스트 (`8/8 PASS`)**: `tests/web/benefits.test.mjs`
+- **LG_HouseTwin Python 테스트 (`37/37 PASS`)**: `tests/unit/test_benefits.py` (32개 — Red-Team XLSX DoS/DTD/zip-bomb·SSRF·파싱/정합성 회귀 3건 포함) + `tests/integration/test_benefits_api.py` (5개)
+- **LG_HouseTwin Web UI 테스트 (`9/9 PASS`)**: `tests/web/benefits.test.mjs` (Red-Team 실패 컨트롤·재시도 보존, `NONE` 해제+비활성, `warn`/카탈로그역전/`0원`·`NaN` 방어 회귀 1건 포함) + `node --check` 구문 검사 통과
 - **LG_benefits Vitest (`169/169 PASS`)**: `lib.test.ts`, `export.test.ts`, `export-sheets.test.ts`, `workflows.test.ts`
-- **라이브 Google Sheets(`1.77s`) & 웹훅 결과 일치 검증**:
+- **라이브 Google Sheets(`1.77s`) & 웹훅 결과 전수 일치 검증**:
+  - Red-Team 패치 후 카탈로그 전수 대조: `1,240 SKU × 4모드(자동/제휴ON/현대/카카오페이) = 4,960건 -> 0 diffs` (`Sheets benefits=154, products=764, bundles=177` vs `API benefits=154, products=766, bundles=177`).
   - 라이브 시트 스냅샷: `benefits=154`, `products=764`, `bundle_pairs=177`, `payment_benefits 보유 모델=81` (`generated_at=2026-12-03T10:00:00+09:00`).
   - `G646GBB031 + Z386GBB281 + DUE6BGE`: 다품목 혜택 `0건 → 4건` 정상 노출.
   - `D646MEE021` 단품(`3,170,000원`): `NONE` `2,853,000원` / `신한·현대·KB국민·롯데·우리` 모두 동일 `2,653,290원 (-7%)` / `카카오페이` `2,624,760원 (-8%)` / `토스페이` `2,833,000원 (-1%)` / 제휴카드 ON `2,567,700원 (-10%)`.
   - `Z326GB3 + BEF3AMB4E`: `BC`·`카카오페이` 양쪽 모두 `3,220,000원` (`-8%`), `신한·현대` `3,255,000원` (`-7%`), 제휴카드 ON `3,150,000원` (`-10%`).
-  - 브라우저 UI (`http://localhost:8000/`, `D646MEE021 + Z386MEE221`): 드롭다운 14개 옵션, `제휴카드 특가 포함` OFF(`4,363,560원`) vs ON(`4,268,700원`) 전환, `제휴카드` 배지, 접힌 상태에서의 `.benefit-multi` 패널·`단짝 번들가` 비교 옵션 동작 확인 (`final_step_180.png`).
+- **브라우저 UI (`http://localhost:8000/`)**:
+  - 초기 검증(`D646MEE021 + Z386MEE221`): 드롭다운 14개 옵션, `제휴카드 특가 포함` OFF(`4,363,560원`) vs ON(`4,268,700원`) 전환, `제휴카드` 배지, 접힌 상태에서의 `.benefit-multi` 패널·`단짝 번들가` 비교 옵션 동작 확인 (`final_step_180.png`).
+  - Red-Team 패치 후 재검증(`G646GBB031 + Z386GBB281`): 콘솔 에러 **0건**(`armedRouter` TDZ·`resetFilter` 해소), `NONE` 선택 시 `#benefitAffiliate` `disabled+unchecked`, `현대`·`신한` + 제휴 ON/OFF 비동기 갱신 후 포커스 유지, `<details class="benefit-per-model">` 펼침 유지, `Escape` 닫힘, `#orderTotal`(`6,805,000원 (-295,000원)`) 및 `Z386GBB281` 상세(`.compact-benefit` `2,655,000원 (-295,000원)`) 동기화 확인 (`final_step_335.png`).
 
 ---
 
@@ -157,11 +160,11 @@ flowchart LR
 |---|---|---|
 | **1. 다품목 정액 계산 한계** | LGE.COM 다품목 기획전(`multiple-products`, `PE01056015`)에 2·3·4품목 구간표 없이 `최대 625만`·`최대 800만P` 상한만 있어 `bundle_rules`가 비어 있음 | 일반 다품목은 `다품목 추가 혜택 안내`로 노출만 하고 상단 예상가 직접 차감은 `단짝 번들가`·확정 `bundle_rules`에 한정 |
 | **2. PDP 결제혜택·번들 커버리지** | `enqueue_bundle_pdps()`가 `bundle_discount_amount > 0`인 상품만 `lge_pdp` 큐에 등록 (`81`개 / HouseTwin `51`개만 `model_payment_benefits` 보유, `bundle_pairs` 카탈로그 양쪽 매칭 소수) | `payment_benefits` 미수집 모델은 여전히 대표 카드(`신한 7%`) 또는 기획전 모델 목록에만 의존 |
-| **3. `상품_카탈로그` 시트 `flags.combo` 열 누락** | `LG_benefits`의 `buildNormalizedTables`가 `상품_카탈로그` 시트에 `다품목대상(flags.combo)` 열을 아직 내보내지 않음 | Google Sheets 방식 B 사용 시 `is_multi_item_eligible`(`다품목할인 대상 N개` 칩)은 0으로 표시 (`LG_benefits` 시트에 열 추가 시 해결) |
+| **3. `LG_benefits` 시트 생산자 스키마 미포함 열** | `LG_benefits`의 `buildNormalizedTables`가 `상품_카탈로그`에 `다품목대상(flags.combo)`, `카드_결제조건`에 `카드상품명`/`신규전용`, `혜택_마스터`에 `이미지판독`/`번들규칙_JSON`을 아직 내보내지 않으며, `sheetsContentHash`에서 `모델_결제혜택` 변화가 빠져 있고 `혜택_대상모델`에 명시/추론 모델이 혼재됨 | `LG_HouseTwin` 파서는 선택 열(`카드상품명`/`신규전용`/`다품목대상`/`이미지판독`/`번들규칙_JSON`)을 이미 수용하도록 방어 구현 완료. `LG_benefits` 시트 스키마 보강 시 완전 동기화 |
 | **4. 확인 필요 목록 유사 문구 중복** | `첫 구독 10만P` 계열 등 기획전마다 제목이 미세하게 다른 혜택이 `needs_check_benefits`에 4~6건 중복 노출, `PE01054009` 일부 `상시` 잔존 | 하단 접힘 목록 가독성 저하 |
-| **5. 미니 혜택 카드 카드사 미동기화** | `remodel.js:1290`, `2317`의 `compactBenefitHtml` 호출은 `benefitIssuer`/`benefitIncludeAffiliate`가 아니라 항상 `""`, `false` 사용 | 주문 시트에서 특정 카드를 골라도 좌측 상세·우측 인스펙터 미니 금액은 `전체` 기준 표시 |
+| **5. 미니 혜택 카드 카드사 동기화** | **[해결됨 2026-12-03]** `openDetail`·`renderInspector`가 `benefitIssuer`·`effAff`를 공유하고, `#insp` 열림 중 카드 전환 시 `renderInspector()`로 즉시 동기화 | 배치 인스펙터와 주문 시트 카드 조건 일치 (열려 있던 `#pdModal`은 닫고 다시 열 때 최신 조건 반영) |
 | **6. `LG_benefits` 미정리 테스트 1건** | `LG_benefits/tests/payment-benefits.test.ts` (기존 외부 수정분)에서 `pdp-22u401a-purchase.json` 기대 행 수(`26+4=30` vs 실제 `32`) 2개 단언 실패 | 전체 Vitest 일괄 실행 시 1개 파일 실패로 보고됨 (`lib/export/export-sheets/workflows` 4파일은 모두 통과) |
-| **7. `remodel.js` 기존 콘솔 에러 2건** | `remodel.js:521` (`Cannot access 'armedRouter' before initialization`), `remodel.js:1051` (`resetFilter` `null.onclick`) | 할인 기능과 무관하지만 초기 로드/필터 시 브라우저 콘솔 에러 발생 |
+| **7. `remodel.js` 기존 콘솔 에러 2건** | **[해결됨 2026-12-03]** `runEd`/`ghost`/`follow`/`armedRouter`/`wallMatPick`/`armedStart` 상단 선선언, `await` 후 `studio.isConnected` 가드, `#resetFilter`·`#applyFilter` null 가드 적용 | 브라우저 QA에서 새로고침·3D 포인터 이동·필터 초기화 시 콘솔 에러 **0건** |
 | **8. 시트 2일 freshness 차이 (`번들_짝제품`)** | `n8n` Export API는 `bundle_pairs`에 2일 필터가 있으나 Google Sheets `번들_짝제품` 탭은 동기화 시점 기준 전체 활성 쌍(`177`행)이 포함됨 (콜드 로드는 `~1.8초`로 단축) | 다른 PC에서는 캐시 만료 시 1.8초 로드 (이후 10분 캐시) |
 
 ---
@@ -194,14 +197,13 @@ flowchart LR
    - 현재 `LG_benefits/n8n/lib/benefit-lib.cjs`의 `CARD_LINE`은 `"카카오페이 X 비씨카드"`에 대해 `issuer: "BC"` 1개만 저장하고 HouseTwin의 `_extract_all_issuers`가 `["BC", "카카오페이"]`로 보완 중. `LG_benefits`에서도 다중 `card_offers` 또는 `co_issuers`를 지원할지 검토 (`tests/cards.test.ts` 깨짐 방지 주의).
 3. **`LG_benefits/tests/payment-benefits.test.ts` 정리**:
    - `pdp-22u401a-purchase.json` fixture 기준 `30` vs `32` 행 불일치 원인(`freeInterest` / `easyPay` 파싱 기준) 확인 후 코드 또는 테스트 기대치 정합성 맞추기.
-4. **미니 혜택 카드 동기화 & 기존 콘솔 에러 2건 정리**:
-   - `remodel.js:1290`, `2317`에서 `benefitIssuer`/`benefitIncludeAffiliate` 연동 여부 결정.
-   - `remodel.js:521` (`armedRouter` TDZ: `viewer` 콜백보다 위 또는 `let armedRouter = null` 선선언) 및 `remodel.js:1051` (`document.getElementById("resetFilter")` null guard) 정리.
+4. **[완료 + 추가 UX]** 미니 혜택 카드(`remodel.js`)가 `benefitIssuer`/`effAff`를 공유하고, `Escape` 닫기·비동기 포커스 보존·`<details open>` 유지·실패 시 `#benefitRetry` 보존까지 반영 완료. 추가로 열려 있는 `#pdModal`의 실시간 동기화가 필요하면 `syncViews`에서 `#pdModal` 갱신을 연동.
+5. **`LG_benefits` 시트 생산자 스키마 보강 (`n8n/lib/export-sheets.cjs`)**: `sheetsContentHash`에 `모델_결제혜택` 변화 포함, `상품_카탈로그`에 `다품목대상(flags.combo)`, `카드_결제조건`에 `카드상품명`/`신규전용`, `혜택_마스터`에 `이미지판독`/`번들규칙_JSON` 추가, `혜택_대상모델`의 원천 명시 vs 추론 모델(`inferred`) 구분 내보내기(HouseTwin 파서는 이미 해당 선택 열을 안전하게 수용).
 
 ### P3. 성능 · MCP 도구 · Git 커밋 정리
-1. **스냅샷 워밍업 & `상품_카탈로그` 시트 `다품목대상` 열 추가**:
-   - `lgb-api` 기동 직후 백그라운드로 `benefit_client.get_snapshot()` 1회 워밍업으로 첫 요청 ~1.8초 대기 제거.
-   - `LG_benefits`의 `buildNormalizedTables`에 `다품목대상`(`flags.combo ? "Y" : ""`) 열을 추가하고 `build_snapshot_from_sheets`에서 `flags.combo`를 복원하면 시트 모드에서도 `다품목할인 대상 N개` 칩이 정확히 표시됨.
+1. **스냅샷 워밍업 & `LG_HouseTwin` 시트 파서 보안·안정화(적용 완료)**:
+   - `lgb-api` 기동 직후 백그라운드로 `benefit_client.get_snapshot()` 1회 워밍업으로 첫 요청 ~1.8초 대기 제거(후속 과제).
+   - Red-Team 점검에서 도출된 XLSX Zip-bomb/DTD/DoS 방어, `NaN`/`Inf`·음수 차단, `safe_http_url`·`_is_allowed_sheets_url` 리다이렉트 SSRF 방어, `_ISSUER_TEXT_PATTERNS` 오매칭 분리, 다구간 `card_name` 교차오염 차단, SWR 스냅샷 폴백은 `benefits.py`에 반영 및 회귀 테스트 완료.
 2. **MCP 서버 연계 (`services/mcp-server`)**:
    - 프로젝트 혜택 조회/추정 MCP 도구가 필요하거나 스키마가 있다면 `preferred_card_issuer`, `include_affiliate_cards`, `selected_card_summary`, `multi_item_summary` 노출 + Claude Code·Codex 양쪽 호출 테스트.
 3. **변경사항 커밋 유지**:
@@ -225,6 +227,6 @@ flowchart LR
 ```text
 @docs/handoff/2026-12-03-benefits-handoff.md 문서를 먼저 읽고 전체 맥락을 파악해줘.
 현재 LG_HouseTwin은 Google Sheets(LG_benefit, 방식 B)에서 할인 혜택을 직접 읽도록 연동되어 있어.
-우선 기존 테스트(pytest unit/integration 34개, node benefits.test.mjs 8개)가 정상인지 확인한 뒤,
+우선 기존 테스트(pytest unit/integration 37개, node benefits.test.mjs 9개)가 정상인지 확인한 뒤,
 문서 §5 로드맵 중 P0(HouseTwin 카탈로그 430개 SKU의 LG_benefits PDP 결제혜택·단짝번들 수집 커버리지 확장)부터 설계·구현해줘.
 ```

@@ -84,8 +84,11 @@
 .benefit-controls { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
 .benefit-filter { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--graphite); }
 .benefit-filter select { padding: 5px 10px; border-radius: var(--ax-radius-md, 10px); border: 1px solid var(--ax-border-strong, var(--line)); background: var(--ax-surface-primary, var(--sheet)); font: inherit; font-size: 12px; }
+.benefit-filter select:disabled { opacity: 0.55; cursor: wait; }
 .benefit-aff-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--graphite); cursor: pointer; user-select: none; }
 .benefit-aff-toggle input { accent-color: var(--fit); cursor: pointer; }
+.benefit-aff-toggle:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.benefit-aff-toggle:has(input:disabled) input { cursor: not-allowed; }
 .benefit-card-status { margin: 0; padding: 6px 9px; border-radius: 9px; background: var(--ax-surface-primary, #fff); border: 1px solid var(--ax-border-subtle, var(--line-soft)); font-size: 11.5px; color: var(--ink); }
 .benefit-card-status.is-empty { color: var(--graphite); }
 .benefit-card-status .bcs-amt { font-weight: 700; color: var(--fit); }
@@ -102,7 +105,7 @@
 .benefit-multi .bc-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .benefit-multi .bc-amt { margin-left: auto; font-weight: 600; font-size: 11.5px; color: var(--fit); }
 .benefit-multi .bc-meta { display: flex; gap: 4px 8px; flex-wrap: wrap; font-size: 11px; color: var(--graphite); margin-top: 2px; }
-.order-benefits :is(a, button, select, summary):focus-visible,
+.order-benefits :is(a, button, select, summary, input):focus-visible,
 #lib .prod:focus-visible,
 #pls li[data-sel]:focus-visible { outline: var(--ax-focus-ring, 2px solid var(--lg)); outline-offset: 2px; }
 .benefit-warn, .benefit-stale, .benefit-mismatch { margin: 0; padding: 8px 10px; border-radius: 10px; background: #fff6e5; color: #8a5300; font-size: 12px; }

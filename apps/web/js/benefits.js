@@ -25,7 +25,7 @@ export const BENEFIT_ISSUER_OPTIONS = BENEFIT_ISSUERS.map((name) => ({
 export const DEFAULT_BENEFIT_NOTICE = "결제 시점의 LGE.COM·카드사 안내가 우선합니다.";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const won = (v) => (typeof v === "number" ? `${Math.round(v).toLocaleString("ko-KR")}원` : "–");
+const won = (v) => (Number.isFinite(v) ? `${Math.round(v).toLocaleString("ko-KR")}원` : "–");
 
 export function safeHref(url) {
   if (typeof url !== "string") return "";
@@ -40,13 +40,18 @@ export function safeHref(url) {
 }
 
 export async function fetchProjectBenefits(post, pid, body = {}) {
-  return post(`/api/projects/${pid}/benefits/estimate`, body);
+  return post(`/api/projects/${encodeURIComponent(pid)}/benefits/estimate`, body);
 }
 
 export function benefitsBarHtml(data) {
-  if (!data || !data.available || !data.max_discount_amount || data.max_discount_amount <= 0) return "";
+  if (!data || !data.available) return "";
   if (data.health_status === "warn") {
     return `${esc(data.health_notice || "혜택 정보 확인 중")}`;
+  }
+  if (!Number.isFinite(data.max_discount_amount) || data.max_discount_amount <= 0) return "";
+  if (Number.isFinite(data.catalog_total_price) && data.catalog_total_price > 0
+      && Number.isFinite(data.estimated_min_price) && data.estimated_min_price >= data.catalog_total_price) {
+    return `LGE.COM 혜택가 확인 필요 <b>${esc(won(data.estimated_min_price))}</b> <small>(카탈로그가 ${esc(won(data.catalog_total_price))})</small>`;
   }
   return `최대 혜택 예상가 <b>${esc(won(data.estimated_min_price))}</b> <small>(-${esc(won(data.max_discount_amount))})</small>`;
 }
@@ -66,22 +71,22 @@ function _cardStatusLine(data) {
   const s = data?.selected_card_summary;
   if (!s) return "";
   if (s.mode === "none") {
-    return `<p class="benefit-card-status">카드 할인 미적용 (상품 쿠폰·번들 기준)</p>`;
+    return `<p class="benefit-card-status" aria-live="polite">카드 할인 미적용 (상품 쿠폰·번들 기준)</p>`;
   }
   const iss = Array.isArray(s.applied_issuers) && s.applied_issuers.length ? ` · ${s.applied_issuers.join("·")}` : "";
-  if (s.applied_card_title && s.discount_amount > 0) {
+  if (s.applied_card_title && Number.isFinite(s.discount_amount) && s.discount_amount > 0) {
     const prefix = s.is_affiliate_card
       ? `<span class="benefit-badge aff">제휴카드</span> `
       : (s.mode === "auto" ? "자동 선택: " : "선택 카드: ");
-    return `<p class="benefit-card-status">${prefix}<b>${esc(s.applied_card_title)}</b>${esc(iss)} <span class="bcs-amt">(-${esc(won(s.discount_amount))})</span></p>`;
+    return `<p class="benefit-card-status" aria-live="polite">${prefix}<b>${esc(s.applied_card_title)}</b>${esc(iss)} <span class="bcs-amt">(-${esc(won(s.discount_amount))})</span></p>`;
   }
   if (data?.bundle_applied) {
-    return `<p class="benefit-card-status">단짝 번들가 우선 적용${s.requested_issuer ? ` (${esc(s.requested_issuer)} 중복 여부는 확인 필요 참고)` : ""}</p>`;
+    return `<p class="benefit-card-status" aria-live="polite">단짝 번들가 우선 적용${s.requested_issuer ? ` (${esc(s.requested_issuer)} 중복 여부는 확인 필요 참고)` : ""}</p>`;
   }
   if (s.requested_issuer) {
-    return `<p class="benefit-card-status is-empty">${esc(s.requested_issuer)} 결제 시 추가 카드 할인이 확인되지 않았어요.</p>`;
+    return `<p class="benefit-card-status is-empty" aria-live="polite">${esc(s.requested_issuer)} 결제 시 추가 카드 할인이 확인되지 않았어요.</p>`;
   }
-  return `<p class="benefit-card-status is-empty">적용 가능한 일반 카드 할인이 없어요.</p>`;
+  return `<p class="benefit-card-status is-empty" aria-live="polite">적용 가능한 일반 카드 할인이 없어요.</p>`;
 }
 
 function _multiItemSectionHtml(data) {
@@ -112,7 +117,7 @@ function _multiItemSectionHtml(data) {
       <div class="bc-meta">
         <span>번들 합계 ${esc(won(alt.bundle_total_price))}</span>
         <span>개별 쿠폰+카드 조합이 ${esc(won(alt.diff_vs_best))} 더 유리해 현재 미적용</span>
-        ${altHref ? `<a href="${esc(altHref)}" target="_blank" rel="noopener">확인 ↗</a>` : ""}
+        ${altHref ? `<a href="${esc(altHref)}" target="_blank" rel="noopener noreferrer">확인 ↗</a>` : ""}
       </div>
     </div>` : "";
 
@@ -121,16 +126,16 @@ function _multiItemSectionHtml(data) {
   const listHtml = avail.length ? `<ul>${avail.map((m) => {
     if (m.id) shownIds.add(m.id);
     const href = safeHref(m.source_url);
-    const amtLabel = typeof m.discount_amount === "number"
+    const amtLabel = Number.isFinite(m.discount_amount) && m.discount_amount > 0
       ? `${m.is_max_cap ? "최대 " : "예상 "}${won(m.discount_amount)}`
-      : (typeof m.rate_pct === "number" ? `최대 ${m.rate_pct}%` : "");
+      : (Number.isFinite(m.rate_pct) && m.rate_pct > 0 ? `최대 ${m.rate_pct}%` : "");
     const targetText = _formatTargets(m);
     const period = _formatPeriod(m.period);
     const meta = [
       targetText ? `<span>${esc(targetText)}</span>` : "",
       `<span>기간 ${esc(period)}</span>`,
       m.reason ? `<span>${esc(m.reason)}</span>` : "",
-      href ? `<a href="${esc(href)}" target="_blank" rel="noopener">출처 ↗</a>` : "",
+      href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>` : "",
     ].filter(Boolean).join("");
     return `<li>
       <div class="bc-top">
@@ -205,17 +210,17 @@ function _suggestionHtml(suggestions = [], compact = false) {
         <small>번들 합계 ${esc(won(s.bundle_total_price))} · <b>-${esc(won(s.bundle_discount))}</b></small>
       </div>
       ${s.in_catalog ? `<button type="button" class="ghost small" data-benefit-sku="${esc(s.partner_model)}">제품 보기</button>`
-        : (safeHref(s.url) ? `<a class="ghost small btn" href="${esc(safeHref(s.url))}" target="_blank" rel="noopener">확인 ↗</a>` : "")}
+        : (safeHref(s.url) ? `<a class="ghost small btn" href="${esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer">확인 ↗</a>` : "")}
     </li>`).join("")}</ul>
   </div>`;
 }
 
 function _priceMismatchNote(data) {
   const mismatched = (data.per_model || []).filter((m) => m && m.price_mismatch);
-  const hasCatalogTotal = typeof data.catalog_total_price === "number" && data.catalog_total_price > 0;
+  const hasCatalogTotal = Number.isFinite(data.catalog_total_price) && data.catalog_total_price > 0;
   if (!mismatched.length && (!hasCatalogTotal || data.catalog_total_price === data.base_total_price)) return "";
   const catTotal = hasCatalogTotal ? won(data.catalog_total_price) : "";
-  if (hasCatalogTotal && typeof data.estimated_min_price === "number" && data.estimated_min_price >= data.catalog_total_price) {
+  if (hasCatalogTotal && Number.isFinite(data.estimated_min_price) && data.estimated_min_price >= data.catalog_total_price) {
     return `<p class="benefit-mismatch">카탈로그 확인가(${esc(catTotal)})와 LGE.COM 기획전 기준가(${esc(won(data.base_total_price))})가 달라 LGE.COM 최신가 확인이 필요합니다.</p>`;
   }
   return `<p class="benefit-mismatch">LGE.COM 기획전 기준가 ${esc(won(data.base_total_price))}${catTotal ? ` · 카탈로그 확인가 ${esc(catTotal)}` : ""}</p>`;
@@ -224,7 +229,7 @@ function _priceMismatchNote(data) {
 export function compactBenefitHtml(data) {
   if (!data || !data.available) return "";
   const isWarn = data.health_status === "warn";
-  const hasDiscount = data.max_discount_amount > 0;
+  const hasDiscount = Number.isFinite(data.max_discount_amount) && data.max_discount_amount > 0;
   const suggestions = data.bundle_suggestions || [];
   if (isWarn) {
     return `<div class="compact-benefit">
@@ -242,14 +247,14 @@ export function compactBenefitHtml(data) {
     </div>`;
   }
   const applied = data.applied_benefits || [];
-  const tags = applied.map((b) => `<span class="benefit-chip">${esc(b.category || "혜택")} -${esc(won(b.discount_amount))}</span>${b.image_read ? `<span class="benefit-badge img">이미지 판독</span>` : ""}`).join(" ");
+  const tags = applied.map((b) => `<span class="benefit-chip">${esc(b.category || "혜택")}${Number.isFinite(b.discount_amount) && b.discount_amount > 0 ? ` -${esc(won(b.discount_amount))}` : ""}</span>${b.is_affiliate_card ? `<span class="benefit-badge aff">제휴카드</span>` : ""}${b.image_read ? `<span class="benefit-badge img">이미지 판독</span>` : ""}`).join(" ");
   const hasLgbBase = data.per_model?.some((m) => m.price_source === "lgb_products");
   const baseTag = hasLgbBase && data.base_total_price
     ? `<small class="muted">LGE.COM 기준가 ${esc(won(data.base_total_price))} 기준</small>` : "";
   const mismatchHtml = _priceMismatchNote(data);
-  const priceHigherThanCatalog = typeof data.catalog_total_price === "number"
+  const priceHigherThanCatalog = Number.isFinite(data.catalog_total_price)
     && data.catalog_total_price > 0
-    && typeof data.estimated_min_price === "number"
+    && Number.isFinite(data.estimated_min_price)
     && data.estimated_min_price >= data.catalog_total_price;
   return `<div class="compact-benefit">
     ${hasDiscount ? `<div class="cb-row">
@@ -265,8 +270,7 @@ export function compactBenefitHtml(data) {
 }
 
 export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = false) {
-  if (!data) return `<p class="hint-sm">할인 혜택 정보를 불러오지 못했어요.</p>`;
-  const notice = esc(data.notice || DEFAULT_BENEFIT_NOTICE);
+  const notice = esc(data?.notice || DEFAULT_BENEFIT_NOTICE);
   const noCard = selectedIssuer === "NONE";
   const controlsHtml = `<div class="benefit-controls">
     <label class="benefit-filter"><span>카드·결제</span><select id="benefitIssuer" aria-label="카드사 선택">${
@@ -274,14 +278,23 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
         `<option value="${esc(opt.value)}"${opt.value === (selectedIssuer || "") ? " selected" : ""}>${esc(opt.label)}</option>`
       ).join("")
     }</select></label>
-    <label class="benefit-aff-toggle"><input type="checkbox" id="benefitAffiliate"${includeAffiliate ? " checked" : ""}${noCard ? " disabled" : ""}><span>제휴카드 특가 포함</span></label>
+    <label class="benefit-aff-toggle"><input type="checkbox" id="benefitAffiliate"${includeAffiliate && !noCard ? " checked" : ""}${noCard ? ' disabled title="카드를 선택하면 활성화됩니다"' : ""}><span>제휴카드 특가 포함</span></label>
   </div>`;
+
+  if (!data) {
+    return `
+      <div class="benefit-head"><h3>예상 할인 혜택</h3>${controlsHtml}</div>
+      <p class="hint-sm">할인 혜택 정보를 불러오지 못했어요.</p>
+      <p><button type="button" class="ghost small" id="benefitRetry">다시 불러오기</button></p>
+      <p class="benefit-notice">${notice}</p>`;
+  }
 
   if (!data.available) {
     return `
       <div class="benefit-head"><h3>예상 할인 혜택</h3>${controlsHtml}</div>
       <p class="hint-sm">${esc(data.error_note || "할인 혜택 정보를 일시적으로 불러올 수 없습니다.")}</p>
       ${data.base_total_price ? `<p class="benefit-prices"><span>기본가 합계</span><b>${esc(won(data.base_total_price))}</b></p>` : ""}
+      <p><button type="button" class="ghost small" id="benefitRetry">다시 불러오기</button></p>
       <p class="benefit-notice">${notice}</p>`;
   }
 
@@ -313,7 +326,7 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
     <div class="benefit-bundle">
       <b>단짝 번들가 적용: ${esc(bundle.main_name || bundle.main_model)} + ${esc(bundle.partner_name || bundle.partner_model)}</b>
       <span>번들 합계 ${esc(won(bundle.bundle_total_price))} (기본가 대비 -${esc(won(bundle.bundle_discount))})</span>
-      ${bundleHref ? `<a href="${esc(bundleHref)}" target="_blank" rel="noopener">상세 페이지 확인 ↗</a>` : ""}
+      ${bundleHref ? `<a href="${esc(bundleHref)}" target="_blank" rel="noopener noreferrer">상세 페이지 확인 ↗</a>` : ""}
     </div>` : "";
 
   const applied = data.applied_benefits || [];
@@ -328,7 +341,7 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
           targetText ? `<span>${esc(targetText)}</span>` : "",
           `<span>기간 ${esc(period)}</span>`,
           cardMeta ? `<span>${esc(cardMeta)}</span>` : "",
-          srcHref ? `<a href="${esc(srcHref)}" target="_blank" rel="noopener">출처 ↗</a>` : "",
+          srcHref ? `<a href="${esc(srcHref)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>` : "",
         ].filter(Boolean).join("");
         return `<li>
           <div class="b-top">
@@ -336,7 +349,7 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
             ${b.is_affiliate_card ? `<span class="benefit-badge aff">제휴카드</span>` : ""}
             <b>${esc(b.title)}</b>
             ${b.image_read ? `<span class="benefit-badge img">이미지 판독</span>` : ""}
-            ${typeof b.discount_amount === "number" ? `<span class="b-amt">-${esc(won(b.discount_amount))}</span>` : ""}
+            ${Number.isFinite(b.discount_amount) && b.discount_amount > 0 ? `<span class="b-amt">-${esc(won(b.discount_amount))}</span>` : ""}
           </div>
           ${metaItems ? `<div class="b-meta">${metaItems}</div>` : ""}
           ${conds.length ? `<p class="b-conds">${esc(conds.join(" · "))}</p>` : ""}
@@ -364,9 +377,9 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
       <summary>조건부 · 확인 필요 혜택 ${checks.length}건 <small>(예상가 미반영)</small></summary>
       <ul>${checks.map((c) => {
         const checkHref = safeHref(c.source_url);
-        const amtLabel = typeof c.discount_amount === "number"
+        const amtLabel = Number.isFinite(c.discount_amount) && c.discount_amount > 0
           ? `${c.is_max_cap ? "최대 " : "예상 "}${won(c.discount_amount)}`
-          : (typeof c.rate_pct === "number" ? `최대 ${c.rate_pct}%` : "");
+          : (Number.isFinite(c.rate_pct) && c.rate_pct > 0 ? `최대 ${c.rate_pct}%` : "");
         const targetText = _formatTargets(c);
         const period = _formatPeriod(c.period);
         const cardMeta = _formatCardMeta(null, c.issuers);
@@ -375,7 +388,7 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
           `<span>기간 ${esc(period)}</span>`,
           cardMeta ? `<span>카드 ${esc(cardMeta)}</span>` : "",
           `<span>${esc(c.reason || "확인 필요")}</span>`,
-          checkHref ? `<a href="${esc(checkHref)}" target="_blank" rel="noopener">출처 ↗</a>` : "",
+          checkHref ? `<a href="${esc(checkHref)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>` : "",
         ].filter(Boolean).join("");
         return `<li>
         <div class="bc-top">

@@ -395,3 +395,53 @@ test("카드 드롭다운 확장·제휴카드 토글·선택 카드 요약·다
   }, "현대", false);
   assert.match(bundleWinner, /단짝 번들가 우선 적용 \(현대 중복 여부는 확인 필요 참고\)/);
 });
+
+test("Red-Team UI 회귀: 실패 시 컨트롤·재시도 보존, NONE 체크해제, warn/카탈로그역전/0원·NaN 방어", () => {
+  const errHtml = orderBenefitsHtml(null, "현대", true);
+  assert.match(errHtml, /id="benefitIssuer"/);
+  assert.match(errHtml, /id="benefitAffiliate"/);
+  assert.match(errHtml, /id="benefitRetry"/);
+
+  const noneHtml = orderBenefitsHtml({
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 2000000,
+    estimated_min_price: 2000000,
+    max_discount_amount: 0,
+    applied_benefits: [],
+    needs_check_benefits: [],
+    selected_card_summary: { mode: "none", requested_issuer: "NONE", include_affiliate_cards: false, applied_card_title: null, applied_issuers: [], is_affiliate_card: false, discount_amount: 0 },
+  }, "NONE", true);
+  assert.match(noneHtml, /id="benefitAffiliate"[^>]*disabled/);
+  assert.doesNotMatch(noneHtml, /id="benefitAffiliate"[^>]*checked/);
+
+  assert.match(benefitsBarHtml({ available: true, health_status: "warn", health_notice: "혜택 정보 확인 중", max_discount_amount: 0 }), /혜택 정보 확인 중/);
+  assert.match(benefitsBarHtml({ available: true, health_status: "ok", base_total_price: 849000, catalog_total_price: 669000, estimated_min_price: 743100, max_discount_amount: 105900 }), /LGE\.COM 혜택가 확인 필요/);
+
+  const edgeHtml = orderBenefitsHtml({
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: Number.NaN,
+    estimated_min_price: 1000000,
+    max_discount_amount: 0,
+    applied_benefits: [{ id: "a", title: "테스트", category: "쿠폰", discount_amount: 0, source_url: "https://www.lge.co.kr/a" }],
+    needs_check_benefits: [{ id: "n", title: "참고", reason: "확인", discount_amount: 0 }],
+  }, "", false);
+  assert.doesNotMatch(edgeHtml, /NaN/);
+  assert.doesNotMatch(edgeHtml, /-0원/);
+  assert.doesNotMatch(edgeHtml, /예상 0원/);
+  assert.match(edgeHtml, /rel="noopener noreferrer"/);
+
+  const compactAff = compactBenefitHtml({
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 2000000,
+    estimated_min_price: 1800000,
+    max_discount_amount: 200000,
+    applied_benefits: [{ id: "aff", category: "카드·결제", discount_amount: 200000, is_affiliate_card: true }],
+  });
+  assert.match(compactAff, /class="benefit-badge aff">제휴카드<\/span>/);
+});

@@ -8,7 +8,10 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 import io
 import json
+import logging
+import math
 import os
+import posixpath
 import re
 import threading
 import time
@@ -18,16 +21,32 @@ import urllib.request
 from typing import Any, Callable, Optional
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
+
+logger = logging.getLogger(__name__)
 
 NOTICE_TEXT = "결제 시점의 LGE.COM·카드사 안내가 우선합니다."
 MAX_RESPONSE_BYTES = 10_000_000
 MAX_XLSX_XML_BYTES = 30_000_000
+MAX_XLSX_TOTAL_BYTES = 50_000_000
+MAX_XLSX_MEMBERS = 100
+MAX_XLSX_SHEETS = 32
+MAX_XLSX_COLS = 256
+MAX_XLSX_ROWS = 50_000
+MAX_DFS_STEPS = 50_000
+MAX_NUM_ABS = 1_000_000_000_000
 KST = timezone(timedelta(hours=9))
 _VALID_SHEET_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,120}$")
 _KST_DISPLAY_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})\s*KST$", re.IGNORECASE)
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_XLSX_COL_REF_RE = re.compile(r"^([A-Z]{1,3})(\d+)$")
+_SKU_TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{1,39}$")
+_ALLOWED_SHEETS_HOST_RE = re.compile(
+    r"^(?:docs\.google\.com|docs\.googleusercontent\.com|doc-[a-z0-9-]+(?:-sheets)?\.googleusercontent\.com)$"
+)
 _XLSX_NS_MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 _XLSX_NS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+_UNSET = object()
 _ISSUER_ALIASES = {
     "신한": "신한",
     "삼성": "삼성",
@@ -74,6 +93,29 @@ _ISSUER_PATTERNS: tuple[tuple[str, str], ...] = (
     ("카카오", "카카오페이"),
     ("토스페이", "토스페이"),
     ("토스", "토스페이"),
+)
+# 자유 제목/카드명에서 복수 발급사를 뽑을 때는 일반 한국어('우리', '하나', '국민') 오탐을 막기 위해 명시적 카드사 표기만 허용한다
+_ISSUER_TEXT_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("신한", "신한"),
+    ("삼성", "삼성"),
+    ("현대", "현대"),
+    ("KB국민", "KB국민"),
+    ("국민카드", "KB국민"),
+    ("KB카드", "KB국민"),
+    ("롯데", "롯데"),
+    ("로카", "롯데"),
+    ("하나카드", "하나"),
+    ("하나PAY", "하나"),
+    ("하나페이", "하나"),
+    ("우리카드", "우리"),
+    ("NH농협", "NH농협"),
+    ("농협카드", "NH농협"),
+    ("비씨", "BC"),
+    ("BC", "BC"),
+    ("네이버페이", "네이버페이"),
+    ("N페이", "네이버페이"),
+    ("카카오페이", "카카오페이"),
+    ("토스페이", "토스페이"),
 )
 NO_CARD_ISSUERS = {"NONE", "__NONE__", "없음", "미적용"}
 EASY_PAY_ISSUERS = {"네이버페이", "카카오페이", "토스페이", "페이코"}
@@ -166,19 +208,43 @@ def normalize_sku(sku: str | None) -> str:
 
 
 def safe_http_url(url: Any) -> Optional[str]:
-    """외부 URL은 http/https 스킴과 호스트가 있는 경우만 허용한다."""
+    """외부 URL은 http/https 스킴, 유효 호스트가 있고 인증정보·제어문자가 없는 경우만 허용한다."""
     if not isinstance(url, str):
         return None
     s = url.strip()
-    if not s:
+    if not s or any(ch in s for ch in ("\r", "\n", "\t", "\\")) or any(ch.isspace() for ch in s):
         return None
     try:
         parsed = urllib.parse.urlparse(s)
+        _ = parsed.port
     except ValueError:
         return None
-    if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+    if (
+        parsed.scheme.lower() in ("http", "https")
+        and parsed.hostname
+        and parsed.username is None
+        and parsed.password is None
+    ):
         return s
     return None
+
+
+def _is_allowed_sheets_url(url: Any) -> bool:
+    """Google Sheets 다운로드 및 허용된 Googleusercontent 리다이렉트 호스트만 허용한다."""
+    s = safe_http_url(url)
+    if not s:
+        return False
+    try:
+        parsed = urllib.parse.urlparse(s)
+        port = parsed.port
+    except ValueError:
+        return False
+    host = (parsed.hostname or "").lower()
+    return (
+        parsed.scheme.lower() == "https"
+        and port in (None, 443)
+        and bool(_ALLOWED_SHEETS_HOST_RE.match(host))
+    )
 
 
 def normalize_issuer(name: Any) -> str:
@@ -199,13 +265,13 @@ def normalize_issuer(name: Any) -> str:
 
 
 def _extract_all_issuers(text: Any) -> list[str]:
-    """'카카오페이 X 비씨카드' 같은 복합 표기에서 포함된 모든 카드·결제사를 추출한다."""
+    """'카카오페이 X 비씨카드' 같은 복합 표기에서 포함된 모든 명시적 카드·결제사를 추출한다."""
     s = str(text or "").strip()
     if not s:
         return []
     up = s.upper()
     out: list[str] = []
-    for pat, canon in _ISSUER_PATTERNS:
+    for pat, canon in _ISSUER_TEXT_PATTERNS:
         if pat.upper() in up and canon not in out:
             out.append(canon)
     return out
@@ -284,13 +350,13 @@ _NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
 class _GoogleSheetsRedirectHandler(urllib.request.HTTPRedirectHandler):
     """구글 스프레드시트 내보내기 리다이렉트만 허용하고 로그인·외부 호스트 전환은 차단한다."""
 
+    max_redirections = 4
+    max_repeats = 2
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
-        parsed = urllib.parse.urlparse(str(newurl or ""))
-        host = (parsed.hostname or "").lower()
-        allowed = parsed.scheme.lower() == "https" and (
-            host == "docs.google.com" or host.endswith(".googleusercontent.com")
-        )
-        if not allowed:
+        if not _is_allowed_sheets_url(newurl):
+            bad_host = urllib.parse.urlparse(str(newurl or "")).hostname or "-"
+            logger.warning("Blocked Google Sheets redirect to host=%s", bad_host)
             raise urllib.error.HTTPError(
                 req.full_url,
                 403,
@@ -313,8 +379,8 @@ def _default_fetcher(url: str, headers: dict[str, str], timeout: float) -> str:
 
 
 def _default_sheets_fetcher(url: str, timeout: float) -> bytes:
-    if safe_http_url(url) is None:
-        raise ValueError("허용되지 않은 URL 스킴입니다.")
+    if not _is_allowed_sheets_url(url):
+        raise ValueError("허용되지 않은 Google Sheets URL입니다.")
     req = urllib.request.Request(url, headers={"User-Agent": "LG-HouseTwin/1.0"})
     with _SHEETS_OPENER.open(req, timeout=timeout) as resp:  # noqa: S310
         raw = resp.read(MAX_RESPONSE_BYTES + 1)
@@ -323,71 +389,137 @@ def _default_sheets_fetcher(url: str, timeout: float) -> bytes:
         return raw
 
 
-def _xlsx_col_index(cell_ref: str) -> int:
+def _xlsx_col_index(cell_ref: str) -> Optional[int]:
+    m = _XLSX_COL_REF_RE.match(cell_ref.strip())
+    if not m:
+        return None
     idx = 0
-    for ch in cell_ref:
-        if ch.isalpha():
-            idx = idx * 26 + (ord(ch.upper()) - 64)
-        else:
-            break
-    return max(0, idx - 1)
+    for ch in m.group(1):
+        idx = idx * 26 + (ord(ch) - 64)
+    ci = idx - 1
+    if ci < 0 or ci >= MAX_XLSX_COLS:
+        return None
+    return ci
+
+
+def _read_xml_bounded(zf: zipfile.ZipFile, member: str, total_read: list[int]) -> ET.Element:
+    info = zf.getinfo(member)
+    if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+        raise ValueError("지원되지 않는 ZIP 압축 방식입니다.")
+    if info.file_size > MAX_XLSX_XML_BYTES:
+        raise ValueError("XLSX XML 크기가 허용 한도를 초과했습니다.")
+    chunks: list[bytes] = []
+    size = 0
+    with zf.open(info) as fp:
+        while True:
+            chunk = fp.read(65536)
+            if not chunk:
+                break
+            size += len(chunk)
+            total_read[0] += len(chunk)
+            if size > MAX_XLSX_XML_BYTES or total_read[0] > MAX_XLSX_TOTAL_BYTES:
+                raise ValueError("XLSX 압축 해제 크기가 허용 한도를 초과했습니다.")
+            chunks.append(chunk)
+    data = b"".join(chunks)
+    head = data[:4096].upper()
+    if b"<!DOCTYPE" in head or b"<!ENTITY" in head:
+        raise ValueError("XLSX XML DTD 선언은 허용되지 않습니다.")
+    return ET.fromstring(data)
 
 
 def parse_xlsx_sheets(raw: bytes) -> dict[str, list[list[str]]]:
     """Google Sheets `export?format=xlsx` 바이트를 외부 라이브러리 없이 탭별 2차원 문자열 배열로 파싱한다."""
     ns = {"m": _XLSX_NS_MAIN}
     t_tag = f"{{{_XLSX_NS_MAIN}}}t"
+    r_tag = f"{{{_XLSX_NS_MAIN}}}r"
     r_id_attr = f"{{{_XLSX_NS_REL}}}id"
     out: dict[str, list[list[str]]] = {}
 
     with zipfile.ZipFile(io.BytesIO(raw)) as zf:
-        def _read_xml(member: str) -> ET.Element:
-            info = zf.getinfo(member)
-            if info.file_size > MAX_XLSX_XML_BYTES:
-                raise ValueError("XLSX XML 크기가 허용 한도를 초과했습니다.")
-            return ET.fromstring(zf.read(info))
+        infos = zf.infolist()
+        if len(infos) > MAX_XLSX_MEMBERS:
+            raise ValueError("XLSX 내부 파일 수가 허용 한도를 초과했습니다.")
+        names_set = {i.filename for i in infos}
+        total_read = [0]
 
         sst: list[str] = []
-        if "xl/sharedStrings.xml" in zf.namelist():
-            sst_root = _read_xml("xl/sharedStrings.xml")
+        if "xl/sharedStrings.xml" in names_set:
+            sst_root = _read_xml_bounded(zf, "xl/sharedStrings.xml", total_read)
             for si in sst_root.findall("m:si", ns):
-                sst.append("".join(el.text or "" for el in si.iter(t_tag)))
+                parts: list[str] = []
+                for child in si:
+                    if child.tag == t_tag:
+                        parts.append(child.text or "")
+                    elif child.tag == r_tag:
+                        t_el = child.find("m:t", ns)
+                        if t_el is not None and t_el.text:
+                            parts.append(t_el.text)
+                sst.append("".join(parts))
 
-        rel_root = _read_xml("xl/_rels/workbook.xml.rels")
+        rel_root = _read_xml_bounded(zf, "xl/_rels/workbook.xml.rels", total_read)
         rels: dict[str, str] = {}
         for rel in rel_root:
+            if rel.attrib.get("TargetMode", "") == "External":
+                continue
+            rel_type = rel.attrib.get("Type", "")
+            if rel_type and not rel_type.endswith("/worksheet"):
+                continue
             rid = rel.attrib.get("Id")
             target = rel.attrib.get("Target", "")
             if rid and target:
                 rels[rid] = target
 
-        wb_root = _read_xml("xl/workbook.xml")
+        wb_root = _read_xml_bounded(zf, "xl/workbook.xml", total_read)
+        seen_targets: set[str] = set()
+        sheet_count = 0
         for sh in wb_root.findall(".//m:sheet", ns):
+            sheet_count += 1
+            if sheet_count > MAX_XLSX_SHEETS:
+                break
             name = sh.attrib.get("name", "")
             rid = sh.attrib.get(r_id_attr, "")
-            target = rels.get(rid, "").lstrip("/")
-            if not name or not target:
+            raw_target = rels.get(rid, "").strip()
+            if not name or not raw_target or "\\" in raw_target:
                 continue
-            if not target.startswith("xl/"):
-                target = f"xl/{target}"
-            if target not in zf.namelist():
+            joined = posixpath.normpath(
+                raw_target.lstrip("/") if raw_target.startswith("/xl/") else posixpath.join("xl", raw_target.lstrip("/"))
+            )
+            if not joined.startswith("xl/") or ".." in joined.split("/"):
                 continue
-            s_root = _read_xml(target)
+            if joined not in names_set or joined in seen_targets:
+                continue
+            seen_targets.add(joined)
+
+            s_root = _read_xml_bounded(zf, joined, total_read)
             rows: list[list[str]] = []
             for row_el in s_root.findall(".//m:sheetData/m:row", ns):
+                if len(rows) >= MAX_XLSX_ROWS:
+                    break
                 row: list[str] = []
                 next_col = 0
                 for cell in row_el.findall("m:c", ns):
                     ref = cell.attrib.get("r", "")
-                    ci = _xlsx_col_index(ref) if ref else next_col
+                    if ref:
+                        ci = _xlsx_col_index(ref)
+                        if ci is None:
+                            continue
+                    else:
+                        if next_col >= MAX_XLSX_COLS:
+                            continue
+                        ci = next_col
                     next_col = ci + 1
-                    while len(row) <= ci:
-                        row.append("")
+                    if ci >= len(row):
+                        row.extend([""] * (ci + 1 - len(row)))
                     ctype = cell.attrib.get("t", "")
                     v_el = cell.find("m:v", ns)
-                    if ctype == "s" and v_el is not None and v_el.text is not None:
-                        s_idx = int(v_el.text)
-                        val = sst[s_idx] if 0 <= s_idx < len(sst) else ""
+                    if ctype == "e":
+                        val = ""
+                    elif ctype == "s" and v_el is not None and v_el.text is not None:
+                        try:
+                            s_idx = int(v_el.text)
+                            val = sst[s_idx] if 0 <= s_idx < len(sst) else ""
+                        except ValueError:
+                            val = ""
                     elif ctype == "inlineStr":
                         val = "".join(el.text or "" for el in cell.iter(t_tag))
                     elif ctype == "b" and v_el is not None and v_el.text is not None:
@@ -405,14 +537,14 @@ def parse_xlsx_sheets(raw: bytes) -> dict[str, list[list[str]]]:
 def _sheet_rows_as_dicts(rows: list[list[str]]) -> list[dict[str, str]]:
     if not rows:
         return []
-    headers = [str(h).strip() for h in rows[0]]
+    headers = [" ".join(str(h).lstrip("\ufeff").split()) for h in rows[0]]
     out: list[dict[str, str]] = []
     for raw_row in rows[1:]:
         if not any(str(c).strip() for c in raw_row):
             continue
         item: dict[str, str] = {}
         for idx, hdr in enumerate(headers):
-            if not hdr:
+            if not hdr or hdr in item:
                 continue
             item[hdr] = str(raw_row[idx]).strip() if idx < len(raw_row) else ""
         out.append(item)
@@ -427,6 +559,8 @@ def _parse_sheet_num(v: Any) -> Optional[float | int]:
         f = float(s)
     except ValueError:
         return None
+    if not math.isfinite(f) or abs(f) > MAX_NUM_ABS:
+        return None
     if f.is_integer():
         return int(f)
     return round(f, 4)
@@ -437,15 +571,30 @@ def _parse_sheet_int(v: Any) -> Optional[int]:
     return int(round(n)) if n is not None else None
 
 
+def _parse_sheet_nonneg_int(v: Any) -> Optional[int]:
+    n = _parse_sheet_int(v)
+    return n if (n is not None and n >= 0) else None
+
+
+def _parse_sheet_rate(v: Any) -> Optional[float | int]:
+    n = _parse_sheet_num(v)
+    if n is None or float(n) <= 0 or float(n) > 100:
+        return None
+    return n
+
+
 def _parse_sheet_date(v: Any) -> Optional[str]:
     s = str(v if v is not None else "").strip()
     if not s or s == "상시":
         return None
     if len(s) >= 10 and _ISO_DATE_RE.match(s[:10]):
-        return s[:10]
+        try:
+            return date.fromisoformat(s[:10]).isoformat()
+        except ValueError:
+            return None
     n = _parse_sheet_num(s)
     if n is not None and 30000 <= float(n) <= 70000:
-        return (date(1899, 12, 30) + timedelta(days=int(round(float(n))))).isoformat()
+        return (date(1899, 12, 30) + timedelta(days=int(math.floor(float(n))))).isoformat()
     return None
 
 
@@ -455,15 +604,27 @@ def _parse_sheet_kst_iso(v: Any) -> Optional[str]:
         return None
     m = _KST_DISPLAY_RE.match(s)
     if m:
-        return f"{m.group(1)}T{m.group(2)}+09:00"
-    if _ISO_DATE_RE.match(s[:10]):
-        return s
-    return s
+        try:
+            date.fromisoformat(m.group(1))
+            return f"{m.group(1)}T{m.group(2)}+09:00"
+        except ValueError:
+            return None
+    if len(s) >= 10 and _ISO_DATE_RE.match(s[:10]):
+        try:
+            date.fromisoformat(s[:10])
+            return s
+        except ValueError:
+            return None
+    n = _parse_sheet_num(s)
+    if n is not None and 30000 <= float(n) <= 70000:
+        dt = datetime(1899, 12, 30, tzinfo=KST) + timedelta(days=float(n))
+        return dt.replace(microsecond=0).isoformat()
+    return None
 
 
 def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, Any]:
     """정규화된 LG_benefit 시트 탭 데이터를 recommender가 사용하는 `schema_version 2` 스냅샷으로 조립한다."""
-    if not isinstance(sheets, dict) or ("혜택_마스터" not in sheets and "상품_카탈로그" not in sheets):
+    if not isinstance(sheets, dict) or "혜택_마스터" not in sheets or "상품_카탈로그" not in sheets:
         raise ValueError("LG_benefit 시트 필수 탭(혜택_마스터/상품_카탈로그)이 없습니다.")
 
     # 1) 요약_현황
@@ -481,21 +642,22 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
         norm = normalize_sku(row.get("모델코드"))
         if not norm:
             continue
+        combo_flag = row.get("다품목대상", "").strip().upper() == "Y"
         products_by_code[norm] = {
             "model_code": norm,
             "display_name": row.get("제품명") or norm,
             "product": row.get("가전분류") or None,
             "sub_category": row.get("세부분류") or None,
-            "selling_price": _parse_sheet_int(row.get("판매가")),
-            "coupon_amount": _parse_sheet_int(row.get("쿠폰할인")),
+            "selling_price": _parse_sheet_nonneg_int(row.get("판매가")),
+            "coupon_amount": _parse_sheet_nonneg_int(row.get("쿠폰할인")),
             "card_name": row.get("카드사") or None,
-            "card_rate": _parse_sheet_num(row.get("카드할인율(%)")),
-            "card_discount_amount": _parse_sheet_int(row.get("카드할인액")),
-            "bundle_discount_amount": _parse_sheet_int(row.get("번들할인")),
-            "last_benefit_price": _parse_sheet_int(row.get("최대혜택가")),
+            "card_rate": _parse_sheet_rate(row.get("카드할인율(%)")),
+            "card_discount_amount": _parse_sheet_nonneg_int(row.get("카드할인액")),
+            "bundle_discount_amount": _parse_sheet_nonneg_int(row.get("번들할인")),
+            "last_benefit_price": _parse_sheet_nonneg_int(row.get("최대혜택가")),
             "model_status": row.get("상태") or None,
             "url": safe_http_url(row.get("출처_URL")),
-            "flags": {},
+            "flags": {"combo": True} if combo_flag else {},
         }
 
     # 3) 모델_결제혜택 -> product.payment_benefits.rows
@@ -504,25 +666,36 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
         norm = normalize_sku(row.get("모델코드"))
         if not norm:
             continue
+        row_url = safe_http_url(row.get("출처_URL"))
+        row_seen = _parse_sheet_kst_iso(row.get("확인시각"))
         entry = pb_by_code.setdefault(
             norm,
             {
                 "display_name": row.get("제품명") or norm,
-                "url": safe_http_url(row.get("출처_URL")),
-                "seen_at": _parse_sheet_kst_iso(row.get("확인시각")),
+                "url": row_url,
+                "seen_at": row_seen,
                 "rows": [],
             },
         )
+        if not entry["url"] and row_url:
+            entry["url"] = row_url
+        if not entry["seen_at"] and row_seen:
+            entry["seen_at"] = row_seen
+        months_raw = row.get("무이자개월", "")
+        months_val = _parse_sheet_int(months_raw) if (months_raw and "," not in months_raw) else (months_raw or None)
         entry["rows"].append(
             {
                 "kind": row.get("종류") or "",
                 "card": row.get("카드·결제수단") or "",
                 "benefit": row.get("혜택") or "",
                 "condition": row.get("조건") or "",
-                "rate": _parse_sheet_num(row.get("할인율(%)")),
-                "cap": _parse_sheet_int(row.get("최대한도")),
-                "min_spend": _parse_sheet_int(row.get("최소결제")),
-                "months": _parse_sheet_int(row.get("무이자개월")) or (row.get("무이자개월") or None),
+                "rate": _parse_sheet_rate(row.get("할인율(%)")),
+                "amount": _parse_sheet_nonneg_int(row.get("정액할인")),
+                "cap": _parse_sheet_nonneg_int(row.get("최대한도")),
+                "min_spend": _parse_sheet_nonneg_int(row.get("최소결제")),
+                "prev_month_spend": _parse_sheet_nonneg_int(row.get("전월실적")),
+                "new_customer_only": row.get("신규전용", "").strip().upper() == "Y",
+                "months": months_val,
             }
         )
     for norm, pb in pb_by_code.items():
@@ -546,9 +719,9 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
     for row in _sheet_rows_as_dicts(sheets.get("번들_짝제품") or []):
         main_m = normalize_sku(row.get("본품_모델코드"))
         part_m = normalize_sku(row.get("짝_모델코드"))
-        main_p = _parse_sheet_int(row.get("본품_번들가"))
-        part_p = _parse_sheet_int(row.get("짝_번들가"))
-        if not main_m or not part_m or main_p is None or part_p is None:
+        main_p = _parse_sheet_nonneg_int(row.get("본품_번들가"))
+        part_p = _parse_sheet_nonneg_int(row.get("짝_번들가"))
+        if not main_m or not part_m or not main_p or not part_p:
             continue
         bundle_pairs.append(
             {
@@ -556,15 +729,15 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
                 "main_model": main_m,
                 "main_name": row.get("본품_제품명") or main_m,
                 "main_price": main_p,
-                "main_discount": _parse_sheet_int(row.get("본품_할인")) or 0,
+                "main_discount": _parse_sheet_nonneg_int(row.get("본품_할인")) or 0,
                 "partner_model": part_m,
                 "partner_name": row.get("짝_제품명") or part_m,
                 "partner_price": part_p,
-                "partner_discount": _parse_sheet_int(row.get("짝_할인")) or 0,
+                "partner_discount": _parse_sheet_nonneg_int(row.get("짝_할인")) or 0,
             }
         )
 
-    # 5) 카드_결제조건 (동일 조건의 카드사들을 하나로 묶는다)
+    # 5) 카드_결제조건 (동일 조건의 카드사들을 하나로 묶고, 다단계 조건 간 card_name 교차 오염을 막는다)
     cards_grouped: dict[str, dict[tuple[Any, ...], dict[str, Any]]] = {}
     for row in _sheet_rows_as_dicts(sheets.get("카드_결제조건") or []):
         bid = row.get("benefit_id", "")
@@ -573,19 +746,26 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
         issuer_raw = row.get("카드사", "").strip()
         issuer_val = "기타" if issuer_raw in ("전체/기타", "") else issuer_raw
         kind = row.get("할인방식") or None
-        rate_pct = _parse_sheet_num(row.get("할인율(%)"))
-        flat_amount = _parse_sheet_int(row.get("정액할인"))
-        min_spend = _parse_sheet_int(row.get("최소결제"))
-        cap = _parse_sheet_int(row.get("최대한도"))
-        prev_spend = _parse_sheet_int(row.get("전월실적"))
+        rate_pct = _parse_sheet_rate(row.get("할인율(%)"))
+        flat_amount = _parse_sheet_nonneg_int(row.get("정액할인"))
+        min_spend = _parse_sheet_nonneg_int(row.get("최소결제"))
+        cap = _parse_sheet_nonneg_int(row.get("최대한도"))
+        prev_spend = _parse_sheet_nonneg_int(row.get("전월실적"))
         months_str = row.get("무이자개월", "")
         channel = row.get("채널") or None
         excl = tuple(x.strip() for x in row.get("제외조건", "").split(",") if x.strip())
-        card_name = row.get("혜택명") or ""
-        gkey = (kind, rate_pct, flat_amount, min_spend, cap, prev_spend, months_str, channel, excl, card_name)
+        explicit_card_name = row.get("카드상품명", "").strip()
+        new_only = row.get("신규전용", "").strip().upper() == "Y"
+        benefit_title_hint = row.get("혜택명") or ""
+        gkey = (kind, rate_pct, flat_amount, min_spend, cap, prev_spend, months_str, channel, excl, explicit_card_name, new_only)
         b_cards = cards_grouped.setdefault(bid, {})
         if gkey not in b_cards:
-            months_list = [int(x) for x in months_str.split(",") if x.strip().isdigit()] if months_str else []
+            months_list: list[int] = []
+            for part in (months_str.split(",") if months_str else []):
+                mv = _parse_sheet_nonneg_int(part)
+                if mv is not None and mv > 0:
+                    months_list.append(mv)
+            scalar_months = _parse_sheet_nonneg_int(months_str) if (months_str and "," not in months_str and not months_list) else None
             b_cards[gkey] = {
                 "issuers": [],
                 "kind": kind,
@@ -595,55 +775,84 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
                 "cap": cap,
                 "prev_month_spend": prev_spend,
                 "installment_months": months_list or None,
-                "months": _parse_sheet_int(months_str),
+                "months": scalar_months,
                 "channel": channel,
                 "excludes": list(excl) if excl else None,
-                "card_name": card_name or None,
+                "new_customer_only": True if new_only else None,
+                "card_name": explicit_card_name or None,
+                "_title_hint": benefit_title_hint,
             }
         if issuer_val not in b_cards[gkey]["issuers"]:
             b_cards[gkey]["issuers"].append(issuer_val)
 
-    # 6) 혜택_대상모델 -> sources[] (MODEL vs CATEGORY/ALL)
+    for b_cards in cards_grouped.values():
+        single_card = len(b_cards) == 1
+        for card_obj in b_cards.values():
+            hint = card_obj.pop("_title_hint", "")
+            # 카드상품명 열이 없는 구 시트에서도 단일 카드 조건일 때만 복수 결제사·제휴 키워드 폴백을 허용한다
+            if not card_obj.get("card_name") and single_card and len(card_obj["issuers"]) == 1 and card_obj["issuers"][0] != "기타":
+                card_obj["card_name"] = hint or None
+
+    # 6) 혜택_대상모델 -> sources[] (허용된 매칭범위만 통과시키고 대상미확정·빈 MODEL은 차단한다)
     sources_by_bid: dict[str, list[dict[str, Any]]] = {}
     target_bucket: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row in _sheet_rows_as_dicts(sheets.get("혜택_대상모델") or []):
         bid = row.get("benefit_id", "")
         if not bid:
             continue
-        scope = row.get("매칭범위", "").upper()
+        scope = row.get("매칭범위", "").strip().upper()
+        if scope not in ("MODEL", "CATEGORY", "ALL", "품목공통", "전제품공통"):
+            continue
         url = safe_http_url(row.get("출처_URL")) or ""
+        if scope == "MODEL":
+            mcode = normalize_sku(row.get("모델코드"))
+            if not mcode or not _SKU_TOKEN_RE.match(mcode):
+                continue
         mode = "MODEL" if scope == "MODEL" else "COMMON"
         bkey = (bid, mode, url)
         entry = target_bucket.setdefault(bkey, {"url": url or None, "products": [], "models": []})
         for tok in [x.strip() for x in row.get("대상_가전", "").split(",") if x.strip()]:
-            if tok not in entry["products"]:
+            if tok not in ("대상미확정", "미확인", "-") and tok not in entry["products"]:
                 entry["products"].append(tok)
-        if scope == "MODEL":
-            mcode = normalize_sku(row.get("모델코드"))
-            if mcode and mcode not in entry["models"]:
-                entry["models"].append(mcode)
-    for (bid, _, _), src_entry in target_bucket.items():
+        if scope == "MODEL" and mcode not in entry["models"]:
+            entry["models"].append(mcode)
+    for (bid, mode, _), src_entry in target_bucket.items():
+        if mode == "MODEL" and not src_entry["models"]:
+            continue
         sources_by_bid.setdefault(bid, []).append(
-            {k: v for k, v in src_entry.items() if k != "models" or v}
+            {k: list(v) if isinstance(v, list) else v for k, v in src_entry.items() if k != "models" or v}
         )
 
     # 7) 혜택_마스터
     benefits: list[dict[str, Any]] = []
+    seen_benefit_ids: set[str] = set()
     for row in _sheet_rows_as_dicts(sheets.get("혜택_마스터") or []):
         bid = row.get("benefit_id", "")
-        if not bid:
+        if not bid or bid in seen_benefit_ids:
             continue
-        master_prods = [x.strip() for x in row.get("대상_가전", "").split(",") if x.strip()]
+        seen_benefit_ids.add(bid)
+        master_prods = [
+            x.strip()
+            for x in row.get("대상_가전", "").split(",")
+            if x.strip() and x.strip() not in ("대상미확정", "미확인", "-")
+        ]
         rep_url = safe_http_url(row.get("대표_URL"))
-        srcs = sources_by_bid.get(bid, [])
-        scope_label = row.get("대상_범위", "")
-        if not srcs and scope_label in ("전제품공통", "품목공통"):
+        srcs = [
+            {k: list(v) if isinstance(v, list) else v for k, v in s.items()}
+            for s in sources_by_bid.get(bid, [])
+        ]
+        scope_label = row.get("대상_범위", "").strip()
+        if scope_label == "대상미확정":
+            srcs = []
+        elif not srcs and scope_label in ("전제품공통", "품목공통"):
             srcs = [{"url": rep_url, "products": master_prods or (["전 제품"] if scope_label == "전제품공통" else [])}]
-        elif srcs and master_prods:
+        elif srcs:
+            concrete_master = [mp for mp in master_prods if mp not in ALL_PRODUCT_TOKENS]
             for src in srcs:
-                for mp in master_prods:
-                    if mp not in src["products"]:
-                        src["products"].append(mp)
+                if not src.get("url") and rep_url:
+                    src["url"] = rep_url
+                if not src.get("products"):
+                    src["products"] = list(concrete_master or master_prods)
 
         p_from = _parse_sheet_date(row.get("시작일"))
         p_until = _parse_sheet_date(row.get("종료일"))
@@ -655,6 +864,15 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
         conditions = [x.strip() for x in row.get("받는_조건", "").split(" / ") if x.strip()]
         cautions = [x.strip() for x in row.get("주의사항", "").split(" / ") if x.strip()]
         channels = [x.strip() for x in row.get("채널", "").split(",") if x.strip()]
+        bundle_rules = None
+        raw_br = row.get("번들규칙_JSON", "").strip()
+        if raw_br.startswith("["):
+            try:
+                parsed_br = json.loads(raw_br)
+                if isinstance(parsed_br, list):
+                    bundle_rules = parsed_br
+            except json.JSONDecodeError:
+                bundle_rules = None
 
         b_obj: dict[str, Any] = {
             "id": bid,
@@ -662,13 +880,15 @@ def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, 
             "category": row.get("분류") or None,
             "channels": channels,
             "period": period,
-            "max_amount": _parse_sheet_int(row.get("최대_금액")),
-            "max_rate_pct": _parse_sheet_num(row.get("최대_할인율(%)")),
+            "max_amount": _parse_sheet_nonneg_int(row.get("최대_금액")),
+            "max_rate_pct": _parse_sheet_rate(row.get("최대_할인율(%)")),
             "summary": row.get("요약") or None,
             "cards": cards,
+            "bundle_rules": bundle_rules,
             "conditions": conditions,
             "cautions": cautions,
             "stacking": row.get("중복_규칙") or None,
+            "image_read": row.get("이미지판독", "").strip().upper() == "Y",
             "self_verified": row.get("자체검증", "").upper() == "Y",
             "sources": srcs,
             "checked_at": _parse_sheet_kst_iso(row.get("최종_확인시각")),
@@ -714,9 +934,21 @@ class LgbClient:
         self._lock = threading.Lock()
         self._fetch_lock = threading.Lock()
         self._cache: Optional[dict[str, Any]] = None
+        self._cache_key: Optional[tuple[str, str, str]] = None
         self._cached_at: float = 0.0
         self._last_fail_at: Optional[float] = None
         self._last_fail_note: Optional[str] = None
+
+    @staticmethod
+    def _env_float(name: str, default: str, lo: float, hi: float) -> float:
+        raw = os.getenv(name, "").strip() or default
+        try:
+            f = float(raw)
+        except ValueError:
+            f = float(default)
+        if not math.isfinite(f):
+            f = float(default)
+        return max(lo, min(hi, f))
 
     def _cfg(self) -> tuple[str, str, str, str, float, float, float]:
         env_sheets_id = os.getenv("LGB_SHEETS_ID", "").strip()
@@ -732,18 +964,49 @@ class LgbClient:
             source = env_source or ("sheets" if sheets_id else "api")
         base = (self._base_url if self._base_url is not None else os.getenv("LGB_API_BASE_URL", "http://127.0.0.1:5678")).strip()
         key = (self._api_key if self._api_key is not None else os.getenv("LGB_API_KEY", "")).strip()
-        timeout = float(self._timeout_s if self._timeout_s is not None else os.getenv("LGB_TIMEOUT_S", "15"))
-        ttl = float(self._cache_ttl_s if self._cache_ttl_s is not None else os.getenv("LGB_CACHE_TTL_S", "600"))
-        neg_ttl = float(self._negative_ttl_s if self._negative_ttl_s is not None else os.getenv("LGB_NEGATIVE_TTL_S", "15"))
+        timeout = (
+            float(self._timeout_s)
+            if self._timeout_s is not None
+            else self._env_float("LGB_TIMEOUT_S", "15", 1.0, 60.0)
+        )
+        ttl = (
+            float(self._cache_ttl_s)
+            if self._cache_ttl_s is not None
+            else self._env_float("LGB_CACHE_TTL_S", "600", 0.0, 86400.0)
+        )
+        neg_ttl = (
+            float(self._negative_ttl_s)
+            if self._negative_ttl_s is not None
+            else self._env_float("LGB_NEGATIVE_TTL_S", "15", 0.0, 3600.0)
+        )
         return source, sheets_id, base, key, timeout, ttl, neg_ttl
 
     def get_snapshot(self, force: bool = False) -> tuple[Optional[dict[str, Any]], bool, Optional[str]]:
-        """`(snapshot, fallback_used, error_note)` 반환. 절대 api_key를 에러 문구에 넣지 않는다."""
+        """`(snapshot, fallback_used, error_note)` 반환. 절대 api_key·내부 URL을 에러 문구에 넣지 않는다."""
         source, sheets_id, base, key, timeout, ttl, neg_ttl = self._cfg()
+        if source not in ("sheets", "api"):
+            return None, True, f"지원되지 않는 LGB_SOURCE 설정입니다: {source}"
+
+        cfg_key = (source, sheets_id if source == "sheets" else "", base if source == "api" else "")
         with self._lock:
+            if self._cache_key is not None and self._cache_key != cfg_key:
+                self._cache = None
+                self._cached_at = 0.0
+                self._last_fail_at = None
+                self._last_fail_note = None
+            self._cache_key = cfg_key
             now_t = self.clock()
             if not force and self._cache is not None and (now_t - self._cached_at) < ttl:
                 return self._cache, False, None
+            if (
+                not force
+                and neg_ttl > 0
+                and self._last_fail_at is not None
+                and (now_t - self._last_fail_at) < neg_ttl
+            ):
+                if self._cache is not None:
+                    return self._cache, True, self._last_fail_note
+                return None, True, self._last_fail_note
 
         if source == "sheets":
             if not sheets_id:
@@ -770,7 +1033,15 @@ class LgbClient:
                 return None, True, "LG_benefits API URL 형식이 올바르지 않습니다."
             url = f"{base.rstrip('/')}/webhook/lgb-benefits?include=products,models"
 
-        with self._fetch_lock:
+        has_stale = self._cache is not None and not force
+        acquired = self._fetch_lock.acquire(blocking=not has_stale)
+        if not acquired:
+            with self._lock:
+                if self._cache is not None:
+                    return self._cache, True, None
+            self._fetch_lock.acquire()
+
+        try:
             with self._lock:
                 now_t = self.clock()
                 if not force and self._cache is not None and (now_t - self._cached_at) < ttl:
@@ -789,6 +1060,8 @@ class LgbClient:
                 if source == "sheets":
                     raw_bytes = self.sheets_fetcher(url, timeout)
                     data = build_snapshot_from_sheets(parse_xlsx_sheets(raw_bytes))
+                    if self._cache is not None and not data.get("benefits") and not data.get("products"):
+                        raise ValueError("동기화 중 일시적으로 빈 시트가 반환되었습니다.")
                 else:
                     raw = self.fetcher(url, {"X-LGB-Key": key, "Accept": "application/json"}, timeout)
                     data = json.loads(raw)
@@ -797,19 +1070,37 @@ class LgbClient:
             except UnicodeEncodeError:
                 note = "LG_benefits API 키(LGB_API_KEY) 형식이 올바르지 않습니다."
             except urllib.error.HTTPError as e:
-                if source == "sheets" and e.code in (401, 403):
-                    note = f"구글 스프레드시트 공개 권한이 필요합니다 ('링크가 있는 모든 사용자: 뷰어', HTTP {e.code})"
+                try:
+                    code = e.code
+                finally:
+                    e.close()
+                logger.warning("Benefit fetch HTTP error source=%s status=%s", source, code)
+                if source == "sheets" and code in (401, 403):
+                    note = f"구글 스프레드시트 공개 권한이 필요합니다 ('링크가 있는 모든 사용자: 뷰어', HTTP {code})"
                 elif source == "sheets":
-                    note = f"구글 스프레드시트 조회 오류 (HTTP {e.code})"
+                    note = f"구글 스프레드시트 조회 오류 (HTTP {code})"
                 else:
-                    note = f"LG_benefits API 오류 (HTTP {e.code})"
+                    note = f"LG_benefits API 오류 (HTTP {code})"
             except (urllib.error.URLError, TimeoutError, OSError):
+                logger.warning("Benefit fetch network/timeout source=%s", source)
                 note = (
                     "구글 스프레드시트 연결 시간 초과 또는 네트워크 오류"
                     if source == "sheets"
                     else "LG_benefits API 연결 시간 초과 또는 네트워크 오류"
                 )
-            except (ValueError, json.JSONDecodeError, zipfile.BadZipFile, ET.ParseError, KeyError):
+            except (
+                ValueError,
+                json.JSONDecodeError,
+                zipfile.BadZipFile,
+                ET.ParseError,
+                KeyError,
+                zlib.error,
+                RuntimeError,
+                NotImplementedError,
+                OverflowError,
+                TypeError,
+            ) as exc:
+                logger.warning("Benefit parse failure source=%s err=%s", source, type(exc).__name__)
                 note = (
                     "구글 스프레드시트 데이터 파싱 실패"
                     if source == "sheets"
@@ -829,12 +1120,16 @@ class LgbClient:
                 if self._cache is not None:
                     return self._cache, True, note
             return None, True, note
+        finally:
+            self._fetch_lock.release()
 
 
 def _as_int(v: Any) -> Optional[int]:
     if isinstance(v, bool) or v is None:
         return None
     if isinstance(v, (int, float)):
+        if not math.isfinite(float(v)) or abs(float(v)) > MAX_NUM_ABS:
+            return None
         return int(round(v))
     return None
 
@@ -1020,7 +1315,7 @@ def _find_best_bundle(
             continue
         m_price = _as_int(bp.get("main_price"))
         p_price = _as_int(bp.get("partner_price"))
-        if m_price is None or p_price is None:
+        if m_price is None or p_price is None or m_price <= 0 or p_price <= 0:
             continue
         i_m = idx_by_norm[m_code][0]
         i_p = idx_by_norm[p_code][0]
@@ -1274,19 +1569,23 @@ def _select_group_benefits(cands: list[dict[str, Any]]) -> tuple[list[dict[str, 
         eligible.sort(key=lambda x: (-x[3], -int(x[2])))
         if len(eligible) > 24:
             non_st = [x for x in eligible if not x[2]][:14]
-            st = [x for x in eligible if x[2]]
+            st = [x for x in eligible if x[2]][:10]
             eligible = st + non_st
         n = len(eligible)
 
         suffix_sum = [0] * (n + 1)
         for i in range(n - 1, -1, -1):
-            suffix_sum[i] = suffix_sum[i + 1] + eligible[i][3]
+            suffix_sum[i] = suffix_sum[i + 1] + max(0, eligible[i][3])
 
         best_amt = 0
         best_pick: list[dict[str, Any]] = []
+        steps = 0
 
         def dfs(pos: int, nonst_mask: int, st_mask: int, cur_amt: int, picked: list[dict[str, Any]]) -> None:
-            nonlocal best_amt, best_pick
+            nonlocal best_amt, best_pick, steps
+            steps += 1
+            if steps > MAX_DFS_STEPS:
+                return
             if cur_amt > best_amt:
                 best_amt = cur_amt
                 best_pick = list(picked)
@@ -1431,6 +1730,9 @@ def estimate_benefits(
             and catalog_price != base_price
         )
         flags = lgb_p.get("flags") if isinstance(lgb_p.get("flags"), dict) else {}
+        raw_pdp_url = lgb_p.get("url")
+        if not raw_pdp_url and isinstance(flags.get("url"), str) and flags["url"].startswith("/"):
+            raw_pdp_url = f"https://www.lge.co.kr{flags['url']}"
         per_model.append(
             {
                 "sku": raw_sku,
@@ -1442,15 +1744,15 @@ def estimate_benefits(
                 "estimated_price": base_price,
                 "discount_amount": 0,
                 "price_source": price_source,
-                "coupon_amount": _as_int(lgb_p.get("coupon_amount")) or 0,
+                "coupon_amount": max(0, _as_int(lgb_p.get("coupon_amount")) or 0),
                 "card_name": lgb_p.get("card_name"),
                 "card_rate": lgb_p.get("card_rate"),
                 "card_discount_amount": _as_int(lgb_p.get("card_discount_amount")),
-                "bundle_discount_amount": _as_int(lgb_p.get("bundle_discount_amount")) or 0,
+                "bundle_discount_amount": max(0, _as_int(lgb_p.get("bundle_discount_amount")) or 0),
                 "is_multi_item_eligible": bool(flags.get("combo") is True),
                 "last_benefit_price": _as_int(lgb_p.get("last_benefit_price")),
                 "in_bundle": False,
-                "source_url": safe_http_url(lgb_p.get("url")),
+                "source_url": safe_http_url(raw_pdp_url),
             }
         )
 
@@ -1489,10 +1791,12 @@ def estimate_benefits(
     health_status = str(health.get("status") or "ok")
     health_notice = "혜택 정보 확인 중" if health_status == "warn" else None
     gen_at = snap.get("generated_at")
-    if not fallback_used and isinstance(gen_at, str) and len(gen_at.strip()) >= 10:
-        ref_date = gen_at.strip()[:10]
-    else:
-        ref_date = datetime.now(KST).strftime("%Y-%m-%d")
+    ref_date = datetime.now(KST).strftime("%Y-%m-%d")
+    if not fallback_used and isinstance(gen_at, str) and len(gen_at.strip()) >= 10 and _ISO_DATE_RE.match(gen_at.strip()[:10]):
+        try:
+            ref_date = date.fromisoformat(gen_at.strip()[:10]).isoformat()
+        except ValueError:
+            pass
 
     raw_bundle = _find_best_bundle(per_model, snap.get("bundle_pairs") or [])
     all_distinct_groups = sorted(
@@ -1600,14 +1904,23 @@ def estimate_benefits(
                                 }
                             )
                         continue
-                    issuer_norm = normalize_issuer(card_raw)
-                    if not issuer_norm or (rate_val is None and flat_val is None):
+                    row_issuers = _extract_all_issuers(card_raw)
+                    if not row_issuers:
+                        single_iss = normalize_issuer(card_raw)
+                        row_issuers = [single_iss] if single_iss else []
+                    if not row_issuers or (rate_val is None and flat_val is None):
+                        continue
+                    if rate_val is not None and (rate_val <= 0 or rate_val > 100):
                         continue
                     model_has_calc_row = True
-                    if m["card_discount_amount"] == 0:
+                    if m["card_discount_amount"] is not None and m["card_discount_amount"] <= 0:
                         continue
                     cap_val = _as_int(row.get("cap"))
+                    if cap_val is not None and cap_val < 0:
+                        cap_val = None
                     min_val = _as_int(row.get("min_spend"))
+                    if min_val is not None and min_val < 0:
+                        min_val = None
                     is_aff = _is_affiliate_card_offer(
                         benefit_raw,
                         {
@@ -1617,28 +1930,29 @@ def estimate_benefits(
                             "new_customer_only": row.get("new_customer_only"),
                         },
                     )
-                    gkey = (issuer_norm, kind_s or "결제일 할인", rate_val, flat_val, cap_val, min_val, is_aff)
-                    g = pb_groups.setdefault(
-                        gkey,
-                        {
-                            "issuer": issuer_norm,
-                            "kind": kind_s or "결제일 할인",
-                            "rate": rate_val,
-                            "flat": flat_val,
-                            "cap": cap_val,
-                            "min_spend": min_val,
-                            "is_aff": is_aff,
-                            "conds": [],
-                            "url": pb_url,
-                            "indices": [],
-                            "labels": set(),
-                        },
-                    )
-                    if i not in g["indices"]:
-                        g["indices"].append(i)
-                        g["labels"] |= set(m_labels)
-                    if row.get("condition") and str(row["condition"]) not in g["conds"]:
-                        g["conds"].append(str(row["condition"]))
+                    for issuer_norm in row_issuers:
+                        gkey = (issuer_norm, kind_s or "결제일 할인", rate_val, flat_val, cap_val, min_val, is_aff)
+                        g = pb_groups.setdefault(
+                            gkey,
+                            {
+                                "issuer": issuer_norm,
+                                "kind": kind_s or "결제일 할인",
+                                "rate": rate_val,
+                                "flat": flat_val,
+                                "cap": cap_val,
+                                "min_spend": min_val,
+                                "is_aff": is_aff,
+                                "conds": [],
+                                "url": pb_url,
+                                "indices": [],
+                                "labels": set(),
+                            },
+                        )
+                        if i not in g["indices"]:
+                            g["indices"].append(i)
+                            g["labels"] |= set(m_labels)
+                        if row.get("condition") and str(row["condition"]) not in g["conds"]:
+                            g["conds"].append(str(row["condition"]))
                 if model_has_calc_row:
                     has_pdp_payment_rows.add(i)
 
@@ -1936,12 +2250,12 @@ def estimate_benefits(
 
             def _make_need(
                 reason_str: str,
-                disc_amt: Optional[int] = None,
+                disc_amt: Any = _UNSET,
                 max_cap: Optional[bool] = None,
                 issuers_override: Optional[list[str]] = None,
                 aff_flag: bool = False,
             ) -> dict[str, Any]:
-                amt_val = disc_amt if disc_amt is not None else _as_int(b.get("max_amount"))
+                amt_val = _as_int(b.get("max_amount")) if disc_amt is _UNSET else disc_amt
                 return {
                     "id": b.get("id"),
                     "title": clean_title,
@@ -2040,10 +2354,17 @@ def estimate_benefits(
                         continue
                     if max_amt is not None and max_amt > 0:
                         amt = max_amt
-                    elif isinstance(max_pct, (int, float)) and not isinstance(max_pct, bool) and eligible_post_coupon > 0:
+                    elif (
+                        isinstance(max_pct, (int, float))
+                        and not isinstance(max_pct, bool)
+                        and 0 < float(max_pct) <= 100
+                        and eligible_post_coupon > 0
+                    ):
                         amt = int(round(eligible_post_coupon * float(max_pct) / 100.0))
                     else:
                         local_needs.append(_make_need("혜택 금액 확인 필요", disc_amt=None, max_cap=False))
+                        continue
+                    if amt <= 0:
                         continue
                     rate_pct = max_pct
 

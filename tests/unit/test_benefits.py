@@ -1,8 +1,11 @@
 """LG_benefits(n8n) 할인 혜택 수집 연동 및 규칙 기반 최대 할인 계산기 단위 테스트 (TDD)."""
 from __future__ import annotations
 
+import io
 import json
 import urllib.error
+import zipfile
+import zlib
 from pathlib import Path
 
 import pytest
@@ -10,11 +13,13 @@ import pytest
 from recommender.benefits import (
     LgbClient,
     NOTICE_TEXT,
+    _is_allowed_sheets_url,
     build_snapshot_from_sheets,
     estimate_benefits,
     normalize_issuer,
     normalize_sku,
     parse_xlsx_sheets,
+    safe_http_url,
 )
 
 
@@ -1784,6 +1789,225 @@ def test_lgb_client_sheets_validation_and_error_handling():
     assert s3 is None and fb3 is True and "권한" in (err3 or "")
     assert s4 is None and fb4 is True and err3 == err4
     assert calls["n"] == 1
+
+
+def test_redteam_xlsx_parser_dos_dtd_zip_and_nan_defenses(monkeypatch):
+    # 1. Sparse col DoS / German ß / Hangul col refs + formula errors + invalid sharedStrings + NaN/Inf
+    wb = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        '<sheets>'
+        '<sheet name="요약_현황" sheetId="1" r:id="rId1"/>'
+        '<sheet name="혜택_마스터" sheetId="2" r:id="rId2"/>'
+        '<sheet name="상품_카탈로그" sheetId="3" r:id="rId3"/>'
+        '<sheet name="상품_카탈로그_복제" sheetId="4" r:id="rId3"/>'
+        '</sheets></workbook>'
+    )
+    rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+        '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>'
+        '</Relationships>'
+    )
+    sh1 = (
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+        '<row r="1"><c r="A1" t="inlineStr"><is><t>항목</t></is></c><c r="B1" t="inlineStr"><is><t>값</t></is></c></row>'
+        '<row r="2"><c r="A2" t="inlineStr"><is><t>기준시각(KST)</t></is></c><c r="B2" t="inlineStr"><is><t>2026-12-03 10:00:00 KST</t></is></c></row>'
+        '</sheetData></worksheet>'
+    )
+    sh2 = (
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+        '<row r="1"><c r="A1" t="inlineStr"><is><t>benefit_id</t></is></c><c r="B1" t="inlineStr"><is><t>제목</t></is></c><c r="C1" t="inlineStr"><is><t>분류</t></is></c><c r="D1" t="inlineStr"><is><t>최대_할인율(%)</t></is></c></row>'
+        '<row r="2"><c r="A2" t="inlineStr"><is><t>b1</t></is></c><c r="B2" t="e"><v>#REF!</v></c><c r="C2" t="s"><v>notint</v></c><c r="D2" t="inlineStr"><is><t>Infinity</t></is></c><c r="ZZZZZZ2"><v>1</v></c><c r="ß2"><v>2</v></c><c r="가나2"><v>3</v></c></row>'
+        '</sheetData></worksheet>'
+    )
+    sh3 = (
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+        '<row r="1"><c r="A1" t="inlineStr"><is><t>모델코드</t></is></c><c r="B1" t="inlineStr"><is><t>판매가</t></is></c><c r="C1" t="inlineStr"><is><t>카드할인율(%)</t></is></c></row>'
+        '<row r="2"><c r="A2" t="inlineStr"><is><t>M1</t></is></c><c r="B2" t="inlineStr"><is><t>1e309</t></is></c><c r="C2" t="inlineStr"><is><t>NaN</t></is></c></row>'
+        '</sheetData></worksheet>'
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("xl/workbook.xml", wb)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+        zf.writestr("xl/sharedStrings.xml", '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><si><t>only</t></si></sst>')
+        zf.writestr("xl/worksheets/sheet1.xml", sh1)
+        zf.writestr("xl/worksheets/sheet2.xml", sh2)
+        zf.writestr("xl/worksheets/sheet3.xml", sh3)
+
+    parsed = parse_xlsx_sheets(buf.getvalue())
+    # Duplicate rId target must be deduplicated
+    assert "상품_카탈로그_복제" not in parsed
+    assert len(parsed["혜택_마스터"][1]) < 30
+    snap = build_snapshot_from_sheets(parsed)
+    assert snap["products"][0]["selling_price"] is None
+    assert snap["products"][0]["card_rate"] is None
+    assert snap["benefits"][0]["max_rate_pct"] is None
+    # Verify strictly valid JSON serializable (no NaN/Inf!)
+    json.dumps(snap, allow_nan=False)
+
+    # 2. DTD / Billion Laughs rejection
+    dtd_buf = io.BytesIO()
+    with zipfile.ZipFile(dtd_buf, "w") as zf:
+        zf.writestr("xl/workbook.xml", '<!DOCTYPE foo [<!ENTITY x "a">]>' + wb)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels)
+    with pytest.raises(ValueError, match="DTD"):
+        parse_xlsx_sheets(dtd_buf.getvalue())
+
+    # 3. Corrupt zlib stream & encrypted RuntimeError caught cleanly by LgbClient with negative cache
+    def zlib_fail(url: str, timeout: float) -> bytes:
+        raise zlib.error("bad deflate")
+
+    c_z = LgbClient(source="sheets", sheets_id="1TestSheetId123456", sheets_fetcher=zlib_fail)
+    sz, fbz, errz = c_z.get_snapshot()
+    assert sz is None and fbz is True and errz
+
+    # 4. Blank numeric env vars do not crash _cfg() and unknown LGB_SOURCE gives explicit error
+    monkeypatch.setenv("LGB_TIMEOUT_S", "")
+    monkeypatch.setenv("LGB_CACHE_TTL_S", "nan")
+    monkeypatch.setenv("LGB_SOURCE", "sheet_typo")
+    c_bad = LgbClient()
+    sb, fbb, errb = c_bad.get_snapshot()
+    assert sb is None and fbb is True and "LGB_SOURCE" in (errb or "")
+
+
+def test_redteam_sheets_ssrf_and_redirect_hardening():
+    assert _is_allowed_sheets_url("https://docs.google.com/spreadsheets/d/1ABC1234567890/export?format=xlsx")
+    assert _is_allowed_sheets_url("https://doc-0c-08-sheets.googleusercontent.com/export/abc")
+    assert _is_allowed_sheets_url("https://docs.googleusercontent.com/uc?export=download")
+
+    for bad_url in [
+        "http://docs.google.com/spreadsheets/d/1ABC/export?format=xlsx",
+        "https://evil.bc.googleusercontent.com/spreadsheets",
+        "https://accounts.google.com/ServiceLogin",
+        "https://docs.google.com:8443/spreadsheets/d/1ABC/export",
+        "https://user:pass@docs.google.com/spreadsheets/d/1ABC/export",
+        "https://docs.google.com/spreadsheets\n/evil",
+    ]:
+        assert not _is_allowed_sheets_url(bad_url), f"should block {bad_url}"
+
+    assert safe_http_url("https://www.lge.co.kr/item") == "https://www.lge.co.kr/item"
+    for bad_href in [
+        "https://lge.co.kr@evil.com/phish",
+        "http://:80/bad",
+        "https://www.lge.co.kr/a\r\nb",
+        "javascript:alert(1)",
+    ]:
+        assert safe_http_url(bad_href) is None, f"should block {bad_href}"
+
+
+def test_redteam_sheets_data_integrity_and_parity_guards():
+    xlsx_bytes = _make_test_xlsx(
+        {
+            "요약_현황": [
+                ["항목", "값", "설명"],
+                ["기준시각(KST)", "오전 10시 업데이트", ""],  # non-ISO -> must not expire dated benefits!
+                ["수집상태", "ok", ""],
+            ],
+            "혜택_마스터": [
+                [
+                    "benefit_id", "제목", "분류", "채널", "대상_범위", "대상_가전", "대상_모델수",
+                    "최대_금액", "최대_할인율(%)", "시작일", "종료일", "중복_규칙", "요약",
+                    "받는_조건", "주의사항", "자체검증", "출처_수", "출처_페이지", "대표_URL", "최종_확인시각",
+                    "이미지판독",
+                ],
+                # Multi-tier card: title mentions 신한·현대·롯데, but each issuer has different rate!
+                [
+                    "multi_tier_card", "신한·현대·롯데카드 최대 10% 혜택", "카드·결제", "LGE.COM",
+                    "확정모델", "냉장고", 1, 1000000, 10, 46357.0, 46387.75, "", "", "", "", "", 1, "p", "https://www.lge.co.kr/mt", "", "Y",
+                ],
+                # Title contains ordinary word "우리" / "하나" -> must NOT grant to 우리/하나!
+                [
+                    "ordinary_word_card", "우리 집 가전 신한카드 하나만 있어도 8% 할인", "카드·결제", "LGE.COM",
+                    "확정모델", "냉장고", 1, 500000, 8, 46357.0, 46387.75, "", "", "", "", "", 1, "p", "https://www.lge.co.kr/ow", "", "",
+                ],
+                # Unconfirmed scope must NEVER turn into common benefit
+                [
+                    "unconf_1", "미확정 혜택", "단품", "LGE.COM", "대상미확정", "냉장고", 0, 100000, None, "상시", "상시", "", "", "", "", "", 1, "p", "https://www.lge.co.kr/uc", "", "",
+                ],
+                # Negative max_rate_pct must NOT corrupt DFS
+                [
+                    "neg_rate", "음수 테스트", "단품", "LGE.COM", "확정모델", "냉장고", 1, None, -10, "상시", "상시", "", "", "", "", "", 1, "p", "https://www.lge.co.kr/nr", "", "",
+                ],
+            ],
+            "카드_결제조건": [
+                [
+                    "benefit_id", "혜택명", "카드사", "할인방식", "할인율(%)", "정액할인",
+                    "최소결제", "최대한도", "전월실적", "무이자개월", "채널", "제외조건", "시작일", "종료일",
+                    "카드상품명", "신규전용",
+                ],
+                ["multi_tier_card", "신한·현대·롯데카드 최대 10% 혜택", "신한", "결제일 할인", 10, None, None, 1000000, None, "2,3,6,12", "LGE.COM", "", 46357.0, 46387.75, "", ""],
+                ["multi_tier_card", "신한·현대·롯데카드 최대 10% 혜택", "현대", "결제일 할인", 5, None, None, 1000000, None, None, "LGE.COM", "", 46357.0, 46387.75, "", ""],
+                ["ordinary_word_card", "우리 집 가전 신한카드 하나만 있어도 8% 할인", "신한", "결제일 할인", 8, None, None, 500000, None, None, "LGE.COM", "", 46357.0, 46387.75, "", ""],
+                ["aff_new_only", "신규 카드 15% 할인", "삼성", "결제일 할인", 15, None, None, 500000, None, None, "LGE.COM", "", 46357.0, 46387.75, "삼성 스페셜카드", "Y"],
+            ],
+            "혜택_대상모델": [
+                ["benefit_id", "혜택명", "분류", "매칭범위", "대상_가전", "모델코드", "제품명", "판매가", "최대혜택가", "출처_URL"],
+                ["multi_tier_card", "m", "카드·결제", "MODEL", "냉장고", "RF_T1", "", 2000000, 1800000, "https://www.lge.co.kr/mt"],
+                ["ordinary_word_card", "o", "카드·결제", "MODEL", "냉장고", "RF_T1", "", 2000000, 1840000, "https://www.lge.co.kr/ow"],
+                ["unconf_1", "u", "단품", "대상미확정", "전 제품", "", "", None, None, "https://www.lge.co.kr/uc"],
+                ["neg_rate", "n", "단품", "MODEL", "냉장고", "RF_T1", "", 2000000, None, "https://www.lge.co.kr/nr"],
+            ],
+            "상품_카탈로그": [
+                ["모델코드", "제품명", "가전분류", "세부분류", "판매가", "쿠폰할인", "카드사", "카드할인율(%)", "카드할인액", "번들할인", "최대혜택가", "상태", "출처_URL", "다품목대상"],
+                ["RF_T1", "냉장고 T1", "냉장고", "", 2000000, 0, "", None, None, 0, 2000000, "ACTIVE", "https://www.lge.co.kr/rf/t1", "Y"],
+                ["RF_EXCL", "제외 모델", "냉장고", "", 2000000, 0, "신한", 0, 0, 0, 2000000, "ACTIVE", "https://www.lge.co.kr/rf/ex", ""],
+            ],
+            "번들_짝제품": [
+                ["본품_모델코드", "본품_제품명", "본품_번들가", "본품_할인", "짝_모델코드", "짝_제품명", "짝_번들가", "짝_할인", "번들_합계", "총_번들할인", "출처_URL"],
+                ["RF_T1", "냉장고 T1", -500000, 0, "RF_EXCL", "제외 모델", 1000000, 0, 500000, 0, "https://www.lge.co.kr/rf/t1"],
+            ],
+            "모델_결제혜택": [],
+        }
+    )
+    snap = build_snapshot_from_sheets(parse_xlsx_sheets(xlsx_bytes))
+    assert snap["generated_at"] is None
+    assert snap["bundle_pairs"] == []  # negative main_price rejected
+
+    b_map = {b["id"]: b for b in snap["benefits"]}
+    assert b_map["multi_tier_card"]["image_read"] is True
+    assert b_map["multi_tier_card"]["period"] == {"from": "2026-12-01", "until": "2026-12-31"}  # floored!
+    c_shinhan = next(c for c in b_map["multi_tier_card"]["cards"] if "신한" in c["issuers"])
+    assert c_shinhan["installment_months"] == [2, 3, 6, 12]
+    assert "months" not in c_shinhan or c_shinhan["months"] is None
+    assert b_map["unconf_1"]["sources"] == []
+
+    p_map = {p["model_code"]: p for p in snap["products"]}
+    assert p_map["RF_T1"]["flags"]["combo"] is True
+
+    # Hyundai MUST get 5% (100,000), NOT Shinhan's 10% (200,000)!
+    r_hy = estimate_benefits(["RF_T1"], snap, preferred_card_issuer="현대", include_affiliate_cards=False)
+    assert r_hy["max_discount_amount"] == 100000
+
+    # Ordinary Korean words "우리" / "하나" in title must NOT grant Shinhan's 8% discount!
+    r_woori = estimate_benefits(["RF_T1"], snap, preferred_card_issuer="우리", include_affiliate_cards=False)
+    assert r_woori["max_discount_amount"] == 0
+    r_hana = estimate_benefits(["RF_T1"], snap, preferred_card_issuer="하나", include_affiliate_cards=False)
+    assert r_hana["max_discount_amount"] == 0
+
+    # Unconfirmed benefit must NOT leak into needs_check_benefits
+    assert not any(n["id"] == "unconf_1" for n in r_hy["needs_check_benefits"])
+
+    # Card-excluded model (card_discount_amount=0) must keep discount_amount=None in needs_check
+    excl_need_snap = _sample_snapshot(
+        products=[{"model_code": "RF_EXCL", "selling_price": 2000000, "card_discount_amount": 0}],
+        benefits=[{
+            "id": "card_180",
+            "title": "롯데 18만 캐시백",
+            "category": "카드·결제",
+            "max_amount": 180000,
+            "cards": [{"issuers": ["롯데"], "flat_amount": 180000}],
+            "sources": [{"url": "https://www.lge.co.kr/l", "models": ["RF_EXCL"]}],
+        }],
+    )
+    r_excl = estimate_benefits(["RF_EXCL"], excl_need_snap)
+    chk = next(n for n in r_excl["needs_check_benefits"] if n["id"] == "card_180")
+    assert chk["discount_amount"] is None
+
 
 
 
