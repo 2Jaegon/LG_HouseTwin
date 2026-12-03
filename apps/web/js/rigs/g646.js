@@ -1,7 +1,7 @@
-// G646GBB341 문·서랍·노크온 컨트롤러. 전달받은 웹 핸드오프(integration/g646-controller.mjs, 2026-11-30) 그대로. 고치지 않는다
-// 문 각도는 도(°). 위 냉장실 문 0~110°는 제품 공식 규격, 아래 냉동실 문 110°는 임시 상한(공식 최대각 미확인). 경첩 궤적은 재현용이라 설치 판정에 쓰지 않는다
+// G646GBB341.AKOR 전달본(LG-fridges-all-handoff-20261202) integration/g646-controller.mjs 그대로. 고치지 않는다
 // Dependency-free controller for a GLTFLoader scene or a scene.clone(true).
 // Uses local node transforms: placement yaw/position/scale remain host-owned.
+import {doorPose} from './g646-kinematics.mjs';
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,Number.isFinite(Number(x))?Number(x):0));
 const bindings=new WeakMap();
 export function createG646Controller(root,spec,{light=null}={}){
@@ -24,7 +24,7 @@ export function createG646Controller(root,spec,{light=null}={}){
  const assertAlive=()=>{if(disposed)throw new Error('G646 controller disposed');};
  const drawerDoor=id=>'door_'+(id.includes('_upper_')?'upper':'lower')+'_'+(id.includes('_left_')?'left':'right');
  function applyDoor(id,degrees){
-  const d=spec.hinges[id],n=requireNode(id);n.rotation.set(0,d.sign*degrees*Math.PI/180,0);current.set(id,degrees);
+  const d=spec.hinges[id],n=requireNode(id),pose=doorPose(d,degrees);n.rotation.set(0,pose.yaw,0);n.position.set(...pose.position);current.set(id,pose.degrees);
   if(id==='door_upper_left')requireNode(spec.mullion.node).rotation.y=Math.min(degrees/25,1)*spec.mullion.fold_deg*Math.PI/180;
   n.updateMatrixWorld(true);
  }

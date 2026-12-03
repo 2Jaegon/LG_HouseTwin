@@ -71,7 +71,7 @@ def bbox_mm(gltf: dict) -> dict:
 
 LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
 SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
-MAX_TOTAL_MB = 90  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다
+MAX_TOTAL_MB = 150  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)는 부품을 합치지 않아 크다
 
 
 @pytest.fixture(scope="module")
@@ -117,7 +117,9 @@ def test_colours_of_one_model_share_a_file(index):
             variant = index["models"][sku].get("variant")
             if variant:
                 assert variant == LINEUP[sku]["handoff_sku"] and variant in names, sku
-        assert set(names) <= {LINEUP[s]["handoff_sku"] for s in skus}, f"{file}: 내놓지 않는 색이 남아 있다"
+        # 새 전달본으로 옮겨 간 모델의 색은 옛 파일에 남아 있어도 된다 (그 모델은 새 파일을 쓴다)
+        moved = {LINEUP[s]["handoff_sku"] for s, e in index["models"].items() if e["file"] != file}
+        assert set(names) <= {LINEUP[s]["handoff_sku"] for s in skus} | moved, f"{file}: 내놓지 않는 색이 남아 있다"
         if len({index["models"][s].get("variant") for s in skus}) == 1:
             assert len(skus) == 1 or not names, f"{file}: 색 구분이 없다"
 
@@ -175,13 +177,18 @@ def test_own_models_are_kept_aside_not_deleted():
 
 
 def test_rigged_models_keep_their_moving_parts(index):
-    """문이 열리는 모델(index.json의 rig): 경첩·서랍·노크온 부품 이름이 GLB에 그대로 있고, 닫힌 모습이 카탈로그 치수다."""
+    """문이 열리는 모델(index.json의 rig): 경첩·서랍·노크온 부품 이름이 GLB에 그대로 있고, 닫힌 모습이 카탈로그 치수다.
+    문 각도 상한은 전달본 값 그대로다 (공식 110°·135°, 공식 값이 없는 문은 임시 상한). 자세한 확인은 test_fridge_induction_handoff.py"""
     rigged = {sku: e for sku, e in index["models"].items() if e.get("rig")}
-    assert "G646GBB341" in rigged
+    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and len(rigged) == 48  # 냉장고 27 + 식기세척기 21
     for sku, e in rigged.items():
         spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
         names = {n.get("name") for n in read_glb(MODELS / e["file"])["nodes"]}
-        need = [*spec["hinges"], *spec["drawers"], spec["knockon"]["pane"], spec["knockon"]["light_mesh"], spec["mullion"]["node"]]
+        need = [*spec["hinges"], *spec.get("drawers", {})]
+        if "knockon" in spec and "pane" in spec["knockon"]:
+            need += [spec["knockon"]["pane"], spec["knockon"]["light_mesh"]]
+        if "node" in spec.get("mullion", {}):
+            need.append(spec["mullion"]["node"])
         assert not [n for n in need if n not in names], sku
-        for h in spec["hinges"].values():  # 위 문은 공식 110°, 아래 문은 임시 상한이라 넘지 않는다
-            assert 0 == h["min_deg"] < h["max_deg"] <= 110
+        for h in spec["hinges"].values():
+            assert h.get("min_deg", 0) == 0 < h["max_deg"] <= 160, sku

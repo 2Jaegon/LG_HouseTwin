@@ -79,7 +79,7 @@ const A = "G646GBB341", B = "G646GBB031";
   const k = await api(`/api/projects/${pid}/kitchen`, null, "GET");
   check("A·B × X·Y = 서로 다른 비교안 4개", k.cases.length === 4 && new Set(k.cases.map((c) => c.case_id)).size === 4);
   check("놓을 수 없거나 확인이 필요한 안은 추천 칸에 없다", k.compare.top.every((id) => k.cases.find((c) => c.case_id === id).check.tier === "ok"));
-  check("가격은 카탈로그 값, 할인 자료가 없으면 '확인 필요'", k.cases.every((c) => c.price.rows.length && c.price.discount_note));
+  check("가격은 카탈로그 값, 할인 자료가 없으면 '확인 필요'", k.cases.every((c) => c.price.rows.length && (c.price.discount_note || c.price.rows.some((r) => r.discounts?.length))));
   const shownTop = await page.$$eval(".msg.kit > .kit-case", (a) => a.length);
   check("화면에는 위 1~2개만, 나머지는 '다른 비교안'에", shownTop >= 1 && shownTop <= 2 && (await page.$$eval(".kit-more .kit-case", (a) => a.length)) === 4 - shownTop);
 

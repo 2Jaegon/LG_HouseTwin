@@ -94,7 +94,7 @@ def test_fridge_uses_the_handed_over_door_model(sku, index, handoff):
 def test_every_fridge_rig_has_its_handed_over_controller():
     src = ADAPTER.read_text(encoding="utf-8")
     for sku in FRIDGES:
-        assert re.search(rf"\b{sku}\s*:", src), f"{sku}: 컨트롤러 연결 없음"
+        assert re.search(rf"\b{sku}\b", src), f"{sku}: 컨트롤러 연결 없음"
     viewer = (ROOT / "apps/web/js/viewer.js").read_text(encoding="utf-8")
     assert 'from "./rigs/handoff.js"' in viewer
 
@@ -121,6 +121,50 @@ def test_old_glbs_still_used_by_other_skus_are_kept(index):
     """안내서 4번 표: BEF3AN-b23은 BEF3ANBLE·ANSLE가, BEI3A-framed-b19는 BEI3ASB4E가 계속 쓴다."""
     assert index["BEF3ANBLE"]["file"] == "BEF3AN-b23-c113df.glb"
     assert index["BEI3ASB4E"]["file"] == "BEI3A-framed-b19-5720fd.glb"
-    for gone in ("BEI3HK-batch07-5989a1.glb", "BEI3QK-team-r1-335922.glb", "BEF3A-team-r1-5f524b.glb", "G646-team-r1-54b4c2.glb",
-                 "D646-team-r1-527dff.glb", "BEI3QE-QM-b25-5d7e14.glb"):
+    assert index["G646SVV031"]["file"] == "G646-team-r1-54b4c2.glb"  # 묶음에 없는 다른 색이 쓴다
+    for gone in ("BEI3HK-batch07-5989a1.glb", "BEI3QK-team-r1-335922.glb", "BEF3A-team-r1-5f524b.glb", "D646-team-r1-527dff.glb",
+                 "BEI3QE-QM-b25-5d7e14.glb", "G646GBB341-interactive-a6510a.glb"):
         assert not (MODELS / gone).exists(), gone
+
+
+# 식기세척기 21개(LG-dishwashers-21-web-20261203): 문·래크가 움직이는 모델(-interactive)과 문 내리기·래크 빼기만 옮긴다.
+# 전달본의 설치 판정·현장 입력 화면은 넣지 않는다 (지예 결정, 판정은 우리 fit-rules 그대로)
+DISHWASHERS = ["DEE6BGE", "DEE6EWE", "DUB61TBE", "DUE1BGL1E", "DUE1BGLE", "DUE4BGE", "DUE4BGL1E", "DUE5BGE", "DUE5BGHE", "DUE5BGL1E",
+               "DUE5BGL2E", "DUE5MBL2E", "DUE6BGE", "DUE6BGL1E", "DUE6BGL2E", "DUE6BGL3E", "DUE6BGLE", "DUE6EWL2E", "DUE6GLE", "DUE6GLHE",
+               "DUE6PFL3E"]
+DISH_PACKAGE = "LG-dishwashers-21-web-20261203"
+
+
+@pytest.mark.parametrize("sku", DISHWASHERS)
+def test_dishwasher_uses_the_handed_over_door_model(sku, index, handoff):
+    e = index[sku]
+    assert re.fullmatch(rf"{sku}-interactive-[0-9a-f]{{6}}\.glb", e["file"]), e["file"]
+    assert e["rig"] == f"rigs/{sku}.json" and "variant" not in e
+    gltf = read_glb(MODELS / e["file"])
+    assert "EXT_meshopt_compression" in gltf["extensionsUsed"] and not gltf.get("animations")
+    assert "finish" not in {m.get("name") for m in gltf["materials"]}  # 전달본 색을 화면이 덮어쓰지 않게
+    spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
+    assert spec["sku"] == f"{sku}.AKOR" and spec["hinges"] == {"DoorHinge": {"min_deg": 0, "max_deg": 90}}
+    assert spec["rack_unlock_deg"] == 85 and {"Rack_lower", "Rack_upper"} <= set(spec["drawers"])
+    names = {n.get("name") for n in gltf["nodes"]}
+    assert not [n for n in [*spec["hinges"], *spec["drawers"]] if n not in names], sku
+    b = bbox_mm(gltf)
+    assert {k: round(b[k]) for k in ("w", "h", "d")} == CATALOG[sku]["product_dims_mm"] == {"w": 598, "h": 815, "d": 567}
+    assert abs(b["y0"]) <= 1
+    assert handoff[sku]["package_id"] == DISH_PACKAGE and handoff[sku]["handoff_sku"] == f"{sku}.AKOR"
+    assert LINEUP[sku]["family_id"] == f"{DISH_PACKAGE}:{spec['geometry_group']}" and CATALOG[sku]["sale_status"] == "ACTIVE"
+
+
+def test_every_dishwasher_has_the_door_controller():
+    src = ADAPTER.read_text(encoding="utf-8")
+    assert 'from "./dishwasher.js"' in src
+    for sku in DISHWASHERS:
+        assert re.search(rf"\b{sku}\b", src), sku
+
+
+def test_old_dishwasher_glbs_only_kept_when_still_used(index):
+    """목록에 남은 다른 식기세척기(DUE6BG·DFE 등)가 쓰는 옛 모델은 둔다."""
+    used = {e["file"] for e in index.values()}
+    for gone in ("DUE6-150-407298.glb", "DUB61-b33-578ec2.glb", "DUE5-14-b31-2305b4.glb", "DUE6-L3-b25-596f86.glb"):
+        assert gone not in used and not (MODELS / gone).exists(), gone
+    assert index["DUE6BG"]["file"] == "DUE6Legacy-batch12-439c3b.glb" and (MODELS / index["DUE6BG"]["file"]).exists()

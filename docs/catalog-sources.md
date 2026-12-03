@@ -242,7 +242,7 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 줄이기: 애니메이션 클립을 빼고(문은 컨트롤러로 움직인다) 같은 메시를 합친 뒤 meshopt로 눌러 담았다. 8.4 MB → 2.8 MB. 위치 값을 양자화하지 않아 노드 이름·부모·경첩 축이 그대로고, 닫힌 외형은 914 × 1,860 × 709 그대로다.
 - 문 컨트롤러는 핸드오프의 `integration/g646-controller.mjs`를 그대로 `apps/web/js/rigs/g646.js`에 두었다. 경첩·서랍 정보는 `metadata/parts-motion.json`에서 부품 목록(parts)만 빼고 `models/products/rigs/G646GBB341.json`에 두었다.
 - 문 각도: 위 냉장실 문 0~110°는 제품 공식 규격, 아래 냉동실 문 110°는 임시 상한이다(공식 최대각 확인 안 됨). 서랍 인출 길이는 추정값이다.
-- 핸드오프 경첩은 문 뒤 바깥 모서리 한 축이라, 그대로 열면 맞춤장 옆판을 최대 약 60 mm 파고들고 110°에서 몸통 옆으로 약 215 mm 나간다(공식 도면은 135 mm). 화면에서는 실제 제로 클리어런스 경첩처럼 문 앞 바깥 모서리를 축으로 돌린다(`viewer.js` pinDoors). 이렇게 하면 옆판 겹침이 없고 110°에서 옆으로 약 153 mm 나간다. 공식 궤적이 아니라 화면용이고, 설치 판정은 공식 도면 값(측면 135 mm)으로 한다.
+- 핸드오프 경첩은 문 뒤 바깥 모서리 한 축이라, 그대로 열면 맞춤장 옆판을 최대 약 60 mm 파고들고 110°에서 몸통 옆으로 약 215 mm 나간다(공식 도면은 135 mm). 화면에서는 실제 제로 클리어런스 경첩처럼 문 앞 바깥 모서리를 축으로 돌렸다(`viewer.js` pinDoors, 2026-12-03 새 전달본으로 바꾸며 뺐다). 이렇게 하면 옆판 겹침이 없고 110°에서 옆으로 약 153 mm 나간다. 공식 궤적이 아니라 화면용이고, 설치 판정은 공식 도면 값(측면 135 mm)으로 한다.
 
 ## 2026-12-01 추가: 인덕션 BEI3AN-E 설치 규칙과 모델 (HouseTwin-LG-Induction-web-v01)
 - 대상: BEI3ANHLE · BEI3ANBLE · BEI3ANPLE. 전달본의 `metadata/installation/<SKU>.json`과 `references/sources.json`을 `data/catalog/install/cooktop/`에 그대로 두었다. 값을 고치거나 채우지 않았다.
@@ -250,6 +250,29 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 공식 자료에 없는 값은 `null`과 이유로 남아 있다: 타공 허용 범위, 모서리 반경, 차단기 용량, 콘센트 위치, 하부장 통풍구, 고정 부품. 판정은 이 항목을 '확인 필요'로 둔다.
 - 모델: `apps/web/models/products/BEI3AN-E.glb` 하나를 세 SKU가 같이 쓴다 (색은 `KHR_materials_variants`, 이름 = 전체 SKU). 전에 쓰던 `BEI3AN-10bcf3.glb`를 바꿨고 `index.json`은 세 항목의 `file`만 고쳤다. 다른 모델처럼 meshopt로 눌러 담았다 (108 KB → 80 KB, 위치 값·재질·색 묶음 그대로).
 - 후드(IKEA RYTMISK 60)의 설치 설명서 값은 아직 확인하지 않았다. 후드 쪽 높이·배기 조건은 '확인 필요'로 나온다.
+
+## 2026-12-03 교체: 냉장고 27개 (LG-fridges-all-handoff-20261202)와 인덕션 10개 모델 (HouseTwin-LG-Induction v01)
+- 전달받은 두 묶음의 모델로 기존 모델을 바꿨다. 우리가 만든 모델로 대신하지 않았다. 다시 하는 법: `node tools/catalog/import_fridge_induction_handoff.mjs <냉장고 폴더> <인덕션 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_fridge_induction_handoff.py`
+- 냉장고: 모델마다 `web/<모델>-interactive.glb`(문 열리는 모델)를 클립만 빼고 meshopt로 눌러 담았다(27개 합계 약 160 MB → 55 MB). 위치 값을 양자화하지 않아 노드 이름·부모·경첩 축·닫힌 치수가 그대로다. 닫힌 외형은 27개 모두 카탈로그 치수와 같다.
+- 문 컨트롤러는 모델마다 전달본 `integration/*-controller.mjs`를 고치지 않고 `apps/web/js/rigs/`에 두었다(내용이 같은 것은 한 파일, 16개 모델이 `selected.js`를 같이 쓴다). 화면이 부르는 모양은 `rigs/handoff.js`에서만 맞춘다. 경첩·서랍 정보는 `metadata/parts-motion.json` 그대로 `models/products/rigs/<모델>.json`. 문 하나짜리(A202·B053·B103)는 화면이 읽는 `hinges.door_main`만 덧붙였다.
+- 문 각도: 전달본 값 그대로다. 공식 값(냉장실 110°·135° 등)과 임시 상한(공식 최대각이 없는 문, 서랍 이동량)이 섞여 있고 근거는 각 모델 `parts-motion.json`·README에 있다. 화면 재현용이라 설치 판정에 쓰지 않는다.
+- 전에 G646GBB341에 쓰던 화면용 경첩 보정(pinDoors, 문 앞 모서리 축)은 뺐다. 새 전달본 컨트롤러가 문을 안쪽으로 비켜 여는 궤적(`g646-kinematics.mjs`, `visualization_motion`)을 직접 움직인다.
+- 노크온은 컨트롤러에 있는 모델(G646GBB341, M876GBB582)만 버튼이 보인다.
+- 전달본 상태: P606GBB092·A202S·A202W·B053S14·B053W14·B103S14는 전달 쪽 실제 브라우저 검수가 끝나지 않은 채로 왔다(`MODEL-STATUS.json`). T876MEE1H1은 검수 사진이 없어 썸네일을 닫힌 모델에서 찍어 넣었다. 나머지 썸네일은 전달본 `qa/closed-threequarter.png`.
+- 판매 상태·가격: 27개 제품 페이지를 2026-12-03에 다시 열었다(`tools/catalog/lgecom_fridges_20261203.json`). 모두 판매 중이다. 목록에 없던 16개는 그날 판매 상태·가격으로 고쳐 목록에 올렸고, 이미 목록에 있던 11개의 가격은 할인 시트 맞춤 기준이라 그대로 두었다.
+- 카탈로그에 없던 3개(P606GBB092, A202W, T876MQQ1H1)는 제품 페이지 값(이름·가격·치수·용량·색·도어·에너지 등급)만 넣었다. 종류·설치 방식은 같은 계열(D646GBB041, A202S, T876MEE1H1)을 따랐고 설치 공간·이격은 이 모델 자료에서 확인하지 못해 `null`이다.
+- 인덕션: 안내서(HANDOFF-v01.md) 표대로 모델 10개를 17개 SKU + BEI3AN-E 3개가 같이 쓴다. 색은 `KHR_materials_variants`(이름 = 전체 SKU 코드). meshopt로만 눌러 담았다. 설치 규칙 JSON은 이번에 바꾸지 않았다(BEI3AN-E 3개만 들어 있다).
+- 지운 옛 파일: 안내서 4번 표에서 "지워도 됨"이고 다른 SKU가 쓰지 않는 것만. `BEF3AN-b23-c113df.glb`(BEF3ANBLE·ANPLE·ANSLE), `BEI3A-framed-b19-5720fd.glb`(BEI3ASB4E), `G646-team-r1`·`D646-b35`·`G646-b36`·`B103-batch13`(묶음에 없는 다른 색)은 남겼다.
+- 전달본 재질 이름이 화면이 덧칠하는 이름(`glass`)과 겹치는 M876GBB582·P606GBB092는 재질 이름만 `handoff_glass`로 바꿨다. 값은 그대로다.
+
+## 2026-12-03 교체: 식기세척기 21개 (LG-dishwashers-21-web-20261203)
+- 전달받은 묶음의 문·래크가 움직이는 모델(`web/<모델>-interactive.glb`)로 21개 모두 바꿨다. 다시 하는 법: `node tools/catalog/import_dishwasher_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_dishwasher_handoff.py`
+- 클립만 빼고 meshopt로 눌러 담았다(21개 합계 약 51 MB → 22 MB). 노드(`DoorHinge`, `Rack_lower`, `Rack_upper`, `Rack_cutlery`)와 위치 값은 그대로이고, 닫힌 외형은 21개 모두 598×815×567mm로 카탈로그 치수와 같다.
+- 문 내리기·래크 빼기는 전달본 `dishwasher-controls.js`의 규칙(문은 아래 경첩에서 앞으로, 래크는 문이 85° 이상일 때만 나옴)을 `apps/web/js/rigs/dishwasher.js`로 옮겼다. 전달본 파일은 다른 저장소 구조(`core.js`)를 불러서 그대로 쓰지 못한다. 문 90°·래크 이동량은 `integration/dishwashers/index-delta.json`의 `dishwasher_motion` 값을 `models/products/rigs/<모델>.json`에 담았다. 전달본이 "시각화 추정"이라 밝힌 값이라 설치 판정에 쓰지 않는다.
+- 전달본의 설치 판정(`installation.py`)·현장 입력·통합 설치 결과 화면(patches)은 넣지 않았다(지예 결정). 설치 판정은 우리 `fit-rules` 그대로다.
+- 카탈로그는 바꾸지 않았다. 21개 모두 이미 카탈로그와 목록에 있고 판매 중이다. 목록(lineup.json)의 묶음 정보만 바꿨고, 제품군은 전달본 형상 그룹(DW-01~14)대로 묶어 색만 다른 모델(DUE6BGE·DUE6GLE 등)이 한 제품군이다.
+- 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다.
+- 지운 옛 파일: 이 21개만 쓰던 13개. 목록의 다른 식기세척기(DUE6BG·DFE5BGE·DFE6BGE·DFE6BGHE·DUE2BGE)가 쓰는 옛 모델은 남겼다.
 
 ## 할인 (`data/catalog/discounts.json`)
 
