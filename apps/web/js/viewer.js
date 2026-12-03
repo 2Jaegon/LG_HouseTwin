@@ -24,7 +24,7 @@ import { toast } from "./core.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
-import { createG646Controller } from "./rigs/g646.js";
+import { RIG_MAKERS } from "./rigs/handoff.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0x1e7a4f, no_fit: 0xb3261e, unknown: 0x5b6370 };
@@ -88,7 +88,6 @@ function loadVariant(file, variant) {
 const surfaces = new Map();
 // 문이 열리는 모델 (index.json의 rig): 경첩·서랍 정보. 배치마다 컨트롤러를 하나씩 붙인다
 const rigSpecs = new Map();
-const RIG_MAKERS = { G646GBB341: createG646Controller };
 const glossy = new Set(); // 재질을 입힌 문짝·몸통 재질 (방 안 모습이 비치는 면)
 function dressModel(sku, root) {
   const kind = surfaces.get(sku), look = surfaceLook(kind);
@@ -630,12 +629,8 @@ export function makeViewer(el, handlers = {}) {
   };
 
   const rigs = new Map();    // 문 열리는 모델: placement_id → 컨트롤러 (productBox에서 붙인다)
-  const rigSpecOf = new WeakMap();
-  const rigPins = new WeakMap(); // 컨트롤러 → 문마다 {노드, 닫힌 자리, 앞 모서리까지}
-  const pinDoors = (c) => { for (const { n, rest, off } of rigPins.get(c) || []) n.position.copy(rest).add(off).sub(_pin.copy(off).applyEuler(n.rotation)); };
-  const _pin = new THREE.Vector3();
   const rigSeen = new Set(); // 처음 붙었을 때만 화면에 알린다 (모델이 늦게 와도 '문 열어 보기'가 뜨게)
-  const rigOpen = new Map(); // placement_id → 열어 둔 문 각도 {door_id: 도}. 다시 그려도 이어진다
+  const rigOpen = new Set(); // 문을 열어 둔 placement_id. 다시 그려도 열린 채로 이어진다
   (function loop() {
     if (!alive) return;
     // 느린 PC에서도 걷는 빠르기가 같게 (한 번에 길게 가도 walk.step이 잘게 나눠 벽을 안 뚫는다)
@@ -657,7 +652,7 @@ export function makeViewer(el, handlers = {}) {
     if (renderer.getPixelRatio() !== Math.min(devicePixelRatio, 1.5)) resize();
     animateHeld();
     stepWalkers(dt);
-    for (const c of rigs.values()) { c.update(dt); pinDoors(c); }
+    for (const c of rigs.values()) c.update(dt);
     if (starter.visible) starterMixer?.update(dt);
     stepSunFn?.(dt);
     renderFrame(now, dt * 1000);
@@ -1022,15 +1017,9 @@ export function makeViewer(el, handlers = {}) {
     if (!spec || !make) return;
     try {
       const c = make(m, spec);
-      // 화면용 경첩 보정: 핸드오프 경첩은 문 뒤 바깥 모서리 한 축이라 열면 문 모서리가 옆판(장)을 약 60 mm 파고든다.
-      // 실제 제로 클리어런스 경첩처럼 문 앞 바깥 모서리를 축으로 돌린다 (옆판 겹침 0, 110°에서 옆으로 약 150 mm). 판정에는 쓰지 않는다
-      rigPins.set(c, Object.keys(spec.hinges).map((id) => {
-        const n = m.getObjectByName(id), front = new THREE.Box3().setFromObject(n).max.z;
-        return n && { n, rest: n.position.clone(), off: new THREE.Vector3(0, 0, front - n.position.z) };
-      }).filter(Boolean));
-      for (const [id, deg] of Object.entries(rigOpen.get(p.placement_id) || {})) c.setDoor(id, deg);
+      // 문 위치·경첩 궤적은 전달본 컨트롤러가 정한다 (옆판을 파고들지 않게 안쪽으로 비켜 여는 모델도 있다). 판정에는 쓰지 않는다
+      if (rigOpen.has(p.placement_id)) c.openAll();
       rigs.set(p.placement_id, c);
-      rigSpecOf.set(c, spec);
       g.userData.rig = c;
       g.userData.rigId = p.placement_id;
       if (!rigSeen.has(p.placement_id)) { rigSeen.add(p.placement_id); setTimeout(() => handlers.onRig?.(p.placement_id), 0); }
@@ -1802,18 +1791,18 @@ export function makeViewer(el, handlers = {}) {
     partNames: (id) => { const out = []; products.traverse((o) => { if (o.isMesh && o.name && o.userData.placementId === id) out.push(o.name); }); return out; },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
     /** 문이 열리는 모델인지, 지금 열려 있는지. 아니면 null */
-    doorsOf(id) { return rigs.has(id) ? { open: rigOpen.has(id) } : null; },
-    /** 문 모두 열기·닫기 (천천히). 위 문은 공식 110°, 아래 문은 임시 상한 110° */
+    doorsOf(id) { return rigs.has(id) ? { open: rigOpen.has(id), knock: typeof rigs.get(id).setKnockOn === "function" } : null; },
+    /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 컨트롤러가 정한다 (공식 각도 또는 임시 상한) */
     setDoorsOpen(id, open) {
       const c = rigs.get(id);
       if (!c) return false;
       wakeAt = performance.now() + 1500; // 문이 움직이는 동안은 계속 그린다
-      if (open) { c.openAll({ animate: true }); rigOpen.set(id, Object.fromEntries(Object.entries(rigSpecOf.get(c).hinges).map(([k, d]) => [k, d.max_deg]))); }
+      if (open) { c.openAll({ animate: true }); rigOpen.add(id); }
       else { c.closeAll({ animate: true }); rigOpen.delete(id); }
       return true;
     },
     /** 노크온: 안쪽 조명이 켜지고 10초 뒤 꺼진다 */
-    knockOn(id) { const c = rigs.get(id); wakeAt = performance.now() + 500; if (c) c.setKnockOn(true); return !!c; },
+    knockOn(id) { const c = rigs.get(id); wakeAt = performance.now() + 500; if (c?.setKnockOn) c.setKnockOn(true); return !!c?.setKnockOn; },
     /** 화면에서 그 벽이 맨 앞에 보이는 점 (E2E가 3D 클릭으로 벽을 고를 때). 안 보이면 null */
     wallSpot(id) {
       const w = model?.getObjectByName(id);

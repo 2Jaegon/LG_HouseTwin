@@ -2595,12 +2595,12 @@ export async function customer(pid) {
   };
   // 맞춤장 패널: 만드는 방법 · 넣을 가전 · LG 공식 판정 · 3D 문 열림 · 치수·부재 · 마감
   const cabCall = guard(async (fn, msg) => { editSeq++; await fn(); editSeq++; if (msg) toast(msg); await refresh(true); });
-  // 문이 열리는 모델(지금은 G646GBB341): 문 열어 보기 · 노크온. 컨트롤러가 붙은 배치에만 보인다
+  // 문이 열리는 모델(전달받은 냉장고 27개): 문 열어 보기 · 노크온(노크온 있는 모델만). 컨트롤러가 붙은 배치에만 보인다
   const doorRowHtml = (id) => {
     const d = id && viewer.doorsOf(id);
     if (!d) return "";
-    return `<div class="door-row" role="group" aria-label="문 열어 보기"><button class="ghost small" id="doorOpen" aria-pressed="${d.open}" title="위 냉장실 문은 공식 110°까지, 아래 냉동실 문은 임시로 110°까지 열어요">${d.open ? "문 닫기" : "문 열어 보기"}</button>
-      <button class="ghost small" id="doorKnock" title="안쪽 불이 켜지고 10초 뒤 꺼져요">노크온</button></div>`;
+    return `<div class="door-row" role="group" aria-label="문 열어 보기"><button class="ghost small" id="doorOpen" aria-pressed="${d.open}" title="화면으로 보여 주는 문 열림이에요. 공식 최대 각도가 없는 문은 임시 각도까지 열려요">${d.open ? "문 닫기" : "문 열어 보기"}</button>${d.knock ? `
+      <button class="ghost small" id="doorKnock" title="안쪽 불이 켜지고 10초 뒤 꺼져요">노크온</button>` : ""}</div>`;
   };
   const wireDoorRow = (box, id) => {
     box.querySelector("#doorOpen")?.addEventListener("click", (e) => {

@@ -57,7 +57,7 @@ def test_card_shows_one_dot_per_color():
 def test_catalog_records_lgecom_sale_status():
     products = json.loads((ROOT / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
     by = {p["sku"]: p for p in products}
-    assert by["S834MEE111"]["sale_status"] == "ACTIVE" and by["S834MEE111"]["sale_checked_at"] == "2026-11-20"
+    assert by["S834MEE111"]["sale_status"] == "ACTIVE" and by["S834MEE111"]["sale_checked_at"] == "2026-12-03"
     assert all(p["sale_status"] in ("ACTIVE", "SOLD_OUT", "NOT_FOR_SALE", "DISCONTINUED", None) for p in products)
     assert all((p["sale_status"] is None) == (p["sale_checked_at"] is None) for p in products)
     assert sum(p["sale_status"] == "ACTIVE" for p in products) >= 700
