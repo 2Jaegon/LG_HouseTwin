@@ -22,9 +22,11 @@
   "done_groups": []
  },
  "downloads": {
-  "status": "사용자 승인 대기",
-  "saved_files": 0,
-  "dir": "_local/lge/tv/"
+  "status": "완료 (사용자 승인 2026-12-03)",
+  "saved_files": 91,
+  "bytes": 30782035,
+  "dir": "_local/lge/tv/",
+  "not_downloaded": "설치 퀵 가이드"
  },
  "pipeline": {
   "status": "없음 (그룹 1 세션이 tools/modeling/tv/ 를 처음 만든다)"
