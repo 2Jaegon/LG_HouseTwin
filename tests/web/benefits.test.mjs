@@ -219,3 +219,179 @@ test("warn·fallback_used·기준가 불일치 시 안전하게 안내하고 할
   assert.match(compactBenefitHtml(mismatchData), /카탈로그/);
   assert.match(orderBenefitsHtml(mismatchData), /카탈로그/);
 });
+
+test("공통 혜택은 '공통' 배지로, 구독 공통 혜택은 '구독' 배지로 표시한다", () => {
+  const data = {
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 2000000,
+    estimated_min_price: 2000000,
+    max_discount_amount: 0,
+    applied_benefits: [],
+    needs_check_benefits: [
+      { id: "c1", title: "전 제품 카드 7%", reason: "전 제품 공통 혜택 · 대상 모델 적용 여부 확인 필요", source_url: "https://www.lge.co.kr/c1" },
+      { id: "c2", title: "정수기 첫 구독", reason: "정수기 공통 혜택 · 구독 전용 혜택 (일시불 구매가 미반영)", source_url: "https://www.lge.co.kr/c2" },
+    ],
+  };
+  const sheet = orderBenefitsHtml(data);
+  assert.match(sheet, /class="benefit-badge info">공통<\/span>/);
+  assert.match(sheet, /class="benefit-badge sub">구독<\/span>/);
+});
+
+test("적용 모델·대상 가전·이벤트 기간·카드 조건·다품목 배지 및 최대 한도 라벨을 렌더링한다", () => {
+  const data = {
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 5260000,
+    estimated_min_price: 4410990,
+    max_discount_amount: 849010,
+    applied_benefits: [
+      {
+        id: "card_10",
+        title: "신한카드 플러스 10%",
+        category: "카드·결제",
+        discount_amount: 350000,
+        period: { from: "2026-12-01", until: "2026-12-31" },
+        matched_models: ["Z326GB3", "BEF3AMB4E"],
+        target_products: ["김치냉장고", "조리가전"],
+        issuers: ["신한"],
+        card_detail: { min_spend: 500000, cap: 1000000 },
+        conditions: ["대상 카드 결제 시", "행사 모델 한정"],
+        source_url: "https://www.lge.co.kr/c1",
+      },
+    ],
+    needs_check_benefits: [
+      {
+        id: "multi_cap",
+        title: "다품목 혜택 · 최대 625만 캐시백",
+        category: "다품목·패키지",
+        discount_amount: 6250000,
+        is_max_cap: true,
+        reason: "다품목 품목·구간별 차등 혜택 (상세 조건 확인 필요)",
+        period: { from: "2026-12-01", until: "2026-12-31" },
+        matched_models: ["D646MEE021", "Z386MEE221"],
+        target_products: ["냉장고", "김치냉장고"],
+        issuers: ["신한", "현대"],
+        source_url: "https://www.lge.co.kr/m1",
+      },
+    ],
+  };
+  const sheet = orderBenefitsHtml(data);
+  assert.match(sheet, /적용 Z326GB3, BEF3AMB4E/);
+  assert.match(sheet, /기간 2026-12-01 ~ 2026-12-31/);
+  assert.match(sheet, /500,000원 이상/);
+  assert.match(sheet, /한도 1,000,000원/);
+  assert.match(sheet, /대상 카드 결제 시/);
+  assert.match(sheet, /class="benefit-badge cond">다품목<\/span>/);
+  assert.match(sheet, /최대 6,250,000원/);
+  assert.match(sheet, /카드 신한·현대/);
+});
+
+test("카드 드롭다운 확장·제휴카드 토글·선택 카드 요약·다품목 상시 안내 패널을 중복 없이 렌더링한다", () => {
+  for (const name of ["없음", "BC", "카카오페이", "토스페이"]) {
+    assert.ok(BENEFIT_ISSUERS.includes(name), `${name} missing from BENEFIT_ISSUERS`);
+  }
+  const data = {
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 5260000,
+    estimated_min_price: 4410990,
+    max_discount_amount: 849010,
+    selected_card_summary: {
+      mode: "auto",
+      requested_issuer: null,
+      include_affiliate_cards: false,
+      applied_card_title: "LGE.COM 결제일 할인 (7%)",
+      applied_issuers: ["KB국민", "롯데", "신한", "우리", "현대"],
+      is_affiliate_card: false,
+      discount_amount: 332010,
+    },
+    bundle_alternative: {
+      main_name: "냉장고",
+      partner_name: "김치냉장고",
+      bundle_total_price: 4700000,
+      bundle_discount: 560000,
+      diff_vs_best: 289010,
+      url: "https://www.lge.co.kr/bundle-alt",
+    },
+    per_model: [
+      { sku: "D646MEE021", normalized_sku: "D646MEE021", display_name: "냉장고", base_price: 3170000, estimated_price: 2653300, discount_amount: 516700, in_bundle: false, is_multi_item_eligible: true },
+      { sku: "Z386MEE221", normalized_sku: "Z386MEE221", display_name: "김치냉장고", base_price: 2090000, estimated_price: 1757690, discount_amount: 332310, in_bundle: false, is_multi_item_eligible: true },
+    ],
+    applied_benefits: [
+      {
+        id: "aff_1",
+        title: "신한카드 플러스 10%",
+        category: "카드·결제",
+        discount_amount: 474300,
+        is_affiliate_card: true,
+        issuers: ["신한"],
+      },
+    ],
+    multi_item_summary: {
+      distinct_model_count: 2,
+      distinct_product_groups: ["김치냉장고", "냉장고"],
+      combo_eligible_models: ["D646MEE021", "Z386MEE221"],
+      applied_multi_benefits: [],
+      available_multi_benefits: [
+        {
+          id: "multi_1",
+          title: "다품목 혜택 · 최대 625만 캐시백 + 최대 140만P",
+          category: "다품목·패키지",
+          discount_amount: 6250000,
+          is_max_cap: true,
+          reason: "다품목 품목·모델별 차등 혜택",
+          period: { from: "2026-12-01", until: "2026-12-31" },
+          target_products: ["김치냉장고", "냉장고"],
+          source_url: "https://www.lge.co.kr/multi-1",
+        },
+      ],
+      note: "서로 다른 제품군 2종 이상 조합입니다.",
+    },
+    needs_check_benefits: [
+      { id: "multi_1", title: "다품목 혜택 · 최대 625만 캐시백 + 최대 140만P", category: "다품목·패키지", discount_amount: 6250000, is_max_cap: true, reason: "다품목" },
+      { id: "bundle_alternative_pair", title: "단짝 번들가 비교", category: "다품목·패키지", discount_amount: 560000, reason: "비교 옵션" },
+      { id: "other_1", title: "포토리뷰 이벤트", category: "사용 보상", discount_amount: 30000, reason: "조건부 추가 혜택" },
+    ],
+  };
+
+  const sheetOff = orderBenefitsHtml(data, "", false);
+  assert.match(sheetOff, /전체 \(최대 할인 카드 자동\)/);
+  assert.match(sheetOff, /<option value="NONE">카드 할인 미적용<\/option>/);
+  assert.match(sheetOff, /id="benefitAffiliate"/);
+  assert.doesNotMatch(sheetOff, /id="benefitAffiliate"[^>]*checked/);
+  assert.match(sheetOff, /자동 선택: <b>LGE\.COM 결제일 할인 \(7%\)<\/b>/);
+  assert.match(sheetOff, /class="benefit-badge aff">제휴카드<\/span>/);
+  assert.match(sheetOff, /class="benefit-multi"/);
+  assert.match(sheetOff, /다품목 추가 혜택 안내/);
+  assert.match(sheetOff, /2개 제품군/);
+  assert.match(sheetOff, /다품목할인 대상 2개/);
+  assert.match(sheetOff, /비교 옵션<\/span>\s*<b>단짝 번들가/);
+  assert.match(sheetOff, /289,010원/);
+  // multi_1 and bundle_alternative_pair should NOT be duplicated inside .benefit-check
+  const checkSection = sheetOff.split('class="benefit-check"')[1] || "";
+  assert.doesNotMatch(checkSection, /다품목 혜택 · 최대 625만 캐시백/);
+  assert.doesNotMatch(checkSection, /단짝 번들가 비교/);
+  assert.match(checkSection, /포토리뷰 이벤트/);
+  assert.match(checkSection, /조건부 · 확인 필요 혜택 1건/);
+
+  const sheetOn = orderBenefitsHtml(data, "신한", true);
+  assert.match(sheetOn, /id="benefitAffiliate"[^>]*checked/);
+
+  const bundleWinner = orderBenefitsHtml({
+    available: true,
+    health_status: "ok",
+    notice: DEFAULT_BENEFIT_NOTICE,
+    base_total_price: 5260000,
+    estimated_min_price: 4375900,
+    max_discount_amount: 884100,
+    bundle_applied: { main_name: "A", partner_name: "B", bundle_total_price: 4375900, bundle_discount: 884100 },
+    selected_card_summary: { mode: "issuer", requested_issuer: "현대", include_affiliate_cards: false, applied_card_title: null, applied_issuers: [], is_affiliate_card: false, discount_amount: 0 },
+    applied_benefits: [],
+    needs_check_benefits: [],
+  }, "현대", false);
+  assert.match(bundleWinner, /단짝 번들가 우선 적용 \(현대 중복 여부는 확인 필요 참고\)/);
+});

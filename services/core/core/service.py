@@ -2320,7 +2320,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def estimate_benefits(self, pid: str, models: list[str] | None = None,
                           preferred_channel: str | None = "LGE.COM",
-                          preferred_card_issuer: str | None = None) -> dict:
+                          preferred_card_issuer: str | None = None,
+                          include_affiliate_cards: bool = True) -> dict:
         """놓은 LG 제품(또는 지정한 모델 목록)에 대해 LG_benefits n8n 수집 API 기준 최대 할인 예상가를 계산한다."""
         p = self.get_project(pid)
         if models is None:
@@ -2329,12 +2330,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             skus = list(models)
         catalog_prices: dict[str, int] = {}
         catalog_names: dict[str, str] = {}
+        catalog_categories: dict[str, str] = {}
         for sku in skus:
             try:
                 prod = self.catalog.get(sku)
             except NotFound:
                 continue
             catalog_names[sku] = prod.name
+            if getattr(prod, "category", None):
+                catalog_categories[sku] = str(prod.category)
             if isinstance(prod.price_krw, int):
                 catalog_prices[sku] = prod.price_krw
         snapshot, fallback_used, error_note = self.benefit_client.get_snapshot()
@@ -2349,6 +2353,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             error_note=error_note,
             available_skus=available_skus,
             catalog_names=catalog_names,
+            catalog_categories=catalog_categories,
+            include_affiliate_cards=include_affiliate_cards,
         )
 
     def results(self, pid: str) -> dict:

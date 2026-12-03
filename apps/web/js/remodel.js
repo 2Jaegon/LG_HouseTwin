@@ -955,7 +955,7 @@ export async function customer(pid) {
   const colorDots = (f) => f.variants.filter((x, i, a) => x.color && a.findIndex((y) => y.color === x.color && y.hex === x.hex) === i);
   // 단계별 옵션 필터: 종류를 고르면 설치 방식 → 종류 → 도어 수 → 용량 → … → 색상 순으로 좁힌다 (options.js)
   const inRange = (val, r) => { if (!r) return true; if (!val) return false; const [a, b] = r.split("-").map(Number); return val >= a && val <= b; };
-  ["fW", "fH", "sortBy"].forEach((id) => (document.getElementById(id).onchange = () => renderLib()));
+  ["fW", "fH", "sortBy"].forEach((id) => { const el = document.getElementById(id); if (el) el.onchange = () => renderLib(); });
   // 지금 LGE.COM에서 파는 제품만 고를 수 있다 (판매중·일시품절). 비매품과 판매 여부를 확인 못 한 제품은 목록에 넣지 않는다
   // (API 서버가 아직 판매 여부를 안 주는 옛 버전이면 전부 보여 준다)
   const saleKnown = families.some((f) => f.variants.some((v) => v.sale_status));
@@ -2356,15 +2356,20 @@ export async function customer(pid) {
   let barBenefitSeq = 0;
   let lastOrderTrigger = null;
   let benefitIssuer = "";
-  const loadBenefitEstimate = async (pls, issuer = benefitIssuer) => {
+  let benefitIncludeAffiliate = false;
+  const loadBenefitEstimate = async (pls, issuer = benefitIssuer, includeAffiliate = benefitIncludeAffiliate) => {
     const skus = pls.map((x) => x.sku).filter(Boolean);
     if (!skus.length) return null;
-    const key = `${skus.slice().sort().join(",")}|${issuer}`;
+    const key = `${skus.slice().sort().join(",")}|${issuer}|${includeAffiliate ? 1 : 0}`;
     const cached = benefitCache.get(key);
     if (cached && (Date.now() - cached.at) < BENEFIT_CACHE_TTL_MS) return cached.data;
     if (cached) benefitCache.delete(key);
     try {
-      const data = await fetchProjectBenefits(post, pid, { models: skus, preferred_card_issuer: issuer || null });
+      const data = await fetchProjectBenefits(post, pid, {
+        models: skus,
+        preferred_card_issuer: issuer || null,
+        include_affiliate_cards: Boolean(includeAffiliate),
+      });
       if (data && data.available && !data.fallback_used) {
         if (benefitCache.size >= 50) benefitCache.delete(benefitCache.keys().next().value);
         benefitCache.set(key, { data, at: Date.now() });
@@ -2376,12 +2381,12 @@ export async function customer(pid) {
   };
   const updateOrderBenefitSub = (pls) => {
     if (!pls.length) return;
-    const reqKey = `${pls.map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}`;
+    const reqKey = `${pls.map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}|${benefitIncludeAffiliate ? 1 : 0}`;
     const seq = ++barBenefitSeq;
-    loadBenefitEstimate(pls, benefitIssuer).then((data) => {
+    loadBenefitEstimate(pls, benefitIssuer, benefitIncludeAffiliate).then((data) => {
       const sub = document.getElementById("orderBenefitSub");
       if (seq !== barBenefitSeq || !sub || !sub.isConnected) return;
-      const curKey = `${lgOnly(project.scene_state.placements).map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}`;
+      const curKey = `${lgOnly(project.scene_state.placements).map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}|${benefitIncludeAffiliate ? 1 : 0}`;
       if (curKey !== reqKey) return;
       const html = benefitsBarHtml(data);
       if (html) { sub.innerHTML = html; sub.hidden = false; } else { sub.innerHTML = ""; sub.hidden = true; }
@@ -2429,26 +2434,34 @@ export async function customer(pid) {
     orderSheet.setAttribute("aria-modal", "true");
     orderSheet.hidden = false;
     studio?.classList.add("order-open");
-    const renderOrderBenefits = async (issuer = benefitIssuer) => {
+    const renderOrderBenefits = async (issuer = benefitIssuer, includeAffiliate = benefitIncludeAffiliate) => {
       const box = document.getElementById("orderBenefits");
       if (!box || !pls.length) return;
       const seq = ++orderBenefitSeq;
       box.setAttribute("aria-busy", "true");
       const selEl = box.querySelector("#benefitIssuer");
       if (selEl) selEl.disabled = true;
-      const data = await loadBenefitEstimate(pls, issuer);
+      const affEl = box.querySelector("#benefitAffiliate");
+      if (affEl) affEl.disabled = true;
+      const data = await loadBenefitEstimate(pls, issuer, includeAffiliate);
       if (seq !== orderBenefitSeq || !box.isConnected) return;
       box.setAttribute("aria-busy", "false");
-      box.innerHTML = orderBenefitsHtml(data, issuer);
+      box.innerHTML = orderBenefitsHtml(data, issuer, includeAffiliate);
       const sel = box.querySelector("#benefitIssuer");
       if (sel) sel.onchange = () => {
         benefitIssuer = sel.value;
-        renderOrderBenefits(benefitIssuer);
+        renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
+        updateOrderBenefitSub(lgOnly(project.scene_state.placements));
+      };
+      const aff = box.querySelector("#benefitAffiliate");
+      if (aff) aff.onchange = () => {
+        benefitIncludeAffiliate = aff.checked;
+        renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
         updateOrderBenefitSub(lgOnly(project.scene_state.placements));
       };
       box.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => { closeOrder(); openDetail(btn.dataset.benefitSku); }));
     };
-    if (pls.length) renderOrderBenefits(benefitIssuer);
+    if (pls.length) renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
     // 방문 설치 신청: 놓은 제품과 설치 전 확인 목록을 그대로 기사에게 넘긴다
     const irBox = document.getElementById("irBox");
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));

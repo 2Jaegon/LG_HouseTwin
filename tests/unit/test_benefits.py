@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from recommender.benefits import LgbClient, NOTICE_TEXT, estimate_benefits, normalize_sku
+from recommender.benefits import LgbClient, NOTICE_TEXT, estimate_benefits, normalize_issuer, normalize_sku
 
 
 def _sample_snapshot(
@@ -847,4 +847,637 @@ def test_price_mismatch_metadata_and_lgb_client_negative_cache():
     bad_scheme = LgbClient(base_url="file:///etc/passwd", api_key="k", fetcher=fail_fetcher)
     s_bad, fb_bad, err_bad = bad_scheme.get_snapshot()
     assert s_bad is None and fb_bad is True and "URL" in (err_bad or "")
+
+
+def test_common_all_and_category_benefits_without_models_appear_in_needs_check():
+    snap = _sample_snapshot(
+        products=[
+            {"model_code": "RF01", "selling_price": 2000000, "product": "REFRIGERATOR"},
+            {"model_code": "WS01", "selling_price": 1500000, "product": "WASHER"},
+        ],
+        benefits=[
+            {
+                "id": "all_shinhan",
+                "title": "전 제품 신한카드 7% 결제일 할인",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "max_rate_pct": 7,
+                "cards": [{"issuers": ["신한"], "rate_pct": 7, "cap": 500000, "channel": "LGE.COM"}],
+                "sources": [{"url": "https://www.lge.co.kr/all-card", "products": ["전 제품"], "models": []}],
+            },
+            {
+                "id": "all_lotte_only",
+                "title": "롯데카드 18만원 캐시백",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "max_amount": 180000,
+                "cards": [{"issuers": ["롯데"], "flat_amount": 180000, "min_spend": 200000, "channel": "LGE.COM"}],
+                "sources": [{"url": "https://www.lge.co.kr/lotte", "products": ["ALL"]}],
+            },
+            {
+                "id": "cat_ref_only",
+                "title": "냉장고 공통 5만원 쿠폰",
+                "category": "단품",
+                "channels": ["LGE.COM"],
+                "max_amount": 50000,
+                "sources": [{"url": "https://www.lge.co.kr/ref", "products": ["냉장고"], "models": []}],
+            },
+            {
+                "id": "explicit_other_ref",
+                "title": "특정 냉장고 전용 10만원 할인",
+                "category": "단품",
+                "channels": ["LGE.COM"],
+                "max_amount": 100000,
+                "sources": [{"url": "https://www.lge.co.kr/ref-spec", "products": ["냉장고"], "models": ["OTHER_SKU"]}],
+            },
+            {
+                "id": "all_sub_cond",
+                "title": "첫 구독 10만P 증정",
+                "category": "구독",
+                "channels": ["LGE.COM"],
+                "max_amount": 100000,
+                "sources": [{"url": "https://www.lge.co.kr/sub", "products": ["전 제품"], "models": []}],
+            },
+        ],
+    )
+
+    # 1) RF01 (refrigerator via catalog_categories & wine_cellar alias)
+    res_rf = estimate_benefits(
+        ["RF01"],
+        snap,
+        catalog_prices={"RF01": 2000000},
+        catalog_categories={"RF01": "refrigerator"},
+    )
+    assert res_rf["max_discount_amount"] == 0
+    assert res_rf["applied_benefits"] == []
+    needs_by_id = {n["id"]: n for n in res_rf["needs_check_benefits"]}
+    assert "all_shinhan" in needs_by_id
+    assert "전 제품 공통 혜택" in needs_by_id["all_shinhan"]["reason"]
+    assert "cat_ref_only" in needs_by_id
+    assert "냉장고 공통 혜택" in needs_by_id["cat_ref_only"]["reason"]
+    assert "all_sub_cond" in needs_by_id
+    assert "전 제품 공통 혜택" in needs_by_id["all_sub_cond"]["reason"]
+    assert "구독" in needs_by_id["all_sub_cond"]["reason"]
+    # Explicit model list must NOT fall back to category match
+    assert "explicit_other_ref" not in needs_by_id
+
+    # wine_cellar maps to 냉장고
+    res_wine = estimate_benefits(
+        ["WINE01"],
+        snap,
+        catalog_prices={"WINE01": 1000000},
+        catalog_categories={"WINE01": "wine_cellar"},
+    )
+    assert any(n["id"] == "cat_ref_only" and "냉장고 공통 혜택" in n["reason"] for n in res_wine["needs_check_benefits"])
+
+    # WS01 (washer) must NOT match cat_ref_only
+    res_ws = estimate_benefits(
+        ["WS01"],
+        snap,
+        catalog_prices={"WS01": 1500000},
+        catalog_categories={"WS01": "washer"},
+    )
+    ws_ids = {n["id"] for n in res_ws["needs_check_benefits"]}
+    assert "cat_ref_only" not in ws_ids
+    assert "all_shinhan" in ws_ids
+
+    # 4) Preferred card issuer filtering on common card benefits
+    res_shinhan = estimate_benefits(
+        ["RF01"],
+        snap,
+        catalog_categories={"RF01": "refrigerator"},
+        preferred_card_issuer="신한",
+    )
+    sh_ids = {n["id"] for n in res_shinhan["needs_check_benefits"]}
+    assert "all_shinhan" in sh_ids
+    assert "all_lotte_only" not in sh_ids
+
+    # 5) Fallback category detection via snapshot['products'][i]['product'] when catalog_categories omitted
+    res_no_cat = estimate_benefits(["RF01"], snap)
+    assert any(n["id"] == "cat_ref_only" and "냉장고 공통 혜택" in n["reason"] for n in res_no_cat["needs_check_benefits"])
+
+
+def test_multi_item_ceiling_without_rules_never_clamps_cart_to_zero():
+    snap = _sample_snapshot(
+        products=[
+            {"model_code": "D646MEE021", "display_name": "냉장고", "product": "REFRIGERATOR", "selling_price": 3170000, "coupon_amount": 317000, "card_discount_amount": 199700},
+            {"model_code": "Z386MEE221", "display_name": "김치냉장고", "product": "KIMCHI_REFRIGERATOR", "selling_price": 2090000, "coupon_amount": 200000, "card_discount_amount": 132300},
+        ],
+        benefits=[
+            {
+                "id": "lgb_card_pe01056015_bundle_multi_item",
+                "title": "다품목 혜택 · 최대 625만 캐시백 + 최대 140만P",
+                "category": "다품목·패키지",
+                "channels": ["LGE.COM"],
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "max_amount": 6250000,
+                "bundle_rules": [],
+                "sources": [{"url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01056015", "products": ["냉장고", "김치냉장고"], "models": ["D646MEE021", "Z386MEE221"]}],
+            },
+            {
+                "id": "card_bill_7",
+                "title": "결제일 할인 7%",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "cards": [{"issuers": ["신한"], "kind": "결제일 할인", "rate_pct": 7, "cap": 1000000, "channel": "LGE.COM"}],
+                "sources": [{"url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01056015", "products": ["냉장고", "김치냉장고"], "models": ["D646MEE021", "Z386MEE221"]}],
+            },
+        ],
+    )
+    res = estimate_benefits(["D646MEE021", "Z386MEE221"], snap)
+    # 5,260,000 - (517,000 coupon + 332,010 card = 849,010) = 4,410,990 (NEVER clamped to 0!)
+    assert res["estimated_min_price"] > 0
+    assert res["max_discount_amount"] < res["base_total_price"]
+    assert not any(b["id"] == "lgb_card_pe01056015_bundle_multi_item" for b in res["applied_benefits"])
+    multi_chk = next(n for n in res["needs_check_benefits"] if n["id"] == "lgb_card_pe01056015_bundle_multi_item")
+    assert multi_chk["is_max_cap"] is True
+    assert multi_chk["discount_amount"] == 6250000
+
+
+def test_multi_item_deterministic_bundle_rules_tiers():
+    snap = _sample_snapshot(
+        products=[
+            {"model_code": "M1", "selling_price": 1000000},
+            {"model_code": "M2", "selling_price": 1000000},
+            {"model_code": "M3", "selling_price": 1000000},
+        ],
+        benefits=[
+            {
+                "id": "tiered_multi",
+                "title": "다품목 금액 구간 할인",
+                "category": "다품목·패키지",
+                "channels": ["LGE.COM"],
+                "stacking": "쿠폰과 중복 적용 가능",
+                "bundle_rules": [
+                    {"min_items": 2, "flat_amount": 100000},
+                    {"min_items": 3, "flat_amount": 300000},
+                ],
+                "sources": [{"url": "https://www.lge.co.kr/multi", "models": ["M1", "M2", "M3"]}],
+            }
+        ],
+    )
+    res1 = estimate_benefits(["M1"], snap)
+    assert res1["max_discount_amount"] == 0
+    assert any(n["id"] == "tiered_multi" for n in res1["needs_check_benefits"])
+
+    res2 = estimate_benefits(["M1", "M2"], snap)
+    assert res2["max_discount_amount"] == 100000
+
+    res3 = estimate_benefits(["M1", "M2", "M3"], snap)
+    assert res3["max_discount_amount"] == 300000
+
+
+def test_disjoint_per_model_non_stackable_promotions_combine_safely():
+    snap = _sample_snapshot(
+        products=[
+            {"model_code": "SKU_A", "selling_price": 2000000, "product": "TV"},
+            {"model_code": "SKU_B", "selling_price": 2000000, "product": "WASHER"},
+        ],
+        benefits=[
+            {
+                "id": "promo_a",
+                "title": "TV 단독 10만원 할인",
+                "category": "기획전",
+                "channels": ["LGE.COM"],
+                "max_amount": 100000,
+                "sources": [{"url": "https://www.lge.co.kr/tv", "products": ["TV"], "models": ["SKU_A"]}],
+            },
+            {
+                "id": "promo_a_alt",
+                "title": "TV 중복불가 5만원 할인",
+                "category": "기획전",
+                "channels": ["LGE.COM"],
+                "max_amount": 50000,
+                "sources": [{"url": "https://www.lge.co.kr/tv2", "products": ["TV"], "models": ["SKU_A"]}],
+            },
+            {
+                "id": "promo_b",
+                "title": "세탁기 단독 15만원 할인",
+                "category": "기획전",
+                "channels": ["LGE.COM"],
+                "max_amount": 150000,
+                "sources": [{"url": "https://www.lge.co.kr/washer", "products": ["세탁기"], "models": ["SKU_B"]}],
+            },
+        ],
+    )
+    res = estimate_benefits(["SKU_A", "SKU_B"], snap)
+    applied_ids = {b["id"] for b in res["applied_benefits"]}
+    assert applied_ids == {"promo_a", "promo_b"}
+    assert res["max_discount_amount"] == 250000
+
+
+def test_metadata_enrichment_title_sanitization_and_needs_check_dedup():
+    snap = _sample_snapshot(
+        products=[
+            {"model_code": "Z326GB3", "display_name": "김치냉장고", "product": "KIMCHI_REFRIGERATOR", "selling_price": 1860000, "card_discount_amount": 10000},
+            {"model_code": "BEF3AMB4E", "display_name": "인덕션", "product": "COOKING", "selling_price": 1940000, "card_discount_amount": 10000},
+        ],
+        benefits=[
+            {
+                "id": "hid_tab_1",
+                "title": "(숨은 탭) LGE.COM 단독 결제 혜택 - 최대 무이자 할부 12개월",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "cards": [{"issuers": ["신한", "현대"], "kind": "무이자 할부", "installment_months": [12], "min_spend": 1000000}],
+                "sources": [{"url": "https://www.lge.co.kr/p1", "products": ["김치냉장고"], "models": ["Z326GB3"]}],
+            },
+            {
+                "id": "sub_dup_1",
+                "title": "구독 · LGE.COM 첫 구독 시 최대 10만P 증정",
+                "category": "구독",
+                "channels": ["LGE.COM"],
+                "max_amount": 100000,
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "conditions": ["첫 구독 고객 대상"],
+                "sources": [{"url": "https://www.lge.co.kr/s1", "products": ["전 제품"]}],
+            },
+            {
+                "id": "sub_dup_2",
+                "title": "구독 · LGE.COM 첫 구독 시 최대 10만P 증정",
+                "category": "구독",
+                "channels": ["LGE.COM"],
+                "max_amount": 100000,
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "conditions": ["첫 구독 고객 대상"],
+                "sources": [{"url": "https://www.lge.co.kr/s2", "products": ["전 제품"]}],
+            },
+            {
+                "id": "card_lotte_win",
+                "title": "롯데카드 18만원 캐시백",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "cards": [{"issuers": ["롯데"], "kind": "캐시백", "flat_amount": 180000, "min_spend": 200000, "cap": 180000}],
+                "conditions": ["행사 모델 결제 시"],
+                "sources": [{"url": "https://www.lge.co.kr/c1", "products": ["김치냉장고", "전 제품"], "models": ["Z326GB3"]}],
+            },
+        ],
+    )
+    res = estimate_benefits(["Z326GB3", "BEF3AMB4E"], snap)
+    lotte = next(b for b in res["applied_benefits"] if b["id"] == "card_lotte_win")
+    assert lotte["period"] == {"from": "2026-12-01", "until": "2026-12-31"}
+    assert lotte["target_products"] == ["김치냉장고"]
+    assert lotte["matched_models"] == ["Z326GB3"]
+    assert lotte["issuers"] == ["롯데"]
+    assert lotte["card_detail"]["min_spend"] == 200000
+    assert lotte["conditions"] == ["행사 모델 결제 시"]
+
+    sub_items = [n for n in res["needs_check_benefits"] if "첫 구독" in n["title"]]
+    assert len(sub_items) == 1
+    assert sub_items[0]["period"] == {"from": "2026-12-01", "until": "2026-12-31"}
+    assert sub_items[0]["is_max_cap"] is True
+
+    inst_item = next(n for n in res["needs_check_benefits"] if "무이자 할부" in n["title"])
+    assert not inst_item["title"].startswith("(숨은 탭)")
+    assert inst_item["matched_models"] == ["Z326GB3"]
+    assert inst_item["issuers"] == ["신한", "현대"]
+
+
+def test_issuer_normalization_dual_issuer_and_no_card_mode():
+    assert normalize_issuer("LGE.COM 신한카드") == "신한"
+    assert normalize_issuer("하나Pay카드") == "하나"
+    assert normalize_issuer("현대카드M") == "현대"
+    assert normalize_issuer("Trip to 로카 롯데카드") == "롯데"
+    assert normalize_issuer("비씨카드") == "BC"
+
+    snap = _sample_snapshot(
+        products=[
+            {
+                "model_code": "M1",
+                "display_name": "김치냉장고",
+                "product": "KIMCHI_REFRIGERATOR",
+                "selling_price": 2000000,
+                "coupon_amount": 100000,
+                "card_discount_amount": 133000,
+            }
+        ],
+        benefits=[
+            {
+                "id": "kakaopay_bc",
+                "title": "카카오페이 X 비씨카드 15만원 이상 결제 시 8% 할인 혜택",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "cards": [
+                    {
+                        "issuers": ["BC"],
+                        "card_name": "카카오페이 X 비씨카드",
+                        "kind": "즉시 할인",
+                        "rate_pct": 8,
+                        "min_spend": 150000,
+                        "cap": 1000000,
+                        "channel": "LGE.COM",
+                    }
+                ],
+                "sources": [{"url": "https://www.lge.co.kr/bc", "models": ["M1"]}],
+            }
+        ],
+    )
+    res_bc = estimate_benefits(["M1"], snap, preferred_card_issuer="BC")
+    assert res_bc["max_discount_amount"] == 100000 + 152000
+
+    res_kp = estimate_benefits(["M1"], snap, preferred_card_issuer="카카오페이")
+    assert res_kp["max_discount_amount"] == 100000 + 152000
+    assert "BC" in res_kp["applied_benefits"][1]["issuers"]
+    assert "카카오페이" in res_kp["applied_benefits"][1]["issuers"]
+
+    res_none = estimate_benefits(["M1"], snap, preferred_card_issuer="NONE")
+    assert res_none["max_discount_amount"] == 100000
+    assert all(b.get("category") != "카드·결제" for b in res_none["applied_benefits"])
+    assert res_none["selected_card_summary"]["mode"] == "none"
+
+
+def test_affiliate_card_toggle_separates_special_cards_when_disabled():
+    snap = _sample_snapshot(
+        products=[
+            {
+                "model_code": "RF10",
+                "display_name": "냉장고",
+                "product": "REFRIGERATOR",
+                "selling_price": 2000000,
+                "coupon_amount": 100000,
+                "card_discount_amount": 133000,
+            }
+        ],
+        benefits=[
+            {
+                "id": "card_bill_7",
+                "title": "결제일 할인 7%",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "cards": [
+                    {
+                        "issuers": ["신한", "현대", "롯데", "KB국민", "우리"],
+                        "kind": "결제일 할인",
+                        "rate_pct": 7,
+                        "cap": 1000000,
+                        "channel": "LGE.COM",
+                    }
+                ],
+                "sources": [{"url": "https://www.lge.co.kr/bill7", "models": ["RF10"]}],
+            },
+            {
+                "id": "card_loca_180k",
+                "title": "Trip to 로카 롯데카드 20만원 이상 결제 시 18만 캐시백 혜택",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "cards": [
+                    {
+                        "issuers": ["롯데"],
+                        "card_name": "Trip to 로카 롯데카드",
+                        "kind": "캐시백",
+                        "flat_amount": 180000,
+                        "min_spend": 200000,
+                        "channel": "LGE.COM",
+                    }
+                ],
+                "sources": [{"url": "https://www.lge.co.kr/loca", "models": ["RF10"]}],
+            },
+            {
+                "id": "card_shinhan_plus_10",
+                "title": "LGE.COM 신한카드 플러스 서비스 이용 및 50만원 이상 결제 시 10% 캐시백 혜택",
+                "category": "카드·결제",
+                "channels": ["LGE.COM"],
+                "cards": [
+                    {
+                        "issuers": ["신한"],
+                        "card_name": "LGE.COM 신한카드",
+                        "kind": "캐시백",
+                        "rate_pct": 10,
+                        "min_spend": 500000,
+                        "cap": 1000000,
+                        "channel": "LGE.COM",
+                    }
+                ],
+                "sources": [{"url": "https://www.lge.co.kr/shplus", "models": ["RF10"]}],
+            },
+        ],
+    )
+
+    res_no_aff = estimate_benefits(["RF10"], snap, include_affiliate_cards=False)
+    # 7% of 1,900,000 = 133,000 + 100,000 coupon
+    assert res_no_aff["max_discount_amount"] == 233000
+    card_app = next(b for b in res_no_aff["applied_benefits"] if b["category"] == "카드·결제")
+    assert card_app["id"] == "card_bill_7"
+    assert res_no_aff["selected_card_summary"]["is_affiliate_card"] is False
+    aff_needs = [n for n in res_no_aff["needs_check_benefits"] if n.get("is_affiliate_card")]
+    assert len(aff_needs) >= 2
+    assert all("제휴카드" in n["reason"] for n in aff_needs)
+
+    res_with_aff = estimate_benefits(["RF10"], snap, include_affiliate_cards=True)
+    # 신한 플러스 10% of 1,900,000 = 190,000 + 100,000 coupon
+    assert res_with_aff["max_discount_amount"] == 290000
+    card_app_aff = next(b for b in res_with_aff["applied_benefits"] if b["category"] == "카드·결제")
+    assert card_app_aff["id"] == "card_shinhan_plus_10"
+    assert card_app_aff["is_affiliate_card"] is True
+    assert res_with_aff["selected_card_summary"]["is_affiliate_card"] is True
+
+
+def test_per_model_payment_benefits_enables_all_issuers_and_groups_tied_cards():
+    pb_rows = [
+        {"kind": "결제일 할인", "card": "신한카드", "rate": 7, "cap": 1000000, "min_spend": 500000},
+        {"kind": "결제일 할인", "card": "현대카드", "rate": 7, "cap": 1000000, "min_spend": 500000},
+        {"kind": "결제일 할인", "card": "KB국민카드", "rate": 7, "cap": 1000000, "min_spend": 500000},
+        {"kind": "결제일 할인", "card": "롯데카드", "rate": 7, "cap": 1000000, "min_spend": 500000},
+        {"kind": "결제일 할인", "card": "우리카드", "rate": 7, "cap": 1000000, "min_spend": 500000},
+        {"kind": "제휴카드", "card": "LGE.COM 신한카드", "rate": 10, "cap": 1000000, "min_spend": 500000},
+        {"kind": "간편결제", "card": "카카오페이", "rate": 8, "cap": 1000000, "min_spend": None},
+        {"kind": "간편결제", "card": "토스페이", "rate": 1, "cap": 20000, "min_spend": None},
+        {"kind": "무이자 할부", "card": "신한카드", "min_spend": 1000000, "months": None},
+        {"kind": "특별 캐시백", "benefit": "현대카드M 최대 30만원 + 30만 M포인트 사용 혜택"},
+    ]
+    snap = _sample_snapshot(
+        products=[
+            {
+                "model_code": "M_PDP",
+                "display_name": "LG 냉장고",
+                "product": "REFRIGERATOR",
+                "selling_price": 2000000,
+                "coupon_amount": 100000,
+                "card_name": "신한",
+                "card_rate": 7,
+                "card_discount_amount": 133000,
+                "payment_benefits": {"url": "https://www.lge.co.kr/rf/m_pdp", "rows": pb_rows},
+            },
+            {
+                "model_code": "SMALL_1",
+                "display_name": "소형1",
+                "product": "COOKING",
+                "selling_price": 400000,
+                "coupon_amount": 0,
+                "card_name": "신한",
+                "card_rate": 7,
+                "card_discount_amount": 28000,
+                "payment_benefits": {"url": "https://www.lge.co.kr/s1", "rows": pb_rows},
+            },
+            {
+                "model_code": "SMALL_2",
+                "display_name": "소형2",
+                "product": "DISHWASHER",
+                "selling_price": 400000,
+                "coupon_amount": 0,
+                "card_name": "신한",
+                "card_rate": 7,
+                "card_discount_amount": 28000,
+                "payment_benefits": {"url": "https://www.lge.co.kr/s2", "rows": pb_rows},
+            },
+            {
+                "model_code": "EXCL_PDP",
+                "display_name": "제외모델",
+                "product": "VACUUM",
+                "selling_price": 1000000,
+                "coupon_amount": 0,
+                "card_discount_amount": 0,
+                "payment_benefits": {"url": "https://www.lge.co.kr/ex", "rows": pb_rows},
+            },
+        ],
+        benefits=[],
+    )
+
+    for iss in ("현대", "KB국민", "롯데", "우리"):
+        r = estimate_benefits(["M_PDP"], snap, preferred_card_issuer=iss, include_affiliate_cards=False)
+        assert r["max_discount_amount"] == 100000 + 133000, f"failed for {iss}"
+
+    r_kp = estimate_benefits(["M_PDP"], snap, preferred_card_issuer="카카오페이", include_affiliate_cards=False)
+    assert r_kp["max_discount_amount"] == 100000 + 152000
+
+    r_tp = estimate_benefits(["M_PDP"], snap, preferred_card_issuer="토스페이", include_affiliate_cards=False)
+    assert r_tp["max_discount_amount"] == 100000 + 19000
+
+    r_sh_off = estimate_benefits(["M_PDP"], snap, preferred_card_issuer="신한", include_affiliate_cards=False)
+    assert r_sh_off["max_discount_amount"] == 100000 + 133000
+    assert any(n.get("is_affiliate_card") and "제휴카드" in n["reason"] for n in r_sh_off["needs_check_benefits"])
+
+    r_sh_on = estimate_benefits(["M_PDP"], snap, preferred_card_issuer="신한", include_affiliate_cards=True)
+    assert r_sh_on["max_discount_amount"] == 100000 + 190000
+
+    # Tied issuers without easy-pay/affiliate (restrict by testing small+small or checking tied 7% merged entry)
+    r_tied = estimate_benefits(["SMALL_1", "SMALL_2"], snap, preferred_card_issuer="KB국민", include_affiliate_cards=False)
+    # 400k + 400k = 800k qualifies for min_spend=500k! 7% of 800k = 56,000
+    assert r_tied["max_discount_amount"] == 56000
+
+    # When only 7% rows tie on ALL, verify merged issuers contains all 5 banks
+    pb_7_only = [r for r in pb_rows if r["kind"] == "결제일 할인"]
+    snap_7 = _sample_snapshot(
+        products=[{
+            "model_code": "M7",
+            "selling_price": 2000000,
+            "coupon_amount": 100000,
+            "card_discount_amount": 133000,
+            "payment_benefits": {"url": "https://www.lge.co.kr/m7", "rows": pb_7_only},
+        }],
+        benefits=[],
+    )
+    r_all_7 = estimate_benefits(["M7"], snap_7, include_affiliate_cards=False)
+    card_7 = next(b for b in r_all_7["applied_benefits"] if b["category"] == "카드·결제")
+    assert set(card_7["issuers"]) == {"KB국민", "롯데", "신한", "우리", "현대"}
+
+    # card_discount_amount == 0 blocks payment_benefits card discounts
+    r_excl = estimate_benefits(["EXCL_PDP"], snap, preferred_card_issuer="카카오페이", include_affiliate_cards=True)
+    assert r_excl["max_discount_amount"] == 0
+
+
+def test_multi_item_category_fallback_combo_flag_and_bundle_alternative():
+    snap = _sample_snapshot(
+        products=[
+            {
+                "model_code": "RF_X",
+                "display_name": "디오스 냉장고 X",
+                "product": "REFRIGERATOR",
+                "selling_price": 3000000,
+                "coupon_amount": 300000,
+                "card_discount_amount": 189000,
+                "flags": {"combo": True},
+            },
+            {
+                "model_code": "RF_Y",
+                "display_name": "디오스 냉장고 Y",
+                "product": "REFRIGERATOR",
+                "selling_price": 2500000,
+                "coupon_amount": 200000,
+                "card_discount_amount": 161000,
+                "flags": {"combo": True},
+            },
+            {
+                "model_code": "DW_X",
+                "display_name": "트루스팀 식기세척기 X",
+                "product": "DISHWASHER",
+                "selling_price": 1500000,
+                "coupon_amount": 150000,
+                "card_discount_amount": 94500,
+                "flags": {"combo": True},
+            },
+        ],
+        bundle_pairs=[
+            {
+                "url": "https://www.lge.co.kr/rfx",
+                "main_model": "RF_X",
+                "main_name": "디오스 냉장고 X",
+                "main_price": 2900000,
+                "main_discount": 100000,
+                "partner_model": "DW_X",
+                "partner_name": "트루스팀 식기세척기 X",
+                "partner_price": 1400000,
+                "partner_discount": 100000,
+            }
+        ],
+        benefits=[
+            {
+                "id": "lgb_card_pe01056015_bundle_multi_item",
+                "title": "다품목 혜택 · 최대 625만 캐시백 + 최대 140만P",
+                "category": "다품목·패키지",
+                "channels": ["LGE.COM"],
+                "period": {"from": "2026-12-01", "until": "2026-12-31"},
+                "max_amount": 6250000,
+                "sources": [
+                    {
+                        "url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01056015",
+                        "products": ["냉장고", "식기세척기"],
+                        "models": ["OTHER_SKU_ONLY"],
+                    }
+                ],
+            }
+        ],
+    )
+
+    res = estimate_benefits(["RF_X", "DW_X"], snap)
+    ms = res["multi_item_summary"]
+    assert ms["distinct_model_count"] == 2
+    assert ms["distinct_product_groups"] == ["냉장고", "식기세척기"]
+    assert ms["combo_eligible_models"] == ["DW_X", "RF_X"]
+    assert any(b["id"] == "lgb_card_pe01056015_bundle_multi_item" for b in ms["available_multi_benefits"])
+    # Bundle discount is 200k vs individual coupon+card > 700k, so bundle loses and moves to bundle_alternative
+    assert res["bundle_applied"] is None
+    assert res["bundle_alternative"] is not None
+    assert res["bundle_alternative"]["bundle_discount"] == 200000
+    assert any(n["id"] == "bundle_alternative_pair" for n in res["needs_check_benefits"])
+
+    # Easy-pay warning when 카카오페이 is selected
+    res_kp = estimate_benefits(
+        ["RF_X", "DW_X"],
+        {
+            **snap,
+            "benefits": snap["benefits"] + [
+                {
+                    "id": "kp_8",
+                    "title": "카카오페이 8%",
+                    "category": "카드·결제",
+                    "channels": ["LGE.COM"],
+                    "cards": [{"issuers": ["카카오페이"], "kind": "즉시 할인", "rate_pct": 8, "cap": 1000000}],
+                    "sources": [{"url": "https://www.lge.co.kr/kp", "models": ["RF_X", "DW_X"]}],
+                }
+            ],
+        },
+        preferred_card_issuer="카카오페이",
+    )
+    assert "간편결제" in res_kp["multi_item_summary"]["note"]
+
+    # Same product group warning (2 refrigerators)
+    res_same = estimate_benefits(["RF_X", "RF_Y"], snap)
+    assert res_same["multi_item_summary"]["distinct_product_groups"] == ["냉장고"]
+    assert "동일 제품군" in res_same["multi_item_summary"]["note"]
+
+
+
 

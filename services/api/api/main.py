@@ -1150,12 +1150,18 @@ class BenefitsEstimateIn(BaseModel):
     models: Optional[list[Annotated[str, Field(pattern=r"^[A-Za-z0-9_.-]{2,40}$")]]] = Field(None, max_length=20)
     preferred_channel: Optional[str] = Field("LGE.COM", max_length=40)
     preferred_card_issuer: Optional[str] = Field(None, max_length=40)
+    include_affiliate_cards: bool = True
 
 
 @app.post("/api/projects/{pid}/benefits/estimate")
 async def estimate_project_benefits_post(pid: str, body: BenefitsEstimateIn, s: Service = S):
     return await run_in_threadpool(
-        s.estimate_benefits, pid, body.models, body.preferred_channel, body.preferred_card_issuer
+        s.estimate_benefits,
+        pid,
+        body.models,
+        body.preferred_channel,
+        body.preferred_card_issuer,
+        body.include_affiliate_cards,
     )
 
 
@@ -1164,9 +1170,10 @@ async def estimate_project_benefits_get(
     pid: str,
     channel: Optional[str] = Query("LGE.COM", max_length=40),
     card_issuer: Optional[str] = Query(None, max_length=40),
+    include_affiliate_cards: bool = Query(True),
     s: Service = S,
 ):
-    return await run_in_threadpool(s.estimate_benefits, pid, None, channel, card_issuer)
+    return await run_in_threadpool(s.estimate_benefits, pid, None, channel, card_issuer, include_affiliate_cards)
 
 
 @app.post("/api/projects/{pid}/floorplan", status_code=201)

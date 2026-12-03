@@ -120,3 +120,94 @@ def test_estimate_benefits_warn_and_outage_fallback(tmp_path, monkeypatch):
         assert "test-secret-xyz" not in json.dumps(d)
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_service_passes_catalog_categories_for_common_benefits(tmp_path, monkeypatch):
+    monkeypatch.setenv("USE_BLENDER", "0")
+    snap = {
+        "schema_version": 2,
+        "generated_at": "2026-12-02T10:00:00+09:00",
+        "health": {"status": "ok"},
+        "products": [],
+        "bundle_pairs": [],
+        "benefits": [
+            {
+                "id": "wp_common",
+                "title": "정수기 공통 3% 연계 할인",
+                "category": "구독",
+                "channels": ["LGE.COM"],
+                "max_rate_pct": 3,
+                "sources": [{"url": "https://www.lge.co.kr/wp", "products": ["정수기"]}],
+            },
+            {
+                "id": "tv_common",
+                "title": "TV 공통 혜택",
+                "category": "단품",
+                "channels": ["LGE.COM"],
+                "max_amount": 50000,
+                "sources": [{"url": "https://www.lge.co.kr/tv", "products": ["TV"]}],
+            },
+        ],
+    }
+    bc = LgbClient(base_url="http://127.0.0.1:5678", api_key="test-key", fetcher=lambda u, h, t: json.dumps(snap))
+    svc = Service(storage=tmp_path, benefit_client=bc)
+    wp_prod = next(p for p in svc.catalog.products if p.category == "water_purifier")
+    with open(SAMPLE, "rb") as f:
+        pid = svc.create_project_from_usdz(f.read(), "room.usdz")["project_id"]
+    res = svc.estimate_benefits(pid, models=[wp_prod.sku])
+    ids = {n["id"] for n in res["needs_check_benefits"]}
+    assert "wp_common" in ids
+    assert "tv_common" not in ids
+
+
+def test_estimate_benefits_api_forwards_affiliate_toggle_and_no_card_mode(tmp_path, monkeypatch):
+    snap = {
+        "schema_version": 2,
+        "generated_at": "2026-12-03T09:00:00+09:00",
+        "health": {"status": "ok"},
+        "products": [
+            {
+                "model_code": "DEMO-RF-01",
+                "display_name": "데모 냉장고",
+                "selling_price": 2000000,
+                "coupon_amount": 100000,
+                "card_discount_amount": 133000,
+                "payment_benefits": {
+                    "url": "https://www.lge.co.kr/rf/demo",
+                    "rows": [
+                        {"kind": "결제일 할인", "card": "현대카드", "rate": 7, "cap": 1000000, "min_spend": 500000},
+                        {"kind": "제휴카드", "card": "LGE.COM 신한카드", "rate": 10, "cap": 1000000, "min_spend": 500000},
+                    ],
+                },
+            }
+        ],
+        "bundle_pairs": [],
+        "benefits": [],
+    }
+    c = _client_with_benefit_fetcher(tmp_path, monkeypatch, lambda u, h, t: json.dumps(snap))
+    try:
+        pid, zid = _make_project(c)
+        c.post(f"/api/projects/{pid}/placements", json={"zone_id": zid, "sku": "DEMO-RF-01"})
+
+        r_no_aff = c.post(
+            f"/api/projects/{pid}/benefits/estimate",
+            json={"include_affiliate_cards": False},
+        )
+        assert r_no_aff.status_code == 200
+        d_no_aff = r_no_aff.json()
+        assert d_no_aff["max_discount_amount"] == 233000
+        assert d_no_aff["selected_card_summary"]["is_affiliate_card"] is False
+
+        r_aff = c.post(
+            f"/api/projects/{pid}/benefits/estimate",
+            json={"include_affiliate_cards": True},
+        )
+        assert r_aff.status_code == 200
+        assert r_aff.json()["max_discount_amount"] == 290000
+
+        r_none = c.get(f"/api/projects/{pid}/benefits/estimate?card_issuer=NONE&include_affiliate_cards=false")
+        assert r_none.status_code == 200
+        assert r_none.json()["max_discount_amount"] == 100000
+        assert r_none.json()["selected_card_summary"]["mode"] == "none"
+    finally:
+        main.app.dependency_overrides.clear()
