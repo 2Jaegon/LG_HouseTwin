@@ -308,6 +308,7 @@ export function makeViewer(el, handlers = {}) {
   const hoodCandG = new THREE.Group(); // 후드 후보 (미확정): 놓은 물건이 아니라 점선 상자와 이름표만
   scene.add(hoodCandG);
   const homeG = new THREE.Group(); // 우리 집 정보: 보유 가전(회색 상자·이름표)과 설비 핀. 3D에서는 보여 주기만 (찍고 옮기는 건 2D)
+  let lastHome = {}; // 모델이 늦게 오면 마지막 표시로 다시 그린다
   scene.add(homeG);
   // 회전 고리: 고른 물건 둘레 바닥에 고리와 손잡이. 손잡이(또는 고리)를 끌면 커서 쪽으로 돈다 (Planner 5D·Houzz처럼)
   const RING_HEX = 0x6b6f76, RING_ON_HEX = 0x2f3236; // 빨강은 "안 들어감"으로 읽혀서 쓰지 않는다
@@ -1639,17 +1640,32 @@ export function makeViewer(el, handlers = {}) {
       }
     },
     /** 보유 가전·설비 핀 표시. owned: [{center_xz, yaw_rad, size_m, label, keep}], pins: [{xz, height_m, kind, status, label}] */
-    setHomeMarks({ owned = [], pins = [] } = {}) {
-      for (const c of [...homeG.children]) { homeG.remove(c); c.traverse((o) => { o.geometry?.dispose(); if (!o.isSprite) o.material?.dispose(); }); }
+    setHomeMarks(marks = {}) {
+      const { owned = [], pins = [] } = marks;
+      lastHome = marks;
+      for (const c of [...homeG.children]) {
+        homeG.remove(c);
+        c.traverse((o) => { if (o.userData.shared) return; o.geometry?.dispose(); if (!o.isSprite) o.material?.dispose(); });
+      }
       for (const o of owned) {
         const [w, h, d] = o.size_m, g = new THREE.Group();
-        const box = new THREE.BoxGeometry(w, h, d);
-        const fill = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: 0xb9b4ac, roughness: 0.8, transparent: true, opacity: o.keep ? 0.85 : 0.45 }));
-        const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: 0x6b655d }));
-        fill.position.y = edge.position.y = h / 2;
+        // 모델을 알면 그 LG 모델로 (같은 판정 상자 크기), 모르면 회색 상자. 이름표는 늘 '보유 …'
+        const tmpl = o.sku && templates.get(o.sku);
+        if (tmpl?.isObject3D) {
+          const m = tmpl.clone(true);
+          m.traverse((q) => { if (q.isMesh) { q.userData.shared = true; q.castShadow = true; q.receiveShadow = true; } });
+          g.add(m);
+        } else {
+          if (o.sku && !tmpl) loadModel(o.sku).then((ok) => { if (ok && alive && lastHome === marks) api.setHomeMarks(marks); }).catch(() => {});
+          const box = new THREE.BoxGeometry(w, h, d);
+          const fill = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: 0xb9b4ac, roughness: 0.8, transparent: true, opacity: o.keep ? 0.85 : 0.45 }));
+          const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: 0x6b655d }));
+          fill.position.y = edge.position.y = h / 2;
+          g.add(fill, edge);
+        }
         const tag = textSprite(o.label, { h: 0.1, bg: "rgba(59,54,51,.88)", fg: "#fff" });
         tag.position.set(0, h + 0.12, 0);
-        g.add(fill, edge, tag);
+        g.add(tag);
         g.position.set(o.center_xz[0], 0, o.center_xz[1]);
         g.rotation.y = -((o.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
         g.userData.owned = o.id;

@@ -193,3 +193,34 @@ def test_work_plan_hidden_by_default_when_user_keeps_existing():
     assert U.default_hidden(r, {"utility": "unknown"}) is False
     ex = U.judge(AIR, AT, [pin("power")])
     assert U.default_hidden(ex, {"utility": "existing"}) is False
+
+
+# ---- 공사 종류 구분: 호스 연결·연장 / 급배수관 신설·이설 / 싱크대 이동 / 콘센트 추가 ----
+def test_hose_longer_than_official_is_hose_extension_not_plumbing():
+    pins = [pin("power"), pin("water", route={"length_m": 2.5}), pin("drain", route={"length_m": 1.0})]
+    r = U.judge(DW, AT, pins, hose_limit_mm={"water": 1500, "drain": 1500})
+    it = items(r)
+    assert it["hose_water"]["status"] == "unmet" and it["hose_drain"]["status"] == "met"
+    assert r["work"] == ["hose_extend"]
+    assert r["plan_kind"] == "work"
+    assert "move_plumbing" not in r["work"] and "relocate_plumbing" not in r["work"]
+    assert U.headline("fit", r) == "공간 배치 가능 · 호스 연결·연장 검토 필요"
+
+
+def test_hose_without_official_length_is_not_called_extension():
+    pins = [pin("power"), pin("water", route={"length_m": 9.0}), pin("drain", route={"length_m": 9.0})]
+    r = U.judge(DW, AT, pins)
+    assert "hose_extend" not in r["work"]
+
+
+def test_work_kinds_have_distinct_labels():
+    keys = ("hose_extend", "move_plumbing", "relocate_plumbing", "move_sink", "add_outlet", "relocate_outlet")
+    labels = [U.WORK_KO[k] for k in keys]
+    assert len(set(labels)) == len(keys)
+    assert U.WORK_GROUP["hose_extend"] != U.WORK_GROUP["move_plumbing"] != U.WORK_GROUP["add_outlet"]
+
+
+def test_mixed_work_headline_names_each_group():
+    pins = [pin("power", status="candidate"), pin("water", status="candidate"), pin("drain")]
+    r = U.judge(DW, AT, pins)
+    assert U.headline("fit", r) == "공간 배치 가능 · 콘센트·급배수 공사 필요"

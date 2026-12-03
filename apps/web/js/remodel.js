@@ -8,6 +8,7 @@ import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchen
 import { mountHomeCombos } from "./homecombos.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
+import { APP_CATS } from "./planflow.js";
 import { gapNotes } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
@@ -17,7 +18,7 @@ import { planView, placedSvg } from "./plan.js";
 import { renderPlanDiff } from "./plandiff.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
 import { openPlanFit } from "./planfit.js";
-import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, wireUtilityOrder } from "./homeinfo.js";
+import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
@@ -877,6 +878,12 @@ export async function customer(pid) {
       .map((p) => ({ sku: p.sku, name: p.name, rule: ruleSkus.has(p.sku) }))
       .sort((a, b) => b.rule - a.rule || a.name.localeCompare(b.name, "ko"));
   };
+  // 구매 예정 가전 → 맞춤가구 배치안 가전 목록 (모델을 고른 빌트인만 미리 담고, 종류만 고른 건 그 종류 목록부터 연다)
+  const plannedForFlow = () => {
+    const cats = APP_CATS.map(([c]) => c), mine = (homeInfo?.profile?.planned || []).filter((x) => cats.includes(x.category));
+    const skus = mine.filter((x) => x.sku && ["built_in", "built_in_look"].includes(prodOf(x.sku)?.install_type)).map((x) => x.sku);
+    return { skus, cat: (mine.find((x) => !x.sku) || mine[0])?.category };
+  };
   // ---- 벽면 맞춤가구 편집기 (wallrun.js): 미리보기는 화면에만, 확정해야 저장 ----
   const BAY_PRESET = { fridge: "bay_fridge", dishwasher: "bay_dishwasher", oven_tall: "bay_oven", cooktop_base: "bay_cooktop", tvwall: "tvwall" };
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
@@ -897,6 +904,7 @@ export async function customer(pid) {
     runEd = openRunEditor(document.getElementById("runEd"), {
       pid, room, presets: cabPresets, finishes: cabInfo.finishes, kinds: Object.fromEntries(cabInfo.kinds.map((k) => [k.kind, k])),
       api, toast, nameOf, candidates: cabCandidates, category: (sku) => prodOf(sku)?.category,
+      planned: plannedForFlow, // 온보딩에서 고른 구매 예정 가전을 배치안 가전 목록에 미리 담는다
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
       preview: (ss) => { project.scene_state = ss; draw(); },
@@ -2799,17 +2807,29 @@ export async function customer(pid) {
         <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(onPlanWall(x).label)}</span>
         <em>스캔하거나 벽을 재면 확정돼요</em><i aria-hidden="true">벽 재기 ›</i></button></li>`).join("")}</ul>` : "";
   };
+  // 배치 화면의 전원·급배수 연결: 놓거나 옮길 때마다 서버 판정을 다시 받는다 (늦게 온 예전 결과는 버린다)
+  let ucSeq = 0;
+  const refreshUtilitySide = () => {
+    const seq = ++ucSeq;
+    api(`/api/projects/${pid}/utility-check`).then((chk) => {
+      const box = document.getElementById("ucSide");
+      if (seq !== ucSeq || !box) return;
+      box.innerHTML = utilitySideHtml(chk, (sku) => prodOf(sku)?.name);
+      box.querySelectorAll("[data-uc-pl]").forEach((li) => (li.onclick = () => focusPlacement(li.dataset.ucPl)));
+    }).catch(() => { if (seq === ucSeq) document.getElementById("ucSide")?.replaceChildren(); });
+  };
   const renderCheck = (pls) => {
     const box = document.getElementById("chkBox");
     if (!pls.length) { box.innerHTML = ""; return; }
     const bad = pls.filter((x) => x.verdict === "no_fit");
     const need = checkHtml(pls);
     box.innerHTML = (!bad.length
-      ? (need ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>설치하기 어려운 자리는 없어요</b><small>조건부 항목과 전원·급배수 연결 조건은 '구매 및 설치 신청'에서 제품별로 봐요</small></span></p>`)
+      ? (need ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>설치하기 어려운 자리는 없어요</b><small>조건부 항목은 '구매 및 설치 신청'에서 제품별로 봐요</small></span></p>`)
       : `<p class="chk-head"><span class="mk bad" aria-hidden="true">✕</span><b>설치하기 어려운 제품 ${bad.length}개</b></p>
         <ul class="chk-list">${bad.map((x) => { const r = badReasons(x)[0]; return `<li><button data-chk="${esc(x.placement_id)}">
           <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "이 자리에는 안 들어가요")}</span>
-          <em>${esc(FIX[r?.code] || "다른 자리로 옮겨 보세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>`) + need;
+          <em>${esc(FIX[r?.code] || "다른 자리로 옮겨 보세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>`) + need + `<div id="ucSide"></div>`;
+    refreshUtilitySide();
     box.querySelectorAll("[data-chk]").forEach((b) => (b.onclick = () => focusPlacement(b.dataset.chk)));
     box.querySelectorAll("[data-chk-measure]").forEach((b) => (b.onclick = () => {
       focusPlacement(b.dataset.chkPl);

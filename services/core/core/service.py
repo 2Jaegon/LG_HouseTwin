@@ -1197,7 +1197,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             side = None
             if not is_decor(x.get("sku")):
                 try:
-                    side = self.catalog.get(x["sku"]).clearance_mm.side
+                    side = self.catalog.get(x.get("model_sku") or x["sku"]).clearance_mm.side
                 except KeyError:
                     side = None
             out.append({**x, "side_mm": side or 0})

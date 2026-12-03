@@ -66,3 +66,12 @@ test("배치안 카드: 미리보기 중인 카드에만 적용 버튼, 일부�
   assert.match(html, /한꺼번에 놓을 자리가 없어요/); // 빈 화면으로 끝내지 않는다
   assert.match(html, /1,114 mm/);
 });
+
+test("온보딩에서 고른 구매 예정 가전이 처음부터 골라져 있고, 범위를 바꿔도 남는다", () => {
+  const fs = newFlow({ skus: ["D1", "C1"], cat: "dishwasher" });
+  assert.deepEqual(fs.skus, ["D1", "C1"]);
+  assert.equal(fs.cat, "dishwasher");
+  setScope(fs, "kitchen"); setScope(fs, "wall");
+  assert.deepEqual(fs.skus, ["D1", "C1"]);
+  assert.deepEqual(newFlow().skus, []);
+});
