@@ -1,0 +1,418 @@
+{
+ "package": "HouseTwin-LG-TV-LCD-STD-75-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-03",
+ "family_id": "LCD-STD-75",
+ "sku_count": 5,
+ "glb_count": 2,
+ "skus": [
+  "75NU850BES.AKRG",
+  "75QNED8MBES.AKRG",
+  "75NU850BEW.AKRG",
+  "75QNED8MBEW.AKRG",
+  "75QNED65BBW.AKRG"
+ ],
+ "outputs": {
+  "LCD-STD-75-stand": [
+   "75NU850BES.AKRG",
+   "75QNED8MBES.AKRG"
+  ],
+  "LCD-STD-75-wall": [
+   "75NU850BEW.AKRG",
+   "75QNED8MBEW.AKRG",
+   "75QNED65BBW.AKRG"
+  ]
+ },
+ "supported": [
+  "SKU별 로고 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "스탠드형: 바닥(다리 밑면) 원점, 벽걸이형: 본체 아래 원점·뒷면 = 벽",
+  "m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처·쪽 번호 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "75NU850BES": 91,
+   "75QNED8MBES": 91,
+   "75NU850BEW": 91,
+   "75QNED8MBEW": 91,
+   "75QNED65BBW": 91
+  },
+  "dimension_max_dev_mm": 0.05,
+  "install_tests": "qa/installation-tests.json",
+  "web": "부분 통과(로더 검사 통과, 편집기 배치 미실시)"
+ },
+ "not_verified": [
+  "편집기 배치(스탠드 가구 위·벽걸이 벽 부착)는 프로젝트가 있어야 하는데 프로젝트 생성(_new_project/_rebuild)이 worker.converter 에서 pxr(usd-core)을 import 한다. 로컬 Python 에 usd-core·python-multipart 가 없고, 설치는 다운로드라 사용자 승인이 필요해 멈춤",
+  "벽걸이 거치대 형상·벽 돌출 깊이 (공식 자료 없음)",
+  "index.json 키 규칙 (웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/LCD-STD-75-stand.glb",
+   "bytes": 87196,
+   "sha256": "4cb5d332c07244d01674ce7c5b49391978d76ba844c94615f7e56d6b27bce0e7"
+  },
+  {
+   "path": "web/LCD-STD-75-wall.glb",
+   "bytes": 73548,
+   "sha256": "9c0fc638bb21a13430c4bbc939992837665285b32a0cf15e2ff49627ebe2a7ac"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 3392,
+   "sha256": "9e7bd64783849082d19ae8a811891f62c4f4eb613dcc9ea3f52ffc849c810121"
+  },
+  {
+   "path": "metadata/75NU850BES.json",
+   "bytes": 1353,
+   "sha256": "a579d92aab296ca824392235865e71a46c0fe6b87321087f0c6394e2032e1215"
+  },
+  {
+   "path": "metadata/75QNED8MBES.json",
+   "bytes": 1363,
+   "sha256": "9969d540dadf400810a0d793264d8a7820e93080995c5022e927f92670a4c922"
+  },
+  {
+   "path": "metadata/75NU850BEW.json",
+   "bytes": 1502,
+   "sha256": "9a569743f92ddd3aa435eb258ecd5c4e72bcafbdd7ca9bff42c872358cace423"
+  },
+  {
+   "path": "metadata/75QNED8MBEW.json",
+   "bytes": 1512,
+   "sha256": "72295e3e1a18c98ad32ff32270484cb956339185ecbf0a64d08b12190d55438a"
+  },
+  {
+   "path": "metadata/75QNED65BBW.json",
+   "bytes": 1600,
+   "sha256": "92d6c39f701f39ca8b7216bef89b0c2640825044a2f012a1310eff54b29e96c2"
+  },
+  {
+   "path": "metadata/installation/75NU850BES.json",
+   "bytes": 2982,
+   "sha256": "39bb2dfaaa698a831da9dab72c6ae4d8134ca0632a7512c40c04a9e2092b9bf1"
+  },
+  {
+   "path": "metadata/installation/75QNED8MBES.json",
+   "bytes": 2986,
+   "sha256": "b62b5d19aa81af63b127fb676c96911f4814a0d972254ad7a808290ddd586ba6"
+  },
+  {
+   "path": "metadata/installation/75NU850BEW.json",
+   "bytes": 3278,
+   "sha256": "2eb81dc43c84cb2ae290b96b0809f845d6d0b106296b43ce1af29432f4750cf0"
+  },
+  {
+   "path": "metadata/installation/75QNED8MBEW.json",
+   "bytes": 3282,
+   "sha256": "efe84f7521b5bffe44ef92917bb9f0e2f93e19db2c168faba84600503d888170"
+  },
+  {
+   "path": "metadata/installation/75QNED65BBW.json",
+   "bytes": 3280,
+   "sha256": "f834c2ef8f91b510f51530db7c27702ee7c17a0f440b10bb7bf2c94daf913aa6"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 5906,
+   "sha256": "806b40de5223e08bd53c2a83d8d2c8593ef7c9066b9c36124d5dfac160bda073"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 2527,
+   "sha256": "01ad60b1f8ac147aab661b30c78b8cbe05fc27e27c5159c855eb4bd18377b431"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1047,
+   "sha256": "1bed0dd135cc31c5946a6112efadd4bda5566ef3118a5c6e06d56cc90629696a"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 6169,
+   "sha256": "5dd80996c8003561d65f189ab086968219142f64418bdf8dedb9e0b0bb27300f"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 13620,
+   "sha256": "3b513436d7658558be0a5a84d006a46afdfc1df2f1ca3c579ecf7710d46293cf"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 4298,
+   "sha256": "75c784f639612e5db621faba2cde1150bae29253a9a2be7513b92f88f0799dbb"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 37084,
+   "sha256": "ce6bec4cdcfdd9e5de6c9db98062ed0bfb43e55e6dc8fed0c6774943c73cde71"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 12933,
+   "sha256": "75536086787a29e379b2e8b69dbea7cb7d79bbe2e4d180507620273cfbf4146d"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3144,
+   "sha256": "ac9faf9a6434384cdaeac11ba654e8e28f7f0d2d6321cb82b95f8b3084d3b2eb"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 14334,
+   "sha256": "b007631ed58aa57e33c473dfc84071433ac102ba8229b5c0e921c52219787a23"
+  },
+  {
+   "path": "qa/renders/75NU850BES-front.png",
+   "bytes": 290956,
+   "sha256": "9594f76d8cc314e80aa8cea36b35ca84f7d66c2d7f27f03614e178beb93b8276"
+  },
+  {
+   "path": "qa/renders/75NU850BES-side.png",
+   "bytes": 194180,
+   "sha256": "58ecdffc4fdc893e6e8dc6e6a29beb45d4ca98cd38e846208a859819be8c200e"
+  },
+  {
+   "path": "qa/renders/75NU850BES-back.png",
+   "bytes": 314126,
+   "sha256": "6579d146202c7bd93b6ce83454bf8a0c54a326b49306faeb6e33909a6689d336"
+  },
+  {
+   "path": "qa/renders/75NU850BES-oblique.png",
+   "bytes": 345288,
+   "sha256": "3fc33535b5319cf322c237b4f50b021a495ec7929aae5825d3e639bf1b83076a"
+  },
+  {
+   "path": "qa/renders/75NU850BES-logo.png",
+   "bytes": 105756,
+   "sha256": "480d5d8c0520f347c81d7b1c46734ac796727920ca397b8dd96ecf978bc9c61b"
+  },
+  {
+   "path": "qa/renders/75QNED8MBES-front.png",
+   "bytes": 290957,
+   "sha256": "195c3f745fe8fd081ab03b9140f1972063a74c455d14f395e25744ac0e8bfd3d"
+  },
+  {
+   "path": "qa/renders/75QNED8MBES-side.png",
+   "bytes": 194165,
+   "sha256": "b2986af6f26cfca5596337d1eafc40fa45f64094a7bd57eb0e8378d16e9ef558"
+  },
+  {
+   "path": "qa/renders/75QNED8MBES-back.png",
+   "bytes": 314126,
+   "sha256": "c5a03d4ee4c8aed07f742996f63bc291566af472ae10822a47246bf56b1bfbf0"
+  },
+  {
+   "path": "qa/renders/75QNED8MBES-oblique.png",
+   "bytes": 345290,
+   "sha256": "6d2e57f2ab1e52cd208d3a8fe19bcc4f82655e18adfb711982e1dec7636c152d"
+  },
+  {
+   "path": "qa/renders/75QNED8MBES-logo.png",
+   "bytes": 105741,
+   "sha256": "57a44ac537333545a33a398c030ed013a79545a02d01d324cd8a274658d8028d"
+  },
+  {
+   "path": "qa/renders/75NU850BEW-front.png",
+   "bytes": 295144,
+   "sha256": "6887ede5d4cec468099200dfb2533242ffcb7cd75e57318654acfa5222e5960b"
+  },
+  {
+   "path": "qa/renders/75NU850BEW-side.png",
+   "bytes": 189235,
+   "sha256": "ea2fdc45365c5df959725b8e18c706c8702c82b1f6a2a1791049e33d2478ad04"
+  },
+  {
+   "path": "qa/renders/75NU850BEW-back.png",
+   "bytes": 310048,
+   "sha256": "3d3da4f3609f33cd16273e5225b55b3573993683db65db43dbb2f0504944a9e9"
+  },
+  {
+   "path": "qa/renders/75NU850BEW-oblique.png",
+   "bytes": 344087,
+   "sha256": "c9140df10451aa41251f6b160183a25eba1466eb57dd8deee411f46d039770d6"
+  },
+  {
+   "path": "qa/renders/75NU850BEW-logo.png",
+   "bytes": 103276,
+   "sha256": "6db2d434797a33b9dd01cb58bf7bc13c7dfb093a874efe8f60e7d7dd92d8984e"
+  },
+  {
+   "path": "qa/renders/75QNED8MBEW-front.png",
+   "bytes": 295130,
+   "sha256": "f8ab612d60fa7ce6c2e3014399f5b98e73970e2b2a11c0c3853995a17426faf6"
+  },
+  {
+   "path": "qa/renders/75QNED8MBEW-side.png",
+   "bytes": 189235,
+   "sha256": "eb476983f522b526a76e12cc904c7669737b99ffbb14f8f3f067654529da760d"
+  },
+  {
+   "path": "qa/renders/75QNED8MBEW-back.png",
+   "bytes": 310048,
+   "sha256": "422434a78db7d4d9fba7e5a10bb0b5400affdc103c57c22859bf1b333b163984"
+  },
+  {
+   "path": "qa/renders/75QNED8MBEW-oblique.png",
+   "bytes": 343947,
+   "sha256": "d36f32e7fd331bfcffeacc7ca889b2ed294fdc1b4b68fed2d3e7649bab19f9d1"
+  },
+  {
+   "path": "qa/renders/75QNED8MBEW-logo.png",
+   "bytes": 103319,
+   "sha256": "fb00640265e4ce87f2d3203996992840f37359397111916d05122bb7b880704e"
+  },
+  {
+   "path": "qa/renders/75QNED65BBW-front.png",
+   "bytes": 295130,
+   "sha256": "bb5c23097e0e83c4efbd9062d0d348e064884e0e66f95eb5fb5cbea8313227f2"
+  },
+  {
+   "path": "qa/renders/75QNED65BBW-side.png",
+   "bytes": 189235,
+   "sha256": "2f3de86eec7658024ddc9103d086ec7aa1ea01d0f1d40e1b2430c637984cc09b"
+  },
+  {
+   "path": "qa/renders/75QNED65BBW-back.png",
+   "bytes": 310048,
+   "sha256": "a4a208172217c562a84d3bb242e83f5fb3a5cbaeadb2b4dfdccc9de65a947b0d"
+  },
+  {
+   "path": "qa/renders/75QNED65BBW-oblique.png",
+   "bytes": 343947,
+   "sha256": "b8243af6dae3fc28ce5053a2c068fa46e832eb812c5a9f2aeba2e479e1ac3b5b"
+  },
+  {
+   "path": "qa/renders/75QNED65BBW-logo.png",
+   "bytes": 103319,
+   "sha256": "cec654f7c3548203156ac8b038c48ba97b35ecd52024493d811fea0216b6d24e"
+  },
+  {
+   "path": "qa/compare/75NU850BES-back-compare.jpg",
+   "bytes": 51450,
+   "sha256": "c907aa741981681cdcebae48507c98a297bc1f5bc4be7ea31eda4ac3741f3a85",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BES-front-compare.jpg",
+   "bytes": 29943,
+   "sha256": "fcda2e34f67892b629965c75ad9faadf80e4a649561729a6de7d692340f9b6a2",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BES-oblique-compare.jpg",
+   "bytes": 34369,
+   "sha256": "a3561880cd9e5bf678575e75ce14fdb0c8c87cec02418cde583ebb8630577803",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BES-side-compare.jpg",
+   "bytes": 25696,
+   "sha256": "dad12cde557044fc61923dff6dbc943c64968a91fc9a25692533fab99047b102",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BEW-back-compare.jpg",
+   "bytes": 51303,
+   "sha256": "9233cc3afbe45473d264d0ab0d89e86d464dd951b2927c7e994eac0cacc811b3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BEW-front-compare.jpg",
+   "bytes": 29739,
+   "sha256": "96c10eec3937578857d31b5789687756af0500f90084a3010eb4ad7835ed6b00",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BEW-oblique-compare.jpg",
+   "bytes": 32819,
+   "sha256": "23bbe66ec6d9060374754cb82c19e78a1cc9814dd795fd7086221fc051f5c3c9",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75NU850BEW-side-compare.jpg",
+   "bytes": 24801,
+   "sha256": "4296aa394b3c7cd97bde604de10c2e61ec403602436a222f5cdcfe9b771bf878",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED65BBW-back-compare.jpg",
+   "bytes": 50965,
+   "sha256": "1426342135c4076eedf27bd0fd31d38c3204688bc2c50197fb7bbe2944f61469",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED65BBW-front-compare.jpg",
+   "bytes": 29607,
+   "sha256": "4a096db33d3b95bb7a79f517f2d520362fd23857da329faa2793d8baa1ce1ed4",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED65BBW-oblique-compare.jpg",
+   "bytes": 31618,
+   "sha256": "25eedf30c10e14377122ad2967ca82671801d39ab42aa5e68c7ccebc22f18a70",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED65BBW-side-compare.jpg",
+   "bytes": 23687,
+   "sha256": "ca95cd77cbcbc4141deff5da683c48125e4f70fedc9d4ba0104b3496f02005aa",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBES-back-compare.jpg",
+   "bytes": 51715,
+   "sha256": "9fb38be61ad399e89a4da7b734793cf2a9180a1ea41d783e98b2312442c335b3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBES-front-compare.jpg",
+   "bytes": 30004,
+   "sha256": "b0b044e96f19f5028592c7d2b4f089571e4c7e33ac779e5641af79305241ccb3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBES-oblique-compare.jpg",
+   "bytes": 34546,
+   "sha256": "04ebd3b1fc1e07faa8d393fa73fe14605693937efa0acc3d69fbf5a4aded2138",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBES-side-compare.jpg",
+   "bytes": 25900,
+   "sha256": "9f6e123ccfbb6f75f9017ec75f2654a07ef3a0164cccf07624b188f7f3f8797f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBEW-back-compare.jpg",
+   "bytes": 51536,
+   "sha256": "8142410a08ebbf69b58ddc045cbe3322ae82512cb88c7854124d44f40ead0b29",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBEW-front-compare.jpg",
+   "bytes": 29850,
+   "sha256": "6baf909a6f024036cf92c02886d0f276ea751159c2010756e521d4159c987559",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBEW-oblique-compare.jpg",
+   "bytes": 33109,
+   "sha256": "53e21a1f77e8e3577fc14f9bbbe225c401ed2d9027c7328a70c7c466793a4705",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/75QNED8MBEW-side-compare.jpg",
+   "bytes": 24913,
+   "sha256": "c16eda189d76ec9ff7c946d5e0f6f6a04dd5089dd6f2bf2e78407dd693a17399",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5054,
+   "sha256": "331067223935bd0e0131ff141529d1a379f77cf2eeaa88702cf1b7051a33a312",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-TV-LCD-STD-75-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}
