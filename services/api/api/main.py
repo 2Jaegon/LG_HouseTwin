@@ -1025,6 +1025,7 @@ class CandSpecIn(BaseModel):
     pantry: bool = False
     dropped: list[Literal["dishwasher"]] = Field(default_factory=list)
     aisle_mm: Optional[float] = None
+    scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
     reference: Optional[dict] = None
 
 
@@ -1042,6 +1043,22 @@ class CandsIn(BaseModel):
 @app.post("/api/projects/{pid}/assembly/candidates")
 def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
     return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None)
+
+
+class PlansIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    scope: Literal["kitchen", "wall"]
+    wall_id: str = Field(max_length=40)
+    skus: list[str] = Field(default_factory=list, max_length=12)
+
+
+@app.post("/api/projects/{pid}/assembly/plans")
+def assembly_plans(pid: str, body: PlansIn, s: Service = S):
+    """범위·벽·고른 가전으로 배치안 (저장 안 함). 미리보기·적용은 candidates/preview·apply에 카드의 spec·apps를 그대로."""
+    try:
+        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus)
+    except KeyError:
+        raise HTTPException(404, f"벽 없음: {body.wall_id}")
 
 
 @app.post("/api/projects/{pid}/assembly/candidates/preview")

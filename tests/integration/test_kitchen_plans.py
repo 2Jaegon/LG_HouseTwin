@@ -1,0 +1,144 @@
+"""범위 → 벽 → 가전 여러 개 → 배치안 → 적용 (벽면 맞춤가구 흐름, docs/builtin-layout/PROGRESS.md 2026-12-03).
+
+- 주방 전체: 고른 벽을 꼭 쓰고, 같은 주방(그린 주방 영역, 없으면 이어진 벽)의 다른 벽도 쓴다.
+- 벽 한 면: 고른 벽만. 다른 벽의 장·물건은 적용 전후 그대로. 싱크대를 억지로 넣지 않는다.
+- 고른 가전은 모든 배치안에 다 들어간다. 못 넣으면 어느 모델이 왜 안 되는지 알려 주고, 일부만 넣은 안은 따로 둔다.
+- 식기세척기·인덕션 두 번째 모델은 목록에 남기되 '한 주방에 1대만'으로 배치하지 않는다.
+- 다른 벽에 이미 장이 있으면 그 벽을 안 쓰는 안과 바꾸는 안을 둘 다 보여 준다 (바꾸는 안은 무엇을 바꾸는지 적는다).
+"""
+import importlib.util
+from pathlib import Path
+
+import pytest
+from api import main
+from core.service import Service
+from fastapi.testclient import TestClient
+
+_spec = importlib.util.spec_from_file_location("spaces_builtin", Path(__file__).with_name("test_spaces_builtin.py"))
+_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+SPACES = _mod.SPACES
+
+FRIDGE, KIMCHI, DW, DW2, COOK = "G646MEE021", "Z386MEE221", "DUB61TBE", "DUE1BGLE", "BEI3HRBLE"
+
+
+@pytest.fixture
+def env(tmp_path):
+    svc = Service(storage=tmp_path / "st")
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+
+    def home(name):
+        return svc.create_project_from_plan(b"x", f"{name}.png", name=name, reader=lambda *a, plan=SPACES[name]: plan)["project_id"]
+    yield c, home
+    main.app.dependency_overrides.clear()
+
+
+def plans(c, pid, scope, wall, skus):
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": scope, "wall_id": wall, "skus": skus})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def skus_of(apps):
+    return sorted([f["sku"] for f in apps.get("fridges") or []] + [apps[k]["sku"] for k in ("dishwasher", "cooktop") if apps.get(k)])
+
+
+def apply(c, pid, cand):
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def by_wall(c, pid):
+    ss = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    return {r["wall_id"]: r for r in ss.get("cab_runs") or []}, ss
+
+
+def test_kitchen_scope_uses_every_picked_sku_and_the_picked_wall(env):
+    c, home = env
+    pid = home("mid")
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    assert r["candidates"], r
+    for cand in r["candidates"]:
+        assert skus_of(cand["apps"]) == sorted([FRIDGE, DW, COOK])  # 고른 세 모델이 다 들어간다
+        assert "w1" in [w["wall_id"] for w in cand["walls"]]  # 고른 벽이 시작점
+        assert not cand["unplaced"]
+    assert {len(x["walls"]) for x in r["candidates"]} - {1}, "주방 전체에서는 다른 벽도 쓰는 안이 있어야 한다"
+
+
+def test_wall_scope_stays_on_the_wall_and_keeps_other_walls(env):
+    c, home = env
+    pid = home("mid")
+    first = plans(c, pid, "wall", "w3", [FRIDGE])  # 다른 벽에 먼저 냉장고장을 만들어 둔다
+    apply(c, pid, first["candidates"][0])
+    before, _ = by_wall(c, pid)
+
+    r = plans(c, pid, "wall", "w1", [FRIDGE, DW, COOK])
+    assert r["candidates"], r
+    for cand in r["candidates"]:
+        assert [w["wall_id"] for w in cand["walls"]] == ["w1"]
+        assert all("sink" not in w["roles"] for w in cand["walls"])  # 이 벽에 싱크대를 억지로 넣지 않는다
+        assert skus_of(cand["apps"]) == sorted([FRIDGE, DW, COOK])
+    pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": r["candidates"][0]["spec"], "apps": r["candidates"][0]["apps"]}).json()
+    assert pv["ok"]
+    assert by_wall(c, pid)[0] == before  # 미리보기는 저장하지 않는다
+    apply(c, pid, r["candidates"][0])
+    after, ss = by_wall(c, pid)
+    assert after["w3"] == before["w3"]  # 고르지 않은 벽의 세트는 그대로
+    assert ss["kitchen"]["scope"] == "wall"
+    got = {a["sku"] for run in ss["kitchen_assembly"]["runs"] if run["wall_id"] == "w1"
+           for a in ([*run["apps"]["fridges"], run["apps"]["dishwasher"], run["apps"]["cooktop"]]) if a}
+    assert got == {FRIDGE, DW, COOK}  # 저장된 설계안에도 세 모델 그대로
+    st = c.get(f"/api/projects/{pid}/runs/{after['w1']['run_id']}").json()
+    assert not any(i["id"] == "sink" for i in st["required"]["missing"])  # 벽 한 면에서는 '필수 싱크대'를 묻지 않는다
+
+
+def test_wall_too_short_names_the_model_and_does_not_move_it(env):
+    c, home = env
+    pid = home("tiny")
+    r = plans(c, pid, "wall", "w2", [FRIDGE, KIMCHI, DW, COOK])  # 1.8 m 벽에 넷은 안 들어간다
+    assert r["candidates"] == []
+    assert r["note"]
+    for cand in r["partial"]:
+        assert [w["wall_id"] for w in cand["walls"]] == ["w2"]  # 다른 벽으로 몰래 옮기지 않는다
+        assert cand["unplaced"] and all(u["sku"] and u["why"] for u in cand["unplaced"])
+        placed = set(skus_of(cand["apps"]))
+        assert placed | {u["sku"] for u in cand["unplaced"]} == {FRIDGE, KIMCHI, DW, COOK}  # 빠진 것은 빠졌다고 적는다
+
+
+def test_second_dishwasher_is_listed_not_placed(env):
+    c, home = env
+    pid = home("mid")
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, DW2, COOK])
+    assert [x["sku"] for x in r["not_placed"]] == [DW2]
+    assert "1대" in r["not_placed"][0]["why"]
+    assert all(skus_of(x["apps"]) == sorted([FRIDGE, DW, COOK]) for x in r["candidates"])
+
+
+def test_kitchen_zone_limits_walls(env):
+    c, home = env
+    pid = home("mid")
+    # 주방 영역: 아래 벽(w1)과 오른쪽 벽(w2)에만 닿는 모서리 쪽
+    z = c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": [[1.0, 0.0], [3.8, 0.0], [3.8, 2.0], [1.0, 2.0]]})
+    assert z.status_code in (200, 201), z.text
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    assert set(r["walls_allowed"]) == {"w1", "w2"}
+    assert r["candidates"]
+    assert all({w["wall_id"] for w in x["walls"]} <= {"w1", "w2"} for x in r["candidates"])
+
+
+def test_existing_run_on_other_wall_gives_keep_and_replace_options(env):
+    c, home = env
+    pid = home("mid")
+    apply(c, pid, plans(c, pid, "wall", "w2", [KIMCHI])["candidates"][0])
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    keeps = [x for x in r["candidates"] if not x["replaces"]]
+    repl = [x for x in r["candidates"] if x["replaces"]]
+    assert keeps and repl, [(x["layout"], [w["wall_id"] for w in x["walls"]], x["replaces"]) for x in r["candidates"]]
+    assert all("w2" not in [w["wall_id"] for w in x["walls"]] for x in keeps)
+    assert all(x["replaces"][0]["wall_id"] == "w2" and x["replaces"][0]["label"] for x in repl)
+    before, _ = by_wall(c, pid)
+    apply(c, pid, keeps[0])
+    after, _ = by_wall(c, pid)
+    assert after["w2"] == before["w2"]  # 안 쓰는 안을 적용하면 기존 벽 세트는 그대로

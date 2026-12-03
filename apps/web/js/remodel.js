@@ -878,9 +878,10 @@ export async function customer(pid) {
   // 브라우저 점검(tests/e2e)용: 지금 화면 장면과 고르기
   window.__lgbScene = () => project?.scene_state.placements || [];
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
+  window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
-  const endRun = () => { runEd = null; realState = null; studio.classList.remove("run-on"); setHint(); syncUndo(); };
+  const endRun = () => { runEd = null; realState = null; viewer.markWall(null); studio.classList.remove("run-on"); setHint(); syncUndo(); };
   const openRun = (start = {}) => {
     if (!cabPresets || !project || !room) { toast("맞춤가구 목록을 아직 못 불러왔어요", true); return; }
     if (runEd) runEd.cancel();
@@ -913,6 +914,10 @@ export async function customer(pid) {
       }),
       wallPick: (on) => { viewer.setWallPick(on, "hover"); setHint(on ? "3D에서 맞춤가구를 만들 벽을 눌러 주세요" : undefined); },
       lookWall: (wid) => { const w = room.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
+      markWall: (wid) => { const w = wid && room.walls.find((q) => q.wall_id === wid); viewer.markWall(w ? { start: w.start, end: w.end } : null); },
+      // 배치안에 넣을 가전 고르기: 빌트인·빌트인 핏, 판매 중, 치수 있는 모델 (색은 카탈로그 cmf 값 그대로)
+      planProducts: (cats) => catalog.filter((p) => cats.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w)
+        .map((p) => ({ sku: p.sku, name: p.name, category: p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
       look: (xz) => viewer.lookAt(xz),
       onHist: () => syncUndo(),
     }, start);

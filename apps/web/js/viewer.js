@@ -1195,6 +1195,11 @@ export function makeViewer(el, handlers = {}) {
   tapeG.visible = false;
   scene.add(tapeG);
   const tapeMat = new THREE.MeshBasicMaterial({ color: "#1f1f1f", depthTest: false, transparent: true });
+  // 고른 벽 표시 (맞춤가구 배치안: 범위 → 벽): 벽 발치에 굵은 띠. 장면·저장과 상관없는 표시만
+  const wallMarkG = new THREE.Group();
+  wallMarkG.visible = false;
+  scene.add(wallMarkG);
+  const wallMarkMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.85 });
   // 도면과 다른 벽: 3D 벽을 붉게, 빠진 벽은 바닥에 붉은 선
   const flagG = new THREE.Group();
   flagG.visible = false;
@@ -2101,6 +2106,20 @@ export function makeViewer(el, handlers = {}) {
       tapeG.rotation.y = -Math.atan2(bz - az, bx - ax);
     },
     tapeShown: () => tapeG.visible,
+    /** 고른 벽 표시. seg = {start: [x, z], end: [x, z]}, 없으면 지운다 */
+    markWall(seg) {
+      wallMarkG.children.forEach((c) => c.geometry.dispose());
+      wallMarkG.clear();
+      wallMarkG.visible = !!seg;
+      if (!seg) return;
+      const [ax, az] = seg.start, [bx, bz] = seg.end, len = Math.hypot(bx - ax, bz - az);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.02, 0.12), wallMarkMat);
+      m.renderOrder = 51;
+      m.raycast = () => {};
+      wallMarkG.add(m);
+      wallMarkG.position.set((ax + bx) / 2, 0.03, (az + bz) / 2);
+      wallMarkG.rotation.y = -Math.atan2(bz - az, bx - ax);
+    },
     /** 도면과 다른 벽 강조: id = 3D 벽 id(그 벽을 붉게), line = [[x, z], [x, z]](빠진 벽 자리를 바닥에 붉은 선으로). 둘 다 없으면 지운다 */
     flagWall(id, line) {
       flagLast = [id, line];

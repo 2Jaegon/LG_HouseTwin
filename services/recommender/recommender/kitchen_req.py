@@ -4,14 +4,15 @@
 - full: 주방 전체 설계. 싱크대가 필수.
 - edit: 기존 주방 수정. 다른 벽·아일랜드의 기존 싱크대를 유지한다고 확인하면(keep_sink) 싱크대는 완료.
 - fridge: 냉장고장만 편집. 싱크대를 묻지 않는다.
+- wall: 벽 한 면 꾸미기. 싱크대를 묻지 않고, 고른 가전의 자리(조건부 필수)만 본다.
 조건부 필수: 그 가전을 고르거나 놓았을 때만 (인덕션 → 타공 하부장, 식기세척기 → 식기세척기 자리).
 선택: 팬트리·유리장·냉장고 위 수납장. 상단 목록에는 올리지 않는다.
 상태: missing(안 놓음) · placed(배치됨) · checked(설치 조건 확인됨, 공식 판정 적합) · kept(기존 것 유지).
 """
 from __future__ import annotations
 
-SCOPES = ("full", "edit", "fridge")
-SCOPE_KO = {"full": "주방 전체 설계", "edit": "기존 주방 수정", "fridge": "냉장고장만"}
+SCOPES = ("full", "edit", "fridge", "wall")
+SCOPE_KO = {"full": "주방 전체 꾸미기", "edit": "기존 주방 수정", "fridge": "냉장고장만", "wall": "벽 한 면 꾸미기"}
 
 ITEMS = (
     {"id": "sink", "label": "싱크대", "need": "required", "preset": "sink_800", "match": {"kinds": ("sink",)}},
@@ -39,7 +40,7 @@ def status(scope: str, keep_sink: bool, cabs: list[dict], categories: list[str])
     items = []
     for it in ITEMS:
         need = it["need"]
-        if it["id"] == "sink" and scope == "fridge":
+        if it["id"] == "sink" and scope in ("fridge", "wall"):
             continue
         if need == "conditional" and (scope == "fridge" or it["when"] not in chosen):
             continue

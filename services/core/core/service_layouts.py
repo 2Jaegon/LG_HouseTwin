@@ -146,9 +146,11 @@ class LayoutMixin:
         return {"placement_id": "asm_island", "w": ln, "d": d, "aisle_mm": _d("island_aisle_min"), "peninsula": True}
 
     def _try_spec(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict, dict | None]:
-        """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다."""
+        """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
+        spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
         q = copy.deepcopy(p0)
-        self._asm_clear(q)  # 지금 설계안(이전 조합)은 새 조합으로 바뀌니 빼고 본다. 손으로 만든 세트·가구는 그대로
+        if not spec.get("scope"):
+            self._asm_clear(q)  # 지금 설계안(이전 조합)은 새 조합으로 바뀌니 빼고 본다. 손으로 만든 세트·가구는 그대로
         plans, reps = [], []
         for w in spec["walls"]:
             fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve") if w.get(k) is not None}
@@ -319,6 +321,8 @@ class LayoutMixin:
             return {"ok": False, "issues": [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]]}
         if not commit:
             return {"ok": True, "preview": True, "spec": spec, "scene_state": q["scene_state"]}
+        if spec.get("scope"):  # 범위를 같이 저장한다: 벽 한 면이면 '필수 싱크대'를 묻지 않는다
+            q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
         self._renumber(q)
         self._asm_remember(p0, q)  # 조합 적용도 되돌릴 수 있게
         p0["scene_state"] = q["scene_state"]
