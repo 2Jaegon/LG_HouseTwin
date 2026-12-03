@@ -1,6 +1,7 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v156"; // 김치냉장고 20개·광파오븐 14개 새 전달본 모델, 문·서랍·트레이 열기
+const VERSION = "lgb-shell-v157"; // 김치냉장고·광파오븐 새 전달본 모델 + 배치안 만들기 복구(Method Not Allowed)·조건 조정안
 const SHELL = [
+  "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./app.js", "./manifest.webmanifest",
   "./js/core.js", "./js/viewer.js", "./js/room3d.js", "./js/plan.js", "./js/pages.js", "./js/remodel.js", "./js/install.js", "./js/finishes.js", "./js/account.js", "./js/josa.js", "./js/options.js", "./js/filters.js", "./js/measure.js", "./js/guide.js", "./js/tour.js", "./js/combos.js", "./js/hauni.js", "./js/kitchenplan.js", "./js/snap.js", "./js/collide.js", "./js/gapnote.js", "./js/energy.js", "./js/surface.js", "./js/cabinet.js", "./js/cabinet3d.js", "./js/kitchen.js", "./js/wallrun.js", "./js/homecombos.js", "./js/planflow.js", "./js/wallbuild.js", "./js/baycard.js", "./js/hoodcard.js", "./js/planfit.js", "./js/planmath.js", "./js/plandiff.js", "./js/homeinfo.js", "./js/rigs/handoff.js", "./js/rigs/g646.js", "./js/rigs/g646-kinematics.mjs", "./js/rigs/m876.js", "./js/rigs/p606.js", "./js/rigs/a202.js", "./js/rigs/b053.js", "./js/rigs/b053-b053w14.js", "./js/rigs/b103.js", "./js/rigs/t876.js", "./js/rigs/d646.js", "./js/rigs/g031.js", "./js/rigs/selected.js", "./js/rigs/dishwasher.js", "./js/rigs/kimchi.js", "./js/rigs/kimchi-controller.js", "./js/rigs/oven.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon.svg",

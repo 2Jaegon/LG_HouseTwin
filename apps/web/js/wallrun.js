@@ -3,7 +3,8 @@
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, setScope, setWall } from "./planflow.js";
+import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, samePlanRequest, setScope, setWall } from "./planflow.js";
+import { requestPlans } from "./planclient.js";
 import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
 
 const TIERS = ["base", "wall"];
@@ -498,29 +499,35 @@ export function openRunEditor(mount, ctx, start = {}) {
     const fs = st.flow;
     if (!fs?.skus.length || !fs.scope || !fs.wall_id || fs.busy) return;
     flowOff();
+    const seq = fs.requestSeq = (fs.requestSeq || 0) + 1;
     fs.busy = true; fs.error = null; render();
     const req = planRequest(fs);
     try {
-      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/plans`, { method: "POST", body: JSON.stringify(req) });
-      if (st.flow !== fs || fs.scope !== req.scope || fs.wall_id !== req.wall_id || JSON.stringify(fs.skus) !== JSON.stringify(req.skus)) return;
+      const r = await requestPlans(ctx.api, ctx.pid, req, { product: sku => ({ ...flowH.product(sku), category: ctx.category(sku) }) });
+      if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       fs.plans = r;
       console.info("[배치안]", req, `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded); // 개발 로그: 막힌 까닭
-    } catch (e) { fs.error = `배치안을 만들지 못했어요: ${e.message || e}`; }
-    finally { fs.busy = false; render(); }
+    } catch (e) {
+      if (st.flow === fs && fs.requestSeq === seq) fs.error = [401, 403].includes(e.status)
+        ? "집 정보를 볼 수 있는 로그인·공유 권한을 확인해 주세요" : `선택 조건을 확인해 주세요: ${e.message || e}`;
+    }
+    finally { if (fs.requestSeq === seq) fs.busy = false; render(); }
   };
   const flowPreview = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
-    if (!c || fs.busy) return;
+    if (!c || fs.busy || c.can_preview === false) return;
     if (fs.previewId === id) return;
+    const seq = fs.requestSeq, req = planRequest(fs);
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
+      if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       if (!r.ok) { ctx.toast((r.issues || [])[0]?.label || "이 배치안은 지금 미리 볼 수 없어요", true); return; }
       fs.previewId = id; ctx.preview(r.scene_state); render();
     } catch (e) { ctx.toast(e.message, true); }
   };
   const flowApply = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
-    if (!c) return;
+    if (!c || c.can_apply === false || fs.busy || fs.previewId !== id) return;
     st.busy = true;
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
