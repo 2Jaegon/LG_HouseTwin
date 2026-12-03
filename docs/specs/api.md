@@ -147,3 +147,18 @@ products: {
 - `POST /api/projects/{pid}/addons/{id}/apply` → 지금 상태로 다시 계산한 자리에 놓고 장면을 돌려준다 (`added`: 새 배치 id들).
 - `POST /api/projects/{pid}/assist`에 `budget`(원)을 주면 생활에 맞는 가전을 그 합계 안에서 고른다. 응답 `extras` = 함께 보면 좋은 가전.
 - 조합 항목에 `base_m`(올려 둔 높이)이 들어간다. 화면은 조합마다 `viewer.previewShot()`으로 놓아 본 모습을 찍어 1·2·3번 카드에 붙인다.
+
+## 우리 집 정보 · 보유 가전 · 설비 핀 (2026-12-03, `docs/specs/utility-pins.md`)
+
+| 메서드 | 경로 | 하는 일 |
+| --- | --- | --- |
+| GET | `/api/projects/{pid}/home` | `{pending, profile, owned, pins, suggestions}`. 예전 집은 빈 값(아직 모름) |
+| PUT | `/api/projects/{pid}/home/profile` | 온보딩 답 저장 `{people, owned[{category, sku?}], planned[...], remodel, spaces{kitchen{on, sink, utility}, living, veranda, other}}`. 모르는 값은 422 |
+| POST | `/api/projects/{pid}/home/skip` | 온보딩 건너뛰기 (모두 아직 모름) |
+| PATCH | `/api/projects/{pid}/owned/{id}` | `{place{center_xz, yaw_rad, wall_id?, precision, approx_label?, source} \| null, plan_place?, keep?}` → `{item}` |
+| POST | `/api/projects/{pid}/pins` | `{kind, status, source, xz, wall_id?, height_m?, route{length_m}?, conn_checked?, for_id?, from_pin?}` → `{pin}` |
+| PATCH | `/api/projects/{pid}/pins/{id}` | 옮기기·높이·경로·연결 조건 확인. 상태는 estimated→existing(`confirm: true`)만 |
+| DELETE | `/api/projects/{pid}/pins/{id}` | 이설 후보가 남아 있으면 422 |
+| GET | `/api/projects/{pid}/utility-check` | 놓은 LG 제품마다 `{placement_id, verdict, headline, utility{items, summary, plan_kind, work_ko, missing}, default_hidden, owned_moves}` + `owned_unlocated` |
+
+`POST /assembly/plans` 응답에 `work_plans`(기본 추천에서 뺀 공사 필요 안)와 `blocked_by_owned`가 더해졌다.

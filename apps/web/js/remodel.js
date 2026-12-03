@@ -17,10 +17,11 @@ import { planView, placedSvg } from "./plan.js";
 import { renderPlanDiff } from "./plandiff.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
 import { openPlanFit } from "./planfit.js";
+import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, wireUtilityOrder } from "./homeinfo.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
-import { fitCardHtml, VERDICT_LABEL, INSTALL_NOTE } from "./guide.js";
+import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesQuery, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
@@ -127,6 +128,8 @@ export async function customer(pid) {
           <button class="furn-btn combo-btn" id="comboBtn" aria-expanded="false" aria-controls="comboPop" title="가전과 목표 가격을 고르면 이 집에 맞춘 조합을 놓아 봐요">추천 배치</button>
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
+          <button class="furn-btn" id="pinBtn" title="도면에 콘센트·급수·배수와 지금 쓰는 가전 자리를 표시해요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>설비·기존 가전</button>
+          <button class="furn-btn" id="homeBtn" title="가구 인원·가진 가전·공간별 공사 계획을 다시 고쳐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-5h6v5"/></svg>우리 집 정보</button>
           <span class="spacer"></span>
           <div class="icon-row" role="group" aria-label="되돌리기">
             <button class="icon-btn" id="undo" disabled aria-label="되돌리기" title="되돌리기 (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -649,6 +652,7 @@ export async function customer(pid) {
   if (VIEWS.includes(saved.view) && saved.view !== "3d") setView(saved.view, restoredCam);
   const svg = document.getElementById("plan");
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
+  let homeInfo = null, onbShown = false, tourLater = null; // 우리 집 정보 (온보딩·보유 가전·설비 핀)
   let tabletop = () => false; // 카탈로그를 받은 뒤 채운다
   let mountOf = () => null;   // 설치 방식: wall(벽에 건다) · flush(뒷면을 벽에) · builtin(벽이나 장에). 서버가 정한다
   let slotOf = () => false;   // 하부장·키큰장 칸에 끼워 넣는 빌트인인지 (서버가 정한다)
@@ -2717,8 +2721,9 @@ export async function customer(pid) {
     const sum = known.reduce((a, b) => a + b, 0);
     orderSheet.innerHTML = `
       <div class="order-head"><h2>구매 및 설치 신청</h2><button class="ghost small" id="orderClose">닫기</button></div>
-      ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${bad ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>` : " · 모두 설치할 수 있는 자리예요"}</p>
-      <p class="hint-sm">${INSTALL_NOTE}</p>
+      ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${bad ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>` : ""}</p>
+      <p class="hint-sm">제품마다 공간 판정과 전원·급배수 판정을 따로 보여 드려요. 눌러서 남은 확인 항목을 볼 수 있어요.</p>
+      <div id="ucBox"><p class="hint-sm">연결 조건을 확인하는 중…</p></div>
       <ul class="order-list">${pls.map((x) => { const p = prodOf(x.sku) || { name: x.sku }; return `<li class="${x.verdict === "no_fit" ? "nofit" : ""}">
         <i class="dot" style="background:${esc(x.hex || "#fff")}"></i>
         <span class="nm">${esc(p.name)}<small>${esc(x.sku)}${x.color ? ` · ${esc(x.color)}` : ""}</small></span>
@@ -2726,10 +2731,16 @@ export async function customer(pid) {
         ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
         ${p.source_url && !p.demo_only ? `<a class="btn ghost small" href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
       ${known.length ? `<p class="order-all"><span>합계 (판매가)</span><b>${sum.toLocaleString("ko-KR")}원</b></p>${cartHtml(cartOf(pls.map((x) => ({ sku: x.sku, price: priceOf(x), b: prodOf(x.sku)?.benefit, cat: prodOf(x.sku)?.category })), benefitMeta, payPref), benefitMeta, { full: true })}` : ""}
-      <p class="order-note">구매는 LGE.COM 제품 페이지에서 하고, 설치는 방문 신청을 하면 기사가 실측한 뒤 진행해요. 전원·배관 위치도 그때 확인해요.</p>
+      <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
       <div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum">아직 놓은 제품이 없어요.</p><p class="order-note">왼쪽 목록에서 제품을 골라 3D에 놓으면, 설치할 수 있는 자리인지 검사한 결과와 함께 신청할 수 있어요.</p>`}`;
     orderSheet.hidden = false;
+    const ucBox = document.getElementById("ucBox");
+    if (ucBox) api(`/api/projects/${pid}/utility-check`).then((chk) => {
+      if (!ucBox.isConnected) return;
+      ucBox.innerHTML = utilityOrderHtml(chk, nameOf);
+      wireUtilityOrder(ucBox, chk, nameOf);
+    }).catch((e) => { if (ucBox.isConnected) ucBox.innerHTML = `<p class="hint-sm bad">연결 조건을 못 불러왔어요: ${esc(e.message)}</p>`; });
     // 방문 설치 신청: 놓은 제품과 설치 전 확인 목록을 그대로 기사에게 넘긴다
     const irBox = document.getElementById("irBox");
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));
@@ -2744,6 +2755,16 @@ export async function customer(pid) {
   };
   orderSheet.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeOrder(); } });
   document.getElementById("orderBtn").onclick = openOrder;
+  // ---- 우리 집 정보 · 설비·기존 가전 ----
+  const openOnb = guard(async () => {
+    const home = homeInfo || await api(`/api/projects/${pid}/home`);
+    openOnboarding({ pid, home, catalog, onDone: () => { refresh(true); if (tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); } } });
+  });
+  document.getElementById("homeBtn").onclick = openOnb;
+  document.getElementById("pinBtn").onclick = () => {
+    if (!room) return;
+    openHomePanel({ pid, room, placements: project.scene_state.placements, onChange: () => refresh(true) });
+  };
   document.getElementById("orderMini").onclick = openOrder;
 
   // 놓은 제품 하나를 골라 3D 시점을 그 자리로 (목록·체크리스트·도면에서 누를 때)
@@ -2784,7 +2805,7 @@ export async function customer(pid) {
     const bad = pls.filter((x) => x.verdict === "no_fit");
     const need = checkHtml(pls);
     box.innerHTML = (!bad.length
-      ? (need ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>모두 설치할 수 있는 자리예요</b><small>전원·배관은 설치 기사가 방문해서 확인해요</small></span></p>`)
+      ? (need ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>설치하기 어려운 자리는 없어요</b><small>조건부 항목과 전원·급배수 연결 조건은 '구매 및 설치 신청'에서 제품별로 봐요</small></span></p>`)
       : `<p class="chk-head"><span class="mk bad" aria-hidden="true">✕</span><b>설치하기 어려운 제품 ${bad.length}개</b></p>
         <ul class="chk-list">${bad.map((x) => { const r = badReasons(x)[0]; return `<li><button data-chk="${esc(x.placement_id)}">
           <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "이 자리에는 안 들어가요")}</span>
@@ -3745,11 +3766,14 @@ export async function customer(pid) {
     const v = (await api(`/api/projects/${pid}/version`)).version;
     if (!force && v === version) return;
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
-      api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} }))]);
+      api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null)]);
     if (seen !== editSeq) return; // 저장이 끝나면 다시 읽는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
-    [project, room, zones, ROOMS] = got;
+    [project, room, zones, ROOMS, homeInfo] = got;
+    viewer.setHomeMarks(homeMarks(homeInfo));
+    // 새 집을 만든 직후 한 번: 가구 인원 → 보유 가전 → 구매 예정 → 공사 계획 → 꾸밀 공간 → 공간별 질문
+    if (homeInfo?.pending && !onbShown) { onbShown = true; setTimeout(() => openOnb(), 300); }
     if (selPl && !project.scene_state.placements.some((q) => q.placement_id === selPl)) selPl = null;
     const n = project.scene_state.placements.length;
     document.getElementById("sub").textContent = n ? `놓은 제품 ${n}개` : "제품을 골라 우리 집에 놓아 보세요";
@@ -3844,7 +3868,7 @@ export async function customer(pid) {
     startTour(steps, { face: BOT_SVG });
   };
   document.getElementById("tourBtn").onclick = runTour;
-  if (project && !tourSeen()) setTimeout(runTour, 600);
+  if (project && !tourSeen()) { if (homeInfo?.pending) tourLater = runTour; else setTimeout(runTour, 600); }
   // 채팅(Claude·Codex) 쪽 변경을 2초마다 확인
   const timer = setInterval(() => refresh().catch(() => {}), 2000);
   cleanup.push(() => clearInterval(timer));

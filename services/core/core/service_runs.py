@@ -18,6 +18,7 @@ from recommender.runs import (TIERS, WALL_GAP_MM, align_counter, band, fit_spots
                               to_s)
 
 from .decor import PREFIX
+from .service_home import CAT_KO
 
 WALL_SOURCE_KO = {"technician": "실측", "customer": "실측", "floorplan": "도면", "reference": "한 벽 실측으로 보정"}
 # 가전 매입부·싱크의 전기·급배수·방열: 도면·스캔으로는 알 수 없으니 확정으로 보이지 않게 한다
@@ -289,7 +290,8 @@ class RunMixin:
     def _wall_things(self, p: dict, fr: dict, lay: dict, skip: set) -> list[dict]:
         """이 벽 앞에 놓인 것(세트 밖): 냉장고·다른 장·가구. 정면도에 그대로 보여 주고 빈 자리에서 뺀다."""
         out = []
-        for y in p["scene_state"]["placements"]:
+        # '현재 위치 유지'로 찍은 보유 가전도 그 자리를 차지한다 (배치안이 옮기거나 덮지 않게)
+        for y in p["scene_state"]["placements"] + self._owned_obstacles(p):
             if y["placement_id"] in skip or not y.get("size_m") or y.get("sku") in ("decor:window", "decor:door", "decor:rug"):
                 continue
             sc, off = to_s(fr, y["center_xz"])
@@ -298,6 +300,11 @@ class RunMixin:
             if turn > math.pi / 4 and turn < 3 * math.pi / 4:
                 w, d = d, w
             if off - d / 2 > NEAR_WALL_MM or off < 0 or sc + w / 2 < 0 or sc - w / 2 > lay["length_mm"]:
+                continue
+            if y.get("owned"):
+                out.append({"id": y["placement_id"], "sku": y["sku"], "label": f"기존 {CAT_KO.get(y['sku'][6:], '가전')} (그대로 둠)",
+                            "s0": round(sc - w / 2, 1), "s1": round(sc + w / 2, 1), "y0": 0, "y1": round(h),
+                            "front_mm": round(off + d / 2, 1), "kind": "thing", "in_cab": None})
                 continue
             cat = None if str(y["sku"]).startswith(PREFIX) else self._cat(y["sku"])
             y0 = round((y.get("base_m") or 0) * 1000)
