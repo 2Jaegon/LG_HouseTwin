@@ -1,4 +1,4 @@
-﻿"""도면 읽기 결과가 치수선 숫자와 얼마나 맞는지 잰다.
+"""도면 읽기 결과가 치수선 숫자와 얼마나 맞는지 잰다.
 usage: uv run python bench_dims.py <image> <truth.json> <runs> [mode]
 truth.json: {"xs": [치수선 눈금 x(mm)], "ys": [...], "W": 전체 가로, "H": 전체 세로}
 mode: base(지금 방식) | dims(치수선 맞춤)
