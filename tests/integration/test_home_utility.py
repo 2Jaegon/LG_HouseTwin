@@ -198,13 +198,18 @@ def test_unlocated_owned_kitchen_appliance_warns_plans(env):
     assert chk["owned_unlocated"] and chk["owned_unlocated"][0]["category"] == "refrigerator"
 
 
-def test_plans_overlapping_kept_fridge_are_left_out(env):
+def test_wall_plan_leaves_kept_fridge_spot_empty(env):
     c, home, _ = env
     pid = home()
-    _own_fridge(c, pid)  # 고른 벽 한가운데에 '유지' 냉장고
+    own, at, _ = _own_fridge(c, pid)  # 고른 벽 한가운데에 '유지' 냉장고
     r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "wall", "wall_id": "w1", "skus": [DW]}).json()
-    assert not r["candidates"]
-    assert r["blocked_by_owned"] or any("겹쳐" in (e["why"] or "") for e in r["excluded"]) or "겹" in (r["note"] or ""), r
+    cands = r["candidates"] or r["partial"]
+    assert cands, r
+    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cands[0]["spec"], "apps": cands[0]["apps"]})
+    assert res.status_code == 200, res.text
+    assert get_home(c, pid)["owned"][0]["place"]["center_xz"] == at
+    for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]:
+        assert not any(q.get("ref") == own["id"] and q["verdict"] == "no_fit" for q in x.get("reasons") or []), x["sku"]  # 붙어 있는 건(tight) 괜찮다
 
 
 def test_kept_owned_fridge_is_not_moved_by_kitchen_plan(env):

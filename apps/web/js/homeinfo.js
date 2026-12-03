@@ -245,7 +245,8 @@ export function openHomePanel({ pid, room, placements, onChange }) {
         </aside></div></div>`;
     const svg = el.querySelector("#hpPlan");
     const pv = planView(svg, room, { placements, overlay: "" });
-    svg.querySelector("#overlay").innerHTML = overlay(pv.sw);
+    // 핀·보유 가전은 놓은 제품 위에 그린다 (밑에 깔리면 누를 수 없다)
+    svg.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
     svg.classList.toggle("placing", !!placing || tool !== "select");
     el.querySelector("#hpClose").onclick = close;
     el.querySelectorAll("[data-tool]").forEach((b) => (b.onclick = () => { tool = b.dataset.tool; placing = null; render(); }));
