@@ -1,0 +1,33 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+  "actual_total_container_ids": 6,
+  "small_subset_ids": [],
+  "small_count": 0,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        145,
+        61
+      ]
+    },
+    {
+      "id": "print_lid_filter_0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        147,
+        111
+      ]
+    }
+  ],
+  "actual_print_count": 2,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

@@ -1857,7 +1857,7 @@
   "actual_physical_path_verified": false,
   "controller_source": "Serialized actual GLB clips; same clips used in viewer and conservative sweep",
   "asset": "web/K135LW123-interactive.glb",
-  "asset_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+  "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
   "clip_count": 1,
   "all_hidden_shapes_and_materials_estimated": true,
   "visualization_profile_parameters": {
@@ -1875,5 +1875,73 @@
     "up": "Z",
     "front": "-Y"
   },
-  "units_note": "Authored parts and anchors use CAD mm/Z-up/-Y-front. Serialized GLB clips, inspection shapes and renderer use m/Y-up/+Z-front."
+  "units_note": "Authored parts and anchors use CAD mm/Z-up/-Y-front. Serialized GLB clips, inspection shapes and renderer use m/Y-up/+Z-front.",
+  "small_container_count": 0,
+  "small_included_in_total": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "image": "large-m03.jpg",
+      "crop_px": [
+        683,
+        737,
+        822,
+        797
+      ],
+      "target": [
+        0.0,
+        -303.049975885443,
+        768.0000059604643,
+        137.46240915527326,
+        32.3999570846574
+      ],
+      "axis": "front",
+      "parent": null,
+      "label": "LG / modes / lock / status icons",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_controls.png",
+      "sha256": "60eae6920f9b774189368614e507fdc97684eb35f5cae5721d27b4836e29fbbb",
+      "source_sha256": "b97807f0f9193c83d161323c54a4a1fcaf28b8a397f556569ee8afe9effb4f2d",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675840/gallery/large-m03.jpg",
+      "pixels": [
+        139,
+        60
+      ],
+      "source_image_area_fraction": 0.0037066666666666667
+    },
+    {
+      "id": "print_lid_filter_0",
+      "image": "large-m03.jpg",
+      "crop_px": [
+        677,
+        314,
+        828,
+        431
+      ],
+      "target": [
+        0.0,
+        0.0,
+        841.2000059604643,
+        70.56,
+        66.64
+      ],
+      "axis": "underside",
+      "parent": "lid_1",
+      "label": "듀얼탈취",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_lid_filter_0.png",
+      "sha256": "1ed920d23e8fc65f1cee52d9f6893c83e08cabd0e3f9422676c151d08d6d6dd7",
+      "source_sha256": "b97807f0f9193c83d161323c54a4a1fcaf28b8a397f556569ee8afe9effb4f2d",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10675840/gallery/large-m03.jpg",
+      "pixels": [
+        151,
+        117
+      ],
+      "source_image_area_fraction": 0.007852
+    }
+  ]
 }

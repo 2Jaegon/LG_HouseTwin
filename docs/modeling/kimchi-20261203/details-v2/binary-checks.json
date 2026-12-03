@@ -1,0 +1,948 @@
+{
+  "models": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+      "actual_total_container_ids": 10,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "asset_sha256": "fb3b3f8a07d92e8e625c662c8d43766794c7f7e9824b9e3cb871114579e65b85",
+      "actual_total_container_ids": 10,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+      "actual_total_container_ids": 10,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "asset_sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6",
+      "actual_total_container_ids": 6,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "asset_sha256": "b989a1c702200faadbe5720a603932b5981fe90675d3f2a2aa2231618d8561f8",
+      "actual_total_container_ids": 2,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "asset_sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
+      "actual_total_container_ids": 2,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "asset_sha256": "2df08ca7d82525e4b2d8f82d484b28cb1f0bee137d5d69f60150a6ee8796f87c",
+      "actual_total_container_ids": 6,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "asset_sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
+      "actual_total_container_ids": 6,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "asset_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
+      "actual_total_container_ids": 6,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_fresh_filter",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            81,
+            23
+          ]
+        },
+        {
+          "id": "print_fresh_bin",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            44,
+            15
+          ]
+        },
+        {
+          "id": "print_cold_guard",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            42,
+            17
+          ]
+        },
+        {
+          "id": "print_door_cooling",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            247,
+            12
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "asset_sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+      "actual_total_container_ids": 4,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            393,
+            31
+          ]
+        },
+        {
+          "id": "print_cold_guard_0_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            62,
+            27
+          ]
+        },
+        {
+          "id": "print_cold_guard_0_1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            62,
+            27
+          ]
+        }
+      ],
+      "actual_print_count": 3,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+      "actual_total_container_ids": 8,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            345,
+            18
+          ]
+        },
+        {
+          "id": "print_cold_guard_0_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            59,
+            27
+          ]
+        },
+        {
+          "id": "print_cold_guard_1_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            59,
+            27
+          ]
+        },
+        {
+          "id": "print_cold_guard_0_1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            59,
+            27
+          ]
+        },
+        {
+          "id": "print_cold_guard_1_1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            59,
+            27
+          ]
+        }
+      ],
+      "actual_print_count": 5,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
+      "actual_total_container_ids": 9,
+      "small_subset_ids": [
+        "kimchi_well1_04",
+        "kimchi_well1_05"
+      ],
+      "small_count": 2,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            215,
+            59
+          ]
+        },
+        {
+          "id": "print_lid_filter_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            118,
+            149
+          ]
+        },
+        {
+          "id": "print_lid_filter_1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            119,
+            149
+          ]
+        }
+      ],
+      "actual_print_count": 3,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+      "actual_total_container_ids": 8,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            205,
+            55
+          ]
+        },
+        {
+          "id": "print_lid_filter_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            114,
+            139
+          ]
+        },
+        {
+          "id": "print_lid_filter_1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            114,
+            139
+          ]
+        }
+      ],
+      "actual_print_count": 3,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "asset_sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
+      "actual_total_container_ids": 16,
+      "small_subset_ids": [
+        "kimchi_upper_01",
+        "kimchi_upper_02",
+        "kimchi_upper_03",
+        "kimchi_upper_04",
+        "kimchi_upper_05",
+        "kimchi_upper_06",
+        "kimchi_upper_07",
+        "kimchi_upper_08"
+      ],
+      "small_count": 8,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            233,
+            50
+          ]
+        }
+      ],
+      "actual_print_count": 1,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+      "actual_total_container_ids": 9,
+      "small_subset_ids": [
+        "kimchi_well1_04",
+        "kimchi_well1_05"
+      ],
+      "small_count": 2,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            219,
+            58
+          ]
+        },
+        {
+          "id": "print_lid_filter_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            123,
+            145
+          ]
+        },
+        {
+          "id": "print_lid_filter_1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            122,
+            145
+          ]
+        }
+      ],
+      "actual_print_count": 3,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+      "actual_total_container_ids": 14,
+      "small_subset_ids": [
+        "kimchi_upper_01",
+        "kimchi_upper_02",
+        "kimchi_upper_03",
+        "kimchi_upper_04",
+        "kimchi_upper_05",
+        "kimchi_upper_06",
+        "kimchi_upper_07",
+        "kimchi_upper_08"
+      ],
+      "small_count": 8,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            228,
+            46
+          ]
+        },
+        {
+          "id": "print_airflow",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            117,
+            54
+          ]
+        },
+        {
+          "id": "print_fresh_bin0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            43,
+            14
+          ]
+        },
+        {
+          "id": "print_fresh_bin1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            45,
+            14
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+      "actual_total_container_ids": 6,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            145,
+            61
+          ]
+        },
+        {
+          "id": "print_lid_filter_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            147,
+            111
+          ]
+        }
+      ],
+      "actual_print_count": 2,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+      "actual_total_container_ids": 6,
+      "small_subset_ids": [],
+      "small_count": 0,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            139,
+            60
+          ]
+        },
+        {
+          "id": "print_lid_filter_0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            151,
+            117
+          ]
+        }
+      ],
+      "actual_print_count": 2,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "asset_sha256": "03e1afe13bd12aef4c3b26c7d99ccfac88b10479607c8f754b8d7db3c4111623",
+      "actual_total_container_ids": 14,
+      "small_subset_ids": [
+        "kimchi_upper_01",
+        "kimchi_upper_02",
+        "kimchi_upper_03",
+        "kimchi_upper_04",
+        "kimchi_upper_05",
+        "kimchi_upper_06",
+        "kimchi_upper_07",
+        "kimchi_upper_08"
+      ],
+      "small_count": 8,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            228,
+            46
+          ]
+        },
+        {
+          "id": "print_airflow",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            117,
+            54
+          ]
+        },
+        {
+          "id": "print_fresh_bin0",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            43,
+            14
+          ]
+        },
+        {
+          "id": "print_fresh_bin1",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            45,
+            14
+          ]
+        }
+      ],
+      "actual_print_count": 4,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "asset_sha256": "10a58cabd3d24ccfcb93a1a3ced519810047a8b9e9ab2d17c0784f4b36724aed",
+      "actual_total_container_ids": 12,
+      "small_subset_ids": [
+        "kimchi_upper_01",
+        "kimchi_upper_02",
+        "kimchi_upper_03",
+        "kimchi_upper_04"
+      ],
+      "small_count": 4,
+      "total_count_unchanged": true,
+      "all_existing_animation_samples_bitwise_equal": true,
+      "official_and_temporary_limits_unchanged": true,
+      "prints": [
+        {
+          "id": "print_controls",
+          "actual_embedded_PNG_matches_official_crop": true,
+          "print_surface_parent_verified": true,
+          "pixels": [
+            233,
+            50
+          ]
+        }
+      ],
+      "actual_print_count": 1,
+      "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+      "physical_installation": "needs_verification"
+    }
+  ],
+  "small_count": 32,
+  "print_count": 67,
+  "all_existing_animation_samples_bitwise_equal": true
+}

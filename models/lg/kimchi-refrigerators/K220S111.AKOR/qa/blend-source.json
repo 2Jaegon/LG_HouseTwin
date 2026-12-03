@@ -2,20 +2,32 @@
   "sku": "K220S111.AKOR",
   "actual_Blender_version": "5.3.0",
   "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\source\\v1\\K220S111-v1.blend",
-  "saved": "source\\v1\\K220S111-v1.blend",
+  "saved": "source/v2/K220S111-v2.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 19,
   "new_parts": 114,
   "actual_use": [
-    "material finishing",
-    "mesh continuation",
-    "cavity boolean cuts",
-    "separate part hierarchy",
-    "animation clips",
-    "actual GLB export"
+    "existing BLEND continuation",
+    "existing geometry retained",
+    "photo-sourced surface print materials",
+    "existing animation clips preserved",
+    "actual 3 GLB exports"
   ],
   "stage": "interior_motion_revision",
-  "source_sha256": "d8947422499b04410e20f083869bdff15fd08e3691b862f90367aab0a33a140f",
-  "scene_meshes": 137
+  "source_sha256": "7fb4541a68f24c4f84258eb7bc25040ce0809567d799bf5c832b95a650f4ce80",
+  "scene_meshes": 137,
+  "detail_revision": "v2",
+  "small_container_count": 0,
+  "total_container_count": 8,
+  "print_count": 3,
+  "packed_source_textures": true,
+  "removed_generic_print_markers": [
+    "ChestControlMark_0",
+    "ChestControlMark_1",
+    "ChestControlMark_2",
+    "ChestControlMark_3",
+    "ChestControlMark_4",
+    "ChestControlMark_5"
+  ]
 }

@@ -2,20 +2,35 @@
   "sku": "Z490MPSF11.AKOR",
   "actual_Blender_version": "5.3.0",
   "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z490MPSF11.AKOR\\source\\v1\\Z490MPSF11-v1.blend",
-  "saved": "source\\v1\\Z490MPSF11-v1.blend",
+  "saved": "source/v2/Z490MPSF11-v2.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 22,
   "new_parts": 215,
   "actual_use": [
-    "material finishing",
-    "mesh continuation",
-    "cavity boolean cuts",
-    "separate part hierarchy",
-    "animation clips",
-    "actual GLB export"
+    "existing BLEND continuation",
+    "existing geometry retained",
+    "photo-sourced surface print materials",
+    "existing animation clips preserved",
+    "actual 3 GLB exports"
   ],
   "stage": "interior_motion_revision",
-  "source_sha256": "dd64f0d3254162cb35151c2d1a2a621a43dc1a368341d4671682eee3ed495559",
-  "scene_meshes": 237
+  "source_sha256": "d4ef6319821004f3c312aa85b62d830296c9da40430f6f58d20a44a217bd3348",
+  "scene_meshes": 237,
+  "detail_revision": "v2",
+  "small_container_count": 0,
+  "total_container_count": 8,
+  "print_count": 5,
+  "packed_source_textures": true,
+  "removed_generic_print_markers": [
+    "upper_control_mark_0",
+    "upper_control_mark_1",
+    "upper_control_mark_2",
+    "upper_control_mark_3",
+    "upper_control_mark_4",
+    "upper_control_mark_5",
+    "upper_control_mark_6",
+    "upper_control_mark_7",
+    "upper_control_mark_8"
+  ]
 }

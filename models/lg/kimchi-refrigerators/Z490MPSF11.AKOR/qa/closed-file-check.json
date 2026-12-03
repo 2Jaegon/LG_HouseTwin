@@ -1,7 +1,7 @@
 {
   "sku": "Z490MPSF11.AKOR",
-  "actual_glb_bytes": 4992416,
-  "asset_sha256": "c8321a25454e3f213eb477d1c18e9bfee91f45e7bf8dd0486993860a3201bc17",
+  "actual_glb_bytes": 4913552,
+  "asset_sha256": "f9449612da76ccbd04325eeecf18e025975705a24c1732731d74b0383f13e2f8",
   "revision": "160",
   "closed_whd_mm": [
     835.0000083446503,

@@ -1,0 +1,141 @@
+{
+  "sku": "Z386SVV281.AKOR",
+  "revision": "v2",
+  "small_count": 0,
+  "total_count": 10,
+  "small_included_in_total": true,
+  "changed_geometry_ids": [],
+  "prints": [
+    {
+      "id": "print_fresh_filter",
+      "image": "large-m04.jpg",
+      "crop_px": [
+        710,
+        417,
+        791,
+        440
+      ],
+      "target": [
+        0.0,
+        276.5,
+        1670.0,
+        100,
+        27
+      ],
+      "axis": "front",
+      "parent": null,
+      "label": "Pure Fresh Filter",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_fresh_filter.png",
+      "sha256": "519b3fc5ab904f82c0715d1e8c91435e2c467b925b31142673132d27a06ee66a",
+      "source_sha256": "ed0e5be3075f30b3b3fcbbe210a306dffe5ea0e9e0a3bb9656275ed5605c2735",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/large-m04.jpg",
+      "pixels": [
+        81,
+        23
+      ],
+      "source_image_area_fraction": 0.000828
+    },
+    {
+      "id": "print_fresh_bin",
+      "image": "large-m04.jpg",
+      "crop_px": [
+        726,
+        709,
+        770,
+        724
+      ],
+      "target": [
+        0.0,
+        -272.2499892095046,
+        994.0000048709169,
+        70,
+        20
+      ],
+      "axis": "front",
+      "parent": null,
+      "label": "신선보관실",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_fresh_bin.png",
+      "sha256": "a9e38212e3dc8a7689e5c5f901c556730e8f54a5bbc514c1dea067b0e71fe7b1",
+      "source_sha256": "ed0e5be3075f30b3b3fcbbe210a306dffe5ea0e9e0a3bb9656275ed5605c2735",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/large-m04.jpg",
+      "pixels": [
+        44,
+        15
+      ],
+      "source_image_area_fraction": 0.0002933333333333333
+    },
+    {
+      "id": "print_cold_guard",
+      "image": "large-m04.jpg",
+      "crop_px": [
+        728,
+        603,
+        770,
+        620
+      ],
+      "target": [
+        0.0,
+        -274.2499892095046,
+        1281.5000036531876,
+        70,
+        22
+      ],
+      "axis": "front",
+      "parent": null,
+      "label": "신선보관실",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_cold_guard.png",
+      "sha256": "879808320799d693085936306d799f3c133bfb038337cc8e14e4dba9d259e847",
+      "source_sha256": "ed0e5be3075f30b3b3fcbbe210a306dffe5ea0e9e0a3bb9656275ed5605c2735",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/large-m04.jpg",
+      "pixels": [
+        42,
+        17
+      ],
+      "source_image_area_fraction": 0.0003173333333333333
+    },
+    {
+      "id": "print_door_cooling",
+      "image": "large-m04.jpg",
+      "crop_px": [
+        626,
+        245,
+        873,
+        257
+      ],
+      "target": [
+        0,
+        -257.2999892095046,
+        1794,
+        260,
+        12
+      ],
+      "axis": "front",
+      "parent": null,
+      "label": "DOOR COOLING+",
+      "source_category": "official_photo_surface_print",
+      "dimensions_status": "photo_estimate",
+      "mechanical_use": false,
+      "path": "references/details-v2/print_door_cooling.png",
+      "sha256": "5c1b7813679134a3ed6f86f81627140ba3ab28c439b2845808f9e05fe2b3a6ae",
+      "source_sha256": "ed0e5be3075f30b3b3fcbbe210a306dffe5ea0e9e0a3bb9656275ed5605c2735",
+      "source_url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/large-m04.jpg",
+      "pixels": [
+        247,
+        12
+      ],
+      "source_image_area_fraction": 0.0013173333333333333
+    }
+  ],
+  "official_limits_unchanged": true,
+  "physical_installation": "needs_verification",
+  "limitations": "Print pixels preserved from exact-SKU official photos, including unresolved small lettering; no invented OCR. Surface sizes, hidden container dimensions, axes, lid angles and drawer travels are not measured."
+}

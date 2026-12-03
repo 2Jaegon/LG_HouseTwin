@@ -2,20 +2,35 @@
   "sku": "Z484GBB173.AKOR",
   "actual_Blender_version": "5.3.0",
   "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z484GBB173.AKOR\\source\\v1\\Z484GBB173-v1.blend",
-  "saved": "source\\v1\\Z484GBB173-v1.blend",
+  "saved": "source/v2/Z484GBB173-v2.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 22,
   "new_parts": 271,
   "actual_use": [
-    "material finishing",
-    "mesh continuation",
-    "cavity boolean cuts",
-    "separate part hierarchy",
-    "animation clips",
-    "actual GLB export"
+    "existing BLEND continuation",
+    "small container geometry/type and arrangement correction",
+    "photo-sourced surface print materials",
+    "existing animation clips preserved",
+    "actual 3 GLB exports"
   ],
   "stage": "interior_motion_revision",
-  "source_sha256": "5a81b97443cc02de3473196ca62cc0a593316e2bf3b64d66f7c978878fa4f635",
-  "scene_meshes": 293
+  "source_sha256": "8985d8bbcbb3beabe3ff035267ec5c3babdde2fdc87803605ab11cb5b0b4ba95",
+  "scene_meshes": 293,
+  "detail_revision": "v2",
+  "small_container_count": 8,
+  "total_container_count": 14,
+  "print_count": 4,
+  "packed_source_textures": true,
+  "removed_generic_print_markers": [
+    "upper_control_mark_0",
+    "upper_control_mark_1",
+    "upper_control_mark_2",
+    "upper_control_mark_3",
+    "upper_control_mark_4",
+    "upper_control_mark_5",
+    "upper_control_mark_6",
+    "upper_control_mark_7",
+    "upper_control_mark_8"
+  ]
 }

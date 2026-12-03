@@ -1,0 +1,29 @@
+{
+  "sku": "Z495GBB261.AKOR",
+  "asset_sha256": "10a58cabd3d24ccfcb93a1a3ced519810047a8b9e9ab2d17c0784f4b36724aed",
+  "actual_total_container_ids": 12,
+  "small_subset_ids": [
+    "kimchi_upper_01",
+    "kimchi_upper_02",
+    "kimchi_upper_03",
+    "kimchi_upper_04"
+  ],
+  "small_count": 4,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        233,
+        50
+      ]
+    }
+  ],
+  "actual_print_count": 1,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

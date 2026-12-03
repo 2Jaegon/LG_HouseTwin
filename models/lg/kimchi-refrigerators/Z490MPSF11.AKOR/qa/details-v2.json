@@ -1,0 +1,60 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+  "actual_total_container_ids": 8,
+  "small_subset_ids": [],
+  "small_count": 0,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        345,
+        18
+      ]
+    },
+    {
+      "id": "print_cold_guard_0_0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        59,
+        27
+      ]
+    },
+    {
+      "id": "print_cold_guard_1_0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        59,
+        27
+      ]
+    },
+    {
+      "id": "print_cold_guard_0_1",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        59,
+        27
+      ]
+    },
+    {
+      "id": "print_cold_guard_1_1",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        59,
+        27
+      ]
+    }
+  ],
+  "actual_print_count": 5,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

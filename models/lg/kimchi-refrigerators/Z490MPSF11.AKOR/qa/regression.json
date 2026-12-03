@@ -1,7 +1,7 @@
 {
   "sku": "Z490MPSF11.AKOR",
-  "actual_glb_bytes": 4996488,
-  "asset_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+  "actual_glb_bytes": 4917628,
+  "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
   "revision": "160",
   "closed_whd_mm": [
     835.0000083446503,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "c8321a25454e3f213eb477d1c18e9bfee91f45e7bf8dd0486993860a3201bc17",
-      "bytes": 4992416,
-      "meshes": 237,
+      "sha256": "f9449612da76ccbd04325eeecf18e025975705a24c1732731d74b0383f13e2f8",
+      "bytes": 4913552,
+      "meshes": 233,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "b15a62d08a4ce76d1f920771fda0158f4ce02f94cf43b176ebcda6c6cafab174",
-      "bytes": 4992604,
-      "meshes": 237,
+      "sha256": "5686bdedfbe692882cee582c9e49a3ba6176f9a01b217d9e7cdcf012bc2c57bb",
+      "bytes": 4913740,
+      "meshes": 233,
       "maximum_vertex_world_bounds_difference_mm": 0.00017763734627695982
     }
   ],
@@ -54,7 +54,7 @@
       "candidate_count": 0,
       "candidates": [],
       "segments": 614,
-      "mesh_count": 237,
+      "mesh_count": 228,
       "numerical_target_mm": 2,
       "maximum_enclosed_world_front_mm": 819.0010205242414,
       "physical_installation": null,

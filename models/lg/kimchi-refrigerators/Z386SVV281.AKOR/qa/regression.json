@@ -1,7 +1,7 @@
 {
   "sku": "Z386SVV281.AKOR",
-  "actual_glb_bytes": 4112216,
-  "asset_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+  "actual_glb_bytes": 4124080,
+  "asset_sha256": "fb3b3f8a07d92e8e625c662c8d43766794c7f7e9824b9e3cb871114579e65b85",
   "revision": "160",
   "closed_whd_mm": [
     697.0000267028809,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "1f0b9f3ffa533af15b32b5d343b4a964931829ff3cfc62ddf416b385a123723d",
-      "bytes": 4108436,
-      "meshes": 227,
+      "sha256": "ecc6745b8fdc86c30d0888b51b1525dd7eef3cd63e02b344eee342fab7fccb84",
+      "bytes": 4120300,
+      "meshes": 231,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "d6b6ad100a4474c61f5eeedfc63fae0057d92156f49a1ef9859d67f52eeacfc4",
-      "bytes": 4108560,
-      "meshes": 227,
+      "sha256": "ef3708474d35580be4c4415b00f02081231e6709a8d5b1ed586469ecfd92576a",
+      "bytes": 4120424,
+      "meshes": 231,
       "maximum_vertex_world_bounds_difference_mm": 0.00005601004715583002
     }
   ],

@@ -2,20 +2,25 @@
   "sku": "Z330MEEF11.AKOR",
   "actual_Blender_version": "5.3.0",
   "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z330MEEF11.AKOR\\source\\v1\\Z330MEEF11-v1.blend",
-  "saved": "source\\v1\\Z330MEEF11-v1.blend",
+  "saved": "source/v2/Z330MEEF11-v2.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 18,
   "new_parts": 116,
   "actual_use": [
-    "material finishing",
-    "mesh continuation",
-    "cavity boolean cuts",
-    "separate part hierarchy",
-    "animation clips",
-    "actual GLB export"
+    "existing BLEND continuation",
+    "existing geometry retained",
+    "photo-sourced surface print materials",
+    "existing animation clips preserved",
+    "actual 3 GLB exports"
   ],
   "stage": "interior_motion_revision",
-  "source_sha256": "8f58dcba1c900fa81ae3976376f61eabf933451b6319fd7b9c398e84f4c0e989",
-  "scene_meshes": 134
+  "source_sha256": "c5f22bc2892f0fd022f268d50d9ca34983f5e30b515024b036a3e701e0f03339",
+  "scene_meshes": 134,
+  "detail_revision": "v2",
+  "small_container_count": 0,
+  "total_container_count": 4,
+  "print_count": 3,
+  "packed_source_textures": true,
+  "removed_generic_print_markers": []
 }

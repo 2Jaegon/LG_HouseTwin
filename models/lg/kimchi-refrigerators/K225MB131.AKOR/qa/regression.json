@@ -1,7 +1,7 @@
 {
   "sku": "K225MB131.AKOR",
-  "actual_glb_bytes": 4026656,
-  "asset_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+  "actual_glb_bytes": 3875816,
+  "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
   "revision": "160",
   "closed_whd_mm": [
     920.0000166893005,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "43e35b0c2c38d975db1890d64eff950977fe77800dd45cb465c3e3c67e472855",
-      "bytes": 4024856,
-      "meshes": 147,
+      "sha256": "ec860a6c293596c762e12bf9e40e91b18815368039c4b7a31d0cd6e924ae8b5c",
+      "bytes": 3874020,
+      "meshes": 162,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "c22b48d7b01a9a56a4ff51662e750adb03b6e660dbcb221a915f9d22ac4db291",
-      "bytes": 4024980,
-      "meshes": 147,
+      "sha256": "28cdf3158b7b6e953937843ab2f5b41648f90d09d50dc9c9b7c78344f1e7aa32",
+      "bytes": 3874144,
+      "meshes": 162,
       "maximum_vertex_world_bounds_difference_mm": 0.00020470390960092288
     }
   ],
@@ -52,7 +52,7 @@
       "candidate_count": 0,
       "candidates": [],
       "segments": 283,
-      "mesh_count": 147,
+      "mesh_count": 159,
       "numerical_target_mm": 2,
       "maximum_enclosed_world_front_mm": 347.49327586387295,
       "physical_installation": null,

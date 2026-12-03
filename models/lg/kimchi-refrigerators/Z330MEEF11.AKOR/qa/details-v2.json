@@ -1,0 +1,42 @@
+{
+  "sku": "Z330MEEF11.AKOR",
+  "asset_sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+  "actual_total_container_ids": 4,
+  "small_subset_ids": [],
+  "small_count": 0,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        393,
+        31
+      ]
+    },
+    {
+      "id": "print_cold_guard_0_0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        62,
+        27
+      ]
+    },
+    {
+      "id": "print_cold_guard_0_1",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        62,
+        27
+      ]
+    }
+  ],
+  "actual_print_count": 3,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

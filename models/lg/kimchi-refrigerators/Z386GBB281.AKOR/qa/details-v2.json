@@ -1,0 +1,51 @@
+{
+  "sku": "Z386GBB281.AKOR",
+  "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+  "actual_total_container_ids": 10,
+  "small_subset_ids": [],
+  "small_count": 0,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_fresh_filter",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        81,
+        23
+      ]
+    },
+    {
+      "id": "print_fresh_bin",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        44,
+        15
+      ]
+    },
+    {
+      "id": "print_cold_guard",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        42,
+        17
+      ]
+    },
+    {
+      "id": "print_door_cooling",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        247,
+        12
+      ]
+    }
+  ],
+  "actual_print_count": 4,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

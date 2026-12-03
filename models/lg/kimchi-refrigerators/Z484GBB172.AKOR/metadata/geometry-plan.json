@@ -2972,71 +2972,77 @@
     {
       "id": "kimchi_upper_01_floor",
       "lo": [
-        -355.5,
-        -236.4999914291139,
-        1072.0000048709169
+        -356.5905233380481,
+        -235.83332469697518,
+        1164.0000048709169
       ],
       "hi": [
-        -10.0,
-        -4.499995714556945,
-        1075.0000048709169
+        -191.6594766619519,
+        -23.166658161252627,
+        1167.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_front",
       "lo": [
-        -358.5,
-        -239.4999914291139,
-        1074.0000048709169
+        -358.02263083451203,
+        -238.5833247460792,
+        1166.2424291133411
       ],
       "hi": [
-        -7.0,
-        -236.4999914291139,
-        1232.0000048709169
+        -190.22736916548797,
+        -235.83332469697518,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_back",
       "lo": [
-        -358.5,
-        -4.499995714556945,
-        1074.0000048709169
+        -358.02263083451203,
+        -23.166658161252627,
+        1166.2424291133411
       ],
       "hi": [
-        -7.0,
-        -1.4999957145569454,
-        1232.0000048709169
+        -190.22736916548797,
+        -20.416658112148582,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_left",
       "lo": [
-        -358.5,
-        -236.4999914291139,
-        1074.0000048709169
+        -358.02263083451203,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        -355.5,
-        -4.499995714556945,
-        1232.0000048709169
+        -356.5905233380481,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3045,44 +3051,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          -15.499995714556945,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          -224.4999914291139,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          -236.4999914291139,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_right",
       "lo": [
-        -10.0,
-        -236.4999914291139,
-        1074.0000048709169
+        -191.6594766619519,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        -7.0,
-        -4.499995714556945,
-        1232.0000048709169
+        -190.22736916548797,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3091,196 +3099,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          -15.499995714556945,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          -224.4999914291139,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          -236.4999914291139,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_grip",
       "lo": [
-        -343.5,
-        -241.4999914291139,
-        1218.0000048709169
+        -350.86209335219235,
+        -240.41665811214858,
+        1327.6969745678866
       ],
       "hi": [
-        -22.0,
-        -236.4999914291139,
-        1225.0000048709169
+        -197.38790664780763,
+        -235.83332469697518,
+        1335.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_lid",
       "lo": [
-        -359.5,
-        -240.4999914291139,
-        1232.0000048709169
+        -358.5,
+        -239.4999914291139,
+        1343.3939442648561
       ],
       "hi": [
-        -6.0,
-        -0.49999571455694536,
-        1237.0000048709169
+        -189.75,
+        -19.49999142911389,
+        1349.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_clip_l",
       "lo": [
-        -361.5,
-        -135.49999357183543,
-        1225.0000048709169
+        -359.45473833097594,
+        -143.2499916746341,
+        1335.5454594163714
       ],
       "hi": [
-        -355.5,
-        -105.49999357183542,
-        1238.0000048709169
+        -356.5905233380481,
+        -115.74999118359374,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_clip_r",
       "lo": [
-        -10.0,
-        -135.49999357183543,
-        1225.0000048709169
+        -191.6594766619519,
+        -143.2499916746341,
+        1335.5454594163714
       ],
       "hi": [
-        -4.0,
-        -105.49999357183542,
-        1238.0000048709169
+        -188.79526166902406,
+        -115.74999118359374,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_01_lid_handle",
       "lo": [
-        -253.05,
-        -227.4999914291139,
-        1237.0000048709169
+        -307.6840523338048,
+        -227.58332454966308,
+        1349.0000048709169
       ],
       "hi": [
-        -112.45000000000002,
-        -218.4999914291139,
-        1243.0000048709169
+        -240.5659476661952,
+        -219.33332440235097,
+        1355.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_01"
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_floor",
       "lo": [
-        10.0,
-        -236.4999914291139,
-        1072.0000048709169
+        -173.8405233380481,
+        -235.83332469697518,
+        1164.0000048709169
       ],
       "hi": [
-        355.5,
-        -4.499995714556945,
-        1075.0000048709169
+        -8.909476661951913,
+        -23.166658161252627,
+        1167.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_front",
       "lo": [
-        7.0,
-        -239.4999914291139,
-        1074.0000048709169
+        -175.27263083451203,
+        -238.5833247460792,
+        1166.2424291133411
       ],
       "hi": [
-        358.5,
-        -236.4999914291139,
-        1232.0000048709169
+        -7.477369165487971,
+        -235.83332469697518,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_back",
       "lo": [
-        7.0,
-        -4.499995714556945,
-        1074.0000048709169
+        -175.27263083451203,
+        -23.166658161252627,
+        1166.2424291133411
       ],
       "hi": [
-        358.5,
-        -1.4999957145569454,
-        1232.0000048709169
+        -7.477369165487971,
+        -20.416658112148582,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_left",
       "lo": [
-        7.0,
-        -236.4999914291139,
-        1074.0000048709169
+        -175.27263083451203,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        10.0,
-        -4.499995714556945,
-        1232.0000048709169
+        -173.8405233380481,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3289,44 +3315,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          -15.499995714556945,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          -224.4999914291139,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          -236.4999914291139,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_right",
       "lo": [
-        355.5,
-        -236.4999914291139,
-        1074.0000048709169
+        -8.909476661951913,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        358.5,
-        -4.499995714556945,
-        1232.0000048709169
+        -7.477369165487971,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3335,196 +3363,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          -4.499995714556945,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          -15.499995714556945,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          -224.4999914291139,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          -236.4999914291139,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_grip",
       "lo": [
-        22.0,
-        -241.4999914291139,
-        1218.0000048709169
+        -168.11209335219237,
+        -240.41665811214858,
+        1327.6969745678866
       ],
       "hi": [
-        343.5,
-        -236.4999914291139,
-        1225.0000048709169
+        -14.637906647807625,
+        -235.83332469697518,
+        1335.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_lid",
       "lo": [
-        6.0,
-        -240.4999914291139,
-        1232.0000048709169
+        -175.75,
+        -239.4999914291139,
+        1343.3939442648561
       ],
       "hi": [
-        359.5,
-        -0.49999571455694536,
-        1237.0000048709169
+        -7.0,
+        -19.49999142911389,
+        1349.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_clip_l",
       "lo": [
-        4.0,
-        -135.49999357183543,
-        1225.0000048709169
+        -176.70473833097594,
+        -143.2499916746341,
+        1335.5454594163714
       ],
       "hi": [
-        10.0,
-        -105.49999357183542,
-        1238.0000048709169
+        -173.8405233380481,
+        -115.74999118359374,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_clip_r",
       "lo": [
-        355.5,
-        -135.49999357183543,
-        1225.0000048709169
+        -8.909476661951913,
+        -143.2499916746341,
+        1335.5454594163714
       ],
       "hi": [
-        361.5,
-        -105.49999357183542,
-        1238.0000048709169
+        -6.0452616690240575,
+        -115.74999118359374,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_02_lid_handle",
       "lo": [
-        112.45,
-        -227.4999914291139,
-        1237.0000048709169
+        -124.9340523338048,
+        -227.58332454966308,
+        1349.0000048709169
       ],
       "hi": [
-        253.04999999999998,
-        -218.4999914291139,
-        1243.0000048709169
+        -57.8159476661952,
+        -219.33332440235097,
+        1355.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_02"
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_floor",
       "lo": [
-        -355.5,
-        15.500004285443055,
-        1072.0000048709169
+        8.90947666195191,
+        -235.83332469697518,
+        1164.0000048709169
       ],
       "hi": [
-        -10.0,
-        247.5,
-        1075.0000048709169
+        173.8405233380481,
+        -23.166658161252627,
+        1167.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_front",
       "lo": [
-        -358.5,
-        12.500004285443055,
-        1074.0000048709169
+        7.4773691654879775,
+        -238.5833247460792,
+        1166.2424291133411
       ],
       "hi": [
-        -7.0,
-        15.500004285443055,
-        1232.0000048709169
+        175.27263083451203,
+        -235.83332469697518,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_back",
       "lo": [
-        -358.5,
-        247.5,
-        1074.0000048709169
+        7.4773691654879775,
+        -23.166658161252627,
+        1166.2424291133411
       ],
       "hi": [
-        -7.0,
-        250.5,
-        1232.0000048709169
+        175.27263083451203,
+        -20.416658112148582,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_left",
       "lo": [
-        -358.5,
-        15.500004285443055,
-        1074.0000048709169
+        7.4773691654879775,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        -355.5,
-        247.5,
-        1232.0000048709169
+        8.90947666195191,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3533,44 +3579,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          236.5,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          27.500004285443055,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          15.500004285443055,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_right",
       "lo": [
-        -10.0,
-        15.500004285443055,
-        1074.0000048709169
+        173.8405233380481,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        -7.0,
-        247.5,
-        1232.0000048709169
+        175.27263083451203,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3579,196 +3627,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          236.5,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          27.500004285443055,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          15.500004285443055,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_grip",
       "lo": [
-        -343.5,
-        10.500004285443055,
-        1218.0000048709169
+        14.637906647807638,
+        -240.41665811214858,
+        1327.6969745678866
       ],
       "hi": [
-        -22.0,
-        15.500004285443055,
-        1225.0000048709169
+        168.11209335219237,
+        -235.83332469697518,
+        1335.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_lid",
       "lo": [
-        -359.5,
-        11.500004285443055,
-        1232.0000048709169
+        7.0,
+        -239.4999914291139,
+        1343.3939442648561
       ],
       "hi": [
-        -6.0,
-        251.5,
-        1237.0000048709169
+        175.75,
+        -19.49999142911389,
+        1349.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_clip_l",
       "lo": [
-        -361.5,
-        116.50000214272154,
-        1225.0000048709169
+        6.045261669024045,
+        -143.24999167463406,
+        1335.5454594163714
       ],
       "hi": [
-        -355.5,
-        146.50000214272154,
-        1238.0000048709169
+        8.90947666195191,
+        -115.7499911835937,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_clip_r",
       "lo": [
-        -10.0,
-        116.50000214272154,
-        1225.0000048709169
+        173.8405233380481,
+        -143.24999167463406,
+        1335.5454594163714
       ],
       "hi": [
-        -4.0,
-        146.50000214272154,
-        1238.0000048709169
+        176.70473833097594,
+        -115.7499911835937,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_03_lid_handle",
       "lo": [
-        -253.05,
-        24.500004285443055,
-        1237.0000048709169
+        57.815947666195186,
+        -227.58332454966308,
+        1349.0000048709169
       ],
       "hi": [
-        -112.45000000000002,
-        33.500004285443055,
-        1243.0000048709169
+        124.9340523338048,
+        -219.33332440235097,
+        1355.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_03"
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_floor",
       "lo": [
-        10.0,
-        15.500004285443055,
-        1072.0000048709169
+        191.6594766619519,
+        -235.83332469697518,
+        1164.0000048709169
       ],
       "hi": [
-        355.5,
-        247.5,
-        1075.0000048709169
+        356.5905233380481,
+        -23.166658161252627,
+        1167.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_front",
       "lo": [
-        7.0,
-        12.500004285443055,
-        1074.0000048709169
+        190.22736916548797,
+        -238.5833247460792,
+        1166.2424291133411
       ],
       "hi": [
-        358.5,
-        15.500004285443055,
-        1232.0000048709169
+        358.02263083451203,
+        -235.83332469697518,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_back",
       "lo": [
-        7.0,
-        247.5,
-        1074.0000048709169
+        190.22736916548797,
+        -23.166658161252627,
+        1166.2424291133411
       ],
       "hi": [
-        358.5,
-        250.5,
-        1232.0000048709169
+        358.02263083451203,
+        -20.416658112148582,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_left",
       "lo": [
-        7.0,
-        15.500004285443055,
-        1074.0000048709169
+        190.22736916548797,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        10.0,
-        247.5,
-        1232.0000048709169
+        191.6594766619519,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3777,44 +3843,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          236.5,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          27.500004285443055,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          15.500004285443055,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_right",
       "lo": [
-        355.5,
-        15.500004285443055,
-        1074.0000048709169
+        356.5905233380481,
+        -235.83332469697518,
+        1166.2424291133411
       ],
       "hi": [
-        358.5,
-        247.5,
-        1232.0000048709169
+        358.02263083451203,
+        -23.166658161252627,
+        1343.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -3823,196 +3891,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1074.0000048709169
+          -235.83332469697518,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1074.0000048709169
+          -23.166658161252627,
+          1166.2424291133411
         ],
         [
-          247.5,
-          1224.0000048709169
+          -23.166658161252627,
+          1334.4242472951594
         ],
         [
-          236.5,
-          1232.0000048709169
+          -33.24999167463409,
+          1343.3939442648561
         ],
         [
-          27.500004285443055,
-          1232.0000048709169
+          -224.83332450055903,
+          1343.3939442648561
         ],
         [
-          15.500004285443055,
-          1222.0000048709169
+          -235.83332469697518,
+          1332.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_grip",
       "lo": [
-        22.0,
-        10.500004285443055,
-        1218.0000048709169
+        197.38790664780763,
+        -240.41665811214858,
+        1327.6969745678866
       ],
       "hi": [
-        343.5,
-        15.500004285443055,
-        1225.0000048709169
+        350.86209335219235,
+        -235.83332469697518,
+        1335.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_lid",
       "lo": [
-        6.0,
-        11.500004285443055,
-        1232.0000048709169
+        189.75,
+        -239.4999914291139,
+        1343.3939442648561
       ],
       "hi": [
-        359.5,
-        251.5,
-        1237.0000048709169
+        358.5,
+        -19.49999142911389,
+        1349.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_clip_l",
       "lo": [
-        4.0,
-        116.50000214272154,
-        1225.0000048709169
+        188.79526166902406,
+        -143.24999167463406,
+        1335.5454594163714
       ],
       "hi": [
-        10.0,
-        146.50000214272154,
-        1238.0000048709169
+        191.6594766619519,
+        -115.7499911835937,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_clip_r",
       "lo": [
-        355.5,
-        116.50000214272154,
-        1225.0000048709169
+        356.5905233380481,
+        -143.24999167463406,
+        1335.5454594163714
       ],
       "hi": [
-        361.5,
-        146.50000214272154,
-        1238.0000048709169
+        359.45473833097594,
+        -115.7499911835937,
+        1350.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_04_lid_handle",
       "lo": [
-        112.45,
-        24.500004285443055,
-        1237.0000048709169
+        240.5659476661952,
+        -227.58332454966308,
+        1349.0000048709169
       ],
       "hi": [
-        253.04999999999998,
-        33.500004285443055,
-        1243.0000048709169
+        307.6840523338048,
+        -219.33332440235097,
+        1355.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_04"
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_floor",
       "lo": [
-        -355.5,
-        -236.4999914291139,
-        1244.0000048709169
+        -356.5905233380481,
+        -235.83332469697518,
+        1389.0000048709169
       ],
       "hi": [
-        -10.0,
-        -4.499995714556945,
-        1247.0000048709169
+        -191.6594766619519,
+        -23.166658161252627,
+        1392.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_front",
       "lo": [
-        -358.5,
-        -239.4999914291139,
-        1246.0000048709169
+        -358.02263083451203,
+        -238.5833247460792,
+        1391.2424291133411
       ],
       "hi": [
-        -7.0,
-        -236.4999914291139,
-        1404.0000048709169
+        -190.22736916548797,
+        -235.83332469697518,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_back",
       "lo": [
-        -358.5,
-        -4.499995714556945,
-        1246.0000048709169
+        -358.02263083451203,
+        -23.166658161252627,
+        1391.2424291133411
       ],
       "hi": [
-        -7.0,
-        -1.4999957145569454,
-        1404.0000048709169
+        -190.22736916548797,
+        -20.416658112148582,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_left",
       "lo": [
-        -358.5,
-        -236.4999914291139,
-        1246.0000048709169
+        -358.02263083451203,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        -355.5,
-        -4.499995714556945,
-        1404.0000048709169
+        -356.5905233380481,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4021,44 +4107,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          -15.499995714556945,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          -224.4999914291139,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          -236.4999914291139,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_right",
       "lo": [
-        -10.0,
-        -236.4999914291139,
-        1246.0000048709169
+        -191.6594766619519,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        -7.0,
-        -4.499995714556945,
-        1404.0000048709169
+        -190.22736916548797,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4067,196 +4155,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          -15.499995714556945,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          -224.4999914291139,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          -236.4999914291139,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_grip",
       "lo": [
-        -343.5,
-        -241.4999914291139,
-        1390.0000048709169
+        -350.86209335219235,
+        -240.41665811214858,
+        1552.6969745678866
       ],
       "hi": [
-        -22.0,
-        -236.4999914291139,
-        1397.0000048709169
+        -197.38790664780763,
+        -235.83332469697518,
+        1560.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_lid",
       "lo": [
-        -359.5,
-        -240.4999914291139,
-        1404.0000048709169
+        -358.5,
+        -239.4999914291139,
+        1568.3939442648561
       ],
       "hi": [
-        -6.0,
-        -0.49999571455694536,
-        1409.0000048709169
+        -189.75,
+        -19.49999142911389,
+        1574.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_clip_l",
       "lo": [
-        -361.5,
-        -135.49999357183543,
-        1397.0000048709169
+        -359.45473833097594,
+        -143.2499916746341,
+        1560.5454594163714
       ],
       "hi": [
-        -355.5,
-        -105.49999357183542,
-        1410.0000048709169
+        -356.5905233380481,
+        -115.74999118359374,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_clip_r",
       "lo": [
-        -10.0,
-        -135.49999357183543,
-        1397.0000048709169
+        -191.6594766619519,
+        -143.2499916746341,
+        1560.5454594163714
       ],
       "hi": [
-        -4.0,
-        -105.49999357183542,
-        1410.0000048709169
+        -188.79526166902406,
+        -115.74999118359374,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_05_lid_handle",
       "lo": [
-        -253.05,
-        -227.4999914291139,
-        1409.0000048709169
+        -307.6840523338048,
+        -227.58332454966308,
+        1574.0000048709169
       ],
       "hi": [
-        -112.45000000000002,
-        -218.4999914291139,
-        1415.0000048709169
+        -240.5659476661952,
+        -219.33332440235097,
+        1580.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_05"
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_floor",
       "lo": [
-        10.0,
-        -236.4999914291139,
-        1244.0000048709169
+        -173.8405233380481,
+        -235.83332469697518,
+        1389.0000048709169
       ],
       "hi": [
-        355.5,
-        -4.499995714556945,
-        1247.0000048709169
+        -8.909476661951913,
+        -23.166658161252627,
+        1392.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_front",
       "lo": [
-        7.0,
-        -239.4999914291139,
-        1246.0000048709169
+        -175.27263083451203,
+        -238.5833247460792,
+        1391.2424291133411
       ],
       "hi": [
-        358.5,
-        -236.4999914291139,
-        1404.0000048709169
+        -7.477369165487971,
+        -235.83332469697518,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_back",
       "lo": [
-        7.0,
-        -4.499995714556945,
-        1246.0000048709169
+        -175.27263083451203,
+        -23.166658161252627,
+        1391.2424291133411
       ],
       "hi": [
-        358.5,
-        -1.4999957145569454,
-        1404.0000048709169
+        -7.477369165487971,
+        -20.416658112148582,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_left",
       "lo": [
-        7.0,
-        -236.4999914291139,
-        1246.0000048709169
+        -175.27263083451203,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        10.0,
-        -4.499995714556945,
-        1404.0000048709169
+        -173.8405233380481,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4265,44 +4371,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          -15.499995714556945,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          -224.4999914291139,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          -236.4999914291139,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_right",
       "lo": [
-        355.5,
-        -236.4999914291139,
-        1246.0000048709169
+        -8.909476661951913,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        358.5,
-        -4.499995714556945,
-        1404.0000048709169
+        -7.477369165487971,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4311,196 +4419,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          -236.4999914291139,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          -4.499995714556945,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          -15.499995714556945,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          -224.4999914291139,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          -236.4999914291139,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_grip",
       "lo": [
-        22.0,
-        -241.4999914291139,
-        1390.0000048709169
+        -168.11209335219237,
+        -240.41665811214858,
+        1552.6969745678866
       ],
       "hi": [
-        343.5,
-        -236.4999914291139,
-        1397.0000048709169
+        -14.637906647807625,
+        -235.83332469697518,
+        1560.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_lid",
       "lo": [
-        6.0,
-        -240.4999914291139,
-        1404.0000048709169
+        -175.75,
+        -239.4999914291139,
+        1568.3939442648561
       ],
       "hi": [
-        359.5,
-        -0.49999571455694536,
-        1409.0000048709169
+        -7.0,
+        -19.49999142911389,
+        1574.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_clip_l",
       "lo": [
-        4.0,
-        -135.49999357183543,
-        1397.0000048709169
+        -176.70473833097594,
+        -143.2499916746341,
+        1560.5454594163714
       ],
       "hi": [
-        10.0,
-        -105.49999357183542,
-        1410.0000048709169
+        -173.8405233380481,
+        -115.74999118359374,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_clip_r",
       "lo": [
-        355.5,
-        -135.49999357183543,
-        1397.0000048709169
+        -8.909476661951913,
+        -143.2499916746341,
+        1560.5454594163714
       ],
       "hi": [
-        361.5,
-        -105.49999357183542,
-        1410.0000048709169
+        -6.0452616690240575,
+        -115.74999118359374,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_06_lid_handle",
       "lo": [
-        112.45,
-        -227.4999914291139,
-        1409.0000048709169
+        -124.9340523338048,
+        -227.58332454966308,
+        1574.0000048709169
       ],
       "hi": [
-        253.04999999999998,
-        -218.4999914291139,
-        1415.0000048709169
+        -57.8159476661952,
+        -219.33332440235097,
+        1580.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_06"
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_floor",
       "lo": [
-        -355.5,
-        15.500004285443055,
-        1244.0000048709169
+        8.90947666195191,
+        -235.83332469697518,
+        1389.0000048709169
       ],
       "hi": [
-        -10.0,
-        247.5,
-        1247.0000048709169
+        173.8405233380481,
+        -23.166658161252627,
+        1392.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_front",
       "lo": [
-        -358.5,
-        12.500004285443055,
-        1246.0000048709169
+        7.4773691654879775,
+        -238.5833247460792,
+        1391.2424291133411
       ],
       "hi": [
-        -7.0,
-        15.500004285443055,
-        1404.0000048709169
+        175.27263083451203,
+        -235.83332469697518,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_back",
       "lo": [
-        -358.5,
-        247.5,
-        1246.0000048709169
+        7.4773691654879775,
+        -23.166658161252627,
+        1391.2424291133411
       ],
       "hi": [
-        -7.0,
-        250.5,
-        1404.0000048709169
+        175.27263083451203,
+        -20.416658112148582,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_left",
       "lo": [
-        -358.5,
-        15.500004285443055,
-        1246.0000048709169
+        7.4773691654879775,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        -355.5,
-        247.5,
-        1404.0000048709169
+        8.90947666195191,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4509,44 +4635,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          236.5,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          27.500004285443055,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          15.500004285443055,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_right",
       "lo": [
-        -10.0,
-        15.500004285443055,
-        1246.0000048709169
+        173.8405233380481,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        -7.0,
-        247.5,
-        1404.0000048709169
+        175.27263083451203,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4555,196 +4683,214 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          236.5,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          27.500004285443055,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          15.500004285443055,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_grip",
       "lo": [
-        -343.5,
-        10.500004285443055,
-        1390.0000048709169
+        14.637906647807638,
+        -240.41665811214858,
+        1552.6969745678866
       ],
       "hi": [
-        -22.0,
-        15.500004285443055,
-        1397.0000048709169
+        168.11209335219237,
+        -235.83332469697518,
+        1560.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_lid",
       "lo": [
-        -359.5,
-        11.500004285443055,
-        1404.0000048709169
+        7.0,
+        -239.4999914291139,
+        1568.3939442648561
       ],
       "hi": [
-        -6.0,
-        251.5,
-        1409.0000048709169
+        175.75,
+        -19.49999142911389,
+        1574.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_clip_l",
       "lo": [
-        -361.5,
-        116.50000214272154,
-        1397.0000048709169
+        6.045261669024045,
+        -143.24999167463406,
+        1560.5454594163714
       ],
       "hi": [
-        -355.5,
-        146.50000214272154,
-        1410.0000048709169
+        8.90947666195191,
+        -115.7499911835937,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_clip_r",
       "lo": [
-        -10.0,
-        116.50000214272154,
-        1397.0000048709169
+        173.8405233380481,
+        -143.24999167463406,
+        1560.5454594163714
       ],
       "hi": [
-        -4.0,
-        146.50000214272154,
-        1410.0000048709169
+        176.70473833097594,
+        -115.7499911835937,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_07_lid_handle",
       "lo": [
-        -253.05,
-        24.500004285443055,
-        1409.0000048709169
+        57.815947666195186,
+        -227.58332454966308,
+        1574.0000048709169
       ],
       "hi": [
-        -112.45000000000002,
-        33.500004285443055,
-        1415.0000048709169
+        124.9340523338048,
+        -219.33332440235097,
+        1580.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_07"
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_floor",
       "lo": [
-        10.0,
-        15.500004285443055,
-        1244.0000048709169
+        191.6594766619519,
+        -235.83332469697518,
+        1389.0000048709169
       ],
       "hi": [
-        355.5,
-        247.5,
-        1247.0000048709169
+        356.5905233380481,
+        -23.166658161252627,
+        1392.3636412345531
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_front",
       "lo": [
-        7.0,
-        12.500004285443055,
-        1246.0000048709169
+        190.22736916548797,
+        -238.5833247460792,
+        1391.2424291133411
       ],
       "hi": [
-        358.5,
-        15.500004285443055,
-        1404.0000048709169
+        358.02263083451203,
+        -235.83332469697518,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_back",
       "lo": [
-        7.0,
-        247.5,
-        1246.0000048709169
+        190.22736916548797,
+        -23.166658161252627,
+        1391.2424291133411
       ],
       "hi": [
-        358.5,
-        250.5,
-        1404.0000048709169
+        358.02263083451203,
+        -20.416658112148582,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_left",
       "lo": [
-        7.0,
-        15.500004285443055,
-        1246.0000048709169
+        190.22736916548797,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        10.0,
-        247.5,
-        1404.0000048709169
+        191.6594766619519,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4753,44 +4899,46 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          236.5,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          27.500004285443055,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          15.500004285443055,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_right",
       "lo": [
-        355.5,
-        15.500004285443055,
-        1246.0000048709169
+        356.5905233380481,
+        -235.83332469697518,
+        1391.2424291133411
       ],
       "hi": [
-        358.5,
-        247.5,
-        1404.0000048709169
+        358.02263083451203,
+        -23.166658161252627,
+        1568.3939442648561
       ],
       "material": "kimchi",
       "parent": null,
@@ -4799,127 +4947,139 @@
       "shape": "profile_yz",
       "profile_mm": [
         [
-          15.500004285443055,
-          1246.0000048709169
+          -235.83332469697518,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1246.0000048709169
+          -23.166658161252627,
+          1391.2424291133411
         ],
         [
-          247.5,
-          1396.0000048709169
+          -23.166658161252627,
+          1559.4242472951594
         ],
         [
-          236.5,
-          1404.0000048709169
+          -33.24999167463409,
+          1568.3939442648561
         ],
         [
-          27.500004285443055,
-          1404.0000048709169
+          -224.83332450055903,
+          1568.3939442648561
         ],
         [
-          15.500004285443055,
-          1394.0000048709169
+          -235.83332469697518,
+          1557.1818230527351
         ]
       ],
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_grip",
       "lo": [
-        22.0,
-        10.500004285443055,
-        1390.0000048709169
+        197.38790664780763,
+        -240.41665811214858,
+        1552.6969745678866
       ],
       "hi": [
-        343.5,
-        15.500004285443055,
-        1397.0000048709169
+        350.86209335219235,
+        -235.83332469697518,
+        1560.5454594163714
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_lid",
       "lo": [
-        6.0,
-        11.500004285443055,
-        1404.0000048709169
+        189.75,
+        -239.4999914291139,
+        1568.3939442648561
       ],
       "hi": [
-        359.5,
-        251.5,
-        1409.0000048709169
+        358.5,
+        -19.49999142911389,
+        1574.0000048709169
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 2,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_clip_l",
       "lo": [
-        4.0,
-        116.50000214272154,
-        1397.0000048709169
+        188.79526166902406,
+        -143.24999167463406,
+        1560.5454594163714
       ],
       "hi": [
-        10.0,
-        146.50000214272154,
-        1410.0000048709169
+        191.6594766619519,
+        -115.7499911835937,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_clip_r",
       "lo": [
-        355.5,
-        116.50000214272154,
-        1397.0000048709169
+        356.5905233380481,
+        -143.24999167463406,
+        1560.5454594163714
       ],
       "hi": [
-        361.5,
-        146.50000214272154,
-        1410.0000048709169
+        359.45473833097594,
+        -115.7499911835937,
+        1575.121216992129
       ],
       "material": "lid",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_upper_08_lid_handle",
       "lo": [
-        112.45,
-        24.500004285443055,
-        1409.0000048709169
+        240.5659476661952,
+        -227.58332454966308,
+        1574.0000048709169
       ],
       "hi": [
-        253.04999999999998,
-        33.500004285443055,
-        1415.0000048709169
+        307.6840523338048,
+        -219.33332440235097,
+        1580.7272775981896
       ],
       "material": "rail",
       "parent": null,
       "bevel_mm": 0.8,
       "category": "visualization_estimate",
       "accessory": true,
-      "container_id": "kimchi_upper_08"
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     },
     {
       "id": "kimchi_middle_01_floor",
@@ -6384,6 +6544,1518 @@
       "category": "visualization_estimate",
       "accessory": true,
       "container_id": "kimchi_lower_02"
+    },
+    {
+      "id": "kimchi_upper_01_front_inset",
+      "lo": [
+        -338.25,
+        -240.4999914291139,
+        1191.7500048709169
+      ],
+      "hi": [
+        -210.0,
+        -238.4999914291139,
+        1329.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_rim_front",
+      "lo": [
+        -359.5,
+        -241.4999914291139,
+        1342.0000048709169
+      ],
+      "hi": [
+        -188.75,
+        -237.4999914291139,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_rim_back",
+      "lo": [
+        -359.5,
+        -21.49999142911389,
+        1342.0000048709169
+      ],
+      "hi": [
+        -188.75,
+        -17.49999142911389,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_loop0_left",
+      "lo": [
+        -321.375,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -314.625,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_loop0_right",
+      "lo": [
+        -233.625,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_loop0_bar",
+      "lo": [
+        -321.375,
+        -213.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -210.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_loop1_left",
+      "lo": [
+        -321.375,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -314.625,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_loop1_right",
+      "lo": [
+        -233.625,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_01_loop1_bar",
+      "lo": [
+        -321.375,
+        -70.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -67.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_01",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_front_inset",
+      "lo": [
+        -155.5,
+        -240.4999914291139,
+        1191.7500048709169
+      ],
+      "hi": [
+        -27.25,
+        -238.4999914291139,
+        1329.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_rim_front",
+      "lo": [
+        -176.75,
+        -241.4999914291139,
+        1342.0000048709169
+      ],
+      "hi": [
+        -6.0,
+        -237.4999914291139,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_rim_back",
+      "lo": [
+        -176.75,
+        -21.49999142911389,
+        1342.0000048709169
+      ],
+      "hi": [
+        -6.0,
+        -17.49999142911389,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_loop0_left",
+      "lo": [
+        -138.625,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -131.875,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_loop0_right",
+      "lo": [
+        -50.875,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_loop0_bar",
+      "lo": [
+        -138.625,
+        -213.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -210.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_loop1_left",
+      "lo": [
+        -138.625,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -131.875,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_loop1_right",
+      "lo": [
+        -50.875,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_02_loop1_bar",
+      "lo": [
+        -138.625,
+        -70.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -67.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_02",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_front_inset",
+      "lo": [
+        27.25,
+        -240.4999914291139,
+        1191.7500048709169
+      ],
+      "hi": [
+        155.5,
+        -238.4999914291139,
+        1329.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_rim_front",
+      "lo": [
+        6.0,
+        -241.4999914291139,
+        1342.0000048709169
+      ],
+      "hi": [
+        176.75,
+        -237.4999914291139,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_rim_back",
+      "lo": [
+        6.0,
+        -21.49999142911389,
+        1342.0000048709169
+      ],
+      "hi": [
+        176.75,
+        -17.49999142911389,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_loop0_left",
+      "lo": [
+        44.125,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        50.875,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_loop0_right",
+      "lo": [
+        131.875,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_loop0_bar",
+      "lo": [
+        44.125,
+        -213.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -210.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_loop1_left",
+      "lo": [
+        44.125,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        50.875,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_loop1_right",
+      "lo": [
+        131.875,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_03_loop1_bar",
+      "lo": [
+        44.125,
+        -70.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -67.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_03",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_front_inset",
+      "lo": [
+        210.0,
+        -240.4999914291139,
+        1191.7500048709169
+      ],
+      "hi": [
+        338.25,
+        -238.4999914291139,
+        1329.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_rim_front",
+      "lo": [
+        188.75,
+        -241.4999914291139,
+        1342.0000048709169
+      ],
+      "hi": [
+        359.5,
+        -237.4999914291139,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_rim_back",
+      "lo": [
+        188.75,
+        -21.49999142911389,
+        1342.0000048709169
+      ],
+      "hi": [
+        359.5,
+        -17.49999142911389,
+        1346.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_loop0_left",
+      "lo": [
+        226.875,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        233.625,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_loop0_right",
+      "lo": [
+        314.625,
+        -213.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -188.8999914291139,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_loop0_bar",
+      "lo": [
+        226.875,
+        -213.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -210.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_loop1_left",
+      "lo": [
+        226.875,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        233.625,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_loop1_right",
+      "lo": [
+        314.625,
+        -70.09999142911389,
+        1349.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -45.89999142911388,
+        1354.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_04_loop1_bar",
+      "lo": [
+        226.875,
+        -70.09999142911389,
+        1352.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -67.09999142911389,
+        1356.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_04",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_front_inset",
+      "lo": [
+        -338.25,
+        -240.4999914291139,
+        1416.7500048709169
+      ],
+      "hi": [
+        -210.0,
+        -238.4999914291139,
+        1554.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_rim_front",
+      "lo": [
+        -359.5,
+        -241.4999914291139,
+        1567.0000048709169
+      ],
+      "hi": [
+        -188.75,
+        -237.4999914291139,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_rim_back",
+      "lo": [
+        -359.5,
+        -21.49999142911389,
+        1567.0000048709169
+      ],
+      "hi": [
+        -188.75,
+        -17.49999142911389,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_loop0_left",
+      "lo": [
+        -321.375,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -314.625,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_loop0_right",
+      "lo": [
+        -233.625,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_loop0_bar",
+      "lo": [
+        -321.375,
+        -213.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -210.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_loop1_left",
+      "lo": [
+        -321.375,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -314.625,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_loop1_right",
+      "lo": [
+        -233.625,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_05_loop1_bar",
+      "lo": [
+        -321.375,
+        -70.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        -226.875,
+        -67.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_05",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_front_inset",
+      "lo": [
+        -155.5,
+        -240.4999914291139,
+        1416.7500048709169
+      ],
+      "hi": [
+        -27.25,
+        -238.4999914291139,
+        1554.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_rim_front",
+      "lo": [
+        -176.75,
+        -241.4999914291139,
+        1567.0000048709169
+      ],
+      "hi": [
+        -6.0,
+        -237.4999914291139,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_rim_back",
+      "lo": [
+        -176.75,
+        -21.49999142911389,
+        1567.0000048709169
+      ],
+      "hi": [
+        -6.0,
+        -17.49999142911389,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_loop0_left",
+      "lo": [
+        -138.625,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -131.875,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_loop0_right",
+      "lo": [
+        -50.875,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_loop0_bar",
+      "lo": [
+        -138.625,
+        -213.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -210.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_loop1_left",
+      "lo": [
+        -138.625,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -131.875,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_loop1_right",
+      "lo": [
+        -50.875,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_06_loop1_bar",
+      "lo": [
+        -138.625,
+        -70.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        -44.125,
+        -67.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_06",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_front_inset",
+      "lo": [
+        27.25,
+        -240.4999914291139,
+        1416.7500048709169
+      ],
+      "hi": [
+        155.5,
+        -238.4999914291139,
+        1554.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_rim_front",
+      "lo": [
+        6.0,
+        -241.4999914291139,
+        1567.0000048709169
+      ],
+      "hi": [
+        176.75,
+        -237.4999914291139,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_rim_back",
+      "lo": [
+        6.0,
+        -21.49999142911389,
+        1567.0000048709169
+      ],
+      "hi": [
+        176.75,
+        -17.49999142911389,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_loop0_left",
+      "lo": [
+        44.125,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        50.875,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_loop0_right",
+      "lo": [
+        131.875,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_loop0_bar",
+      "lo": [
+        44.125,
+        -213.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -210.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_loop1_left",
+      "lo": [
+        44.125,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        50.875,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_loop1_right",
+      "lo": [
+        131.875,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_07_loop1_bar",
+      "lo": [
+        44.125,
+        -70.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        138.625,
+        -67.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_07",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_front_inset",
+      "lo": [
+        210.0,
+        -240.4999914291139,
+        1416.7500048709169
+      ],
+      "hi": [
+        338.25,
+        -238.4999914291139,
+        1554.0000048709169
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_rim_front",
+      "lo": [
+        188.75,
+        -241.4999914291139,
+        1567.0000048709169
+      ],
+      "hi": [
+        359.5,
+        -237.4999914291139,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_rim_back",
+      "lo": [
+        188.75,
+        -21.49999142911389,
+        1567.0000048709169
+      ],
+      "hi": [
+        359.5,
+        -17.49999142911389,
+        1571.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_loop0_left",
+      "lo": [
+        226.875,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        233.625,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_loop0_right",
+      "lo": [
+        314.625,
+        -213.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -188.8999914291139,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_loop0_bar",
+      "lo": [
+        226.875,
+        -213.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -210.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_loop1_left",
+      "lo": [
+        226.875,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        233.625,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_loop1_right",
+      "lo": [
+        314.625,
+        -70.09999142911389,
+        1574.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -45.89999142911388,
+        1579.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
+    },
+    {
+      "id": "kimchi_upper_08_loop1_bar",
+      "lo": [
+        226.875,
+        -70.09999142911389,
+        1577.0000048709169
+      ],
+      "hi": [
+        321.375,
+        -67.09999142911389,
+        1581.0000048709169
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 1.2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_upper_08",
+      "container_type": "small",
+      "shape_basis": "exact-SKU official photo; dimensions estimated"
     }
   ],
   "nodes": {
@@ -6469,5 +8141,8 @@
     "Upper1Panel": "door_right"
   },
   "container_count": 14,
-  "all_hidden_dimensions_estimated": true
+  "all_hidden_dimensions_estimated": true,
+  "small_container_count": 8,
+  "small_included_in_total": true,
+  "details_revision": "v2"
 }

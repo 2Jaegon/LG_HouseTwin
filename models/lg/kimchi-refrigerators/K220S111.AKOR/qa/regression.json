@@ -1,7 +1,7 @@
 {
   "sku": "K220S111.AKOR",
-  "actual_glb_bytes": 3909924,
-  "asset_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+  "actual_glb_bytes": 3547940,
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
   "revision": "160",
   "closed_whd_mm": [
     920.0000166893005,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "2664d64c35e5fcf50039b39e1d0538642c6c0e8f88c7a0d87e978e0b82997c5a",
-      "bytes": 3908128,
-      "meshes": 137,
+      "sha256": "6798c7c958beabda236a9f830f194812217b1b0072cb8db575c32fe0309c74f3",
+      "bytes": 3546140,
+      "meshes": 134,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "d5b39ea2998f92390efa2d062ba7877f6e83a1fbb0cd9038cb03c95d7602a676",
-      "bytes": 3908252,
-      "meshes": 137,
+      "sha256": "44beac254f7fdeb1c7c445ff8d430be4059f49d668f77ed5d78d4754a0a9ef2c",
+      "bytes": 3546264,
+      "meshes": 134,
       "maximum_vertex_world_bounds_difference_mm": 0.00020470390960092288
     }
   ],
@@ -52,7 +52,7 @@
       "candidate_count": 0,
       "candidates": [],
       "segments": 283,
-      "mesh_count": 137,
+      "mesh_count": 131,
       "numerical_target_mm": 2,
       "maximum_enclosed_world_front_mm": 347.49327586387295,
       "physical_installation": null,

@@ -1,0 +1,45 @@
+{
+  "sku": "Z225MEE151.AKOR",
+  "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+  "actual_total_container_ids": 9,
+  "small_subset_ids": [
+    "kimchi_well1_04",
+    "kimchi_well1_05"
+  ],
+  "small_count": 2,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        219,
+        58
+      ]
+    },
+    {
+      "id": "print_lid_filter_0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        123,
+        145
+      ]
+    },
+    {
+      "id": "print_lid_filter_1",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        122,
+        145
+      ]
+    }
+  ],
+  "actual_print_count": 3,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

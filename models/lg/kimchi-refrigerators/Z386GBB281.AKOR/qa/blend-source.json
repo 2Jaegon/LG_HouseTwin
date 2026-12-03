@@ -2,20 +2,25 @@
   "sku": "Z386GBB281.AKOR",
   "actual_Blender_version": "5.3.0",
   "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z386GBB281.AKOR\\source\\v1\\Z386GBB281-v1.blend",
-  "saved": "source\\v1\\Z386GBB281-v1.blend",
+  "saved": "source/v2/Z386GBB281-v2.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 28,
   "new_parts": 199,
   "actual_use": [
-    "material finishing",
-    "mesh continuation",
-    "cavity boolean cuts",
-    "separate part hierarchy",
-    "animation clips",
-    "actual GLB export"
+    "existing BLEND continuation",
+    "existing geometry retained",
+    "photo-sourced surface print materials",
+    "existing animation clips preserved",
+    "actual 3 GLB exports"
   ],
   "stage": "interior_motion_revision",
-  "source_sha256": "821ff4cc3fb5f03313d04087ae36e0c178022d06b0df27f96b19cc2d55f49e0d",
-  "scene_meshes": 227
+  "source_sha256": "1c86573d2c53cfaa342f4521ea95f3bc60cc631fd2ba83a24d68f657aa245ee9",
+  "scene_meshes": 227,
+  "detail_revision": "v2",
+  "small_container_count": 0,
+  "total_container_count": 10,
+  "print_count": 4,
+  "packed_source_textures": true,
+  "removed_generic_print_markers": []
 }

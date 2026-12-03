@@ -1429,7 +1429,7 @@
     "selection": "docs/modeling/kimchi-20261203/selection.json",
     "next": "docs/modeling/kimchi-20261203/NEXT.md",
     "count": 20,
-    "status": "visualization_handoff_complete_physical_unverified",
+    "status": "details_v2_saved_final_r160_and_zip_WIP",
     "production_deployed": false,
     "actual_r160_models": 20,
     "visual_review": "docs/modeling/kimchi-20261203/visual-review-summary.json",
@@ -1677,6 +1677,10 @@
     ],
     "zip_manifest": "docs/modeling/kimchi-20261203/aggregate-package.json",
     "native_final_geometry_reviewed": 20,
-    "native_pending": []
+    "native_pending": [],
+    "details_revision": "v2",
+    "small_subset_count": 32,
+    "surface_print_count": 67,
+    "next_resume": "Final corrected-print GLB r160 batch/manual review, render review, package47 and final push."
   }
 }

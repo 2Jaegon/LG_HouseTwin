@@ -1,7 +1,7 @@
 {
   "sku": "Z495GBB271.AKOR",
-  "actual_glb_bytes": 5855980,
-  "asset_sha256": "52dfecc0ca8548429952b1c08bc8e75f657d544f1d34bc8ec685066219520c1a",
+  "actual_glb_bytes": 6424956,
+  "asset_sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
   "revision": "160",
   "closed_whd_mm": [
     835.0000083446503,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "3fbca46fc07fff06b7376477d80fdf9d9f0e55aa6f7e27919464ec85563bd65c",
-      "bytes": 5851892,
-      "meshes": 317,
+      "sha256": "caae551c5e6674ea5888db0f9db8a237ae5bd53c81a168b3cd5bfdaf7720bc48",
+      "bytes": 6420868,
+      "meshes": 381,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "7ba96a188cfebab0d104adc5fa723f356dabed01db2691060bdc46fdf82db3c4",
-      "bytes": 5852080,
-      "meshes": 317,
+      "sha256": "8145bb59ccf4036fb22ee56b1bb49deb13d34e91ede08c756400d921dfd8e186",
+      "bytes": 6421056,
+      "meshes": 381,
       "maximum_vertex_world_bounds_difference_mm": 0.00017763734627695982
     }
   ],
@@ -54,7 +54,7 @@
       "candidate_count": 0,
       "candidates": [],
       "segments": 633,
-      "mesh_count": 317,
+      "mesh_count": 380,
       "numerical_target_mm": 2,
       "maximum_enclosed_world_front_mm": 819.0010200799416,
       "physical_installation": null,

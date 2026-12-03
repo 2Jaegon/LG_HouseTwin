@@ -9,8 +9,8 @@ for c in read(D/'selection.json')['models']:
  m=R/'models/lg/kimchi-refrigerators'/c['sku'];f=read(m/'qa/frozen-criteria.json');render=read(m/'qa/render-review.json');mo=read(m/'metadata/parts-motion.json');reg=read(m/'qa/regression.json')
  assert len(f['criteria'])==32 and render['source_sha256']==mo['asset_sha256']==reg['asset_sha256']
  assert all(sha(m/x['path'])==x['sha256'] for x in render['images'])
- chest=any(n.startswith('lid_') for n in mo['nodes']);code=c['model'];small=code in ['K225MB131','Z225MEE151','Z495GBB271','Z495GBB261']
- partial={'closed_2_2':'포켓·그립은 분리된 입체로 유지했으나 깊은 언더컷·미세 단면은 단순화했다.','closed_3_1':'조작부 위치는 사진에 대응하나 작은 글자/아이콘은 단순 입체 표시이며 인쇄 복제는 생략했다.','closed_4_1':'정확 SKU의 공식 색상 계열을 적용했다. 조명·표면 반사 차이가 남으며 사진 색상계/실물 색차 교정은 하지 않았다.','open_4_4':'미세 문자·필터 인쇄·성형 표시와 광학 반사는 단순화했다.'}
+ chest=any(n.startswith('lid_') for n in mo['nodes']);code=c['model'];small=False
+ partial={'closed_2_2':'포켓·그립은 분리된 입체로 유지했으나 깊은 언더컷·미세 단면은 단순화했다.','closed_4_1':'정확 SKU의 공식 색상 계열을 적용했다. 조명·표면 반사 차이가 남으며 사진 색상계/실물 색차 교정은 하지 않았다.','open_4_4':'공식 사진의 인쇄67곳을 별도 표면 재질로 반영했다. 원본 픽셀보다 작은 글자를 임의 복원하지 않아 초근접 가독성·인쇄 원화/광학 반사까지 실물 검증하지 않았다.'}
  if small:partial['open_1_4']='주 김치통 수량과 배치는 별도 표시했다. 공식 별도 소형 김치통 구성은 이 전달본에서 생략하여 부분 충족이다.'
  elif chest:partial['open_1_2']='뚜껑별 내측 패널·패킹·탈취부는 분리했으나 사진의 얕은 다단 성형 홈은 단순화했다.'
  elif code.startswith(('Z386','Z330')):partial['open_1_3']='실제 속이 빈 서랍과 냉기 커버를 구성했으나 미세 격자·스냅·리브 단면은 사진보다 단순하다.'
@@ -20,6 +20,7 @@ for c in read(D/'selection.json')['models']:
  for criterion in f['criteria']:
   x=dict(criterion);key=x['id'];x['score']=.5 if key in partial else 1
   if key in partial:x['review_note']=partial[key]
+  elif key=='closed_3_1':x['review_note']='공식 사진의 정확 SKU 조작부/내부 인쇄 영역을 원본 PNG로 내장했다. 불필요한 일반 표시는 대체했다. CAD의 인쇄는 Blender 재질로 별도 관리하며 원화 해상도/물리 크기는 미확인이다.'
   elif key in ['closed_1_1','closed_1_2','closed_1_3']:x['review_note']='공식 명목 외형과 실제 GLB 파일 경계를 같은 전체 외형 기준으로 비교했다. qa/regression.json; 실물 공차 판정 아님.'
   elif key.startswith('open_3'):x['review_note']='GLB 직렬화 클립, 실제 r16020종 배치 검수와 노드/복제/초기화 파일 검사를 확인했다. 공식 상부각과 임시 뚜껑/인출/축을 분리했다. 사진 자체의 촬영각을 측정값으로 등록하지 않았다.'
   else:x['review_note']='해당 정확 SKU 공식 사진과 최종 GLB 정면·측면·사선/열림 렌더를 대조하여 이 항목의 보이는 주요 구성·배치·재질 구분을 확인했다. 숨은 세부 치수는 추정이며 제조사 정밀도 점수에 포함하지 않는다.'

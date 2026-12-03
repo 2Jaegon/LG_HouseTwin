@@ -1,7 +1,7 @@
 {
   "sku": "Z135MEE123.AKOR",
-  "actual_glb_bytes": 3583496,
-  "asset_sha256": "c82e2f3dd1b38a24ca3892541e6b2c2362634a037b9dc0d123fcda759778e7e7",
+  "actual_glb_bytes": 2788944,
+  "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
   "revision": "160",
   "closed_whd_mm": [
     666.0000085830688,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "182f5cc0582b3b93b43b58cb61f9edae92358c5da8db0e2806e9bc6d2e7a8a7a",
-      "bytes": 3581852,
-      "meshes": 97,
+      "sha256": "6da821935a7bb6a02182085783e5fdb0fe64bc57616482a574086a8234710d42",
+      "bytes": 2787300,
+      "meshes": 93,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "4ea755cf8eae774d45fb5e9863d18137035652de023d02ba0af9c124b4f499fc",
-      "bytes": 3581896,
-      "meshes": 97,
+      "sha256": "ca3de0d82490ce3ff91c4858a4ebee0e6e16621007b5d97909726446b1ee116b",
+      "bytes": 2787344,
+      "meshes": 93,
       "maximum_vertex_world_bounds_difference_mm": 0.00015809343989481306
     }
   ],
@@ -51,7 +51,7 @@
       "candidate_count": 0,
       "candidates": [],
       "segments": 271,
-      "mesh_count": 97,
+      "mesh_count": 91,
       "numerical_target_mm": 2,
       "maximum_enclosed_world_front_mm": 307.9901013862535,
       "physical_installation": null,

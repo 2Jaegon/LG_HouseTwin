@@ -1,0 +1,60 @@
+{
+  "sku": "Z484GBB173.AKOR",
+  "asset_sha256": "03e1afe13bd12aef4c3b26c7d99ccfac88b10479607c8f754b8d7db3c4111623",
+  "actual_total_container_ids": 14,
+  "small_subset_ids": [
+    "kimchi_upper_01",
+    "kimchi_upper_02",
+    "kimchi_upper_03",
+    "kimchi_upper_04",
+    "kimchi_upper_05",
+    "kimchi_upper_06",
+    "kimchi_upper_07",
+    "kimchi_upper_08"
+  ],
+  "small_count": 8,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        228,
+        46
+      ]
+    },
+    {
+      "id": "print_airflow",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        117,
+        54
+      ]
+    },
+    {
+      "id": "print_fresh_bin0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        43,
+        14
+      ]
+    },
+    {
+      "id": "print_fresh_bin1",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        45,
+        14
+      ]
+    }
+  ],
+  "actual_print_count": 4,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}

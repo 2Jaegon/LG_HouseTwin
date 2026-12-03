@@ -1,7 +1,7 @@
 {
   "sku": "K225MB131.AKOR",
-  "actual_glb_bytes": 4024856,
-  "asset_sha256": "43e35b0c2c38d975db1890d64eff950977fe77800dd45cb465c3e3c67e472855",
+  "actual_glb_bytes": 3874020,
+  "asset_sha256": "ec860a6c293596c762e12bf9e40e91b18815368039c4b7a31d0cd6e924ae8b5c",
   "revision": "160",
   "closed_whd_mm": [
     920.0000166893005,

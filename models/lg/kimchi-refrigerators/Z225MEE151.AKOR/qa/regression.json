@@ -1,7 +1,7 @@
 {
   "sku": "Z225MEE151.AKOR",
-  "actual_glb_bytes": 4453928,
-  "asset_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+  "actual_glb_bytes": 4303208,
+  "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
   "revision": "160",
   "closed_whd_mm": [
     920.0000166893005,
@@ -23,16 +23,16 @@
   "static_glbs": [
     {
       "state": "closed",
-      "sha256": "da797e741d93995cbd382271d434b298886dc3e4b2e93ed07dcdd8db5195d969",
-      "bytes": 4452128,
-      "meshes": 150,
+      "sha256": "37a4dd280f94a4779e4ba82b746f4eb12e155647f7f58f294e32213ddbe769d0",
+      "bytes": 4301412,
+      "meshes": 165,
       "maximum_vertex_world_bounds_difference_mm": 0
     },
     {
       "state": "open",
-      "sha256": "9613237f8868c0418482299c8789c07060291751e56c0068e01872b5fae964e5",
-      "bytes": 4452252,
-      "meshes": 150,
+      "sha256": "229d9bfeed071046a51bf1c4822bbaf37ee84e6e25f8d33bf1b7448642f1fbd8",
+      "bytes": 4301540,
+      "meshes": 165,
       "maximum_vertex_world_bounds_difference_mm": 0.00021019986196080254
     }
   ],
@@ -52,7 +52,7 @@
       "candidate_count": 0,
       "candidates": [],
       "segments": 283,
-      "mesh_count": 150,
+      "mesh_count": 162,
       "numerical_target_mm": 2,
       "maximum_enclosed_world_front_mm": 347.49265642700817,
       "physical_installation": null,

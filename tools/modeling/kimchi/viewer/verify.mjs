@@ -1,3 +1,4 @@
+import './node-image-metadata.mjs';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
 import * as THREE from '../../viewer/node_modules/three/build/three.module.js';import {GLTFLoader} from '../../viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import {createKimchiController,conservativeSweep,snapshot,allMeshBoxes} from './kimchi-controller.mjs';

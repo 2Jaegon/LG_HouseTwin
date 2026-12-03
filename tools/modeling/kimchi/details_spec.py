@@ -62,7 +62,7 @@ def prints(m,c,p):
   # target = center in CAD mm, width and height in local surface coordinates.
   spec.append(dict(id='print_'+id,image='large-m'+img+'.jpg',crop_px=rect,target=target,axis=axis,parent=parent,label=label,source_category='official_photo_surface_print',dimensions_status='photo_estimate',mechanical_use=False))
  def face(id,img,rect,part,label,width=None,height=None):
-  q=by[part] if part in by else dict(lo=base[part][0],hi=base[part][1]);a,b=q['lo'],q['hi'];surface(id,img,rect,[(a[0]+b[0])/2,a[1]-.25,(a[2]+b[2])/2,width or (b[0]-a[0])*.96,height or (b[2]-a[2])*.9],label,parent=q.get('parent'))
+  q=by[part] if part in by else dict(lo=base[part][0],hi=base[part][1]);a,b=q['lo'],q['hi'];surface(id,img,rect,[(a[0]+b[0])/2,a[1]-(1.5 if part=='upper_filter' else .25),(a[2]+b[2])/2,width or (b[0]-a[0])*.96,height or (b[2]-a[2])*.9],label,parent=q.get('parent'))
  if code.startswith('Z386'):
   face('fresh_filter','04',[710,417,791,440],'upper_filter','Pure Fresh Filter',100,27)
   face('fresh_bin','04',[726,709,770,724],'upper_fresh_0_front','신선보관실',70,20)
@@ -86,7 +86,7 @@ def prints(m,c,p):
   for id,q in by.items():
    if id.startswith('lid_filter_') and '_vent' not in id:
     idx=int(id.rsplit('_',1)[1]);rect=([498,263,621,408] if idx==0 else [872,263,994,408]) if code.startswith('Z225') else ([515,275,633,424] if idx==0 else [864,275,983,424]) if code.startswith('K225') else ([512,272,626,411] if idx==0 else [855,272,969,411]) if code.startswith('K220') else [677,314,828,431] if code.startswith('K135') else [679,310,826,421]
-    a,b=q['lo'],q['hi'];surface(id,img,rect,[(a[0]+b[0])/2,(a[1]+b[1])/2,a[2]-.3,(b[0]-a[0])*.98,(b[1]-a[1])*.98],'듀얼탈취' if code.startswith(('K135','Z135','K220')) else '듀얼쿨링 / 듀얼탈취',axis='underside',parent=q['parent'])
+    a,b=q['lo'],q['hi'];surface(id,img,rect,[(a[0]+b[0])/2,(a[1]+b[1])/2,a[2]-.8,(b[0]-a[0])*.98,(b[1]-a[1])*.98],'듀얼탈취' if code.startswith(('K135','Z135','K220')) else '듀얼쿨링 / 듀얼탈취',axis='underside',parent=q['parent'])
  for q in spec:
   src=m/'references/details-v2'/q['image'];im=Image.open(src);crop=im.crop(q['crop_px']);file=m/'references/details-v2'/(q['id']+'.png');crop.save(file);q.update(path=file.relative_to(m).as_posix(),sha256=sha(file),source_sha256=sha(src),source_url=next(x['url'] for x in read(m/'references/details-v2/evidence.json')['images'] if x['path'].endswith(q['image'])),pixels=list(crop.size),source_image_area_fraction=crop.width*crop.height/(im.width*im.height))
   assert q['source_image_area_fraction']<.02

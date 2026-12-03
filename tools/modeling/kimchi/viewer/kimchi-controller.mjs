@@ -24,7 +24,7 @@ export function createKimchiController(root, clips, motion) {
 
 export function allMeshBoxes(root) {
   root.updateMatrixWorld(true); const rows=[];
-  root.traverse(o=>{ if(o.isMesh){o.geometry.computeBoundingBox(); rows.push({node:o,box:o.geometry.boundingBox.clone()});}});
+  root.traverse(o=>{ if(o.isMesh&&!o.userData.print_only){o.geometry.computeBoundingBox(); rows.push({node:o,box:o.geometry.boundingBox.clone()});}});
   return rows;
 }
 

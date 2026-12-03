@@ -1,7 +1,7 @@
 {
   "sku": "K220S111.AKOR",
-  "actual_glb_bytes": 3908128,
-  "asset_sha256": "2664d64c35e5fcf50039b39e1d0538642c6c0e8f88c7a0d87e978e0b82997c5a",
+  "actual_glb_bytes": 3546140,
+  "asset_sha256": "6798c7c958beabda236a9f830f194812217b1b0072cb8db575c32fe0309c74f3",
   "revision": "160",
   "closed_whd_mm": [
     920.0000166893005,

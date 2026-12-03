@@ -1,0 +1,42 @@
+{
+  "sku": "K220S111.AKOR",
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+  "actual_total_container_ids": 8,
+  "small_subset_ids": [],
+  "small_count": 0,
+  "total_count_unchanged": true,
+  "all_existing_animation_samples_bitwise_equal": true,
+  "official_and_temporary_limits_unchanged": true,
+  "prints": [
+    {
+      "id": "print_controls",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        205,
+        55
+      ]
+    },
+    {
+      "id": "print_lid_filter_0",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        114,
+        139
+      ]
+    },
+    {
+      "id": "print_lid_filter_1",
+      "actual_embedded_PNG_matches_official_crop": true,
+      "print_surface_parent_verified": true,
+      "pixels": [
+        114,
+        139
+      ]
+    }
+  ],
+  "actual_print_count": 3,
+  "pixel_decoding": "Actual browser and Blender render checks; this binary check verifies original PNG bytes.",
+  "physical_installation": "needs_verification"
+}
