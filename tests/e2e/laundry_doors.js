@@ -55,11 +55,11 @@ const UNITS = { FX25GAR: 115, FX25EAR: 115, RD20ENER: 120, FG24EN: 140 };
     await page.waitForTimeout(300);
     const btn = page.locator("#actDoor");
     check(`${sku}: 고르면 '문 열기'가 보인다`, (await btn.count()) === 1 && (await btn.innerText()).includes("문 열기"));
-    if (await btn.count()) await btn.click();
+    if (await btn.count()) await btn.evaluate((e) => e.click()); // 느린 PC에서 Playwright 클릭이 화면 멈춤(~4초)에 걸려 시간 초과가 나서 DOM 클릭으로
     await page.waitForSelector("#doorPanel", { timeout: 5000 }).catch(() => {});
     const labels = await page.locator("#doorPanel").first().locator(".dp-name").allTextContents();
     check(`${sku}: 문 열어 보기 칸에 '문' 하나`, labels.length === 1 && labels[0] === "문", labels.join(","));
-    await page.locator("#doorOpen").first().click().catch(() => {});
+    await page.locator("#doorOpen").first().evaluate((e) => e.click()).catch(() => {});
     let rot = 0; // 천천히 열리니 다 열릴 때까지 기다린다
     for (let t = 0; t < 40 && Math.abs(rot + deg * Math.PI / 180) >= 0.01; t++) { await page.waitForTimeout(250); rot = await hinge(id); }
     check(`${sku}: 모두 열기로 ${deg}°까지 열린다`, (await v((vw, a) => vw.doorsOf(a)?.open, id)) === true && Math.abs(rot + deg * Math.PI / 180) < 0.01, `${((-rot * 180) / Math.PI).toFixed(1)}°`);
@@ -69,9 +69,9 @@ const UNITS = { FX25GAR: 115, FX25EAR: 115, RD20ENER: 120, FG24EN: 140 };
   if (SHOT) await page.screenshot({ path: path.join(SHOT, "laundry-open.png") });
   await page.evaluate((i) => window.__lgbSelect(i), ids.FG24EN);
   await page.waitForTimeout(300);
-  await page.locator("#actDoor").click();
+  await page.locator("#actDoor").evaluate((e) => e.click());
   await page.waitForSelector("#doorPanel", { timeout: 5000 }).catch(() => {});
-  await page.locator('#doorPanel .dp-stop[data-v="0"]').first().click().catch(() => {});
+  await page.locator('#doorPanel .dp-stop[data-v="0"]').first().evaluate((e) => e.click()).catch(() => {});
   for (let t = 0; t < 40 && Math.abs(await hinge(ids.FG24EN)) >= 0.01; t++) await page.waitForTimeout(250);
   check("FG24EN: 닫힘을 누르면 닫힌다", (await v((vw, a) => vw.doorsOf(a)?.open, ids.FG24EN)) === false && Math.abs(await hinge(ids.FG24EN)) < 0.01);
   check("화면 오류 없음", errors.length === 0, errors.join(" | "));
