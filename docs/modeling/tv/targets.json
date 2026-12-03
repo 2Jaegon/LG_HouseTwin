@@ -1326,7 +1326,7 @@
   {
    "order": 3,
    "family_id": "32LB650",
-   "status": "대기",
+   "status": "완료",
    "shape": "32형 소형 LED, 두꺼운 뒷면 + 두 다리",
    "sizes_in": [
     32
@@ -1427,7 +1427,25 @@
       "gallery_source_install_type": "스탠드형"
      }
     }
-   ]
+   ],
+   "result": {
+    "version": "v01",
+    "completed_at": "2026-12-04",
+    "model_dir": "models/lg/tv/32LB650",
+    "glbs": {
+     "32LB650-stand": [
+      719.0,
+      456.0,
+      180.0
+     ]
+    },
+    "max_dim_dev_mm": 0,
+    "appearance": {
+     "32LB650BES": 90
+    },
+    "install_tests": "통과",
+    "web_check": "GLB 검사로 대신(그룹 1 로더 검사 근거, qa/web-check.json), 편집기 배치 미실시"
+   }
   },
   {
    "order": 4,

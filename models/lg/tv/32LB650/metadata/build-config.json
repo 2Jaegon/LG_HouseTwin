@@ -1,0 +1,222 @@
+{
+ "family_id": "32LB650",
+ "note": "TV 공용 스크립트(tools/modeling/tv/*.py <FAMILY>)가 읽는 설정. 형상은 geometry-spec.json sizes.<size>, 설치 규칙은 installation/<SKU>.json",
+ "outputs": [
+  {
+   "id": "32LB650-stand",
+   "size": "32",
+   "install": "stand",
+   "skus": [
+    "32LB650BES"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "32LB650BES",
+   "full": "32LB650BES.AKRG",
+   "model_name": "32LB650BENA",
+   "install": "stand",
+   "logo": "lg_mark",
+   "photo_model": "32LB650BENA",
+   "url": "https://www.lge.co.kr/tvs/32lb650bena-stand"
+  }
+ ],
+ "photo_note": "32LB650BENA 스탠드형 페이지 사진(다리 있음). 상세 페이지가 다른 SKU 폴더(md10791858) 사진을 쓰지만 사양표·m02 치수 그림과 bbox 가 맞음",
+ "logos": {
+  "lg_mark": {
+   "text": "LG",
+   "mark": true,
+   "basis": "32LB650BENA m04·m07: 턱 가운데 LG 얼굴 마크 + 'LG'"
+  },
+  "lg_qned": {
+   "text": "LG QNED",
+   "mark": false,
+   "basis": "75QNED8MBEA·75QNED65BBA m04: 턱 오른쪽 끝 'LG QNED'"
+  },
+  "rgb": [
+   150,
+   150,
+   152
+  ],
+  "px_per_mm": 20
+ },
+ "materials": {
+  "base": {
+   "tv_screen": {
+    "rgb": [
+     10,
+     10,
+     11
+    ],
+    "rough": 0.08,
+    "coat": 1.0
+   },
+   "tv_frame": {
+    "rgb": [
+     28,
+     28,
+     30
+    ],
+    "rough": 0.35
+   },
+   "tv_chin": {
+    "rgb": [
+     40,
+     40,
+     42
+    ],
+    "rough": 0.35,
+    "metal": 0.15
+   },
+   "tv_back": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.55
+   },
+   "tv_plate": {
+    "rgb": [
+     42,
+     42,
+     45
+    ],
+    "rough": 0.65
+   },
+   "tv_port": {
+    "rgb": [
+     16,
+     16,
+     17
+    ],
+    "rough": 0.6
+   },
+   "stand_dark": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.45,
+    "metal": 0.3
+   }
+  },
+  "parts": {
+   "Screen": "tv_screen",
+   "FrontFrame": "tv_frame",
+   "Chin": "tv_chin",
+   "Housing": "tv_back",
+   "Ribs": "tv_back",
+   "BottomBand": "tv_back",
+   "RearPlate": "tv_plate",
+   "PortPanel": "tv_port",
+   "Joystick": "tv_frame",
+   "Stand": "stand_dark"
+  },
+  "variant_part": "Logo",
+  "variant_suffix": "__logo",
+  "color_basis": "공식 사진 평균 밝기(sRGB): 화면 꺼짐 33~70(반사 기울기), 턱 46~49, 뒷면 68~79, 가운데 판 68. 렌더 조명으로 밝아지는 만큼 낮춘 렌더용 값이며 공식 색상값이 아니다"
+ },
+ "photos": {
+  "front": "m04",
+  "side": "m05",
+  "back": "m06",
+  "oblique": "m07",
+  "frame": {
+   "ortho_front_back_px_per_mm": 2.3352,
+   "ortho_side_px_per_mm": 3.0658,
+   "image_px": 2000,
+   "stand_center": {
+    "y": 228.0,
+    "y_side": 228.0,
+    "z": 0.0
+   },
+   "basis": "m04 위아래 469~1530 px 가운데 = 사진 가운데 → 스탠드 bbox 높이 가운데 228. m05 위아래 301~1698 px 가운데, 좌우 724~1275 px 가운데가 다리 앞뒤 끝 가운데 → z 0"
+  },
+  "oblique_cam": {
+   "az_deg": 34.34,
+   "dist": 2485.2,
+   "lens_mm": 124.37,
+   "shift_x": -0.0353,
+   "shift_y": -0.025,
+   "basis": "m07 핀홀 맞춤(그룹 2 와 같은 식, _local/work/32LB650/meas/fit_oblique.py): 몸체 왼쪽 끝 x 161·오른쪽 끝 1837 px, 두 끝 위아래 6개 px 에 오차 ≤1 px. 오른쪽 맨 끝 2 px 의 작은 돌출(1461~1499 px)은 턱 모서리라 뺌"
+  }
+ },
+ "texts": {
+  "shared_geometry": "SKU 하나(32LB650BES). 몸체(화면·앞 테두리·턱·뒷면 덮개·골·가운데 판·아래 띠·단자부·조이스틱) + 양끝 다리. 로고 데칼 재질 variant 하나",
+  "grouping_evidence": "32형 스탠드형 1개 SKU. 사양표 719×430×71 / 포함 719×456×180, 스탠드 589×180, VESA 100×100",
+  "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+  "sources_photo_note": "사진은 상세 페이지 갤러리(다른 SKU 폴더 md10791858 의 사진을 페이지가 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만",
+  "web_test_note": "이 그룹은 브라우저 검수 대신 GLB 검사로 대신했습니다(스탠드형 로더 검사는 그룹 1 에서 통과, `qa/web-check.json`). 등록 뒤 위 1~2와 편집기 배치를 확인해 주세요.",
+  "logo_note": "32LB650BES = 턱 가운데 LG 마크. SKU 가 하나라 variant 도 하나",
+  "logo_test_note": "variant 가 하나(32LB650BES.AKRG)라 고를 것은 없습니다. 턱 가운데 LG 마크가 보이고 새로고침 뒤 SKU 가 유지되는지 봅니다."
+ },
+ "installation": {
+  "stand_test_base": {
+   "furniture_w": 900,
+   "furniture_d": 300,
+   "back_gap": 150,
+   "side_gap": 150,
+   "ceiling_gap": 600,
+   "furniture_load_kg": 20
+  },
+  "test_base_note": "시험용 현장 값(공식·실측 아님). 가구는 스탠드 폭·깊이보다 크게",
+  "manual_pages": {
+   "32LB650BENA": {
+    "edge": 1,
+    "stand": 1,
+    "wall": 1
+   },
+   "basis": "저장한 사용설명서 PDF(2쪽)에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-04)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "front": 25,
+   "side_section": 25,
+   "back": 20,
+   "stand_mount": 15,
+   "color_logo": 15
+  },
+  "common": {
+   "front": [
+    24,
+    "정면 bbox 719×456(430) 사양표와 같고 같은 배율 사진과 실루엣 차이 0.1%. 테두리 1.7 mm·턱 17.8 mm·가운데 조이스틱·다리 x ±274~295 일치. 턱 윗선 밝은 모서리 선이 없고 화면 오른쪽이 사진보다 조금 밝아 턱과 화면 경계가 약함 (-1)"
+   ],
+   "side_section": [
+    22,
+    "옆 단면: 위 끝 8.0→39.1 기울기, 113.5 mm 사다리꼴 골, 52.5 mm 계단형 골, 176 mm 가운데 판 계단, 판 69.05, 다리 ㅅ자. 실루엣 차이 3.3%. 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤3.5 mm), 판 계단이 사진은 9 mm 경사인데 수직, 밑 뒤 모서리 둥글기 없음 (-3)"
+   ],
+   "back": [
+    17,
+    "골 배치(위 2 + 판 좌우 3), 둥근 가운데 판(208 폭), VESA 100×100 구멍 4개, 판 아래 가운데 단자 상자, 아래 띠, 다리 덮개 자리 일치(뒤 실루엣 차이 0.1%). 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음, 위 기울기 면이 렌더에서 사진보다 밝은 띠로 보임 (-3)"
+   ],
+   "stand_mount": [
+    14,
+    "스탠드형: 다리 ㅅ자 단면(두 팔이 h 16.8 에서 만남)·폭 21.3·앞뒤 발끝 -62/118 이 사진 실루엣과 일치, 윗면 모따기 없음 (-1)"
+   ],
+   "color_logo": [
+    13,
+    "화면 꺼짐 밝기 왼쪽·가운데·오른쪽 57/44/37 (사진 64/43/33), 턱 42 (41~48). LG 얼굴 마크 + 'LG' 가 턱 가운데 같은 자리지만 글꼴 근사·마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+   ]
+  },
+  "by_output": {},
+  "per_sku_note": {
+   "32LB650BES": "공식 상세 페이지가 다른 SKU 폴더(md10791858) 사진을 씀. 사양표·m02 치수 그림 값과 사진 bbox 가 맞음"
+  }
+ },
+ "index_entry": {
+  "layout": "handoff",
+  "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+  "existing_note_md": "- 32LB650 은 웹 카탈로그에 기존 항목이 없습니다(새 키 제안).",
+  "existing": {}
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-04",
+  "web_zip": "HouseTwin-LG-TV-32LB650-web-v01.zip",
+  "source_zip": "HouseTwin-LG-TV-32LB650-source-v01.zip"
+ }
+}

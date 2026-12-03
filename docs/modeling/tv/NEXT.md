@@ -1,7 +1,7 @@
 # TV 다음 작업
 
-- **상태 (2026-12-04):** 그룹 1 `LCD-STD-75`, 그룹 2 `LCD-STD-55-65-85` v01 완료. TV 파이프라인 `tools/modeling/tv/` 는 여러 크기를 지원한다. 설명서·사진은 `_local/lge/tv/` 에 저장해 두었다.
-- **다음 그룹:** 3번 `32LB650` (32LB650BES 1개, GLB 1개 예상, 719×430×71 소형, VESA 100×100). 그룹 3~6 은 같은 세션에서 순서대로 이어서 진행한다(2026-12-04 지시).
+- **상태 (2026-12-04):** 그룹 1 `LCD-STD-75`, 2 `LCD-STD-55-65-85`, 3 `32LB650` v01 완료. TV 파이프라인 `tools/modeling/tv/` 는 여러 크기·스탠드형만 그룹을 지원한다. 설명서·사진은 `_local/lge/tv/` 에 저장해 두었다.
+- **다음 그룹:** 4번 `86MRGB83` (86MRGB83BES·BEW 2개, GLB 2개, 매끈한 2단 뒷면·골 없음, 51.9 mm, VESA 600×400). 그룹 4~6 은 같은 세션에서 순서대로 이어서 진행한다(2026-12-04 지시).
 
 ## 그룹 1 결과 (LCD-STD-75 v01, 2026-12-03)
 - GLB: `LCD-STD-75-stand.glb` 1669×1026×361 mm (87 KB, variant 75NU850BES·75QNED8MBES), `LCD-STD-75-wall.glb` 1669×963×72.15 mm (74 KB, variant 75NU850BEW·75QNED8MBEW·75QNED65BBW). 벽걸이 깊이 +0.05 는 로고 데칼, 몸체 편차 0.
@@ -16,6 +16,13 @@
 - 전달: `_local/dist/HouseTwin-LG-TV-LCD-STD-55-65-85-{web,source}-v01.zip`. 기존 index 항목 65QNED65BBA 는 바꾸지 않음.
 - 남은 확인: OLW480A·WB24GCA 치수·벽 돌출 깊이(null), 55형 벽걸이 부품(사양표 없음, null), VESA 나사 규격(null), 편집기 배치 검수.
 - 공용 스크립트에 추가된 선택 키(없으면 그룹 1 동작): `photos.by_size.<크기>.{frame,oblique_cam}`, SKU `logo_photo_model`·`logo_photo_size`, `bottom_band.notches`, `installation.{stand,wall}_test_base_by_size`, `appearance.by_output`, `texts.web_test_note`·`sources_photo_note`, `index_entry.existing_note_md`. 사진 구도 맞춤은 `_local/work/LCD-STD-55-65-85/meas/fit_oblique.py` 를 참고.
+
+## 그룹 3 결과 (32LB650 v01, 2026-12-04)
+- GLB: `32LB650-stand.glb` 719×456×180 mm (76 KB, variant 32LB650BES). 치수 편차 0, 설치 시험 통과, 외관 90, 웹 검수는 GLB 검사로 대신.
+- 형상: 그룹 1 과 같은 구성(가로 골 위 2 + 판 좌우 3, 둥근 가운데 판 208 폭, 아래 띠, 다리 덮개, ㅅ자 다리)이지만 위 기울기 90 mm·좌우 60 mm, 조이스틱·로고가 턱 가운데. 옆 사진 몸체 깊이 72.8 → 사양 71 로 깊이만 비율 보정(다리 앞뒤 180.1 은 사양과 같음).
+- 감점: 위 기울기 곡선을 평면 근사(≤3.5 mm), 판 계단 경사 생략 → 옆 실루엣 차이 3.3%.
+- 공식 자료 없음: 스탠드 부품명(null), VESA 나사(null). 이번 대상에 벽걸이 SKU 없음.
+- 공용 스크립트 추가(선택 키): `housing.side_taper_w`, `ribs.upper_z`(기울기 위 골의 [밑, 꼭대기] z_s), `texts.logo_note`·`logo_test_note`. `package_family.py` 는 벽걸이형 출력·model_name 겹침이 없으면 그 줄을 뺀다(그룹 1·2 글은 같음, ZIP 은 바뀐 install_check.py 를 담아 다시 만듦).
 
 ## 파이프라인 쓰는 법 (그룹 2부터)
 1. `models/lg/tv/<FAM>/metadata/geometry-spec.json` 의 `sizes["55"|"65"|"85"]` 에 크기별 값을 넣는다. 형식은 LCD-STD-75 의 `sizes["75"]` 를 그대로 따른다(공식값 + 사진 추정 `estimated: true` + `basis`, 모르면 null + reason). 골 위치·다리 profile·로고 위치 등은 **크기마다 사진에서 다시 잰다**(확대/축소 금지).
@@ -40,7 +47,7 @@ lge.co.kr TV 목록의 설치타입 필터(벽걸이형 150개·스탠드형 151
 |---|---|---|---|---|---|
 | 1 | LCD-STD-75 | 75NU850BES·BEW, 75QNED8MBES·BEW, 75QNED65BBW (5) | 2 (75 S/W) | 완료 (v01, 외관 91) | 표준 LCD 몸체 1669×963×72.1, 파이프라인 처음 만듦 |
 | 2 | LCD-STD-55-65-85 | 55NU850BES, 65NU850BES·BEW, 65QNED8MBES·BEW, 65QNED65BBS, 85NU850BEW, 85QNED8MBES·BEW (9) | 5 | 완료 (v01, 외관 90~91) | 1번 몸체의 다른 크기(파라미터만 교체) |
-| 3 | 32LB650 | 32LB650BES (1) | 1 | 대기 | 719×430×71 소형, VESA 100×100 |
+| 3 | 32LB650 | 32LB650BES (1) | 1 | 완료 (v01, 외관 90) | 719×430×71 소형, VESA 100×100 |
 | 4 | 86MRGB83 | 86MRGB83BES·BEW (2) | 2 | 대기 | 매끈한 2단 뒷면, 51.9 mm, VESA 600×400 |
 | 5 | OLED77C6-WALL | OLED77C6QW (1) | 1 | 대기 | 얇은 올레드 + 아래 상자, 벽걸이만 |
 | 6 | 115QNED90 | 115QNED90BS·BW (2) | 2 | 대기 | 초대형 회색 테두리, 판형 다리, 높이·VESA 값 2개씩 |

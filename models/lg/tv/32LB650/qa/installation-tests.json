@@ -1,0 +1,320 @@
+{
+ "note": "site_test_values 는 시험용으로 만든 값이다. 공식값·현장 실측값이 아니다. 결과는 '적합 후보'가 최고이며 설치 승인이 아니다.",
+ "checker": "tools/modeling/tv/install_check.py",
+ "geometry": {
+  "32LB650-stand": {
+   "floor_contact": {
+    "stand_min_y_mm": 0,
+    "pass": true
+   },
+   "only_legs_touch_floor": {
+    "lowest_other_part_y_mm": 26.0,
+    "pass": true
+   },
+   "stand_footprint_mm": {
+    "x": [
+     -294.5,
+     294.5
+    ],
+    "z": [
+     -90.0,
+     90.0
+    ],
+    "pass": true
+   },
+   "centre_of_footprint_vs_origin_mm": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "results": {
+  "32LB650BES": [
+   {
+    "case": "기준값 그대로",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 폭 = 스탠드 폭",
+    "site_test_values": {
+     "furniture_w": 589,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 폭 = 스탠드 폭 -1",
+    "site_test_values": {
+     "furniture_w": 588,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 윗면 폭(스탠드 폭) 588 < 공식 589"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 깊이 = 스탠드 깊이",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 180,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 깊이 = 스탠드 깊이 -1",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 179,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 윗면 깊이(스탠드 깊이) 179 < 공식 180"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 100",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 100,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 99",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 99,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "스탠드 뒤~벽 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "좌우 벽 100",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 100,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "좌우 벽 99",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 99,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "좌우 벽 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "천장 100",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 100,
+     "furniture_load_kg": 20
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "천장 99",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 99,
+     "furniture_load_kg": 20
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "천장 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 = 제품 무게",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 3.6
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 < 제품 무게",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 3.5
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 허용 하중 3.5 kg < 제품 무게 3.6 kg"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 값 누락",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": null
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "가구 허용 하중: 현장 값 없음"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 값 누락",
+    "site_test_values": {
+     "furniture_w": 900,
+     "furniture_d": 300,
+     "back_gap": null,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 20
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "스탠드 뒤~벽: 현장 값 없음"
+     }
+    ],
+    "reference": []
+   }
+  ]
+ },
+ "expected_vs_actual_all_pass": true,
+ "expected_checks": {
+  "32LB650BES": {
+   "기준값 그대로": true,
+   "가구 폭 = 스탠드 폭": true,
+   "가구 폭 = 스탠드 폭 -1": true,
+   "가구 깊이 = 스탠드 깊이": true,
+   "가구 깊이 = 스탠드 깊이 -1": true,
+   "뒤 벽 100": true,
+   "뒤 벽 99": true,
+   "좌우 벽 100": true,
+   "좌우 벽 99": true,
+   "천장 100": true,
+   "천장 99": true,
+   "가구 하중 = 제품 무게": true,
+   "가구 하중 < 제품 무게": true,
+   "가구 하중 값 누락": true,
+   "뒤 벽 값 누락": true
+  }
+ }
+}

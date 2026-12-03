@@ -151,7 +151,8 @@ def run(_context: str):
     s1 = xz_sketch(hc, "HousingLoftA", HS["edge_d"])
     rect_xz(s1, HS["edge_d"], -W2, W2, h0, H)
     s2 = xz_sketch(hc, "HousingLoftB", HS["core_d"])
-    rect_xz(s2, HS["core_d"], -W2 + tw, W2 - tw, h0, H - tw)
+    tws = HS.get("side_taper_w", tw)  # 선택: 좌우 기울기 폭이 위와 다를 때(32LB650)
+    rect_xz(s2, HS["core_d"], -W2 + tws, W2 - tws, h0, H - tw)
     li = hc.features.loftFeatures.createInput(JOIN)
     li.loftSections.add(s1.profiles.item(0))
     li.loftSections.add(s2.profiles.item(0))
@@ -163,17 +164,20 @@ def run(_context: str):
     hw, tw2, z0r, z1r = RB["base_w"] / 2, RB["top_w"] / 2, RB["base_z"] - 0.5, RB["peak_z"]
     hw0 = hw + (hw - tw2) * 0.5 / (z1r - RB["base_z"])
 
-    def ribs(name, xm, length, centres):
+    def ribs(name, xm, length, centres, zz=None):
         sk = rc.sketches.add(plane(rc, rc.yZConstructionPlane, "x", X(xm)))
         sk.name = name + "_sketch"
-        for ft in centres:
+        for k, ft in enumerate(centres):
             hcen = H - ft
-            poly(sk, [P3(X(xm), Y(z0r), Z(hcen - hw0)), P3(X(xm), Y(z1r), Z(hcen - tw2)), P3(X(xm), Y(z1r), Z(hcen + tw2)), P3(X(xm), Y(z0r), Z(hcen + hw0))])
+            a0, a1, w0 = z0r, z1r, hw0
+            if zz and zz[k]:  # 선택: 기울기 구간에 있는 골은 [밑 z_s, 꼭대기 z_s] 를 따로 (밑은 덮개 면 아래에 묻힘)
+                a0, a1, w0 = zz[k][0], zz[k][1], hw
+            poly(sk, [P3(X(xm), Y(a0), Z(hcen - w0)), P3(X(xm), Y(a1), Z(hcen - tw2)), P3(X(xm), Y(a1), Z(hcen + tw2)), P3(X(xm), Y(a0), Z(hcen + w0))])
         f = sym_extrude(rc, all_profiles(sk), length, NEW, name)
         for i in range(f.bodies.count):
             f.bodies.item(i).name = f"{name}_{i + 1}"
 
-    ribs("RibsUpper", 0, 2 * RB["upper_x_half"], RB["upper_from_top"])
+    ribs("RibsUpper", 0, 2 * RB["upper_x_half"], RB["upper_from_top"], RB.get("upper_z"))
     L = RB["lower_x_outer"] - RB["lower_x_inner"]
     for side, sgn in (("R", 1), ("L", -1)):
         ribs(f"RibsLower{side}", sgn * (RB["lower_x_inner"] + L / 2), L, RB["lower_from_top"])

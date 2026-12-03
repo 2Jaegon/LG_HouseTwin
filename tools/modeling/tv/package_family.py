@@ -216,6 +216,26 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
     ex_s = next((o["skus"][0] for o in stand_outs), None)
     ex_w = next((o["skus"][-1] for o in wall_outs), None)
     m3 = lambda b: "×".join(f"{b[k] / 1000:.3f}" for k in ("w", "h", "d"))  # noqa: E731
+    # 벽걸이형 출력이 없거나(32LB650) model_name 이 겹치지 않는 그룹은 해당 줄을 뺀다 (그룹 1·2 글은 그대로)
+    clash = idx["model_name_key_clash"]
+    key_md = ("- 지금 index.json 키는 model_name(…NA/…EA)입니다. 그런데 이 그룹은 **같은 model_name 에 스탠드형·벽걸이형 GLB 가 둘** 있습니다\n"
+              f"  ({', '.join(f'{m}: {chr(183).join(v[chr(115) + chr(107) + chr(117) + chr(115)])}' for m, v in clash.items())})." if clash else
+              "- 지금 index.json 키는 model_name(…NA/…EA)입니다. 이 그룹은 model_name 하나에 GLB 하나라 겹치지 않지만, 다른 TV 그룹과 같게 SKU 코드 키를 제안합니다.")
+    keep_md = "- model_name 키를 그대로 쓰려면 키당 하나만 둘 수 있으니 스탠드형을 기본으로 두고 벽걸이형은 따로 정해 주세요.\n" if clash else ""
+    wall_name_md = ("- 앱은 카탈로그 이름에 \"벽걸이\"가 있으면 벽 부착(mount_kind wall)으로 놓습니다. 벽걸이형 SKU 를 카탈로그에 넣을 때 이름을 확인하세요.\n"
+                    if wall_outs else "")
+    wall_coord_md = (f"- 벽걸이형: 원점 = 본체 아래 끝 가운데, 뒤 가운데 판(벽에 닿는 면)이 z = {rp_z}. 앱 wallmount.js 가 물건 가운데를 벽 + d/2 에 두므로 뒷면이 벽에 붙습니다.\n"
+                     f"- 벽걸이 거치대({'; '.join(wparts)}) 형상과 벽~뒷면 거리는 공식 자료에 없어 넣지 않았습니다(`wall_projection_depth_mm: null`).\n" if wall_outs else "")
+    wall_rule_md = " 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대." if wall_outs else ""
+    tests = []
+    if stand_outs:
+        tests.append(f"샘플 집 거실 가구 위에 스탠드형(예: {ex_s})을 놓고 크기 {m3(bbox_mm(F.output_of(ex_s)))} m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.")
+    if wall_outs:
+        tests.append(f"벽에 벽걸이형(예: {ex_w})을 붙이고 크기 {m3(bbox_mm(F.output_of(ex_w)))} m, 뒷면이 벽에 붙는지 봅니다.")
+    tests.append(TX.get("logo_test_note", "SKU 를 바꿔 턱 오른쪽 로고(LG 마크 / LG QNED)가 바뀌는지, 새로고침 뒤 SKU 가 유지되는지 봅니다."))
+    tests.append(TX.get("web_test_note", "로더 검사는 통과했지만 편집기 배치는 하지 못했습니다(로컬에 usd-core 없음). 위 1~3을 등록 뒤 확인해 주세요."))
+    tests_md = "\n".join(f"{i + 1}. {s}" for i, s in enumerate(tests))
+    wall_left_md = "- 벽걸이 거치대 치수·벽 돌출 깊이 (공식 자료 없음).\n" if wall_outs else ""
     write_text("integration/WEB-DEVELOPER-KO.md", f"""# LG TV {FID} — 웹개발자 적용 안내 (v{VERSION.lstrip('v')})
 
 이 묶음은 **개발 환경 검수용 전달본**입니다. 운영(housetwin 배포)·index.json 에는 반영하지 않았습니다.
@@ -233,39 +253,31 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 2. `apps/web/models/products/index.json` 의 `models` 에 항목을 **더합니다**. 파일 전체를 바꾸지 마세요.
 
 ### 키 규칙 (결정 필요)
-- 지금 index.json 키는 model_name(…NA/…EA)입니다. 그런데 이 그룹은 **같은 model_name 에 스탠드형·벽걸이형 GLB 가 둘** 있습니다
-  ({', '.join(f'{m}: {"·".join(v["skus"])}' for m, v in idx["model_name_key_clash"].items())}).
+{key_md}
 - 제안: 키 = SKU 코드(전체 코드에서 `.AKRG` 뺀 것). 아래가 `housetwin-index-entry.json` 의 `models` 입니다.
 
 ```json
 {idx_lines}
 ```
 
-- model_name 키를 그대로 쓰려면 키당 하나만 둘 수 있으니 스탠드형을 기본으로 두고 벽걸이형은 따로 정해 주세요.
-{IE.get("existing_note_md", "")}
-- 앱은 카탈로그 이름에 "벽걸이"가 있으면 벽 부착(mount_kind wall)으로 놓습니다. 벽걸이형 SKU 를 카탈로그에 넣을 때 이름을 확인하세요.
-
+{keep_md}{IE.get("existing_note_md", "")}
+{wall_name_md}
 ## 2. 좌표·단위
 - GLB: m, Y 위, 정면(화면) +Z, 배율 1. **단위 변환이나 축 회전을 더 하지 마세요.**
 - 스탠드형: 원점 = 바닥(다리 밑면) 가운데. 다리만 y=0 에 닿습니다. 다리 발판 앞뒤 {stand_d} mm 의 가운데가 z=0 이라 몸체는 z 로 치우쳐 있습니다(사양표 깊이 {stand_d} = 다리 앞뒤 끝).
-- 벽걸이형: 원점 = 본체 아래 끝 가운데, 뒤 가운데 판(벽에 닿는 면)이 z = {rp_z}. 앱 wallmount.js 가 물건 가운데를 벽 + d/2 에 두므로 뒷면이 벽에 붙습니다.
-- 벽걸이 거치대({'; '.join(wparts)}) 형상과 벽~뒷면 거리는 공식 자료에 없어 넣지 않았습니다(`wall_projection_depth_mm: null`).
-
+{wall_coord_md}
 ## 3. 색·로고 연결
 - GLB 마다 `KHR_materials_variants` 이름 = 전체 SKU. 순서는 `metadata/family.json` 의 outputs[].variants.
-- 바뀌는 것은 턱 위 로고 데칼(`{VP}`) 재질 `<전체 SKU>{VS}` 하나입니다(NU850 = LG 마크, QNED8M·QNED65 = LG QNED 글자). 몸체 재질({', '.join(sorted(set(MAT['parts'].values()) if isinstance(MAT.get('parts'), dict) else []))})은 공통입니다.
+- 바뀌는 것은 턱 위 로고 데칼(`{VP}`) 재질 `<전체 SKU>{VS}` 하나입니다({TX.get("logo_note", "NU850 = LG 마크, QNED8M·QNED65 = LG QNED 글자")}). 몸체 재질({', '.join(sorted(set(MAT['parts'].values()) if isinstance(MAT.get('parts'), dict) else []))})은 공통입니다.
 - 재질 이름은 앱 `surface.js` 가 덮어쓰는 패턴(`glass`, `finish`, `__case_finish`, `__door_finish`, `__trim_finish`, `__panel_`)과 겹치지 않습니다.
 
 ## 4. 설치 규칙 연결
-- `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA {vesa}, 설명서(쪽 번호 포함) 문구. 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기. 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대.
+- `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA {vesa}, 설명서(쪽 번호 포함) 문구. 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기.{wall_rule_md}
 - 공식 자료에 없는 값은 `value: null` + `reason` (VESA 나사 규격, 벽 돌출 깊이, 벽걸이 주변 간격 숫자). 추정값으로 채우지 마세요. VESA 구멍 높이는 사진 추정으로 표시했습니다.
 - 판정 참고 구현: `integration/install_check.py` (`evaluate(rules, site, config)`). 결과는 **'적합 후보'가 최고**입니다. 시험 결과는 `qa/installation-tests.json`.
 
 ## 5. 테스트 방법
-1. 샘플 집 거실 가구 위에 스탠드형(예: {ex_s})을 놓고 크기 {m3(bbox_mm(F.output_of(ex_s))) if ex_s else '-'} m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.
-2. 벽에 벽걸이형(예: {ex_w})을 붙이고 크기 {m3(bbox_mm(F.output_of(ex_w))) if ex_w else '-'} m, 뒷면이 벽에 붙는지 봅니다.
-3. SKU 를 바꿔 턱 오른쪽 로고(LG 마크 / LG QNED)가 바뀌는지, 새로고침 뒤 SKU 가 유지되는지 봅니다.
-4. {TX.get("web_test_note", "로더 검사는 통과했지만 편집기 배치는 하지 못했습니다(로컬에 usd-core 없음). 위 1~3을 등록 뒤 확인해 주세요.")}
+{tests_md}
 
 ## 6. 되돌리기
 - index.json 에 더한 키를 지우고 GLB 파일을 지우면 끝입니다(기존 항목은 바꾸지 않았음).
@@ -273,8 +285,7 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 ## 7. 확인하지 못한 것
 - 앱 편집기에서의 배치·새로고침 유지 (`qa/web-check.json` editor_placement).
 - 화면 반사·뒷면 광택이 웹 조명에서 사진처럼 보이는지: Blender Cycles 렌더로만 비교했습니다.
-- 벽걸이 거치대 치수·벽 돌출 깊이 (공식 자료 없음).
-""")
+{wall_left_md}""")
     est = estimated_list()
     rows_src = "\n".join(
         f"| `source/{o['id']}.f3d` · `.step` · `.blend` | {o['size']}형 {INSTALL_KO[o['install']]}. F3D 는 부품 컴포넌트별 편집 이력, STEP 은 같은 형상(이력 없음), BLEND 는 재질·로고 데칼·SKU variant ({len(o['skus'])}개) | Fusion / Blender 5.3 |"
