@@ -18,8 +18,10 @@
    "OLED77C6-WALL",
    "115QNED90"
   ],
-  "next": "LCD-STD-75",
-  "done_groups": []
+  "next": "LCD-STD-55-65-85",
+  "done_groups": [
+   "LCD-STD-75"
+  ]
  },
  "downloads": {
   "status": "완료 (사용자 승인 2026-12-03)",
@@ -29,8 +31,31 @@
   "not_downloaded": "설치 퀵 가이드"
  },
  "pipeline": {
-  "status": "없음 (그룹 1 세션이 tools/modeling/tv/ 를 처음 만든다)"
+  "status": "v1 (그룹 1 LCD-STD-75 에서 만듦, 2026-12-03)",
+  "dir": "tools/modeling/tv/",
+  "run": "python tools/modeling/tv/run_family.py <FAM> [단계,...] [--only <출력 id>]",
+  "steps": [
+   "logo",
+   "fusion",
+   "reopen",
+   "blender",
+   "inspect",
+   "render",
+   "compare",
+   "qa",
+   "package"
+  ]
  },
  "canonical_layout": "models/lg/tv/<family_id>/{source,web,metadata,references,qa,integration}",
- "local_only": "_local/ (내려받은 LG 원문·PDF·사진, 전달 ZIP). Git에 넣지 않는다."
+ "local_only": "_local/ (내려받은 LG 원문·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
+ "groups_done": {
+  "LCD-STD-75": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-75-source-v01.zip"
+   ],
+   "pushed": false
+  }
+ }
 }

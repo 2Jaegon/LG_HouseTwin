@@ -1,9 +1,20 @@
 # TV 다음 작업
 
-- **상태 (2026-12-03):** 대상 20개 SKU 선정과 형상 그룹 6개 정리 완료. 3D 모델·파이프라인은 아직 없다. 설명서·사진은 `_local/lge/tv/` 에 저장해 두었다.
-- **다음 그룹:** 1번 `LCD-STD-75` (표준 LCD 몸체 75형, SKU 5개). 받아 둔 파일은 아래 '저장해 둔 파일' 참고.
+- **상태 (2026-12-03):** 그룹 1 `LCD-STD-75` v01 완료(GLB 2개, SKU 5개). TV 파이프라인 `tools/modeling/tv/` 첫 판 완성. 설명서·사진은 `_local/lge/tv/` 에 저장해 두었다.
+- **다음 그룹:** 2번 `LCD-STD-55-65-85` (같은 몸체 55·65·85형, SKU 9개, GLB 5개 예상). 받아 둔 파일은 아래 '저장해 둔 파일' 참고.
 
-> **인계 메모 (그룹 1 진행 중, 2026-12-03):** `tools/modeling/tv/` 파이프라인과 `models/lg/tv/LCD-STD-75/` GLB 2개·QA(치수 편차 0.05 mm, 설치 시험 통과, 외관 91) 커밋 완료. 남은 것: 웹 검수(`qa/web-check.json`), `package` 단계(package_family.py 작성·ZIP), integration 문서, targets/progress/NEXT 완료 처리. 다시 만들기: `python tools/modeling/tv/run_family.py LCD-STD-75 <단계>`.
+## 그룹 1 결과 (LCD-STD-75 v01, 2026-12-03)
+- GLB: `LCD-STD-75-stand.glb` 1669×1026×361 mm (87 KB, variant 75NU850BES·75QNED8MBES), `LCD-STD-75-wall.glb` 1669×963×72.15 mm (74 KB, variant 75NU850BEW·75QNED8MBEW·75QNED65BBW). 벽걸이 깊이 +0.05 는 로고 데칼, 몸체 편차 0.
+- QA: 치수 최대 편차 0.05 mm, 설치 경계 시험 통과(스탠드 15·벽걸이 11 사례/SKU), 외관 91점(5개 모두), 웹 검수는 로더 검사만 통과 — 편집기 배치는 로컬에 usd-core·python-multipart 가 없어 못 함(설치는 다운로드라 사용자 승인 필요, `qa/web-check.json`).
+- 전달: `_local/dist/HouseTwin-LG-TV-LCD-STD-75-{web,source}-v01.zip` (풀어 검사 통과). index.json 은 바꾸지 않았고 **키 규칙(SKU 코드 키 제안)은 웹개발자 결정** (`integration/housetwin-index-entry.json`).
+- 남은 확인: 벽걸이 거치대 WB24GCA 치수·벽 돌출 깊이(공식 자료 없음, null), VESA 나사 규격(null), 편집기 배치 검수.
+
+## 파이프라인 쓰는 법 (그룹 2부터)
+1. `models/lg/tv/<FAM>/metadata/geometry-spec.json` 의 `sizes["55"|"65"|"85"]` 에 크기별 값을 넣는다. 형식은 LCD-STD-75 의 `sizes["75"]` 를 그대로 따른다(공식값 + 사진 추정 `estimated: true` + `basis`, 모르면 null + reason). 골 위치·다리 profile·로고 위치 등은 **크기마다 사진에서 다시 잰다**(확대/축소 금지).
+2. `metadata/build-config.json`: `outputs`(크기×설치 = GLB 하나, 예 `{"id": "LCD-STD-55-65-85-65-stand", "size": "65", "install": "stand", "skus": [...]}`), `skus`, `photos`(크기별 사진 구도 frame·oblique_cam 은 **다시 측정**), `installation`(설명서 쪽), `package` 를 LCD-STD-75 를 복사해 고친다. 재질·로고·rubric 은 그대로 쓸 수 있다.
+3. 전체 실행: `python tools/modeling/tv/run_family.py <FAM>` (단계 logo, fusion, reopen, blender, inspect, render, compare, qa, package). 일부: `run_family.py <FAM> blender,inspect --only <출력 id>`. 로그·비교 이미지는 `_local/work/<FAM>/`, contact sheet 는 `_local/work/<FAM>/qa_compare/contact-sheet.jpg` 한 장만 본다.
+4. 설치 규칙 JSON 은 `python tools/modeling/tv/install_rules.py <FAM>` (targets.json + spec 에서 생성). 설명서 쪽 번호는 build-config `installation.manual_pages`.
+5. Fusion MCP Server(포트 27182)와 Blender 5.3(`BLENDER` 환경 변수)이 필요하다. 웹 검수는 스탠드·벽걸이 모두 그룹 1에서 로더 검사를 했으니 GLB 검사로 대신해도 된다(편집기 배치는 usd-core 설치 승인 뒤).
 
 ## 선정 규칙 (2026-12-03 조회)
 lge.co.kr TV 목록의 설치타입 필터(벽걸이형 150개·스탠드형 151개) × 정렬(최신순·판매량순 = 구매 많은순) 4개 목록에서 각각 상위 5개 SKU. 겹침 0건이라 20개. 경계(제외한 것)와 상위 10 목록은 `targets.json` `selection_rule`.
@@ -19,7 +30,7 @@ lge.co.kr TV 목록의 설치타입 필터(벽걸이형 150개·스탠드형 151
 ## 그룹 표 (한 줄에 한 그룹)
 | 순서 | family_id | SKU(수) | GLB 예상 | 상태 | 한 줄 요약 |
 |---|---|---|---|---|---|
-| 1 | LCD-STD-75 | 75NU850BES·BEW, 75QNED8MBES·BEW, 75QNED65BBW (5) | 2 (75 S/W) | 대기 | 표준 LCD 몸체 1669×963×72.1, 파이프라인 처음 만듦 |
+| 1 | LCD-STD-75 | 75NU850BES·BEW, 75QNED8MBES·BEW, 75QNED65BBW (5) | 2 (75 S/W) | 완료 (v01, 외관 91) | 표준 LCD 몸체 1669×963×72.1, 파이프라인 처음 만듦 |
 | 2 | LCD-STD-55-65-85 | 55NU850BES, 65NU850BES·BEW, 65QNED8MBES·BEW, 65QNED65BBS, 85NU850BEW, 85QNED8MBES·BEW (9) | 5 | 대기 | 1번 몸체의 다른 크기(파라미터만 교체) |
 | 3 | 32LB650 | 32LB650BES (1) | 1 | 대기 | 719×430×71 소형, VESA 100×100 |
 | 4 | 86MRGB83 | 86MRGB83BES·BEW (2) | 2 | 대기 | 매끈한 2단 뒷면, 51.9 mm, VESA 600×400 |
@@ -36,7 +47,7 @@ python -X utf8 -c "import json;t=json.load(open('docs/modeling/tv/targets.json',
 - 같은 몸체(NU850·QNED65·QNED8M)는 라인이 달라도 같은 크기면 사양표 값이 같고 사진 외형도 같아 GLB를 공유한다.
 - 크기가 다르면 치수·VESA·다리 간격이 달라 크기마다 GLB가 필요하다. 확대/축소하지 않고 크기별 spec 값으로 만든다. 코드가 같으므로 한 가족 코드에 크기 파라미터를 두고, 첫 세션 부담 때문에 75형(1번)과 55·65·85형(2번)을 나눴다.
 
-## TV 파이프라인에 필요한 부위 (그룹 1 세션이 `tools/modeling/tv/` 를 만든다)
+## TV 파이프라인에 필요한 부위 (그룹 1 에서 `tools/modeling/tv/` 로 만듦. 7번 거치대는 공식 치수가 없어 넣지 않음)
 1. 화면 패널(꺼진 검정 유리, 단일 재질)
 2. 앞 베젤·옆 테두리(얇은 프레임, 아래 턱), 하단 중앙 로고·센서부(사진 확인)
 3. 뒷면 덮개: 위 얇은 부분 + 아래 두꺼운 부분, 가로 골, 가운데 판

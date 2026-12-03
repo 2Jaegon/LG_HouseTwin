@@ -106,7 +106,7 @@
   {
    "order": 1,
    "family_id": "LCD-STD-75",
-   "status": "대기",
+   "status": "완료",
    "shape": "표준 LCD 몸체(얇은 검정 베젤, 가로 골 뒷면, 양끝 두 다리). TV 파이프라인 기준 형상",
    "sizes_in": [
     75
@@ -523,7 +523,28 @@
       "gallery_source_install_type": "벽걸이형"
      }
     }
-   ]
+   ],
+   "result": {
+    "version": "v01",
+    "completed_at": "2026-12-03",
+    "model_dir": "models/lg/tv/LCD-STD-75",
+    "glbs": {
+     "LCD-STD-75-stand": [
+      1669,
+      1026,
+      361
+     ],
+     "LCD-STD-75-wall": [
+      1669,
+      963,
+      72.15
+     ]
+    },
+    "max_dim_dev_mm": 0.05,
+    "appearance": 91,
+    "install_tests": "통과",
+    "web_check": "로더 검사 통과, 편집기 배치 미실시(usd-core 없음)"
+   }
   },
   {
    "order": 2,
