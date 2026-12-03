@@ -1,0 +1,138 @@
+{
+ "family_id": "OLED77C6-WALL",
+ "units": "mm",
+ "note": "TV 공용 스크립트(tools/modeling/tv/)가 읽는 형상 값. 77형 벽걸이형 하나. 선택 키: ribs 빈 목록, bottom_band·leg_covers·stand null, rear_plate.z0",
+ "coordinates": {
+  "x": "폭 방향. 정면에서 볼 때 오른쪽 +",
+  "z_s": "깊이 방향. 화면 앞면(screen plane)=0, 뒤쪽 +. 옆 사진(m05)에서 잰 값의 기준",
+  "h_b": "본체 기준 높이. 본체 맨 아래(아래로 튀어나온 조이스틱 밑면)=0, 위 +. 사양표 '스탠드 제외 높이'가 이 높이",
+  "h_floor": "스탠드형에서 바닥(다리 밑면)=0 높이. h_floor = h_b + stand.body_lift",
+  "glb": "웹 규약(origin/jiye apps/web/js/viewer.js: '바닥 가운데 원점, 정면 +Z', m 단위, Y 위). 출력마다 bbox 바닥 가운데가 원점이고 bbox 깊이 가운데가 z=0",
+  "fusion": "Fusion·Blender 는 Z 위, 정면 -Y. Fusion Y = -(GLB z), Fusion Z = GLB y"
+ },
+ "estimate_flag": "estimated: true 는 공식 사진에서 잰 추정값(사양표·설명서에 없음). 공식값은 official 에 출처와 함께 둔다. 공식 자료에 없고 사진으로도 못 재는 값은 null + 이유",
+ "photo_scale": {
+  "front_back_m04_m06": "2000 px 정사영 렌더. 본체 폭 1680 px = 1711 mm → 0.9819 px/mm (높이 962 px = 982 mm → 0.9796, 차이 0.2%). 뒷면 0.9836",
+  "side_m05": "정사영. 높이 1330 px = 982 mm → 1.3544 px/mm. 뒤 상자 깊이 48.0 (사양 47.1) → 깊이만 x0.98125",
+  "method": "밝기 235 미만 화소의 줄별 시작·끝 (측정 스크립트는 _local/work/OLED77C6-WALL/meas/)"
+ },
+ "line_check": {
+  "result": "SKU 하나(OLED77C6QW)",
+  "evidence": "사진은 벽걸이형 페이지 갤러리(다른 SKU 폴더 md10770860 사진, targets.json notes). 정면 가로세로 비 1711:982 가 사진과 0.2% 안에서 같고, 옆 사진 상자 깊이가 사양 47.1 과 1.9% 차이",
+  "difference": "스탠드형 OLED77C6QNA 는 이번 대상이 아님"
+ },
+ "sizes": {
+  "77": {
+   "official": {
+    "without_stand_mm": {
+     "w": 1711,
+     "h": 982,
+     "d": 47.1
+    },
+    "with_stand_mm": {
+     "w": 1711,
+     "h": 1035,
+     "d": 267
+    },
+    "stand_wd_mm": {
+     "w": 520,
+     "d": 267
+    },
+    "vesa_mm": {
+     "w": 300,
+     "h": 200
+    },
+    "weight_kg": {
+     "without_stand": 23.5,
+     "with_stand": 27.0
+    },
+    "stand_part": null,
+    "stand_part_reason": "벽걸이 SKU(OLED77C6QW)라 스탠드가 들어 있지 않음. 사양표 스탠드 포함 값(1711×1035×267, 스탠드 520×267)은 참고로만 둠",
+    "wall_part": "OLW480A (포함 벽걸이. 설명서 4쪽 '벽밀착 벽걸이로 제품을 설치한 경우 반드시 벽에 밀착' 은 조건 문장이라 OLW480A 가 벽밀착형인지는 확인 못 함)",
+    "source": "lge.co.kr OLED77C6QNA 벽걸이형 상세 페이지 사양표 (2026-12-03 조회, docs/modeling/tv/targets.json)"
+   },
+   "body": {
+    "w": 1711,
+    "h": 982,
+    "d": 47.1,
+    "basis": "사양표 스탠드 제외 크기. d 는 턱 앞면(z_s=-0.3) ~ 뒤 상자(z_s=46.8)"
+   },
+   "front": {
+    "chin_protrusion": 0.3,
+    "chin_h": 3.0,
+    "rim": 1.5,
+    "frame_t": 2.0,
+    "screen_recess": 1.0,
+    "estimated": true,
+    "basis": "m04 정면(0.9819 px/mm): 위·좌우 테두리 약 1.5 mm, 화면 아래 테두리 약 3 mm(아래 가운데 조각 위). m05 옆: 화면 앞과 테두리 앞이 같은 선 → 앞면이 겹치지 않게 턱 0.3"
+   },
+   "joystick": {
+    "x_center": 0.0,
+    "w": 85.6,
+    "h": 6.0,
+    "z0": 2.2,
+    "z1": 21.4,
+    "estimated": true,
+    "basis": "아래 가운데 조각(조이스틱·수신부 자리): m04 정면 본체 밑선(위에서 976 mm) 아래 x ±42.8 만 남음, 높이 6.0 = 사양 982 - 976. m05 옆: 밑에서 6 mm 구간 앞뒤 z_s 2.2~21.4"
+   },
+   "housing": {
+    "edge_d": 5.8,
+    "core_d": 7.26,
+    "taper_w": 1.5,
+    "estimated": true,
+    "basis": "m05 옆(1.3544 px/mm, 상자 깊이 48.0 → 사양 47.1, 깊이 x0.98125): 위에서 351 mm 까지 두께 7.4 의 얇은 판(맨 위 1 px 줄만 5.9 → 둥근 끝을 5.8·1.5 mm 기울기로). 골 없음"
+   },
+   "ribs": {
+    "upper_from_top": [],
+    "lower_from_top": [],
+    "basis": "m05·m06: 가로 골 없음(얇은 판 + 뒤 상자)"
+   },
+   "rear_plate": {
+    "w": 1143.0,
+    "x_center": 0.0,
+    "top_from_top": 352.3,
+    "d": 46.8,
+    "corner_r": 3.0,
+    "z0": 6.8,
+    "estimated": true,
+    "basis": "뒤 상자(전자부): m06 뒷면(0.9836 px/mm) x ±571.5, 위에서 352.3 mm 부터 밑까지. m05 옆도 위에서 351~352 mm 에서 두께 7.4→48.0 계단(수직). d = 사양 47.1 - 턱 0.3. 위 모서리 둥글기 3(사진에서 작게 보임, 추정), 아래 모서리 둥글기는 넣지 않음. z0 6.8 은 판 안으로 묻는 앞면"
+   },
+   "bottom_band": null,
+   "bottom_band_reason": "아래 띠 없음(m06: 상자가 밑까지 한 면)",
+   "vesa_holes": {
+    "pitch_w": 300,
+    "pitch_h": 200,
+    "center_h_b": 442.9,
+    "dia": 6.0,
+    "depth": 10.0,
+    "screw": null,
+    "estimated": true,
+    "basis": "간격 300×200 은 사양표(공식). 구멍 높이: m06 어두운 점 4개 x ±150, 위에서 439.2·639.0 mm → 본체 밑에서 542.8·343.0, 가운데 442.9 (추정). 나사 규격은 사양표·저장한 설명서에 없음(null)"
+   },
+   "port_recess": {
+    "x0": -40.0,
+    "x1": 38.0,
+    "h0": 125.0,
+    "h1": 163.0,
+    "depth": 12.0,
+    "estimated": true,
+    "basis": "m06: 상자 아래 가운데 들어간 판(x ±125, 위에서 819~977) 위쪽의 어두운 홈(뒤에서 x -38~40 → 정면 기준 -40~38, 위에서 819~857 → 밑에서 125~163). 들어간 판 자체·통풍 구멍(위에서 740~777)·라벨은 넣지 않음. 깊이 12 는 표시용"
+   },
+   "leg_covers": null,
+   "logo": {
+    "x_right": 5.0,
+    "w": 10.0,
+    "h": 2.0,
+    "center_h_b": 7.5,
+    "estimated": true,
+    "basis": "m04·m07: 앞면(테두리·아래 가운데 조각)에 로고가 보이지 않음 → 글자 없는 투명 데칼(턱 가운데 10×2 mm)만 두어 SKU variant 구조를 그룹 1~4 와 같게 함"
+   },
+   "stand": null,
+   "stand_reason": "벽걸이 SKU 하나뿐이라 다리를 만들지 않음",
+   "wall_mount": {
+    "wall_projection_depth_mm": null,
+    "reason": "사양표·저장한 설명서에 OLW480A 장착 시 벽~TV 뒷면 거리가 없음. 거치대 공식 치수를 못 구해 거치대 노드는 넣지 않음. 웹은 뒷면(상자)을 벽면에 붙여 건다"
+   }
+  }
+ }
+}

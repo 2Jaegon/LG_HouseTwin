@@ -1652,7 +1652,7 @@
   {
    "order": 5,
    "family_id": "OLED77C6-WALL",
-   "status": "대기",
+   "status": "완료",
    "shape": "77형 올레드, 아주 얇은 패널 + 아래 중앙 전자부 상자(벽걸이형 일반)",
    "sizes_in": [
     77
@@ -1754,7 +1754,25 @@
       "gallery_source_install_type": "벽걸이형"
      }
     }
-   ]
+   ],
+   "result": {
+    "version": "v01",
+    "completed_at": "2026-12-04",
+    "model_dir": "models/lg/tv/OLED77C6-WALL",
+    "glbs": {
+     "OLED77C6-wall": [
+      1711.0,
+      982.0,
+      47.15
+     ]
+    },
+    "max_dim_dev_mm": 0.05,
+    "appearance": {
+     "OLED77C6QW": 90
+    },
+    "install_tests": "통과",
+    "web_check": "GLB 검사로 대신(통과, 벽걸이형 로더 검사는 그룹 1). 편집기 배치 미실시"
+   }
   },
   {
    "order": 6,

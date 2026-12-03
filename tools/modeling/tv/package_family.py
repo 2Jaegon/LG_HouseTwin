@@ -231,6 +231,11 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
     wall_rule_md = ((" 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대." if flush_all else
                      " 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 설명서 문구 '벽밀착 벽걸이로 설치한 경우 벽에 밀착'(거치대가 벽밀착형인지는 확인 못 한 것 있음).")
                     if wall_outs else "")
+    # 벽걸이형만인 그룹(OLED77C6-WALL)은 스탠드 줄·다리 재질을 뺀다 (그룹 1~4 글은 같음)
+    stand_coord_md = (f"- 스탠드형: 원점 = 바닥(다리 밑면) 가운데. 다리만 y=0 에 닿습니다. 다리 발판 앞뒤 {stand_d} mm 의 가운데가 z=0 이라 몸체는 z 로 치우쳐 있습니다(사양표 깊이 {stand_d} = 다리 앞뒤 끝).\n" if stand_outs else "")
+    stand_rule_md = " 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기." if stand_outs else ""
+    parts = MAT['parts'] if isinstance(MAT.get('parts'), dict) else {}
+    body_mats = sorted({m for k, m in parts.items() if stand_outs or k != 'Stand'})
     tests = []
     if stand_outs:
         tests.append(f"샘플 집 거실 가구 위에 스탠드형(예: {ex_s})을 놓고 크기 {m3(bbox_mm(F.output_of(ex_s)))} m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.")
@@ -268,15 +273,14 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 {wall_name_md}
 ## 2. 좌표·단위
 - GLB: m, Y 위, 정면(화면) +Z, 배율 1. **단위 변환이나 축 회전을 더 하지 마세요.**
-- 스탠드형: 원점 = 바닥(다리 밑면) 가운데. 다리만 y=0 에 닿습니다. 다리 발판 앞뒤 {stand_d} mm 의 가운데가 z=0 이라 몸체는 z 로 치우쳐 있습니다(사양표 깊이 {stand_d} = 다리 앞뒤 끝).
-{wall_coord_md}
+{stand_coord_md}{wall_coord_md}
 ## 3. 색·로고 연결
 - GLB 마다 `KHR_materials_variants` 이름 = 전체 SKU. 순서는 `metadata/family.json` 의 outputs[].variants.
-- 바뀌는 것은 턱 위 로고 데칼(`{VP}`) 재질 `<전체 SKU>{VS}` 하나입니다({TX.get("logo_note", "NU850 = LG 마크, QNED8M·QNED65 = LG QNED 글자")}). 몸체 재질({', '.join(sorted(set(MAT['parts'].values()) if isinstance(MAT.get('parts'), dict) else []))})은 공통입니다.
+- 바뀌는 것은 턱 위 로고 데칼(`{VP}`) 재질 `<전체 SKU>{VS}` 하나입니다({TX.get("logo_note", "NU850 = LG 마크, QNED8M·QNED65 = LG QNED 글자")}). 몸체 재질({', '.join(body_mats)})은 공통입니다.
 - 재질 이름은 앱 `surface.js` 가 덮어쓰는 패턴(`glass`, `finish`, `__case_finish`, `__door_finish`, `__trim_finish`, `__panel_`)과 겹치지 않습니다.
 
 ## 4. 설치 규칙 연결
-- `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA {vesa}, 설명서(쪽 번호 포함) 문구. 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기.{wall_rule_md}
+- `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA {vesa}, 설명서(쪽 번호 포함) 문구.{stand_rule_md}{wall_rule_md}
 - 공식 자료에 없는 값은 `value: null` + `reason` (VESA 나사 규격, 벽 돌출 깊이, 벽걸이 주변 간격 숫자). 추정값으로 채우지 마세요. VESA 구멍 높이는 사진 추정으로 표시했습니다.
 - 판정 참고 구현: `integration/install_check.py` (`evaluate(rules, site, config)`). 결과는 **'적합 후보'가 최고**입니다. 시험 결과는 `qa/installation-tests.json`.
 
