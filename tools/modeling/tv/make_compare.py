@@ -75,10 +75,10 @@ for O in F.outputs:
             x0, x1 = cx + 740 * k * scale, cx + 845 * k * scale
             yc = cy - (y_mm - ctr["y"]) * k * scale
             return im.crop((int(x0), int(yc - 25 * k * scale), int(x1), int(yc + 25 * k * scale))).resize((450, 214))
-        rd = render_on_white(REN / f"{sku}-front.png")
+        rd = render_on_white(REN / f"{sku}-logo.png").resize((450, 214))
         t = Image.new("RGB", (900, 244), "white")
         t.paste(crop(ph, 1.0), (0, 30))
-        t.paste(crop(rd, rd.size[0] / 2000), (450, 30))
+        t.paste(rd, (450, 30))
         ImageDraw.Draw(t).text((8, 8), f"{sku} logo | left photo {sc['photo_model']} | right render", fill=(0, 0, 0))
         tiles.append((t, sku))
 sheet = Image.new("RGB", (900, ((len(tiles) + 1) // 2) * 240), "white")
