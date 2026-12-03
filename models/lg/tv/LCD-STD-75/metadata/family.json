@@ -12,8 +12,8 @@
    "install": "stand",
    "install_ko": "스탠드형",
    "glb": "web/LCD-STD-75-stand.glb",
-   "glb_sha256": "999ecb960d4000e22f94812a5dfc80929c4890637944c7c742404d7cad06c1ea",
-   "bytes": 87192,
+   "glb_sha256": "4cb5d332c07244d01674ce7c5b49391978d76ba844c94615f7e56d6b27bce0e7",
+   "bytes": 87196,
    "size_mm_glb": {
     "x_w": 1669.0,
     "y_h": 1026.0,
@@ -58,8 +58,8 @@
    "install": "wall",
    "install_ko": "벽걸이형",
    "glb": "web/LCD-STD-75-wall.glb",
-   "glb_sha256": "19e5ad69fa796888ab1ddbb0034d3b0d849151724bb654a40730138596dd77e4",
-   "bytes": 73548,
+   "glb_sha256": "6e3f6490300201aa6491ef7273ffd036ee16867ba473be20bf37f320639de3bb",
+   "bytes": 73552,
    "size_mm_glb": {
     "x_w": 1669.0,
     "y_h": 963.0,

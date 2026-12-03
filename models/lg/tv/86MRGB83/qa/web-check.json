@@ -1,0 +1,183 @@
+{
+ "checked_at": "2026-12-04",
+ "browser_check": {
+  "result": "GLB 검사로 대신함(통과) — 브라우저 로더 검사는 그룹 1 LCD-STD-75 에서 스탠드형·벽걸이형 모두 통과, 편집기 배치는 미실시",
+  "basis": "docs/modeling/tv/NEXT.md 규칙: 웹 검수는 설치 방식이 새로울 때만 브라우저로(스탠드형 첫 번, 벽걸이형 첫 번). 이 그룹은 같은 파이프라인·같은 노드 구성·같은 재질·같은 variant 방식의 다른 크기라 GLB 구조 검사로 대신",
+  "group1_loader_check": {
+   "file": "models/lg/tv/LCD-STD-75/qa/web-check.json",
+   "result": "부분 통과(로더 검사 통과, 편집기 배치 미실시)"
+  },
+  "glb_checks": [
+   {
+    "output": "86MRGB83-stand",
+    "glb": "web/86MRGB83-stand.glb",
+    "bytes": 86032,
+    "checks": {
+     "size_vs_official_mm": {
+      "glb": [
+       1929.0,
+       1174.0,
+       359.0
+      ],
+      "official": [
+       1929,
+       1174,
+       359
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.0,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "86MRGB83BES.AKRG"
+      ],
+      "pass": true
+     },
+     "node_names_subset_of_group1_loader_checked_glb": {
+      "nodes": [
+       "Chin",
+       "FrontFrame",
+       "Housing",
+       "Joystick",
+       "Logo",
+       "PortPanel",
+       "RearPlate",
+       "Screen",
+       "Stand"
+      ],
+      "group1": [
+       "BottomBand",
+       "Chin",
+       "FrontFrame",
+       "Housing",
+       "Joystick",
+       "Logo",
+       "PortPanel",
+       "RearPlate",
+       "Ribs",
+       "Screen",
+       "Stand"
+      ],
+      "missing_vs_group1": [
+       "BottomBand",
+       "Ribs"
+      ],
+      "pass": true
+     },
+     "no_external_uris": {
+      "pass": true
+     },
+     "no_app_material_pattern_clash": {
+      "materials": [
+       "tv_chin",
+       "tv_frame",
+       "tv_back",
+       "86MRGB83BES.AKRG__logo",
+       "tv_port",
+       "tv_plate",
+       "tv_screen",
+       "stand_dark"
+      ],
+      "pass": true
+     },
+     "no_cameras_lights": {
+      "pass": true
+     }
+    },
+    "pass": true
+   },
+   {
+    "output": "86MRGB83-wall",
+    "glb": "web/86MRGB83-wall.glb",
+    "bytes": 45324,
+    "checks": {
+     "size_vs_official_mm": {
+      "glb": [
+       1929.0,
+       1108.0,
+       51.95
+      ],
+      "official": [
+       1929,
+       1108,
+       51.9
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.025,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "86MRGB83BEW.AKRG"
+      ],
+      "pass": true
+     },
+     "node_names_subset_of_group1_loader_checked_glb": {
+      "nodes": [
+       "Chin",
+       "FrontFrame",
+       "Housing",
+       "Joystick",
+       "Logo",
+       "PortPanel",
+       "RearPlate",
+       "Screen"
+      ],
+      "group1": [
+       "BottomBand",
+       "Chin",
+       "FrontFrame",
+       "Housing",
+       "Joystick",
+       "Logo",
+       "PortPanel",
+       "RearPlate",
+       "Ribs",
+       "Screen"
+      ],
+      "missing_vs_group1": [
+       "BottomBand",
+       "Ribs"
+      ],
+      "pass": true
+     },
+     "no_external_uris": {
+      "pass": true
+     },
+     "no_app_material_pattern_clash": {
+      "materials": [
+       "tv_chin",
+       "tv_frame",
+       "tv_back",
+       "86MRGB83BEW.AKRG__logo",
+       "tv_port",
+       "tv_plate",
+       "tv_screen"
+      ],
+      "pass": true
+     },
+     "no_cameras_lights": {
+      "pass": true
+     }
+    },
+    "pass": true
+   }
+  ],
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "편집기 배치(스탠드 가구 위·벽걸이 벽 부착)는 프로젝트가 있어야 하는데 프로젝트 생성(_new_project/_rebuild)이 worker.converter 에서 pxr(usd-core)을 import 한다. 로컬 Python 에 usd-core·python-multipart 가 없고, 설치는 다운로드라 사용자 승인이 필요해 멈춤",
+   "substitute": "glb-inspection.json(원점·축·크기·variant) + installation-tests.json(스탠드 다리만 y=0 접지·발판 크기, 벽걸이 뒤판 평면·VESA 구멍 중심)",
+   "to_run_later": "승인 후 uv sync(또는 pip install usd-core python-multipart) 하고 같은 index 항목으로 샘플 집 프로젝트에서 배치 확인"
+  },
+  "web_registration": "index.json·카탈로그에 반영하지 않음 (integration/housetwin-index-entry.json 은 제안)"
+ }
+}

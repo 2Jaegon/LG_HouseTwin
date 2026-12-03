@@ -28,7 +28,7 @@ def run(_context: str):
     spec = json.load(open(SPEC, encoding="utf-8"))
     P = spec["sizes"][SIZE]
     B, FR, HS, RB = P["body"], P["front"], P["housing"], P["ribs"]
-    PL, BD, VH, PR, LC, JS, ST = P["rear_plate"], P["bottom_band"], P["vesa_holes"], P["port_recess"], P["leg_covers"], P["joystick"], P["stand"]
+    PL, BD, VH, PR, LC, JS, ST = P["rear_plate"], P.get("bottom_band"), P["vesa_holes"], P["port_recess"], P.get("leg_covers"), P["joystick"], P["stand"]
     chin = FR["chin_protrusion"]
     if INSTALL == "stand":
         c, lift = (ST["toe_front_z"] + ST["toe_back_z"]) / 2, ST["body_lift"]
@@ -159,33 +159,37 @@ def run(_context: str):
     li.participantBodies = [hb]
     hc.features.loftFeatures.add(li).name = "HousingTaper"
 
-    # 가로 골 (사다리꼴 단면, 덮개 안으로 0.5 mm 묻음)
-    rc = component("Ribs")
-    hw, tw2, z0r, z1r = RB["base_w"] / 2, RB["top_w"] / 2, RB["base_z"] - 0.5, RB["peak_z"]
-    hw0 = hw + (hw - tw2) * 0.5 / (z1r - RB["base_z"])
+    # 가로 골 (사다리꼴 단면, 덮개 안으로 0.5 mm 묻음). 골이 없는 그룹(86MRGB83)은 upper·lower 를 빈 목록으로 → Ribs 컴포넌트 없음
+    if RB.get("upper_from_top") or RB.get("lower_from_top"):
+        rc = component("Ribs")
+        hw, tw2, z0r, z1r = RB["base_w"] / 2, RB["top_w"] / 2, RB["base_z"] - 0.5, RB["peak_z"]
+        hw0 = hw + (hw - tw2) * 0.5 / (z1r - RB["base_z"])
 
-    def ribs(name, xm, length, centres, zz=None):
-        sk = rc.sketches.add(plane(rc, rc.yZConstructionPlane, "x", X(xm)))
-        sk.name = name + "_sketch"
-        for k, ft in enumerate(centres):
-            hcen = H - ft
-            a0, a1, w0 = z0r, z1r, hw0
-            if zz and zz[k]:  # 선택: 기울기 구간에 있는 골은 [밑 z_s, 꼭대기 z_s] 를 따로 (밑은 덮개 면 아래에 묻힘)
-                a0, a1, w0 = zz[k][0], zz[k][1], hw
-            poly(sk, [P3(X(xm), Y(a0), Z(hcen - w0)), P3(X(xm), Y(a1), Z(hcen - tw2)), P3(X(xm), Y(a1), Z(hcen + tw2)), P3(X(xm), Y(a0), Z(hcen + w0))])
-        f = sym_extrude(rc, all_profiles(sk), length, NEW, name)
-        for i in range(f.bodies.count):
-            f.bodies.item(i).name = f"{name}_{i + 1}"
+        def ribs(name, xm, length, centres, zz=None):
+            sk = rc.sketches.add(plane(rc, rc.yZConstructionPlane, "x", X(xm)))
+            sk.name = name + "_sketch"
+            for k, ft in enumerate(centres):
+                hcen = H - ft
+                a0, a1, w0 = z0r, z1r, hw0
+                if zz and zz[k]:  # 선택: 기울기 구간에 있는 골은 [밑 z_s, 꼭대기 z_s] 를 따로 (밑은 덮개 면 아래에 묻힘)
+                    a0, a1, w0 = zz[k][0], zz[k][1], hw
+                poly(sk, [P3(X(xm), Y(a0), Z(hcen - w0)), P3(X(xm), Y(a1), Z(hcen - tw2)), P3(X(xm), Y(a1), Z(hcen + tw2)), P3(X(xm), Y(a0), Z(hcen + w0))])
+            f = sym_extrude(rc, all_profiles(sk), length, NEW, name)
+            for i in range(f.bodies.count):
+                f.bodies.item(i).name = f"{name}_{i + 1}"
 
-    ribs("RibsUpper", 0, 2 * RB["upper_x_half"], RB["upper_from_top"], RB.get("upper_z"))
-    L = RB["lower_x_outer"] - RB["lower_x_inner"]
-    for side, sgn in (("R", 1), ("L", -1)):
-        ribs(f"RibsLower{side}", sgn * (RB["lower_x_inner"] + L / 2), L, RB["lower_from_top"])
+        if RB.get("upper_from_top"):
+            ribs("RibsUpper", 0, 2 * RB["upper_x_half"], RB["upper_from_top"], RB.get("upper_z"))
+        if RB.get("lower_from_top"):
+            L = RB["lower_x_outer"] - RB["lower_x_inner"]
+            for side, sgn in (("R", 1), ("L", -1)):
+                ribs(f"RibsLower{side}", sgn * (RB["lower_x_inner"] + L / 2), L, RB["lower_from_top"])
 
     # 가운데 판 (위 두 모서리 둥글게) + VESA 구멍 + 단자 홈
     pc = component("RearPlate")
     pw, ptop, r = PL["w"] / 2, H - PL["top_from_top"], PL["corner_r"]
-    zm = (30.0 + PL["d"]) / 2
+    zp0 = PL.get("z0", 30.0)  # 선택: 판 앞면 깊이(덮개 core_d 가 30 보다 얇을 때 틈이 없게, 86MRGB83)
+    zm = (zp0 + PL["d"]) / 2
     sk = xz_sketch(pc, "RearPlate_sketch", zm)
     pts = [(-pw + PL["x_center"], h0), (pw + PL["x_center"], h0)]
     for cx, a0 in ((pw - r, 0), (-pw + r, 90)):
@@ -193,7 +197,7 @@ def run(_context: str):
             a = math.radians(a0 + k * 90 / 8)
             pts.append((PL["x_center"] + cx + r * math.cos(a), ptop - r + r * math.sin(a)))
     poly(sk, [P3(X(x), Y(zm), Z(h)) for x, h in pts])
-    f = sym_extrude(pc, sk.profiles.item(0), PL["d"] - 30.0, NEW, "RearPlate")
+    f = sym_extrude(pc, sk.profiles.item(0), PL["d"] - zp0, NEW, "RearPlate")
     plate = f.bodies.item(0)
     plate.name = "RearPlate"
     sk = xz_sketch(pc, "VesaHoles_sketch", PL["d"])
@@ -209,28 +213,29 @@ def run(_context: str):
     c_ = component("PortPanel")
     box(c_, "PortPanel", px0 + 1, PR["x1"] - 1, PL["d"] - PR["depth"] - 1.0, PL["d"] - PR["depth"] + 0.4, PR["h0"] + 1, PR["h1"] - 1)
 
-    # 아래 띠: 앞(edge_d) 전체 폭 → 뒤(d) 양끝이 end_taper_w 만큼 들어간 사각 로프트 + 다리 덮개 홈
-    bc = component("BottomBand")
-    btop = H - BD["top_from_top"]
-    s1 = xz_sketch(bc, "BandLoftA", HS["edge_d"])
-    rect_xz(s1, HS["edge_d"], -W2, W2, h0, btop)
-    s2 = xz_sketch(bc, "BandLoftB", BD["d"])
-    rect_xz(s2, BD["d"], -W2 + BD["end_taper_w"], W2 - BD["end_taper_w"], h0, btop)
-    li = bc.features.loftFeatures.createInput(NEW)
-    li.loftSections.add(s1.profiles.item(0))
-    li.loftSections.add(s2.profiles.item(0))
-    lf = bc.features.loftFeatures.add(li)
-    lf.name = "BottomBand"
-    band = lf.bodies.item(0)
-    band.name = "BottomBand"
-    sk = xz_sketch(bc, "LegCovers_sketch", BD["d"])
-    for sgn in (1, -1):
-        rect_xz(sk, BD["d"], sgn * LC["x_center"] - LC["w"] / 2, sgn * LC["x_center"] + LC["w"] / 2, LC["h0"], LC["h1"])
-    sym_extrude(bc, all_profiles(sk), 2 * LC["depth"], CUT, "LegCovers", [band])
-    for i, nt in enumerate(BD.get("notches", [])):  # 선택: 아래 띠가 파인 자리(띠를 edge_d 까지 잘라 덮개 core_d 면이 드러남, 겹친 면 없음). 85형 뒷면 단자 옆 (사진 m06)
-        sk = xz_sketch(bc, f"BandNotch{i + 1}_sketch", BD["d"])
-        rect_xz(sk, BD["d"], nt["x0"], nt["x1"], H - nt["bottom_from_top"], btop + 1.0)
-        sym_extrude(bc, sk.profiles.item(0), 2 * (BD["d"] - HS["edge_d"]), CUT, f"BandNotch{i + 1}", [band])
+    # 아래 띠: 앞(edge_d) 전체 폭 → 뒤(d) 양끝이 end_taper_w 만큼 들어간 사각 로프트 + 다리 덮개 홈 (선택: bottom_band 가 없으면 띠·다리 덮개 없음, 86MRGB83)
+    if BD:
+        bc = component("BottomBand")
+        btop = H - BD["top_from_top"]
+        s1 = xz_sketch(bc, "BandLoftA", HS["edge_d"])
+        rect_xz(s1, HS["edge_d"], -W2, W2, h0, btop)
+        s2 = xz_sketch(bc, "BandLoftB", BD["d"])
+        rect_xz(s2, BD["d"], -W2 + BD["end_taper_w"], W2 - BD["end_taper_w"], h0, btop)
+        li = bc.features.loftFeatures.createInput(NEW)
+        li.loftSections.add(s1.profiles.item(0))
+        li.loftSections.add(s2.profiles.item(0))
+        lf = bc.features.loftFeatures.add(li)
+        lf.name = "BottomBand"
+        band = lf.bodies.item(0)
+        band.name = "BottomBand"
+        sk = xz_sketch(bc, "LegCovers_sketch", BD["d"])
+        for sgn in (1, -1):
+            rect_xz(sk, BD["d"], sgn * LC["x_center"] - LC["w"] / 2, sgn * LC["x_center"] + LC["w"] / 2, LC["h0"], LC["h1"])
+        sym_extrude(bc, all_profiles(sk), 2 * LC["depth"], CUT, "LegCovers", [band])
+        for i, nt in enumerate(BD.get("notches", [])):  # 선택: 아래 띠가 파인 자리(띠를 edge_d 까지 잘라 덮개 core_d 면이 드러남, 겹친 면 없음). 85형 뒷면 단자 옆 (사진 m06)
+            sk = xz_sketch(bc, f"BandNotch{i + 1}_sketch", BD["d"])
+            rect_xz(sk, BD["d"], nt["x0"], nt["x1"], H - nt["bottom_from_top"], btop + 1.0)
+            sym_extrude(bc, sk.profiles.item(0), 2 * (BD["d"] - HS["edge_d"]), CUT, f"BandNotch{i + 1}", [band])
 
     c_ = component("Joystick")
     box(c_, "Joystick", JS["x_center"] - JS["w"] / 2, JS["x_center"] + JS["w"] / 2, JS["z0"], JS["z1"], 0, h0 + 0.5)

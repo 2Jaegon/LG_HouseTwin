@@ -209,7 +209,8 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
     wparts = []
     for o in wall_outs:
         wp = F.size(o["size"])["official"]["wall_part"]
-        t = wp.split()[0] + (", 벽밀착" if "벽밀착 벽걸이" in wp else "")
+        # 사양에서 "(벽밀착 벽걸이" 로 확인된 거치대만 벽밀착 표시 (설명서 조건 문장만 인용한 것은 미확인)
+        t = wp.split()[0] + (", 벽밀착" if "(벽밀착 벽걸이" in wp else ", 벽밀착 여부 미확인")
         if t not in wparts:
             wparts.append(t)
     vesa = joined([f"{F.size(o['size'])['official']['vesa_mm']['w']}×{F.size(o['size'])['official']['vesa_mm']['h']}" for o in F.outputs])
@@ -226,7 +227,10 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
                     if wall_outs else "")
     wall_coord_md = (f"- 벽걸이형: 원점 = 본체 아래 끝 가운데, 뒤 가운데 판(벽에 닿는 면)이 z = {rp_z}. 앱 wallmount.js 가 물건 가운데를 벽 + d/2 에 두므로 뒷면이 벽에 붙습니다.\n"
                      f"- 벽걸이 거치대({'; '.join(wparts)}) 형상과 벽~뒷면 거리는 공식 자료에 없어 넣지 않았습니다(`wall_projection_depth_mm: null`).\n" if wall_outs else "")
-    wall_rule_md = " 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대." if wall_outs else ""
+    flush_all = all("(벽밀착 벽걸이" in F.size(o["size"])["official"]["wall_part"] for o in wall_outs)
+    wall_rule_md = ((" 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 벽밀착 거치대." if flush_all else
+                     " 벽걸이형은 벽 재질 예시(콘크리트·자연석·조적 벽돌)와 설명서 문구 '벽밀착 벽걸이로 설치한 경우 벽에 밀착'(거치대가 벽밀착형인지는 확인 못 한 것 있음).")
+                    if wall_outs else "")
     tests = []
     if stand_outs:
         tests.append(f"샘플 집 거실 가구 위에 스탠드형(예: {ex_s})을 놓고 크기 {m3(bbox_mm(F.output_of(ex_s)))} m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.")

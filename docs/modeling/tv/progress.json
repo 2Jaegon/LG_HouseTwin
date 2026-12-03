@@ -18,11 +18,12 @@
    "OLED77C6-WALL",
    "115QNED90"
   ],
-  "next": "86MRGB83",
+  "next": "OLED77C6-WALL",
   "done_groups": [
    "LCD-STD-75",
    "LCD-STD-55-65-85",
-   "32LB650"
+   "32LB650",
+   "86MRGB83"
   ]
  },
  "downloads": {
@@ -72,6 +73,14 @@
    "zips": [
     "_local/dist/HouseTwin-LG-TV-32LB650-web-v01.zip",
     "_local/dist/HouseTwin-LG-TV-32LB650-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "86MRGB83": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-86MRGB83-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-86MRGB83-source-v01.zip"
    ],
    "pushed": false
   }

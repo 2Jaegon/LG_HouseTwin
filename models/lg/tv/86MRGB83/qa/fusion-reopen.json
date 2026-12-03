@@ -1,0 +1,312 @@
+{
+ "86MRGB83-stand": {
+  "f3d": {
+   "bodies": {
+    "Screen/Screen": [
+     -962.5,
+     -39.6,
+     88.1,
+     962.5,
+     -36.6,
+     1172.0
+    ],
+    "FrontFrame/FrontFrame": [
+     -964.5,
+     -39.6,
+     71.1,
+     964.5,
+     -36.6,
+     1174.0
+    ],
+    "Chin/Chin": [
+     -964.5,
+     -39.9,
+     71.1,
+     964.5,
+     -39.1,
+     88.1
+    ],
+    "Housing/Housing": [
+     -964.5,
+     -37.1,
+     71.1,
+     964.5,
+     -19.55,
+     1174.0
+    ],
+    "RearPlate/RearPlate": [
+     -944.0,
+     -20.1,
+     71.1,
+     944.0,
+     12.0,
+     671.5
+    ],
+    "PortPanel/PortPanel": [
+     -799.0,
+     -1.0,
+     95.0,
+     -556.0,
+     0.4,
+     173.0
+    ],
+    "Joystick/Joystick": [
+     -655.35,
+     -16.9,
+     66.0,
+     -618.65,
+     5.4,
+     71.6
+    ],
+    "Stand/LegR": [
+     825.9,
+     -179.5,
+     0.0,
+     850.0,
+     179.5,
+     223.0
+    ],
+    "Stand/LegL": [
+     -850.0,
+     -179.5,
+     0.0,
+     -825.9,
+     179.5,
+     223.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 46,
+   "user_parameters": 10,
+   "attributes": {
+    "front": "-Y (screen side). GLB front +Z",
+    "origin": "bbox bottom centre, bbox depth centre at Y=0",
+    "units": "mm",
+    "family_id": "86MRGB83",
+    "output": "86MRGB83-stand",
+    "install": "stand",
+    "size_in": "86",
+    "skus": "86MRGB83BES.AKRG"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Screen/본체1": [
+     -962.5,
+     -39.6,
+     88.1,
+     962.5,
+     -36.6,
+     1172.0
+    ],
+    "FrontFrame/본체1": [
+     -964.5,
+     -39.6,
+     71.1,
+     964.5,
+     -36.6,
+     1174.0
+    ],
+    "Chin/본체1": [
+     -964.5,
+     -39.9,
+     71.1,
+     964.5,
+     -39.1,
+     88.1
+    ],
+    "Housing/본체1": [
+     -964.5,
+     -37.1,
+     71.1,
+     964.5,
+     -19.55,
+     1174.0
+    ],
+    "RearPlate/본체1": [
+     -944.0,
+     -20.1,
+     71.1,
+     944.0,
+     12.0,
+     671.5
+    ],
+    "PortPanel/본체1": [
+     -799.0,
+     -1.0,
+     95.0,
+     -556.0,
+     0.4,
+     173.0
+    ],
+    "Joystick/본체1": [
+     -655.35,
+     -16.9,
+     66.0,
+     -618.65,
+     5.4,
+     71.6
+    ],
+    "Stand/본체1": [
+     825.9,
+     -179.5,
+     0.0,
+     850.0,
+     179.5,
+     223.0
+    ],
+    "Stand/본체2": [
+     -850.0,
+     -179.5,
+     0.0,
+     -825.9,
+     179.5,
+     223.0
+    ]
+   },
+   "parametric": false,
+   "timeline_count": null,
+   "user_parameters": null,
+   "attributes": {}
+  }
+ },
+ "86MRGB83-wall": {
+  "f3d": {
+   "bodies": {
+    "Screen/Screen": [
+     -962.5,
+     -25.65,
+     22.1,
+     962.5,
+     -22.65,
+     1106.0
+    ],
+    "FrontFrame/FrontFrame": [
+     -964.5,
+     -25.65,
+     5.1,
+     964.5,
+     -22.65,
+     1108.0
+    ],
+    "Chin/Chin": [
+     -964.5,
+     -25.95,
+     5.1,
+     964.5,
+     -25.15,
+     22.1
+    ],
+    "Housing/Housing": [
+     -964.5,
+     -23.15,
+     5.1,
+     964.5,
+     -5.6,
+     1108.0
+    ],
+    "RearPlate/RearPlate": [
+     -944.0,
+     -6.15,
+     5.1,
+     944.0,
+     25.95,
+     605.5
+    ],
+    "PortPanel/PortPanel": [
+     -799.0,
+     12.95,
+     29.0,
+     -556.0,
+     14.35,
+     107.0
+    ],
+    "Joystick/Joystick": [
+     -655.35,
+     -2.95,
+     0.0,
+     -618.65,
+     19.35,
+     5.6
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 39,
+   "user_parameters": 6,
+   "attributes": {
+    "front": "-Y (screen side). GLB front +Z",
+    "origin": "bbox bottom centre, bbox depth centre at Y=0",
+    "units": "mm",
+    "family_id": "86MRGB83",
+    "output": "86MRGB83-wall",
+    "install": "wall",
+    "size_in": "86",
+    "skus": "86MRGB83BEW.AKRG"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Screen/본체1": [
+     -962.5,
+     -25.65,
+     22.1,
+     962.5,
+     -22.65,
+     1106.0
+    ],
+    "FrontFrame/본체1": [
+     -964.5,
+     -25.65,
+     5.1,
+     964.5,
+     -22.65,
+     1108.0
+    ],
+    "Chin/본체1": [
+     -964.5,
+     -25.95,
+     5.1,
+     964.5,
+     -25.15,
+     22.1
+    ],
+    "Housing/본체1": [
+     -964.5,
+     -23.15,
+     5.1,
+     964.5,
+     -5.6,
+     1108.0
+    ],
+    "RearPlate/본체1": [
+     -944.0,
+     -6.15,
+     5.1,
+     944.0,
+     25.95,
+     605.5
+    ],
+    "PortPanel/본체1": [
+     -799.0,
+     12.95,
+     29.0,
+     -556.0,
+     14.35,
+     107.0
+    ],
+    "Joystick/본체1": [
+     -655.35,
+     -2.95,
+     0.0,
+     -618.65,
+     19.35,
+     5.6
+    ]
+   },
+   "parametric": false,
+   "timeline_count": null,
+   "user_parameters": null,
+   "attributes": {}
+  }
+ }
+}

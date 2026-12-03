@@ -1450,7 +1450,7 @@
   {
    "order": 4,
    "family_id": "86MRGB83",
-   "status": "대기",
+   "status": "완료",
    "shape": "86형 Mini RGB, 위쪽 얇은 평판 + 아래쪽 돌출 몸체(골 없음)",
    "sizes_in": [
     86
@@ -1623,7 +1623,31 @@
       "gallery_source_install_type": "스탠드형"
      }
     }
-   ]
+   ],
+   "result": {
+    "version": "v01",
+    "completed_at": "2026-12-04",
+    "model_dir": "models/lg/tv/86MRGB83",
+    "glbs": {
+     "86MRGB83-stand": [
+      1929.0,
+      1174.0,
+      359.0
+     ],
+     "86MRGB83-wall": [
+      1929.0,
+      1108.0,
+      51.95
+     ]
+    },
+    "max_dim_dev_mm": 0.05,
+    "appearance": {
+     "86MRGB83BES": 91,
+     "86MRGB83BEW": 91
+    },
+    "install_tests": "통과",
+    "web_check": "GLB 검사로 대신(통과, 노드는 그룹 1 의 부분집합: 골·아래 띠 없음). 편집기 배치 미실시"
+   }
   },
   {
    "order": 5,

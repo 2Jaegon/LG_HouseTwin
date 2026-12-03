@@ -1,0 +1,92 @@
+{
+ "family_id": "86MRGB83",
+ "category": "tv",
+ "version": "v01",
+ "shared_geometry": "스탠드형·벽걸이형 SKU 몸체(화면·앞 테두리·턱·위 평판·아래 몸체·단자부·조이스틱)가 같다. 스탠드형 GLB 에만 양끝 다리(몸체 뒤로 올라가는 기둥 포함). 로고 데칼 재질 variant 는 SKU 마다 하나",
+ "grouping_evidence": "86MRGB83BES·BEW 사양표 값 동일(제외 1929×1108×51.9, 포함 1929×1174×359, 스탠드 1700×359, VESA 600×400, 45.5 kg), 같은 model_name 86MRGB83BEA",
+ "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+ "outputs": [
+  {
+   "id": "86MRGB83-stand",
+   "size_in": 86,
+   "install": "stand",
+   "install_ko": "스탠드형",
+   "glb": "web/86MRGB83-stand.glb",
+   "glb_sha256": "b4f031d3a97b38aa6bbafd85b5aa8a87e4da507053f2eab679809ef87ccb79f7",
+   "bytes": 86032,
+   "size_mm_glb": {
+    "x_w": 1929.0,
+    "y_h": 1174.0,
+    "z_d": 359.0
+   },
+   "official_bbox_mm": {
+    "w": 1929,
+    "h": 1174,
+    "d": 359
+   },
+   "parts": {
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "86MRGB83BES.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Screen": "tv_screen",
+    "Stand": "stand_dark"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "86MRGB83BES.AKRG",
+     "sku": "86MRGB83BES",
+     "metadata": "metadata/86MRGB83BES.json"
+    }
+   ]
+  },
+  {
+   "id": "86MRGB83-wall",
+   "size_in": 86,
+   "install": "wall",
+   "install_ko": "벽걸이형",
+   "glb": "web/86MRGB83-wall.glb",
+   "glb_sha256": "27d4e39d75e965ea9d4cb9d5819ab754a72ec178eba35db8f25211dc7c66e092",
+   "bytes": 45324,
+   "size_mm_glb": {
+    "x_w": 1929.0,
+    "y_h": 1108.0,
+    "z_d": 51.95
+   },
+   "official_bbox_mm": {
+    "w": 1929,
+    "h": 1108,
+    "d": 51.9
+   },
+   "parts": {
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "86MRGB83BEW.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Screen": "tv_screen"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "86MRGB83BEW.AKRG",
+     "sku": "86MRGB83BEW",
+     "metadata": "metadata/86MRGB83BEW.json"
+    }
+   ]
+  }
+ ],
+ "variant_part": "Logo",
+ "origin": {
+  "stand": "바닥(다리 밑면)의 가운데, 다리 앞뒤 끝 사이 가운데가 z=0",
+  "wall": "본체 아래 끝의 가운데, 몸체 앞(턱)~뒤 가운데 판 사이 가운데가 z=0"
+ },
+ "axes": "m, Y 위, 정면(화면) +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 로더 검사)"
+}
