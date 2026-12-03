@@ -30,6 +30,7 @@ OWNED_MAX, PINS_MAX = 30, 100
 
 KITCHEN_CATS = frozenset({"refrigerator", "kimchi_refrigerator", "freezer", "dishwasher", "cooktop", "oven", "microwave",
                           "water_purifier", "wine_cellar"})
+LAUNDRY_CATS = frozenset({"washer", "dryer", "wash_tower", "washer_dryer"})
 # 스캔(RoomPlan) 물건 종류 → 보유 가전 종류. 사용자가 확인해야 위치로 쓴다
 SCAN_TO_CAT = {"refrigerator": "refrigerator", "dishwasher": "dishwasher", "oven": "oven", "stove": "cooktop",
                "washer_dryer": "washer", "television": "tv"}
@@ -49,6 +50,20 @@ def _blank_profile() -> dict:
 def new_home() -> dict:
     """새 집: 온보딩을 아직 안 했다 (pending)."""
     return {"pending": True, "profile": _blank_profile(), "owned": [], "pins": []}
+
+
+# 영역 용도 → 온보딩 공간. 목록에 없는 용도는 '기타'
+PURPOSE_SPACE = {"kitchen": "kitchen", "dining": "kitchen", "living": "living", "veranda": "veranda", "laundry": "veranda",
+                 "utility": "veranda"}
+
+
+def _in_poly(pt, poly) -> bool:
+    x, z = pt
+    inside = False
+    for (ax, az), (bx, bz) in zip(poly, poly[1:] + poly[:1]):
+        if (az > z) != (bz > z) and x < (bx - ax) * (z - az) / (bz - az) + ax:
+            inside = not inside
+    return inside
 
 
 def _xz(v) -> list[float]:
@@ -79,7 +94,10 @@ class HomeMixin:
     def get_home(self, pid: str) -> dict:
         p = self.get_project(pid)
         h = self._home(p)
-        return {**h, "suggestions": self._home_suggestions(pid, h)}
+        # 온보딩이 '관련 가전을 고른 공간'에만 연결점을 묻고, 전원만 필요하면 급배수 문구를 빼는 데 쓴다 (판정은 아니다)
+        needs = {c: list(r["needs"]) for c, r in U._table()["categories"].items()}
+        return {**h, "suggestions": self._home_suggestions(pid, h), "utility_needs": needs,
+                "space_cats": {"kitchen": sorted(KITCHEN_CATS), "veranda": sorted(LAUNDRY_CATS)}}
 
     def _home_suggestions(self, pid: str, h: dict) -> dict:
         """스캔에서 찾은 가전·싱크대 후보. 사용자가 확인해야 위치나 핀이 된다 (자동으로 넣지 않는다)."""
@@ -202,6 +220,8 @@ class HomeMixin:
             raise self._bad(str(e)) from None
         if not full:
             return out
+        if v.get("space") is not None and v["space"] not in SPACES:
+            raise self._bad("공간 값이 올바르지 않아요")
         prec, src = v.get("precision") or "exact", v.get("source") or "user"
         if prec not in PRECISION or src not in PLACE_SOURCES:
             raise self._bad("위치 정확도·출처 값이 올바르지 않아요")
@@ -209,7 +229,22 @@ class HomeMixin:
         if prec == "approx" and not label:
             label = "대략 위치"
         return {**out, "wall_id": v.get("wall_id"), "precision": prec, "approx_label": label if prec == "approx" else None,
-                "source": src}
+                "source": src, "host_id": v.get("host_id") or None, "space": v.get("space")}
+
+    def _where(self, pid: str, xz: list[float], space: str | None, keep: str | None = None) -> dict:
+        """찍은 자리가 어느 영역·공간인지. 알려 준 공간 > 영역 용도 > 전에 알려 준 공간(keep, 영역 밖일 때만) > 모름(None)."""
+        if space is not None and space not in SPACES:
+            raise self._bad("공간 값이 올바르지 않아요")
+        z = next((z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3
+                  and _in_poly(xz, [tuple(q) for q in z["polygon_m"]])), None)
+        if z is None:
+            return {"zone_id": None, "space": space or keep}
+        return {"zone_id": z["zone_id"], "space": space or PURPOSE_SPACE.get(z["purpose"], "other")}
+
+    def _check_host(self, p: dict, host_id: str | None) -> None:
+        """가구 칸에 넣은 보유 가전: 그 가구가 이 집에 있어야 한다."""
+        if host_id and not any(x.get("placement_id") == host_id for x in p["scene_state"].get("placements") or []):
+            raise self._bad("고른 가구를 찾지 못했어요. 가구를 다시 골라 주세요")
 
     def patch_owned(self, pid: str, oid: str, body: dict) -> dict:
         p = self.get_project(pid)
@@ -220,6 +255,9 @@ class HomeMixin:
             raise NotFound(f"없는 보유 가전: {oid}")
         if "place" in body:
             it["place"] = self._check_place(body["place"], True)
+            if it["place"]:
+                self._check_host(p, it["place"]["host_id"])
+                it["place"].update(self._where(pid, it["place"]["center_xz"], it["place"].pop("space")))
         if "plan_place" in body:
             it["plan_place"] = self._check_place(body["plan_place"], False)
         if "keep" in body:
@@ -243,7 +281,7 @@ class HomeMixin:
                 continue
             out.append({"placement_id": o["id"], "sku": f"owned:{o['category']}", "center_xz": o["place"]["center_xz"],
                         "yaw_rad": o["place"]["yaw_rad"], "size_m": o.get("size_m") or list(FALLBACK_SIZE_M), "base_m": 0.0,
-                        "owned": True})
+                        "owned": True, "model_sku": o.get("sku")})  # 모델을 알면 그 모델의 공식 옆 여유를 틈 판정에 쓴다
         return out
 
     # ---- 설비 핀 ----
@@ -279,6 +317,8 @@ class HomeMixin:
         for k in ("wall_id", "for_id"):
             if k in b:
                 pin[k] = b[k] or None
+        if "space" in b:
+            pin["space_given"] = b["space"] or None
         if "conn_checked" in b:
             pin["conn_checked"] = bool(b["conn_checked"])
 
@@ -292,6 +332,7 @@ class HomeMixin:
         if "xz" not in body:
             raise self._bad("설비 위치를 찍어 주세요")
         self._pin_fields(body, pin)
+        pin.update(self._where(pid, pin["xz"], pin.pop("space_given", None)))
         if body.get("from_pin"):
             src = next((x for x in h["pins"] if x["pin_id"] == body["from_pin"]), None)
             if src is None or pin["status"] != "candidate":
@@ -319,6 +360,9 @@ class HomeMixin:
                 pin["source"] = "user_confirmed"
             pin["status"] = want
         self._pin_fields(body, pin)
+        if "xz" in body or "space_given" in pin:
+            keep = pin.get("space") if pin.get("zone_id") is None else None  # 영역 밖에서 직접 고른 공간은 옮겨도 남긴다
+            pin.update(self._where(pid, pin["xz"], pin.pop("space_given", None), keep))
         self._home_store(p, h)
         return {"pin": pin}
 
@@ -342,7 +386,7 @@ class HomeMixin:
 
     # ---- 설비 판정 ----
     def _space_of(self, cat: str | None) -> str:
-        return "kitchen" if cat in KITCHEN_CATS else "veranda" if cat in ("washer", "dryer", "wash_tower", "washer_dryer") else "living"
+        return "kitchen" if cat in KITCHEN_CATS else "veranda" if cat in LAUNDRY_CATS else "living"
 
     def _owned_overlaps(self, h: dict, at: dict) -> list[dict]:
         """이 자리와 겹치는 보유 가전 (위치를 찍은 것만)."""
@@ -393,7 +437,7 @@ class HomeMixin:
         """배치안 하나 → (덧붙일 문구, 기본 추천에서 뺄지, 유지 가전과 겹치는지)."""
         h = self._home(p)
         prof = h["profile"]["spaces"]["kitchen"]
-        notes, kinds, works, blocked = [], [], [], False
+        notes, kinds, works, lines, blocked = [], [], [], [], False
         res = c["_res"]
         sinks = [o for o in room.objects if o.category == "sink"]
         for (wid, plan) in res["plans"]:
@@ -421,6 +465,7 @@ class HomeMixin:
                 r = U.judge({"sku": m["sku"], "category": prod.category, "name": prod.name}, at, h["pins"])
                 kinds.append(r["plan_kind"])
                 works += r["work_ko"]
+                lines.append(f"{CAT_KO.get(prod.category, prod.name)}: {U.headline('fit', r)}")  # 가전마다 공간 판정 · 설비 판정
         if works:
             notes.append("별도 공사 검토안: " + "·".join(dict.fromkeys(works)) + " (공사 여부는 현장 확인 뒤 정해요)")
             kind = "work"
@@ -434,5 +479,6 @@ class HomeMixin:
         if unl:
             notes.append("기존 가전 위치 확인 필요: " + ", ".join(CAT_KO.get(o["category"], o["category"]) for o in unl)
                          + " 자리를 몰라 이 안과 겹치는지 아직 못 봤어요")
+        notes += lines
         hidden = kind == "work" and (prof.get("utility") == "existing" or (prof.get("sink") == "keep" and "싱크대 위치 변경" in works))
         return list(dict.fromkeys(notes)), hidden, blocked

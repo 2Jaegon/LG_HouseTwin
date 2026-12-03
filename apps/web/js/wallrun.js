@@ -133,7 +133,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     adding: false, palRoom: start.room === "living" ? "living" : "kitchen", note: start.note || "", dirty: false, savedAny: false,
     leaving: false, ceilOk: false, folded: false, targetId: null, checking: false, previewError: null,
     // 범위 → 벽 → 가전 → 배치안 (planflow.js). 패널을 그냥 열면 여기서 시작한다. 특정 벽·장으로 열면(제품 상세 '맞춤장 만들기' 등) 바로 편집기
-    flow: start.wall_id || start.run || start.rows ? null : newFlow(), flowKeep: null,
+    flow: start.wall_id || start.run || start.rows ? null : newFlow(ctx.planned?.()), flowKeep: null,
   };
   let first = start.rows ? TIERS.flatMap((t) => (start.rows[t] || []).map((m) => ({ t, m }))) : [];
   const all = () => TIERS.flatMap((t) => st.rows[t].map((m, i) => ({ m, t, i })));

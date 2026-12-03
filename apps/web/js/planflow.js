@@ -13,8 +13,8 @@ export const APP_CATS = [
 const ROLE_KO = { tall: "냉장고장", sink: "싱크대", dishwasher: "식기세척기", cooktop: "인덕션" };
 
 /** 새 흐름 상태. 가전 목록(skus)은 범위·벽을 바꿔도 남는다 */
-export function newFlow() {
-  return { scope: null, wall_id: null, skus: [], cat: "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null };
+export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정 가전 {skus, cat}
+  return { scope: null, wall_id: null, skus: [...(pre.skus || [])], cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null };
 }
 
 const reset = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; };
