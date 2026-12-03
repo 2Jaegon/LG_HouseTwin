@@ -1,0 +1,66 @@
+{
+  "sku": "K220S111.AKOR",
+  "revision": "kimchi-v1-20261203",
+  "delivery_status": "local_visualization_handoff_reviewed",
+  "physical_installation": "needs_verification",
+  "physical_accuracy_percent": null,
+  "official_product": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
+  "nominal_whd_mm": [
+    920,
+    949,
+    691
+  ],
+  "installation_type": "freestanding",
+  "integrated_furniture_panel_builtin": false,
+  "assets": {
+    "f3d": {
+      "path": "source/v1/K220S111-v1.f3d",
+      "bytes": 1126551,
+      "sha256": "2ccd18aa08bdff839c145874023f6ace845d84bffd9deef0c11a7edc0d7a8ec3"
+    },
+    "step": {
+      "path": "source/v1/K220S111-v1.step",
+      "bytes": 1509916,
+      "sha256": "246c0bd3ae6b95f8036f7dfd98712a55029299468ff6e05724a0be1cd4e1a270"
+    },
+    "blend": {
+      "path": "source/v1/K220S111-v1.blend",
+      "bytes": 2546784,
+      "sha256": "d8947422499b04410e20f083869bdff15fd08e3691b862f90367aab0a33a140f"
+    },
+    "closed": {
+      "path": "web/K220S111-closed.glb",
+      "bytes": 3908128,
+      "sha256": "2664d64c35e5fcf50039b39e1d0538642c6c0e8f88c7a0d87e978e0b82997c5a"
+    },
+    "open": {
+      "path": "web/K220S111-open.glb",
+      "bytes": 3908252,
+      "sha256": "d5b39ea2998f92390efa2d062ba7877f6e83a1fbb0cd9038cb03c95d7602a676"
+    },
+    "interactive": {
+      "path": "web/K220S111-interactive.glb",
+      "bytes": 3909924,
+      "sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42"
+    }
+  },
+  "motion": "metadata/parts-motion.json",
+  "inspection_shapes": {
+    "path": "metadata/inspection-shapes.json",
+    "sha256": "54bb82cdebd1a9c2445551340076351f2c2c4d71f71c1350f72fcc3e6c5d276e"
+  },
+  "installation_policy": {
+    "path": "metadata/installation-policy.json",
+    "sha256": "df5adc3331b294f24840c04cca31f9d1c0a5ba383b493ae24e148639911e24c2"
+  },
+  "controller": {
+    "path": "tools/modeling/kimchi/viewer/kimchi-controller.mjs",
+    "sha256": "b5728796884c78d5bd96b43bf8a5efa2fa9a8a48a8f26805b178536aa69fd7b6"
+  },
+  "review": {
+    "closed": 90.625,
+    "open": 91.25
+  },
+  "production_connected": false,
+  "site_verified": false
+}

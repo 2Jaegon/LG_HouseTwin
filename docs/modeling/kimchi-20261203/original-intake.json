@@ -2,124 +2,106 @@
   "models": [
     {
       "sku": "Z386SLL281.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b22/freestanding/Z386/metadata/Z386SLL281.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386SVV281.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b22/freestanding/Z386/metadata/Z386SVV281.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386GBB281.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b22/freestanding/Z386/metadata/Z386GBB281.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386GQQ261.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z386/metadata/Z386GQQ261.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386GBB221.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z386/metadata/Z386GBB221.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386MQQ221.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z386/metadata/Z386MQQ221.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386SVV261.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z386/metadata/Z386SVV261.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386MEE241.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z386/metadata/Z386MEE241.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z386SLL261.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z386/metadata/Z386SLL261.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z330MEEF11.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b38/freestanding/Z330/metadata/Z330MEEF11.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z490MPSF11.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b37/freestanding/Z495/metadata/Z495GBB271.AKOR.json"
+      "own_exact_SKU_baseline": false,
+      "lineage": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/metadata/lineage.json"
     },
     {
       "sku": "K225MB131.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b84/freestanding/K225/metadata/K225MB131.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/K225MB131.AKOR/metadata/lineage.json"
     },
     {
       "sku": "K220S111.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b84/freestanding/K220/metadata/K220S111.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/K220S111.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z495GBB271.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b37/freestanding/Z495/metadata/Z495GBB271.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z225MEE151.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b95/freestanding/Z225/metadata/Z225MEE151.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z484GBB172.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b21/freestanding/Z484/metadata/Z484GBB172.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z135MEE123.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261126-b95/freestanding/Z135/metadata/Z135MEE123.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/metadata/lineage.json"
     },
     {
       "sku": "K135LW123.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/02-LG-remaining/LG-02-CONTINUATION-20261125-b84/freestanding/K135/metadata/K135LW123.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/K135LW123.AKOR/metadata/lineage.json"
     },
     {
       "sku": "Z484GBB173.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b35/freestanding/Z484/metadata/Z484GBB173.AKOR.json"
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/metadata/lineage.json"
     },
     {
-      "sku": "Z403MEEF53.AKOR",
-      "source_files": 4,
-      "manuals": 1,
-      "prior": "handoffs/LG-CONTINUATION-20261124-b37/freestanding/Z495/metadata/Z495GBB271.AKOR.json"
+      "sku": "Z495GBB261.AKOR",
+      "own_exact_SKU_baseline": true,
+      "lineage": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/metadata/lineage.json"
     }
   ],
-  "source_library_preserved": true
+  "exact_SKU_prior_count": 19,
+  "adapted_reconstruction_count": 1,
+  "excluded_local_WIP": "Z403MEEF53.AKOR"
 }

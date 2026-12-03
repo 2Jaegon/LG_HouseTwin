@@ -1,0 +1,66 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "revision": "kimchi-v1-20261203",
+  "delivery_status": "local_visualization_handoff_reviewed",
+  "physical_installation": "needs_verification",
+  "physical_accuracy_percent": null,
+  "official_product": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
+  "nominal_whd_mm": [
+    835,
+    1795,
+    838
+  ],
+  "installation_type": "freestanding",
+  "integrated_furniture_panel_builtin": false,
+  "assets": {
+    "f3d": {
+      "path": "source/v1/Z490MPSF11-v1.f3d",
+      "bytes": 1460554,
+      "sha256": "49ee9c9bd63cb6c94fb30195e126ac6701ff8b250e479b6f8b175c93e720a47a"
+    },
+    "step": {
+      "path": "source/v1/Z490MPSF11-v1.step",
+      "bytes": 2753154,
+      "sha256": "87f5d1ee35b509fe9236abd1bd33631333e0e73449a608be8a9a3d9cc3e9daae"
+    },
+    "blend": {
+      "path": "source/v1/Z490MPSF11-v1.blend",
+      "bytes": 2201751,
+      "sha256": "dd64f0d3254162cb35151c2d1a2a621a43dc1a368341d4671682eee3ed495559"
+    },
+    "closed": {
+      "path": "web/Z490MPSF11-closed.glb",
+      "bytes": 4992416,
+      "sha256": "c8321a25454e3f213eb477d1c18e9bfee91f45e7bf8dd0486993860a3201bc17"
+    },
+    "open": {
+      "path": "web/Z490MPSF11-open.glb",
+      "bytes": 4992604,
+      "sha256": "b15a62d08a4ce76d1f920771fda0158f4ce02f94cf43b176ebcda6c6cafab174"
+    },
+    "interactive": {
+      "path": "web/Z490MPSF11-interactive.glb",
+      "bytes": 4996488,
+      "sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124"
+    }
+  },
+  "motion": "metadata/parts-motion.json",
+  "inspection_shapes": {
+    "path": "metadata/inspection-shapes.json",
+    "sha256": "3e4667516181c2867c92e3fddbf1e3c4cc66e17e1121e8fd056c19cb0bba938d"
+  },
+  "installation_policy": {
+    "path": "metadata/installation-policy.json",
+    "sha256": "5181893eb5c4fb15b6b2b20ed41bb0239e47fd822cc056c0af3d0e121a753d9c"
+  },
+  "controller": {
+    "path": "tools/modeling/kimchi/viewer/kimchi-controller.mjs",
+    "sha256": "b5728796884c78d5bd96b43bf8a5efa2fa9a8a48a8f26805b178536aa69fd7b6"
+  },
+  "review": {
+    "closed": 90.625,
+    "open": 94.375
+  },
+  "production_connected": false,
+  "site_verified": false
+}

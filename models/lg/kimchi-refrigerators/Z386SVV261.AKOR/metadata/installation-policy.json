@@ -52,7 +52,14 @@
       "nominal_total_depth_mm": 696,
       "datum_mapping_verified": false,
       "do_not_add_general_rear_gap_to_guide_opening": true,
-      "angle_policy": "Exact product angle retained even when family guide illustrates110; diagram endpoint distances do not define a complete path"
+      "angle_policy": "Exact product angle retained even when family guide illustrates110; diagram endpoint distances do not define a complete path",
+      "kit_reference_source": "https://www.lge.co.kr/story/buying-guide/lg-refrigerator-kit",
+      "kit_exception_reference": {
+        "door_to_furniture_gap_mm_at_least": 15,
+        "official_guide_says_single_kit_not_required": true,
+        "conditions": "Same door-to-furniture datum and actual gap confirmed; other niche/clearance and site requirements remain independent",
+        "measured_applicability_verified": false
+      }
     }
   ],
   "physical_installation": "needs_verification",

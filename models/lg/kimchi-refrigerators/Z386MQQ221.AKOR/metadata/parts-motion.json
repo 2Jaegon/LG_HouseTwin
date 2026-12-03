@@ -2617,7 +2617,7 @@
   "asset_sha256": "ef5f5f4cc8a8eec50a580fabad47f53152430c5f870bdaf7f52a1a3bcbfc89b6",
   "clip_count": 3,
   "all_hidden_shapes_and_materials_estimated": true,
-  "units_note": "Top-level describes exported GLB. Authored parts lo/hi/profile/anchor are mm, Z-up, -Y front; convert via [x,z,-y]/1000. Serialized clips are exported m/Y-up.",
+  "units_note": "Authored parts and anchors use CAD mm/Z-up/-Y-front. Serialized GLB clips, inspection shapes and renderer use m/Y-up/+Z-front.",
   "parts_coordinate_system": {
     "units": "mm",
     "up": "Z",

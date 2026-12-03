@@ -532,5 +532,7 @@
     "model": "Z403MEEF53",
     "reason": "Exact product page has no installation type and it is absent from the official freestanding-filter list. Keep research/source work as unaccepted WIP; choose next verified freestanding product.",
     "not_in_final_20": true
-  }
+  },
+  "status": "visualization_handoff_complete_physical_unverified",
+  "final_model_count": 20
 }

@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-03",
+  "kimchi_model_count": 20,
+  "all_refrigerator_model_count": 47,
+  "individual": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386SLL281-handoff-20261203.zip",
+      "bytes": 12258519,
+      "sha256": "3992f4bf2bd580fde070e6f90e94fb193dda9620737d4bd35b4f44bb46cab2c5",
+      "crc_test": true,
+      "entries": 99
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386SVV281-handoff-20261203.zip",
+      "bytes": 12302186,
+      "sha256": "15b77454c6c0b6cc4439eabe0c462cb3fa848587470a47b7000eb6ec65424fdc",
+      "crc_test": true,
+      "entries": 99
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386GBB281-handoff-20261203.zip",
+      "bytes": 12202646,
+      "sha256": "b5f3a571c9629b02cd313711982d22db8f6154ef3d89be455f067d0964c8e6f6",
+      "crc_test": true,
+      "entries": 99
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386GQQ261-handoff-20261203.zip",
+      "bytes": 11900711,
+      "sha256": "c8b620176a743f75cb06c6057e3d524ba3f8e26f99473c6af29d5ffb5c994856",
+      "crc_test": true,
+      "entries": 99
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386GBB221-handoff-20261203.zip",
+      "bytes": 11313163,
+      "sha256": "68e5e5f5ea1f8f1036eac3496774163f5ad21fd536be6653aa182a99b1765186",
+      "crc_test": true,
+      "entries": 97
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386MQQ221-handoff-20261203.zip",
+      "bytes": 11298777,
+      "sha256": "92ab9a256edf932cae7da45ad6ab536acd998b3806f912f919c78d66e607b807",
+      "crc_test": true,
+      "entries": 97
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386SVV261-handoff-20261203.zip",
+      "bytes": 12007370,
+      "sha256": "75d528ec1bf2f4511a7d534c5d91bd18c39b0951bdeb41ad36ee97ba8c32a14e",
+      "crc_test": true,
+      "entries": 99
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386MEE241-handoff-20261203.zip",
+      "bytes": 11875809,
+      "sha256": "5d5180ea80f335353365ee4ac6531a788ae3834f69fb7c71e1a7ee85864b076b",
+      "crc_test": true,
+      "entries": 98
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z386SLL261-handoff-20261203.zip",
+      "bytes": 11942587,
+      "sha256": "343162c61ba46533c2727ad9236f2d21c00318a3328350f1ac3f26da5d49a572",
+      "crc_test": true,
+      "entries": 99
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z330MEEF11-handoff-20261203.zip",
+      "bytes": 10922879,
+      "sha256": "f0b3d0e9711b886daa3abf424ec0256a54c9d3a77e6c716123ed9bc13131c0b0",
+      "crc_test": true,
+      "entries": 91
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z490MPSF11-handoff-20261203.zip",
+      "bytes": 13863209,
+      "sha256": "16a5159c1fcf3d8173c20dca8c685ab38d0ff5e9f6021da10c2d9ad3d3e54e19",
+      "crc_test": true,
+      "entries": 92
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\K225MB131-handoff-20261203.zip",
+      "bytes": 13223105,
+      "sha256": "22852ffa12b0134819d97592d3c883d58dc19c9c6f82043e6c4bc9d2524132c0",
+      "crc_test": true,
+      "entries": 94
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\K220S111-handoff-20261203.zip",
+      "bytes": 12810647,
+      "sha256": "b7bf2d2dee194ea5f39f392b24849ba38e43d353f7eb647719a26fa18db7016a",
+      "crc_test": true,
+      "entries": 93
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z495GBB271-handoff-20261203.zip",
+      "bytes": 14749414,
+      "sha256": "b6e9eda6f4bb9e00d71ab1d9391f7248e8af6247851813e837388bcfceb46c64",
+      "crc_test": true,
+      "entries": 92
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z225MEE151-handoff-20261203.zip",
+      "bytes": 14808832,
+      "sha256": "c097b5418b22e08c2e2cf1ab45dda01e2a7a9a9ce21e572c2c3a06101977009c",
+      "crc_test": true,
+      "entries": 94
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z484GBB172-handoff-20261203.zip",
+      "bytes": 14315144,
+      "sha256": "d5b88051dafc4ca8fa1035b7f56890e9b2d097bd454e6e17ae9b6b0507dbcaad",
+      "crc_test": true,
+      "entries": 97
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z135MEE123-handoff-20261203.zip",
+      "bytes": 12994017,
+      "sha256": "83caeb94e6e0880f3f8c690c041bd4ccaed02e428f37cb81f4b94862df99a991",
+      "crc_test": true,
+      "entries": 93
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\K135LW123-handoff-20261203.zip",
+      "bytes": 10396478,
+      "sha256": "6a90de7330362c17cd9341cfad9d38047758cd3ffe984a42aa6032f282193043",
+      "crc_test": true,
+      "entries": 93
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z484GBB173-handoff-20261203.zip",
+      "bytes": 14510101,
+      "sha256": "2b3691cad51b87eb85d0518ff251fa1f33d937178fa28028fdaad9277d6a2b2f",
+      "crc_test": true,
+      "entries": 97
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\individual\\Z495GBB261-handoff-20261203.zip",
+      "bytes": 14244610,
+      "sha256": "1a12fb5bf0bf9745a75ca6fafb605f15f7e2497caf2754c74144110feabaed99",
+      "crc_test": true,
+      "entries": 93
+    }
+  ],
+  "kimchi_aggregate": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\LG-kimchi-20-handoff-20261203.zip",
+    "bytes": 246285277,
+    "sha256": "789e1531fe777ebf0e292ba7d99514d5ed23c1ae008647080a5db3adc247e2ba",
+    "crc_test": true,
+    "entries": 1079
+  },
+  "combined_47": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\LG-fridges-and-kimchi-47-handoff-20261203.zip",
+    "bytes": 984024010,
+    "sha256": "11ec9854e9d8f5f8b090b2ea123046c4f8cfb24e7d683469a536bf104c0d5c5f",
+    "crc_test": true,
+    "previous_27_model_payload_hashes_preserved": true
+  },
+  "zip_local_only": true,
+  "excluded": [
+    "input baseline binaries",
+    "excluded Z403 WIP",
+    "original full ZIP",
+    "caches",
+    "automatic backups",
+    ".git",
+    "credentials",
+    "dishwashers/ovens and other workers"
+  ]
+}

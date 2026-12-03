@@ -35,3 +35,5 @@ SKU, 설치 프로필·키트, GLB·motion·shapes·제어기·규칙 버전, �
 ## 로컬 확인
 
 ZIP을 풀고 루트에서 `python -m http.server 8777 --bind 127.0.0.1` 실행 후 `http://127.0.0.1:8777/tools/modeling/kimchi/viewer/index.html`을 연다. 포함된 Three.js **0.160.0**와 LICENSE를 유지한다. Python이 없으면 기존 개발 서버에서 같은 상대 경로로 제공한다. `file://` 직접 열기는 지원하지 않는다. 운영 사이트 등록·배포 및 현장 설치 검증은 수행하지 않았다.
+
+단독 키트 연식 조합은 LG 구매가이드의 Z386→FM-KIT1 / Z484→OC-KIT6와 대조했다. 같은 가이드는 도어-가구장 간격15mm 이상일 때 단독 키트 예외를 안내한다. 정확 기준면과 실측 확인 전 자동 면제/설치 승인으로 쓰지 않는다. 출처: https://www.lge.co.kr/story/buying-guide/lg-refrigerator-kit

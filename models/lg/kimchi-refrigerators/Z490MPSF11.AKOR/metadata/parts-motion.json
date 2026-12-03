@@ -4975,5 +4975,11 @@
       "applied": false
     },
     "source_to_mesh_datum_verified": false
-  }
+  },
+  "parts_coordinate_system": {
+    "units": "mm",
+    "up": "Z",
+    "front": "-Y"
+  },
+  "units_note": "Authored parts and anchors use CAD mm/Z-up/-Y-front. Serialized GLB clips, inspection shapes and renderer use m/Y-up/+Z-front."
 }
