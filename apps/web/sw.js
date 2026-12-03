@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v157"; // 김치냉장고·광파오븐 새 전달본 모델 + 배치안 만들기 복구(Method Not Allowed)·조건 조정안
+const VERSION = "lgb-shell-v158"; // 김치냉장고·광파오븐 새 전달본 모델 + 배치안 만들기 복구(Method Not Allowed)·조건 조정안
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./app.js", "./manifest.webmanifest",
