@@ -10,7 +10,7 @@
 //   - 썸네일은 검수 사진 qa/closed-threequarter.png(없으면 qa/closed-front.png)를 360px webp로
 //   - RG20GN은 LGE.COM이 정보만 보여 줘서(단품 구매 불가) 옮기지 않는다
 //   - 전달본의 세트 구매·직렬 키트·설치 판정·현장 입력 화면(patches, installation.py, commerce.json)은 옮기지 않는다 (지예 결정)
-//   - index.json·handoff.json을 고치고, 안 쓰게 된 옛 GLB를 지운다. 목록·카탈로그는 tools/catalog/add_laundry_handoff.py
+//   - index.json·handoff.json을 고치고, 이 4개가 쓰던 옛 GLB 가운데 아무도 안 쓰게 된 것만 지운다. 목록·카탈로그는 tools/catalog/add_laundry_handoff.py
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -55,6 +55,7 @@ async function pack(file, stem) {
 
 const indexPath = path.join(OUT, "index.json"), handoffPath = path.join(OUT, "handoff.json");
 const index = readJson(indexPath), handoff = readJson(handoffPath);
+const before = new Set(SKUS.map((s) => index.models[s]?.file).filter(Boolean)); // 이 4개가 쓰던 옛 모델만 지울 후보
 const delta = readJson(deltaPath).models;
 for (const sku of SKUS) {
   const d = delta[sku];
@@ -85,4 +86,5 @@ fs.writeFileSync(indexPath, JSON.stringify(index, null, 1) + "\n");
 fs.writeFileSync(handoffPath, JSON.stringify(handoff, null, 1) + "\n");
 const used = new Set(Object.values(index.models).map((e) => e.file));
 for (const c of Object.values(readJson(path.join(OUT, "companions.json")).models)) used.add(c.file);
-for (const f of fs.readdirSync(OUT)) if (f.endsWith(".glb") && !used.has(f)) { fs.unlinkSync(path.join(OUT, f)); console.log("지움", f); }
+// 다른 전달본을 들여오는 중이라 아직 index에 없는 GLB는 건드리지 않는다. 이 4개가 쓰던 것 가운데 아무도 안 쓰는 것만
+for (const f of before) if (!used.has(f) && fs.existsSync(path.join(OUT, f))) { fs.unlinkSync(path.join(OUT, f)); console.log("지움", f); }
