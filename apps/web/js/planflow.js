@@ -65,25 +65,27 @@ function cardHtml(c, fs, h, partial) {
 
 /** 흐름 전체 HTML. h: {nameOf(sku), wallNo(wall_id), products(cat) → [{sku,name,color}], product(sku)} */
 export function flowHtml(fs, h) {
-  const scope = `<section class="pfl-step"><h4><i>1</i> 무엇을 꾸밀까요?</h4><div class="pfl-scopes">${SCOPES.map(([v, t, d]) =>
+  const scope = `<section class="pfl-step"><h4>어디까지 설계할까요?</h4><div class="pfl-scopes">${SCOPES.map(([v, t, d]) =>
     `<button class="pfl-scope${fs.scope === v ? " on" : ""}" data-pf-scope="${v}" aria-pressed="${fs.scope === v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
-  if (!fs.scope) return `<div class="pfl">${scope}${manual}</div>`;
-  const wall = `<section class="pfl-step"><h4><i>2</i> 벽 고르기</h4>${fs.wall_id
+  const wall = `<section class="pfl-step"><h4>벽 고르기</h4>${fs.wall_id
     ? `<p class="pfl-on">벽 ${h.wallNo(fs.wall_id)}을 골랐어요 <small>다른 벽을 누르면 바꿔요</small></p>`
     : `<p>3D에서 ${fs.scope === "wall" ? "꾸밀 벽" : "주방을 시작할 벽"}을 눌러 주세요. 누르기만 해서는 아무것도 바뀌지 않아요.</p>`}</section>`;
   const list = h.products(fs.cat).filter((p) => !fs.q || `${p.name} ${p.sku}`.toLowerCase().includes(fs.q.toLowerCase()));
-  const apps = `<section class="pfl-step"><h4><i>3</i> 넣을 가전 <small>여러 개 고를 수 있어요</small></h4>
+  const placed = h.placed?.() || [];
+  const existing = placed.length ? `<section class="pfl-step"><h4>배치한 냉장고로 장 만들기</h4><p>벽 가까이에 놓인 냉장고예요. 고른 제품이 있는 벽에서 시작해요.</p><ul class="pfl-list pfl-existing">${placed.map((p) => `<li><span><b>${esc(p.name)}</b><small>${esc(p.sku)} · 벽 ${p.wallNo} · 벽 기준 중심 ${Math.round(p.s).toLocaleString("ko-KR")} mm</small></span><button class="primary small" data-pf-existing="${esc(p.id)}">이 제품으로 설계</button></li>`).join("")}</ul></section>` : "";
+  const apps = `<section class="pfl-step"><h4>놓을 가전 먼저 선택 <small>여러 개 고를 수 있어요</small></h4>
     <div class="re-chips" role="tablist">${APP_CATS.map(([c, t]) => `<button class="re-chip${fs.cat === c ? " on" : ""}" data-pf-cat="${c}" role="tab" aria-selected="${fs.cat === c}">${t}</button>`).join("")}</div>
     <input type="search" class="pfl-q" id="pfQ" placeholder="모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색">
     <ul class="pfl-list">${list.slice(0, 30).map((p) => { const got = fs.skus.includes(p.sku); return `<li><span>${esc(p.name)}<small>${esc(p.sku)}${p.color ? ` · ${esc(p.color)}` : ""}</small></span>
       <button class="${got ? "ghost" : "primary"} small" data-pf-${got ? "drop" : "add"}="${esc(p.sku)}">${got ? "빼기" : "+ 넣기"}</button></li>`; }).join("") || `<li class="pfl-empty">맞는 모델이 없어요</li>`}</ul>
     <div class="pfl-picked"><b>선택한 가전 ${fs.skus.length}개</b>${fs.skus.length ? `<ul>${fs.skus.map((s) => { const p = h.product(s); return `<li><span>${esc(p?.name || s)}<small>${esc(s)}${p?.color ? ` · ${esc(p.color)}` : ""}</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(p?.name || s)} 빼기">빼기</button></li>`; }).join("")}</ul>`
-      : `<p class="hint-sm">안 고르면 카탈로그 기본 모델(추천 제품)로 만들어요</p>`}</div></section>`;
-  const ready = fs.scope && fs.wall_id;
-  const run = `<section class="pfl-step"><h4><i>4</i> 배치안</h4><button class="primary" data-pf-run ${!ready || fs.busy ? "disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>
+      : `<p class="hint-sm">장을 맞출 제품을 먼저 골라 주세요. 선택 전에는 장을 만들지 않아요.</p>`}</div></section>`;
+  const ready = fs.scope && fs.wall_id && fs.skus.length;
+  const run = `<section class="pfl-step"><h4>선택한 가전에 맞는 배치안</h4><button class="primary" data-pf-run ${!ready || fs.busy ? "disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>
     ${!ready ? `<p class="hint-sm">벽을 먼저 골라 주세요</p>` : ""}${plansHtml(fs, h)}</section>`;
-  return `<div class="pfl">${scope}${wall}${apps}${run}${manual}</div>`;
+  const choose = existing ? `<details class="pfl-catalog"${fs.skus.length ? " open" : ""}><summary>새로 놓을 가전 선택</summary>${apps}</details>` : apps;
+  return `<div class="pfl">${existing}${choose}${fs.skus.length ? scope + (fs.scope ? wall + run : "") : ""}${manual}</div>`;
 }
 
 export function plansHtml(fs, h) {

@@ -71,3 +71,19 @@ export function swapKinds(presets, kinds, cab) {
     return band === "wall" || (k?.band === "tall") === (cab.type === "tall");
   });
 }
+
+/** UI의 적용 전 검증. 설치 판정은 서버 값을 그대로 쓰며, 스캔 상한을 제작 규격으로 취급하지 않는다. */
+export function placementErrors(rep, cabs = {}) {
+  if (!rep) return ["미리보기를 먼저 확인해 주세요"];
+  const errors = (rep.issues || []).filter((i) => i.level === "no").map((i) => i.label);
+  const ceiling = rep.kitchen?.ceiling;
+  const limit = ceiling?.mm || ceiling?.suggest_mm;
+  for (const m of rep.modules || []) {
+    const c = cabs[m.id], d = c?.outer_mm;
+    if (!d || ![d.w, d.h, d.d].every((v) => Number.isFinite(v) && v > 0)) errors.push(`${m.label}: 폭·높이·깊이를 0보다 크게 넣어 주세요`);
+    if (!Number.isFinite(m.s0) || !Number.isFinite(m.s1) || m.s0 < 0 || m.s1 > rep.wall.length_mm) errors.push(`${m.label}: 벽 길이를 벗어나요`);
+    if (!Number.isFinite(m.y0) || m.y0 < 0) errors.push(`${m.label}: 바닥 아래에 놓을 수 없어요`);
+    if (d && limit && m.y0 + d.h > limit) errors.push(`${m.label}: ${ceiling.ok ? "확인한" : "스캔한"} 천장 높이를 넘어요. 치수나 천장 높이를 확인해 주세요`);
+  }
+  return [...new Set(errors)];
+}
