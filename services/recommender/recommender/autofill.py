@@ -59,6 +59,14 @@ def _mod(key, tier, role, preset, kind, w, h, d, **kw) -> dict:
             "d": float(d), "var": False, "fill": False, **kw}
 
 
+def _what(talls: list, bs: dict, cook, prep_min: float) -> str:
+    """'다 놓으려면' 앞에 붙일 이 벽 구성: 실제로 이 벽에 넣으려던 것만 (벽 한 면 꾸미기에서는 싱크대가 없을 수 있다)."""
+    names = (["키큰장"] if talls else []) + (["싱크"] if bs.get("sink") else []) + (["식기세척기"] if bs.get("dishwasher") else [])         + (["조리기기"] if cook else []) + (["작업대"] if prep_min else [])
+    txt = "·".join(names) or "장"
+    last = ord(txt[-1]) - 0xAC00
+    return txt + ("을" if 0 <= last < 11172 and last % 28 else "를")
+
+
 def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> dict:
     issues = []
     fw = rule("side_wall_filler_w")
@@ -89,7 +97,7 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     rem = (b - a) - fixed - prep_min
     if rem < -0.5:
         return {"ok": False, "issues": [{"code": "no_room", "level": "no",
-                                         "label": f"이 벽 빈 구간({round(b - a):,} mm)에 키큰장·싱크·조리기기·작업대를 다 놓으려면 {round(-rem):,} mm가 더 필요해요"}]}
+                                         "label": f"이 벽 빈 구간({round(b - a):,} mm)에 {_what(talls, bs, cook, prep_min)} 다 놓으려면 {round(-rem):,} mm가 더 필요해요"}]}
     smin = rule("storage_min_w")
     # 키큰장 옆, 또는 코너에서 시작하는 줄(lead)은 첫 작업대를 먼저 둔다 (코너 바로 옆에 조리기기·싱크를 붙이지 않게)
     landing = min(rule("landing_w"), rem) if (talls or c.get("lead")) and rem >= smin else 0.0

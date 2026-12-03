@@ -1206,6 +1206,11 @@ export function makeViewer(el, handlers = {}) {
   tapeG.visible = false;
   scene.add(tapeG);
   const tapeMat = new THREE.MeshBasicMaterial({ color: "#1f1f1f", depthTest: false, transparent: true });
+  // 고른 벽 표시 (맞춤가구 배치안: 범위 → 벽): 벽 발치에 굵은 띠. 장면·저장과 상관없는 표시만
+  const wallMarkG = new THREE.Group();
+  wallMarkG.visible = false;
+  scene.add(wallMarkG);
+  const wallMarkMat = new THREE.MeshBasicMaterial({ color: "#A50034", depthTest: false, transparent: true, opacity: 0.85 });
   // 벽지 칠할 방: 바닥에 옅게 깔고 테두리를 긋는다 (가구에 가려도 보인다)
   const roomMark = new THREE.Group();
   roomMark.visible = false;
@@ -2104,6 +2109,20 @@ export function makeViewer(el, handlers = {}) {
       tapeG.rotation.y = -Math.atan2(bz - az, bx - ax);
     },
     tapeShown: () => tapeG.visible,
+    /** 고른 벽 표시. seg = {start: [x, z], end: [x, z]}, 없으면 지운다 */
+    markWall(seg) {
+      wallMarkG.children.forEach((c) => c.geometry.dispose());
+      wallMarkG.clear();
+      wallMarkG.visible = !!seg;
+      if (!seg) return;
+      const [ax, az] = seg.start, [bx, bz] = seg.end, len = Math.hypot(bx - ax, bz - az);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.02, 0.12), wallMarkMat);
+      m.renderOrder = 51;
+      m.raycast = () => {};
+      wallMarkG.add(m);
+      wallMarkG.position.set((ax + bx) / 2, 0.03, (az + bz) / 2);
+      wallMarkG.rotation.y = -Math.atan2(bz - az, bx - ax);
+    },
     /** 방 테두리 표시. poly = [[x, z], ...] (평면 좌표), 없으면 지운다 */
     markRoom(poly) {
       roomMark.children.forEach((c) => c.geometry.dispose());
