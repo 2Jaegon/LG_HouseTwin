@@ -180,7 +180,7 @@ def test_rigged_models_keep_their_moving_parts(index):
     """문이 열리는 모델(index.json의 rig): 경첩·서랍·노크온 부품 이름이 GLB에 그대로 있고, 닫힌 모습이 카탈로그 치수다.
     문 각도 상한은 전달본 값 그대로다 (공식 110°·135°, 공식 값이 없는 문은 임시 상한). 자세한 확인은 test_fridge_induction_handoff.py"""
     rigged = {sku: e for sku, e in index["models"].items() if e.get("rig")}
-    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and len(rigged) == 82  # 냉장고 27 + 식기세척기 21 + 김치냉장고 20 + 광파오븐 14
+    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and "FX25GAR" in rigged and len(rigged) == 86  # 냉장고 27 + 식기세척기 21 + 김치냉장고 20 + 광파오븐 14 + 세탁기·건조기 4
     for sku, e in rigged.items():
         spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
         names = {n.get("name") for n in read_glb(MODELS / e["file"])["nodes"]}
