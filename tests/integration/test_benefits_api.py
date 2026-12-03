@@ -38,3 +38,10 @@ def test_benefit_meta_has_time_card_rule_and_notice(c):
     assert m["card"]["monthly_cap_krw"] == 1_000_000 and m["card"]["issuers"]
     assert "items" not in m["card"]
     assert "결제 시점" in m["notice"]
+
+
+def test_benefit_meta_carries_payment_rows_bundles_and_offers(c):
+    m = c.get("/api/catalog/benefits").json()
+    assert isinstance(m["payments"], dict) and isinstance(m["bundles"], list) and isinstance(m["offers"], list)
+    for rows in m["payments"].values():
+        assert all({"method", "kind", "rate", "cap_krw", "min_krw"} <= set(r) for r in rows)

@@ -1727,6 +1727,20 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .bn-total .bn-row.bn-check small { text-align: left; color: var(--cond); }
 .bn-total .bn-note { display: block; margin-top: 4px; font-size: 10.5px; color: var(--graphite); line-height: 1.4; }
 .order-total .bn-total small { flex-basis: auto; }
+.bn-total .bn-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0 2px; color: var(--graphite); }
+.bn-total .bn-pay select { margin-left: 4px; font: inherit; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); }
+.bn-total .bn-pay label { display: inline-flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; font-size: 12px; }
+.bn-total .bn-pay input[type="checkbox"] { width: auto; margin: 0; }
+.bn-total .bn-multi { display: block; margin: 8px 0 2px; padding: 8px 10px; border-radius: 8px; background: rgba(165, 0, 52, .05); }
+.bn-total .bn-multi > small { display: block; font-size: 11px; color: var(--graphite); }
+.bn-total ul { margin: 4px 0 0; padding-left: 16px; }
+.bn-total li { margin: 3px 0; line-height: 1.4; }
+.bn-total li small { font-size: 11px; color: var(--graphite); }
+.bn-total .bn-cond { display: block; margin-top: 1px; }
+.bn-total li a { margin-left: 4px; font-size: 11px; color: var(--graphite); }
+.bn-total .bn-multi .bn-warn { display: block; margin-top: 2px; font-size: 11px; color: var(--cond); }
+.bn-total .bn-others { margin: 6px 0 2px; }
+.bn-total .bn-others summary { cursor: pointer; color: var(--cond); font-size: 12px; }
 
 /* 도면과 다른 벽 (2026-12-03): 3D 위 한 줄. 3D 가운데를 가리지 않게 도구 줄 아래에 붙는다 */
 .diff-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line-soft); background: var(--lg-soft, #fbeef2); font-size: 13px; }
