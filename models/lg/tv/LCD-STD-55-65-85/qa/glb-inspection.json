@@ -1171,7 +1171,7 @@
  "LCD-STD-55-65-85-85-stand": {
   "file": "LCD-STD-55-65-85-85-stand.glb",
   "bytes": 85388,
-  "sha256": "1084441668eabd57c34960a282e2b490014c8bcfd36c6e2de2a0a32f0470714b",
+  "sha256": "a412a0890cfdc9f8103251c2cc3376f170807c3ab6eefd0814ab1d09df00b887",
   "extensionsUsed": [
    "KHR_materials_clearcoat",
    "KHR_materials_variants"
@@ -1550,7 +1550,7 @@
  "LCD-STD-55-65-85-85-wall": {
   "file": "LCD-STD-55-65-85-85-wall.glb",
   "bytes": 75824,
-  "sha256": "ed4c872173f81d7d4d25a7e424b1cf8cc32c395837b89e646a50914ea2b641fb",
+  "sha256": "ed22e950855d857a67374b8043040f8ff110f2ac2812bf5efbb4edb658e3f5cb",
   "extensionsUsed": [
    "KHR_materials_clearcoat",
    "KHR_materials_variants"

@@ -223,10 +223,10 @@ def run(_context: str):
     for sgn in (1, -1):
         rect_xz(sk, BD["d"], sgn * LC["x_center"] - LC["w"] / 2, sgn * LC["x_center"] + LC["w"] / 2, LC["h0"], LC["h1"])
     sym_extrude(bc, all_profiles(sk), 2 * LC["depth"], CUT, "LegCovers", [band])
-    for i, nt in enumerate(BD.get("notches", [])):  # 선택: 아래 띠가 파인 자리(덮개 core_d 면이 드러남). 85형 뒷면 단자 옆 (사진 m06)
+    for i, nt in enumerate(BD.get("notches", [])):  # 선택: 아래 띠가 파인 자리(띠를 edge_d 까지 잘라 덮개 core_d 면이 드러남, 겹친 면 없음). 85형 뒷면 단자 옆 (사진 m06)
         sk = xz_sketch(bc, f"BandNotch{i + 1}_sketch", BD["d"])
         rect_xz(sk, BD["d"], nt["x0"], nt["x1"], H - nt["bottom_from_top"], btop + 1.0)
-        sym_extrude(bc, sk.profiles.item(0), 2 * (BD["d"] - HS["core_d"]), CUT, f"BandNotch{i + 1}", [band])
+        sym_extrude(bc, sk.profiles.item(0), 2 * (BD["d"] - HS["edge_d"]), CUT, f"BandNotch{i + 1}", [band])
 
     c_ = component("Joystick")
     box(c_, "Joystick", JS["x_center"] - JS["w"] / 2, JS["x_center"] + JS["w"] / 2, JS["z0"], JS["z1"], 0, h0 + 0.5)

@@ -1,0 +1,401 @@
+{
+ "family_id": "LCD-STD-55-65-85",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)",
+  "_local/work/<FAMILY>/fusion-build.json (VESA 구멍 원통 면 중심)"
+ ],
+ "outputs": {
+  "LCD-STD-55-65-85-55-stand": [
+   {
+    "item": "전체 폭 W (스탠드 포함)",
+    "official_mm": 1228,
+    "fusion_mm": 1228.0,
+    "glb_mm": 1228.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "전체 높이 H (스탠드 포함)",
+    "official_mm": 776,
+    "fusion_mm": 776.0,
+    "glb_mm": 776.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "전체 깊이 D (스탠드 포함)",
+    "official_mm": 230,
+    "fusion_mm": 230.0,
+    "glb_mm": 230.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "스탠드 폭",
+    "official_mm": 989,
+    "fusion_mm": 989.0,
+    "glb_mm": 989.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "스탠드 깊이",
+    "official_mm": 230,
+    "fusion_mm": 230.0,
+    "glb_mm": 230.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "몸체 높이 (스탠드 제외)",
+    "official_mm": 715,
+    "fusion_mm": 715.0,
+    "glb_mm": 715.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "몸체 깊이 (스탠드 제외)",
+    "official_mm": 70.8,
+    "fusion_mm": 70.8,
+    "glb_mm": 70.8,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "바닥~몸체 밑 (포함 높이 - 제외 높이)",
+    "official_mm": 61,
+    "fusion_mm": 61.0,
+    "glb_mm": 61.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 가로 간격",
+    "official_mm": 300,
+    "fusion_mm": 300.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 세로 간격",
+    "official_mm": 200,
+    "fusion_mm": 200.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   }
+  ],
+  "LCD-STD-55-65-85-65-stand": [
+   {
+    "item": "전체 폭 W (스탠드 포함)",
+    "official_mm": 1447,
+    "fusion_mm": 1447.0,
+    "glb_mm": 1447.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "전체 높이 H (스탠드 포함)",
+    "official_mm": 901,
+    "fusion_mm": 901.0,
+    "glb_mm": 901.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "전체 깊이 D (스탠드 포함)",
+    "official_mm": 269,
+    "fusion_mm": 269.0,
+    "glb_mm": 269.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "스탠드 폭",
+    "official_mm": 1185,
+    "fusion_mm": 1185.0,
+    "glb_mm": 1185.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "스탠드 깊이",
+    "official_mm": 269,
+    "fusion_mm": 269.0,
+    "glb_mm": 269.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "몸체 높이 (스탠드 제외)",
+    "official_mm": 838,
+    "fusion_mm": 838.0,
+    "glb_mm": 838.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "몸체 깊이 (스탠드 제외)",
+    "official_mm": 70.8,
+    "fusion_mm": 70.8,
+    "glb_mm": 70.8,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "바닥~몸체 밑 (포함 높이 - 제외 높이)",
+    "official_mm": 63,
+    "fusion_mm": 63.0,
+    "glb_mm": 63.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 가로 간격",
+    "official_mm": 300,
+    "fusion_mm": 300.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 세로 간격",
+    "official_mm": 200,
+    "fusion_mm": 200.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   }
+  ],
+  "LCD-STD-55-65-85-65-wall": [
+   {
+    "item": "폭 W (스탠드 제외)",
+    "official_mm": 1447,
+    "fusion_mm": 1447.0,
+    "glb_mm": 1447.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "높이 H (스탠드 제외)",
+    "official_mm": 838,
+    "fusion_mm": 838.0,
+    "glb_mm": 838.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "깊이 D (스탠드 제외, GLB 는 로고 데칼 0.05 포함)",
+    "official_mm": 70.8,
+    "fusion_mm": 70.8,
+    "glb_mm": 70.85,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.05,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "깊이 D (로고 데칼 뺀 몸체)",
+    "official_mm": 70.8,
+    "fusion_mm": 70.8,
+    "glb_mm": 70.8,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 가로 간격",
+    "official_mm": 300,
+    "fusion_mm": 300.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 세로 간격",
+    "official_mm": 200,
+    "fusion_mm": 200.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   }
+  ],
+  "LCD-STD-55-65-85-85-stand": [
+   {
+    "item": "전체 폭 W (스탠드 포함)",
+    "official_mm": 1890,
+    "fusion_mm": 1890.0,
+    "glb_mm": 1890.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "전체 높이 H (스탠드 포함)",
+    "official_mm": 1148,
+    "fusion_mm": 1148.0,
+    "glb_mm": 1148.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "전체 깊이 D (스탠드 포함)",
+    "official_mm": 362,
+    "fusion_mm": 362.0,
+    "glb_mm": 362.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "스탠드 폭",
+    "official_mm": 1565,
+    "fusion_mm": 1565.0,
+    "glb_mm": 1565.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "스탠드 깊이",
+    "official_mm": 362,
+    "fusion_mm": 362.0,
+    "glb_mm": 362.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "몸체 높이 (스탠드 제외)",
+    "official_mm": 1088,
+    "fusion_mm": 1088.0,
+    "glb_mm": 1088.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "몸체 깊이 (스탠드 제외)",
+    "official_mm": 72.4,
+    "fusion_mm": 72.4,
+    "glb_mm": 72.4,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "바닥~몸체 밑 (포함 높이 - 제외 높이)",
+    "official_mm": 60,
+    "fusion_mm": 60.0,
+    "glb_mm": 60.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 가로 간격",
+    "official_mm": 400,
+    "fusion_mm": 400.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 세로 간격",
+    "official_mm": 400,
+    "fusion_mm": 400.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   }
+  ],
+  "LCD-STD-55-65-85-85-wall": [
+   {
+    "item": "폭 W (스탠드 제외)",
+    "official_mm": 1890,
+    "fusion_mm": 1890.0,
+    "glb_mm": 1890.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "높이 H (스탠드 제외)",
+    "official_mm": 1088,
+    "fusion_mm": 1088.0,
+    "glb_mm": 1088.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "깊이 D (스탠드 제외, GLB 는 로고 데칼 0.05 포함)",
+    "official_mm": 72.4,
+    "fusion_mm": 72.4,
+    "glb_mm": 72.45,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.05,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "깊이 D (로고 데칼 뺀 몸체)",
+    "official_mm": 72.4,
+    "fusion_mm": 72.4,
+    "glb_mm": 72.4,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 가로 간격",
+    "official_mm": 400,
+    "fusion_mm": 400.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 세로 간격",
+    "official_mm": 400,
+    "fusion_mm": 400.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.05,
+ "max_abs_dev_mm_without_logo_decal": 0.0,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 벽걸이 GLB 깊이 +0.05 mm 는 턱 앞 로고 데칼 면(Logo). 스탠드형은 데칼이 bbox 안"
+}

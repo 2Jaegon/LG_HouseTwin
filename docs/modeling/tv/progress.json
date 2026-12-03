@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "branch": "taeboshim",
  "target_scope": {
   "set_at": "2026-12-03",
@@ -18,9 +18,10 @@
    "OLED77C6-WALL",
    "115QNED90"
   ],
-  "next": "LCD-STD-55-65-85",
+  "next": "32LB650",
   "done_groups": [
-   "LCD-STD-75"
+   "LCD-STD-75",
+   "LCD-STD-55-65-85"
   ]
  },
  "downloads": {
@@ -31,7 +32,7 @@
   "not_downloaded": "설치 퀵 가이드"
  },
  "pipeline": {
-  "status": "v1 (그룹 1 LCD-STD-75 에서 만듦, 2026-12-03)",
+  "status": "v1.1 (그룹 2 에서 여러 크기 지원 추가, 2026-12-04)",
   "dir": "tools/modeling/tv/",
   "run": "python tools/modeling/tv/run_family.py <FAM> [단계,...] [--only <출력 id>]",
   "steps": [
@@ -54,6 +55,14 @@
    "zips": [
     "_local/dist/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip",
     "_local/dist/HouseTwin-LG-TV-LCD-STD-75-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "LCD-STD-55-65-85": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-55-65-85-source-v01.zip"
    ],
    "pushed": false
   }

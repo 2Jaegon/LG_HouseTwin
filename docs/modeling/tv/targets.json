@@ -549,7 +549,7 @@
   {
    "order": 2,
    "family_id": "LCD-STD-55-65-85",
-   "status": "대기",
+   "status": "완료",
    "shape": "1번과 같은 몸체의 55·65·85형(치수 파라미터만 교체)",
    "sizes_in": [
     55,
@@ -1275,7 +1275,53 @@
       "gallery_source_install_type": "스탠드형"
      }
     }
-   ]
+   ],
+   "result": {
+    "version": "v01",
+    "completed_at": "2026-12-04",
+    "model_dir": "models/lg/tv/LCD-STD-55-65-85",
+    "glbs": {
+     "LCD-STD-55-65-85-55-stand": [
+      1228.0,
+      776.0,
+      230.0
+     ],
+     "LCD-STD-55-65-85-65-stand": [
+      1447.0,
+      901.0,
+      269.0
+     ],
+     "LCD-STD-55-65-85-65-wall": [
+      1447.0,
+      838.0,
+      70.85
+     ],
+     "LCD-STD-55-65-85-85-stand": [
+      1890.0,
+      1148.0,
+      362.0
+     ],
+     "LCD-STD-55-65-85-85-wall": [
+      1890.0,
+      1088.0,
+      72.45
+     ]
+    },
+    "max_dim_dev_mm": 0.05,
+    "appearance": {
+     "55NU850BES": 91,
+     "65NU850BES": 91,
+     "65QNED8MBES": 91,
+     "65QNED65BBS": 91,
+     "65NU850BEW": 91,
+     "65QNED8MBEW": 91,
+     "85QNED8MBES": 90,
+     "85NU850BEW": 91,
+     "85QNED8MBEW": 91
+    },
+    "install_tests": "통과",
+    "web_check": "GLB 검사로 대신(그룹 1 로더 검사 근거, qa/web-check.json), 편집기 배치 미실시"
+   }
   },
   {
    "order": 3,
