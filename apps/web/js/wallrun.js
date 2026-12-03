@@ -949,6 +949,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     st.wall_id = wid; st.folded = false; st.sel = null; st.pending = null; st.moves = {}; st.adding = false; st.rep = null; st.dirty = false;
     st.targetId = targetId; st.kitchen = {};
     const saved = (ctx.runs() || []).find((r) => r.wall_id === wid);
+    if (targetId && !saved) st.kitchen.scope = "fridge";
     st.run_id = saved?.run_id || null;
     st.rows = { base: [], wall: [] };
     if (saved) {
