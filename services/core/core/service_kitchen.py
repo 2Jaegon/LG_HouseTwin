@@ -83,7 +83,9 @@ class KitchenMixin:
     def benefits_meta(self) -> dict:
         d = self._discount_file()
         card = {k: v for k, v in (d.get("card") or {}).items() if k != "items"}
-        return {**(d.get("snapshot") or {}), "card": card}
+        # 결제 수단별 할인·단짝 번들·조건부 혜택: 웹이 놓은 제품 조합에 맞춰 계산한다 (apps/web/js/benefit.js)
+        return {**(d.get("snapshot") or {}), "card": card, "payments": d.get("payments") or {},
+                "bundles": d.get("bundles") or [], "offers": d.get("offers") or []}
 
     # ---- 후보 ----
     def _install_status(self, sku: str) -> dict:

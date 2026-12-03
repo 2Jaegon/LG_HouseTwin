@@ -6,7 +6,7 @@ import { makeViewer, setProductSurfaces } from "./viewer.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { mountHomeCombos } from "./homecombos.js";
-import { needsCheck, priceTagHtml, sumBenefits, totalHtml } from "./benefit.js";
+import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { gapNotes } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
@@ -14,6 +14,7 @@ import { materialLabel } from "./surface.js";
 import { buildWorld } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
+import { renderPlanDiff } from "./plandiff.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
 import { openPlanFit } from "./planfit.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
@@ -145,6 +146,7 @@ export async function customer(pid) {
 </div>
           <button class="ghost small" id="liveEnd">끝내기</button>
         </div>
+        <div class="diff-bar" id="diffBar" role="status" aria-label="도면과 다른 벽" hidden></div>
         <div class="canvas">
           <div class="pane plan-pane"><svg class="plan" id="plan" aria-label="평면도"></svg>
             <button class="pip-swap" data-swap="plan" title="평면도를 크게 보기">평면도 보기</button></div>
@@ -2718,7 +2720,7 @@ export async function customer(pid) {
         ${typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
         ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
         ${p.source_url && !p.demo_only ? `<a class="btn ghost small" href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
-      ${known.length ? `<p class="order-all"><span>합계 (판매가)</span><b>${sum.toLocaleString("ko-KR")}원</b></p>${totalHtml(sumBenefits(pls.map((x) => ({ price: priceOf(x), b: prodOf(x.sku)?.benefit })), benefitMeta), benefitMeta)}` : ""}
+      ${known.length ? `<p class="order-all"><span>합계 (판매가)</span><b>${sum.toLocaleString("ko-KR")}원</b></p>${cartHtml(cartOf(pls.map((x) => ({ sku: x.sku, price: priceOf(x), b: prodOf(x.sku)?.benefit, cat: prodOf(x.sku)?.category })), benefitMeta, payPref), benefitMeta, { full: true })}` : ""}
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 하고, 설치는 방문 신청을 하면 기사가 실측한 뒤 진행해요. 전원·배관 위치도 그때 확인해요.</p>
       <div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum">아직 놓은 제품이 없어요.</p><p class="order-note">왼쪽 목록에서 제품을 골라 3D에 놓으면, 설치할 수 있는 자리인지 검사한 결과와 함께 신청할 수 있어요.</p>`}`;
@@ -2728,6 +2730,11 @@ export async function customer(pid) {
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));
     document.getElementById("orderClose").onclick = closeOrder;
     orderSheet.querySelectorAll("[data-fix]").forEach((b) => (b.onclick = () => { closeOrder(); focusPlacement(b.dataset.fix); }));
+    // 결제 수단·제휴카드를 바꾸면 신청 창과 오른쪽 합계를 같은 기준으로 다시 그린다
+    const repay = (sel) => { openOrder(); renderPlacements(); orderSheet.querySelector(sel)?.focus({ preventScroll: true }); };
+    const pm = orderSheet.querySelector("[data-bn-method]"), pa = orderSheet.querySelector("[data-bn-aff]");
+    if (pm) pm.onchange = () => { payPref.method = pm.value; repay("[data-bn-method]"); };
+    if (pa) pa.onchange = () => { payPref.affiliate = pa.checked; repay("[data-bn-aff]"); };
     document.getElementById("orderClose").focus({ preventScroll: true });
   };
   orderSheet.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeOrder(); } });
@@ -2757,17 +2764,33 @@ export async function customer(pid) {
     dims_unknown: "치수 정보가 없어서 판정을 못 해요",
   };
   const badReasons = (x) => (x.reasons || []).filter((r) => r.verdict === "no_fit");
+  // 도면에만 있는 벽 앞: 스캔이 못 본 곳이라 실제 길이를 재야 확정된다 (2026-12-03)
+  const onPlanWall = (x) => (x.reasons || []).find((r) => r.code === "plan_only");
+  const checkHtml = (pls) => {
+    const need = pls.filter((x) => x.verdict !== "no_fit" && onPlanWall(x));
+    return need.length ? `<p class="chk-head need"><span class="mk need" aria-hidden="true">!</span><b>확인이 필요한 제품 ${need.length}개</b></p>
+      <ul class="chk-list need">${need.map((x) => `<li><button data-chk-measure="${esc(onPlanWall(x).ref || "")}" data-chk-pl="${esc(x.placement_id)}">
+        <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(onPlanWall(x).label)}</span>
+        <em>스캔하거나 벽을 재면 확정돼요</em><i aria-hidden="true">벽 재기 ›</i></button></li>`).join("")}</ul>` : "";
+  };
   const renderCheck = (pls) => {
     const box = document.getElementById("chkBox");
     if (!pls.length) { box.innerHTML = ""; return; }
     const bad = pls.filter((x) => x.verdict === "no_fit");
-    box.innerHTML = !bad.length
-      ? `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>모두 설치할 수 있는 자리예요</b><small>전원·배관은 설치 기사가 방문해서 확인해요</small></span></p>`
+    const need = checkHtml(pls);
+    box.innerHTML = (!bad.length
+      ? (need ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>모두 설치할 수 있는 자리예요</b><small>전원·배관은 설치 기사가 방문해서 확인해요</small></span></p>`)
       : `<p class="chk-head"><span class="mk bad" aria-hidden="true">✕</span><b>설치하기 어려운 제품 ${bad.length}개</b></p>
         <ul class="chk-list">${bad.map((x) => { const r = badReasons(x)[0]; return `<li><button data-chk="${esc(x.placement_id)}">
           <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "이 자리에는 안 들어가요")}</span>
-          <em>${esc(FIX[r?.code] || "다른 자리로 옮겨 보세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>`;
+          <em>${esc(FIX[r?.code] || "다른 자리로 옮겨 보세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>`) + need;
     box.querySelectorAll("[data-chk]").forEach((b) => (b.onclick = () => focusPlacement(b.dataset.chk)));
+    box.querySelectorAll("[data-chk-measure]").forEach((b) => (b.onclick = () => {
+      focusPlacement(b.dataset.chkPl);
+      if (!b.dataset.chkMeasure) return;
+      setMeasuring(true);
+      measureWall(b.dataset.chkMeasure);
+    }));
   };
   const renderPlacements = () => {
     const every = project.scene_state.placements, pls = lgOnly(every);
@@ -2779,12 +2802,12 @@ export async function customer(pid) {
     const known = pls.map(price).filter((v) => typeof v === "number"), tot = document.getElementById("orderTotal");
     tot.hidden = !pls.length;
     tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}`
-      + (known.length ? totalHtml(sumBenefits(pls.map((x) => ({ price: price(x), b: familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.benefit })), benefitMeta), benefitMeta) : "") : "";
+      + (known.length ? cartHtml(cartOf(pls.map((x) => ({ sku: x.sku, price: price(x), b: familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.benefit, cat: prodOf(x.sku)?.category })), benefitMeta, payPref), benefitMeta) : "") : "";
     const ob = document.getElementById("orderBtn");
     ob.classList.toggle("primary", pls.length > 0); ob.classList.toggle("ghost", !pls.length);
     document.getElementById("pls").innerHTML = every.length ? every.map((x) => `
       <li data-sel="${esc(x.placement_id || "")}" class="${x.placement_id === selPl ? "on" : ""}">
-        <i class="dot" style="background:${esc(x.hex || "#fff")}"></i><span style="flex:1">${esc(nameOf(x.sku))}</span>${shownVerdict(x.verdict) === "fit" ? "" : `<span class="badge ${shownVerdict(x.verdict)}">${LABEL[x.verdict]}</span>`}</li>`).join("")
+        <i class="dot" style="background:${esc(x.hex || "#fff")}"></i><span style="flex:1">${esc(nameOf(x.sku))}</span>${x.verdict !== "no_fit" && onPlanWall(x) ? `<span class="badge conditional">확인 필요</span>` : shownVerdict(x.verdict) === "fit" ? "" : `<span class="badge ${shownVerdict(x.verdict)}">${LABEL[x.verdict]}</span>`}</li>`).join("")
       : `<li class="muted">아직 없어요. 왼쪽에서 가전이나 가구를 골라 3D에 놓아 보세요.</li>`;
     document.querySelectorAll("#pls [data-sel]").forEach((li) => (li.onclick = () => focusPlacement(li.dataset.sel)));
     const gone = project.scene_state.hidden_objects || [];
@@ -3744,6 +3767,7 @@ export async function customer(pid) {
       guard(() => openPlanFit(pid, () => refresh(true)))();
     }
     renderMeasured();
+    renderPlanDiff(document.getElementById("diffBar"), { pid, project, room, viewer, put, refresh: () => refresh(true), toast });
     // glb(벽·가구·색)는 바뀌었을 때만 다시 받는다. 놓은 제품은 화면에서 직접 그린다.
     const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, ROOMS.sides, FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, room.walls.map((w) => [w.measured, w.start, w.end]), room.openings]); // 도면으로 벽선·문·창만 바뀌어도 3D를 다시 그린다
     thumbSoon();
