@@ -239,6 +239,15 @@ def _fits(img, values, walls):
 
 
 def _from_pixels(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead | None:
+    """픽셀 계산이 낯선 그림(3D 조감도 등)에서 터져도 업로드를 실패시키지 않는다: 예전 방식으로 읽는다."""
+    try:
+        return _from_pixels_inner(data, content_type, filename, client, provider)
+    except Exception:  # noqa: BLE001 - 이 길은 덤이다. 안 되면 AI가 벽 좌표를 읽는 예전 길로
+        log.exception("도면 픽셀 읽기 실패, 예전 방식으로 읽는다: %s", filename)
+        return None
+
+
+def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead | None:
     """벽·눈금은 그림 픽셀에서 코드가 찾고, AI에게는 치수 숫자만 묻는다 (worker/plan_vector.py).
 
     먼저 치수 줄마다 잘라 묻고, 숫자가 그림 눈금과 안 맞으면 도면 전체를 보내 다시 묻는다.

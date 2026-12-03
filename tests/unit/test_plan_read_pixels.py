@@ -140,3 +140,23 @@ def test_broken_picture_bytes_go_the_old_way():
     c = Fake()
     read_plan(b"\x89PNG", "image/png", "a.png", client=c, provider="openai")
     assert c.asked == ["PlanRead"]
+
+
+@pytest.mark.parametrize("where", ["worker.plan_pixels.find_walls", "worker.plan_vector.vectorize", "worker.plan_ticks.row_crop"])
+def test_any_error_in_the_picture_way_falls_back_instead_of_failing_the_upload(monkeypatch, where):
+    # 3D 조감도처럼 낯선 그림에서 픽셀 계산이 터져도 업로드는 실패하지 않고 예전 방식으로 읽는다
+    import importlib
+
+    mod, name = where.rsplit(".", 1)
+
+    def boom(*a, **k):
+        raise IndexError("이상한 그림")
+
+    monkeypatch.setattr(importlib.import_module(mod), name, boom)
+    data, truth = draw_plan("c")
+    c = Fake(rows=rows_of(data, truth["values"]) if "find_walls" not in where else None, dims=dims_of(truth["values"]))
+    read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
+    if "row_crop" in where:  # 줄 잘라 묻기만 안 되면 도면 전체로 숫자를 묻는다
+        assert c.asked == ["DimRead"] and read.exact
+    else:
+        assert c.asked[-1] == "PlanRead" and not read.exact
