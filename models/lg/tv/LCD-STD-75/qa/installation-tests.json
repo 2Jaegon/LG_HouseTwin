@@ -1,0 +1,1396 @@
+{
+ "note": "site_test_values 는 시험용으로 만든 값이다. 공식값·현장 실측값이 아니다. 결과는 '적합 후보'가 최고이며 설치 승인이 아니다.",
+ "checker": "tools/modeling/tv/install_check.py",
+ "geometry": {
+  "LCD-STD-75-stand": {
+   "floor_contact": {
+    "stand_min_y_mm": 0,
+    "pass": true
+   },
+   "only_legs_touch_floor": {
+    "lowest_other_part_y_mm": 63.0,
+    "pass": true
+   },
+   "stand_footprint_mm": {
+    "x": [
+     -649.5,
+     649.5
+    ],
+    "z": [
+     -180.5,
+     180.5
+    ],
+    "pass": true
+   },
+   "centre_of_footprint_vs_origin_mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "LCD-STD-75-wall": {
+   "wall_plane_z_mm": -36.05,
+   "rear_plate_is_contact": {
+    "rear_plate_min_z_mm": -36.05,
+    "pass": true
+   },
+   "back_plane_at_half_depth": {
+    "expected_mm": -36.05,
+    "pass": true
+   },
+   "vesa_holes_glb_mm": [
+    [
+     -150.0,
+     130.0,
+     -36.05
+    ],
+    [
+     -150.0,
+     430.0,
+     -36.05
+    ],
+    [
+     150.0,
+     130.0,
+     -36.05
+    ],
+    [
+     150.0,
+     430.0,
+     -36.05
+    ]
+   ],
+   "vesa_pattern_pass": true,
+   "vesa_center_h_mm": 280.0,
+   "vesa_center_h_status": "사진 추정 (공식 도면 없음)"
+  }
+ },
+ "results": {
+  "75NU850BES": [
+   {
+    "case": "기준값 그대로",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 폭 = 스탠드 폭",
+    "site_test_values": {
+     "furniture_w": 1299,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 폭 = 스탠드 폭 -1",
+    "site_test_values": {
+     "furniture_w": 1298,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 윗면 폭(스탠드 폭) 1298 < 공식 1299"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 깊이 = 스탠드 깊이",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 361,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 깊이 = 스탠드 깊이 -1",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 360,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 윗면 깊이(스탠드 깊이) 360 < 공식 361"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 100",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 100,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 99",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 99,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "스탠드 뒤~벽 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "좌우 벽 100",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 100,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "좌우 벽 99",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 99,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "좌우 벽 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "천장 100",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 100,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "천장 99",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 99,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "천장 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 = 제품 무게",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 22.5
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 < 제품 무게",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 22.4
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 허용 하중 22.4 kg < 제품 무게 22.5 kg"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 값 누락",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": null
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "가구 허용 하중: 현장 값 없음"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 값 누락",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": null,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "스탠드 뒤~벽: 현장 값 없음"
+     }
+    ],
+    "reference": []
+   }
+  ],
+  "75QNED8MBES": [
+   {
+    "case": "기준값 그대로",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 폭 = 스탠드 폭",
+    "site_test_values": {
+     "furniture_w": 1299,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 폭 = 스탠드 폭 -1",
+    "site_test_values": {
+     "furniture_w": 1298,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 윗면 폭(스탠드 폭) 1298 < 공식 1299"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 깊이 = 스탠드 깊이",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 361,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 깊이 = 스탠드 깊이 -1",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 360,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 윗면 깊이(스탠드 깊이) 360 < 공식 361"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 100",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 100,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 99",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 99,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "스탠드 뒤~벽 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "좌우 벽 100",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 100,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "좌우 벽 99",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 99,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "좌우 벽 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "천장 100",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 100,
+     "furniture_load_kg": 40
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "천장 99",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 99,
+     "furniture_load_kg": 40
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "천장 99 < 공식 100"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 = 제품 무게",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 22.5
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 < 제품 무게",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 22.4
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "가구 허용 하중 22.4 kg < 제품 무게 22.5 kg"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "가구 하중 값 누락",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": 150,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": null
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "가구 허용 하중: 현장 값 없음"
+     }
+    ],
+    "reference": []
+   },
+   {
+    "case": "뒤 벽 값 누락",
+    "site_test_values": {
+     "furniture_w": 1400,
+     "furniture_d": 450,
+     "back_gap": null,
+     "side_gap": 150,
+     "ceiling_gap": 600,
+     "furniture_load_kg": 40
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "스탠드 뒤~벽: 현장 값 없음"
+     }
+    ],
+    "reference": []
+   }
+  ],
+  "75NU850BEW": [
+   {
+    "case": "기준값 그대로 (콘크리트·WB24GCA)",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 자연석",
+    "site_test_values": {
+     "wall_material": "natural_stone",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 석고보드",
+    "site_test_values": {
+     "wall_material": "gypsum_board",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 재질 gypsum_board: 설명서 예시(콘크리트·자연석·조적 벽돌) 밖 → 무게를 견디는지 확인"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 값 누락",
+    "site_test_values": {
+     "wall_material": null,
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 재질: 현장 값 없음"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "다른 거치대 VESA 300×300",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "OTHER-300",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365,
+     "bracket_vesa_w": 300,
+     "bracket_vesa_h": 300
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "다른 거치대 OTHER-300: VESA 는 맞으나 벽과 거리·하중은 공식 확인 필요"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "다른 거치대 VESA 400×400",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "OTHER-400",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365,
+     "bracket_vesa_w": 400,
+     "bracket_vesa_h": 400
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "다른 거치대 OTHER-400: VESA 400×400 ≠ 300×300"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 폭 = TV 폭 (왼쪽 0)",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 1669,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 0
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 폭 = TV 폭 -1",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 1668,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 0
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "TV 1669×963 가 벽 1668×2400 밖으로 나감 (x 0, 밑 600)"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "TV 위끝 = 벽 위끝",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 1437,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "TV 위끝 = 벽 위끝 +1",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 1438,
+     "tv_x_from_left": 365
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "TV 1669×963 가 벽 2400×2400 밖으로 나감 (x 365, 밑 1438)"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 크기 값 누락",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": null,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 크기·거는 자리: 현장 값 없음"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   }
+  ],
+  "75QNED8MBEW": [
+   {
+    "case": "기준값 그대로 (콘크리트·WB24GCA)",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 자연석",
+    "site_test_values": {
+     "wall_material": "natural_stone",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 석고보드",
+    "site_test_values": {
+     "wall_material": "gypsum_board",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 재질 gypsum_board: 설명서 예시(콘크리트·자연석·조적 벽돌) 밖 → 무게를 견디는지 확인"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 값 누락",
+    "site_test_values": {
+     "wall_material": null,
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 재질: 현장 값 없음"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "다른 거치대 VESA 300×300",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "OTHER-300",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365,
+     "bracket_vesa_w": 300,
+     "bracket_vesa_h": 300
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "다른 거치대 OTHER-300: VESA 는 맞으나 벽과 거리·하중은 공식 확인 필요"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "다른 거치대 VESA 400×400",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "OTHER-400",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365,
+     "bracket_vesa_w": 400,
+     "bracket_vesa_h": 400
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "다른 거치대 OTHER-400: VESA 400×400 ≠ 300×300"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 폭 = TV 폭 (왼쪽 0)",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 1669,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 0
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 폭 = TV 폭 -1",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 1668,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 0
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "TV 1669×963 가 벽 1668×2400 밖으로 나감 (x 0, 밑 600)"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "TV 위끝 = 벽 위끝",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 1437,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "TV 위끝 = 벽 위끝 +1",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 1438,
+     "tv_x_from_left": 365
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "TV 1669×963 가 벽 2400×2400 밖으로 나감 (x 365, 밑 1438)"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 크기 값 누락",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": null,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 크기·거는 자리: 현장 값 없음"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   }
+  ],
+  "75QNED65BBW": [
+   {
+    "case": "기준값 그대로 (콘크리트·WB24GCA)",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 자연석",
+    "site_test_values": {
+     "wall_material": "natural_stone",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 석고보드",
+    "site_test_values": {
+     "wall_material": "gypsum_board",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 재질 gypsum_board: 설명서 예시(콘크리트·자연석·조적 벽돌) 밖 → 무게를 견디는지 확인"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 재질 값 누락",
+    "site_test_values": {
+     "wall_material": null,
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 재질: 현장 값 없음"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "다른 거치대 VESA 300×300",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "OTHER-300",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365,
+     "bracket_vesa_w": 300,
+     "bracket_vesa_h": 300
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "다른 거치대 OTHER-300: VESA 는 맞으나 벽과 거리·하중은 공식 확인 필요"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "다른 거치대 VESA 400×400",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "OTHER-400",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365,
+     "bracket_vesa_w": 400,
+     "bracket_vesa_h": 400
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "다른 거치대 OTHER-400: VESA 400×400 ≠ 300×300"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 폭 = TV 폭 (왼쪽 0)",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 1669,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 0
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 폭 = TV 폭 -1",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 1668,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 0
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "TV 1669×963 가 벽 1668×2400 밖으로 나감 (x 0, 밑 600)"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "TV 위끝 = 벽 위끝",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 1437,
+     "tv_x_from_left": 365
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": [],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "TV 위끝 = 벽 위끝 +1",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": 2400,
+     "wall_h": 2400,
+     "mount_bottom": 1438,
+     "tv_x_from_left": 365
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "TV 1669×963 가 벽 2400×2400 밖으로 나감 (x 365, 밑 1438)"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   },
+   {
+    "case": "벽 크기 값 누락",
+    "site_test_values": {
+     "wall_material": "concrete",
+     "bracket": "WB24GCA",
+     "wall_w": null,
+     "wall_h": 2400,
+     "mount_bottom": 600,
+     "tv_x_from_left": 365
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽 크기·거는 자리: 현장 값 없음"
+     }
+    ],
+    "reference": [
+     "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치 (숫자 없음, 참고)",
+     "벽 돌출 깊이 공식 값 없음 (WB24GCA)"
+    ]
+   }
+  ]
+ },
+ "expected_vs_actual_all_pass": true,
+ "expected_checks": {
+  "75NU850BES": {
+   "기준값 그대로": true,
+   "가구 폭 = 스탠드 폭": true,
+   "가구 폭 = 스탠드 폭 -1": true,
+   "가구 깊이 = 스탠드 깊이": true,
+   "가구 깊이 = 스탠드 깊이 -1": true,
+   "뒤 벽 100": true,
+   "뒤 벽 99": true,
+   "좌우 벽 100": true,
+   "좌우 벽 99": true,
+   "천장 100": true,
+   "천장 99": true,
+   "가구 하중 = 제품 무게": true,
+   "가구 하중 < 제품 무게": true,
+   "가구 하중 값 누락": true,
+   "뒤 벽 값 누락": true
+  },
+  "75QNED8MBES": {
+   "기준값 그대로": true,
+   "가구 폭 = 스탠드 폭": true,
+   "가구 폭 = 스탠드 폭 -1": true,
+   "가구 깊이 = 스탠드 깊이": true,
+   "가구 깊이 = 스탠드 깊이 -1": true,
+   "뒤 벽 100": true,
+   "뒤 벽 99": true,
+   "좌우 벽 100": true,
+   "좌우 벽 99": true,
+   "천장 100": true,
+   "천장 99": true,
+   "가구 하중 = 제품 무게": true,
+   "가구 하중 < 제품 무게": true,
+   "가구 하중 값 누락": true,
+   "뒤 벽 값 누락": true
+  },
+  "75NU850BEW": {
+   "기준값 그대로 (콘크리트·WB24GCA)": true,
+   "벽 재질 자연석": true,
+   "벽 재질 석고보드": true,
+   "벽 재질 값 누락": true,
+   "다른 거치대 VESA 300×300": true,
+   "다른 거치대 VESA 400×400": true,
+   "벽 폭 = TV 폭 (왼쪽 0)": true,
+   "벽 폭 = TV 폭 -1": true,
+   "TV 위끝 = 벽 위끝": true,
+   "TV 위끝 = 벽 위끝 +1": true,
+   "벽 크기 값 누락": true
+  },
+  "75QNED8MBEW": {
+   "기준값 그대로 (콘크리트·WB24GCA)": true,
+   "벽 재질 자연석": true,
+   "벽 재질 석고보드": true,
+   "벽 재질 값 누락": true,
+   "다른 거치대 VESA 300×300": true,
+   "다른 거치대 VESA 400×400": true,
+   "벽 폭 = TV 폭 (왼쪽 0)": true,
+   "벽 폭 = TV 폭 -1": true,
+   "TV 위끝 = 벽 위끝": true,
+   "TV 위끝 = 벽 위끝 +1": true,
+   "벽 크기 값 누락": true
+  },
+  "75QNED65BBW": {
+   "기준값 그대로 (콘크리트·WB24GCA)": true,
+   "벽 재질 자연석": true,
+   "벽 재질 석고보드": true,
+   "벽 재질 값 누락": true,
+   "다른 거치대 VESA 300×300": true,
+   "다른 거치대 VESA 400×400": true,
+   "벽 폭 = TV 폭 (왼쪽 0)": true,
+   "벽 폭 = TV 폭 -1": true,
+   "TV 위끝 = 벽 위끝": true,
+   "TV 위끝 = 벽 위끝 +1": true,
+   "벽 크기 값 누락": true
+  }
+ }
+}

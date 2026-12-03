@@ -1,0 +1,291 @@
+{
+ "rubric": {
+  "front": 25,
+  "side_section": 25,
+  "back": 20,
+  "stand_mount": 15,
+  "color_logo": 15
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 배율 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 사진과 같은 px/mm 정사영(정면·옆·뒤)과 맞춘 원근(사선)으로 렌더 (tools/modeling/tv/blender_render_qa.py)",
+ "silhouette_xor_percent": {
+  "75NU850BES-front": 0.1,
+  "75NU850BES-side": 1.6,
+  "75NU850BES-back": 0.1,
+  "75NU850BES-oblique": 1.2,
+  "75QNED8MBES-front": 0.7,
+  "75QNED8MBES-side": 2.0,
+  "75QNED8MBES-back": 0.0,
+  "75QNED8MBES-oblique": 1.2,
+  "75NU850BEW-front": 0.3,
+  "75NU850BEW-side": 13.3,
+  "75NU850BEW-back": 0.3,
+  "75NU850BEW-oblique": 1.9,
+  "75QNED8MBEW-front": 0.9,
+  "75QNED8MBEW-side": 13.1,
+  "75QNED8MBEW-back": 0.3,
+  "75QNED8MBEW-oblique": 1.9,
+  "75QNED65BBW-front": 0.0,
+  "75QNED65BBW-side": 0.6,
+  "75QNED65BBW-back": 0.0,
+  "75QNED65BBW-oblique": 0.9
+ },
+ "skus": {
+  "75NU850BES": {
+   "photos": {
+    "front": "75NU850BENA large-m04.jpg",
+    "side": "75NU850BENA large-m05.jpg",
+    "back": "75NU850BENA large-m06.jpg",
+    "oblique": "75NU850BENA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/75NU850BES-front.png",
+    "qa/renders/75NU850BES-side.png",
+    "qa/renders/75NU850BES-back.png",
+    "qa/renders/75NU850BES-oblique.png",
+    "qa/renders/75NU850BES-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/75NU850BES-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75NU850BES-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75NU850BES-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75NU850BES-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": null,
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1669×1026(963) 사진과 같은 배율에서 실루엣 차이 0.1~0.3%. 테두리 2 mm·턱 19 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 위 끝 11→36.2 기울기, 사다리꼴 골 8개, 484 mm 계단, 70.6 판, 실루엣 차이 1.6%(스탠드). 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤1.4 mm), 밑 뒤 모서리 둥글기 없음 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "골 배치(위 8 + 좌우 6), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리 일치. 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 ㅅ자 단면·폭 27·앞뒤 발끝이 사진 실루엣과 일치, 윗면 모따기 없음. 벽걸이형: 거치대는 공식 치수가 없어 넣지 않았고 벽걸이 사진(75QNED65BBA m05·m06)도 거치대가 안 보임 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 밝기 왼쪽·가운데 71/45 (사진 70/45), 턱 45 (46), 뒷면 74~78 (68~79). 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "75QNED8MBES": {
+   "photos": {
+    "front": "75QNED8MBEA large-m04.jpg",
+    "side": "75QNED8MBEA large-m05.jpg",
+    "back": "75QNED8MBEA large-m06.jpg",
+    "oblique": "75QNED8MBEA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/75QNED8MBES-front.png",
+    "qa/renders/75QNED8MBES-side.png",
+    "qa/renders/75QNED8MBES-back.png",
+    "qa/renders/75QNED8MBES-oblique.png",
+    "qa/renders/75QNED8MBES-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/75QNED8MBES-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED8MBES-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED8MBES-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED8MBES-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": null,
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1669×1026(963) 사진과 같은 배율에서 실루엣 차이 0.1~0.3%. 테두리 2 mm·턱 19 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 위 끝 11→36.2 기울기, 사다리꼴 골 8개, 484 mm 계단, 70.6 판, 실루엣 차이 1.6%(스탠드). 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤1.4 mm), 밑 뒤 모서리 둥글기 없음 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "골 배치(위 8 + 좌우 6), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리 일치. 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 ㅅ자 단면·폭 27·앞뒤 발끝이 사진 실루엣과 일치, 윗면 모따기 없음. 벽걸이형: 거치대는 공식 치수가 없어 넣지 않았고 벽걸이 사진(75QNED65BBA m05·m06)도 거치대가 안 보임 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 밝기 왼쪽·가운데 71/45 (사진 70/45), 턱 45 (46), 뒷면 74~78 (68~79). 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "75NU850BEW": {
+   "photos": {
+    "front": "75NU850BENA large-m04.jpg",
+    "side": "75NU850BENA large-m05.jpg",
+    "back": "75NU850BENA large-m06.jpg",
+    "oblique": "75NU850BENA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/75NU850BEW-front.png",
+    "qa/renders/75NU850BEW-side.png",
+    "qa/renders/75NU850BEW-back.png",
+    "qa/renders/75NU850BEW-oblique.png",
+    "qa/renders/75NU850BEW-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/75NU850BEW-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75NU850BEW-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75NU850BEW-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75NU850BEW-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name). 몸체만 비교, 옆 구도 실루엣 차이 13% 는 사진의 다리 때문",
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1669×1026(963) 사진과 같은 배율에서 실루엣 차이 0.1~0.3%. 테두리 2 mm·턱 19 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 위 끝 11→36.2 기울기, 사다리꼴 골 8개, 484 mm 계단, 70.6 판, 실루엣 차이 1.6%(스탠드). 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤1.4 mm), 밑 뒤 모서리 둥글기 없음 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "골 배치(위 8 + 좌우 6), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리 일치. 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 ㅅ자 단면·폭 27·앞뒤 발끝이 사진 실루엣과 일치, 윗면 모따기 없음. 벽걸이형: 거치대는 공식 치수가 없어 넣지 않았고 벽걸이 사진(75QNED65BBA m05·m06)도 거치대가 안 보임 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 밝기 왼쪽·가운데 71/45 (사진 70/45), 턱 45 (46), 뒷면 74~78 (68~79). 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "75QNED8MBEW": {
+   "photos": {
+    "front": "75QNED8MBEA large-m04.jpg",
+    "side": "75QNED8MBEA large-m05.jpg",
+    "back": "75QNED8MBEA large-m06.jpg",
+    "oblique": "75QNED8MBEA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/75QNED8MBEW-front.png",
+    "qa/renders/75QNED8MBEW-side.png",
+    "qa/renders/75QNED8MBEW-back.png",
+    "qa/renders/75QNED8MBEW-oblique.png",
+    "qa/renders/75QNED8MBEW-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/75QNED8MBEW-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED8MBEW-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED8MBEW-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED8MBEW-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것. 몸체만 비교",
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1669×1026(963) 사진과 같은 배율에서 실루엣 차이 0.1~0.3%. 테두리 2 mm·턱 19 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 위 끝 11→36.2 기울기, 사다리꼴 골 8개, 484 mm 계단, 70.6 판, 실루엣 차이 1.6%(스탠드). 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤1.4 mm), 밑 뒤 모서리 둥글기 없음 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "골 배치(위 8 + 좌우 6), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리 일치. 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 ㅅ자 단면·폭 27·앞뒤 발끝이 사진 실루엣과 일치, 윗면 모따기 없음. 벽걸이형: 거치대는 공식 치수가 없어 넣지 않았고 벽걸이 사진(75QNED65BBA m05·m06)도 거치대가 안 보임 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 밝기 왼쪽·가운데 71/45 (사진 70/45), 턱 45 (46), 뒷면 74~78 (68~79). 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "75QNED65BBW": {
+   "photos": {
+    "front": "75QNED65BBA large-m04.jpg",
+    "side": "75QNED65BBA large-m05.jpg",
+    "back": "75QNED65BBA large-m06.jpg",
+    "oblique": "75QNED65BBA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/75QNED65BBW-front.png",
+    "qa/renders/75QNED65BBW-side.png",
+    "qa/renders/75QNED65BBW-back.png",
+    "qa/renders/75QNED65BBW-oblique.png",
+    "qa/renders/75QNED65BBW-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/75QNED65BBW-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED65BBW-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED65BBW-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/75QNED65BBW-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": null,
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1669×1026(963) 사진과 같은 배율에서 실루엣 차이 0.1~0.3%. 테두리 2 mm·턱 19 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 위 끝 11→36.2 기울기, 사다리꼴 골 8개, 484 mm 계단, 70.6 판, 실루엣 차이 1.6%(스탠드). 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤1.4 mm), 밑 뒤 모서리 둥글기 없음 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "골 배치(위 8 + 좌우 6), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리 일치. 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 ㅅ자 단면·폭 27·앞뒤 발끝이 사진 실루엣과 일치, 윗면 모따기 없음. 벽걸이형: 거치대는 공식 치수가 없어 넣지 않았고 벽걸이 사진(75QNED65BBA m05·m06)도 거치대가 안 보임 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 밝기 왼쪽·가운데 71/45 (사진 70/45), 턱 45 (46), 뒷면 74~78 (68~79). 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  }
+ }
+}

@@ -20,11 +20,11 @@
  },
  "materials": {
   "base": {
-   "tv_screen": {"rgb": [18, 18, 20], "rough": 0.08, "coat": 1.0},
+   "tv_screen": {"rgb": [10, 10, 11], "rough": 0.08, "coat": 1.0},
    "tv_frame": {"rgb": [28, 28, 30], "rough": 0.35},
-   "tv_chin": {"rgb": [46, 46, 48], "rough": 0.3, "metal": 0.4},
-   "tv_back": {"rgb": [60, 60, 63], "rough": 0.55},
-   "tv_plate": {"rgb": [56, 56, 59], "rough": 0.65},
+   "tv_chin": {"rgb": [40, 40, 42], "rough": 0.35, "metal": 0.15},
+   "tv_back": {"rgb": [44, 44, 47], "rough": 0.55},
+   "tv_plate": {"rgb": [42, 42, 45], "rough": 0.65},
    "tv_port": {"rgb": [16, 16, 17], "rough": 0.6},
    "stand_dark": {"rgb": [44, 44, 47], "rough": 0.45, "metal": 0.3}
   },
@@ -52,7 +52,23 @@
  },
  "installation": {
   "stand_test_base": {"furniture_w": 1400, "furniture_d": 450, "back_gap": 150, "side_gap": 150, "ceiling_gap": 600, "furniture_load_kg": 40},
+  "manual_pages": {"75NU850BENA": {"edge": 1, "stand": 1, "wall": 1}, "75QNED8MBEA": {"edge": 2, "stand": 3, "wall": 4}, "75QNED65BBA": {"edge": 2, "stand": 3, "wall": 4},
+                   "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-03)"},
   "wall_test_base": {"wall_material": "concrete", "bracket": "WB24GCA", "wall_w": 2400, "wall_h": 2400, "mount_bottom": 600, "tv_x_from_left": 365}
+ },
+ "appearance": {
+  "rubric": {"front": 25, "side_section": 25, "back": 20, "stand_mount": 15, "color_logo": 15},
+  "common": {
+   "front": [24, "정면 bbox 1669×1026(963) 사진과 같은 배율에서 실루엣 차이 0.1~0.3%. 테두리 2 mm·턱 19 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"],
+   "side_section": [23, "옆 단면: 위 끝 11→36.2 기울기, 사다리꼴 골 8개, 484 mm 계단, 70.6 판, 실루엣 차이 1.6%(스탠드). 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤1.4 mm), 밑 뒤 모서리 둥글기 없음 (-2)"],
+   "back": [17, "골 배치(위 8 + 좌우 6), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리 일치. 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"],
+   "stand_mount": [14, "스탠드형: 다리 ㅅ자 단면·폭 27·앞뒤 발끝이 사진 실루엣과 일치, 윗면 모따기 없음. 벽걸이형: 거치대는 공식 치수가 없어 넣지 않았고 벽걸이 사진(75QNED65BBA m05·m06)도 거치대가 안 보임 (-1)"],
+   "color_logo": [13, "화면 꺼짐 밝기 왼쪽·가운데 71/45 (사진 70/45), 턱 45 (46), 뒷면 74~78 (68~79). 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"]
+  },
+  "per_sku_note": {
+   "75NU850BEW": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name). 몸체만 비교, 옆 구도 실루엣 차이 13% 는 사진의 다리 때문",
+   "75QNED8MBEW": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것. 몸체만 비교"
+  }
  },
  "index_entry": {
   "layout": "handoff",
