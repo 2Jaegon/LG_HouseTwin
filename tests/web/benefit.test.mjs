@@ -122,6 +122,13 @@ test("합계 HTML: 신청 창은 결제 수단 고르기·제휴카드·다품�
   assert.match(h, /rel="noopener noreferrer"/);
 });
 
+test("합계 HTML: 간편결제를 고르면 다품목 캐시백이 빠질 수 있다고 알린다", () => {
+  const kakao = cartHtml(cartOf([COOK, DISH], META, { method: "카카오페이" }), META, { full: true });
+  assert.match(kakao, /간편결제로 내면 다품목 캐시백은 빠질 수 있어요/);
+  const card = cartHtml(cartOf([COOK, DISH], META, { method: "신한" }), META, { full: true });
+  assert.doesNotMatch(card, /빠질 수 있어요/);
+});
+
 test("합계 HTML: 할인도 결제 수단도 없으면 아무것도 안 붙인다", () => {
   assert.equal(cartHtml(cartOf([{ sku: "Z", price: 450000, b: null, cat: "tv" }], { ...META, offers: [] }), META), "");
 });

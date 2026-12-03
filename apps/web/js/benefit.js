@@ -117,14 +117,16 @@ export function cartOf(lines, meta, pref = {}) {
 
   const cats = new Set(lines.filter((l) => typeof l.price === "number").map((l) => l.cat).filter(Boolean));
   const hits = (o) => !o.cats?.length || o.cats.some((c) => cats.has(c));
-  t.multi = cats.size >= 2 ? (meta?.offers || []).filter((o) => o.kind === "다품목" && hits(o)) : [];
+  t.multi = cats.size >= 2 ? (meta?.offers || []).filter((o) => o.kind === "다품목" && hits(o)).sort((a, b) => (b.max_krw || 0) - (a.max_krw || 0)) : [];
   t.others = lines.length ? (meta?.offers || []).filter((o) => o.kind !== "다품목" && hits(o)) : [];
   return t;
 }
 
 const when = (s) => { const m = /^\d{4}-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(s || ""); return m ? `${+m[1]}/${+m[2]} ${m[3]} 기준` : ""; };
 const link = (u) => (/^https:\/\//.test(u || "") ? ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">출처</a>` : "");
-const offerLi = (o) => `<li><b>${esc(o.title)}</b>${o.max_krw ? ` <small>최대 ${won(o.max_krw)}</small>` : ""}${o.end && o.end !== "상시" ? ` <small>~${esc(o.end.slice(5).replace("-", "/"))}</small>` : ""}${o.condition ? `<small class="bn-cond">${esc(o.condition)}</small>` : ""}${link(o.source_url)}</li>`;
+// 조건은 첫 줄만 짧게 (전체는 마우스를 올리면). 길게 늘어놓으면 신청 창이 글자로 덮인다
+const short = (c) => { const f = String(c || "").split(" / ")[0].trim(); return f.length > 42 ? `${f.slice(0, 41)}…` : f; };
+const offerLi = (o) => `<li title="${esc(o.condition)}"><b>${esc(o.title)}</b>${link(o.source_url)}<small class="bn-cond">${[o.max_krw ? `최대 ${won(o.max_krw)}` : "", o.end && o.end !== "상시" ? `~${esc(o.end.slice(5).replace("-", "/"))}` : "", esc(short(o.condition))].filter(Boolean).join(" · ")}</small></li>`;
 
 // '신한으로', '카카오페이로': 받침이 있으면(ㄹ 받침 빼고) '으로'
 const ro = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c < 11172 && c % 28 && c % 28 !== 8 ? "으로" : "로"; };
@@ -156,8 +158,10 @@ export function cartHtml(t, meta, { full = false } = {}) {
   rows.push(payLine(t.pay));
   if (t.check) rows.push(`<span class="bn-row bn-check"><small>${t.check}개는 판매가가 바뀌어 할인 확인 필요</small></span>`);
   if (full && t.pairs.length) rows.push(`<span class="bn-note">단짝 번들가는 두 제품을 한 번에 살 때 LGE.COM이 보여 주는 값이에요. 쿠폰 대신 적용돼요.${link(t.pairs[0].source_url)}</span>`);
-  if (full && t.multi.length) rows.push(`<span class="bn-multi"><b>여러 제품을 같이 사면 받을 수 있는 혜택</b><small>금액은 조건에 따라 달라 합계에 넣지 않았어요</small><ul>${t.multi.map(offerLi).join("")}</ul></span>`);
-  if (full && t.others.length) rows.push(`<details class="bn-others"><summary>확인 필요 혜택 ${t.others.length}개</summary><ul>${t.others.map(offerLi).join("")}</ul></details>`);
+  // 다품목은 큰 것 3개만 위에, 나머지는 확인 필요 목록으로
+  const top = t.multi.slice(0, 3), rest = [...t.multi.slice(3), ...t.others];
+  if (full && top.length) rows.push(`<span class="bn-multi"><b>여러 제품을 같이 사면 받을 수 있는 혜택</b><small>조건에 따라 금액이 달라 합계에는 넣지 않았어요</small>${t.pay?.kind === "간편결제" && top.some((o) => /간편\s?결제/.test(o.condition || "")) ? `<small class="bn-warn">간편결제로 내면 다품목 캐시백은 빠질 수 있어요</small>` : ""}<ul>${top.map(offerLi).join("")}</ul></span>`);
+  if (full && rest.length) rows.push(`<details class="bn-others"><summary>확인 필요 혜택 ${rest.length}개</summary><ul>${rest.map(offerLi).join("")}</ul></details>`);
   rows.push(`<span class="bn-note">${esc(when(meta?.checked_at))}${meta?.notice ? ` · ${esc(meta.notice)}` : ""}</span>`);
   return `<span class="bn-total">${rows.join("")}</span>`; // <p> 안에도 들어가도록 span (details는 신청 창에서만)
 }
