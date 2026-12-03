@@ -1,0 +1,206 @@
+"""도면 그림 픽셀에서 벽을 찾는다. AI 없이 코드가 찾는다. 순수 계산 (numpy).
+
+벽은 도면에서 가장 어둡고 두꺼운 가로·세로 띠다. 글자·치수선·창 선·가구 선은 가늘거나 짧아서 걸러진다.
+- 어두운 무채색 픽셀만 본다 (칠한 바닥색은 채도가 있어 빠진다).
+- 한 방향으로 길게 이어진 픽셀만 남기고, 그 띠를 벽 조각으로 묶는다. 띠 가운데가 벽 중심선이다.
+- 같은 줄 위에서 끊긴 벽(문·창 자리)은 이어 붙이고 끊긴 자리를 gaps로 남긴다.
+- 벽 끝은 만나는 벽의 중심선까지 맞춘다.
+좌표는 그림 픽셀(왼쪽 위 0, 오른쪽·아래가 +). mm로 바꾸는 일은 worker/plan_vector.py가 한다.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+from PIL import Image
+
+LUM_MAX = 165        # 이보다 밝으면 벽이 아니다 (회색으로 칠한 벽까지 잡는다)
+SAT_MAX = 50         # 채도가 이보다 크면 칠한 바닥이다
+FIRST_RUN = 0.03     # 처음엔 그림 긴 변의 3% 넘게 이어진 선만 보고 벽 두께를 어림한다
+RUN_PER_THICK = 1.4  # 벽 조각은 바깥벽 두께의 이만큼 넘게 길어야 한다 (가로지르는 벽의 두께보다는 길게)
+MIN_RUN_PX = 6
+THIN_RATIO = 0.3     # 벽 두께(중앙값)의 이만큼보다 얇으면 선이다 (가구·문짝·창 선)
+MIN_THICK_PX = 2
+SAME_LINE_PX = 1.5   # 중심선이 이만큼 안이면 같은 줄
+SAME_THICK = 1.7     # 두께가 이 배 넘게 다르면 다른 벽 (같은 줄이어도 잇지 않는다)
+MAX_GAP = 0.25       # 집 긴 변의 이만큼까지 끊긴 자리는 문·창으로 보고 잇는다
+GLAZED_GAP = 0.6     # 끊긴 자리에 창 선(가는 선)이 지나가면 이만큼 길어도 잇는다
+GLAZED_COVER = 0.6   # 끊긴 자리의 이만큼 넘는 곳에 선이 있으면 창
+LONE_PER_THICK = 8   # 어느 벽에도 닿지 않은 조각이 바깥벽 두께의 이만큼보다 짧으면 글자·가구로 본다
+CENTER_JUMP_PX = 1.0  # 한 띠 안에서 중심이 이만큼 넘게 바뀌면 다른 벽으로 나눈다
+
+
+@dataclass
+class PxWall:
+    horiz: bool
+    pos: float          # 중심선 자리 (가로벽은 y, 세로벽은 x)
+    a: float            # 시작 (가로벽은 x, 세로벽은 y)
+    b: float            # 끝
+    thick: float
+    gaps: list[tuple[float, float, bool]] = field(default_factory=list)  # (시작, 끝, 창 선이 있는지)
+
+    @property
+    def length(self) -> float:
+        return self.b - self.a
+
+
+def dark_mask(img: Image.Image) -> np.ndarray:
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    sat = a.max(axis=2) - a.min(axis=2)
+    return (lum < LUM_MAX) & (sat < SAT_MAX)
+
+
+def _runs(row: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    d = np.diff(np.concatenate(([0], row.astype(np.int8), [0])))
+    return np.flatnonzero(d == 1), np.flatnonzero(d == -1)
+
+
+def _long_runs(mask: np.ndarray, k: int) -> np.ndarray:
+    """가로로 k px 넘게 이어진 픽셀만 남긴다"""
+    out = np.zeros_like(mask)
+    for i, row in enumerate(mask):
+        s, e = _runs(row)
+        for a, b in zip(s, e):
+            if b - a >= k:
+                out[i, a:b] = True
+    return out
+
+
+def _components(m: np.ndarray) -> list[tuple[int, int, int, int]]:
+    """맞닿은 가로 run들을 묶은 덩어리의 (r0, r1, c0, c1). c1은 끝(포함 안 함)"""
+    comps: list[list[int]] = []
+    active: list[list[int]] = []
+    for r, row in enumerate(m):
+        s, e = _runs(row)
+        nxt = []
+        for a, b in zip(s.tolist(), e.tolist()):
+            hits = [c for c in active if not (b <= c[2] or a >= c[3])]
+            if not hits:
+                hit = [r, r, a, b]
+                comps.append(hit)
+            else:
+                hit = hits[0]
+                for o in hits[1:]:  # 한 run이 두 덩어리에 걸치면 하나로 합친다
+                    hit[0], hit[2], hit[3] = min(hit[0], o[0]), min(hit[2], o[2]), max(hit[3], o[3])
+                    comps = [c for c in comps if c is not o]
+                    active = [c for c in active if c is not o]
+                    nxt = [c for c in nxt if c is not o]
+                hit[1], hit[2], hit[3] = r, min(hit[2], a), max(hit[3], b)
+            if not any(c is hit for c in nxt):
+                nxt.append(hit)
+        active = nxt
+    return [tuple(c) for c in comps]
+
+
+def _bands(m: np.ndarray, horiz: bool) -> list[PxWall]:
+    """한 방향(가로) 마스크의 덩어리를 중심선이 일정한 벽 조각으로 나눈다"""
+    out: list[PxWall] = []
+    for r0, r1, c0, c1 in _components(m):
+        sub = m[r0:r1 + 1, c0:c1]
+        cols = []  # 열마다 (중심, 두께) 또는 None
+        for j in range(sub.shape[1]):
+            s, e = _runs(sub[:, j])
+            if len(s) == 0:
+                cols.append(None)
+                continue
+            # 열 안에서 가장 두꺼운 연속 구간을 벽으로 본다 (붙은 가는 선은 뺀다)
+            k = int(np.argmax(e - s))
+            cols.append((r0 + (s[k] + e[k]) / 2, float(e[k] - s[k])))
+        start = None
+        for j in range(len(cols) + 1):
+            c = cols[j] if j < len(cols) else None
+            if start is not None:
+                ref = np.median([x[0] for x in cols[start:j] if x])
+                if c is None or abs(c[0] - ref) > CENTER_JUMP_PX:
+                    seg = [x for x in cols[start:j] if x]
+                    out.append(PxWall(horiz, float(np.median([x[0] for x in seg])), float(c0 + start), float(c0 + j),
+                                      float(np.median([x[1] for x in seg]))))
+                    start = None
+            if c is not None and start is None:
+                start = j
+    return out
+
+
+def _raw(mask: np.ndarray, horiz: bool, k: int) -> list[PxWall]:
+    m = mask if horiz else mask.T
+    return _bands(_long_runs(m, k), horiz)
+
+
+def _same_line(p: PxWall, q: PxWall) -> bool:
+    return p.horiz == q.horiz and abs(p.pos - q.pos) <= SAME_LINE_PX and \
+        max(p.thick, q.thick) <= SAME_THICK * min(p.thick, q.thick)
+
+
+def _glazed(m: np.ndarray, w: PxWall, a: float, b: float) -> bool:
+    """벽 띠 안의 끊긴 자리에 가는 선이 지나가는지 (창)"""
+    r0, r1 = int(w.pos - w.thick / 2), int(np.ceil(w.pos + w.thick / 2))
+    cols = m[max(r0, 0):r1 + 1, int(np.ceil(a)):int(b)]
+    return cols.shape[1] > 0 and cols.any(axis=0).mean() >= GLAZED_COVER
+
+
+def _join(segs: list[PxWall], span: float, m: np.ndarray) -> list[PxWall]:
+    """같은 줄에서 끊긴 조각을 잇는다. 겹치면 합치고, 벌어진 자리는 gaps로 남긴다"""
+    out: list[PxWall] = []
+    for s in sorted(segs, key=lambda s: s.a):
+        prev = None
+        line = [o for o in out if _same_line(o, s)]
+        if line:
+            o = max(line, key=lambda o: o.b)
+            gap = s.a - o.b
+            if gap <= MAX_GAP * span or (gap <= GLAZED_GAP * span and _glazed(m, o, o.b, s.a)):
+                prev = o
+        if prev is None:
+            out.append(PxWall(s.horiz, s.pos, s.a, s.b, s.thick, list(s.gaps)))
+            continue
+        if s.a > prev.b:
+            prev.gaps.append((prev.b, s.a, _glazed(m, prev, prev.b, s.a)))
+        w0, w1 = prev.length, s.length
+        prev.pos = (prev.pos * w0 + s.pos * w1) / (w0 + w1)
+        prev.thick = (prev.thick * w0 + s.thick * w1) / (w0 + w1)
+        prev.b = max(prev.b, s.b)
+    return out
+
+
+def _snap_ends(walls: list[PxWall]) -> set[int]:
+    """벽 끝을 만나는 벽의 중심선으로 옮긴다 (그림에서는 바깥 면까지 칠해져 있다). 다른 벽에 닿은 벽 번호를 돌려준다"""
+    touched = set()
+    for i, w in enumerate(walls):
+        for end in ("a", "b"):
+            e = getattr(w, end)
+            best = None
+            for j, p in enumerate(walls):
+                if p.horiz == w.horiz:
+                    continue
+                reach = p.thick / 2 + 2
+                if abs(p.pos - e) <= reach and p.a - w.thick / 2 - 2 <= w.pos <= p.b + w.thick / 2 + 2:
+                    if best is None or abs(p.pos - e) < abs(best[0] - e):
+                        best = (p.pos, j)
+            if best is not None:
+                setattr(w, end, best[0])
+                touched |= {i, best[1]}
+    return touched
+
+
+def find_walls(img: Image.Image) -> list[PxWall]:
+    mask = dark_mask(img)
+    size = max(mask.shape)
+    first = max(MIN_RUN_PX, int(size * FIRST_RUN))
+    probe = [s for horiz in (True, False) for s in _raw(mask, horiz, first) if s.thick >= MIN_THICK_PX]
+    if not probe:
+        return []
+    weights = np.array([s.length for s in probe])
+    thick = np.array([s.thick for s in probe])
+    order = np.argsort(thick)
+    median = float(thick[order][np.searchsorted(np.cumsum(weights[order]), weights.sum() / 2)])
+    outer = float(np.percentile(thick, 90))
+    k = max(MIN_RUN_PX, int(outer * RUN_PER_THICK))
+    min_thick = max(MIN_THICK_PX, median * THIN_RATIO)
+    segs = [s for horiz in (True, False) for s in _raw(mask, horiz, k)
+            if s.thick >= min_thick and s.length >= max(k, 1.5 * s.thick)]
+    if not segs:
+        return []
+    span = max(max(s.b for s in segs) - min(s.a for s in segs), 1.0)
+    walls = _join([s for s in segs if s.horiz], span, mask) + _join([s for s in segs if not s.horiz], span, mask.T)
+    touched = _snap_ends(walls)
+    return [w for i, w in enumerate(walls) if i in touched or w.length >= LONE_PER_THICK * outer]
