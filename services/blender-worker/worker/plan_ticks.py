@@ -29,6 +29,9 @@ class PxChain:
     side: str            # top | bottom | left | right
     pos: float           # 치수선 자리 (위·아래 줄은 y, 왼쪽·오른쪽 줄은 x)
     ticks: list[float]   # 눈금 자리 (위·아래 줄은 x, 왼쪽·오른쪽 줄은 y), 작은 것부터
+    start: float = 0.0   # 선이 시작하고 끝나는 자리 (ticks와 같은 축)
+    end: float = 0.0
+    width: float = 1.0   # 선 굵기 (px)
 
 
 def gray_ink(img: Image.Image) -> np.ndarray:
@@ -138,7 +141,7 @@ def _side(lum: np.ndarray, side: str, box, min_len: int) -> list[PxChain]:
     for mid, r0, r1, c0, c1 in _lines(region < INK_LUM, min_len):
         ticks = _ticks(region, r0, r1, c0, c1)
         if len(ticks) >= 2:
-            chains.append(PxChain(side, lo + mid + 0.5, ticks))
+            chains.append(PxChain(side, lo + mid + 0.5, ticks, float(c0), float(c1), float(r1 - r0 + 1)))
     # 집에 가까운 줄부터
     chains.sort(key=lambda c: -c.pos if flip else c.pos)
     return chains
@@ -153,4 +156,105 @@ def find_chains(img: Image.Image, walls: list[PxWall]) -> list[PxChain]:
     for side in ("top", "bottom", "left", "right"):
         along = box[2] - box[0] if side in ("top", "bottom") else box[3] - box[1]
         out += _side(lum, side, box, max(MIN_LINE_PX, int(MIN_LINE * along)))
+    return out
+
+
+CROP_MIN = 1400       # 숫자를 읽기 좋게 잘라 낸 줄을 이만큼(긴 변 px)까지 키운다
+CROP_EDGE = 0.06      # 바깥 줄은 그림 긴 변의 이만큼까지 바깥쪽을 같이 자른다 (숫자 자리)
+CROP_BACK = 0.25      # 숫자가 없는 쪽은 이웃까지 거리의 이만큼만 자른다 (눈금은 보이고 이웃 줄 숫자는 안 보이게)
+TEXT_LUM = 200        # 이보다 어두우면 숫자 잉크
+TEXT_SURE = 1.5       # 한쪽 잉크가 다른 쪽의 이만큼 넘어야 그쪽에 숫자가 있다고 본다
+RED = (230, 0, 0)
+
+
+def _cross(side: str) -> bool:
+    return side in ("top", "bottom")
+
+
+def _reach(img: Image.Image, chain: PxChain, chains: list[PxChain], box, d: int) -> float:
+    """선에서 d 쪽(-1: 자리가 작은 쪽, +1: 큰 쪽)으로 이웃 줄·집 테두리·그림 끝까지 거리"""
+    same = [c.pos for c in chains if c.side == chain.side and c is not chain and (c.pos - chain.pos) * d > 0]
+    far = min((abs(p - chain.pos) for p in same), default=CROP_EDGE * max(img.size))
+    if box is not None:
+        lo, hi = (box[1], box[3]) if _cross(chain.side) else (box[0], box[2])
+        face = lo if d > 0 else hi   # 집 쪽으로 가면 가까운 벽 바깥 면에서 멈춘다
+        if (face - chain.pos) * d > 0:
+            far = min(far, abs(face - chain.pos) - 1)
+    limit = img.height if _cross(chain.side) else img.width
+    edge = limit - chain.pos if d > 0 else chain.pos
+    return max(1.0, min(far, edge))
+
+
+def _ink(lum: np.ndarray, chain: PxChain, a: float, b: float) -> int:
+    """선과 나란한 띠(a~b, 선 방향은 선 길이만큼)의 숫자 잉크 수. 눈금 둘레 열은 뺀다"""
+    m = lum if _cross(chain.side) else lum.T
+    r0, r1 = max(0, int(np.floor(min(a, b)))), min(m.shape[0], int(np.ceil(max(a, b))))
+    cols = np.arange(max(0, int(chain.start)), min(m.shape[1], int(chain.end) + 1))
+    if r1 <= r0 or not len(cols):
+        return 0
+    keep = np.ones(len(cols), bool)
+    for t in chain.ticks:
+        keep &= np.abs(cols + 0.5 - t) > TICK_REACH
+    return int((m[r0:r1][:, cols[keep]] < TEXT_LUM).sum())
+
+
+def text_side(img: Image.Image, chains: list[PxChain], walls: list[PxWall]) -> dict[str, int]:
+    """변마다 치수 숫자가 선의 어느 쪽에 적혀 있는지 (-1: 자리가 작은 쪽, +1: 큰 쪽, 0: 모름).
+
+    줄 사이 띠에는 어느 줄 숫자인지 알 수 없으니, 가장 바깥·가장 안쪽 줄의 바깥 띠만 견준다.
+    """
+    lum = gray_ink(img)
+    box = house_box(walls)
+    out = {}
+    for side in ("top", "bottom", "left", "right"):
+        got = sorted((c for c in chains if c.side == side), key=lambda c: c.pos)
+        if not got:
+            continue
+        ink = {}
+        for d, c in ((-1, got[0]), (1, got[-1])):
+            r = _reach(img, c, chains, box, d)
+            ink[d] = _ink(lum, c, c.pos + d * (c.width / 2 + 1), c.pos + d * r)
+        lo, hi = ink[-1], ink[1]
+        out[side] = -1 if lo > TEXT_SURE * hi and lo > 0 else (1 if hi > TEXT_SURE * lo and hi > 0 else 0)
+    return out
+
+
+def row_span(img: Image.Image, chain: PxChain, chains: list[PxChain], walls: list[PxWall], sides: dict | None = None):
+    """치수 줄 하나를 잘라 낼 자리 (선과 직각 방향 px, a < b). 숫자가 있는 쪽은 이웃 줄까지, 없는 쪽은 조금만"""
+    sides = text_side(img, chains, walls) if sides is None else sides
+    box = house_box(walls)
+    d = sides.get(chain.side, 0)
+    lo, hi = _reach(img, chain, chains, box, -1), _reach(img, chain, chains, box, 1)
+    if d < 0:
+        hi *= CROP_BACK
+    elif d > 0:
+        lo *= CROP_BACK
+    return chain.pos - lo, chain.pos + hi
+
+
+def row_crop(img: Image.Image, chain: PxChain, chains: list[PxChain], walls: list[PxWall], sides: dict | None = None) -> Image.Image:
+    """치수 줄 하나를 잘라 빨갛게 칠해 키운 그림. 왼쪽·오른쪽 줄은 숫자를 바로 세워 읽게 돌린다.
+
+    읽을 줄만 빨간색으로 칠해 그 줄의 숫자만 읽게 한다. 돌린 그림을 왼쪽→오른쪽으로 읽으면 원래 그림의 아래→위다.
+    """
+    a, b = row_span(img, chain, chains, walls, sides)
+    pad = 0.02 * (chain.end - chain.start) + 4
+    s0, s1 = max(0, int(chain.start - pad)), int(chain.end + pad)
+    im = img.convert("RGB").copy()
+    from PIL import ImageDraw
+
+    d = ImageDraw.Draw(im)
+    h = max(1.0, chain.width / 2)
+    if _cross(chain.side):
+        d.rectangle([chain.start, chain.pos - h - 0.5, chain.end, chain.pos + h - 0.5], fill=RED)
+        box = (s0, int(a), min(img.width, s1), int(np.ceil(b)) + 1)
+    else:
+        d.rectangle([chain.pos - h - 0.5, chain.start, chain.pos + h - 0.5, chain.end], fill=RED)
+        box = (int(a), s0, int(np.ceil(b)) + 1, min(img.height, s1))
+    out = im.crop(box)
+    if not _cross(chain.side):  # 시계 방향으로 돌리면 세로 숫자가 바로 서고, 왼쪽→오른쪽이 아래→위가 된다 (읽은 뒤 뒤집는다)
+        out = out.rotate(-90, expand=True)
+    k = CROP_MIN / max(out.size)
+    if k > 1:
+        out = out.resize((round(out.width * k), round(out.height * k)), Image.LANCZOS)
     return out

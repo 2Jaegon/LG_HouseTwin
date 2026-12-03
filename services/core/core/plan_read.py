@@ -11,7 +11,9 @@ import io
 import logging
 import os
 from collections import OrderedDict
+from typing import Literal
 
+from pydantic import BaseModel, Field
 from worker.plan_room import PlanRead, better_reading
 
 from .ai_style import MODEL, OPENAI_MODEL, openai_extra, pick_provider
@@ -37,13 +39,6 @@ SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표
 - 치수가 하나도 없어도 멈추지 않는다. 방문(여닫이문의 문짝이나 열리는 호)이 하나라도 보이면 그 폭을 900 mm로 보고 그림 비율로 모든 좌표를 정한다(scale_from="door_width"). 어림값이어도 괜찮다.
 - 치수도 없고 문도 전혀 보이지 않을 때만 scale_from="none"으로 하고 벽은 비운다.
 
-치수선(dims)
-- 도면 둘레의 치수선을 한 줄씩 빠짐없이 적는다. 나눠 적은 줄과 전체 길이 줄이 따로 있으면 각각 한 줄로 적는다.
-- side: 그 치수선이 도면의 위(top)·아래(bottom)·왼쪽(left)·오른쪽(right) 중 어디에 있는지.
-- values: 눈금 사이에 적힌 숫자를 왼쪽→오른쪽(위·아래 줄), 위→아래(왼쪽·오른쪽 줄) 차례로 그대로 옮긴다. 쉼표는 빼고 mm. 숫자를 고치거나 더해서 맞추지 않는다.
-- ticks: 그 줄의 눈금(치수 보조선) 자리. 위·아래 줄은 x, 왼쪽·오른쪽 줄은 y이고 walls와 같은 좌표다. values보다 하나 많다.
-- 치수 보조선은 벽 중심선에 닿는다. 눈금이 가리키는 벽은 그 눈금과 같은 좌표에 둔다.
-
 문과 창
 - door: 여닫이·미닫이 방문과 현관문. window: 벽에 난 창. sliding_door: 거실에서 발코니로 나가는 바닥까지 내려오는 큰 유리문.
 - wall은 그 문·창이 있는 벽이 walls 목록에서 몇 번째인지(0부터), offset_mm는 그 벽의 (x1, y1) 끝에서 문·창이 시작하는 곳까지의 거리다.
@@ -57,6 +52,49 @@ GO_ON = "네, 정확하지 않아도 괜찮아요. 복잡하거나 흐린 곳은
 _SCALE_WORDS = ("치수", "스케일", "축척", "문 폭", "900", "mm", "크기", "가정", "어림", "복잡", "명확", "정확", "어렵", "좌표")
 # 평면도가 아니거나 흐리거나 너무 작다는 말이 같이 있으면 다시 묻지 않는다 (어림해도 된다고 하면 없는 벽을 지어낸다)
 _NOT_PLAN_WORDS = ("아닌", "아니", "사진", "흐려", "흐릿", "흐린", "작아", "해상도", "알아볼 수 없", "볼 수 없")
+
+
+DIM_SYSTEM = """집 평면도 둘레의 치수선에 적힌 숫자만 옮겨 적는다. 벽이나 방은 적지 않는다.
+
+- 변(top·bottom·left·right)마다, 집에 가장 가까운 치수 줄부터 바깥 줄 차례로 적는다. 전체 길이 한 칸짜리 줄도 한 줄이다.
+- 한 줄 안에서는 위·아래 줄은 왼쪽→오른쪽, 왼쪽·오른쪽 줄은 위→아래 차례로 적는다.
+- 숫자는 쉼표를 빼고 mm 정수로 적는다 (5,970 → 5970). 적힌 그대로 옮기고, 고치거나 더해서 맞추지 않는다.
+- 방 안에 적힌 치수, 면적(㎡·평), 방 이름은 적지 않는다.
+- 치수선이 없는 변은 빼고, 하나도 없으면 sides를 비운다."""
+DIM_ASK = "이 도면 둘레 치수선의 숫자를 변마다 줄마다 옮겨 적어 주세요."
+DIM_MIN_SIDE = 1600   # 숫자 글자가 작은 도면은 키워서 보낸다 (집도면은 593 px, 숫자 높이 7 px)
+
+
+class DimSide(BaseModel):
+    side: Literal["top", "bottom", "left", "right"]
+    rows: list[list[int]] = Field(description="집에 가까운 줄부터. 줄마다 적힌 숫자(mm) 차례대로")
+
+
+class DimRead(BaseModel):
+    sides: list[DimSide] = Field(default_factory=list)
+
+    def values(self) -> dict[str, list[list[float]]]:
+        out: dict[str, list[list[float]]] = {}
+        for s in self.sides:
+            out.setdefault(s.side, []).extend([[float(v) for v in row if v > 0] for row in s.rows if row])
+        return out
+
+
+ROW_SYSTEM = """집 평면도의 치수선을 한 줄씩 잘라 낸 그림들이다. 그림마다 빨갛게 칠한 치수선이 하나 있다.
+그림마다 빨간 선에 딸린 치수 숫자만 왼쪽에서 오른쪽 차례로 옮겨 적는다.
+- 숫자는 쉼표를 빼고 mm 정수로 적는다 (5,970 → 5970). 적힌 그대로 옮기고, 고치거나 더해서 맞추지 않는다.
+- 회색 선에 딸린 숫자, 잘려서 반만 보이는 글자, 방 이름, 면적은 적지 않는다.
+- 숫자가 안 보이면 그 그림의 values를 비운다. 그림 번호(row)는 그림 앞에 적힌 번호를 그대로 쓴다."""
+ROW_ASK = "그림마다 빨간 선의 치수 숫자를 왼쪽부터 차례로 옮겨 적어 주세요."
+
+
+class RowNums(BaseModel):
+    row: int = Field(description="그림 번호 (1부터)")
+    values: list[int] = Field(default_factory=list, description="빨간 선의 숫자(mm), 왼쪽→오른쪽 차례")
+
+
+class RowRead(BaseModel):
+    rows: list[RowNums] = Field(default_factory=list)
 
 
 class PlanReadError(Exception):
@@ -146,6 +184,105 @@ def _review(client, provider: str, plan_parts: list[dict], first: PlanRead) -> P
     return better_reading(first, second)
 
 
+MIN_PIXEL_WALLS = 4
+
+
+def _enlarge(img) -> bytes:
+    from PIL import Image
+
+    k = DIM_MIN_SIDE / max(img.size)
+    if k > 1:
+        img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    return _png(img)
+
+
+def _png(img) -> bytes:
+    out = io.BytesIO()
+    img.save(out, "PNG")
+    return out.getvalue()
+
+
+def _read_rows(img, chains, walls, filename: str, client, provider: str) -> dict[str, list[list[float]]] | None:
+    """치수 줄마다 잘라 낸 그림(읽을 줄만 빨갛게)을 한 번에 보내 줄마다 숫자를 받는다. 어느 줄인지는 코드가 안다."""
+    from worker.plan_ticks import row_crop, text_side
+
+    sides = text_side(img, chains, walls)
+    content: list[dict] = []
+    for i, c in enumerate(chains):
+        content.append({"type": "text", "text": f"그림 {i + 1}"})
+        content.append(_image_parts(_png(row_crop(img, c, chains, walls, sides)), "image/png", filename, provider)[0])
+    content.append({"type": "text", "text": ROW_ASK})
+    got = _ask(client, provider, ROW_SYSTEM, content, schema=RowRead)
+    if got is None:
+        return None
+    by_row = {r.row: [float(v) for v in r.values if v > 0] for r in got.rows}
+    values: dict[str, list[list[float]]] = {}
+    for i, c in enumerate(chains):
+        vals = by_row.get(i + 1) or []
+        if not vals:
+            continue
+        if c.side in ("left", "right"):  # 돌린 그림의 왼쪽→오른쪽은 원래 그림의 아래→위
+            vals = vals[::-1]
+        values.setdefault(c.side, []).append(vals)
+    return values or None
+
+
+def _fits(img, values, walls):
+    from worker.plan_vector import vectorize
+
+    if not values:
+        return None
+    res = vectorize(img, values, walls)
+    if res is None:
+        log.info("도면 치수 숫자가 그림 눈금과 맞지 않는다: %s", values)
+    return res
+
+
+def _from_pixels(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead | None:
+    """벽·눈금은 그림 픽셀에서 코드가 찾고, AI에게는 치수 숫자만 묻는다 (worker/plan_vector.py).
+
+    먼저 치수 줄마다 잘라 묻고, 숫자가 그림 눈금과 안 맞으면 도면 전체를 보내 다시 묻는다.
+    치수선이 안 보이거나, 그래도 안 맞거나, 그림을 열 수 없으면 None: 예전처럼 AI가 벽 좌표를 읽는다.
+    """
+    if os.getenv("PLAN_PIXELS") == "0" or content_type == "application/pdf":
+        return None
+    from PIL import Image
+
+    from worker.plan_pixels import find_walls
+    from worker.plan_ticks import find_chains
+
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.load()
+        img = img.convert("RGB")
+    except Exception:  # noqa: BLE001 - 열 수 없는 그림은 예전 길로
+        return None
+    walls = find_walls(img)
+    chains = find_chains(img, walls) if len(walls) >= MIN_PIXEL_WALLS else []
+    if not chains:
+        return None
+    values = res = None
+    try:
+        values = _read_rows(img, chains, walls, filename, client, provider)
+        res = _fits(img, values, walls)
+    except Exception as e:  # noqa: BLE001 - 줄마다 읽기가 안 되면 도면 전체로 다시 묻는다
+        log.warning("도면 치수 줄 읽기 실패 (%s): %s", provider, e)
+    if res is None:
+        try:
+            part = _image_parts(_enlarge(img), "image/png", filename, provider)[0]
+            dims = _ask(client, provider, DIM_SYSTEM, [part, {"type": "text", "text": DIM_ASK}], schema=DimRead)
+        except Exception as e:  # noqa: BLE001
+            log.warning("도면 치수 숫자 읽기 실패 (%s): %s", provider, e)
+            return None
+        values = dims.values() if dims is not None else None
+        res = _fits(img, values, walls)
+    if res is None:
+        return None
+    for n in res.warnings:
+        log.warning(n)
+    return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values})
+
+
 def read_plan(data: bytes, content_type: str, filename: str = "floorplan", client=None, provider: str | None = None) -> PlanRead:
     provider = provider or pick_provider()
     if provider is None:
@@ -159,6 +296,13 @@ def read_plan(data: bytes, content_type: str, filename: str = "floorplan", clien
             else:
                 import anthropic
                 client = anthropic.Anthropic(timeout=TIMEOUT_S, max_retries=0)
+    except Exception as e:
+        log.warning("도면 읽기 준비 실패 (%s): %s", provider, e)
+        raise PlanReadError("도면을 읽다가 멈췄어요. 잠시 뒤에 다시 올려 주세요") from e
+    exact = _from_pixels(data, content_type, filename, client, provider)
+    if exact is not None:
+        return exact
+    try:
         out = _ask(client, provider, SYSTEM, content)
     except Exception as e:
         log.warning("도면 읽기 실패 (%s): %s", provider, e)
@@ -191,8 +335,9 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
 
     파일 이름은 보지 않고 내용과 읽는 설정(모델·생각 정도·다시 보기)만 본다. 못 읽은 결과는 남기지 않는다.
     """
-    key = hashlib.sha256(data).hexdigest() + "|" + "|".join(os.getenv(k) or "" for k in (
-        "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES"))
+    key = hashlib.sha256(data).hexdigest() + "|px3|" + "|".join(os.getenv(k) or "" for k in (
+        "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
+        "PLAN_PIXELS"))
     if key in READ_CACHE:
         READ_CACHE.move_to_end(key)
         return READ_CACHE[key].model_copy(deep=True)

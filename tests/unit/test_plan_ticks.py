@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 
 from plan_synth import draw_plan
 from worker.plan_pixels import find_walls
-from worker.plan_ticks import find_chains
+from worker.plan_ticks import find_chains, row_crop, row_span, text_side
 
 TOL = 1.5
 
@@ -60,3 +60,47 @@ def test_no_dimension_lines_means_no_chains():
     im = Image.new("RGB", (600, 500), "white")
     ImageDraw.Draw(im).rectangle([100, 100, 500, 400], outline=(30, 30, 30), width=8)
     assert find_chains(im, find_walls(im)) == []
+
+
+def _setup(name, **kw):
+    data, truth = draw_plan(name, **kw)
+    im = Image.open(io.BytesIO(data))
+    walls = find_walls(im)
+    return im, walls, find_chains(im, walls), truth
+
+
+def test_side_the_numbers_are_written_on_is_found():
+    # 합성 도면은 숫자를 선 위(왼쪽·오른쪽 줄은 선 왼쪽), 곧 자리가 작은 쪽에 적는다
+    im, walls, chains, _ = _setup("c")
+    assert text_side(im, chains, walls) == {"top": -1, "bottom": -1, "left": -1, "right": -1}
+
+
+def _text_band(side, ri, truth):
+    """합성 도면에서 ri번째 줄 숫자가 놓인 자리 (선과 직각 방향, px)"""
+    k, pad = truth["k"], truth["pad"]
+    gap = 1000 + 700 * ri
+    pos = {"top": -gap, "left": -gap, "bottom": truth["H"] + gap, "right": truth["W"] + gap}[side]
+    return (pos - 260 + pad) * k, (pos - 140 + pad) * k
+
+
+@pytest.mark.parametrize("name,kw", [("c", {}), ("c", dict(k=0.03, jpeg=60, floor=(205, 140, 70), watermark=True)), ("a", {})])
+def test_each_row_crop_holds_its_own_numbers_and_not_the_neighbours(name, kw):
+    im, walls, chains, truth = _setup(name, **kw)
+    for side in ("top", "bottom", "left", "right"):
+        got = [c for c in chains if c.side == side]
+        for ri, c in enumerate(got):
+            a, b = row_span(im, c, chains, walls)
+            lo, hi = _text_band(side, ri, truth)
+            assert a <= lo and hi <= b, (side, ri, (a, b), (lo, hi))
+            assert a <= c.pos <= b
+            for rj in range(len(got)):
+                if rj != ri:
+                    olo, ohi = _text_band(side, rj, truth)
+                    assert ohi <= a or b <= olo, (side, ri, rj, (a, b), (olo, ohi))
+
+
+def test_row_crop_is_enlarged_and_left_right_rows_are_turned_upright():
+    im, walls, chains, _ = _setup("c", k=0.03)
+    for c in chains:
+        out = row_crop(im, c, chains, walls)
+        assert max(out.size) >= 1400 and out.width > out.height

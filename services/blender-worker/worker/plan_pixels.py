@@ -172,7 +172,7 @@ def _snap_ends(walls: list[PxWall]) -> set[int]:
             for j, p in enumerate(walls):
                 if p.horiz == w.horiz:
                     continue
-                reach = p.thick / 2 + 2
+                reach = max(p.thick, w.thick) / 2 + 2  # 만나는 벽 두께가 띠마다 달라 둘 중 두꺼운 쪽으로
                 if abs(p.pos - e) <= reach and p.a - w.thick / 2 - 2 <= w.pos <= p.b + w.thick / 2 + 2:
                     if best is None or abs(p.pos - e) < abs(best[0] - e):
                         best = (p.pos, j)

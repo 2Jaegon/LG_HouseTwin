@@ -1,0 +1,343 @@
+"""그림에서 찾은 벽·눈금(픽셀)과 AI가 읽은 치수 숫자로 mm 평면을 만든다. 순수 계산.
+
+1. 변마다 AI가 읽은 숫자 줄을 그림에서 찾은 치수선과 짝짓는다. 숫자 비율로 눈금 자리를 예상하고
+   가장 가까운 눈금 후보를 고른다 (JPEG 얼룩 후보는 여기서 걸러진다).
+2. 축(가로·세로)마다 (눈금 px, mm) 쌍을 모은다. 긴 줄부터 기준으로 삼고, 다른 줄은 겹치는 눈금으로 자리를 정한다.
+   같은 눈금인데 숫자가 다르면(나눠 적은 합 ≠ 전체) 긴 줄(전체)을 지키고 알린다.
+3. 눈금에 닿는 벽은 그 숫자 자리에 그대로 둔다(10 mm 안). 눈금 사이 벽은 그림 비율로 늘이거나 줄인다.
+4. 벽이 끊긴 자리는 문·창이 된다 (창 선이 지나가면 창, 아니면 문).
+"""
+from __future__ import annotations
+
+import bisect
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+from PIL import Image
+
+from worker.plan_pixels import PxWall, find_walls
+from worker.plan_room import PlanOpening, PlanRead, PlanWall
+from worker.plan_ticks import PxChain, find_chains, house_box
+
+FIT_TOL = 0.03       # 예상 눈금 자리에서 줄 길이의 이만큼 안에 있는 후보만 고른다
+FIT_TOL_PX = 3
+MAX_MISS = 0.34      # 줄의 눈금 중 이만큼 넘게 못 찾으면 그 줄과는 짝이 아니다
+SHARE_PX = 2.5       # 다른 줄의 눈금과 이만큼 안이면 같은 보조선
+SAME_MM = 10
+TICK_TO_WALL = 0.75  # 벽 두께의 이만큼(최소 3 px) 안에 눈금이 있으면 그 벽의 치수다
+TICK_TO_WALL_PX = 3
+TICK_TO_WALL_MM = 150  # 그린 사람이 눈금을 벽 중심에서 이만큼까지 비껴 그린다 (집도면 실측 ±4 px)
+SCALE_DRIFT = 0.05   # 가로·세로 축척이 이만큼 넘게 다르면 알린다
+EXTERIOR = 0.75      # 가장 두꺼운 벽 두께의 이만큼 넘으면 바깥벽
+SLIDING_MIN_MM = 1500  # 안쪽 벽의 창 자리가 이만큼 넓으면 발코니로 나가는 유리문
+JOG_MM = 400         # 나란한 두 벽 끝이 이만큼 안에서 비껴 있으면 짧은 벽으로 잇는다
+REVERSED = 0.3       # 거꾸로 읽은 차례로 맞출 때 더하는 값 (바로 읽은 쪽을 조금 더 믿는다)
+
+SIDE_AXIS = {"top": "x", "bottom": "x", "left": "y", "right": "y"}
+
+
+@dataclass
+class Knot:
+    px: float
+    mm: float
+    side: str
+    span: float  # 이 눈금을 낸 줄의 전체 길이 (긴 줄이 우선)
+
+
+@dataclass
+class Vectorized:
+    plan: PlanRead
+    warnings: list[str] = field(default_factory=list)
+    knots: dict[str, list[Knot]] = field(default_factory=dict)
+
+
+def _mm(v: float) -> str:
+    return f"{round(v):,} mm"
+
+
+def fit_row(cands: list[float], values: list[float]) -> tuple[list[float], float] | None:
+    """숫자 줄에 맞는 눈금 자리(px)를 후보에서 고른다. (눈금들, 어긋난 정도) 또는 None"""
+    n = len(values)
+    total = sum(values)
+    if n == 0 or total <= 0 or len(cands) < 2:
+        return None
+    cum = np.cumsum([0.0] + list(values)) / total
+    best = None
+    for i in range(len(cands)):
+        for j in range(len(cands) - 1, i, -1):
+            a, b = cands[i], cands[j]
+            span = b - a
+            tol = max(FIT_TOL_PX, FIT_TOL * span)
+            ticks, cost, miss = [a], 0.0, 0
+            for f in cum[1:-1]:
+                p = a + f * span
+                near = min((c for c in cands[i + 1:j]), key=lambda c: abs(c - p), default=None)
+                if near is not None and abs(near - p) <= tol:
+                    ticks.append(near)
+                    cost += abs(near - p) / tol
+                else:
+                    ticks.append(p)
+                    cost += 1.5
+                    miss += 1
+            ticks.append(b)
+            if n > 1 and miss > MAX_MISS * (n - 1):
+                continue
+            if any(q <= p for p, q in zip(ticks, ticks[1:])):
+                continue
+            # 긴 줄을 고른다: 집 테두리 끝까지 가는 후보가 맞다 (짧게 잡으면 우연히 비율이 맞을 수 있다)
+            score = cost - 2.0 * span / (cands[-1] - cands[0] or 1)
+            if best is None or score < best[1]:
+                best = (ticks, score)
+    return best
+
+
+def _pair(chains: list[PxChain], values: dict[str, list[list[float]]], warn: list[str]):
+    """변마다 숫자 줄과 치수선을 짝짓는다. [(변, 눈금 px, 숫자)]"""
+    out = []
+    for side, rows in values.items():
+        if side not in SIDE_AXIS:
+            continue
+        cand = [c for c in chains if c.side == side]
+        used: set[int] = set()
+        for ri, vals in enumerate(rows):
+            vals = [float(v) for v in vals if v and v > 0]
+            if not vals:
+                continue
+            best = None
+            for ci, c in enumerate(cand):
+                if ci in used:
+                    continue
+                # 거꾸로 읽어 온 줄(돌려서 읽은 왼쪽·오른쪽 줄)도 맞춰 본다. 바로 읽은 쪽을 조금 더 좋아한다
+                for order, extra in ((vals, 0.0), (vals[::-1], REVERSED)):
+                    fit = fit_row(c.ticks, order)
+                    if fit is None:
+                        continue
+                    score = fit[1] + extra + (0.0 if ci == ri else 0.5)  # 같은 차례 줄을 조금 더 좋아한다
+                    if best is None or score < best[0]:
+                        best = (score, ci, fit[0], order)
+            if best is None:
+                warn.append(f"{_side_ko(side)} 치수 {'/'.join(f'{round(v):,}' for v in vals)}에 맞는 치수선을 그림에서 찾지 못했어요")
+                continue
+            used.add(best[1])
+            out.append((side, best[2], best[3]))
+    return out
+
+
+def _side_ko(side: str) -> str:
+    return {"top": "위", "bottom": "아래", "left": "왼쪽", "right": "오른쪽"}[side]
+
+
+def _axis(rows, warn: list[str]) -> list[Knot]:
+    """한 축의 짝지은 줄들을 (px, mm) 쌍으로. 긴 줄부터 기준"""
+    knots: list[Knot] = []
+    for side, ticks, vals in sorted(rows, key=lambda r: -sum(r[2])):
+        rel = np.concatenate(([0.0], np.cumsum(vals)))
+        span = rel[-1]
+        offset = None
+        if knots:
+            shared = [(abs(k.px - t), k.mm - rel[j]) for j, t in enumerate(ticks) for k in knots if abs(k.px - t) <= SHARE_PX]
+            if shared:
+                # 겹치는 눈금 여럿이 말하는 자리 중 가장 많이 맞는 것 (70 mm 떨어진 다른 보조선 하나에 끌려가지 않게)
+                offset = max(shared, key=lambda s: (sum(abs(o - s[1]) <= SAME_MM for _, o in shared), -s[0]))[1]
+            else:
+                offset = _interp(_monotone(knots), ticks[0]) - rel[0]
+        else:
+            offset = 0.0
+        for j, t in enumerate(ticks):
+            mm = offset + rel[j]
+            # 다른 변의 눈금은 가까워도 다른 보조선일 수 있다 (위 10,970 / 아래 10,900). 같은 자리면 하나로 둔다
+            twin = [k for k in knots if abs(k.px - t) <= SHARE_PX and (k.side == side or abs(k.mm - mm) <= SAME_MM)]
+            if twin:
+                k = min(twin, key=lambda k: abs(k.px - t))
+                if abs(k.mm - mm) > SAME_MM and abs(k.mm - mm) < 0.05 * span:
+                    whole = k.span
+                    warn.append(f"{_side_ko(side)} 치수가 서로 맞지 않아요: 나눠 적은 치수를 더하면 {_mm(span)}인데 "
+                                f"전체는 {_mm(whole)}이에요. 전체 치수에 맞췄어요")
+                continue
+            knots.append(Knot(t, mm, side, span))
+    return sorted(knots, key=lambda k: k.px)
+
+
+def _monotone(knots: list[Knot]) -> list[Knot]:
+    """늘이고 줄이는 데 쓸 쌍. px가 커지는데 mm가 줄거나 같은 px에 숫자가 둘인 쌍은 뺀다 (긴 줄을 지킨다).
+
+    빠진 쌍도 벽에 숫자를 붙일 때는 쓴다: 위 14,520과 아래 14,700이 그림에서 같은 자리여도 위쪽 벽과 아래쪽 벽은 다르다.
+    """
+    keep: list[Knot] = []
+    for k in sorted(knots, key=lambda k: -k.span):
+        if all((k.px - o.px) * (k.mm - o.mm) > 0 for o in keep):
+            keep.append(k)
+    return sorted(keep, key=lambda k: k.px)
+
+
+def _scale(knots: list[Knot]) -> float | None:
+    if len(knots) < 2 or knots[-1].px == knots[0].px:
+        return None
+    return (knots[-1].mm - knots[0].mm) / (knots[-1].px - knots[0].px)
+
+
+def _interp(knots: list[Knot], px: float, scale: float | None = None) -> float:
+    if not knots:
+        return px * (scale or 1.0)
+    if len(knots) == 1:
+        return knots[0].mm + (px - knots[0].px) * (scale or 1.0)
+    pxs = [k.px for k in knots]
+    i = min(max(bisect.bisect_left(pxs, px), 1), len(knots) - 1)
+    a, b = knots[i - 1], knots[i]
+    if px < a.px or px > b.px:  # 바깥은 전체 축척으로
+        s = scale or _scale(knots)
+        ref = a if px < a.px else b
+        return ref.mm + (px - ref.px) * s
+    return a.mm + (px - a.px) * (b.mm - a.mm) / (b.px - a.px)
+
+
+class _Axis:
+    def __init__(self, knots: list[Knot], scale: float):
+        self.knots, self.line, self.scale = knots, _monotone(knots), scale
+
+    def free(self, px: float) -> float:
+        return _interp(self.line, px, self.scale)
+
+    def hits(self, px: float, thick: float) -> list[Knot]:
+        reach = max(TICK_TO_WALL_PX, TICK_TO_WALL * thick, TICK_TO_WALL_MM / self.scale)
+        return [k for k in self.knots if abs(k.px - px) <= reach]
+
+    def wall(self, px: float, thick: float, near_lo: bool) -> float:
+        """벽 중심선 자리. 눈금이 닿으면 그 숫자, 아니면 그림 비율"""
+        hits = self.hits(px, thick)
+        if not hits:
+            return self.free(px)
+        lo_sides, hi_sides = ("top", "left"), ("bottom", "right")
+        prefer = lo_sides if near_lo else hi_sides
+        hits.sort(key=lambda k: (k.side not in prefer, abs(k.px - px)))
+        return hits[0].mm
+
+
+def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis) -> list[PxWall]:
+    """그림에서 한 줄로 이어진 벽인데 위·아래(왼쪽·오른쪽) 치수가 서로 다른 자리를 말하면, 가장 큰 끊긴 자리에서 나눈다.
+
+    집도면: 위 치수는 14,520, 아래 치수는 14,700인데 그림에서는 같은 x의 벽 두 개(가운데 현관 통로로 끊김)다.
+    """
+    out = []
+    for w in walls:
+        axis = ay if w.horiz else ax
+        hits = axis.hits(w.pos, w.thick)
+        lo = [k for k in hits if k.side in ("top", "left")]
+        hi = [k for k in hits if k.side in ("bottom", "right")]
+        if w.gaps and lo and hi and min(abs(p.mm - q.mm) for p in lo for q in hi) > SAME_MM:
+            g = max(w.gaps, key=lambda g: g[1] - g[0])
+            out.append(PxWall(w.horiz, w.pos, w.a, g[0], w.thick, [x for x in w.gaps if x[1] <= g[0]]))
+            out.append(PxWall(w.horiz, w.pos, g[1], w.b, w.thick, [x for x in w.gaps if x[0] >= g[1]]))
+        else:
+            out.append(w)
+    return out
+
+
+def _exterior(walls: list[PxWall]) -> float:
+    return float(np.percentile([w.thick for w in walls], 90)) * EXTERIOR
+
+
+def _jogs(out: list[PlanWall]) -> list[PlanWall]:
+    """나란한 두 벽의 끝이 조금 비껴 끊겨 있으면(70 mm 꺾임 같은 것) 짧은 벽으로 잇는다"""
+    extra = []
+    ends = []
+    for i, w in enumerate(out):
+        for e in (1, 2):
+            ends.append((i, e))
+    for i, ei in ends:
+        for j, ej in ends:
+            if j <= i:
+                continue
+            a, b = out[i], out[j]
+            ha, hb = a.y1 == a.y2, b.y1 == b.y2
+            if ha != hb:
+                continue
+            pa = (getattr(a, f"x{ei}"), getattr(a, f"y{ei}"))
+            pb = (getattr(b, f"x{ej}"), getattr(b, f"y{ej}"))
+            if pa == pb:
+                continue
+            along, across = (abs(pa[0] - pb[0]), abs(pa[1] - pb[1])) if ha else (abs(pa[1] - pb[1]), abs(pa[0] - pb[0]))
+            if across == 0 or along > JOG_MM or across > JOG_MM:
+                continue
+            if _touches(out, pa, i) or _touches(out, pb, j):
+                continue
+            mid = (pa[1 if not ha else 0] + pb[1 if not ha else 0]) / 2  # 비껴 있는 축의 가운데
+            if ha:
+                setattr(a, f"x{ei}", mid)
+                setattr(b, f"x{ej}", mid)
+                extra.append(PlanWall(x1=mid, y1=pa[1], x2=mid, y2=pb[1], exterior=a.exterior))
+            else:
+                setattr(a, f"y{ei}", mid)
+                setattr(b, f"y{ej}", mid)
+                extra.append(PlanWall(x1=pa[0], y1=mid, x2=pb[0], y2=mid, exterior=a.exterior))
+    return out + extra
+
+
+def _touches(out: list[PlanWall], p: tuple[float, float], skip: int) -> bool:
+    for k, w in enumerate(out):
+        if k == skip:
+            continue
+        if min(w.x1, w.x2) - 1 <= p[0] <= max(w.x1, w.x2) + 1 and min(w.y1, w.y2) - 1 <= p[1] <= max(w.y1, w.y2) + 1:
+            return True
+    return False
+
+
+def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: list[PxWall] | None = None) -> Vectorized | None:
+    """그림 + 변마다 읽은 치수 숫자 → mm 평면. 벽이나 치수를 못 찾으면 None (AI가 좌표를 읽는 예전 방식으로)"""
+    walls = find_walls(img) if walls is None else walls
+    if len(walls) < 3 or not values:
+        return None
+    chains = find_chains(img, walls)
+    warn: list[str] = []
+    pairs = _pair(chains, values, warn)
+    kx = _axis([p for p in pairs if SIDE_AXIS[p[0]] == "x"], warn)
+    ky = _axis([p for p in pairs if SIDE_AXIS[p[0]] == "y"], warn)
+    sx, sy = _scale(_monotone(kx)), _scale(_monotone(ky))
+    if sx is None and sy is None:
+        return None
+    if sx and sy and abs(sx - sy) / max(sx, sy) > SCALE_DRIFT:
+        warn.append(f"도면 가로·세로 축척이 서로 달라요 ({sx:.1f}, {sy:.1f} mm/px). 그림이 늘어났을 수 있어요")
+    sx, sy = sx or sy, sy or sx
+    box = house_box(walls)
+    ax, ay = _Axis(kx, sx), _Axis(ky, sy)
+    walls = _split_conflicts(walls, ax, ay)
+
+    # 벽 중심선 mm. 가로벽은 y, 세로벽은 x. 눈금은 그 벽에 가까운 쪽 변의 치수를 쓴다
+    pos_mm = []
+    for w in walls:
+        if w.horiz:
+            near_lo = (w.a - box[0]) <= (box[2] - w.b)  # 왼쪽 치수가 더 가깝다
+            pos_mm.append(ay.wall(w.pos, w.thick, near_lo))
+        else:
+            near_lo = (w.a - box[1]) <= (box[3] - w.b)  # 위 치수가 더 가깝다
+            pos_mm.append(ax.wall(w.pos, w.thick, near_lo))
+
+    def end_mm(w: PxWall, e: float) -> float:
+        # 끝이 다른 벽 중심선에 붙어 있으면 그 벽의 mm를 그대로 쓴다 (모서리가 정확히 만난다)
+        for p, m in zip(walls, pos_mm):
+            if p.horiz != w.horiz and abs(p.pos - e) < 0.5:
+                return m
+        return (ax if w.horiz else ay).free(e)
+
+    ext = _exterior(walls)
+    out: list[PlanWall] = []
+    openings: list[PlanOpening] = []
+    for w, m in zip(walls, pos_mm):
+        a, b = end_mm(w, w.a), end_mm(w, w.b)
+        exterior = w.thick >= ext
+        pw = PlanWall(x1=a, y1=m, x2=b, y2=m, exterior=exterior) if w.horiz else PlanWall(x1=m, y1=a, x2=m, y2=b, exterior=exterior)
+        idx = len(out)
+        out.append(pw)
+        conv = ax if w.horiz else ay
+        for g0, g1, glazed in w.gaps:
+            s, e = conv.free(g0), conv.free(g1)
+            width = e - s
+            if glazed:
+                kind = "window" if exterior or width < SLIDING_MIN_MM else "sliding_door"
+            else:
+                kind = "door"
+            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width))
+    out = _jogs(out)
+    plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True)
+    return Vectorized(plan, warn, {"x": kx, "y": ky})
