@@ -1514,14 +1514,14 @@
    }
   },
   "RD20ENER": {
-   "file": "RD20-b26-fc524b.glb",
-   "variant": "RD20ENER.AKOR",
+   "file": "RD20ENER-interactive-51873f.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 824
-   }
+   },
+   "rig": "rigs/RD20ENER.json"
   },
   "RD20GNGR": {
    "file": "RD20-b26-fc524b.glb",
@@ -1612,24 +1612,24 @@
    }
   },
   "FX25EAR": {
-   "file": "FX25-b27-43ecbf.glb",
-   "variant": "FX25EAR.AKOR2",
+   "file": "FX25EAR-interactive-4db2a8.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/FX25EAR.json"
   },
   "FX25GAR": {
-   "file": "FX25-b27-43ecbf.glb",
-   "variant": "FX25GAR.AKOR2",
+   "file": "FX25GAR-interactive-b85c3f.glb",
    "layout": "handoff",
    "bbox_mm": {
     "w": 700,
     "h": 990,
     "d": 830
-   }
+   },
+   "rig": "rigs/FX25GAR.json"
   },
   "SC5GMR4ES": {
    "file": "SC5-R4-b27-bc72b4.glb",
@@ -4191,6 +4191,16 @@
     "d": 918
    },
    "rig": "rigs/T873MEE111.json"
+  },
+  "FG24EN": {
+   "file": "FG24EN-interactive-e84374.glb",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 700,
+    "h": 990,
+    "d": 830
+   },
+   "rig": "rigs/FG24EN.json"
   }
  }
 }

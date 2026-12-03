@@ -274,6 +274,17 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 - 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다.
 - 지운 옛 파일: 이 21개만 쓰던 13개. 목록의 다른 식기세척기(DUE6BG·DFE5BGE·DFE6BGE·DFE6BGHE·DUE2BGE)가 쓰는 옛 모델은 남겼다.
 
+## 2026-12-03 교체: 세탁기·건조기 4개 (HouseTwin-LG-laundry R2 외관 + R3 변경분)
+- R2 웹 ZIP(`HouseTwin-LG-laundry-web-appearance-r2-20261203`)을 풀고 같은 폴더에 R3 변경분(`HouseTwin-LG-laundry-commerce-web-delta-r3-20261203`)을 덮어 푼 묶음으로 바꿨다. 다시 하는 법: `node tools/catalog/import_laundry_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_laundry_handoff.py`
+- 대상: FX25GAR.AKOR2 · FX25EAR.AKOR2 (형상 LW-FX25, 색만 다름) · RD20ENER.AKOR (LD-RD20ENER-824) · FG24EN.AKOR2 (LW-FG24EN). 문 열리는 모델(`web/<모델>-interactive.glb`)을 클립(DoorOpen)만 빼고 meshopt로 눌러 담았다(4개 합계 약 9.2 MB → 4.2 MB). 노드(`DoorHinge`)와 위치 값은 그대로이고, 닫힌 외형은 카탈로그 치수(700×990×830, RD20ENER 700×990×824)와 같다.
+- 문: 전달본 `laundry-controls.js`의 규칙(왼쪽 경첩 `DoorHinge`가 Y축으로 -각도만큼 돈다)을 `apps/web/js/rigs/laundry.js`로 옮겼다. 각도는 `integration/laundry/index-delta.json`의 `laundry_motion.angle_deg`(FX25 115°, RD20ENER 120°, FG24EN 140°)를 `models/products/rigs/<모델>.json`에 담았다. 전달본이 "공식 열린 사진에 맞춘 시각화 추정, 최대각 아님"이라 밝힌 값이라 설치 판정에 쓰지 않는다. 문 열림 깊이(1,410/1,380)는 원래 카탈로그 값(`door_swing_mm`) 그대로다.
+- FG24EN은 카탈로그에만 있고 3D 모델이 없어 목록에 없었다. 이번에 목록에 올렸다. 전달본이 2026-12-03에 받아 둔 LGE.COM 제품 페이지(`fg24en-akor2`, 판매중, 표시 판매가 1,900,000원)가 카탈로그 값과 같아 확인 날짜만 2026-12-03으로 바꿨다. 전달본은 FG24EN 외관 점수를 아직 승인하지 않았다(R3 안내: 구매 시연용 파생 형상).
+- FX25GAR·FX25EAR·RD20ENER의 카탈로그 값은 그대로 두었다(가격은 할인 시트 맞춤 기준). 같은 날 페이지 표시 판매가는 FX25GAR·FX25EAR 2,100,000원(같음), RD20ENER 1,590,000원(카탈로그 1,550,000원)이다.
+- RG20GN.AKOR는 LGE.COM이 "제품정보만 제공"이라 단품으로 살 수 없어 넣지 않았다(전달본도 단품 목록에서 뺐다).
+- 전달본의 세트 구매(KG24E-20G·KX25GA20ENR)·직렬 키트(WMKITG·WMKITE)·설치 판정(`installation.py`)·현장 입력 화면(patches, `commerce.json`)은 넣지 않았다(지예 결정). 설치 판정은 우리 `fit-rules` 그대로다.
+- 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다. 썸네일은 검수 사진 `qa/closed-threequarter.png`(FG24EN은 `qa/closed-front.png`)로 바꿨다.
+- 옛 모델 `FX25-b27-43ecbf.glb`(FX25ENR·FX25GNR·FX25WSQR)와 `RD20-b26-fc524b.glb`(RD20GNGR·RD20WNR)는 다른 색이 계속 써서 남겼다.
+
 ## 할인 (`data/catalog/discounts.json`)
 
 재곤이 n8n으로 LGE.COM(기획전·제품 페이지)에서 모아 검증한 할인 시트를 받아 둔 것. 시트를 손으로 옮기지 않고 스크립트로 받는다.
