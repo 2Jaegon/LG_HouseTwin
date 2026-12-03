@@ -1,4 +1,4 @@
-"""도면에서 읽은 벽·문·창(mm)을 room.json(Room)으로 바꾼다.
+﻿"""도면에서 읽은 벽·문·창(mm)을 room.json(Room)으로 바꾼다.
 
 도면을 읽는 일(그림 → 좌표)은 core/plan_read.py가 하고, 여기는 순수 계산이다.
 읽은 좌표는 조금씩 어긋나므로 벽을 곧게 펴고 모서리를 맞춘 뒤 너무 짧거나 겹친 벽을 버린다.
@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import logging
 import math
 from typing import Literal
 
@@ -13,7 +14,10 @@ from pydantic import BaseModel, Field
 
 from core.models import Opening, Room, ScannedDims, Wall
 
+from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.tidy import tidy_openings
+
+log = logging.getLogger(__name__)
 
 WALL_HEIGHT_M = 2.4        # 도면에는 천장 높이가 없다. 아파트 기준 높이
 EXTERIOR_M, INTERIOR_M = 0.2, 0.1
@@ -55,6 +59,8 @@ class PlanRead(BaseModel):
     scale_from: Literal["dimensions", "door_width", "none"]
     walls: list[PlanWall] = Field(default_factory=list)
     openings: list[PlanOpening] = Field(default_factory=list)
+    # 치수선마다 눈금 자리와 적힌 숫자. 있으면 벽 좌표를 이 숫자에 맞춘다 (worker/plan_dims.py)
+    dims: list[DimChain] = Field(default_factory=list)
 
 
 def _straighten(w: PlanWall) -> PlanWall:
@@ -68,10 +74,18 @@ def _straighten(w: PlanWall) -> PlanWall:
     return w
 
 
-def _snap(values: list[float]) -> dict[float, float]:
-    """가까운 좌표끼리 묶어 평균으로 맞춘다."""
-    out, group = {}, []
-    for v in sorted(set(values)):
+def _snap(values: list[float], fixed: set[float] = frozenset()) -> dict[float, float]:
+    """가까운 좌표끼리 묶어 평균으로 맞춘다. 치수로 정한 자리(fixed)는 움직이지 않고 가까운 좌표를 그리로 모은다."""
+    out = {v: v for v in values if v in fixed}
+    rest = []
+    for v in set(values) - set(fixed):
+        near = min(fixed, key=lambda f: abs(f - v), default=None)
+        if near is not None and abs(near - v) <= JOIN_MM:
+            out[v] = near
+        else:
+            rest.append(v)
+    group = []
+    for v in sorted(rest):
         if group and v - group[-1] > JOIN_MM:
             out.update({g: sum(group) / len(group) for g in group})
             group = []
@@ -102,14 +116,37 @@ def better_reading(first: PlanRead, second: PlanRead | None) -> PlanRead:
     return second
 
 
+def _fit_dims(plan: PlanRead, walls: list[PlanWall]) -> tuple[list[PlanWall], list[PlanOpening], set[float], set[float]]:
+    """치수선 숫자에 벽 좌표를 맞춘다. 문·창은 벽에서의 상대 자리를 지킨다 (벽이 늘면 같이 민다)."""
+    if not plan.dims:
+        return walls, plan.openings, set(), set()
+    kx, ky, warn = plan_knots(plan.dims)
+    for w in warn:
+        log.warning(w)
+    fx, fy = fit_axis(kx), fit_axis(ky)
+    lx, ly = fit_axis(kx, snap=False), fit_axis(ky, snap=False)
+    fitted = [w.model_copy(update={"x1": fx(w.x1), "x2": fx(w.x2), "y1": fy(w.y1), "y2": fy(w.y2)}) for w in walls]
+    openings = []
+    for o in plan.openings:
+        if not 0 <= o.wall < len(walls):
+            openings.append(o)
+            continue
+        w, n = walls[o.wall], fitted[o.wall]
+        L = math.hypot(w.x2 - w.x1, w.y2 - w.y1) or 1.0
+        px, py = w.x1 + (w.x2 - w.x1) * o.offset_mm / L, w.y1 + (w.y2 - w.y1) * o.offset_mm / L
+        openings.append(o.model_copy(update={"offset_mm": math.hypot(lx(px) - n.x1, ly(py) - n.y1)}))
+    return fitted, openings, {t for _, t in kx}, {t for _, t in ky}
+
+
 def room_from_plan(plan: PlanRead) -> Room:
     if not plan.readable:
         raise ValueError(plan.reason or "도면을 읽지 못했어요")
     if plan.scale_from == "none":
         raise ValueError("도면에 치수가 없어서 크기를 알 수 없어요. 치수가 적힌 도면을 올려 주세요")
     walls = [_straighten(w) for w in plan.walls]
-    sx = _snap([v for w in walls for v in (w.x1, w.x2)])
-    sy = _snap([v for w in walls for v in (w.y1, w.y2)])
+    walls, plan_openings, fixed_x, fixed_y = _fit_dims(plan, walls)
+    sx = _snap([v for w in walls for v in (w.x1, w.x2)], fixed_x)
+    sy = _snap([v for w in walls for v in (w.y1, w.y2)], fixed_y)
     walls = [w.model_copy(update={"x1": sx[w.x1], "x2": sx[w.x2], "y1": sy[w.y1], "y2": sy[w.y2]}) for w in walls]
 
     kept: list[tuple[int, PlanWall]] = []  # (읽은 목록에서의 번호, 벽)
@@ -143,7 +180,7 @@ def room_from_plan(plan: PlanRead) -> Room:
 
     openings, count = [], {"door": 0, "window": 0}
     lengths = {w.wall_id: w.scanned.length_m for w in out}
-    for o in plan.openings:
+    for o in plan_openings:
         wall_id = ids.get(o.wall)
         if wall_id is None or o.width_mm < MIN_OPENING_MM:
             continue
