@@ -7,7 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from recommender.benefits import LgbClient, NOTICE_TEXT, estimate_benefits, normalize_issuer, normalize_sku
+from recommender.benefits import (
+    LgbClient,
+    NOTICE_TEXT,
+    build_snapshot_from_sheets,
+    estimate_benefits,
+    normalize_issuer,
+    normalize_sku,
+    parse_xlsx_sheets,
+)
 
 
 def _sample_snapshot(
@@ -1477,6 +1485,306 @@ def test_multi_item_category_fallback_combo_flag_and_bundle_alternative():
     res_same = estimate_benefits(["RF_X", "RF_Y"], snap)
     assert res_same["multi_item_summary"]["distinct_product_groups"] == ["냉장고"]
     assert "동일 제품군" in res_same["multi_item_summary"]["note"]
+
+
+def _make_test_xlsx(tabs: dict[str, list[list[object]]]) -> bytes:
+    """테스트용 최소 순수 Python XLSX 바이트를 생성한다."""
+    import io
+    import zipfile
+    from xml.sax.saxutils import escape
+
+    strings: list[str] = []
+    str_idx: dict[str, int] = {}
+
+    def intern(s: str) -> int:
+        if s not in str_idx:
+            str_idx[s] = len(strings)
+            strings.append(s)
+        return str_idx[s]
+
+    def col_letter(idx: int) -> str:
+        out = ""
+        n = idx + 1
+        while n > 0:
+            n, rem = divmod(n - 1, 26)
+            out = chr(65 + rem) + out
+        return out
+
+    sheet_xmls: list[tuple[str, str]] = []
+    for name, rows in tabs.items():
+        row_xml = []
+        for r_i, row in enumerate(rows, start=1):
+            cells = []
+            for c_i, val in enumerate(row):
+                if val is None:
+                    continue
+                ref = f"{col_letter(c_i)}{r_i}"
+                if isinstance(val, (int, float)) and not isinstance(val, bool):
+                    cells.append(f'<c r="{ref}"><v>{val}</v></c>')
+                else:
+                    si = intern(str(val))
+                    cells.append(f'<c r="{ref}" t="s"><v>{si}</v></c>')
+            row_xml.append(f'<row r="{r_i}">{"".join(cells)}</row>')
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            f'<sheetData>{"".join(row_xml)}</sheetData></worksheet>'
+        )
+        sheet_xmls.append((name, xml))
+
+    sst_items = "".join(f"<si><t>{escape(s)}</t></si>" for s in strings)
+    sst_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        f'<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="{len(strings)}" uniqueCount="{len(strings)}">'
+        f"{sst_items}</sst>"
+    )
+    wb_sheets = "".join(
+        f'<sheet name="{escape(name)}" sheetId="{i}" r:id="rId{i}"/>'
+        for i, (name, _) in enumerate(sheet_xmls, start=1)
+    )
+    wb_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        f"<sheets>{wb_sheets}</sheets></workbook>"
+    )
+    rels = "".join(
+        f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i}.xml"/>'
+        for i in range(1, len(sheet_xmls) + 1)
+    )
+    rels_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f"{rels}</Relationships>"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("xl/workbook.xml", wb_xml)
+        zf.writestr("xl/_rels/workbook.xml.rels", rels_xml)
+        zf.writestr("xl/sharedStrings.xml", sst_xml)
+        for i, (_, sxml) in enumerate(sheet_xmls, start=1):
+            zf.writestr(f"xl/worksheets/sheet{i}.xml", sxml)
+    return buf.getvalue()
+
+
+def test_build_snapshot_from_sheets_and_xlsx_parser():
+    xlsx_bytes = _make_test_xlsx(
+        {
+            "요약_현황": [
+                ["항목", "값", "설명 / 활용 방법"],
+                ["기준시각(KST)", "2026-12-03 10:00:00 KST", "생성 시각"],
+                ["수집상태", "ok", "정상 운영 중"],
+            ],
+            "혜택_마스터": [
+                [
+                    "benefit_id", "제목", "분류", "채널", "대상_범위", "대상_가전", "대상_모델수",
+                    "최대_금액", "최대_할인율(%)", "시작일", "종료일", "중복_규칙", "요약",
+                    "받는_조건", "주의사항", "자체검증", "출처_수", "출처_페이지", "대표_URL", "최종_확인시각",
+                ],
+                [
+                    "card_kakaopay_bc",
+                    "카카오페이 X 비씨카드 15만원 이상 결제 시 8% 할인 혜택",
+                    "카드·결제",
+                    "LGE.COM",
+                    "확정모델",
+                    "냉장고, 김치냉장고",
+                    2,
+                    None,
+                    8,
+                    46357.0,
+                    46387.0,
+                    "카드사 중복 불가",
+                    "8% 즉시 할인",
+                    "15만원 이상 결제 / 카카오페이 X 비씨카드 결제",
+                    "",
+                    "",
+                    1,
+                    "기획전",
+                    "https://www.lge.co.kr/kbc",
+                    "2026-12-03 09:00:00 KST",
+                ],
+                [
+                    "card_loca_180k",
+                    "Trip to 로카 롯데카드 20만원 이상 결제 시 18만 캐시백 혜택",
+                    "카드·결제",
+                    "LGE.COM",
+                    "확정모델",
+                    "냉장고",
+                    1,
+                    180000,
+                    None,
+                    46357.0,
+                    46387.0,
+                    "",
+                    "",
+                    "20만원 이상 결제",
+                    "",
+                    "",
+                    1,
+                    "기획전",
+                    "https://www.lge.co.kr/loca",
+                    "2026-12-03 09:00:00 KST",
+                ],
+                [
+                    "multi_625",
+                    "다품목 혜택 · 최대 625만 캐시백 + 최대 140만P",
+                    "다품목·패키지",
+                    "LGE.COM",
+                    "확정모델",
+                    "냉장고, 김치냉장고",
+                    1,
+                    6250000,
+                    None,
+                    "상시",
+                    "상시",
+                    "",
+                    "",
+                    "서로 다른 제품군 2개 이상",
+                    "",
+                    "",
+                    1,
+                    "다품목",
+                    "https://www.lge.co.kr/multi",
+                    "2026-12-03 09:00:00 KST",
+                ],
+                ["", "", "", ""],
+            ],
+            "카드_결제조건": [
+                [
+                    "benefit_id", "혜택명", "카드사", "할인방식", "할인율(%)", "정액할인",
+                    "최소결제", "최대한도", "전월실적", "무이자개월", "채널", "제외조건", "시작일", "종료일",
+                ],
+                [
+                    "card_kakaopay_bc",
+                    "카카오페이 X 비씨카드 15만원 이상 결제 시 8% 할인 혜택",
+                    "BC",
+                    "즉시 할인",
+                    8,
+                    None,
+                    150000,
+                    1000000,
+                    None,
+                    None,
+                    "LGE.COM",
+                    "",
+                    46357.0,
+                    46387.0,
+                ],
+                [
+                    "card_loca_180k",
+                    "Trip to 로카 롯데카드 20만원 이상 결제 시 18만 캐시백 혜택",
+                    "롯데",
+                    "캐시백",
+                    None,
+                    180000,
+                    200000,
+                    None,
+                    None,
+                    None,
+                    "LGE.COM",
+                    "",
+                    46357.0,
+                    46387.0,
+                ],
+            ],
+            "혜택_대상모델": [
+                ["benefit_id", "혜택명", "분류", "매칭범위", "대상_가전", "모델코드", "제품명", "판매가", "최대혜택가", "출처_URL"],
+                ["card_kakaopay_bc", "카카오페이 X 비씨카드", "카드·결제", "MODEL", "김치냉장고", "Z386MEE221", "김치", 2090000, 1757690, "https://www.lge.co.kr/kbc"],
+                ["card_loca_180k", "Trip to 로카", "카드·결제", "MODEL", "김치냉장고", "Z386MEE221", "김치", 2090000, 1757690, "https://www.lge.co.kr/loca"],
+                ["multi_625", "다품목 혜택", "다품목·패키지", "MODEL", "냉장고, 김치냉장고", "OTHER_SKU", "기타", 1000000, 900000, "https://www.lge.co.kr/multi"],
+            ],
+            "상품_카탈로그": [
+                ["모델코드", "제품명", "가전분류", "세부분류", "판매가", "쿠폰할인", "카드사", "카드할인율(%)", "카드할인액", "번들할인", "최대혜택가", "상태", "출처_URL"],
+                ["D646MEE021", "LG 디오스 냉장고", "냉장고", "상냉장", 3170000, 317000, "신한", 7, 199710, 0, 2653290, "ACTIVE", "https://www.lge.co.kr/rf/d646"],
+                ["Z386MEE221", "LG 디오스 김치냉장고", "김치냉장고", "스탠드", 2090000, 200000, "신한", 7, 132300, 0, 1757700, "ACTIVE", "https://www.lge.co.kr/km/z386"],
+                ["NOCARD01", "카드제외모델", "청소기", "", 1000000, 0, "신한", 0, 0, 0, 1000000, "ACTIVE", "https://www.lge.co.kr/vc/nc"],
+            ],
+            "번들_짝제품": [
+                ["본품_모델코드", "본품_제품명", "본품_번들가", "본품_할인", "짝_모델코드", "짝_제품명", "짝_번들가", "짝_할인", "번들_합계", "총_번들할인", "출처_URL"],
+                ["D646MEE021", "LG 디오스 냉장고", 2900000, 270000, "Z386MEE221", "LG 디오스 김치냉장고", 1900000, 190000, 4800000, 460000, "https://www.lge.co.kr/rf/d646"],
+            ],
+            "모델_결제혜택": [
+                ["모델코드", "제품명", "종류", "카드·결제수단", "혜택", "조건", "할인율(%)", "최대한도", "최소결제", "무이자개월", "확인시각", "출처_URL"],
+                ["D646MEE021", "LG 디오스 냉장고", "결제일 할인", "현대카드", "7% 결제일 할인", "50만 원 이상", 7, 1000000, 500000, None, "2026-12-03 09:00:00 KST", "https://www.lge.co.kr/rf/d646"],
+                ["D646MEE021", "LG 디오스 냉장고", "제휴카드", "LGE.COM 신한카드", "[플러스 서비스] 10%", "50만 원 이상", 10, 1000000, 500000, None, "2026-12-03 09:00:00 KST", "https://www.lge.co.kr/rf/d646"],
+                ["D646MEE021", "LG 디오스 냉장고", "간편결제", "카카오페이", "8% 즉시할인", "", 8, 1000000, None, None, "2026-12-03 09:00:00 KST", "https://www.lge.co.kr/rf/d646"],
+                ["D646MEE021", "LG 디오스 냉장고", "간편결제", "토스페이", "1% 적립", "", 1, 20000, None, None, "2026-12-03 09:00:00 KST", "https://www.lge.co.kr/rf/d646"],
+            ],
+        }
+    )
+
+    parsed = parse_xlsx_sheets(xlsx_bytes)
+    assert "혜택_마스터" in parsed and "모델_결제혜택" in parsed
+    snap_direct = build_snapshot_from_sheets(parsed)
+    assert snap_direct["generated_at"] == "2026-12-03T10:00:00+09:00"
+    assert snap_direct["health"]["status"] == "ok"
+
+    client = LgbClient(
+        source="sheets",
+        sheets_id="1TestSheetId123456",
+        sheets_fetcher=lambda url, timeout: xlsx_bytes,
+    )
+    snap, fb, err = client.get_snapshot()
+    assert fb is False and err is None and snap is not None
+    by_code = {p["model_code"]: p for p in snap["products"]}
+    assert by_code["NOCARD01"]["card_discount_amount"] == 0
+
+    # Excel serial dates -> ISO string, 상시 -> None
+    b_map = {b["id"]: b for b in snap["benefits"]}
+    assert b_map["card_kakaopay_bc"]["period"] == {"from": "2026-12-01", "until": "2026-12-31"}
+    assert b_map["multi_625"]["period"] is None
+
+    # D646MEE021: Hyundai 7%, Affiliate 10%, Kakao 8%, Toss 1%, NONE
+    r_hy = estimate_benefits(["D646MEE021"], snap, preferred_card_issuer="현대", include_affiliate_cards=False)
+    assert r_hy["estimated_min_price"] == 3170000 - 317000 - 199710
+    r_aff = estimate_benefits(["D646MEE021"], snap, include_affiliate_cards=True)
+    assert r_aff["estimated_min_price"] == 3170000 - 317000 - 285300
+    r_none = estimate_benefits(["D646MEE021"], snap, preferred_card_issuer="NONE")
+    assert r_none["estimated_min_price"] == 3170000 - 317000
+
+    # Dual issuer on Z386MEE221: both BC and 카카오페이 match 8% when affiliate=False
+    r_bc = estimate_benefits(["Z386MEE221"], snap, preferred_card_issuer="BC", include_affiliate_cards=False)
+    r_kp = estimate_benefits(["Z386MEE221"], snap, preferred_card_issuer="카카오페이", include_affiliate_cards=False)
+    assert r_bc["estimated_min_price"] == r_kp["estimated_min_price"] == 2090000 - 200000 - round(1890000 * 0.08)
+
+    # Multi-item category fallback + bundle_alternative on D646MEE021 + Z386MEE221
+    r_pair = estimate_benefits(["D646MEE021", "Z386MEE221"], snap, include_affiliate_cards=False)
+    assert any(b["id"] == "multi_625" for b in r_pair["multi_item_summary"]["available_multi_benefits"])
+    assert r_pair["bundle_alternative"] is not None
+    assert r_pair["bundle_alternative"]["bundle_discount"] == 460000
+
+
+def test_lgb_client_sheets_validation_and_error_handling():
+    calls = {"n": 0}
+
+    def fail_fetcher(url: str, timeout: float) -> bytes:
+        calls["n"] += 1
+        raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+
+    bad = LgbClient(source="sheets", sheets_id="../bad id!", sheets_fetcher=fail_fetcher)
+    s, fb, err = bad.get_snapshot()
+    assert s is None and fb is True and "ID" in (err or "")
+    assert calls["n"] == 0
+
+    missing = LgbClient(source="sheets", sheets_id="", sheets_fetcher=fail_fetcher)
+    s2, fb2, err2 = missing.get_snapshot()
+    assert s2 is None and fb2 is True and "LGB_SHEETS_ID" in (err2 or "")
+    assert calls["n"] == 0
+
+    now = {"t": 100.0}
+    priv = LgbClient(
+        source="sheets",
+        sheets_id="1TestSheetId123456",
+        sheets_fetcher=fail_fetcher,
+        clock=lambda: now["t"],
+        negative_ttl_s=15.0,
+    )
+    s3, fb3, err3 = priv.get_snapshot()
+    s4, fb4, err4 = priv.get_snapshot()
+    assert s3 is None and fb3 is True and "권한" in (err3 or "")
+    assert s4 is None and fb4 is True and err3 == err4
+    assert calls["n"] == 1
+
 
 
 

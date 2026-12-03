@@ -211,3 +211,54 @@ def test_estimate_benefits_api_forwards_affiliate_toggle_and_no_card_mode(tmp_pa
         assert r_none.json()["selected_card_summary"]["mode"] == "none"
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_estimate_benefits_api_with_sheets_source(tmp_path, monkeypatch):
+    from tests.unit.test_benefits import _make_test_xlsx
+
+    xlsx_bytes = _make_test_xlsx(
+        {
+            "요약_현황": [
+                ["항목", "값", "설명"],
+                ["기준시각(KST)", "2026-12-03 10:00:00 KST", ""],
+                ["수집상태", "ok", ""],
+            ],
+            "혜택_마스터": [
+                ["benefit_id", "제목", "분류", "채널", "대상_범위", "대상_가전", "대상_모델수", "최대_금액", "최대_할인율(%)", "시작일", "종료일", "중복_규칙", "요약", "받는_조건", "주의사항", "자체검증", "출처_수", "출처_페이지", "대표_URL", "최종_확인시각"],
+            ],
+            "카드_결제조건": [],
+            "혜택_대상모델": [],
+            "상품_카탈로그": [
+                ["모델코드", "제품명", "가전분류", "세부분류", "판매가", "쿠폰할인", "카드사", "카드할인율(%)", "카드할인액", "번들할인", "최대혜택가", "상태", "출처_URL"],
+                ["DEMO-RF-01", "데모 냉장고", "냉장고", "", 2000000, 100000, "신한", 7, 133000, 0, 1767000, "ACTIVE", "https://www.lge.co.kr/rf/demo"],
+            ],
+            "번들_짝제품": [],
+            "모델_결제혜택": [
+                ["모델코드", "제품명", "종류", "카드·결제수단", "혜택", "조건", "할인율(%)", "최대한도", "최소결제", "무이자개월", "확인시각", "출처_URL"],
+                ["DEMO-RF-01", "데모 냉장고", "결제일 할인", "현대카드", "7% 결제일 할인", "50만 원 이상", 7, 1000000, 500000, None, "2026-12-03 10:00:00 KST", "https://www.lge.co.kr/rf/demo"],
+            ],
+        }
+    )
+    monkeypatch.setenv("USE_BLENDER", "0")
+    bc = LgbClient(
+        source="sheets",
+        sheets_id="1TestSheetId12345",
+        sheets_fetcher=lambda url, timeout: xlsx_bytes,
+    )
+    svc = Service(storage=tmp_path, benefit_client=bc)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+    try:
+        pid, zid = _make_project(c)
+        c.post(f"/api/projects/{pid}/placements", json={"zone_id": zid, "sku": "DEMO-RF-01"})
+        res = c.post(
+            f"/api/projects/{pid}/benefits/estimate",
+            json={"preferred_card_issuer": "현대", "include_affiliate_cards": False},
+        )
+        assert res.status_code == 200
+        d = res.json()
+        assert d["available"] is True
+        assert d["max_discount_amount"] == 233000
+        assert d["estimated_min_price"] == 1767000
+    finally:
+        main.app.dependency_overrides.clear()

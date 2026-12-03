@@ -16,11 +16,13 @@
 
 ### 1.2 핵심 연동 엔드포인트 & 리소스
 - **LG_HouseTwin 웹/API**: `http://localhost:8000/` (혜택 계산 API: `POST` / `GET /api/projects/{pid}/benefits/estimate`)
-- **LG_benefits 상태 페이지**: `http://localhost:5678/webhook/lgb-review-list`
-- **LG_benefits Export API**: `GET http://127.0.0.1:5678/webhook/lgb-benefits?include=products,models`  
-  - 헤더 `X-LGB-Key` 필요 (`LG_HouseTwin/.env`의 `LGB_API_KEY` 사용)
-- **Google Sheets 수동 동기화 트리거**: `GET http://127.0.0.1:5678/webhook/lgb-run?job=sheets[&force=1]`
-- **Google Sheets (`LG_benefit`, 8개 탭)**: `https://docs.google.com/spreadsheets/d/1SN7HlkQ7YSH03bCvZpUer67uXYngA7otWIDrjABBJgo/edit`
+- **LG_HouseTwin 기본 데이터 소스 — Google Sheets (`LG_benefit`, 방식 B)**:
+  - 시트 URL: `https://docs.google.com/spreadsheets/d/1SN7HlkQ7YSH03bCvZpUer67uXYngA7otWIDrjABBJgo/edit` (8개 탭 자동 동기화)
+  - `LGB_SOURCE=sheets` + `LGB_SHEETS_ID=1SN7HlkQ7YSH03bCvZpUer67uXYngA7otWIDrjABBJgo` (`export?format=xlsx` 단일 요청으로 8개 탭 무손실 읽기, 약 `1.8초`)
+- **(선택) LG_benefits 로컬 서버 (`LGB_SOURCE=api` 전환 시)**:
+  - 상태 페이지: `http://localhost:5678/webhook/lgb-review-list`
+  - Export API: `GET http://127.0.0.1:5678/webhook/lgb-benefits?include=products,models` (헤더 `X-LGB-Key`)
+  - 시트 수동 동기화 트리거: `GET http://127.0.0.1:5678/webhook/lgb-run?job=sheets[&force=1]`
 
 ### 1.3 자주 쓰는 실행·테스트 명령어 (Windows PowerShell)
 > PowerShell에서는 명령 연결 시 `&&` 대신 `;`를 사용하고, `pytest`는 Windows 임시 디렉토리 권한 충돌을 피하기 위해 `--basetemp` 지정을 권장합니다.
@@ -29,7 +31,7 @@
 # LG_HouseTwin 서버 실행
 uv run lgb-api
 
-# LG_HouseTwin 할인 혜택 단위·통합 테스트 (31개)
+# LG_HouseTwin 할인 혜택 단위·통합 테스트 (34개)
 uv run pytest tests/unit/test_benefits.py tests/integration/test_benefits_api.py --basetemp="C:\Users\aicam\.gemini\antigravity\brain\498760ad-9957-44e7-9415-915d468f0713\scratch\pytest_tmp"
 
 # LG_HouseTwin 웹 UI 순수 모듈 테스트 (8개)
@@ -44,11 +46,18 @@ npm run deploy
 node n8n/tools/export-sheets.mjs
 ```
 
-### 1.4 다른 PC에서 `LG_HouseTwin`만 개발할 때 연동 주의
-- 현재 `LG_HouseTwin`의 `LgbClient`(`services/recommender/recommender/benefits.py`)는 **Google Sheets를 직접 읽지 않고**, `LG_benefits`의 n8n 웹훅(`LGB_API_BASE_URL/webhook/lgb-benefits?include=products,models`, 기본값 `http://127.0.0.1:5678`)만 호출합니다.
-- 따라서 이 PC에서 `LG_benefits`를 돌리고 **다른 PC에서 `LG_HouseTwin`만 개발**하려면 아래 둘 중 하나가 필요합니다:
-  1. **네트워크 연결 (코드 수정 없음)**: 다른 PC의 `LG_HouseTwin/.env`에서 `LGB_API_BASE_URL`을 이 PC의 IP/Tailscale/터널 주소(`:5678`)로 지정 + `LGB_API_KEY` 동일 설정.
-  2. **Google Sheets 직접 읽기 어댑터 추가**: 다음 Chat에서 `LgbClient`에 Google Sheets(`LG_benefit`) 8개 탭 또는 Apps Script 웹 앱 JSON 엔드포인트를 읽어 `schema_version 2` 스냅샷으로 변환·폴백하는 어댑터를 추가하면 네트워크 개방 없이도 완전 분리 개발 가능.
+### 1.4 다른 PC에서 `LG_HouseTwin`만 개발하기 (Google Sheets 방식 B 완료)
+- **이제 `LG_HouseTwin`은 기본적으로 Google Sheets(`LG_benefit`)를 직접 읽습니다(방식 B).**
+- 따라서 수집용 PC(Docker + n8n + Browserless)가 계속 켜져 있고 구글 시트 자동 동기화만 돌고 있으면, 다른 PC에서는 `LG_benefits`나 네트워크 터널링 없이 `LG_HouseTwin`만 클론해 바로 개발·테스트할 수 있습니다.
+- 다른 PC의 `LG_HouseTwin/.env`에 아래 2줄만 넣으면 즉시 동작합니다 (시트 공유 권한: **"링크가 있는 모든 사용자: 뷰어"** 필요):
+  ```dotenv
+  LGB_SOURCE=sheets
+  LGB_SHEETS_ID=1SN7HlkQ7YSH03bCvZpUer67uXYngA7otWIDrjABBJgo
+  ```
+- **참고 (왜 `gviz CSV` 대신 `export?format=xlsx`를 썼는가)**:
+  - `gviz/tq?tqx=out:csv`는 혼합 타입 열(`요약_현황`의 `값` 열)을 숫자형으로 강제 변환하면서 `기준시각(KST)`과 `수집상태` 문자열을 빈 값으로 날립니다.
+  - 반면 `/export?format=xlsx`는 단일 HTTP 요청(`~1.2s`)으로 8개 탭 전체를 데이터 손실 없이 내려받고, Python 표준 라이브러리(`zipfile` + `xml.etree.ElementTree`)만으로 외부 패키지 없이 파싱됩니다.
+- 기존 n8n 웹훅 방식이 필요할 때는 `.env`에서 `LGB_SOURCE=api`로 바꾸면 언제든 복귀할 수 있습니다.
 
 ---
 
@@ -56,10 +65,11 @@ node n8n/tools/export-sheets.mjs
 
 ```mermaid
 flowchart LR
-  LGE["LGE.COM 기획전 · 상품 상세(PDP)"] -->|"Browserless + n8n"| EXT["benefit-lib.cjs 규칙 추출 · LLM 검증"]
+  LGE["LGE.COM 기획전 · 상품 상세(PDP)"] -->|"Browserless + n8n (수집 PC)"| EXT["benefit-lib.cjs 규칙 추출 · LLM 검증"]
   EXT --> PG[("Postgres lgb 스키마")]
-  PG -->|"Apps Script Webhook / 수동 1시간 주기"| GS["Google Sheets LG_benefit (8개 탭)"]
-  PG -->|"GET /webhook/lgb-benefits?include=products,models"| CLI["LgbClient (cache TTL 600s, timeout 15s)"]
+  PG -->|"Apps Script Webhook (자동 / 1시간 주기)"| GS["Google Sheets LG_benefit (8개 탭)"]
+  GS -->|"export?format=xlsx (방식 B 기본, 1.8s)"| CLI["LgbClient (cache TTL 600s, timeout 15s)"]
+  PG -.->|"선택: LGB_SOURCE=api"| CLI
   CLI --> CALC["recommender/benefits.py estimate_benefits"]
   CAT["data/catalog/products.json (1,240 SKUs)"] --> SVC["core/service.py Service.estimate_benefits"]
   SVC --> CALC
@@ -113,7 +123,10 @@ flowchart LR
    - `per_model[]`에 `is_multi_item_eligible`(`flags.combo`) 및 `bundle_discount_amount` 추가.
    - `bundle_alternative`: `단짝 번들가` 쌍이 존재하지만 `개별 쿠폰+카드`가 더 커서 미적용된 경우 `diff_vs_best`와 함께 비교 옵션으로 반환.
    - 신규 응답 필드 `selected_card_summary`, `multi_item_summary`(`distinct_model_count`, `distinct_product_groups`, `combo_eligible_models`, `applied_multi_benefits`, `available_multi_benefits`, `note` — 동일 제품군 제외 및 간편결제 다품목 캐시백 제외 경고 포함).
-4. **타임아웃 조정**: `.env` 및 `.env.example`의 `LGB_TIMEOUT_S`를 `5` → `15`로 상향해 `payment_benefits` 포함 콜드 스냅샷 응답(~8.3s) 타임아웃 방지.
+   - **Google Sheets 직접 읽기 어댑터 (방식 B)**:
+     - `parse_xlsx_sheets` / `build_snapshot_from_sheets` / `_GoogleSheetsRedirectHandler`: 표준 라이브러리만으로 `LG_benefit` `.xlsx`를 단일 요청(`~1.8초`)으로 파싱해 `요약_현황`·`혜택_마스터`·`카드_결제조건`·`혜택_대상모델`·`상품_카탈로그`·`번들_짝제품`·`모델_결제혜택` 7개 데이터 탭을 `schema_version 2` 스냅샷으로 조립. Excel 직렬 날짜(`46357.0`→`2026-12-01`)·`상시`·`0` 값 보존 및 `docs.google.com`/`*.googleusercontent.com` 외 리다이렉트(비공개 시 `accounts.google.com` 차단) 방어 포함.
+     - `LgbClient`: `LGB_SOURCE=sheets` / `LGB_SHEETS_ID` 기본 지원 + `LGB_SOURCE=api` 호환 유지 (`base_url` 직접 전달 테스트 무영향).
+4. **타임아웃 조정**: `.env` 및 `.env.example`의 `LGB_TIMEOUT_S`를 `5` → `15`로 상향하고 `LGB_SOURCE=sheets`, `LGB_SHEETS_ID` 항목 추가.
 
 ### 3.3 `LG_HouseTwin` 웹 UI (`apps/web/js/benefits.js`, `remodel.js`, `studio.css`)
 - **카드 필터 & 제휴카드 토글**:
@@ -126,12 +139,14 @@ flowchart LR
   - `제품별 예상가 내역`에 `· 다품목대상` 표시, `remodel.js` 혜택 캐시 키에 `includeAffiliate` 반영 및 `fW`/`fH`/`sortBy` null guard 추가.
 
 ### 3.4 검증 완료 내역
-- **LG_HouseTwin Python 테스트 (`31/31 PASS`)**: `tests/unit/test_benefits.py` (27개) + `tests/integration/test_benefits_api.py` (4개)
+- **LG_HouseTwin Python 테스트 (`34/34 PASS`)**: `tests/unit/test_benefits.py` (29개) + `tests/integration/test_benefits_api.py` (5개)
 - **LG_HouseTwin Web UI 테스트 (`8/8 PASS`)**: `tests/web/benefits.test.mjs`
 - **LG_benefits Vitest (`169/169 PASS`)**: `lib.test.ts`, `export.test.ts`, `export-sheets.test.ts`, `workflows.test.ts`
-- **라이브 검증 결과**:
+- **라이브 Google Sheets(`1.77s`) & 웹훅 결과 일치 검증**:
+  - 라이브 시트 스냅샷: `benefits=154`, `products=764`, `bundle_pairs=177`, `payment_benefits 보유 모델=81` (`generated_at=2026-12-03T10:00:00+09:00`).
   - `G646GBB031 + Z386GBB281 + DUE6BGE`: 다품목 혜택 `0건 → 4건` 정상 노출.
   - `D646MEE021` 단품(`3,170,000원`): `NONE` `2,853,000원` / `신한·현대·KB국민·롯데·우리` 모두 동일 `2,653,290원 (-7%)` / `카카오페이` `2,624,760원 (-8%)` / `토스페이` `2,833,000원 (-1%)` / 제휴카드 ON `2,567,700원 (-10%)`.
+  - `Z326GB3 + BEF3AMB4E`: `BC`·`카카오페이` 양쪽 모두 `3,220,000원` (`-8%`), `신한·현대` `3,255,000원` (`-7%`), 제휴카드 ON `3,150,000원` (`-10%`).
   - 브라우저 UI (`http://localhost:8000/`, `D646MEE021 + Z386MEE221`): 드롭다운 14개 옵션, `제휴카드 특가 포함` OFF(`4,363,560원`) vs ON(`4,268,700원`) 전환, `제휴카드` 배지, 접힌 상태에서의 `.benefit-multi` 패널·`단짝 번들가` 비교 옵션 동작 확인 (`final_step_180.png`).
 
 ---
@@ -141,12 +156,13 @@ flowchart LR
 | 구분 | 현상 및 원인 | 영향 |
 |---|---|---|
 | **1. 다품목 정액 계산 한계** | LGE.COM 다품목 기획전(`multiple-products`, `PE01056015`)에 2·3·4품목 구간표 없이 `최대 625만`·`최대 800만P` 상한만 있어 `bundle_rules`가 비어 있음 | 일반 다품목은 `다품목 추가 혜택 안내`로 노출만 하고 상단 예상가 직접 차감은 `단짝 번들가`·확정 `bundle_rules`에 한정 |
-| **2. PDP 결제혜택·번들 커버리지** | `enqueue_bundle_pdps()`가 `bundle_discount_amount > 0`인 상품만 `lge_pdp` 큐에 등록 (`78`개 / HouseTwin `51`개만 `model_payment_benefits` 보유, `bundle_pairs` 카탈로그 양쪽 매칭 `8쌍`) | `payment_benefits` 미수집 모델은 여전히 대표 카드(`신한 7%`) 또는 기획전 모델 목록에만 의존 |
-| **3. 확인 필요 목록 유사 문구 중복** | `첫 구독 10만P` 계열 등 기획전마다 제목이 미세하게 다른 혜택이 `needs_check_benefits`에 4~6건 중복 노출, `PE01054009` 일부 `상시` 잔존 | 하단 접힘 목록 가독성 저하 |
-| **4. 미니 혜택 카드 카드사 미동기화** | `remodel.js:1290`, `2317`의 `compactBenefitHtml` 호출은 `benefitIssuer`/`benefitIncludeAffiliate`가 아니라 항상 `""`, `false` 사용 | 주문 시트에서 특정 카드를 골라도 좌측 상세·우측 인스펙터 미니 금액은 `전체` 기준 표시 |
-| **5. `LG_benefits` 미정리 테스트 1건** | `LG_benefits/tests/payment-benefits.test.ts` (기존 외부 수정분)에서 `pdp-22u401a-purchase.json` 기대 행 수(`26+4=30` vs 실제 `32`) 2개 단언 실패 | 전체 Vitest 일괄 실행 시 1개 파일 실패로 보고됨 (`lib/export/export-sheets/workflows` 4파일은 모두 통과) |
-| **6. `remodel.js` 기존 콘솔 에러 2건** | `remodel.js:521` (`Cannot access 'armedRouter' before initialization`), `remodel.js:1051` (`resetFilter` `null.onclick`) | 할인 기능과 무관하지만 초기 로드/필터 시 브라우저 콘솔 에러 발생 |
-| **7. 콜드 스냅샷 응답 지연** | `LgbClient` 캐시 만료(600s) 또는 서버 재기동 직후 `/webhook/lgb-benefits?include=products,models` 호출이 약 2.5~8.3초 소요 | 첫 모달 오픈 시 체감 지연 (이후 10분간은 캐시 히트) |
+| **2. PDP 결제혜택·번들 커버리지** | `enqueue_bundle_pdps()`가 `bundle_discount_amount > 0`인 상품만 `lge_pdp` 큐에 등록 (`81`개 / HouseTwin `51`개만 `model_payment_benefits` 보유, `bundle_pairs` 카탈로그 양쪽 매칭 소수) | `payment_benefits` 미수집 모델은 여전히 대표 카드(`신한 7%`) 또는 기획전 모델 목록에만 의존 |
+| **3. `상품_카탈로그` 시트 `flags.combo` 열 누락** | `LG_benefits`의 `buildNormalizedTables`가 `상품_카탈로그` 시트에 `다품목대상(flags.combo)` 열을 아직 내보내지 않음 | Google Sheets 방식 B 사용 시 `is_multi_item_eligible`(`다품목할인 대상 N개` 칩)은 0으로 표시 (`LG_benefits` 시트에 열 추가 시 해결) |
+| **4. 확인 필요 목록 유사 문구 중복** | `첫 구독 10만P` 계열 등 기획전마다 제목이 미세하게 다른 혜택이 `needs_check_benefits`에 4~6건 중복 노출, `PE01054009` 일부 `상시` 잔존 | 하단 접힘 목록 가독성 저하 |
+| **5. 미니 혜택 카드 카드사 미동기화** | `remodel.js:1290`, `2317`의 `compactBenefitHtml` 호출은 `benefitIssuer`/`benefitIncludeAffiliate`가 아니라 항상 `""`, `false` 사용 | 주문 시트에서 특정 카드를 골라도 좌측 상세·우측 인스펙터 미니 금액은 `전체` 기준 표시 |
+| **6. `LG_benefits` 미정리 테스트 1건** | `LG_benefits/tests/payment-benefits.test.ts` (기존 외부 수정분)에서 `pdp-22u401a-purchase.json` 기대 행 수(`26+4=30` vs 실제 `32`) 2개 단언 실패 | 전체 Vitest 일괄 실행 시 1개 파일 실패로 보고됨 (`lib/export/export-sheets/workflows` 4파일은 모두 통과) |
+| **7. `remodel.js` 기존 콘솔 에러 2건** | `remodel.js:521` (`Cannot access 'armedRouter' before initialization`), `remodel.js:1051` (`resetFilter` `null.onclick`) | 할인 기능과 무관하지만 초기 로드/필터 시 브라우저 콘솔 에러 발생 |
+| **8. 시트 2일 freshness 차이 (`번들_짝제품`)** | `n8n` Export API는 `bundle_pairs`에 2일 필터가 있으나 Google Sheets `번들_짝제품` 탭은 동기화 시점 기준 전체 활성 쌍(`177`행)이 포함됨 (콜드 로드는 `~1.8초`로 단축) | 다른 PC에서는 캐시 만료 시 1.8초 로드 (이후 10분 캐시) |
 
 ---
 
@@ -183,12 +199,13 @@ flowchart LR
    - `remodel.js:521` (`armedRouter` TDZ: `viewer` 콜백보다 위 또는 `let armedRouter = null` 선선언) 및 `remodel.js:1051` (`document.getElementById("resetFilter")` null guard) 정리.
 
 ### P3. 성능 · MCP 도구 · Git 커밋 정리
-1. **스냅샷 워밍업 & 성능 개선**:
-   - `lgb-api` 기동 직후 백그라운드로 `benefit_client.get_snapshot()` 1회 워밍업 또는 `n8n` Export API SQL 쿼리 최적화로 첫 요청 8초 대기 제거.
+1. **스냅샷 워밍업 & `상품_카탈로그` 시트 `다품목대상` 열 추가**:
+   - `lgb-api` 기동 직후 백그라운드로 `benefit_client.get_snapshot()` 1회 워밍업으로 첫 요청 ~1.8초 대기 제거.
+   - `LG_benefits`의 `buildNormalizedTables`에 `다품목대상`(`flags.combo ? "Y" : ""`) 열을 추가하고 `build_snapshot_from_sheets`에서 `flags.combo`를 복원하면 시트 모드에서도 `다품목할인 대상 N개` 칩이 정확히 표시됨.
 2. **MCP 서버 연계 (`services/mcp-server`)**:
    - 프로젝트 혜택 조회/추정 MCP 도구가 필요하거나 스키마가 있다면 `preferred_card_issuer`, `include_affiliate_cards`, `selected_card_summary`, `multi_item_summary` 노출 + Claude Code·Codex 양쪽 호출 테스트.
-3. **변경사항 커밋 정리**:
-   - 현재 `LG_HouseTwin` 브랜치 `jaegon`에 수정 파일 10개(`.env.example`, `benefits.py`, `service.py`, `main.py`, `benefits.js`, `remodel.js`, `studio.css`, 테스트 3개)가 미커밋 상태로 남아 있음. 논리 단위로 테스트 확인 후 커밋 권장.
+3. **변경사항 커밋 유지**:
+   - `LG_HouseTwin` `jaegon` 브랜치에 구글 스프레드시트 방식 B 연동까지 반영해 업로드 완료 상태. 이후 작업도 기능별 테스트 통과 확인 후 커밋 권장.
 
 ---
 
@@ -207,7 +224,7 @@ flowchart LR
 
 ```text
 @docs/handoff/2026-12-03-benefits-handoff.md 문서를 먼저 읽고 전체 맥락을 파악해줘.
-현재 LG_HouseTwin과 LG_benefits(Docker/n8n)가 연결된 상태야.
-우선 기존 테스트(pytest unit/integration 31개, node benefits.test.mjs 8개)가 정상인지 확인한 뒤,
+현재 LG_HouseTwin은 Google Sheets(LG_benefit, 방식 B)에서 할인 혜택을 직접 읽도록 연동되어 있어.
+우선 기존 테스트(pytest unit/integration 34개, node benefits.test.mjs 8개)가 정상인지 확인한 뒤,
 문서 §5 로드맵 중 P0(HouseTwin 카탈로그 430개 SKU의 LG_benefits PDP 결제혜택·단짝번들 수집 커버리지 확장)부터 설계·구현해줘.
 ```

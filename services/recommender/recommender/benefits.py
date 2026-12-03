@@ -1,11 +1,12 @@
-"""LG_benefits(n8n) 할인 혜택 수집 API 연동 및 규칙 기반 최대 할인 계산기.
+"""LG_benefits(Google Sheets / n8n) 할인 혜택 연동 및 규칙 기반 최대 할인 계산기.
 
 LLM 추측 없이 검증 통과 혜택(`schema_version 2`)과 카탈로그 가격만을 바탕으로
 안전한 최대 할인 예상가와 `'확인 필요'`(조건부·구독·중복 미확인) 목록을 계산한다.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+import io
 import json
 import os
 import re
@@ -15,10 +16,18 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any, Callable, Optional
+import xml.etree.ElementTree as ET
+import zipfile
 
 NOTICE_TEXT = "결제 시점의 LGE.COM·카드사 안내가 우선합니다."
 MAX_RESPONSE_BYTES = 10_000_000
+MAX_XLSX_XML_BYTES = 30_000_000
 KST = timezone(timedelta(hours=9))
+_VALID_SHEET_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,120}$")
+_KST_DISPLAY_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})\s*KST$", re.IGNORECASE)
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_XLSX_NS_MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+_XLSX_NS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 _ISSUER_ALIASES = {
     "신한": "신한",
     "삼성": "삼성",
@@ -272,6 +281,29 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 _NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
 
 
+class _GoogleSheetsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """구글 스프레드시트 내보내기 리다이렉트만 허용하고 로그인·외부 호스트 전환은 차단한다."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        parsed = urllib.parse.urlparse(str(newurl or ""))
+        host = (parsed.hostname or "").lower()
+        allowed = parsed.scheme.lower() == "https" and (
+            host == "docs.google.com" or host.endswith(".googleusercontent.com")
+        )
+        if not allowed:
+            raise urllib.error.HTTPError(
+                req.full_url,
+                403,
+                "구글 스프레드시트 공개 권한 필요 ('링크가 있는 모든 사용자: 뷰어')",
+                headers,
+                fp,
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_SHEETS_OPENER = urllib.request.build_opener(_GoogleSheetsRedirectHandler())
+
+
 def _default_fetcher(url: str, headers: dict[str, str], timeout: float) -> str:
     if safe_http_url(url) is None:
         raise ValueError("허용되지 않은 URL 스킴입니다.")
@@ -280,8 +312,381 @@ def _default_fetcher(url: str, headers: dict[str, str], timeout: float) -> str:
         return resp.read(MAX_RESPONSE_BYTES).decode("utf-8")
 
 
+def _default_sheets_fetcher(url: str, timeout: float) -> bytes:
+    if safe_http_url(url) is None:
+        raise ValueError("허용되지 않은 URL 스킴입니다.")
+    req = urllib.request.Request(url, headers={"User-Agent": "LG-HouseTwin/1.0"})
+    with _SHEETS_OPENER.open(req, timeout=timeout) as resp:  # noqa: S310
+        raw = resp.read(MAX_RESPONSE_BYTES + 1)
+        if len(raw) > MAX_RESPONSE_BYTES:
+            raise ValueError("스프레드시트 응답 크기가 허용 한도를 초과했습니다.")
+        return raw
+
+
+def _xlsx_col_index(cell_ref: str) -> int:
+    idx = 0
+    for ch in cell_ref:
+        if ch.isalpha():
+            idx = idx * 26 + (ord(ch.upper()) - 64)
+        else:
+            break
+    return max(0, idx - 1)
+
+
+def parse_xlsx_sheets(raw: bytes) -> dict[str, list[list[str]]]:
+    """Google Sheets `export?format=xlsx` 바이트를 외부 라이브러리 없이 탭별 2차원 문자열 배열로 파싱한다."""
+    ns = {"m": _XLSX_NS_MAIN}
+    t_tag = f"{{{_XLSX_NS_MAIN}}}t"
+    r_id_attr = f"{{{_XLSX_NS_REL}}}id"
+    out: dict[str, list[list[str]]] = {}
+
+    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+        def _read_xml(member: str) -> ET.Element:
+            info = zf.getinfo(member)
+            if info.file_size > MAX_XLSX_XML_BYTES:
+                raise ValueError("XLSX XML 크기가 허용 한도를 초과했습니다.")
+            return ET.fromstring(zf.read(info))
+
+        sst: list[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            sst_root = _read_xml("xl/sharedStrings.xml")
+            for si in sst_root.findall("m:si", ns):
+                sst.append("".join(el.text or "" for el in si.iter(t_tag)))
+
+        rel_root = _read_xml("xl/_rels/workbook.xml.rels")
+        rels: dict[str, str] = {}
+        for rel in rel_root:
+            rid = rel.attrib.get("Id")
+            target = rel.attrib.get("Target", "")
+            if rid and target:
+                rels[rid] = target
+
+        wb_root = _read_xml("xl/workbook.xml")
+        for sh in wb_root.findall(".//m:sheet", ns):
+            name = sh.attrib.get("name", "")
+            rid = sh.attrib.get(r_id_attr, "")
+            target = rels.get(rid, "").lstrip("/")
+            if not name or not target:
+                continue
+            if not target.startswith("xl/"):
+                target = f"xl/{target}"
+            if target not in zf.namelist():
+                continue
+            s_root = _read_xml(target)
+            rows: list[list[str]] = []
+            for row_el in s_root.findall(".//m:sheetData/m:row", ns):
+                row: list[str] = []
+                next_col = 0
+                for cell in row_el.findall("m:c", ns):
+                    ref = cell.attrib.get("r", "")
+                    ci = _xlsx_col_index(ref) if ref else next_col
+                    next_col = ci + 1
+                    while len(row) <= ci:
+                        row.append("")
+                    ctype = cell.attrib.get("t", "")
+                    v_el = cell.find("m:v", ns)
+                    if ctype == "s" and v_el is not None and v_el.text is not None:
+                        s_idx = int(v_el.text)
+                        val = sst[s_idx] if 0 <= s_idx < len(sst) else ""
+                    elif ctype == "inlineStr":
+                        val = "".join(el.text or "" for el in cell.iter(t_tag))
+                    elif ctype == "b" and v_el is not None and v_el.text is not None:
+                        val = "TRUE" if v_el.text == "1" else "FALSE"
+                    elif v_el is not None and v_el.text is not None:
+                        val = v_el.text
+                    else:
+                        val = ""
+                    row[ci] = val
+                rows.append(row)
+            out[name] = rows
+    return out
+
+
+def _sheet_rows_as_dicts(rows: list[list[str]]) -> list[dict[str, str]]:
+    if not rows:
+        return []
+    headers = [str(h).strip() for h in rows[0]]
+    out: list[dict[str, str]] = []
+    for raw_row in rows[1:]:
+        if not any(str(c).strip() for c in raw_row):
+            continue
+        item: dict[str, str] = {}
+        for idx, hdr in enumerate(headers):
+            if not hdr:
+                continue
+            item[hdr] = str(raw_row[idx]).strip() if idx < len(raw_row) else ""
+        out.append(item)
+    return out
+
+
+def _parse_sheet_num(v: Any) -> Optional[float | int]:
+    s = str(v if v is not None else "").strip().replace(",", "")
+    if not s:
+        return None
+    try:
+        f = float(s)
+    except ValueError:
+        return None
+    if f.is_integer():
+        return int(f)
+    return round(f, 4)
+
+
+def _parse_sheet_int(v: Any) -> Optional[int]:
+    n = _parse_sheet_num(v)
+    return int(round(n)) if n is not None else None
+
+
+def _parse_sheet_date(v: Any) -> Optional[str]:
+    s = str(v if v is not None else "").strip()
+    if not s or s == "상시":
+        return None
+    if len(s) >= 10 and _ISO_DATE_RE.match(s[:10]):
+        return s[:10]
+    n = _parse_sheet_num(s)
+    if n is not None and 30000 <= float(n) <= 70000:
+        return (date(1899, 12, 30) + timedelta(days=int(round(float(n))))).isoformat()
+    return None
+
+
+def _parse_sheet_kst_iso(v: Any) -> Optional[str]:
+    s = str(v if v is not None else "").strip()
+    if not s:
+        return None
+    m = _KST_DISPLAY_RE.match(s)
+    if m:
+        return f"{m.group(1)}T{m.group(2)}+09:00"
+    if _ISO_DATE_RE.match(s[:10]):
+        return s
+    return s
+
+
+def build_snapshot_from_sheets(sheets: dict[str, list[list[str]]]) -> dict[str, Any]:
+    """정규화된 LG_benefit 시트 탭 데이터를 recommender가 사용하는 `schema_version 2` 스냅샷으로 조립한다."""
+    if not isinstance(sheets, dict) or ("혜택_마스터" not in sheets and "상품_카탈로그" not in sheets):
+        raise ValueError("LG_benefit 시트 필수 탭(혜택_마스터/상품_카탈로그)이 없습니다.")
+
+    # 1) 요약_현황
+    summary_map: dict[str, str] = {}
+    for row in _sheet_rows_as_dicts(sheets.get("요약_현황") or []):
+        k = row.get("항목", "")
+        if k:
+            summary_map[k] = row.get("값", "")
+    generated_at = _parse_sheet_kst_iso(summary_map.get("기준시각(KST)"))
+    health_status = (summary_map.get("수집상태") or "ok").strip() or "ok"
+
+    # 2) 상품_카탈로그
+    products_by_code: dict[str, dict[str, Any]] = {}
+    for row in _sheet_rows_as_dicts(sheets.get("상품_카탈로그") or []):
+        norm = normalize_sku(row.get("모델코드"))
+        if not norm:
+            continue
+        products_by_code[norm] = {
+            "model_code": norm,
+            "display_name": row.get("제품명") or norm,
+            "product": row.get("가전분류") or None,
+            "sub_category": row.get("세부분류") or None,
+            "selling_price": _parse_sheet_int(row.get("판매가")),
+            "coupon_amount": _parse_sheet_int(row.get("쿠폰할인")),
+            "card_name": row.get("카드사") or None,
+            "card_rate": _parse_sheet_num(row.get("카드할인율(%)")),
+            "card_discount_amount": _parse_sheet_int(row.get("카드할인액")),
+            "bundle_discount_amount": _parse_sheet_int(row.get("번들할인")),
+            "last_benefit_price": _parse_sheet_int(row.get("최대혜택가")),
+            "model_status": row.get("상태") or None,
+            "url": safe_http_url(row.get("출처_URL")),
+            "flags": {},
+        }
+
+    # 3) 모델_결제혜택 -> product.payment_benefits.rows
+    pb_by_code: dict[str, dict[str, Any]] = {}
+    for row in _sheet_rows_as_dicts(sheets.get("모델_결제혜택") or []):
+        norm = normalize_sku(row.get("모델코드"))
+        if not norm:
+            continue
+        entry = pb_by_code.setdefault(
+            norm,
+            {
+                "display_name": row.get("제품명") or norm,
+                "url": safe_http_url(row.get("출처_URL")),
+                "seen_at": _parse_sheet_kst_iso(row.get("확인시각")),
+                "rows": [],
+            },
+        )
+        entry["rows"].append(
+            {
+                "kind": row.get("종류") or "",
+                "card": row.get("카드·결제수단") or "",
+                "benefit": row.get("혜택") or "",
+                "condition": row.get("조건") or "",
+                "rate": _parse_sheet_num(row.get("할인율(%)")),
+                "cap": _parse_sheet_int(row.get("최대한도")),
+                "min_spend": _parse_sheet_int(row.get("최소결제")),
+                "months": _parse_sheet_int(row.get("무이자개월")) or (row.get("무이자개월") or None),
+            }
+        )
+    for norm, pb in pb_by_code.items():
+        prod = products_by_code.setdefault(
+            norm,
+            {
+                "model_code": norm,
+                "display_name": pb["display_name"],
+                "url": pb["url"],
+                "flags": {},
+            },
+        )
+        prod["payment_benefits"] = {
+            "url": pb["url"],
+            "seen_at": pb["seen_at"],
+            "rows": pb["rows"],
+        }
+
+    # 4) 번들_짝제품
+    bundle_pairs: list[dict[str, Any]] = []
+    for row in _sheet_rows_as_dicts(sheets.get("번들_짝제품") or []):
+        main_m = normalize_sku(row.get("본품_모델코드"))
+        part_m = normalize_sku(row.get("짝_모델코드"))
+        main_p = _parse_sheet_int(row.get("본품_번들가"))
+        part_p = _parse_sheet_int(row.get("짝_번들가"))
+        if not main_m or not part_m or main_p is None or part_p is None:
+            continue
+        bundle_pairs.append(
+            {
+                "url": safe_http_url(row.get("출처_URL")),
+                "main_model": main_m,
+                "main_name": row.get("본품_제품명") or main_m,
+                "main_price": main_p,
+                "main_discount": _parse_sheet_int(row.get("본품_할인")) or 0,
+                "partner_model": part_m,
+                "partner_name": row.get("짝_제품명") or part_m,
+                "partner_price": part_p,
+                "partner_discount": _parse_sheet_int(row.get("짝_할인")) or 0,
+            }
+        )
+
+    # 5) 카드_결제조건 (동일 조건의 카드사들을 하나로 묶는다)
+    cards_grouped: dict[str, dict[tuple[Any, ...], dict[str, Any]]] = {}
+    for row in _sheet_rows_as_dicts(sheets.get("카드_결제조건") or []):
+        bid = row.get("benefit_id", "")
+        if not bid:
+            continue
+        issuer_raw = row.get("카드사", "").strip()
+        issuer_val = "기타" if issuer_raw in ("전체/기타", "") else issuer_raw
+        kind = row.get("할인방식") or None
+        rate_pct = _parse_sheet_num(row.get("할인율(%)"))
+        flat_amount = _parse_sheet_int(row.get("정액할인"))
+        min_spend = _parse_sheet_int(row.get("최소결제"))
+        cap = _parse_sheet_int(row.get("최대한도"))
+        prev_spend = _parse_sheet_int(row.get("전월실적"))
+        months_str = row.get("무이자개월", "")
+        channel = row.get("채널") or None
+        excl = tuple(x.strip() for x in row.get("제외조건", "").split(",") if x.strip())
+        card_name = row.get("혜택명") or ""
+        gkey = (kind, rate_pct, flat_amount, min_spend, cap, prev_spend, months_str, channel, excl, card_name)
+        b_cards = cards_grouped.setdefault(bid, {})
+        if gkey not in b_cards:
+            months_list = [int(x) for x in months_str.split(",") if x.strip().isdigit()] if months_str else []
+            b_cards[gkey] = {
+                "issuers": [],
+                "kind": kind,
+                "rate_pct": rate_pct,
+                "flat_amount": flat_amount,
+                "min_spend": min_spend,
+                "cap": cap,
+                "prev_month_spend": prev_spend,
+                "installment_months": months_list or None,
+                "months": _parse_sheet_int(months_str),
+                "channel": channel,
+                "excludes": list(excl) if excl else None,
+                "card_name": card_name or None,
+            }
+        if issuer_val not in b_cards[gkey]["issuers"]:
+            b_cards[gkey]["issuers"].append(issuer_val)
+
+    # 6) 혜택_대상모델 -> sources[] (MODEL vs CATEGORY/ALL)
+    sources_by_bid: dict[str, list[dict[str, Any]]] = {}
+    target_bucket: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in _sheet_rows_as_dicts(sheets.get("혜택_대상모델") or []):
+        bid = row.get("benefit_id", "")
+        if not bid:
+            continue
+        scope = row.get("매칭범위", "").upper()
+        url = safe_http_url(row.get("출처_URL")) or ""
+        mode = "MODEL" if scope == "MODEL" else "COMMON"
+        bkey = (bid, mode, url)
+        entry = target_bucket.setdefault(bkey, {"url": url or None, "products": [], "models": []})
+        for tok in [x.strip() for x in row.get("대상_가전", "").split(",") if x.strip()]:
+            if tok not in entry["products"]:
+                entry["products"].append(tok)
+        if scope == "MODEL":
+            mcode = normalize_sku(row.get("모델코드"))
+            if mcode and mcode not in entry["models"]:
+                entry["models"].append(mcode)
+    for (bid, _, _), src_entry in target_bucket.items():
+        sources_by_bid.setdefault(bid, []).append(
+            {k: v for k, v in src_entry.items() if k != "models" or v}
+        )
+
+    # 7) 혜택_마스터
+    benefits: list[dict[str, Any]] = []
+    for row in _sheet_rows_as_dicts(sheets.get("혜택_마스터") or []):
+        bid = row.get("benefit_id", "")
+        if not bid:
+            continue
+        master_prods = [x.strip() for x in row.get("대상_가전", "").split(",") if x.strip()]
+        rep_url = safe_http_url(row.get("대표_URL"))
+        srcs = sources_by_bid.get(bid, [])
+        scope_label = row.get("대상_범위", "")
+        if not srcs and scope_label in ("전제품공통", "품목공통"):
+            srcs = [{"url": rep_url, "products": master_prods or (["전 제품"] if scope_label == "전제품공통" else [])}]
+        elif srcs and master_prods:
+            for src in srcs:
+                for mp in master_prods:
+                    if mp not in src["products"]:
+                        src["products"].append(mp)
+
+        p_from = _parse_sheet_date(row.get("시작일"))
+        p_until = _parse_sheet_date(row.get("종료일"))
+        period = {"from": p_from, "until": p_until} if (p_from or p_until) else None
+        cards = [
+            {k: v for k, v in c.items() if v is not None}
+            for c in cards_grouped.get(bid, {}).values()
+        ]
+        conditions = [x.strip() for x in row.get("받는_조건", "").split(" / ") if x.strip()]
+        cautions = [x.strip() for x in row.get("주의사항", "").split(" / ") if x.strip()]
+        channels = [x.strip() for x in row.get("채널", "").split(",") if x.strip()]
+
+        b_obj: dict[str, Any] = {
+            "id": bid,
+            "title": row.get("제목") or bid,
+            "category": row.get("분류") or None,
+            "channels": channels,
+            "period": period,
+            "max_amount": _parse_sheet_int(row.get("최대_금액")),
+            "max_rate_pct": _parse_sheet_num(row.get("최대_할인율(%)")),
+            "summary": row.get("요약") or None,
+            "cards": cards,
+            "conditions": conditions,
+            "cautions": cautions,
+            "stacking": row.get("중복_규칙") or None,
+            "self_verified": row.get("자체검증", "").upper() == "Y",
+            "sources": srcs,
+            "checked_at": _parse_sheet_kst_iso(row.get("최종_확인시각")),
+        }
+        benefits.append(b_obj)
+
+    return {
+        "schema_version": 2,
+        "generated_at": generated_at,
+        "health": {"status": health_status, "checked_at": generated_at},
+        "benefits": benefits,
+        "bundle_pairs": bundle_pairs,
+        "products": list(products_by_code.values()),
+    }
+
+
 class LgbClient:
-    """LG_benefits n8n 웹훅(`GET /webhook/lgb-benefits?include=products,models`) 클라이언트."""
+    """LG_benefits(Google Sheets 공개 읽기 또는 n8n 웹훅 API) 데이터 클라이언트."""
 
     def __init__(
         self,
@@ -292,13 +697,19 @@ class LgbClient:
         negative_ttl_s: Optional[float] = None,
         fetcher: Optional[Callable[[str, dict[str, str], float], str]] = None,
         clock: Optional[Callable[[], float]] = None,
+        source: Optional[str] = None,
+        sheets_id: Optional[str] = None,
+        sheets_fetcher: Optional[Callable[[str, float], bytes]] = None,
     ) -> None:
         self._base_url = base_url
         self._api_key = api_key
         self._timeout_s = timeout_s
         self._cache_ttl_s = cache_ttl_s
         self._negative_ttl_s = negative_ttl_s
+        self._source = source
+        self._sheets_id = sheets_id
         self.fetcher = fetcher or _default_fetcher
+        self.sheets_fetcher = sheets_fetcher or _default_sheets_fetcher
         self.clock = clock or time.monotonic
         self._lock = threading.Lock()
         self._fetch_lock = threading.Lock()
@@ -307,35 +718,58 @@ class LgbClient:
         self._last_fail_at: Optional[float] = None
         self._last_fail_note: Optional[str] = None
 
-    def _cfg(self) -> tuple[str, str, float, float, float]:
+    def _cfg(self) -> tuple[str, str, str, str, float, float, float]:
+        env_sheets_id = os.getenv("LGB_SHEETS_ID", "").strip()
+        sheets_id = (self._sheets_id if self._sheets_id is not None else env_sheets_id).strip()
+        if self._source is not None:
+            source = self._source.strip().lower()
+        elif self._sheets_id is not None:
+            source = "sheets"
+        elif self._base_url is not None or self._api_key is not None:
+            source = "api"
+        else:
+            env_source = os.getenv("LGB_SOURCE", "").strip().lower()
+            source = env_source or ("sheets" if sheets_id else "api")
         base = (self._base_url if self._base_url is not None else os.getenv("LGB_API_BASE_URL", "http://127.0.0.1:5678")).strip()
         key = (self._api_key if self._api_key is not None else os.getenv("LGB_API_KEY", "")).strip()
-        timeout = float(self._timeout_s if self._timeout_s is not None else os.getenv("LGB_TIMEOUT_S", "5"))
+        timeout = float(self._timeout_s if self._timeout_s is not None else os.getenv("LGB_TIMEOUT_S", "15"))
         ttl = float(self._cache_ttl_s if self._cache_ttl_s is not None else os.getenv("LGB_CACHE_TTL_S", "600"))
         neg_ttl = float(self._negative_ttl_s if self._negative_ttl_s is not None else os.getenv("LGB_NEGATIVE_TTL_S", "15"))
-        return base, key, timeout, ttl, neg_ttl
+        return source, sheets_id, base, key, timeout, ttl, neg_ttl
 
     def get_snapshot(self, force: bool = False) -> tuple[Optional[dict[str, Any]], bool, Optional[str]]:
         """`(snapshot, fallback_used, error_note)` 반환. 절대 api_key를 에러 문구에 넣지 않는다."""
-        base, key, timeout, ttl, neg_ttl = self._cfg()
+        source, sheets_id, base, key, timeout, ttl, neg_ttl = self._cfg()
         with self._lock:
             now_t = self.clock()
             if not force and self._cache is not None and (now_t - self._cached_at) < ttl:
                 return self._cache, False, None
 
-        if not base or not key:
-            with self._lock:
-                if self._cache is not None:
-                    return self._cache, True, "LG_benefits API 설정이 비어 있어 이전 캐시를 사용합니다."
-            return None, True, "LG_benefits API 연동 설정(LGB_API_KEY)이 필요합니다."
+        if source == "sheets":
+            if not sheets_id:
+                with self._lock:
+                    if self._cache is not None:
+                        return self._cache, True, "Google Sheets ID가 비어 있어 이전 캐시를 사용합니다."
+                return None, True, "Google Sheets 연동 설정(LGB_SHEETS_ID)이 필요합니다."
+            if not _VALID_SHEET_ID_RE.match(sheets_id):
+                with self._lock:
+                    if self._cache is not None:
+                        return self._cache, True, "Google Sheets ID 형식이 올바르지 않습니다."
+                return None, True, "Google Sheets ID 형식이 올바르지 않습니다."
+            url = f"https://docs.google.com/spreadsheets/d/{sheets_id}/export?format=xlsx"
+        else:
+            if not base or not key:
+                with self._lock:
+                    if self._cache is not None:
+                        return self._cache, True, "LG_benefits API 설정이 비어 있어 이전 캐시를 사용합니다."
+                return None, True, "LG_benefits API 연동 설정(LGB_API_KEY)이 필요합니다."
+            if safe_http_url(base) is None:
+                with self._lock:
+                    if self._cache is not None:
+                        return self._cache, True, "LG_benefits API URL 형식이 올바르지 않습니다."
+                return None, True, "LG_benefits API URL 형식이 올바르지 않습니다."
+            url = f"{base.rstrip('/')}/webhook/lgb-benefits?include=products,models"
 
-        if safe_http_url(base) is None:
-            with self._lock:
-                if self._cache is not None:
-                    return self._cache, True, "LG_benefits API URL 형식이 올바르지 않습니다."
-            return None, True, "LG_benefits API URL 형식이 올바르지 않습니다."
-
-        url = f"{base.rstrip('/')}/webhook/lgb-benefits?include=products,models"
         with self._fetch_lock:
             with self._lock:
                 now_t = self.clock()
@@ -352,18 +786,35 @@ class LgbClient:
                     return None, True, self._last_fail_note
 
             try:
-                raw = self.fetcher(url, {"X-LGB-Key": key, "Accept": "application/json"}, timeout)
-                data = json.loads(raw)
+                if source == "sheets":
+                    raw_bytes = self.sheets_fetcher(url, timeout)
+                    data = build_snapshot_from_sheets(parse_xlsx_sheets(raw_bytes))
+                else:
+                    raw = self.fetcher(url, {"X-LGB-Key": key, "Accept": "application/json"}, timeout)
+                    data = json.loads(raw)
                 if not isinstance(data, dict) or "benefits" not in data:
                     raise ValueError("응답 형식이 올바르지 않습니다.")
             except UnicodeEncodeError:
                 note = "LG_benefits API 키(LGB_API_KEY) 형식이 올바르지 않습니다."
             except urllib.error.HTTPError as e:
-                note = f"LG_benefits API 오류 (HTTP {e.code})"
+                if source == "sheets" and e.code in (401, 403):
+                    note = f"구글 스프레드시트 공개 권한이 필요합니다 ('링크가 있는 모든 사용자: 뷰어', HTTP {e.code})"
+                elif source == "sheets":
+                    note = f"구글 스프레드시트 조회 오류 (HTTP {e.code})"
+                else:
+                    note = f"LG_benefits API 오류 (HTTP {e.code})"
             except (urllib.error.URLError, TimeoutError, OSError):
-                note = "LG_benefits API 연결 시간 초과 또는 네트워크 오류"
-            except (ValueError, json.JSONDecodeError):
-                note = "LG_benefits API 응답 파싱 실패"
+                note = (
+                    "구글 스프레드시트 연결 시간 초과 또는 네트워크 오류"
+                    if source == "sheets"
+                    else "LG_benefits API 연결 시간 초과 또는 네트워크 오류"
+                )
+            except (ValueError, json.JSONDecodeError, zipfile.BadZipFile, ET.ParseError, KeyError):
+                note = (
+                    "구글 스프레드시트 데이터 파싱 실패"
+                    if source == "sheets"
+                    else "LG_benefits API 응답 파싱 실패"
+                )
             else:
                 with self._lock:
                     self._cache = data
