@@ -25,6 +25,7 @@ SLOT_OF_CAT = {"refrigerator": "fridges", "kimchi_refrigerator": "fridges", "fre
                "dishwasher": "dishwasher", "cooktop": "cooktop"}
 SLOT_KO = {"fridges": "냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
 MAX_FRIDGES = 3
+MAX_PLAN_ATTEMPTS = 128  # 전체안 우선, 남는 범위에서 부분안. 선택 조합 탐색이 끝없이 늘지 않게 한다.
 ZONE_TOUCH_M = 0.3   # 주방 영역 테두리에서 이만큼 안이면 그 벽이 영역에 닿았다고 본다
 
 
@@ -139,7 +140,11 @@ class PlanMixin:
             sides = ("l", "r") if "tall" in roles else (None,)
             return [{"layout": "straight", "scope": "wall", "walls": [{"wall_id": wall_id, "roles": roles, "tall_side": s}]} for s in sides]
         seen, out = set(), []
-        for spec in self._layout_specs(room, self._free_copy(p0, walls)):
+        # 1800mm 휴리스틱으로 제외된 벽도 실제 선택 제품·싱크 구성으로 검사한다.
+        # 공식 제품 치수·문/장애물·설치 조건은 _try_spec에서 그대로 검사한다.
+        compact = [{"layout": "straight", "walls": [{"wall_id": wall_id,
+                    "roles": self._roles(apps, sink=True), "tall_side": side}]} for side in ("l", "r")]
+        for spec in self._layout_specs(room, self._free_copy(p0, walls)) + compact:
             ws = [w["wall_id"] for w in spec["walls"]]
             if wall_id not in ws or not set(ws) <= set(walls):
                 continue
@@ -159,7 +164,7 @@ class PlanMixin:
             return None, res["blocking"][0]
         return {"res": res, "q": q, "spec": spec}, None
 
-    def _plan_partial(self, room, p0: dict, spec: dict, apps: dict, err: str | None) -> list[tuple[dict, dict, list[dict]]]:
+    def _plan_partial(self, room, p0: dict, spec: dict, apps: dict, err: str | None, try_plan=None) -> list[tuple[dict, dict, list[dict]]]:
         """다 못 넣는 배치안: 가장 적게 빼고 들어가는 조합들 (하나 빼기 → 둘 빼기 …). 빠진 모델과 까닭을 적는다.
         가전이 하나도 안 남는 조합은 만들지 않는다. 몰래 빼지 않도록 이 안은 partial로만 돌려준다."""
         keys = self._app_skus(apps)
@@ -172,7 +177,7 @@ class PlanMixin:
                         a["fridges"].pop(int(k[len("fridge"):]) - 1)
                     else:
                         a[k] = None
-                got, _ = self._plan_try(room, p0, self._fit_roles(copy.deepcopy(spec), a), a)
+                got, _ = (try_plan or self._plan_try)(room, p0, self._fit_roles(copy.deepcopy(spec), a), a)
                 if got:
                     why = f"함께 놓을 자리가 모자라요. {err}" if err else "함께 놓을 자리가 모자라요"
                     out.append((got, a, [{"sku": sku, "why": why} for k, sku in keys if k in gone]))
@@ -186,17 +191,34 @@ class PlanMixin:
         apps, not_placed = self._plan_apps(skus)
         walls, how = self._kitchen_walls(room, p0, wall_id) if scope == "kitchen" else ([wall_id], "wall")
         existing = self._wall_existing(p0)
-        specs = self._plan_specs(room, p0, scope, wall_id, apps, walls)
-        full, partial, why = [], [], {}
+        specs = self._plan_specs(room, p0, scope, wall_id, apps, walls) if self._app_skus(apps) else []
+        full, partial, why, failed = [], [], {}, []
+        attempts = 0
+
+        def try_plan(*args):
+            nonlocal attempts
+            if attempts >= MAX_PLAN_ATTEMPTS:
+                return None, "선택한 조합의 추가 배치 검토가 필요해요"
+            attempts += 1
+            return self._plan_try(*args)
+
         for spec in specs:
-            got, err = self._plan_try(room, p0, spec, apps)
+            got, err = try_plan(room, p0, spec, apps)
             if got:
                 full.append(self._plan_cand(room, got, apps, [], existing, wall_id))
                 continue
             why.setdefault(spec["layout"], err)
-            for got2, a2, un in self._plan_partial(room, p0, spec, apps, err):
-                partial.append(self._plan_cand(room, got2, a2, un, existing, wall_id))
+            failed.append((spec, err))
         full, partial, work, blocked = self._plan_home(room, p0, full, partial, why)
+        # 전체 배치가 가능한데도 모든 제품 제외 조합을 계산하지 않는다.
+        if not full:
+            for spec, err in failed:
+                if attempts >= MAX_PLAN_ATTEMPTS:
+                    break
+                for got2, a2, un in self._plan_partial(room, p0, spec, apps, err, try_plan):
+                    partial.append(self._plan_cand(room, got2, a2, un, existing, wall_id))
+            _, partial, _, blocked_part = self._plan_home(room, p0, [], partial, why)
+            blocked += blocked_part
         top = max((c["_m"]["storage_l"] for c in full + partial + work), default=0)
         for c in full + partial + work:
             c["score"] = score(c["_m"], {"storage_l": top})
@@ -204,7 +226,7 @@ class PlanMixin:
         part = pick(partial, n=2)
         note = None
         if not chosen:
-            names = ", ".join(self._plan_name(s) for _, s in self._app_skus(apps))
+            names = ", ".join(self._plan_name(s) for _, s in self._app_skus(apps)) or ", ".join(skus)
             first = next((v for v in why.values() if v), None)
             note = (f"고른 가전({names})을 이 {'벽' if scope == 'wall' else '주방'}에 한꺼번에 놓을 자리가 없어요"
                     + (f". {first}" if first else "") + ". 벽·범위·가전 선택을 바꿔 보세요"
@@ -213,9 +235,22 @@ class PlanMixin:
             note = "이 공간에서 서로 다른 배치안은 이것뿐이에요. 억지로 더 만들지 않았어요"
         if work:
             note = (note + ". " if note else "") + f"기존 연결점을 그대로 쓴다고 하셔서, 공사가 필요한 안 {len(work)}개는 기본 추천에서 뺐어요"
+        adjustments = []
+        if (not chosen and not part and not work) or not_placed:
+            adjustments.append({
+                "id": "adjustment-review", "kind": "adjustment", "layout_ko": "선택한 가전 유지 · 조건 조정안",
+                "wall_id": wall_id, "requested_skus": list(dict.fromkeys(skus)), "spec": None,
+                "can_preview": False, "can_apply": False,
+                "blocking": list(dict.fromkeys([x["why"] for x in not_placed] + [v for v in why.values() if v]))
+                    or ["현재 공간과 선택한 조합의 추가 확인이 필요해요"],
+                "actions": ["벽의 유효 길이·문과 앞쪽 장애물을 확인해 주세요",
+                            "다른 벽·주방 전체 범위 또는 제품 조합을 비교해 주세요",
+                            "가구·설비 수정이 필요한지 확인한 뒤 다시 계산해 주세요"],
+            })
         return {"scope": scope, "wall_id": wall_id, "walls_allowed": walls, "walls_from": how, "apps": apps,
                 "not_placed": not_placed, "candidates": [self._plan_out(c) for c in chosen],
                 "partial": [self._plan_out(c) for c in part], "tried": len(specs), "note": note,
+                "attempts": attempts, "search_limited": attempts >= MAX_PLAN_ATTEMPTS, "adjustments": adjustments,
                 "work_plans": [self._plan_out(c) for c in pick(work, n=2)], "blocked_by_owned": blocked,
                 "excluded": [{"layout": k, "layout_ko": LAYOUT_KO[k], "why": v} for k, v in why.items()
                              if v and k not in {c["layout"] for c in chosen}]}

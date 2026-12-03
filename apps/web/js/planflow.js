@@ -14,10 +14,10 @@ const ROLE_KO = { tall: "냉장고장", sink: "싱크대", dishwasher: "식기�
 
 /** 새 흐름 상태. 가전 목록(skus)은 범위·벽을 바꿔도 남는다 */
 export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정 가전 {skus, cat}
-  return { scope: null, wall_id: null, skus: [...(pre.skus || [])], cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null };
+  return { scope: null, wall_id: null, skus: [...(pre.skus || [])], cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null, requestSeq: 0 };
 }
 
-const reset = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; };
+const reset = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.requestSeq = (fs.requestSeq || 0) + 1; };
 /** 범위·벽을 바꾸면 배치안만 지운다 (고른 가전은 그대로) */
 export function setScope(fs, scope) {
   if (fs.scope === scope) return false;
@@ -44,22 +44,25 @@ export function planRequest(fs) {
   return { scope: fs.scope, wall_id: fs.wall_id, skus: [...fs.skus] };
 }
 export const runLabel = (scope) => (scope === "wall" ? "이 벽 배치안 보기" : "주방 전체 배치안 보기");
+export const samePlanRequest = (fs, req) => fs.scope === req.scope && fs.wall_id === req.wall_id
+  && JSON.stringify(fs.skus) === JSON.stringify(req.skus);
 
 const appsList = (apps) => [...(apps.fridges || []), apps.dishwasher, apps.cooktop].filter((a) => a && a.sku).map((a) => a.sku);
 
 function cardHtml(c, fs, h, partial) {
   const on = fs.previewId === c.id;
+  const previewable = c.can_preview !== false, applicable = c.can_apply !== false;
   const walls = c.walls.map((w) => `벽 ${h.wallNo(w.wall_id)}: ${w.roles.map((r) => ROLE_KO[r]).join("·") || "수납장"}`).join(" / ")
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
-  return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}">
+  return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header><b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
     <ul class="pfl-apps">${appsList(c.apps).map((s) => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ul>
     ${c.unplaced.length ? `<ul class="pfl-un">${c.unplaced.map((u) => `<li><b>${esc(h.nameOf(u.sku))}</b> 빠짐 <small>${esc(u.why)}</small></li>`).join("")}</ul>` : ""}
     ${c.replaces.map((r) => `<p class="pfl-rep">${esc(r.label)}</p>`).join("")}
     ${c.notes.map((n) => `<p class="pfl-note">${esc(n)}</p>`).join("")}
-    ${c.checks.length ? `<details><summary>확인 필요 ${c.checks.length}개</summary><ul class="pfl-checks">${c.checks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : `<p class="pfl-note">확인 필요한 조건이 없어요</p>`}
-    ${on ? `<div class="re-acts"><button class="primary small" data-pf-apply="${esc(c.id)}">${partial ? "일부만 넣은 이 안 적용" : "이 배치안 적용"}</button><button class="ghost small" data-pf-off>미리보기 끄기</button></div>`
-      : `<p class="pfl-tap">누르면 3D로 미리 봐요</p>`}
+    ${c.checks.length ? `<details><summary>확인 필요 ${c.checks.length}개</summary><ul class="pfl-checks">${c.checks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : `<p class="pfl-note">배치 기준을 비교한 안이에요. 실제 설치 조건은 별도 확인해 주세요</p>`}
+    ${on ? `<div class="re-acts">${applicable ? `<button class="primary small" data-pf-apply="${esc(c.id)}">${partial ? "일부만 넣은 이 안 적용" : "이 배치안 적용"}</button>` : '<p class="pfl-note">적용 전 추가 확인이 필요한 배치 초안이에요</p>'}<button class="ghost small" data-pf-off>미리보기 끄기</button></div>`
+      : previewable ? `<p class="pfl-tap">누르면 3D로 미리 봐요</p>` : ""}
   </article>`;
 }
 
@@ -97,12 +100,20 @@ export function plansHtml(fs, h) {
   const ex = !r.candidates.length && r.excluded.length ? `<ul class="pfl-ex">${r.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul>` : "";
   const cards = r.candidates.map((c) => cardHtml(c, fs, h, false)).join("");
   const part = r.partial.length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>일부 가전만 넣은 안 ${r.partial.length}개 <small>고른 가전이 다 들어가지 않아요</small></summary>${r.partial.map((c) => cardHtml(c, fs, h, true)).join("")}</details>` : "";
-  const head = `<p class="pfl-count">배치안 ${r.candidates.length}개${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : ""}` : ""}</p>`;
-  return `${head}${np}${note}${ex}<div class="pfl-cards">${cards}</div>${part}`;
+  const work = (r.work_plans || []).length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>공사 검토안 ${r.work_plans.length}개</summary>${r.work_plans.map(c => cardHtml({ ...c, can_apply: false }, fs, h, false)).join("")}</details>` : "";
+  const adjustments = (r.adjustments || []).map(c => `<article class="pfl-card part" role="group" aria-label="조건 조정안">
+    <header><b>${esc(c.layout_ko)}</b><span class="kit-tag check">배치 위치 미확정 · 조정 필요</span></header>
+    <p>선택한 제품을 유지한 검토안이에요. 실제 배치·설치 가능으로 판정한 결과가 아니에요.</p>
+    <ol class="pfl-apps">${(c.requested_skus || []).map(s => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ol>
+    <ul class="pfl-un">${(c.blocking || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    <ol>${(c.actions || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
+  const head = `<p class="pfl-count">배치안 ${r.candidates.length}개${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : ""}` : ""}</p>`;
+  return `${head}${np}${note}${ex}<div class="pfl-cards">${cards}</div>${part}${work}${adjustments}`;
 }
 
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */
 export function findPlan(fs, id) {
   const r = fs.plans;
-  return (r && [...r.candidates, ...r.partial].find((c) => c.id === id)) || null;
+  const c = (r && [...r.candidates, ...r.partial, ...(r.work_plans || [])].find((c) => c.id === id)) || null;
+  return c && (r.work_plans || []).includes(c) ? { ...c, can_apply: false } : c;
 }
