@@ -200,6 +200,7 @@ def draw_plan(name="a", k=0.075, rotate_deg=0.0, wall="solid", floor=None, water
         xs=sorted({c for side in ("top", "bottom") for row in spec["dims"][side] for c in row}),
         ys=sorted({c for side in ("left", "right") for row in spec["dims"][side] for c in row}),
         values=written,  # 변마다 줄마다 적힌 숫자 (AI가 읽어야 할 것)
+        dims=spec["dims"],  # 변마다 줄마다 눈금 자리 (mm)
         openings=spec["openings"],
     )
     return out.getvalue(), truth
