@@ -1,0 +1,195 @@
+"""전원·급배수 연결 판정 (docs/specs/utility-pins.md).
+
+핀 하나 찍었다고 연결 조건을 통과시키지 않는다. 위치 확인과 연결 조건 확인은 따로 본다.
+신설·이설 후보만 있으면 기존 설비로 보지 않는다. 공식 기준이 모자라면 비율을 만들지 않는다.
+"""
+from recommender import utility as U
+
+AIR = {"sku": "AS-TEST", "category": "air_purifier", "name": "퓨리케어 공기청정기"}
+DW = {"sku": "DUE6BGE", "category": "dishwasher", "name": "식기세척기"}
+COOK = {"sku": "BEI3ANHLE", "category": "cooktop", "name": "인덕션"}
+FRIDGE = {"sku": "F-TEST", "category": "refrigerator", "name": "디오스 냉장고"}
+ICE = {"sku": "F-ICE", "category": "refrigerator", "name": "디오스 얼음정수기 냉장고"}
+WASHER = {"sku": "W-TEST", "category": "washer", "name": "트롬 세탁기"}
+
+AT = {"center_xz": [1.0, 1.0], "yaw_rad": 0.0, "size_m": [0.6, 0.85, 0.6], "wall_id": "w1"}
+
+
+def pin(kind, status="existing", xz=(1.2, 0.8), **kw):
+    return {"pin_id": f"pin_{kind}_{status}", "kind": kind, "status": status, "source": "user", "wall_id": "w1",
+            "xz": list(xz), "height_m": None, "route": None, "conn_checked": False, **kw}
+
+
+def items(r):
+    return {i["code"]: i for i in r["items"]}
+
+
+# ---- 제품마다 필요한 입력만 ----
+def test_air_purifier_needs_power_only():
+    n = U.needs_for(AIR)
+    assert n["needs"] == ["power"]
+    r = U.judge(AIR, AT, [pin("power")])
+    assert all(not c.startswith(("water", "drain", "hose")) for c in items(r))
+
+
+def test_dishwasher_needs_power_water_drain_and_hose():
+    n = U.needs_for(DW)
+    assert n["needs"] == ["power", "water", "drain"]
+    assert n["hose"] is True
+
+
+def test_plain_fridge_power_only_but_ice_water_fridge_needs_water():
+    assert U.needs_for(FRIDGE)["needs"] == ["power"]
+    assert U.needs_for(ICE)["needs"] == ["power", "water"]
+
+
+def test_washer_needs_water_and_drain():
+    assert U.needs_for(WASHER)["needs"] == ["power", "water", "drain"]
+
+
+# ---- 위치 상태 ----
+def test_confirmed_existing_outlet_location_met_but_condition_not_without_check():
+    it = items(U.judge(AIR, AT, [pin("power")]))
+    assert it["power_loc"]["status"] == "met"
+    assert it["power_cond"]["status"] == "site"   # 핀 하나 찍었다고 연결 조건은 통과하지 않는다
+
+
+def test_condition_met_only_after_user_checks_it():
+    it = items(U.judge(AIR, AT, [pin("power", conn_checked=True)]))
+    assert it["power_cond"]["status"] == "met"
+
+
+def test_estimated_outlet_needs_site_check():
+    it = items(U.judge(AIR, AT, [pin("power", status="estimated")]))
+    assert it["power_loc"]["status"] == "site"
+
+
+def test_new_candidate_alone_is_not_existing_and_needs_work():
+    r = U.judge(AIR, AT, [pin("power", status="candidate", conn_checked=True)])
+    it = items(r)
+    assert it["power_loc"]["status"] == "unmet"
+    assert it["power_cond"]["status"] == "unmet"
+    assert r["plan_kind"] == "work"
+    assert "add_outlet" in r["work"]
+
+
+def test_no_pin_is_unknown_not_pass():
+    r = U.judge(AIR, AT, [])
+    assert items(r)["power_loc"]["status"] == "site"
+    assert r["plan_kind"] == "unknown"
+
+
+def test_far_pin_is_not_used_for_this_product():
+    it = items(U.judge(AIR, AT, [pin("power", xz=(5.0, 5.0))]))
+    assert it["power_loc"]["status"] == "site"
+
+
+def test_explicit_link_overrides_distance():
+    it = items(U.judge(AIR, {**AT, "placement_id": "pl_1"}, [pin("power", xz=(5.0, 5.0), for_id="pl_1")]))
+    assert it["power_loc"]["status"] == "met"
+
+
+def test_existing_preferred_over_candidate_when_both_near():
+    r = U.judge(AIR, AT, [pin("power", status="candidate"), pin("power")])
+    assert items(r)["power_loc"]["status"] == "met"
+    assert r["plan_kind"] == "existing"
+
+
+# ---- 개수 집계 ----
+def test_complete_list_counts_items():
+    r = U.judge(AIR, AT, [pin("power", conn_checked=True)])
+    assert r["complete"] is True
+    assert r["summary"] == "필수 2항목 중 2항목 확인 완료"
+
+
+def test_partial_count_and_unmet_reason():
+    r = U.judge(AIR, AT, [pin("power", status="candidate")])
+    assert r["summary"] == "필수 2항목 중 0항목 확인 완료"
+    assert any(i["status"] == "unmet" and i["why"] for i in r["items"])
+
+
+def test_na_excluded_from_count():
+    r = U.summarize([{"code": "a", "status": "met"}, {"code": "b", "status": "na"}, {"code": "c", "status": "site"}], complete=True)
+    assert r == "필수 2항목 중 1항목 확인 완료"
+
+
+def test_incomplete_official_list_shows_no_ratio():
+    r = U.judge(COOK, AT, [pin("power", conn_checked=True)])
+    assert r["complete"] is False
+    assert r["summary"] == "공식 기준 추가 확인 필요"
+    assert "항목 중" not in r["summary"]
+    assert r["missing"]  # 무엇이 없는지 적는다
+
+
+def test_cooktop_condition_never_met_without_official_circuit_value():
+    it = items(U.judge(COOK, AT, [pin("power", conn_checked=True)]))
+    assert it["power_cond"]["status"] == "site"
+
+
+def test_cooktop_new_candidate_outlet_does_not_pass_power():
+    it = items(U.judge(COOK, AT, [pin("power", status="candidate", conn_checked=True)]))
+    assert it["power_loc"]["status"] == "unmet"
+    assert it["power_cond"]["status"] != "met"
+
+
+# ---- 식기세척기 호스 ----
+def test_dishwasher_hose_never_passes_by_straight_distance():
+    pins = [pin("power", conn_checked=True), pin("water", xz=(1.1, 1.0)), pin("drain", xz=(1.1, 1.0))]
+    it = items(U.judge(DW, AT, pins))
+    assert it["hose_water"]["status"] == "site"
+    assert it["hose_drain"]["status"] == "site"
+
+
+def test_dishwasher_hose_route_without_official_length_stays_site():
+    pins = [pin("water", route={"length_m": 1.2}), pin("drain", route={"length_m": 1.0})]
+    it = items(U.judge(DW, AT, pins))
+    assert it["hose_drain"]["status"] == "site"
+    assert "공식" in it["hose_drain"]["why"]
+
+
+def test_dishwasher_existing_vs_work_plans():
+    ex = U.judge(DW, AT, [pin("power"), pin("water"), pin("drain")])
+    assert ex["plan_kind"] == "existing"
+    wk = U.judge(DW, AT, [pin("power"), pin("water", status="candidate"), pin("drain")])
+    assert wk["plan_kind"] == "work"
+    assert "move_plumbing" in wk["work"]
+
+
+def test_relocation_candidate_reports_relocate():
+    wk = U.judge(DW, AT, [pin("power"), pin("water", status="candidate", from_pin="pin_x"), pin("drain")])
+    assert "relocate_plumbing" in wk["work"]
+
+
+# ---- 한 줄 요약 ----
+def test_headline_separates_space_and_utility():
+    r = U.judge(DW, AT, [pin("power", conn_checked=True)])
+    # 식기세척기는 공식 전원 기준도 모자라서 전원도 '확인 필요'로 남는다
+    assert U.headline("fit", r) == "공간 배치 가능 · 전원·급배수 확인 필요"
+    r2 = U.judge(WASHER, AT, [])
+    assert "급배수 확인 필요" in U.headline("fit", r2)
+    assert U.headline("no_fit", r).startswith("공간 배치 어려움")
+
+
+def test_headline_power_only():
+    r = U.judge(AIR, AT, [])
+    assert U.headline("fit", r) == "공간 배치 가능 · 전원 확인 필요"
+
+
+def test_headline_all_confirmed():
+    r = U.judge(AIR, AT, [pin("power", conn_checked=True)])
+    assert U.headline("fit", r) == "공간 배치 가능 · 연결 조건 확인 완료"
+
+
+def test_headline_work():
+    r = U.judge(AIR, AT, [pin("power", status="candidate")])
+    assert U.headline("fit", r) == "공간 배치 가능 · 콘센트 공사 필요"
+
+
+# ---- 사용자 조건 ----
+def test_work_plan_hidden_by_default_when_user_keeps_existing():
+    r = U.judge(AIR, AT, [pin("power", status="candidate")])
+    assert U.default_hidden(r, {"utility": "existing"}) is True
+    assert U.default_hidden(r, {"utility": "consider"}) is False
+    assert U.default_hidden(r, {"utility": "unknown"}) is False
+    ex = U.judge(AIR, AT, [pin("power")])
+    assert U.default_hidden(ex, {"utility": "existing"}) is False

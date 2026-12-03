@@ -196,8 +196,9 @@ class PlanMixin:
             why.setdefault(spec["layout"], err)
             for got2, a2, un in self._plan_partial(room, p0, spec, apps, err):
                 partial.append(self._plan_cand(room, got2, a2, un, existing, wall_id))
-        top = max((c["_m"]["storage_l"] for c in full + partial), default=0)
-        for c in full + partial:
+        full, partial, work, blocked = self._plan_home(room, p0, full, partial, why)
+        top = max((c["_m"]["storage_l"] for c in full + partial + work), default=0)
+        for c in full + partial + work:
             c["score"] = score(c["_m"], {"storage_l": top})
         chosen = self._plan_pick(full)
         part = pick(partial, n=2)
@@ -210,11 +211,31 @@ class PlanMixin:
                     + (". 일부만 넣은 안은 아래에 따로 있어요" if part else ""))
         elif len(chosen) < 3:
             note = "이 공간에서 서로 다른 배치안은 이것뿐이에요. 억지로 더 만들지 않았어요"
+        if work:
+            note = (note + ". " if note else "") + f"기존 연결점을 그대로 쓴다고 하셔서, 공사가 필요한 안 {len(work)}개는 기본 추천에서 뺐어요"
         return {"scope": scope, "wall_id": wall_id, "walls_allowed": walls, "walls_from": how, "apps": apps,
                 "not_placed": not_placed, "candidates": [self._plan_out(c) for c in chosen],
                 "partial": [self._plan_out(c) for c in part], "tried": len(specs), "note": note,
+                "work_plans": [self._plan_out(c) for c in pick(work, n=2)], "blocked_by_owned": blocked,
                 "excluded": [{"layout": k, "layout_ko": LAYOUT_KO[k], "why": v} for k, v in why.items()
                              if v and k not in {c["layout"] for c in chosen}]}
+
+    def _plan_home(self, room, p0: dict, full: list[dict], partial: list[dict], why: dict):
+        """우리 집 정보로 배치안을 나눈다: 설비 활용안/공사 검토안 문구, 유지 가전과 겹치는 안은 빼고,
+        '기존 연결점 그대로'를 고른 집은 공사가 필요한 안을 기본 추천(candidates)에서 뺀다 (work_plans로 따로)."""
+        keep_full, keep_part, work, blocked = [], [], [], 0
+        for group, out in ((full, keep_full), (partial, keep_part)):
+            for c in group:
+                notes, hidden, hit = self._plan_home_notes(room, p0, c)
+                c["notes"] = c["notes"] + notes
+                if hit:
+                    blocked += 1
+                    why.setdefault(c["layout"], "현재 위치를 유지하는 기존 가전과 겹쳐요")
+                elif hidden and group is full:
+                    work.append(c)
+                else:
+                    out.append(c)
+        return keep_full, keep_part, work, blocked
 
     def _plan_name(self, sku: str) -> str:
         try:

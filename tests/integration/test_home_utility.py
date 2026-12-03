@@ -1,0 +1,330 @@
+"""우리 집 정보(온보딩) · 보유 가전 위치 · 설비 핀 · 설비 판정 (docs/specs/utility-pins.md).
+
+- 온보딩 답은 집마다 scene_state.home.profile에. 공간별로 싱크대 이동 의향과 설비 공사 의향을 따로 저장한다.
+- 예전 집(home 없음)도 열기·저장이 되고, 빠진 값은 '아직 모름'.
+- 보유 가전은 위치를 모르면 자리를 막지 않고 '위치 미확인'. 위치를 찍은 '유지' 가전은 다른 배치가 겹치지 못한다.
+- 설비 핀: 콘센트·급수·배수. 신설·이설 후보는 기존 설비로 승격되지 않는다. 이설 후보를 만들어도 기존 기록은 남는다.
+- 설비 판정은 공간 판정과 따로. 가전·핀을 옮기면 다시 계산된다.
+"""
+import importlib.util
+import math
+from pathlib import Path
+
+import pytest
+from api import main
+from core.service import Service
+from fastapi.testclient import TestClient
+
+_spec = importlib.util.spec_from_file_location("spaces_builtin", Path(__file__).with_name("test_spaces_builtin.py"))
+_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+SPACES = _mod.SPACES
+
+FRIDGE, DW, COOK = "G646MEE021", "DUB61TBE", "BEI3ANHLE"
+
+
+@pytest.fixture
+def env(tmp_path):
+    svc = Service(storage=tmp_path / "st")
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+
+    def home(name="mid"):
+        return svc.create_project_from_plan(b"x", f"{name}.png", name=name, reader=lambda *a, plan=SPACES[name]: plan)["project_id"]
+    yield c, home, svc
+    main.app.dependency_overrides.clear()
+
+
+def get_home(c, pid):
+    r = c.get(f"/api/projects/{pid}/home")
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def wall_point(c, pid, wid, t=0.5, inward=0.35):
+    """벽 wid 위 t 지점에서 방 안쪽으로 inward m 들어온 점과 벽이 바라보는 방향(yaw)."""
+    room = c.get(f"/api/projects/{pid}/room").json()
+    w = next(x for x in room["walls"] if x["wall_id"] == wid)
+    xs = [v for q in room["walls"] for v in (q["start"][0], q["end"][0])]
+    zs = [v for q in room["walls"] for v in (q["start"][1], q["end"][1])]
+    mid = ((min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2)
+    (ax, az), (bx, bz) = w["start"], w["end"]
+    px, pz = ax + (bx - ax) * t, az + (bz - az) * t
+    L = math.hypot(bx - ax, bz - az)
+    nx, nz = -(bz - az) / L, (bx - ax) / L
+    if (mid[0] - px) * nx + (mid[1] - pz) * nz < 0:
+        nx, nz = -nx, -nz
+    return [px + nx * inward, pz + nz * inward], math.atan2(nz, nx)
+
+
+def place(c, pid, sku, at, yaw):
+    r = c.post(f"/api/projects/{pid}/placements", json={"sku": sku, "center_xz": at, "yaw_rad": yaw, "snap": False})
+    assert r.status_code == 200, r.text
+    return r.json()["placement"]
+
+
+def pin(c, pid, **body):
+    r = c.post(f"/api/projects/{pid}/pins", json=body)
+    assert r.status_code == 200, r.text
+    return r.json()["pin"]
+
+
+def check(c, pid):
+    r = c.get(f"/api/projects/{pid}/utility-check")
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def items_of(chk, placement_id):
+    it = next(x for x in chk["products"] if x["placement_id"] == placement_id)
+    return it, {i["code"]: i for i in it["utility"]["items"]}
+
+
+# ---- 1. 온보딩: 공간별 공사 의향 ----
+def test_new_home_asks_onboarding_and_old_home_defaults_to_unknown(env, tmp_path):
+    c, home, svc = env
+    pid = home()
+    h = get_home(c, pid)
+    assert h["pending"] is True
+    assert h["profile"]["spaces"]["kitchen"]["sink"] == "unknown"
+    # 예전 집: home 자체가 없다
+    p = svc.get_project(pid)
+    p["scene_state"].pop("home", None)
+    svc.db.put("project", pid, p)
+    old = get_home(c, pid)
+    assert old["pending"] is False
+    assert old["profile"]["remodel"] == "unknown"
+    assert old["owned"] == [] and old["pins"] == []
+    assert c.get(f"/api/projects/{pid}").status_code == 200
+    assert check(c, pid)["products"] == []
+
+
+def test_sink_keep_with_outlet_work_is_saved_per_space(env):
+    c, home, _ = env
+    pid = home()
+    body = {"people": "2인", "owned": [{"category": "refrigerator"}], "planned": [{"category": "dishwasher", "sku": DW}],
+            "remodel": "partial",
+            "spaces": {"kitchen": {"on": True, "sink": "keep", "utility": "consider"},
+                       "living": {"on": True, "utility": "existing"}}}
+    r = c.put(f"/api/projects/{pid}/home/profile", json=body)
+    assert r.status_code == 200, r.text
+    h = get_home(c, pid)
+    assert h["pending"] is False
+    k = h["profile"]["spaces"]["kitchen"]
+    assert (k["sink"], k["utility"]) == ("keep", "consider")       # 싱크대 유지 + 공사 고려를 같이
+    assert h["profile"]["spaces"]["living"]["utility"] == "existing"
+    assert h["profile"]["spaces"]["veranda"]["on"] is False
+    assert [o["category"] for o in h["owned"]] == ["refrigerator"]
+    assert h["owned"][0]["place"] is None and h["owned"][0]["keep"] is True  # 위치 모름, 기본은 유지
+    # 설계 범위(주방 전체/벽 한 면)를 바꿔도 답은 그대로
+    c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "wall", "wall_id": "w1", "skus": [DW]})
+    c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": [DW]})
+    assert get_home(c, pid)["profile"]["spaces"]["kitchen"] == k
+
+
+def test_profile_rejects_unknown_values(env):
+    c, home, _ = env
+    pid = home()
+    assert c.put(f"/api/projects/{pid}/home/profile", json={"spaces": {"kitchen": {"on": True, "sink": "maybe"}}}).status_code == 422
+    assert c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "spaceship"}]}).status_code == 422
+
+
+def test_skip_onboarding_keeps_unknown(env):
+    c, home, _ = env
+    pid = home()
+    assert c.post(f"/api/projects/{pid}/home/skip").status_code == 200
+    h = get_home(c, pid)
+    assert h["pending"] is False and h["profile"]["spaces"]["kitchen"]["utility"] == "unknown"
+
+
+# ---- 2. 보유 가전 위치 ----
+def _own_fridge(c, pid, keep=True, wid="w1", t=0.5):
+    c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "refrigerator"}]})
+    oid = get_home(c, pid)["owned"][0]["id"]
+    at, yaw = wall_point(c, pid, wid, t, 0.4)
+    r = c.patch(f"/api/projects/{pid}/owned/{oid}", json={"place": {"center_xz": at, "yaw_rad": yaw, "wall_id": wid,
+                                                                  "precision": "exact", "source": "user"}, "keep": keep})
+    assert r.status_code == 200, r.text
+    return r.json()["item"], at, yaw
+
+
+def test_kept_owned_appliance_blocks_overlap_and_movable_does_not(env):
+    c, home, _ = env
+    pid = home()
+    own, at, yaw = _own_fridge(c, pid, keep=True)
+    assert own["dims_known"] is False and own["place"]["center_xz"] == at
+    x = place(c, pid, DW, at, yaw)
+    assert x["verdict"] == "no_fit"
+    assert any(r["code"] == "overlaps_placement" for r in x["reasons"])
+    c.delete(f"/api/projects/{pid}/placements/{x['placement_id']}")
+    c.patch(f"/api/projects/{pid}/owned/{own['id']}", json={"keep": False})
+    y = place(c, pid, DW, at, yaw)
+    assert not any(r["code"] == "overlaps_placement" for r in y["reasons"])
+
+
+def test_owned_place_and_design_place_are_separate_and_survive_reload(env):
+    c, home, svc = env
+    pid = home()
+    own, at, yaw = _own_fridge(c, pid)
+    new_at = [at[0] + 0.5, at[1]]
+    c.patch(f"/api/projects/{pid}/owned/{own['id']}", json={"plan_place": {"center_xz": new_at, "yaw_rad": yaw}})
+    h = get_home(c, pid)
+    assert h["owned"][0]["place"]["center_xz"] == at        # 기존 위치는 그대로
+    assert h["owned"][0]["plan_place"]["center_xz"] == new_at
+    svc2 = Service(storage=svc.root)                          # 새로 열어도 남는다
+    assert svc2.get_project(pid)["scene_state"]["home"]["owned"][0]["place"]["center_xz"] == at
+
+
+def test_approx_owned_position_is_marked_approx(env):
+    c, home, _ = env
+    pid = home()
+    c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "refrigerator"}]})
+    oid = get_home(c, pid)["owned"][0]["id"]
+    at, yaw = wall_point(c, pid, "w2")
+    r = c.patch(f"/api/projects/{pid}/owned/{oid}", json={"place": {"center_xz": at, "yaw_rad": yaw, "precision": "approx",
+                                                                  "approx_label": "냉장고장 왼쪽 칸", "source": "user"}})
+    assert r.json()["item"]["place"]["precision"] == "approx"
+    assert r.json()["item"]["place"]["approx_label"] == "냉장고장 왼쪽 칸"
+
+
+def test_unlocated_owned_kitchen_appliance_warns_plans(env):
+    c, home, _ = env
+    pid = home()
+    c.put(f"/api/projects/{pid}/home/profile", json={"owned": [{"category": "refrigerator"}]})
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": [DW]}).json()
+    for cand in r["candidates"] + r["partial"]:
+        assert any("기존 가전 위치 확인 필요" in n for n in cand["notes"])
+    chk = check(c, pid)
+    assert chk["owned_unlocated"] and chk["owned_unlocated"][0]["category"] == "refrigerator"
+
+
+def test_plans_overlapping_kept_fridge_are_left_out(env):
+    c, home, _ = env
+    pid = home()
+    _own_fridge(c, pid)  # 고른 벽 한가운데에 '유지' 냉장고
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "wall", "wall_id": "w1", "skus": [DW]}).json()
+    assert not r["candidates"]
+    assert r["blocked_by_owned"] or any("겹쳐" in (e["why"] or "") for e in r["excluded"]) or "겹" in (r["note"] or ""), r
+
+
+def test_kept_owned_fridge_is_not_moved_by_kitchen_plan(env):
+    c, home, _ = env
+    pid = home()
+    own, at, _ = _own_fridge(c, pid, wid="w3", t=0.85)
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": [DW, COOK]}).json()
+    cands = r["candidates"] or r["partial"]
+    assert cands, r
+    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cands[0]["spec"], "apps": cands[0]["apps"]})
+    assert res.status_code == 200, res.text
+    h = get_home(c, pid)
+    assert h["owned"][0]["place"]["center_xz"] == at and h["owned"][0]["keep"] is True
+    for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]:
+        if x.get("size_m") and x["sku"] in (DW, COOK):
+            assert x["verdict"] != "no_fit" or not any(q.get("ref") == own["id"] for q in x["reasons"])
+
+
+# ---- 3. 설비 핀 ----
+def test_pins_keep_status_and_source_and_survive_reload(env):
+    c, home, svc = env
+    pid = home()
+    at, _ = wall_point(c, pid, "w1", 0.3, 0.05)
+    a = pin(c, pid, kind="power", status="existing", source="user", xz=at, wall_id="w1", height_m=1.1)
+    b = pin(c, pid, kind="power", status="estimated", source="floorplan", xz=[at[0] + 0.3, at[1]], wall_id="w1")
+    n = pin(c, pid, kind="power", status="candidate", source="user", xz=[at[0] + 0.6, at[1]], wall_id="w1")
+    got = {p["pin_id"]: p for p in Service(storage=svc.root).get_project(pid)["scene_state"]["home"]["pins"]}
+    assert got[a["pin_id"]]["status"] == "existing" and got[a["pin_id"]]["height_m"] == 1.1
+    assert got[b["pin_id"]]["source"] == "floorplan"
+    assert got[n["pin_id"]]["status"] == "candidate" and got[n["pin_id"]]["conn_checked"] is False
+
+
+def test_candidate_cannot_be_promoted_to_existing(env):
+    c, home, _ = env
+    pid = home()
+    at, _ = wall_point(c, pid, "w1")
+    n = pin(c, pid, kind="water", status="candidate", source="user", xz=at)
+    assert c.patch(f"/api/projects/{pid}/pins/{n['pin_id']}", json={"status": "existing"}).status_code == 422
+    assert c.patch(f"/api/projects/{pid}/pins/{n['pin_id']}", json={"status": "estimated"}).status_code == 422
+    est = pin(c, pid, kind="water", status="estimated", source="estimate", xz=at)
+    assert c.patch(f"/api/projects/{pid}/pins/{est['pin_id']}", json={"status": "existing"}).status_code == 422  # 앱 추정은 승격 안 됨
+    mine = pin(c, pid, kind="water", status="estimated", source="floorplan", xz=at)
+    r = c.patch(f"/api/projects/{pid}/pins/{mine['pin_id']}", json={"status": "existing", "confirm": True})
+    assert r.status_code == 200 and r.json()["pin"]["source"] == "user_confirmed"
+
+
+def test_relocation_candidate_keeps_original_pin(env):
+    c, home, _ = env
+    pid = home()
+    at, _ = wall_point(c, pid, "w1")
+    old = pin(c, pid, kind="drain", status="existing", source="user", xz=at)
+    new = pin(c, pid, kind="drain", status="candidate", source="user", xz=[at[0] + 1.0, at[1]], from_pin=old["pin_id"])
+    c.patch(f"/api/projects/{pid}/pins/{new['pin_id']}", json={"xz": [at[0] + 1.5, at[1]]})
+    pins = {p["pin_id"]: p for p in get_home(c, pid)["pins"]}
+    assert pins[old["pin_id"]]["xz"] == at and pins[old["pin_id"]]["status"] == "existing"
+    assert pins[new["pin_id"]]["from_pin"] == old["pin_id"]
+    assert c.delete(f"/api/projects/{pid}/pins/{new['pin_id']}").status_code == 200
+    assert old["pin_id"] in {p["pin_id"] for p in get_home(c, pid)["pins"]}
+
+
+def test_pin_rejects_bad_kind(env):
+    c, home, _ = env
+    pid = home()
+    assert c.post(f"/api/projects/{pid}/pins", json={"kind": "gas", "status": "existing", "source": "user", "xz": [0, 0]}).status_code == 422
+
+
+# ---- 4. 설비 판정 ----
+def test_cooktop_candidate_outlet_does_not_pass_and_air_purifier_shows_outlet_only(env):
+    c, home, svc = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
+    air = next(p.sku for p in svc.catalog.products if p.category == "air_purifier" and not getattr(p, "demo_only", False))
+    a = place(c, pid, air, at, yaw)
+    pin(c, pid, kind="power", status="candidate", source="user", xz=at, conn_checked=True)
+    chk = check(c, pid)
+    it, items = items_of(chk, a["placement_id"])
+    assert set(items) == {"power_loc", "power_cond"}       # 공기청정기는 콘센트만
+    assert items["power_loc"]["status"] == "unmet"
+    assert it["utility"]["plan_kind"] == "work"
+    assert "급배수" not in it["headline"]
+
+
+def test_moving_pin_or_product_recomputes(env):
+    c, home, _ = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.35)
+    x = place(c, pid, DW, at, yaw)
+    for k in ("power", "water", "drain"):
+        pin(c, pid, kind=k, status="existing", source="user", xz=at)
+    it, items = items_of(check(c, pid), x["placement_id"])
+    assert it["utility"]["plan_kind"] == "existing"
+    assert items["hose_drain"]["status"] == "site"          # 직선거리로 통과시키지 않는다
+    assert it["utility"]["summary"] == "공식 기준 추가 확인 필요"
+    far, fyaw = wall_point(c, pid, "w4", 0.5, 0.35)
+    r = c.patch(f"/api/projects/{pid}/placements/{x['placement_id']}", json={"center_xz": far, "yaw_rad": fyaw, "snap": False})
+    assert r.status_code == 200, r.text
+    it2, items2 = items_of(check(c, pid), x["placement_id"])
+    assert items2["water_loc"]["status"] == "site" and it2["utility"]["plan_kind"] == "unknown"
+
+
+def test_dishwasher_plans_split_existing_and_work(env):
+    c, home, _ = env
+    pid = home()
+    c.put(f"/api/projects/{pid}/home/profile", json={"spaces": {"kitchen": {"on": True, "sink": "keep", "utility": "consider"}}})
+    at, _ = wall_point(c, pid, "w1", 0.5, 0.05)
+    for k in ("power", "water", "drain"):
+        pin(c, pid, kind=k, status="existing", source="user", xz=at, wall_id="w1")
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": [DW]}).json()
+    kinds = {n for cand in r["candidates"] + r["partial"] for n in cand["notes"] if n.startswith(("기존 설비 활용안", "별도 공사 검토안", "설비 확인 필요"))}
+    assert kinds, r
+    for cand in r["candidates"]:
+        assert all("성공" not in n and "%" not in n for n in cand["notes"])
+
+
+def test_work_plans_marked_not_default_when_user_keeps_existing(env):
+    c, home, _ = env
+    pid = home()
+    c.put(f"/api/projects/{pid}/home/profile", json={"spaces": {"kitchen": {"on": True, "sink": "keep", "utility": "existing"}}})
+    at, _ = wall_point(c, pid, "w3", 0.5, 0.05)  # 고른 벽(w1)과 먼 벽에만 기존 급배수
+    pin(c, pid, kind="water", status="candidate", source="user", xz=at)
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "wall", "wall_id": "w1", "skus": [DW]}).json()
+    for cand in r["candidates"]:
+        assert all("공사 가능" not in n for n in cand["notes"])

@@ -1527,6 +1527,129 @@ def before_file(pid: str, s: Service = S):
     return FileResponse(s.before_glb(pid), headers={"Cache-Control": "no-store"})
 
 
+# ---- 우리 집 정보 · 보유 가전 · 설비 핀 (docs/specs/utility-pins.md) ----
+class _Strict(BaseModel):
+    model_config = {"extra": "forbid"}
+
+
+class ApplianceIn(_Strict):
+    category: str = Field(min_length=1, max_length=40)
+    sku: Optional[str] = Field(default=None, max_length=40)
+
+
+class SpaceIn(_Strict):
+    on: bool = False
+    sink: Literal["keep", "move", "unknown"] = "unknown"
+    utility: Literal["existing", "consider", "unknown"] = "unknown"
+
+
+class SpacesIn(_Strict):
+    kitchen: Optional[SpaceIn] = None
+    living: Optional[SpaceIn] = None
+    veranda: Optional[SpaceIn] = None
+    other: Optional[SpaceIn] = None
+
+
+class HomeProfileIn(_Strict):
+    people: Literal["1인", "2인", "3인", "4인 이상", "unknown"] = "unknown"
+    owned: Optional[list[ApplianceIn]] = Field(default=None, max_length=30)
+    planned: list[ApplianceIn] = Field(default_factory=list, max_length=30)
+    remodel: Literal["none", "partial", "full", "unknown"] = "unknown"
+    spaces: SpacesIn = Field(default_factory=SpacesIn)
+
+
+XZ = Annotated[list[float], Field(min_length=2, max_length=2)]
+
+
+class OwnedPlaceIn(_Strict):
+    center_xz: XZ
+    yaw_rad: float = 0.0
+    wall_id: Optional[str] = Field(default=None, max_length=40)
+    precision: Literal["exact", "approx"] = "exact"
+    approx_label: Optional[str] = Field(default=None, max_length=40)
+    source: Literal["user", "measured", "floorplan", "scan"] = "user"
+
+
+class PlanPlaceIn(_Strict):
+    center_xz: XZ
+    yaw_rad: float = 0.0
+
+
+class OwnedPatch(_Strict):
+    place: Optional[OwnedPlaceIn] = None
+    plan_place: Optional[PlanPlaceIn] = None
+    keep: Optional[bool] = None
+
+
+class RouteIn(_Strict):
+    length_m: Optional[float] = Field(default=None, gt=0, le=30, description="직접 잰 실제 호스·배관 경로 길이 (m)")
+    note: Optional[str] = Field(default=None, max_length=80)
+
+
+class PinIn(_Strict):
+    kind: Literal["power", "water", "drain"]
+    status: Literal["existing", "estimated", "candidate"]
+    source: Literal["user", "measured", "floorplan", "scan", "estimate"] = "user"
+    xz: XZ
+    wall_id: Optional[str] = Field(default=None, max_length=40)
+    height_m: Optional[float] = Field(default=None, ge=0, le=3)
+    route: Optional[RouteIn] = None
+    conn_checked: bool = False
+    for_id: Optional[str] = Field(default=None, max_length=40)
+    from_pin: Optional[str] = Field(default=None, max_length=40)
+
+
+class PinPatch(_Strict):
+    status: Optional[Literal["existing", "estimated", "candidate"]] = None
+    confirm: bool = False
+    xz: Optional[XZ] = None
+    wall_id: Optional[str] = Field(default=None, max_length=40)
+    height_m: Optional[float] = Field(default=None, ge=0, le=3)
+    route: Optional[RouteIn] = None
+    conn_checked: Optional[bool] = None
+    for_id: Optional[str] = Field(default=None, max_length=40)
+
+
+@app.get("/api/projects/{pid}/home")
+def home_get(pid: str, s: Service = S):
+    return s.get_home(pid)
+
+
+@app.put("/api/projects/{pid}/home/profile")
+def home_profile(pid: str, body: HomeProfileIn, s: Service = S):
+    return s.put_home_profile(pid, body.model_dump(exclude_none=True))
+
+
+@app.post("/api/projects/{pid}/home/skip")
+def home_skip(pid: str, s: Service = S):
+    return s.skip_home(pid)
+
+
+@app.patch("/api/projects/{pid}/owned/{oid}")
+def owned_patch(pid: str, oid: str, body: OwnedPatch, s: Service = S):
+    return s.patch_owned(pid, oid, body.model_dump(exclude_unset=True))
+
+
+@app.post("/api/projects/{pid}/pins")
+def pin_add(pid: str, body: PinIn, s: Service = S):
+    return s.add_pin(pid, body.model_dump())
+
+
+@app.patch("/api/projects/{pid}/pins/{pin_id}")
+def pin_patch(pid: str, pin_id: str, body: PinPatch, s: Service = S):
+    return s.patch_pin(pid, pin_id, body.model_dump(exclude_unset=True))
+
+
+@app.delete("/api/projects/{pid}/pins/{pin_id}")
+def pin_delete(pid: str, pin_id: str, s: Service = S):
+    return s.delete_pin(pid, pin_id)
+
+
+@app.get("/api/projects/{pid}/utility-check")
+def utility_check(pid: str, s: Service = S):
+    return s.utility_check(pid)
+
+
 @app.get("/api/projects/{pid}/install-check")
 def install_check(pid: str, s: Service = S):
     return s.install_check(pid)

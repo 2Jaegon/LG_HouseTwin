@@ -307,6 +307,8 @@ export function makeViewer(el, handlers = {}) {
   scene.add(doorWarnG);
   const hoodCandG = new THREE.Group(); // 후드 후보 (미확정): 놓은 물건이 아니라 점선 상자와 이름표만
   scene.add(hoodCandG);
+  const homeG = new THREE.Group(); // 우리 집 정보: 보유 가전(회색 상자·이름표)과 설비 핀. 3D에서는 보여 주기만 (찍고 옮기는 건 2D)
+  scene.add(homeG);
   // 회전 고리: 고른 물건 둘레 바닥에 고리와 손잡이. 손잡이(또는 고리)를 끌면 커서 쪽으로 돈다 (Planner 5D·Houzz처럼)
   const RING_HEX = 0x6b6f76, RING_ON_HEX = 0x2f3236; // 빨강은 "안 들어감"으로 읽혀서 쓰지 않는다
   const ringMat = new THREE.MeshBasicMaterial({ color: RING_HEX, transparent: true, opacity: 0.55, depthTest: false, depthWrite: false });
@@ -1636,6 +1638,40 @@ export function makeViewer(el, handlers = {}) {
         hoodCandG.add(g);
       }
     },
+    /** 보유 가전·설비 핀 표시. owned: [{center_xz, yaw_rad, size_m, label, keep}], pins: [{xz, height_m, kind, status, label}] */
+    setHomeMarks({ owned = [], pins = [] } = {}) {
+      for (const c of [...homeG.children]) { homeG.remove(c); c.traverse((o) => { o.geometry?.dispose(); if (!o.isSprite) o.material?.dispose(); }); }
+      for (const o of owned) {
+        const [w, h, d] = o.size_m, g = new THREE.Group();
+        const box = new THREE.BoxGeometry(w, h, d);
+        const fill = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: 0xb9b4ac, roughness: 0.8, transparent: true, opacity: o.keep ? 0.85 : 0.45 }));
+        const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: 0x6b655d }));
+        fill.position.y = edge.position.y = h / 2;
+        const tag = textSprite(o.label, { h: 0.1, bg: "rgba(59,54,51,.88)", fg: "#fff" });
+        tag.position.set(0, h + 0.12, 0);
+        g.add(fill, edge, tag);
+        g.position.set(o.center_xz[0], 0, o.center_xz[1]);
+        g.rotation.y = -((o.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+        g.userData.owned = o.id;
+        homeG.add(g);
+      }
+      const COL = { power: 0xc28a00, water: 0x2f6fb3, drain: 0x4d5b66 };
+      for (const p of pins) {
+        const y = p.height_m ?? 0.3, g = new THREE.Group();
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12),
+          new THREE.MeshBasicMaterial({ color: COL[p.kind] || 0x666666, transparent: p.status !== "existing", opacity: p.status === "existing" ? 1 : 0.55 }));
+        ball.position.y = y;
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, y, 6), new THREE.MeshBasicMaterial({ color: 0x6b655d }));
+        stem.position.y = y / 2;
+        const tag = textSprite(p.label, { h: 0.085, bg: p.status === "candidate" ? "rgba(255,255,255,.92)" : "rgba(59,54,51,.88)", fg: p.status === "candidate" ? "#3b3633" : "#fff" });
+        tag.position.y = y + 0.11;
+        g.add(ball, stem, tag);
+        g.position.set(p.xz[0], 0, p.xz[1]);
+        g.userData.pin = p.pin_id;
+        homeG.add(g);
+      }
+    },
+    homeMarks: () => homeG.children.map((g) => g.userData.owned || g.userData.pin),
     /** 지금 그려 둔 후드 후보의 인덕션 id들 (점검용) */
     hoodCandidates: () => hoodCandG.children.map((g) => g.userData.hoodCandidate),
     /** 미리 보기 상자 (pose-check 결과). null이면 지운다. */

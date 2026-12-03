@@ -47,6 +47,7 @@ from .service_cabinet import CabinetMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_groups import GroupMixin
+from .service_home import HomeMixin, new_home
 from .service_kitchen import KitchenMixin
 from .service_life import LifeMixin
 from .service_photoreal import PhotorealMixin
@@ -142,7 +143,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 
 class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AsmEditMixin, ReferenceMixin):
+              AssemblyMixin, LayoutMixin, PlanMixin, AsmEditMixin, ReferenceMixin, HomeMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None):
         self.root = Path(storage or config.storage_dir())
@@ -252,7 +253,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             "project_id": pid, "name": name, "request_id": request_id, "created_at": now(), "status": "scanned",
             "scan": scan,
             "scene": {"glb": None, "png": None, "engine": None},
-            "scene_state": {"materials": {}, "finish": None, "placements": []},
+            "scene_state": {"materials": {}, "finish": None, "placements": [], "home": new_home()},
             "style": {"prompt": None, "reference_image": None, "palette": [], "materials": []},
             "share_token": secrets.token_urlsafe(8), "version": 0,
             # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다
@@ -1186,7 +1187,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         """겹침을 보는 다른 배치. 러그 같은 바닥 깔개는 위에 놓아도 되니 뺀다."""
         skip = self._cab_others_skip(p, exclude)  # 맞춤장과 그 안 가전은 서로 겹쳐도 된다
         return [x for x in p["scene_state"]["placements"]
-                if x.get("placement_id") != exclude and x.get("placement_id") not in skip and x.get("size_m") and not is_flat(x.get("sku"))]
+                if x.get("placement_id") != exclude and x.get("placement_id") not in skip and x.get("size_m") and not is_flat(x.get("sku"))] \
+            + self._owned_obstacles(p, exclude)  # '현재 위치 유지'로 찍은 보유 가전도 막는다
 
     def _gap_others(self, p: dict, exclude: str | None = None) -> list[dict]:
         """틈을 잴 때 보는 다른 배치. 옆 가전이 요구하는 옆 여유(side_mm, LGE.COM 값)를 같이 넘긴다."""

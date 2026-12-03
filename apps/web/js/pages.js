@@ -295,18 +295,18 @@ export async function installCheck(el, pid) {
 // 놓아 본 제품 그대로 방문 설치 상담 신청 (고객 화면 "놓은 제품" 탭)
 export function installRequestBox(el, pid, project, onDone) {
   if (project.install_request_id) {
-    el.innerHTML = `<p class="ok-line">방문 설치 상담을 신청했어요. 신청 번호 <b>${esc(project.install_request_id)}</b></p>
-      <p class="hint-sm">기사가 놓은 제품과 설치 전 확인 목록을 미리 보고 연락드려요.</p>`;
+    el.innerHTML = `<p class="ok-line">방문 설치 상담 요청을 HouseTwin에 남겼어요. 요청 번호 <b>${esc(project.install_request_id)}</b></p>
+      <p class="hint-sm">아직 LG전자 상담 접수와 연결되지 않아서 자동으로 전달되지는 않아요. HouseTwin 기사 화면에서만 볼 수 있으니, 실제 상담은 위 '설치 전 확인 목록'을 복사해 LG전자 고객센터에 알려 주세요.</p>`;
     return;
   }
-  el.innerHTML = `<button class="primary" id="irOpen">이대로 방문 설치 상담 신청</button>
+  el.innerHTML = `<button class="primary" id="irOpen">방문 설치 상담 요청 남기기</button>
     <form id="irForm" hidden>
       <label>이름</label><input name="name" required maxlength="50" autocomplete="name">
       <label>연락처</label><input name="contact" required maxlength="50" inputmode="tel" autocomplete="tel">
       <label>주소</label><input name="address" required maxlength="200" autocomplete="street-address">
       <label>희망 방문 일시 <span class="muted">(선택)</span></label><input name="preferred_at" type="datetime-local">
-      <p class="hint-sm">놓은 제품과 설치 전 확인 목록이 기사에게 함께 전달돼요.</p>
-      <div class="row" style="margin-top:10px"><button class="primary">신청하기</button><button type="button" class="ghost" id="irCancel">닫기</button></div>
+      <p class="hint-sm">놓은 제품과 설치 전 확인 목록이 HouseTwin 기사 화면에 남아요. LG전자 상담 접수로 자동 전달되지는 않아요.</p>
+      <div class="row" style="margin-top:10px"><button class="primary">요청 남기기</button><button type="button" class="ghost" id="irCancel">닫기</button></div>
     </form>`;
   const form = el.querySelector("#irForm"), open = el.querySelector("#irOpen");
   const show = (on) => { form.hidden = !on; open.hidden = on; if (on) form.querySelector("input").focus(); };
@@ -317,7 +317,7 @@ export function installRequestBox(el, pid, project, onDone) {
     const f = Object.fromEntries(new FormData(form));
     if (f.preferred_at) f.preferred_at += ":00+09:00"; else delete f.preferred_at;
     const r = await post(`/api/projects/${pid}/install-request`, f);
-    toast(`신청했어요 (${r.request_id})`);
+    toast(`요청을 남겼어요 (${r.request_id})`);
     form.hidden = true;
     onDone();
   });
