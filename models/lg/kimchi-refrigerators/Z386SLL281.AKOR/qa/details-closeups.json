@@ -1,0 +1,13 @@
+{
+  "sku": "Z386SLL281.AKOR",
+  "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_fresh_filter.png",
+      "sha256": "aa66a0f6ea86921bae5c967cec4f6be3407070e67537b4d7991ab0ee4b0e12f6",
+      "view": "print_fresh_filter"
+    }
+  ]
+}

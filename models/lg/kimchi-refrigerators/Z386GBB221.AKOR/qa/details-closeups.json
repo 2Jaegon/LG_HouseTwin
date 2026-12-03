@@ -1,0 +1,13 @@
+{
+  "sku": "Z386GBB221.AKOR",
+  "asset_sha256": "b989a1c702200faadbe5720a603932b5981fe90675d3f2a2aa2231618d8561f8",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_fresh_filter.png",
+      "sha256": "7894cc76dc5d3dd3be3f62635d21730dcd94d3e3d739946611d1783faad90101",
+      "view": "print_fresh_filter"
+    }
+  ]
+}

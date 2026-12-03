@@ -1,11 +1,11 @@
 {
   "sku": "Z386MEE241.AKOR",
-  "asset_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+  "asset_sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
   "fixed_criteria_source": "qa/frozen-criteria.json",
   "frozen_criteria_sha256": "6346dcc027aa333c557223d808054c5cdbaf95113287b70b4b981a3520577149",
   "denominator_each": 100,
   "scores": {
-    "closed": 90.625,
+    "closed": 93.125,
     "open": 91.25
   },
   "criteria": [
@@ -254,7 +254,7 @@
       "state": "closed",
       "criterion": "조작부 위치",
       "weight": 5.0,
-      "score": 0.5,
+      "score": 1,
       "source_photos": [
         "references/gallery/00_medium-interior01.jpg",
         "references/gallery/01_medium01.jpg",
@@ -272,7 +272,7 @@
         "references/gallery/13_z386mee241.akor_2p.jpg"
       ],
       "official_spec": "references/official-product.json",
-      "review_note": "조작부 위치는 사진에 대응하나 작은 글자/아이콘은 단순 입체 표시이며 인쇄 복제는 생략했다.",
+      "review_note": "공식 사진의 정확 SKU 조작부/내부 인쇄 영역을 원본 PNG로 내장했다. 불필요한 일반 표시는 대체했다. CAD의 인쇄는 Blender 재질로 별도 관리하며 원화 해상도/물리 크기는 미확인이다.",
       "reviewed_render_files": [
         "qa/closed-front.png",
         "qa/closed-side.png",
@@ -947,7 +947,7 @@
         "references/gallery/13_z386mee241.akor_2p.jpg"
       ],
       "official_spec": "references/official-product.json",
-      "review_note": "미세 문자·필터 인쇄·성형 표시와 광학 반사는 단순화했다.",
+      "review_note": "공식 사진의 인쇄67곳을 별도 표면 재질로 반영했다. 원본 픽셀보다 작은 글자를 임의 복원하지 않아 초근접 가독성·인쇄 원화/광학 반사까지 실물 검증하지 않았다.",
       "reviewed_render_files": [
         "qa/open-front.png",
         "qa/open-threequarter.png"
@@ -956,7 +956,7 @@
   ],
   "comparison_sheet": {
     "path": "qa/comparison.png",
-    "sha256": "4255d1d405012545660e9ccd0d0070234d5287d0fa9fa1c16268a62a1886de06"
+    "sha256": "52364ca41a43ad751e7a672306db07d00ee62ac6e036448a1bb572666dc7bb06"
   },
   "method": "공식 사진 대조와 고정 항목 구현 충족도에 대한 제작 검수 점수. 영상 픽셀 일치율·실물 정확도·설치 적합률 아님. 전체 항목/배점 고정, 부분은0.5, 미평가/미충족0이며 분모를 줄이지 않음.",
   "physical_accuracy_percent": null,

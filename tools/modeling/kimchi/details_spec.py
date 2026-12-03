@@ -3,7 +3,7 @@
 No mechanical values or physical installation rules are inferred from these photos.
 """
 from pathlib import Path
-import json,copy,hashlib,subprocess
+import json,copy,hashlib
 R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/kimchi-20261203';V=D/'details-v2'
 read=lambda p:json.loads(p.read_text('utf-8-sig'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -12,7 +12,10 @@ def write(p,q):
 
 def revise_plan(m,small):
  p=read(m/'metadata/geometry-plan.json')
- if p.get('details_revision')=='v2':p=json.loads(subprocess.check_output(['git','show','f6dca406b9a6a4ba968133d68079a781d40c2811:'+str((m/'metadata/geometry-plan.json').relative_to(R)).replace('\\','/')],cwd=R))
+ if p.get('details_revision')=='v2':
+  baseline=next(x for x in read(V/'baseline.json')['models'] if x['sku']==m.name)
+  p['parts']=[{k:v for k,v in q.items() if k!='node'} for q in baseline['motion']['parts']]
+  for key in ['details_revision','small_container_count','small_included_in_total']:p.pop(key,None)
  old=copy.deepcopy(p);code=m.name.split('.')[0]
  if not small:return p,[]
  parts=p['parts'];groups={}

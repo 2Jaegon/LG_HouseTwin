@@ -1,0 +1,13 @@
+{
+  "sku": "Z330MEEF11.AKOR",
+  "asset_sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "f09732cd9663e9a75738a5ecf7ae643e0ce273825d0b6d8871b18b4a59c32257",
+      "view": "print_controls"
+    }
+  ]
+}

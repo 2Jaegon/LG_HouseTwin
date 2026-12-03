@@ -139,7 +139,7 @@
       "maximum_enclosed_world_front_mm": 1002.5783605359183,
       "physical_installation": null,
       "physical_tolerance_mm": null,
-      "scope": "All actual mesh local AABBs, including optional containers; midpoint box expanded by per-part translation plus angular-radius speed bound over every interval. Serialized actual clips drive rendering and inspection. Independent selected parts use one synchronized phase.",
+      "scope": "All non-cosmetic mesh local AABBs, including optional containers; print_only surfaces excluded; midpoint box expanded by per-part translation plus angular-radius speed bound over every interval. Serialized actual clips drive rendering and inspection. Independent selected parts use one synchronized phase.",
       "limitations": [
         "상자 근사는 곡면·빈 공간을 과포함",
         "수치 세분화 목표는 실제 제품/집 공차가 아님",

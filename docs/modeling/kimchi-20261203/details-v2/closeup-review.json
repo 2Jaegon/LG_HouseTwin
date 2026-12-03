@@ -1,0 +1,314 @@
+{
+  "models": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "aa66a0f6ea86921bae5c967cec4f6be3407070e67537b4d7991ab0ee4b0e12f6",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "asset_sha256": "fb3b3f8a07d92e8e625c662c8d43766794c7f7e9824b9e3cb871114579e65b85",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "2b6e98db935f607f02ae5615278fe933d5b56bbd2cc05533baa1dbdcf7a9216a",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "91d6f873e76f246194e643bd51d3de62a6b337bef8cac6307a3135c3f4cddf99",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "asset_sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "e13766bbf9713732f69537b581872f240577b6fa3f2f6342e286dc7f73e53b7b",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "asset_sha256": "b989a1c702200faadbe5720a603932b5981fe90675d3f2a2aa2231618d8561f8",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "7894cc76dc5d3dd3be3f62635d21730dcd94d3e3d739946611d1783faad90101",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "asset_sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "8051690f4f9b755cee8e347ac89c444204d1081dd871f7047a9f25eeb2090291",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "asset_sha256": "2df08ca7d82525e4b2d8f82d484b28cb1f0bee137d5d69f60150a6ee8796f87c",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "1b7c469e440f26fecb557bd6d6560939fd8d15da40c7b98416a32ac32ba4121b",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "asset_sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "7d4a348375a0af8110a51b19a18d3d536ce00b6c6e8a8e2b67f3edd8521f1928",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "asset_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_fresh_filter.png",
+          "sha256": "c6e206248b18d2aa1c5b61bfe86206b21450d8fa9537e6344ece35c8822f51bb",
+          "view": "print_fresh_filter"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "asset_sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "f09732cd9663e9a75738a5ecf7ae643e0ce273825d0b6d8871b18b4a59c32257",
+          "view": "print_controls"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "570ad198008846c92a501eab13d9af9f817706a3d1162cd17db918e00ea5e298",
+          "view": "print_controls"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "bd1c2deac84b742a39573f34d25775361f810ebc7229f3b9211ff3d06bac1d2c",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_lid_filter_0.png",
+          "sha256": "82625306b44cea4569f84d4a386f10a0679c5309dd37d7ea0347a44e2813eaea",
+          "view": "print_lid_filter_0"
+        },
+        {
+          "path": "qa/details-v2-small-container-layout.png",
+          "sha256": "77c5c5f82e7a558d3727f8cbd8ffce79258df3fef770200f42a4026726bdf979",
+          "view": "small-container-layout"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "43b6703f32b98d5f50edf1336022ce9ac80595305fc0de63dd834b60704ea35d",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_lid_filter_0.png",
+          "sha256": "080ddd2d65b17a57467e1417bd30942b35866e1474340fe52577e125efb03eef",
+          "view": "print_lid_filter_0"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "asset_sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "cb5484a5fe6f015e2fcc3c85ef16a6256a3a2e302c404c5094b9780ba17e9d9d",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-small-container-layout.png",
+          "sha256": "925e35a6527642053be8ab16a5d9f037ffa99e04843a6878e887b25cf26b0906",
+          "view": "small-container-layout"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "695141b38e351ff9484136a63a6c6cb241989093eef8d128ee17b000cad5faa2",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_lid_filter_0.png",
+          "sha256": "54c0cdb82a7161079d3fe1c3cc11a78f1fcf828b24e7e0986748d4d1f86ca91f",
+          "view": "print_lid_filter_0"
+        },
+        {
+          "path": "qa/details-v2-small-container-layout.png",
+          "sha256": "fab25b636850ab22d5a61520d597ec87f0b417711d4823cc06bb6aebeb37cb25",
+          "view": "small-container-layout"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "c83793d941e83afd0fb60829b908f529e86b3bd4291ce42c7cae7def80f052ac",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_airflow.png",
+          "sha256": "3c74d70b3c21c5a8340ac3e5e614b7b6d5fa80a3b98ec293852b404048e54195",
+          "view": "print_airflow"
+        },
+        {
+          "path": "qa/details-v2-small-container-layout.png",
+          "sha256": "4bc811c568854abcdcdea295d4c28abba62eb12a52cfe66f098af06129fbe56e",
+          "view": "small-container-layout"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "c31b8b04ca9f374812f2494ab29fd7d7f4d935645628ca005b8eb46158b0a959",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_lid_filter_0.png",
+          "sha256": "bc98d6204703db4fca63af00d6fbdf240cc33f352275435e3b137185d2eaab0e",
+          "view": "print_lid_filter_0"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "48138ea09db73e84685b5279f584aab73fb068f3a508694fdbf62893c1d5b7b3",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_lid_filter_0.png",
+          "sha256": "ba42c5d26f4e1112e8d0841b069acf3281369cce99442ba5247b4a820d12eefd",
+          "view": "print_lid_filter_0"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "asset_sha256": "03e1afe13bd12aef4c3b26c7d99ccfac88b10479607c8f754b8d7db3c4111623",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "57cea93b970f3654e088f98424ce490c40aef1888e7f66c468ab077efcc495a1",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-print_airflow.png",
+          "sha256": "e27f52f9c2546151322ffa787af9d7b8de90619a73e44a6252743949dd3f0b96",
+          "view": "print_airflow"
+        },
+        {
+          "path": "qa/details-v2-small-container-layout.png",
+          "sha256": "b1ee4254579562dbf4a5fa7d02314c72552ddaf7fa1250999d4d2e3f235448ae",
+          "view": "small-container-layout"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "asset_sha256": "10a58cabd3d24ccfcb93a1a3ced519810047a8b9e9ab2d17c0784f4b36724aed",
+      "visually_reviewed_images": [
+        {
+          "path": "qa/details-v2-print_controls.png",
+          "sha256": "c5834fcdd8fbc879f296deff88c9e6e83a643a886195ebff88578295f6cd603e",
+          "view": "print_controls"
+        },
+        {
+          "path": "qa/details-v2-small-container-layout.png",
+          "sha256": "dc7630f36fd3a32d14082ae5bfc16e279d3a4a07f27657e5828151ee6491f1fe",
+          "view": "small-container-layout"
+        }
+      ],
+      "findings": "Exact-SKU print regions present; no filter-slot occlusion after revision. Source pixel resolution and lighting/reflectance differences retained. Small containers checked as subset, not extra total."
+    }
+  ],
+  "reviewed_models": 20,
+  "reviewed_small_configurations": 6,
+  "small_subset_count": 32,
+  "surface_print_count": 67,
+  "physical_accuracy_percent": null
+}

@@ -1,6 +1,6 @@
 {
   "sku": "Z386GQQ261.AKOR",
-  "revision": "kimchi-v1-20261203",
+  "revision": "kimchi-v2-details-20261203",
   "delivery_status": "local_visualization_handoff_reviewed",
   "physical_installation": "needs_verification",
   "physical_accuracy_percent": null,
@@ -24,30 +24,30 @@
       "sha256": "fb434fed88b167e7aa02098a4320eb7cc3c20d18b1fc1481e8b336ceae2b33f0"
     },
     "blend": {
-      "path": "source/v1/Z386GQQ261-v1.blend",
-      "bytes": 1769995,
-      "sha256": "8a75249280a58e5a75f9611b1e6598954064ebeb2ed5473758b0c231336899f6"
+      "path": "source/v2/Z386GQQ261-v2.blend",
+      "bytes": 1800367,
+      "sha256": "8e08999905fd3e641d6cfc28f886275e7922f2ddcdcc3a629fe07327d58d7837"
     },
     "closed": {
       "path": "web/Z386GQQ261-closed.glb",
-      "bytes": 3924812,
-      "sha256": "6d1c460c29c5efc5dd59b22d0d51e7058c10a1977f38e7a470353f37ef41da7a"
+      "bytes": 3936608,
+      "sha256": "dbd3a2d0382cc5ccbb51a1786e0832976442fc72a1dc52938433519664807cc1"
     },
     "open": {
       "path": "web/Z386GQQ261-open.glb",
-      "bytes": 3924940,
-      "sha256": "8c2286296389e0c758f06911723eabc6e9756ddb5c6489401f92d60c085a1ee6"
+      "bytes": 3936736,
+      "sha256": "30b6c3a95d9a9c7670d63086c8cc3e64f61ea5289a96569a143b8aa2c0506525"
     },
     "interactive": {
       "path": "web/Z386GQQ261-interactive.glb",
-      "bytes": 3928592,
-      "sha256": "c1c0db8175e485aaa4cc952171ca8dd3b542fee1c776899ec7a1ee17fffb54de"
+      "bytes": 3940388,
+      "sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6"
     }
   },
   "motion": "metadata/parts-motion.json",
   "inspection_shapes": {
     "path": "metadata/inspection-shapes.json",
-    "sha256": "63bcb55851f903c350753aa86f3d61067737dccb817c30f1314f622b5368b0a1"
+    "sha256": "c7c67d11c9af6fa724532c234d103b9a162e0a1b4e36e87dc102ca6e083221ef"
   },
   "installation_policy": {
     "path": "metadata/installation-policy.json",
@@ -55,12 +55,21 @@
   },
   "controller": {
     "path": "tools/modeling/kimchi/viewer/kimchi-controller.mjs",
-    "sha256": "b5728796884c78d5bd96b43bf8a5efa2fa9a8a48a8f26805b178536aa69fd7b6"
+    "sha256": "63849a489692938d001d77624af826b3099d5d9bc5d199b3f3d6b3936719a1c6"
   },
   "review": {
-    "closed": 90.625,
+    "closed": 93.125,
     "open": 91.25
   },
   "production_connected": false,
-  "site_verified": false
+  "site_verified": false,
+  "details_v2": {
+    "small_count": 0,
+    "small_is_subset_of_total": true,
+    "surface_prints": 4,
+    "binary_check": "qa/details-v2.json",
+    "closeup_review": "qa/details-closeups.json",
+    "print_dimensions": "photo_estimate",
+    "unknown_limits_preserved": true
+  }
 }

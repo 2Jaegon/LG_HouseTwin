@@ -1,0 +1,13 @@
+{
+  "sku": "Z386MEE241.AKOR",
+  "asset_sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_fresh_filter.png",
+      "sha256": "7d4a348375a0af8110a51b19a18d3d536ce00b6c6e8a8e2b67f3edd8521f1928",
+      "view": "print_fresh_filter"
+    }
+  ]
+}

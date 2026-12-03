@@ -9,10 +9,9 @@ for c in read(D/'selection.json')['models']:
  m=R/'models/lg/kimchi-refrigerators'/c['sku'];f=read(m/'qa/frozen-criteria.json');render=read(m/'qa/render-review.json');mo=read(m/'metadata/parts-motion.json');reg=read(m/'qa/regression.json')
  assert len(f['criteria'])==32 and render['source_sha256']==mo['asset_sha256']==reg['asset_sha256']
  assert all(sha(m/x['path'])==x['sha256'] for x in render['images'])
- chest=any(n.startswith('lid_') for n in mo['nodes']);code=c['model'];small=False
+ chest=any(n.startswith('lid_') for n in mo['nodes']);code=c['model']
  partial={'closed_2_2':'포켓·그립은 분리된 입체로 유지했으나 깊은 언더컷·미세 단면은 단순화했다.','closed_4_1':'정확 SKU의 공식 색상 계열을 적용했다. 조명·표면 반사 차이가 남으며 사진 색상계/실물 색차 교정은 하지 않았다.','open_4_4':'공식 사진의 인쇄67곳을 별도 표면 재질로 반영했다. 원본 픽셀보다 작은 글자를 임의 복원하지 않아 초근접 가독성·인쇄 원화/광학 반사까지 실물 검증하지 않았다.'}
- if small:partial['open_1_4']='주 김치통 수량과 배치는 별도 표시했다. 공식 별도 소형 김치통 구성은 이 전달본에서 생략하여 부분 충족이다.'
- elif chest:partial['open_1_2']='뚜껑별 내측 패널·패킹·탈취부는 분리했으나 사진의 얕은 다단 성형 홈은 단순화했다.'
+ if chest:partial['open_1_2']='뚜껑별 내측 패널·패킹·탈취부는 분리했으나 사진의 얕은 다단 성형 홈은 단순화했다.'
  elif code.startswith(('Z386','Z330')):partial['open_1_3']='실제 속이 빈 서랍과 냉기 커버를 구성했으나 미세 격자·스냅·리브 단면은 사진보다 단순하다.'
  else:partial['open_4_3']='서랍 레일과 선반/성형 단면은 별도 입체이나 실제 체결부/굴곡의 미세 형상은 단순화했다.'
  partial['open_4_1' if chest else 'open_4_2']='금속·수지 또는 유리·투명 수지를 분리했다. 공식 사진과 반사/투명도/조명 대비 차이가 남아 부분 충족이다.'

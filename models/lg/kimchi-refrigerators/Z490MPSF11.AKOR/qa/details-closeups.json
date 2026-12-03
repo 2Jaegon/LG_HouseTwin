@@ -1,0 +1,13 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "570ad198008846c92a501eab13d9af9f817706a3d1162cd17db918e00ea5e298",
+      "view": "print_controls"
+    }
+  ]
+}

@@ -1,42 +1,43 @@
 {
   "sku": "Z386SLL261.AKOR",
   "source_glb": "web/Z386SLL261-interactive.glb",
-  "source_sha256": "addee000dc53d94e790164fa264ee94b88dd84b1e781a3776edd1ab5750435b4",
+  "source_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
   "actual_fresh_GLB_import": true,
   "original_controller_pose_replayed": true,
+  "full_lid_framing": false,
   "images": [
     {
       "path": "qa/closed-front.png",
-      "sha256": "d9dd9e06c83d19ce804b28a22e8e0f0046219f7f69334772927183c17701d948",
-      "source_glb_sha256": "addee000dc53d94e790164fa264ee94b88dd84b1e781a3776edd1ab5750435b4",
+      "sha256": "781d8b552843fe27f04e8cf79e3ba7f574e490a72d583ca5af43c4f7a521539b",
+      "source_glb_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
       "pose": "closed",
       "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
     },
     {
       "path": "qa/closed-side.png",
-      "sha256": "79a31ae721b0119474ba6ee28bd7a7ff342aa6c4a6491a125d8a63c7dca94d43",
-      "source_glb_sha256": "addee000dc53d94e790164fa264ee94b88dd84b1e781a3776edd1ab5750435b4",
+      "sha256": "64095af38520cf0aa24261c5d843e1c9d85ef4d90360404f32e18830abe15e39",
+      "source_glb_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
       "pose": "closed",
       "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
     },
     {
       "path": "qa/closed-threequarter.png",
-      "sha256": "c75425c7bf1cba575b7dfd7f56ef469d06fd722f92d88ff15dbd2d1e9bf69f10",
-      "source_glb_sha256": "addee000dc53d94e790164fa264ee94b88dd84b1e781a3776edd1ab5750435b4",
+      "sha256": "f6a6f8c657a670b17784c82862dee3f1a6e183784ee7cf2b5b87dedc560ec10f",
+      "source_glb_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
       "pose": "closed",
       "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
     },
     {
       "path": "qa/open-front.png",
-      "sha256": "21d8b9658d1afd68a04ba939c0b5f871234990d21e5444cf3fe86abbb1c53568",
-      "source_glb_sha256": "addee000dc53d94e790164fa264ee94b88dd84b1e781a3776edd1ab5750435b4",
+      "sha256": "c193e6d1863846576b3cdff736e89fdcd7d38907db4a805a41c6fb939164d173",
+      "source_glb_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
       "pose": "open",
       "Three_to_Blender_vertex_bounds_max_error_mm": 7.099807564081573e-05
     },
     {
       "path": "qa/open-threequarter.png",
-      "sha256": "4b17e0091f66f0d2990019e798564aa5b11fd71265a4b7488f754fc83358cef8",
-      "source_glb_sha256": "addee000dc53d94e790164fa264ee94b88dd84b1e781a3776edd1ab5750435b4",
+      "sha256": "ac888ffa56f04acdfb0633e8ebbea20e227d22edad47a1e3eae41e5d169ba400",
+      "source_glb_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
       "pose": "open",
       "Three_to_Blender_vertex_bounds_max_error_mm": 7.099807564081573e-05
     }

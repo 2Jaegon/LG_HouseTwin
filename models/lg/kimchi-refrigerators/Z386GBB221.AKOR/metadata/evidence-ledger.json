@@ -62,7 +62,8 @@
     },
     "all_interior_part_dimensions": true,
     "materials_RGB_roughness_transmission": true,
-    "hidden_hinge_linkage": true
+    "hidden_hinge_linkage": true,
+    "v2_small_container_and_print_dimensions": "Photo-estimated shape, wall/lid thickness, molded rim/grips, packing clearances and physical print size. Counts source official; no inferred mechanical limits."
   },
   "limits": {
     "physical_path_verified": false,
@@ -99,5 +100,13 @@
   "minor_scope_omissions": [
     "microprint/graphics and optical/color calibration",
     "separate small kimchi-container pack where listed; main supplied kimchi-container count retained"
-  ]
+  ],
+  "official_photo_appearance": {
+    "source": "references/details-v2/evidence.json",
+    "exact_SKU_product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386gbb221",
+    "surface_print_regions": 4,
+    "source_image_original_pixels_preserved": true,
+    "source_artwork_or_vector_available": false,
+    "print_dimensions_measured": false
+  }
 }

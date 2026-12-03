@@ -1,0 +1,13 @@
+{
+  "sku": "Z386SVV281.AKOR",
+  "asset_sha256": "fb3b3f8a07d92e8e625c662c8d43766794c7f7e9824b9e3cb871114579e65b85",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_fresh_filter.png",
+      "sha256": "2b6e98db935f607f02ae5615278fe933d5b56bbd2cc05533baa1dbdcf7a9216a",
+      "view": "print_fresh_filter"
+    }
+  ]
+}

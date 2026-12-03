@@ -1,6 +1,6 @@
 {
   "sku": "K220S111.AKOR",
-  "revision": "kimchi-v1-20261203",
+  "revision": "kimchi-v2-details-20261203",
   "delivery_status": "local_visualization_handoff_reviewed",
   "physical_installation": "needs_verification",
   "physical_accuracy_percent": null,
@@ -24,30 +24,30 @@
       "sha256": "246c0bd3ae6b95f8036f7dfd98712a55029299468ff6e05724a0be1cd4e1a270"
     },
     "blend": {
-      "path": "source/v1/K220S111-v1.blend",
-      "bytes": 2546784,
-      "sha256": "d8947422499b04410e20f083869bdff15fd08e3691b862f90367aab0a33a140f"
+      "path": "source/v2/K220S111-v2.blend",
+      "bytes": 2250118,
+      "sha256": "7fb4541a68f24c4f84258eb7bc25040ce0809567d799bf5c832b95a650f4ce80"
     },
     "closed": {
       "path": "web/K220S111-closed.glb",
-      "bytes": 3908128,
-      "sha256": "2664d64c35e5fcf50039b39e1d0538642c6c0e8f88c7a0d87e978e0b82997c5a"
+      "bytes": 3546140,
+      "sha256": "6798c7c958beabda236a9f830f194812217b1b0072cb8db575c32fe0309c74f3"
     },
     "open": {
       "path": "web/K220S111-open.glb",
-      "bytes": 3908252,
-      "sha256": "d5b39ea2998f92390efa2d062ba7877f6e83a1fbb0cd9038cb03c95d7602a676"
+      "bytes": 3546264,
+      "sha256": "44beac254f7fdeb1c7c445ff8d430be4059f49d668f77ed5d78d4754a0a9ef2c"
     },
     "interactive": {
       "path": "web/K220S111-interactive.glb",
-      "bytes": 3909924,
-      "sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42"
+      "bytes": 3547940,
+      "sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4"
     }
   },
   "motion": "metadata/parts-motion.json",
   "inspection_shapes": {
     "path": "metadata/inspection-shapes.json",
-    "sha256": "54bb82cdebd1a9c2445551340076351f2c2c4d71f71c1350f72fcc3e6c5d276e"
+    "sha256": "69fac9e710073dca7d737525bbdd3888e23aec89f03b96da1760c0932bdda907"
   },
   "installation_policy": {
     "path": "metadata/installation-policy.json",
@@ -55,12 +55,21 @@
   },
   "controller": {
     "path": "tools/modeling/kimchi/viewer/kimchi-controller.mjs",
-    "sha256": "b5728796884c78d5bd96b43bf8a5efa2fa9a8a48a8f26805b178536aa69fd7b6"
+    "sha256": "63849a489692938d001d77624af826b3099d5d9bc5d199b3f3d6b3936719a1c6"
   },
   "review": {
-    "closed": 90.625,
+    "closed": 93.125,
     "open": 91.25
   },
   "production_connected": false,
-  "site_verified": false
+  "site_verified": false,
+  "details_v2": {
+    "small_count": 0,
+    "small_is_subset_of_total": true,
+    "surface_prints": 3,
+    "binary_check": "qa/details-v2.json",
+    "closeup_review": "qa/details-closeups.json",
+    "print_dimensions": "photo_estimate",
+    "unknown_limits_preserved": true
+  }
 }

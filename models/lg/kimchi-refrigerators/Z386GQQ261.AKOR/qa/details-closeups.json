@@ -1,0 +1,13 @@
+{
+  "sku": "Z386GQQ261.AKOR",
+  "asset_sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_fresh_filter.png",
+      "sha256": "e13766bbf9713732f69537b581872f240577b6fa3f2f6342e286dc7f73e53b7b",
+      "view": "print_fresh_filter"
+    }
+  ]
+}

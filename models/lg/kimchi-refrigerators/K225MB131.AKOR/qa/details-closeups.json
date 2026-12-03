@@ -1,0 +1,23 @@
+{
+  "sku": "K225MB131.AKOR",
+  "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "bd1c2deac84b742a39573f34d25775361f810ebc7229f3b9211ff3d06bac1d2c",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-print_lid_filter_0.png",
+      "sha256": "82625306b44cea4569f84d4a386f10a0679c5309dd37d7ea0347a44e2813eaea",
+      "view": "print_lid_filter_0"
+    },
+    {
+      "path": "qa/details-v2-small-container-layout.png",
+      "sha256": "77c5c5f82e7a558d3727f8cbd8ffce79258df3fef770200f42a4026726bdf979",
+      "view": "small-container-layout"
+    }
+  ]
+}

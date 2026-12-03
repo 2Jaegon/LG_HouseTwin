@@ -1,6 +1,6 @@
 {
   "sku": "Z484GBB172.AKOR",
-  "revision": "kimchi-v1-20261203",
+  "revision": "kimchi-v2-details-20261203",
   "delivery_status": "local_visualization_handoff_reviewed",
   "physical_installation": "needs_verification",
   "physical_accuracy_percent": null,
@@ -14,40 +14,40 @@
   "integrated_furniture_panel_builtin": false,
   "assets": {
     "f3d": {
-      "path": "source/v1/Z484GBB172-v1.f3d",
-      "bytes": 1442151,
-      "sha256": "030932566ec1dfae617825da59889f0bc5b9f3a80a2be2d2af9727f8d430e370"
+      "path": "source/v2/Z484GBB172-v2.f3d",
+      "bytes": 1902992,
+      "sha256": "746e9bca440a329006ce30f80dc813d7cdc22017544006ceebd8b89b9a88646b"
     },
     "step": {
-      "path": "source/v1/Z484GBB172-v1.step",
-      "bytes": 2567062,
-      "sha256": "c1d60237667b985939507201a3b7e9275f2759401c2dc48aaff9af2b88281fd1"
+      "path": "source/v2/Z484GBB172-v2.step",
+      "bytes": 3106447,
+      "sha256": "30085a1f085cadac0b8439e803b81ee89b24dd5496ee877e18384f335c18aceb"
     },
     "blend": {
-      "path": "source/v1/Z484GBB172-v1.blend",
-      "bytes": 2168261,
-      "sha256": "0b575601f93e63e5dee7afc0e44d7bed6e792d1918c0ec07ad1ca454bd89c565"
+      "path": "source/v2/Z484GBB172-v2.blend",
+      "bytes": 2271798,
+      "sha256": "cb4cdb3ad4beccd60d74719234bc33b403c9bdefcc55644dd943fe9a92c8dce3"
     },
     "closed": {
       "path": "web/Z484GBB172-closed.glb",
-      "bytes": 5360116,
-      "sha256": "4653fa342dc5897ed66d7e633f5ee19a23d0118cb2da964ee3254626fec0d1c1"
+      "bytes": 5965152,
+      "sha256": "a1748255ca8c5a10a544be9e635fefa4c7ea49750a6ffccfee9f39325a0fa380"
     },
     "open": {
       "path": "web/Z484GBB172-open.glb",
-      "bytes": 5360340,
-      "sha256": "09554ecee454ee36bd8ade5607fff6306e5e9c26d3cac7f82d225c514733dbb9"
+      "bytes": 5965380,
+      "sha256": "c61278f9b515b4262e59729e8a59875ca7b825b172471e5ad9c6ac8a108ba9a1"
     },
     "interactive": {
       "path": "web/Z484GBB172-interactive.glb",
-      "bytes": 5366120,
-      "sha256": "667fd8e606e857b60ddc750bb4ff1606beff7debc2aeba5809148a8f95c311a9"
+      "bytes": 5971156,
+      "sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee"
     }
   },
   "motion": "metadata/parts-motion.json",
   "inspection_shapes": {
     "path": "metadata/inspection-shapes.json",
-    "sha256": "dced4fe2c87546ec012bb7087830278eed83019681f1ae0559b5a8249809b4bc"
+    "sha256": "5d2de3679de5fd22c114cc38a096f3ab6e502926d1acbfff9966a6dda631df8b"
   },
   "installation_policy": {
     "path": "metadata/installation-policy.json",
@@ -55,12 +55,21 @@
   },
   "controller": {
     "path": "tools/modeling/kimchi/viewer/kimchi-controller.mjs",
-    "sha256": "b5728796884c78d5bd96b43bf8a5efa2fa9a8a48a8f26805b178536aa69fd7b6"
+    "sha256": "63849a489692938d001d77624af826b3099d5d9bc5d199b3f3d6b3936719a1c6"
   },
   "review": {
-    "closed": 90.625,
+    "closed": 93.125,
     "open": 94.375
   },
   "production_connected": false,
-  "site_verified": false
+  "site_verified": false,
+  "details_v2": {
+    "small_count": 8,
+    "small_is_subset_of_total": true,
+    "surface_prints": 4,
+    "binary_check": "qa/details-v2.json",
+    "closeup_review": "qa/details-closeups.json",
+    "print_dimensions": "photo_estimate",
+    "unknown_limits_preserved": true
+  }
 }

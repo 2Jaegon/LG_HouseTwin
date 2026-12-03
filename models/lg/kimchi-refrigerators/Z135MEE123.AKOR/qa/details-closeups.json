@@ -1,0 +1,18 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "c31b8b04ca9f374812f2494ab29fd7d7f4d935645628ca005b8eb46158b0a959",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-print_lid_filter_0.png",
+      "sha256": "bc98d6204703db4fca63af00d6fbdf240cc33f352275435e3b137185d2eaab0e",
+      "view": "print_lid_filter_0"
+    }
+  ]
+}

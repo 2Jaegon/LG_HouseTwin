@@ -1,0 +1,13 @@
+{
+  "sku": "Z386MQQ221.AKOR",
+  "asset_sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_fresh_filter.png",
+      "sha256": "8051690f4f9b755cee8e347ac89c444204d1081dd871f7047a9f25eeb2090291",
+      "view": "print_fresh_filter"
+    }
+  ]
+}

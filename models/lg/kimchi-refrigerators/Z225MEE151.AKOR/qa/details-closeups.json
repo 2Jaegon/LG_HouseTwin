@@ -1,0 +1,23 @@
+{
+  "sku": "Z225MEE151.AKOR",
+  "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "695141b38e351ff9484136a63a6c6cb241989093eef8d128ee17b000cad5faa2",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-print_lid_filter_0.png",
+      "sha256": "54c0cdb82a7161079d3fe1c3cc11a78f1fcf828b24e7e0986748d4d1f86ca91f",
+      "view": "print_lid_filter_0"
+    },
+    {
+      "path": "qa/details-v2-small-container-layout.png",
+      "sha256": "fab25b636850ab22d5a61520d597ec87f0b417711d4823cc06bb6aebeb37cb25",
+      "view": "small-container-layout"
+    }
+  ]
+}

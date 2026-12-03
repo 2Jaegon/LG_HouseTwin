@@ -1,43 +1,43 @@
 {
   "sku": "K135LW123.AKOR",
   "source_glb": "web/K135LW123-interactive.glb",
-  "source_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+  "source_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
   "actual_fresh_GLB_import": true,
   "original_controller_pose_replayed": true,
   "full_lid_framing": true,
   "images": [
     {
       "path": "qa/closed-front.png",
-      "sha256": "68861c061325b9fe031a7317d5745aeac970f2d1b2b00f4c371ebd555e05fdcd",
-      "source_glb_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+      "sha256": "f413c754f31274b0fafc27ba33a668d006c41853e022569903b3cf4f720252e2",
+      "source_glb_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
       "pose": "closed",
       "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
     },
     {
       "path": "qa/closed-side.png",
-      "sha256": "faa13d9eeb5222de27198c30a857c213d2c95bd53339b985197d180b7623192f",
-      "source_glb_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+      "sha256": "44d292dd8f8959ef9fbf57e03a91485d1cb112f4fc6e758843a53b6fca1da4ab",
+      "source_glb_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
       "pose": "closed",
       "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
     },
     {
       "path": "qa/closed-threequarter.png",
-      "sha256": "81c6737e68392efc266a662436172fe8e5ec32ed122f4ef5829a77fc0b830321",
-      "source_glb_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+      "sha256": "f7576117656966ffbc9e2aa4f321118bb8fe24950b33a4d0d506849442db65ec",
+      "source_glb_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
       "pose": "closed",
       "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
     },
     {
       "path": "qa/open-front.png",
-      "sha256": "b06cb8058c5999b7762682b2725e6213c5cc1230d9711e572d5240c4c75f72d7",
-      "source_glb_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+      "sha256": "41e16b0eac7c071c02ca929ed08e43739b457971546bb6299df8dd0b2e6ea05e",
+      "source_glb_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
       "pose": "open",
       "Three_to_Blender_vertex_bounds_max_error_mm": 0.00015732568448001416
     },
     {
       "path": "qa/open-threequarter.png",
-      "sha256": "5b7601c82a34879e7dd610fdf1b68ba5cf4de2dc24b7ee30e075cd7940e35f25",
-      "source_glb_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+      "sha256": "c7cb74293866724d7277e1e3f6db15f60a427be65632e15111a511ca299ec63d",
+      "source_glb_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
       "pose": "open",
       "Three_to_Blender_vertex_bounds_max_error_mm": 0.00015732568448001416
     }

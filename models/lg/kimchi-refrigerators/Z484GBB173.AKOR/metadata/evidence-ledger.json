@@ -12,7 +12,10 @@
     "upper_max_deg": 110,
     "kimchi_container_count": 14,
     "source": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
-    "local_file": "references/official-product.json"
+    "local_file": "references/official-product.json",
+    "small_container_count": 8,
+    "small_container_count_is_subset_of_total": true,
+    "small_container_source": "references/official-product.json / 소형 김치통 개수"
   },
   "measured": [],
   "related_model_reference": [],
@@ -77,7 +80,8 @@
     },
     "all_interior_part_dimensions": true,
     "materials_RGB_roughness_transmission": true,
-    "hidden_hinge_linkage": true
+    "hidden_hinge_linkage": true,
+    "v2_small_container_and_print_dimensions": "Photo-estimated shape, wall/lid thickness, molded rim/grips, packing clearances and physical print size. Counts source official; no inferred mechanical limits."
   },
   "limits": {
     "physical_path_verified": false,
@@ -114,5 +118,13 @@
   "minor_scope_omissions": [
     "microprint/graphics and optical/color calibration",
     "separate small kimchi-container pack where listed; main supplied kimchi-container count retained"
-  ]
+  ],
+  "official_photo_appearance": {
+    "source": "references/details-v2/evidence.json",
+    "exact_SKU_product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
+    "surface_print_regions": 4,
+    "source_image_original_pixels_preserved": true,
+    "source_artwork_or_vector_available": false,
+    "print_dimensions_measured": false
+  }
 }

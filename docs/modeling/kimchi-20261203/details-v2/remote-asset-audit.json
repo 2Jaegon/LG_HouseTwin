@@ -1,0 +1,848 @@
+{
+  "source_commit": "224d9b3313466eb182f74e384824ee82c6fd1768",
+  "remote_assets_verified": 120,
+  "model_count": 20,
+  "independent_fresh_LFS_storage": true,
+  "assets": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/source/v1/Z386SLL281-v1.f3d",
+      "sha256": "c91f3ccb379c4d0bc2fa03333afe075fbf54a9f14204cd2f19c28bdfda331638",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/source/v1/Z386SLL281-v1.step",
+      "sha256": "25f64b97867f2cbb206b6d1356b9158c0f4fcf504113cca425ae0c6d8b4aed5a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/source/v2/Z386SLL281-v2.blend",
+      "sha256": "2b2bce500054c6b1e0b7d60d980d7d8e2ea59b5401a7700453aae68de4b1cc2d",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/web/Z386SLL281-closed.glb",
+      "sha256": "8da45c42fda245b125dc4387e6326ce93313179240823e11f45528dae915c46d",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/web/Z386SLL281-open.glb",
+      "sha256": "8a28e409e6eeb212c3776d4b51278fea46d0509b3bf1a4d0bbd29122d3d4a648",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/web/Z386SLL281-interactive.glb",
+      "sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/source/v1/Z386SVV281-v1.f3d",
+      "sha256": "03eb013ce0613ae5ee25c441fa3c709b3881678380e6f933cd4acc25db152395",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/source/v1/Z386SVV281-v1.step",
+      "sha256": "67ccea901812d787548247bde2b25128a08ed70650815ab304abc8ce3a2eb9b9",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/source/v2/Z386SVV281-v2.blend",
+      "sha256": "d8954562795c0620ed91e9e3a1a6d5c52c7babc077d8093684bc0c9bde6c66e0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/web/Z386SVV281-closed.glb",
+      "sha256": "ecc6745b8fdc86c30d0888b51b1525dd7eef3cd63e02b344eee342fab7fccb84",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/web/Z386SVV281-open.glb",
+      "sha256": "ef3708474d35580be4c4415b00f02081231e6709a8d5b1ed586469ecfd92576a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/web/Z386SVV281-interactive.glb",
+      "sha256": "fb3b3f8a07d92e8e625c662c8d43766794c7f7e9824b9e3cb871114579e65b85",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/source/v1/Z386GBB281-v1.f3d",
+      "sha256": "0dc89af84afab061e3c5254680d2d7cd6b67130f840bc557b376df2794a78a66",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/source/v1/Z386GBB281-v1.step",
+      "sha256": "8732221e716731f182d2149269247d4af24f425a39412967c5612189de098f56",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/source/v2/Z386GBB281-v2.blend",
+      "sha256": "1c86573d2c53cfaa342f4521ea95f3bc60cc631fd2ba83a24d68f657aa245ee9",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/web/Z386GBB281-closed.glb",
+      "sha256": "244db36acbc26868b6c924cdbddf79283bcda9d4196b85f92aac126a1c953449",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/web/Z386GBB281-open.glb",
+      "sha256": "9e164b64612f0acf7d190f4c54c511edc52e540cff1d5b7e066d1ecb80ff9041",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/web/Z386GBB281-interactive.glb",
+      "sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/source/v1/Z386GQQ261-v1.f3d",
+      "sha256": "c00861ba20efa493230ae139836c1cb7ff054ca57b6fb85319be60513414fd43",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/source/v1/Z386GQQ261-v1.step",
+      "sha256": "fb434fed88b167e7aa02098a4320eb7cc3c20d18b1fc1481e8b336ceae2b33f0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/source/v2/Z386GQQ261-v2.blend",
+      "sha256": "8e08999905fd3e641d6cfc28f886275e7922f2ddcdcc3a629fe07327d58d7837",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/web/Z386GQQ261-closed.glb",
+      "sha256": "dbd3a2d0382cc5ccbb51a1786e0832976442fc72a1dc52938433519664807cc1",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/web/Z386GQQ261-open.glb",
+      "sha256": "30b6c3a95d9a9c7670d63086c8cc3e64f61ea5289a96569a143b8aa2c0506525",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/web/Z386GQQ261-interactive.glb",
+      "sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/source/v1/Z386GBB221-v1.f3d",
+      "sha256": "a6f5c11e6915459f0e55f649ef849af99c4f75e91fd37574e5c51058878bb37d",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/source/v1/Z386GBB221-v1.step",
+      "sha256": "9308b4172ec29bc1ceeb3fa9e31a9958f347c42877128977887da59a6363db6b",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/source/v2/Z386GBB221-v2.blend",
+      "sha256": "7248e1980e312df71a973853e0704cdbf99f8f9a077062a54d98dda1248edccc",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/web/Z386GBB221-closed.glb",
+      "sha256": "0920a8fe01adeaea86646dec8b3dcd7b607a248e89d5d7d33eb6922679b6f386",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/web/Z386GBB221-open.glb",
+      "sha256": "f844146fb6a2cb5f25e7384d242a8c015e218aa22446786fb9a4f960f85375f0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/web/Z386GBB221-interactive.glb",
+      "sha256": "b989a1c702200faadbe5720a603932b5981fe90675d3f2a2aa2231618d8561f8",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/source/v1/Z386MQQ221-v1.f3d",
+      "sha256": "d69eb7f74fe1440daf8c9864d0e451ee8a7d5182dd2b94da1e256d45aadb47ba",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/source/v1/Z386MQQ221-v1.step",
+      "sha256": "d57cb99434943f4dd304c198ceff6c0ed272d22b372fd4297ba96b88d3c6cb02",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/source/v2/Z386MQQ221-v2.blend",
+      "sha256": "c9d4103549d825ee29a004083099c2e3f4897fc4ba306c606114394c860c0cb9",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/web/Z386MQQ221-closed.glb",
+      "sha256": "4815528b8fb7ef83bda5d27805c61014d709739764e99827f3c6e894b44b642a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/web/Z386MQQ221-open.glb",
+      "sha256": "af7d7517aeb11cda87d5bdb16eac67739d9d40ab453190f6ddf6fd7aa73390a0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/web/Z386MQQ221-interactive.glb",
+      "sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/source/v1/Z386SVV261-v1.f3d",
+      "sha256": "3dcea978550a64ad594f414fa20ee4f788934039924fd897c3d877a3f0e49c72",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/source/v1/Z386SVV261-v1.step",
+      "sha256": "f524ea2251aeaf913a73c28c1275e912142acbe412d961a5ced129360ac6af0a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/source/v2/Z386SVV261-v2.blend",
+      "sha256": "83794507e9fcc0e14f8e8aaacd556d72942fea78a30afcf582d5b13c6a110c75",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/web/Z386SVV261-closed.glb",
+      "sha256": "662663e64512f355def1f18057b41a8a0bdf83d8c27e1c62dc956e13fdd1931c",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/web/Z386SVV261-open.glb",
+      "sha256": "101c7291b76f704e49d87a7c52bdbd36e0310a712ae695ed344f80e15220544d",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/web/Z386SVV261-interactive.glb",
+      "sha256": "2df08ca7d82525e4b2d8f82d484b28cb1f0bee137d5d69f60150a6ee8796f87c",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/source/v1/Z386MEE241-v1.f3d",
+      "sha256": "9195bb4711c4eab330a819b1db31abcd6f95d579b234f537e438a960fcbed2fd",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/source/v1/Z386MEE241-v1.step",
+      "sha256": "0fb3dedc2c3ab154cc60ef8482252619c4dc9d6f25fde5d1776a89ad78b9b42a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/source/v2/Z386MEE241-v2.blend",
+      "sha256": "1324dc38deaac78d722f9295d0495add83ac0585b6aef34920bd6b324ede4ee4",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/web/Z386MEE241-closed.glb",
+      "sha256": "d511fe59a183ab179681e3d19e07b426e79069fcec09d30b7071ee2699d4d7fa",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/web/Z386MEE241-open.glb",
+      "sha256": "114d4ff6b9004378b19fc4aab61fd689276c9f3d5fd9dcb0cef926da8c655213",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/web/Z386MEE241-interactive.glb",
+      "sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/source/v1/Z386SLL261-v1.f3d",
+      "sha256": "97bd38d42e2095245349d266a134083948d95395619b5f8427c4d62668d6de1b",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/source/v1/Z386SLL261-v1.step",
+      "sha256": "87eedd9de44ebfeedebcb9feb3ae3108d64368c81f0b1ace28d12b804489676b",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/source/v2/Z386SLL261-v2.blend",
+      "sha256": "3805f391f0e949126183c19f303d1541548da9d00809d672d6573b0e0ba977b7",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/web/Z386SLL261-closed.glb",
+      "sha256": "cf124e4456eb6685df0c1114df89680a8704b2225fc5857ba066024127db5aa7",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/web/Z386SLL261-open.glb",
+      "sha256": "76888344892a0aa4c2af0dcfc166f1d02dc113d64218e89b91934176934250ce",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/web/Z386SLL261-interactive.glb",
+      "sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/source/v1/Z330MEEF11-v1.f3d",
+      "sha256": "e7baa23122c7f8f3992e700dcd032935c7f118df14d1abe8ca00402ddc596742",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/source/v1/Z330MEEF11-v1.step",
+      "sha256": "4f89d6fff2700962fcb0a317405e23081ab7623c56a8bdb3b291d731877afeff",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/source/v2/Z330MEEF11-v2.blend",
+      "sha256": "c5f22bc2892f0fd022f268d50d9ca34983f5e30b515024b036a3e701e0f03339",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/web/Z330MEEF11-closed.glb",
+      "sha256": "426fd34f5ee2e3c5c5caccfa11c0e4c0161942a794da2f048127985b3ca7b5bd",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/web/Z330MEEF11-open.glb",
+      "sha256": "9a0967099b7b39b1740d1f7f297f29716521770e05c40f324410b10fa1577dae",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/web/Z330MEEF11-interactive.glb",
+      "sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/source/v1/Z490MPSF11-v1.f3d",
+      "sha256": "49ee9c9bd63cb6c94fb30195e126ac6701ff8b250e479b6f8b175c93e720a47a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/source/v1/Z490MPSF11-v1.step",
+      "sha256": "87f5d1ee35b509fe9236abd1bd33631333e0e73449a608be8a9a3d9cc3e9daae",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/source/v2/Z490MPSF11-v2.blend",
+      "sha256": "d4ef6319821004f3c312aa85b62d830296c9da40430f6f58d20a44a217bd3348",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/web/Z490MPSF11-closed.glb",
+      "sha256": "f9449612da76ccbd04325eeecf18e025975705a24c1732731d74b0383f13e2f8",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/web/Z490MPSF11-open.glb",
+      "sha256": "5686bdedfbe692882cee582c9e49a3ba6176f9a01b217d9e7cdcf012bc2c57bb",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/web/Z490MPSF11-interactive.glb",
+      "sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/K225MB131.AKOR/source/v2/K225MB131-v2.f3d",
+      "sha256": "607614d2f1e996901043180e040ef0cc3c35982d3651daaae6c35059e4d9c230",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/K225MB131.AKOR/source/v2/K225MB131-v2.step",
+      "sha256": "a90366b3fe01d30a490a5d4b10b6c8a93f3a5aa7e1b09e852eb2b263c04fb1a2",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/K225MB131.AKOR/source/v2/K225MB131-v2.blend",
+      "sha256": "97c597d426d1f7b3100524db39a71a698195b1c4c82d170118c8dbcaa3ace86a",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/K225MB131.AKOR/web/K225MB131-closed.glb",
+      "sha256": "ec860a6c293596c762e12bf9e40e91b18815368039c4b7a31d0cd6e924ae8b5c",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/K225MB131.AKOR/web/K225MB131-open.glb",
+      "sha256": "28cdf3158b7b6e953937843ab2f5b41648f90d09d50dc9c9b7c78344f1e7aa32",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/K225MB131.AKOR/web/K225MB131-interactive.glb",
+      "sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/K220S111.AKOR/source/v1/K220S111-v1.f3d",
+      "sha256": "2ccd18aa08bdff839c145874023f6ace845d84bffd9deef0c11a7edc0d7a8ec3",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/K220S111.AKOR/source/v1/K220S111-v1.step",
+      "sha256": "246c0bd3ae6b95f8036f7dfd98712a55029299468ff6e05724a0be1cd4e1a270",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/K220S111.AKOR/source/v2/K220S111-v2.blend",
+      "sha256": "7fb4541a68f24c4f84258eb7bc25040ce0809567d799bf5c832b95a650f4ce80",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/K220S111.AKOR/web/K220S111-closed.glb",
+      "sha256": "6798c7c958beabda236a9f830f194812217b1b0072cb8db575c32fe0309c74f3",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/K220S111.AKOR/web/K220S111-open.glb",
+      "sha256": "44beac254f7fdeb1c7c445ff8d430be4059f49d668f77ed5d78d4754a0a9ef2c",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/K220S111.AKOR/web/K220S111-interactive.glb",
+      "sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/source/v2/Z495GBB271-v2.f3d",
+      "sha256": "95c1851991b27efc76b550aa165cd7f4b5522e6a5a560d44186277cb53cb8961",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/source/v2/Z495GBB271-v2.step",
+      "sha256": "c1c96ddbb4d8e9319ebd5fc4793c1b40b7436a6acce8370916f6319bdc8ec0be",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/source/v2/Z495GBB271-v2.blend",
+      "sha256": "4b9833b9d1ad956f57b4b484a697a9b47ef0aeea92fbbdd7d6392f92ff3f343d",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/web/Z495GBB271-closed.glb",
+      "sha256": "caae551c5e6674ea5888db0f9db8a237ae5bd53c81a168b3cd5bfdaf7720bc48",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/web/Z495GBB271-open.glb",
+      "sha256": "8145bb59ccf4036fb22ee56b1bb49deb13d34e91ede08c756400d921dfd8e186",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/web/Z495GBB271-interactive.glb",
+      "sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/source/v2/Z225MEE151-v2.f3d",
+      "sha256": "b56e2147e7db8c5b91e125637cde76080308fb0c6cbfa3e7400c1b67922bc341",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/source/v2/Z225MEE151-v2.step",
+      "sha256": "0fb1634e74d9c03d8be3621d6e3b59043ef8845d82b106b60985a4c6c1fb6156",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/source/v2/Z225MEE151-v2.blend",
+      "sha256": "c0b431b34b767f1bfe0a5a74ef64d998a1cb1cd84ab8820bb33afb3c14d40095",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/web/Z225MEE151-closed.glb",
+      "sha256": "37a4dd280f94a4779e4ba82b746f4eb12e155647f7f58f294e32213ddbe769d0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/web/Z225MEE151-open.glb",
+      "sha256": "229d9bfeed071046a51bf1c4822bbaf37ee84e6e25f8d33bf1b7448642f1fbd8",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/web/Z225MEE151-interactive.glb",
+      "sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/source/v2/Z484GBB172-v2.f3d",
+      "sha256": "746e9bca440a329006ce30f80dc813d7cdc22017544006ceebd8b89b9a88646b",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/source/v2/Z484GBB172-v2.step",
+      "sha256": "30085a1f085cadac0b8439e803b81ee89b24dd5496ee877e18384f335c18aceb",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/source/v2/Z484GBB172-v2.blend",
+      "sha256": "cb4cdb3ad4beccd60d74719234bc33b403c9bdefcc55644dd943fe9a92c8dce3",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/web/Z484GBB172-closed.glb",
+      "sha256": "a1748255ca8c5a10a544be9e635fefa4c7ea49750a6ffccfee9f39325a0fa380",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/web/Z484GBB172-open.glb",
+      "sha256": "c61278f9b515b4262e59729e8a59875ca7b825b172471e5ad9c6ac8a108ba9a1",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/web/Z484GBB172-interactive.glb",
+      "sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/source/v1/Z135MEE123-v1.f3d",
+      "sha256": "7d56f9999291acfdcd631f7904bf68b448864284031a8ec0e483cda89700d2f9",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/source/v1/Z135MEE123-v1.step",
+      "sha256": "11f6b7a8dbece3ed3c7b97774707c3ea2efc2945ce24b157968a911116f4255f",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/source/v2/Z135MEE123-v2.blend",
+      "sha256": "8ba866cc6882a7b29fa4d1a0b1e00e59d5339af2a2e40b3f3f49b8f283dbb048",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/web/Z135MEE123-closed.glb",
+      "sha256": "6da821935a7bb6a02182085783e5fdb0fe64bc57616482a574086a8234710d42",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/web/Z135MEE123-open.glb",
+      "sha256": "ca3de0d82490ce3ff91c4858a4ebee0e6e16621007b5d97909726446b1ee116b",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/web/Z135MEE123-interactive.glb",
+      "sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/K135LW123.AKOR/source/v1/K135LW123-v1.f3d",
+      "sha256": "40c82c135df263b309b54f5eee881db8804a9ff04d9003ebaea3a65aa7151856",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/K135LW123.AKOR/source/v1/K135LW123-v1.step",
+      "sha256": "ee94d4a25d98f1f7994f290ed4625f5e139f40ddfd3f5bee2d3b52d09c15f630",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/K135LW123.AKOR/source/v2/K135LW123-v2.blend",
+      "sha256": "f6a0ba7731b785e0134674ea4e3c3a09647ce14f6bd2a6c8c29e65630a108574",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/K135LW123.AKOR/web/K135LW123-closed.glb",
+      "sha256": "021fe530668f78b132358e9d5153a5128498c8f8c5ae019b93c510c0d405350f",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/K135LW123.AKOR/web/K135LW123-open.glb",
+      "sha256": "2e0779b8f1c35a8093cf1280faad4b003aae0e7439a6f6482a34f0ed31895104",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/K135LW123.AKOR/web/K135LW123-interactive.glb",
+      "sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/source/v2/Z484GBB173-v2.f3d",
+      "sha256": "26508467759c59d6919bb250e319b98b5d12413c48d28c4053362f805b7d86ea",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/source/v2/Z484GBB173-v2.step",
+      "sha256": "f0f7028cf49857287a49601fbcba4815191683fb76c49fe6d5e67ebc4036e3bf",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/source/v2/Z484GBB173-v2.blend",
+      "sha256": "8985d8bbcbb3beabe3ff035267ec5c3babdde2fdc87803605ab11cb5b0b4ba95",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/web/Z484GBB173-closed.glb",
+      "sha256": "4f8ea59c61039213514aba7e5e85150f49f4686b45dcd9662a1773bc5de2a058",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/web/Z484GBB173-open.glb",
+      "sha256": "f55d2470266953e16592a5c647c3d3b8e574d71023ebf01fba288185a5d9ccc5",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/web/Z484GBB173-interactive.glb",
+      "sha256": "03e1afe13bd12aef4c3b26c7d99ccfac88b10479607c8f754b8d7db3c4111623",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "kind": "f3d",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/source/v2/Z495GBB261-v2.f3d",
+      "sha256": "737e88c534fd12e623d8c0122c1eb78ff18d63573e877c554164095e6fc952fb",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "kind": "step",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/source/v2/Z495GBB261-v2.step",
+      "sha256": "19a9f748e9a4a0e93857e02a2ab17d43cd35fd880a942a1f259d7cec4438101e",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "kind": "blend",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/source/v2/Z495GBB261-v2.blend",
+      "sha256": "72471427169f28fb90a324173449bf80d4d208cd063a894a6d6c0d53b5714fa5",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "kind": "closed",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/web/Z495GBB261-closed.glb",
+      "sha256": "290108fd7fe1e7f4d274dcd77453ef8f7d6b1167eb4dcdda12ac341fcf0e6ae0",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "kind": "open",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/web/Z495GBB261-open.glb",
+      "sha256": "f5b3b1cfdd9a402b064fdbc49c524207ff2eb7a592b44fe82edf8c033c171050",
+      "remote_download_verified": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "kind": "interactive",
+      "path": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/web/Z495GBB261-interactive.glb",
+      "sha256": "10a58cabd3d24ccfcb93a1a3ced519810047a8b9e9ab2d17c0784f4b36724aed",
+      "remote_download_verified": true
+    }
+  ]
+}

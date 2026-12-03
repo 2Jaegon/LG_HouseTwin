@@ -1,0 +1,18 @@
+{
+  "sku": "Z495GBB271.AKOR",
+  "asset_sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "cb5484a5fe6f015e2fcc3c85ef16a6256a3a2e302c404c5094b9780ba17e9d9d",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-small-container-layout.png",
+      "sha256": "925e35a6527642053be8ab16a5d9f037ffa99e04843a6878e887b25cf26b0906",
+      "view": "small-container-layout"
+    }
+  ]
+}

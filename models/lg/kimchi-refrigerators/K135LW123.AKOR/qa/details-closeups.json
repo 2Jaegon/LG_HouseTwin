@@ -1,0 +1,18 @@
+{
+  "sku": "K135LW123.AKOR",
+  "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "48138ea09db73e84685b5279f584aab73fb068f3a508694fdbf62893c1d5b7b3",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-print_lid_filter_0.png",
+      "sha256": "ba42c5d26f4e1112e8d0841b069acf3281369cce99442ba5247b4a820d12eefd",
+      "view": "print_lid_filter_0"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "actual_browser_revision": "160",
+  "actual_20_GLB_render_and_motion_batch_passed": true,
+  "actual_texture_decode_console_errors": [],
+  "small_subset_visible_checks": [
+    "Z484GBB172.AKOR",
+    "K225MB131.AKOR"
+  ],
+  "independent_door_drawer_lid_sliders": true,
+  "product_rotation_and_reset": true,
+  "same_top_camera_angles": [
+    "0",
+    "45",
+    "90",
+    "official upper max110"
+  ],
+  "installation_scenes_checked": [
+    "behind",
+    "aligned",
+    "ahead"
+  ],
+  "whole_path_intervals_each": 509,
+  "physical_installation": "needs_verification",
+  "manual_events_recorded_in": "../r160-live-review.json",
+  "screenshot": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/qa/r160-details-v2.png",
+  "screenshot_sha256": "b0ce4aaccc3e309f08fbbe594a665d5766f2973d3940cd58053b3ed433263572",
+  "browser_scope": "Local final GLBs; production site not connected or deployed"
+}

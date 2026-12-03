@@ -1,11 +1,11 @@
 {
   "sku": "K220S111.AKOR",
-  "asset_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
   "fixed_criteria_source": "qa/frozen-criteria.json",
   "frozen_criteria_sha256": "b7ff6678bfb1a27bcbd2f42140c4b23765d5f02c51ec357dbc5f3b96c598c582",
   "denominator_each": 100,
   "scores": {
-    "closed": 90.625,
+    "closed": 93.125,
     "open": 91.25
   },
   "criteria": [
@@ -246,7 +246,7 @@
       "state": "closed",
       "criterion": "조작부 위치",
       "weight": 5.0,
-      "score": 0.5,
+      "score": 1,
       "source_photos": [
         "references/gallery/00_medium-interior01.jpg",
         "references/gallery/01_medium01.jpg",
@@ -263,7 +263,7 @@
         "references/gallery/12_k220s111.akor_2p.jpg"
       ],
       "official_spec": "references/official-product.json",
-      "review_note": "조작부 위치는 사진에 대응하나 작은 글자/아이콘은 단순 입체 표시이며 인쇄 복제는 생략했다.",
+      "review_note": "공식 사진의 정확 SKU 조작부/내부 인쇄 영역을 원본 PNG로 내장했다. 불필요한 일반 표시는 대체했다. CAD의 인쇄는 Blender 재질로 별도 관리하며 원화 해상도/물리 크기는 미확인이다.",
       "reviewed_render_files": [
         "qa/closed-front.png",
         "qa/closed-side.png",
@@ -915,7 +915,7 @@
         "references/gallery/12_k220s111.akor_2p.jpg"
       ],
       "official_spec": "references/official-product.json",
-      "review_note": "미세 문자·필터 인쇄·성형 표시와 광학 반사는 단순화했다.",
+      "review_note": "공식 사진의 인쇄67곳을 별도 표면 재질로 반영했다. 원본 픽셀보다 작은 글자를 임의 복원하지 않아 초근접 가독성·인쇄 원화/광학 반사까지 실물 검증하지 않았다.",
       "reviewed_render_files": [
         "qa/open-front.png",
         "qa/open-threequarter.png"
@@ -924,7 +924,7 @@
   ],
   "comparison_sheet": {
     "path": "qa/comparison.png",
-    "sha256": "d33f20956aa00ccce4a69401700c6777ed4303443ead110d23ae74d84be67986"
+    "sha256": "905c7a4e1e1dbe5809c6f2052aa2050c7fb7d6c9004416e2659f3164828c9eb4"
   },
   "method": "공식 사진 대조와 고정 항목 구현 충족도에 대한 제작 검수 점수. 영상 픽셀 일치율·실물 정확도·설치 적합률 아님. 전체 항목/배점 고정, 부분은0.5, 미평가/미충족0이며 분모를 줄이지 않음.",
   "physical_accuracy_percent": null,

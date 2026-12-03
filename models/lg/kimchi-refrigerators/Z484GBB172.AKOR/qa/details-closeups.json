@@ -1,0 +1,23 @@
+{
+  "sku": "Z484GBB172.AKOR",
+  "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "c83793d941e83afd0fb60829b908f529e86b3bd4291ce42c7cae7def80f052ac",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-print_airflow.png",
+      "sha256": "3c74d70b3c21c5a8340ac3e5e614b7b6d5fa80a3b98ec293852b404048e54195",
+      "view": "print_airflow"
+    },
+    {
+      "path": "qa/details-v2-small-container-layout.png",
+      "sha256": "4bc811c568854abcdcdea295d4c28abba62eb12a52cfe66f098af06129fbe56e",
+      "view": "small-container-layout"
+    }
+  ]
+}

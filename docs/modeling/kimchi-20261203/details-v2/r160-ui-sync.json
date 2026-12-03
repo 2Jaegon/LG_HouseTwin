@@ -1,0 +1,142 @@
+{
+  "revision": "160",
+  "ready": true,
+  "review": [],
+  "physical_installation": "needs_verification",
+  "detail_print_count": 4,
+  "small_container_count": 0,
+  "small_included_in_total": true,
+  "last_result_valid": false,
+  "sku": "Z386SLL281.AKOR",
+  "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+  "asset_bytes": 4124692,
+  "A": {
+    "values": {
+      "drawer_middle": 0,
+      "drawer_lower": 0,
+      "door_right": 0.4090909090909091
+    },
+    "transforms": {
+      "drawer_middle": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "drawer_lower": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "door_right": {
+        "position": [
+          0.32690795975906367,
+          0.9020000696182251,
+          0.31372633597607114
+        ],
+        "quaternion": [
+          0,
+          0.38268344655086906,
+          0,
+          0.9238795338494772
+        ]
+      }
+    },
+    "yaw": 0,
+    "position": [
+      0,
+      0,
+      0
+    ]
+  },
+  "B": {
+    "values": {
+      "drawer_middle": 0,
+      "drawer_lower": 0,
+      "door_right": 0
+    },
+    "transforms": {
+      "drawer_middle": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "drawer_lower": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "door_right": {
+        "position": [
+          0.33150002360343933,
+          0.9020000696182251,
+          0.30100002884864807
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "yaw": 0,
+    "position": [
+      0.817,
+      0,
+      0
+    ]
+  },
+  "version_key": 4,
+  "visibleMeshes": 288,
+  "trusted_ui_events": [
+    {
+      "type": "change",
+      "id": "A 하칸 서랍",
+      "value": "0.57",
+      "checked": false,
+      "sku": "Z386SLL281.AKOR"
+    },
+    {
+      "type": "click",
+      "button": "최대각",
+      "sku": "Z386SLL281.AKOR"
+    },
+    {
+      "type": "click",
+      "button": "45°",
+      "sku": "Z386SLL281.AKOR"
+    }
+  ]
+}

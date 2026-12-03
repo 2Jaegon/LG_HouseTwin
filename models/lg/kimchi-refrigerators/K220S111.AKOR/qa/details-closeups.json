@@ -1,0 +1,18 @@
+{
+  "sku": "K220S111.AKOR",
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+  "actual_fresh_GLB_import": true,
+  "pose": "same actual r160 open transforms",
+  "images": [
+    {
+      "path": "qa/details-v2-print_controls.png",
+      "sha256": "43b6703f32b98d5f50edf1336022ce9ac80595305fc0de63dd834b60704ea35d",
+      "view": "print_controls"
+    },
+    {
+      "path": "qa/details-v2-print_lid_filter_0.png",
+      "sha256": "080ddd2d65b17a57467e1417bd30942b35866e1474340fe52577e125efb03eef",
+      "view": "print_lid_filter_0"
+    }
+  ]
+}
