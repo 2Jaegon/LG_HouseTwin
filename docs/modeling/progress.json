@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "branch": "jiyeonson",
   "canonical_layout": "models/lg/refrigerators/<full-SKU>",
   "models": {
@@ -1424,5 +1424,12 @@
     "include_pending_UI_models_with_explicit_status": true,
     "exclude_input_baseline_full_ZIP_cache_auto_backups": true
   },
-  "active_priority_batch": "docs/modeling/priority-20261202.json"
+  "active_priority_batch": "docs/modeling/priority-20261202.json",
+  "kimchi_refrigerators": {
+    "selection": "docs/modeling/kimchi-20261203/selection.json",
+    "next": "docs/modeling/kimchi-20261203/NEXT.md",
+    "count": 20,
+    "status": "exact_official_and_preserved_source_intake_WIP",
+    "production_deployed": false
+  }
 }

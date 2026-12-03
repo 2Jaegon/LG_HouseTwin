@@ -1,0 +1,860 @@
+{
+  "model": "Z386SVV281",
+  "sku": "Z386SVV281.AKOR",
+  "product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386svv281",
+  "accessed": "2026-12-03",
+  "identity": {
+    "modelId": "MD10792835",
+    "modelName": "Z386SVV281",
+    "salesModelCode": "Z386SVV281",
+    "salesSuffixCode": "AKOR",
+    "modelDisplayName": "LG 디오스 AI 오브제컬렉션 김치톡톡 Fit & Max"
+  },
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "스탠드형 김치냉장고"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "3도어"
+    },
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "386"
+    },
+    {
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "104"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "697 x 1,860 x 696"
+    },
+    {
+      "section": "크기",
+      "label": "문열림 각도",
+      "value": "110˚ (냉장칸 기준)"
+    },
+    {
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 실버"
+    },
+    {
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "스테인리스"
+    },
+    {
+      "section": "디자인",
+      "label": "핸들",
+      "value": "스퀘어 핸들"
+    },
+    {
+      "section": "디자인",
+      "label": "메탈 프레시",
+      "value": "O"
+    },
+    {
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O(신선정온)"
+    },
+    {
+      "section": "상세기능",
+      "label": "좌/우 가변도어",
+      "value": "X"
+    },
+    {
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "퓨어 프레시 필터"
+    },
+    {
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "O"
+    },
+    {
+      "section": "상세기능",
+      "label": "오토 클로징",
+      "value": "상/중/하칸"
+    },
+    {
+      "section": "상세기능",
+      "label": "원터치탈취기능",
+      "value": "O"
+    },
+    {
+      "section": "성능",
+      "label": "냉각방식",
+      "value": "멀티냉각방식"
+    },
+    {
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 컴프레서"
+    },
+    {
+      "section": "성능",
+      "label": "소음 (dB)",
+      "value": "35"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O"
+    },
+    {
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "O"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "Top"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "4"
+    },
+    {
+      "section": "냉장실 사양",
+      "label": "청정탈취필터+",
+      "value": "X"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "유산균가드",
+      "value": "X"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "냉기지킴가드",
+      "value": "상칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "익힘",
+      "value": "상칸/중칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "맛지킴 김치",
+      "value": "전칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "구입 김치",
+      "value": "중칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "오래 보관",
+      "value": "하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "New 유산균김치⁺",
+      "value": "상칸/중칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "유산균 인디케이터",
+      "value": "상칸/중칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "원격제어",
+      "value": "O"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "칸칸 On/Off",
+      "value": "상/중하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "김치 보관/익힘기능",
+      "value": "상/중/하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "냉동 전환기능",
+      "value": "중/하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "냉장 전환기능",
+      "value": "상칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "쌀/잡곡 보관",
+      "value": "중/하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "야채/과일",
+      "value": "중/하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "육류/생선",
+      "value": "중/하칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "쿨링 케어",
+      "value": "O"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "쿨링센서",
+      "value": "전칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "신선 보관실",
+      "value": "상칸"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "멀티 보관실",
+      "value": "X"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "김치통 개수",
+      "value": "10개 (상칸4/하칸4/하칸2)"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "맞춤보관",
+      "value": "O"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "김치 용기 구성",
+      "value": "상칸(7.7ℓ X 4), 하칸 2층(3.5ℓ X 4), 하칸 1층(8.3ℓ X 2)"
+    },
+    {
+      "section": "김치보관기능",
+      "label": "AI 맞춤보관",
+      "value": "O"
+    },
+    {
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>"
+    },
+    {
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>"
+    },
+    {
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SU071625-25008"
+    },
+    {
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-Z386SLL2812602"
+    },
+    {
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "1등급"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    },
+    {
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "14.2"
+    },
+    {
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2026-06"
+    },
+    {
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)"
+    },
+    {
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "중국"
+    },
+    {
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능"
+    },
+    {
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777"
+    }
+  ],
+  "raw_spec_tab": {
+    "key": "MD10792835",
+    "tabLabel": "Z386SVV281",
+    "tabImageUrl": "/kr/images/kimchi-refrigerators/md10792835/md10792835-280x280.jpg",
+    "summaryImageUrl": "/kr/images/spec/z386svv281.akor_2p.jpg",
+    "keyFeatures": [
+      {
+        "name": "전체 용량 (L)",
+        "value": "386"
+      },
+      {
+        "name": "색상",
+        "value": "오브제컬렉션 실버"
+      },
+      {
+        "name": "도어스타일/재질",
+        "value": "스테인리스"
+      },
+      {
+        "name": "냉기지킴가드",
+        "value": "상칸"
+      }
+    ],
+    "sections": [
+      {
+        "title": "기본 사양",
+        "items": [
+          {
+            "name": "타입",
+            "value": "스탠드형 김치냉장고",
+            "glossary": null
+          },
+          {
+            "name": "도어 개수",
+            "value": "3도어",
+            "glossary": null
+          },
+          {
+            "name": "설치타입",
+            "value": "Fit & Max",
+            "glossary": {
+              "type": "TEXT",
+              "title": "설치타입",
+              "textContent": "Fit & Max 타입\n가구장과의 간격을 4mm로 최소화해 도어 걸림 없이 매끄럽고 깔끔하게 밀착 설치할 수 있습니다.\n돌출된 부분 없이 주방 가구와 자연스럽게 어우러져 일체감을 높여줍니다.\n\n프리스탠딩 타입\n냉장고장 없이 단독으로 설치할 수 있어 다용도실이나 거실 등 다양한 공간에 자유롭게 배치할 수 있습니다.\n별도 시공이 필요 없어 설치가 간편합니다."
+            }
+          }
+        ]
+      },
+      {
+        "title": "용량",
+        "items": [
+          {
+            "name": "전체 용량 (L)",
+            "value": "386",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "크기",
+        "items": [
+          {
+            "name": "무게 (kg)",
+            "value": "104",
+            "glossary": null
+          },
+          {
+            "name": "제품 크기 (WxHxD, mm)",
+            "value": "697 x 1,860 x 696",
+            "glossary": null
+          },
+          {
+            "name": "문열림 각도",
+            "value": "110˚ (냉장칸 기준)",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "디자인",
+        "items": [
+          {
+            "name": "색상",
+            "value": "오브제컬렉션 실버",
+            "glossary": null
+          },
+          {
+            "name": "도어스타일/재질",
+            "value": "스테인리스",
+            "glossary": null
+          },
+          {
+            "name": "핸들",
+            "value": "스퀘어 핸들",
+            "glossary": null
+          },
+          {
+            "name": "메탈 프레시",
+            "value": "O",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "상세기능",
+        "items": [
+          {
+            "name": "정온기능",
+            "value": "O(신선정온)",
+            "glossary": {
+              "type": "TEXT",
+              "title": "정온기능",
+              "textContent": "±0.3℃ 온도편차로 정온을 유지해 식재료와 김치를 신선하게 보관할 수 있습니다."
+            }
+          },
+          {
+            "name": "좌/우 가변도어",
+            "value": "X",
+            "glossary": {
+              "type": "HTML",
+              "title": "좌/우 가변도어",
+              "htmlContent": "<p>&nbsp;</p><p>제품명의 도어 열림 방향(좌열림/우열림) 표기 여부에 따라, 최초 제품 구매 시 도어 방향을 변경하는 방법이 달라집니다.<br><br>1) 도어 방향이 표기된 제품: 제품명에 표기된 방향으로만 설치 가능합니다.<br>* 도어 방향을 변경하고 싶은 경우, 오프라인 구매처 또는 서비스센터에서 해당 방향에 맞는 패널을 별도 구매 후 변경 가능합니다.<br><br>2) 도어 방향 표기가 없는 제품: 설치 시 좌/우 방향을 선택할 수 있습니다.<br>* 설치 전 설치기사에게 원하는 도어 방향(좌/우)을 알려주세요.<br>* 설치 완료 후 도어 방향을 변경하고 싶은 경우, 서비스센터 접수를 통해 도어 방향 변경이 가능하며, 별도 비용이 발생합니다.<br><br>추가로, 제품명에 기재된 좌열림/우열림 도어 열림 방향에 대한 안내입니다.<br>•&nbsp;우열림: 힌지가 왼쪽에 있어, 도어는 오른쪽에서 왼쪽으로 열립니다.<br>•&nbsp;좌열림: 힌지가 오른쪽에 있어, 도어는 왼쪽에서 오른쪽으로 열립니다.</p><p>&nbsp;</p><p><img src=\"https://www.lge.co.kr/keditor-upload/2025/12/11/20251211_111554081_68734.jpg\" style=\"width: 563px; height: 281px;\"></p><p>&nbsp;</p>"
+            }
+          },
+          {
+            "name": "탈취",
+            "value": "퓨어 프레시 필터",
+            "glossary": null
+          },
+          {
+            "name": "도어쿨링⁺",
+            "value": "O",
+            "glossary": {
+              "type": "IMAGE",
+              "title": "도어쿨링⁺",
+              "images": [
+                {
+                  "url": "/kr/images/tooltip/SP00015877.jpg",
+                  "alt": "도어쿨링?에 대한 설명 입니다."
+                }
+              ],
+              "textContent": "외부 온도에 가장 취약한 냉장고 도어 쪽에 냉기를 보내 주는 LG DIOS만의 기술입니다. 냉장실 위쪽에 있는 전용 냉기홀을 통해 냉기를 보내 도어 쪽 식품의 신선함을 책임집니다."
+            }
+          },
+          {
+            "name": "오토 클로징",
+            "value": "상/중/하칸",
+            "glossary": null
+          },
+          {
+            "name": "원터치탈취기능",
+            "value": "O",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "성능",
+        "items": [
+          {
+            "name": "냉각방식",
+            "value": "멀티냉각방식",
+            "glossary": {
+              "type": "TEXT",
+              "title": "냉각방식",
+              "textContent": "직냉식 (직접냉각방식)\n: 내부 벽면 혹은 천장에 달린 냉각 코일에서 발생한 찬 공기가 자연 대류 현상으로 냉각하는 방식입니다.\n냉각 코일이 있는 곳에 성에가 발생하며, 주기적으로 직접 성에 제거가 필요합니다.\n\n 멀티냉각방식 (간접냉각방식)\n: 냉장고 내 후면 안쪽에 장착된 냉각기에서 발생한 찬 공기를 팬으로 강제 순환시켜 냉각하는 방식입니다.\n냉각기에 성에가 발생하지만 자동 제상기능이 주기적으로 성에를 제거해 줍니다."
+            }
+          },
+          {
+            "name": "컴프레서",
+            "value": "인버터 컴프레서",
+            "glossary": {
+              "type": "TEXT",
+              "title": "컴프레서",
+              "textContent": "기체를 피스톤 운동으로 압축시켜 압력을 높이는 장치입니다. 액체를 압축시키는 펌프와 같은 원리로 공기를 압축한 힘으로 냉장고, 에어컨, 보일러 등의 제품을 작동할 수 있게 만들어 줍니다."
+            }
+          },
+          {
+            "name": "소음 (dB)",
+            "value": "35",
+            "glossary": {
+              "type": "TEXT",
+              "title": "소음 (dB)",
+              "textContent": "소음 수치는 ISO 표준규격 및 자사 내부 시험 기준(잔향실)에서 25℃ 상습 조건으로 안정 운전 구간을 측정한 시험 결과입니다.\n\ndB(데시벨)은 소리의 크기를 나타내는 단위로 숫자가 낮을수록 조용합니다.\n\n일반적인 김치냉장고 소음은 약 30~40dB 수준으로, 이는 야간에 침실에서 들리는 소리(30dB)나 야간의 교외지역 소리(40dB) 정도에 해당합니다.\n*국가소음정보시스템 일반적인 소음원의 소리 수준(CDC(질병통제국)산하 NIOSH 발간자료) 발췌\n\n콤프레서 작동 시 순간적으로 소리가 날 수 있지만, 정상 범위입니다.\n\n주변 환경(바닥 상태, 벽과의 거리)에 따라 소음 체감이 달라질 수 있습니다."
+            }
+          }
+        ]
+      },
+      {
+        "title": "스마트 기능",
+        "items": [
+          {
+            "name": "ThinQ (Wi-Fi)",
+            "value": "O",
+            "glossary": null
+          },
+          {
+            "name": "스마트 진단",
+            "value": "O",
+            "glossary": {
+              "type": "TEXT",
+              "title": "스마트 진단",
+              "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+            }
+          },
+          {
+            "name": "UP 가전",
+            "value": "O",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "냉장실 사양",
+        "items": [
+          {
+            "name": "내부조명",
+            "value": "Top",
+            "glossary": null
+          },
+          {
+            "name": "강화유리 선반",
+            "value": "4",
+            "glossary": {
+              "type": "TEXT",
+              "title": "강화유리 선반",
+              "textContent": "4도어 냉장고 선반 한 개당 면적 대비 20-25kg까지의 무게를 견딜 수 있습니다. 강철 앵글로 전체 무게는 걱정하지 않아도 되지만 한 곳에만 집중적으로 무게가 가해지면 강화 유리가 파손될 수 있습니다."
+            }
+          },
+          {
+            "name": "청정탈취필터+",
+            "value": "X",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "김치보관기능",
+        "items": [
+          {
+            "name": "유산균가드",
+            "value": "X",
+            "glossary": {
+              "type": "TEXT",
+              "title": "유산균가드",
+              "textContent": "김치냉장고 바깥에서 들어오는 더운 공기는 막고 안의 냉기는 보호하는 LG DIOS 김치 톡톡만의 기술입니다. 냉장고 상단과 하단 부분에 적용되어 식재료의 신선함을 오래오래 지켜줍니다. *상단 하단 적용 여부는 모델에 따라 상이 합니다."
+            }
+          },
+          {
+            "name": "냉기지킴가드",
+            "value": "상칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "냉기지킴가드",
+              "textContent": "김치냉장고 바깥에서 들어오는 더운 공기는 막고 안의 냉기는 보호하는 LG DIOS 김치 톡톡만의 기술입니다. 냉장고 상단과 하단 부분에 적용되어 식재료의 신선함을 오래오래 지켜줍니다. *상단 하단 적용 여부는 모델에 따라 상이 합니다."
+            }
+          },
+          {
+            "name": "익힘",
+            "value": "상칸/중칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "익힘",
+              "textContent": "갓 담근 김치를 빠르고 맛있게 익힐 수 있는 기능입니다."
+            }
+          },
+          {
+            "name": "맛지킴 김치",
+            "value": "전칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "맛지킴 김치",
+              "textContent": "지금 그대로의 김치 맛을 유지하고 싶을 때 천천히 익게 만들어 주는 기능입니다. 갓 담근 김치의 맛, 딱 알맞게 익은 김치의 맛 등을 유지해 주며 김치 염도에 따라 온도의 세기를 다르게 설정해 다양한 김치를 최적의 상태로 보관할 수 있습니다."
+            }
+          },
+          {
+            "name": "구입 김치",
+            "value": "중칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "구입 김치",
+              "textContent": "구입해 온 김치도 오랫동안 맛있게 보관할 수 있게 해주는 기능입니다."
+            }
+          },
+          {
+            "name": "오래 보관",
+            "value": "하칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "오래 보관",
+              "textContent": "오래 보관하고 먹을 김치 또는 덜 익은 새 김치 맛을 선호할 경우에 사용하는 기능입니다. 쿨링샷을 일정한 간격으로 분사해 낮은 온도를 유지, 맛의 변화를 최소화하여 김치가 얼거나, 맛이 변할 걱정 없이 김치를 오랫동안 보관할 수 있습니다."
+            }
+          },
+          {
+            "name": "New 유산균김치⁺",
+            "value": "상칸/중칸",
+            "glossary": {
+              "type": "IMAGE",
+              "title": "New 유산균김치⁺",
+              "images": [
+                {
+                  "url": "/kr/images/tooltip/SP00222135.jpg",
+                  "alt": "김치 냉장고 내부에 두 포기의 김치가 가지런히 놓여 있으며, 김치 위에는 붉은 고추와 초록색 고추 조각이 올려져 있습니다. 김치는 양념이 잘 배어 있어 붉은 색을 띠고 있으며, 김치 냉장고의 내부는 김치를 신선하게 보관할 수 있도록 설계된 모습입니다. 오른쪽 위에는 거품 모양의 그래픽이 추가되어 있습니다."
+                }
+              ],
+              "textContent": "김치에 시원한 맛을 내는 유산균  '류코노스톡'이 가장 잘 자라는 온도를 유지시켜 김치 맛을 올려주는 맞춤 보관기술입니다."
+            }
+          },
+          {
+            "name": "유산균 인디케이터",
+            "value": "상칸/중칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "유산균 인디케이터",
+              "textContent": "유산균 디스플레이를 통해 유산균의 변화를 직접 눈으로 보면서 김치가 맛있게 익어가는 과정을 확인할 수 있습니다."
+            }
+          },
+          {
+            "name": "원격제어",
+            "value": "O",
+            "glossary": {
+              "type": "TEXT",
+              "title": "원격제어",
+              "textContent": "ThinQ 앱의 원격제어를 이용하면 냉장고 온도와 설정을 집 밖에서 이용할 수 있습니다."
+            }
+          },
+          {
+            "name": "칸칸 On/Off",
+            "value": "상/중하칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "칸칸 On/Off",
+              "textContent": "칸 별로 전원을 켜고 끌 수 있기 때문에 사용하지 않는 칸은 꺼둘 수 있어 전기 요금을 절약할 수 있습니다."
+            }
+          },
+          {
+            "name": "김치 보관/익힘기능",
+            "value": "상/중/하칸",
+            "glossary": null
+          },
+          {
+            "name": "냉동 전환기능",
+            "value": "중/하칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "냉동 전환기능",
+              "textContent": "김치 저장 공간을 냉동 모드로 바꾸는 기능입니다.\n계절이나 보관 식품에 따라 김치냉장고를 냉동실로 전환해 효율적으로 사용할 수 있습니다."
+            }
+          },
+          {
+            "name": "냉장 전환기능",
+            "value": "상칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "냉장 전환기능",
+              "textContent": "김치 저장 공간을 냉장 모드로 바꾸는 기능입니다.\n식재료에 따라 김치냉장고를 냉장실로 전환해 사용할 수 있습니다."
+            }
+          },
+          {
+            "name": "쌀/잡곡 보관",
+            "value": "중/하칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "쌀/잡곡 보관",
+              "textContent": "최적의 온도와 수분량으로 쌀, 잡곡 등의 곡물을 편리하게 보관할 수 있는 기능으로 쌀벌레가 생기는 것을 방지할 수 있습니다."
+            }
+          },
+          {
+            "name": "야채/과일",
+            "value": "중/하칸",
+            "glossary": {
+              "type": "TEXT",
+              "title": "야채/과일",
+              "textContent": "수분 유지 시스템으로 야채나 과일을 신선하게 보관할 수 있는 기능입니다."
+            }
+          },
+          {
+            "name": "육류/생선",
+            "value": "중/하칸",
+            "glossary": null
+          },
+          {
+            "name": "쿨링 케어",
+            "value": "O",
+            "glossary": {
+              "type": "TEXT",
+              "title": "쿨링 케어",
+              "textContent": "바람을 주기적으로 내보내 냉장고 온도를 일정하게 유지시켜주는 기능입니다."
+            }
+          },
+          {
+            "name": "쿨링센서",
+            "value": "전칸",
+            "glossary": null
+          },
+          {
+            "name": "신선 보관실",
+            "value": "상칸",
+            "glossary": {
+              "type": "IMAGE",
+              "title": "신선 보관실",
+              "images": [
+                {
+                  "url": "/kr/upload/admin/specPoolPdr/02_신선보관실_20261028_145327.jpg",
+                  "alt": "냉장고 이미지에 신선보관실 위치를 보여주고 있습니다."
+                }
+              ],
+              "textContent": "김치냉장고 상칸에 적용된 신선 보관실은 김치뿐 아니라 \n채소, 과일, 육류, 생선 등 다양한 식재료를 목적에 맞게 보관할 수 있는 공간입니다."
+            }
+          },
+          {
+            "name": "멀티 보관실",
+            "value": "X",
+            "glossary": {
+              "type": "IMAGE",
+              "title": "멀티 보관실",
+              "images": [
+                {
+                  "url": "/kr/upload/admin/specPoolPdr/01_멀티보관실_20261028_145426.jpg",
+                  "alt": "냉장고 멀티보관실에 다양한 제품을 보관하는 모습을 보여줍니다."
+                }
+              ],
+              "textContent": "김치냉장고 상칸 오른쪽에 적용된 멀티 보관실은 \n선반을 접거나 펼쳐 식재료에 따라 다양하게 수납할 수 있어요.\n* 멀티 보관실은 Z495* 모델에 적용되어 있습니다."
+            }
+          },
+          {
+            "name": "김치통 개수",
+            "value": "10개 (상칸4/하칸4/하칸2)",
+            "glossary": null
+          },
+          {
+            "name": "맞춤보관",
+            "value": "O",
+            "glossary": null
+          },
+          {
+            "name": "김치 용기 구성",
+            "value": "상칸(7.7ℓ X 4), 하칸 2층(3.5ℓ X 4), 하칸 1층(8.3ℓ X 2)",
+            "glossary": null
+          },
+          {
+            "name": "AI 맞춤보관",
+            "value": "O",
+            "glossary": null
+          }
+        ]
+      },
+      {
+        "title": "고지정보",
+        "items": [
+          {
+            "name": "KC 인증 필 유무",
+            "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+            "glossary": null
+          },
+          {
+            "name": "KC인증조회",
+            "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+            "glossary": null
+          },
+          {
+            "name": "전기용품 안전인증(확인신고) 번호",
+            "value": "SU071625-25008",
+            "glossary": null
+          },
+          {
+            "name": "전자파 적합성 인증(등록) 번호",
+            "value": "R-R-LGE-Z386SLL2812602",
+            "glossary": null
+          },
+          {
+            "name": "에너지 소비효율등급",
+            "value": "1등급",
+            "glossary": null
+          },
+          {
+            "name": "정격전압 (V/Hz)",
+            "value": "220V / 60Hz",
+            "glossary": null
+          },
+          {
+            "name": "소비전력 (kWh/월)",
+            "value": "14.2",
+            "glossary": null
+          },
+          {
+            "name": "동일모델의 출시년월",
+            "value": "2026-06",
+            "glossary": null
+          },
+          {
+            "name": "제조자 (수입자)",
+            "value": "LG전자(주)",
+            "glossary": null
+          },
+          {
+            "name": "제조국",
+            "value": "중국",
+            "glossary": null
+          },
+          {
+            "name": "품질보증기준",
+            "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+            "glossary": null
+          },
+          {
+            "name": "A/S 책임자와 전화번호",
+            "value": "LG전자서비스센터 / 1544-7777",
+            "glossary": null
+          }
+        ]
+      }
+    ],
+    "kcMarkYn": true
+  },
+  "html_cache_local": "tmp/kimchi-20261203/Z386SVV281.html",
+  "html_sha256": "902d160c1b69416499b76cfa62e0092178b83b6cef0b93c8175bd3a88dbd74c2",
+  "gallery_urls": [
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium-interior01.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium01.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium02.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium03.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium04.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium05.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium06.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium07.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium08.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium09.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium10.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium11.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium12.jpg",
+    "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10792835/gallery/medium13.jpg",
+    "https://static.lge.co.kr/kr/images/spec/z386svv281.akor_2p.jpg"
+  ],
+  "downloaded_not_visually_reviewed": true
+}

@@ -1,0 +1,893 @@
+{
+  "sku": "Z495GBB271.AKOR",
+  "display_model": "Z495GBB271",
+  "variant_index": 2,
+  "color_label": "오브제컬렉션 베이지",
+  "official_material_label": "글라스",
+  "selection_label": "오브제컬렉션 베이지 / 글라스 · Z495GBB271",
+  "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb271",
+  "support_url": "https://www.lge.co.kr/support/product-Z495GBB271",
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb271",
+    "sha256": "84c06136b7a331ae21c0dda4902615fae6ce2134e6e42303a03c6b10cfc7488a",
+    "accessed": "2026-11-24"
+  },
+  "product_dimensions_mm": {
+    "width": 835,
+    "height": 1860,
+    "depth": 838
+  },
+  "dimensions_status": "official_product_and_exact_manual",
+  "exact_spec_fields": [
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "835 x 1,860 x 838",
+      "glossary": null
+    }
+  ],
+  "all_official_spec_fields": [
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "스탠드형 김치냉장고",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩",
+      "glossary": {
+        "type": "TEXT",
+        "title": "설치타입",
+        "textContent": "Fit & Max 타입\n가구장과의 간격을 4mm로 최소화해 도어 걸림 없이 매끄럽고 깔끔하게 밀착 설치할 수 있습니다.\n돌출된 부분 없이 주방 가구와 자연스럽게 어우러져 일체감을 높여줍니다.\n\n프리스탠딩 타입\n냉장고장 없이 단독으로 설치할 수 있어 다용도실이나 거실 등 다양한 공간에 자유롭게 배치할 수 있습니다.\n별도 시공이 필요 없어 설치가 간편합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "491",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "152",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "835 x 1,860 x 838",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "크기",
+      "label": "문열림 각도",
+      "value": "133˚ (냉장칸 기준)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 베이지",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "글라스",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "디자인",
+      "label": "핸들",
+      "value": "스퀘어 핸들",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "디자인",
+      "label": "메탈 프레쉬",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "매직스페이스",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "매직스페이스",
+        "textContent": "자주 먹는 음식, 음료를 냉장고 문을 다 열지 않고도 쉽고 편하게 꺼낼 수 있게 해주는 LG 냉장고만의 수납공간입니다. 양문형 냉장고, 김치냉장고 등 다양한 제품에 적용되어 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "히든버튼",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O(신선정온)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "정온기능",
+        "textContent": "±0.3℃ 온도편차로 정온을 유지해 식재료와 김치를 신선하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "좌/우 가변도어",
+      "value": "X",
+      "glossary": {
+        "type": "HTML",
+        "title": "좌/우 가변도어",
+        "htmlContent": "<p>&nbsp;</p><p>제품명의 도어 열림 방향(좌열림/우열림) 표기 여부에 따라, 최초 제품 구매 시 도어 방향을 변경하는 방법이 달라집니다.<br><br>1) 도어 방향이 표기된 제품: 제품명에 표기된 방향으로만 설치 가능합니다.<br>* 도어 방향을 변경하고 싶은 경우, 오프라인 구매처 또는 서비스센터에서 해당 방향에 맞는 패널을 별도 구매 후 변경 가능합니다.<br><br>2) 도어 방향 표기가 없는 제품: 설치 시 좌/우 방향을 선택할 수 있습니다.<br>* 설치 전 설치기사에게 원하는 도어 방향(좌/우)을 알려주세요.<br>* 설치 완료 후 도어 방향을 변경하고 싶은 경우, 서비스센터 접수를 통해 도어 방향 변경이 가능하며, 별도 비용이 발생합니다.<br><br>추가로, 제품명에 기재된 좌열림/우열림 도어 열림 방향에 대한 안내입니다.<br>•&nbsp;우열림: 힌지가 왼쪽에 있어, 도어는 오른쪽에서 왼쪽으로 열립니다.<br>•&nbsp;좌열림: 힌지가 오른쪽에 있어, 도어는 왼쪽에서 오른쪽으로 열립니다.</p><p>&nbsp;</p><p><img src=\"https://www.lge.co.kr/keditor-upload/2025/12/11/20251211_111554081_68734.jpg\" style=\"width: 563px; height: 281px;\"></p><p>&nbsp;</p>"
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "퓨어 프레시 필터",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "X",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "도어쿨링⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00015877.jpg",
+            "alt": "도어쿨링?에 대한 설명 입니다."
+          }
+        ],
+        "textContent": "외부 온도에 가장 취약한 냉장고 도어 쪽에 냉기를 보내 주는 LG DIOS만의 기술입니다. 냉장실 위쪽에 있는 전용 냉기홀을 통해 냉기를 보내 도어 쪽 식품의 신선함을 책임집니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "상세기능",
+      "label": "원터치탈취기능",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 컴프레서",
+      "glossary": {
+        "type": "TEXT",
+        "title": "컴프레서",
+        "textContent": "기체를 피스톤 운동으로 압축시켜 압력을 높이는 장치입니다. 액체를 압축시키는 펌프와 같은 원리로 공기를 압축한 힘으로 냉장고, 에어컨, 보일러 등의 제품을 작동할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "스마트 진단",
+        "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "6",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "4도어 냉장고 선반 한 개당 면적 대비 20-25kg까지의 무게를 견딜 수 있습니다. 강철 앵글로 전체 무게는 걱정하지 않아도 되지만 한 곳에만 집중적으로 무게가 가해지면 강화 유리가 파손될 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "유산균가드",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "유산균가드",
+        "textContent": "김치냉장고 바깥에서 들어오는 더운 공기는 막고 안의 냉기는 보호하는 LG DIOS 김치 톡톡만의 기술입니다. 냉장고 상단과 하단 부분에 적용되어 식재료의 신선함을 오래오래 지켜줍니다. *상단 하단 적용 여부는 모델에 따라 상이 합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "냉기지킴가드",
+      "value": "상/중/하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉기지킴가드",
+        "textContent": "김치냉장고 바깥에서 들어오는 더운 공기는 막고 안의 냉기는 보호하는 LG DIOS 김치 톡톡만의 기술입니다. 냉장고 상단과 하단 부분에 적용되어 식재료의 신선함을 오래오래 지켜줍니다. *상단 하단 적용 여부는 모델에 따라 상이 합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "익힘",
+      "value": "상칸/중칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "익힘",
+        "textContent": "갓 담근 김치를 빠르고 맛있게 익힐 수 있는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "맛지킴 김치",
+      "value": "전칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "맛지킴 김치",
+        "textContent": "지금 그대로의 김치 맛을 유지하고 싶을 때 천천히 익게 만들어 주는 기능입니다. 갓 담근 김치의 맛, 딱 알맞게 익은 김치의 맛 등을 유지해 주며 김치 염도에 따라 온도의 세기를 다르게 설정해 다양한 김치를 최적의 상태로 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "구입 김치",
+      "value": "중칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "구입 김치",
+        "textContent": "구입해 온 김치도 오랫동안 맛있게 보관할 수 있게 해주는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "오래 보관",
+      "value": "하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "오래 보관",
+        "textContent": "오래 보관하고 먹을 김치 또는 덜 익은 새 김치 맛을 선호할 경우에 사용하는 기능입니다. 쿨링샷을 일정한 간격으로 분사해 낮은 온도를 유지, 맛의 변화를 최소화하여 김치가 얼거나, 맛이 변할 걱정 없이 김치를 오랫동안 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "New 유산균김치⁺",
+      "value": "상칸/중칸",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "New 유산균김치⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00222135.jpg",
+            "alt": "김치 냉장고 내부에 두 포기의 김치가 가지런히 놓여 있으며, 김치 위에는 붉은 고추와 초록색 고추 조각이 올려져 있습니다. 김치는 양념이 잘 배어 있어 붉은 색을 띠고 있으며, 김치 냉장고의 내부는 김치를 신선하게 보관할 수 있도록 설계된 모습입니다. 오른쪽 위에는 거품 모양의 그래픽이 추가되어 있습니다."
+          }
+        ],
+        "textContent": "김치에 시원한 맛을 내는 유산균  '류코노스톡'이 가장 잘 자라는 온도를 유지시켜 김치 맛을 올려주는 맞춤 보관기술입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "유산균 인디케이터",
+      "value": "상칸/중칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "유산균 인디케이터",
+        "textContent": "유산균 디스플레이를 통해 유산균의 변화를 직접 눈으로 보면서 김치가 맛있게 익어가는 과정을 확인할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "인공지능 맞춤보관",
+      "value": "O",
+      "glossary": {
+        "type": "VIDEO",
+        "title": "인공지능 맞춤보관",
+        "videoUrl": "https://www.youtube.com/embed/nI8p-tg-PYU",
+        "textContent": "LG전자와 포장 김치 제조사가 함께 개발한 김치냉장고가 포장 김치를 알아서 맛있게 만들어 주는 LG DIOS만의 익힘/보관 기능입니다. ThinQ 앱에 포장 김치 바코드를 등록하고 제조일자를 입력하면 냉장고가 알아서 시원하고 맛있는 김치를 만드는 알고리즘을 적용합니다.\n\n*김치 제품 일부에 한해 사용 가능합니다"
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "원격제어",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "원격제어",
+        "textContent": "ThinQ 앱의 원격제어를 이용하면 냉장고 온도와 설정을 집 밖에서 이용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "칸칸 On/Off",
+      "value": "중/하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "칸칸 On/Off",
+        "textContent": "칸 별로 전원을 켜고 끌 수 있기 때문에 사용하지 않는 칸은 꺼둘 수 있어 전기 요금을 절약할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "김치 보관/익힘기능",
+      "value": "상좌/상우/중칸",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "냉동 전환기능",
+      "value": "상좌/상우",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉동 전환기능",
+        "textContent": "김치 저장 공간을 냉동 모드로 바꾸는 기능입니다.\n계절이나 보관 식품에 따라 김치냉장고를 냉동실로 전환해 효율적으로 사용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "냉장 전환기능",
+      "value": "상좌/상우",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉장 전환기능",
+        "textContent": "김치 저장 공간을 냉장 모드로 바꾸는 기능입니다.\n식재료에 따라 김치냉장고를 냉장실로 전환해 사용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "쌀/잡곡 보관",
+      "value": "하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "쌀/잡곡 보관",
+        "textContent": "최적의 온도와 수분량으로 쌀, 잡곡 등의 곡물을 편리하게 보관할 수 있는 기능으로 쌀벌레가 생기는 것을 방지할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "야채/과일",
+      "value": "중/하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "야채/과일",
+        "textContent": "수분 유지 시스템으로 야채나 과일을 신선하게 보관할 수 있는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "육류/생선",
+      "value": "하칸",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "쿨링 케어",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "쿨링 케어",
+        "textContent": "바람을 주기적으로 내보내 냉장고 온도를 일정하게 유지시켜주는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "쿨링센서",
+      "value": "전칸",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "신선 보관실",
+      "value": "좌칸",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "신선 보관실",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/02_신선보관실_20261028_145327.jpg",
+            "alt": "냉장고 이미지에 신선보관실 위치를 보여주고 있습니다."
+          }
+        ],
+        "textContent": "김치냉장고 상칸에 적용된 신선 보관실은 김치뿐 아니라 \n채소, 과일, 육류, 생선 등 다양한 식재료를 목적에 맞게 보관할 수 있는 공간입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "멀티 보관실",
+      "value": "우칸",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "멀티 보관실",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/01_멀티보관실_20261028_145426.jpg",
+            "alt": "냉장고 멀티보관실에 다양한 제품을 보관하는 모습을 보여줍니다."
+          }
+        ],
+        "textContent": "김치냉장고 상칸 오른쪽에 적용된 멀티 보관실은 \n선반을 접거나 펼쳐 식재료에 따라 다양하게 수납할 수 있어요.\n* 멀티 보관실은 Z495* 모델에 적용되어 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "김치통 개수",
+      "value": "16(상칸8/중칸4/하칸4)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "소형 김치통 개수",
+      "value": "8개 (상칸8)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "김치보관기능",
+      "label": "김치 용기 구성",
+      "value": "상좌칸(4.7ℓ X 4), 상우칸(4.7ℓ X 4), 중칸(14.7ℓ X 4), 하칸(11.6ℓ X 4)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SM07005-25011",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-Z495SVV2712508",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "1등급",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "15.1",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2025-09",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "한국",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10645849",
+      "unit_label": "Z495GBB271",
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777",
+      "glossary": null
+    }
+  ],
+  "official_body_mapping": null,
+  "existing_compatibility_only": false,
+  "manufacturer_cad_found": false,
+  "physical_dimensions_accuracy_percent": null,
+  "physical_color_accuracy_verified": false,
+  "render_material_status": "photo_estimate_not_colorimetric_measurement",
+  "release_status": "closed_layout_reviewed_with_estimates",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+      "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+      "locator": "PDF p.29–30",
+      "accessed": "2026-11-24",
+      "linked_from_exact_support": true,
+      "applicability_model": "Z495GBB271",
+      "applicability_method": "exact_SKU_support"
+    },
+    "configuration": "closed_with_standard_parts",
+    "installation_profiles": [
+      {
+        "id": "general_manual",
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+          "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+          "locator": "PDF p.29–30",
+          "accessed": "2026-11-24",
+          "linked_from_exact_support": true,
+          "applicability_model": "Z495GBB271",
+          "applicability_method": "exact_SKU_support"
+        },
+        "minimum_wall_gap_mm": 100,
+        "ceiling_gap_mm": 100,
+        "auto_approval": false,
+        "clearance_mm": {
+          "left": null,
+          "right": null,
+          "rear": null,
+          "front": null,
+          "top": null
+        },
+        "obstacle_class": "wall_only"
+      }
+    ],
+    "clearance_mm": {
+      "left": null,
+      "right": null,
+      "rear": null,
+      "front": null,
+      "top": null
+    },
+    "minimum_wall_gap_mm": 100,
+    "wall_only_clearance": true,
+    "ceiling_clearance_mm": 100,
+    "cabinet_top_sensor_gap_mm": 25,
+    "cabinet_top_sensor_gap_applicability": "only applicable sensor models; exactSKU applicability not confirmed",
+    "installation_space": null,
+    "cutout": null,
+    "manual_drawing_dimensions_mm": {
+      "A": 835,
+      "B": 1860,
+      "C": 838,
+      "D": 727,
+      "E": 738,
+      "F": 838,
+      "G": 1094,
+      "H": 1264,
+      "I": 1423
+    },
+    "guide_drawing": {
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+        "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+        "locator": "PDF p.29–30",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z495GBB271",
+        "applicability_method": "exact_SKU_support"
+      },
+      "door_open_rear_depth_annotation_mm": 1094,
+      "drawer_open_rear_depth_annotation_mm": 1264,
+      "door_open_width_annotation_mm": 1423,
+      "angle_deg": null,
+      "pivot_mm": null,
+      "automatic_sweep_approved": false,
+      "interpretation": "G/H/I are rear-reference/opening drawing annotations. Exact angle, moving parts combination and full continuous sweep not specified; do not treat as official full clearance volume."
+    },
+    "source_conflicts": [],
+    "notes": [
+      "일반 벽·천장100mm와 도어상단~설치장25mm는 서로 다른 대상·적용 조건.25mm로 천장100mm를 대체하지 않음.",
+      "Z495정확한 Fit&Max 장 가이드 미확인. 다른모델Z494/Z484의4mm조건·설치키트·도어각도를 복사하지 않음.",
+      "제품외형·문개방·서랍인출·정비·1인 사용·통행은 별도. 공식수치가 없는 경로·작업부피는null.",
+      "가구장 측판이 벽과 같다고 자동 분류하지 않음. 콘센트·환기부·보강대·반입경로는 현장 정보 필요."
+    ],
+    "electrical": {
+      "voltage_v": 220,
+      "grounding_required": true,
+      "dedicated_outlet_required": true,
+      "multi_outlet_exception": "접지16A이상새멀티콘센트에본제품만;PDFp5",
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+        "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+        "locator": "PDF p.29–30",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z495GBB271",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "ambient_temperature_c": {
+      "lower_exclusive": 5,
+      "upper_exclusive": 43,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+        "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+        "locator": "PDF p.29–30",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z495GBB271",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "level_and_solid_floor_required": true,
+    "opening": {
+      "verdict": "판정 불가",
+      "direction": "상칸 좌우 힌지 도어2개; 중·하칸 전방 서랍2개",
+      "max_angle_deg": null,
+      "pivot_mm": null,
+      "drawer_travel_mm": null,
+      "open_dimensions_whd_mm": null,
+      "swept_volume_mm": null,
+      "automated_motion_approval": false
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "procedures": [
+        "p20–24: 상칸 선반/냉기지킴가드를 분리하고 상칸 탈취제를 위로 빼서 재생.",
+        "중·하칸 탈취제는 서랍을 열고 김치통을 제거한 뒤 윗부분을 아래로 누르면서 앞으로 분리;추가작업거리 미공개.",
+        "중칸바스켓 분리는 좌·우 상칸 문도 열린 상태에서 작업. 서랍을 완전히 당기고 가드를 닫은 뒤 전체를 살짝 들어 앞으로 분리.",
+        "하칸도 서랍 전체를 앞·위로 분리한 뒤 내부 고정장치를 눌러 바스켓 분리. 손·발·공구 작업부피 미공개."
+      ],
+      "work_volume_mm": null,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+        "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+        "locator": "PDF p.29–30",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z495GBB271",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "single_user": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    }
+  },
+  "material_overrides": {
+    "case_finish": [
+      [
+        43,
+        43,
+        45
+      ],
+      0.45,
+      0.05
+    ],
+    "door_edge": [
+      [
+        44,
+        44,
+        44
+      ],
+      0.45,
+      0
+    ],
+    "gasket_black": [
+      [
+        22,
+        23,
+        23
+      ],
+      0.45,
+      0
+    ],
+    "foot_black": [
+      [
+        23,
+        24,
+        24
+      ],
+      0.45,
+      0
+    ],
+    "hinge_metal": [
+      [
+        86,
+        88,
+        87
+      ],
+      0.45,
+      0
+    ],
+    "upper_finish": [
+      [
+        241,
+        237,
+        233
+      ],
+      0.17,
+      0
+    ],
+    "lower_finish": [
+      [
+        241,
+        237,
+        233
+      ],
+      0.17,
+      0
+    ]
+  },
+  "official_dimension_protrusions_inclusion": "Protrusion/cable inclusion and manufacturing tolerance not fully verified",
+  "estimated_features": [
+    "공식 공칭835×1860×838mm와 설명서ABC일치를 확인. 제조공차·실물99% 정확도·측색 자료 없음.",
+    "패널 분할높이800/378mm, 간격48mm, 중심틈7mm, 상부 단차120mm는 정면·사선 사진 비례 추정. Z484의 공식 분할값을 Z495 공식값으로 전용하지 않음.",
+    "전면~본체 기준면111mm는 설명서F838-D727의 차이에서 유도한 외피 구간이며 실제 도어잎 두께나 힌지축 값이 아님.",
+    "손잡이 홈·미세힌지·발·필렛·RGB·광택은 사진 추정. 내부·레일·실제 개방 궤적 미복원.",
+    "공식 공칭835×1860×838mm와 설명서ABC일치를 확인. 제조공차·실물99% 정확도·측색 자료 없음.",
+    "패널 분할높이800/378mm, 간격48mm, 중심틈7mm, 상부 단차120mm는 정면·사선 사진 비례 추정. Z484의 공식 분할값을 Z495 공식값으로 전용하지 않음.",
+    "전면~본체 기준면111mm는 설명서F838-D727의 차이에서 유도한 외피 구간이며 실제 도어잎 두께나 힌지축 값이 아님.",
+    "손잡이 홈·미세힌지·발·필렛·RGB·광택은 사진 추정. 내부·레일·실제 개방 궤적 미복원.",
+    "네이티브 세부 몸체 분할·그릴·받침·조작 표시 및 Blender의 자체 생성 표면 패턴은 사진 추정.",
+    "개방·정비 전체 경로와 사람 공간은 미확인. 닫힌 배치 모델이며 내부 부품 재현 아님."
+  ],
+  "verified_installation_dimensions_mm": null,
+  "installation_space_dimensions_note": "No complete installation cavity W/H/D verified; use separate product_dimensions_mm, clearance, cutout and installation profile fields."
+}

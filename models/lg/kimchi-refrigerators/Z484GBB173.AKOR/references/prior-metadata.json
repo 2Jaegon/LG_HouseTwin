@@ -1,0 +1,1078 @@
+{
+  "sku": "Z484GBB173.AKOR",
+  "display_model": "Z484GBB173",
+  "variant_index": 2,
+  "color_label": "오브제컬렉션 베이지 / 베이지",
+  "official_material_label": "글라스",
+  "selection_label": "오브제컬렉션 베이지 / 베이지 / 글라스 · Z484GBB173",
+  "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
+  "support_url": "https://www.lge.co.kr/support/product-Z484GBB173",
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
+    "sha256": "e4c8274814fc55573cbc341dec249ad07cc4be15b33d62a90b33531f57e28ae5",
+    "accessed": "2026-11-24"
+  },
+  "product_dimensions_mm": {
+    "width": 835,
+    "height": 1860,
+    "depth": 685
+  },
+  "dimensions_status": "official_product_and_applicable_manual",
+  "exact_spec_fields": [
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "835 x 1,860 x 685",
+      "glossary": null
+    }
+  ],
+  "all_official_spec_fields": [
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "스탠드형 김치냉장고",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max",
+      "glossary": {
+        "type": "TEXT",
+        "title": "설치타입",
+        "textContent": "Fit & Max 타입\n가구장과의 간격을 4mm로 최소화해 도어 걸림 없이 매끄럽고 깔끔하게 밀착 설치할 수 있습니다.\n돌출된 부분 없이 주방 가구와 자연스럽게 어우러져 일체감을 높여줍니다.\n\n프리스탠딩 타입\n냉장고장 없이 단독으로 설치할 수 있어 다용도실이나 거실 등 다양한 공간에 자유롭게 배치할 수 있습니다.\n별도 시공이 필요 없어 설치가 간편합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "용량",
+      "label": "전체 용량 (L)",
+      "value": "480",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "크기",
+      "label": "무게 (kg)",
+      "value": "148",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "835 x 1,860 x 685",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "크기",
+      "label": "문열림 각도",
+      "value": "110˚ (냉장칸 기준)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "디자인",
+      "label": "색상",
+      "value": "오브제컬렉션 베이지 / 베이지",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "디자인",
+      "label": "도어스타일/재질",
+      "value": "글라스",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "디자인",
+      "label": "핸들",
+      "value": "스퀘어 핸들",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "디자인",
+      "label": "메탈 프레쉬",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "상세기능",
+      "label": "히든버튼",
+      "value": "X",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "상세기능",
+      "label": "정온기능",
+      "value": "O(신선정온)",
+      "glossary": {
+        "type": "TEXT",
+        "title": "정온기능",
+        "textContent": "±0.3℃ 온도편차로 정온을 유지해 식재료와 김치를 신선하게 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "상세기능",
+      "label": "좌/우 가변도어",
+      "value": "X",
+      "glossary": {
+        "type": "HTML",
+        "title": "좌/우 가변도어",
+        "htmlContent": "<p>&nbsp;</p><p>제품명의 도어 열림 방향(좌열림/우열림) 표기 여부에 따라, 최초 제품 구매 시 도어 방향을 변경하는 방법이 달라집니다.<br><br>1) 도어 방향이 표기된 제품: 제품명에 표기된 방향으로만 설치 가능합니다.<br>* 도어 방향을 변경하고 싶은 경우, 오프라인 구매처 또는 서비스센터에서 해당 방향에 맞는 패널을 별도 구매 후 변경 가능합니다.<br><br>2) 도어 방향 표기가 없는 제품: 설치 시 좌/우 방향을 선택할 수 있습니다.<br>* 설치 전 설치기사에게 원하는 도어 방향(좌/우)을 알려주세요.<br>* 설치 완료 후 도어 방향을 변경하고 싶은 경우, 서비스센터 접수를 통해 도어 방향 변경이 가능하며, 별도 비용이 발생합니다.<br><br>추가로, 제품명에 기재된 좌열림/우열림 도어 열림 방향에 대한 안내입니다.<br>•&nbsp;우열림: 힌지가 왼쪽에 있어, 도어는 오른쪽에서 왼쪽으로 열립니다.<br>•&nbsp;좌열림: 힌지가 오른쪽에 있어, 도어는 왼쪽에서 오른쪽으로 열립니다.</p><p>&nbsp;</p><p><img src=\"https://www.lge.co.kr/keditor-upload/2025/12/11/20251211_111554081_68734.jpg\" style=\"width: 563px; height: 281px;\"></p><p>&nbsp;</p>"
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "상세기능",
+      "label": "탈취",
+      "value": "프레시 필터",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "상세기능",
+      "label": "도어쿨링⁺",
+      "value": "O",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "도어쿨링⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00015877.jpg",
+            "alt": "도어쿨링?에 대한 설명 입니다."
+          }
+        ],
+        "textContent": "외부 온도에 가장 취약한 냉장고 도어 쪽에 냉기를 보내 주는 LG DIOS만의 기술입니다. 냉장실 위쪽에 있는 전용 냉기홀을 통해 냉기를 보내 도어 쪽 식품의 신선함을 책임집니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "상세기능",
+      "label": "원터치탈취기능",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "성능",
+      "label": "컴프레서",
+      "value": "인버터 컴프레서",
+      "glossary": {
+        "type": "TEXT",
+        "title": "컴프레서",
+        "textContent": "기체를 피스톤 운동으로 압축시켜 압력을 높이는 장치입니다. 액체를 압축시키는 펌프와 같은 원리로 공기를 압축한 힘으로 냉장고, 에어컨, 보일러 등의 제품을 작동할 수 있게 만들어 줍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "성능",
+      "label": "소음 (dB)",
+      "value": "37",
+      "glossary": {
+        "type": "TEXT",
+        "title": "소음 (dB)",
+        "textContent": "소음 수치는 ISO 표준규격 및 자사 내부 시험 기준(잔향실)에서 25℃ 상습 조건으로 안정 운전 구간을 측정한 시험 결과입니다.\n\ndB(데시벨)은 소리의 크기를 나타내는 단위로 숫자가 낮을수록 조용합니다.\n\n일반적인 김치냉장고 소음은 약 30~40dB 수준으로, 이는 야간에 침실에서 들리는 소리(30dB)나 야간의 교외지역 소리(40dB) 정도에 해당합니다.\n*국가소음정보시스템 일반적인 소음원의 소리 수준(CDC(질병통제국)산하 NIOSH 발간자료) 발췌\n\n콤프레서 작동 시 순간적으로 소리가 날 수 있지만, 정상 범위입니다.\n\n주변 환경(바닥 상태, 벽과의 거리)에 따라 소음 체감이 달라질 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "스마트 기능",
+      "label": "ThinQ (Wi-Fi)",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "스마트 기능",
+      "label": "스마트 진단",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "스마트 진단",
+        "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "스마트 기능",
+      "label": "UP 가전",
+      "value": "O",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "냉장실 사양",
+      "label": "내부조명",
+      "value": "Top",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "냉장실 사양",
+      "label": "강화유리 선반",
+      "value": "4",
+      "glossary": {
+        "type": "TEXT",
+        "title": "강화유리 선반",
+        "textContent": "4도어 냉장고 선반 한 개당 면적 대비 20-25kg까지의 무게를 견딜 수 있습니다. 강철 앵글로 전체 무게는 걱정하지 않아도 되지만 한 곳에만 집중적으로 무게가 가해지면 강화 유리가 파손될 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "유산균가드",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "유산균가드",
+        "textContent": "김치냉장고 바깥에서 들어오는 더운 공기는 막고 안의 냉기는 보호하는 LG DIOS 김치 톡톡만의 기술입니다. 냉장고 상단과 하단 부분에 적용되어 식재료의 신선함을 오래오래 지켜줍니다. *상단 하단 적용 여부는 모델에 따라 상이 합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "냉기지킴가드",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉기지킴가드",
+        "textContent": "김치냉장고 바깥에서 들어오는 더운 공기는 막고 안의 냉기는 보호하는 LG DIOS 김치 톡톡만의 기술입니다. 냉장고 상단과 하단 부분에 적용되어 식재료의 신선함을 오래오래 지켜줍니다. *상단 하단 적용 여부는 모델에 따라 상이 합니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "익힘",
+      "value": "상칸/중칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "익힘",
+        "textContent": "갓 담근 김치를 빠르고 맛있게 익힐 수 있는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "맛지킴 김치",
+      "value": "전칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "맛지킴 김치",
+        "textContent": "지금 그대로의 김치 맛을 유지하고 싶을 때 천천히 익게 만들어 주는 기능입니다. 갓 담근 김치의 맛, 딱 알맞게 익은 김치의 맛 등을 유지해 주며 김치 염도에 따라 온도의 세기를 다르게 설정해 다양한 김치를 최적의 상태로 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "구입 김치",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "구입 김치",
+        "textContent": "구입해 온 김치도 오랫동안 맛있게 보관할 수 있게 해주는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "오래 보관",
+      "value": "하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "오래 보관",
+        "textContent": "오래 보관하고 먹을 김치 또는 덜 익은 새 김치 맛을 선호할 경우에 사용하는 기능입니다. 쿨링샷을 일정한 간격으로 분사해 낮은 온도를 유지, 맛의 변화를 최소화하여 김치가 얼거나, 맛이 변할 걱정 없이 김치를 오랫동안 보관할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "New 유산균김치⁺",
+      "value": "상칸/중칸",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "New 유산균김치⁺",
+        "images": [
+          {
+            "url": "/kr/images/tooltip/SP00222135.jpg",
+            "alt": "김치 냉장고 내부에 두 포기의 김치가 가지런히 놓여 있으며, 김치 위에는 붉은 고추와 초록색 고추 조각이 올려져 있습니다. 김치는 양념이 잘 배어 있어 붉은 색을 띠고 있으며, 김치 냉장고의 내부는 김치를 신선하게 보관할 수 있도록 설계된 모습입니다. 오른쪽 위에는 거품 모양의 그래픽이 추가되어 있습니다."
+          }
+        ],
+        "textContent": "김치에 시원한 맛을 내는 유산균  '류코노스톡'이 가장 잘 자라는 온도를 유지시켜 김치 맛을 올려주는 맞춤 보관기술입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "유산균 인디케이터",
+      "value": "상칸/중칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "유산균 인디케이터",
+        "textContent": "유산균 디스플레이를 통해 유산균의 변화를 직접 눈으로 보면서 김치가 맛있게 익어가는 과정을 확인할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "인공지능 맞춤보관",
+      "value": "O",
+      "glossary": {
+        "type": "VIDEO",
+        "title": "인공지능 맞춤보관",
+        "videoUrl": "https://www.youtube.com/embed/nI8p-tg-PYU",
+        "textContent": "LG전자와 포장 김치 제조사가 함께 개발한 김치냉장고가 포장 김치를 알아서 맛있게 만들어 주는 LG DIOS만의 익힘/보관 기능입니다. ThinQ 앱에 포장 김치 바코드를 등록하고 제조일자를 입력하면 냉장고가 알아서 시원하고 맛있는 김치를 만드는 알고리즘을 적용합니다.\n\n*김치 제품 일부에 한해 사용 가능합니다"
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "원격제어",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "원격제어",
+        "textContent": "ThinQ 앱의 원격제어를 이용하면 냉장고 온도와 설정을 집 밖에서 이용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "칸칸 On/Off",
+      "value": "X",
+      "glossary": {
+        "type": "TEXT",
+        "title": "칸칸 On/Off",
+        "textContent": "칸 별로 전원을 켜고 끌 수 있기 때문에 사용하지 않는 칸은 꺼둘 수 있어 전기 요금을 절약할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "김치 보관/익힘기능",
+      "value": "상/중/하칸",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "냉동 전환기능",
+      "value": "중/하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉동 전환기능",
+        "textContent": "김치 저장 공간을 냉동 모드로 바꾸는 기능입니다.\n계절이나 보관 식품에 따라 김치냉장고를 냉동실로 전환해 효율적으로 사용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "냉장 전환기능",
+      "value": "상칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "냉장 전환기능",
+        "textContent": "김치 저장 공간을 냉장 모드로 바꾸는 기능입니다.\n식재료에 따라 김치냉장고를 냉장실로 전환해 사용할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "쌀/잡곡 보관",
+      "value": "하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "쌀/잡곡 보관",
+        "textContent": "최적의 온도와 수분량으로 쌀, 잡곡 등의 곡물을 편리하게 보관할 수 있는 기능으로 쌀벌레가 생기는 것을 방지할 수 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "야채/과일",
+      "value": "중/하칸",
+      "glossary": {
+        "type": "TEXT",
+        "title": "야채/과일",
+        "textContent": "수분 유지 시스템으로 야채나 과일을 신선하게 보관할 수 있는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "육류/생선",
+      "value": "하칸",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "쿨링 케어",
+      "value": "O",
+      "glossary": {
+        "type": "TEXT",
+        "title": "쿨링 케어",
+        "textContent": "바람을 주기적으로 내보내 냉장고 온도를 일정하게 유지시켜주는 기능입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "쿨링센서",
+      "value": "전칸",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "신선 보관실",
+      "value": "상칸",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "신선 보관실",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/02_신선보관실_20261028_145327.jpg",
+            "alt": "냉장고 이미지에 신선보관실 위치를 보여주고 있습니다."
+          }
+        ],
+        "textContent": "김치냉장고 상칸에 적용된 신선 보관실은 김치뿐 아니라 \n채소, 과일, 육류, 생선 등 다양한 식재료를 목적에 맞게 보관할 수 있는 공간입니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "멀티 보관실",
+      "value": "X",
+      "glossary": {
+        "type": "IMAGE",
+        "title": "멀티 보관실",
+        "images": [
+          {
+            "url": "/kr/upload/admin/specPoolPdr/01_멀티보관실_20261028_145426.jpg",
+            "alt": "냉장고 멀티보관실에 다양한 제품을 보관하는 모습을 보여줍니다."
+          }
+        ],
+        "textContent": "김치냉장고 상칸 오른쪽에 적용된 멀티 보관실은 \n선반을 접거나 펼쳐 식재료에 따라 다양하게 수납할 수 있어요.\n* 멀티 보관실은 Z495* 모델에 적용되어 있습니다."
+      }
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "김치통 개수",
+      "value": "14(상칸8/중칸4/하칸2)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "소형 김치통 개수",
+      "value": "8개 (상칸8)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "김치보관기능",
+      "label": "김치 용기 구성",
+      "value": "상칸(4.7ℓ X 8), 중칸(9.1ℓ X 4), 하칸(15.8 X 2)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "KC 인증 필 유무",
+      "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "KC인증조회",
+      "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "전기용품 안전인증(확인신고) 번호",
+      "value": "SU071625-24002",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "전자파 적합성 인증(등록) 번호",
+      "value": "R-R-LGE-Z474GBB1722406",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "에너지 소비효율등급",
+      "value": "3등급",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "소비전력 (kWh/월)",
+      "value": "18.0",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "동일모델의 출시년월",
+      "value": "2025-07",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "제조자 (수입자)",
+      "value": "LG전자(주)",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "제조국",
+      "value": "중국",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "품질보증기준",
+      "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+      "glossary": null
+    },
+    {
+      "unit_model_id": "MD10631856",
+      "unit_label": "Z484GBB173",
+      "section": "고지정보",
+      "label": "A/S 책임자와 전화번호",
+      "value": "LG전자서비스센터 / 1544-7777",
+      "glossary": null
+    }
+  ],
+  "official_body_mapping": null,
+  "existing_compatibility_only": false,
+  "manufacturer_cad_found": false,
+  "physical_dimensions_accuracy_percent": null,
+  "physical_color_accuracy_verified": false,
+  "render_material_status": "photo_estimate_not_colorimetric_measurement",
+  "release_status": "closed_layout_reviewed_with_estimates",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+      "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+      "locator": "PDF p.28",
+      "accessed": "2026-11-24",
+      "linked_from_exact_support": true,
+      "applicability_model": "Z484GBB173",
+      "applicability_method": "exact_SKU_support"
+    },
+    "configuration": "closed_with_standard_parts",
+    "installation_profiles": [
+      {
+        "id": "general_manual",
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+          "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+          "locator": "PDF p.28",
+          "accessed": "2026-11-24",
+          "linked_from_exact_support": true,
+          "applicability_model": "Z484GBB173",
+          "applicability_method": "exact_SKU_support"
+        },
+        "clearance_mm": {
+          "rear": 25,
+          "top_cabinet": 15
+        },
+        "auto_approval": false
+      },
+      {
+        "id": "fitmax_single_kit_reference",
+        "source": {
+          "status": "official",
+          "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "locator": "result-01-02-01-01-01",
+          "accessed": "2026-11-24",
+          "figures": [
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "file": "sources/installation-guides/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "file": "sources/installation-guides/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_03.png",
+              "file": "sources/installation-guides/Z484_03.png",
+              "sha256": "54545efe061832c67eb23bba521d72cf066b2c1beda0887e143c5cf6f9d87787",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 설치 공간 정보가 표시된 평면 도면 이미지. 도어 두께 66mm를 포함한 도어 개방 시 전면 깊이는 373mm이며, 왼쪽 도어를 110도 열었을 때 측면으로 최소 122mm의 여유 공간 확보와 좌열림 모습이 표시됨.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_04.png",
+              "file": "sources/installation-guides/Z484_04.png",
+              "sha256": "9135077fa5ca63dd3858ff012256ee426af21378b5df0d0cd5e097fb0518437b",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 설치 공간 정보가 표시된 측면 도면 이미지. 제품 높이 1,860mm, 본체 깊이 675mm이며, 하부 도어 개방 시 전면으로 최대 437mm의 하부장 인출 거리 확보가 필요함을 나타내는 이미지.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            }
+          ]
+        },
+        "cabinet_whd_min_mm": [
+          843,
+          1875,
+          700
+        ],
+        "recommended_depth_mm": 720,
+        "clearance_mm": {
+          "left": 4,
+          "right": 4,
+          "top": 15,
+          "rear": 25
+        },
+        "dimensions_already_include_clearances": true,
+        "measuring_width": "door assembly; not necessarily maximum rear-body width",
+        "measuring_depth_mm": 675,
+        "kit": "OC-KIT6",
+        "rear_carry_handles_removed_required": false,
+        "geometry_configuration_provided": false,
+        "auto_approval": false
+      }
+    ],
+    "clearance_mm": {
+      "left": null,
+      "right": null,
+      "rear": null,
+      "front": null,
+      "top": null
+    },
+    "installation_space": null,
+    "cutout": null,
+    "manual_drawing_dimensions_mm": {
+      "A": 835,
+      "B": 1860,
+      "C": 685,
+      "D": 619,
+      "E": 677,
+      "F": 685,
+      "G": 1057,
+      "H": 1117,
+      "I": 1078
+    },
+    "guide_drawing": {
+      "door_panel_width_mm": 835,
+      "door_gap_mm": 42,
+      "door_thickness_mm": 66,
+      "middle_panel_top_mm": 860,
+      "lower_panel_top_mm": 413,
+      "door_open_angle_deg": 110,
+      "front_open_annotation_mm": 373,
+      "hinge_side_open_clearance_mm": 122,
+      "drawer_extraction_annotation_mm": 437,
+      "drawer_reference": "측면도 본체 전방 기준선~인출된 서랍 전면. 닫힌 도어 전면에서의 이동량과 동일하다고 가정하지 않음.",
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "locator": "result-01-02-01-01-01",
+        "accessed": "2026-11-24",
+        "figures": [
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+            "file": "sources/installation-guides/Z484_01.png",
+            "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+            "section": "result-01-02-01-01-01",
+            "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          },
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+            "file": "sources/installation-guides/Z484_02.png",
+            "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+            "section": "result-01-02-01-01-01",
+            "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          },
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_03.png",
+            "file": "sources/installation-guides/Z484_03.png",
+            "sha256": "54545efe061832c67eb23bba521d72cf066b2c1beda0887e143c5cf6f9d87787",
+            "section": "result-01-02-01-01-01",
+            "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 설치 공간 정보가 표시된 평면 도면 이미지. 도어 두께 66mm를 포함한 도어 개방 시 전면 깊이는 373mm이며, 왼쪽 도어를 110도 열었을 때 측면으로 최소 122mm의 여유 공간 확보와 좌열림 모습이 표시됨.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          },
+          {
+            "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_04.png",
+            "file": "sources/installation-guides/Z484_04.png",
+            "sha256": "9135077fa5ca63dd3858ff012256ee426af21378b5df0d0cd5e097fb0518437b",
+            "section": "result-01-02-01-01-01",
+            "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 설치 공간 정보가 표시된 측면 도면 이미지. 제품 높이 1,860mm, 본체 깊이 675mm이며, 하부 도어 개방 시 전면으로 최대 437mm의 하부장 인출 거리 확보가 필요함을 나타내는 이미지.",
+            "accessed": "2026-11-24",
+            "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+          }
+        ]
+      },
+      "automatic_sweep_approved": false
+    },
+    "source_conflicts": [
+      {
+        "field": "general_wall_clearance_vs_closefit_cabinet",
+        "values": [
+          "manual troubleshooting ceiling/sidewall100mm",
+          "model-specific Fit&Max side4/top9or15mm"
+        ],
+        "resolution": "Separate ambient-wall and specified cabinet profiles. No generic clearance default; exact configuration and kit must be checked."
+      },
+      {
+        "field": "depth_measurement_datum",
+        "product_and_manual_mm": 685,
+        "guide_mm": 675,
+        "resolution": "Guide dimension omits/uses different rear protrusion datum; exact10mm attribution unverified. Retain685mm geometry;700mm flush-fit cannot be automatically approved."
+      }
+    ],
+    "notes": [
+      "설치공간·제품외형·문개방·정비·사람 사용·통행을 각각 검사. 수치가 없는 항목은 null/판정 불가.",
+      "Fit&Max 장 치수에는 표시 이격이 포함됨. 추가로 같은 이격을 더하지 않음.",
+      "좌우4mm는 닫힌 장 설치 조건. 문을110도로 열기 위한 측면 공간과 별도.",
+      "후면 전원선·콘센트·걸레받이·배관·보강대 간섭은 현장 좌표와 치수가 필요.",
+      "제조사 실물 CAD와 실측/측색 자료 없음. 설치 기사 최종 확인을 자동 판정으로 대체하지 않음.",
+      "제품/정확한 설명서 깊이685mm와 설치 가이드675mm 기준 차이가 남아 있음. 외형685mm를 유지하고700mm 장 무돌출 판정은 보류."
+    ],
+    "electrical": {
+      "voltage_v": 220,
+      "frequency_hz": 60,
+      "grounding_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+        "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+        "locator": "PDF p.28",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z484GBB173",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "ambient_temperature_c": {
+      "lower_exclusive": 5,
+      "upper_exclusive": 43,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+        "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+        "locator": "PDF p.28",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z484GBB173",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "level_and_solid_floor_required": true,
+    "water_connection": {
+      "required": false,
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
+        "sha256": "e4c8274814fc55573cbc341dec249ad07cc4be15b33d62a90b33531f57e28ae5",
+        "accessed": "2026-11-24"
+      },
+      "pressure_kpa_range": null,
+      "mains_water_only": null,
+      "pipe_route_mm": null,
+      "wall_hole_mm": null,
+      "filter_replacement_required": false,
+      "verdict": "해당 없음"
+    },
+    "opening": {
+      "verdict": "판정 불가",
+      "direction": "상칸 좌우 도어와 중·하칸 전방 서랍",
+      "max_angle_deg": 110,
+      "max_angle_source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
+        "sha256": "e4c8274814fc55573cbc341dec249ad07cc4be15b33d62a90b33531f57e28ae5",
+        "accessed": "2026-11-24"
+      },
+      "pivot_mm": null,
+      "drawer_travel_mm": null,
+      "open_dimensions_whd_mm": null,
+      "swept_volume_mm": null,
+      "official_drawing_reference": {
+        "door_panel_width_mm": 835,
+        "door_gap_mm": 42,
+        "door_thickness_mm": 66,
+        "middle_panel_top_mm": 860,
+        "lower_panel_top_mm": 413,
+        "door_open_angle_deg": 110,
+        "front_open_annotation_mm": 373,
+        "hinge_side_open_clearance_mm": 122,
+        "drawer_extraction_annotation_mm": 437,
+        "drawer_reference": "측면도 본체 전방 기준선~인출된 서랍 전면. 닫힌 도어 전면에서의 이동량과 동일하다고 가정하지 않음.",
+        "source": {
+          "status": "official",
+          "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "locator": "result-01-02-01-01-01",
+          "accessed": "2026-11-24",
+          "figures": [
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "file": "sources/installation-guides/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "file": "sources/installation-guides/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_03.png",
+              "file": "sources/installation-guides/Z484_03.png",
+              "sha256": "54545efe061832c67eb23bba521d72cf066b2c1beda0887e143c5cf6f9d87787",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 설치 공간 정보가 표시된 평면 도면 이미지. 도어 두께 66mm를 포함한 도어 개방 시 전면 깊이는 373mm이며, 왼쪽 도어를 110도 열었을 때 측면으로 최소 122mm의 여유 공간 확보와 좌열림 모습이 표시됨.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            },
+            {
+              "url": "https://www.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_04.png",
+              "file": "sources/installation-guides/Z484_04.png",
+              "sha256": "9135077fa5ca63dd3858ff012256ee426af21378b5df0d0cd5e097fb0518437b",
+              "section": "result-01-02-01-01-01",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 설치 공간 정보가 표시된 측면 도면 이미지. 제품 높이 1,860mm, 본체 깊이 675mm이며, 하부 도어 개방 시 전면으로 최대 437mm의 하부장 인출 거리 확보가 필요함을 나타내는 이미지.",
+              "accessed": "2026-11-24",
+              "source_scope": "official explicitly identified product family; compare selected SKU exterior and exact manual before use"
+            }
+          ]
+        },
+        "automatic_sweep_approved": false
+      },
+      "automated_motion_approval": false
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "procedures": [
+        "p22–24: 냉장실 양쪽 문을 활짝 열고 선반/신선보관실을 앞·위로 분리. 한쪽 문만으로 분리 가능하다고 가정하지 않음.",
+        "p23–25: 중칸 바구니 분리는 상칸 문과 중칸 서랍을 열고 들어 올림. 하칸은 완전 인출 후 바구니를 기울여 분리.",
+        "p27: 외부·패킹·내부 및 김치통 청소. 분리·작업 여유 치수 미공개."
+      ],
+      "work_volume_mm": null,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+        "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+        "locator": "PDF p.28",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": true,
+        "applicability_model": "Z484GBB173",
+        "applicability_method": "exact_SKU_support"
+      }
+    },
+    "single_user": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    }
+  },
+  "material_overrides": {
+    "case_finish": [
+      [
+        43,
+        43,
+        45
+      ],
+      0.45,
+      0.05
+    ],
+    "door_edge": [
+      [
+        44,
+        44,
+        44
+      ],
+      0.45,
+      0
+    ],
+    "gasket_black": [
+      [
+        22,
+        23,
+        23
+      ],
+      0.45,
+      0
+    ],
+    "foot_black": [
+      [
+        23,
+        24,
+        24
+      ],
+      0.45,
+      0
+    ],
+    "hinge_metal": [
+      [
+        86,
+        88,
+        87
+      ],
+      0.45,
+      0
+    ],
+    "upper_finish": [
+      [
+        241,
+        238,
+        233
+      ],
+      0.17,
+      0.0
+    ],
+    "lower_finish": [
+      [
+        241,
+        238,
+        233
+      ],
+      0.17,
+      0.0
+    ]
+  },
+  "official_dimension_protrusions_inclusion": "Protrusion/cable inclusion and manufacturing tolerance not fully verified",
+  "estimated_features": [
+    "공식 공칭 외형을 적용. 제조공차·실물99% 치수 정확도 검증 자료 없음.",
+    "손잡이 홈 깊이, 힌지 세부·통풍구·발·모서리·패널 피부 두께와 RGB·광택은 사진 기반 추정.",
+    "닫힌 외관용 모델. 내부 수납 구조, 실제 힌지 궤적, 레일 동작과 배관을 재현하지 않음.",
+    "공식 공칭 외형을 적용. 제조공차·실물99% 치수 정확도 검증 자료 없음.",
+    "손잡이 홈 깊이, 힌지 세부·통풍구·발·모서리·패널 피부 두께와 RGB·광택은 사진 기반 추정.",
+    "닫힌 외관용 모델. 내부 수납 구조, 실제 힌지 궤적, 레일 동작과 배관을 재현하지 않음.",
+    "네이티브 세부 몸체 분할·그릴·받침·조작 표시 및 Blender의 자체 생성 표면 패턴은 사진 추정.",
+    "개방·정비 전체 경로와 사람 공간은 미확인. 닫힌 배치 모델이며 내부 부품 재현 아님."
+  ],
+  "verified_installation_dimensions_mm": null,
+  "installation_space_dimensions_note": "No complete installation cavity W/H/D verified; use separate product_dimensions_mm, clearance, cutout and installation profile fields."
+}

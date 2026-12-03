@@ -1,0 +1,34 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "inputs": [
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\02-LG-remaining\\LG-02-CONTINUATION-20261126-b95\\freestanding\\Z135\\cad\\Z135.f3d",
+      "working_copy": "source/baseline/Z135.f3d",
+      "sha256": "db03b816ba46b33bda400eb056223ed452d8c8387ff88107df6a4c0b41ecda2f",
+      "bytes": 855582
+    },
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\02-LG-remaining\\LG-02-CONTINUATION-20261126-b95\\freestanding\\Z135\\cad\\Z135.step",
+      "working_copy": "source/baseline/Z135.step",
+      "sha256": "1cfee5e6286eac4f4d86407910ba7322039c6604b98eb582cb54affe642c74b5",
+      "bytes": 994283
+    },
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\02-LG-remaining\\LG-02-CONTINUATION-20261126-b95\\freestanding\\Z135\\blender\\Z135.blend",
+      "working_copy": "source/baseline/Z135.blend",
+      "sha256": "4473636a72355dd155503b18e0e1fc6f895e66a4b6b71069b8a2ab57fcc86c2a",
+      "bytes": 2765564
+    },
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\02-LG-remaining\\LG-02-CONTINUATION-20261126-b95\\freestanding\\Z135\\web\\Z135.glb",
+      "working_copy": "source/baseline/Z135.glb",
+      "sha256": "cda3c52fc556f3abe31f079970f6073a3a796cc8bdfb2d611b843fa35f64c64d",
+      "bytes": 2742632
+    }
+  ],
+  "prior_metadata_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\02-LG-remaining\\LG-02-CONTINUATION-20261126-b95\\freestanding\\Z135\\metadata\\Z135MEE123.AKOR.json",
+  "prior_metadata_sku": "Z135MEE123.AKOR",
+  "own_exact_SKU_baseline": true,
+  "originals_preserved": true,
+  "scope": "Existing reconstructed family master; not factory CAD. Prior exact-SKU source continued."
+}

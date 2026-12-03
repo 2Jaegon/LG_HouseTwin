@@ -1,0 +1,251 @@
+{
+  "schema": "homescape.product/1.1",
+  "family_id": "Z484-team-r1",
+  "sku": "Z484GBB172.AKOR",
+  "variant_index": 5,
+  "color_label": "오브제컬렉션 베이지 / 베이지",
+  "selection_label": "오브제컬렉션 베이지 / 베이지 · Z484GBB172 (기존 호환)",
+  "official_material_label": "글라스",
+  "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb172",
+  "support_url": "https://www.lge.co.kr/support/product-Z484GBB172",
+  "material_overrides": {
+    "case_finish": [
+      [
+        43,
+        43,
+        45
+      ],
+      0.45,
+      0.05
+    ],
+    "upper_finish": [
+      [
+        241,
+        238,
+        233
+      ],
+      0.14,
+      0
+    ],
+    "lower_finish": [
+      [
+        241,
+        238,
+        233
+      ],
+      0.14,
+      0
+    ]
+  },
+  "render_material_status": "photo_estimate_not_colorimetric_measurement",
+  "product_dimensions_mm": {
+    "width": 835,
+    "height": 1860,
+    "depth": 685
+  },
+  "dimensions_status": "official",
+  "accessed": "2026-11-24",
+  "support_exact_model_verified": true,
+  "manufacturer_cad_found": false,
+  "physical_color_accuracy_verified": false,
+  "source": {
+    "status": "official",
+    "reference": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb172",
+    "locator": "정확한 판매코드 > 스펙 > 크기/색상/도어재질",
+    "sha256": "63aa380be6283741e64b5e052f10ff4d7757000d4f82af5e0d6a34010ad053b2",
+    "accessed": "2026-11-24"
+  },
+  "installation_class": "general",
+  "installation": {
+    "verdict": "판정 불가",
+    "site_verified": false,
+    "configuration": null,
+    "source": {
+      "status": "official",
+      "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+      "locator": "PDF p.21–24,28–29,33",
+      "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+      "accessed": "2026-11-24",
+      "linked_from_exact_support": false,
+      "body_support_model": "Z484AAA172",
+      "applicability": "Official sales-page body/panel mapping"
+    },
+    "notes": [
+      "Fit & Max 가구장 배치가 가능한 일반가전이며 전용 빌트인으로 분류하지 않음.",
+      "설명서 일반 배치와 Fit & Max 가구장 조건은 서로 다른 프로필. 선택·적용을 확인해야 함.",
+      "설명서 문제 해결 항목은 상부·양측100mm를 제시하며 설치 항목은 센서 적용모델 상부15mm를 제시. 무조건15mm로 대체하지 않음.",
+      "가이드 깊이는 돌출부 제외 기준. 전체 외형 깊이와 혼용하거나 이격을 중복 가산하지 않음.",
+      "개방 도면 G/H/I는 PDF 원 도해와 함께 보존. 437mm 표시는 전체 서랍 이동량으로 확정하지 않음."
+    ],
+    "clearance_mm": {
+      "left": null,
+      "right": null,
+      "rear": 25,
+      "top": null,
+      "front": null
+    },
+    "cutout": null,
+    "installation_space": null,
+    "installation_profiles": [
+      {
+        "id": "manual_general",
+        "rear_min_mm": 25,
+        "top_min_mm": 100,
+        "left_min_mm": 100,
+        "right_min_mm": 100,
+        "source": {
+          "status": "official",
+          "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+          "locator": "PDF p.28,33",
+          "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+          "accessed": "2026-11-24",
+          "linked_from_exact_support": false,
+          "body_support_model": "Z484AAA172",
+          "applicability": "Official sales-page body/panel mapping"
+        }
+      },
+      {
+        "id": "fitmax_single",
+        "opening_whd_mm": [
+          843,
+          1875,
+          700
+        ],
+        "side_min_mm": 4,
+        "top_min_mm": 15,
+        "reference_depth_mm": 675,
+        "reference_depth_excludes_protrusions": true,
+        "rear_already_included": true,
+        "source": {
+          "status": "official",
+          "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "locator": "해당 X324/Z484 단독 Fit & Max 도면",
+          "sha256": "86fba304f545db7829f904a8cecc80c111adc4c0fac26540cda99ef4af38995e",
+          "accessed": "2026-11-24"
+        },
+        "datum_alignment_confirmed": false
+      }
+    ],
+    "opening": {
+      "verdict": "판정 불가",
+      "direction": "two_upper_hinged_doors_and_two_sliding_drawers",
+      "max_angle_deg": 110,
+      "pivot_mm": null,
+      "swept_volume_mm": null,
+      "selected_hinge_side": null,
+      "drawer_travel_mm": null,
+      "source": {
+        "status": "official",
+        "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "locator": "해당 X324/Z484 단독 Fit & Max 도면",
+        "sha256": "86fba304f545db7829f904a8cecc80c111adc4c0fac26540cda99ef4af38995e",
+        "accessed": "2026-11-24"
+      },
+      "manual_diagram_dimensions_mm": {
+        "G": 1057,
+        "H": 1117,
+        "I": 1078
+      },
+      "guide_hinge_side_required_mm": 122,
+      "guide_forward_reach_from_hinge_plane_mm": 373,
+      "guide_drawer_annotation_mm": 437,
+      "drawer_annotation_is_verified_travel": false
+    },
+    "maintenance": {
+      "verdict": "판정 불가",
+      "procedures": [
+        "상칸 양문을 완전히 열어 신선보관실을 앞으로 꺼내고 들어 분리한다.",
+        "중칸 서랍·김치통 분리 시 상칸 문도 열어야 한다.",
+        "하칸 서랍을 완전히 꺼낸 뒤 김치통을 기울여 분리한다."
+      ],
+      "work_volume_mm": null,
+      "source": {
+        "status": "official",
+        "reference": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+        "locator": "PDF p.21–24,28–29,33",
+        "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+        "accessed": "2026-11-24",
+        "linked_from_exact_support": false,
+        "body_support_model": "Z484AAA172",
+        "applicability": "Official sales-page body/panel mapping"
+      }
+    },
+    "single_user": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    },
+    "passage": {
+      "verdict": "판정 불가",
+      "criteria": null,
+      "work_volume_mm": null
+    },
+    "normal_temperature_c": {
+      "gt": 5,
+      "lt": 43
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "dedicated_grounded_outlet": true
+    },
+    "sensor_conditional_top_mm": 15
+  },
+  "official_detail_dimensions_mm": {
+    "door_gap": 42,
+    "lower_top_from_floor": 860,
+    "bottom_top_from_floor": 413,
+    "door_thickness": 66,
+    "source": {
+      "status": "official",
+      "reference": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "locator": "Z484 단독 설치 전면/상단/개방/측면",
+      "accessed": "2026-11-24",
+      "image_sources": [
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+          "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2"
+        },
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+          "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6"
+        },
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_03.png",
+          "sha256": "54545efe061832c67eb23bba521d72cf066b2c1beda0887e143c5cf6f9d87787"
+        },
+        {
+          "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_04.png",
+          "sha256": "9135077fa5ca63dd3858ff012256ee426af21378b5df0d0cd5e097fb0518437b"
+        }
+      ]
+    }
+  },
+  "estimates": {
+    "case_top_drop_mm": 70,
+    "edge_radius_mm": 0.7,
+    "foot_height_mm": 27,
+    "skin_thickness_mm": 1.8,
+    "groove_depth_mm": 29,
+    "central_seam_mm": 5,
+    "hinge_hardware": "photo estimate, not motion authority",
+    "RGB_PBR": "photo estimate, no measured color/gloss",
+    "rear_hardware": "simplified"
+  },
+  "manufacturer_cad": false,
+  "display_model": "Z484GBB172",
+  "existing_compatibility_only": true,
+  "verified_installation_dimensions_mm": {
+    "width": 835,
+    "height": 1860,
+    "depth": 685
+  },
+  "release_status": "closed_layout_reviewed_with_estimates",
+  "official_dimension_protrusions_inclusion": "not_explicitly_confirmed",
+  "estimated_features": [
+    "제조사 CAD 아님: 기존 편집 원본의 형상·이력을 수정",
+    "손잡이 홈·작은 부품·필렛·인쇄·RGB·광택은 사진 추정",
+    "공칭 외형 수치 검수는 실물 정확도 99%의 측정 증거가 아님",
+    "Upper/lower glass RGB and roughness; hinge hardware and feet; edge trims",
+    "42mm gaps,860/413mm split levels and66mm door are official guide values; interior not reconstructed"
+  ]
+}

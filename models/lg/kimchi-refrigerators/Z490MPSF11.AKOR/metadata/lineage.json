@@ -1,0 +1,34 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "inputs": [
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b37\\freestanding\\Z495\\cad\\Z495.f3d",
+      "working_copy": "source/baseline/Z495.f3d",
+      "sha256": "df5e122f21a8d214f22cdeffeed1b719f07ecab8246b2574e31514378d09a256",
+      "bytes": 648426
+    },
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b37\\freestanding\\Z495\\cad\\Z495.step",
+      "working_copy": "source/baseline/Z495.step",
+      "sha256": "9ea15b1565f67d4011bcb6f234fe7f46ae67cbf4e6e80f43363f368298a81653",
+      "bytes": 476625
+    },
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b37\\freestanding\\Z495\\blender\\Z495.blend",
+      "working_copy": "source/baseline/Z495.blend",
+      "sha256": "a0dc5b0ec845f273af03c82861fc1aec43bec60375900bd4f76241fd50b9a3a3",
+      "bytes": 2015663
+    },
+    {
+      "source_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b37\\freestanding\\Z495\\web\\Z495.glb",
+      "working_copy": "source/baseline/Z495.glb",
+      "sha256": "a1360e6b02d98534f447f8c0d5d01eff7befa4d6e963131730a6341330f9377b",
+      "bytes": 2550040
+    }
+  ],
+  "prior_metadata_original": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b37\\freestanding\\Z495\\metadata\\Z495GBB271.AKOR.json",
+  "prior_metadata_sku": "Z495GBB271.AKOR",
+  "own_exact_SKU_baseline": false,
+  "originals_preserved": true,
+  "scope": "Existing reconstructed family master; not factory CAD. Exact-SKU CAD absent. Existing Z495 reconstruction is an editable donor ONLY: adapt dimensions, split heights, liners and parts using target exact photos/specs; no manufacturer family identity claimed."
+}

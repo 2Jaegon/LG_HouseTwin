@@ -1,0 +1,131 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium-interior01.jpg",
+      "bytes": 34160,
+      "sha256": "661a80d41172204b446d1763e48440b6930462f31e5699ca964faa61a4f164f3",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium01.jpg",
+      "bytes": 6954,
+      "sha256": "33c79b5b1418f0cff617b4d3127d7fc13e5ec29b1bb0cb51e33f14956b566049",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/01_medium01.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium02.jpg",
+      "bytes": 14298,
+      "sha256": "46d623f207469f9b8ac963a07e1903d936af11f4308a3e749052cc2b03a59b51",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/02_medium02.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium03.jpg",
+      "bytes": 21986,
+      "sha256": "9df9c5f542ac1cf2219f51bcde203a0dfc3403ba9eb906b3ab11efa67dcb2bc2",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/03_medium03.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium04.jpg",
+      "bytes": 19820,
+      "sha256": "a06a63cced0bbeb7d202112b790c95bae10f57ee9de0c35538168d5a82216769",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/04_medium04.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium05.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium05.jpg",
+      "bytes": 19768,
+      "sha256": "5820ce355c2c48afa6df51bf28caab4ec0154b71b18853ecef346dd9c0fb29e0",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/05_medium05.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium06.jpg",
+      "bytes": 37296,
+      "sha256": "ab53b528c30f57df5172a069e9c1403a3f5b1a254b72c0b63415968cc7f5ab0a",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/06_medium06.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium07.jpg",
+      "bytes": 50516,
+      "sha256": "7da32dab02bb8be7bd5447f1d0132457df5b94d0b1a42d5147aa0404cb06c4bd",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/07_medium07.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium10.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium10.jpg",
+      "bytes": 30338,
+      "sha256": "83c728b7c048a76e1df7b7d58d53263aec7d28331bd8632779b4896a98136441",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/08_medium10.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium11.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium11.jpg",
+      "bytes": 78974,
+      "sha256": "6170af39560b2764b8c264e2cf153c08af96df1e86f207687410c1bf45ab09e8",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/09_medium11.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium13.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10743826/gallery/medium13.jpg",
+      "bytes": 10364,
+      "sha256": "e5e33413989c74baa23bc03384eae9070ea7a6bfd1d41bd72fc60a4c06811a66",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/10_medium13.jpg",
+      "review_status": "downloaded_not_reviewed"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/z490mpsf13.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/z490mpsf13.akor_2p.jpg",
+      "bytes": 10778,
+      "sha256": "d976a6a1f72e0ff5bf312a248ede514d08c60f47562bbd931fe07ae76ec086de",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/11_z490mpsf13.akor_2p.jpg",
+      "review_status": "downloaded_not_reviewed"
+    }
+  ],
+  "manual_review_status": "downloaded_not_read",
+  "full_gallery_review_complete": false,
+  "support_url": "https://www.lge.co.kr/support/product-Z490MPSF11",
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+      "bytes": 2300254,
+      "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+      "accessed": "2026-12-03",
+      "path": "references/manual/manual-1.pdf",
+      "linked_from_exact_support": true,
+      "review_status": "downloaded_not_read",
+      "support_url": "https://www.lge.co.kr/support/product-Z490MPSF11",
+      "support_html_sha256": "66854da04c948eb4a2b00e1b8b9c3b2b03d3c4ae89da281c4f90b26bb0080c20"
+    }
+  ]
+}
