@@ -85,3 +85,86 @@ def test_total_sums_coupons_but_caps_card_at_monthly_limit():
 def test_total_without_any_benefit():
     t = total_of(snap(), [("TR15WV5", 450_000)])
     assert t["coupon_krw"] == 0 and t["card_krw"] == 0 and t["card_capped"] is False
+
+
+# ---- 결제 수단별 할인·단짝 번들·조건부 혜택 (모델_결제혜택·번들_짝제품·혜택_마스터 탭) ----
+PAY = [
+    {"모델코드": "BEF3AMB4E", "종류": "결제일 할인", "카드·결제수단": "신한카드", "혜택": "7% (최대 100만 원) 결제일 할인",
+     "조건": "50만 원 이상 결제 시 적용", "할인율(%)": "7", "최대한도": "1000000", "최소결제": "500000"},
+    {"모델코드": "BEF3AMB4E", "종류": "결제일 할인", "카드·결제수단": "현대카드", "혜택": "7% (최대 100만 원) 결제일 할인",
+     "조건": "50만 원 이상 결제 시 적용", "할인율(%)": "7", "최대한도": "1000000", "최소결제": "500000"},
+    {"모델코드": "BEF3AMB4E", "종류": "간편결제", "카드·결제수단": "카카오페이", "혜택": "8% 즉시할인(최대 100만원)",
+     "조건": "", "할인율(%)": "8", "최대한도": "1000000", "최소결제": ""},
+    {"모델코드": "BEF3AMB4E", "종류": "제휴카드", "카드·결제수단": "LGE.COM 신한카드", "혜택": "[플러스 서비스 캐시백] 10% (최대 100만 원)",
+     "조건": "50만 원 이상 결제 시 적용", "할인율(%)": "10", "최대한도": "1000000", "최소결제": "500000"},
+    {"모델코드": "BEF3AMB4E", "종류": "무이자 할부", "카드·결제수단": "신한카드", "혜택": "최대 12개월 무이자",
+     "조건": "", "할인율(%)": "", "최대한도": "", "최소결제": ""},
+    {"모델코드": "BEF3AMB4E", "종류": "특별 캐시백", "카드·결제수단": "", "혜택": "현대카드M 최대 30만원",
+     "조건": "", "할인율(%)": "", "최대한도": "", "최소결제": ""},
+    {"모델코드": "NOTOURS", "종류": "간편결제", "카드·결제수단": "토스페이", "혜택": "1% 포인트 적립 (최대 2만원)",
+     "조건": "", "할인율(%)": "1", "최대한도": "20000", "최소결제": ""},
+]
+BUNDLES = [  # 같은 짝이 양쪽 제품 페이지에 다른 값으로 잡힐 수 있다
+    {"본품_모델코드": "BEF3AMB4E", "본품_번들가": "1790000", "본품_할인": "150000", "짝_모델코드": "TR15WV5",
+     "짝_번들가": "400000", "짝_할인": "50000", "총_번들할인": "200000", "출처_URL": "https://www.lge.co.kr/cooktop/bef3amb4e"},
+    {"본품_모델코드": "TR15WV5", "본품_번들가": "380000", "본품_할인": "70000", "짝_모델코드": "BEF3AMB4E",
+     "짝_번들가": "1700000", "짝_할인": "240000", "총_번들할인": "310000", "출처_URL": "https://www.lge.co.kr/x/tr15wv5"},
+    {"본품_모델코드": "BEF3AMB4E", "본품_번들가": "1790000", "본품_할인": "150000", "짝_모델코드": "NOTOURS",
+     "짝_번들가": "900000", "짝_할인": "100000", "총_번들할인": "250000", "출처_URL": "https://www.lge.co.kr/cooktop/bef3amb4e"},
+]
+OFFERS = [
+    {"benefit_id": "multi_cashback", "제목": "LGE.COM · 캐시백 지급(다품목)", "분류": "사용 보상", "채널": "LGE.COM", "대상_범위": "전 제품",
+     "대상_가전": "", "최대_금액": "6250000", "최대_할인율(%)": "", "종료일": "2026-12-23",
+     "받는_조건": "서로 다른 제품군으로 구매 혹은 구독해야 / 간편 결제 시 다품목 캐시백 적용 제외", "대표_URL": "https://www.lge.co.kr/benefits/exhibitions/multiple-products"},
+    {"benefit_id": "wedding", "제목": "LGE.COM · 웨딩 인증 추가 할인 쿠폰", "분류": "제휴·회원·이벤트", "채널": "LGE.COM", "대상_범위": "확정모델",
+     "대상_가전": "냉장고, 인덕션", "최대_금액": "300000", "최대_할인율(%)": "4", "종료일": "2026-12-31",
+     "받는_조건": "웨딩 인증 승인과 동시에 자동 지급", "대표_URL": "https://www.lge.co.kr/benefits/x"},
+    {"benefit_id": "tv_only", "제목": "TV 전용 이벤트", "분류": "제휴·회원·이벤트", "채널": "LGE.COM", "대상_범위": "확정모델",
+     "대상_가전": "TV", "최대_금액": "100000", "최대_할인율(%)": "", "종료일": "상시", "받는_조건": "리뷰 작성", "대표_URL": "https://www.lge.co.kr/t"},
+    {"benefit_id": "sub", "제목": "구독 · 다품목 구독 최대 20만P 증정", "분류": "구독", "채널": "LGE.COM", "대상_범위": "전 제품",
+     "대상_가전": "", "최대_금액": "200000", "최대_할인율(%)": "", "종료일": "상시", "받는_조건": "2대 구독", "대표_URL": "https://www.lge.co.kr/s"},
+    {"benefit_id": "old", "제목": "지난 이벤트", "분류": "제휴·회원·이벤트", "채널": "LGE.COM", "대상_범위": "전 제품",
+     "대상_가전": "", "최대_금액": "100000", "최대_할인율(%)": "", "종료일": "2026-11-30", "받는_조건": "", "대표_URL": "https://www.lge.co.kr/o"},
+    {"benefit_id": "pair", "제목": "가전 번들 할인(단짝 가전) · 최대 20%", "분류": "다품목·패키지", "채널": "LGE.COM", "대상_범위": "전 제품",
+     "대상_가전": "", "최대_금액": "", "최대_할인율(%)": "20", "종료일": "2026-12-31", "받는_조건": "단짝 가전 구매 시", "대표_URL": "https://www.lge.co.kr/p"},
+    MASTER[0],
+]
+
+
+def full():
+    return build_snapshot(SUMMARY, OFFERS, CAT, OURS, PAY, BUNDLES)
+
+
+def test_payments_keep_card_easy_pay_and_affiliate_rows_for_our_models():
+    p = full()["payments"]
+    assert set(p) == {"BEF3AMB4E"}  # 우리 카탈로그에 없는 모델은 뺀다
+    rows = {r["method"]: r for r in p["BEF3AMB4E"]}
+    assert set(rows) == {"신한", "현대", "카카오페이", "LGE.COM 신한카드"}  # 무이자·금액 없는 특별 캐시백은 계산에 안 쓴다
+    assert rows["신한"] == {"method": "신한", "kind": "결제일 할인", "rate": 7, "cap_krw": 1_000_000, "min_krw": 500_000,
+                           "label": "7% (최대 100만 원) 결제일 할인"}
+    assert rows["카카오페이"]["kind"] == "간편결제" and rows["카카오페이"]["min_krw"] is None
+    assert rows["LGE.COM 신한카드"]["kind"] == "제휴카드"
+
+
+def test_bundles_keep_pairs_of_our_models_and_the_smaller_value_when_pages_differ():
+    b = full()["bundles"]
+    assert len(b) == 1  # 짝이 우리 카탈로그에 없으면 뺀다, 같은 짝은 하나만
+    x = b[0]
+    assert {x["a"], x["b"]} == {"BEF3AMB4E", "TR15WV5"}
+    assert x["a_discount_krw"] + x["b_discount_krw"] == 200_000  # 두 페이지 값이 다르면 작은 쪽(확실한 쪽)
+    assert x["source_url"] == "https://www.lge.co.kr/cooktop/bef3amb4e"
+
+
+def test_offers_are_listed_without_amounts_in_the_total():
+    o = {x["id"]: x for x in full()["offers"]}
+    assert set(o) == {"multi_cashback", "wedding", "tv_only"}  # 구독·끝난 행사·단짝 번들·카드 7%는 다른 곳에서 다루거나 뺀다
+    assert o["multi_cashback"]["kind"] == "다품목" and o["multi_cashback"]["cats"] == []
+    assert o["wedding"]["kind"] == "조건부" and o["wedding"]["cats"] == ["refrigerator", "cooktop"]
+    assert o["tv_only"]["cats"] == ["tv", "portable_tv"]
+    assert o["multi_cashback"]["max_krw"] == 6_250_000 and o["multi_cashback"]["end"] == "2026-12-23"
+    assert "간편 결제" in o["multi_cashback"]["condition"]
+
+
+def test_old_three_tab_import_still_works():
+    s = snap()
+    assert s["payments"] == {} and s["bundles"] == [] and s["offers"] == []
