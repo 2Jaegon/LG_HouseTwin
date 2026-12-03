@@ -1,0 +1,103 @@
+{
+ "sku": "65NU850BEW",
+ "full_code": "65NU850BEW.AKRG",
+ "install_type": "벽걸이형",
+ "product_mm": {
+  "without_stand": {
+   "w": 1447,
+   "h": 838,
+   "d": 70.8
+  },
+  "with_stand": {
+   "w": 1447,
+   "h": 901,
+   "d": 269
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/65nu850bena-wall",
+   "checked_at": "2026-12-03"
+  }
+ },
+ "vesa": {
+  "w": {
+   "value": 300,
+   "status": "공식"
+  },
+  "h": {
+   "value": 200,
+   "status": "공식"
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/65nu850bena-wall",
+   "checked_at": "2026-12-03"
+  },
+  "screw": {
+   "value": null,
+   "status": "확인 필요",
+   "reason": "나사 규격이 사양표·저장한 설명서에 없음"
+  },
+  "hole_center_h_from_body_bottom": {
+   "value": 319.7,
+   "status": "사진 추정",
+   "reason": "공식 도면 없음 (m06 사진)"
+  }
+ },
+ "bracket": {
+  "included": "OLW480A (포함 벽걸이. 설명서 4쪽 '벽밀착 벽걸이로 제품을 설치한 경우 반드시 벽에 밀착' 는 조건 문장이라 OLW480A 가 벽밀착형인지는 확인 못 함)",
+  "recommended": "LG 벽걸이 제품 사용을 권장",
+  "other_bracket": "LG 에서 제공하지 않는 벽걸이는 외부 기기 연결을 위해 벽과의 거리가 충분히 확보된 제품",
+  "flush_note": "벽밀착 벽걸이로 제품을 설치한 경우 반드시 벽에 밀착해서 사용",
+  "source": {
+   "title": "65NU850BENA 사용설명서",
+   "date": "2026.02.20",
+   "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PbXaXqYmJeirOZZT5zt7GQ",
+   "local": "_local/lge/tv/manuals/65NU850BENA/65NU850BENA_user-manual.pdf",
+   "page": 4,
+   "section": "벽걸이로 설치하기"
+  }
+ },
+ "wall_material": {
+  "ok_examples": [
+   "concrete",
+   "natural_stone",
+   "brick"
+  ],
+  "text": "벽면이 콘크리트, 자연석, 조적 벽돌과 같이 TV의 무게를 충분히 견딜 수 있는 재질인지 확인",
+  "status": "공식(예시 목록)",
+  "source": {
+   "title": "65NU850BENA 사용설명서",
+   "date": "2026.02.20",
+   "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PbXaXqYmJeirOZZT5zt7GQ",
+   "local": "_local/lge/tv/manuals/65NU850BENA/65NU850BENA_user-manual.pdf",
+   "page": 4
+  }
+ },
+ "clearance": {
+  "value": null,
+  "status": "확인 필요",
+  "text": "TV 통풍구가 막히지 않도록 제품 주변에 일정한 공간을 두어 설치",
+  "reason": "숫자 없음 → 판정에 쓰지 않음"
+ },
+ "wall_projection_depth_mm": {
+  "value": null,
+  "status": "확인 필요",
+  "reason": "OLW480A 장착 시 벽~뒷면 거리가 공식 자료에 없음. 웹 GLB 는 뒷면을 벽에 붙인 상태"
+ },
+ "weight_kg": {
+  "value": 13.9,
+  "status": "공식",
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/65nu850bena-wall",
+   "checked_at": "2026-12-03"
+  }
+ },
+ "reference_surfaces": {
+  "wall": "GLB z = -35.4 mm (뒤 가운데 판 = 벽면)",
+  "body_bottom": "GLB y = 0",
+  "vesa_center": "GLB (0, 319.7, -35.4) mm (사진 추정)"
+ },
+ "policy": "결과는 '적합 후보'가 최고이며 설치 승인이 아니다. 최종 확인은 설치 기사"
+}
