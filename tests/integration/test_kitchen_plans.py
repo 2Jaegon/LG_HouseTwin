@@ -142,3 +142,57 @@ def test_existing_run_on_other_wall_gives_keep_and_replace_options(env):
     apply(c, pid, keeps[0])
     after, _ = by_wall(c, pid)
     assert after["w2"] == before["w2"]  # 안 쓰는 안을 적용하면 기존 벽 세트는 그대로
+
+
+def test_empty_template_search_still_tries_the_selected_wall(env, monkeypatch):
+    c, home = env
+    pid = home("wide")
+    svc = main.app.dependency_overrides[main.get_service]()
+    monkeypatch.setattr(svc, "_layout_specs", lambda *args: [])
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE])
+    assert r["candidates"], r
+    assert all(x["walls"][0]["wall_id"] == "w1" for x in r["candidates"])
+
+
+def test_impossible_single_appliance_gets_an_explicit_adjustment_without_saving(env, monkeypatch):
+    c, home = env
+    room = _mod.rect(2800, 1800, [])
+    room.walls[0] = _mod.PlanWall(x1=0, y1=0, x2=500, y2=0, exterior=True)
+    room.walls.insert(1, _mod.PlanWall(x1=500, y1=0, x2=2800, y2=0, exterior=True))
+    monkeypatch.setitem(SPACES, "closet", room)
+    pid = home("closet")
+    before = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    r = plans(c, pid, "wall", "w1", [FRIDGE])
+    assert not r["candidates"] and not r["partial"]
+    assert r["adjustments"]
+    draft = r["adjustments"][0]
+    assert draft["requested_skus"] == [FRIDGE]
+    assert draft["blocking"] and draft["actions"]
+    assert draft["can_apply"] is False and draft["can_preview"] is False
+    assert draft["spec"] is None
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
+
+
+def test_unknown_product_is_retained_in_the_adjustment(env):
+    c, home = env
+    pid = home("mid")
+    r = plans(c, pid, "wall", "w1", ["NOT-A-CATALOG-SKU"])
+    assert not r["candidates"] and not r["partial"]
+    assert r["not_placed"][0]["sku"] == "NOT-A-CATALOG-SKU"
+    assert r["adjustments"][0]["requested_skus"] == ["NOT-A-CATALOG-SKU"]
+
+
+def test_search_budget_counts_real_trials_and_always_returns_a_result(env, monkeypatch):
+    c, home = env
+    pid = home("wide")
+    svc = main.app.dependency_overrides[main.get_service]()
+    original, calls = svc._plan_try, []
+    def counted(*args):
+        calls.append(1)
+        return original(*args)
+    monkeypatch.setattr(svc, "_plan_try", counted)
+    monkeypatch.setattr("core.service_plans.MAX_PLAN_ATTEMPTS", 2)
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    assert r["attempts"] == len(calls) <= 2
+    assert r["search_limited"] is True
+    assert r["candidates"] or r["partial"] or r["work_plans"] or r["adjustments"]

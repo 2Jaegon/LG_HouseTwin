@@ -1,7 +1,8 @@
 // 가전 여러 개 → 범위 → 벽 → 배치안 (apps/web/js/planflow.js). 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, runLabel, setScope, setWall } from "../../apps/web/js/planflow.js";
+import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, runLabel, samePlanRequest, setScope, setWall } from "../../apps/web/js/planflow.js";
+import { adjustmentDraft } from "../../apps/web/js/planclient.js";
 
 const PRODS = { refrigerator: [{ sku: "F1", name: "냉장고 하나", color: "베이지" }], dishwasher: [{ sku: "D1", name: "식세기", color: null }], kimchi_refrigerator: [], cooktop: [{ sku: "C1", name: "인덕션", color: null }] };
 const h = {
@@ -10,6 +11,42 @@ const h = {
 };
 const plan = (id, over = {}) => ({ id, layout: "straight", layout_ko: "일자형", island: null, walls: [{ wall_id: "w1", roles: ["tall", "dishwasher", "cooktop"] }],
   apps: { fridges: [{ sku: "F1" }], dishwasher: { sku: "D1" }, cooktop: { sku: "C1" } }, unplaced: [], replaces: [], notes: [], checks: [], ...over });
+
+test("조정안은 선택 모델과 조치를 보여 주며 미리보기·적용 대상으로 찾을 수 없다", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "wall"); setWall(fs, "w1");
+  const draft = adjustmentDraft(planRequest(fs), ["500 mm 부족"]);
+  fs.plans = { scope: "wall", candidates: [], partial: [], excluded: [], not_placed: [], adjustments: [draft] };
+  const html = flowHtml(fs, h);
+  assert.match(html, /조정안 1개/);
+  assert.match(html, /배치 위치 미확정/);
+  assert.match(html, /500 mm 부족/);
+  assert.match(html, /F1/);
+  assert.doesNotMatch(html, /data-pf-card|data-pf-apply/);
+  assert.equal(findPlan(fs, draft.id), null);
+});
+
+test("공사 검토안과 호환 초안은 표시하지만 적용을 활성화하지 않는다", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "wall"); setWall(fs, "w1");
+  fs.plans = { scope: "wall", candidates: [plan("legacy", { can_apply: false })], partial: [], excluded: [], not_placed: [], work_plans: [plan("work")] };
+  for (const id of ["legacy", "work"]) {
+    fs.previewId = id;
+    assert.doesNotMatch(flowHtml(fs, h), /data-pf-apply/);
+    assert.equal(findPlan(fs, id).can_apply, false);
+  }
+  assert.match(flowHtml(fs, h), /공사 검토안 1개/);
+});
+
+test("계산 중 SKU나 벽을 바꿨다가 되돌려도 이전 요청 버전은 폐기된다", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "wall"); setWall(fs, "w1");
+  const req = planRequest(fs), version = fs.requestSeq;
+  addSku(fs, "D1");
+  assert.equal(samePlanRequest(fs, req), false);
+  dropSku(fs, "D1");
+  assert.equal(samePlanRequest(fs, req), true);
+  assert.notEqual(fs.requestSeq, version);
+  setWall(fs, "w2");
+  assert.equal(samePlanRequest(fs, req), false);
+});
 
 test("가전부터: 제품 선택 전에는 범위·벽·배치안을 만들지 않는다", () => {
   const fs = newFlow();
