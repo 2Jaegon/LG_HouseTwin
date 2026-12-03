@@ -7,7 +7,7 @@ import io
 import pytest
 from PIL import Image
 
-from plan_synth import draw_plan
+from plan_synth import STAIRS, draw_plan
 from worker.plan_pixels import find_walls
 
 TOL = 1.5
@@ -96,3 +96,40 @@ def test_thickness_tells_exterior_from_interior():
 
 def test_blank_or_text_only_picture_has_no_walls():
     assert find_walls(Image.new("RGB", (400, 300), "white")) == []
+
+
+@pytest.mark.parametrize("kw", [{}, dict(floor=(205, 140, 70), jpeg=70), dict(wall="gray")])
+def test_stair_treads_are_not_walls(kw):
+    # 계단 디딤판은 가늘고 짧은 나란한 선이 고르게 늘어선 것이다. 3D 벽으로 세우지 않는다 (계단실 둘레 벽은 남는다)
+    walls, truth = run("a", stairs=True, **kw)
+    x0, x1 = px(truth, STAIRS["x"][0]), px(truth, STAIRS["x"][1])
+    y0, y1 = px(truth, STAIRS["y"][0]), px(truth, STAIRS["y"][1])
+    inside = [w for w in walls if w.horiz and y0 - 2 <= w.pos <= y1 + 2 and w.a >= x0 - 3 and w.b <= x1 + 3]
+    assert inside == []
+    for horiz, pos, a, b in truth_px(truth):
+        assert covered(walls, horiz, pos, a, b) >= 0.6, (horiz, pos, a, b)
+
+
+def test_big_picture_does_not_take_dimension_lines_for_walls():
+    # 크게 키운 도면은 치수선도 2~3 px라 벽처럼 보인다. 벽 두께는 두꺼운 벽이 정한다
+    walls, truth = run("c", scale_out=2.0)   # truth["k"]는 키운 뒤 축척
+    house = px(truth, truth["W"])
+    assert max(w.pos for w in walls if not w.horiz) <= house + 20
+    for horiz, pos, a, b in truth_px(truth):
+        if (b - a) / truth["k"] >= 250:  # 70 mm 꺾임은 합치기에서 잇는다
+            assert covered(walls, horiz, pos, a, b) >= 0.9, (horiz, pos, a, b)
+
+
+def test_short_strokes_touching_only_each_other_are_not_walls():
+    # 방 이름 글자의 ㄴ 획처럼 짧은 조각 둘이 서로만 닿아 있으면 벽이 아니다 (집도면 '발코니' 글자)
+    from PIL import ImageDraw
+
+    data, truth = draw_plan("a")
+    im = Image.open(io.BytesIO(data)).convert("RGB")
+    d = ImageDraw.Draw(im)
+    x, y = px(truth, 5550), px(truth, 6000)
+    d.rectangle([x, y, x + 5, y + 30], fill=(35, 35, 35))
+    d.rectangle([x, y + 25, x + 35, y + 30], fill=(35, 35, 35))
+    walls = find_walls(im)
+    near = [w for w in walls if abs(w.pos - (y + 27.5)) < 4 or abs(w.pos - (x + 2.5)) < 4]
+    assert all(w.length > 60 for w in near), near

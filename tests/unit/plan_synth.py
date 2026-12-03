@@ -56,6 +56,9 @@ PLANS = {
 }
 
 
+STAIRS = {"x": (4300, 6100), "y": (1000, 3000), "step": 250}   # 계단 디딤판 자리 (mm, 가로 선)
+
+
 def _font(size):
     try:
         return ImageFont.truetype(FONT, size)
@@ -64,13 +67,14 @@ def _font(size):
 
 
 def draw_plan(name="a", k=0.075, rotate_deg=0.0, wall="solid", floor=None, watermark=False, furniture=False,
-              jpeg=None, labels=None, scale_out=1.0):
+              jpeg=None, labels=None, scale_out=1.0, stairs=False):
     """합성 도면 그림(bytes)과 정답을 돌려준다.
 
     wall: solid(검정) | gray(회색으로 칠함) | hatch(빗금)
     floor: 바닥 색 (예: (205, 140, 70)) 또는 None
     labels: {(변, 줄, 칸): 적을 숫자} 그림 길이와 다른 숫자를 적고 싶을 때
     scale_out: 그린 뒤 그림을 이만큼 줄이거나 키운다 (해상도 바꾸기)
+    stairs: 방 안에 계단 디딤판(가늘고 짧은 나란한 선 여럿)을 그린다. 정답 벽은 아니다
     """
     spec = PLANS[name]
     labels = {**spec.get("labels", {}), **(labels or {})}
@@ -145,6 +149,12 @@ def draw_plan(name="a", k=0.075, rotate_deg=0.0, wall="solid", floor=None, water
         d.rectangle([P(600, 600), P(2400, 2600)], outline=(80, 80, 80), width=1)
         d.rectangle([P(W / 2 - 1500, 300), P(W / 2 + 1500, 900)], outline=(60, 60, 60), width=2)
         d.ellipse([P(W / 2 - 400, H / 2 - 400), P(W / 2 + 400, H / 2 + 400)], outline=(90, 90, 90), width=2)
+
+    if stairs:  # 집도면 계단처럼: 벽 색 가는 선, 가운데 난간 자리만 살짝 끊긴다
+        x0, x1, mid = STAIRS["x"][0], STAIRS["x"][1], sum(STAIRS["x"]) / 2
+        for y in range(STAIRS["y"][0], STAIRS["y"][1] + 1, STAIRS["step"]):
+            for a, b in ((x0, mid - 40), (mid + 40, x1)):
+                d.line([P(a, y), P(b, y)], fill=wall_fill if wall != "hatch" else (30, 30, 30), width=max(1, round(40 * k)))
 
     fr = _font(max(9, int(240 * k)))
     for label, x, y in spec["rooms"]:

@@ -26,7 +26,12 @@ SAME_THICK = 1.7     # 두께가 이 배 넘게 다르면 다른 벽 (같은 줄
 MAX_GAP = 0.25       # 집 긴 변의 이만큼까지 끊긴 자리는 문·창으로 보고 잇는다
 GLAZED_GAP = 0.6     # 끊긴 자리에 창 선(가는 선)이 지나가면 이만큼 길어도 잇는다
 GLAZED_COVER = 0.6   # 끊긴 자리의 이만큼 넘는 곳에 선이 있으면 창
-LONE_PER_THICK = 8   # 어느 벽에도 닿지 않은 조각이 바깥벽 두께의 이만큼보다 짧으면 글자·가구로 본다
+LONE_PER_THICK = 8   # 바깥벽 두께의 이만큼보다 짧은 조각은 긴 벽에 이어져 있어야 벽이다 (아니면 글자·가구)
+TREAD_MIN = 3        # 얇은 나란한 선이 이만큼 넘게 고르게 늘어서면 계단 디딤판이다 (벽이 아니다)
+TREAD_THIN = 0.6     # 디딤판은 벽 두께(중앙값)의 이만큼보다 얇다 (집도면: 벽 4~7 px, 디딤판 2 px)
+TREAD_GAP = 0.4      # 디딤판 사이는 디딤판 길이의 이만큼보다 가깝다
+TREAD_STEP = 3.0     # 그리고 벽 두께의 이만큼보다 가깝다 (디딤판 250~300 mm, 방 사이 벽은 1 m 넘게 떨어진다)
+TREAD_SPAN = 0.4     # 가운데 난간으로 반쯤 끊긴 디딤판도 같은 계단으로 본다
 CENTER_JUMP_PX = 1.0  # 한 띠 안에서 중심이 이만큼 넘게 바뀌면 다른 벽으로 나눈다
 
 
@@ -162,9 +167,9 @@ def _join(segs: list[PxWall], span: float, m: np.ndarray) -> list[PxWall]:
     return out
 
 
-def _snap_ends(walls: list[PxWall]) -> set[int]:
-    """벽 끝을 만나는 벽의 중심선으로 옮긴다 (그림에서는 바깥 면까지 칠해져 있다). 다른 벽에 닿은 벽 번호를 돌려준다"""
-    touched = set()
+def _snap_ends(walls: list[PxWall]) -> dict[int, set[int]]:
+    """벽 끝을 만나는 벽의 중심선으로 옮긴다 (그림에서는 바깥 면까지 칠해져 있다). 벽마다 닿은 벽 번호들"""
+    touched: dict[int, set[int]] = {}
     for i, w in enumerate(walls):
         for end in ("a", "b"):
             e = getattr(w, end)
@@ -178,8 +183,43 @@ def _snap_ends(walls: list[PxWall]) -> set[int]:
                         best = (p.pos, j)
             if best is not None:
                 setattr(w, end, best[0])
-                touched |= {i, best[1]}
+                touched.setdefault(i, set()).add(best[1])
+                touched.setdefault(best[1], set()).add(i)
     return touched
+
+
+def _kept(walls: list[PxWall], touched: dict[int, set[int]], long_px: float) -> list[PxWall]:
+    """긴 벽과, 닿은 벽을 따라가면 긴 벽에 이르는 벽만 남긴다. 짧은 조각끼리만 닿은 것은 글자·가구 획이다"""
+    keep = {i for i, w in enumerate(walls) if w.length >= long_px}
+    todo = list(keep)
+    while todo:
+        for j in touched.get(todo.pop(), ()):
+            if j not in keep:
+                keep.add(j)
+                todo.append(j)
+    return [w for i, w in enumerate(walls) if i in keep]
+
+
+def _treads(walls: list[PxWall], median: float) -> set[int]:
+    """계단 디딤판: 얇고, 같은 자리에서 시작하고 끝나며, 촘촘히 고르게 늘어선 나란한 선들. 그 번호들"""
+    out: set[int] = set()
+    for horiz in (True, False):
+        thin = sorted((i for i, w in enumerate(walls) if w.horiz == horiz and w.thick <= TREAD_THIN * median),
+                      key=lambda i: walls[i].pos)
+        for i in thin:
+            w = walls[i]
+            tol = 0.1 * w.length + 2
+            group = [j for j in thin if walls[j].a >= w.a - tol and walls[j].b <= w.b + tol
+                     and walls[j].length >= TREAD_SPAN * w.length]
+            run = [group[0]] if group else []
+            for j in group[1:] + [None]:
+                if j is not None and walls[j].pos - walls[run[-1]].pos <= min(TREAD_GAP * w.length, TREAD_STEP * median):
+                    run.append(j)
+                    continue
+                if len(run) >= TREAD_MIN and i in run:
+                    out |= set(run)
+                run = [j] if j is not None else []
+    return out
 
 
 def find_walls(img: Image.Image) -> list[PxWall]:
@@ -189,8 +229,9 @@ def find_walls(img: Image.Image) -> list[PxWall]:
     probe = [s for horiz in (True, False) for s in _raw(mask, horiz, first) if s.thick >= MIN_THICK_PX]
     if not probe:
         return []
-    weights = np.array([s.length for s in probe])
+    # 넓이(길이 × 두께)로 무게를 준다: 큰 그림에서는 길고 가는 치수선도 2 px가 넘어 길이로만 재면 벽 두께가 치수선 두께가 된다
     thick = np.array([s.thick for s in probe])
+    weights = np.array([s.length for s in probe]) * thick
     order = np.argsort(thick)
     median = float(thick[order][np.searchsorted(np.cumsum(weights[order]), weights.sum() / 2)])
     outer = float(np.percentile(thick, 90))
@@ -202,5 +243,6 @@ def find_walls(img: Image.Image) -> list[PxWall]:
         return []
     span = max(max(s.b for s in segs) - min(s.a for s in segs), 1.0)
     walls = _join([s for s in segs if s.horiz], span, mask) + _join([s for s in segs if not s.horiz], span, mask.T)
-    touched = _snap_ends(walls)
-    return [w for i, w in enumerate(walls) if i in touched or w.length >= LONE_PER_THICK * outer]
+    treads = _treads(walls, median)
+    walls = [w for i, w in enumerate(walls) if i not in treads]
+    return _kept(walls, _snap_ends(walls), LONE_PER_THICK * outer)
