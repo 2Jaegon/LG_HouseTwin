@@ -440,27 +440,27 @@
       "sales_category_position": 18
     },
     {
-      "model": "Z403MEEF53",
-      "sku": "Z403MEEF53.AKOR",
+      "model": "Z495GBB261",
+      "sku": "Z495GBB261.AKOR",
       "whd_mm": [
-        750,
-        1787,
-        795
+        835,
+        1860,
+        838
       ],
-      "installation_type": "unknown",
-      "official_installation_label": null,
+      "installation_type": "freestanding",
+      "official_installation_label": "프리스탠딩",
       "product_type": "스탠드형 김치냉장고",
       "doors": "4도어",
-      "capacity_l": "402",
-      "finish": "메탈",
+      "capacity_l": "491",
+      "finish": "글라스",
       "color": "오브제컬렉션 베이지",
       "handle": "스퀘어 핸들",
       "metal_fresh": null,
       "upper_angle_text": "133˚ (냉장칸 기준)",
-      "official_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z403meef53",
+      "official_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb261",
       "selection_group": "sales_supplement",
       "newest_rank": null,
-      "sales_category_position": 19
+      "sales_category_position": 20
     }
   ],
   "selection": {
@@ -486,7 +486,7 @@
       "Z135MEE123",
       "K135LW123",
       "Z484GBB173",
-      "Z403MEEF53"
+      "Z495GBB261"
     ],
     "sales_category_observed_order_including_accessories": [
       "Z330MEEF11",
@@ -515,7 +515,7 @@
       "Z386MQQ221"
     ],
     "source": "https://www.lge.co.kr/category/kimchi-refrigerators",
-    "method": "Actual official category UI: latest sort first nine non-accessory 2026 products; then sales sort first eleven additional non-accessory products. Color/family variants remain separate sales SKUs.",
+    "method": "Actual official category UI: newest first nine non-accessory 2026 products; then sales-sort eleven additional products with verified installation type. Exclude accessories, duplicates and unclassified legacy Z403MEEF53.",
     "sorts_observed": [
       "최신순",
       "판매량순"
@@ -527,5 +527,10 @@
     "built_in_interpretation": "Fit & Max flush-installation candidates; not integrated furniture-panel products"
   },
   "stage": "closed_BLENDS_GLBs_checked_WIP_native_CAD_in_progress",
-  "physical_installation": "needs_verification"
+  "physical_installation": "needs_verification",
+  "excluded_candidate_WIP": {
+    "model": "Z403MEEF53",
+    "reason": "Exact product page has no installation type and it is absent from the official freestanding-filter list. Keep research/source work as unaccepted WIP; choose next verified freestanding product.",
+    "not_in_final_20": true
+  }
 }

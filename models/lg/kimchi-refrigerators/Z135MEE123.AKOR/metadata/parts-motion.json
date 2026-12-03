@@ -1,0 +1,1863 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "nodes": {
+    "lid_1": {
+      "kind": "rotation",
+      "axis": 0,
+      "sign": -1,
+      "anchor_mm": [
+        0.0,
+        294.0,
+        858.0000059604643
+      ],
+      "max_deg": 90,
+      "official_max_deg": null,
+      "software_limit_status": "temporary_visualization",
+      "travel_mm": null
+    }
+  },
+  "parts": [
+    {
+      "id": "well_0_floor",
+      "lo": [
+        -297.0,
+        -265.0000061357706,
+        125
+      ],
+      "hi": [
+        297.0,
+        264.9998869265137,
+        128
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "well_0_floor"
+    },
+    {
+      "id": "well_0_left",
+      "lo": [
+        -297.0,
+        -265.0000061357706,
+        125
+      ],
+      "hi": [
+        -294.0,
+        264.9998869265137,
+        849.9999900658929
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "well_0_left"
+    },
+    {
+      "id": "well_0_right",
+      "lo": [
+        294.0,
+        -265.0000061357706,
+        125
+      ],
+      "hi": [
+        297.0,
+        264.9998869265137,
+        849.9999900658929
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "well_0_right"
+    },
+    {
+      "id": "well_0_front",
+      "lo": [
+        -294.0,
+        -265.0000061357706,
+        125
+      ],
+      "hi": [
+        294.0,
+        -262.0000061357706,
+        849.9999900658929
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "well_0_front"
+    },
+    {
+      "id": "well_0_back",
+      "lo": [
+        -294.0,
+        261.9998869265137,
+        125
+      ],
+      "hi": [
+        294.0,
+        264.9998869265137,
+        849.9999900658929
+      ],
+      "material": "metal",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "well_0_back"
+    },
+    {
+      "id": "lid_0_inner",
+      "lo": [
+        -318.0,
+        -289.4001092167163,
+        852.0000059604643
+      ],
+      "hi": [
+        318.0,
+        290.0,
+        857.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 4,
+      "category": "visualization_estimate",
+      "node": "lid_0_inner"
+    },
+    {
+      "id": "lid_seal_0_left",
+      "lo": [
+        -323.0,
+        -295.4001092167163,
+        850.0000059604643
+      ],
+      "hi": [
+        -320.0,
+        296.0,
+        854.0000059604643
+      ],
+      "material": "gasket",
+      "parent": "lid_1",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lid_seal_0_left"
+    },
+    {
+      "id": "lid_seal_0_right",
+      "lo": [
+        320.0,
+        -295.4001092167163,
+        850.0000059604643
+      ],
+      "hi": [
+        323.0,
+        296.0,
+        854.0000059604643
+      ],
+      "material": "gasket",
+      "parent": "lid_1",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lid_seal_0_right"
+    },
+    {
+      "id": "lid_seal_0_front",
+      "lo": [
+        -320.0,
+        -295.4001092167163,
+        850.0000059604643
+      ],
+      "hi": [
+        320.0,
+        -292.4001092167163,
+        854.0000059604643
+      ],
+      "material": "gasket",
+      "parent": "lid_1",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lid_seal_0_front"
+    },
+    {
+      "id": "lid_seal_0_rear",
+      "lo": [
+        -320.0,
+        293.0,
+        850.0000059604643
+      ],
+      "hi": [
+        320.0,
+        296.0,
+        854.0000059604643
+      ],
+      "material": "gasket",
+      "parent": "lid_1",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lid_seal_0_rear"
+    },
+    {
+      "id": "lid_filter_0",
+      "lo": [
+        -36.0,
+        -33.70005460835816,
+        842.0000059604643
+      ],
+      "hi": [
+        36.0,
+        34.29994539164184,
+        852.0000059604643
+      ],
+      "material": "liner",
+      "parent": "lid_1",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0"
+    },
+    {
+      "id": "lid_filter_0_vent0",
+      "lo": [
+        -22.0,
+        -17.70005460835816,
+        841.5000059604643
+      ],
+      "hi": [
+        -20.0,
+        18.29994539164184,
+        842.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 0.1,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0_vent0"
+    },
+    {
+      "id": "lid_filter_0_vent1",
+      "lo": [
+        -14.0,
+        -17.70005460835816,
+        841.5000059604643
+      ],
+      "hi": [
+        -12.0,
+        18.29994539164184,
+        842.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 0.1,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0_vent1"
+    },
+    {
+      "id": "lid_filter_0_vent2",
+      "lo": [
+        -6.0,
+        -17.70005460835816,
+        841.5000059604643
+      ],
+      "hi": [
+        -4.0,
+        18.29994539164184,
+        842.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 0.1,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0_vent2"
+    },
+    {
+      "id": "lid_filter_0_vent3",
+      "lo": [
+        2.0,
+        -17.70005460835816,
+        841.5000059604643
+      ],
+      "hi": [
+        4.0,
+        18.29994539164184,
+        842.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 0.1,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0_vent3"
+    },
+    {
+      "id": "lid_filter_0_vent4",
+      "lo": [
+        10.0,
+        -17.70005460835816,
+        841.5000059604643
+      ],
+      "hi": [
+        12.0,
+        18.29994539164184,
+        842.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 0.1,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0_vent4"
+    },
+    {
+      "id": "lid_filter_0_vent5",
+      "lo": [
+        18.0,
+        -17.70005460835816,
+        841.5000059604643
+      ],
+      "hi": [
+        20.0,
+        18.29994539164184,
+        842.0000059604643
+      ],
+      "material": "dark",
+      "parent": "lid_1",
+      "bevel_mm": 0.1,
+      "category": "visualization_estimate",
+      "node": "lid_filter_0_vent5"
+    },
+    {
+      "id": "kimchi_well0_01_floor",
+      "lo": [
+        -283.0,
+        -251.0000061357706,
+        253.99999006589292
+      ],
+      "hi": [
+        -10.0,
+        -10.000059604628461,
+        256.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_floor"
+    },
+    {
+      "id": "kimchi_well0_01_front",
+      "lo": [
+        -286.0,
+        -254.0000061357706,
+        255.99999006589292
+      ],
+      "hi": [
+        -7.0,
+        -251.0000061357706,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_front"
+    },
+    {
+      "id": "kimchi_well0_01_back",
+      "lo": [
+        -286.0,
+        -10.000059604628461,
+        255.99999006589292
+      ],
+      "hi": [
+        -7.0,
+        -7.000059604628461,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_back"
+    },
+    {
+      "id": "kimchi_well0_01_left",
+      "lo": [
+        -286.0,
+        -251.0000061357706,
+        255.99999006589292
+      ],
+      "hi": [
+        -283.0,
+        -10.000059604628461,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          525.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          533.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          533.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_left"
+    },
+    {
+      "id": "kimchi_well0_01_right",
+      "lo": [
+        -10.0,
+        -251.0000061357706,
+        255.99999006589292
+      ],
+      "hi": [
+        -7.0,
+        -10.000059604628461,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          525.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          533.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          533.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_right"
+    },
+    {
+      "id": "kimchi_well0_01_grip",
+      "lo": [
+        -271.0,
+        -256.0000061357706,
+        519.9999900658929
+      ],
+      "hi": [
+        -22.0,
+        -251.0000061357706,
+        526.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_grip"
+    },
+    {
+      "id": "kimchi_well0_01_lid",
+      "lo": [
+        -287.0,
+        -255.0000061357706,
+        533.9999900658929
+      ],
+      "hi": [
+        -6.0,
+        -6.000059604628461,
+        538.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_lid"
+    },
+    {
+      "id": "kimchi_well0_01_clip_l",
+      "lo": [
+        -289.0,
+        -145.50003287019953,
+        526.9999900658929
+      ],
+      "hi": [
+        -283.0,
+        -115.50003287019953,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_clip_l"
+    },
+    {
+      "id": "kimchi_well0_01_clip_r",
+      "lo": [
+        -10.0,
+        -145.50003287019953,
+        526.9999900658929
+      ],
+      "hi": [
+        -4.0,
+        -115.50003287019953,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_clip_r"
+    },
+    {
+      "id": "kimchi_well0_01_lid_handle",
+      "lo": [
+        -202.3,
+        -242.0000061357706,
+        538.9999900658929
+      ],
+      "hi": [
+        -90.70000000000002,
+        -233.0000061357706,
+        544.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_01",
+      "node": "kimchi_well0_01_lid_handle"
+    },
+    {
+      "id": "kimchi_well0_02_floor",
+      "lo": [
+        10.0,
+        -251.0000061357706,
+        253.99999006589292
+      ],
+      "hi": [
+        283.0,
+        -10.000059604628461,
+        256.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_floor"
+    },
+    {
+      "id": "kimchi_well0_02_front",
+      "lo": [
+        7.0,
+        -254.0000061357706,
+        255.99999006589292
+      ],
+      "hi": [
+        286.0,
+        -251.0000061357706,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_front"
+    },
+    {
+      "id": "kimchi_well0_02_back",
+      "lo": [
+        7.0,
+        -10.000059604628461,
+        255.99999006589292
+      ],
+      "hi": [
+        286.0,
+        -7.000059604628461,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_back"
+    },
+    {
+      "id": "kimchi_well0_02_left",
+      "lo": [
+        7.0,
+        -251.0000061357706,
+        255.99999006589292
+      ],
+      "hi": [
+        10.0,
+        -10.000059604628461,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          525.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          533.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          533.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_left"
+    },
+    {
+      "id": "kimchi_well0_02_right",
+      "lo": [
+        283.0,
+        -251.0000061357706,
+        255.99999006589292
+      ],
+      "hi": [
+        286.0,
+        -10.000059604628461,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          255.99999006589292
+        ],
+        [
+          -10.000059604628461,
+          525.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          533.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          533.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_right"
+    },
+    {
+      "id": "kimchi_well0_02_grip",
+      "lo": [
+        22.0,
+        -256.0000061357706,
+        519.9999900658929
+      ],
+      "hi": [
+        271.0,
+        -251.0000061357706,
+        526.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_grip"
+    },
+    {
+      "id": "kimchi_well0_02_lid",
+      "lo": [
+        6.0,
+        -255.0000061357706,
+        533.9999900658929
+      ],
+      "hi": [
+        287.0,
+        -6.000059604628461,
+        538.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_lid"
+    },
+    {
+      "id": "kimchi_well0_02_clip_l",
+      "lo": [
+        4.0,
+        -145.50003287019953,
+        526.9999900658929
+      ],
+      "hi": [
+        10.0,
+        -115.50003287019953,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_clip_l"
+    },
+    {
+      "id": "kimchi_well0_02_clip_r",
+      "lo": [
+        283.0,
+        -145.50003287019953,
+        526.9999900658929
+      ],
+      "hi": [
+        289.0,
+        -115.50003287019953,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_clip_r"
+    },
+    {
+      "id": "kimchi_well0_02_lid_handle",
+      "lo": [
+        90.7,
+        -242.0000061357706,
+        538.9999900658929
+      ],
+      "hi": [
+        202.29999999999998,
+        -233.0000061357706,
+        544.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_02",
+      "node": "kimchi_well0_02_lid_handle"
+    },
+    {
+      "id": "kimchi_well0_03_floor",
+      "lo": [
+        -283.0,
+        9.999940395371539,
+        253.99999006589292
+      ],
+      "hi": [
+        -10.0,
+        250.99988692651368,
+        256.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_floor"
+    },
+    {
+      "id": "kimchi_well0_03_front",
+      "lo": [
+        -286.0,
+        6.999940395371539,
+        255.99999006589292
+      ],
+      "hi": [
+        -7.0,
+        9.999940395371539,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_front"
+    },
+    {
+      "id": "kimchi_well0_03_back",
+      "lo": [
+        -286.0,
+        250.99988692651368,
+        255.99999006589292
+      ],
+      "hi": [
+        -7.0,
+        253.99988692651368,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_back"
+    },
+    {
+      "id": "kimchi_well0_03_left",
+      "lo": [
+        -286.0,
+        9.999940395371539,
+        255.99999006589292
+      ],
+      "hi": [
+        -283.0,
+        250.99988692651368,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          9.999940395371539,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          525.9999900658929
+        ],
+        [
+          239.99988692651368,
+          533.9999900658929
+        ],
+        [
+          21.99994039537154,
+          533.9999900658929
+        ],
+        [
+          9.999940395371539,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_left"
+    },
+    {
+      "id": "kimchi_well0_03_right",
+      "lo": [
+        -10.0,
+        9.999940395371539,
+        255.99999006589292
+      ],
+      "hi": [
+        -7.0,
+        250.99988692651368,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          9.999940395371539,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          525.9999900658929
+        ],
+        [
+          239.99988692651368,
+          533.9999900658929
+        ],
+        [
+          21.99994039537154,
+          533.9999900658929
+        ],
+        [
+          9.999940395371539,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_right"
+    },
+    {
+      "id": "kimchi_well0_03_grip",
+      "lo": [
+        -271.0,
+        4.999940395371539,
+        519.9999900658929
+      ],
+      "hi": [
+        -22.0,
+        9.999940395371539,
+        526.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_grip"
+    },
+    {
+      "id": "kimchi_well0_03_lid",
+      "lo": [
+        -287.0,
+        5.999940395371539,
+        533.9999900658929
+      ],
+      "hi": [
+        -6.0,
+        254.99988692651368,
+        538.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_lid"
+    },
+    {
+      "id": "kimchi_well0_03_clip_l",
+      "lo": [
+        -289.0,
+        115.49991366094261,
+        526.9999900658929
+      ],
+      "hi": [
+        -283.0,
+        145.4999136609426,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_clip_l"
+    },
+    {
+      "id": "kimchi_well0_03_clip_r",
+      "lo": [
+        -10.0,
+        115.49991366094261,
+        526.9999900658929
+      ],
+      "hi": [
+        -4.0,
+        145.4999136609426,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_clip_r"
+    },
+    {
+      "id": "kimchi_well0_03_lid_handle",
+      "lo": [
+        -202.3,
+        18.99994039537154,
+        538.9999900658929
+      ],
+      "hi": [
+        -90.70000000000002,
+        27.99994039537154,
+        544.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_03",
+      "node": "kimchi_well0_03_lid_handle"
+    },
+    {
+      "id": "kimchi_well0_04_floor",
+      "lo": [
+        10.0,
+        9.999940395371539,
+        253.99999006589292
+      ],
+      "hi": [
+        283.0,
+        250.99988692651368,
+        256.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_floor"
+    },
+    {
+      "id": "kimchi_well0_04_front",
+      "lo": [
+        7.0,
+        6.999940395371539,
+        255.99999006589292
+      ],
+      "hi": [
+        286.0,
+        9.999940395371539,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_front"
+    },
+    {
+      "id": "kimchi_well0_04_back",
+      "lo": [
+        7.0,
+        250.99988692651368,
+        255.99999006589292
+      ],
+      "hi": [
+        286.0,
+        253.99988692651368,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_back"
+    },
+    {
+      "id": "kimchi_well0_04_left",
+      "lo": [
+        7.0,
+        9.999940395371539,
+        255.99999006589292
+      ],
+      "hi": [
+        10.0,
+        250.99988692651368,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          9.999940395371539,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          525.9999900658929
+        ],
+        [
+          239.99988692651368,
+          533.9999900658929
+        ],
+        [
+          21.99994039537154,
+          533.9999900658929
+        ],
+        [
+          9.999940395371539,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_left"
+    },
+    {
+      "id": "kimchi_well0_04_right",
+      "lo": [
+        283.0,
+        9.999940395371539,
+        255.99999006589292
+      ],
+      "hi": [
+        286.0,
+        250.99988692651368,
+        533.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          9.999940395371539,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          255.99999006589292
+        ],
+        [
+          250.99988692651368,
+          525.9999900658929
+        ],
+        [
+          239.99988692651368,
+          533.9999900658929
+        ],
+        [
+          21.99994039537154,
+          533.9999900658929
+        ],
+        [
+          9.999940395371539,
+          523.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_right"
+    },
+    {
+      "id": "kimchi_well0_04_grip",
+      "lo": [
+        22.0,
+        4.999940395371539,
+        519.9999900658929
+      ],
+      "hi": [
+        271.0,
+        9.999940395371539,
+        526.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_grip"
+    },
+    {
+      "id": "kimchi_well0_04_lid",
+      "lo": [
+        6.0,
+        5.999940395371539,
+        533.9999900658929
+      ],
+      "hi": [
+        287.0,
+        254.99988692651368,
+        538.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_lid"
+    },
+    {
+      "id": "kimchi_well0_04_clip_l",
+      "lo": [
+        4.0,
+        115.49991366094261,
+        526.9999900658929
+      ],
+      "hi": [
+        10.0,
+        145.4999136609426,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_clip_l"
+    },
+    {
+      "id": "kimchi_well0_04_clip_r",
+      "lo": [
+        283.0,
+        115.49991366094261,
+        526.9999900658929
+      ],
+      "hi": [
+        289.0,
+        145.4999136609426,
+        539.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_clip_r"
+    },
+    {
+      "id": "kimchi_well0_04_lid_handle",
+      "lo": [
+        90.7,
+        18.99994039537154,
+        538.9999900658929
+      ],
+      "hi": [
+        202.29999999999998,
+        27.99994039537154,
+        544.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_04",
+      "node": "kimchi_well0_04_lid_handle"
+    },
+    {
+      "id": "kimchi_well0_05_floor",
+      "lo": [
+        -283.0,
+        -251.0000061357706,
+        545.9999900658929
+      ],
+      "hi": [
+        -10.0,
+        -10.000059604628461,
+        548.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_floor"
+    },
+    {
+      "id": "kimchi_well0_05_front",
+      "lo": [
+        -286.0,
+        -254.0000061357706,
+        547.9999900658929
+      ],
+      "hi": [
+        -7.0,
+        -251.0000061357706,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_front"
+    },
+    {
+      "id": "kimchi_well0_05_back",
+      "lo": [
+        -286.0,
+        -10.000059604628461,
+        547.9999900658929
+      ],
+      "hi": [
+        -7.0,
+        -7.000059604628461,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_back"
+    },
+    {
+      "id": "kimchi_well0_05_left",
+      "lo": [
+        -286.0,
+        -251.0000061357706,
+        547.9999900658929
+      ],
+      "hi": [
+        -283.0,
+        -10.000059604628461,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          817.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          825.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          825.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          815.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_left"
+    },
+    {
+      "id": "kimchi_well0_05_right",
+      "lo": [
+        -10.0,
+        -251.0000061357706,
+        547.9999900658929
+      ],
+      "hi": [
+        -7.0,
+        -10.000059604628461,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          817.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          825.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          825.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          815.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_right"
+    },
+    {
+      "id": "kimchi_well0_05_grip",
+      "lo": [
+        -271.0,
+        -256.0000061357706,
+        811.9999900658929
+      ],
+      "hi": [
+        -22.0,
+        -251.0000061357706,
+        818.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_grip"
+    },
+    {
+      "id": "kimchi_well0_05_lid",
+      "lo": [
+        -287.0,
+        -255.0000061357706,
+        825.9999900658929
+      ],
+      "hi": [
+        -6.0,
+        -6.000059604628461,
+        830.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_lid"
+    },
+    {
+      "id": "kimchi_well0_05_clip_l",
+      "lo": [
+        -289.0,
+        -145.50003287019953,
+        818.9999900658929
+      ],
+      "hi": [
+        -283.0,
+        -115.50003287019953,
+        831.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_clip_l"
+    },
+    {
+      "id": "kimchi_well0_05_clip_r",
+      "lo": [
+        -10.0,
+        -145.50003287019953,
+        818.9999900658929
+      ],
+      "hi": [
+        -4.0,
+        -115.50003287019953,
+        831.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_clip_r"
+    },
+    {
+      "id": "kimchi_well0_05_lid_handle",
+      "lo": [
+        -202.3,
+        -242.0000061357706,
+        830.9999900658929
+      ],
+      "hi": [
+        -90.70000000000002,
+        -233.0000061357706,
+        836.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_05",
+      "node": "kimchi_well0_05_lid_handle"
+    },
+    {
+      "id": "kimchi_well0_06_floor",
+      "lo": [
+        10.0,
+        -251.0000061357706,
+        545.9999900658929
+      ],
+      "hi": [
+        283.0,
+        -10.000059604628461,
+        548.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_floor"
+    },
+    {
+      "id": "kimchi_well0_06_front",
+      "lo": [
+        7.0,
+        -254.0000061357706,
+        547.9999900658929
+      ],
+      "hi": [
+        286.0,
+        -251.0000061357706,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_front"
+    },
+    {
+      "id": "kimchi_well0_06_back",
+      "lo": [
+        7.0,
+        -10.000059604628461,
+        547.9999900658929
+      ],
+      "hi": [
+        286.0,
+        -7.000059604628461,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_back"
+    },
+    {
+      "id": "kimchi_well0_06_left",
+      "lo": [
+        7.0,
+        -251.0000061357706,
+        547.9999900658929
+      ],
+      "hi": [
+        10.0,
+        -10.000059604628461,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          817.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          825.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          825.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          815.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_left"
+    },
+    {
+      "id": "kimchi_well0_06_right",
+      "lo": [
+        283.0,
+        -251.0000061357706,
+        547.9999900658929
+      ],
+      "hi": [
+        286.0,
+        -10.000059604628461,
+        825.9999900658929
+      ],
+      "material": "kimchi",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -251.0000061357706,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          547.9999900658929
+        ],
+        [
+          -10.000059604628461,
+          817.9999900658929
+        ],
+        [
+          -21.00005960462846,
+          825.9999900658929
+        ],
+        [
+          -239.0000061357706,
+          825.9999900658929
+        ],
+        [
+          -251.0000061357706,
+          815.9999900658929
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_right"
+    },
+    {
+      "id": "kimchi_well0_06_grip",
+      "lo": [
+        22.0,
+        -256.0000061357706,
+        811.9999900658929
+      ],
+      "hi": [
+        271.0,
+        -251.0000061357706,
+        818.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_grip"
+    },
+    {
+      "id": "kimchi_well0_06_lid",
+      "lo": [
+        6.0,
+        -255.0000061357706,
+        825.9999900658929
+      ],
+      "hi": [
+        287.0,
+        -6.000059604628461,
+        830.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_lid"
+    },
+    {
+      "id": "kimchi_well0_06_clip_l",
+      "lo": [
+        4.0,
+        -145.50003287019953,
+        818.9999900658929
+      ],
+      "hi": [
+        10.0,
+        -115.50003287019953,
+        831.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_clip_l"
+    },
+    {
+      "id": "kimchi_well0_06_clip_r",
+      "lo": [
+        283.0,
+        -145.50003287019953,
+        818.9999900658929
+      ],
+      "hi": [
+        289.0,
+        -115.50003287019953,
+        831.9999900658929
+      ],
+      "material": "lid",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_clip_r"
+    },
+    {
+      "id": "kimchi_well0_06_lid_handle",
+      "lo": [
+        90.7,
+        -242.0000061357706,
+        830.9999900658929
+      ],
+      "hi": [
+        202.29999999999998,
+        -233.0000061357706,
+        836.9999900658929
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_well0_06",
+      "node": "kimchi_well0_06_lid_handle"
+    }
+  ],
+  "container_count": 6,
+  "units": "m",
+  "up": "Y",
+  "front": "+Z",
+  "origin": "floor_center",
+  "installation_verdict": "needs_verification",
+  "actual_physical_path_verified": false,
+  "controller_source": "Serialized actual GLB clips; same clips used in viewer and conservative sweep",
+  "asset": "web/Z135MEE123-interactive.glb",
+  "asset_sha256": "c82e2f3dd1b38a24ca3892541e6b2c2362634a037b9dc0d123fcda759778e7e7",
+  "clip_count": 1,
+  "all_hidden_shapes_and_materials_estimated": true
+}

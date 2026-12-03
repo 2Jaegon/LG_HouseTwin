@@ -1,0 +1,37 @@
+{
+  "sku": "K220S111.AKOR",
+  "version": "kimchi-installation-20261203-v2",
+  "installation_type": "freestanding",
+  "installation_situation": null,
+  "profiles": [
+    {
+      "id": "manual_general",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 19,
+        "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+        "linked_from_exact_support": true
+      },
+      "official_wall_clearance_mm": 100,
+      "official_rear_clearance_mm": null,
+      "ceiling_wall_instruction": "wall minimum100mm",
+      "sensor_top_gap_mm": null,
+      "sensor_top_condition": "only applicable sensor models; applicability not established; not an automatic substitute for general ceiling condition",
+      "datum_mapping_verified": false
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "actual_measurements": [],
+  "physical_path_verified": false,
+  "physical_tolerance_mm": null,
+  "unknown": [
+    "hinge/lid full physical path",
+    "drawer runner and removal limits",
+    "source-to-mesh drawing datums",
+    "site dimensions, floor level, power, ventilation, access route and required kits"
+  ],
+  "do_not_approve_from_preview": true,
+  "product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
+  "reference_diagrams": []
+}

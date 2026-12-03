@@ -7,7 +7,8 @@ D=R/'docs/modeling/kimchi-20261203'
 T=R/'tmp/kimchi-20261203'
 LATEST='Z386SLL281 Z386SVV281 Z386GBB281 Z386GQQ261 Z386GBB221 Z386MQQ221 Z386SVV261 Z386MEE241 Z386SLL261'.split()
 SALES='Z330MEEF11 FM-KIT2 OC-KIT8 Z490MPSF11 Z386GBB281 K225MB131 K220S111 Z495GBB271 OC-KIT82EA Z225MEE151 Z484GBB172 Z135MEE123 FM-KIT1 Z386GBB221 OC-KIT7 Z386SLL281 K135LW123 Z484GBB173 Z403MEEF53 Z495GBB261 OC-KIT6 Z495SVV271 K225LW121 Z386MQQ221'.split()
-ADDED=[x for x in SALES if not x.startswith(('FM-','OC-')) and x not in LATEST][:11]
+EXCLUDED={'Z403MEEF53':'Exact product page has no installation type and it is absent from the official freestanding-filter list. Keep research/source work as unaccepted WIP; choose next verified freestanding product.'}
+ADDED=[x for x in SALES if not x.startswith(('FM-','OC-')) and x not in LATEST and x not in EXCLUDED][:11]
 ORDER=LATEST+ADDED
 assert len(ORDER)==len(set(ORDER))==20
 

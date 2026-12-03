@@ -111,7 +111,7 @@
       "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
     }
   ],
-  "manual_review_status": "downloaded_not_read",
+  "manual_review_status": "Seven unique support-linked installation pages visually checked; targeted pages only, not full manual",
   "full_gallery_review_complete": false,
   "support_url": "https://www.lge.co.kr/support/product-Z495GBB271",
   "documents": [
@@ -121,12 +121,15 @@
       "bytes": 2218775,
       "path": "references/manual/manual-1.pdf",
       "linked_from_exact_support": true,
-      "review_status": "downloaded_not_read",
+      "review_status": "Rendered targeted installation page visually checked for table and conditions; full manual not reviewed",
       "support_url": "https://www.lge.co.kr/support/product-Z495GBB271",
-      "support_html_sha256": "3cb5b40dc122877c801f562a0f489f3baffa6698ebf5a9718accb2116c72015d"
+      "support_html_sha256": "3cb5b40dc122877c801f562a0f489f3baffa6698ebf5a9718accb2116c72015d",
+      "reviewed_installation_page": 29,
+      "local_render": "qa/manual-installation-page.png"
     }
   ],
   "gallery_review_complete": true,
   "reviewed_contact_sheet_local": "tmp/kimchi-20261203/Z495GBB271-official.jpg",
-  "full_manual_review_complete": false
+  "full_manual_review_complete": false,
+  "installation": []
 }

@@ -138,7 +138,7 @@
       "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
     }
   ],
-  "manual_review_status": "downloaded_not_read",
+  "manual_review_status": "Seven unique support-linked installation pages visually checked; targeted pages only, not full manual",
   "full_gallery_review_complete": false,
   "support_url": "https://www.lge.co.kr/support/product-Z386SVV261",
   "documents": [
@@ -148,12 +148,44 @@
       "bytes": 2112445,
       "path": "references/manual/manual-1.pdf",
       "linked_from_exact_support": true,
-      "review_status": "downloaded_not_read",
+      "review_status": "Rendered targeted installation page visually checked for table and conditions; full manual not reviewed",
       "support_url": "https://www.lge.co.kr/support/product-Z386SVV261",
-      "support_html_sha256": "683979713b7a6aa08c6db37b73c1abad1ca1d6fa2526cc85d92beb806e79db67"
+      "support_html_sha256": "683979713b7a6aa08c6db37b73c1abad1ca1d6fa2526cc85d92beb806e79db67",
+      "reviewed_installation_page": 35,
+      "local_render": "qa/manual-installation-page.png"
     }
   ],
   "gallery_review_complete": true,
   "reviewed_contact_sheet_local": "tmp/kimchi-20261203/Z386SVV261-official.jpg",
-  "full_manual_review_complete": false
+  "full_manual_review_complete": false,
+  "installation": [
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+      "page_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "path": "references/installation/Z386_01.png",
+      "sha256": "7f4764488af2a3e5add34901593a07955d28eaa12a1fba59000c78731117ae2b",
+      "review_status": "Visually checked: front/top/open-side/drawer diagrams; family/year and datum applicability retained"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+      "page_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "path": "references/installation/Z386_02.png",
+      "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+      "review_status": "Visually checked: front/top/open-side/drawer diagrams; family/year and datum applicability retained"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_03.png",
+      "page_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "path": "references/installation/Z386_03.png",
+      "sha256": "78a0a9824c17e03032aad46f7c656cca04945feb21a2b323e7018dd6183fa8a1",
+      "review_status": "Visually checked: front/top/open-side/drawer diagrams; family/year and datum applicability retained"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_04.png",
+      "page_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+      "path": "references/installation/Z386_04.png",
+      "sha256": "697294d23da82ae2380f3484ac710947fef46be1617df3b2634b979cce7d2e8c",
+      "review_status": "Visually checked: front/top/open-side/drawer diagrams; family/year and datum applicability retained"
+    }
+  ]
 }

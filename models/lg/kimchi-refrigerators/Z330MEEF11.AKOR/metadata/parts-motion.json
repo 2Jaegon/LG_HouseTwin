@@ -1,0 +1,2558 @@
+{
+  "sku": "Z330MEEF11.AKOR",
+  "nodes": {
+    "drawer_middle": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 390.61,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization"
+    },
+    "drawer_lower": {
+      "kind": "translation",
+      "axis": 1,
+      "sign": -1,
+      "anchor_mm": [
+        0,
+        0,
+        0
+      ],
+      "travel_mm": 390.61,
+      "official_travel_mm": null,
+      "software_limit_status": "temporary_visualization"
+    },
+    "door_right": {
+      "kind": "rotation",
+      "axis": 2,
+      "sign": 1,
+      "anchor_mm": [
+        316.0,
+        -321.5,
+        859.9999853906919
+      ],
+      "max_deg": 133,
+      "official_max_deg": 133,
+      "software_limit_status": "official_upper_angle_only",
+      "path_status": "photo_reconstructed_unverified",
+      "compound_visualization": false
+    }
+  },
+  "parts": [
+    {
+      "id": "upper_back",
+      "lo": [
+        -301.0,
+        304.5,
+        884.9999853906919
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        1729
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_back"
+    },
+    {
+      "id": "upper_left",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        884.9999853906919
+      ],
+      "hi": [
+        -298.0,
+        308.5,
+        1729
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_left"
+    },
+    {
+      "id": "upper_right",
+      "lo": [
+        298.0,
+        -257.50000582297713,
+        884.9999853906919
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        1729
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_right"
+    },
+    {
+      "id": "upper_floor",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        884.9999853906919
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        888.9999853906919
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_floor"
+    },
+    {
+      "id": "upper_ceiling",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        1725
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        1729
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_ceiling"
+    },
+    {
+      "id": "middle_back",
+      "lo": [
+        -301.0,
+        304.5,
+        479.49999439642977
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        805.9999910943259
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_back"
+    },
+    {
+      "id": "middle_left",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        479.49999439642977
+      ],
+      "hi": [
+        -298.0,
+        308.5,
+        805.9999910943259
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_left"
+    },
+    {
+      "id": "middle_right",
+      "lo": [
+        298.0,
+        -257.50000582297713,
+        479.49999439642977
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        805.9999910943259
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_right"
+    },
+    {
+      "id": "middle_floor",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        479.49999439642977
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        483.49999439642977
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_floor"
+    },
+    {
+      "id": "middle_ceiling",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        801.9999910943259
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        805.9999910943259
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_ceiling"
+    },
+    {
+      "id": "lower_back",
+      "lo": [
+        -301.0,
+        304.5,
+        48.999999792576176
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        408.50000010006374
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_back"
+    },
+    {
+      "id": "lower_left",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        48.999999792576176
+      ],
+      "hi": [
+        -298.0,
+        308.5,
+        408.50000010006374
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_left"
+    },
+    {
+      "id": "lower_right",
+      "lo": [
+        298.0,
+        -257.50000582297713,
+        48.999999792576176
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        408.50000010006374
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_right"
+    },
+    {
+      "id": "lower_floor",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        48.999999792576176
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        52.999999792576176
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_floor"
+    },
+    {
+      "id": "lower_ceiling",
+      "lo": [
+        -301.0,
+        -257.50000582297713,
+        404.50000010006374
+      ],
+      "hi": [
+        301.0,
+        308.5,
+        408.50000010006374
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_ceiling"
+    },
+    {
+      "id": "middle_basket_floor",
+      "lo": [
+        -290.0,
+        -246.50000582297713,
+        489.49999439642977
+      ],
+      "hi": [
+        290.0,
+        293.5,
+        492.49999439642977
+      ],
+      "material": "liner",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_basket_floor"
+    },
+    {
+      "id": "middle_basket_front",
+      "lo": [
+        -293.0,
+        -249.50000582297713,
+        491.49999439642977
+      ],
+      "hi": [
+        293.0,
+        -246.50000582297713,
+        802.9999910943259
+      ],
+      "material": "liner",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_basket_front"
+    },
+    {
+      "id": "middle_basket_back",
+      "lo": [
+        -293.0,
+        293.5,
+        491.49999439642977
+      ],
+      "hi": [
+        293.0,
+        296.5,
+        802.9999910943259
+      ],
+      "material": "liner",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_basket_back"
+    },
+    {
+      "id": "middle_basket_left",
+      "lo": [
+        -293.0,
+        -246.50000582297713,
+        491.49999439642977
+      ],
+      "hi": [
+        -290.0,
+        293.5,
+        802.9999910943259
+      ],
+      "material": "liner",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -246.50000582297713,
+          491.49999439642977
+        ],
+        [
+          293.5,
+          491.49999439642977
+        ],
+        [
+          293.5,
+          794.9999910943259
+        ],
+        [
+          282.5,
+          802.9999910943259
+        ],
+        [
+          -234.50000582297713,
+          802.9999910943259
+        ],
+        [
+          -246.50000582297713,
+          792.9999910943259
+        ]
+      ],
+      "node": "middle_basket_left"
+    },
+    {
+      "id": "middle_basket_right",
+      "lo": [
+        290.0,
+        -246.50000582297713,
+        491.49999439642977
+      ],
+      "hi": [
+        293.0,
+        293.5,
+        802.9999910943259
+      ],
+      "material": "liner",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -246.50000582297713,
+          491.49999439642977
+        ],
+        [
+          293.5,
+          491.49999439642977
+        ],
+        [
+          293.5,
+          794.9999910943259
+        ],
+        [
+          282.5,
+          802.9999910943259
+        ],
+        [
+          -234.50000582297713,
+          802.9999910943259
+        ],
+        [
+          -246.50000582297713,
+          792.9999910943259
+        ]
+      ],
+      "node": "middle_basket_right"
+    },
+    {
+      "id": "middle_basket_grip",
+      "lo": [
+        -278.0,
+        -251.50000582297713,
+        788.9999910943259
+      ],
+      "hi": [
+        278.0,
+        -246.50000582297713,
+        795.9999910943259
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_basket_grip"
+    },
+    {
+      "id": "middle_slide-1",
+      "lo": [
+        -300.0,
+        -245.50000582297713,
+        514.4999943964298
+      ],
+      "hi": [
+        -294.0,
+        293.5,
+        529.4999943964298
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_slide-1"
+    },
+    {
+      "id": "middle_slide1",
+      "lo": [
+        294.0,
+        -245.50000582297713,
+        514.4999943964298
+      ],
+      "hi": [
+        300.0,
+        293.5,
+        529.4999943964298
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "middle_slide1"
+    },
+    {
+      "id": "middle_vent0",
+      "lo": [
+        -274.0,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        -270.0,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent0"
+    },
+    {
+      "id": "middle_vent1",
+      "lo": [
+        -228.33333333333334,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        -224.33333333333334,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent1"
+    },
+    {
+      "id": "middle_vent2",
+      "lo": [
+        -182.66666666666669,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        -178.66666666666669,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent2"
+    },
+    {
+      "id": "middle_vent3",
+      "lo": [
+        -137.0,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        -133.0,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent3"
+    },
+    {
+      "id": "middle_vent4",
+      "lo": [
+        -91.33333333333334,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        -87.33333333333334,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent4"
+    },
+    {
+      "id": "middle_vent5",
+      "lo": [
+        -45.66666666666666,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        -41.66666666666666,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent5"
+    },
+    {
+      "id": "middle_vent6",
+      "lo": [
+        0.0,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        4.0,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent6"
+    },
+    {
+      "id": "middle_vent7",
+      "lo": [
+        45.666666666666686,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        49.666666666666686,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent7"
+    },
+    {
+      "id": "middle_vent8",
+      "lo": [
+        91.33333333333331,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        95.33333333333331,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent8"
+    },
+    {
+      "id": "middle_vent9",
+      "lo": [
+        137.0,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        141.0,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent9"
+    },
+    {
+      "id": "middle_vent10",
+      "lo": [
+        182.66666666666669,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        186.66666666666669,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent10"
+    },
+    {
+      "id": "middle_vent11",
+      "lo": [
+        228.33333333333331,
+        298.5,
+        757.9999910943259
+      ],
+      "hi": [
+        232.33333333333331,
+        301.5,
+        782.9999910943259
+      ],
+      "material": "dark",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "middle_vent11"
+    },
+    {
+      "id": "lower_basket_floor",
+      "lo": [
+        -290.0,
+        -246.50000582297713,
+        51.999999792576176
+      ],
+      "hi": [
+        290.0,
+        293.5,
+        54.999999792576176
+      ],
+      "material": "liner",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_basket_floor"
+    },
+    {
+      "id": "lower_basket_front",
+      "lo": [
+        -293.0,
+        -249.50000582297713,
+        53.999999792576176
+      ],
+      "hi": [
+        293.0,
+        -246.50000582297713,
+        407.50000010006374
+      ],
+      "material": "liner",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_basket_front"
+    },
+    {
+      "id": "lower_basket_back",
+      "lo": [
+        -293.0,
+        293.5,
+        53.999999792576176
+      ],
+      "hi": [
+        293.0,
+        296.5,
+        407.50000010006374
+      ],
+      "material": "liner",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_basket_back"
+    },
+    {
+      "id": "lower_basket_left",
+      "lo": [
+        -293.0,
+        -246.50000582297713,
+        53.999999792576176
+      ],
+      "hi": [
+        -290.0,
+        293.5,
+        407.50000010006374
+      ],
+      "material": "liner",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -246.50000582297713,
+          53.999999792576176
+        ],
+        [
+          293.5,
+          53.999999792576176
+        ],
+        [
+          293.5,
+          399.50000010006374
+        ],
+        [
+          282.5,
+          407.50000010006374
+        ],
+        [
+          -234.50000582297713,
+          407.50000010006374
+        ],
+        [
+          -246.50000582297713,
+          397.50000010006374
+        ]
+      ],
+      "node": "lower_basket_left"
+    },
+    {
+      "id": "lower_basket_right",
+      "lo": [
+        290.0,
+        -246.50000582297713,
+        53.999999792576176
+      ],
+      "hi": [
+        293.0,
+        293.5,
+        407.50000010006374
+      ],
+      "material": "liner",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -246.50000582297713,
+          53.999999792576176
+        ],
+        [
+          293.5,
+          53.999999792576176
+        ],
+        [
+          293.5,
+          399.50000010006374
+        ],
+        [
+          282.5,
+          407.50000010006374
+        ],
+        [
+          -234.50000582297713,
+          407.50000010006374
+        ],
+        [
+          -246.50000582297713,
+          397.50000010006374
+        ]
+      ],
+      "node": "lower_basket_right"
+    },
+    {
+      "id": "lower_basket_grip",
+      "lo": [
+        -278.0,
+        -251.50000582297713,
+        393.50000010006374
+      ],
+      "hi": [
+        278.0,
+        -246.50000582297713,
+        400.50000010006374
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_basket_grip"
+    },
+    {
+      "id": "lower_slide-1",
+      "lo": [
+        -300.0,
+        -245.50000582297713,
+        76.99999979257618
+      ],
+      "hi": [
+        -294.0,
+        293.5,
+        91.99999979257618
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_slide-1"
+    },
+    {
+      "id": "lower_slide1",
+      "lo": [
+        294.0,
+        -245.50000582297713,
+        76.99999979257618
+      ],
+      "hi": [
+        300.0,
+        293.5,
+        91.99999979257618
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "lower_slide1"
+    },
+    {
+      "id": "lower_vent0",
+      "lo": [
+        -274.0,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        -270.0,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent0"
+    },
+    {
+      "id": "lower_vent1",
+      "lo": [
+        -228.33333333333334,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        -224.33333333333334,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent1"
+    },
+    {
+      "id": "lower_vent2",
+      "lo": [
+        -182.66666666666669,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        -178.66666666666669,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent2"
+    },
+    {
+      "id": "lower_vent3",
+      "lo": [
+        -137.0,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        -133.0,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent3"
+    },
+    {
+      "id": "lower_vent4",
+      "lo": [
+        -91.33333333333334,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        -87.33333333333334,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent4"
+    },
+    {
+      "id": "lower_vent5",
+      "lo": [
+        -45.66666666666666,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        -41.66666666666666,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent5"
+    },
+    {
+      "id": "lower_vent6",
+      "lo": [
+        0.0,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        4.0,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent6"
+    },
+    {
+      "id": "lower_vent7",
+      "lo": [
+        45.666666666666686,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        49.666666666666686,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent7"
+    },
+    {
+      "id": "lower_vent8",
+      "lo": [
+        91.33333333333331,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        95.33333333333331,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent8"
+    },
+    {
+      "id": "lower_vent9",
+      "lo": [
+        137.0,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        141.0,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent9"
+    },
+    {
+      "id": "lower_vent10",
+      "lo": [
+        182.66666666666669,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        186.66666666666669,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent10"
+    },
+    {
+      "id": "lower_vent11",
+      "lo": [
+        228.33333333333331,
+        298.5,
+        362.50000010006374
+      ],
+      "hi": [
+        232.33333333333331,
+        301.5,
+        387.50000010006374
+      ],
+      "material": "dark",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.3,
+      "category": "visualization_estimate",
+      "node": "lower_vent11"
+    },
+    {
+      "id": "door_right_liner",
+      "lo": [
+        -323.0,
+        -256.50000582297713,
+        871.9999853906919
+      ],
+      "hi": [
+        323.0,
+        -250.50000582297713,
+        1775.0
+      ],
+      "material": "liner",
+      "parent": "door_right",
+      "bevel_mm": 4,
+      "category": "visualization_estimate",
+      "node": "door_right_liner"
+    },
+    {
+      "id": "door_right_gasket_left",
+      "lo": [
+        -328.0,
+        -258.50000582297713,
+        865.9999853906919
+      ],
+      "hi": [
+        -323.0,
+        -253.50000582297713,
+        1781.0
+      ],
+      "material": "gasket",
+      "parent": "door_right",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "door_right_gasket_left"
+    },
+    {
+      "id": "door_right_gasket_right",
+      "lo": [
+        323.0,
+        -258.50000582297713,
+        865.9999853906919
+      ],
+      "hi": [
+        328.0,
+        -253.50000582297713,
+        1781.0
+      ],
+      "material": "gasket",
+      "parent": "door_right",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "door_right_gasket_right"
+    },
+    {
+      "id": "door_right_gasket_top",
+      "lo": [
+        -323.0,
+        -258.50000582297713,
+        1776.0
+      ],
+      "hi": [
+        323.0,
+        -253.50000582297713,
+        1781.0
+      ],
+      "material": "gasket",
+      "parent": "door_right",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "door_right_gasket_top"
+    },
+    {
+      "id": "door_right_gasket_bottom",
+      "lo": [
+        -323.0,
+        -258.50000582297713,
+        865.9999853906919
+      ],
+      "hi": [
+        323.0,
+        -253.50000582297713,
+        870.9999853906919
+      ],
+      "material": "gasket",
+      "parent": "door_right",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "door_right_gasket_bottom"
+    },
+    {
+      "id": "shelf_0_0",
+      "lo": [
+        -289.0,
+        -245.50000582297713,
+        1014.9999853906919
+      ],
+      "hi": [
+        289.0,
+        300.5,
+        1018.9999853906919
+      ],
+      "material": "glass",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "shelf_0_0"
+    },
+    {
+      "id": "shelf_0_0_trim",
+      "lo": [
+        -289.0,
+        -247.50000582297713,
+        1012.9999853906919
+      ],
+      "hi": [
+        289.0,
+        -240.50000582297713,
+        1020.9999853906919
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "shelf_0_0_trim"
+    },
+    {
+      "id": "cold_guard_0_0",
+      "lo": [
+        -289.0,
+        -249.50000582297713,
+        1019.9999853906919
+      ],
+      "hi": [
+        289.0,
+        -246.50000582297713,
+        1124.999985390692
+      ],
+      "material": "clear",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "cold_guard_0_0"
+    },
+    {
+      "id": "shelf_0_1",
+      "lo": [
+        -289.0,
+        -245.50000582297713,
+        1348.499992695346
+      ],
+      "hi": [
+        289.0,
+        300.5,
+        1352.499992695346
+      ],
+      "material": "glass",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "shelf_0_1"
+    },
+    {
+      "id": "shelf_0_1_trim",
+      "lo": [
+        -289.0,
+        -247.50000582297713,
+        1346.499992695346
+      ],
+      "hi": [
+        289.0,
+        -240.50000582297713,
+        1354.499992695346
+      ],
+      "material": "rail",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "shelf_0_1_trim"
+    },
+    {
+      "id": "cold_guard_0_1",
+      "lo": [
+        -289.0,
+        -249.50000582297713,
+        1353.499992695346
+      ],
+      "hi": [
+        289.0,
+        -246.50000582297713,
+        1458.499992695346
+      ],
+      "material": "clear",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "cold_guard_0_1"
+    },
+    {
+      "id": "upper_display",
+      "lo": [
+        -75,
+        300.5,
+        1632
+      ],
+      "hi": [
+        75,
+        305.5,
+        1653
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_display"
+    },
+    {
+      "id": "upper_light",
+      "lo": [
+        -266.0,
+        -232.50000582297713,
+        1724
+      ],
+      "hi": [
+        266.0,
+        -215.50000582297713,
+        1728
+      ],
+      "material": "light",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_light"
+    },
+    {
+      "id": "upper_filter",
+      "lo": [
+        -55,
+        298.5,
+        1577
+      ],
+      "hi": [
+        55,
+        305.5,
+        1617
+      ],
+      "material": "liner",
+      "parent": null,
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "node": "upper_filter"
+    },
+    {
+      "id": "filter_slot_0",
+      "lo": [
+        -42,
+        297.5,
+        1589
+      ],
+      "hi": [
+        -39,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_0"
+    },
+    {
+      "id": "filter_slot_1",
+      "lo": [
+        -29,
+        297.5,
+        1589
+      ],
+      "hi": [
+        -26,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_1"
+    },
+    {
+      "id": "filter_slot_2",
+      "lo": [
+        -16,
+        297.5,
+        1589
+      ],
+      "hi": [
+        -13,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_2"
+    },
+    {
+      "id": "filter_slot_3",
+      "lo": [
+        -3,
+        297.5,
+        1589
+      ],
+      "hi": [
+        0,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_3"
+    },
+    {
+      "id": "filter_slot_4",
+      "lo": [
+        10,
+        297.5,
+        1589
+      ],
+      "hi": [
+        13,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_4"
+    },
+    {
+      "id": "filter_slot_5",
+      "lo": [
+        23,
+        297.5,
+        1589
+      ],
+      "hi": [
+        26,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_5"
+    },
+    {
+      "id": "filter_slot_6",
+      "lo": [
+        36,
+        297.5,
+        1589
+      ],
+      "hi": [
+        39,
+        298.5,
+        1606
+      ],
+      "material": "dark",
+      "parent": null,
+      "bevel_mm": 0.2,
+      "category": "visualization_estimate",
+      "node": "filter_slot_6"
+    },
+    {
+      "id": "kimchi_middle_01_floor",
+      "lo": [
+        -271.0,
+        -222.50000582297713,
+        499.49999439642977
+      ],
+      "hi": [
+        -10.0,
+        273.49999999999994,
+        502.49999439642977
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_floor"
+    },
+    {
+      "id": "kimchi_middle_01_front",
+      "lo": [
+        -274.0,
+        -225.50000582297713,
+        501.49999439642977
+      ],
+      "hi": [
+        -7.0,
+        -222.50000582297713,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_front"
+    },
+    {
+      "id": "kimchi_middle_01_back",
+      "lo": [
+        -274.0,
+        273.49999999999994,
+        501.49999439642977
+      ],
+      "hi": [
+        -7.0,
+        276.49999999999994,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_back"
+    },
+    {
+      "id": "kimchi_middle_01_left",
+      "lo": [
+        -274.0,
+        -222.50000582297713,
+        501.49999439642977
+      ],
+      "hi": [
+        -271.0,
+        273.49999999999994,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          651.4999943964298
+        ],
+        [
+          262.49999999999994,
+          659.4999943964298
+        ],
+        [
+          -210.50000582297713,
+          659.4999943964298
+        ],
+        [
+          -222.50000582297713,
+          649.4999943964298
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_left"
+    },
+    {
+      "id": "kimchi_middle_01_right",
+      "lo": [
+        -10.0,
+        -222.50000582297713,
+        501.49999439642977
+      ],
+      "hi": [
+        -7.0,
+        273.49999999999994,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          651.4999943964298
+        ],
+        [
+          262.49999999999994,
+          659.4999943964298
+        ],
+        [
+          -210.50000582297713,
+          659.4999943964298
+        ],
+        [
+          -222.50000582297713,
+          649.4999943964298
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_right"
+    },
+    {
+      "id": "kimchi_middle_01_grip",
+      "lo": [
+        -259.0,
+        -227.50000582297713,
+        645.4999943964298
+      ],
+      "hi": [
+        -22.0,
+        -222.50000582297713,
+        652.4999943964298
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_grip"
+    },
+    {
+      "id": "kimchi_middle_01_lid",
+      "lo": [
+        -275.0,
+        -226.50000582297713,
+        659.4999943964298
+      ],
+      "hi": [
+        -6.0,
+        277.49999999999994,
+        664.4999943964298
+      ],
+      "material": "lid",
+      "parent": "drawer_middle",
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_lid"
+    },
+    {
+      "id": "kimchi_middle_01_clip_l",
+      "lo": [
+        -277.0,
+        10.499997088511407,
+        652.4999943964298
+      ],
+      "hi": [
+        -271.0,
+        40.49999708851141,
+        665.4999943964298
+      ],
+      "material": "lid",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_clip_l"
+    },
+    {
+      "id": "kimchi_middle_01_clip_r",
+      "lo": [
+        -10.0,
+        10.499997088511407,
+        652.4999943964298
+      ],
+      "hi": [
+        -4.0,
+        40.49999708851141,
+        665.4999943964298
+      ],
+      "material": "lid",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_clip_r"
+    },
+    {
+      "id": "kimchi_middle_01_lid_handle",
+      "lo": [
+        -193.9,
+        -213.50000582297713,
+        664.4999943964298
+      ],
+      "hi": [
+        -87.10000000000002,
+        -204.50000582297713,
+        670.4999943964298
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_01",
+      "node": "kimchi_middle_01_lid_handle"
+    },
+    {
+      "id": "kimchi_middle_02_floor",
+      "lo": [
+        10.0,
+        -222.50000582297713,
+        499.49999439642977
+      ],
+      "hi": [
+        271.0,
+        273.49999999999994,
+        502.49999439642977
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_floor"
+    },
+    {
+      "id": "kimchi_middle_02_front",
+      "lo": [
+        7.0,
+        -225.50000582297713,
+        501.49999439642977
+      ],
+      "hi": [
+        274.0,
+        -222.50000582297713,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_front"
+    },
+    {
+      "id": "kimchi_middle_02_back",
+      "lo": [
+        7.0,
+        273.49999999999994,
+        501.49999439642977
+      ],
+      "hi": [
+        274.0,
+        276.49999999999994,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_back"
+    },
+    {
+      "id": "kimchi_middle_02_left",
+      "lo": [
+        7.0,
+        -222.50000582297713,
+        501.49999439642977
+      ],
+      "hi": [
+        10.0,
+        273.49999999999994,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          651.4999943964298
+        ],
+        [
+          262.49999999999994,
+          659.4999943964298
+        ],
+        [
+          -210.50000582297713,
+          659.4999943964298
+        ],
+        [
+          -222.50000582297713,
+          649.4999943964298
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_left"
+    },
+    {
+      "id": "kimchi_middle_02_right",
+      "lo": [
+        271.0,
+        -222.50000582297713,
+        501.49999439642977
+      ],
+      "hi": [
+        274.0,
+        273.49999999999994,
+        659.4999943964298
+      ],
+      "material": "kimchi",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          501.49999439642977
+        ],
+        [
+          273.49999999999994,
+          651.4999943964298
+        ],
+        [
+          262.49999999999994,
+          659.4999943964298
+        ],
+        [
+          -210.50000582297713,
+          659.4999943964298
+        ],
+        [
+          -222.50000582297713,
+          649.4999943964298
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_right"
+    },
+    {
+      "id": "kimchi_middle_02_grip",
+      "lo": [
+        22.0,
+        -227.50000582297713,
+        645.4999943964298
+      ],
+      "hi": [
+        259.0,
+        -222.50000582297713,
+        652.4999943964298
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_grip"
+    },
+    {
+      "id": "kimchi_middle_02_lid",
+      "lo": [
+        6.0,
+        -226.50000582297713,
+        659.4999943964298
+      ],
+      "hi": [
+        275.0,
+        277.49999999999994,
+        664.4999943964298
+      ],
+      "material": "lid",
+      "parent": "drawer_middle",
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_lid"
+    },
+    {
+      "id": "kimchi_middle_02_clip_l",
+      "lo": [
+        4.0,
+        10.499997088511407,
+        652.4999943964298
+      ],
+      "hi": [
+        10.0,
+        40.49999708851141,
+        665.4999943964298
+      ],
+      "material": "lid",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_clip_l"
+    },
+    {
+      "id": "kimchi_middle_02_clip_r",
+      "lo": [
+        271.0,
+        10.499997088511407,
+        652.4999943964298
+      ],
+      "hi": [
+        277.0,
+        40.49999708851141,
+        665.4999943964298
+      ],
+      "material": "lid",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_clip_r"
+    },
+    {
+      "id": "kimchi_middle_02_lid_handle",
+      "lo": [
+        87.1,
+        -213.50000582297713,
+        664.4999943964298
+      ],
+      "hi": [
+        193.89999999999998,
+        -204.50000582297713,
+        670.4999943964298
+      ],
+      "material": "rail",
+      "parent": "drawer_middle",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_middle_02",
+      "node": "kimchi_middle_02_lid_handle"
+    },
+    {
+      "id": "kimchi_lower_01_floor",
+      "lo": [
+        -271.0,
+        -222.50000582297713,
+        61.999999792576176
+      ],
+      "hi": [
+        -10.0,
+        273.49999999999994,
+        64.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_floor"
+    },
+    {
+      "id": "kimchi_lower_01_front",
+      "lo": [
+        -274.0,
+        -225.50000582297713,
+        63.999999792576176
+      ],
+      "hi": [
+        -7.0,
+        -222.50000582297713,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_front"
+    },
+    {
+      "id": "kimchi_lower_01_back",
+      "lo": [
+        -274.0,
+        273.49999999999994,
+        63.999999792576176
+      ],
+      "hi": [
+        -7.0,
+        276.49999999999994,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_back"
+    },
+    {
+      "id": "kimchi_lower_01_left",
+      "lo": [
+        -274.0,
+        -222.50000582297713,
+        63.999999792576176
+      ],
+      "hi": [
+        -271.0,
+        273.49999999999994,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          213.99999979257618
+        ],
+        [
+          262.49999999999994,
+          221.99999979257618
+        ],
+        [
+          -210.50000582297713,
+          221.99999979257618
+        ],
+        [
+          -222.50000582297713,
+          211.99999979257618
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_left"
+    },
+    {
+      "id": "kimchi_lower_01_right",
+      "lo": [
+        -10.0,
+        -222.50000582297713,
+        63.999999792576176
+      ],
+      "hi": [
+        -7.0,
+        273.49999999999994,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          213.99999979257618
+        ],
+        [
+          262.49999999999994,
+          221.99999979257618
+        ],
+        [
+          -210.50000582297713,
+          221.99999979257618
+        ],
+        [
+          -222.50000582297713,
+          211.99999979257618
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_right"
+    },
+    {
+      "id": "kimchi_lower_01_grip",
+      "lo": [
+        -259.0,
+        -227.50000582297713,
+        207.99999979257618
+      ],
+      "hi": [
+        -22.0,
+        -222.50000582297713,
+        214.99999979257618
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_grip"
+    },
+    {
+      "id": "kimchi_lower_01_lid",
+      "lo": [
+        -275.0,
+        -226.50000582297713,
+        221.99999979257618
+      ],
+      "hi": [
+        -6.0,
+        277.49999999999994,
+        226.99999979257618
+      ],
+      "material": "lid",
+      "parent": "drawer_lower",
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_lid"
+    },
+    {
+      "id": "kimchi_lower_01_clip_l",
+      "lo": [
+        -277.0,
+        10.499997088511407,
+        214.99999979257618
+      ],
+      "hi": [
+        -271.0,
+        40.49999708851141,
+        227.99999979257618
+      ],
+      "material": "lid",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_clip_l"
+    },
+    {
+      "id": "kimchi_lower_01_clip_r",
+      "lo": [
+        -10.0,
+        10.499997088511407,
+        214.99999979257618
+      ],
+      "hi": [
+        -4.0,
+        40.49999708851141,
+        227.99999979257618
+      ],
+      "material": "lid",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_clip_r"
+    },
+    {
+      "id": "kimchi_lower_01_lid_handle",
+      "lo": [
+        -193.9,
+        -213.50000582297713,
+        226.99999979257618
+      ],
+      "hi": [
+        -87.10000000000002,
+        -204.50000582297713,
+        232.99999979257618
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_01",
+      "node": "kimchi_lower_01_lid_handle"
+    },
+    {
+      "id": "kimchi_lower_02_floor",
+      "lo": [
+        10.0,
+        -222.50000582297713,
+        61.999999792576176
+      ],
+      "hi": [
+        271.0,
+        273.49999999999994,
+        64.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_floor"
+    },
+    {
+      "id": "kimchi_lower_02_front",
+      "lo": [
+        7.0,
+        -225.50000582297713,
+        63.999999792576176
+      ],
+      "hi": [
+        274.0,
+        -222.50000582297713,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_front"
+    },
+    {
+      "id": "kimchi_lower_02_back",
+      "lo": [
+        7.0,
+        273.49999999999994,
+        63.999999792576176
+      ],
+      "hi": [
+        274.0,
+        276.49999999999994,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_back"
+    },
+    {
+      "id": "kimchi_lower_02_left",
+      "lo": [
+        7.0,
+        -222.50000582297713,
+        63.999999792576176
+      ],
+      "hi": [
+        10.0,
+        273.49999999999994,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          213.99999979257618
+        ],
+        [
+          262.49999999999994,
+          221.99999979257618
+        ],
+        [
+          -210.50000582297713,
+          221.99999979257618
+        ],
+        [
+          -222.50000582297713,
+          211.99999979257618
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_left"
+    },
+    {
+      "id": "kimchi_lower_02_right",
+      "lo": [
+        271.0,
+        -222.50000582297713,
+        63.999999792576176
+      ],
+      "hi": [
+        274.0,
+        273.49999999999994,
+        221.99999979257618
+      ],
+      "material": "kimchi",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "shape": "profile_yz",
+      "profile_mm": [
+        [
+          -222.50000582297713,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          63.999999792576176
+        ],
+        [
+          273.49999999999994,
+          213.99999979257618
+        ],
+        [
+          262.49999999999994,
+          221.99999979257618
+        ],
+        [
+          -210.50000582297713,
+          221.99999979257618
+        ],
+        [
+          -222.50000582297713,
+          211.99999979257618
+        ]
+      ],
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_right"
+    },
+    {
+      "id": "kimchi_lower_02_grip",
+      "lo": [
+        22.0,
+        -227.50000582297713,
+        207.99999979257618
+      ],
+      "hi": [
+        259.0,
+        -222.50000582297713,
+        214.99999979257618
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_grip"
+    },
+    {
+      "id": "kimchi_lower_02_lid",
+      "lo": [
+        6.0,
+        -226.50000582297713,
+        221.99999979257618
+      ],
+      "hi": [
+        275.0,
+        277.49999999999994,
+        226.99999979257618
+      ],
+      "material": "lid",
+      "parent": "drawer_lower",
+      "bevel_mm": 2,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_lid"
+    },
+    {
+      "id": "kimchi_lower_02_clip_l",
+      "lo": [
+        4.0,
+        10.499997088511407,
+        214.99999979257618
+      ],
+      "hi": [
+        10.0,
+        40.49999708851141,
+        227.99999979257618
+      ],
+      "material": "lid",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_clip_l"
+    },
+    {
+      "id": "kimchi_lower_02_clip_r",
+      "lo": [
+        271.0,
+        10.499997088511407,
+        214.99999979257618
+      ],
+      "hi": [
+        277.0,
+        40.49999708851141,
+        227.99999979257618
+      ],
+      "material": "lid",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_clip_r"
+    },
+    {
+      "id": "kimchi_lower_02_lid_handle",
+      "lo": [
+        87.1,
+        -213.50000582297713,
+        226.99999979257618
+      ],
+      "hi": [
+        193.89999999999998,
+        -204.50000582297713,
+        232.99999979257618
+      ],
+      "material": "rail",
+      "parent": "drawer_lower",
+      "bevel_mm": 0.8,
+      "category": "visualization_estimate",
+      "accessory": true,
+      "container_id": "kimchi_lower_02",
+      "node": "kimchi_lower_02_lid_handle"
+    }
+  ],
+  "container_count": 4,
+  "units": "m",
+  "up": "Y",
+  "front": "+Z",
+  "origin": "floor_center",
+  "installation_verdict": "needs_verification",
+  "actual_physical_path_verified": false,
+  "controller_source": "Serialized actual GLB clips; same clips used in viewer and conservative sweep",
+  "asset": "web/Z330MEEF11-interactive.glb",
+  "asset_sha256": "60cc141ea62c9904148c6aee5124458fc5061bc2fc2d2ce087ee9a456bb85549",
+  "clip_count": 3,
+  "all_hidden_shapes_and_materials_estimated": true,
+  "units_note": "Top-level describes exported GLB. Authored parts lo/hi/profile/anchor are mm, Z-up, -Y front; convert via [x,z,-y]/1000. Serialized clips are exported m/Y-up.",
+  "parts_coordinate_system": {
+    "units": "mm",
+    "up": "Z",
+    "front": "-Y"
+  }
+}

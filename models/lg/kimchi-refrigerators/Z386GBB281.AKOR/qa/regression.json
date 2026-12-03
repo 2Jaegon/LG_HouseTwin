@@ -1,0 +1,136 @@
+{
+  "sku": "Z386GBB281.AKOR",
+  "actual_glb_bytes": 4112204,
+  "asset_sha256": "9993f91d02da19dbfcd25928ba856eff6415f09f46c558b093e4907caa3f4717",
+  "revision": "160",
+  "closed_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "dimension_error_mm": [
+    0.000026702880859375,
+    0.00001430511474609375,
+    0.00002002716064453125
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "motion_revision",
+  "motion": {
+    "independent_nodes": [
+      "drawer_middle",
+      "drawer_lower",
+      "door_right"
+    ],
+    "serialized_clips": 3,
+    "repeated_clamp_reset": true,
+    "two_clone_independence": true,
+    "root_yaw_reset": true,
+    "sweep": {
+      "status": "needs_verification",
+      "label": "확인 필요",
+      "reconstructed_path": "재현 모델 기준 간섭 후보",
+      "candidate_count": 10,
+      "candidates": [
+        {
+          "part": "UpperPanel",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.3739130434782609,
+            0.37565217391304345
+          ]
+        },
+        {
+          "part": "UpperFrame",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.37565217391304345,
+            0.3773913043478261
+          ]
+        },
+        {
+          "part": "door_right_gasket_left",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.42782608695652175,
+            0.4295652173913043
+          ]
+        },
+        {
+          "part": "door_right_gasket_bottom",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.4330434782608696,
+            0.43478260869565216
+          ]
+        },
+        {
+          "part": "door_right_liner",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.4330434782608696,
+            0.43478260869565216
+          ]
+        },
+        {
+          "part": "door_right_basket0_front",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.4539130434782609,
+            0.45565217391304347
+          ]
+        },
+        {
+          "part": "door_right_basket0_left",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.4573913043478261,
+            0.4591304347826087
+          ]
+        },
+        {
+          "part": "door_right_basket0_floor",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.4591304347826087,
+            0.4608695652173913
+          ]
+        },
+        {
+          "part": "door_right_basket0_grip",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.46608695652173915,
+            0.4678260869565217
+          ]
+        },
+        {
+          "part": "door_right_basket0_back",
+          "obstacle": "synthetic_front_island",
+          "v_interval": [
+            0.5147826086956522,
+            0.5165217391304348
+          ]
+        }
+      ],
+      "segments": 575,
+      "mesh_count": 227,
+      "numerical_target_mm": 2,
+      "maximum_enclosed_world_front_mm": 1002.578051120501,
+      "physical_installation": null,
+      "physical_tolerance_mm": null,
+      "scope": "All actual mesh local AABBs, including optional containers; midpoint box expanded by per-part translation plus angular-radius speed bound over every interval. Serialized actual clips drive rendering and inspection. Independent selected parts use one synchronized phase.",
+      "limitations": [
+        "상자 근사는 곡면·빈 공간을 과포함",
+        "수치 세분화 목표는 실제 제품/집 공차가 아님",
+        "모든 관절의 독립 위상 조합·실물 숨은 경로·자기간섭 실물 검증을 증명하지 않음",
+        "간섭 후보/미검출로 실물 적합 또는 불가를 확정하지 않음"
+      ]
+    },
+    "physical_installation": "needs_verification"
+  }
+}

@@ -129,7 +129,7 @@
       "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
     }
   ],
-  "manual_review_status": "downloaded_not_read",
+  "manual_review_status": "Seven unique support-linked installation pages visually checked; targeted pages only, not full manual",
   "full_gallery_review_complete": false,
   "support_url": "https://www.lge.co.kr/support/product-Z225MEE151",
   "documents": [
@@ -139,12 +139,15 @@
       "bytes": 1520441,
       "path": "references/manual/manual-1.pdf",
       "linked_from_exact_support": true,
-      "review_status": "downloaded_not_read",
+      "review_status": "Rendered targeted installation page visually checked for table and conditions; full manual not reviewed",
       "support_url": "https://www.lge.co.kr/support/product-Z225MEE151",
-      "support_html_sha256": "2eb3280acdbc31f8c71228ce4f856bacc56c838da1b998222d9adc04a36210da"
+      "support_html_sha256": "2eb3280acdbc31f8c71228ce4f856bacc56c838da1b998222d9adc04a36210da",
+      "reviewed_installation_page": 19,
+      "local_render": "qa/manual-installation-page.png"
     }
   ],
   "gallery_review_complete": true,
   "reviewed_contact_sheet_local": "tmp/kimchi-20261203/Z225MEE151-official.jpg",
-  "full_manual_review_complete": false
+  "full_manual_review_complete": false,
+  "installation": []
 }

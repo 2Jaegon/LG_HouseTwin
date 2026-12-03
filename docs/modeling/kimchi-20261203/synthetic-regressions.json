@@ -1,0 +1,66 @@
+{
+  "count": 12,
+  "tests": [
+    {
+      "id": "closed_fits_but_open_path_hits",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "clear_at_90_but_hits_after_90",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "door_clear_but_drawer_hits",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "two_products_moving_full_path_candidate",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "plug_changes_body_placement_and_closed_protrusion",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "measurement_interval_crossing_threshold_unknown",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "separate_public_condition_states_no_overall_approval",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "zero_flush_or_preview_clear_not_physical_approval",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "angle_alone_or_wrong_sku_datum_never_approves",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "thin_post_between_coarse_sample_angles_detected",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "asset_motion_rules_and_placement_invalidate",
+      "passed": true,
+      "fixture": "synthetic only"
+    },
+    {
+      "id": "alternative_panel_and_forward_move_recompute",
+      "passed": true,
+      "fixture": "synthetic only"
+    }
+  ],
+  "manufacturer_physical_validation": false
+}

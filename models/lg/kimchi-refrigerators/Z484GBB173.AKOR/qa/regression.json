@@ -1,0 +1,56 @@
+{
+  "sku": "Z484GBB173.AKOR",
+  "actual_glb_bytes": 5584536,
+  "asset_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+  "revision": "160",
+  "closed_whd_mm": [
+    835.0000083446503,
+    1860.0000143051147,
+    685.0000321865082
+  ],
+  "official_whd_mm": [
+    835,
+    1860,
+    685
+  ],
+  "dimension_error_mm": [
+    0.000008344650268554688,
+    0.00001430511474609375,
+    0.00003218650817871094
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "motion_revision",
+  "motion": {
+    "independent_nodes": [
+      "drawer_middle",
+      "drawer_lower",
+      "door_left",
+      "door_right"
+    ],
+    "serialized_clips": 4,
+    "repeated_clamp_reset": true,
+    "two_clone_independence": true,
+    "root_yaw_reset": true,
+    "sweep": {
+      "status": "needs_verification",
+      "label": "확인 필요",
+      "reconstructed_path": "재현 모델 기준 간섭 미검출",
+      "candidate_count": 0,
+      "candidates": [],
+      "segments": 509,
+      "mesh_count": 293,
+      "numerical_target_mm": 2,
+      "maximum_enclosed_world_front_mm": 725.4284678616754,
+      "physical_installation": null,
+      "physical_tolerance_mm": null,
+      "scope": "All actual mesh local AABBs, including optional containers; midpoint box expanded by per-part translation plus angular-radius speed bound over every interval. Serialized actual clips drive rendering and inspection. Independent selected parts use one synchronized phase.",
+      "limitations": [
+        "상자 근사는 곡면·빈 공간을 과포함",
+        "수치 세분화 목표는 실제 제품/집 공차가 아님",
+        "모든 관절의 독립 위상 조합·실물 숨은 경로·자기간섭 실물 검증을 증명하지 않음",
+        "간섭 후보/미검출로 실물 적합 또는 불가를 확정하지 않음"
+      ]
+    },
+    "physical_installation": "needs_verification"
+  }
+}

@@ -3,7 +3,12 @@
 All coordinates mm/Z-up/-Y-front. Hidden dimensions/material values are photo estimates.
 No reconstructed motion is eligible for real installation approval.
 """
-from intake import *
+from pathlib import Path
+import json,re,hashlib
+R=Path(__file__).resolve().parents[3];D=R/'docs/modeling/kimchi-20261203'
+def read(p):return json.loads(p.read_text('utf-8-sig'))
+def write(p,q):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n','utf8')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 from types import SimpleNamespace
 import math
 
@@ -25,7 +30,7 @@ def build(sku):
   for n,lo,hi in [('front',[x,y,z+2],[X,y+t,Z]),('back',[x,Y-t,z+2],[X,Y,Z]),('left',[x,y+t,z+2],[x+t,Y-t,Z]),('right',[X-t,y+t,z+2],[X,Y-t,Z])]:
    p=add(id+'_'+n,lo,hi,mat,parent)
    if n in ['left','right']:
-    p['shape']='profile_yz';p['profile_mm']=[[y+t,z+3],[Y-t,z+3],[Y-t,Z-8],[Y-14,Z],[y+15,Z],[y+t,Z-10]]
+    p['shape']='profile_yz';p['profile_mm']=[[y+t,z+2],[Y-t,z+2],[Y-t,Z-8],[Y-14,Z],[y+15,Z],[y+t,Z-10]]
   add(id+'_grip',[x+15,y-2,Z-14],[X-15,y+3,Z-7],'rail',parent)
   if lid:
    add(id+'_lid',[x-1,y-1,Z],[X+1,Y+1,Z+5],'lid',parent,2)
@@ -54,7 +59,9 @@ def build(sku):
    if 'ChestTopRim' in base:cuts.setdefault('ChestTopRim',[]).append([a,[b[0],b[1],H]])
    add('well_'+str(i)+'_floor',[a[0],a[1],a[2]],[b[0],b[1],a[2]+3],'metal')
    for n,aa,bb in [('left',[a[0],a[1],a[2]],[a[0]+3,b[1],body_top]),('right',[b[0]-3,a[1],a[2]],[b[0],b[1],body_top]),('front',[a[0]+3,a[1],a[2]],[b[0]-3,a[1]+3,body_top]),('back',[a[0]+3,b[1]-3,a[2]],[b[0]-3,b[1],body_top])]:add('well_'+str(i)+'_'+n,aa,bb,'metal')
-   z=lo[2]-6;add('lid_'+str(i)+'_inner',[lo[0]+15,lo[1]+16,z],[hi[0]-15,hi[1]-16,z+5],'liner' if c['model'].startswith('K135') else 'dark',node,4);ring('lid_seal_'+str(i),[lo[0]+10,lo[1]+10,z-2],[hi[0]-10,lo[1]+14,z+2],2,'gasket',node)
+   z=lo[2]-6;add('lid_'+str(i)+'_inner',[lo[0]+15,lo[1]+16,z],[hi[0]-15,hi[1]-16,z+5],'liner' if c['model'].startswith('K135') else 'dark',node,4)
+   x,y,X,Y=lo[0]+10,lo[1]+10,hi[0]-10,hi[1]-10
+   for side,a,b in [('left',[x,y,z-2],[x+3,Y,z+2]),('right',[X-3,y,z-2],[X,Y,z+2]),('front',[x+3,y,z-2],[X-3,y+3,z+2]),('rear',[x+3,Y-3,z-2],[X-3,Y,z+2])]:add('lid_seal_'+str(i)+'_'+side,a,b,'gasket',node)
    cx=(lo[0]+hi[0])/2;cy=(lo[1]+hi[1])/2;add('lid_filter_'+str(i),[cx-36,cy-34,z-10],[cx+36,cy+34,z],'liner',node)
    for j in range(6):add(f'lid_filter_{i}_vent{j}',[cx-22+j*8,cy-18,z-10.5],[cx-20+j*8,cy+18,z-10],'dark',node,.1)
   dist=ns[1:] if len(ns)>1 else [total];assert sum(dist)==total or len(wells)==1,(sku,dist)
@@ -87,16 +94,18 @@ def build(sku):
    lo,hi=base[id];s=1 if len(upper_ids)==1 or (lo[0]+hi[0])>0 else -1;node='door_right' if s>0 else 'door_left';nodes[node]=dict(kind='rotation',axis=2,sign=s,anchor_mm=[s*(w-17),front+47,up_bottom],max_deg=maxdeg,official_max_deg=maxdeg,software_limit_status='official_upper_angle_only',path_status='photo_reconstructed_unverified',compound_visualization=c['installation_type']=='fit_max')
    for n in base:
     if n.startswith(id[:-5]):original[n]['parent']=node
-   add(node+'_liner',[lo[0]+10,hi[1]+1,lo[2]+12],[hi[0]-10,hi[1]+7,hi[2]-12],'liner',node,4)
-   ring(node+'_gasket',[lo[0]+5,hi[1]-1,lo[2]+6],[hi[0]-5,hi[1]+4,hi[2]-6],5,'gasket',node)
-   if s<0 and len(upper_ids)>1:add('left_door_mullion',[hi[0]-5,hi[1]+5,lo[2]+20],[hi[0]+10,hi[1]+22,hi[2]-25],'liner',node)
+   doorback=base[id[:-5]+'Frame'][1][1]
+   add(node+'_liner',[lo[0]+10,doorback+1,lo[2]+12],[hi[0]-10,doorback+7,hi[2]-12],'liner',node,4)
+   ring(node+'_gasket',[lo[0]+5,doorback-1,lo[2]+6],[hi[0]-5,doorback+4,hi[2]-6],5,'gasket',node)
+   if s<0 and len(upper_ids)>1:add('left_door_mullion',[hi[0]-5,doorback+5,lo[2]+20],[hi[0]+10,doorback+22,hi[2]-25],'liner',node)
    if len(upper_ids)>1 or not c['model'].startswith('Z330'):
-    for j,f in enumerate([.12,.42,.75] if len(upper_ids)>1 else [.15,.72]):
-     z=lo[2]+(hi[2]-lo[2])*f;binbox(node+'_basket'+str(j),[lo[0]+25,hi[1]+12,z],[hi[0]-25,hi[1]+105,z+92],node,'clear')
-  shelves=int(val('강화유리 선반')) if (val('강화유리 선반') or '').isdigit() else (6 if c['model'].startswith('Z403') else 4);split=c['model'].startswith(('Z495','Z490','Z403'));levels=shelves//2 if split else shelves
-  if split:add('upper_divider',[-5,bodyfront,up_bottom+25],[5,back,H-58])
+    for j,f in enumerate([.30,.72] if c['model'].startswith('Z484') else [.12,.42,.75] if len(upper_ids)>1 else [.15,.72]):
+     z=lo[2]+(hi[2]-lo[2])*f;binbox(node+'_basket'+str(j),[lo[0]+25,doorback+12,z],[hi[0]-25,doorback+105,z+92],node,'clear')
+  shelves=int(val('강화유리 선반')) if (val('강화유리 선반') or '').isdigit() else (6 if c['model'].startswith('Z403') else 4);split=c['model'].startswith(('Z495','Z490','Z403','Z484'));levels=shelves//2 if split else shelves
+  if split and not c['model'].startswith('Z484'):add('upper_divider',[-5,bodyfront,up_bottom+25],[5,back,H-58])
+  if c['model'].startswith('Z484'):add('upper_rear_shelf_rail',[-5,back-12,up_bottom+280],[5,back-4,H-210],'rail')
   for k in range(levels):
-   z=up_bottom+155+k*(H-up_bottom-260)/max(levels,1)
+   z=up_bottom+(475+k*210 if c['model'].startswith('Z484') else 155+k*(H-up_bottom-260)/max(levels,1))
    for j in range(2 if split else 1):
     a=-inner_x+12+(inner_x if split else 0)*j;b=(0 if j==0 else inner_x)-12 if split else inner_x-12
     add(f'shelf_{j}_{k}',[a,bodyfront+12,z],[b,back-8,z+4],'glass')
@@ -106,7 +115,10 @@ def build(sku):
   if c['model'].startswith(('Z386','Z484')):
    for j in range(2 if len(upper_ids)>1 else 1):
     a=-inner_x+12+(inner_x if len(upper_ids)>1 else 0)*j;b=(-12 if j==0 else inner_x-12) if len(upper_ids)>1 else inner_x-12
-    binbox('upper_fresh_'+str(j),[a,bodyfront+10,up_bottom+32],[b,back-15,up_bottom+150],None,'clear')
+    binbox('upper_fresh_'+str(j),[a,bodyfront+10,up_bottom+32],[b,back-15,up_bottom+(250 if c['model'].startswith('Z484') else 150)],None,'clear')
+  if len(upper_ids)>1:
+   add('upper_control_strip',[-w+20,bodyfront-1,H-64],[w-20,bodyfront+3,H-34],'dark')
+   for j in range(9):add('upper_control_mark_'+str(j),[-75+j*17,bodyfront-1.4,H-49],[-72+j*17,bodyfront-.9,H-45],'liner',None,.1)
   add('upper_display',[-75,back-8,H-155],[75,back-3,H-134],'dark')
   add('upper_light',[-inner_x+35,bodyfront+25,H-63],[inner_x-35,bodyfront+42,H-59],'light')
   add('upper_filter',[-55,back-10,H-210],[55,back-3,H-170],'liner')
@@ -124,4 +136,4 @@ def build(sku):
 
 if __name__=='__main__':
  for it in read(D/'selection.json')['models']:
-  s=build(it['sku']);write(s.M/'metadata/geometry-plan.json',dict(base=s.BASE,cuts=s.CUTS,parts=s.PARTS,nodes=s.NODES,parents=s.PARENTS,container_count=s.CONTAINER_COUNT,all_hidden_dimensions_estimated=True));print(it['model'],len(s.BASE),len(s.PARTS))
+  s=build(it['sku']);write(s.M/'metadata/geometry-plan.json',dict(units='mm',up='Z',front='-Y',origin='floor_center',base=s.BASE,cuts=s.CUTS,parts=s.PARTS,nodes=s.NODES,parents=s.PARENTS,container_count=s.CONTAINER_COUNT,all_hidden_dimensions_estimated=True));print(it['model'],len(s.BASE),len(s.PARTS))

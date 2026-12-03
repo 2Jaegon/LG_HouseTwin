@@ -1,21 +1,21 @@
 {
   "sku": "Z135MEE123.AKOR",
   "actual_Blender_version": "5.3.0",
-  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\source\\baseline\\Z135.blend",
+  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\source\\v1\\Z135MEE123-v1.blend",
   "saved": "source\\v1\\Z135MEE123-v1.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 18,
-  "new_parts": 0,
+  "new_parts": 77,
   "actual_use": [
     "material finishing",
     "mesh continuation",
-    "closed exterior fit",
+    "cavity boolean cuts",
     "separate part hierarchy",
-    "no animations yet",
+    "animation clips",
     "actual GLB export"
   ],
-  "stage": "closed_exterior_WIP",
-  "source_sha256": "55aae90296bad7ac73be4a92919530dfd542ab643ab2d9e108ffe6e5e864ecb0",
-  "scene_meshes": 18
+  "stage": "interior_motion_revision",
+  "source_sha256": "60f2d042fbcddeb1a3e98799aefda6f433ceb75b7234bacd899c583ed8c33efb",
+  "scene_meshes": 97
 }

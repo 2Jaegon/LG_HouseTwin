@@ -73,3 +73,9 @@ models/lg/kimchi-refrigerators/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 models/lg/kimchi-refrigerators/**/*.png filter=lfs diff=lfs merge=lfs -text
 models/lg/kimchi-refrigerators/**/*.svg filter=lfs diff=lfs merge=lfs -text
 models/lg/kimchi-refrigerators/**/integration/*.mjs text eol=lf
+
+# Stable hashes for kimchi contracts and controllers
+tools/modeling/kimchi/** text eol=lf
+docs/modeling/kimchi-20261203/** text eol=lf
+models/lg/kimchi-refrigerators/**/*.json text eol=lf
+models/lg/kimchi-refrigerators/**/*.md text eol=lf

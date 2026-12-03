@@ -1,0 +1,53 @@
+{
+  "sku": "K135LW123.AKOR",
+  "actual_glb_bytes": 2891056,
+  "asset_sha256": "178a885cdaec36ac4854c862981566be85ee94a86fb900c021fdef8937ca71f2",
+  "revision": "160",
+  "closed_whd_mm": [
+    666.0000085830688,
+    899.9999761581421,
+    611.9999885559082
+  ],
+  "official_whd_mm": [
+    666,
+    900,
+    612
+  ],
+  "dimension_error_mm": [
+    0.00000858306884765625,
+    0.00002384185791015625,
+    0.000011444091796875
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "motion_revision",
+  "motion": {
+    "independent_nodes": [
+      "lid_1"
+    ],
+    "serialized_clips": 1,
+    "repeated_clamp_reset": true,
+    "two_clone_independence": true,
+    "root_yaw_reset": true,
+    "sweep": {
+      "status": "needs_verification",
+      "label": "확인 필요",
+      "reconstructed_path": "재현 모델 기준 간섭 미검출",
+      "candidate_count": 0,
+      "candidates": [],
+      "segments": 271,
+      "mesh_count": 95,
+      "numerical_target_mm": 2,
+      "maximum_enclosed_world_front_mm": 307.99352328732635,
+      "physical_installation": null,
+      "physical_tolerance_mm": null,
+      "scope": "All actual mesh local AABBs, including optional containers; midpoint box expanded by per-part translation plus angular-radius speed bound over every interval. Serialized actual clips drive rendering and inspection. Independent selected parts use one synchronized phase.",
+      "limitations": [
+        "상자 근사는 곡면·빈 공간을 과포함",
+        "수치 세분화 목표는 실제 제품/집 공차가 아님",
+        "모든 관절의 독립 위상 조합·실물 숨은 경로·자기간섭 실물 검증을 증명하지 않음",
+        "간섭 후보/미검출로 실물 적합 또는 불가를 확정하지 않음"
+      ]
+    },
+    "physical_installation": "needs_verification"
+  }
+}

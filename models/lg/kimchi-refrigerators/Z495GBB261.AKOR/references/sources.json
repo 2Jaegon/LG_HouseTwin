@@ -1,0 +1,146 @@
+{
+  "sku": "Z495GBB261.AKOR",
+  "product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb261",
+  "gallery": [
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium-interior01.jpg",
+      "bytes": 56494,
+      "sha256": "0a86fa1e04946faf1de96d44d8bf16b8d760e9c8660f763553a1d6d05288ed6f",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/00_medium-interior01.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium01.jpg",
+      "bytes": 4642,
+      "sha256": "ff0e69df30a70db0a6c7e6fafc69140d7f0b2e38d17aa2749d530a6d5b429258",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/01_medium01.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium02.jpg",
+      "bytes": 13074,
+      "sha256": "3455b7148995f2591f898c527d07b2d3a91d27a2aabdd916336c974c3af66927",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/02_medium02.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium03.jpg",
+      "bytes": 24434,
+      "sha256": "dc1fa99819bb026bdfc17e6f0a42816faf051b4fb9b58c6c3daf0396e9f90c02",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/03_medium03.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium04.jpg",
+      "bytes": 25002,
+      "sha256": "399764506f55f9b0a4e5f1c9b2a122542fa968fdfdabcb1f5002f12dce821ade",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/04_medium04.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium06.jpg",
+      "bytes": 40570,
+      "sha256": "e2146ffe6f2e9ddd16a32735e1a815b168382c50c32ab99958756fd9a727fa86",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/05_medium06.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium07.jpg",
+      "bytes": 44992,
+      "sha256": "e05c65bb5eeb3673b7d1c4c9a7a7669267c929d3112f1b6fb4b2cc53de6e0922",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/06_medium07.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium08.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium08.jpg",
+      "bytes": 33864,
+      "sha256": "2f4f87c880933595f117b8992009e82bc2c5cc5ac60fdc34cf5a73d1aa3aae69",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/07_medium08.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium09.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium09.jpg",
+      "bytes": 21484,
+      "sha256": "791427f83e70ac69d8cf77b11c62632a32a6abcf4a60979d895f77c1ecac8808",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/08_medium09.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium10.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium10.jpg",
+      "bytes": 21834,
+      "sha256": "ca3992b371bd68c383f6a9b6d401aa3ebdc22f21ea342014f2953bc38401a03f",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/09_medium10.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium11.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium11.jpg",
+      "bytes": 74844,
+      "sha256": "590008c3dd72187954addc0b91e45f3ad765f4fea51f4008fa2e3b9027ad2a3a",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/10_medium11.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium13.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/kimchi-refrigerators/md10645856/gallery/medium13.jpg",
+      "bytes": 8616,
+      "sha256": "2cb05388b1418afa1cc247fd975ce9f26c4f9de55370a8b600c23f4679095cb9",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/11_medium13.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/z495gbb261.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/z495gbb261.akor_2p.jpg",
+      "bytes": 10382,
+      "sha256": "13d8d7f03e5fad3e23e028b21e3f30b952e50987d54aedda1c365278f01302cb",
+      "accessed": "2026-12-03",
+      "path": "references/gallery/12_z495gbb261.akor_2p.jpg",
+      "review_status": "Exact official contact sheet visually reviewed for closed/open layout and SKU finish; styled food is not geometry evidence"
+    }
+  ],
+  "manual_review_status": "Seven unique support-linked installation pages visually checked; targeted pages only, not full manual",
+  "full_gallery_review_complete": false,
+  "support_url": "https://www.lge.co.kr/support/product-Z495GBB261",
+  "documents": [
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+      "bytes": 2218775,
+      "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+      "accessed": "2026-12-03",
+      "path": "references/manual/manual-1.pdf",
+      "linked_from_exact_support": true,
+      "review_status": "Rendered targeted installation page visually checked for table and conditions; full manual not reviewed",
+      "support_url": "https://www.lge.co.kr/support/product-Z495GBB261",
+      "support_html_sha256": "86327d49d62f1185673dde660ab51b27751adf637454a29cda75f86929d4d34c",
+      "reviewed_installation_page": 29,
+      "local_render": "qa/manual-installation-page.png"
+    }
+  ],
+  "gallery_review_complete": true,
+  "reviewed_contact_sheet_local": "tmp/kimchi-20261203/Z495GBB261-official.jpg",
+  "full_manual_review_complete": false,
+  "installation": []
+}

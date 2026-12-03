@@ -1,0 +1,84 @@
+{
+  "status": "manual_representative_review_in_progress",
+  "browser_url": "http://127.0.0.1:8777/tools/modeling/kimchi/viewer/index.html",
+  "completed": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "top_angles_deg": [
+        0,
+        44.9999996,
+        89.9999984,
+        109.999998
+      ],
+      "B_stayed_closed": true,
+      "drawer_values": [
+        1,
+        0.5
+      ],
+      "root_rotation_deg": 360,
+      "scene_sweeps": [
+        {
+          "scene": "behind",
+          "candidates": 0,
+          "segments": 575,
+          "status": "needs_verification"
+        },
+        {
+          "scene": "aligned",
+          "candidates": 11,
+          "segments": 575,
+          "status": "needs_verification"
+        },
+        {
+          "scene": "ahead",
+          "candidates": 13,
+          "segments": 575,
+          "status": "needs_verification"
+        },
+        {
+          "scene": "wall",
+          "candidates": 16,
+          "segments": 575,
+          "status": "needs_verification"
+        },
+        {
+          "scene": "island",
+          "candidates": 11,
+          "segments": 575,
+          "status": "needs_verification"
+        }
+      ],
+      "neighbor": {
+        "synchronized_whole_path": true,
+        "candidates_before_forward": 2,
+        "candidates_after_forward": 0
+      },
+      "forward_comparison": {
+        "move_mm": 50,
+        "door_protrusion_before_mm": 19.99999,
+        "after_mm": 69.99999,
+        "result_invalidated_and_recomputed": true
+      }
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "individually_filled": [
+        "door_left",
+        "door_right",
+        "drawer_middle",
+        "drawer_lower"
+      ],
+      "B_stayed_closed": true,
+      "official_upper_max_label": 133,
+      "fitmax_profile_disabled": true,
+      "rotate_reset_and_animated_close": true
+    }
+  ],
+  "pending": [
+    "K225MB131 two-lid manual UI check",
+    "K135LW123 one-lid manual UI check"
+  ],
+  "temporary_browser_control_timeout": true,
+  "production_site_tested": false,
+  "physical_installation_approved": false
+}

@@ -741,6 +741,6 @@
     }
   ],
   "denominator_each": 100,
-  "scoring": "充足1 / 部分0.5 / 未充足・未検討0",
+  "scoring": "충족1 / 부분0.5 / 미충족·미검토0",
   "physical_accuracy_percent": null
 }

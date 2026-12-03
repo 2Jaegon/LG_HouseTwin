@@ -1,0 +1,94 @@
+{
+  "sku": "Z386SVV261.AKOR",
+  "version": "kimchi-installation-20261203-v2",
+  "installation_type": "fit_max",
+  "installation_situation": null,
+  "profiles": [
+    {
+      "id": "manual_general",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "official_wall_clearance_mm": null,
+      "official_rear_clearance_mm": 25,
+      "ceiling_wall_instruction": null,
+      "sensor_top_gap_mm": 15,
+      "sensor_top_condition": "only applicable sensor models; applicability not established; not an automatic substitute for general ceiling condition",
+      "datum_mapping_verified": false
+    },
+    {
+      "id": "fitmax_single",
+      "source": {
+        "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+        "drawings": [
+          "references/installation/Z386_01.png",
+          "references/installation/Z386_02.png",
+          "references/installation/Z386_03.png",
+          "references/installation/Z386_04.png"
+        ]
+      },
+      "opening_whd_mm": [
+        705,
+        1869,
+        700
+      ],
+      "recommended_depth_mm": 720,
+      "side_clearance_mm": 4,
+      "top_clearance_mm": 9,
+      "profile_family_year": 2026,
+      "kit": "FM-KIT1",
+      "conditions": [
+        "Exact illustrated installation profile, finish planes and SKU applicability confirmed",
+        "Applicable single installation kit and furniture conditions confirmed",
+        "Guide excludes some protrusions; manufacturer-to-reconstruction datum correspondence not yet verified",
+        "Pair/triple installation needs a separate corresponding kit/profile",
+        "Actual power plug, skirting and reinforcement locations measured"
+      ],
+      "reference_body_depth_mm": 696,
+      "nominal_total_depth_mm": 696,
+      "datum_mapping_verified": false,
+      "do_not_add_general_rear_gap_to_guide_opening": true,
+      "angle_policy": "Exact product angle retained even when family guide illustrates110; diagram endpoint distances do not define a complete path"
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "actual_measurements": [],
+  "physical_path_verified": false,
+  "physical_tolerance_mm": null,
+  "unknown": [
+    "hinge/lid full physical path",
+    "drawer runner and removal limits",
+    "source-to-mesh drawing datums",
+    "site dimensions, floor level, power, ventilation, access route and required kits"
+  ],
+  "do_not_approve_from_preview": true,
+  "product_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386svv261",
+  "reference_diagrams": [
+    {
+      "source_category": "official_family_installation_guide",
+      "family": "Z386",
+      "files": [
+        "references/installation/Z386_01.png",
+        "references/installation/Z386_02.png",
+        "references/installation/Z386_03.png",
+        "references/installation/Z386_04.png"
+      ],
+      "illustrated_upper_angle_deg": 110,
+      "illustrated_door_thickness_mm": 66,
+      "illustrated_drawer_extension_mm": 400,
+      "illustrated_side_required_mm": 220,
+      "illustrated_forward_dimension_mm": 657,
+      "exact_SKU_full_path_application_confirmed": false,
+      "not_used_to_reverse_engineer_axis": true,
+      "not_registered_as_exact_SKU_removal_or_interference_rule": true
+    }
+  ],
+  "source_conflicts": [
+    "Family guide110° does not replace exact product108° where specified",
+    "Manual general rear/top instructions and conditional Fit&Max niche are separate profiles; source-to-mesh datum remains unverified"
+  ]
+}

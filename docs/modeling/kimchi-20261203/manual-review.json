@@ -1,0 +1,266 @@
+{
+  "models": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 35,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=1hRv4vwtyPGMzxIOjqrkUw",
+        "file": "references/manual/manual-1.pdf",
+        "page": 26,
+        "sha256": "594b38d6cedfeb2607651c078f031157e5f3d6d5a0fc72d40b4ed0da941ea14a",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 26,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+        "file": "references/manual/manual-1.pdf",
+        "page": 25,
+        "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 25,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 19,
+        "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 19,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 19,
+        "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 19,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+        "file": "references/manual/manual-1.pdf",
+        "page": 29,
+        "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 29,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TiyGqF6g74KLITSzB7JQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 19,
+        "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 19,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 28,
+        "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 28,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 17,
+        "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 17,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 17,
+        "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 17,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+        "file": "references/manual/manual-1.pdf",
+        "page": 28,
+        "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 28,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=QRMDLbfDANvt4mzUV2yv7g",
+        "file": "references/manual/manual-1.pdf",
+        "page": 29,
+        "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+        "linked_from_exact_support": true
+      },
+      "reviewed_page": 29,
+      "render": "qa/manual-installation-page.png",
+      "not_full_manual_review": true
+    }
+  ],
+  "unique_pdf_count": 7,
+  "targeted_review_only": true
+}

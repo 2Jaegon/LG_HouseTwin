@@ -33,6 +33,7 @@ for item in selection:
    retained=old.split('Kimchi_',1)[1].split('.')[0] if old.startswith('Kimchi_') else None
    mat=retained if retained in mats else 'front' if any(x in old for x in ['door_finish','upper_finish','lower_finish','front_finish','lid_finish']) else 'gasket' if any(x in old for x in ['gasket','foot_black']) else 'rail' if any(x in old for x in ['hinge','handle_trim']) else 'liner' if 'control' in old and not C['model'].startswith('K220') else 'dark' if 'control' in old else 'case'
    if old=='control_mark':mat='liner' if C['model'].startswith('K220') else 'rail'
+   if o.name.startswith('ChestControlMark'):mat='liner' if C['model'].startswith('K220') else 'rail'
    o.data.materials.clear();o.data.materials.append(mats[mat]);o['sku']=C['sku'];o['retained_original_id']=o.name
  nodes={}
  for name,n in S.NODES.items():
@@ -42,11 +43,19 @@ for item in selection:
   o.location=sample(n,0)[0];o.rotation_euler=(0,0,0);o['motion_status']=n['software_limit_status'];nodes[name]=o
  for name,parent in S.PARENTS.items():
   if parent and bpy.data.objects[name].parent!=nodes[parent]:parent_keep(bpy.data.objects[name],nodes[parent])
+ for a in list(bpy.data.actions):
+  if a.users==0 and a.name.split('.')[0] in {name+'_open' for name in nodes}:bpy.data.actions.remove(a)
  if not exterior:
+  expected_detail_ids={p['id'] for p in S.PARTS}
+  for old in list(bpy.data.objects):
+   if old.get('source_category')=='visualization_estimate' and old.name not in expected_detail_ids and old.name not in S.BASE:bpy.data.objects.remove(old,do_unlink=True)
   for name,holes in S.CUTS.items():
    for a,b in holes:subtract(bpy.data.objects[name],box('_temporary_cavity',a,b))
   for p in S.PARTS:
-   assert not bpy.data.objects.get(p['id']),p['id'];o=detail(p);o.data.materials.append(mats[p['material']]);o['sku']=C['sku'];o['source_category']='visualization_estimate';o['accessory']=bool(p.get('accessory'));o['container_id']=p.get('container_id','')
+   o=bpy.data.objects.get(p['id'])
+   if o:fit_existing(o,p['lo'],p['hi']);o.data.materials.clear()
+   else:o=detail(p)
+   o.data.materials.append(mats[p['material']]);o['sku']=C['sku'];o['source_category']='visualization_estimate';o['accessory']=bool(p.get('accessory'));o['container_id']=p.get('container_id','')
    if p['parent']:parent_keep(o,nodes[p['parent']])
   # Light surface is a real separate material, without embedding official photos.
   n=mats['light'].node_tree.nodes.get('Principled BSDF');n.inputs['Emission Color'].default_value=(.85,.93,1,1);n.inputs['Emission Strength'].default_value=.6
@@ -80,5 +89,5 @@ for item in selection:
  assert all(bpy.data.objects.get(name) for name in S.BASE)
  editable=next(o for o in bpy.data.objects if o.type=='MESH');v=editable.data.vertices[0];xyz=v.co.copy();v.co.x+=.0001;v.co=xyz;assert (v.co-xyz).length<1e-9
  write(m/'qa/blend-source.json',dict(sku=C['sku'],actual_Blender_version=bpy.app.version_string,opened_preserved_source=str(prior),saved=str(file.relative_to(m)),reopened=True,vertex_edit_revert=True,retained_original_objects=len(S.BASE),new_parts=0 if exterior else len(S.PARTS),actual_use=['material finishing','mesh continuation','cavity boolean cuts' if not exterior else 'closed exterior fit','separate part hierarchy','animation clips' if not exterior else 'no animations yet','actual GLB export'],stage='closed_exterior_WIP' if exterior else 'interior_motion_revision',source_sha256=sha(file),scene_meshes=sum(o.type=='MESH' for o in bpy.data.objects)))
- if not exterior:write(m/'metadata/parts-motion.json',dict(sku=C['sku'],nodes=S.NODES,parts=[dict(p,node=p['id']) for p in S.PARTS],container_count=S.CONTAINER_COUNT,units='m',up='Y',front='+Z',origin='floor_center',installation_verdict='needs_verification',actual_physical_path_verified=False,controller_source='Serialized actual GLB clips; same clips used in viewer and conservative sweep',asset='web/'+C['model']+'-interactive.glb',asset_sha256=sha(m/'web'/(C['model']+'-interactive.glb')),clip_count=len(S.NODES),all_hidden_shapes_and_materials_estimated=True))
+ if not exterior:write(m/'metadata/parts-motion.json',dict(sku=C['sku'],nodes=S.NODES,parts=[dict(p,node=p['id']) for p in S.PARTS],container_count=S.CONTAINER_COUNT,units='m',up='Y',front='+Z',origin='floor_center',parts_coordinate_system=dict(units='mm',up='Z',front='-Y'),units_note='Parts lo/hi/profile and node anchors/axes are authored CAD coordinates; serialized GLB clips and inspection-shapes are m/Y-up/+Z-front.',installation_verdict='needs_verification',actual_physical_path_verified=False,controller_source='Serialized actual GLB clips; same clips used in viewer and conservative sweep',asset='web/'+C['model']+'-interactive.glb',asset_sha256=sha(m/'web'/(C['model']+'-interactive.glb')),clip_count=len(S.NODES),all_hidden_shapes_and_materials_estimated=True))
  print('KIMCHI_SAVED',C['sku'],'exterior' if exterior else 'interior',flush=True)

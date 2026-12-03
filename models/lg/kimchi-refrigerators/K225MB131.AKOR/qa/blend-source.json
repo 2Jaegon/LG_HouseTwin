@@ -1,21 +1,21 @@
 {
   "sku": "K225MB131.AKOR",
   "actual_Blender_version": "5.3.0",
-  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\source\\baseline\\K225.blend",
+  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\K225MB131.AKOR\\source\\v1\\K225MB131-v1.blend",
   "saved": "source\\v1\\K225MB131-v1.blend",
   "reopened": true,
   "vertex_edit_revert": true,
   "retained_original_objects": 19,
-  "new_parts": 0,
+  "new_parts": 124,
   "actual_use": [
     "material finishing",
     "mesh continuation",
-    "closed exterior fit",
+    "cavity boolean cuts",
     "separate part hierarchy",
-    "no animations yet",
+    "animation clips",
     "actual GLB export"
   ],
-  "stage": "closed_exterior_WIP",
-  "source_sha256": "fdf745303f326d7e82d76984922fa0ccac60e02c929ba692d4c4119d6e225891",
-  "scene_meshes": 19
+  "stage": "interior_motion_revision",
+  "source_sha256": "6d7f5a4320bb9ae173014e75cbaa51126cff43f9ffb2d775b7d2d64612d3f212",
+  "scene_meshes": 147
 }

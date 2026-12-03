@@ -1,0 +1,16 @@
+{
+  "unique_manual_pages_reviewed": 7,
+  "guide_images_reviewed": 8,
+  "scope": "Targeted installation pages and eight diagram images only",
+  "manual_dimensions": [
+    "Z386 697x1860x696",
+    "Z484 835x1860x685",
+    "Z330 666x1787x737",
+    "Z495 835x1860x838",
+    "Z490 shared manual1860 vs exact1795 retained",
+    "1lid666x900x612",
+    "2lid920x949x691"
+  ],
+  "full_manual_review": false,
+  "paths_and_exact_applicability_unverified": true
+}

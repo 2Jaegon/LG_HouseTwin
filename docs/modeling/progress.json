@@ -1429,7 +1429,10 @@
     "selection": "docs/modeling/kimchi-20261203/selection.json",
     "next": "docs/modeling/kimchi-20261203/NEXT.md",
     "count": 20,
-    "status": "exact_official_and_preserved_source_intake_WIP",
-    "production_deployed": false
+    "status": "interior_GLB_r160_complete_native_CAD_and_final_photo_review_WIP",
+    "production_deployed": false,
+    "actual_r160_models": 20,
+    "native_CAD_in_progress": true,
+    "zip_refresh_pending": true
   }
 }

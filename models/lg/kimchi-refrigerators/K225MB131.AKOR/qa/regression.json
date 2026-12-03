@@ -1,0 +1,54 @@
+{
+  "sku": "K225MB131.AKOR",
+  "actual_glb_bytes": 4026656,
+  "asset_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+  "revision": "160",
+  "closed_whd_mm": [
+    920.0000166893005,
+    949.0000009536743,
+    690.9999847412109
+  ],
+  "official_whd_mm": [
+    920,
+    949,
+    691
+  ],
+  "dimension_error_mm": [
+    0.000016689300537109375,
+    9.5367431640625e-7,
+    0.0000152587890625
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "motion_revision",
+  "motion": {
+    "independent_nodes": [
+      "lid_1",
+      "lid_2"
+    ],
+    "serialized_clips": 2,
+    "repeated_clamp_reset": true,
+    "two_clone_independence": true,
+    "root_yaw_reset": true,
+    "sweep": {
+      "status": "needs_verification",
+      "label": "확인 필요",
+      "reconstructed_path": "재현 모델 기준 간섭 미검출",
+      "candidate_count": 0,
+      "candidates": [],
+      "segments": 283,
+      "mesh_count": 147,
+      "numerical_target_mm": 2,
+      "maximum_enclosed_world_front_mm": 347.49327586387295,
+      "physical_installation": null,
+      "physical_tolerance_mm": null,
+      "scope": "All actual mesh local AABBs, including optional containers; midpoint box expanded by per-part translation plus angular-radius speed bound over every interval. Serialized actual clips drive rendering and inspection. Independent selected parts use one synchronized phase.",
+      "limitations": [
+        "상자 근사는 곡면·빈 공간을 과포함",
+        "수치 세분화 목표는 실제 제품/집 공차가 아님",
+        "모든 관절의 독립 위상 조합·실물 숨은 경로·자기간섭 실물 검증을 증명하지 않음",
+        "간섭 후보/미검출로 실물 적합 또는 불가를 확정하지 않음"
+      ]
+    },
+    "physical_installation": "needs_verification"
+  }
+}
