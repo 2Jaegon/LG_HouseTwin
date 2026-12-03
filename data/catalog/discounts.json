@@ -2,7 +2,7 @@
  "_note": "할인 시트(LGE.COM 수집)에서 가져온 값. 손으로 고치지 말고 scripts/import_benefits.py로 다시 받는다. 항목: sku, channel, start, end(YYYY-MM-DD 또는 상시), stackable, condition, amount_krw 또는 rate, source_url, checked_at, verified. 하나라도 비었거나 verified가 false거나 base_price_krw가 지금 판매가와 다르면 계산에 넣지 않고 '확인 필요'로 보여 준다.",
  "snapshot": {
   "source": "할인 시트 (LGE.COM 수집)",
-  "checked_at": "2026-12-03 10:00:00 KST",
+  "checked_at": "2026-12-03 11:47:32 KST",
   "status": "ok",
   "notice": "최종 혜택은 결제 시점의 LGE.COM·카드사 안내가 우선이에요."
  },
@@ -19,7 +19,7 @@
    "base_price_krw": 1390000,
    "max_benefit_price_krw": 1199700,
    "source_url": "https://www.lge.co.kr/stan-by-me/27lx6tpga",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -34,7 +34,7 @@
    "base_price_krw": 920000,
    "max_benefit_price_krw": 809100,
    "source_url": "https://www.lge.co.kr/tvs/55nu850bena-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -49,7 +49,7 @@
    "base_price_krw": 1370000,
    "max_benefit_price_krw": 1181100,
    "source_url": "https://www.lge.co.kr/tvs/75nu850bena-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -64,7 +64,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/tvs/75qned65aba-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -79,7 +79,7 @@
    "base_price_krw": 1790000,
    "max_benefit_price_krw": 1525200,
    "source_url": "https://www.lge.co.kr/tvs/75qned65bba-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -94,7 +94,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/tvs/75qned80bea-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -109,7 +109,7 @@
    "base_price_krw": 2790000,
    "max_benefit_price_krw": 2380800,
    "source_url": "https://www.lge.co.kr/tvs/75qned92aga-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -124,7 +124,7 @@
    "base_price_krw": 2890000,
    "max_benefit_price_krw": 2473800,
    "source_url": "https://www.lge.co.kr/tvs/85qned80bea-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -139,7 +139,7 @@
    "base_price_krw": 2720000,
    "max_benefit_price_krw": 2315700,
    "source_url": "https://www.lge.co.kr/tvs/86qned65aba-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -154,7 +154,7 @@
    "base_price_krw": 710000,
    "max_benefit_price_krw": 613800,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a520hc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -169,7 +169,7 @@
    "base_price_krw": 700000,
    "max_benefit_price_krw": 604500,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a520wc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -184,7 +184,7 @@
    "base_price_krw": 890000,
    "max_benefit_price_krw": 781200,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a527hc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -199,7 +199,7 @@
    "base_price_krw": 890000,
    "max_benefit_price_krw": 781200,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a527wc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -214,7 +214,7 @@
    "base_price_krw": 720000,
    "max_benefit_price_krw": 623100,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a720hc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -229,7 +229,7 @@
    "base_price_krw": 740000,
    "max_benefit_price_krw": 641700,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a720tc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -244,7 +244,7 @@
    "base_price_krw": 740000,
    "max_benefit_price_krw": 641700,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a720wc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -259,7 +259,7 @@
    "base_price_krw": 850000,
    "max_benefit_price_krw": 744000,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a727wc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -274,7 +274,7 @@
    "base_price_krw": 990000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/a730wc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -289,7 +289,7 @@
    "base_price_krw": 1690000,
    "max_benefit_price_krw": 1432200,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/ai958wa",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -304,7 +304,7 @@
    "base_price_krw": 669000,
    "max_benefit_price_krw": 575700,
    "source_url": "https://www.lge.co.kr/air-purifier/as155gwdl",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -319,7 +319,7 @@
    "base_price_krw": 539000,
    "max_benefit_price_krw": 489000,
    "source_url": "https://www.lge.co.kr/air-purifier/as186lsaa",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -334,7 +334,7 @@
    "base_price_krw": 799000,
    "max_benefit_price_krw": 696600,
    "source_url": "https://www.lge.co.kr/air-purifier/as305dwwl",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -349,7 +349,7 @@
    "base_price_krw": 890000,
    "max_benefit_price_krw": 781200,
    "source_url": "https://www.lge.co.kr/air-purifier/as356lsaa",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -364,7 +364,7 @@
    "base_price_krw": 1490000,
    "max_benefit_price_krw": 1292700,
    "source_url": "https://www.lge.co.kr/air-purifier/as356nsll",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -379,7 +379,7 @@
    "base_price_krw": 970000,
    "max_benefit_price_krw": 855600,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/ax948bhe-bkor1",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -394,7 +394,7 @@
    "base_price_krw": 1940000,
    "max_benefit_price_krw": 1664700,
    "source_url": "https://www.lge.co.kr/electric-ranges/bef3amb4e",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -409,7 +409,7 @@
    "base_price_krw": 1299000,
    "max_benefit_price_krw": 1115100,
    "source_url": "https://www.lge.co.kr/electric-ranges/bef3anhloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -424,7 +424,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/electric-ranges/bef3asmle",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -439,7 +439,7 @@
    "base_price_krw": 1299000,
    "max_benefit_price_krw": 1115100,
    "source_url": "https://www.lge.co.kr/electric-ranges/bef3asmloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -454,7 +454,7 @@
    "base_price_krw": 1259000,
    "max_benefit_price_krw": 1077900,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3ambloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -469,7 +469,7 @@
    "base_price_krw": 1109000,
    "max_benefit_price_krw": 938400,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3anbloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -484,7 +484,7 @@
    "base_price_krw": 1200000,
    "max_benefit_price_krw": 1023000,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3anhloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -499,7 +499,7 @@
    "base_price_krw": 1000000,
    "max_benefit_price_krw": 837000,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3asb2oe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -514,7 +514,7 @@
    "base_price_krw": 1154000,
    "max_benefit_price_krw": 980300,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3asmloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -529,7 +529,7 @@
    "base_price_krw": 809000,
    "max_benefit_price_krw": 705900,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3hkhle",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -544,7 +544,7 @@
    "base_price_krw": 854000,
    "max_benefit_price_krw": 747800,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3qebloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -559,7 +559,7 @@
    "base_price_krw": 1022000,
    "max_benefit_price_krw": 857500,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3qkbloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -574,7 +574,7 @@
    "base_price_krw": 1124000,
    "max_benefit_price_krw": 952400,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3qkhloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -589,7 +589,7 @@
    "base_price_krw": 1159000,
    "max_benefit_price_krw": 984900,
    "source_url": "https://www.lge.co.kr/electric-ranges/bei3qmbloe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -604,7 +604,7 @@
    "base_price_krw": 900000,
    "max_benefit_price_krw": 790500,
    "source_url": "https://www.lge.co.kr/electric-ranges/bey3gsu1e",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -619,7 +619,7 @@
    "base_price_krw": 710000,
    "max_benefit_price_krw": 613800,
    "source_url": "https://www.lge.co.kr/electric-ranges/bey3srble",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -634,7 +634,7 @@
    "base_price_krw": 3950000,
    "max_benefit_price_krw": 3306200,
    "source_url": "https://www.lge.co.kr/refrigerators/d646gbb021",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -649,7 +649,7 @@
    "base_price_krw": 4550000,
    "max_benefit_price_krw": 3808400,
    "source_url": "https://www.lge.co.kr/refrigerators/d646gbb041",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -664,7 +664,7 @@
    "base_price_krw": 4100000,
    "max_benefit_price_krw": 3431700,
    "source_url": "https://www.lge.co.kr/refrigerators/d646gbb071",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -679,7 +679,7 @@
    "base_price_krw": 4850000,
    "max_benefit_price_krw": 4059500,
    "source_url": "https://www.lge.co.kr/refrigerators/d646gbb091",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -694,7 +694,7 @@
    "base_price_krw": 3170000,
    "max_benefit_price_krw": 2653300,
    "source_url": "https://www.lge.co.kr/refrigerators/d646mee021",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -709,7 +709,7 @@
    "base_price_krw": 4750000,
    "max_benefit_price_krw": 3975800,
    "source_url": "https://www.lge.co.kr/refrigerators/d646sll041",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -724,7 +724,7 @@
    "base_price_krw": 5050000,
    "max_benefit_price_krw": 4226900,
    "source_url": "https://www.lge.co.kr/refrigerators/d646sll091",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -739,7 +739,7 @@
    "base_price_krw": 538000,
    "max_benefit_price_krw": 488000,
    "source_url": "https://www.lge.co.kr/dehumidifiers/dq205pega-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -754,7 +754,7 @@
    "base_price_krw": 529000,
    "max_benefit_price_krw": 479000,
    "source_url": "https://www.lge.co.kr/dehumidifiers/dq214mwga",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -769,7 +769,7 @@
    "base_price_krw": 629000,
    "max_benefit_price_krw": 538500,
    "source_url": "https://www.lge.co.kr/dehumidifiers/dq235mwga",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -784,7 +784,7 @@
    "base_price_krw": 880000,
    "max_benefit_price_krw": 771900,
    "source_url": "https://www.lge.co.kr/dishwashers/due1bgle",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -799,7 +799,7 @@
    "base_price_krw": 940000,
    "max_benefit_price_krw": 827700,
    "source_url": "https://www.lge.co.kr/dishwashers/due4bge",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -814,7 +814,7 @@
    "base_price_krw": 1420000,
    "max_benefit_price_krw": 1227600,
    "source_url": "https://www.lge.co.kr/dishwashers/due6bgl2e",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -829,7 +829,7 @@
    "base_price_krw": 1840000,
    "max_benefit_price_krw": 1571700,
    "source_url": "https://www.lge.co.kr/dishwashers/due6bgle",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -844,7 +844,7 @@
    "base_price_krw": 1420000,
    "max_benefit_price_krw": 1227600,
    "source_url": "https://www.lge.co.kr/dishwashers/due6ewl2e",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -859,7 +859,7 @@
    "base_price_krw": 1040000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/washing-machines/f12vvar",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -874,7 +874,7 @@
    "base_price_krw": 1040000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/washing-machines/f19wdlpr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -889,7 +889,7 @@
    "base_price_krw": 1080000,
    "max_benefit_price_krw": 911400,
    "source_url": "https://www.lge.co.kr/washing-machines/f19wdwpr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -904,7 +904,7 @@
    "base_price_krw": 1290000,
    "max_benefit_price_krw": 1106700,
    "source_url": "https://www.lge.co.kr/washing-machines/f21vdskr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -919,7 +919,7 @@
    "base_price_krw": 1160000,
    "max_benefit_price_krw": 985800,
    "source_url": "https://www.lge.co.kr/washing-machines/f21wdlpr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -934,7 +934,7 @@
    "base_price_krw": 1260000,
    "max_benefit_price_krw": 1078800,
    "source_url": "https://www.lge.co.kr/washing-machines/f24vdspr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -949,7 +949,7 @@
    "base_price_krw": 1250000,
    "max_benefit_price_krw": 1069500,
    "source_url": "https://www.lge.co.kr/washing-machines/f24wdwpr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -964,7 +964,7 @@
    "base_price_krw": 680000,
    "max_benefit_price_krw": 585900,
    "source_url": "https://www.lge.co.kr/washing-machines/f8wvr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -979,7 +979,7 @@
    "base_price_krw": 590000,
    "max_benefit_price_krw": 502200,
    "source_url": "https://www.lge.co.kr/washing-machines/f9wt",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -994,7 +994,7 @@
    "base_price_krw": 570000,
    "max_benefit_price_krw": 483600,
    "source_url": "https://www.lge.co.kr/washing-machines/f9wtb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1009,7 +1009,7 @@
    "base_price_krw": 550000,
    "max_benefit_price_krw": 500000,
    "source_url": "https://www.lge.co.kr/washing-machines/f9wtbq",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1024,7 +1024,7 @@
    "base_price_krw": 5090000,
    "max_benefit_price_krw": 4482600,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fc2521kx6c",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1039,7 +1039,7 @@
    "base_price_krw": 5190000,
    "max_benefit_price_krw": 4575600,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fc2521sx6c",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1054,7 +1054,7 @@
    "base_price_krw": 5090000,
    "max_benefit_price_krw": 4482600,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fc2521tx6c",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1069,7 +1069,7 @@
    "base_price_krw": 5190000,
    "max_benefit_price_krw": 4575600,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fc2521ux6c",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1084,7 +1084,7 @@
    "base_price_krw": 1550000,
    "max_benefit_price_krw": 1302000,
    "source_url": "https://www.lge.co.kr/washing-machines/fg19vnr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1099,7 +1099,7 @@
    "base_price_krw": 1260000,
    "max_benefit_price_krw": 1078800,
    "source_url": "https://www.lge.co.kr/washing-machines/fg21enr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1114,7 +1114,7 @@
    "base_price_krw": 1850000,
    "max_benefit_price_krw": 1581000,
    "source_url": "https://www.lge.co.kr/washing-machines/fg24kn-akor2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1129,7 +1129,7 @@
    "base_price_krw": 4100000,
    "max_benefit_price_krw": 3561900,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fh23kn",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1144,7 +1144,7 @@
    "base_price_krw": 4090000,
    "max_benefit_price_krw": 3552600,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fh24ene",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1159,7 +1159,7 @@
    "base_price_krw": 4530000,
    "max_benefit_price_krw": 3961800,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fh25ese",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1174,7 +1174,7 @@
    "base_price_krw": 3410000,
    "max_benefit_price_krw": 2920200,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fh25ka",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1189,7 +1189,7 @@
    "base_price_krw": 3760000,
    "max_benefit_price_krw": 3245700,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fh25va",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1204,7 +1204,7 @@
    "base_price_krw": 3630000,
    "max_benefit_price_krw": 3124800,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/fh25wa",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1219,7 +1219,7 @@
    "base_price_krw": 2060000,
    "max_benefit_price_krw": 1729800,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq17gc1ed2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1234,7 +1234,7 @@
    "base_price_krw": 2450000,
    "max_benefit_price_krw": 2092500,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq17gc1en2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1249,7 +1249,7 @@
    "base_price_krw": 2250000,
    "max_benefit_price_krw": 1906500,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq17gu1ed2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1264,7 +1264,7 @@
    "base_price_krw": 3400000,
    "max_benefit_price_krw": 2910900,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq17gv3en2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1279,7 +1279,7 @@
    "base_price_krw": 5970000,
    "max_benefit_price_krw": 5301000,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq18gn9be2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1294,7 +1294,7 @@
    "base_price_krw": 3550000,
    "max_benefit_price_krw": 3050400,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq18gv3bk2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1309,7 +1309,7 @@
    "base_price_krw": 3970000,
    "max_benefit_price_krw": 3441000,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq18gv3ee2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1324,7 +1324,7 @@
    "base_price_krw": 3450000,
    "max_benefit_price_krw": 2957400,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq18gv3ek2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1339,7 +1339,7 @@
    "base_price_krw": 3950000,
    "max_benefit_price_krw": 3422400,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq18gv5ek2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1354,7 +1354,7 @@
    "base_price_krw": 4820000,
    "max_benefit_price_krw": 4231500,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq18gv6ee2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1369,7 +1369,7 @@
    "base_price_krw": 2600000,
    "max_benefit_price_krw": 2204100,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq19gu1ed2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1384,7 +1384,7 @@
    "base_price_krw": 2770000,
    "max_benefit_price_krw": 2362200,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq20gc2ea2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1399,7 +1399,7 @@
    "base_price_krw": 6820000,
    "max_benefit_price_krw": 6091500,
    "source_url": "https://www.lge.co.kr/air-conditioners/fq25gn9be2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1414,7 +1414,7 @@
    "base_price_krw": 929000,
    "max_benefit_price_krw": 817500,
    "source_url": "https://www.lge.co.kr/air-purifier/fs065pska",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1429,7 +1429,7 @@
    "base_price_krw": 1440000,
    "max_benefit_price_krw": 1246200,
    "source_url": "https://www.lge.co.kr/washing-machines/fx24ener",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1444,7 +1444,7 @@
    "base_price_krw": 1380000,
    "max_benefit_price_krw": 1190400,
    "source_url": "https://www.lge.co.kr/washing-machines/fx24kntr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1459,7 +1459,7 @@
    "base_price_krw": 2200000,
    "max_benefit_price_krw": 1860000,
    "source_url": "https://www.lge.co.kr/washing-machines/fx25efe",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1474,7 +1474,7 @@
    "base_price_krw": 2200000,
    "max_benefit_price_krw": 1860000,
    "source_url": "https://www.lge.co.kr/washing-machines/fx25kf",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1489,7 +1489,7 @@
    "base_price_krw": 2200000,
    "max_benefit_price_krw": 1860000,
    "source_url": "https://www.lge.co.kr/washing-machines/fx25vf",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1504,7 +1504,7 @@
    "base_price_krw": 1680000,
    "max_benefit_price_krw": 1422900,
    "source_url": "https://www.lge.co.kr/washing-machines/fx25wsqr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1519,7 +1519,7 @@
    "base_price_krw": 720000,
    "max_benefit_price_krw": 623100,
    "source_url": "https://www.lge.co.kr/washing-machines/fy9wt",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1534,7 +1534,7 @@
    "base_price_krw": 700000,
    "max_benefit_price_krw": 604500,
    "source_url": "https://www.lge.co.kr/washing-machines/fy9wtb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1549,7 +1549,7 @@
    "base_price_krw": 3900000,
    "max_benefit_price_krw": 3375900,
    "source_url": "https://www.lge.co.kr/refrigerators/g646gbb071",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1564,7 +1564,7 @@
    "base_price_krw": 4450000,
    "max_benefit_price_krw": 3724700,
    "source_url": "https://www.lge.co.kr/refrigerators/g646gbb081",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1579,7 +1579,7 @@
    "base_price_krw": 4550000,
    "max_benefit_price_krw": 3808400,
    "source_url": "https://www.lge.co.kr/refrigerators/g646gbb091",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1594,7 +1594,7 @@
    "base_price_krw": 4700000,
    "max_benefit_price_krw": 3933900,
    "source_url": "https://www.lge.co.kr/refrigerators/g646sll091",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1609,7 +1609,7 @@
    "base_price_krw": 4700000,
    "max_benefit_price_krw": 3933900,
    "source_url": "https://www.lge.co.kr/refrigerators/g646svv091",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1624,7 +1624,7 @@
    "base_price_krw": 3600000,
    "max_benefit_price_krw": 3096900,
    "source_url": "https://www.lge.co.kr/refrigerators/h875gbb141",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1639,7 +1639,7 @@
    "base_price_krw": 748000,
    "max_benefit_price_krw": 649200,
    "source_url": "https://www.lge.co.kr/humidifiers/hy505rwlah",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1654,7 +1654,7 @@
    "base_price_krw": 2990000,
    "max_benefit_price_krw": 2366800,
    "source_url": "https://www.lge.co.kr/system-ironing/iy15ct80",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1669,7 +1669,7 @@
    "base_price_krw": 660000,
    "max_benefit_price_krw": 567300,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/k135lw123",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1684,7 +1684,7 @@
    "base_price_krw": 1020000,
    "max_benefit_price_krw": 855600,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/k322sc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1699,7 +1699,7 @@
    "base_price_krw": 4850000,
    "max_benefit_price_krw": 4259400,
    "source_url": "https://www.lge.co.kr/refrigerators/m876gbb181",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1714,7 +1714,7 @@
    "base_price_krw": 4550000,
    "max_benefit_price_krw": 3980400,
    "source_url": "https://www.lge.co.kr/refrigerators/m876gbb231",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1729,7 +1729,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/massage-chairs/mh20br",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1744,7 +1744,7 @@
    "base_price_krw": 3290000,
    "max_benefit_price_krw": 2758600,
    "source_url": "https://www.lge.co.kr/massage-chairs/mh21bby",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1759,7 +1759,7 @@
    "base_price_krw": 3290000,
    "max_benefit_price_krw": 2758600,
    "source_url": "https://www.lge.co.kr/massage-chairs/mh21rry",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1774,7 +1774,7 @@
    "base_price_krw": 2900000,
    "max_benefit_price_krw": 2383100,
    "source_url": "https://www.lge.co.kr/massage-chairs/mh65cc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1789,7 +1789,7 @@
    "base_price_krw": 3150000,
    "max_benefit_price_krw": 2578400,
    "source_url": "https://www.lge.co.kr/massage-chairs/mh81cc",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1804,7 +1804,7 @@
    "base_price_krw": 990000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/microwaves-and-ovens/mlj32ers",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1819,7 +1819,7 @@
    "base_price_krw": 719000,
    "max_benefit_price_krw": 622200,
    "source_url": "https://www.lge.co.kr/microwaves-and-ovens/mlj32ewso",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1834,7 +1834,7 @@
    "base_price_krw": 719000,
    "max_benefit_price_krw": 622200,
    "source_url": "https://www.lge.co.kr/microwaves-and-ovens/mlj32hws",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1849,7 +1849,7 @@
    "base_price_krw": 990000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/microwaves-and-ovens/mlj32mrs",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1864,7 +1864,7 @@
    "base_price_krw": 4890000,
    "max_benefit_price_krw": 4196600,
    "source_url": "https://www.lge.co.kr/massage-chairs/mx91wr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1879,7 +1879,7 @@
    "base_price_krw": 2190000,
    "max_benefit_price_krw": 1990200,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/n95tho",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1894,7 +1894,7 @@
    "base_price_krw": 2190000,
    "max_benefit_price_krw": 1990200,
    "source_url": "https://www.lge.co.kr/vacuum-cleaners/n95twu",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1909,7 +1909,7 @@
    "base_price_krw": 2840000,
    "max_benefit_price_krw": 2427300,
    "source_url": "https://www.lge.co.kr/tvs/oled65c6ena-wall",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1924,7 +1924,7 @@
    "base_price_krw": 1410000,
    "max_benefit_price_krw": 1218300,
    "source_url": "https://www.lge.co.kr/dryers/rd20vnr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1939,7 +1939,7 @@
    "base_price_krw": 1840000,
    "max_benefit_price_krw": 1571700,
    "source_url": "https://www.lge.co.kr/dryers/rd21eser",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1954,7 +1954,7 @@
    "base_price_krw": 2360000,
    "max_benefit_price_krw": 2008800,
    "source_url": "https://www.lge.co.kr/dryers/rd25eser",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1969,7 +1969,7 @@
    "base_price_krw": 2360000,
    "max_benefit_price_krw": 2008800,
    "source_url": "https://www.lge.co.kr/dryers/rd25tsr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1984,7 +1984,7 @@
    "base_price_krw": 1320000,
    "max_benefit_price_krw": 1134600,
    "source_url": "https://www.lge.co.kr/dryers/rg20wn",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -1999,7 +1999,7 @@
    "base_price_krw": 1150000,
    "max_benefit_price_krw": 976500,
    "source_url": "https://www.lge.co.kr/dryers/rh10vta-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2014,7 +2014,7 @@
    "base_price_krw": 1090000,
    "max_benefit_price_krw": 920700,
    "source_url": "https://www.lge.co.kr/dryers/rh10wtw-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2029,7 +2029,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/refrigerators/s834mee111",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2044,7 +2044,7 @@
    "base_price_krw": 2280000,
    "max_benefit_price_krw": 1934400,
    "source_url": "https://www.lge.co.kr/refrigerators/s836gbb162",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2059,7 +2059,7 @@
    "base_price_krw": 1500000,
    "max_benefit_price_krw": 1255500,
    "source_url": "https://www.lge.co.kr/refrigerators/s836mee022",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2074,7 +2074,7 @@
    "base_price_krw": 1240000,
    "max_benefit_price_krw": 1060200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc3gbe52",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2089,7 +2089,7 @@
    "base_price_krw": 1130000,
    "max_benefit_price_krw": 957900,
    "source_url": "https://www.lge.co.kr/lg-styler/sc3gve",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2104,7 +2104,7 @@
    "base_price_krw": 1790000,
    "max_benefit_price_krw": 1525200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5gmr4es",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2119,7 +2119,7 @@
    "base_price_krw": 1770000,
    "max_benefit_price_krw": 1506600,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5gmr52cs",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2134,7 +2134,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5gmr5es",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2149,7 +2149,7 @@
    "base_price_krw": 2340000,
    "max_benefit_price_krw": 1990200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5gmr60s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2164,7 +2164,7 @@
    "base_price_krw": 2690000,
    "max_benefit_price_krw": 2287800,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5gmr80s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2179,7 +2179,7 @@
    "base_price_krw": 1750000,
    "max_benefit_price_krw": 1488000,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mbr42cs",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2194,7 +2194,7 @@
    "base_price_krw": 1640000,
    "max_benefit_price_krw": 1385700,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mbr42s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2209,7 +2209,7 @@
    "base_price_krw": 1640000,
    "max_benefit_price_krw": 1385700,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mbr4es",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2224,7 +2224,7 @@
    "base_price_krw": 2240000,
    "max_benefit_price_krw": 1897200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mbr60s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2239,7 +2239,7 @@
    "base_price_krw": 1690000,
    "max_benefit_price_krw": 1432200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mbr62b",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2254,7 +2254,7 @@
    "base_price_krw": 2590000,
    "max_benefit_price_krw": 2194800,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mbr80s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2269,7 +2269,7 @@
    "base_price_krw": 1440000,
    "max_benefit_price_krw": 1246200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5mrr42s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2284,7 +2284,7 @@
    "base_price_krw": 1940000,
    "max_benefit_price_krw": 1664700,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5msr40s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2299,7 +2299,7 @@
    "base_price_krw": 1590000,
    "max_benefit_price_krw": 1339200,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5msr42cs",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2314,7 +2314,7 @@
    "base_price_krw": 1400000,
    "max_benefit_price_krw": 1209000,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5msr42s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2329,7 +2329,7 @@
    "base_price_krw": 1960000,
    "max_benefit_price_krw": 1683300,
    "source_url": "https://www.lge.co.kr/lg-styler/sc5msr82a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2344,7 +2344,7 @@
    "base_price_krw": 679000,
    "max_benefit_price_krw": 585000,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq06ea1wcs-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2359,7 +2359,7 @@
    "base_price_krw": 599000,
    "max_benefit_price_krw": 510600,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq06fa1wds-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2374,7 +2374,7 @@
    "base_price_krw": 990000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq06gj1wes-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2389,7 +2389,7 @@
    "base_price_krw": 1070000,
    "max_benefit_price_krw": 902100,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq06gj1wfs",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2404,7 +2404,7 @@
    "base_price_krw": 899000,
    "max_benefit_price_krw": 789600,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq07gj1wes-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2419,7 +2419,7 @@
    "base_price_krw": 950000,
    "max_benefit_price_krw": 837000,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq07gs7eas-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2434,7 +2434,7 @@
    "base_price_krw": 940000,
    "max_benefit_price_krw": 827700,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq10gj1was",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2449,7 +2449,7 @@
    "base_price_krw": 1410000,
    "max_benefit_price_krw": 1218300,
    "source_url": "https://www.lge.co.kr/air-conditioners/sq11gk1wes-akor",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2464,7 +2464,7 @@
    "base_price_krw": 610000,
    "max_benefit_price_krw": 520800,
    "source_url": "https://www.lge.co.kr/washing-machines/t17dx3a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2479,7 +2479,7 @@
    "base_price_krw": 580000,
    "max_benefit_price_krw": 492900,
    "source_url": "https://www.lge.co.kr/washing-machines/t17wx3",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2494,7 +2494,7 @@
    "base_price_krw": 710000,
    "max_benefit_price_krw": 613800,
    "source_url": "https://www.lge.co.kr/washing-machines/t18mx7a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2509,7 +2509,7 @@
    "base_price_krw": 720000,
    "max_benefit_price_krw": 623100,
    "source_url": "https://www.lge.co.kr/washing-machines/t19dx7",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2524,7 +2524,7 @@
    "base_price_krw": 820000,
    "max_benefit_price_krw": 716100,
    "source_url": "https://www.lge.co.kr/washing-machines/t19dx8",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2539,7 +2539,7 @@
    "base_price_krw": 695000,
    "max_benefit_price_krw": 599900,
    "source_url": "https://www.lge.co.kr/washing-machines/t19mx7",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2554,7 +2554,7 @@
    "base_price_krw": 830000,
    "max_benefit_price_krw": 725400,
    "source_url": "https://www.lge.co.kr/washing-machines/t19mx8a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2569,7 +2569,7 @@
    "base_price_krw": 990000,
    "max_benefit_price_krw": 874200,
    "source_url": "https://www.lge.co.kr/washing-machines/t19oz0",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2584,7 +2584,7 @@
    "base_price_krw": 1240000,
    "max_benefit_price_krw": 1060200,
    "source_url": "https://www.lge.co.kr/washing-machines/t21gz9",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2599,7 +2599,7 @@
    "base_price_krw": 860000,
    "max_benefit_price_krw": 753300,
    "source_url": "https://www.lge.co.kr/washing-machines/t21mx9a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2614,7 +2614,7 @@
    "base_price_krw": 970000,
    "max_benefit_price_krw": 855600,
    "source_url": "https://www.lge.co.kr/washing-machines/t23px9",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2629,7 +2629,7 @@
    "base_price_krw": 960000,
    "max_benefit_price_krw": 846300,
    "source_url": "https://www.lge.co.kr/washing-machines/t23px9a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2644,7 +2644,7 @@
    "base_price_krw": 1150000,
    "max_benefit_price_krw": 976500,
    "source_url": "https://www.lge.co.kr/washing-machines/t25px9a",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2659,7 +2659,7 @@
    "base_price_krw": 2400000,
    "max_benefit_price_krw": 2046000,
    "source_url": "https://www.lge.co.kr/refrigerators/t873mee111",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2674,7 +2674,7 @@
    "base_price_krw": 2490000,
    "max_benefit_price_krw": 2129700,
    "source_url": "https://www.lge.co.kr/refrigerators/t876mee041",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2689,7 +2689,7 @@
    "base_price_krw": 2800000,
    "max_benefit_price_krw": 2390100,
    "source_url": "https://www.lge.co.kr/refrigerators/t876mee141",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2704,7 +2704,7 @@
    "base_price_krw": 2480000,
    "max_benefit_price_krw": 2120400,
    "source_url": "https://www.lge.co.kr/refrigerators/t876mee1h1",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2719,7 +2719,7 @@
    "base_price_krw": 1410000,
    "max_benefit_price_krw": 1218300,
    "source_url": "https://www.lge.co.kr/washing-machines/ta25gz9",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2734,7 +2734,7 @@
    "base_price_krw": 529000,
    "max_benefit_price_krw": 479000,
    "source_url": "https://www.lge.co.kr/washing-machines/tr13mv4-akor2",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2749,7 +2749,7 @@
    "base_price_krw": 520000,
    "max_benefit_price_krw": 470000,
    "source_url": "https://www.lge.co.kr/washing-machines/tr15mv5",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2764,7 +2764,7 @@
    "base_price_krw": 540000,
    "max_benefit_price_krw": 490000,
    "source_url": "https://www.lge.co.kr/washing-machines/tr16dv6",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2779,7 +2779,7 @@
    "base_price_krw": 540000,
    "max_benefit_price_krw": 490000,
    "source_url": "https://www.lge.co.kr/washing-machines/tr16mv6",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2794,7 +2794,7 @@
    "base_price_krw": 1650000,
    "max_benefit_price_krw": 1395000,
    "source_url": "https://www.lge.co.kr/winecellar/w0492gg",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2809,7 +2809,7 @@
    "base_price_krw": 2430000,
    "max_benefit_price_krw": 2073900,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/w1310egn",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2824,7 +2824,7 @@
    "base_price_krw": 2230000,
    "max_benefit_price_krw": 1887900,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/w1310wan",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2839,7 +2839,7 @@
    "base_price_krw": 3150000,
    "max_benefit_price_krw": 2678400,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/w2420whnr-akor1",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2854,7 +2854,7 @@
    "base_price_krw": 5550000,
    "max_benefit_price_krw": 4910400,
    "source_url": "https://www.lge.co.kr/refrigerators/w826gbb182",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2869,7 +2869,7 @@
    "base_price_krw": 5900000,
    "max_benefit_price_krw": 5235900,
    "source_url": "https://www.lge.co.kr/refrigerators/w826gbb482",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2884,7 +2884,7 @@
    "base_price_krw": 5395000,
    "max_benefit_price_krw": 4766300,
    "source_url": "https://www.lge.co.kr/refrigerators/w826mqq482s",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2899,7 +2899,7 @@
    "base_price_krw": 1598000,
    "max_benefit_price_krw": 1346700,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd323acb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2914,7 +2914,7 @@
    "base_price_krw": 1410000,
    "max_benefit_price_krw": 1218300,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd520awb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2929,7 +2929,7 @@
    "base_price_krw": 1716000,
    "max_benefit_price_krw": 1456400,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd520mh",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2944,7 +2944,7 @@
    "base_price_krw": 1598000,
    "max_benefit_price_krw": 1346700,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd520vct",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2959,7 +2959,7 @@
    "base_price_krw": 1484000,
    "max_benefit_price_krw": 1287200,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd520vht",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2974,7 +2974,7 @@
    "base_price_krw": 1956000,
    "max_benefit_price_krw": 1679600,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd522mh",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -2989,7 +2989,7 @@
    "base_price_krw": 1839000,
    "max_benefit_price_krw": 1570800,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd523awb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3004,7 +3004,7 @@
    "base_price_krw": 1891000,
    "max_benefit_price_krw": 1619200,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd523vct",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3019,7 +3019,7 @@
    "base_price_krw": 2038000,
    "max_benefit_price_krw": 1709400,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd524vct",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3034,7 +3034,7 @@
    "base_price_krw": 2926000,
    "max_benefit_price_krw": 2507300,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd722re",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3049,7 +3049,7 @@
    "base_price_krw": 2754000,
    "max_benefit_price_krw": 2347400,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd723rh",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3064,7 +3064,7 @@
    "base_price_krw": 3043000,
    "max_benefit_price_krw": 2578900,
    "source_url": "https://www.lge.co.kr/water-purifiers/wd724re",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3079,7 +3079,7 @@
    "base_price_krw": 4579000,
    "max_benefit_price_krw": 4007400,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/wl21egzu",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3094,7 +3094,7 @@
    "base_price_krw": 3130000,
    "max_benefit_price_krw": 2659800,
    "source_url": "https://www.lge.co.kr/all-in-one-laundry/wl2521egnr",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3109,7 +3109,7 @@
    "base_price_krw": 1365000,
    "max_benefit_price_krw": 1176500,
    "source_url": "https://www.lge.co.kr/water-purifiers/ws511sh",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3124,7 +3124,7 @@
    "base_price_krw": 2316000,
    "max_benefit_price_krw": 1967900,
    "source_url": "https://www.lge.co.kr/water-purifiers/ws513sh",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3139,7 +3139,7 @@
    "base_price_krw": 1839000,
    "max_benefit_price_krw": 1570800,
    "source_url": "https://www.lge.co.kr/water-purifiers/wu523awb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3154,7 +3154,7 @@
    "base_price_krw": 1803000,
    "max_benefit_price_krw": 1537300,
    "source_url": "https://www.lge.co.kr/water-purifiers/wu823as",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3169,7 +3169,7 @@
    "base_price_krw": 2021000,
    "max_benefit_price_krw": 1693600,
    "source_url": "https://www.lge.co.kr/water-purifiers/wu923acb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3184,7 +3184,7 @@
    "base_price_krw": 1934000,
    "max_benefit_price_krw": 1659200,
    "source_url": "https://www.lge.co.kr/water-purifiers/wu923as",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3199,7 +3199,7 @@
    "base_price_krw": 2021000,
    "max_benefit_price_krw": 1693600,
    "source_url": "https://www.lge.co.kr/water-purifiers/wu923awb",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3214,7 +3214,7 @@
    "base_price_krw": 1020000,
    "max_benefit_price_krw": 855600,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/x324gb3",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3229,7 +3229,7 @@
    "base_price_krw": 1950000,
    "max_benefit_price_krw": 1674000,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/x326gb7",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3244,7 +3244,7 @@
    "base_price_krw": 1650000,
    "max_benefit_price_krw": 1395000,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/y326gb3",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3259,7 +3259,7 @@
    "base_price_krw": 760000,
    "max_benefit_price_krw": 660300,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z135mee123",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3274,7 +3274,7 @@
    "base_price_krw": 1280000,
    "max_benefit_price_krw": 1097400,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z225mee151",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3289,7 +3289,7 @@
    "base_price_krw": 1270000,
    "max_benefit_price_krw": 1088100,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z225mee152",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3304,7 +3304,7 @@
    "base_price_krw": 1190000,
    "max_benefit_price_krw": 1013700,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/z323mef",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3319,7 +3319,7 @@
    "base_price_krw": 1980000,
    "max_benefit_price_krw": 1701900,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/z324gb7",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3334,7 +3334,7 @@
    "base_price_krw": 1860000,
    "max_benefit_price_krw": 1590300,
    "source_url": "https://www.lge.co.kr/convertible-refrigerators/z326gb3",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3349,7 +3349,7 @@
    "base_price_krw": 1480000,
    "max_benefit_price_krw": 1283400,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z330meef11",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3364,7 +3364,7 @@
    "base_price_krw": 2190000,
    "max_benefit_price_krw": 1850700,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z386gbb221",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3379,7 +3379,7 @@
    "base_price_krw": 2530000,
    "max_benefit_price_krw": 2139000,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z386gqq261",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3394,7 +3394,7 @@
    "base_price_krw": 2090000,
    "max_benefit_price_krw": 1757700,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z386mee221",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3409,7 +3409,7 @@
    "base_price_krw": 2060000,
    "max_benefit_price_krw": 1729800,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z386mqq221",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3424,7 +3424,7 @@
    "base_price_krw": 2450000,
    "max_benefit_price_krw": 2092500,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z386svv261",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3439,7 +3439,7 @@
    "base_price_krw": 2020000,
    "max_benefit_price_krw": 1692600,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z403meef53",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3454,7 +3454,7 @@
    "base_price_krw": 2260000,
    "max_benefit_price_krw": 1915800,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z408meef23",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3469,7 +3469,7 @@
    "base_price_krw": 2320000,
    "max_benefit_price_krw": 1971600,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z484gbb173",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3484,7 +3484,7 @@
    "base_price_krw": 1980000,
    "max_benefit_price_krw": 1701900,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z490mpsf11",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3499,7 +3499,7 @@
    "base_price_krw": 3260000,
    "max_benefit_price_krw": 2780700,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z495gbb261",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   },
   {
@@ -3514,7 +3514,7 @@
    "base_price_krw": 1890000,
    "max_benefit_price_krw": 1618200,
    "source_url": "https://www.lge.co.kr/kimchi-refrigerators/z509mpsf13",
-   "checked_at": "2026-12-03 10:00:00 KST",
+   "checked_at": "2026-12-03 11:47:32 KST",
    "verified": true
   }
  ],
@@ -4648,6 +4648,72 @@
    }
   ],
   "75QNED80BEA": [
+   {
+    "method": "신한",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "현대",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "롯데",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "KB국민",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "우리",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "LGE.COM 신한카드",
+    "kind": "제휴카드",
+    "rate": 10,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "[플러스 서비스 캐시백] 10% (최대 100만 원)"
+   },
+   {
+    "method": "카카오페이",
+    "kind": "간편결제",
+    "rate": 8,
+    "cap_krw": 1000000,
+    "min_krw": null,
+    "label": "8% 즉시할인(최대 100만원)"
+   },
+   {
+    "method": "토스페이",
+    "kind": "간편결제",
+    "rate": 1,
+    "cap_krw": 20000,
+    "min_krw": null,
+    "label": "1% 포인트 적립 (최대 2만원)"
+   }
+  ],
+  "75QNED92AGA": [
    {
     "method": "신한",
     "kind": "결제일 할인",
@@ -6165,6 +6231,72 @@
     "label": "1% 포인트 적립 (최대 2만원)"
    }
   ],
+  "G646GBB021": [
+   {
+    "method": "신한",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "현대",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "롯데",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "KB국민",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "우리",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "LGE.COM 신한카드",
+    "kind": "제휴카드",
+    "rate": 10,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "[플러스 서비스 캐시백] 10% (최대 100만 원)"
+   },
+   {
+    "method": "카카오페이",
+    "kind": "간편결제",
+    "rate": 8,
+    "cap_krw": 1000000,
+    "min_krw": null,
+    "label": "8% 즉시할인(최대 100만원)"
+   },
+   {
+    "method": "토스페이",
+    "kind": "간편결제",
+    "rate": 1,
+    "cap_krw": 20000,
+    "min_krw": null,
+    "label": "1% 포인트 적립 (최대 2만원)"
+   }
+  ],
   "G646MEE021": [
    {
     "method": "신한",
@@ -6364,6 +6496,72 @@
    }
   ],
   "RG20WN": [
+   {
+    "method": "신한",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "현대",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "롯데",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "KB국민",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "우리",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "LGE.COM 신한카드",
+    "kind": "제휴카드",
+    "rate": 10,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "[플러스 서비스 캐시백] 10% (최대 100만 원)"
+   },
+   {
+    "method": "카카오페이",
+    "kind": "간편결제",
+    "rate": 8,
+    "cap_krw": 1000000,
+    "min_krw": null,
+    "label": "8% 즉시할인(최대 100만원)"
+   },
+   {
+    "method": "토스페이",
+    "kind": "간편결제",
+    "rate": 1,
+    "cap_krw": 20000,
+    "min_krw": null,
+    "label": "1% 포인트 적립 (최대 2만원)"
+   }
+  ],
+  "S834MEE111": [
    {
     "method": "신한",
     "kind": "결제일 할인",
@@ -7551,6 +7749,72 @@
     "label": "1% 포인트 적립 (최대 2만원)"
    }
   ],
+  "X326GB7": [
+   {
+    "method": "신한",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "현대",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "롯데",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "KB국민",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "우리",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "LGE.COM 신한카드",
+    "kind": "제휴카드",
+    "rate": 10,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "[플러스 서비스 캐시백] 10% (최대 100만 원)"
+   },
+   {
+    "method": "카카오페이",
+    "kind": "간편결제",
+    "rate": 8,
+    "cap_krw": 1000000,
+    "min_krw": null,
+    "label": "8% 즉시할인(최대 100만원)"
+   },
+   {
+    "method": "토스페이",
+    "kind": "간편결제",
+    "rate": 1,
+    "cap_krw": 20000,
+    "min_krw": null,
+    "label": "1% 포인트 적립 (최대 2만원)"
+   }
+  ],
   "Y326GB3": [
    {
     "method": "신한",
@@ -7684,6 +7948,72 @@
    }
   ],
   "Z324GB7": [
+   {
+    "method": "신한",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "현대",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "롯데",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "KB국민",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "우리",
+    "kind": "결제일 할인",
+    "rate": 7,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "7% (최대 100만 원) 결제일 할인"
+   },
+   {
+    "method": "LGE.COM 신한카드",
+    "kind": "제휴카드",
+    "rate": 10,
+    "cap_krw": 1000000,
+    "min_krw": 500000,
+    "label": "[플러스 서비스 캐시백] 10% (최대 100만 원)"
+   },
+   {
+    "method": "카카오페이",
+    "kind": "간편결제",
+    "rate": 8,
+    "cap_krw": 1000000,
+    "min_krw": null,
+    "label": "8% 즉시할인(최대 100만원)"
+   },
+   {
+    "method": "토스페이",
+    "kind": "간편결제",
+    "rate": 1,
+    "cap_krw": 20000,
+    "min_krw": null,
+    "label": "1% 포인트 적립 (최대 2만원)"
+   }
+  ],
+  "Z326GB3": [
    {
     "method": "신한",
     "kind": "결제일 할인",
@@ -8154,6 +8484,33 @@
    "source_url": "https://www.lge.co.kr/dryers/rg20wn"
   },
   {
+   "a": "S834MEE111",
+   "b": "85NU850BENA",
+   "a_bundle_krw": 1701000,
+   "a_discount_krw": 189000,
+   "b_bundle_krw": 1728000,
+   "b_discount_krw": 192000,
+   "source_url": "https://www.lge.co.kr/refrigerators/s834mee111"
+  },
+  {
+   "a": "X326GB7",
+   "b": "Y326GB7",
+   "a_bundle_krw": 1716000,
+   "a_discount_krw": 234000,
+   "b_bundle_krw": 1804000,
+   "b_discount_krw": 246000,
+   "source_url": "https://www.lge.co.kr/convertible-refrigerators/x326gb7"
+  },
+  {
+   "a": "X326GB7",
+   "b": "Z326GB7",
+   "a_bundle_krw": 1716000,
+   "a_discount_krw": 234000,
+   "b_bundle_krw": 1892000,
+   "b_discount_krw": 258000,
+   "source_url": "https://www.lge.co.kr/convertible-refrigerators/x326gb7"
+  },
+  {
    "a": "Z323MEF",
    "b": "W0082GLE",
    "a_bundle_krw": 1071000,
@@ -8317,68 +8674,6 @@
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00482011"
   },
   {
-   "id": "card_pe01054005_2990dd66",
-   "title": "카카오페이 X 비씨카드 15만원 이상 결제 시 8% 할인 혜택 (매일 오전 10시 선착순)",
-   "kind": "조건부",
-   "cats": [
-    "dryer",
-    "wash_tower",
-    "air_purifier",
-    "kimchi_refrigerator",
-    "refrigerator",
-    "washer",
-    "washer_dryer",
-    "styler",
-    "dishwasher",
-    "massage_chair",
-    "air_conditioner",
-    "water_purifier",
-    "dehumidifier",
-    "cooktop",
-    "oven",
-    "microwave",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": null,
-   "rate": 8,
-   "end": "2026-12-31",
-   "condition": "15만원 이상 결제 / 카카오페이 X 비씨카드 결제 / 행사 내용은 당사 사정에 따라 예고 없이 변경 또는 중단될 수 있습니다. / 프로모션 기간 (2026.12.1(화) ~ 12.31(목)) 중 카카오페이에 등록 된 비씨카드로 15만원 이상 결제 시, 8% 즉시 할인됩니다.(최대 100만원까지 할인) / 기간 내 인당 최대 1회 참여 가능하며, 매일 오전 10시 선착순으로 할인 진행 됩니다. / 선착순 적용여부 및 할인이 적용된 실 결제 금액은 카카오페이 결제창 하단 결제금액을 통해 확인 가능합니다. / 부적절한 방법을 통한 참여는 모두 취소되며 법적인 처벌을 받을 수 있습니다. / e쿠폰/기프티쇼/기프티콘/상품권 구매는 적립 대상에서 제외됩니다. / 이벤트 기간 결제한 후 결제 취소 시 재결제 건이 이벤트 조건에 부합하면 할인 대상에 포함됩니다.(단 예산 소진시 제외) / 카카오페이가 자체적으로 제공하는 카드사별 결제일 할인 및 무이자 할부 혜택을 받으실 수 있으며, LGE.COM의 신용카드사별 혜택(결제일 할인, 무이자 할부, 캐시백 등)은 적용되지 않습니다. / 본 이벤트는 예산 소진 시, 프로모션 게시 여부와 상관 없이 별도 공지하지 않고 조기 종료 될 수 있습니다. / 모든 혜택은 본 기획전 페이지에 노출된 행사 모델에 한하여 적용됩니다.",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00482011"
-  },
-  {
-   "id": "card_pe01054005_3625de7a",
-   "title": "LGE.COM 신한카드 플러스 서비스 이용 및 50만원 이상 결제 시 10% 캐시백 혜택",
-   "kind": "조건부",
-   "cats": [
-    "dryer",
-    "wash_tower",
-    "air_purifier",
-    "kimchi_refrigerator",
-    "refrigerator",
-    "washer",
-    "washer_dryer",
-    "styler",
-    "dishwasher",
-    "massage_chair",
-    "air_conditioner",
-    "water_purifier",
-    "dehumidifier",
-    "cooktop",
-    "oven",
-    "microwave",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": null,
-   "rate": 10,
-   "end": "2026-12-31",
-   "condition": "50만원 이상 결제 / LGE.COM 신한카드 결제 / 플러스 서비스 이용 / 플러스 서비스 미이용 시 10% 결제일 할인 혜택이 제공됩니다. / LGE.COM 신한카드 연회비: 국내전용(Local) 2만 5천원/해외겸용(Master) 2만 8천원 / 전월 이용금액 및 적립(할인)한도 등 적용 기준은 신한카드 홈페이지 및 약관을 통해 확인 바랍니다. / 신한카드와 LG전자 내부사정에 따라 사전고지 없이 이벤트가 중단 및 변경될 수 있으며 혜택지급일자는 변경될 수 있습니다. / 모든 혜택은 본 기획전 페이지에 노출된 행사 모델에 한하여 적용됩니다.",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00482011"
-  },
-  {
    "id": "evt_pe00584001_171a5e86",
    "title": "구매 혜택 2: 100만원 LGE.COM 플러스 서비스 적용",
    "kind": "조건부",
@@ -8472,19 +8767,6 @@
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01015002"
   },
   {
-   "id": "evt_pe01037002_110c1ba7_14",
-   "title": "LGE.COM 정수기 구독 · 구독 기본 혜택(첫 구독 최대 10만P)",
-   "kind": "조건부",
-   "cats": [
-    "water_purifier"
-   ],
-   "max_krw": 100000,
-   "rate": null,
-   "end": "2026-12-31",
-   "condition": "LG전자 멤버십 회원(만 14세 이상 가입) / LGE.COM 첫 가전 구독(첫 구독 고객) / 1개 제품 구독 시(이미 구독 중이어도 첫 구독 고객이면 지급) / 배송 완료 후 익월 말 지급",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01037002"
-  },
-  {
    "id": "evt_pe01037002_110c1ba7_4",
    "title": "정수기 가전 연계 최대 3% 할인",
    "kind": "다품목",
@@ -8495,45 +8777,6 @@
    "rate": 3,
    "end": "2026-12-31",
    "condition": "(최근 1년 / 1대 기준) 멤버십 포인트 제외 실 결제금액 30만원 이상 구매 시 / 결합 할인, 재구독 할인 등 다른 혜택과 중복 적용 불가",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01037002"
-  },
-  {
-   "id": "evt_pe01037002_110c1ba7_7",
-   "title": "LGE.COM 정수기 구독 · 다품목 구독 시 최대 20만P 증정",
-   "kind": "다품목",
-   "cats": [
-    "water_purifier"
-   ],
-   "max_krw": 200000,
-   "rate": null,
-   "end": "2026-12-31",
-   "condition": "행사 기간내 2대 구독 시 10만P, 3대 이상 20만P 추가 증정 / 동일 월 내 합산 다품목 혜택은 계약 상황에 따라 적용(예시 문구) / 일시불 포함 다품목은 중복 지급 불가로 제외",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01037002"
-  },
-  {
-   "id": "evt_pe01037002_110c1ba7_8",
-   "title": "LGE.COM 정수기 구독 · 다품목 구독 시 월 구독료 최대 5% 할인",
-   "kind": "다품목",
-   "cats": [
-    "water_purifier"
-   ],
-   "max_krw": null,
-   "rate": 5,
-   "end": "2026-12-31",
-   "condition": "가전 구독을 처음 하는 고객이 동시에 두 개 이상의 제품군을 구독 / 가전 구독 4년 이상 계약부터 결합할인 혜택 적용 / 6년 5%, 4~5년 3% 할인",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01037002"
-  },
-  {
-   "id": "evt_pe01037002_110c1ba7_9",
-   "title": "LGE.COM 정수기 구독 · 재구독 시 월 구독료 최대 5% 할인",
-   "kind": "다품목",
-   "cats": [
-    "water_purifier"
-   ],
-   "max_krw": null,
-   "rate": 5,
-   "end": "2026-12-31",
-   "condition": "구독 기간 만기한 고객(재구독) / 계약 만기 124일 전부터 만기 후 1년까지 재구독 할인 대상 / 6년 계약에 한해 최대 할인율 적용(계약기간 따라 차등 또는 미적용) / 월 요금 최대 5% 할인",
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01037002"
   },
   {
@@ -8574,97 +8817,6 @@
    "end": "상시",
    "condition": "멤버십 포인트를 제외한 실 결제금액이 30만원 이상인 주문 보유(단일 주문 내 실 결제금액, 소모품 제외) / 정수기 신규 구독 시 적용 / 최근 1년 이내 배송 완료된 주문만 대상으로 / 다른 할인 혜택과 중복 적용 안됨, 2개 이상 제품 동시 청약 시 정수기 가전 연계 할인이 적용되지 않음",
    "source_url": "https://www.lge.co.kr/care-solutions/rentalService-benefits"
-  },
-  {
-   "id": "lgb_11076007_2_item_subscription_max12",
-   "title": "2품목 이상 구독시 최대 12% 할인",
-   "kind": "다품목",
-   "cats": [],
-   "max_krw": null,
-   "rate": 12,
-   "end": "2026-12-31",
-   "condition": "2품목 이상 구독시",
-   "source_url": "https://bestshop.lge.co.kr/event/detail/EV11076007"
-  },
-  {
-   "id": "lgb_11076007_business_special_lgeappliance_subscripti",
-   "title": "LG전자 구독 · 가전 구독 특별혜택",
-   "kind": "조건부",
-   "cats": [],
-   "max_krw": null,
-   "rate": 15,
-   "end": "2026-12-31",
-   "condition": "오직 소상공인·사업자 대표님 전용 / 이벤트 기간 2026.10.15 ~ 2026.12.31",
-   "source_url": "https://bestshop.lge.co.kr/event/detail/EV11076007"
-  },
-  {
-   "id": "lgb_11076007_stand_dryer_15_discount",
-   "title": "스탠드정수기 15% 할인혜택",
-   "kind": "조건부",
-   "cats": [
-    "water_purifier"
-   ],
-   "max_krw": null,
-   "rate": 15,
-   "end": "2026-12-31",
-   "condition": "해당제품 구독시",
-   "source_url": "https://bestshop.lge.co.kr/event/detail/EV11076007"
-  },
-  {
-   "id": "lgb_11113000_holiday_winter_couponpack_bestshop",
-   "title": "베스트샵 · 홀리데이 윈터 쿠폰팩 이벤트",
-   "kind": "조건부",
-   "cats": [
-    "air_purifier",
-    "kimchi_refrigerator",
-    "refrigerator",
-    "washer",
-    "wash_tower",
-    "washer_dryer",
-    "styler",
-    "dishwasher",
-    "air_conditioner",
-    "water_purifier",
-    "cooktop",
-    "oven",
-    "microwave",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": 1040000,
-   "rate": null,
-   "end": "2026-12-16",
-   "condition": "LG전자 베스트샵에서 / 일반 구매/가전 구독 / 멤버십 포인트 혜택은 구독 제품 설치 완료 후 익월 내 적립",
-   "source_url": "https://bestshop.lge.co.kr/event/detail/EV11113000"
-  },
-  {
-   "id": "lgb_11132004_holiday_winter_couponpack_event",
-   "title": "베스트샵 · 홀리데이 윈터 쿠폰팩 이벤트",
-   "kind": "조건부",
-   "cats": [
-    "air_purifier",
-    "kimchi_refrigerator",
-    "refrigerator",
-    "washer",
-    "wash_tower",
-    "washer_dryer",
-    "styler",
-    "dishwasher",
-    "air_conditioner",
-    "water_purifier",
-    "cooktop",
-    "oven",
-    "microwave",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": 1040000,
-   "rate": null,
-   "end": "2026-12-17",
-   "condition": "LG전자 베스트샵 / 일반 구매 / 가전 구독 / 행사모델 구매/구독 / 2026.12.01 ~ 2026.12.17 오후 5시",
-   "source_url": "https://bestshop.lge.co.kr/event/detail/EV11132004"
   },
   {
    "id": "lgb_17f4f0_multiple_products",
@@ -8859,17 +9011,6 @@
    "source_url": "https://www.lge.co.kr/support/mobile-sw-update-SW20260827571002"
   },
   {
-   "id": "lgb_25b276_lgb_lgecom_repurchase_discount",
-   "title": "LGE.COM 재구독 할인(최대 5%)",
-   "kind": "조건부",
-   "cats": [],
-   "max_krw": null,
-   "rate": 5,
-   "end": "상시",
-   "condition": "월 요금 5% 할인 / 계약 만기 124일 전부터 만기 후 1년까지 재구독 할인 대상 / 정수기 재구독 할인 적용 시 결합 할인과 중복 적용 불가",
-   "source_url": "https://www.lge.co.kr/care-solutions/rentalService-benefits?rental-scrvice=cards"
-  },
-  {
    "id": "lgb_a059ee_shinhan_lgecom",
    "title": "LGE.COM · LGE.COM 신한카드",
    "kind": "조건부",
@@ -8952,34 +9093,6 @@
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01056015"
   },
   {
-   "id": "lgb_card_pe01056015_coupon_subscription_3pct",
-   "title": "연말결산 쿠폰팩 · 월 구독료 할인 쿠폰(전회차 3%)",
-   "kind": "조건부",
-   "cats": [
-    "dryer",
-    "wash_tower",
-    "air_purifier",
-    "kimchi_refrigerator",
-    "refrigerator",
-    "washer",
-    "washer_dryer",
-    "styler",
-    "dishwasher",
-    "air_conditioner",
-    "cooktop",
-    "oven",
-    "microwave",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": null,
-   "rate": 3,
-   "end": "2026-12-17",
-   "condition": "월 구독료 할인 쿠폰(전회차) / 전회차 3% / 12.17(목)까지 사용 가능 / LGE.COM 온라인 구독 신청 시에만 / 임직원, 복지몰 구독 시 적용되지 않음",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01056015"
-  },
-  {
    "id": "lgb_card_pe01056015_coupon_wedding",
    "title": "웨딩 인증 추가 할인 쿠폰 · 4% 할인율(장바구니에서 확인)",
    "kind": "조건부",
@@ -9036,63 +9149,6 @@
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01056015"
   },
   {
-   "id": "lgb_pe00385001_shinhan_bestshop_plus",
-   "title": "BESTSHOP · New LG전자 베스트샵 PLUS 신한카드",
-   "kind": "조건부",
-   "cats": [
-    "air_purifier",
-    "refrigerator",
-    "air_conditioner",
-    "dehumidifier",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": null,
-   "rate": 7,
-   "end": "상시",
-   "condition": "7% 결제일 할인 대상 카드",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00385001"
-  },
-  {
-   "id": "lgb_pe00385001_shinhan_lgecom",
-   "title": "LGE.COM · LGE.COM 신한카드",
-   "kind": "조건부",
-   "cats": [
-    "air_purifier",
-    "refrigerator",
-    "air_conditioner",
-    "dehumidifier",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": null,
-   "rate": 7,
-   "end": "상시",
-   "condition": "7% 결제일 할인 대상 카드 / 간편결제 이용 시 할인이 적용되지 않음 / 체크/법인/기프트카드 등 제외",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00385001"
-  },
-  {
-   "id": "lgb_pe00385001_woori_lge",
-   "title": "LGE.COM · LG전자 우리카드",
-   "kind": "조건부",
-   "cats": [
-    "air_purifier",
-    "refrigerator",
-    "air_conditioner",
-    "dehumidifier",
-    "vacuum",
-    "tv",
-    "portable_tv"
-   ],
-   "max_krw": null,
-   "rate": 7,
-   "end": "상시",
-   "condition": "7% 결제일 할인 대상 카드",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00385001"
-  },
-  {
    "id": "lgb_pe00725003_lgb_pe00725003_lgb_pe00725003_kakao_5per",
    "title": "LGE.COM · 카카오톡 채널 추가 5% 웰컴 할인 쿠폰",
    "kind": "조건부",
@@ -9107,19 +9163,6 @@
    "end": "상시",
    "condition": "카카오톡 채널 추가",
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00518001"
-  },
-  {
-   "id": "lgb_pe00554004_lgb_pe00554004_kakao_channel_coupon",
-   "title": "쿠폰 · 첫 구독 시 LGE.COM 멤버십 포인트 10만P 증정",
-   "kind": "조건부",
-   "cats": [
-    "refrigerator"
-   ],
-   "max_krw": 100000,
-   "rate": null,
-   "end": "상시",
-   "condition": "첫 구독 시",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00554004"
   },
   {
    "id": "lgb_pe00554004_lgb_pe00554004_lgb_pe00554004_welcome_me",
@@ -9199,21 +9242,6 @@
    "rate": null,
    "end": "2026-12-31",
    "condition": "LGE.COM에서 해당 제품 구매 후 제품 소개 페이지에서 27.1.15(금)까지 포토리뷰 작성 / 행사 기간 12.1(화) ~ 12.31(목) 구매 고객 / 포토리뷰 작성 기준 2027.1월 말까지 순차 지급 / 포토리뷰 이벤트는 회원 ID별 1회만 지급 / 본 행사는 LG전자 회원 대상 이벤트로 LG전자 회원가입/로그인 후 참여 / 제품 소개 페이지에서 27.1.15(금)까지 포토리뷰 작성 / 회원 ID별 1회만 지급",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00897002"
-  },
-  {
-   "id": "lgb_pe01015002_first_subscription_benefit",
-   "title": "첫구독 혜택 · 첫구독 10만P",
-   "kind": "조건부",
-   "cats": [
-    "washer",
-    "wash_tower",
-    "washer_dryer"
-   ],
-   "max_krw": 100000,
-   "rate": null,
-   "end": "상시",
-   "condition": "LGE.COM 신규회원으로 가입한 고객 대상",
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE00897002"
   },
   {
@@ -9403,17 +9431,17 @@
    "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01015002"
   },
   {
-   "id": "lgb_pe01033001_pe01033001_coupon_pack_100_3",
-   "title": "카카오톡 채널 추가 · 5% 웰컴 할인 쿠폰 증정",
-   "kind": "조건부",
+   "id": "lgb_pe01031002_b0",
+   "title": "구독/구매 · LG 퓨리케어 슬림맞춤 정수기(론칭 특별) 6개월 50% 할인",
+   "kind": "다품목",
    "cats": [
-    "kimchi_refrigerator"
+    "water_purifier"
    ],
    "max_krw": null,
-   "rate": 5,
+   "rate": 50,
    "end": "2026-12-31",
-   "condition": "카카오톡 채널 추가",
-   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01033001"
+   "condition": "행사 기간 12.1(화) ~ 12.31(목)",
+   "source_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01031002"
   },
   {
    "id": "lgb_pe01054003_pe01054003_photo_review_30k_points",
