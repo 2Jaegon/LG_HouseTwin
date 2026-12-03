@@ -1,7 +1,7 @@
 {
   "sku": "Z330MEEF11.AKOR",
-  "actual_glb_bytes": 1997212,
-  "asset_sha256": "848cb76a6f0ac014f82020770b75653832985fd4bbd846df2a86258d9e8ca87d",
+  "actual_glb_bytes": 3278288,
+  "asset_sha256": "baf9bb0f619f6d9c9bd1d840d72f2176d4e36b4ea78356210b2f7b7ebb56ab6d",
   "revision": "160",
   "closed_whd_mm": [
     666.0000085830688,
@@ -19,5 +19,5 @@
     0.000011444091796875
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

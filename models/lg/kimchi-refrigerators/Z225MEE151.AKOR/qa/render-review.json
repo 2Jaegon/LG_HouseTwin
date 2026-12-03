@@ -1,0 +1,45 @@
+{
+  "sku": "Z225MEE151.AKOR",
+  "source_glb": "web/Z225MEE151-interactive.glb",
+  "source_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "full_lid_framing": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "bd41bf2789d3c7659fd09f0cfc03699d4b09c37ce46b19cbd8bf272f8fd27479",
+      "source_glb_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "ea637c7eb2a9715eaa6155c9adfc0958b8aa205e83f6d6b954e298119a87fcd2",
+      "source_glb_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "82d9618a53b745972b31b4cbac4d6279293be596565033f8bd44be1382a98f99",
+      "source_glb_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "51ac74ce1ecde49613e731b70c2f01c0b76ba7ebf41cbdefcbc15a3bbaa75dc5",
+      "source_glb_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 9.596810790490906e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "de2f6112a5879e1996e2826d9cff10201945bf89c4692c3cbd37e10b579efbfd",
+      "source_glb_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 9.596810790490906e-05
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "sku": "Z386SVV281.AKOR",
-  "actual_glb_bytes": 1940744,
-  "asset_sha256": "8ade232d43cf5455640c49c272b99968477112b809377fce73f3dbfdc3e6971a",
+  "actual_glb_bytes": 4108436,
+  "asset_sha256": "1f0b9f3ffa533af15b32b5d343b4a964931829ff3cfc62ddf416b385a123723d",
   "revision": "160",
   "closed_whd_mm": [
     697.0000267028809,
@@ -19,5 +19,5 @@
     0.00002002716064453125
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

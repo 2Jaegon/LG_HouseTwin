@@ -1,0 +1,45 @@
+{
+  "sku": "K225MB131.AKOR",
+  "source_glb": "web/K225MB131-interactive.glb",
+  "source_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "full_lid_framing": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "cf9382217ae9c54fa95fa1ea292d5ad2790c4fb53152a07779bf475f12c51091",
+      "source_glb_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "b75cde6d9fdee3a0e9222807dd1558e2f5e74b7700027a0c9d64ef81785faa40",
+      "source_glb_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "96c3d5121cd601718bfb2077635d62038b2d53d9b2d8e965e92e01fe880f46ac",
+      "source_glb_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "7bc47441dfc35f759293901266763cee1968d7a448afadc34cc0de02687054ca",
+      "source_glb_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 9.57257648703802e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "1c629f65b9a729988c0dba8ed0e8662c0d53880caf017b369837f680edaf7066",
+      "source_glb_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 9.57257648703802e-05
+    }
+  ]
+}

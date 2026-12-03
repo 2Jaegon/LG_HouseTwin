@@ -1,0 +1,44 @@
+{
+  "sku": "Z386MEE241.AKOR",
+  "source_glb": "web/Z386MEE241-interactive.glb",
+  "source_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "f0c3ac0a5c9d06c242bfb2a30a22b3821ac1fc6882c96143dc2dba1cc06bea52",
+      "source_glb_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "4a2db0353c44a8e8b4d8229c96a82fc6f7965a50e94e4c28c2fb1da50a442493",
+      "source_glb_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "ffc306a1be8a8a4fdd9b555b94a39f50f97494a82dd7d6e4731cb18f6f75ebee",
+      "source_glb_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "9589b8161ec41c7665b5b708ad66bdaa89bf74952c75140606c5d4e312f7f3c4",
+      "source_glb_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 6.27813443454528e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "b8179013471d5cd6e671f8d6621d22cb0d84936c717434580bba0bbb49d91fca",
+      "source_glb_sha256": "95f5a835f94fd213edb764a8a02c336d887a64ecb35d0f93a3971736b08a4484",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 6.27813443454528e-05
+    }
+  ]
+}

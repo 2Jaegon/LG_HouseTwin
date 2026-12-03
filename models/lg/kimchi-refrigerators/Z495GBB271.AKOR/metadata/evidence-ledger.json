@@ -90,5 +90,10 @@
     "Z495GBB271.AKOR의 경첩/뚜껑 개폐 평면도 또는 실물 상면·측면 영상",
     "본체 측면 기준 문/손잡이 최대 돌출과 서랍 실제 인출·분리 범위",
     "설치 구성과 기준면이 연결된 장 실측치"
+  ],
+  "family_guide_reference": [],
+  "minor_scope_omissions": [
+    "microprint/graphics and optical/color calibration",
+    "separate small kimchi-container pack where listed; main supplied kimchi-container count retained"
   ]
 }

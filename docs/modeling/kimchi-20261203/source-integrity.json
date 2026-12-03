@@ -1,0 +1,487 @@
+{
+  "count": 80,
+  "models": 20,
+  "inputs_preserved": true,
+  "files": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "5d97a4e2212b94e83941021d8f2b428c41706760667ba52a7d54510a6efe8b9e",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "ce352cf5081d814fb90045959bcc712c9200303b3c9d2acf4b53d5aa174a7859",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "a523f655e2498e14e5dcd21a5744bded247626c7ff29e410db2daaf8eec90d5f",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "7a0339adcbf70c73ec23992efdab8475afe6fa32b112b8459229b0453e1fd738",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "5d97a4e2212b94e83941021d8f2b428c41706760667ba52a7d54510a6efe8b9e",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "ce352cf5081d814fb90045959bcc712c9200303b3c9d2acf4b53d5aa174a7859",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "a523f655e2498e14e5dcd21a5744bded247626c7ff29e410db2daaf8eec90d5f",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "7a0339adcbf70c73ec23992efdab8475afe6fa32b112b8459229b0453e1fd738",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "5d97a4e2212b94e83941021d8f2b428c41706760667ba52a7d54510a6efe8b9e",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "ce352cf5081d814fb90045959bcc712c9200303b3c9d2acf4b53d5aa174a7859",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "a523f655e2498e14e5dcd21a5744bded247626c7ff29e410db2daaf8eec90d5f",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "7a0339adcbf70c73ec23992efdab8475afe6fa32b112b8459229b0453e1fd738",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "49c2eb67401c08f5fce8528a4cc567cdae10b77710630a40074e5cd5b8f32964",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "b43b3a51576d51b14a54ab8ca3c9bf3ebcb928da6af85aadf0ac7d0ea4ed9fee",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "e94ae2f6cdbe0e4a0d37179502a0185e045dec3706ae86b2d681944578338889",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "8e932c3169c11b20d6b7fde650051af3ddbb7b3516bc38715f5ae8dc81889cc3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "49c2eb67401c08f5fce8528a4cc567cdae10b77710630a40074e5cd5b8f32964",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "b43b3a51576d51b14a54ab8ca3c9bf3ebcb928da6af85aadf0ac7d0ea4ed9fee",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "e94ae2f6cdbe0e4a0d37179502a0185e045dec3706ae86b2d681944578338889",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "8e932c3169c11b20d6b7fde650051af3ddbb7b3516bc38715f5ae8dc81889cc3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "49c2eb67401c08f5fce8528a4cc567cdae10b77710630a40074e5cd5b8f32964",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "b43b3a51576d51b14a54ab8ca3c9bf3ebcb928da6af85aadf0ac7d0ea4ed9fee",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "e94ae2f6cdbe0e4a0d37179502a0185e045dec3706ae86b2d681944578338889",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "8e932c3169c11b20d6b7fde650051af3ddbb7b3516bc38715f5ae8dc81889cc3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "49c2eb67401c08f5fce8528a4cc567cdae10b77710630a40074e5cd5b8f32964",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "b43b3a51576d51b14a54ab8ca3c9bf3ebcb928da6af85aadf0ac7d0ea4ed9fee",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "e94ae2f6cdbe0e4a0d37179502a0185e045dec3706ae86b2d681944578338889",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "8e932c3169c11b20d6b7fde650051af3ddbb7b3516bc38715f5ae8dc81889cc3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "49c2eb67401c08f5fce8528a4cc567cdae10b77710630a40074e5cd5b8f32964",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "b43b3a51576d51b14a54ab8ca3c9bf3ebcb928da6af85aadf0ac7d0ea4ed9fee",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "e94ae2f6cdbe0e4a0d37179502a0185e045dec3706ae86b2d681944578338889",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "8e932c3169c11b20d6b7fde650051af3ddbb7b3516bc38715f5ae8dc81889cc3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "working_copy": "source/baseline/Z386.f3d",
+      "sha256": "49c2eb67401c08f5fce8528a4cc567cdae10b77710630a40074e5cd5b8f32964",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "working_copy": "source/baseline/Z386.step",
+      "sha256": "b43b3a51576d51b14a54ab8ca3c9bf3ebcb928da6af85aadf0ac7d0ea4ed9fee",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "working_copy": "source/baseline/Z386.blend",
+      "sha256": "e94ae2f6cdbe0e4a0d37179502a0185e045dec3706ae86b2d681944578338889",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "working_copy": "source/baseline/Z386.glb",
+      "sha256": "8e932c3169c11b20d6b7fde650051af3ddbb7b3516bc38715f5ae8dc81889cc3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "working_copy": "source/baseline/Z330.f3d",
+      "sha256": "a6a8073e56a83aa6cf416c4caa7ba3ea3f20931cfa1f3dcf3b05f5dee52c7e8a",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "working_copy": "source/baseline/Z330.step",
+      "sha256": "213585da7090984379cec39a14d7e4759021cc845aa981ba22f81f1cff62cdb5",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "working_copy": "source/baseline/Z330.blend",
+      "sha256": "c0c31556915742dc364846d28fadcf571f53d578913f008ed9da4575111bffbb",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "working_copy": "source/baseline/Z330.glb",
+      "sha256": "bec070f7f779c0ec65cad84a444cbf7f7c91b41d4c43a1d7037e3d066840ca7b",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "working_copy": "source/baseline/Z495.f3d",
+      "sha256": "df5e122f21a8d214f22cdeffeed1b719f07ecab8246b2574e31514378d09a256",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "working_copy": "source/baseline/Z495.step",
+      "sha256": "9ea15b1565f67d4011bcb6f234fe7f46ae67cbf4e6e80f43363f368298a81653",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "working_copy": "source/baseline/Z495.blend",
+      "sha256": "a0dc5b0ec845f273af03c82861fc1aec43bec60375900bd4f76241fd50b9a3a3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "working_copy": "source/baseline/Z495.glb",
+      "sha256": "a1360e6b02d98534f447f8c0d5d01eff7befa4d6e963131730a6341330f9377b",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "working_copy": "source/baseline/K225.f3d",
+      "sha256": "4c4036eb734146a48c892d809aeae8b42c93b90488e108dbab788d5e121a8e3c",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "working_copy": "source/baseline/K225.step",
+      "sha256": "84dac3835d3a1531bf95fce9c3f84bae8bafec1056b5a44dfb70d7c1936d394b",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "working_copy": "source/baseline/K225.blend",
+      "sha256": "cdb2f922efcb804669219c62cff05e6d0fda775e0920b75708c22a4a5db78f67",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "working_copy": "source/baseline/K225.glb",
+      "sha256": "88220dc697473686a3ce8c1eca85fe137facd64aa61204b28b179e142ac421bf",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "working_copy": "source/baseline/K220.f3d",
+      "sha256": "65f905dc69014ae8cb7fd805ed46bfba87abe24e51fdbd945157cd862bc070d1",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "working_copy": "source/baseline/K220.step",
+      "sha256": "b589081acdb3b205783e12e004d1286c2be33bbd3dff903ccd237acaeb3118e0",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "working_copy": "source/baseline/K220.blend",
+      "sha256": "27803378bdb96725431b3d365ea2edb9808d81952c765a14267a3c7810ea62eb",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "working_copy": "source/baseline/K220.glb",
+      "sha256": "db835cb5f3a103e813110074ed4ee9cfa36486d349030a103b9608cd388e3a50",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "working_copy": "source/baseline/Z495.f3d",
+      "sha256": "df5e122f21a8d214f22cdeffeed1b719f07ecab8246b2574e31514378d09a256",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "working_copy": "source/baseline/Z495.step",
+      "sha256": "9ea15b1565f67d4011bcb6f234fe7f46ae67cbf4e6e80f43363f368298a81653",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "working_copy": "source/baseline/Z495.blend",
+      "sha256": "a0dc5b0ec845f273af03c82861fc1aec43bec60375900bd4f76241fd50b9a3a3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "working_copy": "source/baseline/Z495.glb",
+      "sha256": "a1360e6b02d98534f447f8c0d5d01eff7befa4d6e963131730a6341330f9377b",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "working_copy": "source/baseline/Z225.f3d",
+      "sha256": "74955945933a2e00517dcf4a17091a9b9af6b8aa2f910fd774b17f2691f13e2c",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "working_copy": "source/baseline/Z225.step",
+      "sha256": "104f36b26d8d8cf8c586333290a2985e1ebaf09a3ad31dbcce4658412fb47258",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "working_copy": "source/baseline/Z225.blend",
+      "sha256": "ef923fb155358de77e5fead9cacc3691a2b3c0b385a3cdd1b5475ebb986c8b09",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "working_copy": "source/baseline/Z225.glb",
+      "sha256": "effceeebd6be822b02993a068be4b340aed713fbf486415e8f8eb2875781f4f3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "working_copy": "source/baseline/Z484.f3d",
+      "sha256": "8d673a8606c33033c027d2103b37b835f588656cf009af1e9995f0819ab66ebc",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "working_copy": "source/baseline/Z484.step",
+      "sha256": "6b1705a053ddd5f2c15f28785789f1f4118cdbd218f0836f7b44c9c9d064d5d3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "working_copy": "source/baseline/Z484.blend",
+      "sha256": "dc36d25997ca12401fade78413b1dc3457ac5ae8d1b2834eb6cdd18ff7212405",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "working_copy": "source/baseline/Z484.glb",
+      "sha256": "52b2e4ec42a033b54fb466df82813d687a8784ddba8a5505f44af66235e7d202",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "working_copy": "source/baseline/Z135.f3d",
+      "sha256": "db03b816ba46b33bda400eb056223ed452d8c8387ff88107df6a4c0b41ecda2f",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "working_copy": "source/baseline/Z135.step",
+      "sha256": "1cfee5e6286eac4f4d86407910ba7322039c6604b98eb582cb54affe642c74b5",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "working_copy": "source/baseline/Z135.blend",
+      "sha256": "4473636a72355dd155503b18e0e1fc6f895e66a4b6b71069b8a2ab57fcc86c2a",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "working_copy": "source/baseline/Z135.glb",
+      "sha256": "cda3c52fc556f3abe31f079970f6073a3a796cc8bdfb2d611b843fa35f64c64d",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "working_copy": "source/baseline/K135.f3d",
+      "sha256": "eb13390da294d8fa3da5e4264d8b301b667916d11c529ff5dd0ac3860cb8f99c",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "working_copy": "source/baseline/K135.step",
+      "sha256": "448530c78d01ba4cf132e5703c20cccba41b372dc1f13610efc835ab3d2742b1",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "working_copy": "source/baseline/K135.blend",
+      "sha256": "cdee45ed1d3ff00b031e1610c3adaa4ed77efddd88bb88ee5b75e1dcc3bf7b3d",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "working_copy": "source/baseline/K135.glb",
+      "sha256": "cbd48944007f0ceba0dd70aca44c9e9f486c4c61a111be0f2159c15b00ca486b",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "working_copy": "source/baseline/Z484.f3d",
+      "sha256": "b32fc286d05f612383e4a13bce0000ba1af7d4726f4be40310b960c19ddd2576",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "working_copy": "source/baseline/Z484.step",
+      "sha256": "5d7932faa96f6ef98b33c5178bef9266c0a035d10cb846c6af336f27a6fc861a",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "working_copy": "source/baseline/Z484.blend",
+      "sha256": "6e252c8ddc7d98134a7fa5a21d035843788faa3ac203e1b37f45736d39d33911",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "working_copy": "source/baseline/Z484.glb",
+      "sha256": "c5fad25889984d709da0de698cb291158196d090e401728a2fdde0052e67bc5e",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "working_copy": "source/baseline/Z495.f3d",
+      "sha256": "df5e122f21a8d214f22cdeffeed1b719f07ecab8246b2574e31514378d09a256",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "working_copy": "source/baseline/Z495.step",
+      "sha256": "9ea15b1565f67d4011bcb6f234fe7f46ae67cbf4e6e80f43363f368298a81653",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "working_copy": "source/baseline/Z495.blend",
+      "sha256": "a0dc5b0ec845f273af03c82861fc1aec43bec60375900bd4f76241fd50b9a3a3",
+      "input_original_unchanged": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "working_copy": "source/baseline/Z495.glb",
+      "sha256": "a1360e6b02d98534f447f8c0d5d01eff7befa4d6e963131730a6341330f9377b",
+      "input_original_unchanged": true
+    }
+  ]
+}

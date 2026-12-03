@@ -2941,5 +2941,15 @@
   "asset": "web/K225MB131-interactive.glb",
   "asset_sha256": "ccd474621ebdf86b42874c34adbd00a96941a62fef1bb596fba380dfecbb39c6",
   "clip_count": 2,
-  "all_hidden_shapes_and_materials_estimated": true
+  "all_hidden_shapes_and_materials_estimated": true,
+  "visualization_profile_parameters": {
+    "compound_fitmax_profile": {
+      "inward_amplitude_mm": 12,
+      "forward_amplitude_mm": 18,
+      "source": "tools/modeling/kimchi/revise_blend.py sample()",
+      "status": "unverified_visualization_only",
+      "applied": false
+    },
+    "source_to_mesh_datum_verified": false
+  }
 }

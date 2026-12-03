@@ -1,0 +1,44 @@
+{
+  "sku": "Z386SVV281.AKOR",
+  "source_glb": "web/Z386SVV281-interactive.glb",
+  "source_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "2acc2ada50f5b2ed61ce5cec2bc641e7bf727cfcd7f445c08f022dbbfe6cbdd9",
+      "source_glb_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "6d05110ead8f9fc83042846a98b644cceba05ed15364bf2289ff63e4522733ad",
+      "source_glb_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "4c01085d1c363c7d25d7e6c80c42a7df8110a287e401b2ce838d075f0b2bdf0b",
+      "source_glb_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "e1a86ec4d8bfe9d82c6846601effcee3c2a3b872ef281be5a637d58a461a62d4",
+      "source_glb_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 7.099807564081573e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "a05af84dae5372898870ff4990447e83915993cb8caeedd6f987fb2a3212ef6e",
+      "source_glb_sha256": "345100c522a79a6c2ced52f76bf1f161b3c697e8a736da83550c6ba2dfa4abb3",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 7.099807564081573e-05
+    }
+  ]
+}

@@ -20,6 +20,22 @@
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
   "stage": "motion_revision",
+  "static_glbs": [
+    {
+      "state": "closed",
+      "sha256": "43e35b0c2c38d975db1890d64eff950977fe77800dd45cb465c3e3c67e472855",
+      "bytes": 4024856,
+      "meshes": 147,
+      "maximum_vertex_world_bounds_difference_mm": 0
+    },
+    {
+      "state": "open",
+      "sha256": "c22b48d7b01a9a56a4ff51662e750adb03b6e660dbcb221a915f9d22ac4db291",
+      "bytes": 4024980,
+      "meshes": 147,
+      "maximum_vertex_world_bounds_difference_mm": 0.00020470390960092288
+    }
+  ],
   "motion": {
     "independent_nodes": [
       "lid_1",

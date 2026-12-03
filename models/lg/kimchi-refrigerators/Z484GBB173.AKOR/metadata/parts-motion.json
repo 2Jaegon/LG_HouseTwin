@@ -6417,5 +6417,15 @@
   "asset": "web/Z484GBB173-interactive.glb",
   "asset_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
   "clip_count": 4,
-  "all_hidden_shapes_and_materials_estimated": true
+  "all_hidden_shapes_and_materials_estimated": true,
+  "visualization_profile_parameters": {
+    "compound_fitmax_profile": {
+      "inward_amplitude_mm": 12,
+      "forward_amplitude_mm": 18,
+      "source": "tools/modeling/kimchi/revise_blend.py sample()",
+      "status": "unverified_visualization_only",
+      "applied": true
+    },
+    "source_to_mesh_datum_verified": false
+  }
 }

@@ -2687,5 +2687,15 @@
   "asset": "web/K220S111-interactive.glb",
   "asset_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
   "clip_count": 2,
-  "all_hidden_shapes_and_materials_estimated": true
+  "all_hidden_shapes_and_materials_estimated": true,
+  "visualization_profile_parameters": {
+    "compound_fitmax_profile": {
+      "inward_amplitude_mm": 12,
+      "forward_amplitude_mm": 18,
+      "source": "tools/modeling/kimchi/revise_blend.py sample()",
+      "status": "unverified_visualization_only",
+      "applied": false
+    },
+    "source_to_mesh_datum_verified": false
+  }
 }

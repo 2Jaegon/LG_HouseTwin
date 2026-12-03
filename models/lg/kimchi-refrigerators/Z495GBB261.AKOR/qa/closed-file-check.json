@@ -1,0 +1,23 @@
+{
+  "sku": "Z495GBB261.AKOR",
+  "actual_glb_bytes": 5427884,
+  "asset_sha256": "cab95721df56a463ce3a52f32fd11658303e336b9b89701babea4541387a57cf",
+  "revision": "160",
+  "closed_whd_mm": [
+    835.0000083446503,
+    1860.0000739097595,
+    837.9999995231628
+  ],
+  "official_whd_mm": [
+    835,
+    1860,
+    838
+  ],
+  "dimension_error_mm": [
+    0.000008344650268554688,
+    0.00007390975952148438,
+    4.76837158203125e-7
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "final_closed_file_check"
+}

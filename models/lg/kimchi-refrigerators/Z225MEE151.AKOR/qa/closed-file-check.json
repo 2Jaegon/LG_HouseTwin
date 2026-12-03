@@ -1,7 +1,7 @@
 {
   "sku": "Z225MEE151.AKOR",
-  "actual_glb_bytes": 3044360,
-  "asset_sha256": "79073a14e511190c21d30d4f7bc023460c7f3de17e3adbfd25aa60211ab7ab1a",
+  "actual_glb_bytes": 4452128,
+  "asset_sha256": "da797e741d93995cbd382271d434b298886dc3e4b2e93ed07dcdd8db5195d969",
   "revision": "160",
   "closed_whd_mm": [
     920.0000166893005,
@@ -19,5 +19,5 @@
     0.0000152587890625
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

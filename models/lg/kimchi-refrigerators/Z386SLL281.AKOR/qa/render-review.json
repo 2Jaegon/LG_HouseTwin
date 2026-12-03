@@ -1,0 +1,44 @@
+{
+  "sku": "Z386SLL281.AKOR",
+  "source_glb": "web/Z386SLL281-interactive.glb",
+  "source_sha256": "fb73aa732b08c95bd4fd02aa64b308eac40b47b31a53dbc822a050ed466291e3",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "edaad0f3f163a3b7583cf2949add83ec246ed82162f205d292bdd41cc60ec127",
+      "source_glb_sha256": "fb73aa732b08c95bd4fd02aa64b308eac40b47b31a53dbc822a050ed466291e3",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "4e8356eadaa552519dfb5e281fabd4dd79258f858d80044e92b81795f5d709dc",
+      "source_glb_sha256": "fb73aa732b08c95bd4fd02aa64b308eac40b47b31a53dbc822a050ed466291e3",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "f89f0a82632132f4ff57e12c485f036f57261a43d0c1fd3f7a731f33c05a2115",
+      "source_glb_sha256": "fb73aa732b08c95bd4fd02aa64b308eac40b47b31a53dbc822a050ed466291e3",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "d22922c63a45df2649a31f7b201bcc80f2e784856b6aa181f16e10e9defe49fb",
+      "source_glb_sha256": "fb73aa732b08c95bd4fd02aa64b308eac40b47b31a53dbc822a050ed466291e3",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 7.099807564081573e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "a58d060cd5b2d33371edb839290ace261e6a9251f7141e7be866febc9cea6ffc",
+      "source_glb_sha256": "fb73aa732b08c95bd4fd02aa64b308eac40b47b31a53dbc822a050ed466291e3",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 7.099807564081573e-05
+    }
+  ]
+}

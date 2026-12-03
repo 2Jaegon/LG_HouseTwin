@@ -202,8 +202,10 @@
       "physical_installation": "needs_verification"
     }
   ],
-  "provenance": "Faithful transcription of final local browser tab13 DOM #batchResult (20/20) observed via CUA; explicit observed SHA256 list cross-checked against files. Not generated from Node tests alone.",
+  "provenance": "Actual downloaded JSON exported from the live r160 browser after20/20 batch and representative controls; raw export retained separately.",
   "automated_in_rendered_browser": true,
   "manual_UI_is_separate": true,
-  "errors_observed": []
+  "errors_observed": [],
+  "raw_export": "r160-browser-export.json",
+  "raw_export_sha256": "1dc3dfc654e52e4b5a394667191f13e14fcb5852d897b269e544f045b0e006eb"
 }

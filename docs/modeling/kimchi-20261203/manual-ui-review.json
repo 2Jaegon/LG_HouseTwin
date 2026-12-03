@@ -1,5 +1,5 @@
 {
-  "status": "manual_representative_review_in_progress",
+  "status": "manual_representative_review_complete",
   "browser_url": "http://127.0.0.1:8777/tools/modeling/kimchi/viewer/index.html",
   "completed": [
     {
@@ -72,13 +72,46 @@
       "official_upper_max_label": 133,
       "fitmax_profile_disabled": true,
       "rotate_reset_and_animated_close": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "left_lid_only_values": [
+        1,
+        0
+      ],
+      "both_lid_values": [
+        1,
+        1
+      ],
+      "maximum_label": "90deg temporary",
+      "accessories_toggled": true,
+      "B_closed": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "open_value": 1,
+      "quaternion": [
+        -0.70710688829422,
+        0,
+        0,
+        0.7071066498756409
+      ],
+      "rotation_and_placement_reset": true,
+      "animated_close_final_value": 0
     }
   ],
-  "pending": [
-    "K225MB131 two-lid manual UI check",
-    "K135LW123 one-lid manual UI check"
-  ],
+  "pending": [],
   "temporary_browser_control_timeout": true,
   "production_site_tested": false,
-  "physical_installation_approved": false
+  "physical_installation_approved": false,
+  "browser_control_timeout_recovered": true,
+  "console_errors_observed": [],
+  "raw_UI_event_export": "r160-browser-export.json",
+  "final_camera_check": {
+    "sku": "K225MB131.AKOR",
+    "full_open_lids_in_frame": true,
+    "source": "models/lg/kimchi-refrigerators/K225MB131.AKOR/qa/r160-open.png",
+    "sha256": "f9453c999e56f0a6b83ac8e3d5709f96011d1c0187250d3c0ffec640f7b57338",
+    "console_errors_observed": []
+  }
 }

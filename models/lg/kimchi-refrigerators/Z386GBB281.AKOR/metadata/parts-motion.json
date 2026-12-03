@@ -4654,5 +4654,15 @@
     "units": "mm",
     "up": "Z",
     "front": "-Y"
+  },
+  "visualization_profile_parameters": {
+    "compound_fitmax_profile": {
+      "inward_amplitude_mm": 12,
+      "forward_amplitude_mm": 18,
+      "source": "tools/modeling/kimchi/revise_blend.py sample()",
+      "status": "unverified_visualization_only",
+      "applied": true
+    },
+    "source_to_mesh_datum_verified": false
   }
 }

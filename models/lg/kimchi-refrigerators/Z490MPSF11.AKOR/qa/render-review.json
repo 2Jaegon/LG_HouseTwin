@@ -1,0 +1,44 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "source_glb": "web/Z490MPSF11-interactive.glb",
+  "source_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "1fbc694e925754eb9bad2b23853fb38098b9eb97dd91bc45cc67f4150a14d691",
+      "source_glb_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "0972d8bd7edb9e617637ac296ffe164f0239a70a085b11fd5c2c013966ad840e",
+      "source_glb_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "6c34bf3a554c2afeaedb0e951f1f04e3482f806caae453bc6b0f024b43fdc8da",
+      "source_glb_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "a371e25027b18f43671cefd3ac6677600424fbe25a3b5b29a7fc2a74b6f1f9eb",
+      "source_glb_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 7.544473656917461e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "b7b0e4350b86ede6f2aec35869a39fee9c3cfef0ca828f5f72ea0d2210980a11",
+      "source_glb_sha256": "b76f119f8829ef6a0b4a7ced09e88e249e15b2417f25722af02443899de62124",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 7.544473656917461e-05
+    }
+  ]
+}

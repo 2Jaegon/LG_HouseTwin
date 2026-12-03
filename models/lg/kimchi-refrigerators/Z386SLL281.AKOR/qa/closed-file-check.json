@@ -1,7 +1,7 @@
 {
   "sku": "Z386SLL281.AKOR",
-  "actual_glb_bytes": 1940744,
-  "asset_sha256": "9892c53cd940b6f50e8bb6c8d6d95215645d400ee6f9edc7da2a889a5737c190",
+  "actual_glb_bytes": 4108436,
+  "asset_sha256": "9f8816b39b79ceda53c2cd34866f192ed92261bf5c36f4e8007400b402988b26",
   "revision": "160",
   "closed_whd_mm": [
     697.0000267028809,
@@ -19,5 +19,5 @@
     0.00002002716064453125
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

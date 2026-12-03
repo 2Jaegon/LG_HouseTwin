@@ -1,0 +1,45 @@
+{
+  "sku": "K220S111.AKOR",
+  "source_glb": "web/K220S111-interactive.glb",
+  "source_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "full_lid_framing": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "2c499f32436593017fbf47fc38d1d9208ba1eb556a5ab3530439b2da7139ffa1",
+      "source_glb_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "c57ad5933e76459b5f5a3282614b91c366a4573ab6137a2d3e1a6aa5f7e291ee",
+      "source_glb_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "e6c1911211b0030208eb1dc349c203d59e9abffcde5fabcb0e98500c1b600ee5",
+      "source_glb_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 2.9802322387695312e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "ef39350726762d2f6f022532575929e1e5978c8f36e777b1a47b0c3845b6a368",
+      "source_glb_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 9.57257648703802e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "358041fad6f3ba5fb68fa10193dc64938051f6d0bc762ae9091cce5b46ad4377",
+      "source_glb_sha256": "36c3422fb1eb7fe1c5dcff1a696ec8271278f648d80d3b789302886845aadd42",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 9.57257648703802e-05
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "sku": "Z484GBB173.AKOR",
+  "source_glb": "web/Z484GBB173-interactive.glb",
+  "source_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+  "actual_fresh_GLB_import": true,
+  "original_controller_pose_replayed": true,
+  "images": [
+    {
+      "path": "qa/closed-front.png",
+      "sha256": "bd020526cf67ea7f056e376eb33427945b84268d4c40dd21148c363ae2225c73",
+      "source_glb_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-side.png",
+      "sha256": "32d8c1f6c79c980d11079e0d0e54cbc218be48ea292eca00ab6fd0414c41f5e8",
+      "source_glb_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/closed-threequarter.png",
+      "sha256": "d7aa1e98c7945ce80540fa94b998d7075a9816a0b7617745a456945995224ee0",
+      "source_glb_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+      "pose": "closed",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 1.4901161193847656e-05
+    },
+    {
+      "path": "qa/open-front.png",
+      "sha256": "a41b0554ba35811df6a08ea625efeb0ad85aabb08c5a07a4d9d74e1138384037",
+      "source_glb_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    },
+    {
+      "path": "qa/open-threequarter.png",
+      "sha256": "c75f15a770fa0f5baae1809642ca911a9908074d914151937e5b454d9af029ab",
+      "source_glb_sha256": "e0c1e4113e0b7757220989712c1a15665ecd690c156ceb30c01eba92fbf2bec1",
+      "pose": "open",
+      "Three_to_Blender_vertex_bounds_max_error_mm": 5.9604644775390625e-05
+    }
+  ]
+}

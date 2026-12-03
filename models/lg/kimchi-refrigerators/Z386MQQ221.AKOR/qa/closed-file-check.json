@@ -1,7 +1,7 @@
 {
   "sku": "Z386MQQ221.AKOR",
-  "actual_glb_bytes": 2189236,
-  "asset_sha256": "a251fbc778eeb7926ef15544ecff1ebd7cf3f413d78ed90da793f5c46baae365",
+  "actual_glb_bytes": 3483836,
+  "asset_sha256": "7f1e555cfa48167e5f7dc34e18664eadf36af524f1495b4d3cacbdb38ee63cf9",
   "revision": "160",
   "closed_whd_mm": [
     697.0000267028809,
@@ -19,5 +19,5 @@
     0.00002002716064453125
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

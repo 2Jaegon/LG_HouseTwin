@@ -1,7 +1,7 @@
 {
   "sku": "Z386MEE241.AKOR",
-  "actual_glb_bytes": 2189224,
-  "asset_sha256": "46d1e2a963d2180b30e3462be4e4a60044755f98c288fd8cae9716a4baafe5fc",
+  "actual_glb_bytes": 3924608,
+  "asset_sha256": "b7066c998a61c0c9c099bc892a99bf9ccfbad01a76b681ccb8f43d511d34e898",
   "revision": "160",
   "closed_whd_mm": [
     697.0000267028809,
@@ -19,5 +19,5 @@
     0.00002002716064453125
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

@@ -1,7 +1,7 @@
 {
   "sku": "K135LW123.AKOR",
-  "actual_glb_bytes": 2050472,
-  "asset_sha256": "7d348ff48d460d68f8e372b945f46da432725bebcc017f376cbb444e962933a9",
+  "actual_glb_bytes": 2889412,
+  "asset_sha256": "8733bc79b4e4513d5dba3b183f84cfb0e0b42397568540d4e437bbe06c07a085",
   "revision": "160",
   "closed_whd_mm": [
     666.0000085830688,
@@ -19,5 +19,5 @@
     0.000011444091796875
   ],
   "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
-  "stage": "closed_exterior_WIP"
+  "stage": "final_closed_file_check"
 }

@@ -1429,10 +1429,16 @@
     "selection": "docs/modeling/kimchi-20261203/selection.json",
     "next": "docs/modeling/kimchi-20261203/NEXT.md",
     "count": 20,
-    "status": "interior_GLB_r160_complete_native_CAD_and_final_photo_review_WIP",
+    "status": "final_photo_review_and_r160_complete_CAD_sync_ZIP_WIP",
     "production_deployed": false,
     "actual_r160_models": 20,
     "native_CAD_in_progress": true,
-    "zip_refresh_pending": true
+    "zip_refresh_pending": true,
+    "native_final_geometry_reviewed": 18,
+    "native_pending": [
+      "Z386SVV281.AKOR",
+      "Z386GBB281.AKOR"
+    ],
+    "visual_review": "docs/modeling/kimchi-20261203/visual-review-summary.json"
   }
 }

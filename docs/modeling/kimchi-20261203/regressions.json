@@ -22,6 +22,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "9f8816b39b79ceda53c2cd34866f192ed92261bf5c36f4e8007400b402988b26",
+          "bytes": 4108436,
+          "meshes": 227,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "50f67fb4278ea94ce4739b693a696b57c41892451fe4ef06f5ccf2c39fa8bee7",
+          "bytes": 4108560,
+          "meshes": 227,
+          "maximum_vertex_world_bounds_difference_mm": 0.00005601004715583002
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -158,6 +174,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "1f0b9f3ffa533af15b32b5d343b4a964931829ff3cfc62ddf416b385a123723d",
+          "bytes": 4108436,
+          "meshes": 227,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "d6b6ad100a4474c61f5eeedfc63fae0057d92156f49a1ef9859d67f52eeacfc4",
+          "bytes": 4108560,
+          "meshes": 227,
+          "maximum_vertex_world_bounds_difference_mm": 0.00005601004715583002
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -294,6 +326,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "79022e847cff2057ef1b0b9bd7f79da3bc6975079f6741ee5a8bc1a47211ec8f",
+          "bytes": 4108424,
+          "meshes": 227,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "48faf9c13bdf039f341074abd5369230354c77e06cf9c36d0eee8f3993809daa",
+          "bytes": 4108548,
+          "meshes": 227,
+          "maximum_vertex_world_bounds_difference_mm": 0.00005601004715583002
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -430,6 +478,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "6d1c460c29c5efc5dd59b22d0d51e7058c10a1977f38e7a470353f37ef41da7a",
+          "bytes": 3924812,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "8c2286296389e0c758f06911723eabc6e9756ddb5c6489401f92d60c085a1ee6",
+          "bytes": 3924940,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0.00005601004715583002
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -566,6 +630,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "7983bd0eefab22b7069a0bd78727b1bf821e539c385b918f47333819272d1805",
+          "bytes": 3483824,
+          "meshes": 147,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "235d2281b1e3fcdbfe86b706f6551e1b11829130841fc748e172fbe6a7c5d7cc",
+          "bytes": 3483944,
+          "meshes": 147,
+          "maximum_vertex_world_bounds_difference_mm": 0.00010796152860592656
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -702,6 +782,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "7f1e555cfa48167e5f7dc34e18664eadf36af524f1495b4d3cacbdb38ee63cf9",
+          "bytes": 3483836,
+          "meshes": 147,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "d88402bbf92c3069a0267f0e65027b487e63010fc179309c85d6a99cbb78fa12",
+          "bytes": 3483956,
+          "meshes": 147,
+          "maximum_vertex_world_bounds_difference_mm": 0.00010796152860592656
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -838,6 +934,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "f81c280b98e23dcd411a450d2864480eb43adeef4044fedd307886ca1f7b6988",
+          "bytes": 3924808,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "e3b4e9c9fc84f309f3a86f0f6d937941b77400cfa7b876bdbb16030be57af9f8",
+          "bytes": 3924928,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0.00010796152860592656
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -974,6 +1086,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "b7066c998a61c0c9c099bc892a99bf9ccfbad01a76b681ccb8f43d511d34e898",
+          "bytes": 3924608,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "5d94ea96fc841ecce301afe77cec722a97fcc7cd78afae862dd2df4c081ac03d",
+          "bytes": 3924728,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0.00010796152860592656
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1110,6 +1238,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "35c46735720edc55016350a836b1c4b9ffa024c4885bddb895d6292d541e2eeb",
+          "bytes": 3924808,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "2d7ff0e555df1f81795e64faa67ae435047ec38d66a8f72a8f6767f3f10ea9dd",
+          "bytes": 3924936,
+          "meshes": 187,
+          "maximum_vertex_world_bounds_difference_mm": 0.00005601004715583002
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1246,6 +1390,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "baf9bb0f619f6d9c9bd1d840d72f2176d4e36b4ea78356210b2f7b7ebb56ab6d",
+          "bytes": 3278288,
+          "meshes": 134,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "2043543c09a481e085323a5b474e462b34c2e15c041bc288c70c6a502bee7fc2",
+          "bytes": 3278420,
+          "meshes": 134,
+          "maximum_vertex_world_bounds_difference_mm": 0.00006244631178820015
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1342,6 +1502,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "c8321a25454e3f213eb477d1c18e9bfee91f45e7bf8dd0486993860a3201bc17",
+          "bytes": 4992416,
+          "meshes": 237,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "b15a62d08a4ce76d1f920771fda0158f4ce02f94cf43b176ebcda6c6cafab174",
+          "bytes": 4992604,
+          "meshes": 237,
+          "maximum_vertex_world_bounds_difference_mm": 0.00017763734627695982
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1398,6 +1574,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "43e35b0c2c38d975db1890d64eff950977fe77800dd45cb465c3e3c67e472855",
+          "bytes": 4024856,
+          "meshes": 147,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "c22b48d7b01a9a56a4ff51662e750adb03b6e660dbcb221a915f9d22ac4db291",
+          "bytes": 4024980,
+          "meshes": 147,
+          "maximum_vertex_world_bounds_difference_mm": 0.00020470390960092288
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "lid_1",
@@ -1452,6 +1644,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "2664d64c35e5fcf50039b39e1d0538642c6c0e8f88c7a0d87e978e0b82997c5a",
+          "bytes": 3908128,
+          "meshes": 137,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "d5b39ea2998f92390efa2d062ba7877f6e83a1fbb0cd9038cb03c95d7602a676",
+          "bytes": 3908252,
+          "meshes": 137,
+          "maximum_vertex_world_bounds_difference_mm": 0.00020470390960092288
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "lid_1",
@@ -1506,6 +1714,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "3fbca46fc07fff06b7376477d80fdf9d9f0e55aa6f7e27919464ec85563bd65c",
+          "bytes": 5851892,
+          "meshes": 317,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "7ba96a188cfebab0d104adc5fa723f356dabed01db2691060bdc46fdf82db3c4",
+          "bytes": 5852080,
+          "meshes": 317,
+          "maximum_vertex_world_bounds_difference_mm": 0.00017763734627695982
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1562,6 +1786,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "da797e741d93995cbd382271d434b298886dc3e4b2e93ed07dcdd8db5195d969",
+          "bytes": 4452128,
+          "meshes": 150,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "9613237f8868c0418482299c8789c07060291751e56c0068e01872b5fae964e5",
+          "bytes": 4452252,
+          "meshes": 150,
+          "maximum_vertex_world_bounds_difference_mm": 0.00021019986196080254
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "lid_1",
@@ -1616,6 +1856,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "4653fa342dc5897ed66d7e633f5ee19a23d0118cb2da964ee3254626fec0d1c1",
+          "bytes": 5360116,
+          "meshes": 293,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "09554ecee454ee36bd8ade5607fff6306e5e9c26d3cac7f82d225c514733dbb9",
+          "bytes": 5360340,
+          "meshes": 293,
+          "maximum_vertex_world_bounds_difference_mm": 0.00007129954093798574
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1672,6 +1928,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "182f5cc0582b3b93b43b58cb61f9edae92358c5da8db0e2806e9bc6d2e7a8a7a",
+          "bytes": 3581852,
+          "meshes": 97,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "4ea755cf8eae774d45fb5e9863d18137035652de023d02ba0af9c124b4f499fc",
+          "bytes": 3581896,
+          "meshes": 97,
+          "maximum_vertex_world_bounds_difference_mm": 0.00015809343989481306
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "lid_1"
@@ -1725,6 +1997,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "8733bc79b4e4513d5dba3b183f84cfb0e0b42397568540d4e437bbe06c07a085",
+          "bytes": 2889412,
+          "meshes": 95,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "61474245ac4c929b7d30437e2da25f22930cf6df4970d9d062b93f86ca10f376",
+          "bytes": 2889464,
+          "meshes": 95,
+          "maximum_vertex_world_bounds_difference_mm": 0.00012766732138125292
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "lid_1"
@@ -1778,6 +2066,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "e3816de8da2df790954795640d35b58848674ab88043e844b83364f791e2971c",
+          "bytes": 5578532,
+          "meshes": 293,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "fab11f88e477d74df3569e8a6eb25c941e6a7131bfec1e5471eee12b0a6567a5",
+          "bytes": 5578760,
+          "meshes": 293,
+          "maximum_vertex_world_bounds_difference_mm": 0.00007129954093798574
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",
@@ -1834,6 +2138,22 @@
       ],
       "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
       "stage": "motion_revision",
+      "static_glbs": [
+        {
+          "state": "closed",
+          "sha256": "cab95721df56a463ce3a52f32fd11658303e336b9b89701babea4541387a57cf",
+          "bytes": 5427884,
+          "meshes": 277,
+          "maximum_vertex_world_bounds_difference_mm": 0
+        },
+        {
+          "state": "open",
+          "sha256": "ea56e8f0ab5eb470209552e4db46f2458163b906a55a26517a699f4a79acaeaa",
+          "bytes": 5428072,
+          "meshes": 277,
+          "maximum_vertex_world_bounds_difference_mm": 0.00016850708939308845
+        }
+      ],
       "motion": {
         "independent_nodes": [
           "drawer_middle",

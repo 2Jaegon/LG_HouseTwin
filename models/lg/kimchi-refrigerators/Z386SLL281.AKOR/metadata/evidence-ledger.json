@@ -75,5 +75,29 @@
     "Z386SLL281.AKOR의 경첩/뚜껑 개폐 평면도 또는 실물 상면·측면 영상",
     "본체 측면 기준 문/손잡이 최대 돌출과 서랍 실제 인출·분리 범위",
     "설치 구성과 기준면이 연결된 장 실측치"
+  ],
+  "family_guide_reference": [
+    {
+      "source_category": "official_family_installation_guide",
+      "family": "Z386",
+      "files": [
+        "references/installation/Z386_01.png",
+        "references/installation/Z386_02.png",
+        "references/installation/Z386_03.png",
+        "references/installation/Z386_04.png"
+      ],
+      "illustrated_upper_angle_deg": 110,
+      "illustrated_door_thickness_mm": 66,
+      "illustrated_drawer_extension_mm": 400,
+      "illustrated_side_required_mm": 220,
+      "illustrated_forward_dimension_mm": 657,
+      "exact_SKU_full_path_application_confirmed": false,
+      "not_used_to_reverse_engineer_axis": true,
+      "not_registered_as_exact_SKU_removal_or_interference_rule": true
+    }
+  ],
+  "minor_scope_omissions": [
+    "microprint/graphics and optical/color calibration",
+    "separate small kimchi-container pack where listed; main supplied kimchi-container count retained"
   ]
 }

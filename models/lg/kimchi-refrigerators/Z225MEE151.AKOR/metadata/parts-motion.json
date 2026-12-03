@@ -2941,5 +2941,15 @@
   "asset": "web/Z225MEE151-interactive.glb",
   "asset_sha256": "643462619ecc90b3fd825c9004e7196c34bbd4be122f3100980c72ae900764d1",
   "clip_count": 2,
-  "all_hidden_shapes_and_materials_estimated": true
+  "all_hidden_shapes_and_materials_estimated": true,
+  "visualization_profile_parameters": {
+    "compound_fitmax_profile": {
+      "inward_amplitude_mm": 12,
+      "forward_amplitude_mm": 18,
+      "source": "tools/modeling/kimchi/revise_blend.py sample()",
+      "status": "unverified_visualization_only",
+      "applied": false
+    },
+    "source_to_mesh_datum_verified": false
+  }
 }

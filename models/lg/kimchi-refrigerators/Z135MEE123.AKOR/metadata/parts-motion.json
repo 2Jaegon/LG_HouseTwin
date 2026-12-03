@@ -1859,5 +1859,15 @@
   "asset": "web/Z135MEE123-interactive.glb",
   "asset_sha256": "c82e2f3dd1b38a24ca3892541e6b2c2362634a037b9dc0d123fcda759778e7e7",
   "clip_count": 1,
-  "all_hidden_shapes_and_materials_estimated": true
+  "all_hidden_shapes_and_materials_estimated": true,
+  "visualization_profile_parameters": {
+    "compound_fitmax_profile": {
+      "inward_amplitude_mm": 12,
+      "forward_amplitude_mm": 18,
+      "source": "tools/modeling/kimchi/revise_blend.py sample()",
+      "status": "unverified_visualization_only",
+      "applied": false
+    },
+    "source_to_mesh_datum_verified": false
+  }
 }
