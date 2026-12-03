@@ -1,0 +1,23 @@
+{
+  "sku": "Z386SVV261.AKOR",
+  "actual_glb_bytes": 2189236,
+  "asset_sha256": "c0c902a62027c6c98dceb9d217b6db8bd2a8696d00a9d9d4a0075d24232b802a",
+  "revision": "160",
+  "closed_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "dimension_error_mm": [
+    0.000026702880859375,
+    0.00001430511474609375,
+    0.00002002716064453125
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

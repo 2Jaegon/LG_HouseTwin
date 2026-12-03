@@ -1,0 +1,23 @@
+{
+  "sku": "Z403MEEF53.AKOR",
+  "actual_glb_bytes": 2619328,
+  "asset_sha256": "e0ea848f5e7eddd95194b1723f7a1926d540aae642d0d0083b777d96b1faf287",
+  "revision": "160",
+  "closed_whd_mm": [
+    750,
+    1786.9999408721924,
+    795.0000166893005
+  ],
+  "official_whd_mm": [
+    750,
+    1787,
+    795
+  ],
+  "dimension_error_mm": [
+    0,
+    0.0000591278076171875,
+    0.000016689300537109375
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

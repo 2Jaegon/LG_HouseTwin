@@ -1,0 +1,23 @@
+{
+  "sku": "Z386GBB221.AKOR",
+  "actual_glb_bytes": 2189224,
+  "asset_sha256": "a5bccf6c383357fde3a205e0ed93a35ad6ea77154a0fd78e5ecc20e43455ef5a",
+  "revision": "160",
+  "closed_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "dimension_error_mm": [
+    0.000026702880859375,
+    0.00001430511474609375,
+    0.00002002716064453125
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

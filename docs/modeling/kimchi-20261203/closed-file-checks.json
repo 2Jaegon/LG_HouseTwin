@@ -1,0 +1,466 @@
+{
+  "models": [
+    {
+      "sku": "Z386SLL281.AKOR",
+      "actual_glb_bytes": 1940744,
+      "asset_sha256": "9892c53cd940b6f50e8bb6c8d6d95215645d400ee6f9edc7da2a889a5737c190",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "actual_glb_bytes": 1940744,
+      "asset_sha256": "8ade232d43cf5455640c49c272b99968477112b809377fce73f3dbfdc3e6971a",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "actual_glb_bytes": 1940732,
+      "asset_sha256": "9186c471033a89b9e2940ca04471e1f251667b9904153da6c2fd8bb9128fc5c1",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "actual_glb_bytes": 2189240,
+      "asset_sha256": "d86919e2d9289043c24cc3c3c90ef23d0f86507b60af14c6a850c0a94c02de00",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "actual_glb_bytes": 2189224,
+      "asset_sha256": "a5bccf6c383357fde3a205e0ed93a35ad6ea77154a0fd78e5ecc20e43455ef5a",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "actual_glb_bytes": 2189236,
+      "asset_sha256": "a251fbc778eeb7926ef15544ecff1ebd7cf3f413d78ed90da793f5c46baae365",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "actual_glb_bytes": 2189236,
+      "asset_sha256": "c0c902a62027c6c98dceb9d217b6db8bd2a8696d00a9d9d4a0075d24232b802a",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "actual_glb_bytes": 2189224,
+      "asset_sha256": "46d1e2a963d2180b30e3462be4e4a60044755f98c288fd8cae9716a4baafe5fc",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "actual_glb_bytes": 2189236,
+      "asset_sha256": "91bcbe18a2664c7a7f296a23f526b0f04e754081e1b88925717092d948eb8f6a",
+      "revision": "160",
+      "closed_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "dimension_error_mm": [
+        0.000026702880859375,
+        0.00001430511474609375,
+        0.00002002716064453125
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "actual_glb_bytes": 1997212,
+      "asset_sha256": "848cb76a6f0ac014f82020770b75653832985fd4bbd846df2a86258d9e8ca87d",
+      "revision": "160",
+      "closed_whd_mm": [
+        666.0000085830688,
+        1786.9999408721924,
+        736.9999885559082
+      ],
+      "official_whd_mm": [
+        666,
+        1787,
+        737
+      ],
+      "dimension_error_mm": [
+        0.00000858306884765625,
+        0.0000591278076171875,
+        0.000011444091796875
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "actual_glb_bytes": 2619760,
+      "asset_sha256": "397efb5609baea8ca93164286b487e7407b78e509cb6cca19c88bb53b010e892",
+      "revision": "160",
+      "closed_whd_mm": [
+        834.9999785423279,
+        1794.9999570846558,
+        837.9999995231628
+      ],
+      "official_whd_mm": [
+        835,
+        1795,
+        838
+      ],
+      "dimension_error_mm": [
+        0.000021457672119140625,
+        0.00004291534423828125,
+        4.76837158203125e-7
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "actual_glb_bytes": 2632480,
+      "asset_sha256": "35c5415947c0ef3f8b046c48d40e4b7af8a7997aa9e29801e7bb583c4b6e3777",
+      "revision": "160",
+      "closed_whd_mm": [
+        920.0000166893005,
+        949.0000009536743,
+        690.9999847412109
+      ],
+      "official_whd_mm": [
+        920,
+        949,
+        691
+      ],
+      "dimension_error_mm": [
+        0.000016689300537109375,
+        9.5367431640625e-7,
+        0.0000152587890625
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "actual_glb_bytes": 2631592,
+      "asset_sha256": "65d5edfae48429fbbf39e12ebe92c32080f43b6eb3a092354c0e94bbb0900300",
+      "revision": "160",
+      "closed_whd_mm": [
+        920.0000166893005,
+        949.0000009536743,
+        690.9999847412109
+      ],
+      "official_whd_mm": [
+        920,
+        949,
+        691
+      ],
+      "dimension_error_mm": [
+        0.000016689300537109375,
+        9.5367431640625e-7,
+        0.0000152587890625
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "actual_glb_bytes": 2619784,
+      "asset_sha256": "6ea5085c565c3c4d738134d1697fb58366bec4d26537b56f4cdf325a4a5321c0",
+      "revision": "160",
+      "closed_whd_mm": [
+        834.9999785423279,
+        1860.0000143051147,
+        837.9999995231628
+      ],
+      "official_whd_mm": [
+        835,
+        1860,
+        838
+      ],
+      "dimension_error_mm": [
+        0.000021457672119140625,
+        0.00001430511474609375,
+        4.76837158203125e-7
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "actual_glb_bytes": 3044360,
+      "asset_sha256": "79073a14e511190c21d30d4f7bc023460c7f3de17e3adbfd25aa60211ab7ab1a",
+      "revision": "160",
+      "closed_whd_mm": [
+        920.0000166893005,
+        949.0000009536743,
+        690.9999847412109
+      ],
+      "official_whd_mm": [
+        920,
+        949,
+        691
+      ],
+      "dimension_error_mm": [
+        0.000016689300537109375,
+        9.5367431640625e-7,
+        0.0000152587890625
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "actual_glb_bytes": 2375132,
+      "asset_sha256": "a33c86f8fe228a9b0b618f2dc39f347a559ed310f9b24923733bfdbd793f705b",
+      "revision": "160",
+      "closed_whd_mm": [
+        834.9999785423279,
+        1860.0000143051147,
+        685.0000023841858
+      ],
+      "official_whd_mm": [
+        835,
+        1860,
+        685
+      ],
+      "dimension_error_mm": [
+        0.000021457672119140625,
+        0.00001430511474609375,
+        0.000002384185791015625
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "actual_glb_bytes": 2739668,
+      "asset_sha256": "d6c6dc6758c09dbd0aa74c75bbd3c4dbba47d62c585b2bf02b595127dcf86681",
+      "revision": "160",
+      "closed_whd_mm": [
+        666.0000085830688,
+        899.9999761581421,
+        611.9999885559082
+      ],
+      "official_whd_mm": [
+        666,
+        900,
+        612
+      ],
+      "dimension_error_mm": [
+        0.00000858306884765625,
+        0.00002384185791015625,
+        0.000011444091796875
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "actual_glb_bytes": 2050472,
+      "asset_sha256": "7d348ff48d460d68f8e372b945f46da432725bebcc017f376cbb444e962933a9",
+      "revision": "160",
+      "closed_whd_mm": [
+        666.0000085830688,
+        899.9999761581421,
+        611.9999885559082
+      ],
+      "official_whd_mm": [
+        666,
+        900,
+        612
+      ],
+      "dimension_error_mm": [
+        0.00000858306884765625,
+        0.00002384185791015625,
+        0.000011444091796875
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "actual_glb_bytes": 2593552,
+      "asset_sha256": "13601b978388b79e79976cb3b72510bc1648ef5172e7c827e8a6a7ccd8a7d07e",
+      "revision": "160",
+      "closed_whd_mm": [
+        834.9999785423279,
+        1860.0000143051147,
+        685.0000023841858
+      ],
+      "official_whd_mm": [
+        835,
+        1860,
+        685
+      ],
+      "dimension_error_mm": [
+        0.000021457672119140625,
+        0.00001430511474609375,
+        0.000002384185791015625
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    },
+    {
+      "sku": "Z403MEEF53.AKOR",
+      "actual_glb_bytes": 2619328,
+      "asset_sha256": "e0ea848f5e7eddd95194b1723f7a1926d540aae642d0d0083b777d96b1faf287",
+      "revision": "160",
+      "closed_whd_mm": [
+        750,
+        1786.9999408721924,
+        795.0000166893005
+      ],
+      "official_whd_mm": [
+        750,
+        1787,
+        795
+      ],
+      "dimension_error_mm": [
+        0,
+        0.0000591278076171875,
+        0.000016689300537109375
+      ],
+      "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+      "stage": "closed_exterior_WIP"
+    }
+  ],
+  "model_count": 20,
+  "physical_accuracy_percent": null
+}

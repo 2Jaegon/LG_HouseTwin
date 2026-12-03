@@ -1,0 +1,23 @@
+{
+  "sku": "K220S111.AKOR",
+  "actual_glb_bytes": 2631592,
+  "asset_sha256": "65d5edfae48429fbbf39e12ebe92c32080f43b6eb3a092354c0e94bbb0900300",
+  "revision": "160",
+  "closed_whd_mm": [
+    920.0000166893005,
+    949.0000009536743,
+    690.9999847412109
+  ],
+  "official_whd_mm": [
+    920,
+    949,
+    691
+  ],
+  "dimension_error_mm": [
+    0.000016689300537109375,
+    9.5367431640625e-7,
+    0.0000152587890625
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

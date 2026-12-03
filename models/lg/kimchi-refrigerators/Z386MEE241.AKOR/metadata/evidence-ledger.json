@@ -1,0 +1,79 @@
+{
+  "sku": "Z386MEE241.AKOR",
+  "checked": "2026-12-03",
+  "official_spec": {
+    "nominal_whd_mm": [
+      697,
+      1860,
+      696
+    ],
+    "product_type": "스탠드형 김치냉장고",
+    "installation_type": "fit_max",
+    "upper_max_deg": 108,
+    "kimchi_container_count": 6,
+    "source": "https://www.lge.co.kr/product/kimchi-refrigerators/z386mee241",
+    "local_file": "references/official-product.json"
+  },
+  "measured": [],
+  "related_model_reference": [],
+  "visualization_estimate": {
+    "nodes": {
+      "drawer_middle": {
+        "kind": "translation",
+        "axis": 1,
+        "sign": -1,
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "travel_mm": 368.88,
+        "official_travel_mm": null,
+        "software_limit_status": "temporary_visualization"
+      },
+      "drawer_lower": {
+        "kind": "translation",
+        "axis": 1,
+        "sign": -1,
+        "anchor_mm": [
+          0,
+          0,
+          0
+        ],
+        "travel_mm": 368.88,
+        "official_travel_mm": null,
+        "software_limit_status": "temporary_visualization"
+      },
+      "door_right": {
+        "kind": "rotation",
+        "axis": 2,
+        "sign": 1,
+        "anchor_mm": [
+          331.5,
+          -301.0,
+          902.0000048709169
+        ],
+        "max_deg": 108,
+        "official_max_deg": 108,
+        "software_limit_status": "official_upper_angle_only",
+        "path_status": "photo_reconstructed_unverified",
+        "compound_visualization": true
+      }
+    },
+    "all_interior_part_dimensions": true,
+    "materials_RGB_roughness_transmission": true,
+    "hidden_hinge_linkage": true
+  },
+  "limits": {
+    "physical_path_verified": false,
+    "installation_verdict": "needs_verification",
+    "required_use_angle": null,
+    "drawer_removal_clearance": null,
+    "tolerance_mm": null
+  },
+  "next_required_evidence": [
+    "Z386MEE241.AKOR의 경첩/뚜껑 개폐 평면도 또는 실물 상면·측면 영상",
+    "본체 측면 기준 문/손잡이 최대 돌출과 서랍 실제 인출·분리 범위",
+    "설치 구성과 기준면이 연결된 장 실측치"
+  ]
+}

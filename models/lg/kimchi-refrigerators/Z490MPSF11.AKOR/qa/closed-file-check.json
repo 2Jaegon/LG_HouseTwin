@@ -1,0 +1,23 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "actual_glb_bytes": 2619760,
+  "asset_sha256": "397efb5609baea8ca93164286b487e7407b78e509cb6cca19c88bb53b010e892",
+  "revision": "160",
+  "closed_whd_mm": [
+    834.9999785423279,
+    1794.9999570846558,
+    837.9999995231628
+  ],
+  "official_whd_mm": [
+    835,
+    1795,
+    838
+  ],
+  "dimension_error_mm": [
+    0.000021457672119140625,
+    0.00004291534423828125,
+    4.76837158203125e-7
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

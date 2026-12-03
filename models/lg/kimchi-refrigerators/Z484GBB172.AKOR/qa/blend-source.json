@@ -1,0 +1,21 @@
+{
+  "sku": "Z484GBB172.AKOR",
+  "actual_Blender_version": "5.3.0",
+  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z484GBB172.AKOR\\source\\baseline\\Z484.blend",
+  "saved": "source\\v1\\Z484GBB172-v1.blend",
+  "reopened": true,
+  "vertex_edit_revert": true,
+  "retained_original_objects": 22,
+  "new_parts": 0,
+  "actual_use": [
+    "material finishing",
+    "mesh continuation",
+    "closed exterior fit",
+    "separate part hierarchy",
+    "no animations yet",
+    "actual GLB export"
+  ],
+  "stage": "closed_exterior_WIP",
+  "source_sha256": "aa882350b08625e36ceb129abec3009acd2afce2f2762522d118c0e56e13c0f3",
+  "scene_meshes": 22
+}

@@ -1,0 +1,23 @@
+{
+  "sku": "Z484GBB172.AKOR",
+  "actual_glb_bytes": 2375132,
+  "asset_sha256": "a33c86f8fe228a9b0b618f2dc39f347a559ed310f9b24923733bfdbd793f705b",
+  "revision": "160",
+  "closed_whd_mm": [
+    834.9999785423279,
+    1860.0000143051147,
+    685.0000023841858
+  ],
+  "official_whd_mm": [
+    835,
+    1860,
+    685
+  ],
+  "dimension_error_mm": [
+    0.000021457672119140625,
+    0.00001430511474609375,
+    0.000002384185791015625
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

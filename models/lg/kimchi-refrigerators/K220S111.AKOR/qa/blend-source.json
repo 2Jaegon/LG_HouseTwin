@@ -1,0 +1,21 @@
+{
+  "sku": "K220S111.AKOR",
+  "actual_Blender_version": "5.3.0",
+  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\source\\baseline\\K220.blend",
+  "saved": "source\\v1\\K220S111-v1.blend",
+  "reopened": true,
+  "vertex_edit_revert": true,
+  "retained_original_objects": 19,
+  "new_parts": 0,
+  "actual_use": [
+    "material finishing",
+    "mesh continuation",
+    "closed exterior fit",
+    "separate part hierarchy",
+    "no animations yet",
+    "actual GLB export"
+  ],
+  "stage": "closed_exterior_WIP",
+  "source_sha256": "55343ae5ed1b0e2768f9d44f0ebee2a2b390ee4ad4b05548bde056b6212bccbf",
+  "scene_meshes": 19
+}

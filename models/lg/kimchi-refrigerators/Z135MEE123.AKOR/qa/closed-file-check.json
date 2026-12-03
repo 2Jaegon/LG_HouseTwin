@@ -1,0 +1,23 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "actual_glb_bytes": 2739668,
+  "asset_sha256": "d6c6dc6758c09dbd0aa74c75bbd3c4dbba47d62c585b2bf02b595127dcf86681",
+  "revision": "160",
+  "closed_whd_mm": [
+    666.0000085830688,
+    899.9999761581421,
+    611.9999885559082
+  ],
+  "official_whd_mm": [
+    666,
+    900,
+    612
+  ],
+  "dimension_error_mm": [
+    0.00000858306884765625,
+    0.00002384185791015625,
+    0.000011444091796875
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

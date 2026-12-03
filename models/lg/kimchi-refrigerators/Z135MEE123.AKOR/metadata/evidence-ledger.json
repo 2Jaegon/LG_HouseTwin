@@ -1,0 +1,52 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "checked": "2026-12-03",
+  "official_spec": {
+    "nominal_whd_mm": [
+      666,
+      900,
+      612
+    ],
+    "product_type": "뚜껑식 김치냉장고",
+    "installation_type": "freestanding",
+    "upper_max_deg": null,
+    "kimchi_container_count": 6,
+    "source": "https://www.lge.co.kr/product/kimchi-refrigerators/z135mee123",
+    "local_file": "references/official-product.json"
+  },
+  "measured": [],
+  "related_model_reference": [],
+  "visualization_estimate": {
+    "nodes": {
+      "lid_1": {
+        "kind": "rotation",
+        "axis": 0,
+        "sign": -1,
+        "anchor_mm": [
+          0.0,
+          294.0,
+          858.0000059604643
+        ],
+        "max_deg": 90,
+        "official_max_deg": null,
+        "software_limit_status": "temporary_visualization",
+        "travel_mm": null
+      }
+    },
+    "all_interior_part_dimensions": true,
+    "materials_RGB_roughness_transmission": true,
+    "hidden_hinge_linkage": true
+  },
+  "limits": {
+    "physical_path_verified": false,
+    "installation_verdict": "needs_verification",
+    "required_use_angle": null,
+    "drawer_removal_clearance": null,
+    "tolerance_mm": null
+  },
+  "next_required_evidence": [
+    "Z135MEE123.AKOR의 경첩/뚜껑 개폐 평면도 또는 실물 상면·측면 영상",
+    "본체 측면 기준 문/손잡이 최대 돌출과 서랍 실제 인출·분리 범위",
+    "설치 구성과 기준면이 연결된 장 실측치"
+  ]
+}

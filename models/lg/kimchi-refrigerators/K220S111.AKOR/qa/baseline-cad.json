@@ -1,0 +1,333 @@
+{
+  "sku": "K220S111.AKOR",
+  "source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\K220S111.AKOR\\source\\baseline\\K220.f3d",
+  "actual_Fusion_import": true,
+  "history": 145,
+  "parts": [
+    {
+      "id": "ChestCaseReused",
+      "lo": [
+        -458.0,
+        -340.50000000000006,
+        1.9999999999999996
+      ],
+      "hi": [
+        458.0,
+        340.4999999999999,
+        899.0
+      ]
+    },
+    {
+      "id": "ChestTopRim",
+      "lo": [
+        -459.5,
+        -345.0,
+        899.0
+      ],
+      "hi": [
+        459.5,
+        345.0,
+        904.0
+      ]
+    },
+    {
+      "id": "ChestLidSeal_0",
+      "lo": [
+        -459.0,
+        -344.5,
+        903.9999999999999
+      ],
+      "hi": [
+        -2.5,
+        344.5,
+        907.0
+      ]
+    },
+    {
+      "id": "ChestLid_0",
+      "lo": [
+        -460.0,
+        -345.5,
+        907.0
+      ],
+      "hi": [
+        -1.4999999999999858,
+        345.5,
+        948.9999999999999
+      ]
+    },
+    {
+      "id": "ChestGripShadow_0",
+      "lo": [
+        -439.0,
+        -336.99999999999994,
+        911.0
+      ],
+      "hi": [
+        -22.5,
+        -336.5,
+        921.0
+      ]
+    },
+    {
+      "id": "ChestLidSeal_1",
+      "lo": [
+        2.5,
+        -344.5,
+        903.9999999999999
+      ],
+      "hi": [
+        459.0,
+        344.5,
+        907.0
+      ]
+    },
+    {
+      "id": "ChestLid_1",
+      "lo": [
+        1.4999999999999858,
+        -345.5,
+        907.0
+      ],
+      "hi": [
+        460.0,
+        345.5,
+        948.9999999999999
+      ]
+    },
+    {
+      "id": "ChestGripShadow_1",
+      "lo": [
+        22.5,
+        -336.99999999999994,
+        911.0
+      ],
+      "hi": [
+        439.0,
+        -336.5,
+        921.0
+      ]
+    },
+    {
+      "id": "ChestFoot_-430_-315",
+      "lo": [
+        -442.0,
+        -327.5,
+        0.0
+      ],
+      "hi": [
+        -418.0,
+        -303.5,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestFoot_-430_315",
+      "lo": [
+        -442.0,
+        303.5,
+        0.0
+      ],
+      "hi": [
+        -418.0,
+        327.5,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestFoot_430_-315",
+      "lo": [
+        418.0,
+        -327.5,
+        0.0
+      ],
+      "hi": [
+        442.0,
+        -303.5,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestFoot_430_315",
+      "lo": [
+        418.0,
+        303.5,
+        0.0
+      ],
+      "hi": [
+        442.0,
+        327.5,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestControl",
+      "lo": [
+        -98.89999999999999,
+        -342.30000000000007,
+        799.0
+      ],
+      "hi": [
+        98.89999999999999,
+        -340.5,
+        835.0
+      ]
+    },
+    {
+      "id": "ChestControlMark_0",
+      "lo": [
+        -65.1,
+        -342.49999999999994,
+        816.3000000000001
+      ],
+      "hi": [
+        -59.1,
+        -342.29999999999995,
+        817.6999999999999
+      ]
+    },
+    {
+      "id": "ChestControlMark_1",
+      "lo": [
+        -38.76,
+        -342.49999999999994,
+        816.3000000000001
+      ],
+      "hi": [
+        -35.76,
+        -342.29999999999995,
+        817.6999999999999
+      ]
+    },
+    {
+      "id": "ChestControlMark_2",
+      "lo": [
+        -13.919999999999998,
+        -342.49999999999994,
+        816.3000000000001
+      ],
+      "hi": [
+        -10.920000000000002,
+        -342.29999999999995,
+        817.6999999999999
+      ]
+    },
+    {
+      "id": "ChestControlMark_3",
+      "lo": [
+        10.920000000000002,
+        -342.49999999999994,
+        816.3000000000001
+      ],
+      "hi": [
+        13.919999999999998,
+        -342.29999999999995,
+        817.6999999999999
+      ]
+    },
+    {
+      "id": "ChestControlMark_4",
+      "lo": [
+        35.76,
+        -342.49999999999994,
+        816.3000000000001
+      ],
+      "hi": [
+        38.76,
+        -342.29999999999995,
+        817.6999999999999
+      ]
+    },
+    {
+      "id": "ChestControlMark_5",
+      "lo": [
+        59.1,
+        -342.49999999999994,
+        816.3000000000001
+      ],
+      "hi": [
+        65.1,
+        -342.29999999999995,
+        817.6999999999999
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "donor_product_width",
+      "expression": "600 mm"
+    },
+    {
+      "name": "donor_product_height",
+      "expression": "1383 mm"
+    },
+    {
+      "name": "donor_product_depth",
+      "expression": "629 mm"
+    },
+    {
+      "name": "donor_edge_r",
+      "expression": "0.8 mm"
+    },
+    {
+      "name": "donor_foot_h",
+      "expression": "20 mm"
+    },
+    {
+      "name": "donor_door_t",
+      "expression": "52 mm"
+    },
+    {
+      "name": "donor_gasket_t",
+      "expression": "2 mm"
+    },
+    {
+      "name": "donor_hinge_h",
+      "expression": "72 mm"
+    },
+    {
+      "name": "donor_door_bottom",
+      "expression": "20 mm"
+    },
+    {
+      "name": "donor_rear_projection",
+      "expression": "30 mm"
+    },
+    {
+      "name": "donor_pocket_width",
+      "expression": "donor_product_width - 50 mm"
+    },
+    {
+      "name": "donor_pocket_height",
+      "expression": "30 mm"
+    },
+    {
+      "name": "donor_pocket_depth",
+      "expression": "22 mm"
+    },
+    {
+      "name": "donor_control_height",
+      "expression": "29 mm"
+    },
+    {
+      "name": "product_width",
+      "expression": "920 mm"
+    },
+    {
+      "name": "product_depth",
+      "expression": "691 mm"
+    },
+    {
+      "name": "product_height",
+      "expression": "949 mm"
+    },
+    {
+      "name": "control_offset_x",
+      "expression": "0 mm"
+    },
+    {
+      "name": "control_offset_z",
+      "expression": "0 mm"
+    }
+  ]
+}

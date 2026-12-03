@@ -1,0 +1,23 @@
+{
+  "sku": "Z386GQQ261.AKOR",
+  "actual_glb_bytes": 2189240,
+  "asset_sha256": "d86919e2d9289043c24cc3c3c90ef23d0f86507b60af14c6a850c0a94c02de00",
+  "revision": "160",
+  "closed_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "dimension_error_mm": [
+    0.000026702880859375,
+    0.00001430511474609375,
+    0.00002002716064453125
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}

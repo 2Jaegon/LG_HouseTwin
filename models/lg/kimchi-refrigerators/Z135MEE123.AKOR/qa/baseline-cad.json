@@ -1,0 +1,320 @@
+{
+  "sku": "Z135MEE123.AKOR",
+  "source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\Z135MEE123.AKOR\\source\\baseline\\Z135.f3d",
+  "actual_Fusion_import": true,
+  "history": 146,
+  "parts": [
+    {
+      "id": "ChestCaseReused",
+      "lo": [
+        -331.0,
+        -300.99999999999994,
+        2.0000000000000018
+      ],
+      "hi": [
+        331.0,
+        301.0,
+        850.0
+      ]
+    },
+    {
+      "id": "ChestTopRim",
+      "lo": [
+        -332.5,
+        -305.5,
+        850.0
+      ],
+      "hi": [
+        332.5,
+        305.5,
+        855.0
+      ]
+    },
+    {
+      "id": "ChestLidSeal_0",
+      "lo": [
+        -332.0,
+        -305.0,
+        855.0
+      ],
+      "hi": [
+        332.0,
+        305.0,
+        858.0000000000001
+      ]
+    },
+    {
+      "id": "ChestLid_0",
+      "lo": [
+        -332.9999999999999,
+        -305.40012,
+        858.0
+      ],
+      "hi": [
+        332.9999999999999,
+        306.00012000000004,
+        899.9999999999999
+      ]
+    },
+    {
+      "id": "ChestGripShadow_0",
+      "lo": [
+        -312.0,
+        -297.5,
+        862.0
+      ],
+      "hi": [
+        312.0,
+        -297.0,
+        872.0
+      ]
+    },
+    {
+      "id": "ChestFoot_-303_-276",
+      "lo": [
+        -315.0,
+        -288.0,
+        0.0
+      ],
+      "hi": [
+        -291.0,
+        -264.0,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestFoot_-303_276",
+      "lo": [
+        -315.0,
+        264.0,
+        0.0
+      ],
+      "hi": [
+        -291.0,
+        288.0,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestFoot_303_-276",
+      "lo": [
+        291.0,
+        -288.0,
+        0.0
+      ],
+      "hi": [
+        315.0,
+        -264.0,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestFoot_303_276",
+      "lo": [
+        291.0,
+        264.0,
+        0.0
+      ],
+      "hi": [
+        315.0,
+        288.0,
+        10.0
+      ]
+    },
+    {
+      "id": "ChestControl",
+      "lo": [
+        -50.000014935,
+        -302.79999999999995,
+        757.5016666666666
+      ],
+      "hi": [
+        50.000014935,
+        -301.0,
+        812.5017466666666
+      ]
+    },
+    {
+      "id": "ChestControlMark_0",
+      "lo": [
+        -33.490477215,
+        -303.0,
+        783.9322606666667
+      ],
+      "hi": [
+        -29.300239215,
+        -302.79999999999995,
+        786.0711526666665
+      ]
+    },
+    {
+      "id": "ChestControlMark_1",
+      "lo": [
+        -19.884774428999997,
+        -303.0,
+        783.9322606666667
+      ],
+      "hi": [
+        -17.789655429,
+        -302.79999999999995,
+        786.0711526666665
+      ]
+    },
+    {
+      "id": "ChestControlMark_2",
+      "lo": [
+        -7.326631143,
+        -303.0,
+        783.9322606666667
+      ],
+      "hi": [
+        -5.231512143,
+        -302.79999999999995,
+        786.0711526666665
+      ]
+    },
+    {
+      "id": "ChestControlMark_3",
+      "lo": [
+        5.231512143,
+        -303.0,
+        783.9322606666667
+      ],
+      "hi": [
+        7.326631143,
+        -302.79999999999995,
+        786.0711526666665
+      ]
+    },
+    {
+      "id": "ChestControlMark_4",
+      "lo": [
+        17.789655429,
+        -303.0,
+        783.9322606666667
+      ],
+      "hi": [
+        19.884774428999997,
+        -302.79999999999995,
+        786.0711526666665
+      ]
+    },
+    {
+      "id": "ChestControlMark_5",
+      "lo": [
+        29.300239215,
+        -303.0,
+        783.9322606666667
+      ],
+      "hi": [
+        33.490477215,
+        -302.79999999999995,
+        786.0711526666665
+      ]
+    },
+    {
+      "id": "ChestBeigeFront",
+      "lo": [
+        -331.0,
+        -302.0,
+        2.0000000000000284
+      ],
+      "hi": [
+        331.0,
+        -301.0,
+        850.0
+      ]
+    },
+    {
+      "id": "ChestHandleTrim_0",
+      "lo": [
+        -333.0,
+        -306.0,
+        858.0000000000001
+      ],
+      "hi": [
+        333.0,
+        -305.5,
+        870.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "donor_product_width",
+      "expression": "600 mm"
+    },
+    {
+      "name": "donor_product_height",
+      "expression": "1383 mm"
+    },
+    {
+      "name": "donor_product_depth",
+      "expression": "629 mm"
+    },
+    {
+      "name": "donor_edge_r",
+      "expression": "0.8 mm"
+    },
+    {
+      "name": "donor_foot_h",
+      "expression": "20 mm"
+    },
+    {
+      "name": "donor_door_t",
+      "expression": "52 mm"
+    },
+    {
+      "name": "donor_gasket_t",
+      "expression": "2 mm"
+    },
+    {
+      "name": "donor_hinge_h",
+      "expression": "72 mm"
+    },
+    {
+      "name": "donor_door_bottom",
+      "expression": "20 mm"
+    },
+    {
+      "name": "donor_rear_projection",
+      "expression": "30 mm"
+    },
+    {
+      "name": "donor_pocket_width",
+      "expression": "donor_product_width - 50 mm"
+    },
+    {
+      "name": "donor_pocket_height",
+      "expression": "30 mm"
+    },
+    {
+      "name": "donor_pocket_depth",
+      "expression": "22 mm"
+    },
+    {
+      "name": "donor_control_height",
+      "expression": "29 mm"
+    },
+    {
+      "name": "product_width",
+      "expression": "666 mm"
+    },
+    {
+      "name": "product_depth",
+      "expression": "612 mm"
+    },
+    {
+      "name": "product_height",
+      "expression": "900 mm"
+    },
+    {
+      "name": "control_offset_x",
+      "expression": "0 mm"
+    },
+    {
+      "name": "control_offset_z",
+      "expression": "0 mm"
+    }
+  ]
+}

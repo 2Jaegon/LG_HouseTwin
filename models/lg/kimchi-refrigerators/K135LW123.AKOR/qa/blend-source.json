@@ -1,0 +1,21 @@
+{
+  "sku": "K135LW123.AKOR",
+  "actual_Blender_version": "5.3.0",
+  "opened_preserved_source": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-kimchi-20261203\\models\\lg\\kimchi-refrigerators\\K135LW123.AKOR\\source\\baseline\\K135.blend",
+  "saved": "source\\v1\\K135LW123-v1.blend",
+  "reopened": true,
+  "vertex_edit_revert": true,
+  "retained_original_objects": 16,
+  "new_parts": 0,
+  "actual_use": [
+    "material finishing",
+    "mesh continuation",
+    "closed exterior fit",
+    "separate part hierarchy",
+    "no animations yet",
+    "actual GLB export"
+  ],
+  "stage": "closed_exterior_WIP",
+  "source_sha256": "8ddb1288e3518008f81954470887a684921addbb86f627baa591705fac29d8c5",
+  "scene_meshes": 16
+}

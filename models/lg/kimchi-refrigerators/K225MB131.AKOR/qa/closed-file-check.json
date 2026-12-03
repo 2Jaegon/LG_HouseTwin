@@ -1,0 +1,23 @@
+{
+  "sku": "K225MB131.AKOR",
+  "actual_glb_bytes": 2632480,
+  "asset_sha256": "35c5415947c0ef3f8b046c48d40e4b7af8a7997aa9e29801e7bb583c4b6e3777",
+  "revision": "160",
+  "closed_whd_mm": [
+    920.0000166893005,
+    949.0000009536743,
+    690.9999847412109
+  ],
+  "official_whd_mm": [
+    920,
+    949,
+    691
+  ],
+  "dimension_error_mm": [
+    0.000016689300537109375,
+    9.5367431640625e-7,
+    0.0000152587890625
+  ],
+  "geometry_scope": "same nominal outer-envelope datum; file check, not physical tolerance",
+  "stage": "closed_exterior_WIP"
+}
