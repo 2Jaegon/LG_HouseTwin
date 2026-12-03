@@ -44,9 +44,13 @@ def run(_context: str):
     VI = adsk.core.ValueInput
     P3 = adsk.core.Point3D.create
     off = P["official"]
+    VL = off.get("vesa_options_mm") or [off["vesa_mm"]]  # VESA 규격 목록 (보통 하나)
+    VPAT = VH.get("patterns") or [{"pitch_w": VH["pitch_w"], "pitch_h": VH["pitch_h"], "center_h_b": VH["center_h_b"]}]
     prm = [("body_w", B["w"], "사양표 스탠드 제외 폭"), ("body_h", B["h"], "사양표 스탠드 제외 높이"), ("body_d", B["d"], "사양표 스탠드 제외 깊이"),
-           ("vesa_w", off["vesa_mm"]["w"], "사양표 VESA"), ("vesa_h", off["vesa_mm"]["h"], "사양표 VESA"),
-           ("vesa_center_h", VH["center_h_b"], "사진 추정 m06")]
+           ("vesa_w", VL[0]["w"], "사양표 VESA"), ("vesa_h", VL[0]["h"], "사양표 VESA"),
+           ("vesa_center_h", VPAT[0]["center_h_b"], "사진 추정 m06")]
+    for i, (v, vp) in enumerate(zip(VL[1:], VPAT[1:])):  # 선택: VESA 규격이 둘 이상(115QNED90 1000×700·1000×500)
+        prm += [(f"vesa{i + 2}_w", v["w"], "설명서 VESA"), (f"vesa{i + 2}_h", v["h"], "설명서 VESA"), (f"vesa{i + 2}_center_h", vp["center_h_b"], "사진 추정 m06")]
     if INSTALL == "stand":
         prm += [("stand_w", off["stand_wd_mm"]["w"], "사양표 스탠드 폭"), ("stand_d", off["stand_wd_mm"]["d"], "사양표 스탠드 깊이"),
                 ("total_h", off["with_stand_mm"]["h"], "사양표 스탠드 포함 높이"), ("body_lift", lift, "포함 높이 - 제외 높이")]
@@ -201,17 +205,28 @@ def run(_context: str):
     plate = f.bodies.item(0)
     plate.name = "RearPlate"
     sk = xz_sketch(pc, "VesaHoles_sketch", PL["d"])
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            p = sk.modelToSketchSpace(P3(X(sx * VH["pitch_w"] / 2), Y(PL["d"]), Z(VH["center_h_b"] + sz * VH["pitch_h"] / 2)))
-            sk.sketchCurves.sketchCircles.addByCenterRadius(p, VH["dia"] / 2 * CM)
+    holes = []  # 규격이 여럿이면 겹치는 구멍은 한 번만 (115QNED90: 아래 줄 공유)
+    for vp in VPAT:
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                q = (round(sx * vp["pitch_w"] / 2, 3), round(vp["center_h_b"] + sz * vp["pitch_h"] / 2, 3))
+                if q not in holes:
+                    holes.append(q)
+    for qx, qh in holes:
+        p = sk.modelToSketchSpace(P3(X(qx), Y(PL["d"]), Z(qh)))
+        sk.sketchCurves.sketchCircles.addByCenterRadius(p, VH["dia"] / 2 * CM)
     sym_extrude(pc, all_profiles(sk), 2 * VH["depth"], CUT, "VesaHoles", [plate])
-    sk = xz_sketch(pc, "PortRecess_sketch", PL["d"])
-    px0 = max(PR["x0"], -pw + PL["x_center"] + 2.0)
-    rect_xz(sk, PL["d"], px0, PR["x1"], PR["h0"], PR["h1"])
-    sym_extrude(pc, sk.profiles.item(0), 2 * PR["depth"], CUT, "PortRecess", [plate])
+    PRS = [PR] + PR.get("more", [])  # 선택: 단자 홈이 여러 사각(115QNED90 ㄱ자)
+    pxs = []
+    for i, pr in enumerate(PRS):
+        sfx = "" if i == 0 else str(i + 1)
+        sk = xz_sketch(pc, f"PortRecess{sfx}_sketch", PL["d"])
+        pxs.append(max(pr["x0"], -pw + PL["x_center"] + 2.0))
+        rect_xz(sk, PL["d"], pxs[-1], pr["x1"], pr["h0"], pr["h1"])
+        sym_extrude(pc, sk.profiles.item(0), 2 * pr["depth"], CUT, f"PortRecess{sfx}", [plate])
     c_ = component("PortPanel")
-    box(c_, "PortPanel", px0 + 1, PR["x1"] - 1, PL["d"] - PR["depth"] - 1.0, PL["d"] - PR["depth"] + 0.4, PR["h0"] + 1, PR["h1"] - 1)
+    for i, (pr, px0) in enumerate(zip(PRS, pxs)):
+        box(c_, "PortPanel" + ("" if i == 0 else str(i + 1)), px0 + 1, pr["x1"] - 1, PL["d"] - pr["depth"] - 1.0, PL["d"] - pr["depth"] + 0.4, pr["h0"] + 1, pr["h1"] - 1)
 
     # 아래 띠: 앞(edge_d) 전체 폭 → 뒤(d) 양끝이 end_taper_w 만큼 들어간 사각 로프트 + 다리 덮개 홈 (선택: bottom_band 가 없으면 띠·다리 덮개 없음, 86MRGB83)
     if BD:

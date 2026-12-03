@@ -154,8 +154,8 @@
   },
   {
    "path": "integration/install_check.py",
-   "bytes": 5158,
-   "sha256": "6dc2b3b9d8752cd1d8f48dcfefdf2dd343e2a1529cf0e6f57c543474939132c8",
+   "bytes": 5211,
+   "sha256": "23e3f281bf278dadc8a9bb0a232a730572d8991edf7573d5811388a397d79efd",
    "note": "설치 판정 참고 구현 (Python)"
   }
  ],

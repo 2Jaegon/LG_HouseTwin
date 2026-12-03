@@ -44,7 +44,7 @@ def evaluate(rules, site, config=None):
             items.append(("확인 필요", "거치대: 현장 값 없음"))
         elif b == rules["bracket"]["included"].split()[0]:
             items.append(("적합 후보", f"거치대 {b} (포함품)"))
-        elif (site.get("bracket_vesa_w"), site.get("bracket_vesa_h")) == (v["w"]["value"], v["h"]["value"]):
+        elif (site.get("bracket_vesa_w"), site.get("bracket_vesa_h")) in [(v["w"]["value"], v["h"]["value"])] + [(o["w"], o["h"]) for o in v.get("options", [])]:
             items.append(("확인 필요", f"다른 거치대 {b}: VESA 는 맞으나 벽과 거리·하중은 공식 확인 필요"))
         else:
             items.append(("부적합", f"다른 거치대 {b}: VESA {site.get('bracket_vesa_w')}×{site.get('bracket_vesa_h')} ≠ {v['w']['value']}×{v['h']['value']}"))

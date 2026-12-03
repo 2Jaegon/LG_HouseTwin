@@ -1,0 +1,644 @@
+{
+ "115QNED90-stand": {
+  "file": "115QNED90-stand.glb",
+  "bytes": 82496,
+  "sha256": "4dee4533e3c04213dec1e545e3228e53938f40eb6efea89a9e8b334125233ea6",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "115QNED90BS.AKRQ"
+  ],
+  "materials": [
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.3049873113632202,
+     0.3049873113632202,
+     0.3277781009674072,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "115QNED90BS.AKRQ__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "stand_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1282.5,
+      61.0,
+      45.16
+     ],
+     "max": [
+      1282.5,
+      76.4,
+      45.96
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1282.5,
+      61.0,
+      -2.34
+     ],
+     "max": [
+      1282.5,
+      1524.0,
+      45.66
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1282.5,
+      61.0,
+      -4.34
+     ],
+     "max": [
+      1282.5,
+      1524.0,
+      -1.84
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -39.7,
+      55.0,
+      16.76
+     ],
+     "max": [
+      39.7,
+      61.5,
+      43.46
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "115QNED90BS.AKRQ__logo",
+      "variant_mappings": [
+       {
+        "material": "115QNED90BS.AKRQ__logo",
+        "variants": [
+         "115QNED90BS.AKRQ"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      1245.3,
+      64.7,
+      46.01
+     ],
+     "max": [
+      1275.3,
+      72.7,
+      46.01
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1207.0,
+      290.0,
+      -5.34
+     ],
+     "max": [
+      -908.0,
+      625.0,
+      -3.94
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1280.5,
+      61.0,
+      -12.94
+     ],
+     "max": [
+      1280.5,
+      1522.0,
+      5.66
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1280.5,
+      76.4,
+      -2.34
+     ],
+     "max": [
+      1280.5,
+      1522.0,
+      45.66
+     ]
+    }
+   },
+   {
+    "name": "Stand",
+    "primitives": [
+     {
+      "material": "stand_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -940.0,
+      0,
+      -232.5
+     ],
+     "max": [
+      940.0,
+      248.0,
+      232.5
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -1.2825,
+    0,
+    -0.2325
+   ],
+   "max": [
+    1.2825,
+    1.524,
+    0.2325
+   ]
+  },
+  "size_mm": {
+   "x_w": 2565.0,
+   "y_h": 1524.0,
+   "z_d": 465.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "115QNED90BS.AKRQ"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "115QNED90BS.AKRQ": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "115QNED90BS.AKRQ": [
+     "115QNED90BS.AKRQ__logo"
+    ]
+   }
+  }
+ },
+ "115QNED90-wall": {
+  "file": "115QNED90-wall.glb",
+  "bytes": 60364,
+  "sha256": "d0bb9d2047ddb23f4795de3834e8fe749f275a1e2862dd644bf351de17362e5c",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "115QNED90BW.AKRQ"
+  ],
+  "materials": [
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.3049873113632202,
+     0.3049873113632202,
+     0.3277781009674072,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "115QNED90BW.AKRQ__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1282.5,
+      6.0,
+      28.65
+     ],
+     "max": [
+      1282.5,
+      21.4,
+      29.45
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1282.5,
+      6.0,
+      -18.85
+     ],
+     "max": [
+      1282.5,
+      1469.0,
+      29.15
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1282.5,
+      6.0,
+      -20.85
+     ],
+     "max": [
+      1282.5,
+      1469.0,
+      -18.35
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -39.7,
+      0,
+      0.25
+     ],
+     "max": [
+      39.7,
+      6.5,
+      26.95
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "115QNED90BW.AKRQ__logo",
+      "variant_mappings": [
+       {
+        "material": "115QNED90BW.AKRQ__logo",
+        "variants": [
+         "115QNED90BW.AKRQ"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      1245.3,
+      9.7,
+      29.5
+     ],
+     "max": [
+      1275.3,
+      17.7,
+      29.5
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1207.0,
+      235.0,
+      -21.85
+     ],
+     "max": [
+      -908.0,
+      570.0,
+      -20.45
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1280.5,
+      6.0,
+      -29.45
+     ],
+     "max": [
+      1280.5,
+      1467.0,
+      -10.85
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -1280.5,
+      21.4,
+      -18.85
+     ],
+     "max": [
+      1280.5,
+      1467.0,
+      29.15
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -1.2825,
+    0,
+    -0.02945
+   ],
+   "max": [
+    1.2825,
+    1.469,
+    0.0295
+   ]
+  },
+  "size_mm": {
+   "x_w": 2565.0,
+   "y_h": 1469.0,
+   "z_d": 58.95
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "115QNED90BW.AKRQ"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "115QNED90BW.AKRQ": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "115QNED90BW.AKRQ": [
+     "115QNED90BW.AKRQ__logo"
+    ]
+   }
+  }
+ }
+}

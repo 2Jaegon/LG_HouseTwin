@@ -213,7 +213,7 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
         t = wp.split()[0] + (", 벽밀착" if "(벽밀착 벽걸이" in wp else ", 벽밀착 여부 미확인")
         if t not in wparts:
             wparts.append(t)
-    vesa = joined([f"{F.size(o['size'])['official']['vesa_mm']['w']}×{F.size(o['size'])['official']['vesa_mm']['h']}" for o in F.outputs])
+    vesa = joined([chr(183).join(f"{v['w']}×{v['h']}" for v in (F.size(o['size'])['official'].get('vesa_options_mm') or [F.size(o['size'])['official']['vesa_mm']])) for o in F.outputs])  # 규격 여럿이면 1000×700·1000×500
     ex_s = next((o["skus"][0] for o in stand_outs), None)
     ex_w = next((o["skus"][-1] for o in wall_outs), None)
     m3 = lambda b: "×".join(f"{b[k] / 1000:.3f}" for k in ("w", "h", "d"))  # noqa: E731
@@ -236,6 +236,8 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
     stand_rule_md = " 스탠드형은 천장·옆벽 10 cm, 뒷벽 10 cm(“모델별로 상이할 수 있습니다”), 가구 가장자리에 걸치지 않기." if stand_outs else ""
     parts = MAT['parts'] if isinstance(MAT.get('parts'), dict) else {}
     body_mats = sorted({m for k, m in parts.items() if stand_outs or k != 'Stand'})
+    # 나사 규격이 설명서에 있는 그룹(115QNED90 M8)은 '공식 자료에 없는 값' 목록에서 뺀다 (그룹 1~5 글은 같음)
+    null_md = ("" if all(F.size(o['size'])['vesa_holes'].get('screw') for o in F.outputs) else "VESA 나사 규격, ") + "벽 돌출 깊이, 벽걸이 주변 간격 숫자"
     tests = []
     if stand_outs:
         tests.append(f"샘플 집 거실 가구 위에 스탠드형(예: {ex_s})을 놓고 크기 {m3(bbox_mm(F.output_of(ex_s)))} m, 다리만 가구 윗면에 닿는지, 화면이 방 쪽(+Z)인지 봅니다.")
@@ -281,7 +283,7 @@ LG TV 형상 그룹 `{FID}` 의 웹용 GLB 와 메타데이터입니다. 웹개�
 
 ## 4. 설치 규칙 연결
 - `metadata/installation/<SKU>.json`: 사양표 치수·무게·VESA {vesa}, 설명서(쪽 번호 포함) 문구.{stand_rule_md}{wall_rule_md}
-- 공식 자료에 없는 값은 `value: null` + `reason` (VESA 나사 규격, 벽 돌출 깊이, 벽걸이 주변 간격 숫자). 추정값으로 채우지 마세요. VESA 구멍 높이는 사진 추정으로 표시했습니다.
+- 공식 자료에 없는 값은 `value: null` + `reason` ({null_md}). 추정값으로 채우지 마세요. VESA 구멍 높이는 사진 추정으로 표시했습니다.
 - 판정 참고 구현: `integration/install_check.py` (`evaluate(rules, site, config)`). 결과는 **'적합 후보'가 최고**입니다. 시험 결과는 `qa/installation-tests.json`.
 
 ## 5. 테스트 방법

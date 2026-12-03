@@ -58,7 +58,13 @@ def dims():
                      ("높이 H (스탠드 제외)", off["without_stand_mm"]["h"], fa[5] - fa[2], ga[4] - ga[1]),
                      ("깊이 D (스탠드 제외, GLB 는 로고 데칼 0.05 포함)", off["without_stand_mm"]["d"], fa[4] - fa[1], ga[5] - ga[2]),
                      ("깊이 D (로고 데칼 뺀 몸체)", off["without_stand_mm"]["d"], fbd[4] - fbd[1], gbd[5] - gbd[2])]
-        rows += [("VESA 가로 간격", off["vesa_mm"]["w"], vw, None), ("VESA 세로 간격", off["vesa_mm"]["h"], vhh, None)]
+        VL = off.get("vesa_options_mm") or [off["vesa_mm"]]
+        if len(VL) == 1:
+            rows += [("VESA 가로 간격", VL[0]["w"], vw, None), ("VESA 세로 간격", VL[0]["h"], vhh, None)]
+        else:  # 선택: VESA 규격 여럿(115QNED90) — 규격마다 세로 간격이 맞는 구멍 줄이 있는지
+            ys = sorted({p[1] for p in vh})
+            span = lambda h: next((round(b - a, 3) for a in ys for b in ys if abs(b - a - h) < 0.01), vhh)  # noqa: E731
+            rows += [("VESA 가로 간격", VL[0]["w"], vw, None)] + [(f"VESA 세로 간격 ({v['w']}×{v['h']})", v["h"], span(v["h"]), None) for v in VL]
         out[oid] = [{"item": n, "official_mm": o, "fusion_mm": round(f, 3), "glb_mm": None if g is None else round(g, 3),
                      "dev_fusion_mm": round(f - o, 3), "dev_glb_mm": None if g is None else round(g - o, 3), "source": src} for n, o, f, g in rows]
     allrows = [r for v in out.values() for r in v]
@@ -95,6 +101,12 @@ def geometry_checks():
                         "vesa_holes_glb_mm": [[x, y, back] for x, y in sorted(vh)],
                         "vesa_pattern_pass": sorted({abs(x) for x, _ in vh}) == [P["official"]["vesa_mm"]["w"] / 2] and round(max(y for _, y in vh) - min(y for _, y in vh), 3) == P["official"]["vesa_mm"]["h"],
                         "vesa_center_h_mm": round(sum(y for _, y in vh) / 4, 3), "vesa_center_h_status": "사진 추정 (공식 도면 없음)"}
+            VL = P["official"].get("vesa_options_mm")
+            if VL and len(VL) > 1:  # 선택: VESA 규격 여럿 — 규격마다 네 구멍이 다 있는지
+                hs = {(round(abs(x), 2), round(y, 2)) for x, y in vh}
+                pats = P["vesa_holes"]["patterns"]
+                res[oid]["vesa_pattern_pass"] = all((round(v["w"] / 2, 2), round(p["center_h_b"] + s * v["h"] / 2, 2)) in hs for v, p in zip(VL, pats) for s in (-1, 1))
+                res[oid]["vesa_center_h_mm"] = {f"{v['w']}x{v['h']}": p["center_h_b"] for v, p in zip(VL, pats)}
     return res
 
 
@@ -126,6 +138,8 @@ def install_tests():
                      ("벽 재질 석고보드", {"wall_material": "gypsum_board"}, "확인 필요"), ("벽 재질 값 누락", {"wall_material": None}, "확인 필요"),
                      (f"다른 거치대 VESA {vw}×{vh}", {"bracket": f"OTHER-{vw}", "bracket_vesa_w": vw, "bracket_vesa_h": vh}, "확인 필요"),
                      (f"다른 거치대 VESA {vw + 100}×{vh + 100}", {"bracket": f"OTHER-{vw + 100}", "bracket_vesa_w": vw + 100, "bracket_vesa_h": vh + 100}, "부적합"),
+                     *[(f"다른 거치대 VESA {o['w']}×{o['h']} (설명서 둘째 이후 규격)", {"bracket": f"OTHER-{o['w']}x{o['h']}", "bracket_vesa_w": o["w"], "bracket_vesa_h": o["h"]}, "확인 필요")
+                       for o in rules["vesa"].get("options", [])[1:]],
                      ("벽 폭 = TV 폭 (왼쪽 0)", {"wall_w": tw, "tv_x_from_left": 0}, "적합 후보"), ("벽 폭 = TV 폭 -1", {"wall_w": tw - 1, "tv_x_from_left": 0}, "부적합"),
                      ("TV 위끝 = 벽 위끝", {"mount_bottom": wh - th}, "적합 후보"), ("TV 위끝 = 벽 위끝 +1", {"mount_bottom": wh - th + 1}, "부적합"),
                      ("벽 크기 값 누락", {"wall_w": None}, "확인 필요")]

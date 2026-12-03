@@ -57,7 +57,7 @@ for L, t in ((key, (0, 0, 0.5)), (rim, (0, 0, 0.5))):
 world.cycles_visibility.glossy = False
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -2.5, 0.6), rotation=(-1.5707963, 0, 0))
 refl = bpy.context.active_object
-refl.scale = (2.0, 4, 1)
+refl.scale = (2.0 if P["body"]["w"] <= 2000 else P["body"]["w"] / 1000 + 0.2, 4, 1)  # 반사판 폭 2 m, 화면이 그보다 넓으면(115QNED90 2.565 m) 화면 폭 + 0.2 m (그룹 1~5 는 2 m 그대로)
 rm = bpy.data.materials.new("qa_reflector")
 rm.use_nodes = True
 nt = rm.node_tree

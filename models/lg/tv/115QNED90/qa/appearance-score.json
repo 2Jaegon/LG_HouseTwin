@@ -1,0 +1,126 @@
+{
+ "rubric": {
+  "front": 25,
+  "side_section": 25,
+  "back": 20,
+  "stand_mount": 15,
+  "color_logo": 15
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 배율 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 사진과 같은 px/mm 정사영(정면·옆·뒤)과 맞춘 원근(사선)으로 렌더 (tools/modeling/tv/blender_render_qa.py)",
+ "silhouette_xor_percent": {
+  "115QNED90BS-front": 0.4,
+  "115QNED90BS-side": 0.6,
+  "115QNED90BS-back": 0.4,
+  "115QNED90BS-oblique": 1.0,
+  "115QNED90BW-front": 0.6,
+  "115QNED90BW-side": 17.4,
+  "115QNED90BW-back": 0.6,
+  "115QNED90BW-oblique": 1.4
+ },
+ "skus": {
+  "115QNED90BS": {
+   "photos": {
+    "front": "115QNED90BK large-m04.jpg",
+    "side": "115QNED90BK large-m05.jpg",
+    "back": "115QNED90BK large-m06.jpg",
+    "oblique": "115QNED90BK large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/115QNED90BS-front.png",
+    "qa/renders/115QNED90BS-side.png",
+    "qa/renders/115QNED90BS-back.png",
+    "qa/renders/115QNED90BS-oblique.png",
+    "qa/renders/115QNED90BS-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/115QNED90BS-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/115QNED90BS-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/115QNED90BS-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/115QNED90BS-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": null,
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 2565×1524(1469) 사양표·m02 치수 그림과 같고 같은 배율 사진과 실루엣 차이 0.4~0.6%. 테두리 2 mm·턱 15.4 mm·아래 가운데 조각·다리 x ±900~940 일치. 턱이 화면보다 조금 더 밝게 보임 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 평평한 몸체 58.9, 판형 다리(발판 465×14.5, 뒤로 오르는 팔, 몸체 뒤 받침 기둥 h 246)가 사진과 일치(스탠드형 실루엣 차이 0.6%). 위 끝 3.5 mm 얇은 턱(21.8) 생략, 옆면 회색 금속이 사진은 뒤 끝까지인데 z_s 48 까지만 (-2)"
+    },
+    "back": {
+     "score": 16,
+     "max": 20,
+     "reason": "VESA 구멍 6개(1000×700·1000×500, 아래 줄 공유), ㄱ자 단자부, 다리 받침 기둥 자리가 사진과 일치(뒤 실루엣 차이 0.4~0.6%). 위·아래 통풍 구멍 줄 2개, 위 줄 바깥 구멍 2개, 왼쪽 아래 작은 사각, 라벨 없음 (-4)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 판형 다리 폭 39.8·발판 깊이 465·바닥~몸체 55 가 사진·사양표와 일치. 사양표 높이 두 단계 중 높은 단계(1554)는 만들지 않음, 받침 기둥 폭이 사진(약 31)보다 넓음 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 반사 기울기·뒷면 밝기는 그룹 1 재질값과 비슷(뒷면 렌더 79 / 사진 69). 'LG QNED' 자리·크기 일치하지만 글꼴 근사. 옆면 회색 금속이 렌더 104 / 사진 146 로 어둡고, 사선 구도 왼쪽 화면 반사 띠가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "115QNED90BW": {
+   "photos": {
+    "front": "115QNED90BK large-m04.jpg",
+    "side": "115QNED90BK large-m05.jpg",
+    "back": "115QNED90BK large-m06.jpg",
+    "oblique": "115QNED90BK large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/115QNED90BW-front.png",
+    "qa/renders/115QNED90BW-side.png",
+    "qa/renders/115QNED90BW-back.png",
+    "qa/renders/115QNED90BW-oblique.png",
+    "qa/renders/115QNED90BW-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/115QNED90BW-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/115QNED90BW-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/115QNED90BW-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/115QNED90BW-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name 115QNED90BK). 몸체만 비교, 옆 구도 실루엣 차이 17.4% 는 사진의 다리 때문",
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 2565×1524(1469) 사양표·m02 치수 그림과 같고 같은 배율 사진과 실루엣 차이 0.4~0.6%. 테두리 2 mm·턱 15.4 mm·아래 가운데 조각·다리 x ±900~940 일치. 턱이 화면보다 조금 더 밝게 보임 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 평평한 몸체 58.9, 판형 다리(발판 465×14.5, 뒤로 오르는 팔, 몸체 뒤 받침 기둥 h 246)가 사진과 일치(스탠드형 실루엣 차이 0.6%). 위 끝 3.5 mm 얇은 턱(21.8) 생략, 옆면 회색 금속이 사진은 뒤 끝까지인데 z_s 48 까지만 (-2)"
+    },
+    "back": {
+     "score": 16,
+     "max": 20,
+     "reason": "VESA 구멍 6개(1000×700·1000×500, 아래 줄 공유), ㄱ자 단자부, 다리 받침 기둥 자리가 사진과 일치(뒤 실루엣 차이 0.4~0.6%). 위·아래 통풍 구멍 줄 2개, 위 줄 바깥 구멍 2개, 왼쪽 아래 작은 사각, 라벨 없음 (-4)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "벽걸이형: 거치대 WB26GEA 는 공식 치수가 없어 넣지 않았고(벽밀착 여부 확인 못 함), 비교 사진이 스탠드형 페이지 것이라 거치대 모습은 비교 못 함 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 반사 기울기·뒷면 밝기는 그룹 1 재질값과 비슷(뒷면 렌더 79 / 사진 69). 'LG QNED' 자리·크기 일치하지만 글꼴 근사. 옆면 회색 금속이 렌더 104 / 사진 146 로 어둡고, 사선 구도 왼쪽 화면 반사 띠가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}
