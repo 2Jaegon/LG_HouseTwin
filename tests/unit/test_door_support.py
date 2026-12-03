@@ -31,12 +31,15 @@ def test_문_노드_찾기는_손잡이·씰·장식은_빼고_문짝만():
 def test_웹_컨트롤러_목록은_handoff_js에서_읽는다():
     makers = ds.rig_makers((ROOT / "apps/web/js/rigs/handoff.js").read_text(encoding="utf-8"))
     assert {"G646GBB021", "A202S", "DUE6BGE", "DUE6BGL2E", "T876MEE1H1"} <= makers
-    assert len(makers) == 48  # 냉장고 25 · 냉동고 2(A202S·A202W) · 식기세척기 21
+    assert len(makers) >= 48  # 냉장고 25 · 냉동고 2(A202S·A202W) · 식기세척기 21 (+ 뒤에 붙는 모델)
 
 
-def test_전체_표_웹_개폐_확인은_48개():
+def test_전체_표_웹_개폐_확인은_rig와_컨트롤러가_둘_다_있는_모델():
     rows = ds.build_rows()
-    web = [r for r in rows if r["status"] == "웹 개폐 확인"]
-    assert len(web) == 48
+    web = {r["sku"] for r in rows if r["status"] == "웹 개폐 확인"}
+    makers = ds.rig_makers((ROOT / "apps/web/js/rigs/handoff.js").read_text(encoding="utf-8"))
+    assert web == {r["sku"] for r in rows if r["rig"]} & makers
+    assert len(web) >= 48
     assert {r["status"] for r in rows} <= set(ds.STATUSES)
     assert all(r["needs"] for r in rows if r["status"] not in ("웹 개폐 확인", "해당 없음"))
+

@@ -47,7 +47,9 @@ export function rigParts(spec) {
     const stops = [{ key: "closed", value: 0 }];
     if (spec.auto_dry_deg != null) stops.push({ key: "auto", value: Number(spec.auto_dry_deg) });
     stops.push({ key: "mid", value: max / 2 }, { key: "full", value: max });
-    return { id, kind: "door", label: partLabel(id), max, official: officialDeg != null, officialDeg, stops };
+    // DoorHinge는 식기세척기(래크·자동문열림이 있는 아래로 여는 문)와 세탁기·건조기(옆으로 여는 문)가 같이 쓴다
+    const label = id === "DoorHinge" && spec.rack_unlock_deg == null && spec.auto_dry_deg == null ? "문" : partLabel(id);
+    return { id, kind: "door", label, max, official: officialDeg != null, officialDeg, stops };
   });
   // 서랍이 붙은 문: 사양의 parent_door, 없으면 이름(위·아래, 왼쪽·오른쪽)으로, 문이 하나면 그 문. 앞으로 빼는 서랍은 문 없음
   const doorOf = (id, d) => {

@@ -159,3 +159,10 @@ test("컨트롤러가 거부해도 화면이 멈추지 않는다", () => {
   assert.doesNotThrow(() => r.set("door_upper_left", 110));
   assert.doesNotThrow(() => r.update(0.1));
 });
+
+test("세탁기·건조기처럼 옆으로 여는 DoorHinge 하나짜리는 '문', 자동문열림 없음", () => {
+  const w = rigParts({ hinges: { DoorHinge: { max_deg: 115 } } });
+  assert.equal(w.length, 1);
+  assert.equal(w[0].label, "문");
+  assert.deepEqual(w[0].stops.map((s) => [s.key, s.value]), [["closed", 0], ["mid", 57.5], ["full", 115]]);
+});
