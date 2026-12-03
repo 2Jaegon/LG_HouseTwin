@@ -3,6 +3,8 @@
 - **상태 (2026-12-03):** 대상 20개 SKU 선정과 형상 그룹 6개 정리 완료. 3D 모델·파이프라인은 아직 없다. 설명서·사진은 `_local/lge/tv/` 에 저장해 두었다.
 - **다음 그룹:** 1번 `LCD-STD-75` (표준 LCD 몸체 75형, SKU 5개). 받아 둔 파일은 아래 '저장해 둔 파일' 참고.
 
+> **인계 메모 (그룹 1 진행 중, 2026-12-03):** `tools/modeling/tv/` 파이프라인과 `models/lg/tv/LCD-STD-75/` GLB 2개·QA(치수 편차 0.05 mm, 설치 시험 통과, 외관 91) 커밋 완료. 남은 것: 웹 검수(`qa/web-check.json`), `package` 단계(package_family.py 작성·ZIP), integration 문서, targets/progress/NEXT 완료 처리. 다시 만들기: `python tools/modeling/tv/run_family.py LCD-STD-75 <단계>`.
+
 ## 선정 규칙 (2026-12-03 조회)
 lge.co.kr TV 목록의 설치타입 필터(벽걸이형 150개·스탠드형 151개) × 정렬(최신순·판매량순 = 구매 많은순) 4개 목록에서 각각 상위 5개 SKU. 겹침 0건이라 20개. 경계(제외한 것)와 상위 10 목록은 `targets.json` `selection_rule`.
 
