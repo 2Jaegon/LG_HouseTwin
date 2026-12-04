@@ -7,6 +7,7 @@
 3. 눈금에 닿는 벽은 그 숫자 자리에 그대로 둔다(10 mm 안). 눈금 사이 벽은 그림 비율로 늘이거나 줄인다.
 4. 벽이 끊긴 자리는 문·창이 된다 (창 선이 지나가면 창, 아니면 문). 열리는 호가 있으면 창 선이 지나가도 문이고,
    다른 벽에 바로 붙은 문도 호로 찾는다. 나란한 두 벽의 같은 자리 창은 발코니 창이다 (worker/plan_doors.py).
+5. 욕조·변기·세면대 기호를 찾아 mm 상자로 남긴다 (worker/plan_symbols.py). 여러 짝 문 뒤 얕은 칸은 붙박이장 상자.
 """
 from __future__ import annotations
 
@@ -17,9 +18,10 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_doors import balcony, door_swing, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_doors import balcony, closet_back, door_swing, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
-from worker.plan_room import PlanOpening, PlanRead, PlanWall
+from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
+from worker.plan_symbols import drop_counter_lines, find_counters, find_symbols
 from worker.plan_ticks import PxChain, find_chains, house_box
 
 FIT_TOL = 0.03       # 예상 눈금 자리에서 줄 길이의 이만큼 안에 있는 후보만 고른다
@@ -324,6 +326,7 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     if sx and sy and abs(sx - sy) / max(sx, sy) > SCALE_DRIFT:
         warn.append(f"도면 가로·세로 축척이 서로 달라요 ({sx:.1f}, {sy:.1f} mm/px). 그림이 늘어났을 수 있어요")
     sx, sy = sx or sy, sy or sx
+    walls = drop_counter_lines(walls, find_counters(img, walls, (sx + sy) / 2))  # 주방 상판 테두리·기호 선은 벽이 아니다
     box = house_box(walls)
     ax, ay = _Axis(kx, sx), _Axis(ky, sy)
     walls = _split_conflicts(walls, ax, ay)
@@ -351,6 +354,8 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     ext = _exterior(walls)
     out: list[PlanWall] = []
     openings: list[PlanOpening] = []
+    closets: list[PlanSymbol] = []
+    mmpx = (sx + sy) / 2
     for w, m in zip(walls, pos_mm):
         a, b = end_mm(w, w.a), end_mm(w, w.b)
         exterior = w.thick >= ext
@@ -361,15 +366,22 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
         for g0, g1, glazed in w.gaps:
             s, e = conv.free(g0), conv.free(g1)
             width = e - s
-            if glazed and not is_door(ink, w, g0, g1, (sx + sy) / 2):
+            back = None
+            if glazed and not is_door(ink, w, g0, g1, mmpx):
                 kind = "window" if exterior or width < SLIDING_MIN_MM else "sliding_door"
+                back = closet_back(ink, w, g0, g1, walls, mmpx)
             else:
                 kind = "door"
+            if back is not None:  # 붙박이장 문: 뒤 칸을 수납장 상자로 (벽 면 사이, 끊긴 자리 폭)
+                side = 1 if back.pos > w.pos else -1
+                c0, c1 = sorted((w.pos + side * w.thick / 2, back.pos - side * back.thick / 2))
+                (bx0, bx1), (by0, by1) = ((g0, g1), (c0, c1)) if w.horiz else ((c0, c1), (g0, g1))
+                closets.append(PlanSymbol(kind="closet", x1=ax.free(bx0), y1=ay.free(by0), x2=ax.free(bx1), y2=ay.free(by1)))
             how = door_swing(ink, w, g0, g1, (sx + sy) / 2) if kind == "door" else None
             swing = {}
             if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
                 swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
-            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, **swing))
+            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None, **swing))
     xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
     outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)
     for i in outer:
@@ -378,5 +390,8 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
         kind = "window" if openings[i].width_mm < SLIDING_MIN_MM else "sliding_door"
         openings[i] = openings[i].model_copy(update={"type": kind})
     out = _jogs(out)
-    plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True)
+    # 욕조·변기·세면대 기호 (욕실 칸에 놓는 일은 worker/plan_fixtures.py)
+    symbols = [PlanSymbol(kind=s.kind, x1=ax.free(s.x0), y1=ay.free(s.y0), x2=ax.free(s.x1), y2=ay.free(s.y1))
+               for s in find_symbols(img, walls, mmpx)] + closets
+    plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True, symbols=symbols)
     return Vectorized(plan, warn, {"x": kx, "y": ky})

@@ -105,32 +105,40 @@ def _components(m: np.ndarray) -> list[tuple[int, int, int, int]]:
 
 
 def _bands(m: np.ndarray, horiz: bool) -> list[PxWall]:
-    """한 방향(가로) 마스크의 덩어리를 중심선이 일정한 벽 조각으로 나눈다"""
+    """한 방향(가로) 마스크의 덩어리를 중심선이 일정한 벽 조각으로 나눈다.
+    한 열에 두꺼운 구간이 둘 넘게 있으면(나란한 두 벽이 두꺼운 벽으로 이어져 한 덩어리) 따로 따라간다.
+    가장 두꺼운 구간의 반보다 가는 구간은 붙은 가는 선이라 뺀다."""
     out: list[PxWall] = []
     for r0, r1, c0, c1 in _components(m):
         sub = m[r0:r1 + 1, c0:c1]
-        cols = []  # 열마다 (중심, 두께) 또는 None
-        for j in range(sub.shape[1]):
-            s, e = _runs(sub[:, j])
-            if len(s) == 0:
-                cols.append(None)
-                continue
-            # 열 안에서 가장 두꺼운 연속 구간을 벽으로 본다 (붙은 가는 선은 뺀다)
-            k = int(np.argmax(e - s))
-            cols.append((r0 + (s[k] + e[k]) / 2, float(e[k] - s[k])))
-        start = None
-        for j in range(len(cols) + 1):
-            c = cols[j] if j < len(cols) else None
-            if start is not None:
-                seg = [x for x in cols[start:j] if x]
-                ref, ref_t = np.median([x[0] for x in seg]), np.median([x[1] for x in seg])
+        tracks: list[dict] = []  # 따라가는 조각: start, 열마다 (중심, 두께)
+
+        def close(tr: dict, j: int) -> None:
+            seg = tr["cols"]
+            out.append(PxWall(horiz, float(np.median([x[0] for x in seg])), float(c0 + tr["start"]), float(c0 + j),
+                              float(np.median([x[1] for x in seg]))))
+
+        for j in range(sub.shape[1] + 1):
+            runs = []
+            if j < sub.shape[1]:
+                s, e = _runs(sub[:, j])
+                if len(s):
+                    top = int((e - s).max())
+                    runs = [(r0 + (a + b) / 2, float(b - a)) for a, b in zip(s.tolist(), e.tolist()) if (b - a) * 2 >= top]
+            left = list(runs)
+            keep = []
+            for tr in tracks:
+                ref = np.median([x[0] for x in tr["cols"]])
+                ref_t = np.median([x[1] for x in tr["cols"]])
                 # 두께가 확 바뀌어도 나눈다: 벽 가운데를 지나는 문짝 선(1 px)이 벽에 붙으면 벽까지 가는 선이 된다
-                if c is None or abs(c[0] - ref) > CENTER_JUMP_PX or not ref_t / THICK_JUMP <= c[1] <= ref_t * THICK_JUMP:
-                    out.append(PxWall(horiz, float(np.median([x[0] for x in seg])), float(c0 + start), float(c0 + j),
-                                      float(np.median([x[1] for x in seg]))))
-                    start = None
-            if c is not None and start is None:
-                start = j
+                hit = next((c for c in left if abs(c[0] - ref) <= CENTER_JUMP_PX and ref_t / THICK_JUMP <= c[1] <= ref_t * THICK_JUMP), None)
+                if hit is None:
+                    close(tr, j)
+                    continue
+                left.remove(hit)
+                tr["cols"].append(hit)
+                keep.append(tr)
+            tracks = keep + [{"start": j, "cols": [c]} for c in left]
     return out
 
 
@@ -290,6 +298,15 @@ def straighten(img: Image.Image) -> Image.Image:
     return img.convert("RGB").rotate(-deg, resample=Image.BICUBIC, expand=True, fillcolor="white")
 
 
+def drop_doubles(walls: list[PxWall]) -> list[PxWall]:
+    """띠가 겹치는 더 긴 나란한 벽에 다 덮이는 조각은 같은 벽이다 (벽에 붙은 기호 때문에 띠가 그 구간만 두꺼워 따로 잡힌 것)"""
+    def covered(p: PxWall) -> bool:
+        return any(q is not p and q.horiz == p.horiz and q.length > p.length
+                   and abs(q.pos - p.pos) <= (q.thick + p.thick) / 2
+                   and q.a <= p.a + SAME_LINE_PX and q.b >= p.b - SAME_LINE_PX for q in walls)
+    return [w for w in walls if not covered(w)]
+
+
 def find_walls(img: Image.Image) -> list[PxWall]:
     mask = dark_mask(img)
     size = max(mask.shape)
@@ -312,5 +329,5 @@ def find_walls(img: Image.Image) -> list[PxWall]:
     span = max(max(s.b for s in segs) - min(s.a for s in segs), 1.0)
     walls = _join([s for s in segs if s.horiz], span, mask) + _join([s for s in segs if not s.horiz], span, mask.T)
     treads = _treads(walls, median)
-    walls = [w for i, w in enumerate(walls) if i not in treads]
+    walls = drop_doubles([w for i, w in enumerate(walls) if i not in treads])
     return _kept(walls, _snap_ends(walls), LONE_PER_THICK * outer)
