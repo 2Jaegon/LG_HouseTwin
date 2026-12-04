@@ -122,9 +122,9 @@ def _touched(w: PxWall, e: float, walls: list[PxWall]) -> bool:
 
 
 def end_doors(ink: np.ndarray, walls: list[PxWall], mm_per_px: float, dark: np.ndarray | None = None) -> int:
-    """다른 벽에 바로 붙은 문: 벽 끝과 앞 벽 사이 빈자리에 호가 있으면 벽을 앞 벽까지 잇고 그 자리를 끊긴 자리로 남긴다.
+    """다른 벽에 바로 붙은 문(외문·양개문): 벽 끝과 앞 벽 사이 빈자리에 호가 있으면 벽을 앞 벽까지 잇고 그 자리를 끊긴 자리로 남긴다.
     이은 수를 돌려준다. dark(벽 마스크)를 주면 벽이 그대로 이어 칠해진 자리(같은 벽의 다른 조각)는 문으로 보지 않는다"""
-    lo, hi = DOOR_MM[0] / mm_per_px, DOOR_MM[1] / mm_per_px
+    lo, hi = DOOR_MM[0] / mm_per_px, DOUBLE_MM / mm_per_px  # 현관 양개문처럼 두 짝 문도 (닫아야 현관 밖 공용 로비가 집과 나뉜다)
     n = 0
     for w in walls:
         for end, d in (("a", -1), ("b", 1)):
