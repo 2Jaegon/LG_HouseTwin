@@ -91,17 +91,16 @@ export async function makeHome({ scan, plan, extra = null }) {
         <ol class="mk-steps">${steps.map((t) => `<li>${t}</li>`).join("")}</ol>
       </div>
     </div>`;
-  const mini = document.createElement("div");
-  mini.className = "mk-mini";
-  mini.setAttribute("aria-live", "polite");
-  mini.innerHTML = `<span id="mkMiniText">3D 만드는 중</span><b id="mkMiniPct">0%</b><i><em id="mkMiniFill"></em></i>`;
-  document.body.append(el, mini);
+  document.body.append(el);
   const $ = (id) => document.getElementById(id);
   const scene = createScene($("mkStage"));
   const gauge = el.querySelector(".mk-gauge");
   const stepsEl = [...el.querySelectorAll(".mk-steps li")];
 
-  let stage = "upload", since = performance.now(), upFrac = 0, shown = 0, finished = false, failed = null, raf = 0;
+  // 그림과 게이지는 설문을 마친 뒤 0 %부터 돈다 (지예 결정 2026-12-04). 올리기·변환은 그 전에 이미 시작한다.
+  // 게이지는 실제 진행(target)을 넘지 않고, 실제가 먼저 끝났어도 PLAY_SEC 동안은 과정을 보여 준다.
+  const PLAY_SEC = 7;
+  let stage = "upload", since = performance.now(), upFrac = 0, shown = 0, finished = false, playing = false, failed = null, raf = 0;
   const go = (s) => { if (s !== stage && segs[s]) { stage = s; since = performance.now(); } };
   const target = (now) => {
     if (finished) return 1;
@@ -109,39 +108,37 @@ export async function makeHome({ scan, plan, extra = null }) {
     if (stage === "upload") return lo + (hi - lo) * upFrac;
     return lo + (hi - lo) * 0.92 * (1 - Math.exp(-(now - since) / 1000 / tau));
   };
+  const SEG_ORDER = Object.keys(segs);
+  const stageAt = (v) => SEG_ORDER.reduce((cur, k) => (v >= segs[k][0] ? k : cur), SEG_ORDER[0]); // 게이지가 지금 있는 단계
   const order = scan ? ["upload", "convert", "scene", ...(extra ? ["extra"] : []), "done"] : ["upload", "read", "scene", "done"];
-  const stepIndex = () => {
-    const s = finished || stage === "save" ? "done" : stage === "wait" ? order[1] : stage;
-    return Math.max(0, order.indexOf(s));
-  };
   let last = performance.now();
   const loop = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    const t = target(now);
-    shown = Math.max(shown, shown + (t - shown) * (1 - Math.exp(-dt / (finished ? 0.18 : 0.35))));
-    if (finished && 1 - shown < 0.002) shown = 1;
+    if (playing) {
+      const t = target(now), follow = shown + (t - shown) * (1 - Math.exp(-dt / 0.35));
+      shown = Math.max(shown, Math.min(follow, shown + dt / PLAY_SEC));
+      if (t >= 1 && 1 - shown < 0.002) shown = 1;
+    }
     const pct = Math.floor(shown * 100);
     scene.set(shown);
-    $("mkFill").style.transform = $("mkMiniFill").style.transform = `scaleX(${shown.toFixed(4)})`;
-    $("mkPct").textContent = $("mkMiniPct").textContent = `${pct}%`;
+    $("mkFill").style.transform = `scaleX(${shown.toFixed(4)})`;
+    $("mkPct").textContent = `${pct}%`;
     gauge.setAttribute("aria-valuenow", String(pct));
-    const label = (finished ? (shown > 0.97 ? LABEL.done : LABEL[stage === "save" ? "scene" : stage]) : LABEL[stage])(scan); // 게이지가 다 차야 '완성'
+    const s = shown >= 1 ? "done" : stageAt(shown);
+    const label = LABEL[s](scan);
     if ($("mkStep").textContent !== label) $("mkStep").textContent = label;
-    const miniText = finished ? "3D 완성 · 설문을 마치면 바로 열어요" : `3D 만드는 중 · ${label}`;
-    if ($("mkMiniText").textContent !== miniText) $("mkMiniText").textContent = miniText;
-    const si = stepIndex();
-    stepsEl.forEach((li, i) => { li.classList.toggle("on", i < si || (finished && i === si)); li.classList.toggle("now", i === si && !finished); });
+    const si = Math.max(0, order.indexOf(s === "wait" ? order[1] : s === "save" ? "done" : s));
+    stepsEl.forEach((li, i) => { li.classList.toggle("on", i < si || (s === "done" && i === si)); li.classList.toggle("now", i === si && s !== "done"); });
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
-  const close = () => { cancelAnimationFrame(raf); scene.destroy(); el.remove(); mini.remove(); };
+  const close = () => { cancelAnimationFrame(raf); scene.destroy(); el.remove(); };
 
   // ---- 설문: 올리기와 동시에 띄운다. 집이 생기기 전이라 답은 들고 있다가 집이 생기면 넣는다 ----
-  let answers = null, asked = false, surveyDone;
-  const survey = new Promise((r) => (surveyDone = r)).then(() => { asked = true; el.classList.remove("mk-asking"); mini.classList.remove("on"); });
+  let answers = null, surveyDone;
+  const survey = new Promise((r) => (surveyDone = r)).then(() => { playing = true; el.classList.remove("mk-asking"); });
   el.classList.add("mk-asking");
-  mini.classList.add("on");
   Promise.all([api("/api/home/template").catch(() => BLANK_HOME), api("/api/catalog")]).then(([home, catalog]) => {
     if (failed || !el.isConnected) return surveyDone();
     openOnboarding({
@@ -179,8 +176,8 @@ export async function makeHome({ scan, plan, extra = null }) {
     close();
     throw e;
   }
-  // 설문이 아직이면 끝날 때까지 기다린다 (그동안 위 작은 막대가 '3D 완성'을 알려 준다)
-  if (!asked) { finished = true; await survey; } else go("save");
+  await survey; // 설문이 아직이면 끝날 때까지 기다린다
+  go("save");
   try {
     // 막 만든 집이라 이 브라우저가 아직 링크를 기억하지 못한다. 집 링크 토큰을 직접 붙여 보낸다
     const headers = { "x-share-token": p.share_token };
@@ -188,9 +185,10 @@ export async function makeHome({ scan, plan, extra = null }) {
     else if (answers) await api(`/api/projects/${p.project_id}/home/profile`, { method: "PUT", body: JSON.stringify(answers), headers });
   } catch { /* 답을 못 넣어도 집은 연다. 본 화면에서 다시 묻는다 */ }
   finished = true;
+  await new Promise((r) => { const full = () => (shown >= 1 ? r() : setTimeout(full, 80)); full(); }); // 게이지가 다 찰 때까지
   scene.finish();
   el.classList.add("mk-finish");
-  await new Promise((r) => setTimeout(r, 1100));
+  await new Promise((r) => setTimeout(r, 900));
   close();
   return p;
 }

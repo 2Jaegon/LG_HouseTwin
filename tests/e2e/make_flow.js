@@ -25,14 +25,17 @@ const SAMPLE = path.join(__dirname, "..", "..", "data", "samples", "apt_living_k
   await page.setInputFiles('[data-slot="scan"] input', SAMPLE);
   await page.click("#go");
   await page.waitForSelector(".onb");
-  if (!(await page.locator(".mk-mini.on").isVisible())) throw new Error("설문 위에 진행 막대가 없다");
+  await page.waitForTimeout(4500); // 올리기·변환이 설문 중에 끝나도
+  if ((await page.locator("#mkPct").textContent()) !== "0%") throw new Error("설문 중에 게이지가 먼저 돈다");
   await page.click('[data-people="3인"]');
   await page.click("#onbNext");
   await page.click('.onb [data-cat="dishwasher"]');
   for (let i = 0; i < 5; i++) await page.click("#onbNext");
   await page.waitForSelector(".onb", { state: "detached" });
   if (!(await page.locator(".mk .mk-stage svg").isVisible())) throw new Error("작업대 그림이 안 보인다");
+  await page.waitForTimeout(2000);
   const pct = await page.locator("#mkPct").textContent();
+  if (pct === "0%" || pct === "100%") throw new Error("설문을 마친 뒤 게이지가 과정을 보여 주지 않는다: " + pct);
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 30000 });
   const pid = await page.evaluate(() => location.hash.match(/#\/c\/([^?]+)/)[1]);
   const home = await page.evaluate(async (pid) => (await fetch(`/api/projects/${pid}/home`)).json(), pid);

@@ -61,19 +61,9 @@
 @keyframes mk-dot { 50% { box-shadow: 0 0 0 4px var(--lg-soft); } }
 .mk-finish .mk-gauge-top b { color: var(--lg); }
 
-/* 설문을 먼저 묻는 동안: 뒤 그림은 흐리게, 위에 작은 진행 막대 */
+/* 설문을 먼저 묻는 동안: 뒤 그림은 흐리게 멈춰 두고, 설문을 마치면 0 %부터 돈다 */
 .mk.mk-asking .mk-card { filter: blur(2px); opacity: .55; transform: scale(.985); }
 .mk .mk-card { transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
-.mk-mini {
-  position: fixed; top: 14px; left: 50%; z-index: 95; display: none; align-items: center; gap: 10px;
-  max-width: calc(100vw - 24px); padding: 8px 14px 10px; border-radius: 999px; transform: translateX(-50%);
-  background: var(--ink); color: #fff; font: 600 13px/1.2 var(--font); box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
-}
-.mk-mini.on { display: flex; }
-.mk-mini span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mk-mini b { font-variant-numeric: tabular-nums; }
-.mk-mini i { position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .22); overflow: hidden; }
-.mk-mini em { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); background: #ff6b8a; }
 body:has(.mk) .onb { background: rgba(29, 28, 26, .18); }
 
 @media (max-width: 560px) {
