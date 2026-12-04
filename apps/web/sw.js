@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v166"; // 스캔만 올렸을 때 게이지에 도면 맞추기 단계가 끼던 것 (v165: 설문 뒤에 그림·게이지가 0%부터)
+const VERSION = "lgb-shell-v167"; // 스캐너 빛을 그라데이션 원뿔로 (v166: 스캔만이면 도면 단계 없음, v165: 설문 뒤에 그림·게이지가 0%부터)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

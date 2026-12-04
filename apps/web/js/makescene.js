@@ -203,17 +203,34 @@ function gantryFront() {
   o.push(D([bar.y + 6, bar.y + bar.d - 6].map((yy) => at([0, yy, GZ + 6])), { size: 0.45 }));
   return o.join("");
 }
+// 스캐너 빛: 렌즈에서 바닥으로 퍼지는 원뿔. 본 화면 도면의 시야 부채꼴처럼 렌즈 가까이 진하고 멀어질수록 옅어진다 (테두리 선 없이)
+const LENS_Z = GZ - 15, SPOT = { rx: 13, ry: 30, z: 0.8 };
+function hull(pts) { // 화면 좌표 볼록 껍질 (원뿔 옆모습 = 꼭짓점 + 바닥 타원)
+  const a = [...pts].sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const cross = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+  const half = (list) => list.reduce((h, p) => { while (h.length > 1 && cross(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); return h; }, []);
+  const lo = half(a), up = half(a.reverse());
+  return [...lo.slice(0, -1), ...up.slice(0, -1)];
+}
+function beam() {
+  const ring = Array.from({ length: 48 }, (_, i) => { const t = (i / 48) * Math.PI * 2; return at([SPOT.rx * Math.cos(t), SPOT.ry * Math.sin(t), SPOT.z]); });
+  const apex = at([0, 0, LENS_Z]), foot = at([0, 0, SPOT.z]), far = ring.reduce((m, p) => (Math.hypot(p[0] - apex[0], p[1] - apex[1]) > Math.hypot(m[0] - apex[0], m[1] - apex[1]) ? p : m));
+  const stop = (o, a) => `<stop offset="${o}" style="stop-color:var(--anatomy-lit);stop-opacity:${a}"/>`;
+  const f = (v) => v.toFixed(1);
+  return `<defs>
+      <linearGradient id="mkBeam" gradientUnits="userSpaceOnUse" x1="${f(apex[0])}" y1="${f(apex[1])}" x2="${f(far[0])}" y2="${f(far[1])}">${stop(0, 0.62)}${stop(0.35, 0.3)}${stop(0.75, 0.08)}${stop(1, 0)}</linearGradient>
+      <radialGradient id="mkSpot" gradientUnits="userSpaceOnUse" cx="${f(foot[0])}" cy="${f(foot[1])}" r="${f(Math.hypot(far[0] - foot[0], far[1] - foot[1]))}">${stop(0, 0.24)}${stop(0.55, 0.08)}${stop(1, 0)}</radialGradient>
+    </defs>
+    <path class="mk-spot" d="${k.pathOf(ring, true)}" fill="url(#mkSpot)"/>
+    <path class="mk-beam" d="${k.pathOf(hull([apex, ...ring]), true)}" fill="url(#mkBeam)"/>`;
+}
 function head() {
-  const o = [], fan = [[0, -26], [0, 26]];
-  o.push(`<g class="mk-laser">`);
-  o.push(L(fan.map(([x, y]) => k.segment([0, 0, GZ - 15], [x, y, 0.8], P)).join(""), { tone: "lit" }));
-  o.push(L(k.lineOnTop([0, -26], [0, 26], 0.8, P), { tone: "lit" }));
-  o.push(D(fan.map(([x, y]) => at([x, y, 0.8])), { size: 0.9, tone: "lit" }));
-  o.push(`</g>`);
+  const o = [];
+  o.push(`<g class="mk-laser">${beam()}</g>`);
   o.push(S(k.slabOf({ x: -7, y: -8, w: 14, d: 16, r: 2 }, GZ - 9, 9, P, 4, 0.6), { tone: "hi", crease: "lo" }));
   o.push(L(k.planOutline({ x: -4.5, y: -5.5, w: 9, d: 11, r: 1.2 }, GZ, P, 3), { tone: "faint" }));
   o.push(S(k.cylinder(0, 0, 3.6, GZ - 13, 4, P, 28, 0.3), { tone: "mid" }));
-  o.push(`<g class="mk-lens">${S(k.cylinder(0, 0, 2.2, GZ - 15, 2, P, 24), { tone: "lit", lit: true, crease: "none" })}</g>`);
+  o.push(`<g class="mk-lens">${S(k.cylinder(0, 0, 2.2, LENS_Z, 2, P, 24), { tone: "lit", lit: true, crease: "none" })}</g>`);
   o.push(D([at([5, 8, GZ])], { size: 0.8, tone: "lit" }));
   return o.join("");
 }
