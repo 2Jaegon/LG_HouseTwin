@@ -50,16 +50,17 @@ class RunMixin:
         return p["scene_state"].setdefault("cab_runs", [])
 
     def _ceiling(self, room, p: dict, wall_id: str) -> dict:
-        """천장 높이: 확인한 값(입력) → 그 벽 실측 높이 → 스캔 높이(확인 전, ok=False). 확인 전에는 천장 마감판을 그리지 않는다."""
+        """천장 높이: 확인한 값(입력) → 그 벽 실측 높이 → 스캔 높이. 지예 결정(2026-12-04): 처음 만드는 가구부터 천장까지 마감하므로
+        스캔 높이도 바로 쓴다(ok=True). 대신 confirmed=False로 확인 전 값임을 남긴다. 높이를 모르면 ok=False(마감판 없음)."""
         w = room.wall(wall_id)
         scan = round(w.scanned.height_m * 1000) if w.scanned and w.scanned.height_m else None
         meas = round(w.measured.height_m * 1000) if w.measured and w.measured.height_m else None
         kk = p["scene_state"].get("kitchen") or {}
         if kk.get("ceiling_mm"):
-            return {"mm": kk["ceiling_mm"], "ok": True, "src": "입력", "suggest_mm": meas or scan}
+            return {"mm": kk["ceiling_mm"], "ok": True, "confirmed": True, "src": "입력", "suggest_mm": meas or scan}
         if meas:
-            return {"mm": meas, "ok": True, "src": "실측", "suggest_mm": meas}
-        return {"mm": scan, "ok": False, "src": "스캔" if scan else None, "suggest_mm": scan}
+            return {"mm": meas, "ok": True, "confirmed": True, "src": "실측", "suggest_mm": meas}
+        return {"mm": scan, "ok": bool(scan), "confirmed": False, "src": "스캔" if scan else None, "suggest_mm": scan}
 
     @staticmethod
     def _kitchen_apply(p: dict, k: dict | None) -> None:

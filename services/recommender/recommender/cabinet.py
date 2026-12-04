@@ -232,14 +232,16 @@ def _designed(c: dict) -> dict:
 
 
 def cavity_floor_mm(c: dict) -> float:
-    """장 안 가전이 놓이는 바닥 높이 (장 밑면 기준, mm). 냉장고·식기세척기는 바닥, 오븐 칸·TV 칸은 그 칸 밑, 인덕션은 상판 위."""
+    """장 안 가전이 놓이는 바닥 높이 (장 밑면 기준, mm). 냉장고·식기세척기는 바닥, 오븐 칸·TV 칸은 그 칸 밑.
+    인덕션은 조리대 윗면: 전달받은 인덕션 모델은 원점이 조리대 윗면이고 유리만 4 mm 위, 본체는 아래로 매립된다
+    (service_cooktop._glass_top도 같은 기준)."""
     kind, p, o = c["kind"], c["parts"], c["outer_mm"]
     if kind == "oven_tall":
         return p.get("niche_y", 0)
     if kind == "tvwall":
         return p.get("media_h", 0)
     if kind == "cooktop_base":
-        return o["h"] - p.get("counter", 0)
+        return o["h"]
     return 0.0
 
 
@@ -268,6 +270,35 @@ def suggest(kind: str, rule: dict | None, base: dict | None = None) -> dict | No
         "d": _int_if(want["d"] + p.get("back", 0)),
     }
     return normalize(cfg)
+
+
+def _h_ok(rule: dict, inner_h: float) -> bool:
+    """공식 높이 구간(bands) 안이면 True (no_fit 구간·구간 밖은 False)."""
+    for b in ((rule.get("axes") or {}).get("h") or {}).get("bands") or []:
+        if b["lo"] <= inner_h and (b.get("hi") is None or inner_h < b["hi"]):
+            return b["verdict"] != "no_fit"
+    return False
+
+
+def counter_height(cfg: dict, rule: dict | None, base_h: float) -> int | None:
+    """식기세척기 장을 옆 하부장(연속 상판) 높이 base_h에 맞출 수 있으면 그 외경 높이, 아니면 None.
+    상판 아래 공간(base_h − 상판)이 그 모델의 공식 높이 구간 안일 때만 (다리 조절 범위 포함). 범위 밖은 늘리지 않는다."""
+    if not rule or rule.get("schema") == 2 or cfg.get("kind") != "dishwasher":
+        return None
+    inner = base_h - cfg["parts"].get("counter", 0)
+    return _int_if(base_h) if _h_ok(rule, inner) else None
+
+
+def leg_lift_mm(cfg: dict, rule: dict | None) -> float:
+    """식기세척기 다리를 올리는 높이 (mm): 공간 높이 − 공식 권장 공간 높이, 0 ~ 공식 최대 다리 조절값.
+    제품 본체를 늘리지 않고 다리만 올린다. 공식 최대 다리 조절값이 없으면 0 (그대로 바닥에)."""
+    if not rule or cfg.get("kind") != "dishwasher":
+        return 0
+    leg = rule.get("leg_adjust_max_mm") or 0
+    rec = ((rule.get("axes") or {}).get("h") or {}).get("recommend")
+    if not leg or rec is None:
+        return 0
+    return max(0, min(leg, interior(cfg)["h"] - rec))
 
 
 def kinds_list() -> list[dict]:

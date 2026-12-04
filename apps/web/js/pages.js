@@ -115,7 +115,8 @@ export async function selfScan() {
     if (name) fd.append("name", name);
     return api("/api/projects", { method: "POST", body: fd });
   };
-  const openHome = (p) => { location.hash = `#/c/${p.project_id}?t=${p.share_token}`; };
+  // 로그인하지 않으면 집 조회에 링크 토큰이 오지 않는다(링크 잠금). 그때는 이 기기에 적어 둔 토큰을 쓰고, 없으면 t를 붙이지 않는다
+  const openHome = (p, token = p.share_token) => { location.hash = `#/c/${p.project_id}${token ? `?t=${encodeURIComponent(token)}` : ""}`; };
   go.onclick = guard(async () => {
     if (!picked.scan && !picked.plan) return;
     go.disabled = true;
@@ -143,7 +144,7 @@ export async function selfScan() {
     try {
       if (had) {
         const p = await api(`/api/projects/${had.pid}`).catch(() => null);
-        if (p) { openHome(p); return; }
+        if (p) { openHome(p, p.share_token || had.token); return; }
       }
       const blob = await (await fetch(apiUrl(`/api/samples/${h.file}`), { cache: "no-cache" })).blob(); // 샘플을 고친 뒤에 예전 파일이 뜨지 않게
       const p = await create(blob, h.file, h.name);

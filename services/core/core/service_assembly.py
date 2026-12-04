@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import copy
 
-from recommender.assembly import (COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VERSION, doors_for, finishes, migrate, new_assembly, rule,
+from recommender.assembly import (BASE_H, COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VERSION, doors_for, finishes, migrate, new_assembly, rule,
                                   wall_run)
 from recommender.autofill import fill_wall
-from recommender.cabinet import KINDS
+from recommender.cabinet import KINDS, counter_height
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
 
 PLINTH_T_MM = 18  # 걸레받이 판 두께 (cabinet.js PANEL과 같은 값)
@@ -45,6 +45,11 @@ class AssemblyMixin:
         """가전 장 하나의 외경: 모델 공식 기준(_run_cfg → suggest). 측면 마감판을 붙이면 안쪽은 그대로 두고 외경이 커진다."""
         spec = {"preset": preset, **({"app": {"sku": sku}} if sku else {}), **({"parts": parts} if parts else {})}
         cfg = self._run_cfg(spec, None, sku)
+        # 식기세척기: 연속 상판 아래(하부장 높이 − 상판)가 그 모델 공식 높이 범위(다리 조절 포함) 안이면 하부장과 같은 높이로.
+        # 예전엔 권장 820 + 상판으로 850 장을 만들어 상판 아래 60 mm가 비었다. 범위 밖이면 늘리지 않는다
+        h = counter_height(cfg, self.cab_rules.get(sku), BASE_H) if sku else None
+        if h:
+            cfg["outer_mm"] = {**cfg["outer_mm"], "h": h}
         o = cfg["outer_mm"]
         item = {"key": key, "preset": preset, "kind": cfg["kind"], "w": o["w"], "h": o["h"], "d": o["d"], "sku": sku,
                 "recommended": recommended}
@@ -88,7 +93,7 @@ class AssemblyMixin:
         ctx = {"length_mm": L, "openings": lay["openings"], "obstacles": obstacles,
                "ends": {s: "corner" if s in corner else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")),
-               "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok"))}, "tall": talls, "base": base, "tall_side": tall_side}
+               "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         return ctx, wall
 
     def _door_sweeps(self, room, p: dict, wall_id: str, fr: dict, L: float) -> list[dict]:

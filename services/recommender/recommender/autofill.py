@@ -229,7 +229,8 @@ def fill_wall(c: dict) -> dict:
     z = zones(c)
     L = float(c["length_mm"])
     ceil = c.get("ceiling") or {}
-    cstate = {"state": "ok" if ceil.get("ok") and ceil.get("mm") else "need_ceiling", "mm": ceil.get("mm")}
+    cstate = {"state": "ok" if ceil.get("ok") and ceil.get("mm") else "need_ceiling", "mm": ceil.get("mm"),
+              "confirmed": ceil.get("confirmed", True)}
     empty = {"ok": False, "modules": [], "ceiling": cstate, "finishes": finishes([]), "fill_rate": None, "tall_side": None}
     if not z["base"]:
         return {**empty, "span": None, "ends": None, "issues": [{"code": "no_room", "level": "no", "label": "이 벽에는 장을 둘 빈 구간이 없어요"}]}
@@ -254,7 +255,10 @@ def fill_wall(c: dict) -> dict:
     issues = list(best["issues"])
     if cstate["state"] != "ok":
         issues.append({"code": "ceiling_unknown", "level": "check",
-                       "label": "천장 높이를 확인하지 않아 가설계예요. 천장까지 마감은 높이를 확인한 뒤에 만들어요"})
+                       "label": "천장 높이를 몰라 가설계예요. 천장 높이를 넣으면 천장까지 마감해요"})
+    elif not cstate["confirmed"]:
+        issues.append({"code": "ceiling_scan", "level": "check",
+                       "label": f"스캔한 천장 높이 {cstate['mm']:,.0f} mm로 천장까지 마감했어요. 보·단차가 있으면 실측해서 바꿔 주세요"})
     mods = best["modules"]
     for m in mods:
         m["counter"] = m["tier"] == "base" and m["role"] in COUNTER_ROLES
