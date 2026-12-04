@@ -1,0 +1,19 @@
+{
+  "sku": "Z484GBB172.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb172",
+  "retrieved": "2026-12-04",
+  "html_sha256": "fd7bda68d818ccca25c23dcbfc3da590b562e38bd38564d6013e92d6531e6319",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

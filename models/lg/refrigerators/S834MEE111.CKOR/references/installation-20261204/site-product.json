@@ -1,0 +1,29 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+  "retrieved": "2026-12-04",
+  "html_sha256": "05ec584ce1eeb7027e92df3eb261fd34a51fba369305f56c13c2efff6ec0e209",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "무빙 도어 아이스메이커"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

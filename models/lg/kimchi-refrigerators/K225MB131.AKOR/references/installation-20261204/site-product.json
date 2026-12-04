@@ -1,0 +1,19 @@
+{
+  "sku": "K225MB131.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k225mb131",
+  "retrieved": "2026-12-04",
+  "html_sha256": "0a8b39647feb159b7846da3f01184337e101dbd7f779521b6f0d885d164668bd",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

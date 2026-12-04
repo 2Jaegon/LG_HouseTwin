@@ -49,14 +49,16 @@
         }
       ],
       "contract": "models/lg/refrigerators/A202S.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "0bbc1eacd613f55f8c4301fd0047bf11c5b9de8b982328c8099e76aac4f103ac",
+      "contract_sha256": "fe71a093be869c8c798938b15e4c1dd5a3f97c4ba4c310135b84f1fcdcfe060f",
       "type": {
-        "category": "unknown",
-        "official_label": null,
-        "source": "models/lg/refrigerators/A202S.AKOR/references/installation-20261204/product.json",
-        "source_url": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "category": "freestanding",
+        "official_label": "프리스탠딩",
+        "source": "models/lg/refrigerators/A202S.AKOR/references/installation-20261204/type-review.json",
+        "source_url": "https://www.lge.co.kr/search?keyword=A202S&tab=product",
         "exact_identity_verified": true,
-        "fully_integrated_panel_evidence": null
+        "fully_integrated_panel_evidence": null,
+        "classification_basis": "official filtered exact-SKU listing; detailed product spec field absent",
+        "product_spec_label": null
       },
       "default_profile": "manual_general"
     },
@@ -106,14 +108,16 @@
         }
       ],
       "contract": "models/lg/refrigerators/A202W.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "3c7a53bf1cd4af9fb29f46b1b3bdd94cad971e9e62bec42d300c3a27f0b4f77c",
+      "contract_sha256": "ecbc410861a4f0faab9d5f55c830a6cf450aa79c4e3af83b6e118ae982f066e3",
       "type": {
-        "category": "unknown",
-        "official_label": null,
-        "source": "models/lg/refrigerators/A202W.AKOR/references/installation-20261204/product.json",
-        "source_url": "https://www.lge.co.kr/product/refrigerators/a202w",
+        "category": "freestanding",
+        "official_label": "프리스탠딩",
+        "source": "models/lg/refrigerators/A202W.AKOR/references/installation-20261204/type-review.json",
+        "source_url": "https://www.lge.co.kr/search?keyword=A202W&tab=product",
         "exact_identity_verified": true,
-        "fully_integrated_panel_evidence": null
+        "fully_integrated_panel_evidence": null,
+        "classification_basis": "official filtered exact-SKU listing; detailed product spec field absent",
+        "product_spec_label": null
       },
       "default_profile": "manual_general"
     },
@@ -159,14 +163,16 @@
         }
       ],
       "contract": "models/lg/refrigerators/B053S14.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "f2822a7f67957b72d2b9c6e548106a697516c42889f10548abf4c20422e3fe12",
+      "contract_sha256": "6e695f86d8357ac4d9f17405d0229898592bcc9a2c49303136d5f386d5987bdb",
       "type": {
-        "category": "unknown",
-        "official_label": null,
-        "source": "models/lg/refrigerators/B053S14.AKOR/references/installation-20261204/product.json",
-        "source_url": "https://www.lge.co.kr/product/refrigerators/b053s14",
+        "category": "freestanding",
+        "official_label": "프리스탠딩",
+        "source": "models/lg/refrigerators/B053S14.AKOR/references/installation-20261204/type-review.json",
+        "source_url": "https://www.lge.co.kr/search?keyword=B053S14&tab=product",
         "exact_identity_verified": true,
-        "fully_integrated_panel_evidence": null
+        "fully_integrated_panel_evidence": null,
+        "classification_basis": "official filtered exact-SKU listing; detailed product spec field absent",
+        "product_spec_label": null
       },
       "default_profile": "manual_general"
     },
@@ -212,14 +218,16 @@
         }
       ],
       "contract": "models/lg/refrigerators/B053W14.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "385487df9609e1a688d12e34f03bc460715d0c57bcdeec72fd6ae59a0be9e9bc",
+      "contract_sha256": "dbc3c58c2cde4cf6d6844375e7141505d83ea9ad6911bf8a037f398c3badd49c",
       "type": {
-        "category": "unknown",
-        "official_label": null,
-        "source": "models/lg/refrigerators/B053W14.AKOR/references/installation-20261204/product.json",
-        "source_url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+        "category": "freestanding",
+        "official_label": "프리스탠딩",
+        "source": "models/lg/refrigerators/B053W14.AKOR/references/installation-20261204/type-review.json",
+        "source_url": "https://www.lge.co.kr/search?keyword=B053W14&tab=product",
         "exact_identity_verified": true,
-        "fully_integrated_panel_evidence": null
+        "fully_integrated_panel_evidence": null,
+        "classification_basis": "official filtered exact-SKU listing; detailed product spec field absent",
+        "product_spec_label": null
       },
       "default_profile": "manual_general"
     },
@@ -265,14 +273,16 @@
         }
       ],
       "contract": "models/lg/refrigerators/B103S14.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "deff71c43ff907ce8a90035d89d7774cdfad81b9b7e704c1e7e2b85fbfbed05f",
+      "contract_sha256": "1d43ab9663dd9b375bddf834bb24843a9481f37c9ed7e2140cd809f4db7ade27",
       "type": {
-        "category": "unknown",
-        "official_label": null,
-        "source": "models/lg/refrigerators/B103S14.AKOR/references/installation-20261204/product.json",
-        "source_url": "https://www.lge.co.kr/product/refrigerators/b103s14",
+        "category": "freestanding",
+        "official_label": "프리스탠딩",
+        "source": "models/lg/refrigerators/B103S14.AKOR/references/installation-20261204/type-review.json",
+        "source_url": "https://www.lge.co.kr/search?keyword=B103S14&tab=product",
         "exact_identity_verified": true,
-        "fully_integrated_panel_evidence": null
+        "fully_integrated_panel_evidence": null,
+        "classification_basis": "official filtered exact-SKU listing; detailed product spec field absent",
+        "product_spec_label": null
       },
       "default_profile": "manual_general"
     },
@@ -322,7 +332,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/D646GBB041.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "6476ff95430980c34a96ada42fef40199dcff1334354438ac5498fa9dedc09a4",
+      "contract_sha256": "2fb26b2a9a32ee37d567c291fb40f6b502892bf65c3f93cd16f167f2604aa4ce",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -383,7 +393,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/D646MEE021.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "a306dbbcd0af877bca29c1ccb3dd50b4b0fa9b309780186ae3d4c0b3e9ba9351",
+      "contract_sha256": "6c88cb0b1fdf554b0972299b93b98cdfd569b05dc8064019a0b5daacf81b136f",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -444,7 +454,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/D646SLL041.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "0cd493637bb6209620b24464be814bb60ee123dd437b545c73bf3d8af01679de",
+      "contract_sha256": "228cc06600dd7ab09a03fe86c048ebf2e018a0bc3e607b0827038ec1a01a6891",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -505,7 +515,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB021.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "289956b80841ef868c0c1c239d23a158b52f2c6a854417e81cbefc617dc94685",
+      "contract_sha256": "2bc30d1efe02b9b167ca404bbaef2d733aaa7ea85041f1e20f9fd3397326863f",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -566,7 +576,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB031.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "2824d95a2fa8156c5209cfb6f3fd29229abe4761f8fe89913e15299ed94a4b2e",
+      "contract_sha256": "fcbc3b4d2be9fe5db163fc1ebaf6e69db81f2d50734a1941150971ed63942049",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -623,7 +633,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646GBB341.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "2342d1eef3835633facf152b75b908e15dc1d73d4910ad2b30f2c77047364b36",
+      "contract_sha256": "1ccfadf91a6baf5f1f1b4084b450a22de154799b9f86302966c9759a74a8978a",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -684,7 +694,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/G646MEE021.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "8526f3532a1244e44f0eb0363e37be6ed730743fb6beb8fd1444a961bbaa6bd9",
+      "contract_sha256": "f878ad40cf371e5e4799edf2488331cc9b13ae1530a792c0f57f65f9fc90e3c1",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -745,7 +755,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/H876GBB011.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "c09ac8bf8e4c26a9ee2bcb1088ebe2923e74b4594aebd92bb6236d68271e9d96",
+      "contract_sha256": "05ec2d8214fe0b22fc1d61d440d750724c9c769c0f94d6da7b1e64b005091787",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -810,7 +820,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/H876GBB111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "274f392954765434d1e831491d02e921813fe5cadda6e2bd061bdd31fdcbf943",
+      "contract_sha256": "bb86500ac88992c2f163e9efdafe249bd3e4c859365a9432653406549c9376a0",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -871,7 +881,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/M616GBB0M1.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "4937ce146ee181afb0fbf6feaa1ffb57ee087e26497976e525dca62a5bdf3d9f",
+      "contract_sha256": "4d48e27506ebe2eb05fb4e5687e8aeb09078303f022108c57e1f51e83402c16b",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -936,7 +946,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB231.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "17aca832965807a20a8f2508bc31f2d15b779e2427fecdc11893d39bb94abc8d",
+      "contract_sha256": "fe36bdb531fa34fb618c46613fbb5bf13df2eeed0b9c5a3391bf47819ac32ec6",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -993,7 +1003,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/M876GBB582.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "628735f7ba849c417712861651151ba701f51f7ba32b4e38dd2c840d8133b8b6",
+      "contract_sha256": "1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1054,7 +1064,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/P606GBB092.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "285a78b0088d2ffc7a26f858174d26d5b3cb0c788ab076a499c767cd352bcf4b",
+      "contract_sha256": "d0e130c10390a9a1c8441f3f17d0a14a469d6c0b5026e7461e933fd65bbcd91d",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1115,7 +1125,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/Q405MEE131.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "b8074cc8cddbe2b7c68fee584f9f4f954b3048ead49859dd915c5469c5d5365a",
+      "contract_sha256": "f57e1c92a1f14f4ce1365dfbbda630cd5fcf5dc280c6c1d26ff253796165fe3f",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1176,7 +1186,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/Q405MEE133.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "21d73f308844a75484083855ab2adeb2c8b38f154028e02073294b602eb8f442",
+      "contract_sha256": "c58c00194ab19ade5a880d5cc56641ba0020fce74ba4d728b7cc6b296c3d2a91",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -1241,7 +1251,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/S834MEE111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "211bc964f6e657b67a5645953e9d550cbdb4965fac75ed05d48b7c457518b017",
+      "contract_sha256": "114796658782cf426da668e5472581193ef908a9cae2fd8f995eaec3678b40b0",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1302,7 +1312,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/S836MDS002.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "ec4812f9f869b798c2d817d6659ed6ea075ba6590e04412c33b3199e3b264f56",
+      "contract_sha256": "82746be7183330de5a50a3983726f32acd50a20b10c59c4f8488e12aaf5be06c",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1363,7 +1373,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/S836MEE022.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "402eb0abd255665ae31acee97eaeef2692417f1e6d29f82e1b8d5a0cab11297b",
+      "contract_sha256": "c3da606350cb6b3979e74f0a0dd1458b2ac935d24ace9f529a3f1e4258f50e8e",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1428,7 +1438,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T873MEE111.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "bdf4b6562d213235c729cb5f617c25151e83bd61581ac145ac377779edd05cdb",
+      "contract_sha256": "c331f9a73ec2b402698d70503a213aca51facaa3fef52c6cb52efcd3282b195f",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1489,7 +1499,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T876MEE012.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "e7220826920fb59748f430a04b59ee8837417c0abbe9659db1f52fb5ab7d34c8",
+      "contract_sha256": "9a0a169e450bae4395e65b8c841b28183adacf561069c19af75d7f2eabcb5cc6",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1546,7 +1556,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T876MEE1H1.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "750eea229f4cf9acc7dbef0d30fc1eb9ba0e4f615df862879fa6d53097a5f0a7",
+      "contract_sha256": "ad5f626fe3022e0e60ac815f717e462a277bda6ef8fb7b36cc69efffe37054e1",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1611,7 +1621,7 @@
         }
       ],
       "contract": "models/lg/refrigerators/T876MQQ1H1.CKOR/metadata/installation-layout.json",
-      "contract_sha256": "7b442da74103561574156ec3fc066bddeed2f478fe9f97325ac6358c41d2baa8",
+      "contract_sha256": "556b5fc7cf574a760652496f37a00a3fffbdc41fdb98673e3661fb17ce76a91e",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1664,7 +1674,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/K135LW123.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "e5934976c7fa1a4f24daf8a26bbde1f758b47a1f5429e47d661e8e6e7e911636",
+      "contract_sha256": "bacfc03342232704a1590e82956a23f7aaf466972d4140544e903c62f6bd2563",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1717,7 +1727,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/K220S111.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "78fa7ea0b022917205973c294a378eb70b4613711ff0e5144ce6453ec7792683",
+      "contract_sha256": "c655eb9925ebea159e10c1b6d12d9480a37e36d569cbd30d30d6f3cef1318d6f",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1770,7 +1780,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/K225MB131.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "d7ce1f74548b697f5100aef05060d1654c4d3f2961f4772d3cc6b4a104319386",
+      "contract_sha256": "cec0ece7753ee241103d18330a4412fb8040a11bff6825985247920c93751f38",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1823,7 +1833,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "e7661ea2d922f93be32c5405580300a60758bdc689a0fabda5bd6d3f521af2c4",
+      "contract_sha256": "8634791ec65ba28cee530751155442aa78f6cd6d97e519e9894a270054b83788",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1876,7 +1886,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z225MEE151.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "da707a136b8e5123b16d4ca66ccbb65b20cf3f4b42d438d541f6fe54f8303745",
+      "contract_sha256": "4f0db50bc813b69af453d0e15f45b8acf2636a2edbf14fb3552dc3e84e1e8c23",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1929,7 +1939,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "fd0c54fd1a9e5a72d23f5f2ac7a81c63fe884385a4673416e203d3427dda38c2",
+      "contract_sha256": "5803d447f5b8ea66a4b3cb6074e7cc008bb5b2a033d54bfeec12af75db12dbcd",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -1982,7 +1992,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "35592fcc0c9e849ede2d2deb358b2eeef593b3e85d64325aac9a38fe08fcc892",
+      "contract_sha256": "3285e4a7684d68fff9680b0488cbbcd9770255bf9b9eaf847d5710e52b7cb312",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2035,7 +2045,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "1006a0a84794968756a095e3519fe7b1f52bbb9def0ddcd7816245ee51aca5c9",
+      "contract_sha256": "56435acd44f604bf83fc527b5bdf335c52b601f73aaf2aad42486e05401367d8",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2088,7 +2098,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386GQQ261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "28a8cd7375e46c6ea422cdafb2edc9af5e725b1b20544beffe1caafb24f6b5a4",
+      "contract_sha256": "59bac4d0a435243e6dc1bd912ee4e6588bab839bca82efc93d96b5f216936b7f",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2141,7 +2151,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386MEE241.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "f3eaa84892ebcf3a97d0061cd366261ab311891ab7d138d1c4783d274a575879",
+      "contract_sha256": "e5d7d18c402db0a75b9d541f6f84282c0492b545f64f25f93851b9da0ef7f613",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2194,7 +2204,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386MQQ221.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "da2645f1e2dd5552ab2f48dabacbd684fd2ffd5b3347c1f145341284f29b3984",
+      "contract_sha256": "a1787cc77edb765150f663860ce97ac4171325df6e9c369c450ba5cd80b2ae8b",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2247,7 +2257,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SLL261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "65ab29b97aff2984949cb75130b06dd85dcf40942758570c48343185ad896509",
+      "contract_sha256": "ec3acacf88958c7f8a5fa77b7602e6d7a1b4adc8b4c7e9ef4fb7055d2b034ebc",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2300,7 +2310,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SLL281.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "ead1f57d802791deed2a8f599b568beac220e4c5322cbc59e058a3040d8a84f0",
+      "contract_sha256": "7df2836274c06abb7217a429f5e1580737664a970e59d58de90b7a5bd0e55238",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2353,7 +2363,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SVV261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "11c48279372c1a7bd5a8afbded1189f6441a269eb3f4278cf9f4243f32558b09",
+      "contract_sha256": "1289a9ed5824a043c69467bd51874556339f1dbb7bfc017a9ee9ce868e71c041",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2406,7 +2416,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z386SVV281.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "a9bcfe5e06129ad2f45ea9d3b0766998dbf13c78f90b759f769378de8607a724",
+      "contract_sha256": "c885a34d0d6e55a95f1924dacca99ae48a07067b42874f75ae5a919ee6ff98e7",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2459,7 +2469,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "918a7e1d037236a7f2a7cc61c39cb69a32eeb006aa72bcc916229daa3f933b82",
+      "contract_sha256": "4fb9dc8938001bf084c98629d4dea8d105b2d3e604139c8ab025d23d84e0fa38",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2512,7 +2522,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z484GBB173.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "f52308a05cc9dd16fc981a057e39784ff983a8dda50597508db5d60ac126f400",
+      "contract_sha256": "12a28c6e4f03d784909cbbc798a78dbed4def57355b0cacc02f77b3547d3cf5e",
       "type": {
         "category": "kitchen_fit",
         "official_label": "Fit & Max",
@@ -2565,7 +2575,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "3168a46d2e819b9c772bb389abaef82c22517ebd9ba0f1c175cb3469a2d17b39",
+      "contract_sha256": "38e007f7e1ac480aa219b3dbe024f9ef83840e6d521321036653a0eb45972dcd",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -2618,7 +2628,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "5bb3a21e5a8a15efc9a70da54d1ac15f725e7a889e7c69de20f724f420fd3195",
+      "contract_sha256": "d31b141699af92b3158c98db190b7fc018cb7731d1e4370daedbb71d8e2e7453",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -2671,7 +2681,7 @@
         }
       ],
       "contract": "models/lg/kimchi-refrigerators/Z495GBB271.AKOR/metadata/installation-layout.json",
-      "contract_sha256": "8cc3ff21dc65239c606ec144bb8ff3c4b7f46bf9bd4440e1d949aa3bf22ebb4e",
+      "contract_sha256": "5d91d55aceb1892a6d000fd42d3ab839aa88ce5464a754a34f08cdd26f8a2ea4",
       "type": {
         "category": "freestanding",
         "official_label": "프리스탠딩",
@@ -2684,11 +2694,10 @@
     }
   ],
   "type_counts": {
-    "unknown": 5,
-    "kitchen_fit": 22,
-    "freestanding": 20
+    "freestanding": 25,
+    "kitchen_fit": 22
   },
   "fully_integrated_inventory_count": 0,
   "fully_integrated_not_inferred_from_builtin_style": true,
-  "unknown_type_reason": "Exact product installation-type field absent; do not infer from general marketing terms."
+  "unknown_type_reason": "Missing exact product spec requires independent official exact-SKU classification evidence; otherwise keep unknown."
 }

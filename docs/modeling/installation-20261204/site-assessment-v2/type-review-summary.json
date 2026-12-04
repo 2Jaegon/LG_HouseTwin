@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-04",
+  "reviewed_models": [
+    {
+      "sku": "A202S.AKOR",
+      "status": "confirmed_official_listing",
+      "normalized_type": "freestanding",
+      "official_label": "프리스탠딩",
+      "date": "2026-12-04",
+      "product": {
+        "url": "https://www.lge.co.kr/product/refrigerators/a202s",
+        "html_sha256": "d86a1e3ac9681556b07195d29cf99e5032a844fc34f778f4222a35325aa795b6",
+        "exact_identity_verified": true,
+        "installation_field": null
+      },
+      "listing": {
+        "url": "https://www.lge.co.kr/search?keyword=A202S&tab=product",
+        "html_sha256": "9519de5102fa16dd829818e2cb48f24ff3b8633f1e3a50849392ceeb930b6a3e",
+        "exact_result_skus": [
+          "A202S.AKOR"
+        ],
+        "total_results": 1,
+        "installation_facet": {
+          "code": "AT0000000242",
+          "name": "설치타입",
+          "count": 2,
+          "orderNo": 6,
+          "subFilterValues": [
+            {
+              "code": "AT0000000242KY0000001248",
+              "name": "프리스탠딩",
+              "count": 2,
+              "orderNo": 3,
+              "dimmedYn": "N",
+              "preference": "$undefined"
+            }
+          ],
+          "smartFilterYn": "N",
+          "dictionaryTitle": "$undefined",
+          "dictionaryType": "$undefined",
+          "dictionaryUrl": "$undefined",
+          "specGroupFlag": "N",
+          "productGroupFlag": "N",
+          "attrGroupOrderNo": "$undefined"
+        },
+        "active_filter_browser_review": {
+          "checked_label": "프리스탠딩",
+          "exact_product_remained": true,
+          "result_count": 1,
+          "reviewed": "2026-12-04"
+        },
+        "ignored_field": "installType=A is not interpreted as a physical installation class"
+      },
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-A202S",
+        "html_sha256": "5870145319fc27287f08f4cc3c4ecaafd5986e88616e90859f7e437d3a2ec0bb",
+        "linked_document_ids": [
+          "E794v6oUVdki3dfQRf3SzQ",
+          "TWci44kPqCpQvo02ORjA"
+        ],
+        "existing_exact_document_bindings": [
+          {
+            "url": "https://gscs-b2c.lge.com/downloadFile?fileId=E794v6oUVdki3dfQRf3SzQ",
+            "sha256": "2f08b5a0268e7b18d41de7ec744d9526caac3273c2924489eb34f6871d4c85b6",
+            "file": "tmp/a202/online-manual.zip"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+            "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+            "file": "references/manual/A202S-20230912.pdf"
+          }
+        ]
+      },
+      "scope": "Official filtered exact-SKU listing confirms category; not a clearance, fully-integrated, zero-clearance hinge, cabinet ventilation or site approval."
+    },
+    {
+      "sku": "A202W.AKOR",
+      "status": "confirmed_official_listing",
+      "normalized_type": "freestanding",
+      "official_label": "프리스탠딩",
+      "date": "2026-12-04",
+      "product": {
+        "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+        "html_sha256": "94e31b8c57064278c7661a8b8f5f564a30cc97a086395e6b1b74e5807d02180a",
+        "exact_identity_verified": true,
+        "installation_field": null
+      },
+      "listing": {
+        "url": "https://www.lge.co.kr/search?keyword=A202W&tab=product",
+        "html_sha256": "a46d6cd25574e4ef910f22ec223429fc8dcea7fd5684bf3cd2506bbc5459bbac",
+        "exact_result_skus": [
+          "A202W.AKOR"
+        ],
+        "total_results": 1,
+        "installation_facet": {
+          "code": "AT0000000242",
+          "name": "설치타입",
+          "count": 2,
+          "orderNo": 6,
+          "subFilterValues": [
+            {
+              "code": "AT0000000242KY0000001248",
+              "name": "프리스탠딩",
+              "count": 2,
+              "orderNo": 3,
+              "dimmedYn": "N",
+              "preference": "$undefined"
+            }
+          ],
+          "smartFilterYn": "N",
+          "dictionaryTitle": "$undefined",
+          "dictionaryType": "$undefined",
+          "dictionaryUrl": "$undefined",
+          "specGroupFlag": "N",
+          "productGroupFlag": "N",
+          "attrGroupOrderNo": "$undefined"
+        },
+        "active_filter_browser_review": {
+          "checked_label": "프리스탠딩",
+          "exact_product_remained": true,
+          "result_count": 1,
+          "reviewed": "2026-12-04"
+        },
+        "ignored_field": "installType=A is not interpreted as a physical installation class"
+      },
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-A202W",
+        "html_sha256": "9b17c0dfb2044a65fe2d76314894fc3a61cdf22dac959c6bbd9d53dc521aa203",
+        "linked_document_ids": [
+          "E794v6oUVdki3dfQRf3SzQ",
+          "TWci44kPqCpQvo02ORjA"
+        ],
+        "existing_exact_document_bindings": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+            "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+            "file": "references/manual/A202W-20230912.pdf"
+          }
+        ]
+      },
+      "scope": "Official filtered exact-SKU listing confirms category; not a clearance, fully-integrated, zero-clearance hinge, cabinet ventilation or site approval."
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "status": "confirmed_official_listing",
+      "normalized_type": "freestanding",
+      "official_label": "프리스탠딩",
+      "date": "2026-12-04",
+      "product": {
+        "url": "https://www.lge.co.kr/product/refrigerators/b053s14",
+        "html_sha256": "48016a475f1d7f00b9e820fe2c3f01175c7dd3a452e23ad52d646e4f52f48504",
+        "exact_identity_verified": true,
+        "installation_field": null
+      },
+      "listing": {
+        "url": "https://www.lge.co.kr/search?keyword=B053S14&tab=product",
+        "html_sha256": "e10a9f1882e2ea9aea224a1c7846a92ae44a52fe0c6680b5967b7c597f7dfe93",
+        "exact_result_skus": [
+          "B053S14.AKOR"
+        ],
+        "total_results": 1,
+        "installation_facet": {
+          "code": "AT0000000242",
+          "name": "설치타입",
+          "count": 2,
+          "orderNo": 6,
+          "subFilterValues": [
+            {
+              "code": "AT0000000242KY0000001248",
+              "name": "프리스탠딩",
+              "count": 2,
+              "orderNo": 3,
+              "dimmedYn": "N",
+              "preference": "$undefined"
+            }
+          ],
+          "smartFilterYn": "N",
+          "dictionaryTitle": "$undefined",
+          "dictionaryType": "$undefined",
+          "dictionaryUrl": "$undefined",
+          "specGroupFlag": "N",
+          "productGroupFlag": "N",
+          "attrGroupOrderNo": "$undefined"
+        },
+        "active_filter_browser_review": {
+          "checked_label": "프리스탠딩",
+          "exact_product_remained": true,
+          "result_count": 1,
+          "reviewed": "2026-12-04"
+        },
+        "ignored_field": "installType=A is not interpreted as a physical installation class"
+      },
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-B053S14",
+        "html_sha256": "0784ea86fc985349f93a40a1116e4cbc88fd33bab0221ced8a33b94e357979a6",
+        "linked_document_ids": [
+          "3Ppb5rFuU8tyT5Cj1nLdoQ",
+          "MZtKFUFDpyYUOg55iw",
+          "Uh1622XSqisK71yA5nyNA"
+        ],
+        "existing_exact_document_bindings": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+            "sha256": "c533a0d9ddbd3d54fac3182826935beb25eec3a32ad67be59f2e9f70f7ae1494",
+            "file": "references/manual/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+            "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+            "file": "tmp/b053/online-manual.zip"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+            "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+            "file": "references/manual/MZtKFUFDpyYUOg55iw.pdf"
+          }
+        ]
+      },
+      "scope": "Official filtered exact-SKU listing confirms category; not a clearance, fully-integrated, zero-clearance hinge, cabinet ventilation or site approval."
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "status": "confirmed_official_listing",
+      "normalized_type": "freestanding",
+      "official_label": "프리스탠딩",
+      "date": "2026-12-04",
+      "product": {
+        "url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+        "html_sha256": "1f0b0db1dd65aa47a2d8d21fb1bd2a63287e3d45ba7b2c62e53478501cb94751",
+        "exact_identity_verified": true,
+        "installation_field": null
+      },
+      "listing": {
+        "url": "https://www.lge.co.kr/search?keyword=B053W14&tab=product",
+        "html_sha256": "df95d48a8a6d2e969eddd50da5daa5e39562b029de356d6b5513c1ab4d77b624",
+        "exact_result_skus": [
+          "B053W14.AKOR"
+        ],
+        "total_results": 1,
+        "installation_facet": {
+          "code": "AT0000000242",
+          "name": "설치타입",
+          "count": 2,
+          "orderNo": 6,
+          "subFilterValues": [
+            {
+              "code": "AT0000000242KY0000001248",
+              "name": "프리스탠딩",
+              "count": 2,
+              "orderNo": 3,
+              "dimmedYn": "N",
+              "preference": "$undefined"
+            }
+          ],
+          "smartFilterYn": "N",
+          "dictionaryTitle": "$undefined",
+          "dictionaryType": "$undefined",
+          "dictionaryUrl": "$undefined",
+          "specGroupFlag": "N",
+          "productGroupFlag": "N",
+          "attrGroupOrderNo": "$undefined"
+        },
+        "active_filter_browser_review": {
+          "checked_label": "프리스탠딩",
+          "exact_product_remained": true,
+          "result_count": 1,
+          "reviewed": "2026-12-04"
+        },
+        "ignored_field": "installType=A is not interpreted as a physical installation class"
+      },
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-B053W14",
+        "html_sha256": "95f53b2b5076e8713b2c61f1529fb8adb01c7544768b301f66777483bb1a8fc1",
+        "linked_document_ids": [
+          "3Ppb5rFuU8tyT5Cj1nLdoQ",
+          "MZtKFUFDpyYUOg55iw",
+          "Uh1622XSqisK71yA5nyNA"
+        ],
+        "existing_exact_document_bindings": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+            "sha256": "c533a0d9ddbd3d54fac3182826935beb25eec3a32ad67be59f2e9f70f7ae1494",
+            "file": "references/manual/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+            "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+            "file": "references/manual/MZtKFUFDpyYUOg55iw.pdf"
+          }
+        ]
+      },
+      "scope": "Official filtered exact-SKU listing confirms category; not a clearance, fully-integrated, zero-clearance hinge, cabinet ventilation or site approval."
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "status": "confirmed_official_listing",
+      "normalized_type": "freestanding",
+      "official_label": "프리스탠딩",
+      "date": "2026-12-04",
+      "product": {
+        "url": "https://www.lge.co.kr/product/refrigerators/b103s14",
+        "html_sha256": "a83fd91d8c679c3882ee6d6a04979cf9059a7cb0c69b145b524f722e9f9b8714",
+        "exact_identity_verified": true,
+        "installation_field": null
+      },
+      "listing": {
+        "url": "https://www.lge.co.kr/search?keyword=B103S14&tab=product",
+        "html_sha256": "b4f28a339e09ed4b594cb3d6391c683c5b274bcdd2f0f7fc21800557df65c144",
+        "exact_result_skus": [
+          "B103S14.AKOR"
+        ],
+        "total_results": 1,
+        "installation_facet": {
+          "code": "AT0000000242",
+          "name": "설치타입",
+          "count": 2,
+          "orderNo": 6,
+          "subFilterValues": [
+            {
+              "code": "AT0000000242KY0000001248",
+              "name": "프리스탠딩",
+              "count": 2,
+              "orderNo": 3,
+              "dimmedYn": "N",
+              "preference": "$undefined"
+            }
+          ],
+          "smartFilterYn": "N",
+          "dictionaryTitle": "$undefined",
+          "dictionaryType": "$undefined",
+          "dictionaryUrl": "$undefined",
+          "specGroupFlag": "N",
+          "productGroupFlag": "N",
+          "attrGroupOrderNo": "$undefined"
+        },
+        "active_filter_browser_review": {
+          "checked_label": "프리스탠딩",
+          "exact_product_remained": true,
+          "result_count": 1,
+          "reviewed": "2026-12-04"
+        },
+        "ignored_field": "installType=A is not interpreted as a physical installation class"
+      },
+      "support": {
+        "url": "https://www.lge.co.kr/support/product-B103S14",
+        "html_sha256": "c6a7c96a247dc1880d024e84dadacec3de96678e304cf0fa488ea7d023b493a4",
+        "linked_document_ids": [
+          "3Ppb5rFuU8tyT5Cj1nLdoQ",
+          "MZtKFUFDpyYUOg55iw",
+          "Uh1622XSqisK71yA5nyNA"
+        ],
+        "existing_exact_document_bindings": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=3Ppb5rFuU8tyT5Cj1nLdoQ",
+            "sha256": "c533a0d9ddbd3d54fac3182826935beb25eec3a32ad67be59f2e9f70f7ae1494",
+            "file": "references/manual/3Ppb5rFuU8tyT5Cj1nLdoQ.pdf"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw",
+            "sha256": "2c60096a62aa3450707be45e31c2c3fe117baca75bc035c65017dc6eca51b7e2",
+            "file": "references/manual/MZtKFUFDpyYUOg55iw.pdf"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/downloadFile?fileId=Uh1622XSqisK71yA5nyNA",
+            "sha256": "0b67a94fe5645cfe8268275d359003ecf1ec4df9957cbcca2b4d5192f376b87f",
+            "file": "tmp/b103/online-manual.zip"
+          }
+        ]
+      },
+      "scope": "Official filtered exact-SKU listing confirms category; not a clearance, fully-integrated, zero-clearance hinge, cabinet ventilation or site approval."
+    }
+  ],
+  "confirmed_freestanding": 5,
+  "product_spec_field_absent_but_official_filtered_listing_verified": true,
+  "not_assumed_from_small_size_or_generic_FAQ": true
+}

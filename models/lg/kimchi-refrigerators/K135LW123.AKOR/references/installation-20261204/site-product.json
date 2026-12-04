@@ -1,0 +1,19 @@
+{
+  "sku": "K135LW123.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k135lw123",
+  "retrieved": "2026-12-04",
+  "html_sha256": "9489f5cab11d27bec7b3be7c57225721be96e07bf1bde895008dd95d7edcafaa",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

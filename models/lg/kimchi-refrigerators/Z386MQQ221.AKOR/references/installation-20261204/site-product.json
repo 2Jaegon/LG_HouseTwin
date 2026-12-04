@@ -1,0 +1,19 @@
+{
+  "sku": "Z386MQQ221.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386mqq221",
+  "retrieved": "2026-12-04",
+  "html_sha256": "44bba34975c6e2dc666839828a604fe9ba5ff5ef2bc1197e495922738782fde8",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

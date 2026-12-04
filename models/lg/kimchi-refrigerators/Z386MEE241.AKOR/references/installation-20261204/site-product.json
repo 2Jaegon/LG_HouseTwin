@@ -1,0 +1,19 @@
+{
+  "sku": "Z386MEE241.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386mee241",
+  "retrieved": "2026-12-04",
+  "html_sha256": "cf86f211651052de7c232cb0f593d2ca56657b8de976793b70e08e391ac4fac1",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

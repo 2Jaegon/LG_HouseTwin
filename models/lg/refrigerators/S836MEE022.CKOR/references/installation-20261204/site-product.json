@@ -1,0 +1,29 @@
+{
+  "sku": "S836MEE022.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/s836mee022",
+  "retrieved": "2026-12-04",
+  "html_sha256": "d48f3c02211c61641585643c0d67b8695f192e4bab656f62cb98e9ee876a3d7d",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "무빙 도어 아이스메이커"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

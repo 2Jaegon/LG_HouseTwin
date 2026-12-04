@@ -1,0 +1,29 @@
+{
+  "sku": "T873MEE111.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/t873mee111",
+  "retrieved": "2026-12-04",
+  "html_sha256": "1c2fb0d2361378718fc492785bedc3254af7aff0544b2b088eeb93b18d8cb2c1",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "아이스 트레이"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

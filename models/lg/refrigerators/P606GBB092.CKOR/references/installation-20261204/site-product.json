@@ -1,0 +1,29 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+  "retrieved": "2026-12-04",
+  "html_sha256": "f6a34cb33f4322f02074ef3995b66c4d5bed2484208b85e8477dc641cf373262",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "얼음/정수 디스펜서"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "오토 아이스메이커"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

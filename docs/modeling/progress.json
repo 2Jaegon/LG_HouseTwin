@@ -1690,19 +1690,23 @@
   "installation_layout": {
     "revision": "2026-12-04-v1",
     "model_count": 47,
-    "status": "handoff_complete_physical_unverified",
+    "status": "WIP official five-type review complete; site assessment implementation and new QA pending",
     "type_counts": {
-      "freestanding": 20,
+      "freestanding": 25,
       "kitchen_fit": 22,
       "fully_integrated": 0,
-      "unknown": 5
+      "unknown": 0
     },
     "registry": "docs/modeling/installation-20261204/registry.json",
     "handoff": "docs/modeling/installation-20261204/handoff.json",
     "geometry_preserved": true,
     "node_cases": 1521,
     "actual_r160_passed": 47,
-    "remaining_implementation_WIP": [],
+    "remaining_implementation_WIP": [
+      "four-state site assessment",
+      "boundary and unknown tests",
+      "new r160 review and aggregate ZIP"
+    ],
     "physical_installation": "needs_verification",
     "production_deployed": false,
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"

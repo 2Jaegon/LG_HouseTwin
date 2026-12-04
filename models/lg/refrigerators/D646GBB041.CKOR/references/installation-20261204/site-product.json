@@ -1,0 +1,29 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+  "retrieved": "2026-12-04",
+  "html_sha256": "d6bc6ad4844ccac0f5aacd53432b4ed5814a5c1411add010905c2a2440068a30",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "아이스 트레이"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

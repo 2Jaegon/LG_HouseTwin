@@ -1,0 +1,21 @@
+{
+  "model_count": 47,
+  "water_required_counts": {
+    "None": 28,
+    "False": 17,
+    "True": 2
+  },
+  "numeric_water_pressure_review": {
+    "models": [
+      "M876GBB582.AKOR",
+      "P606GBB092.CKOR"
+    ],
+    "range_kpa": [
+      138,
+      827
+    ],
+    "boundary_warning": "At 827kPa the manual also warns; return needs_verification at that exact upper boundary."
+  },
+  "unpublished_leg_travel_hose_limit_vent_area_preserved_null": true,
+  "physical_installation": "needs_verification"
+}

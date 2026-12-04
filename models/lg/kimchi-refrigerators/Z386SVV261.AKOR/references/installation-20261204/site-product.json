@@ -1,0 +1,19 @@
+{
+  "sku": "Z386SVV261.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386svv261",
+  "retrieved": "2026-12-04",
+  "html_sha256": "3b7571492c1d90bca8a25f6b105da4a496208865b618412719b015d42070b236",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

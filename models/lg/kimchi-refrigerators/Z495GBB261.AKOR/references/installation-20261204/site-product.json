@@ -1,0 +1,19 @@
+{
+  "sku": "Z495GBB261.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb261",
+  "retrieved": "2026-12-04",
+  "html_sha256": "f33ce0d105fc7fef1d7a41591edfd63723cfd84fd86ff6449c92e66089691129",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

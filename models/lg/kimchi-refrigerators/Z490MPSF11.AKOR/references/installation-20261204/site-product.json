@@ -1,0 +1,19 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
+  "retrieved": "2026-12-04",
+  "html_sha256": "4e3b61968b8c50c00ab9422ccbe6aba3163c4060a0abc76e25ccf9cbedf2d57d",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

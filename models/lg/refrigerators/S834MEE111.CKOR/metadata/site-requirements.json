@@ -1,0 +1,104 @@
+{
+  "schema": "housetwin.site-requirements/1",
+  "sku": "S834MEE111.CKOR",
+  "revision": "2026-12-04-v2",
+  "ventilation": {
+    "continuous_inlet_outlet_path_required": true,
+    "minimum_inlet_area_cm2": null,
+    "minimum_outlet_area_cm2": null,
+    "area_source": null,
+    "source_note": "Rear-gap compliance alone is insufficient; exact ventilation openings/route and current cabinet conditions must be verified."
+  },
+  "water": {
+    "required": null,
+    "required_for": null,
+    "sources": [
+      {
+        "category": "official_exact_product_spec",
+        "url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+        "file": "models/lg/refrigerators/S834MEE111.CKOR/references/installation-20261204/site-product.json",
+        "finding": "External water supply requirement not explicitly established by reviewed exact fields. No route assessment until applicability is known."
+      }
+    ],
+    "pressure_kpa": null,
+    "pressure_source": null,
+    "upper_pressure_boundary_warning": false,
+    "maximum_hose_length_mm": null,
+    "minimum_bend_radius_mm": null,
+    "approved_hose_length_source": null,
+    "unknown": [
+      "manufacturer maximum hose length/bend rule unless subsequently sourced",
+      "current full connection-to-inlet route, penetrations, crossing and isolated island"
+    ]
+  },
+  "electrical": {
+    "voltage_v": 220,
+    "frequency_hz": 60,
+    "source": {
+      "category": "official_exact_product_spec",
+      "url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+      "file": "models/lg/refrigerators/S834MEE111.CKOR/references/installation-20261204/site-product.json",
+      "html_sha256": "05ec584ce1eeb7027e92df3eb261fd34a51fba369305f56c13c2efff6ec0e209",
+      "section": "고지정보",
+      "field": "정격전압 (V/Hz)"
+    },
+    "grounding_required": true,
+    "grounding_source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+      "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+      "page": 4
+    },
+    "dedicated_socket_required": true,
+    "dedicated_socket_source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+      "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+      "page": 22
+    },
+    "minimum_circuit_current_a": null,
+    "cord_length_mm": null
+  },
+  "floor": {
+    "adjustable_leg_extension_range_mm": null,
+    "maximum_floor_step_mm": null,
+    "maximum_slope_degrees": null,
+    "source": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fyN8Fmbfo9ACt8EsWzImmg",
+      "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+      "page": 23
+    },
+    "note": "Door-height adjustment and leg extension are distinct; no numeric leg travel is invented."
+  },
+  "motion": {
+    "required_actions": [
+      "door_left",
+      "door_magic_right",
+      "door_right",
+      "drawer_left_1",
+      "drawer_left_2",
+      "drawer_right_1",
+      "drawer_right_2"
+    ],
+    "whole_continuous_path_required": true,
+    "physical_model_path_verified": false,
+    "physical_path_source": null,
+    "required_obstacle_categories": [
+      "wall_molding",
+      "furniture_toe_kick",
+      "adjacent_appliance",
+      "adjacent_furniture"
+    ]
+  },
+  "delivery": {
+    "packed_or_disassembled_envelope_whd_mm": null,
+    "source": null,
+    "turns_and_full_route_required": true
+  },
+  "maintenance": {
+    "minimum_extraction_mm": null,
+    "source": null
+  },
+  "physical_installation": "needs_verification"
+}

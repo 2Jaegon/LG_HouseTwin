@@ -1,0 +1,14 @@
+{
+  "sku": "B053S14.AKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/b053s14",
+  "retrieved": "2026-12-04",
+  "html_sha256": "48016a475f1d7f00b9e820fe2c3f01175c7dd3a452e23ad52d646e4f52f48504",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

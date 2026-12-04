@@ -1,0 +1,14 @@
+{
+  "sku": "A202W.AKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+  "retrieved": "2026-12-04",
+  "html_sha256": "94e31b8c57064278c7661a8b8f5f564a30cc97a086395e6b1b74e5807d02180a",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

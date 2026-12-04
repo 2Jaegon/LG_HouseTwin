@@ -1,0 +1,29 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/t876mee012",
+  "retrieved": "2026-12-04",
+  "html_sha256": "ee19e9b951e350399276c5e6f6067b1a17766437e5c5137302136b44241d7efb",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "아이스 트레이"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

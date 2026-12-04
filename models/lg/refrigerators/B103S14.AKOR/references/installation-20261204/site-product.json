@@ -1,0 +1,14 @@
+{
+  "sku": "B103S14.AKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/b103s14",
+  "retrieved": "2026-12-04",
+  "html_sha256": "a83fd91d8c679c3882ee6d6a04979cf9059a7cb0c69b145b524f722e9f9b8714",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

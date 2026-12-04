@@ -1,0 +1,83 @@
+{
+  "schema": "housetwin.site-requirements/1",
+  "sku": "B053W14.AKOR",
+  "revision": "2026-12-04-v2",
+  "ventilation": {
+    "continuous_inlet_outlet_path_required": true,
+    "minimum_inlet_area_cm2": null,
+    "minimum_outlet_area_cm2": null,
+    "area_source": null,
+    "source_note": "Rear-gap compliance alone is insufficient; exact ventilation openings/route and current cabinet conditions must be verified."
+  },
+  "water": {
+    "required": null,
+    "required_for": null,
+    "sources": [
+      {
+        "category": "official_exact_product_spec",
+        "url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+        "file": "models/lg/refrigerators/B053W14.AKOR/references/installation-20261204/site-product.json",
+        "finding": "External water supply requirement not explicitly established by reviewed exact fields. No route assessment until applicability is known."
+      }
+    ],
+    "pressure_kpa": null,
+    "pressure_source": null,
+    "upper_pressure_boundary_warning": false,
+    "maximum_hose_length_mm": null,
+    "minimum_bend_radius_mm": null,
+    "approved_hose_length_source": null,
+    "unknown": [
+      "manufacturer maximum hose length/bend rule unless subsequently sourced",
+      "current full connection-to-inlet route, penetrations, crossing and isolated island"
+    ]
+  },
+  "electrical": {
+    "voltage_v": 220,
+    "frequency_hz": 60,
+    "source": {
+      "category": "official_exact_product_spec",
+      "url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+      "file": "models/lg/refrigerators/B053W14.AKOR/references/installation-20261204/site-product.json",
+      "html_sha256": "1f0b0db1dd65aa47a2d8d21fb1bd2a63287e3d45ba7b2c62e53478501cb94751",
+      "section": "고지정보",
+      "field": "정격전압 (V/Hz)"
+    },
+    "grounding_required": null,
+    "grounding_source": null,
+    "dedicated_socket_required": null,
+    "dedicated_socket_source": null,
+    "minimum_circuit_current_a": null,
+    "cord_length_mm": null
+  },
+  "floor": {
+    "adjustable_leg_extension_range_mm": null,
+    "maximum_floor_step_mm": null,
+    "maximum_slope_degrees": null,
+    "source": null,
+    "note": "Door-height adjustment and leg extension are distinct; no numeric leg travel is invented."
+  },
+  "motion": {
+    "required_actions": [
+      "door_main"
+    ],
+    "whole_continuous_path_required": true,
+    "physical_model_path_verified": false,
+    "physical_path_source": null,
+    "required_obstacle_categories": [
+      "wall_molding",
+      "furniture_toe_kick",
+      "adjacent_appliance",
+      "adjacent_furniture"
+    ]
+  },
+  "delivery": {
+    "packed_or_disassembled_envelope_whd_mm": null,
+    "source": null,
+    "turns_and_full_route_required": true
+  },
+  "maintenance": {
+    "minimum_extraction_mm": null,
+    "source": null
+  },
+  "physical_installation": "needs_verification"
+}

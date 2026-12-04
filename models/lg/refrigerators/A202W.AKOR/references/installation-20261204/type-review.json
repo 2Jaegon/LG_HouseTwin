@@ -1,0 +1,67 @@
+{
+  "sku": "A202W.AKOR",
+  "status": "confirmed_official_listing",
+  "normalized_type": "freestanding",
+  "official_label": "프리스탠딩",
+  "date": "2026-12-04",
+  "product": {
+    "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+    "html_sha256": "94e31b8c57064278c7661a8b8f5f564a30cc97a086395e6b1b74e5807d02180a",
+    "exact_identity_verified": true,
+    "installation_field": null
+  },
+  "listing": {
+    "url": "https://www.lge.co.kr/search?keyword=A202W&tab=product",
+    "html_sha256": "a46d6cd25574e4ef910f22ec223429fc8dcea7fd5684bf3cd2506bbc5459bbac",
+    "exact_result_skus": [
+      "A202W.AKOR"
+    ],
+    "total_results": 1,
+    "installation_facet": {
+      "code": "AT0000000242",
+      "name": "설치타입",
+      "count": 2,
+      "orderNo": 6,
+      "subFilterValues": [
+        {
+          "code": "AT0000000242KY0000001248",
+          "name": "프리스탠딩",
+          "count": 2,
+          "orderNo": 3,
+          "dimmedYn": "N",
+          "preference": "$undefined"
+        }
+      ],
+      "smartFilterYn": "N",
+      "dictionaryTitle": "$undefined",
+      "dictionaryType": "$undefined",
+      "dictionaryUrl": "$undefined",
+      "specGroupFlag": "N",
+      "productGroupFlag": "N",
+      "attrGroupOrderNo": "$undefined"
+    },
+    "active_filter_browser_review": {
+      "checked_label": "프리스탠딩",
+      "exact_product_remained": true,
+      "result_count": 1,
+      "reviewed": "2026-12-04"
+    },
+    "ignored_field": "installType=A is not interpreted as a physical installation class"
+  },
+  "support": {
+    "url": "https://www.lge.co.kr/support/product-A202W",
+    "html_sha256": "9b17c0dfb2044a65fe2d76314894fc3a61cdf22dac959c6bbd9d53dc521aa203",
+    "linked_document_ids": [
+      "E794v6oUVdki3dfQRf3SzQ",
+      "TWci44kPqCpQvo02ORjA"
+    ],
+    "existing_exact_document_bindings": [
+      {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TWci44kPqCpQvo02ORjA",
+        "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+        "file": "references/manual/A202W-20230912.pdf"
+      }
+    ]
+  },
+  "scope": "Official filtered exact-SKU listing confirms category; not a clearance, fully-integrated, zero-clearance hinge, cabinet ventilation or site approval."
+}

@@ -1,6 +1,6 @@
 {
   "schema": "housetwin.installation-layout/1",
-  "revision": "2026-12-04-v1",
+  "revision": "2026-12-04-v2",
   "sku": "M616GBB0M1.AKOR",
   "model": "M616GBB0M1",
   "category": "refrigerators",
@@ -76,5 +76,124 @@
   "physical_installation": "needs_verification",
   "physical_door_path_verified": false,
   "no_unknown_value_defaults": true,
-  "model_geometry_preserved": true
+  "model_geometry_preserved": true,
+  "site_requirements": {
+    "schema": "housetwin.site-requirements/1",
+    "sku": "M616GBB0M1.AKOR",
+    "revision": "2026-12-04-v2",
+    "ventilation": {
+      "continuous_inlet_outlet_path_required": true,
+      "minimum_inlet_area_cm2": null,
+      "minimum_outlet_area_cm2": null,
+      "area_source": null,
+      "source_note": "Rear-gap compliance alone is insufficient; exact ventilation openings/route and current cabinet conditions must be verified."
+    },
+    "water": {
+      "required": false,
+      "required_for": null,
+      "sources": [
+        {
+          "category": "official_exact_product_spec",
+          "url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
+          "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/installation-20261204/site-product.json",
+          "html_sha256": "a7f87e29d4618efcb75a22967d34e79f104f97b6d93e4f839bb5e43f17ceaac8",
+          "section": "얼음/정수 시스템",
+          "field": "디스펜서"
+        },
+        {
+          "category": "official_exact_product_spec",
+          "url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
+          "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/installation-20261204/site-product.json",
+          "html_sha256": "a7f87e29d4618efcb75a22967d34e79f104f97b6d93e4f839bb5e43f17ceaac8",
+          "section": "얼음/정수 시스템",
+          "field": "아이스메이커"
+        }
+      ],
+      "pressure_kpa": null,
+      "pressure_source": null,
+      "upper_pressure_boundary_warning": false,
+      "maximum_hose_length_mm": null,
+      "minimum_bend_radius_mm": null,
+      "approved_hose_length_source": null,
+      "unknown": [
+        "manufacturer maximum hose length/bend rule unless subsequently sourced",
+        "current full connection-to-inlet route, penetrations, crossing and isolated island"
+      ]
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "frequency_hz": 60,
+      "source": {
+        "category": "official_exact_product_spec",
+        "url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
+        "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/installation-20261204/site-product.json",
+        "html_sha256": "a7f87e29d4618efcb75a22967d34e79f104f97b6d93e4f839bb5e43f17ceaac8",
+        "section": "고지정보",
+        "field": "정격전압 (V/Hz)"
+      },
+      "grounding_required": true,
+      "grounding_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+        "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+        "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+        "page": 4
+      },
+      "dedicated_socket_required": true,
+      "dedicated_socket_source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+        "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+        "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+        "page": 26
+      },
+      "minimum_circuit_current_a": null,
+      "cord_length_mm": null
+    },
+    "floor": {
+      "adjustable_leg_extension_range_mm": null,
+      "maximum_floor_step_mm": null,
+      "maximum_slope_degrees": null,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Dcda4GSDyDAzSHJEoaNHAw",
+        "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+        "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+        "page": 27
+      },
+      "note": "Door-height adjustment and leg extension are distinct; no numeric leg travel is invented."
+    },
+    "motion": {
+      "required_actions": [
+        "door_lower_left",
+        "door_lower_right",
+        "door_upper_left",
+        "door_upper_right",
+        "drawer_freezer_left_1",
+        "drawer_freezer_left_2",
+        "drawer_freezer_left_3",
+        "drawer_freezer_right_1",
+        "drawer_freezer_right_2",
+        "drawer_freezer_right_3",
+        "drawer_veg_left",
+        "drawer_veg_right"
+      ],
+      "whole_continuous_path_required": true,
+      "physical_model_path_verified": false,
+      "physical_path_source": null,
+      "required_obstacle_categories": [
+        "wall_molding",
+        "furniture_toe_kick",
+        "adjacent_appliance",
+        "adjacent_furniture"
+      ]
+    },
+    "delivery": {
+      "packed_or_disassembled_envelope_whd_mm": null,
+      "source": null,
+      "turns_and_full_route_required": true
+    },
+    "maintenance": {
+      "minimum_extraction_mm": null,
+      "source": null
+    },
+    "physical_installation": "needs_verification"
+  }
 }

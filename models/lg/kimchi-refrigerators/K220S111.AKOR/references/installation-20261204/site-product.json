@@ -1,0 +1,19 @@
+{
+  "sku": "K220S111.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
+  "retrieved": "2026-12-04",
+  "html_sha256": "e922df0da54f3e1701548e61f93225965e261f678887a7a63c3aa948013a4ffb",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}

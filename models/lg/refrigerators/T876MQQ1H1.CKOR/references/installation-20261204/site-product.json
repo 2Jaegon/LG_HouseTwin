@@ -1,0 +1,29 @@
+{
+  "sku": "T876MQQ1H1.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1",
+  "retrieved": "2026-12-04",
+  "html_sha256": "55703bf93554b922f8de24c5d6ddc25af03c68d9d7288462a4a3016080112212",
+  "exact_identity_verified": true,
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "디스펜서",
+      "value": "X"
+    },
+    {
+      "section": "얼음/정수 시스템",
+      "label": "아이스메이커",
+      "value": "아이스 트레이"
+    },
+    {
+      "section": "고지정보",
+      "label": "정격전압 (V/Hz)",
+      "value": "220V / 60Hz"
+    }
+  ]
+}
