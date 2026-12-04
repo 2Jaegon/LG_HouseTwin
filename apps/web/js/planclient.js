@@ -30,8 +30,10 @@ function complete(data, req) {
   const r = { ...data, scope: req.scope, wall_id: req.wall_id,
     walls_allowed: list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id],
     candidates: list(data.candidates), partial: list(data.partial), not_placed: list(data.not_placed),
-    work_plans: list(data.work_plans), excluded: list(data.excluded), adjustments: list(data.adjustments) };
-  if (!r.candidates.length && !r.partial.length && !r.work_plans.length && !r.adjustments.length) {
+    work_plans: list(data.work_plans), excluded: list(data.excluded), adjustments: list(data.adjustments),
+    clear_plans: list(data.clear_plans), items: list(data.items),
+    walls_auto: list(data.walls_auto).length ? data.walls_auto : list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id] };
+  if (!r.candidates.length && !r.clear_plans.length && !r.partial.length && !r.work_plans.length && !r.adjustments.length) {
     r.adjustments.push(adjustmentDraft(req, r.excluded.map(x => x.why).filter(Boolean)));
   }
   return r;

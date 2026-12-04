@@ -16,7 +16,8 @@ from .decor import DECOR, PREFIX, is_decor, is_flat
 
 OBJECT_KO = {"sofa": "소파", "table": "탁자", "chair": "의자", "bed": "침대", "storage": "수납장", "refrigerator": "냉장고",
              "stove": "가스레인지", "sink": "싱크대", "washerDryer": "세탁기", "oven": "오븐", "dishwasher": "식기세척기",
-             "television": "TV", "toilet": "변기", "bathtub": "욕조", "fireplace": "벽난로", "stairs": "계단"}
+             "television": "TV", "toilet": "변기", "bathtub": "욕조", "fireplace": "벽난로", "stairs": "계단",
+             "tvstand": "거실장", "plant": "화분", "lamp": "조명"}
 
 
 def _gid() -> str:

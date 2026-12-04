@@ -6,6 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
+import { ceilingHeight } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
 const PLANK_M = 2.4;          // 바닥 무늬 한 장이 덮는 길이 (m)
@@ -395,7 +396,7 @@ export function cutWalls(model, extra = []) {
     if (!o.isMesh) return;
     if (o.userData?.kind === "wall") walls.push(o);
     else if (o.userData?.kind === "window" && o.visible) wins.push(o);
-    else if (o.userData?.kind === "door" && o.visible) doors.push(o);
+    else if ((o.userData?.kind === "door" || o.userData?.kind === "opening") && o.visible) doors.push(o); // 트인 곳도 문처럼 뚫는다
   });
   const old = model.getObjectByName("outside");
   if (old) { old.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); model.remove(old); }
@@ -445,10 +446,9 @@ export function shadowShell(model, extra = []) {
     else if (k === "floor") floor = o;
   });
   const inv = new THREE.Matrix4(), p = new THREE.Vector3();
-  let top = 0;
+  const top = walls.length ? ceilingHeight(walls.map((w) => w.position.y + w.scale.y / 2)) : 0; // 낮은 벽 위로 틈이 안 생기게 (walk.js)
   for (const w of walls) {
     const L = w.scale.x, H = w.scale.y, T = w.scale.z;
-    top = Math.max(top, w.position.y + H / 2);
     inv.compose(w.position, w.quaternion, new THREE.Vector3(1, 1, 1)).invert();
     const holes = holesOn(w, [...spotsOf(ops), ...extra], inv, p);
     const frame = new THREE.Group();
@@ -486,8 +486,9 @@ function finishMaterial(finish, color, w, h, extra = {}) {
 
 /** 바닥 모양 [[x, z], ...] → 눕히면 그 자리에 오는 면. 무늬는 네모 바닥과 같은 크기로 깔린다 */
 export function outlineGeometry(outline) {
-  const geo = new THREE.ShapeGeometry(new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, -z))));
-  const xs = outline.map((p) => p[0]), zs = outline.map((p) => p[1]);
+  const rings = Array.isArray(outline[0]?.[0]) ? outline : [outline]; // 방마다 따로인 스캔 바닥은 여러 모양
+  const geo = new THREE.ShapeGeometry(rings.map((r) => new THREE.Shape(r.map(([x, z]) => new THREE.Vector2(x, -z)))));
+  const xs = rings.flat().map((p) => p[0]), zs = rings.flat().map((p) => p[1]);
   const x0 = Math.min(...xs), z0 = Math.min(...zs), w = Math.max(...xs) - x0 || 1, d = Math.max(...zs) - z0 || 1;
   const pos = geo.attributes.position, uv = geo.attributes.uv;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - x0) / w, (-pos.getY(i) - z0) / d);
@@ -513,7 +514,7 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
         tex.repeat.set(s.x / PLANK_M, s.z / PLANK_M);
         mat = new THREE.MeshStandardMaterial({ color: o.material.color, map: tex, roughness: 0.62, envMapIntensity: 0.35 });
       }
-      const outline = o.userData.outline; // 꺾인 집은 바깥벽을 따라 깐다 (서버 worker/outline.py)
+      const outline = o.userData.outlines || o.userData.outline; // 스캔 바닥 모양(방마다 여럿) 또는 바깥벽을 따라 깐다 (서버 glb.py floor_rings)
       const floor = new THREE.Mesh(outline ? outlineGeometry(outline) : new THREE.PlaneGeometry(s.x, s.z), mat);
       floor.rotation.x = -Math.PI / 2;
       if (outline) floor.position.y = 0.0005;
@@ -552,6 +553,8 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
       extra.push(bb);
     } else if (kind === "window" || kind === "door") {
       openings.push(o);
+    } else if (kind === "opening") {
+      o.material.visible = false; // 문 없이 트인 곳: 벽만 뚫고(cutWalls) 아무것도 안 단다. 상자는 고르기에만
     }
   });
   add.forEach((m) => model.add(m));

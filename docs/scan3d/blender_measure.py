@@ -1,0 +1,83 @@
+"""Blender에서 스캔 3D(scene.glb)를 재서 스캔 원본 정답(truth_json.py)과 견준다.
+
+  blender -b -P docs/scan3d/blender_measure.py -- <scene.glb> <truth.json>
+
+glb의 벽·문·창·가구는 단위 상자를 늘린 노드라 Blender 물체의 크기·자리·방향을 그대로 잰다.
+Blender는 Z-up이라 glTF 좌표 (x, y, z) = Blender (x, -z, y)로 되돌려 견준다. 기준 10 mm, 1°.
+"""
+import json
+import math
+import sys
+
+import bpy
+from mathutils import Vector
+
+TOL, TOL_DEG = 0.01, 1.0
+argv = sys.argv[sys.argv.index("--") + 1:]
+glb, truth_p = argv[0], argv[1]
+truth = json.load(open(truth_p, encoding="utf-8"))["items"]
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=glb)
+
+
+def gl(v):  # Blender → glTF 좌표
+    return Vector((v.x, v.z, -v.y))
+
+
+nodes = {}
+for ob in bpy.data.objects:
+    if ob.type != "MESH":
+        continue
+    m = ob.matrix_world
+    nodes[ob.name] = {"c": gl(m.translation), "x": gl(m.col[0].xyz).normalized(), "z": gl(-m.col[1].xyz).normalized(),  # glTF 로컬 +z(앞) = Blender 로컬 -y
+                      "size": (m.col[0].xyz.length, m.col[2].xyz.length, m.col[1].xyz.length)}  # (가로, 높이, 깊이): Blender z가 높이
+
+fails, rows = 0, []
+
+
+def check(name, ok, info):
+    global fails
+    fails += not ok
+    rows.append(f"{'PASS' if ok else 'FAIL'}  {name}  · {info}")
+
+
+def plan(v):
+    return Vector((v[0], v[2]))
+
+
+walls = [t for t in truth if t["kind"] == "wall"]
+for i, t in enumerate(walls):
+    n = nodes.get(f"w{i + 1}")
+    if not n:
+        check(t["name"], False, "glb에 없음")
+        continue
+    d = (plan(n["c"]) - plan(t["center"])).length
+    ang = math.degrees(math.acos(min(1.0, abs(plan(n["x"]).normalized().dot(plan(t["x_axis"]).normalized())))))
+    L, H, T = n["size"]
+    check(f"벽 {t['name']}→w{i + 1}", d < TOL and ang < TOL_DEG and abs(L - t["size"][0]) < TOL and abs(H - t["ymax"]) < TOL
+          and abs(T - t["size"][2]) < TOL, f"가운데 {d * 1000:.1f}mm 각 {ang:.2f}° 길이 {L:.4f}/{t['size'][0]:.4f} "
+          f"높이 {H:.4f}/{t['ymax']:.4f} 두께 {T:.3f}/{t['size'][2]:.3f}")
+
+ops = {k: v for k, v in nodes.items() if k.startswith(("d", "win", "op")) and k[-1].isdigit()}
+for t in (t for t in truth if t["kind"] in ("door", "window", "opening")):
+    ax = plan(t["x_axis"]).normalized()
+    k, n = min(ops.items(), key=lambda kv: (plan(kv[1]["c"]) - plan(t["center"])).length)
+    along = abs((plan(n["c"]) - plan(t["center"])).dot(ax))
+    W, H, _ = n["size"]
+    y0 = n["c"].y - H / 2
+    check(f"{t['kind']} {t['name']}→{k}", along < TOL and abs(W - t["size"][0]) < TOL and abs(H - (t["ymax"] - t["ymin"])) < TOL
+          and abs(y0 - t["ymin"]) < TOL, f"벽 따라 {along * 1000:.1f}mm 폭 {W:.4f}/{t['size'][0]:.4f} 높이 {H:.4f} 문턱 {y0:.4f}/{t['ymin']:.4f}")
+
+objs = {k: v for k, v in nodes.items() if k.startswith("o") and k[1:].isdigit()}
+for t in (t for t in truth if t["kind"] == "object"):
+    k, n = min(objs.items(), key=lambda kv: (plan(kv[1]["c"]) - plan(t["center"])).length)
+    d = (plan(n["c"]) - plan(t["center"])).length
+    W, H, D = n["size"]
+    front = math.degrees(math.acos(max(-1.0, min(1.0, plan(n["z"]).normalized().dot(plan(t["z_axis"]).normalized())))))
+    check(f"{t['cat']} {t['name']}→{k}", d < TOL and abs(n["c"].y - t["center"][1]) < TOL and abs(W - t["size"][0]) < TOL
+          and abs(D - t["size"][2]) < TOL and abs(H - t["size"][1]) < TOL and front < TOL_DEG,
+          f"가운데 {d * 1000:.1f}mm 폭 {W:.3f}/{t['size'][0]:.3f} 깊이 {D:.3f}/{t['size'][2]:.3f} 높이 {H:.3f}/{t['size'][1]:.3f} 앞쪽 {front:.1f}°")
+
+print("\n".join(rows))
+print(f"\n{len(rows) - fails}/{len(rows)} 통과")

@@ -19,6 +19,7 @@ import math
 from recommender.layout_score import pick, score
 from recommender.runs import TIERS
 
+from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
 
 SLOT_OF_CAT = {"refrigerator": "fridges", "kimchi_refrigerator": "fridges", "freezer": "fridges",
@@ -185,13 +186,22 @@ class PlanMixin:
                 return out
         return []
 
-    def assembly_plans(self, pid: str, scope: str, wall_id: str, skus: list[str]) -> dict:
+    def assembly_plans(self, pid: str, scope: str, wall_id: str, skus: list[str],
+                       walls_pick: list[str] | None = None, clear: list[str] | None = None) -> dict:
+        """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area)."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         room.wall(wall_id)  # 없는 벽이면 KeyError
+        clear = list(dict.fromkeys(clear or []))
+        self._area_check_clear(room, clear)
         apps, not_placed = self._plan_apps(skus)
-        walls, how = self._kitchen_walls(room, p0, wall_id) if scope == "kitchen" else ([wall_id], "wall")
+        auto, how = self._kitchen_walls(room, p0, wall_id) if scope == "kitchen" else ([wall_id], "wall")
+        walls = auto
+        if scope == "kitchen" and walls_pick is not None:
+            walls, how = self._area_walls(room, walls_pick, wall_id), "picked"
         existing = self._wall_existing(p0)
         specs = self._plan_specs(room, p0, scope, wall_id, apps, walls) if self._app_skus(apps) else []
+        for spec in specs if clear else []:
+            spec["clear_objects"] = list(clear)
         full, partial, why, failed = [], [], {}, []
         attempts = 0
 
@@ -210,6 +220,18 @@ class PlanMixin:
             why.setdefault(spec["layout"], err)
             failed.append((spec, err))
         full, partial, work, blocked = self._plan_home(room, p0, full, partial, why)
+        cleared = []
+        if scope == "kitchen":  # 스캔 가구를 치우면 되는 안 (기본 안이 서로 다른 형태 3개가 안 될 때만)
+            have = {c["layout"] for c in full}
+            names = {o.object_id: OBJECT_KO.get(o.category, o.category) for o in room.objects}
+            for got, need in self._clear_plans(room, p0, [sp for sp, _ in failed], apps, clear, have, try_plan):
+                c = self._plan_cand(room, got, apps, [], existing, wall_id)
+                c["clears"] = [{"id": o.object_id, "label": names[o.object_id]} for o in need]
+                what = self._count_ko([x["label"] for x in c["clears"]])
+                c["notes"] = [f"스캔한 {what}{self._eul(what)} 치우면 되는 안이에요"] + c["notes"]
+                cleared.append(c)
+            cleared, _, _, blocked_clear = self._plan_home(room, p0, cleared, [], why)
+            blocked += blocked_clear
         # 전체 배치가 가능한데도 모든 제품 제외 조합을 계산하지 않는다.
         if not full:
             for spec, err in failed:
@@ -219,8 +241,8 @@ class PlanMixin:
                     partial.append(self._plan_cand(room, got2, a2, un, existing, wall_id))
             _, partial, _, blocked_part = self._plan_home(room, p0, [], partial, why)
             blocked += blocked_part
-        top = max((c["_m"]["storage_l"] for c in full + partial + work), default=0)
-        for c in full + partial + work:
+        top = max((c["_m"]["storage_l"] for c in full + partial + work + cleared), default=0)
+        for c in full + partial + work + cleared:
             c["score"] = score(c["_m"], {"storage_l": top})
         chosen = self._plan_pick(full)
         part = pick(partial, n=2)
@@ -230,13 +252,14 @@ class PlanMixin:
             first = next((v for v in why.values() if v), None)
             note = (f"고른 가전({names})을 이 {'벽' if scope == 'wall' else '주방'}에 한꺼번에 놓을 자리가 없어요"
                     + (f". {first}" if first else "") + ". 벽·범위·가전 선택을 바꿔 보세요"
+                    + (". 스캔한 가구를 치우면 되는 안은 아래에 따로 있어요" if cleared else "")
                     + (". 일부만 넣은 안은 아래에 따로 있어요" if part else ""))
         elif len(chosen) < 3:
             note = "이 공간에서 서로 다른 배치안은 이것뿐이에요. 억지로 더 만들지 않았어요"
         if work:
             note = (note + ". " if note else "") + f"기존 연결점을 그대로 쓴다고 하셔서, 공사가 필요한 안 {len(work)}개는 기본 추천에서 뺐어요"
         adjustments = []
-        if (not chosen and not part and not work) or not_placed:
+        if (not chosen and not part and not work and not cleared) or not_placed:
             adjustments.append({
                 "id": "adjustment-review", "kind": "adjustment", "layout_ko": "선택한 가전 유지 · 조건 조정안",
                 "wall_id": wall_id, "requested_skus": list(dict.fromkeys(skus)), "spec": None,
@@ -247,7 +270,13 @@ class PlanMixin:
                             "다른 벽·주방 전체 범위 또는 제품 조합을 비교해 주세요",
                             "가구·설비 수정이 필요한지 확인한 뒤 다시 계산해 주세요"],
             })
-        return {"scope": scope, "wall_id": wall_id, "walls_allowed": walls, "walls_from": how, "apps": apps,
+        blocks = {}
+        for c in cleared:
+            for x in c["clears"]:
+                blocks[x["id"]] = blocks.get(x["id"], 0) + 1
+        return {"scope": scope, "wall_id": wall_id, "walls_allowed": walls, "walls_from": how, "walls_auto": auto, "apps": apps,
+                "clear": clear, "clear_plans": [self._plan_out(c) for c in cleared],
+                "items": self._area_items(room, p0, walls, clear, blocks) if scope == "kitchen" else [],
                 "not_placed": not_placed, "candidates": [self._plan_out(c) for c in chosen],
                 "partial": [self._plan_out(c) for c in part], "tried": len(specs), "note": note,
                 "attempts": attempts, "search_limited": attempts >= MAX_PLAN_ATTEMPTS, "adjustments": adjustments,
@@ -271,6 +300,19 @@ class PlanMixin:
                 else:
                     out.append(c)
         return keep_full, keep_part, work, blocked
+
+    @staticmethod
+    def _count_ko(labels: list[str]) -> str:
+        """['수납장', '수납장', '거실장'] → '수납장 2개, 거실장'"""
+        n = {}
+        for x in labels:
+            n[x] = n.get(x, 0) + 1
+        return ", ".join(f"{k} {v}개" if v > 1 else k for k, v in n.items())
+
+    @staticmethod
+    def _eul(word: str) -> str:
+        last = ord(word[-1]) - 0xAC00 if word else -1
+        return "을" if 0 <= last < 11172 and last % 28 else "를"
 
     def _plan_name(self, sku: str) -> str:
         try:
@@ -309,7 +351,7 @@ class PlanMixin:
                         | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
         return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": LAYOUT_KO[c["layout"]],
                 "spec": c["spec"], "apps": c["apps"], "score": c["score"], "checks": checks, "island": c["island"],
-                "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"],
+                "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"], "clears": c.get("clears", []),
                 "walls": [{"wall_id": wid, "roles": w["roles"], "fill_rate": pl["fill_rate"],
                            "modules": [{"role": m["role"], "w": m["w"], "tier": m["tier"], "sku": m.get("sku")} for m in pl["modules"]]}
                           for (wid, pl), w in zip(res["plans"], c["spec"]["walls"])]}

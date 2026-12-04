@@ -3,7 +3,7 @@
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, samePlanRequest, setScope, setWall } from "./planflow.js";
+import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, samePlanRequest, setScope, setWall, toggleClear, toggleWall } from "./planflow.js";
 import { requestPlans } from "./planclient.js";
 import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
 
@@ -491,6 +491,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   // ---------- 범위 → 벽 → 가전 → 배치안 (planflow.js) ----------
   const flowH = {
     nameOf: (s) => ctx.nameOf(s), wallNo: (w) => ctx.room.walls.findIndex((q) => q.wall_id === w) + 1,
+    allWalls: () => ctx.room.walls.map((w) => w.wall_id),
     products: (cat) => ctx.planProducts?.([cat]) || [], product: (s) => (ctx.planProducts?.(["refrigerator", "kimchi_refrigerator", "freezer", "dishwasher", "cooktop"]) || []).find((p) => p.sku === s),
     placed: () => ctx.placed().filter((p) => !p.cab && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(ctx.category(p.sku))).map((p) => {
       const xz = p.center_xz;
@@ -562,6 +563,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (addSku(fs, b.dataset.pfAdd)) render(); }));
     mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) render(); }));
     mount.querySelector("[data-pf-run]")?.addEventListener("click", flowRun);
+    // 주방 전체: 쓸 벽·벽 앞 가구를 바꾸면 바로 다시 계산한다 (치우기는 적용할 때 숨기기로 저장)
+    mount.querySelectorAll("[data-pf-wall-toggle]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (toggleWall(fs, b.dataset.pfWallToggle)) flowRun(); }));
+    mount.querySelectorAll("[data-pf-clear]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (toggleClear(fs, b.dataset.pfClear)) flowRun(); }));
     mount.querySelectorAll("[data-pf-card]").forEach((el) => {
       el.addEventListener("click", (e) => { if (e.target.closest("button, summary, a")) return; flowPreview(el.dataset.pfCard); });
       el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); flowPreview(el.dataset.pfCard); } });
