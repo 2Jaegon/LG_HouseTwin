@@ -45,16 +45,6 @@ def cors_origins() -> list[str]:
     return [o.strip().rstrip("/") for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 
 
-if cors_origins():
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=cors_origins(),
-        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["content-type", "authorization", "x-share-token"],
-        max_age=600,
-    )
-
-
 @app.middleware("http")
 async def _no_sniff(request, call_next):
     # 올린 파일을 브라우저가 내용으로 짐작해 다른 종류(HTML 등)로 열지 않게
@@ -109,6 +99,17 @@ S = Depends(get_service)
 from . import gate  # noqa: E402
 
 gate.install(app, get_service)  # 집을 바꾸는 요청은 그 집 링크를 가진 사람만 (지예, 2026-12-04)
+
+# CORS는 맨 마지막에 붙여 가장 바깥에 둔다: 문지기가 바로 돌려주는 403·429에도 CORS 헤더가 붙어야
+# 웹(다른 사이트)에서 'Failed to fetch' 대신 그 문장이 보인다
+if cors_origins():
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins(),
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["content-type", "authorization", "x-share-token"],
+        max_age=600,
+    )
 
 
 # ---------- 로그인 ----------
