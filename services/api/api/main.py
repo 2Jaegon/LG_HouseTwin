@@ -1073,6 +1073,7 @@ class CandSpecIn(BaseModel):
     aisle_mm: Optional[float] = None
     scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
     reference: Optional[dict] = None
+    clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
 
 
 class CandApplyIn(BaseModel):
@@ -1096,13 +1097,17 @@ class PlansIn(BaseModel):
     scope: Literal["kitchen", "wall"]
     wall_id: str = Field(max_length=40)
     skus: list[str] = Field(default_factory=list, max_length=12)
+    walls: Optional[list[str]] = Field(None, max_length=40)  # 주방 전체에서 쓸 벽 (없으면 자동)
+    clear: list[str] = Field(default_factory=list, max_length=100)  # 치우고 계산할 스캔 가구
 
 
 @app.post("/api/projects/{pid}/assembly/plans")
 def assembly_plans(pid: str, body: PlansIn, s: Service = S):
     """범위·벽·고른 가전으로 배치안 (저장 안 함). 미리보기·적용은 candidates/preview·apply에 카드의 spec·apps를 그대로."""
     try:
-        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus)
+        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear)
+    except NotFound:
+        raise
     except KeyError:
         raise HTTPException(404, f"벽 없음: {body.wall_id}")
 

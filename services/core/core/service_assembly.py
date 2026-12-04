@@ -8,11 +8,13 @@
 from __future__ import annotations
 
 import copy
+import math
 
 from recommender.assembly import (BASE_H, COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VERSION, doors_for, finishes, migrate, new_assembly, rule,
                                   wall_run)
 from recommender.autofill import fill_wall
 from recommender.cabinet import KINDS, counter_height
+from .service_runs import NEAR_WALL_MM
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
 
 PLINTH_T_MM = 18  # 걸레받이 판 두께 (cabinet.js PANEL과 같은 값)
@@ -71,6 +73,7 @@ class AssemblyMixin:
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {}}, {})
         obstacles = [{"s0": x["s0"], "s1": x["s1"], "y0": x["y0"], "y1": x["y1"]}
                      for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip]
+        obstacles += self._scan_things(room, p, fr, lay["length_mm"])
         ceil = wall.get("ceiling") or {}
         talls = [self._asm_item(f"fridge{i + 1}", "bay_fridge", f.get("sku"), bool(f.get("recommended")), ends.get(f"fridge{i + 1}"))
                  for i, f in enumerate(apps.get("fridges") or []) if f] if "tall" in roles else []
@@ -95,6 +98,25 @@ class AssemblyMixin:
                "corner_mm": corner, "lead": bool(spec.get("lead")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         return ctx, wall
+
+    def _scan_things(self, room, p: dict, fr: dict, L: float) -> list[dict]:
+        """이 벽에 붙은 스캔 가구(숨기지 않은 것)도 빈 자리에서 뺀다. 예전엔 무시하고 채운 뒤 겹침 판정에서 막혀서,
+        벽 끝에 거실장 하나만 있어도 그 벽 전체를 못 썼다. 이제 장 줄이 그 앞에서 멈춘다 (치우면 다시 그 자리까지 쓴다)."""
+        hidden, out = set(p["scene_state"].get("hidden_objects") or []), []
+        for o in room.objects:
+            if o.object_id in hidden:
+                continue
+            sc, off = to_s(fr, (o.position[0], o.position[2]))
+            # 스캔 가구 yaw 0은 폭(w)이 x축을 따른다. 장·가전(placements)은 yaw가 벽 yaw와 같을 때 폭이 벽을 따른다 → π/2 차이
+            turn = abs(((o.yaw_rad + math.pi / 2 - fr["yaw"] + math.pi) % (2 * math.pi)) - math.pi)
+            w, h, d = o.bbox_m.w * 1000, o.bbox_m.h * 1000, o.bbox_m.d * 1000
+            if math.pi / 4 < turn < 3 * math.pi / 4:
+                w, d = d, w
+            if off - d / 2 > NEAR_WALL_MM or off < 0 or sc + w / 2 < 0 or sc - w / 2 > L:
+                continue
+            out.append({"s0": max(0.0, round(sc - w / 2, 1)), "s1": min(L, round(sc + w / 2, 1)), "y0": 0,
+                        "y1": round((o.position[1] * 1000) + h / 2)})
+        return out
 
     def _door_sweeps(self, room, p: dict, wall_id: str, fr: dict, L: float) -> list[dict]:
         """다른 벽 문이 열리는 자리(문 폭 × 문 폭, 방 안쪽으로 연다고 보수적으로 가정)가 이 벽 장 깊이 안에 들어오면 그 구간을 비운다.

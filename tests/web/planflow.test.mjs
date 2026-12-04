@@ -116,3 +116,54 @@ test("온보딩에서 고른 구매 예정 가전이 처음부터 골라져 있�
   assert.deepEqual(fs.skus, ["D1", "C1"]);
   assert.deepEqual(newFlow().skus, []);
 });
+
+test("주방 전체: 쓸 벽 칩을 켜고 끄면 요청에 실리고, 시작 벽은 끌 수 없다", async () => {
+  const { toggleWall } = await import("../../apps/web/js/planflow.js");
+  const fs = newFlow({ skus: ["F1"] });
+  setScope(fs, "kitchen"); setWall(fs, "w1");
+  assert.deepEqual(planRequest(fs), { scope: "kitchen", wall_id: "w1", skus: ["F1"] }); // 처음엔 자동 (walls 없음)
+  fs.plans = { scope: "kitchen", walls_allowed: ["w1", "w2", "w4"], walls_auto: ["w1", "w2", "w4"], walls_from: "linked", candidates: [], partial: [],
+    clear_plans: [], items: [], not_placed: [], excluded: [], note: null };
+  let html = flowHtml(fs, { ...h, allWalls: () => ["w1", "w2", "w3", "w4"] });
+  assert.match(html, /data-pf-wall-toggle="w3"[^>]*aria-pressed="false"/);
+  assert.match(html, /data-pf-wall-toggle="w1"[^>]*disabled/); // 시작 벽
+  assert.equal(toggleWall(fs, "w1"), false);
+  const req0 = planRequest(fs);
+  assert.equal(toggleWall(fs, "w2"), true);
+  assert.deepEqual(planRequest(fs).walls, ["w1", "w4"]);
+  assert.equal(fs.plans, null); // 바뀌면 배치안은 다시 계산
+  assert.equal(samePlanRequest(fs, req0), false);
+  toggleWall(fs, "w3");
+  assert.deepEqual(planRequest(fs).walls, ["w1", "w3", "w4"]);
+  setWall(fs, "w2"); // 시작 벽을 바꾸면 자동으로 돌아간다
+  assert.equal(planRequest(fs).walls, undefined);
+});
+
+test("주방 전체: 벽 앞 스캔 가구를 유지/치우기로 고르고, 치우면 되는 안은 따로 보여 준다", async () => {
+  const { toggleClear } = await import("../../apps/web/js/planflow.js");
+  const fs = newFlow({ skus: ["F1", "D1", "C1"] });
+  setScope(fs, "kitchen"); setWall(fs, "w1");
+  fs.plans = { scope: "kitchen", walls_allowed: ["w1", "w4"], walls_auto: ["w1", "w4"], walls_from: "linked", candidates: [], partial: [], not_placed: [],
+    excluded: [{ layout_ko: "일자형", why: "기존 가구와 겹침" }], note: "한꺼번에 놓을 자리가 없어요. 스캔한 가구를 치우면 되는 안은 아래에 따로 있어요",
+    items: [{ id: "o4", label: "수납장", cleared: false, blocks: 2 }, { id: "o12", label: "거실장", cleared: false, blocks: 0 }],
+    clear_plans: [plan("k1", { layout: "l", layout_ko: "ㄱ자형", clears: [{ id: "o4", label: "수납장" }], notes: ["스캔한 수납장을 치우면 되는 안이에요"],
+      spec: { layout: "l", walls: [], clear_objects: ["o4"] } })] };
+  let html = flowHtml(fs, h);
+  assert.match(html, /치우면 되는 안 1개/);
+  assert.match(html, /ㄱ자형/);
+  assert.match(html, /수납장[\s\S]*배치안 2개를 막아요/);
+  assert.match(html, /data-pf-clear="o4"[^>]*>치우기</);
+  assert.equal(findPlan(fs, "k1").spec.clear_objects[0], "o4"); // 카드를 눌러 미리보기·적용할 수 있다
+  fs.previewId = "k1";
+  assert.match(flowHtml(fs, h), /수납장 치우고 이 안 적용/);
+  assert.equal(toggleClear(fs, "o4"), true);
+  assert.deepEqual(planRequest(fs).clear, ["o4"]);
+  assert.equal(fs.plans, null);
+  fs.plans = { scope: "kitchen", walls_allowed: ["w1"], walls_auto: ["w1"], walls_from: "linked", candidates: [plan("a")], partial: [], not_placed: [], excluded: [],
+    note: null, clear_plans: [], items: [{ id: "o4", label: "수납장", cleared: true, blocks: 0 }] };
+  html = flowHtml(fs, h);
+  assert.match(html, /data-pf-clear="o4"[^>]*>되돌리기</);
+  assert.match(html, /치우기로 고른 가구 1개/);
+  toggleClear(fs, "o4");
+  assert.equal(planRequest(fs).clear, undefined);
+});
