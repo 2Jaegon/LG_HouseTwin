@@ -2,7 +2,7 @@
 // 설문을 마치면 작업대 그림(makescene.js)과 게이지로 남은 과정을 보여 준 뒤 집을 연다.
 // 게이지는 실제 신호만 따라간다: 올리기는 보낸 바이트, 그다음은 서버 단계(/api/progress). 한 단계 안에서는
 // 천천히 차오르되 다음 단계 경계를 넘지 않는다. 진행값을 지어내지 않는다.
-import { api, apiUrl, authToken, esc, post, put } from "./core.js";
+import { api, apiUrl, authToken, esc } from "./core.js";
 import { openOnboarding } from "./homeinfo.js";
 import { createScene, ISO_CSS } from "./makescene.js";
 
@@ -170,8 +170,10 @@ export async function makeHome({ scan, plan, extra = null }) {
   // 설문이 아직이면 끝날 때까지 기다린다 (그동안 위 작은 막대가 '3D 완성'을 알려 준다)
   if (!asked) { finished = true; await survey; } else go("save");
   try {
-    if (answers === "later") await post(`/api/projects/${p.project_id}/home/skip`, {});
-    else if (answers) await put(`/api/projects/${p.project_id}/home/profile`, answers);
+    // 막 만든 집이라 이 브라우저가 아직 링크를 기억하지 못한다. 집 링크 토큰을 직접 붙여 보낸다
+    const headers = { "x-share-token": p.share_token };
+    if (answers === "later") await api(`/api/projects/${p.project_id}/home/skip`, { method: "POST", body: "{}", headers });
+    else if (answers) await api(`/api/projects/${p.project_id}/home/profile`, { method: "PUT", body: JSON.stringify(answers), headers });
   } catch { /* 답을 못 넣어도 집은 연다. 본 화면에서 다시 묻는다 */ }
   finished = true;
   scene.finish();
