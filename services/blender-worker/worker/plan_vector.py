@@ -21,7 +21,7 @@ from PIL import Image
 from worker.plan_doors import balcony, closet_back, door_swing, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
-from worker.plan_symbols import drop_counter_lines, find_counters, find_symbols
+from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters, find_symbols
 from worker.plan_ticks import PxChain, find_chains, house_box
 
 FIT_TOL = 0.03       # 예상 눈금 자리에서 줄 길이의 이만큼 안에 있는 후보만 고른다
@@ -326,7 +326,9 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     if sx and sy and abs(sx - sy) / max(sx, sy) > SCALE_DRIFT:
         warn.append(f"도면 가로·세로 축척이 서로 달라요 ({sx:.1f}, {sy:.1f} mm/px). 그림이 늘어났을 수 있어요")
     sx, sy = sx or sy, sy or sx
-    walls = drop_counter_lines(walls, find_counters(img, walls, (sx + sy) / 2))  # 주방 상판 테두리·기호 선은 벽이 아니다
+    counters = find_counters(img, walls, (sx + sy) / 2)
+    walls = drop_counter_lines(walls, counters)  # 주방 상판 테두리·기호 선은 벽이 아니다
+    islands = [w for w, f in zip(walls, counter_runs(walls, counters)) if f]  # 상판에 이어진 아일랜드 막대 (나중에 나뉘어도 그 구간)
     box = house_box(walls)
     ax, ay = _Axis(kx, sx), _Axis(ky, sy)
     walls = _split_conflicts(walls, ax, ay)
@@ -359,7 +361,8 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     for w, m in zip(walls, pos_mm):
         a, b = end_mm(w, w.a), end_mm(w, w.b)
         exterior = w.thick >= ext
-        pw = PlanWall(x1=a, y1=m, x2=b, y2=m, exterior=exterior) if w.horiz else PlanWall(x1=m, y1=a, x2=m, y2=b, exterior=exterior)
+        low = any(i.horiz == w.horiz and abs(i.pos - w.pos) <= 1 and i.a - 1 <= w.a and w.b <= i.b + 1 for i in islands)
+        pw = PlanWall(x1=a, y1=m, x2=b, y2=m, exterior=exterior, counter=low) if w.horiz else             PlanWall(x1=m, y1=a, x2=m, y2=b, exterior=exterior, counter=low)
         idx = len(out)
         out.append(pw)
         conv = ax if w.horiz else ay

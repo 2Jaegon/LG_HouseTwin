@@ -38,6 +38,7 @@ SLIDING = {"height_m": 2.1, "sill_m": 0.0}  # 베란다로 나가는 큰 유리�
 BALCONY = {"height_m": 2.1, "sill_m": 0.1}  # 발코니 바깥 통창: 바닥 0.1 m 위부터 2.2 m까지 (지예 결정 2026-12-04)
 CLOSET_FRONT = {"height_m": 2.2, "sill_m": 0.0}  # 붙박이장 문 자리: 트인 자리(창틀 없음)
 CLOSET_H_M = 2.2
+COUNTER_H_M = 0.9          # 상판에 이어진 아일랜드 막대는 허리 높이 (지예, 2026-12-04)
 CLOSET_NAME = "붙박이장"
 # 스캔 벽을 도면 치수로 맞출 때: 아이폰 LiDAR 오차(1~3 cm)보다 넉넉하되 다른 벽과 헷갈리지 않을 만큼만
 MATCH_M, MATCH_RATIO = 0.08, 0.02
@@ -54,6 +55,7 @@ class PlanWall(BaseModel):
     x2: float
     y2: float
     exterior: bool = True
+    counter: SkipJsonSchema[bool] = False  # 주방 상판에 이어진 아일랜드 막대 (그림에서 코드가 찾는다). 허리 높이로 세운다
 
 
 class PlanOpening(BaseModel):
@@ -218,7 +220,8 @@ def room_from_plan(plan: PlanRead) -> Room:
         start, end = (m(w.x1, x0), m(w.y1, y0)), (m(w.x2, x0), m(w.y2, y0))
         ids[i] = f"w{n}"
         out.append(Wall(wall_id=f"w{n}", start=start, end=end, thickness_m=EXTERIOR_M if w.exterior else INTERIOR_M,
-                        scanned=ScannedDims(length_m=round(math.dist(start, end), 3), height_m=WALL_HEIGHT_M)))
+                        scanned=ScannedDims(length_m=round(math.dist(start, end), 3),
+                                            height_m=COUNTER_H_M if w.counter else WALL_HEIGHT_M)))
 
     openings, count = [], {"door": 0, "window": 0}
     lengths = {w.wall_id: w.scanned.length_m for w in out}
