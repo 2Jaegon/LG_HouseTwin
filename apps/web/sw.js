@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v168"; // 도면만으로·스캔만으로 3D: 방 이름·문 열림·발코니 통창, 스캔 가전 모양 (v167: 스캐너 빛 그라데이션 원뿔)
+const VERSION = "lgb-shell-v169"; // 카메라 쪽 벽은 반투명 대신 허리 높이로 잘라 보이기 (v168: 도면만으로·스캔만으로 3D 방 이름·문 열림·발코니 통창)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",
@@ -9,7 +9,7 @@ const SHELL = [
   "./vendor/three/three.module.min.js",
   "./vendor/three/addons/loaders/GLTFLoader.js", "./vendor/meshopt/meshopt_decoder.module.js",
   "./vendor/three/addons/controls/OrbitControls.js",
-  "./vendor/three/addons/controls/PointerLockControls.js", "./js/walk.js", "./js/walker.js", "./js/stops.js", "./js/furncolors.js", "./js/camkeys.js", "./js/wallsnap.js", "./js/symbols.js", "./js/rotring.js", "./js/surfmove.js", "./js/wallmount.js", "./js/slot.js", "./js/stretch.js", "./js/repeat.js",
+  "./vendor/three/addons/controls/PointerLockControls.js", "./js/walk.js", "./js/walker.js", "./js/stops.js", "./js/furncolors.js", "./js/camkeys.js", "./js/cutaway.js", "./js/wallsnap.js", "./js/symbols.js", "./js/rotring.js", "./js/surfmove.js", "./js/wallmount.js", "./js/slot.js", "./js/stretch.js", "./js/repeat.js",
   "./js/wifi/materials.js", "./js/wifi/propagation.js", "./js/wifi/palette.js", "./js/wifi/scene.js", "./js/wifi/client.js", "./js/wifi/worker.js", "./js/wifi/heat3d.js", "./js/wifi/contours.js", "./js/wifi/ui.js",
   "./vendor/three/addons/utils/SkeletonUtils.js", "./models/devices/router.glb", "./models/people/walker.glb",
   "./vendor/three/addons/environments/RoomEnvironment.js",

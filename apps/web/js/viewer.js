@@ -9,6 +9,7 @@ import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
 import { lookYaw } from "./stops.js";
+import { CUT_H, isCut } from "./cutaway.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
 import { DOOR_BACK_M } from "./slot.js";
@@ -167,6 +168,7 @@ export function makeViewer(el, handlers = {}) {
   renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true; // 카메라 쪽 벽을 허리 높이로 자른다 (cutaway.js)
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const ROOM_ENV_SKY = new THREE.Color("#f3efe8"); // 벽이 열린 쪽으로 비치는 바깥: 밝은 천장빛
@@ -406,20 +408,30 @@ export function makeViewer(el, handlers = {}) {
     starter.add(ring);
   }
 
-  // 카메라 쪽 벽은 반투명으로 (돌하우스 컷어웨이)
-  const cutaway = () => {
-    toCam.copy(cam.position).sub(center).setY(0).normalize();
-    for (const w of walls) {
-      w.getWorldPosition(tmp);
-      const front = tmp.sub(center).setY(0).normalize().dot(toCam) > 0.35;
-      const base = w.userData.baseOpacity ?? 1;
-      for (const m of [].concat(w.material)) { // 방마다 벽지가 다르면 벽 한 장에 재질이 둘
-        m.opacity = front ? 0.12 * base : base;
-        m.transparent = front || base < 1;
-        m.depthWrite = !front && base === 1;
-      }
+  // 카메라 쪽 벽은 허리 높이로 잘라서 집 안이 보이게 (돌하우스 컷어웨이, cutaway.js). 문·창 틀도 같이 잘린다.
+  // 예전에는 반투명으로 만들었는데 각도에 따라 어떤 벽은 유리처럼 비치고 어떤 벽은 서 있어 벽이 사라진 것처럼 보였다
+  const cutPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT_H)];
+  const setCut = (w, cut) => {
+    if (!!w.userData.cut === cut) return;
+    w.userData.cut = cut;
+    for (const m of [].concat(w.material)) { // 방마다 벽지가 다르면 벽 한 장에 재질이 둘
+      if (m.userData.side0 === undefined) m.userData.side0 = m.side;
+      m.clippingPlanes = cut ? cutPlanes : null;
+      m.clipShadows = true;
+      m.side = cut ? THREE.DoubleSide : m.userData.side0; // 잘린 윗면으로 벽 속이 비어 보이지 않게
+      m.needsUpdate = true;
     }
   };
+  const cutaway = () => {
+    toCam.copy(cam.position).sub(ctl.target);
+    const pitch = THREE.MathUtils.radToDeg(Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z)));
+    for (const w of walls) {
+      w.getWorldPosition(tmp);
+      setCut(w, isCut([tmp.x, tmp.z], [center.x, center.z], [cam.position.x, cam.position.z], pitch, !!w.userData.cut));
+    }
+  };
+  /** 잘린 벽의 잘려 나간 윗부분은 눌러도 안 맞는다 (보이지 않는 곳) */
+  const seenHit = (h) => !(h.object.userData.cut && h.point.y > CUT_H);
   let wakeAt = 0; // 이때까지는 서 있어도 계속 그린다 (화면 크기가 바뀌었거나 문이 움직일 때)
   const resize = () => {
     const w = el.clientWidth, h = el.clientHeight;
@@ -556,6 +568,7 @@ export function makeViewer(el, handlers = {}) {
   scene.add(ceilingMesh);
   const solidWalls = () => {
     for (const w of walls) {
+      setCut(w, false);
       const base = w.userData.baseOpacity ?? 1;
       for (const m of [].concat(w.material)) Object.assign(m, { opacity: base, transparent: base < 1, depthWrite: base === 1 });
     }
@@ -1109,11 +1122,11 @@ export function makeViewer(el, handlers = {}) {
       // 벽 철거 고르기: 벽만 맞힌다
       const walls = [];
       model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
-      const wh = ray.intersectObjects(walls, false)[0];
+      const wh = ray.intersectObjects(walls, false).find(seenHit);
       return wh ? { type: "wall", id: wh.object.name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
-    const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible && h.object.isMesh);
+    const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible && h.object.isMesh && seenHit(h));
     if (!hit) return null;
     let o = hit.object;
     if (o.userData?.kind === "door" || o.userData?.kind === "window") return { type: "opening", id: o.name };
@@ -1355,7 +1368,7 @@ export function makeViewer(el, handlers = {}) {
       setNdc(e);
       const walls = [];
       model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
-      hoverWall(ray.intersectObjects(walls, false)[0]?.object || null);
+      hoverWall(ray.intersectObjects(walls, false).find(seenHit)?.object || null);
     }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
@@ -1891,7 +1904,7 @@ export function makeViewer(el, handlers = {}) {
         v.set(bb.min.x + (bb.max.x - bb.min.x) * t, bb.min.y + (bb.max.y - bb.min.y) * ty, bb.min.z + (bb.max.z - bb.min.z) * t).project(cam);
         if (Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95) continue;
         ray.setFromCamera(new THREE.Vector2(v.x, v.y), cam);
-        if (ray.intersectObjects(walls, false)[0]?.object.name === id) return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
+        if (ray.intersectObjects(walls, false).find(seenHit)?.object.name === id) return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
       }
       return null;
     },
@@ -2233,7 +2246,7 @@ export function makeViewer(el, handlers = {}) {
       setNdc(e);
       const ws = [];
       model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible && ([].concat(o.material)[0].opacity ?? 1) > 0.5) ws.push(o); });
-      const h = ray.intersectObjects(ws, false)[0], f = ray.ray.intersectPlane(floor, new THREE.Vector3());
+      const h = ray.intersectObjects(ws, false).find(seenHit), f = ray.ray.intersectPlane(floor, new THREE.Vector3());
       if (h?.face && (!f || h.distance < ray.ray.origin.distanceTo(f))) {
         const n = h.face.normal.clone().transformDirection(h.object.matrixWorld);
         return [h.point.x + n.x * 0.25, h.point.z + n.z * 0.25];
