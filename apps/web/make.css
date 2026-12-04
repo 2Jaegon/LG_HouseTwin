@@ -40,11 +40,11 @@
 .mk-stage .iso-face-text { font-family: var(--font); font-weight: 700; letter-spacing: .08em; fill: var(--anatomy-mid); }
 .mk-glass { fill: #dfe7ea; stroke: none; opacity: .9; }
 
-/* 스캐너 빛: 훑는 동안만 켜고, 숨 쉬듯 밝아졌다 어두워진다 */
+/* 스캐너 빛(그라데이션 원뿔): 훑는 동안만 켜고, 숨 쉬듯 밝아졌다 어두워진다 */
 .mk-laser { opacity: 0; transition: opacity .4s ease; }
-.mk-fig.mk-scanning .mk-laser { opacity: .85; animation: mk-glow 1.6s ease-in-out infinite; }
+.mk-fig.mk-scanning .mk-laser { opacity: 1; animation: mk-glow 1.8s ease-in-out infinite; }
 .mk-fig.mk-done .mk-lens .iso-top, .mk-fig.mk-done .mk-lens .iso-shade { fill: var(--anatomy-face); }
-@keyframes mk-glow { 50% { opacity: .45; } }
+@keyframes mk-glow { 50% { opacity: .62; } }
 
 .mk-gauge { margin-top: 4px; }
 .mk-gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--graphite); }
