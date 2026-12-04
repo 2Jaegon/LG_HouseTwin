@@ -162,6 +162,16 @@ def test_unknown_ceiling_is_provisional():
             assert m["h"] == 600  # 천장을 모르면 프리셋 높이 그대로 (키우지 않는다)
 
 
+def test_scan_ceiling_finishes_to_ceiling_but_says_it_is_a_scan_value():
+    # 지예 결정: 처음 만드는 가구부터 천장까지. 스캔 높이로 마감하되 확인 전 값이라고 남긴다
+    p = fill_wall(ctx(ceiling={"mm": 2400, "ok": True, "confirmed": False}))
+    assert p["ok"] and p["ceiling"]["state"] == "ok" and p["ceiling"]["confirmed"] is False
+    assert not any(i["code"] == "ceiling_unknown" for i in p["issues"])
+    scan = [i for i in p["issues"] if i["code"] == "ceiling_scan"]
+    assert scan and scan[0]["level"] == "check" and "2,400" in scan[0]["label"]
+    assert any(m["role"] == "upper" and m["h"] > 600 for m in row(p, "wall"))  # 상부장을 천장 쪽으로 키운다
+
+
 def test_doors_follow_width():
     p = fill_wall(ctx(length=5600))
     for m in p["modules"]:

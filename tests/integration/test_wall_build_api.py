@@ -86,10 +86,12 @@ def test_editing_one_module_never_moves_the_others(c, pid, wid):
     assert r.status_code in (400, 422)
 
 
-def test_ceiling_fill_waits_for_a_confirmed_height(c, pid, wid):
+def test_ceiling_fill_starts_from_scan_height_then_confirmed_value(c, pid, wid):
+    # 지예 결정: 처음부터 천장까지 마감. 스캔 높이로 바로 마감하고, 확인 전 값이라는 표시와 바꿀 자리는 남긴다
     pv = ok(c.post(f"/api/projects/{pid}/runs/preview", json=body(wid, [{"preset": "tall_pantry", "s_mm": X0}])))
-    assert pv["modules"][0]["fill_state"] == "need_ceiling" and pv["kitchen"]["ceiling"]["ok"] is False
-    assert pv["kitchen"]["ceiling"]["suggest_mm"]  # 스캔 높이를 보여 주고 확인을 받는다
+    ce = pv["kitchen"]["ceiling"]
+    assert ce["ok"] is True and ce["confirmed"] is False and ce["src"] == "스캔" and ce["suggest_mm"] == ce["mm"]
+    assert pv["modules"][0]["fill_state"] == "on" and pv["modules"][0]["top_fill_mm"] == pytest.approx(ce["mm"] - 2280, abs=1)
     pv = ok(c.post(f"/api/projects/{pid}/runs", json=body(wid, [{"preset": "tall_pantry", "s_mm": X0}], kitchen={"ceiling_mm": 2400})))
     m = pv["run"]["modules"][0]
     assert m["fill_state"] == "on" and m["top_fill_mm"] == 120

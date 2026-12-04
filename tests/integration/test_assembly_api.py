@@ -157,3 +157,44 @@ def test_failed_fill_changes_nothing(c, pid):
             assert pls(c, pid) == before
             return
         break
+
+
+APPS3 = {"fridges": [{"sku": "G646MEE021"}], "dishwasher": {"sku": "DUB61TBE"}, "cooktop": {"sku": "BEI3HRBLE"}}
+
+
+def _hosted(ss, kind):
+    pl = {x["placement_id"]: x for x in ss["placements"]}
+    cab = next(x for x in ss["placements"] if (x.get("cab") or {}).get("kind") == kind)
+    app = next(x for x in ss["placements"] if x.get("in_cab") == cab["placement_id"])
+    return pl[cab["placement_id"]], app
+
+
+def test_cooktop_glass_sits_on_counter_not_buried(c, svc, pid):
+    """인덕션 모델 원점 = 조리대 윗면. 상판 아랫면(880)에 두면 상판 속에 통째로 묻힌다 (사용자 제보 ③)."""
+    fill_ok(c, pid, path="/assembly/autofill", apps=APPS3)
+    ss = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    cab, app = _hosted(ss, "cooktop_base")
+    top = cab["base_m"] + cab["cab"]["outer_mm"]["h"] / 1000
+    assert app["sku"] == "BEI3HRBLE" and app["base_m"] == pytest.approx(top)
+    # 예전에 저장된 집(상판 아랫면 높이로 저장)도 읽을 때 조리대 윗면으로 바로잡는다
+    p = svc.db.get("project", pid)
+    next(x for x in p["scene_state"]["placements"] if x["placement_id"] == app["placement_id"])["base_m"] = round(top - 0.03, 3)
+    svc.db.put("project", pid, p)
+    ss = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    assert _hosted(ss, "cooktop_base")[1]["base_m"] == pytest.approx(top)
+
+
+def test_dishwasher_fills_under_counter_with_official_leg_lift(c, pid):
+    """식기세척기 장이 하부장보다 60 mm 낮아 상판 아래가 비던 것 (사용자 제보 ⑤): DUB61TBE 공식 815~880·다리 최대 60."""
+    fill_ok(c, pid, path="/assembly/autofill", apps=APPS3)
+    ss = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    cab, app = _hosted(ss, "dishwasher")
+    sink = next(x for x in ss["placements"] if (x.get("cab") or {}).get("kind") == "sink")
+    assert cab["cab"]["outer_mm"]["h"] == sink["cab"]["outer_mm"]["h"] == 910
+    assert app["size_m"][1] == pytest.approx(0.815)  # 제품 높이는 그대로 (늘리지 않는다)
+    assert app["base_m"] == pytest.approx(0.06) and app["leg_lift_mm"] == 60
+    under = (910 - cab["cab"]["parts"]["counter"]) - (60 + 815)
+    assert under == 5  # 상판 아래 틈 = 공식 권장 공간 820 − 제품 815
+    assert cab["cab_check"]["verdict"] != "no_fit"
+    asm = ss["kitchen_assembly"]["runs"][0]["finishes"]["countertops"]
+    assert not any("낮아요" in n for ct in asm for n in ct.get("notes", []))

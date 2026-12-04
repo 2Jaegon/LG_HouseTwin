@@ -25,6 +25,7 @@ import { toast } from "./core.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
+import { counterHoles } from "./cabinet.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
@@ -1592,7 +1593,9 @@ export function makeViewer(el, handlers = {}) {
           const c = (r.cabinets || []).find((q) => q.tier === "base" && q.s0 >= s0 - 0.5 && q.s0 < s1 - 0.5 && byId.get(q.placement_id)?.cab);
           return byId.get(c?.placement_id)?.cab?.finish || {};
         };
-        for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1) });
+        // 싱크볼·인덕션 타공 자리는 상판을 비운다 (구멍 없는 상판이 싱크볼을 덮던 것)
+        const under = (r.cabinets || []).map((q) => byId.get(q.placement_id)).filter((p) => p?.cab);
+        for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1), holes: counterHoles(ct.box, under) });
         for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: fin(pl.s0, pl.s1) });
       }
       const sig = JSON.stringify(items);
@@ -1601,7 +1604,7 @@ export function makeViewer(el, handlers = {}) {
       clear(asmG);
       for (const it of items) {
         const [w, h, d] = it.box.size_m;
-        const cab = { kind: it.kind, outer_mm: { w: w * 1000, h: h * 1000, d: d * 1000 }, parts: {},
+        const cab = { kind: it.kind, outer_mm: { w: w * 1000, h: h * 1000, d: d * 1000 }, parts: it.holes?.length ? { holes: it.holes } : {},
           finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.body } };
         const m = buildCabinet(cab);
         const g = new THREE.Group();

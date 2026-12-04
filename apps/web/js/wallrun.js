@@ -345,10 +345,14 @@ export function openRunEditor(mount, ctx, start = {}) {
   const ceilHtml = (rep) => {
     const c = rep.kitchen.ceiling;
     // 천장까지 마감할 장이 있을 때만 묻는다 (싱크대만 있는 벽에서는 안 띄운다)
-    if (!st.ceilEdit && (c.ok || !rep.modules.some((m) => m.fill_state === "need_ceiling"))) return "";
+    // 스캔 높이로 먼저 마감한 경우(confirmed false)에도 확인 전 값이라고 보여 주고 바꿀 수 있게 한다
+    const scanOnly = c.ok && c.confirmed === false && rep.modules.some((m) => m.fill_state === "on");
+    if (!st.ceilEdit && !scanOnly && (c.ok || !rep.modules.some((m) => m.fill_state === "need_ceiling"))) return "";
+    const say = scanOnly ? "스캔한 천장 높이로 천장까지 마감했어요. 보·단차가 있으면 바꿔 주세요"
+      : c.ok ? "천장 높이를 바꿔요" : "천장까지 마감하려면 천장 높이를 넣어 주세요";
     return `<div class="re-ceil" role="group" aria-label="천장 높이">
-      <span>${c.ok ? "천장 높이를 바꿔요" : "천장까지 마감하려면 천장 높이를 먼저 확인해 주세요"}${c.suggest_mm ? ` <small>${c.src === "입력" ? "스캔" : esc(c.src || "스캔")} ${n0(c.suggest_mm)} mm</small>` : ""}</span>
-      ${c.suggest_mm && !c.ok ? `<button class="ghost small" id="reCeilOk">${n0(c.suggest_mm)} mm가 맞아요</button>` : ""}
+      <span>${say}${c.suggest_mm ? ` <small>${c.src === "입력" ? "스캔" : esc(c.src || "스캔")} ${n0(c.suggest_mm)} mm</small>` : ""}</span>
+      ${c.suggest_mm && (!c.ok || scanOnly) ? `<button class="ghost small" id="reCeilOk">${n0(c.suggest_mm)} mm가 맞아요</button>` : ""}
       <label class="cab-num"><span>직접 입력</span><input type="number" inputmode="numeric" min="1800" max="4000" step="10" id="reCeilIn" placeholder="${c.mm ? n0(c.mm).replace(/,/g, "") : "2400"}"><i>mm</i></label>
       ${st.ceilEdit ? `<button class="ghost small" id="reCeilClose">닫기</button>` : ""}</div>`;
   };
