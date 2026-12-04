@@ -74,3 +74,29 @@ def test_a_short_piece_between_two_joints_stays():
     room = Room(source="floorplan_image", walls=[W("w1", (0, 0), (5, 0)), W("w2", (2, 0), (2, 3)), W("w3", (2.1, 0), (2.1, -3))],
                 openings=[], objects=[])
     assert 0.1 in lengths(split_at_joints(room))
+
+
+def test_rejoin_puts_back_pieces_whose_joint_wall_was_taken_away():
+    from worker.joints import rejoin
+    # 세로벽을 빼고 나면 0~4, 4~10 두 조각 사이에 닿는 벽이 없다: 다시 한 장 (도면 치수 10 m 그대로)
+    room = Room(source="floorplan_image", walls=[W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (10, 0)), W("w3", (10, 0), (10, 3))],
+                openings=[Opening(opening_id="win1", type="window", wall_id="w2", offset_m=1.0, width_m=2.0, height_m=1.2, sill_m=0.9)],
+                objects=[])
+    out = rejoin(room, [(4, 0), (4, 3)])  # (4, 0)에 닿던 세로벽을 뺐다
+    assert lengths(out) == [3.0, 10.0]
+    win = out.openings[0]
+    assert next(w for w in out.walls if w.wall_id == win.wall_id).scanned.length_m == 10.0 and win.offset_m == 5.0
+
+
+def test_rejoin_keeps_pieces_apart_where_a_wall_still_meets_or_heights_differ():
+    from worker.joints import rejoin
+    low = W("w2", (4, 0), (10, 0)).model_copy(update={"scanned": ScannedDims(length_m=6.0, height_m=1.2)})
+    room = Room(source="floorplan_image", walls=[W("w1", (0, 0), (4, 0)), low, W("w3", (10, 0), (13, 0)), W("w4", (10, 0), (10, 3))],
+                openings=[], objects=[])
+    assert lengths(rejoin(room, [(4, 0), (10, 0)])) == [3.0, 3.0, 4.0, 6.0]
+
+
+def test_rejoin_leaves_walls_the_plan_drew_apart():
+    from worker.joints import rejoin
+    room = Room(source="floorplan_image", walls=[W("w1", (0, 0), (0.5, 0)), W("w2", (0.5, 0), (2.8, 0))], openings=[], objects=[])
+    assert lengths(rejoin(room, [])) == [0.5, 2.3]
