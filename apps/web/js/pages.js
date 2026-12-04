@@ -4,6 +4,7 @@ import { makeViewer } from "./viewer.js";
 import { planView } from "./plan.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
+import { makeHome } from "./makeflow.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
 // 골라지지 않거나 걸러진다. 그래서 그림 전체(image/*)를 받고, 올리기 전에 서버가 받는 확장자로 맞춘다.
@@ -115,30 +116,24 @@ export async function selfScan() {
     return api("/api/projects", { method: "POST", body: fd });
   };
   const openHome = (p) => { location.hash = `#/c/${p.project_id}?t=${p.share_token}`; };
-  const working = (text) => { go.classList.add("busy"); go.innerHTML = `<i class="spin" aria-hidden="true"></i>${esc(text)}`; };
   go.onclick = guard(async () => {
     if (!picked.scan && !picked.plan) return;
     go.disabled = true;
+    go.classList.add("busy");
+    let fp = null;
     try {
-      if (!picked.scan) { // 도면만: 도면에서 벽·문·창을 읽어 집을 만든다
-        working("도면을 읽는 중");
-        const fd = new FormData();
-        fd.append("file", picked.plan, picked.plan.name);
-        const made = await api("/api/projects/from-plan", { method: "POST", body: fd });
-        if (made.scan.scale_from === "door_width") toast(ROUGH_SCALE);
-        openHome(made);
-        return;
-      }
-      working("집을 3D로 만드는 중");
-      const p = await create(picked.scan, picked.scan.name);
-      if (picked.plan) {
-        working("도면 치수로 맞추는 중");
-        // 도면에서 탈이 나도 스캔으로 만든 집은 그대로 연다
-        const done = await uploadFloorplan(p.project_id, picked.plan).catch((e) => ({ floorplan: { note: e.message } }));
-        toast(planResult(done.floorplan), !done.floorplan?.applied);
-      }
+      // 올리는 동안 설문을 먼저 묻고, 그다음 3D가 만들어지는 과정을 게이지와 함께 보여 준다 (makeflow.js)
+      const p = await makeHome({
+        scan: picked.scan, plan: picked.scan ? null : picked.plan,
+        // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
+        extra: picked.scan && picked.plan ? async (made) => {
+          fp = (await uploadFloorplan(made.project_id, picked.plan).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;
+        } : null,
+      });
+      if (!picked.scan && p.scan?.scale_from === "door_width") toast(ROUGH_SCALE);
+      if (fp) toast(planResult(fp), !fp.applied);
       openHome(p);
-    } catch (e) { go.disabled = false; go.classList.remove("busy"); go.textContent = "3D로 만들기"; throw e; }
+    } catch (e) { go.disabled = false; go.classList.remove("busy"); throw e; }
   });
 
   // ---- 샘플 집: 처음 누르면 만들고, 다음부터는 같은 집을 연다 ----

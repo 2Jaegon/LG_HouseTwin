@@ -91,6 +91,12 @@ class HomeMixin:
         p["scene_state"]["home"] = h
         return self._save_project(p)
 
+    def home_template(self) -> dict:
+        """집을 만들기 전에 띄우는 설문용 빈 답안과 질문 표. 답은 집이 생긴 뒤 put_home_profile로 넣는다."""
+        needs = {c: list(r["needs"]) for c, r in U._table()["categories"].items()}
+        return {**new_home(), "suggestions": {"owned": [], "pins": []}, "utility_needs": needs,
+                "space_cats": {"kitchen": sorted(KITCHEN_CATS), "veranda": sorted(LAUNDRY_CATS)}}
+
     def get_home(self, pid: str) -> dict:
         p = self.get_project(pid)
         h = self._home(p)

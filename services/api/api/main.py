@@ -21,6 +21,7 @@ from core.decor import decor_items
 from core import google_auth
 from core.accounts import AuthError, Conflict, Forbidden, NeedInfo, is_approved_tech
 from core.service import Invalid, NotFound, Service
+from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
 from recommender.finder import Conditions
@@ -455,13 +456,34 @@ def list_requests(_: dict = TECH, s: Service = S):
 @app.post("/api/projects", status_code=201)
 async def upload_scan(file: UploadFile = File(...), request_id: Optional[str] = Form(None),
                       scanned_by: str = Form("technician"), name: Optional[str] = Form(None),
-                      u: Optional[dict] = ME_OPT, s: Service = S):
+                      job: Optional[str] = Form(None), u: Optional[dict] = ME_OPT, s: Service = S):
     data = await file.read()
     if len(data) > MAX_UPLOAD:
         raise HTTPException(413, "파일이 너무 큽니다")
     if not data:
         raise HTTPException(422, "빈 파일")
-    return s.create_project_from_usdz(data, file.filename or "room.usdz", request_id or None, scanned_by, user=u, name=name)
+    # 변환하는 동안에도 화면이 /api/progress로 단계를 물을 수 있게 따로 돌린다
+    return await _with_progress(s, job, s.create_project_from_usdz, data, file.filename or "room.usdz",
+                                request_id or None, scanned_by, user=u, name=name)
+
+
+async def _with_progress(s: Service, job: Optional[str], fn, *args, **kw):
+    job = job_id(job)
+    try:
+        out = await run_in_threadpool(fn, *args, on_stage=lambda st: s.progress.set(job, st), **kw)
+    except Exception:
+        s.progress.set(job, "error")
+        raise
+    s.progress.set(job, "done")
+    return out
+
+
+@app.get("/api/progress/{job}")
+def get_progress(job: str, s: Service = S):
+    """3D로 만드는 중인 작업의 단계. 모르는 작업이면 stage가 null (아직 올리는 중일 수 있다)."""
+    if not job_id(job):
+        raise HTTPException(422, "작업 이름이 올바르지 않아요")
+    return s.progress.get(job)
 
 
 MAX_PLAN_UPLOAD = 20 * 1024 * 1024  # 도면 한 장. 이보다 크면 읽는 쪽에서 받지 않는다
@@ -469,14 +491,14 @@ MAX_PLAN_UPLOAD = 20 * 1024 * 1024  # 도면 한 장. 이보다 크면 읽는 �
 
 @app.post("/api/projects/from-plan", status_code=201)
 async def upload_plan_as_home(file: UploadFile = File(...), name: Optional[str] = Form(None),
-                              u: Optional[dict] = ME_OPT, s: Service = S):
+                              job: Optional[str] = Form(None), u: Optional[dict] = ME_OPT, s: Service = S):
     """스캔 없이 도면만으로 집을 만든다."""
     data = await file.read()
     if len(data) > MAX_PLAN_UPLOAD:
         raise HTTPException(413, "도면 파일이 너무 커요. 20MB 아래로 올려 주세요")
     if not data:
         raise HTTPException(422, "빈 파일")
-    return await run_in_threadpool(s.create_project_from_plan, data, file.filename or "floorplan.png", user=u, name=name)
+    return await _with_progress(s, job, s.create_project_from_plan, data, file.filename or "floorplan.png", user=u, name=name)
 
 
 @app.get("/api/projects")
@@ -1631,6 +1653,11 @@ class PinPatch(_Strict):
     conn_checked: Optional[bool] = None
     for_id: Optional[str] = Field(default=None, max_length=40)
     space: Optional[Literal["kitchen", "living", "veranda", "other"]] = None
+
+
+@app.get("/api/home/template")
+def home_template(s: Service = S):
+    return s.home_template()
 
 
 @app.get("/api/projects/{pid}/home")

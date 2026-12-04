@@ -37,6 +37,7 @@ from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from recommender.cabinet import KINDS as CAB_KINDS
 from .models import MeasuredDims, Product, Room, Zone
+from .progress import Progress
 from .service_addons import AddonMixin
 from .service_assembly import AssemblyMixin
 from .service_layouts import LayoutMixin
@@ -155,6 +156,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self.stylist = stylist or interpret_style  # (prompt, catalog_brief) -> StyleIntent
         self.product_reader = product_reader or interpret_products  # (prompt) -> ProductIntent
         self.accounts = Accounts(self.db)
+        self.progress = Progress()  # 3D로 만드는 동안의 단계 (화면 게이지용)
 
     # ---- 경로 ----
     def pdir(self, pid: str) -> Path:
@@ -218,7 +220,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     # ---- F2·F4 스캔 등록 ----
     def create_project_from_usdz(self, data: bytes, filename: str = "room.usdz", request_id: str | None = None,
                                  scanned_by: str = "technician", user: dict | None = None,
-                                 name: str | None = None) -> dict:
+                                 name: str | None = None, on_stage=None) -> dict:
         from worker.runner import process_scan  # 지연 import: pxr 로딩 비용
 
         if request_id:
@@ -237,6 +239,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("USDZ(USD) 파일만 업로드할 수 있습니다")
         usdz = d / "scan" / f"room{ext}"
         usdz.write_bytes(data)
+        stage = on_stage or (lambda _: None)
+        stage("convert")
         try:
             process_scan(usdz, d / "scan")
         except Exception as e:  # 변환 실패 이유를 화면에 그대로 보여 준다
@@ -245,6 +249,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id))
         self._set_request_status(request_id, "scanned")
+        stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
 
@@ -262,7 +267,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         }
 
     def create_project_from_plan(self, data: bytes, filename: str, user: dict | None = None,
-                                 name: str | None = None, reader=None) -> dict:
+                                 name: str | None = None, reader=None, on_stage=None) -> dict:
         """스캔 없이 도면(이미지·PDF)만으로 집을 만든다. 도면에서 벽·문·창을 읽어 room.json을 쓴다.
 
         가구는 없다(도면의 가구 그림은 읽지 않는다). 천장 높이는 도면에 없어서 2.4 m로 둔다.
@@ -281,6 +286,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if len(name) > HOME_NAME_MAX:
             raise Invalid(f"집 이름은 {HOME_NAME_MAX}자까지 쓸 수 있어요")
         name = name or Path(filename).stem.strip()[:HOME_NAME_MAX] or None
+        stage = on_stage or (lambda _: None)
+        stage("read")
         try:
             plan = (reader or self.plan_reader or read_plan_cached)(data, self.FLOORPLAN_TYPES[ext], Path(filename).name)
             room = room_from_plan(plan)
@@ -295,6 +302,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": "customer"}
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
+        stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
 
