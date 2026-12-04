@@ -12,7 +12,7 @@ const PLAN_SEGS = {
 };
 const SCAN_SEGS = (extra) => ({
   upload: [0, 0.12], wait: [0.12, 0.2, 1.5], convert: [0.2, 0.56, 3], scene: [0.56, extra ? 0.74 : 0.94, 2.5],
-  extra: [0.74, 0.94, 8], save: [0.94, 0.99, 1],
+  ...(extra ? { extra: [0.74, 0.94, 8] } : {}), save: [0.94, 0.99, 1], // 도면을 같이 안 올렸으면 '도면 맞추기' 단계가 없다
 });
 const LABEL = {
   upload: (scan) => (scan ? "스캔 파일을 올리는 중" : "도면을 올리는 중"),

@@ -36,6 +36,10 @@ const SAMPLE = path.join(__dirname, "..", "..", "data", "samples", "apt_living_k
   await page.waitForTimeout(2000);
   const pct = await page.locator("#mkPct").textContent();
   if (pct === "0%" || pct === "100%") throw new Error("설문을 마친 뒤 게이지가 과정을 보여 주지 않는다: " + pct);
+  // 도면을 같이 안 올렸으면 '도면 맞추기' 단계가 나오면 안 된다
+  await page.waitForFunction(() => parseInt(document.getElementById("mkPct")?.textContent || "100") >= 78, null, { timeout: 15000 }).catch(() => {});
+  const late = (await page.locator("#mkStep").textContent().catch(() => "")) || "";
+  if (late.includes("도면")) throw new Error("스캔만 올렸는데 도면 단계가 보인다: " + late);
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 30000 });
   const pid = await page.evaluate(() => location.hash.match(/#\/c\/([^?]+)/)[1]);
   const home = await page.evaluate(async (pid) => (await fetch(`/api/projects/${pid}/home`)).json(), pid);
