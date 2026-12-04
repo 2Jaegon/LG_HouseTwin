@@ -153,13 +153,13 @@ def _floor_ring(prim, scale: float, up: str) -> list[tuple[float, float]] | None
     return [(_r(x, 3), _r(z, 3)) for x, z in keep] if len(keep) >= 3 else None
 
 
-def _floor(stage: Usd.Stage, scale: float, up: str) -> list[tuple[float, float]] | None:
-    """스캔 바닥 테두리. 방마다 바닥이 따로면 가장 넓은 것"""
+def _floors(stage: Usd.Stage, scale: float, up: str) -> list[list[tuple[float, float]]]:
+    """스캔 바닥 테두리들. 방마다 바닥이 따로면 넓은 것부터 전부"""
     def area(r):
         return abs(sum(x0 * z1 - x1 * z0 for (x0, z0), (x1, z1) in zip(r, r[1:] + r[:1]))) / 2
     rings = [r for p in stage.Traverse() if re.match(r"(?i)^floor_?\d+$", p.GetName()) and p.IsA(UsdGeom.Mesh)
              if (r := _floor_ring(p, scale, up))]
-    return max(rings, key=area) if rings else None
+    return sorted(rings, key=area, reverse=True)
 
 
 def _scan_frame(prim, scale: float, up: str):
@@ -281,10 +281,12 @@ def convert_stage(stage: Usd.Stage) -> Room:
                 position=(_r(center[0]), _r((y0 + y1) / 2 - floor_y), _r(center[1])),
                 yaw_rad=_r(math.atan2(axis[1], axis[0])),
             ))
+    floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
     objects = [o if o.object_id in known else guessed[o.object_id] for o in objects]
     return tidy_openings(Room(walls=walls, openings=openings, objects=objects,
-                              labels=_sections(stage, scale, up), floor=_floor(stage, scale, up)))
+                              labels=_sections(stage, scale, up), floor=floors[0] if floors else None,
+                              floors=floors or None))
 
 
 def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:

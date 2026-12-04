@@ -1,5 +1,5 @@
 // 스캔으로 만든 3D가 room.json(=스캔 원본, tests/unit/test_scan_truth.py가 mm로 대조)과 같은지 화면 속 3D를 직접 잰다.
-// 벽 길이·두께·높이·자리, 문·창 구멍 자리·크기, 가구 자리·크기·앞쪽. 서버를 켠 뒤 실행:
+// 벽 길이·두께·높이·자리, 문·창·트인 곳 구멍 자리·크기, 가구 자리·크기·앞쪽, 바닥이 스캔 바닥을 다 덮는지. 서버를 켠 뒤 실행:
 //   uv run lgb-api            (다른 창)
 //   node tests/e2e/scan_truth.js [http://localhost:8000] [스크린샷 폴더] [스캔 파일]
 const { chromium } = require("playwright");
@@ -83,7 +83,22 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
       objects.push({ id: o.object_id, cat: o.category, w: o.bbox_m.w, d: o.bbox_m.d, h: o.bbox_m.h,
         s: meshes.length ? span(meshes, c, u, f) : null, back: back.length ? span(back, c, u, f) : null });
     }
-    return { room, walls, objects };
+    // 바닥: 깐 바닥 면 넓이 = 바닥 모양(glb outline·outlines) 넓이, 바닥 모양이 스캔 바닥을 다 덮는지
+    const shoelace = (r) => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    let box = null, laid = 0;
+    scene.traverse((o) => {
+      if (!o.isMesh || o.userData?.kind !== "floor") return;
+      if (o.userData.outline || o.scale.y < 0.05 && o.geometry.type === "BoxGeometry") box ??= o;
+      if (o.geometry.type === "ShapeGeometry" || o.geometry.type === "PlaneGeometry") {
+        const P = o.geometry.attributes.position, I = o.geometry.index, s = new V(1, 1, 1).copy(o.scale);
+        const tri = (a, b, c) => Math.abs((P.getX(b) - P.getX(a)) * (P.getY(c) - P.getY(a)) - (P.getX(c) - P.getX(a)) * (P.getY(b) - P.getY(a))) / 2;
+        if (I) for (let i = 0; i < I.count; i += 3) laid += tri(I.getX(i), I.getX(i + 1), I.getX(i + 2)) * s.x * s.y;
+        else for (let i = 0; i < P.count; i += 3) laid += tri(i, i + 1, i + 2) * s.x * s.y;
+      }
+    });
+    const rings = box?.userData.outlines || (box?.userData.outline ? [box.userData.outline] : null);
+    const floor = { laid, want: rings ? rings.reduce((s, r) => s + shoelace(r), 0) : box ? box.scale.x * box.scale.z : 0, n: rings?.length || 0 };
+    return { room, walls, objects, floor };
   }, pid);
 
   for (const w of res.walls) {
@@ -110,8 +125,22 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     `가운데 ${cu.toFixed(3)},${cf.toFixed(3)} 폭 ${W.toFixed(3)}/${o.w} 깊이 ${D.toFixed(3)}/${o.d} 높이 ${o.s.y[0].toFixed(3)}~${o.s.y[1].toFixed(3)}/${o.h}`);
     if (o.back) check(`${o.id}(${o.cat}) 등받이가 뒤`, (o.back.n[0] + o.back.n[1]) / 2 < 0, ((o.back.n[0] + o.back.n[1]) / 2).toFixed(3));
   }
+  const f = res.floor, scanRings = res.room.floors || (res.room.floor ? [res.room.floor] : []);
+  check("깐 바닥 넓이 = 바닥 모양 넓이", Math.abs(f.laid - f.want) < 0.01 * Math.max(1, f.want), `${f.laid.toFixed(3)} / ${f.want.toFixed(3)} m² (${f.n}개)`);
+  if (scanRings.length) check("스캔 바닥을 하나도 빼지 않고 깐다", f.n === scanRings.length, `${f.n} / ${scanRings.length}`);
   if (SHOTS) {
+    const later = page.getByText("나중에 할게요");
+    if (await later.count()) { await later.first().click(); await page.waitForTimeout(500); }
     await page.screenshot({ path: path.join(SHOTS, "scan-3d.png") });
+    // 위에서 내려다본 모습 (바닥이 비거나 틀어진 곳이 있는지)
+    await page.evaluate(() => {
+      const v = document.getElementById("viewer").viewer, b = { x: [1e9, -1e9], z: [1e9, -1e9] };
+      v.scene.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall") { b.x = [Math.min(b.x[0], o.position.x), Math.max(b.x[1], o.position.x)]; b.z = [Math.min(b.z[0], o.position.z), Math.max(b.z[1], o.position.z)]; } });
+      const cx = (b.x[0] + b.x[1]) / 2, cz = (b.z[0] + b.z[1]) / 2, span = Math.max(b.x[1] - b.x[0], b.z[1] - b.z[0]);
+      v.setCamera({ pos: [cx, span * 1.4 + 3, cz + 0.01], target: [cx, 0, cz] });
+    });
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.join(SHOTS, "scan-top.png") });
   }
   check("페이지 오류 없음", errors.length === 0, errors[0] || "");
   await browser.close();

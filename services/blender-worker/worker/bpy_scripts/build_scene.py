@@ -277,12 +277,16 @@ def build(job):
 
     front = set() if inside else {n for n, b in walls.items() if faces_camera(b)}
 
-    if floor and floor.get("outline"):  # 꺾인 집: 바깥벽을 따라 깐다
-        pts = [(x, -z, 0.0) for x, z in floor["outline"]]
-        if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) < 0:
-            pts.reverse()  # 면이 위를 보게
+    if floor and floor.get("outline"):  # 꺾인 집·스캔 바닥 모양: 그 모양대로 깐다 (방마다 따로면 여러 장)
+        pts, faces = [], []
+        for ring in floor.get("outlines") or [floor["outline"]]:
+            ring = [(x, -z, 0.0) for x, z in ring]
+            if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1])) < 0:
+                ring.reverse()  # 면이 위를 보게
+            faces.append(list(range(len(pts), len(pts) + len(ring))))
+            pts += ring
         me = bpy.data.meshes.new("floor")
-        me.from_pydata(pts, [], [list(range(len(pts)))])
+        me.from_pydata(pts, [], faces)
         me.update()
         fl = bpy.data.objects.new("floor", me)
         coll.objects.link(fl)
