@@ -69,6 +69,21 @@ def test_share_token_is_only_shown_to_people_who_already_have_access(c):
     assert c.get(f"/api/projects/{pid}", headers=bearer(adm)).json()["share_token"] == t
 
 
+def test_approved_technician_sees_the_link_like_the_technician_list(c):
+    # 기사 화면은 목록(/api/projects)에서 모든 집의 링크를 보고, 한 집을 열면 '고객 결과' 링크를 만든다
+    made = home(c)
+    pid, t = made["project_id"], made["share_token"]
+    r = c.post("/api/auth/signup", json={"email": "tech@rt.test", "password": "pass-word-1", "name": "기사", "role": "technician",
+                                          "phone": "010", "center": "센터", "employee_no": "T-1"})
+    assert r.status_code in (200, 201), r.text
+    pending, uid = r.json()["token"], r.json()["user"]["user_id"]
+    assert "share_token" not in c.get(f"/api/projects/{pid}", headers=bearer(pending)).json()  # 승인 전
+    adm = c.post("/api/auth/login", json={"email": ADMIN[0], "password": ADMIN[1]}).json()["token"]
+    assert c.patch(f"/api/admin/technicians/{uid}", json={"status": "approved"}, headers=bearer(adm)).status_code == 200
+    tech = c.post("/api/auth/login", json={"email": "tech@rt.test", "password": "pass-word-1"}).json()["token"]
+    assert c.get(f"/api/projects/{pid}", headers=bearer(tech)).json()["share_token"] == t
+
+
 def test_google_takeover_logs_out_the_old_password_sessions(c, monkeypatch):
     attacker = signup(c, "victim@gmail.com")
     assert c.get("/api/auth/me", headers=bearer(attacker)).status_code == 200
@@ -97,11 +112,21 @@ def test_floorplan_upload_is_capped_like_plan_homes(c):
 
 @pytest.mark.parametrize("name,data", [("도면.jpg", b"<html><script>alert(1)</script></html>"),
                                        ("도면.pdf", b"<html>not a pdf</html>"),
-                                       ("도면.png", b"\xff\xd8\xff\xe0 jpeg bytes in a png name")])
+                                       ("도면.webp", b"RIFF\0\0\0\0<html>")])
 def test_plan_file_must_really_be_that_kind(c, name, data):
     pid = home(c)["project_id"]
     r = c.post(f"/api/projects/{pid}/floorplan", files={"file": (name, data, "image/png")})
     assert r.status_code == 422 and "그림" in r.json()["detail"]
+
+
+def test_picture_with_the_wrong_extension_is_kept_as_what_it_really_is(c):
+    # 이름은 .png인데 속은 JPG인 사진은 흔하다: 막지 않고 진짜 종류로 내준다
+    pid = home(c)["project_id"]
+    jpg = b"\xff\xd8\xff\xe0 jpeg bytes in a png name"
+    r = c.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", jpg, "image/png")})
+    assert r.status_code == 201 and r.json()["floorplan"]["content_type"] == "image/jpeg"
+    got = c.get(f"/api/projects/{pid}/files/floorplan")
+    assert got.content == jpg and got.headers["content-type"] == "image/jpeg"
 
 
 def test_responses_say_not_to_guess_the_file_type(c):

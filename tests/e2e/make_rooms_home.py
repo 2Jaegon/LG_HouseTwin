@@ -12,5 +12,5 @@ ops = [PlanOpening(type="door", wall=4, offset_mm=1000, width_mm=900),
        PlanOpening(type="door", wall=3, offset_mm=2000, width_mm=900)]
 plan = PlanRead(readable=True, scale_from="dimensions", walls=walls, openings=ops)
 s = Service()
-p = s.create_project_from_plan(b"x", "two-rooms.png", name="방 세 개", reader=lambda *a: plan)
+p = s.create_project_from_plan(b"\x89PNG\r\n\x1a\n", "two-rooms.png", name="방 세 개", reader=lambda *a: plan)
 print(p["project_id"], p.get("share_token"))

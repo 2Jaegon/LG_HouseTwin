@@ -491,11 +491,12 @@ def delete_project(pid: str, t: Optional[str] = None, u: Optional[dict] = ME_OPT
 
 @app.get("/api/projects/{pid}")
 def get_project(pid: str, t: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
-    """고객 링크 토큰은 이미 이 집에 들어올 수 있는 사람(링크를 가진 사람, 주인, 맡은 기사, 관리자)에게만 보인다.
-    집 번호는 p_001, p_002…로 이어져서, 아무에게나 보이면 남의 집을 가져가거나 지울 수 있다."""
+    """고객 링크 토큰은 이미 이 집에 들어올 수 있는 사람(링크를 가진 사람, 주인, 승인된 기사, 관리자)에게만 보인다.
+    집 번호는 p_001, p_002…로 이어져서, 아무에게나 보이면 남의 집을 가져가거나 지울 수 있다.
+    승인된 기사는 기사 화면 목록(/api/projects)에서 이미 모든 집의 링크를 보므로 여기서도 같게 둔다."""
     p = s.project_view(pid)
     has_link = bool(t) and secrets.compare_digest(str(t), str(p.get("share_token") or ""))
-    mine = bool(u) and (u["role"] == "admin" or u["user_id"] in (p.get("owner_id"), p.get("technician_id")))
+    mine = is_approved_tech(u) or (bool(u) and u["user_id"] in (p.get("owner_id"), p.get("technician_id")))
     if not (has_link or mine):
         p = {k: v for k, v in p.items() if k not in ("share_token", "customer_url")}
     return p
@@ -515,7 +516,7 @@ def get_room(pid: str, s: Service = S):
 @app.put("/api/projects/{pid}/walls/{wid}/measured")
 def set_measured(pid: str, wid: str, body: MeasureIn, u: Optional[dict] = ME_OPT, s: Service = S):
     # '기사 실측'은 승인된 기사만 적을 수 있다 (기사 실측은 판정 여유를 더 좁게 쓴다)
-    by = body.by if body.by != "technician" or is_approved_tech(u) or (u and u["role"] == "admin") else "customer"
+    by = body.by if body.by != "technician" or is_approved_tech(u) else "customer"  # 관리자도 포함
     return s.set_measurement(pid, wid, body.length_m, body.height_m, body.depth_m, by, confirm=body.confirm)
 
 
