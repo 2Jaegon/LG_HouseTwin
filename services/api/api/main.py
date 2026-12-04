@@ -49,7 +49,7 @@ if cors_origins():
         CORSMiddleware,
         allow_origins=cors_origins(),
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["content-type", "authorization"],
+        allow_headers=["content-type", "authorization", "x-share-token"],
         max_age=600,
     )
 
@@ -96,6 +96,10 @@ async def _conflict(_, e):
 
 
 S = Depends(get_service)
+
+from . import gate  # noqa: E402
+
+gate.install(app, get_service)  # 집을 바꾸는 요청은 그 집 링크를 가진 사람만 (지예, 2026-12-04)
 
 
 # ---------- 로그인 ----------
