@@ -1,4 +1,10 @@
-"""도면만으로 만든 집의 욕실에 기본 설비를 놓는다 (도면 기호를 AI가 잘못 읽어서 기호 대신 규칙으로 놓는다).
+"""도면만으로 만든 집의 욕실에 설비를 놓는다.
+
+그림에서 찾은 기호(worker/plan_symbols.py)가 욕실 칸 안에 있으면 그 자리에 그대로 놓는다:
+- 욕조 기호: 그 자리에, 짧은 쪽으로 가까운 벽에 등을 대고.
+- bowl(변기·세면대 안쪽): 긴 쪽 끝에서 TOILET_REACH_M 안에 벽이 있고 그 사이에 다른 설비가 없으면 변기(물탱크가 그 벽),
+  아니면 세면대(벽과 나란한 쪽, 둥글면 가장 가까운 벽). 벽을 따라선 기호 자리, 벽에서는 등을 붙인다.
+기호가 하나도 없는 욕실만 아래 규칙으로 놓는다:
 
 - 욕조: 긴 쪽 2.1 m, 짧은 쪽 1.4 m 이상일 때. 문에서 먼 끝 벽에 짧은 쪽을 가로질러.
   변기·세면대는 문에서 먼 긴 벽에 등을 대고 욕조 옆부터 문 쪽으로. 문짝이 열리는 자리는 비운다. 자리가 없으면 뺀다.
@@ -12,7 +18,7 @@ import math
 from core.models import BBox, Room, RoomObject
 
 from worker.plan_spaces import _names_by_cell
-from worker.rooms import find_rooms
+from worker.rooms import _inside, find_rooms
 
 BATH_WORDS = ("욕실", "화장실")
 INSET_M = 0.06            # 벽 가운데 줄에서 벽 안쪽 면까지 (안쪽 벽 두께 반 + 여유)
@@ -24,6 +30,9 @@ TUB_MIN = (2.1, 1.4)      # 욕조를 놓을 욕실 최소 (긴 쪽, 짧은 쪽)
 TOILET = (0.4, 0.78, 0.7)
 BASIN = (0.6, 0.85, 0.45)  # 세면대(하부장): sink 모델을 줄여 쓴다
 GAP_M = 0.15
+TOILET_REACH_M = 0.75     # 변기 안쪽 끝에서 물탱크 벽까지 (물탱크 + 틈)
+TUB_RIM_M = 0.08          # 욕조 안쪽 기호에서 바깥 테까지
+ROUND = 1.2               # bowl 긴 변/짧은 변이 이보다 작으면 둥글다 (세면대)
 
 
 def _obj(n: int, cat: str, size, x: float, y: float, back) -> RoomObject:
@@ -78,7 +87,60 @@ def _bath(poly, doors, n0: int) -> list[RoomObject]:
     return out
 
 
-def bath_fixtures(room: Room) -> Room:
+def _faces(poly) -> tuple[float, float, float, float]:
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    return min(xs) + INSET_M, min(ys) + INSET_M, max(xs) - INSET_M, max(ys) - INSET_M
+
+
+def _clear(box, axis: int, sign: int, face: float, others) -> bool:
+    """box에서 axis(0 = x, 1 = y) 방향 sign 쪽 벽(face)까지 사이에 다른 설비 기호가 없는지"""
+    lo, hi = (box[axis + 2], face) if sign > 0 else (face, box[axis])
+    o = 1 - axis
+    return not any(min(q[o + 2], box[o + 2]) - max(q[o], box[o]) > 0.02 and min(q[axis + 2], hi) - max(q[axis], lo) > 0.02
+                   for q in others if q is not box)
+
+
+def _from_symbols(poly, syms, n0: int) -> list[RoomObject]:
+    """syms: [(kind, x0, y0, x1, y1)] m. 기호 자리에 설비를 놓는다"""
+    fx0, fy0, fx1, fy1 = _faces(poly)
+    face = {(0, -1): fx0, (0, 1): fx1, (1, -1): fy0, (1, 1): fy1}
+    boxes = [s[1:] for s in syms]
+    out: list[RoomObject] = []
+
+    def gap(b, axis: int, sign: int) -> float:
+        return face[(axis, sign)] - b[axis + 2] if sign > 0 else b[axis] - face[(axis, sign)]
+
+    def put(cat: str, size, b, axis: int, sign: int):
+        """axis 쪽 벽(sign)에 등을 대고, 벽을 따라선 기호 가운데에"""
+        w, h, d = size
+        c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]
+        c[axis] = face[(axis, sign)] - sign * d / 2
+        back = (sign, 0) if axis == 0 else (0, sign)
+        out.append(_obj(n0 + len(out), cat, size, c[0], c[1], back))
+
+    for kind, *b in syms:
+        b = tuple(b)
+        box = next(q for q in boxes if q == b)
+        wx, wy = b[2] - b[0], b[3] - b[1]
+        long_axis, short_axis = (0, 1) if wx >= wy else (1, 0)
+        if kind == "bathtub":
+            sign = min((-1, 1), key=lambda s: gap(b, short_axis, s))
+            L, S = max(wx, wy) + 2 * TUB_RIM_M, min(wx, wy) + 2 * TUB_RIM_M
+            put("bathtub", (round(L, 3), TUB[1], round(S, 3)), b, short_axis, sign)
+            continue
+        if max(wx, wy) / max(min(wx, wy), 1e-6) >= ROUND:
+            ends = [s for s in (-1, 1) if gap(b, long_axis, s) <= TOILET_REACH_M and _clear(box, long_axis, s, face[(long_axis, s)], boxes)]
+            if ends:
+                put("toilet", TOILET, b, long_axis, min(ends, key=lambda s: gap(b, long_axis, s)))
+                continue
+            put("sink", BASIN, b, short_axis, min((-1, 1), key=lambda s: gap(b, short_axis, s)))
+            continue
+        axis, sign = min(((a, s) for a in (0, 1) for s in (-1, 1)), key=lambda k: gap(b, *k))
+        put("sink", BASIN, b, axis, sign)
+    return out
+
+
+def bath_fixtures(room: Room, symbols=()) -> Room:
     rooms, _ = find_rooms(room.walls)
     names = _names_by_cell(room, rooms)
     by_id = {w.wall_id: w for w in room.walls}
@@ -94,5 +156,6 @@ def bath_fixtures(room: Room) -> Room:
             L = math.dist(w.start, w.end) or 1
             u = o.offset_m + o.width_m / 2
             doors.append((w.start[0] + (w.end[0] - w.start[0]) * u / L, w.start[1] + (w.end[1] - w.start[1]) * u / L))
-        objects += _bath(c["polygon"], doors, len(objects) + 1)
+        mine = [s for s in symbols if _inside(((s[1] + s[3]) / 2, (s[2] + s[4]) / 2), c["polygon"])]
+        objects += _from_symbols(c["polygon"], mine, len(objects) + 1) if mine else _bath(c["polygon"], doors, len(objects) + 1)
     return room.model_copy(update={"objects": objects}) if len(objects) != len(room.objects) else room

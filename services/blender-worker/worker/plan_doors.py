@@ -7,6 +7,7 @@
   벽 끝과 앞의 벽 사이가 문 폭만큼 비어 있고 거기에 호가 있으면 벽을 이어 문 자리로 남긴다.
 - 다른 벽이 가로지르는 끊긴 자리(양개문과 방문이 그 벽을 사이에 두고 붙은 곳)는 그 벽에서 나눈다.
 - 나란한 두 벽에 거의 같은 자리로 난 창 둘은 발코니다. 바깥쪽이 발코니 바깥 창.
+- 창 줄처럼 그렸어도 구분선이 셋 넘게(여러 짝) 있고 바로 뒤에 얕은 칸이 있으면 붙박이장 문이다 (서랍장, 지예 2026-12-04).
 좌표는 그림 픽셀 (발코니만 mm). 벽은 plan_pixels.PxWall.
 """
 from __future__ import annotations
@@ -27,6 +28,9 @@ SINGLE_MM, DOUBLE_MM = 1300.0, 2400.0  # 외문·양개문 폭이 이보다 넓�
 RADII = (0.85, 1.0, 1.15)    # 끊긴 폭은 벽 끝에서 재서 문짝 길이와 몇 px 다르다
 DOOR_MM = (550.0, 1300.0)    # 벽 끝과 앞 벽 사이가 이만큼이면 문 자리일 수 있다
 OVERLAP = 0.5                # 발코니 두 창이 좁은 쪽 폭의 이만큼 넘게 겹쳐야 짝이다
+CLOSET_MM = 1200.0           # 붙박이장 깊이: 문 줄 뒤 나란한 벽까지 이만큼 안
+CLOSET_SPLITS = 3            # 문 줄에 구분선이 이만큼 넘게 있으면 여러 짝 (창은 두 짝, 구분선 하나)
+SPLIT_COVER = 0.7            # 벽 띠를 이만큼 넘게 가로지른 선이 구분선
 
 
 def ink_mask(img: Image.Image) -> np.ndarray:
@@ -175,3 +179,32 @@ def balcony(walls, openings, center: tuple[float, float], depth_mm: tuple[float,
                 outer.add(i)
                 inner.add(j)
     return outer, inner - outer
+
+
+def _splits(ink: np.ndarray, w: PxWall, a: float, b: float) -> int:
+    """끊긴 자리 [a, b]에서 벽 띠를 가로지르는 구분선 수 (양 끝 벽 토막은 뺀다)"""
+    lo, hi = int(np.floor(w.pos - w.thick / 2)), int(np.ceil(w.pos + w.thick / 2))
+    t0, t1 = int(np.ceil(a)) + 2, int(np.floor(b)) - 2
+    if t1 <= t0:
+        return 0
+    band = ink[max(lo, 0):hi + 1, t0:t1] if w.horiz else ink[t0:t1, max(lo, 0):hi + 1].T
+    cross = band.mean(axis=0) >= SPLIT_COVER
+    return int(np.count_nonzero(np.diff(np.concatenate(([0], cross.astype(np.int8)))) == 1))
+
+
+def closet_back(ink: np.ndarray, w: PxWall, a: float, b: float, walls: list[PxWall], mm_per_px: float) -> PxWall | None:
+    """끊긴 자리가 붙박이장 문이면 그 뒤 벽, 아니면 None"""
+    if _splits(ink, w, a, b) < CLOSET_SPLITS:
+        return None
+    best = None
+    for q in walls:
+        if q is w or q.horiz != w.horiz:
+            continue
+        d = abs(q.pos - w.pos)
+        if d <= (q.thick + w.thick) / 2 or d * mm_per_px > CLOSET_MM:
+            continue
+        if min(q.b, b) - max(q.a, a) < 0.8 * (b - a):
+            continue
+        if best is None or d < abs(best.pos - w.pos):
+            best = q
+    return best
