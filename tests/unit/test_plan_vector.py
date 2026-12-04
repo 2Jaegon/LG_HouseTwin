@@ -93,7 +93,8 @@ def test_plan_becomes_a_room_with_exact_lengths():
     res, truth = build("a")
     room = room_from_plan(res.plan)
     lengths = sorted(round(w.scanned.length_m, 3) for w in room.walls)
-    assert 11.4 in lengths and 9.0 in lengths and 8.4 in lengths
+    # 벽이 만나는 자리마다 나눠서 벽 한 장 = 치수 한 칸 (아래 3,300 · 4,500 · 3,600, 왼쪽 4,200, 오른쪽 3,000 · 3,900)
+    assert {3.3, 4.5, 3.6, 4.2, 3.0, 3.9} <= set(lengths)
 
 
 def test_doors_and_windows_come_from_the_gaps():
