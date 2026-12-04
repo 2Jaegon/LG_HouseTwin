@@ -78,7 +78,7 @@ def test_every_room_floor_reaches_the_glb(tmp_path):
 def test_real_scan_floor_follows_the_scan_not_the_wall_centrelines():
     r = convert_usdz(SAMPLE)
     floor = boxes_for_room(r)[0]
-    assert [tuple(p) for p in floor["outline"]] == [tuple(p) for p in r.floor]
+    assert [c for p in floor["outline"] for c in p] == pytest.approx([c for p in r.floor for c in p], abs=1e-3)
 
 
 def test_slightly_turned_square_room_is_not_laid_square(tmp_path):

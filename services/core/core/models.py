@@ -86,6 +86,7 @@ class Room(_Strict):
     labels: list[RoomLabel] = Field(default_factory=list)  # 방 이름 글자: 도면에 적힌 이름, 스캔 구역 이름
     floor: Optional[list[Point2]] = None  # 스캔 바닥 테두리 (m). 바닥이 여럿이면 가장 넓은 것
     floors: Optional[list[list[Point2]]] = None  # 방마다 따로인 스캔 바닥 테두리 전부 (m). 바닥은 이 모양들을 따른다
+    turned_deg: Optional[float] = None  # 스캔을 벽 방향에 맞추려고 집 전체를 돌린 각도(°, 평면 x→y 쪽이 +). 안 돌렸으면 없음
 
     def wall(self, wall_id: str) -> Wall:
         for w in self.walls:

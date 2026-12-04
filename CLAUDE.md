@@ -33,3 +33,12 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 - 서버가 팀원의 Claude/ChatGPT **구독 로그인(OAuth 토큰)으로 LLM을 호출하는 코드**를 만들지 않는다 (기획 §7).
 - 시연 경로에 임의 Python/Blender 코드 실행 도구를 넣지 않는다.
 - 공개 주소로 MCP를 열 때 `MCP_HTTP_TOKEN` 없이 열지 않는다 (서버가 시작을 거부함).
+
+## 두 PC 작업 (개발 PC Claude Code + Codex PC)
+자세한 순서는 `docs/two-pc.md`.
+- main에 직접 push·force push 금지. 브랜치 → PR → `uv run pytest` 통과하면 직접 머지. main은 웹으로 바로 자동 배포된다.
+- 브랜치: 개발 PC(Claude Code, jiye-1111) `claude/<기능>`, Codex PC(sjijiy00) `jiyeonson` 하나를 계속 쓴다. 다른 PC 브랜치에는 push하지 않는다.
+- `jiyeonson` PR은 일반 머지(`gh pr merge --merge`)만. squash·브랜치 삭제 금지 (다음 PR부터 충돌남).
+- 시작하면 바로 초안 PR(`gh pr create --draft`)을 올리고, 시작 전에 `gh pr list`로 열린 PR과 겹치는 기능·파일을 피한다.
+- 머지 전에 `git merge origin/main`으로 최신 main을 합친다. 이미 push한 브랜치는 rebase하지 않는다.
+- 웹 JS·CSS를 바꾸면 `apps/web/sw.js` `VERSION`을 올린다. 이 줄이 충돌하면 양쪽 중 큰 숫자 + 1.

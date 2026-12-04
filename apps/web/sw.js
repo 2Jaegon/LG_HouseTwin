@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v174"; // 검사 치수: 상판에 묻힌 인덕션 판정 상자·테두리, 검사 치수 칸. v173: 주방 전체 쓸 벽 칩·벽 앞 가구 치우기
+const VERSION = "lgb-shell-v175"; // 검사 치수: 상판에 묻힌 인덕션 판정 상자·테두리, 검사 치수 칸. v174: 스캔: 얇은 레인지는 쿡탑 판으로
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

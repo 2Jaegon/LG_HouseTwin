@@ -39,9 +39,21 @@ def _truth(path):
     return out
 
 
+def _turned(truth, deg):
+    """변환기는 집을 벽 방향에 맞춰 돌린다 (room.turned_deg): 정답도 같은 만큼 돌려 놓고 잰다"""
+    a = math.radians(deg or 0.0)
+    R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+    for t in truth:
+        t["center"] = t["center"].copy()
+        t["center"][[0, 2]] = R @ t["center"][[0, 2]]
+        t["ax"], t["az"] = R @ t["ax"], R @ t["az"]
+    return truth
+
+
 @pytest.fixture(scope="module")
 def pair():
-    return _truth(SAMPLE), convert_usdz(SAMPLE)
+    room = convert_usdz(SAMPLE)
+    return _turned(_truth(SAMPLE), room.turned_deg), room
 
 
 def _floor(truth):
