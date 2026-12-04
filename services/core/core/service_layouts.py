@@ -149,6 +149,10 @@ class LayoutMixin:
         """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
         q = copy.deepcopy(p0)
+        if spec.get("clear_objects"):  # 주방 영역에서 '치우기'로 고른 스캔 가구: 지우지 않고 숨긴다 (service_area)
+            self._area_check_clear(room, spec["clear_objects"])
+            hs = self._hidden(q)
+            hs.extend(i for i in spec["clear_objects"] if i not in hs)
         if not spec.get("scope"):
             self._asm_clear(q)  # 지금 설계안(이전 조합)은 새 조합으로 바뀌니 빼고 본다. 손으로 만든 세트·가구는 그대로
         plans, reps = [], []

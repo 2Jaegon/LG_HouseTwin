@@ -1750,6 +1750,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-list small, .pfl-picked small { color: var(--graphite); font-size: 11.5px; }
 .pfl-picked { padding: 8px 10px; border-radius: 12px; background: #fbf7f2; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 .pfl-count { font-weight: 600; color: var(--ink) !important; }
+.pfl-area { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; padding: 8px 10px; border-radius: 12px; background: #fbf7f2; }
+.pfl-area .re-chips { flex-wrap: wrap; }
+.pfl-sub { margin: 0; font-size: 12.5px; }
+.pfl-sub small { color: var(--graphite); font-weight: 400; }
+.pfl-items { max-height: 180px; }
 .pfl-cards { display: flex; flex-direction: column; gap: 8px; }
 .pfl-card { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--sheet); cursor: pointer; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
 .pfl-card.on { border-color: #A50034; box-shadow: inset 0 0 0 1px #A50034; }

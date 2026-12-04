@@ -1,4 +1,4 @@
-// 시작 페이지 → '거실과 주방이 이어진 집' 예시 → 주방 전체 배치안 → 미리보기 → 적용까지 실제 흐름 점검.
+// 시작 페이지 → '거실과 주방이 이어진 집' 예시 → 주방 전체 배치안(쓸 벽·벽 앞 가구 치우기) → 미리보기 → 적용까지 실제 흐름 점검.
 // 내부 상태를 미리 넣지 않고 사용자가 누르는 순서 그대로 간다. 서버를 켠 뒤 실행:
 //   uv run lgb-api            (다른 창, 복사본 STORAGE_DIR 권장)
 //   node tests/e2e/kitchen_sample.js <주소> [스크린샷 폴더]
@@ -62,12 +62,35 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.$eval("[data-pf-run]", (b) => b.click());
   await page.waitForFunction(() => { const b = document.querySelector("[data-pf-run]"); return b && !b.disabled && (document.querySelector(".pfl-count") || document.querySelector(".pfl-err")); }, null, { timeout: 120000 });
   await wait(300);
-  const cards = await page.$$eval(".pfl-cards .pfl-card", (els) => els.map((e) => e.innerText.replace(/\n/g, " | ")));
+  const CARD = ".pfl-cards .pfl-card, .pfl-clear .pfl-card";
+  const cards = await page.$$eval(CARD, (els) => els.map((e) => e.innerText.replace(/\n/g, " | ")));
   console.log("cards:", JSON.stringify(cards, null, 1));
-  check("주방 전체 배치안이 1개 이상", cards.length >= 1, `${cards.length}개`);
+  const shapes = await page.$$eval(CARD, (els) => [...new Set(els.map((e) => e.querySelector("header b")?.textContent))]);
+  check("주방 전체: 서로 다른 형태 2개 이상 (치우면 되는 안 포함)", shapes.length >= 2, shapes.join("·"));
+  check("쓸 벽 칩이 보인다", (await page.$$("[data-pf-wall-toggle]")).length >= 2);
+  const front = await page.$$eval("[data-pf-clear]", (bs) => bs.map((b) => b.dataset.pfClear));
+  check("벽 앞 가구 목록이 보인다", front.length >= 1, front.join(","));
+  await page.$eval(".pfl-clear", (d) => { d.open = true; }).catch(() => {});
+  for (const b of await page.$$("text=나중에 할게요")) await b.click().catch(() => {}); // 설문 창이 뜨면 닫는다 (가리면 칩을 못 누른다)
+  await page.$eval(".pfl-area", (e) => e.scrollIntoView({ block: "start" })).catch(() => {}); await wait(400);
+  await shot("k0_area.png");
+  await page.$eval(".pfl-clear", (e) => e.scrollIntoView({ block: "start" })).catch(() => {}); await wait(400);
+  await shot("k0_clear.png");
 
-  // 3. 첫 카드 미리보기 → 장면에 있는 것
-  await page.$eval(".pfl-cards .pfl-card", (c) => c.click());
+  // 2-1. 벽 하나를 끄면 다시 계산, 다시 켜서 돌려놓는다
+  const off = await page.$eval("[data-pf-wall-toggle][aria-pressed='true']:not([disabled])", (b) => b.dataset.pfWallToggle).catch(() => null);
+  if (off) {
+    await page.click(`[data-pf-wall-toggle="${off}"]`); // 사람이 누르듯 (가려져 있으면 여기서 실패)
+    await page.waitForFunction((w) => { const b = document.querySelector(`[data-pf-wall-toggle="${w}"]`); return b && b.getAttribute("aria-pressed") === "false" && !b.disabled; }, off, { timeout: 120000 });
+    check("벽을 끄면 '직접 고른 벽'으로 다시 계산", /직접 고른 벽/.test(await page.$eval(".pfl-count", (e) => e.textContent)));
+    await page.$eval(`[data-pf-wall-toggle="${off}"]`, (b) => b.click());
+    await page.waitForFunction((w) => { const b = document.querySelector(`[data-pf-wall-toggle="${w}"]`); return b && b.getAttribute("aria-pressed") === "true" && !b.disabled; }, off, { timeout: 120000 });
+  }
+
+  // 3. 첫 카드(없으면 치우면 되는 안) 미리보기 → 장면에 있는 것
+  const clearCard = !(await page.$(".pfl-cards .pfl-card"));
+  if (clearCard) await page.$eval(".pfl-clear", (d) => { d.open = true; });
+  await page.$eval(clearCard ? ".pfl-clear .pfl-card" : ".pfl-cards .pfl-card", (c) => c.click());
   await page.waitForSelector("[data-pf-apply]", { timeout: 60000 }); await wait(3000);
   const items = await page.evaluate(() => window.__lgbScene().map((x) => ({ sku: x.sku, kind: x.cab?.kind, at: x.center_xz?.map((v) => +v.toFixed(3)), base: x.base_m, preview: !!x.preview })));
   fs.writeFileSync(path.join(SHOTS || ".", "preview_items.json"), JSON.stringify(items, null, 1));
@@ -84,6 +107,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   fs.writeFileSync(path.join(SHOTS || ".", "applied_scene.json"), JSON.stringify(proj.scene_state, null, 1));
   const placed = new Set((proj.scene_state.placements || []).map((p) => p.sku).filter(Boolean));
   for (const s of SKUS) check(`적용 뒤 저장된 배치에 ${s}`, placed.has(s));
+  if (clearCard) check("치우면 되는 안을 적용하면 그 가구만 숨김", (proj.scene_state.hidden_objects || []).length >= 1, JSON.stringify(proj.scene_state.hidden_objects));
   await shot("k2_applied.png");
   check("페이지 오류 없음", errors.length === 0, errors.slice(0, 3).join(" || "));
   console.log("pid", pid);
