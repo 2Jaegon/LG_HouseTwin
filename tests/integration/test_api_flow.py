@@ -104,7 +104,7 @@ def test_real_ugscan_upload_builds_scene(client):
     assert r.status_code == 201, r.text
     pid = r.json()["project_id"]
     room = client.get(f"/api/projects/{pid}/room").json()
-    assert len(room["walls"]) == 8 and len(room["openings"]) == 5
+    assert len(room["walls"]) == 8 and len(room["openings"]) == 7  # 문 1·창 4 + 벽 메시 구멍(트인 곳) 2
     assert client.get(f"/api/projects/{pid}/files/scene.glb").status_code == 200
 
 
