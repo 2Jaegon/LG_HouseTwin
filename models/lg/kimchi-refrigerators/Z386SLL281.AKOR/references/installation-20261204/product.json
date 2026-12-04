@@ -1,0 +1,31 @@
+{
+  "sku": "Z386SLL281.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386sll281",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "c2ab9e4e185be76999a1fe05f74dce0e22e3d3561eb4b04b4c8c7e2e3ec05352",
+  "official_installation_label": "Fit & Max",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "스탠드형 김치냉장고"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "3도어"
+    },
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "697 x 1,860 x 696"
+    }
+  ],
+  "physical_type_confirmed": true
+}

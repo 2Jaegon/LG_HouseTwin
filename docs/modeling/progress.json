@@ -1686,5 +1686,14 @@
     "r160_models_retested_in_details_v2": 20,
     "remaining_modeling_WIP": [],
     "next_evidence": "Exact SKU print artwork/closeups, small-container dimension drawings, actual door/lid whole path and drawer travel; physical installation remains needs_verification."
+  },
+  "installation_layout": {
+    "revision": "2026-12-04-v1",
+    "model_count": 47,
+    "status": "WIP contracts reviewed, engine and browser QA pending",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "geometry_preserved": true,
+    "physical_installation": "needs_verification",
+    "production_deployed": false
   }
 }

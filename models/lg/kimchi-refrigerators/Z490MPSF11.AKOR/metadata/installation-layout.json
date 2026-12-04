@@ -1,0 +1,107 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "Z490MPSF11.AKOR",
+  "model": "Z490MPSF11",
+  "category": "kimchi-refrigerators",
+  "type": {
+    "category": "freestanding",
+    "official_label": "프리스탠딩",
+    "source": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    835,
+    1795,
+    838
+  ],
+  "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 100.0,
+        "left": 100.0,
+        "right": 100.0,
+        "top": 100.0
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+          "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+          "page": 25,
+          "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/95e0cb8cc109-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "left": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+          "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+          "page": 25,
+          "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/95e0cb8cc109-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "right": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+          "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+          "page": 25,
+          "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/95e0cb8cc109-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "top": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+          "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+          "page": 25,
+          "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/95e0cb8cc109-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WVyzyf9wGn9AmfDJUZlRg",
+          "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+          "page": 25,
+          "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/95e0cb8cc109-p25.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    }
+  ],
+  "default_profile": "manual_general",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

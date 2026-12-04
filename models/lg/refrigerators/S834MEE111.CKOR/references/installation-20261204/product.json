@@ -1,0 +1,31 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "05ec584ce1eeb7027e92df3eb261fd34a51fba369305f56c13c2efff6ec0e209",
+  "official_installation_label": "프리스탠딩",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "양문형"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "2도어"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "913 x 1,790 x 913"
+    }
+  ],
+  "physical_type_confirmed": true
+}

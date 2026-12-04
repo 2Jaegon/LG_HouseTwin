@@ -1,0 +1,271 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "Z386GBB221.AKOR",
+  "model": "Z386GBB221",
+  "category": "kimchi-refrigerators",
+  "type": {
+    "category": "kitchen_fit",
+    "official_label": "Fit & Max",
+    "source": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386gbb221",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "asset_sha256": "b989a1c702200faadbe5720a603932b5981fe90675d3f2a2aa2231618d8561f8",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 25.0,
+        "left": null,
+        "right": null,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+          "file": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/manual/manual-1.pdf",
+          "page": 35,
+          "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/aa4a11aa4aa1-p35.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+          "file": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/manual/manual-1.pdf",
+          "page": 35,
+          "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/aa4a11aa4aa1-p35.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    },
+    {
+      "id": "guide_single",
+      "label": "LG 설치가이드 · Z386 단독 배치",
+      "context": "official_family_single_installation",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 4,
+        "left": 4,
+        "right": 4,
+        "top": 9
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 300L (26년형・Z386)",
+          "drawings": [
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_01.png",
+              "sha256": "a730437baadbf59d28620cf677d3e87053b280635504bdd8d13d895ab9e6ea4b",
+              "alt": "LG 김치냉장고 Z386 전면 도면. 제품 가로 697mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 573mm가 표시되어 있습니다. 설치 공간은 폭 705mm, 높이 1,869mm이며, 상단 9mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_02.png",
+              "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z386) / 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "left": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 300L (26년형・Z386)",
+          "drawings": [
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_01.png",
+              "sha256": "a730437baadbf59d28620cf677d3e87053b280635504bdd8d13d895ab9e6ea4b",
+              "alt": "LG 김치냉장고 Z386 전면 도면. 제품 가로 697mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 573mm가 표시되어 있습니다. 설치 공간은 폭 705mm, 높이 1,869mm이며, 상단 9mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_02.png",
+              "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z386) / 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "right": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 300L (26년형・Z386)",
+          "drawings": [
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_01.png",
+              "sha256": "a730437baadbf59d28620cf677d3e87053b280635504bdd8d13d895ab9e6ea4b",
+              "alt": "LG 김치냉장고 Z386 전면 도면. 제품 가로 697mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 573mm가 표시되어 있습니다. 설치 공간은 폭 705mm, 높이 1,869mm이며, 상단 9mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_02.png",
+              "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z386) / 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "top": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 300L (26년형・Z386)",
+          "drawings": [
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_01.png",
+              "sha256": "a730437baadbf59d28620cf677d3e87053b280635504bdd8d13d895ab9e6ea4b",
+              "alt": "LG 김치냉장고 Z386 전면 도면. 제품 가로 697mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 573mm가 표시되어 있습니다. 설치 공간은 폭 705mm, 높이 1,869mm이며, 상단 9mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_02.png",
+              "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z386) / 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      },
+      "sources": [
+        {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 300L (26년형・Z386)",
+          "drawings": [
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_01.png",
+              "sha256": "a730437baadbf59d28620cf677d3e87053b280635504bdd8d13d895ab9e6ea4b",
+              "alt": "LG 김치냉장고 Z386 전면 도면. 제품 가로 697mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 573mm가 표시되어 있습니다. 설치 공간은 폭 705mm, 높이 1,869mm이며, 상단 9mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z386",
+              "section": "김치냉장고 300L (26년형・Z386)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z386_02.png",
+              "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z386) / 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      ],
+      "official_opening_whd_mm": [
+        705,
+        1869,
+        700
+      ],
+      "recommended_depth_mm": 720,
+      "guide_product_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "nominal_datum_differs": false,
+      "opening_includes_clearances": true,
+      "conditions": [
+        {
+          "id": "exact_guide_application",
+          "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+        },
+        {
+          "id": "source_to_mesh_datum",
+          "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+        },
+        {
+          "id": "required_kit",
+          "label": "단독/조합 설치용 FM-KIT1 적용 및 구성 확인"
+        }
+      ],
+      "kit": "FM-KIT1",
+      "unknown": [
+        "source-to-mesh datum requires confirmation",
+        "physical full door/lid path",
+        "actual site airflow and obstacles"
+      ]
+    }
+  ],
+  "default_profile": "guide_single",
+  "source_conflicts": [
+    {
+      "field": "rear",
+      "manual": 25.0,
+      "guide": 4,
+      "resolution": "Separate selectable contexts. No summing, silent substitution or automatic physical approval."
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

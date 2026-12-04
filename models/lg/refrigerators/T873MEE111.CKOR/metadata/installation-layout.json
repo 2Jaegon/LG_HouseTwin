@@ -1,0 +1,80 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "T873MEE111.CKOR",
+  "model": "T873MEE111",
+  "category": "refrigerators",
+  "type": {
+    "category": "freestanding",
+    "official_label": "프리스탠딩",
+    "source": "models/lg/refrigerators/T873MEE111.CKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/refrigerators/t873mee111",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    914,
+    1787,
+    918
+  ],
+  "asset_sha256": "8db37ef8625d28b1ab9e526b8f662c49e023eae579da518208c5cba38f38e042",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 100.0,
+        "left": null,
+        "right": null,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=a8sdGu0vrerKMqWmu5nkQ",
+          "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+          "page": 20,
+          "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/e6083d41fe9e-p20.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=a8sdGu0vrerKMqWmu5nkQ",
+          "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+          "page": 20,
+          "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/e6083d41fe9e-p20.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    }
+  ],
+  "default_profile": "manual_general",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "P606GBB092.CKOR",
+  "model": "P606GBB092",
+  "category": "refrigerators",
+  "type": {
+    "category": "kitchen_fit",
+    "official_label": "Fit & Max",
+    "source": "models/lg/refrigerators/P606GBB092.CKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    914,
+    1863,
+    709
+  ],
+  "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 25.0,
+        "left": null,
+        "right": null,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P606GBB092-20260924",
+          "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+          "page": 32,
+          "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/3901cb2d69fd-p32.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P606GBB092-20260924",
+          "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+          "page": 32,
+          "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/3901cb2d69fd-p32.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    }
+  ],
+  "default_profile": "manual_general",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

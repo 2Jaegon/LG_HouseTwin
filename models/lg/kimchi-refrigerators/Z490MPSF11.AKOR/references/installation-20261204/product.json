@@ -1,0 +1,31 @@
+{
+  "sku": "Z490MPSF11.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "4e3b61968b8c50c00ab9422ccbe6aba3163c4060a0abc76e25ccf9cbedf2d57d",
+  "official_installation_label": "프리스탠딩",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "스탠드형 김치냉장고"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어"
+    },
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "835 x 1,795 x 838"
+    }
+  ],
+  "physical_type_confirmed": true
+}

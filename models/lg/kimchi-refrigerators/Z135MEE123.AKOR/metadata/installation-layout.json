@@ -1,0 +1,204 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "Z135MEE123.AKOR",
+  "model": "Z135MEE123",
+  "category": "kimchi-refrigerators",
+  "type": {
+    "category": "freestanding",
+    "official_label": "프리스탠딩",
+    "source": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z135mee123",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    666,
+    900,
+    612
+  ],
+  "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 100.0,
+        "left": 100.0,
+        "right": 100.0,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "left": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "right": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/Z135MEE123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    },
+    {
+      "id": "guide_single",
+      "label": "LG 설치가이드 · Z135 단독 배치",
+      "context": "official_family_single_installation",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 50,
+        "left": null,
+        "right": null,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+          "drawings": [
+            {
+              "family": "Z135",
+              "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z135_01.png",
+              "sha256": "9b8c54aff5db676ebb1c43035c9d8a02f0ef79be879e19cd8e3629522d10e962",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 666mm, 전체 높이 900mm임을 나타냄."
+            },
+            {
+              "family": "Z135",
+              "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z135_02.png",
+              "sha256": "ed15758afcef2d24fab198ec1158300a21ae19d8e5f7d15cd99a47c1f7268ba2",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      },
+      "sources": [
+        {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+          "drawings": [
+            {
+              "family": "Z135",
+              "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z135_01.png",
+              "sha256": "9b8c54aff5db676ebb1c43035c9d8a02f0ef79be879e19cd8e3629522d10e962",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 666mm, 전체 높이 900mm임을 나타냄."
+            },
+            {
+              "family": "Z135",
+              "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z135_02.png",
+              "sha256": "ed15758afcef2d24fab198ec1158300a21ae19d8e5f7d15cd99a47c1f7268ba2",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "guide_product_whd_mm": [
+        666,
+        900,
+        612
+      ],
+      "nominal_datum_differs": false,
+      "opening_includes_clearances": true,
+      "conditions": [
+        {
+          "id": "exact_guide_application",
+          "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+        },
+        {
+          "id": "source_to_mesh_datum",
+          "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+        }
+      ],
+      "kit": null,
+      "unknown": [
+        "source-to-mesh datum requires confirmation",
+        "physical full door/lid path",
+        "actual site airflow and obstacles"
+      ]
+    }
+  ],
+  "default_profile": "manual_general",
+  "source_conflicts": [
+    {
+      "field": "rear",
+      "manual": 100.0,
+      "guide": 50,
+      "resolution": "Separate selectable contexts. No summing, silent substitution or automatic physical approval."
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

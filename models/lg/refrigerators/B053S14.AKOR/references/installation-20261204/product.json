@@ -1,0 +1,16 @@
+{
+  "sku": "B053S14.AKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/b053s14",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "ee8f753e94b57682436db20df90f8d8dd0bdfa09e0339f2802f1aadb8a354b34",
+  "official_installation_label": null,
+  "fields": [
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "443 x 501 x 450"
+    }
+  ],
+  "physical_type_confirmed": false
+}

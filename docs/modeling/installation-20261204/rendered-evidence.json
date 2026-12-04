@@ -1,0 +1,404 @@
+{
+  "manual_pages": [
+    {
+      "sha256": "7ef57bafa0cd3a041c2e0b5cf42088e69e1583b17da6b27453a4227f452f7c8a",
+      "file": "models/lg/refrigerators/A202S.AKOR/references/manual/A202S-20230912.pdf",
+      "page": 15,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/7ef57bafa0cd-p15.png",
+      "skus": [
+        "A202S.AKOR",
+        "A202W.AKOR"
+      ]
+    },
+    {
+      "sha256": "c34505acd981b85ae52841451f70e2cad0307d70a68943137cb92c8f0d05b300",
+      "file": "models/lg/refrigerators/D646GBB041.CKOR/references/manual/NtQkkNBZjwkXSoAkcmC0w.pdf",
+      "page": 33,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/c34505acd981-p33.png",
+      "skus": [
+        "D646GBB041.CKOR",
+        "D646MEE021.CKOR",
+        "D646SLL041.CKOR"
+      ]
+    },
+    {
+      "sha256": "2f3585aa015207520c2da17e59b3d53941b4ca140730422f3f97224ef531e19a",
+      "file": "models/lg/refrigerators/G646GBB021.AKOR/references/manual/NYAphZ9a82JCSLvQ7MY4Zw.pdf",
+      "page": 26,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/2f3585aa0152-p26.png",
+      "skus": [
+        "G646GBB021.AKOR",
+        "G646GBB031.AKOR",
+        "G646MEE021.AKOR"
+      ]
+    },
+    {
+      "sha256": "7d86eee390a63cb649e8aa988082c3588716848781101a8f39d6d6e5ac63efcc",
+      "file": "models/lg/refrigerators/G646GBB341.AKOR/references/manual/fXD6ZNaGJ4B1URUz2phiA.pdf",
+      "page": 26,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/7d86eee390a6-p26.png",
+      "skus": [
+        "G646GBB341.AKOR"
+      ]
+    },
+    {
+      "sha256": "daf2eedaa91956b0e1e88b2ce70377f710e508600fcc6080bf3e88d6d641ed6d",
+      "file": "models/lg/refrigerators/H876GBB011.CKOR/references/manual/LuQhmLf8ZMxg8pHShCqA.pdf",
+      "page": 20,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/daf2eedaa919-p20.png",
+      "skus": [
+        "H876GBB011.CKOR",
+        "H876GBB111.CKOR",
+        "T876MEE012.CKOR",
+        "T876MEE1H1.CKOR"
+      ]
+    },
+    {
+      "sha256": "e60e004b9f60be0d060f2c58c4e26ff487e28c4b192e23a9689a5b8cacd5ffe3",
+      "file": "models/lg/refrigerators/M616GBB0M1.AKOR/references/manual/Dcda4GSDyDAzSHJEoaNHAw.pdf",
+      "page": 25,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/e60e004b9f60-p25.png",
+      "skus": [
+        "M616GBB0M1.AKOR"
+      ]
+    },
+    {
+      "sha256": "4d7c1cf5985e6366af411664c93f92728be882a1dfbcb16d63066253d6a74876",
+      "file": "models/lg/refrigerators/M876GBB231.AKOR/references/manual/dQbWntI8yekzEcptSzr1w.pdf",
+      "page": 26,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/4d7c1cf5985e-p26.png",
+      "skus": [
+        "M876GBB231.AKOR"
+      ]
+    },
+    {
+      "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+      "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+      "page": 31,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+      "skus": [
+        "M876GBB582.AKOR"
+      ]
+    },
+    {
+      "sha256": "3901cb2d69fd2bdcd4ba5470ca05adeab870788a21bb1c415d164199ee62d64c",
+      "file": "models/lg/refrigerators/P606GBB092.CKOR/references/manual/P606GBB092-20260924.pdf",
+      "page": 32,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/3901cb2d69fd-p32.png",
+      "skus": [
+        "P606GBB092.CKOR"
+      ]
+    },
+    {
+      "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+      "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+      "page": 22,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/cc3a1470409b-p22.png",
+      "skus": [
+        "Q405MEE131.AKOR",
+        "Q405MEE133.AKOR"
+      ]
+    },
+    {
+      "sha256": "b22d7ddea163e90a83b979bd8faf43c5ac4462d61fb0a2553d6f4de63dd4a668",
+      "file": "models/lg/refrigerators/S834MEE111.CKOR/references/manual/fyN8Fmbfo9ACt8EsWzImmg.pdf",
+      "page": 21,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/b22d7ddea163-p21.png",
+      "skus": [
+        "S834MEE111.CKOR"
+      ]
+    },
+    {
+      "sha256": "e5f2695d0708c92f45ff38f7d997f4d7b543f40a2eefb64b0d83b46a853f00ba",
+      "file": "models/lg/refrigerators/S836MDS002.CKOR/references/manual/pYFpi7CzmmgetzthPkurQ.pdf",
+      "page": 21,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/e5f2695d0708-p21.png",
+      "skus": [
+        "S836MDS002.CKOR"
+      ]
+    },
+    {
+      "sha256": "cc34f96cf2077c3ef304d7047d956ce2b78adb6203dcb253c08b8c9e63b2c503",
+      "file": "models/lg/refrigerators/S836MEE022.CKOR/references/manual/ligy9hfMumSaMBuWNZFGrA.pdf",
+      "page": 22,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/cc34f96cf207-p22.png",
+      "skus": [
+        "S836MEE022.CKOR"
+      ]
+    },
+    {
+      "sha256": "e6083d41fe9ea960624c43d122b71f3d44df0408607fe1a7b8103fb064c062a0",
+      "file": "models/lg/refrigerators/T873MEE111.CKOR/references/manual/a8sdGu0vrerKMqWmu5nkQ.pdf",
+      "page": 20,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/e6083d41fe9e-p20.png",
+      "skus": [
+        "T873MEE111.CKOR"
+      ]
+    },
+    {
+      "sha256": "d009424463187ba55982fdc1f3ef94f4f30687758bf4f6b6dbec291e249d3815",
+      "file": "models/lg/refrigerators/T876MEE1H1.CKOR/references/manual/OKSVlmUDzoQqSyeRo6kwiw.pdf",
+      "page": 22,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/d00942446318-p22.png",
+      "skus": [
+        "T876MEE1H1.CKOR"
+      ]
+    },
+    {
+      "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+      "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+      "page": 17,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+      "skus": [
+        "K135LW123.AKOR",
+        "Z135MEE123.AKOR"
+      ]
+    },
+    {
+      "sha256": "e24e01f60c57dedb1762fddf932ce12ea8236ecb79ceced905979ead833d3811",
+      "file": "models/lg/kimchi-refrigerators/K220S111.AKOR/references/manual/manual-1.pdf",
+      "page": 19,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/e24e01f60c57-p19.png",
+      "skus": [
+        "K220S111.AKOR",
+        "K225MB131.AKOR",
+        "Z225MEE151.AKOR"
+      ]
+    },
+    {
+      "sha256": "594b38d6cedfeb2607651c078f031157e5f3d6d5a0fc72d40b4ed0da941ea14a",
+      "file": "models/lg/kimchi-refrigerators/Z330MEEF11.AKOR/references/manual/manual-1.pdf",
+      "page": 26,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/594b38d6cedf-p26.png",
+      "skus": [
+        "Z330MEEF11.AKOR"
+      ]
+    },
+    {
+      "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+      "file": "models/lg/kimchi-refrigerators/Z386GBB221.AKOR/references/manual/manual-1.pdf",
+      "page": 35,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/aa4a11aa4aa1-p35.png",
+      "skus": [
+        "Z386GBB221.AKOR",
+        "Z386GBB281.AKOR",
+        "Z386GQQ261.AKOR",
+        "Z386MEE241.AKOR",
+        "Z386MQQ221.AKOR",
+        "Z386SLL261.AKOR",
+        "Z386SLL281.AKOR",
+        "Z386SVV261.AKOR",
+        "Z386SVV281.AKOR"
+      ]
+    },
+    {
+      "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+      "file": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/manual/manual-1.pdf",
+      "page": 28,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/20d0047b8134-p28.png",
+      "skus": [
+        "Z484GBB172.AKOR",
+        "Z484GBB173.AKOR"
+      ]
+    },
+    {
+      "sha256": "95e0cb8cc109b17629557d0db6c89a4515f17e30fccee6357056287a0dd3fd1f",
+      "file": "models/lg/kimchi-refrigerators/Z490MPSF11.AKOR/references/manual/manual-1.pdf",
+      "page": 25,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/95e0cb8cc109-p25.png",
+      "skus": [
+        "Z490MPSF11.AKOR"
+      ]
+    },
+    {
+      "sha256": "6ddbd739d10ec8bb959128fd650f050a28a4e6d91b1728df673f5c3bde9b7b41",
+      "file": "models/lg/kimchi-refrigerators/Z495GBB261.AKOR/references/manual/manual-1.pdf",
+      "page": 29,
+      "render": "docs/modeling/installation-20261204/references/manual-pages/6ddbd739d10e-p29.png",
+      "skus": [
+        "Z495GBB261.AKOR",
+        "Z495GBB271.AKOR"
+      ]
+    }
+  ],
+  "drawings": [
+    {
+      "family": "Q405",
+      "section": "모던엣지 400L (26년형・Q405)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Q405_01.png",
+      "sha256": "7923de615f1e634d8610b6a345ac79087a9240d02e28cf005ecbbfc3cb8a2491",
+      "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "Q405",
+      "section": "모던엣지 400L (26년형・Q405)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Q405_02.png",
+      "sha256": "60c5efcb393f593022860be3e6d1343a0bf842ba38260076c4b380ee3619340e",
+      "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "G646",
+      "section": "상냉장/하냉동 600L (26년형・G646)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/G646_01.png",
+      "sha256": "1de83fedf7db5516abb57c1e1d824e95160a05c0da9cbf528a19cf79b47d54dd",
+      "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "G646",
+      "section": "상냉장/하냉동 600L (26년형・G646)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/G646_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/G646_02.png",
+      "sha256": "920a470ca94d812ff507742f403f97168dcf46d2278f7b34356cda710555466b",
+      "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (G646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "M626",
+      "section": "상냉장/하냉동 600L (25년형・M626)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/M626_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/M626_01.png",
+      "sha256": "215a4ac52a0ec5549fec8072f52e887b6b8e51044503505d03752143b4f8af5a",
+      "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (M626) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 전면 도면 이미지. 제품 가로 911mm, 전체 높이 1,860mm이며, 상하 도어 사이 간격 47mm, 하부 도어 높이 863mm임. 냉장고 장 설치 시 상단 15mm, 좌우 각 4mm의 최소 여유 공간과 가로 919mm, 높이 1,875mm 이상의 장 내측 규격 필요."
+    },
+    {
+      "family": "M626",
+      "section": "상냉장/하냉동 600L (25년형・M626)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/M626_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/M626_02.png",
+      "sha256": "929599cd8c9f2e8810b8aa22c7ac607947a3ed25f6653f6a6b7a281e5bcac47a",
+      "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (M626) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 911mm, 깊이 675mm이며, 냉장고 장 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간이 필요하고, 설치 가능한 냉장고 장의 내측 규격은 가로 919mm, 깊이 700mm 이상 필요."
+    },
+    {
+      "family": "D646",
+      "section": "상냉장/하냉동 (컨버터블 드로어) 600L (26년형・D646)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/D646_01.png",
+      "sha256": "4da8f5517625ad8d6911259ee2fafd924b7b00f48da5dd330c3d7245bfd01c4a",
+      "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "D646",
+      "section": "상냉장/하냉동 (컨버터블 드로어) 600L (26년형・D646)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/D646_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/D646_02.png",
+      "sha256": "831320031307156908b255fd04ba551dc69b51d103f56b8f047f26624997e5a3",
+      "alt": "LG 디오스 오브제컬렉션 냉장고 Fit & Max (컨버터블 드로어) 600L (D646) / 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "M876",
+      "section": "STEM 베이직 800L (25년형・M876)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/M876_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/M876_01.png",
+      "sha256": "0bccd353d28410cb8505f5cd93c98942b6065a76f3d0483814a83f54ca6a949d",
+      "alt": "LG 디오스 AI 오브제컬렉션 STEM 베이직 냉장고 (M876) / 제품 수치 및 설치 공간 정보가 표시된 전면 도면 이미지. 제품 가로 914mm, 전체 높이 1,860mm이며, 상하 도어 사이 간격 30mm, 하부 도어 높이는 845mm임. 냉장고 상단에 20mm의 최소 여유 공간이 필요함을 나타내는 이미지."
+    },
+    {
+      "family": "M876",
+      "section": "STEM 베이직 800L (25년형・M876)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/M876_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/M876_02.png",
+      "sha256": "185704a1db1c0405630ea700f19d2e0622d589d9e4cf5eafb0a241e188f9a711",
+      "alt": "LG 디오스 AI 오브제컬렉션 STEM 베이직 냉장고 (M876) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 가로 914mm, 깊이 918mm이며, 후면 벽으로부터 50mm, 측면 벽으로부터 50mm의 최소 이격 거리 확보 필요."
+    },
+    {
+      "family": "S836",
+      "section": "양문형 800L (25년형・S836)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/S836_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/S836_01.png",
+      "sha256": "617cf0e35bce1f295ae7a80a16ad957b7bb0dcf685709a2c1b78d621e0123a64",
+      "alt": "LG 디오스 AI 오브제컬렉션 냉장고 (S836) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 전면 도면 이미지. 제품 가로 913mm, 전체 높이 1,790mm이며, 상하 도어 사이 간격 30mm, 하부 도어 높이는 845mm임. 냉장고 상단에 20mm의 최소 여유 공간이 필요함을 나타내는 이미지."
+    },
+    {
+      "family": "S836",
+      "section": "양문형 800L (25년형・S836)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/S836_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/S836_02.png",
+      "sha256": "97b642dddc6427cbb12761f32e45d83b4d5a52fea0ec932b2a7acfb112e53359",
+      "alt": "LG 디오스 AI 오브제컬렉션 냉장고 (S836) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 가로 913mm, 깊이 913mm이며, 후면 벽으로부터 50mm, 측면 벽으로부터 50mm의 최소 이격 거리 확보 필요."
+    },
+    {
+      "family": "Z484",
+      "section": "김치냉장고 400L (25년형・Z484)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z484_01.png",
+      "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+      "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+    },
+    {
+      "family": "Z484",
+      "section": "김치냉장고 400L (25년형・Z484)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z484_02.png",
+      "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요."
+    },
+    {
+      "family": "Z386",
+      "section": "김치냉장고 300L (26년형・Z386)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z386_01.png",
+      "sha256": "a730437baadbf59d28620cf677d3e87053b280635504bdd8d13d895ab9e6ea4b",
+      "alt": "LG 김치냉장고 Z386 전면 도면. 제품 가로 697mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 573mm가 표시되어 있습니다. 설치 공간은 폭 705mm, 높이 1,869mm이며, 상단 9mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+    },
+    {
+      "family": "Z386",
+      "section": "김치냉장고 300L (26년형・Z386)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z386_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z386_02.png",
+      "sha256": "60f05420687e15e5a81c59cabd7b8aec44080d1bd2d60ec1a4e45138e04f1cdf",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z386) / 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+    },
+    {
+      "family": "Z330",
+      "section": "김치냉장고 300L (21년형・Z330)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z330_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z330_01.png",
+      "sha256": "5c88a59e42b9c142128f2e592d43c221431c2028d280b985661d2aef097be7ab",
+      "alt": "LG 김치냉장고 Z330 전면 도면. 제품 가로 666mm, 전체 높이 1,787mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 464.5mm가 표시되어 있으며, 상단 여유 공간은 20mm입니다."
+    },
+    {
+      "family": "Z330",
+      "section": "김치냉장고 300L (21년형・Z330)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z330_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z330_02.png",
+      "sha256": "f8bedf804e6a315df36dfd4c6fc8982a0a9851d86b75fe4d5c31fea9c3433bb8",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z330) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 가로 666mm, 깊이 737mm이며, 후면 벽으로부터 50mm, 측면 벽으로부터 50mm의 최소 이격 거리 확보 필요."
+    },
+    {
+      "family": "Z225",
+      "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z225_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z225_01.png",
+      "sha256": "a5bd93210f6c43f03d60f8dee3031aac05b04ffba2379bdcfbc2b3672c34443f",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z225) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 920mm, 전체 높이 949mm임을 나타냄."
+    },
+    {
+      "family": "Z225",
+      "section": "김치냉장고 (뚜껑형)200L (25년형・Z225)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z225_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z225_02.png",
+      "sha256": "e632e8644fae58902c0087868b798495d1f9147007fda2a2bde2d5f140e0e711",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z225) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+    },
+    {
+      "family": "Z135",
+      "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_01.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z135_01.png",
+      "sha256": "9b8c54aff5db676ebb1c43035c9d8a02f0ef79be879e19cd8e3629522d10e962",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 정보가 표시된 전면 도면 이미지. 제품 가로 666mm, 전체 높이 900mm임을 나타냄."
+    },
+    {
+      "family": "Z135",
+      "section": "김치냉장고 (뚜껑형)100L (25년형・Z135)",
+      "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z135_02.png",
+      "path": "docs/modeling/installation-20261204/references/drawings/Z135_02.png",
+      "sha256": "ed15758afcef2d24fab198ec1158300a21ae19d8e5f7d15cd99a47c1f7268ba2",
+      "alt": "LG 디오스 오브제컬렉션 김치톡톡 (Z135) / 제품 수치 및 설치 필요 공간이 표시된 평면 도면 이미지. 제품 뒷면과 벽면 사이에 50mm의 최소 이격 거리 확보 필요."
+    }
+  ],
+  "visual_review_pending": false,
+  "reviewed": "2026-12-04"
+}

@@ -1,0 +1,16 @@
+{
+  "sku": "A202W.AKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "ee24122f347b5264369c3d72d124160ceec47cec4a6ba8fd18cd2b1038d2b201",
+  "official_installation_label": null,
+  "fields": [
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "600 x 1,383 x 629 mm"
+    }
+  ],
+  "physical_type_confirmed": false
+}

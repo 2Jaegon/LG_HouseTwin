@@ -1,0 +1,264 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "Z484GBB172.AKOR",
+  "model": "Z484GBB172",
+  "category": "kimchi-refrigerators",
+  "type": {
+    "category": "kitchen_fit",
+    "official_label": "Fit & Max",
+    "source": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb172",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    835,
+    1860,
+    685
+  ],
+  "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 25.0,
+        "left": null,
+        "right": null,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+          "file": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/manual/manual-1.pdf",
+          "page": 28,
+          "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/20d0047b8134-p28.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=b3pOMgR4OAUzWJPftdvrIQ",
+          "file": "models/lg/kimchi-refrigerators/Z484GBB172.AKOR/references/manual/manual-1.pdf",
+          "page": 28,
+          "sha256": "20d0047b8134267dc408d4276d720cbe9a15ab3363535a4432dccf59538ecef6",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/20d0047b8134-p28.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    },
+    {
+      "id": "guide_single",
+      "label": "LG 설치가이드 · Z484 단독 배치",
+      "context": "official_family_single_installation",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 25,
+        "left": 4,
+        "right": 4,
+        "top": 15
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 400L (25년형・Z484)",
+          "drawings": [
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "left": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 400L (25년형・Z484)",
+          "drawings": [
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "right": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 400L (25년형・Z484)",
+          "drawings": [
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "top": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 400L (25년형・Z484)",
+          "drawings": [
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      },
+      "sources": [
+        {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "김치냉장고 400L (25년형・Z484)",
+          "drawings": [
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_01.png",
+              "sha256": "0f570b588f479685354026cea7d4d2aa966d5b319ba3ef055eaac3ce529ccff2",
+              "alt": "LG 김치냉장고 Z484 전면 도면. 제품 가로 835mm, 높이 1,860mm, 도어 사이 간격 각각 42mm, 하부 치수 860mm 및 413mm가 표시되어 있습니다. 설치 공간은 폭 843mm, 높이 1,875mm이며, 상단 15mm와 좌우 각각 4mm의 여유 공간이 필요합니다."
+            },
+            {
+              "family": "Z484",
+              "section": "김치냉장고 400L (25년형・Z484)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Z484_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Z484_02.png",
+              "sha256": "1b63722c23ea568de1299dbed0e2308dddc95781bf1e07ce40cbca292d2d01f6",
+              "alt": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max (Z484) / 제품 수치 및 냉장고 장 설치 여유 공간이 표시된 평면 도면 이미지. 제품 본체 가로 835mm, 깊이 675mm이며, 냉장고 장 내부 설치 시 후면 여유 공간 25mm, 좌우 각 4mm의 최소 공간과 가로 843mm, 깊이 700mm 이상의 장 내측 규격 필요."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      ],
+      "official_opening_whd_mm": [
+        843,
+        1875,
+        700
+      ],
+      "recommended_depth_mm": null,
+      "guide_product_whd_mm": [
+        835,
+        1860,
+        675
+      ],
+      "nominal_datum_differs": true,
+      "opening_includes_clearances": true,
+      "conditions": [
+        {
+          "id": "exact_guide_application",
+          "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+        },
+        {
+          "id": "source_to_mesh_datum",
+          "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+        },
+        {
+          "id": "required_kit",
+          "label": "단독/조합 설치용 OC-KIT6 적용 및 구성 확인"
+        }
+      ],
+      "kit": "OC-KIT6",
+      "unknown": [
+        "source-to-mesh datum requires confirmation",
+        "physical full door/lid path",
+        "actual site airflow and obstacles"
+      ]
+    }
+  ],
+  "default_profile": "guide_single",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

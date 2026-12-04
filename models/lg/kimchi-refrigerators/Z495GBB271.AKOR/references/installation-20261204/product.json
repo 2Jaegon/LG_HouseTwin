@@ -1,0 +1,31 @@
+{
+  "sku": "Z495GBB271.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb271",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "c8747208f373e3c3102fecf7715d820d7520d156ccd298d76e43df083b6e8f6d",
+  "official_installation_label": "프리스탠딩",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "스탠드형 김치냉장고"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어"
+    },
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "835 x 1,860 x 838"
+    }
+  ],
+  "physical_type_confirmed": true
+}

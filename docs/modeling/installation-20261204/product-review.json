@@ -1,0 +1,1386 @@
+{
+  "models": [
+    {
+      "sku": "A202S.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/a202s",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "658f2678452e69b09c659349a06b00b4e5426f27dd957a473e49b2eba55f2c10",
+      "official_installation_label": null,
+      "fields": [
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "600 x 1,383 x 629 mm"
+        }
+      ],
+      "physical_type_confirmed": false
+    },
+    {
+      "sku": "A202W.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/a202w",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "ee24122f347b5264369c3d72d124160ceec47cec4a6ba8fd18cd2b1038d2b201",
+      "official_installation_label": null,
+      "fields": [
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "600 x 1,383 x 629 mm"
+        }
+      ],
+      "physical_type_confirmed": false
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/b053s14",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "ee8f753e94b57682436db20df90f8d8dd0bdfa09e0339f2802f1aadb8a354b34",
+      "official_installation_label": null,
+      "fields": [
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "443 x 501 x 450"
+        }
+      ],
+      "physical_type_confirmed": false
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "2b2c74d09275036338dbcc3e2c76f2bc1ffd80e30d98a505de98d2ac1a95b156",
+      "official_installation_label": null,
+      "fields": [
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "443 x 501 x 450"
+        }
+      ],
+      "physical_type_confirmed": false
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/b103s14",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "3841025c478ee755bd432c67a8279db70561266e530354e7b267de35fa68b28f",
+      "official_installation_label": null,
+      "fields": [
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "463 X 820 X 482"
+        }
+      ],
+      "physical_type_confirmed": false
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/d646gbb041",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "d6bc6ad4844ccac0f5aacd53432b4ed5814a5c1411add010905c2a2440068a30",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/d646mee021",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "da6f6297ab82d7f1c5e89575aac3e9ce2243b7a7e3aeeeecc443491c0ff157a9",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/d646sll041",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "c636534ba8b4c86c78ff746cfc068b445a8da197ad951b7bc67416b87cc1d83d",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/g646gbb021",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "afd80ba272c2890d24f250b38eb517cc92d4f7936a3d955dfaff6c48e91881af",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/g646gbb031",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "b4015db265b5fafc9926b3a87217ec351d1f187bf1faa21f3f357b288c17de7e",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "G646GBB341.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/g646gbb341",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "b8e0a0f1bcab92d3007b78cb39f14c17b11c756c7868ba9a58a0880d0ac981df",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/g646mee021",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "bf72085b7c8eac659f58618700abf546f6367595a6843534fc1463e1b20dbff6",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "251734ff68c9d5f1f3b4635238987c80f02b50aa5744edeac42dc267e59d2ed4",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/h876gbb111",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "3a3bf25d5e5f46525bdf614838ab9eb39a26da2da4d9dd3abad2f7351f193c5a",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/m616gbb0m1",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "a7f87e29d4618efcb75a22967d34e79f104f97b6d93e4f839bb5e43f17ceaac8",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 698"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "e7e8ab28eb04bdd90df874408dd9aadbe55cd39256d32affb0a31c8b84c31f61",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,860 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "f6a34cb33f4322f02074ef3995b66c4d5bed2484208b85e8477dc641cf373262",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,863 x 709"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/q405mee131",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "398ad39e2e254b97c3af140ceece95b00c0009fa9b0059795234e6a8395a9a93",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "일반 냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/q405mee133",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "c89e024fd80ace4aa72eb155831a24aafe0f8ec531e982186a5d658a44e53cf1",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "일반 냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "05ec584ce1eeb7027e92df3eb261fd34a51fba369305f56c13c2efff6ec0e209",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "양문형"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "913 x 1,790 x 913"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/s836mds002",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "f877d04b06d001b0617a0e1bf457468674a378506ddecfd7b0a2584f43ee493a",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "양문형"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "913 x 1,790 x 913"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/s836mee022",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "d48f3c02211c61641585643c0d67b8695f192e4bab656f62cb98e9ee876a3d7d",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "양문형"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "913 x 1,790 x 913"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/t873mee111",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "1c2fb0d2361378718fc492785bedc3254af7aff0544b2b088eeb93b18d8cb2c1",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/t876mee012",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "ee19e9b951e350399276c5e6f6067b1a17766437e5c5137302136b44241d7efb",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "6f8d0e68aef5e9a5af81ce8e7e627207a77bf62e91f8dec16457e623680031c6",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "url": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "55703bf93554b922f8de24c5d6ddc25af03c68d9d7288462a4a3016080112212",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "상냉장/하냉동"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "914 x 1,787 x 918"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k135lw123",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "9489f5cab11d27bec7b3be7c57225721be96e07bf1bde895008dd95d7edcafaa",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "뚜껑식 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "1도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "666 x 900 x 612"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "e922df0da54f3e1701548e61f93225965e261f678887a7a63c3aa948013a4ffb",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "뚜껑식 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "920 x 949 x 691"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k225mb131",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "0a8b39647feb159b7846da3f01184337e101dbd7f779521b6f0d885d164668bd",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "뚜껑식 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "920 x 949 x 691"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z135mee123",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "184317dd0d26b3b3263d009d816ed22116a20256b13375e05fc4295a0d48519a",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "뚜껑식 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "1도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "666 x 900 x 612"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z225mee151",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "98b8b9d4b2db63621e510a1fb4c742c5cfa768878836602c1c1d0b337365ce31",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "뚜껑식 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "2도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "920 x 949 x 691"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z330meef11",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "ba37f38938f44bd8f3cd2e95b8ea878a9494fc94a6692ce2049d1e1d901a3329",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "666 x 1,787 x 737"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386gbb221",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "a42f24e693de84700ad12794dee8f7c14d39a13e1a9272ca48b3fb1db5a9f2d0",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386gbb281",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "979e84aa4cb2355dc87867178b693cb58a438db9f599e8f647327f83d97c584c",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386gqq261",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "4e3b0c125a9f352d299801e81a5a56ffe7a4a1fbf94a7cf7954b7641396ba2a1",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386mee241",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "cf86f211651052de7c232cb0f593d2ca56657b8de976793b70e08e391ac4fac1",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386mqq221",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "44bba34975c6e2dc666839828a604fe9ba5ff5ef2bc1197e495922738782fde8",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386sll261",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "3ca4782d51cc84b52827cdb98425c4980d629f028e5359cf159308afd7402820",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386sll281",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "c2ab9e4e185be76999a1fe05f74dce0e22e3d3561eb4b04b4c8c7e2e3ec05352",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386svv261",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "3b7571492c1d90bca8a25f6b105da4a496208865b618412719b015d42070b236",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z386svv281",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "7dcffba50750b321aa24abf17b6347a55e8d568123623357fb8fd4dd24de3bef",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "3도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "697 x 1,860 x 696"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb172",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "fd7bda68d818ccca25c23dcbfc3da590b562e38bd38564d6013e92d6531e6319",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "835 x 1,860 x 685"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb173",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "f29e91f4c4f78a12f6df15a3fa46178fdc0fb2c962ef8af3f040055da8cb7701",
+      "official_installation_label": "Fit & Max",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "Fit & Max"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "835 x 1,860 x 685"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "4e3b61968b8c50c00ab9422ccbe6aba3163c4060a0abc76e25ccf9cbedf2d57d",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "835 x 1,795 x 838"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb261",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "f33ce0d105fc7fef1d7a41591edfd63723cfd84fd86ff6449c92e66089691129",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "835 x 1,860 x 838"
+        }
+      ],
+      "physical_type_confirmed": true
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "url": "https://www.lge.co.kr/product/kimchi-refrigerators/z495gbb271",
+      "retrieved": "2026-12-04",
+      "fresh_exact_SKU_verified": true,
+      "html_sha256": "c8747208f373e3c3102fecf7715d820d7520d156ccd298d76e43df083b6e8f6d",
+      "official_installation_label": "프리스탠딩",
+      "fields": [
+        {
+          "section": "기본 사양",
+          "label": "타입",
+          "value": "스탠드형 김치냉장고"
+        },
+        {
+          "section": "기본 사양",
+          "label": "도어 개수",
+          "value": "4도어"
+        },
+        {
+          "section": "기본 사양",
+          "label": "설치타입",
+          "value": "프리스탠딩"
+        },
+        {
+          "section": "크기",
+          "label": "제품 크기 (WxHxD, mm)",
+          "value": "835 x 1,860 x 838"
+        }
+      ],
+      "physical_type_confirmed": true
+    }
+  ]
+}

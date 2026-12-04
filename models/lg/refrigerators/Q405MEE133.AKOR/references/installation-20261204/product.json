@@ -1,0 +1,31 @@
+{
+  "sku": "Q405MEE133.AKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/q405mee133",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "c89e024fd80ace4aa72eb155831a24aafe0f8ec531e982186a5d658a44e53cf1",
+  "official_installation_label": "Fit & Max",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "일반 냉장고"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "2도어"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "697 x 1,860 x 696"
+    }
+  ],
+  "physical_type_confirmed": true
+}

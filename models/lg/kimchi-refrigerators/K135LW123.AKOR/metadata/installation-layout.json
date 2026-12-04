@@ -1,0 +1,98 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "K135LW123.AKOR",
+  "model": "K135LW123",
+  "category": "kimchi-refrigerators",
+  "type": {
+    "category": "freestanding",
+    "official_label": "프리스탠딩",
+    "source": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/k135lw123",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    666,
+    900,
+    612
+  ],
+  "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 100.0,
+        "left": 100.0,
+        "right": 100.0,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "left": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "right": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ",
+          "file": "models/lg/kimchi-refrigerators/K135LW123.AKOR/references/manual/manual-1.pdf",
+          "page": 17,
+          "sha256": "26ccaf14872fba7d0569bd4febda64fe7a0d40e6983ec0122aff7fb4b145fe24",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/26ccaf14872f-p17.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    }
+  ],
+  "default_profile": "manual_general",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

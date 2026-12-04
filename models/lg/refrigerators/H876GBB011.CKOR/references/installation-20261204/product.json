@@ -1,0 +1,31 @@
+{
+  "sku": "H876GBB011.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "251734ff68c9d5f1f3b4635238987c80f02b50aa5744edeac42dc267e59d2ed4",
+  "official_installation_label": "프리스탠딩",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "상냉장/하냉동"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,860 x 918"
+    }
+  ],
+  "physical_type_confirmed": true
+}

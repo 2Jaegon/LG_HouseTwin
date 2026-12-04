@@ -1,0 +1,31 @@
+{
+  "sku": "K225MB131.AKOR",
+  "url": "https://www.lge.co.kr/product/kimchi-refrigerators/k225mb131",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "0a8b39647feb159b7846da3f01184337e101dbd7f779521b6f0d885d164668bd",
+  "official_installation_label": "프리스탠딩",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "뚜껑식 김치냉장고"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "2도어"
+    },
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "920 x 949 x 691"
+    }
+  ],
+  "physical_type_confirmed": true
+}

@@ -1,0 +1,301 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "Q405MEE131.AKOR",
+  "model": "Q405MEE131",
+  "category": "refrigerators",
+  "type": {
+    "category": "kitchen_fit",
+    "official_label": "Fit & Max",
+    "source": "models/lg/refrigerators/Q405MEE131.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/refrigerators/q405mee131",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    697,
+    1860,
+    696
+  ],
+  "asset_sha256": "565ae2469831e11b0e0d23f74de2a939b9adfc9298b00e2516bff37fa4b82aea",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 25.0,
+        "left": 25.0,
+        "right": 25.0,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+          "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+          "page": 22,
+          "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/cc3a1470409b-p22.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "left": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+          "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+          "page": 22,
+          "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/cc3a1470409b-p22.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        },
+        "right": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+          "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+          "page": 22,
+          "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/cc3a1470409b-p22.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=sSCmA5uf87A2wNlbpMmKkA",
+          "file": "models/lg/refrigerators/Q405MEE131.AKOR/references/manual/sSCmA5uf87A2wNlbpMmKkA.pdf",
+          "page": 22,
+          "sha256": "cc3a1470409bfb6afa87e8dd1001c6e46a06e9aad3921c6f90f6c94eb4567269",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/cc3a1470409b-p22.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    },
+    {
+      "id": "guide_single",
+      "label": "LG 설치가이드 · Q405 단독 배치",
+      "context": "official_family_single_installation",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 4,
+        "left": 4,
+        "right": 4,
+        "top": 9
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "모던엣지 400L (26년형・Q405)",
+          "drawings": [
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_01.png",
+              "sha256": "7923de615f1e634d8610b6a345ac79087a9240d02e28cf005ecbbfc3cb8a2491",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_02.png",
+              "sha256": "60c5efcb393f593022860be3e6d1343a0bf842ba38260076c4b380ee3619340e",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "left": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "모던엣지 400L (26년형・Q405)",
+          "drawings": [
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_01.png",
+              "sha256": "7923de615f1e634d8610b6a345ac79087a9240d02e28cf005ecbbfc3cb8a2491",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_02.png",
+              "sha256": "60c5efcb393f593022860be3e6d1343a0bf842ba38260076c4b380ee3619340e",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "right": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "모던엣지 400L (26년형・Q405)",
+          "drawings": [
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_01.png",
+              "sha256": "7923de615f1e634d8610b6a345ac79087a9240d02e28cf005ecbbfc3cb8a2491",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_02.png",
+              "sha256": "60c5efcb393f593022860be3e6d1343a0bf842ba38260076c4b380ee3619340e",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        },
+        "top": {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "모던엣지 400L (26년형・Q405)",
+          "drawings": [
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_01.png",
+              "sha256": "7923de615f1e634d8610b6a345ac79087a9240d02e28cf005ecbbfc3cb8a2491",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_02.png",
+              "sha256": "60c5efcb393f593022860be3e6d1343a0bf842ba38260076c4b380ee3619340e",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      },
+      "sources": [
+        {
+          "category": "official_family_installation_guide",
+          "url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+          "file": "docs/modeling/installation-20261204/references/installation-guide.html",
+          "sha256": "ef6c8a93e2d4f6652b2e99a25e2da269c530bb0a5a696dfeb58927565d082991",
+          "section": "모던엣지 400L (26년형・Q405)",
+          "drawings": [
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_01.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_01.png",
+              "sha256": "7923de615f1e634d8610b6a345ac79087a9240d02e28cf005ecbbfc3cb8a2491",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(전면) 이미지. 전면 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            },
+            {
+              "family": "Q405",
+              "section": "모던엣지 400L (26년형・Q405)",
+              "url": "https://static.lge.co.kr/kr/story/setup-guide/images/refrigerator-index/refrigerator/Q405_02.png",
+              "path": "docs/modeling/installation-20261204/references/drawings/Q405_02.png",
+              "sha256": "60c5efcb393f593022860be3e6d1343a0bf842ba38260076c4b380ee3619340e",
+              "alt": "LG 모던엣지 (Q405)/ 냉장고 도면(상단) 이미지. 상단 기준 제품 수치, 설치에 필요한 공간 수치, 여백 공간 수치를 mm 단위로 안내함."
+            }
+          ],
+          "reviewed": "2026-12-04",
+          "same_application_alias": null
+        }
+      ],
+      "official_opening_whd_mm": [
+        705,
+        1869,
+        700
+      ],
+      "recommended_depth_mm": 720,
+      "guide_product_whd_mm": [
+        697,
+        1860,
+        696
+      ],
+      "nominal_datum_differs": false,
+      "opening_includes_clearances": true,
+      "conditions": [
+        {
+          "id": "exact_guide_application",
+          "label": "제품 연식·정확 모델과 선택한 설치 도면의 적용 조건 확인"
+        },
+        {
+          "id": "source_to_mesh_datum",
+          "label": "공식 도면의 본체 기준과 보존된 전체 외형의 기준면 확인"
+        },
+        {
+          "id": "required_kit",
+          "label": "단독/조합 설치용 FM-KIT1 적용 및 구성 확인"
+        }
+      ],
+      "kit": "FM-KIT1",
+      "unknown": [
+        "source-to-mesh datum requires confirmation",
+        "physical full door/lid path",
+        "actual site airflow and obstacles"
+      ]
+    }
+  ],
+  "default_profile": "guide_single",
+  "source_conflicts": [
+    {
+      "field": "rear",
+      "manual": 25.0,
+      "guide": 4,
+      "resolution": "Separate selectable contexts. No summing, silent substitution or automatic physical approval."
+    },
+    {
+      "field": "left",
+      "manual": 25.0,
+      "guide": 4,
+      "resolution": "Separate selectable contexts. No summing, silent substitution or automatic physical approval."
+    },
+    {
+      "field": "right",
+      "manual": 25.0,
+      "guide": 4,
+      "resolution": "Separate selectable contexts. No summing, silent substitution or automatic physical approval."
+    }
+  ],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}

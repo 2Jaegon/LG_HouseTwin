@@ -1,0 +1,31 @@
+{
+  "sku": "T876MEE1H1.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "6f8d0e68aef5e9a5af81ce8e7e627207a77bf62e91f8dec16457e623680031c6",
+  "official_installation_label": "프리스탠딩",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "프리스탠딩"
+    },
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "상냉장/하냉동"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,787 x 918"
+    }
+  ],
+  "physical_type_confirmed": true
+}

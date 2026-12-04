@@ -1,0 +1,31 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+  "retrieved": "2026-12-04",
+  "fresh_exact_SKU_verified": true,
+  "html_sha256": "f6a34cb33f4322f02074ef3995b66c4d5bed2484208b85e8477dc641cf373262",
+  "official_installation_label": "Fit & Max",
+  "fields": [
+    {
+      "section": "기본 사양",
+      "label": "설치타입",
+      "value": "Fit & Max"
+    },
+    {
+      "section": "기본 사양",
+      "label": "타입",
+      "value": "상냉장/하냉동"
+    },
+    {
+      "section": "기본 사양",
+      "label": "도어 개수",
+      "value": "4도어"
+    },
+    {
+      "section": "크기",
+      "label": "제품 크기 (WxHxD, mm)",
+      "value": "914 x 1,863 x 709"
+    }
+  ],
+  "physical_type_confirmed": true
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "housetwin.installation-layout/1",
+  "revision": "2026-12-04-v1",
+  "sku": "B053W14.AKOR",
+  "model": "B053W14",
+  "category": "refrigerators",
+  "type": {
+    "category": "unknown",
+    "official_label": null,
+    "source": "models/lg/refrigerators/B053W14.AKOR/references/installation-20261204/product.json",
+    "source_url": "https://www.lge.co.kr/product/refrigerators/b053w14",
+    "exact_identity_verified": true,
+    "fully_integrated_panel_evidence": null
+  },
+  "nominal_whd_mm": [
+    443,
+    501,
+    450
+  ],
+  "asset_sha256": "13bbde298a933e1adb87a479f0c1e210d6252763ecb72e69095ce93a22b32f97",
+  "profiles": [
+    {
+      "id": "manual_general",
+      "label": "정확 모델 설명서 · 일반 배치",
+      "context": "manual_general_standalone_conditions",
+      "evidence_status": "official_document_reviewed",
+      "clearances_mm": {
+        "rear": 100.0,
+        "left": 100.0,
+        "right": 100.0,
+        "top": null
+      },
+      "evidence": {
+        "rear": {
+          "category": "official_exact_support_linked_online_manual",
+          "url": "https://www.lge.co.kr/support/product-B053W14",
+          "support_url": "https://www.lge.co.kr/support/product-B053W14",
+          "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+          "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+          "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+          "reviewed": "2026-12-04"
+        },
+        "left": {
+          "category": "official_exact_support_linked_online_manual",
+          "url": "https://www.lge.co.kr/support/product-B053W14",
+          "support_url": "https://www.lge.co.kr/support/product-B053W14",
+          "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+          "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+          "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+          "reviewed": "2026-12-04"
+        },
+        "right": {
+          "category": "official_exact_support_linked_online_manual",
+          "url": "https://www.lge.co.kr/support/product-B053W14",
+          "support_url": "https://www.lge.co.kr/support/product-B053W14",
+          "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+          "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+          "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+          "reviewed": "2026-12-04"
+        }
+      },
+      "sources": [
+        {
+          "category": "official_exact_support_linked_online_manual",
+          "url": "https://www.lge.co.kr/support/product-B053W14",
+          "support_url": "https://www.lge.co.kr/support/product-B053W14",
+          "file": "models/lg/refrigerators/B053W14.AKOR/references/manual/online/topics/topic_22.html",
+          "sha256": "88d7649736ba537550c6cc46f8a80de849cb1e2fe38959058ec7d691cc91d154",
+          "locator": "설치하기 > 제품을 설치할 때 > 설치할 때 알아두기",
+          "reviewed": "2026-12-04"
+        }
+      ],
+      "official_opening_whd_mm": [
+        null,
+        null,
+        null
+      ],
+      "recommended_depth_mm": null,
+      "conditions": [
+        {
+          "id": "manual_cabinet_application",
+          "label": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        }
+      ],
+      "unknown": [
+        "top gap unless ceiling explicitly stated",
+        "vent inlet/outlet area and flow",
+        "model-specific physical door/lid sweep"
+      ]
+    }
+  ],
+  "default_profile": "manual_general",
+  "source_conflicts": [],
+  "physical_installation": "needs_verification",
+  "physical_door_path_verified": false,
+  "no_unknown_value_defaults": true,
+  "model_geometry_preserved": true
+}
