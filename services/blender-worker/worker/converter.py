@@ -24,7 +24,7 @@ from pxr import Gf, Usd, UsdGeom
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
 from .orient import orient_objects
-from .tidy import tidy_openings
+from .tidy import GAP_M, tidy_openings
 
 CLASSIFY_RULES: list[tuple[str, str]] = [
     # (정규식, 종류) — 위에서부터 먼저 맞는 규칙 사용
@@ -188,6 +188,105 @@ def _scan_frame(prim, scale: float, up: str):
     return c, float(w), float(h), float(d), math.atan2(ax[2], ax[0])
 
 
+HOLE_MIN_M = 0.3      # 이보다 좁거나 낮은 벽 메시 구멍은 보지 않는다
+HOLE_SHARE = 0.5      # 문·창이 구멍 폭의 이만큼 넘게 차지하면 그 문·창의 구멍이다
+
+
+def _wall_holes(prim, scale: float, up: str) -> list[tuple[np.ndarray, np.ndarray, float, float]]:
+    """RoomPlan 벽 메시의 구멍 → [(한쪽 끝 평면점, 다른 끝 평면점, 아래 y, 위 y)] (m, 월드).
+
+    RoomPlan 벽은 바깥 상자가 아니라 문·창·트인 곳 자리를 비운 판이다. 로컬 x(벽 방향)·y(높이) 격자로 나눠
+    벽 면(z 방향 면)이 덮지 않는 칸을 모아 네모 구멍으로 만든다. 행렬 없는 메시·Z-up은 보지 않는다."""
+    if up != "Y" or not prim.IsA(UsdGeom.Mesh):
+        return []
+    xf = UsdGeom.Xformable(prim)
+    if not any(op.GetOpType() == UsdGeom.XformOp.TypeTransform for op in xf.GetOrderedXformOps()):
+        return []
+    mesh = UsdGeom.Mesh(prim)
+    pts = np.array(mesh.GetPointsAttr().Get() or [], dtype=float)
+    counts, idx = mesh.GetFaceVertexCountsAttr().Get() or [], list(mesh.GetFaceVertexIndicesAttr().Get() or [])
+    if len(pts) < 3:
+        return []
+    tris, k = [], 0
+    for n in counts:
+        f = pts[idx[k:k + n]]
+        k += n
+        if n >= 3 and np.ptp(f[:, 2]) < 1e-4:  # 벽 면 (두께 방향을 보는 면)
+            tris += [(f[0, :2], f[i, :2], f[i + 1, :2]) for i in range(1, n - 1)]
+    if not tris:
+        return []
+    xs = np.unique(np.round(pts[:, 0], 4))
+    ys = np.unique(np.round(pts[:, 1], 4))
+
+    def covered(p):
+        for a, b, c in tris:
+            d1 = (p[0] - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (p[1] - b[1])
+            d2 = (p[0] - c[0]) * (b[1] - c[1]) - (b[0] - c[0]) * (p[1] - c[1])
+            d3 = (p[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (p[1] - a[1])
+            if not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0)):
+                return True
+        return False
+
+    # 칸마다 비었는지 → 세로로 이어진 빈 칸 묶음 → 옆 칸과 같은 묶음이면 합친다
+    runs_by_col = []
+    for i in range(len(xs) - 1):
+        cx, runs, j = (xs[i] + xs[i + 1]) / 2, [], 0
+        while j < len(ys) - 1:
+            if covered((cx, (ys[j] + ys[j + 1]) / 2)):
+                j += 1
+                continue
+            j0 = j
+            while j < len(ys) - 1 and not covered((cx, (ys[j] + ys[j + 1]) / 2)):
+                j += 1
+            runs.append((ys[j0], ys[j]))
+        runs_by_col.append(runs)
+    rects, open_ = [], {}
+    for i, runs in enumerate(runs_by_col + [[]]):
+        for r in list(open_):
+            if r not in runs:
+                rects.append((open_.pop(r), xs[i], *r))
+        for r in runs:
+            open_.setdefault(r, xs[i])
+    m = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+    out = []
+    for x0, x1, y0, y1 in rects:
+        norms = np.linalg.norm(m[:3, :3], axis=1)
+        if (x1 - x0) * norms[0] * scale < HOLE_MIN_M or (y1 - y0) * norms[1] * scale < HOLE_MIN_M:
+            continue
+        p0, p1 = (np.array([x0, y0, 0.0, 1.0]) @ m)[:3] * scale, (np.array([x1, y1, 0.0, 1.0]) @ m)[:3] * scale
+        out.append((p0[[0, 2]], p1[[0, 2]], float(min(p0[1], p1[1])), float(max(p0[1], p1[1]))))
+    return out
+
+
+def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_y: float) -> list[Opening]:
+    """문·창 요소가 차지하지 않은 벽 메시 구멍 = 트인 곳 (벽 일부만 트인 거실·주방 사이 같은 곳)"""
+    out: list[Opening] = []
+    n = sum(1 for o in openings if o.type == "opening")
+    for (_, _, _, _, holes), w in zip(walls_raw, walls):
+        a, b = np.array(w.start), np.array(w.end)
+        L = float(np.linalg.norm(b - a))
+        if not holes or L < 1e-6:
+            continue
+        u = (b - a) / L
+        mine = [(o.offset_m, o.offset_m + o.width_m) for o in openings if o.wall_id == w.wall_id]
+        for p0, p1, y0, y1 in holes:
+            lo, hi = sorted((float((p0 - a) @ u), float((p1 - a) @ u)))
+            lo, hi = max(lo, 0.0), min(hi, L)
+            if any(min(hi, e) - max(lo, s) > HOLE_SHARE * min(hi - lo, e - s) for s, e in mine):
+                continue
+            for s_, e_ in mine:  # 바로 옆 문·창과는 틈을 둔다: 스캔한 문·창을 밀어내지 않고 구멍 쪽을 줄인다
+                if -1e-6 <= lo - e_ < GAP_M:
+                    lo = e_ + GAP_M
+                if -1e-6 <= s_ - hi < GAP_M:
+                    hi = s_ - GAP_M
+            if hi - lo < HOLE_MIN_M:
+                continue
+            n += 1
+            out.append(Opening(opening_id=f"op{n}", type="opening", wall_id=w.wall_id, offset_m=_r(lo), width_m=_r(hi - lo),
+                               height_m=_r(y1 - y0), sill_m=_r(max(0.0, y0 - floor_y))))
+    return out
+
+
 def _plan_obb(corners: np.ndarray):
     """평면(x,z) 투영의 주축 분석 → (중심, 주축 단위벡터, 길이, 두께), 높이 범위."""
     p = corners[:, [0, 2]]
@@ -229,7 +328,7 @@ def convert_stage(stage: Usd.Stage) -> Room:
             continue
         corners = _obb_corners(prim, scale, up)
         if len(corners):
-            frame = _scan_frame(prim, scale, up) if kind == "object" else None
+            frame = _scan_frame(prim, scale, up) if kind == "object" else _wall_holes(prim, scale, up) if kind == "wall" else None
             elements.append((kind, cat, str(prim.GetParent().GetPath()), corners, frame))
 
     walls_raw = [e for e in elements if e[0] == "wall"]
@@ -284,65 +383,13 @@ def convert_stage(stage: Usd.Stage) -> Room:
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
     objects = [o if o.object_id in known else guessed[o.object_id] for o in objects]
-    labels = _sections(stage, scale, up)
-    walls = drop_open_walls(walls, openings, floors, labels)
-    return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=labels,
+    openings += _hole_openings(walls_raw, walls, openings, floor_y)
+    return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
                                         floor=floors[0] if floors else None, floors=floors or None)))
 
 
-# ---------- 트인 곳에 세운 벽, 비스듬한 스캔 ----------
-OPEN_SIDE_M = 0.3   # 벽 양옆으로 이만큼 떨어진 두 점이 같은 바닥 안이면 바닥이 벽을 가로지른다
-OPEN_END_M = 0.35   # 벽 두 끝이 바닥 테두리에 이만큼 가까우면 벽이 바닥을 둘로 가른다
-OPEN_MIN_M = 1.0    # 이보다 짧은 벽은 보지 않는다
+# ---------- 비스듬한 스캔 ----------
 SQUARE_MIN_DEG = 0.05  # 이보다 덜 돌아간 스캔은 그대로
-
-
-def _inside(p, ring) -> bool:
-    x, y, hit = p[0], p[1], False
-    for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
-        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
-            hit = not hit
-    return hit
-
-
-def _to_edge(p, ring) -> float:
-    p, best = np.asarray(p, float), math.inf
-    for a, b in zip(ring, ring[1:] + ring[:1]):
-        a, b = np.asarray(a, float), np.asarray(b, float)
-        t = float(np.clip((p - a) @ (b - a) / max((b - a) @ (b - a), 1e-12), 0, 1))
-        best = min(best, float(np.linalg.norm(p - (a + t * (b - a)))))
-    return best
-
-
-def drop_open_walls(walls: list[Wall], openings: list[Opening], floors, labels: list[RoomLabel]) -> list[Wall]:
-    """RoomPlan이 트인 공간의 구역(거실·주방·식당) 경계에 세운 벽을 뺀다.
-
-    바닥 하나가 벽 양쪽을 다 덮고, 벽이 그 바닥을 둘로 가르고, 벽에 문·창이 없고, 양쪽 구역 이름이 다르면
-    걸어서 넘어간 트인 곳이다 (막힌 벽이면 바닥이 이어질 수 없다). 구역 이름이 없으면 알 수 없으니 둔다.
-    """
-    if not floors or len(labels) < 2:
-        return walls
-    used = {o.wall_id for o in openings}
-    keep = []
-    for w in walls:
-        a, b = np.array(w.start, float), np.array(w.end, float)
-        L = float(np.linalg.norm(b - a))
-        if w.wall_id in used or L < OPEN_MIN_M:
-            keep.append(w)
-            continue
-        u = (b - a) / L
-        n, m = np.array([-u[1], u[0]]), (a + b) / 2
-        ring = next((r for r in floors if _inside(m + n * OPEN_SIDE_M, r) and _inside(m - n * OPEN_SIDE_M, r)), None)
-        if ring is None or max(_to_edge(a, ring), _to_edge(b, ring)) > OPEN_END_M:
-            keep.append(w)
-            continue
-        sides: dict[bool, set[str]] = {True: set(), False: set()}
-        for lb in labels:
-            if _inside(lb.at, ring):
-                sides[bool((np.array(lb.at) - a) @ n > 0)].add(lb.text)
-        if not (sides[True] and sides[False] and sides[True].isdisjoint(sides[False])):
-            keep.append(w)
-    return keep
 
 
 def square_up(room: Room) -> Room:

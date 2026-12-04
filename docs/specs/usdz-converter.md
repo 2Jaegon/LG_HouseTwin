@@ -11,7 +11,7 @@
    - 벽: 주축 = 벽 방향, 길이·두께·높이. 개구부: 같은 `_grp` 안의 벽(없으면 가장 가까운 벽), offset. 오브젝트: bbox·위치·yaw.
    - RoomPlan 가구 메시(자기 `xformOp:transform`이 있는 Y-up 메시)는 OBB 대신 그 행렬을 그대로 쓴다: 로컬 x = 폭, z = 깊이, +z = 앞.
      폭과 깊이가 같은 의자도 각도를 잃지 않고, 앞뒤를 짐작(`orient.py`)하지 않는다. 행렬이 없는 파일만 짐작한다.
-4. 트인 공간의 구역 경계 벽 빼기(`drop_open_walls`): 바닥 하나가 양쪽을 덮고 문 없이 바닥을 가르며 양쪽 구역 이름이 다른 벽. 그다음 벽 방향에 맞춰 집 전체를 돌린다(`square_up`, 각도는 `turned_deg`).
+4. RoomPlan 벽 메시는 문·창·트인 곳 자리가 비어 있다. 문·창 요소가 차지하지 않은 구멍은 트인 곳(opening)으로 넣는다(`_wall_holes`). 그다음 벽 방향에 맞춰 집 전체를 돌린다(`square_up`, 각도는 `turned_deg`).
 5. 스캔 원본과 mm 단위로 대조하는 방법·결과: [docs/scan3d/README.md](../scan3d/README.md).
 
 ## 현재 상태

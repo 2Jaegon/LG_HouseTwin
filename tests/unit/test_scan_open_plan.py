@@ -1,8 +1,7 @@
-"""거실·주방처럼 트인 집 스캔 (지예 집 스캔 12-04: 거실과 주방 사이가 트였는데 벽으로 막혀 보이고, 집이 비스듬해 마루 무늬와 벽이 어긋남).
+"""거실·주방처럼 일부가 트인 집 스캔 (지예 집 스캔 12-04: 거실과 주방 사이 벽 일부가 트였는데 막혀 보이고, 집이 비스듬해 마루 무늬와 벽이 어긋남).
 
-- RoomPlan은 한 번에 스캔한 트인 공간을 구역(거실·주방·식당)으로 나누고, 구역 경계에 벽을 세워 내보내기도 한다.
-  바닥 하나가 그 벽 양쪽을 다 덮고, 벽에 문이 없고, 양쪽 구역 이름이 다르면 실제로는 트인 곳이다 → 벽을 뺀다.
-  문이 있거나 구역 이름이 없으면 진짜 벽일 수 있으니 그대로 둔다.
+- RoomPlan 벽 메시는 바깥 상자가 아니라 구멍 뚫린 판이다. 문·창 요소가 없는 구멍도 있다 (거실·주방 사이 3.4 m × 2.1 m).
+  벽은 그대로 두고, 문·창이 차지하지 않은 구멍을 트인 곳(opening)으로 읽는다.
 - 스캔 좌표는 폰을 든 방향 따라 아무 각도로나 돌아가 있다. 벽 방향에 맞춰 집을 돌려 놓는다 (돌린 각도는 turned_deg).
 """
 import math
@@ -22,7 +21,7 @@ def _turn(x, z, deg):
     return x * math.cos(a) - z * math.sin(a), x * math.sin(a) + z * math.cos(a)
 
 
-def _scan(tmp_path, *, turn=0.0, divider_door=False, sections=True, chair=None):
+def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=True, chair=None):
     """8 × 4 m 집을 가운데 벽으로 거실(왼쪽)·주방(오른쪽)으로 나눈 RoomPlan 스캔. 바닥은 하나, 전체를 turn°만큼 돌린다"""
     usdc = tmp_path / "rp.usdc"
     st = Usd.Stage.CreateNew(str(usdc))
@@ -38,12 +37,38 @@ def _scan(tmp_path, *, turn=0.0, divider_door=False, sections=True, chair=None):
         tx, tz = _turn(x, z, turn)
         r = Gf.Matrix4d().SetRotate(Gf.Rotation(Gf.Vec3d(0, 1, 0), yaw_deg - turn))  # USD y축 회전은 (x, z) 평면에서 반대 방향
         m.AddTransformOp().Set(r * Gf.Matrix4d().SetTranslate(Gf.Vec3d(tx, y, tz)))
+        return m
+
+    def wall(path, L, H, x, z, yaw_deg, holes=()):
+        """RoomPlan 벽처럼: 로컬 x = 벽 방향, y = 높이(가운데 0), z = 0 안쪽 면 ~ -T. 구멍 (x0, x1, y0, y1)은 판을 비운다"""
+        xs = sorted({-L / 2, L / 2, *[v for h in holes for v in h[:2]]})
+        ys = sorted({-H / 2, H / 2, *[v for h in holes for v in h[2:]]})
+        pts, counts, idx = [], [], []
+        for i in range(len(xs) - 1):
+            for j in range(len(ys) - 1):
+                cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
+                if any(h[0] < cx < h[1] and h[2] < cy < h[3] for h in holes):
+                    continue
+                for zz in (0.0, -T):
+                    n = len(pts)
+                    pts += [Gf.Vec3f(xs[i], ys[j], zz), Gf.Vec3f(xs[i + 1], ys[j], zz),
+                            Gf.Vec3f(xs[i + 1], ys[j + 1], zz), Gf.Vec3f(xs[i], ys[j + 1], zz)]
+                    counts.append(4)
+                    idx += [n, n + 1, n + 2, n + 3]
+        m = UsdGeom.Mesh.Define(st, path)
+        m.GetPointsAttr().Set(pts)
+        m.GetFaceVertexCountsAttr().Set(counts)
+        m.GetFaceVertexIndicesAttr().Set(idx)
+        tx, tz = _turn(x, z, turn)
+        r = Gf.Matrix4d().SetRotate(Gf.Rotation(Gf.Vec3d(0, 1, 0), yaw_deg - turn))
+        m.AddTransformOp().Set(r * Gf.Matrix4d().SetTranslate(Gf.Vec3d(tx, H / 2, tz)))
 
     walls = [(4, 0, 8, 0), (8, 2, 4, 90), (4, 4, 8, 0), (0, 2, 4, 90), (4, 2, 4, 90)]  # (x, z, 길이, 각°) 마지막이 가운데 벽
     for i, (x, z, L, a) in enumerate(walls):
-        box(f"/RoomPlan/Mesh_grp/Arch_grp/Wall_{i}_grp/Wall{i}", L, 2.4, T, x, 1.2, z, a)
-    if divider_door:
-        box("/RoomPlan/Mesh_grp/Arch_grp/Wall_4_grp/Door0", 0.9, 2.1, T, 4, 1.05, 1.0, 90)
+        holes = divider_holes if i == 4 else ()
+        wall(f"/RoomPlan/Mesh_grp/Arch_grp/Wall_{i}_grp/Wall{i}", L, 2.4, x, z, a, holes)
+    if divider_door:  # 가운데 벽 DOOR_HOLE 자리(로컬 x -1.45 ~ -0.55 = 평면 z 3.45 ~ 2.55)에 문 요소
+        box("/RoomPlan/Mesh_grp/Arch_grp/Wall_4_grp/Door0", 0.9, 2.1, T / 2, 4, 1.05, 3.0, 90)
     floor = UsdGeom.Mesh.Define(st, "/RoomPlan/Mesh_grp/Floor_grp/Floor0")
     ring = [_turn(x, z, turn) for x, z in [(0, 0), (8, 0), (8, 4), (0, 4)]]
     floor.GetPointsAttr().Set([Gf.Vec3f(x, 0, z) for x, z in ring])
@@ -65,24 +90,36 @@ def _len(w):
     return math.dist(w.start, w.end)
 
 
-def test_wall_between_named_areas_of_one_floor_is_open(tmp_path):
-    r = _scan(tmp_path)
-    assert sorted(round(_len(w), 2) for w in r.walls) == [4.0, 4.0, 8.0, 8.0]
+DOOR_HOLE = (-1.45, -0.55, -1.2, 0.9)   # 바닥부터 2.1 m (벽 높이 2.4 m, 가운데가 0)
+OPEN_HOLE = (0.2, 1.8, -1.2, 0.92)     # 문 요소 없이 폭 1.6 m, 바닥부터 2.12 m, 위로 28 cm 벽이 남는다
 
 
-def test_wall_with_a_door_between_areas_stays(tmp_path):
-    r = _scan(tmp_path, divider_door=True)
+def test_hole_without_door_in_scanned_wall_is_an_opening(tmp_path):
+    """벽 일부만 트였다: 벽은 그대로 두고 구멍 자리만 트인 곳으로"""
+    r = _scan(tmp_path, divider_holes=[OPEN_HOLE])
     assert len(r.walls) == 5
-    assert [o.type for o in r.openings] == ["door"]
+    op, = r.openings
+    assert op.type == "opening"
+    assert op.width_m == pytest.approx(1.6, abs=0.005)
+    assert op.sill_m == pytest.approx(0.0, abs=0.005) and op.height_m == pytest.approx(2.12, abs=0.005)
+    w = r.wall(op.wall_id)
+    mid = op.offset_m + op.width_m / 2
+    at = (w.start[0] + (w.end[0] - w.start[0]) * mid / _len(w), w.start[1] + (w.end[1] - w.start[1]) * mid / _len(w))
+    assert at == pytest.approx((3.92, 1.0), abs=0.01)  # 로컬 x 0.2 ~ 1.8 = 평면 z 1.8 ~ 0.2 (벽 가운데 선은 x 3.92)
 
 
-def test_wall_without_area_names_stays(tmp_path):
-    """구역 이름이 없으면 트인 곳인지 알 수 없다: 그대로 둔다"""
-    assert len(_scan(tmp_path, sections=False).walls) == 5
+def test_door_hole_is_not_counted_twice(tmp_path):
+    r = _scan(tmp_path, divider_door=True, divider_holes=[DOOR_HOLE, OPEN_HOLE])
+    assert sorted(o.type for o in r.openings) == ["door", "opening"]
+
+
+def test_solid_wall_gets_no_opening(tmp_path):
+    r = _scan(tmp_path)
+    assert len(r.walls) == 5 and r.openings == []
 
 
 def test_turned_scan_is_squared_up(tmp_path):
-    r = _scan(tmp_path, turn=11.7, divider_door=True, chair=(2, 0.4, 1, 30))
+    r = _scan(tmp_path, turn=11.7, divider_door=True, divider_holes=[DOOR_HOLE], chair=(2, 0.4, 1, 30))
     assert r.turned_deg == pytest.approx(-11.7, abs=0.05)
     for w in r.walls:
         a = math.degrees(math.atan2(w.end[1] - w.start[1], w.end[0] - w.start[0])) % 90
