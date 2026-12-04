@@ -1,0 +1,1122 @@
+{
+  "revision": "160",
+  "engine_version": "thermal-layout-20261204-v1",
+  "ready": true,
+  "sku": "M876GBB582.AKOR",
+  "asset_sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2",
+  "contract_sha256": "1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26",
+  "input_version": 2,
+  "layout": {
+    "version": "thermal-layout-20261204-v1",
+    "sku": "M876GBB582.AKOR",
+    "category": "freestanding",
+    "profile_id": "manual_general",
+    "physical_installation": "needs_verification",
+    "door_interference": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "site_verified": false,
+    "items": [
+      {
+        "id": "site_input",
+        "state": "needs_verification",
+        "reason": "현재 치수·장애물은 설계 입력이며 현장 실측 확인 필요"
+      },
+      {
+        "id": "width",
+        "state": "needs_verification",
+        "reason": "해당 축의 공식 이격 또는 설치 치수 미확인",
+        "required_mm": null,
+        "available_mm": null
+      },
+      {
+        "id": "height",
+        "state": "needs_verification",
+        "reason": "해당 축의 공식 이격 또는 설치 치수 미확인",
+        "required_mm": null,
+        "available_mm": null
+      },
+      {
+        "id": "depth",
+        "state": "met",
+        "reason": "선택한 설계 공간 조건 충족 · 실물 설치 승인 아님",
+        "required_mm": 1018,
+        "available_mm": 1018
+      },
+      {
+        "id": "rear_gap",
+        "state": "met",
+        "reason": "공식 후면 최소 이격을 제품 배치에 확보",
+        "required_mm": 100,
+        "designed_mm": 100,
+        "source": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+          "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+          "page": 31,
+          "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      {
+        "id": "gap_left",
+        "state": "needs_verification",
+        "reason": "제품 본체의 닫힌 외형 기준 설계 간격",
+        "required_mm": null,
+        "designed_mm": null
+      },
+      {
+        "id": "gap_right",
+        "state": "needs_verification",
+        "reason": "제품 본체의 닫힌 외형 기준 설계 간격",
+        "required_mm": null,
+        "designed_mm": null
+      },
+      {
+        "id": "gap_top",
+        "state": "needs_verification",
+        "reason": "제품 상단과 장의 내측 기준 설계 간격",
+        "required_mm": null,
+        "designed_mm": null
+      },
+      {
+        "id": "manual_cabinet_application",
+        "state": "needs_verification",
+        "reason": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인",
+        "acknowledgement_is_not_field_measurement": true
+      },
+      {
+        "id": "ventilation_path",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      },
+      {
+        "id": "door_and_drawer_full_path",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      },
+      {
+        "id": "electrical_and_water",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      },
+      {
+        "id": "site_tolerance",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      }
+    ],
+    "placement": {
+      "product_center_mm": [
+        0,
+        0,
+        559
+      ],
+      "product_rear_from_inside_back_mm": 100,
+      "thermal_gap_after_obstruction_mm": 100,
+      "product_front_from_inside_back_mm": 1018,
+      "front_protrusion_mm": 0,
+      "yaw_deg": 0,
+      "reference": "cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin",
+      "confidence": "evidence_based_conservative_design"
+    },
+    "cabinet": {
+      "inner_whd_mm": [
+        null,
+        null,
+        1018
+      ],
+      "outer_whd_mm": [
+        null,
+        null,
+        1036
+      ],
+      "board_thickness_mm": 18,
+      "backboard_thickness_mm": 18,
+      "back_obstruction_mm": 0,
+      "back_plane_world_z_mm": 0,
+      "requires_open_front": true,
+      "ventilation_paths_approved": false
+    },
+    "official_minimum_whd_mm": [
+      null,
+      null,
+      null
+    ],
+    "proposal_whd_mm": [
+      null,
+      null,
+      1018
+    ],
+    "official_rear_gap_mm": 100,
+    "minimum_design_whd_mm": [
+      null,
+      null,
+      1018
+    ],
+    "source": [
+      {
+        "category": "official_exact_support_linked_manual",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+        "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+        "page": 31,
+        "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+        "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+        "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+      }
+    ],
+    "proposal_scope": "Conservative planning dimensions from preserved full nominal product envelope and independently applicable official constraints; not manufacturer revised minimums or a site approval.",
+    "design_state": "needs_verification",
+    "input_key": "{\"asset_sha256\":\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\",\"contract_revision\":\"2026-12-04-v2\",\"contract_sha256\":\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\",\"input\":{\"back_obstruction_mm\":0,\"backboard_thickness_mm\":18,\"base_height_mm\":0,\"board_thickness_mm\":18,\"confirmed_conditions\":[],\"inner_whd_mm\":[1000,2000,720],\"input_scope\":\"unmeasured_design_example\",\"mode\":\"new_cabinet\",\"placement_revision\":0,\"profile_id\":\"manual_general\",\"sku\":\"M876GBB582.AKOR\",\"use_recommended\":true,\"yaw_deg\":0},\"version\":\"thermal-layout-20261204-v1\"}"
+  },
+  "binding": {
+    "applied": true,
+    "translation_m": [
+      0,
+      0,
+      0.5590000212192535
+    ],
+    "closed_world_rear_mm": 99.99999999999997,
+    "closed_world_floor_mm": 0,
+    "world_units": "m",
+    "source_units": "mm",
+    "no_mesh_scaling": true
+  },
+  "site_assessment": {
+    "version": "site-assessment-20261204-v2",
+    "sku": "M876GBB582.AKOR",
+    "placement_key": "{\"layout_input_key\":\"{\\\"asset_sha256\\\":\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\",\\\"contract_revision\\\":\\\"2026-12-04-v2\\\",\\\"contract_sha256\\\":\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\",\\\"input\\\":{\\\"back_obstruction_mm\\\":0,\\\"backboard_thickness_mm\\\":18,\\\"base_height_mm\\\":0,\\\"board_thickness_mm\\\":18,\\\"confirmed_conditions\\\":[],\\\"inner_whd_mm\\\":[1000,2000,720],\\\"input_scope\\\":\\\"unmeasured_design_example\\\",\\\"mode\\\":\\\"new_cabinet\\\",\\\"placement_revision\\\":0,\\\"profile_id\\\":\\\"manual_general\\\",\\\"sku\\\":\\\"M876GBB582.AKOR\\\",\\\"use_recommended\\\":true,\\\"yaw_deg\\\":0},\\\"version\\\":\\\"thermal-layout-20261204-v1\\\"}\",\"placement\":{\"confidence\":\"evidence_based_conservative_design\",\"front_protrusion_mm\":0,\"product_center_mm\":[0,0,559],\"product_front_from_inside_back_mm\":1018,\"product_rear_from_inside_back_mm\":100,\"reference\":\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\",\"thermal_gap_after_obstruction_mm\":100,\"yaw_deg\":0},\"sku\":\"M876GBB582.AKOR\"}",
+    "items": [
+      {
+        "id": "installation_type",
+        "state": "space_satisfied",
+        "label": "공간 충족",
+        "reason": "설치 유형 분류만 확인하며 가구장 통풍·패널 부착 가능 여부와 별도",
+        "comparison": {
+          "type": "freestanding"
+        },
+        "measurement_points": [
+          "정확 제품 모델·설치 유형"
+        ],
+        "prerequisites": [],
+        "input_evidence": [],
+        "official_sources": [
+          {
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/product.json"
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "condition_manual_cabinet_application",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "설계 체크 표시와 실제 적용 근거는 별도 확인",
+        "comparison": null,
+        "measurement_points": [
+          "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "layout_width",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 축의 공식 기준 또는 유효한 장 치수 미확인",
+        "comparison": null,
+        "measurement_points": [
+          "가구장 내측 width"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "자동 제안 가구장 설계"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "layout_height",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 축의 공식 기준 또는 유효한 장 치수 미확인",
+        "comparison": null,
+        "measurement_points": [
+          "가구장 내측 height"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "자동 제안 가구장 설계"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "layout_depth",
+        "state": "space_satisfied",
+        "label": "공간 충족",
+        "reason": "선택 공식 프로필과 현재 설계 입력의 수치 비교",
+        "comparison": {
+          "available_mm": 1018,
+          "required_mm": 1018
+        },
+        "measurement_points": [
+          "가구장 내측 depth"
+        ],
+        "prerequisites": [],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "자동 제안 가구장 설계"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "layout_rear_gap",
+        "state": "space_satisfied",
+        "label": "공간 충족",
+        "reason": "선택 공식 프로필과 현재 설계 입력의 수치 비교",
+        "comparison": {
+          "available_mm": 100,
+          "required_mm": 100
+        },
+        "measurement_points": [
+          "뒤판 안쪽·콘센트/보강재 최전면부터 제품 후면"
+        ],
+        "prerequisites": [],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "자동 제안 가구장 설계"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "ventilation_path",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "후면 공간만으로 흡·배기 충족을 단정할 수 없음 · 현재 배치의 연속 통로 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "흡기구→뒤판/걸레받이/상부 개구→실내 배출구"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "ventilation_inlet",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "모델별 유효 개구 면적 기준 또는 실측 미확인",
+        "comparison": null,
+        "measurement_points": [
+          "inlet 그릴의 가림 제외 유효 면적"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "ventilation_outlet",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "모델별 유효 개구 면적 기준 또는 실측 미확인",
+        "comparison": null,
+        "measurement_points": [
+          "outlet 그릴의 가림 제외 유효 면적"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "water_applicability",
+        "state": "space_satisfied",
+        "label": "공간 충족",
+        "reason": "공식 얼음·정수 기능 사용을 위한 외부 급수 대상",
+        "comparison": {
+          "external_supply_required": true
+        },
+        "measurement_points": [
+          "정확 모델 급수 연결부"
+        ],
+        "prerequisites": [],
+        "input_evidence": [],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "얼음/정수 시스템",
+            "field": "아이스메이커"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 32,
+            "render": "docs/modeling/installation-20261204/site-assessment-v2/pages/M876GBB582-32.png"
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "water_connection",
+        "state": "additional_work_required",
+        "label": "추가 작업 필요",
+        "reason": "현재 사용 가능한 급수 연결점 없음 · 허용 여부와 작업 완료·재검증은 별도",
+        "comparison": {
+          "connection_present": false
+        },
+        "measurement_points": [
+          "분기점 신설 위치"
+        ],
+        "prerequisites": [
+          "급수 배관·관통 작업의 설계·가능 여부 확인",
+          "완료 근거 확보 후 치수·경로 재측정"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "얼음/정수 시스템",
+            "field": "아이스메이커"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 32,
+            "render": "docs/modeling/installation-20261204/site-assessment-v2/pages/M876GBB582-32.png"
+          }
+        ],
+        "scope": "design_or_missing_input",
+        "construction_scope": "water_route",
+        "construction_allowed": null,
+        "construction_evidence": {
+          "kind": "site_confirmation",
+          "source": "사용자가 뷰어에서 선택한 작업 허용 범위 · 작업 완료 근거 아님"
+        },
+        "permission_is_not_completion": true
+      },
+      {
+        "id": "water_pressure",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 연결점의 수압 또는 모델별 범위 미확인",
+        "comparison": null,
+        "measurement_points": [
+          "급수 분기점의 수압(kPa)"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 32,
+            "render": "docs/modeling/installation-20261204/site-assessment-v2/pages/M876GBB582-32.png"
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "water_route",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "가까운 거리만으로 연결 가능 가정 금지 · 연결점부터 제품까지 전체 경로/현재 위치 근거 필요",
+        "comparison": null,
+        "measurement_points": [
+          "연결점→각 가구/벽 관통부→통로→아일랜드→제품 급수구"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "얼음/정수 시스템",
+            "field": "아이스메이커"
+          },
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 32,
+            "render": "docs/modeling/installation-20261204/site-assessment-v2/pages/M876GBB582-32.png"
+          }
+        ],
+        "scope": "design_or_missing_input",
+        "stale_pose": false
+      },
+      {
+        "id": "floor_level",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "바닥 단차·수평의 실제 입력 근거 필요",
+        "comparison": null,
+        "measurement_points": [
+          "네 모서리·전후/좌우 바닥 기준 높이"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 33
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "adjustable_legs",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "현재 조절다리 인출량과 출처 필요",
+        "comparison": null,
+        "measurement_points": [
+          "조절 전후 각 다리 실제 인출량"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 33
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "adjusted_height",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "조절 후 제품 상승량·장 내측 높이·공식 상부 여유 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "수평 조절 후 바닥→제품 최상단·장 상판 안쪽"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "obstacle_wall_molding",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 종류를 따로 조사한 현재 배치 근거 필요",
+        "comparison": null,
+        "measurement_points": [
+          "벽에 부착된 몰딩의 위치·높이·돌출"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "obstacle_furniture_toe_kick",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 종류를 따로 조사한 현재 배치 근거 필요",
+        "comparison": null,
+        "measurement_points": [
+          "하부장 걸레받이의 위치·높이·후퇴량"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "obstacle_adjacent_appliance",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 종류를 따로 조사한 현재 배치 근거 필요",
+        "comparison": null,
+        "measurement_points": [
+          "인접 제품·가구의 본체/손잡이/동작 범위"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "obstacle_adjacent_furniture",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "해당 종류를 따로 조사한 현재 배치 근거 필요",
+        "comparison": null,
+        "measurement_points": [
+          "인접 제품·가구의 본체/손잡이/동작 범위"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_support_linked_manual",
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "page": 31,
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "render": "docs/modeling/installation-20261204/references/manual-pages/90f03297807a-p31.png",
+            "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "full_motion_path",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "전체 중간 구간·모든 문/서랍/김치통 인출/뚜껑과 인접 가구·가전 범위 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "현재 동일 배치의 모든 동작 경로·필요 동시 개방 조합"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [],
+        "official_sources": [],
+        "scope": "design_or_missing_input",
+        "missing_actions": [
+          "door_lower_left",
+          "door_lower_right",
+          "door_magic_left",
+          "door_magic_right",
+          "door_upper_left",
+          "door_upper_right",
+          "drawer_freezer_left_1",
+          "drawer_freezer_left_2",
+          "drawer_freezer_left_3",
+          "drawer_freezer_right_1",
+          "drawer_freezer_right_2",
+          "drawer_freezer_right_3",
+          "drawer_upper_left_lower",
+          "drawer_upper_left_upper",
+          "drawer_upper_right_fresh"
+        ],
+        "stale_pose": false,
+        "preview": null
+      },
+      {
+        "id": "delivery_route",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "현재 목표 위치까지 포장/검증된 분해 상태의 반입 외형·모든 병목·회전 구간 정보 필요",
+        "comparison": null,
+        "measurement_points": [
+          "현관·복도 회전·엘리베이터·계단·창문 전 경로"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [],
+        "official_sources": [],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "maintenance_extraction",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "모델별 서비스 인출량·전면 유효 공간·전기/급수 분리 접근 정보 필요",
+        "comparison": null,
+        "measurement_points": [
+          "제품 앞→아일랜드/가구·플러그/밸브 분리 위치"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "electrical_voltage",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "제품 정격 또는 해당 콘센트 공급 정보 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "제품 전용 콘센트의 voltage_v"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "고지정보",
+            "field": "정격전압 (V/Hz)"
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "electrical_frequency",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "제품 정격 또는 해당 콘센트 공급 정보 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "제품 전용 콘센트의 frequency_hz"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "고지정보",
+            "field": "정격전압 (V/Hz)"
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "electrical_grounded",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "공식 연결 조건 또는 현장 콘센트 상태 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "접지 단자·누전 보호·동시 연결 상태"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 4
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "electrical_dedicated_socket",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "공식 연결 조건 또는 현장 콘센트 상태 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "접지 단자·누전 보호·동시 연결 상태"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yLNSDptcX3Xf8dXDs9Ul1Q",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/manual/yLNSDptcX3Xf8dXDs9Ul1Q.pdf",
+            "sha256": "90f03297807aca6259a4de054cff7db170287b50f9ae1cb95dc252d51e19a763",
+            "page": 32
+          }
+        ],
+        "scope": "design_or_missing_input"
+      },
+      {
+        "id": "electrical_connection",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "제품 이동/상승 후 실제 전원선 경로·길이·접근·연장선 사용 상태 확인 필요",
+        "comparison": null,
+        "measurement_points": [
+          "제품 전원선 출구→콘센트 전체 경로"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "고지정보",
+            "field": "정격전압 (V/Hz)"
+          }
+        ],
+        "scope": "design_or_missing_input",
+        "stale_pose": false
+      },
+      {
+        "id": "electrical_capacity",
+        "state": "needs_verification",
+        "label": "확인 필요",
+        "reason": "회로 허용 용량·보호장치·연결 적합은 별도 전기 확인 필요 · 월간 소비전력을 전류로 바꾸지 않음",
+        "comparison": null,
+        "measurement_points": [
+          "분전반·차단기·전선·접지 계통"
+        ],
+        "prerequisites": [
+          "공식 수치와 해당 위치의 입력 근거 확인"
+        ],
+        "input_evidence": [
+          {
+            "kind": "design",
+            "source": "최종 UI 검수용 설계 입력 — 실제 현장 아님"
+          }
+        ],
+        "official_sources": [
+          {
+            "category": "official_exact_product_spec",
+            "url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
+            "file": "models/lg/refrigerators/M876GBB582.AKOR/references/installation-20261204/site-product.json",
+            "html_sha256": "3d56a64db8fb00802d81da0e87b3f9bc3407cf44eaafbc1e2187f66fe1b43c25",
+            "section": "고지정보",
+            "field": "정격전압 (V/Hz)"
+          }
+        ],
+        "scope": "design_or_missing_input"
+      }
+    ],
+    "physical_installation": "needs_verification",
+    "field_approved": false,
+    "appearance_accuracy_reviewed": false,
+    "production_deployed": false,
+    "counts": {
+      "space_satisfied": 4,
+      "additional_work_required": 1,
+      "not_feasible_current_conditions": 0,
+      "needs_verification": 24
+    },
+    "input_key": "{\"asset_sha256\":\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\",\"contract_revision\":\"2026-12-04-v2\",\"layout_input_key\":\"{\\\"asset_sha256\\\":\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\",\\\"contract_revision\\\":\\\"2026-12-04-v2\\\",\\\"contract_sha256\\\":\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\",\\\"input\\\":{\\\"back_obstruction_mm\\\":0,\\\"backboard_thickness_mm\\\":18,\\\"base_height_mm\\\":0,\\\"board_thickness_mm\\\":18,\\\"confirmed_conditions\\\":[],\\\"inner_whd_mm\\\":[1000,2000,720],\\\"input_scope\\\":\\\"unmeasured_design_example\\\",\\\"mode\\\":\\\"new_cabinet\\\",\\\"placement_revision\\\":0,\\\"profile_id\\\":\\\"manual_general\\\",\\\"sku\\\":\\\"M876GBB582.AKOR\\\",\\\"use_recommended\\\":true,\\\"yaw_deg\\\":0},\\\"version\\\":\\\"thermal-layout-20261204-v1\\\"}\",\"site\":{\"construction\":{\"allowed\":{},\"evidence\":{\"kind\":\"site_confirmation\",\"source\":\"사용자가 뷰어에서 선택한 작업 허용 범위 · 작업 완료 근거 아님\"}},\"electrical\":{\"cord_route_length_mm\":null,\"cord_usable_length_mm\":null,\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"frequency_hz\":null,\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\",\"voltage_v\":null,\"whole_cord_route_verified\":false},\"floor\":{\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"leg_extension_mm\":null,\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\",\"resulting_raise_mm\":null,\"step_mm\":null},\"geometry\":{\"evidence\":{\"kind\":\"design\",\"source\":\"자동 제안 가구장 설계\"}},\"maintenance\":{\"available_extraction_mm\":null,\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\"},\"obstacles\":{\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"objects\":[],\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\",\"surveyed_categories\":[]},\"sku\":\"M876GBB582.AKOR\",\"ventilation\":{\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"inlet_area_cm2\":null,\"outlet_area_cm2\":null,\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\",\"route_status\":\"unknown\"},\"water\":{\"connection_present\":false,\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\",\"pressure_kpa\":null,\"route\":{\"connection_id\":\"\",\"endpoints_verified\":false,\"evidence\":{\"kind\":\"design\",\"source\":\"최종 UI 검수용 설계 입력 — 실제 현장 아님\"},\"full_route_surveyed\":false,\"inlet_id\":\"\",\"pose_key\":\"{\\\"layout_input_key\\\":\\\"{\\\\\\\"asset_sha256\\\\\\\":\\\\\\\"cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2\\\\\\\",\\\\\\\"contract_revision\\\\\\\":\\\\\\\"2026-12-04-v2\\\\\\\",\\\\\\\"contract_sha256\\\\\\\":\\\\\\\"1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26\\\\\\\",\\\\\\\"input\\\\\\\":{\\\\\\\"back_obstruction_mm\\\\\\\":0,\\\\\\\"backboard_thickness_mm\\\\\\\":18,\\\\\\\"base_height_mm\\\\\\\":0,\\\\\\\"board_thickness_mm\\\\\\\":18,\\\\\\\"confirmed_conditions\\\\\\\":[],\\\\\\\"inner_whd_mm\\\\\\\":[1000,2000,720],\\\\\\\"input_scope\\\\\\\":\\\\\\\"unmeasured_design_example\\\\\\\",\\\\\\\"mode\\\\\\\":\\\\\\\"new_cabinet\\\\\\\",\\\\\\\"placement_revision\\\\\\\":0,\\\\\\\"profile_id\\\\\\\":\\\\\\\"manual_general\\\\\\\",\\\\\\\"sku\\\\\\\":\\\\\\\"M876GBB582.AKOR\\\\\\\",\\\\\\\"use_recommended\\\\\\\":true,\\\\\\\"yaw_deg\\\\\\\":0},\\\\\\\"version\\\\\\\":\\\\\\\"thermal-layout-20261204-v1\\\\\\\"}\\\",\\\"placement\\\":{\\\"confidence\\\":\\\"evidence_based_conservative_design\\\",\\\"front_protrusion_mm\\\":0,\\\"product_center_mm\\\":[0,0,559],\\\"product_front_from_inside_back_mm\\\":1018,\\\"product_rear_from_inside_back_mm\\\":100,\\\"reference\\\":\\\"cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin\\\",\\\"thermal_gap_after_obstruction_mm\\\":100,\\\"yaw_deg\\\":0},\\\"sku\\\":\\\"M876GBB582.AKOR\\\"}\",\"segments\":[],\"service_loop_mm\":null,\"usable_hose_length_mm\":null}}},\"version\":\"site-assessment-20261204-v2\"}",
+    "requires_reassessment_on": [
+      "product_position",
+      "yaw",
+      "base_height",
+      "floor_adjustment",
+      "cabinet_geometry",
+      "obstacles",
+      "utilities_route",
+      "evidence",
+      "construction_scope"
+    ]
+  },
+  "A": {
+    "values": {
+      "door_upper_left": 0,
+      "door_lower_left": 0,
+      "door_magic_left": 0,
+      "door_upper_right": 0,
+      "door_lower_right": 0,
+      "door_magic_right": 0,
+      "drawer_upper_left_lower": 0,
+      "drawer_upper_left_upper": 0,
+      "drawer_upper_right_fresh": 0,
+      "drawer_freezer_left_1": 0,
+      "drawer_freezer_left_2": 0,
+      "drawer_freezer_left_3": 0,
+      "drawer_freezer_right_1": 0,
+      "drawer_freezer_right_2": 0,
+      "drawer_freezer_right_3": 0
+    },
+    "root_translation_m": [
+      0,
+      0,
+      0.5590000212192535
+    ],
+    "yaw_deg": 0
+  },
+  "B": {
+    "values": {
+      "door_upper_left": 0,
+      "door_lower_left": 0,
+      "door_magic_left": 0,
+      "door_upper_right": 0,
+      "door_lower_right": 0,
+      "door_magic_right": 0,
+      "drawer_upper_left_lower": 0,
+      "drawer_upper_left_upper": 0,
+      "drawer_upper_right_fresh": 0,
+      "drawer_freezer_left_1": 0,
+      "drawer_freezer_left_2": 0,
+      "drawer_freezer_left_3": 0,
+      "drawer_freezer_right_1": 0,
+      "drawer_freezer_right_2": 0,
+      "drawer_freezer_right_3": 0
+    }
+  },
+  "review": [],
+  "checks": [],
+  "ui_events": [
+    {
+      "kind": "click",
+      "id": "applySite",
+      "value": "현재 모델·배치 기준으로 입력 반영",
+      "sku": "M876GBB582.AKOR"
+    }
+  ],
+  "production_deployed": false,
+  "physical_installation": "needs_verification"
+}

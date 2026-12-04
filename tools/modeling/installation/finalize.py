@@ -62,6 +62,7 @@ def finalize(final=False):
   'zip_manifest':'docs/modeling/installation-20261204/aggregate-package.json'};write(R/'docs/modeling/progress.json',progress)
  note='# 47종 설치 항목별 판정 v2 — 2026-12-04\n\n'+('실제 r160 47종 재검수와 판정 구현을 완료했다. 구현 WIP 없음. 통합 ZIP은 aggregate-package.json 기준.\n' if final else '공식 47종 계약·배치 엔진·원본 보존 및 항목별 판정 회귀 완료. 최종 r160·통합 ZIP은 WIP.\n')+f'\n일반{counts["freestanding"]} / 키친핏 계열{counts["kitchen_fit"]} / 설치 타입 미확인{counts["unknown"]} / 가구도어 결합형 완전 빌트인 확인{counts["fully_integrated"]}. 기존 미확인5종은 공식 필터 적용 후 정확 SKU가 남는 것을 실제 웹에서 확인했다. 상세 스펙 필드 누락과 분류 근거는 별도 기록했다.\n'+'\n후면 이격·환기 경로·급수·단차/다리·조절 후 장 높이·벽 몰딩/하부장 걸레받이·전체 문/서랍/김치통/뚜껑 경로·반입·서비스 인출·전기를 각각 반환한다. 결과는 공간 충족/추가 작업 필요/현재 조건 불가/확인 필요로 분리하며 비교값, 사유, 실측 지점, 선행 작업, 입력 출처와 공사 허용을 기록한다. 허용만으로 통과하지 않고 제품 이동·상승 후 이전 경로는 무효화한다.\n\n미공개 환기 유효면적, 호스 길이/굽힘 한계, 조절다리 인출 범위, 실물 경첩 전체 경로, 서비스 인출량과 현장 설비는 확인 필요다. 다음 자료: 정확 SKU 흡배기 도면/호스·다리 사양, 실제 분기점~급수구 경로/수압, 네 지지점 높이와 조절 후 최고점, 몰딩/걸레받이 좌표, 전체 개폐·김치통 인출 영상, 포장/검증된 분해 외형으로 전 반입 경로 및 콘센트/서비스 접근 실측. 운영 배포·현장 설치 승인·외관 정확도 재검증은 하지 않았다.\n'
  text(D/'NEXT.md',note)
+ text(D/'site-assessment-v2/NEXT.md',note)
  p=R/'docs/modeling/NEXT.md';old=p.read_text('utf-8-sig');marker='<!-- installation-layout-20261204 -->'
  if marker in old:old=old.split('<!-- previous-modeling-next -->',1)[-1].lstrip()
  text(p,marker+'\n'+note+'\n<!-- previous-modeling-next -->\n'+old)

@@ -1,6 +1,6 @@
-import {assessInstallation,placementKey} from './site-assessment.mjs';
+import {assessInstallation,placementKey,WORK_SCOPES} from './site-assessment.mjs';
 const $=s=>document.querySelector(s),value=id=>$('#'+id).value,n=id=>value(id).trim()===''?null:Number(value(id)),b=id=>value(id)==='unknown'?undefined:value(id)==='yes';
-const scopes={cabinet_modify:'가구장 수정',ventilation_modify:'흡·배기 통로 작업',water_route:'급수 배관·관통 작업',floor_leveling:'바닥 수평 보완',remove_molding:'벽 몰딩 제거',modify_toe_kick:'하부장 걸레받이 수정',electrical_work:'전기 작업',delivery_work:'반입 경로·분해 작업'};
+const scopes=WORK_SCOPES;
 const categories={wall_molding:'벽 몰딩',furniture_toe_kick:'하부장 걸레받이',adjacent_appliance:'인접 가전',adjacent_furniture:'인접 가구'};
 const labels={installation_type:'설치 유형',layout_width:'가구장 폭',layout_height:'가구장 높이',layout_depth:'가구장 깊이',layout_rear_gap:'후면 방열 여유',ventilation_path:'연속 흡·배기 경로',ventilation_inlet:'흡기 유효 면적',ventilation_outlet:'배기 유효 면적',integrated_panel:'완전 빌트인 가구도어',water_applicability:'외부 급수 필요 여부',water_connection:'급수 연결점',water_pressure:'급수 수압',water_route:'급수 전체 경로',water_route_length:'실제 호스 경로·길이',water_penetration:'가구 관통 작업',water_walkway:'통로 횡단',water_island:'아일랜드 단절',water_manufacturer_route_limits:'제조사 호스 길이·굽힘 기준',floor_level:'바닥 단차·수평',adjustable_legs:'조절다리 인출',adjusted_height:'수평 조절 후 장 높이',adjusted_pose:'조절 후 제품 위치',full_motion_path:'전체 개폐·인출 경로',delivery_route:'반입 전 경로',maintenance_extraction:'유지보수 인출',electrical_voltage:'전원 전압',electrical_frequency:'전원 주파수',electrical_grounded:'콘센트 접지',electrical_dedicated_socket:'콘센트 단독 연결',electrical_connection:'전원선 경로·접근',electrical_capacity:'회로·보호장치 용량'};
 for(const [k,v] of Object.entries(categories))labels['obstacle_'+k]=v;

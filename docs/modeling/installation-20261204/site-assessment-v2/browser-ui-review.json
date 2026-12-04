@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-04",
+  "actual_three_revision": "160",
+  "scope": "Actual IAB browser GLB rendering plus synthetic site inputs; no real customer site was measured or approved.",
+  "batch_models_passed": 47,
+  "batch_file": "docs/modeling/installation-20261204/r160-live-review.json",
+  "manual_files": [
+    "docs/modeling/installation-20261204/site-assessment-v2/r160-four-outcomes.json",
+    "docs/modeling/installation-20261204/site-assessment-v2/r160-boundary-movement.json",
+    "docs/modeling/installation-20261204/site-assessment-v2/r160-type-reset.json",
+    "docs/modeling/installation-20261204/site-assessment-v2/r160-final-ui.json"
+  ],
+  "observed_type_counts": {"freestanding":25,"kitchen_fit":22,"unknown":0,"fully_integrated":0},
+  "four_outcomes_same_sample": {"space_satisfied":8,"additional_work_required":4,"not_feasible_current_conditions":1,"needs_verification":20},
+  "manual_observations": [
+    "Official filtered-listing source link shown for A202W and B103S14; all five updated names visible in the actual model selector.",
+    "M876 synthetic actual route3000+500mm and measured service loop200mm require3700mm; usable2000mm returns additional work, not a near-distance assumption.",
+    "Allowing plumbing work leaves route/penetration/island work incomplete. Explicitly forbidding the required work changes the affected item to not feasible under current conditions.",
+    "Blocked vent path with vent work forbidden is distinct from sufficient rear100mm and from missing inlet/outlet area evidence.",
+    "Confirmed unlevel floor4mm with floor work allowed returns work required while unpublished leg extension limit remains unknown.",
+    "Wall molding present remains a separate review item while surveyed absent cabinet toe kick is a different item.",
+    "138kPa matches the lower official bound; exact827kPa stays needs verification because the same source warns at the upper boundary.",
+    "Rear-obstruction move0→40→0 invalidates saved utility routes even on returning to the old position; no automatic revival.",
+    "Measured raise10mm while base0 invalidates routes; applying base10 places the actual GLB floor at10mm without scaling. Leg maximum and unknown top gap remain pending.",
+    "Independent B, open/close, product90 rotation and individual left magic door were exercised in the actual renderer.",
+    "Changing SKU clears captured site evidence. Unknown-type filter now shows an empty inventory without retaining old model dimensions.",
+    "Final UI renders work prerequisites in Korean and distinguishes design inputs from measurements; missing site data stay pending."
+  ],
+  "console_errors_or_warnings_observed": [],
+  "field_approved": false,
+  "appearance_accuracy_reviewed": false,
+  "physical_installation": "needs_verification",
+  "production_deployed": false
+}

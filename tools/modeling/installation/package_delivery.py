@@ -51,6 +51,7 @@ def package():
    assert hashlib.sha256(z.read(pre+c['asset'])).hexdigest()==c['asset_sha256']
    assert hashlib.sha256(z.read(c['contract'])).hexdigest()==c['contract_sha256']
    manifest=json.loads(z.read(pre+'metadata/delivery-manifest.json'));assert manifest['installation_layout']['contract']['sha256']==c['contract_sha256']
+   assert hashlib.sha256(z.read(pre+'metadata/site-requirements.json')).hexdigest()==manifest['installation_layout']['site_requirements']['sha256']
    for item in c['preserved_assets']:assert hashlib.sha256(z.read(pre+item['path'])).hexdigest()==item['sha256']
    assert c['controller'] in names
   for c in registry['models']:
@@ -59,6 +60,14 @@ def package():
     for s in profile['sources']:
      for key in ['file','render']:
       if s.get(key):assert s[key] in names,(c['sku'],key,s[key])
+   def verify_sources(value):
+    if isinstance(value,dict):
+     for key,item in value.items():
+      if key in ['file','render'] and isinstance(item,str) and item.startswith(('models/','docs/')):assert item in names,(c['sku'],key,item)
+      verify_sources(item)
+    elif isinstance(value,list):
+     for item in value:verify_sources(item)
+   verify_sources(contract.get('site_requirements',{}))
   for f,h in handoff['runtime_sha256'].items():assert hashlib.sha256(z.read('tools/modeling/installation/'+f)).hexdigest()==h
   assert z.read('tools/modeling/viewer/node_modules/three/build/three.module.js')
   entries=len(names)

@@ -15,15 +15,17 @@ def flight(raw):return ''.join(x[1] for x in [json.loads(x) for x in re.findall(
 def object_at(s,marker):
  i=s.index(marker);return json.JSONDecoder().raw_decode(s[s.rfind('{',0,i):])[0]
 def one(c):
- m=R/c['model_path'];model=c['model'];product_url='https://www.lge.co.kr/product/refrigerators/'+model.lower()
- raw=get(product_url) if model in FIVE else (R/'tmp/installation-20261204'/(model+'-product.html')).read_bytes()
+ m=R/c['model_path'];model=c['model'];product_url='https://www.lge.co.kr/product/'+c['category']+'/'+model.lower();cached=R/'tmp/installation-20261204'/(model+'-product.html')
+ raw=get(product_url) if model in FIVE or not cached.exists() else cached.read_bytes()
  if model in FIVE:(TMP/(model+'-product.html')).write_bytes(raw)
  s=flight(raw);identity=object_at(s,'"salesModelCode":"'+model+'"');assert identity['salesModelCode']+'.'+identity['salesSuffixCode']==c['sku']
  unit=object_at(s,'"tabLabel":"'+model+'"');fields=[dict(section=g['title'],label=v['name'],value=v['value']) for g in unit['sections'] for v in g['items']]
  product=dict(sku=c['sku'],url='https://www.lge.co.kr/product/'+c['category']+'/'+model.lower(),retrieved='2026-12-04',html_sha256=sha(raw),exact_identity_verified=True,fields=[x for x in fields if re.search('설치타입|디스펜서|아이스메이커|정격전압|급수|호스|다리|수평',x['label'])])
  write(m/'references/installation-20261204/site-product.json',product)
  if model in FIVE:
-  raw_list=(TMP/(model+'-search.html')).read_bytes();listing=read(TMP/(model+'-initial.json'));assert listing['totalCount']==1 and len(listing['list'])==1 and listing['list'][0]['sku']==c['sku']
+  listing_url='https://www.lge.co.kr/search?keyword='+model+'&tab=product';cached_list=TMP/(model+'-search.html');raw_list=cached_list.read_bytes() if cached_list.exists() else get(listing_url);cached_list.write_bytes(raw_list)
+  stream=flight(raw_list);offset=stream.index('"initialData":')+len('"initialData":');listing=json.JSONDecoder().raw_decode(stream[offset:])[0]
+  write(TMP/(model+'-initial.json'),listing);assert listing['totalCount']==1 and len(listing['list'])==1 and listing['list'][0]['sku']==c['sku']
   facet=next(x for x in listing['filterList']['attrs']['filterValues'] if x['name']=='설치타입');assert [x['name'] for x in facet['subFilterValues']]==['프리스탠딩']
   support_url='https://www.lge.co.kr/support/product-'+model;support=get(support_url);(TMP/(model+'-support.html')).write_bytes(support)
   assert model in support.decode('utf8');linked=sorted(set(re.findall(r'(?:open/)?downloadFile\?fileId=([A-Za-z0-9]+)',support.decode('utf8'))))

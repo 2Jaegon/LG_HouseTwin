@@ -1,5 +1,9 @@
-# Site assessment v2 WIP
+# 47종 설치 항목별 판정 v2 — 2026-12-04
 
-Five exact-SKU official filtered listings confirm freestanding classification. 25 freestanding /22 kitchen fit /0 unknown /0 confirmed fully integrated. Exact spec field omissions remain recorded. Reviewed M876GBB582 p32-33 and P606GBB092 p33: water138-827kPa with upper-bound warning; no invented hose/leg/vent limits.
+실제 r160 47종 재검수와 판정 구현을 완료했다. 구현 WIP 없음. 통합 ZIP은 aggregate-package.json 기준.
 
-Next: implement independent site item outcomes and permission provenance, tests, r160 and new47 ZIP. Existing GLBs/controllers preserved.
+일반25 / 키친핏 계열22 / 설치 타입 미확인0 / 가구도어 결합형 완전 빌트인 확인0. 기존 미확인5종은 공식 필터 적용 후 정확 SKU가 남는 것을 실제 웹에서 확인했다. 상세 스펙 필드 누락과 분류 근거는 별도 기록했다.
+
+후면 이격·환기 경로·급수·단차/다리·조절 후 장 높이·벽 몰딩/하부장 걸레받이·전체 문/서랍/김치통/뚜껑 경로·반입·서비스 인출·전기를 각각 반환한다. 결과는 공간 충족/추가 작업 필요/현재 조건 불가/확인 필요로 분리하며 비교값, 사유, 실측 지점, 선행 작업, 입력 출처와 공사 허용을 기록한다. 허용만으로 통과하지 않고 제품 이동·상승 후 이전 경로는 무효화한다.
+
+미공개 환기 유효면적, 호스 길이/굽힘 한계, 조절다리 인출 범위, 실물 경첩 전체 경로, 서비스 인출량과 현장 설비는 확인 필요다. 다음 자료: 정확 SKU 흡배기 도면/호스·다리 사양, 실제 분기점~급수구 경로/수압, 네 지지점 높이와 조절 후 최고점, 몰딩/걸레받이 좌표, 전체 개폐·김치통 인출 영상, 포장/검증된 분해 외형으로 전 반입 경로 및 콘센트/서비스 접근 실측. 운영 배포·현장 설치 승인·외관 정확도 재검증은 하지 않았다.

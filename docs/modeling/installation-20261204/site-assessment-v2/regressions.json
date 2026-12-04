@@ -1,6 +1,6 @@
 {
   "model_count": 47,
-  "checks": 100,
+  "checks": 110,
   "results": [
     {
       "name": "A202S.AKOR absent field data never approves",
@@ -295,6 +295,10 @@
       "passed": true
     },
     {
+      "name": "returning to old coordinates does not revive pre-move field records",
+      "passed": true
+    },
+    {
       "name": "rear gap never proves ventilation performance",
       "passed": true
     },
@@ -316,6 +320,10 @@
     },
     {
       "name": "zero recorded step and unchanged legs are separate facts",
+      "passed": true
+    },
+    {
+      "name": "confirmed unlevel floor needs work even without published leg range",
       "passed": true
     },
     {
@@ -383,6 +391,10 @@
       "passed": true
     },
     {
+      "name": "user prerequisites use human work names",
+      "passed": true
+    },
+    {
       "name": "invalid numeric field remains unverified null",
       "passed": true
     },
@@ -400,6 +412,34 @@
     },
     {
       "name": "invalid numeric field remains unverified 0",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 103",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 104",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 105",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 106",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 107",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 108",
+      "passed": true
+    },
+    {
+      "name": "malformed or null site input is not an approval 109",
       "passed": true
     }
   ],
