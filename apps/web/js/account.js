@@ -374,8 +374,11 @@ export function mountSaveBar(el, pid, shareToken) {
     } catch { failed = true; /* 다음 차례에 다시 */ }
     finally { busy = false; draw(); }
   };
-  const ready = () => {
+  // 로그인 직후엔 이 집을 내 계정으로 가져오는 확인이 아직 도는 중일 수 있다: 끝날 때까지 기다렸다가 본다
+  let setupRun = null;
+  const ready = async () => {
     if (!currentUser()) { openLogin({ reason: "저장하려면 로그인해 주세요." }); return false; }
+    if (!can && setupRun) await setupRun.catch(() => {});
     if (!can) { toast(why || "이 집은 저장할 수 없어요", true); return false; }
     return true;
   };
@@ -391,7 +394,7 @@ export function mountSaveBar(el, pid, shareToken) {
     } finally { busy = false; draw(); }
   };
   const save = guard(async () => {
-    if (saving || !ready()) return;
+    if (saving || !(await ready())) return;
     saving = true;
     try {
       let s;
@@ -403,8 +406,8 @@ export function mountSaveBar(el, pid, shareToken) {
       toast(`‘${s.label}’에 저장했어요`);
     } finally { saving = false; }
   });
-  const saveAs = () => {
-    if (!ready()) return;
+  const saveAs = async () => {
+    if (!(await ready())) return;
     document.querySelector("dialog.saves")?.remove();
     const dlg = document.createElement("dialog");
     dlg.className = "saves save-as";
@@ -464,7 +467,7 @@ export function mountSaveBar(el, pid, shareToken) {
         ? `<li class="undo">${undoRow(s)}</li>`
         : `
         <li${s.save_id === opened?.save_id ? ' class="on"' : ""}><div><span><b>${esc(s.label)}</b>${s.kind === "auto" ? ` <span class="badge src">10초마다</span>` : ""}${s.save_id === opened?.save_id ? ` <span class="badge open">지금 열린 집</span>` : ""}</span>
-          <span class="muted">${timeKo(s.saved_at)} · ${esc(s.by_name)} · 제품 ${s.placements}개 · 영역 ${s.zones}개</span></div>
+          <span class="muted">${timeKo(s.saved_at)} · ${esc(s.by_name)} · 제품 ${s.placements}개${s.zones ? ` · 꾸밀 공간 ${s.zones}곳` : ""}</span></div>
           <span class="spacer"></span>
           <button class="small ghost" data-restore="${esc(s.save_id)}">불러오기</button>
           ${s.kind === "manual" ? `<button class="small danger" data-del="${esc(s.save_id)}" aria-label="${esc(s.label)} 지우기">지우기</button>` : ""}</li>`).join("")
@@ -511,7 +514,7 @@ export function mountSaveBar(el, pid, shareToken) {
   document.addEventListener("visibilitychange", onHide);
   document.addEventListener("lgb:changed", onChange);
   const timer = setInterval(() => autoSave(), AUTO_EVERY_MS);
-  const off = onAuth(() => setup());
+  const off = onAuth(() => { setupRun = setup(); });
   let gone = false;
   // 다른 화면으로 가면 타이머·키·로그인 감시를 모두 끊는다. 떠나기 직전 상태는 한 번 자동 저장
   function dispose() {
@@ -520,6 +523,6 @@ export function mountSaveBar(el, pid, shareToken) {
     clearInterval(timer); off(); document.removeEventListener("keydown", onKey); document.removeEventListener("lgb:changed", onChange); document.removeEventListener("visibilitychange", onHide);
   }
   cleanup.push(() => { autoSave(true); dispose(); });
-  setup();
+  setupRun = setup();
   return { save, saveAs, open: history };
 }
