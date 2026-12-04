@@ -172,3 +172,46 @@ test("세탁기·건조기처럼 옆으로 여는 DoorHinge 하나짜리는 '문
   assert.equal(w[0].label, "문");
   assert.deepEqual(w[0].stops.map((s) => [s.key, s.value]), [["closed", 0], ["mid", 57.5], ["full", 115]]);
 });
+
+test("김치냉장고: 문 말고 가운데·아래 서랍도 하나씩 뺄 수 있다 (앞으로 빼는 서랍이라 붙은 문 없음)", () => {
+  const z = rigParts(spec("Z386GBB221"));
+  assert.deepEqual(z.map((p) => [p.id, p.kind]), [["door_right", "door"], ["drawer_middle", "drawer"], ["drawer_lower", "drawer"]]);
+  const mid = byId(z, "drawer_middle");
+  assert.equal(mid.label, "가운데 서랍");
+  assert.equal(mid.door, null);
+  assert.equal(mid.official, false);
+  assert.equal(stopText(mid, "full"), "미리보기");
+  assert.equal(byId(z, "drawer_lower").label, "아래 서랍");
+  // 뚜껑형은 서랍이 없다
+  assert.deepEqual(rigParts(spec("K220S111")).map((p) => p.id), ["lid_1", "lid_2"]);
+});
+
+test("광파오븐: 트레이는 문이 85° 넘게 열려야 나온다", () => {
+  const o = rigParts(spec("MLJ39HW"));
+  assert.deepEqual(o.map((p) => [p.id, p.kind]), [["OvenDoorHinge", "door"], ["OvenTray", "drawer"]]);
+  const tray = byId(o, "OvenTray");
+  assert.equal(tray.label, "트레이");
+  assert.equal(tray.door, "OvenDoorHinge");
+  assert.equal(tray.needDeg, 85);
+  assert.equal(tray.official, false);
+});
+
+test("광파오븐 트레이를 빼면 문부터 끝까지 내리고, 문을 올리면 트레이도 들어간다", () => {
+  const sp = spec("MLJ39HW"), now = { OvenDoorHinge: 0 }, tray = { v: 0 };
+  const c = {
+    setDoor(_id, deg) { now.OvenDoorHinge = deg; if (deg < 85) tray.v = 0; return deg; },
+    setDrawer(_id, f) { if (f > 0 && now.OvenDoorHinge < 85) throw new Error("문 먼저"); tray.v = f; return f; },
+    update() {},
+  };
+  const r = driveRig(c, rigParts(sp));
+  r.set("OvenTray", 1);
+  assert.equal(r.state().OvenDoorHinge, 90);
+  assert.equal(tray.v, 1);
+  r.set("OvenDoorHinge", 0);
+  assert.equal(r.state().OvenTray, 0);
+  assert.equal(tray.v, 0);
+});
+
+test("P606 트레이는 바깥 서랍에 붙은 다른 모양이라 오븐 트레이로 잡지 않는다", () => {
+  assert.equal(byId(rigParts(spec("P606GBB092")), "tray_freezer_upper"), undefined);
+});

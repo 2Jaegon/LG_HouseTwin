@@ -30,7 +30,7 @@ class TileSeg(BaseModel):
 
 
 class TileOpening(BaseModel):
-    type: Literal["door", "window", "sliding_door"]
+    type: Literal["door", "window", "sliding_door", "balcony_window"]
     x1: float = Field(description="벽을 따라 한쪽 끝 (조각 그림 px)")
     y1: float
     x2: float = Field(description="반대쪽 끝")

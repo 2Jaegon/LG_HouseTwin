@@ -53,6 +53,19 @@ PLANS = {
         # 오른쪽 마지막 칸을 1,800으로 적어 나눈 합(15,200)이 전체(15,290)와 다르게. 800 눈금에는 벽이 없다
         labels={("right", 0, 5): 1800},
     ),
+    # 집도면처럼 그린 문·창: 문짝이 가는 선으로 그려진 양개문(door2), 다른 벽에 바로 붙은 문(벽 끝이 그 벽까지 안 감),
+    # 방과 발코니 사이 창 + 발코니 바깥 창(나란한 두 벽에 같은 자리 창), 발코니 없는 바깥 창, 벽에 붙은 주방 상판
+    "d": dict(
+        ext=[(0, 0), (12000, 0), (12000, 9000), (0, 9000)],
+        inner=[((5000, 0), (5000, 7500)), ((0, 7500), (12000, 7500)), ((0, 4000), (5000, 4000))],
+        openings=[("door2", (5000, 2000), (5000, 3600)), ("door", (4100, 4000), (4950, 4000)), ("door", (5000, 5000), (5000, 5900)),
+                  ("window", (1000, 7500), (4000, 7500)), ("window", (1000, 9000), (4000, 9000)),
+                  ("window", (6000, 7500), (11000, 7500)), ("window", (6000, 9000), (11000, 9000)),
+                  ("window", (12000, 1000), (12000, 3000))],
+        rooms=[("침실", 2500, 2000), ("침실", 2500, 5800), ("거실", 8500, 4000), ("발코니", 2500, 8250), ("발코니", 8500, 8250)],
+        dims={"top": [[0, 5000, 12000]], "bottom": [[0, 5000, 12000]], "left": [[0, 4000, 7500, 9000]], "right": [[0, 7500, 9000]]},
+        counter=((5000, 500), (5000, 1900)),  # 이 벽에 붙여 그린 회색 주방 상판 (가스레인지·개수대 흰 칸 둘)
+    ),
 }
 
 
@@ -129,7 +142,18 @@ def draw_plan(name="a", k=0.075, rotate_deg=0.0, wall="solid", floor=None, water
             d.rectangle([P(min(x1, x2), y1 - t / 2), P(max(x1, x2), y1 + t / 2)], fill=bg)
         else:
             d.rectangle([P(x1 - t / 2, min(y1, y2)), P(x1 + t / 2, max(y1, y2))], fill=bg)
-        if kind == "window":
+        if kind == "door2":  # 양개문: 닫힌 문짝 선이 벽 가운데를 지나고, 두 문짝이 열리는 호가 가운데서 만난다
+            half = math.dist((x1, y1), (x2, y2)) / 2
+            r = half * k
+            a, b = P(x1, y1), P(x2, y2)
+            d.line([a, b], fill=(60, 60, 60), width=1)
+            if horiz:
+                d.arc([a[0] - r, a[1] - r, a[0] + r, a[1] + r], 0, 90, fill=(60, 60, 60), width=1)
+                d.arc([b[0] - r, b[1] - r, b[0] + r, b[1] + r], 90, 180, fill=(60, 60, 60), width=1)
+            else:
+                d.arc([a[0] - r, a[1] - r, a[0] + r, a[1] + r], 0, 90, fill=(60, 60, 60), width=1)
+                d.arc([b[0] - r, b[1] - r, b[0] + r, b[1] + r], 270, 360, fill=(60, 60, 60), width=1)
+        elif kind == "window":
             for off in (-60, 0, 60):
                 if horiz:
                     d.line([P(x1, y1 + off), P(x2, y2 + off)], fill=(60, 60, 60), width=1)
@@ -144,6 +168,12 @@ def draw_plan(name="a", k=0.075, rotate_deg=0.0, wall="solid", floor=None, water
             else:
                 d.line([c, (c[0] + r, c[1])], fill=(90, 90, 90), width=2)
                 d.arc([c[0] - r, c[1] - r, c[0] + r, c[1] + r], 0, 90, fill=(120, 120, 120))
+
+    if spec.get("counter"):  # 벽에 붙은 회색 주방 상판. 벽만큼 어둡고 무채색이라 벽 띠와 붙어 보인다
+        (cx, cy0), (_, cy1) = spec["counter"]
+        d.rectangle([P(cx + INNER_T / 2, cy0), P(cx + 400, cy1)], fill=(150, 135, 120))
+        for s in (cy0 + 150, (cy0 + cy1) / 2 + 100):
+            d.rectangle([P(cx + 120, s), P(cx + 340, s + 450)], fill="white")
 
     if furniture:  # 가는 선 가구와, 벽만큼 두꺼운 짧은 주방 상판 테두리
         d.rectangle([P(600, 600), P(2400, 2600)], outline=(80, 80, 80), width=1)

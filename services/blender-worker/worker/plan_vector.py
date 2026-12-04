@@ -5,7 +5,8 @@
 2. 축(가로·세로)마다 (눈금 px, mm) 쌍을 모은다. 긴 줄부터 기준으로 삼고, 다른 줄은 겹치는 눈금으로 자리를 정한다.
    같은 눈금인데 숫자가 다르면(나눠 적은 합 ≠ 전체) 긴 줄(전체)을 지키고 알린다.
 3. 눈금에 닿는 벽은 그 숫자 자리에 그대로 둔다(10 mm 안). 눈금 사이 벽은 그림 비율로 늘이거나 줄인다.
-4. 벽이 끊긴 자리는 문·창이 된다 (창 선이 지나가면 창, 아니면 문).
+4. 벽이 끊긴 자리는 문·창이 된다 (창 선이 지나가면 창, 아니면 문). 열리는 호가 있으면 창 선이 지나가도 문이고,
+   다른 벽에 바로 붙은 문도 호로 찾는다. 나란한 두 벽의 같은 자리 창은 발코니 창이다 (worker/plan_doors.py).
 """
 from __future__ import annotations
 
@@ -16,7 +17,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_pixels import PxWall, find_walls, straighten
+from worker.plan_doors import balcony, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanWall
 from worker.plan_ticks import PxChain, find_chains, house_box
 
@@ -31,6 +33,7 @@ TICK_TO_WALL_MM = 150  # 그린 사람이 눈금을 벽 중심에서 이만큼�
 SCALE_DRIFT = 0.05   # 가로·세로 축척이 이만큼 넘게 다르면 알린다
 EXTERIOR = 0.75      # 가장 두꺼운 벽 두께의 이만큼 넘으면 바깥벽
 SLIDING_MIN_MM = 1500  # 안쪽 벽의 창 자리가 이만큼 넓으면 발코니로 나가는 유리문
+BALCONY_MM = (700, 2600)  # 창 난 나란한 두 벽이 이만큼 떨어져 있으면 그 사이가 발코니
 JOG_MM = 400         # 나란한 두 벽 끝이 이만큼 안에서 비껴 있으면 짧은 벽으로 잇는다
 UNIT_M_BELOW = 100    # 가장 긴 줄 합이 이보다 작으면 m로 적은 도면 (집은 수 m~수십 m)
 UNIT_CM_BELOW = 2500  # 이보다 작으면 cm로 적은 도면 (mm라면 2.5 m보다 작은 집이 된다)
@@ -324,6 +327,9 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     box = house_box(walls)
     ax, ay = _Axis(kx, sx), _Axis(ky, sy)
     walls = _split_conflicts(walls, ax, ay)
+    ink = ink_mask(img)
+    end_doors(ink, walls, (sx + sy) / 2, dark_mask(img))
+    split_at_walls(walls)
 
     # 벽 중심선 mm. 가로벽은 y, 세로벽은 x. 눈금은 그 벽에 가까운 쪽 변의 치수를 쓴다
     pos_mm = []
@@ -355,11 +361,18 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
         for g0, g1, glazed in w.gaps:
             s, e = conv.free(g0), conv.free(g1)
             width = e - s
-            if glazed:
+            if glazed and not is_door(ink, w, g0, g1, (sx + sy) / 2):
                 kind = "window" if exterior or width < SLIDING_MIN_MM else "sliding_door"
             else:
                 kind = "door"
             openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width))
+    xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
+    outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)
+    for i in outer:
+        openings[i] = openings[i].model_copy(update={"type": "balcony_window"})
+    for i in inner:  # 방과 발코니 사이 창: 바깥벽 두께로 그렸어도 폭으로만 가린다
+        kind = "window" if openings[i].width_mm < SLIDING_MIN_MM else "sliding_door"
+        openings[i] = openings[i].model_copy(update={"type": kind})
     out = _jogs(out)
     plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True)
     return Vectorized(plan, warn, {"x": kx, "y": ky})
