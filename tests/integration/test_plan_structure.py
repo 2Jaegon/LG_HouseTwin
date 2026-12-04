@@ -130,3 +130,32 @@ def test_big_difference_follows_the_scan_and_can_go_back_to_the_plan(client):
     # 없는 벽·잘못된 값은 거절
     assert client.put(f"/api/projects/{pid}/floorplan/choice", json={"key": "nope", "pick": "scan"}).status_code == 404
     assert client.put(f"/api/projects/{pid}/floorplan/choice", json={"key": d["key"], "pick": "x"}).status_code == 422
+
+
+def test_plan_room_names_carry_into_the_merged_house(client):
+    """도면 방 이름(1단계)이 스캔과 합친 집에도 이어진다. 스캔 방(왼쪽)은 도면이 거실이라 한 칸"""
+    from worker.plan_room import PlanSpace
+    pid = _project(client)
+    plan = _whole_plan().model_copy(update={"spaces": [PlanSpace(names=["거실"], x_mm=8200, y_mm=2600),
+                                                       PlanSpace(names=["침실"], x_mm=8200, y_mm=7230)]})
+    _reader(client, plan)
+    client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    rooms = client.get(f"/api/projects/{pid}/rooms").json()["rooms"]
+    assert sorted(r["name"] for r in rooms) == ["거실", "침실"]
+    sofa = next(o for o in _room(client, pid)["objects"] if o["category"] == "sofa")
+    from worker.rooms import _inside
+    living = next(r for r in rooms if r["name"] == "거실")
+    assert _inside((sofa["position"][0], sofa["position"][2]), living["polygon"])
+    # 도면을 빼면 스캔 그대로 (스캔에는 이름이 없다)
+    client.delete(f"/api/projects/{pid}/floorplan")
+    assert _room(client, pid)["labels"] == []
+
+
+def test_plan_door_swing_carries_onto_the_matching_scan_door(client):
+    from worker.plan_room import PlanOpening
+    pid = _project(client)
+    door = PlanOpening(type="door", wall=2, offset_mm=7630, width_mm=900, hinge="end", swing="left")
+    _reader(client, _whole_plan(openings=[door]))
+    client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    d1 = next(o for o in _room(client, pid)["openings"] if o["opening_id"] == "d1")
+    assert (d1["hinge"], d1["swing"]) == ("end", "left")

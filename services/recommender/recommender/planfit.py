@@ -289,17 +289,20 @@ def _host(walls, pt, dir_xy, extra=0.0):
     return (best[0], best[1]) if best else (None, None)
 
 
-def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float):
+def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float,
+                   plan_labels=()):
     """도면 집 전체를 스캔 좌표의 벽·문·창으로 만든다. 순수 계산.
 
     - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이.
     - 문·창: 도면 것. 같은 자리에 같은 종류 스캔 문·창이 있으면 그 id와 높이·창턱을 이어받는다(숨긴 문·창 기억이 이어진다).
-      도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
-    돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id)
+      문 열림(경첩·열리는 쪽)은 도면 것을 쓴다. 도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
+    - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
+    돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자)
     """
     from core.models import Opening, ScannedDims, Wall
 
     f, k = plan_transform(scan_walls, place, keep_size)
+    labels = [lb.model_copy(update={"at": tuple(round(v, 3) for v in f(lb.at))}) for lb in plan_labels]
     walls = []
     for w in plan_walls:
         a, b = f(w.start), f(w.end)
@@ -309,6 +312,9 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     if not keep_size:  # 어림한 도면: 겹쳐 맞춘 배율은 벽 바깥 면에 붙을 때가 있어, 스캔 방 안쪽 크기로 한 번 더 맞춘다
         walls, r = _match_scan_size(scan_walls, walls)
         k *= r
+        cx, cy = _scan_center(scan_walls)
+        labels = [lb.model_copy(update={"at": (round(cx + (lb.at[0] - cx) * r, 3), round(cy + (lb.at[1] - cy) * r, 3))})
+                  for lb in labels]
     by_id = {w.wall_id: w for w in walls}
 
     def center(o, ws):
@@ -347,7 +353,7 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
             so = match[0]
             used.add(so.opening_id)
             openings.append(Opening(opening_id=so.opening_id, type=so.type, wall_id=host.wall_id, offset_m=offset,
-                                    width_m=width, height_m=so.height_m, sill_m=so.sill_m))
+                                    width_m=width, height_m=so.height_m, sill_m=so.sill_m, hinge=po.hinge, swing=po.swing))
             kept.append(so.opening_id)
         else:
             oid = "f" + po.opening_id
@@ -377,14 +383,18 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         host, _ = _host(walls, mid, (ux, uy), extra=0.1)
         if host is not None:
             wall_map[sw.wall_id] = host.wall_id
-    return walls, openings, added, kept, wall_map
+    return walls, openings, added, kept, wall_map, labels
+
+
+def _scan_center(scan_walls):
+    xs = [q[0] for w in scan_walls for q in (w.start, w.end)] or [0.0]
+    ys = [q[1] for w in scan_walls for q in (w.start, w.end)] or [0.0]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 
 
 def _match_scan_size(scan_walls, walls):
     """스캔 벽(안쪽 면)과 같은 자리 도면 벽의 안쪽 면이 스캔 방 가운데에서 떨어진 거리를 견줘 크기를 맞춘다"""
-    xs = [q[0] for w in scan_walls for q in (w.start, w.end)] or [0.0]
-    ys = [q[1] for w in scan_walls for q in (w.start, w.end)] or [0.0]
-    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    cx, cy = _scan_center(scan_walls)
     ds = dp = 0.0
     for sw in scan_walls:
         if math.dist(sw.start, sw.end) < 0.5:

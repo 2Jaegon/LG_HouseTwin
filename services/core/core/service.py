@@ -766,12 +766,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
             heights = sorted(w.scanned.height_m for w in room.walls) or [2.4]
-            walls, openings, added, changed, wall_map = plan_structure(
-                room.walls, room.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2])
+            walls, openings, added, changed, wall_map, labels = plan_structure(
+                room.walls, room.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
+                plan_labels=plan.labels)
             # 도면과 스캔이 다를 때 (지예, 2026-12-03): 스캔한 곳은 스캔 길이로, 크게 다른 벽은 알린다
             fixed_up = reconcile(room.walls, walls, openings, floor_outline(room.walls), fp.get("choices") or {})
             walls, openings, diffs = fixed_up.walls, fixed_up.openings, fixed_up.diffs
-            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings}))
+            # 방 이름: 집 전체를 아는 도면 이름을 쓰고, 도면에 이름이 없으면 스캔 구역 이름 그대로
+            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings,
+                                                         **({"labels": labels} if labels else {})}))
             self._remap_walls(p, wall_map)
             fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
             by = "plan"
