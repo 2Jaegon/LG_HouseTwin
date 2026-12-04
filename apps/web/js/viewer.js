@@ -25,6 +25,7 @@ import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
+import { driveRig, rigParts } from "./rigs/parts.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0x1e7a4f, no_fit: 0xb3261e, unknown: 0x5b6370 };
@@ -141,8 +142,9 @@ function loadModel(sku) {
       loadVariant(entry.file, entry.variant),
       comp ? loadVariant(comp.file, comp.variant).catch(() => null) : null,
       entry.rig && RIG_MAKERS[sku] ? fetch(MODEL_DIR + entry.rig).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null,
-    ]).then(([scene, part, rig]) => {
-      if (rig) rigSpecs.set(sku, rig);
+    ]).then(async ([scene, part, rig]) => {
+      // 클립으로 움직이는 모델(김치냉장고)의 컨트롤러가 GLB 클립을 받는다
+      if (rig) rigSpecs.set(sku, Object.assign(rig, { clips: (await files.get(entry.file)).animations }));
       if (part) {
         part.position.fromArray(comp.offset_m);
         part.userData.companion = true;
@@ -631,9 +633,9 @@ export function makeViewer(el, handlers = {}) {
     scene.background = bg;
   };
 
-  const rigs = new Map();    // 문 열리는 모델: placement_id → 컨트롤러 (productBox에서 붙인다)
+  const rigs = new Map();    // 문 열리는 모델: placement_id → { c: 전달본 컨트롤러, d: 문·서랍별 운전자(rigs/parts.js) } (productBox에서 붙인다)
   const rigSeen = new Set(); // 처음 붙었을 때만 화면에 알린다 (모델이 늦게 와도 '문 열어 보기'가 뜨게)
-  const rigOpen = new Set(); // 문을 열어 둔 placement_id. 다시 그려도 열린 채로 이어진다
+  const rigState = new Map(); // placement_id → 문·서랍별 열린 정도. 다시 그려도(고르기·옮기기·돌리기) 그대로 이어진다. 저장하지는 않는다
   (function loop() {
     if (!alive) return;
     // 느린 PC에서도 걷는 빠르기가 같게 (한 번에 길게 가도 walk.step이 잘게 나눠 벽을 안 뚫는다)
@@ -655,7 +657,7 @@ export function makeViewer(el, handlers = {}) {
     if (renderer.getPixelRatio() !== Math.min(devicePixelRatio, 1.5)) resize();
     animateHeld();
     stepWalkers(dt);
-    for (const c of rigs.values()) c.update(dt);
+    for (const r of rigs.values()) r.d.update(dt);
     if (starter.visible) starterMixer?.update(dt);
     stepSunFn?.(dt);
     renderFrame(now, dt * 1000);
@@ -1011,7 +1013,7 @@ export function makeViewer(el, handlers = {}) {
     // 치수선은 그리지 않는다: 놓을 때는 판정 색 테두리만 (치수는 제품 상세에서)
     g.position.set(p.center_xz[0], p.base_m || 0, p.center_xz[1]); // 가구 위에 올려 둔 것은 그 윗면 높이에
     g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
-    g.userData = { placementId: p.placement_id, sku: p.sku, surface: p.hung ? "wall" : p.tabletop ? "product" : null };
+    Object.assign(g.userData, { placementId: p.placement_id, sku: p.sku, surface: p.hung ? "wall" : p.tabletop ? "product" : null }); // 문 컨트롤러(rig·rigId)는 남긴다
     return g;
   };
   // 문 열리는 모델: 배치마다 컨트롤러 하나. 다시 그려도(고르기·옮기기) 문 상태는 배치 id로 이어진다
@@ -1021,15 +1023,16 @@ export function makeViewer(el, handlers = {}) {
     try {
       const c = make(m, spec);
       // 문 위치·경첩 궤적은 전달본 컨트롤러가 정한다 (옆판을 파고들지 않게 안쪽으로 비켜 여는 모델도 있다). 판정에는 쓰지 않는다
-      if (rigOpen.has(p.placement_id)) c.openAll();
-      rigs.set(p.placement_id, c);
-      g.userData.rig = c;
+      const r = { c, d: driveRig(c, rigParts(spec)) };
+      if (rigState.has(p.placement_id)) r.d.restore(rigState.get(p.placement_id));
+      rigs.set(p.placement_id, r);
+      g.userData.rig = r;
       g.userData.rigId = p.placement_id;
       if (!rigSeen.has(p.placement_id)) { rigSeen.add(p.placement_id); setTimeout(() => handlers.onRig?.(p.placement_id), 0); }
     } catch (e) { console.warn("문 컨트롤러를 못 붙였어요", e); }
   };
   // 다시 그린 새 묶음이 먼저 붙고 옛 묶음은 나중에 지워지니, 지금 쓰는 컨트롤러가 그 묶음 것일 때만 목록에서 뺀다
-  const dropRig = (g) => { if (rigs.get(g.userData.rigId) === g.userData.rig) rigs.delete(g.userData.rigId); g.userData.rig.dispose(); };
+  const dropRig = (g) => { if (rigs.get(g.userData.rigId) === g.userData.rig) rigs.delete(g.userData.rigId); g.userData.rig.c.dispose(); };
   const clear = (grp) => {
     for (const c of [...grp.children]) {
       grp.remove(c);
@@ -1840,21 +1843,43 @@ export function makeViewer(el, handlers = {}) {
     /** 끄는 동안 미리 보이는 칸 조각 수 (점검용) */
     carved: () => ({ pieces: carveG.children.length, hidden: carveHid.length }),
     /** 점검용: 놓은 가구 모델의 부품 이름들 (파티션 살 개수 등) */
+    /** 점검용: 그 배치의 문·서랍 노드 자세(제품 기준)와 세계 좌표, 본체 자리. 없으면 null */
+    doorNode(id, part) {
+      let g = null;
+      products.traverse((o) => { if (!g && o.userData.rigId === id) g = o; });
+      const n = g?.getObjectByName(part);
+      if (!n) return null;
+      n.updateWorldMatrix(true, false);
+      const w = new THREE.Vector3().setFromMatrixPosition(n.matrixWorld);
+      return { rot: [n.rotation.x, n.rotation.y, n.rotation.z], pos: n.position.toArray(), world: w.toArray(), body: { pos: g.position.toArray(), yaw: g.rotation.y } };
+    },
     partNames: (id) => { const out = []; products.traverse((o) => { if (o.isMesh && o.name && o.userData.placementId === id) out.push(o.name); }); return out; },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
-    /** 문이 열리는 모델인지, 지금 열려 있는지. 아니면 null */
-    doorsOf(id) { return rigs.has(id) ? { open: rigOpen.has(id), knock: typeof rigs.get(id).setKnockOn === "function" } : null; },
-    /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 컨트롤러가 정한다 (공식 각도 또는 임시 상한) */
+    /** 문이 열리는 모델인지, 지금 열려 있는지, 조작할 부위(문·서랍)와 열린 정도. 아니면 null */
+    doorsOf(id) {
+      const r = rigs.get(id);
+      return r ? { open: r.d.anyOpen(), knock: typeof r.c.setKnockOn === "function", parts: r.d.parts, state: r.d.state() } : null;
+    },
+    /** 문 모두 열기·닫기 (천천히). 각도는 모델마다 전달본 사양대로 (공식 각도 또는 임시 상한) */
     setDoorsOpen(id, open) {
-      const c = rigs.get(id);
-      if (!c) return false;
-      wakeAt = performance.now() + 1500; // 문이 움직이는 동안은 계속 그린다
-      if (open) { c.openAll({ animate: true }); rigOpen.add(id); }
-      else { c.closeAll({ animate: true }); rigOpen.delete(id); }
+      const r = rigs.get(id);
+      if (!r) return false;
+      wakeAt = performance.now() + 1800; // 문이 움직이는 동안은 계속 그린다
+      r.d.setAll(open);
+      rigState.set(id, r.d.state());
       return true;
     },
+    /** 문 하나·서랍 하나만 여닫기. value = 문은 각도(°), 서랍은 0~1. 서랍은 붙은 문을 먼저 연다. 이 배치(placement)만 움직인다 */
+    setDoorPart(id, part, value) {
+      const r = rigs.get(id);
+      if (!r) return null;
+      wakeAt = performance.now() + 2500;
+      const v = r.d.set(part, value);
+      rigState.set(id, r.d.state());
+      return v;
+    },
     /** 노크온: 안쪽 조명이 켜지고 10초 뒤 꺼진다 */
-    knockOn(id) { const c = rigs.get(id); wakeAt = performance.now() + 500; if (c?.setKnockOn) c.setKnockOn(true); return !!c?.setKnockOn; },
+    knockOn(id) { const c = rigs.get(id)?.c; wakeAt = performance.now() + 500; if (c?.setKnockOn) c.setKnockOn(true); return !!c?.setKnockOn; },
     /** 화면에서 그 벽이 맨 앞에 보이는 점 (E2E가 3D 클릭으로 벽을 고를 때). 안 보이면 null */
     wallSpot(id) {
       const w = model?.getObjectByName(id);
