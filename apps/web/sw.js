@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v161"; // 고객 흐름: 창 하나씩, 도면 결과 알리기, 로그인 직후 저장, 폰 조작 버튼 (v160: 최근에 만든 집은 로그인한 사람 것만)
+const VERSION = "lgb-shell-v162"; // 집을 바꾸는 요청에 링크 토큰 같이 보내기 (v161: 고객 흐름 창 하나씩·로그인 직후 저장·폰 조작 버튼)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./app.js", "./manifest.webmanifest",

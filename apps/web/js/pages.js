@@ -134,7 +134,7 @@ export async function selfScan() {
       if (picked.plan) {
         working("도면 치수로 맞추는 중");
         // 도면에서 탈이 나도 스캔으로 만든 집은 그대로 연다
-        const done = await uploadFloorplan(p.project_id, picked.plan).catch((e) => ({ floorplan: { note: e.message } }));
+        const done = await uploadFloorplan(p.project_id, picked.plan, p.share_token).catch((e) => ({ floorplan: { note: e.message } }));
         toast(planResult(done.floorplan), !done.floorplan?.applied);
       }
       openHome(p);
@@ -355,11 +355,12 @@ export function wallTable(tbody, pid, room, { by, sel, onChange }) {
 
 export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이</th><th>스캔 높이</th><th>실측 길이 (m)</th><th>실측 높이 (m)</th><th>벽 앞 깊이 (m)</th><th></th></tr></thead>`;
 
-export async function uploadFloorplan(pid, f) {
+/** token: 방금 만든 집처럼 아직 주소에 링크가 없을 때 그 집 링크 토큰 (집을 바꾸는 요청은 링크를 가진 사람만) */
+export async function uploadFloorplan(pid, f, token) {
   f = (await planFile(f)) || f;
   const fd = new FormData();
   fd.append("file", f, f.name);
-  return api(`/api/projects/${pid}/floorplan`, { method: "POST", body: fd });
+  return api(`/api/projects/${pid}/floorplan`, { method: "POST", body: fd, headers: token ? { "x-share-token": token } : {} });
 }
 
 // 도면을 읽는 동안 화면이 새로 그려져도(자동 저장 등) 도는 원이 사라지지 않게 읽는 중인 집을 기억한다
@@ -421,7 +422,7 @@ export async function technicianHome() {
     try {
       const p = await api("/api/projects", { method: "POST", body: fd });
       const fp = document.getElementById("fp").files[0];
-      if (fp) await uploadFloorplan(p.project_id, fp);
+      if (fp) await uploadFloorplan(p.project_id, fp, p.share_token);
       toast(`${p.project_id} 생성 완료`);
       location.hash = `#/t/${p.project_id}`;
     } catch (e) { drop.textContent = "다시 시도하세요"; throw e; }
