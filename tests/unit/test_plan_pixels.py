@@ -146,3 +146,16 @@ def test_hatched_wall_is_one_wall_at_its_centerline_not_two_outlines(name, kw):
     # 찾은 벽은 모두 어느 정답 벽 중심선 위에 있다 (바깥 면 테두리 선을 따로 벽으로 세우지 않는다)
     for w in walls:
         assert any(h == w.horiz and abs(p - w.pos) <= 2 and a - 15 <= w.a and w.b <= b + 15 for h, p, a, b in lines), w
+
+
+def test_two_parallel_walls_joined_by_a_thick_top_wall_are_both_found_to_the_top():
+    # 집도면 위쪽 덕트(X 칸): 덕트 윗벽이 두껍게 칠해져 덕트 양쪽 벽이 한 덩어리가 된다.
+    # 두꺼운 왼쪽 벽만 보고 오른쪽 벽 윗부분을 놓쳐서 테라스 바깥벽에 틈이 났다 (지예, 2026-12-04)
+    from PIL import ImageDraw
+    img = Image.new("RGB", (500, 300), "white")
+    d = ImageDraw.Draw(img)
+    for box in ((160, 71, 308, 77), (302, 54, 308, 77), (302, 54, 324, 63), (318, 54, 322, 240), (308, 74, 318, 77),
+                (322, 59, 410, 65), (406, 59, 412, 240), (160, 71, 166, 240), (160, 236, 412, 242)):
+        d.rectangle(box, fill="black")
+    right = [w for w in find_walls(img) if not w.horiz and abs(w.pos - 320) < 1.5]
+    assert right and min(w.a for w in right) < 64 and max(w.b for w in right) > 235

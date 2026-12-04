@@ -1,4 +1,4 @@
-"""도면 글자(방 이름)를 3D로: AI는 칸마다 무엇이 적혔는지만 읽고, 자리는 코드가 정한다. 발코니엔 바깥 통창."""
+"""도면 글자(방 이름)를 3D로: AI는 칸마다 무엇이 적혔는지만 읽고, 자리는 코드가 정한다. 발코니 바깥은 도면에 창이 있으면 창, 없으면 난간."""
 from worker.plan_room import PlanOpening, PlanRead, PlanSpace, PlanWall, room_from_plan
 from worker.plan_spaces import PARAPET_M
 
@@ -36,22 +36,40 @@ def test_balcony_outer_walls_are_a_parapet_not_a_full_wall():
     assert 1.0 <= PARAPET_M <= 1.3
 
 
-def test_parapet_has_no_window_frames():
+def test_balcony_with_a_drawn_outer_window_keeps_it_as_the_second_window():
+    # 지예(2026-12-04): 발코니 바깥에도 창이 그려진 곳은 방 창 + 바깥 창 2중이다. 난간으로 낮추지 않고 도면 창 그대로
     room = room_from_plan(plan([PlanSpace(names=["발코니"], x_mm=2000, y_mm=700)],
-                               [PlanOpening(type="window", wall=0, offset_mm=500, width_mm=1200)]))
-    low = {w.wall_id for w in room.walls if w.scanned.height_m == PARAPET_M}
-    assert low and not [o for o in room.openings if o.wall_id in low]
+                               [PlanOpening(type="balcony_window", wall=0, offset_mm=500, width_mm=3000),
+                                PlanOpening(type="window", wall=4, offset_mm=500, width_mm=1200)]))
+    assert _height_at(room, (2.0, 0.0)) == 2.4 and _height_at(room, (0.0, 0.7)) == 2.4
+    by_id = {w.wall_id: w for w in room.walls}
+    on = lambda y: [o for o in room.openings if abs(by_id[o.wall_id].start[1] - y) < 1e-6 and abs(by_id[o.wall_id].end[1] - y) < 1e-6]
+    assert [round(o.width_m, 1) for o in on(0.0)] == [3.0] and [round(o.width_m, 1) for o in on(1.5)] == [1.2]
 
 
-def test_window_line_strip_outside_a_balcony_joins_the_balcony():
-    # 도면 발코니 바깥 창을 두 줄로 그려서 발코니 밖에 얇은 띠 칸이 생긴다: 창 줄 벽을 빼고 띠는 발코니로
+def test_balcony_without_a_drawn_outer_window_gets_no_made_up_window():
+    room = room_from_plan(plan([PlanSpace(names=["발코니"], x_mm=2000, y_mm=700)]))
+    assert room.openings == []
+
+
+def test_strip_outside_a_drawn_balcony_window_stays_outside_the_window():
+    # 집도면 아래 발코니: 바깥 창 줄 밖에 회색 띠(난간 자리). 창 줄 벽과 창은 그대로, 띠 바깥 벽은 난간
     walls = W + [PlanWall(x1=0, y1=400, x2=4000, y2=400, exterior=False)]
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True,
-                                   openings=[PlanOpening(type="window", wall=6, offset_mm=300, width_mm=3400)],
+                                   openings=[PlanOpening(type="balcony_window", wall=6, offset_mm=300, width_mm=3400)],
                                    spaces=[PlanSpace(names=["발코니"], x_mm=2000, y_mm=900)]))
-    assert _height_at(room, (2.0, 0.4)) is None                # 창 줄 벽은 없어지고
-    assert _height_at(room, (2.0, 0.0)) == PARAPET_M           # 바깥 벽이 난간
-    assert not [o for o in room.openings if o.width_m == 3.4]
+    assert _height_at(room, (2.0, 0.4)) == 2.4                 # 창 줄 벽은 그대로
+    assert [o for o in room.openings if o.width_m == 3.4]      # 창도 그대로
+    assert _height_at(room, (2.0, 0.0)) == PARAPET_M           # 띠 바깥은 난간
+    assert _height_at(room, (0.0, 1.0)) == 2.4                 # 창으로 닫힌 발코니 옆벽은 그대로
+
+
+def test_window_line_strip_with_no_window_joins_the_balcony():
+    walls = W + [PlanWall(x1=0, y1=400, x2=4000, y2=400, exterior=False)]
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True, openings=[],
+                                   spaces=[PlanSpace(names=["발코니"], x_mm=2000, y_mm=900)]))
+    assert _height_at(room, (2.0, 0.4)) is None
+    assert _height_at(room, (2.0, 0.0)) == PARAPET_M
 
 
 def test_no_spaces_changes_nothing():
@@ -77,3 +95,12 @@ def test_two_names_in_one_cell_spread_along_it_in_the_order_they_are_written():
     room = room_from_plan(plan([PlanSpace(names=["주방", "거실"], x_mm=1000, y_mm=3750)]))
     at = {l.text: l.at for l in room.labels}
     assert at["주방"] == (1.0, 2.625) and at["거실"] == (1.0, 4.875)
+
+
+def test_walls_between_a_balcony_and_a_small_shaft_inside_the_house_stay_full_height():
+    # 집도면 위쪽 덕트(X 칸)는 방으로 잡히지 않을 만큼 작다. 그래도 집 안이라 덕트 벽은 난간이 아니다 (테라스 벽 구멍)
+    walls = W + [PlanWall(x1=3400, y1=0, x2=3400, y2=800, exterior=False), PlanWall(x1=3400, y1=800, x2=4000, y2=800, exterior=False)]
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True, openings=[],
+                                   spaces=[PlanSpace(names=["발코니"], x_mm=1500, y_mm=700)]))
+    assert _height_at(room, (3.4, 0.4)) == 2.4 and _height_at(room, (3.7, 0.8)) == 2.4
+    assert _height_at(room, (1.5, 0.0)) == PARAPET_M

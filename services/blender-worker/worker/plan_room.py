@@ -13,12 +13,13 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from pydantic.json_schema import SkipJsonSchema
 
-from core.models import Opening, Room, ScannedDims, Wall
+from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
 from worker.plan_fixtures import bath_fixtures
-from worker.plan_spaces import apply_spaces, balcony_edges, drop_shared, entry_label
+from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label
+from worker.rooms import find_rooms
 from worker.tidy import tidy_openings
 
 log = logging.getLogger(__name__)
@@ -35,6 +36,9 @@ DOOR = {"height_m": 2.1, "sill_m": 0.0}
 WINDOW = {"height_m": 1.2, "sill_m": 0.9}
 SLIDING = {"height_m": 2.1, "sill_m": 0.0}  # 베란다로 나가는 큰 유리문
 BALCONY = {"height_m": 2.1, "sill_m": 0.1}  # 발코니 바깥 통창: 바닥 0.1 m 위부터 2.2 m까지 (지예 결정 2026-12-04)
+CLOSET_FRONT = {"height_m": 2.2, "sill_m": 0.0}  # 붙박이장 문 자리: 트인 자리(창틀 없음)
+CLOSET_H_M = 2.2
+CLOSET_NAME = "붙박이장"
 # 스캔 벽을 도면 치수로 맞출 때: 아이폰 LiDAR 오차(1~3 cm)보다 넉넉하되 다른 벽과 헷갈리지 않을 만큼만
 MATCH_M, MATCH_RATIO = 0.08, 0.02
 MIN_MATCH_WALL_M = 1.0
@@ -60,6 +64,7 @@ class PlanOpening(BaseModel):
     # 문 경첩이 벽의 어느 끝인지(both = 양개문), 벽 (x1, y1)→(x2, y2)를 따라 서서 어느 쪽으로 열리는지. 그림에서 코드가 찾는다
     hinge: SkipJsonSchema[Literal["start", "end", "both"] | None] = None
     swing: SkipJsonSchema[Literal["left", "right"] | None] = None
+    closet: SkipJsonSchema[bool] = False  # 붙박이장 문 (창처럼 그렸지만 뒤가 얕은 수납 칸). 그림에서 코드가 찾는다
 
 
 class PlanSpace(BaseModel):
@@ -67,6 +72,16 @@ class PlanSpace(BaseModel):
     names: list[str] = Field(default_factory=list)
     x_mm: float
     y_mm: float
+
+
+class PlanSymbol(BaseModel):
+    """그림에서 찾은 기호 상자 (벽과 같은 mm 좌표). bowl = 변기나 세면대 안쪽 (worker/plan_symbols.py),
+    closet = 붙박이장 문 뒤 수납 칸 (worker/plan_doors.py closet_back)"""
+    kind: Literal["bathtub", "bowl", "closet"]
+    x1: float
+    y1: float
+    x2: float
+    y2: float
 
 
 class PlanRead(BaseModel):
@@ -83,6 +98,7 @@ class PlanRead(BaseModel):
     notes: SkipJsonSchema[list[str]] = Field(default_factory=list)  # 치수가 서로 안 맞는 곳 같은 안내
     dim_values: SkipJsonSchema[dict[str, list[list[float]]]] = Field(default_factory=dict)  # AI가 읽은 치수 숫자
     spaces: SkipJsonSchema[list[PlanSpace]] = Field(default_factory=list)  # 칸마다 방 이름 (worker/plan_spaces.py)
+    symbols: SkipJsonSchema[list[PlanSymbol]] = Field(default_factory=list)  # 욕조·변기·세면대 기호 (worker/plan_symbols.py)
 
 
 def _straighten(w: PlanWall) -> PlanWall:
@@ -212,14 +228,29 @@ def room_from_plan(plan: PlanRead) -> Room:
             continue
         width = min(o.width_mm / 1000, lengths[wall_id])
         offset = min(max(o.offset_mm / 1000, 0.0), lengths[wall_id] - width)  # 벽을 넘으면 안으로 밀어 넣는다
-        kind = "door" if o.type == "door" else "window"
-        dims = {"door": DOOR, "sliding_door": SLIDING, "balcony_window": BALCONY}.get(o.type, WINDOW)
-        count[kind] += 1
+        kind = "opening" if o.closet else "door" if o.type == "door" else "window"
+        dims = CLOSET_FRONT if o.closet else {"door": DOOR, "sliding_door": SLIDING, "balcony_window": BALCONY}.get(o.type, WINDOW)
+        count[kind] = count.get(kind, 0) + 1
         swing = {"hinge": o.hinge, "swing": o.swing} if kind == "door" and o.hinge and o.swing else {}
-        openings.append(Opening(opening_id=f"{'d' if kind == 'door' else 'win'}{count[kind]}", type=kind, wall_id=wall_id,
+        prefix = {"door": "d", "window": "win", "opening": "op"}[kind]
+        openings.append(Opening(opening_id=f"{prefix}{count[kind]}", type=kind, wall_id=wall_id,
                                 offset_m=round(offset, 3), width_m=round(width, 3), **dims, **swing))
-    room = Room(source="floorplan_image", walls=out, openings=openings, objects=[])
-    room = apply_spaces(room, plan.spaces, x0, y0, BALCONY)
+    boxes = {k: [(m(min(s.x1, s.x2), x0), m(min(s.y1, s.y2), y0), m(max(s.x1, s.x2), x0), m(max(s.y1, s.y2), y0))
+                 for s in plan.symbols if s.kind == k] for k in ("bathtub", "bowl", "closet")}
+    fronts = [out[[w.wall_id for w in out].index(o.wall_id)] for o in openings if o.type == "opening"]
+    room = Room(source="floorplan_image", walls=out, openings=openings, objects=_closets(boxes["closet"], fronts))
+    room = apply_spaces(room, plan.spaces, x0, y0)
+    # 붙박이장 칸 이름은 '붙박이장'. 거기 적힌 다른 이름은 칸을 잘못 읽은 것 (집도면: 침실 옆 서랍장 띠를 '발코니'로).
+    # 이름이 있어야 계단실 옆 이름 없는 칸(공용 로비)으로 빠지지 않는다
+    if boxes["closet"]:
+        cells, _ = find_rooms(room.walls)
+        shut = {}
+        for b in boxes["closet"]:
+            at = (round((b[0] + b[2]) / 2, 3), round((b[1] + b[3]) / 2, 3))
+            if (c := cell_at(cells, at)) is not None:
+                shut.setdefault(id(c), at)
+        labels = [l for l in room.labels if id(cell_at(cells, l.at)) not in shut]
+        room = room.model_copy(update={"labels": labels + [RoomLabel(text=CLOSET_NAME, at=at) for at in shut.values()]})
     # 벽이 가로지르는 문, 서로 겹친 문처럼 있을 수 없는 자리는 바로잡는다
     room = tidy_openings(room)
     # 벽이 만나는 자리마다 나눠 벽 한 장 길이 = 도면 치수 한 칸
@@ -232,8 +263,25 @@ def room_from_plan(plan: PlanRead) -> Room:
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
     left = {w.wall_id for w in room.walls}
     room = rejoin(room, [p for w in split.walls if w.wall_id not in left for p in (w.start, w.end)])
-    # 욕실엔 기본 설비 (변기·세면대, 넉넉하면 욕조)
-    return bath_fixtures(room)
+    # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
+    return bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
+
+
+def _closets(boxes, fronts: list[Wall]) -> list[RoomObject]:
+    """붙박이장 칸마다 수납장 하나: 칸을 채우고, 문은 문 줄(가장 가까운 트인 벽) 쪽, 등은 반대쪽 벽"""
+    out = []
+    for n, (x0, y0, x1, y1) in enumerate(boxes, 1):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        along_x = (x1 - x0) >= (y1 - y0)
+        front = min(fronts, key=lambda w: abs((w.start[1] if along_x else w.start[0]) - (cy if along_x else cx)), default=None)
+        if front is None:
+            continue
+        side = 1 if (cy if along_x else cx) > (front.start[1] if along_x else front.start[0]) else -1  # 문 줄에서 칸 쪽
+        back = (0, side) if along_x else (side, 0)
+        w, d = (x1 - x0, y1 - y0) if along_x else (y1 - y0, x1 - x0)
+        out.append(RoomObject(object_id=f"cl{n}", category="storage", bbox_m=BBox(w=round(w, 3), h=CLOSET_H_M, d=round(d, 3)),
+                              position=(round(cx, 3), CLOSET_H_M / 2, round(cy, 3)), yaw_rad=round(math.atan2(-back[0], back[1]), 4)))
+    return out
 
 
 def corrections(scan: Room, plan: Room) -> dict[str, float]:

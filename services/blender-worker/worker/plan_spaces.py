@@ -1,4 +1,4 @@
-"""도면 칸마다 적힌 방 이름을 room.json에 넣고, 이름이 발코니인 칸에는 바깥 통창을 낸다.
+"""도면 칸마다 적힌 방 이름을 room.json에 넣고, 이름으로 발코니·공용부·현관을 다룬다.
 
 AI는 칸마다 무엇이 적혔는지만 읽는다(core/plan_read.py). 칸 모양과 창 자리는 여기서 코드가 정한다.
 평면 좌표 (x, y)는 그림 오른쪽·아래가 +, 단위 m.
@@ -7,49 +7,18 @@ from __future__ import annotations
 
 import math
 
-from core.models import Opening, Room, RoomLabel
+from core.models import Room, RoomLabel
 
+from .outline import floor_outline
 from .rooms import _inside, find_rooms
 
 BALCONY_WORDS = ("발코니", "베란다")
-BALCONY_EDGE_M = 0.15     # 바깥 창을 벽 끝에서 이만큼 띄운다
-MIN_BALCONY_WINDOW_M = 0.8
 
 
 def cell_at(rooms: list[dict], p) -> dict | None:
     """p가 들어 있는 가장 작은 칸"""
     hit = [r for r in rooms if _inside(p, r["polygon"])]
     return min(hit, key=lambda r: r["area_m2"]) if hit else None
-
-
-def balcony_windows(room: Room, sides: dict, balcony_ids: set[str], dims: dict) -> list[Opening]:
-    """발코니 칸의 가장 긴 바깥쪽 변에 창이 하나도 없으면 통창을 낸다 (도면에 바깥 창을 안 그린 발코니).
-    바깥쪽 변 = 벽의 이쪽 면은 발코니, 반대쪽 면은 어느 방도 아닌 곳"""
-    by_id = {w.wall_id: w for w in room.walls}
-    out: list[Opening] = []
-    n = sum(o.type == "window" for o in room.openings)
-    for rid in sorted(balcony_ids):
-        best = None  # (벽, 시작 m, 끝 m)
-        for wid, s in sides.items():
-            L = math.dist(by_id[wid].start, by_id[wid].end)
-            for side, other in (("left", "right"), ("right", "left")):
-                for t0, t1, r in s.get(side, []):
-                    if r != rid or any(u0 < t1 and t0 < u1 for u0, u1, _ in s.get(other, [])):
-                        continue  # 반대쪽도 방이면 안쪽 벽
-                    if best is None or (t1 - t0) * L > best[2] - best[1]:
-                        best = (wid, t0 * L, t1 * L)
-        if best is None:
-            continue
-        wid, a, b = best
-        if any(o.wall_id == wid and o.offset_m < b and a < o.offset_m + o.width_m for o in room.openings + out):
-            continue  # 도면에 창이 이미 있다
-        width = b - a - 2 * BALCONY_EDGE_M
-        if width < MIN_BALCONY_WINDOW_M:
-            continue
-        n += 1
-        out.append(Opening(opening_id=f"win{n}", type="window", wall_id=wid, offset_m=round(a + BALCONY_EDGE_M, 3),
-                           width_m=round(width, 3), **dims))
-    return out
 
 
 def _spot(poly, t: float, near) -> tuple[float, float]:
@@ -70,12 +39,12 @@ def _spot(poly, t: float, near) -> tuple[float, float]:
     return (round(v, 3), m) if not tall else (m, round(v, 3))
 
 
-def apply_spaces(room: Room, spaces, x0: float, y0: float, balcony_dims: dict) -> Room:
-    """도면 칸 읽은 것(spaces, mm. x0·y0 = room 원점)을 room에 넣는다: 방 이름 글자, 발코니 바깥 통창"""
+def apply_spaces(room: Room, spaces, x0: float, y0: float) -> Room:
+    """도면 칸 읽은 것(spaces, mm. x0·y0 = room 원점)을 room에 방 이름 글자로 넣는다"""
     if not spaces:
         return room
-    rooms, sides = find_rooms(room.walls)
-    labels, balconies = [], set()
+    rooms, _ = find_rooms(room.walls)
+    labels = []
     for sp in spaces:
         at = (round((sp.x_mm - x0) / 1000, 3), round((sp.y_mm - y0) / 1000, 3))
         names = [n.strip() for n in sp.names if n.strip()]
@@ -84,11 +53,8 @@ def apply_spaces(room: Room, spaces, x0: float, y0: float, balcony_dims: dict) -
         for n in names:
             k = spread.index(n) if n in spread and len(spread) > 1 and cell is not None else None
             labels.append(RoomLabel(text=n, at=at if k is None else _spot(cell["polygon"], (k + 0.5) / len(spread), at)))
-        if cell is not None and any(w in n for n in names for w in BALCONY_WORDS):
-            balconies.add(cell["room_id"])
-    room = room.model_copy(update={"labels": labels})
-    extra = balcony_windows(room, sides, balconies, balcony_dims)
-    return room.model_copy(update={"openings": room.openings + extra}) if extra else room
+    # 발코니 바깥 창은 도면에 그려진 것만 둔다 (없는 창을 만들지 않는다. 창 없는 발코니 바깥은 balcony_edges가 난간으로)
+    return room.model_copy(update={"labels": labels})
 
 
 SHARED_WORDS = ("계단", "엘리베이터", "승강기", "E/V", "E.V", "EV")  # 아파트 공용부: 고객 집이 아니다 (지예, 2026-12-04)
@@ -158,14 +124,18 @@ def _seen(sides: dict, wid: str) -> tuple[set[str], set[str]]:
 
 
 def balcony_edges(room: Room) -> Room:
-    """발코니 바깥쪽: 창 줄 띠 칸은 발코니에 합치고, 집 밖을 보는 발코니 벽은 난간 높이로 낮춘다(창틀 없이).
-    벽은 split_at_joints로 나눈 다음에 부른다."""
+    """발코니 바깥쪽. 벽은 split_at_joints로 나눈 다음에 부른다.
+    - 도면에 바깥 창이 그려진 발코니는 그대로 둔다 (방 창 + 바깥 창 2중, 지예 2026-12-04).
+    - 창 없이 벽만 그린 발코니는 집 밖을 보는 벽을 난간 높이로 낮춘다(창틀 없이).
+    - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 난간 자리(띠 바깥 벽만 난간),
+      창 없이 줄만 그은 띠는 발코니에 합친다."""
     rooms, sides = find_rooms(room.walls)
     names = _names_by_cell(room, rooms)
     balc = _balconies(names)
     if not balc:
         return room
-    gone = set()
+    glazed = {o.wall_id for o in room.openings if o.type == "window"}
+    gone, ledges = set(), set()
     for c in rooms:
         if c["room_id"] in names:
             continue
@@ -178,23 +148,49 @@ def balcony_edges(room: Room) -> Room:
                   if (abs(by_id[wid].start[1] - by_id[wid].end[1]) < 1e-6) == flat]  # 긴 변만 (짧은 끝은 거실 등에 닿아도 된다)
         if not around or not all((l | r) <= balc | {c["room_id"]} for _, l, r in around):
             continue  # 긴 변이 발코니·집 밖 말고 다른 칸에 붙어 있으면 띠가 아니다
-        gone |= {wid for wid, l, r in around if (l | r) & balc and c["room_id"] in (l | r)}
+        between = {wid for wid, l, r in around if (l | r) & balc and c["room_id"] in (l | r)}
+        if between & glazed:
+            ledges.add(c["room_id"])
+        else:
+            gone |= between
     if gone:
         room = room.model_copy(update={"walls": [w for w in room.walls if w.wall_id not in gone],
                                        "openings": [o for o in room.openings if o.wall_id not in gone]})
         rooms, sides = find_rooms(room.walls)
         balc = _balconies(_names_by_cell(room, rooms))
-    low = set()
-    for w in room.walls:
+
+    house = floor_outline(room.walls)
+
+    def outward(w, cells) -> bool:
+        """한쪽은 cells, 반대쪽은 집 밖. 방으로 안 잡히는 작은 칸(덕트)이라도 집 테두리 안이면 집 밖이 아니다"""
         l, r = _seen(sides, w.wall_id)
-        if (l and l <= balc and not r) or (r and r <= balc and not l):
-            low.add(w.wall_id)
+        if not ((l and l <= cells and not r) or (r and r <= cells and not l)):
+            return False
+        if house is None:
+            return True
+        L = math.dist(w.start, w.end) or 1
+        ux, uy = (w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L
+        k = -1 if l else 1  # 빈 쪽 법선: 왼쪽 법선 (-uy, ux)의 반대 또는 그대로
+        mx, my = (w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2
+        return not _inside((mx - k * uy * OUT_PROBE_M, my + k * ux * OUT_PROBE_M), house)
+
+    glazed = {o.wall_id for o in room.openings if o.type == "window"}
+    def to_ledge(w, rid) -> bool:
+        l, r = _seen(sides, w.wall_id)
+        return bool((l == {rid} and r and r <= ledges) or (r == {rid} and l and l <= ledges))
+
+    # 바깥(또는 창 밖 난간 띠)으로 난 창이 그려진 발코니는 닫힌 발코니: 벽을 낮추지 않는다
+    shut = {rid for rid in balc if any(w.wall_id in glazed and (outward(w, {rid}) or to_ledge(w, rid)) for w in room.walls)}
+    open_ = (balc - shut) | ledges
+    low = {w.wall_id for w in room.walls if outward(w, open_)}
     if not low:
         return room
     walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": PARAPET_M})}) if w.wall_id in low else w
              for w in room.walls]
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
 
+
+OUT_PROBE_M = 0.15  # 벽 빈 쪽으로 이만큼 나간 점이 집 테두리 밖이면 집 밖
 
 ENTRY_WORDS = ("현관",)
 ENTRY_IN_M = 0.9  # 현관 이름은 현관문에서 이만큼 안쪽에
