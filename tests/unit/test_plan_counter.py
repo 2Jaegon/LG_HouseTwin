@@ -7,7 +7,8 @@
 from PIL import Image, ImageDraw
 
 from worker.plan_pixels import PxWall, drop_doubles, find_walls
-from worker.plan_symbols import drop_counter_lines, find_counters
+from worker.plan_room import COUNTER_H_M
+from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters
 
 MMPX = 35.0
 COUNTER = (148, 127, 96)   # 집도면 상판 색 (밤색 도는 회색)
@@ -78,3 +79,46 @@ def test_a_thicker_piece_on_the_same_wall_line_is_not_a_second_wall():
     piece = PxWall(False, 318.5, 142.0, 165.0, 9.0)
     near = PxWall(False, 330.0, 142.0, 165.0, 5.0)    # 띠가 겹치지 않는 나란한 벽은 다른 벽
     assert drop_doubles([wall, piece, near]) == [wall, near]
+
+
+# ---- 상판에 이어진 아일랜드(ㄱ자 상판) ----
+# 지예(2026-12-04): 집도면 주방 아래 거실과 나뉘는 2.8 m 검은 막대는 아일랜드·상판이다. 허리 높이 낮은 상판으로.
+# 막대 한쪽 끝은 상판 끝(상판 뒤 벽)에 붙고, 다른 끝은 바닥 한가운데서 끝난다. 방을 나누는 벽은 양쪽 끝이 다 벽에 닿는다.
+
+def _with_bar(free_end: bool = True):
+    img = _kitchen()
+    d = ImageDraw.Draw(img)
+    d.rectangle([120, 199, 200, 203], fill="black")        # 상판 끝에서 왼쪽으로 뻗은 막대
+    if not free_end:
+        d.rectangle([118, 20, 122, 280], fill="black")     # 막대 끝에 닿는 세로벽
+    return img
+
+
+def test_bar_leaving_the_counter_end_with_a_free_end_is_an_island():
+    img = _with_bar()
+    walls = drop_counter_lines(find_walls(img), find_counters(img, find_walls(img), MMPX))
+    flags = counter_runs(walls, find_counters(img, find_walls(img), MMPX))
+    islands = [w for w, f in zip(walls, flags) if f]
+    assert len(islands) == 1 and islands[0].horiz and abs(islands[0].pos - 201) <= 1 and islands[0].a <= 125
+
+
+def test_wall_behind_the_counter_and_a_bar_closed_by_a_wall_stay_walls():
+    img = _with_bar(free_end=False)
+    cs = find_counters(img, find_walls(img), MMPX)
+    walls = drop_counter_lines(find_walls(img), cs)
+    assert not any(counter_runs(walls, cs))
+    img = _with_bar()
+    cs = find_counters(img, find_walls(img), MMPX)
+    walls = drop_counter_lines(find_walls(img), cs)
+    back = [f for w, f in zip(walls, counter_runs(walls, cs)) if not w.horiz and abs(w.pos - 200) <= 1]
+    assert back and not any(back)
+
+
+def test_island_wall_is_waist_high_in_3d():
+    from worker.plan_room import PlanRead, PlanWall, room_from_plan
+    walls = [PlanWall(x1=0, y1=0, x2=5000, y2=0), PlanWall(x1=5000, y1=0, x2=5000, y2=4000),
+             PlanWall(x1=5000, y1=4000, x2=0, y2=4000), PlanWall(x1=0, y1=4000, x2=0, y2=0),
+             PlanWall(x1=1500, y1=2000, x2=4000, y2=2000, exterior=False, counter=True)]
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True))
+    low = [w for w in room.walls if w.scanned.height_m < 2]
+    assert len(low) == 1 and abs(low[0].scanned.height_m - COUNTER_H_M) < 1e-9 and 0.8 <= COUNTER_H_M <= 0.95
