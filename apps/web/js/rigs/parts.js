@@ -16,6 +16,7 @@ const FIXED = {
   door_upper_left: "왼쪽 위 문", door_upper_right: "오른쪽 위 문", door_lower_left: "왼쪽 아래 문", door_lower_right: "오른쪽 아래 문",
   door_magic_left: "왼쪽 매직스페이스", door_magic_right: "오른쪽 매직스페이스",
   DoorHinge: "문 (아래로 열림)", OvenDoorHinge: "문 (아래로 열림)", Rack_lower: "아래 래크", Rack_upper: "위 래크", Rack_cutlery: "수저 래크", tray_lower: "아래 트레이",
+  OvenTray: "트레이",
 };
 const WORD = { freezer: "냉동", veg: "채소", produce: "채소", fresh: "신선", storage: "보관", convertible: "변온", ice: "얼음", middle: "가운데" };
 const SIDE = { left: "왼쪽", right: "오른쪽" };
@@ -36,6 +37,18 @@ export function partLabel(id) {
   // 위칸의 아래 서랍처럼 위·아래가 둘이면 앞은 칸, 뒤는 자리
   const lv = levels.length === 2 ? [`${LEVEL[levels[0]]}칸`, LEVEL[levels[1]]] : levels.map((t) => LEVEL[t]);
   return [side && SIDE[side], ...lv, ...words, noun, num].filter(Boolean).join(" ");
+}
+
+// 서랍 모양은 전달본마다 다르다: 냉장고·식기세척기는 drawers, 김치냉장고는 nodes의 translation(앞으로 빼는 서랍),
+// 광파오븐은 tray(문이 min_door_deg 넘게 열려야 나오는 트레이). 바깥 서랍에 붙은 P606 tray는 모양이 달라 여기서 잡지 않는다
+function drawerSpecs(spec) {
+  const out = { ...(spec?.drawers || {}) };
+  for (const [id, n] of Object.entries(spec?.nodes || {})) if (n.kind === "translation" && !out[id]) out[id] = n;
+  const t = spec?.tray, door = Object.keys(spec?.hinges || {});
+  if (t?.node && t.min_door_deg != null && door.length === 1 && !out[t.node]) {
+    out[t.node] = { parent_door: door[0], minimum_door_open_deg: t.min_door_deg, official_travel_mm: null };
+  }
+  return out;
 }
 
 /** rig 사양 → 조작할 부위 목록. 문 먼저, 그다음 서랍 (사양에 적힌 순서) */
@@ -62,7 +75,7 @@ export function rigParts(spec) {
     const lv = /_upper_/.test(`${id}_`) ? "upper" : "lower", sd = /_left(_|$)/.test(id) ? "left" : "right";
     return [`door_${lv}_${sd}`, `door_${sd}`].find((k) => hinges[k]) || null;
   };
-  const drawers = Object.entries(spec?.drawers || {}).map(([id, d]) => {
+  const drawers = Object.entries(drawerSpecs(spec)).map(([id, d]) => {
     const door = doorOf(id, d);
     const needDeg = door ? Number(d.minimum_door_open_deg ?? spec.rack_unlock_deg ?? 0) : 0;
     const off = d.official_travel_mm ?? null;

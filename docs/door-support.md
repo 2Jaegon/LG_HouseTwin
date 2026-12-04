@@ -10,10 +10,10 @@
 
 | 구분 | 모델 수 | 뜻 |
 |---|---:|---|
-| 웹 개폐 확인 | 52 | rigs/<SKU>.json(경첩·서랍) + 웹 컨트롤러(handoff.js) 있음. 편집기에 놓고 문마다 열고 닫아 봤다 (`tests/e2e/door_all.js`) |
+| 웹 개폐 확인 | 86 | rigs/<SKU>.json(경첩·서랍) + 웹 컨트롤러(handoff.js) 있음. 편집기에 놓고 문마다 열고 닫아 봤다 (`tests/e2e/door_all.js`) |
 | 애니메이션 재연결 | 0 | GLB 안에 열림 클립이 있어 문 부위에 잇기만 하면 된다 |
-| GLB 재내보내기 필요 | 180 | 문짝 이름의 노드는 있는데 경첩 원점·축·각도가 없다. 노드 이름만 본 것이라 문짝만 떨어져 있는지는 원본으로 확인 |
-| 자료 부족 | 79 | 문이 몸통과 한 덩어리(또는 문짝 노드를 못 찾음). 문을 뗀 원본과 경첩 자료가 있어야 한다 |
+| GLB 재내보내기 필요 | 171 | 문짝 이름의 노드는 있는데 경첩 원점·축·각도가 없다. 노드 이름만 본 것이라 문짝만 떨어져 있는지는 원본으로 확인 |
+| 자료 부족 | 61 | 문이 몸통과 한 덩어리(또는 문짝 노드를 못 찾음). 문을 뗀 원본과 경첩 자료가 있어야 한다 |
 | 해당 없음 | 118 | 문 없는 제품군 |
 
 카탈로그에는 있지만 3D 모델이 아직 없는 제품은 이 표에 없다 (3D 모델이 오면 다시 만든다).
@@ -72,6 +72,11 @@
 | 냉동고 | Y326GG7 | GLB 재내보내기 필요 | `Y326-b41-63bd9f.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Y326GG7.json(최대 각도, 공식 값이면 출처) |
 | 냉동고 | Y326GQ3 | GLB 재내보내기 필요 | `Y326-b41-63bd9f.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Y326GQ3.json(최대 각도, 공식 값이면 출처) |
 | 냉동고 | Y326GQ7 | GLB 재내보내기 필요 | `Y326-b41-63bd9f.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Y326GQ7.json(최대 각도, 공식 값이면 출처) |
+| 김치냉장고 | K135LW123 | 웹 개폐 확인 | `K135LW123-interactive-4bc427.glb` | rigs/K135LW123.json | — |
+| 김치냉장고 | K220S111 | 웹 개폐 확인 | `K220S111-interactive-619933.glb` | rigs/K220S111.json | — |
+| 김치냉장고 | K225MB131 | 웹 개폐 확인 | `K225MB131-interactive-9c4745.glb` | rigs/K225MB131.json | — |
+| 김치냉장고 | Z135MEE123 | 웹 개폐 확인 | `Z135MEE123-interactive-703858.glb` | rigs/Z135MEE123.json | — |
+| 김치냉장고 | Z225MEE151 | 웹 개폐 확인 | `Z225MEE151-interactive-acb2a8.glb` | rigs/Z225MEE151.json | — |
 | 김치냉장고 | Z321GC3CS | GLB 재내보내기 필요 | `Z321-b40-24e995.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Z321GC3CS.json(최대 각도, 공식 값이면 출처) |
 | 김치냉장고 | Z321SG3CS | GLB 재내보내기 필요 | `Z321-b40-24e995.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Z321SG3CS.json(최대 각도, 공식 값이면 출처) |
 | 김치냉장고 | Z323MEF | GLB 재내보내기 필요 | `Z323MEF-reuse-r1-779380.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Z323MEF.json(최대 각도, 공식 값이면 출처) |
@@ -83,34 +88,35 @@
 | 김치냉장고 | Z326GG7 | GLB 재내보내기 필요 | `Z326-b41-a67c93.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Z326GG7.json(최대 각도, 공식 값이면 출처) |
 | 김치냉장고 | Z326GQ3 | GLB 재내보내기 필요 | `Z326-b41-a67c93.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Z326GQ3.json(최대 각도, 공식 값이면 출처) |
 | 김치냉장고 | Z326GQ7 | GLB 재내보내기 필요 | `Z326-b41-a67c93.glb` | door_0 | 문 노드 door_0의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/Z326GQ7.json(최대 각도, 공식 값이면 출처) |
-| 김치냉장고 | Z330MEEF11 | 자료 부족 | `Z330-b38-9b0608.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z330MEEF11.json |
+| 김치냉장고 | Z330MEEF11 | 웹 개폐 확인 | `Z330MEEF11-interactive-d96f13.glb` | rigs/Z330MEEF11.json | — |
 | 김치냉장고 | Z330MQQF21 | 자료 부족 | `Z330-b38-9b0608.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z330MQQF21.json |
 | 김치냉장고 | Z330MRRF21 | 자료 부족 | `Z330-b38-9b0608.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z330MRRF21.json |
 | 김치냉장고 | Z334SGS171 | 자료 부족 | `Z334-b39-23b888.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z334SGS171.json |
-| 김치냉장고 | Z386GBB221 | 자료 부족 | `Z386-b35-52ce76.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386GBB221.json |
-| 김치냉장고 | Z386GBB281 | 자료 부족 | `Z386-team-r1-81e399.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386GBB281.json |
-| 김치냉장고 | Z386GQQ261 | 자료 부족 | `Z386-b35-52ce76.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386GQQ261.json |
+| 김치냉장고 | Z386GBB221 | 웹 개폐 확인 | `Z386GBB221-interactive-cfe0b2.glb` | rigs/Z386GBB221.json | — |
+| 김치냉장고 | Z386GBB281 | 웹 개폐 확인 | `Z386GBB281-interactive-98bc25.glb` | rigs/Z386GBB281.json | — |
+| 김치냉장고 | Z386GQQ261 | 웹 개폐 확인 | `Z386GQQ261-interactive-493e1f.glb` | rigs/Z386GQQ261.json | — |
 | 김치냉장고 | Z386GQQ281 | 자료 부족 | `Z386-team-r1-81e399.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386GQQ281.json |
 | 김치냉장고 | Z386MEE221 | 자료 부족 | `Z386-team-r1-81e399.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386MEE221.json |
-| 김치냉장고 | Z386MEE241 | 자료 부족 | `Z386-b35-52ce76.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386MEE241.json |
-| 김치냉장고 | Z386MQQ221 | 자료 부족 | `Z386-b35-52ce76.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386MQQ221.json |
-| 김치냉장고 | Z386SLL261 | 자료 부족 | `Z386-b35-52ce76.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386SLL261.json |
-| 김치냉장고 | Z386SLL281 | 자료 부족 | `Z386-team-r1-81e399.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386SLL281.json |
-| 김치냉장고 | Z386SVV261 | 자료 부족 | `Z386-b35-52ce76.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386SVV261.json |
-| 김치냉장고 | Z386SVV281 | 자료 부족 | `Z386-team-r1-81e399.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z386SVV281.json |
+| 김치냉장고 | Z386MEE241 | 웹 개폐 확인 | `Z386MEE241-interactive-93a60d.glb` | rigs/Z386MEE241.json | — |
+| 김치냉장고 | Z386MQQ221 | 웹 개폐 확인 | `Z386MQQ221-interactive-c550dc.glb` | rigs/Z386MQQ221.json | — |
+| 김치냉장고 | Z386SLL261 | 웹 개폐 확인 | `Z386SLL261-interactive-19f5d8.glb` | rigs/Z386SLL261.json | — |
+| 김치냉장고 | Z386SLL281 | 웹 개폐 확인 | `Z386SLL281-interactive-ff086a.glb` | rigs/Z386SLL281.json | — |
+| 김치냉장고 | Z386SVV261 | 웹 개폐 확인 | `Z386SVV261-interactive-08d730.glb` | rigs/Z386SVV261.json | — |
+| 김치냉장고 | Z386SVV281 | 웹 개폐 확인 | `Z386SVV281-interactive-d223f8.glb` | rigs/Z386SVV281.json | — |
 | 김치냉장고 | Z484GAG172S | 자료 부족 | `Z484-team-r1-c534f3.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GAG172S.json |
 | 김치냉장고 | Z484GBB123 | 자료 부족 | `Z484-b35-57735b.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GBB123.json |
 | 김치냉장고 | Z484GBB152 | 자료 부족 | `Z484-b35-57735b.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GBB152.json |
-| 김치냉장고 | Z484GBB172 | 자료 부족 | `Z484-team-r1-c534f3.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GBB172.json |
-| 김치냉장고 | Z484GBB173 | 자료 부족 | `Z484-b35-57735b.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GBB173.json |
+| 김치냉장고 | Z484GBB172 | 웹 개폐 확인 | `Z484GBB172-interactive-cf2cc9.glb` | rigs/Z484GBB172.json | — |
+| 김치냉장고 | Z484GBB173 | 웹 개폐 확인 | `Z484GBB173-interactive-4b3b06.glb` | rigs/Z484GBB173.json | — |
 | 김치냉장고 | Z484GGA172S | 자료 부족 | `Z484-team-r1-c534f3.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GGA172S.json |
 | 김치냉장고 | Z484GGG172S | 자료 부족 | `Z484-team-r1-c534f3.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GGG172S.json |
 | 김치냉장고 | Z484GQQ123S | 자료 부족 | `Z484-b35-57735b.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GQQ123S.json |
 | 김치냉장고 | Z484GQQ172S | 자료 부족 | `Z484-team-r1-c534f3.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484GQQ172S.json |
 | 김치냉장고 | Z484SVV123S | 자료 부족 | `Z484-b35-57735b.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z484SVV123S.json |
+| 김치냉장고 | Z490MPSF11 | 웹 개폐 확인 | `Z490MPSF11-interactive-b13fbb.glb` | rigs/Z490MPSF11.json | — |
 | 김치냉장고 | Z495GBB212 | 자료 부족 | `Z495-b37-31bc04.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z495GBB212.json |
-| 김치냉장고 | Z495GBB261 | 자료 부족 | `Z495-b37-31bc04.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z495GBB261.json |
-| 김치냉장고 | Z495GBB271 | 자료 부족 | `Z495-b37-31bc04.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z495GBB271.json |
+| 김치냉장고 | Z495GBB261 | 웹 개폐 확인 | `Z495GBB261-interactive-cdc1ed.glb` | rigs/Z495GBB261.json | — |
+| 김치냉장고 | Z495GBB271 | 웹 개폐 확인 | `Z495GBB271-interactive-e6db9c.glb` | rigs/Z495GBB271.json | — |
 | 김치냉장고 | Z495GQQ251 | 자료 부족 | `Z495-b37-31bc04.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z495GQQ251.json |
 | 김치냉장고 | Z495MQQ212 | 자료 부족 | `Z495-b37-31bc04.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z495MQQ212.json |
 | 김치냉장고 | Z495MQQ261 | 자료 부족 | `Z495-b37-31bc04.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/Z495MQQ261.json |
@@ -139,21 +145,22 @@
 | 전자레인지 | MWJ23EI | GLB 재내보내기 필요 | `MWJ23I-batch07-d042ef.glb` | DoorBody | 문 노드 DoorBody의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MWJ23EI.json(최대 각도, 공식 값이면 출처) |
 | 전자레인지 | MWJ23PI | GLB 재내보내기 필요 | `MWJ23I-batch07-d042ef.glb` | DoorBody | 문 노드 DoorBody의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MWJ23PI.json(최대 각도, 공식 값이면 출처) |
 | 전자레인지 | MWJ25E | GLB 재내보내기 필요 | `MWJ25-batch08-325b15.glb` | DoorBody | 문 노드 DoorBody의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MWJ25E.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | ML39BW | 자료 부족 | `ML39-Classic-b34-ad45fa.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/ML39BW.json |
+| 오븐 | ML39BW | 웹 개폐 확인 | `ML39BW-fd6e71.glb` | rigs/ML39BW.json | — |
 | 오븐 | MLJ28ERN | 자료 부족 | `MLJ28-b34-429a60.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/MLJ28ERN.json |
-| 오븐 | MLJ32ERS | GLB 재내보내기 필요 | `MLJ32ERS-reuse-r1-b244f5.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ32ERS.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ32EWSO | GLB 재내보내기 필요 | `MLJ32-b34-086fb3.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ32EWSO.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ32HRS | GLB 재내보내기 필요 | `MLJ32ERS-reuse-r1-b244f5.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ32HRS.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ32HWS | GLB 재내보내기 필요 | `MLJ32ERS-reuse-r1-b244f5.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ32HWS.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ32MRS | GLB 재내보내기 필요 | `MLJ32ERS-reuse-r1-b244f5.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ32MRS.json(최대 각도, 공식 값이면 출처) |
+| 오븐 | MLJ32ERS | 웹 개폐 확인 | `MLJ32ERS-7f02c9.glb` | rigs/MLJ32ERS.json | — |
+| 오븐 | MLJ32EWSO | 웹 개폐 확인 | `MLJ32EWSO-918404.glb` | rigs/MLJ32EWSO.json | — |
+| 오븐 | MLJ32HRS | 웹 개폐 확인 | `MLJ32HRS-8720f4.glb` | rigs/MLJ32HRS.json | — |
+| 오븐 | MLJ32HWS | 웹 개폐 확인 | `MLJ32HWS-efd990.glb` | rigs/MLJ32HWS.json | — |
+| 오븐 | MLJ32MRS | 웹 개폐 확인 | `MLJ32MRS-2258ab.glb` | rigs/MLJ32MRS.json | — |
 | 오븐 | MLJ32PRS | GLB 재내보내기 필요 | `MLJ32ERS-reuse-r1-b244f5.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ32PRS.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ39ER | GLB 재내보내기 필요 | `MLJ39ER-reuse-r1-b96727.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ39ER.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ39EW | 자료 부족 | `MLJ39-c2f00c.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/MLJ39EW.json |
-| 오븐 | MLJ39EWO | 자료 부족 | `ML39-Classic-b34-ad45fa.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/MLJ39EWO.json |
-| 오븐 | MLJ39HW | GLB 재내보내기 필요 | `MLJ39-HW-b34-fa4c27.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ39HW.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ39KR | GLB 재내보내기 필요 | `MLJ39ER-reuse-r1-b96727.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ39KR.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ39PR | GLB 재내보내기 필요 | `MLJ39ER-reuse-r1-b96727.glb` | door_0_lower_panel | 문 노드 door_0_lower_panel의 경첩 원점·회전축을 맞춰 다시 내보낸 GLB + rigs/MLJ39PR.json(최대 각도, 공식 값이면 출처) |
-| 오븐 | MLJ39WW | 자료 부족 | `ML39-Classic-b34-ad45fa.glb` | 없음 | 문짝을 몸통에서 떼어 낸 원본 모델(.blend 등) + 경첩 위치·여는 각도 자료 → GLB·rigs/MLJ39WW.json |
+| 오븐 | MLJ32PWSO | 웹 개폐 확인 | `MLJ32PWSO-22b4de.glb` | rigs/MLJ32PWSO.json | — |
+| 오븐 | MLJ39ER | 웹 개폐 확인 | `MLJ39ER-7a0c3e.glb` | rigs/MLJ39ER.json | — |
+| 오븐 | MLJ39EW | 웹 개폐 확인 | `MLJ39EW-13441d.glb` | rigs/MLJ39EW.json | — |
+| 오븐 | MLJ39EWO | 웹 개폐 확인 | `MLJ39EWO-dfef5c.glb` | rigs/MLJ39EWO.json | — |
+| 오븐 | MLJ39HW | 웹 개폐 확인 | `MLJ39HW-90adf2.glb` | rigs/MLJ39HW.json | — |
+| 오븐 | MLJ39KR | 웹 개폐 확인 | `MLJ39KR-21795f.glb` | rigs/MLJ39KR.json | — |
+| 오븐 | MLJ39PR | 웹 개폐 확인 | `MLJ39PR-50887c.glb` | rigs/MLJ39PR.json | — |
+| 오븐 | MLJ39WW | 웹 개폐 확인 | `MLJ39WW-cfc5f6.glb` | rigs/MLJ39WW.json | — |
 | 냉장고 | B053S14 | 웹 개폐 확인 | `B053S14-interactive-a48cb3.glb` | rigs/B053S14.json | — |
 | 냉장고 | B053W14 | 웹 개폐 확인 | `B053W14-interactive-a86b14.glb` | rigs/B053W14.json | — |
 | 냉장고 | B103S14 | 웹 개폐 확인 | `B103S14-interactive-a443a0.glb` | rigs/B103S14.json | — |

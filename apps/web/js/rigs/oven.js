@@ -22,6 +22,15 @@ export function createOvenController(root, spec) {
     if (!animate) snap();
     return goal.door;
   }
+  // 트레이 하나만 빼기(0~1): 문이 min_door_deg 넘게 열려 있어야 한다. 넣기(0)는 언제나 된다
+  function setDrawer(id, f, { animate = false } = {}) {
+    if (!tray || id !== t.node) throw new Error(`없는 트레이: ${id}`);
+    const v = clamp(f, 0, 1);
+    if (v > 0 && goal.door < t.min_door_deg) throw new Error("문을 먼저 내려 주세요");
+    goal.tray = v;
+    if (!animate) snap();
+    return v;
+  }
   // '문 열어 보기': 문을 끝까지 내리고 트레이를 뺀다
   function openAll({ animate = false } = {}) { goal.door = max; goal.tray = tray ? 1 : 0; if (!animate) snap(); }
   function closeAll({ animate = false } = {}) { goal.door = 0; goal.tray = 0; if (!animate) snap(); }
@@ -35,5 +44,5 @@ export function createOvenController(root, spec) {
   }
   function dispose() { Object.assign(goal, { door: 0, tray: 0 }); snap(); }
   apply();
-  return { setDoor, openAll, closeAll, update, snapshot: () => ({ door_deg: now.door, tray: now.tray }), dispose };
+  return { setDoor, setDrawer, openAll, closeAll, update, snapshot: () => ({ door_deg: now.door, tray: now.tray }), dispose };
 }
