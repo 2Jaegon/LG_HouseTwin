@@ -33,6 +33,9 @@ TREAD_GAP = 0.4      # 디딤판 사이는 디딤판 길이의 이만큼보다 �
 TREAD_STEP = 3.0     # 그리고 벽 두께의 이만큼보다 가깝다 (디딤판 250~300 mm, 방 사이 벽은 1 m 넘게 떨어진다)
 TREAD_SPAN = 0.4     # 가운데 난간으로 반쯤 끊긴 디딤판도 같은 계단으로 본다
 CENTER_JUMP_PX = 1.0
+THICK_JUMP = 2.5     # 한 띠 안에서 두께가 이 배 넘게 바뀌면 다른 것으로 나눈다 (벽 ↔ 문짝 선)
+SOLID_RUN = 0.7      # 벽 두께의 이만큼 이어 칠해져 있으면 벽이 이어진 곳
+MIN_OPEN_PX = 2      # 끊긴 자리 안에서 벽 띠 가운데가 이만큼 넘게 비어야 열린 자리다
 SKEW_MAX = 5.0       # 스캔·사진 도면이 이만큼(도)까지 기울어도 바로 세운다
 SKEW_PX = 800        # 기울기는 이만큼(긴 변 px)으로 줄인 그림에서 잰다
 SKEW_MIN = 0.05      # 이보다 덜 기울었으면 그대로 둔다  # 한 띠 안에서 중심이 이만큼 넘게 바뀌면 다른 벽으로 나눈다
@@ -119,9 +122,10 @@ def _bands(m: np.ndarray, horiz: bool) -> list[PxWall]:
         for j in range(len(cols) + 1):
             c = cols[j] if j < len(cols) else None
             if start is not None:
-                ref = np.median([x[0] for x in cols[start:j] if x])
-                if c is None or abs(c[0] - ref) > CENTER_JUMP_PX:
-                    seg = [x for x in cols[start:j] if x]
+                seg = [x for x in cols[start:j] if x]
+                ref, ref_t = np.median([x[0] for x in seg]), np.median([x[1] for x in seg])
+                # 두께가 확 바뀌어도 나눈다: 벽 가운데를 지나는 문짝 선(1 px)이 벽에 붙으면 벽까지 가는 선이 된다
+                if c is None or abs(c[0] - ref) > CENTER_JUMP_PX or not ref_t / THICK_JUMP <= c[1] <= ref_t * THICK_JUMP:
                     out.append(PxWall(horiz, float(np.median([x[0] for x in seg])), float(c0 + start), float(c0 + j),
                                       float(np.median([x[1] for x in seg]))))
                     start = None
@@ -147,6 +151,43 @@ def _glazed(m: np.ndarray, w: PxWall, a: float, b: float) -> bool:
     return cols.shape[1] > 0 and cols.any(axis=0).mean() >= GLAZED_COVER
 
 
+def solid_cols(m: np.ndarray, w: PxWall, a: float, b: float) -> np.ndarray:
+    """[a, b]의 열마다 벽이 그대로 칠해져 있는지: 벽 띠 자리(앞뒤 1.5 px 여유)에 벽 두께의 SOLID_RUN만큼 이어 칠한 곳이 있다.
+    벽 띠는 상판·가구가 붙으면 1~2 px씩 흔들린다. 창 선은 1 px짜리 여러 줄이라 이어 칠한 곳이 짧다"""
+    r0, r1 = int(np.floor(w.pos - w.thick / 2 - 1.5)), int(np.ceil(w.pos + w.thick / 2 + 1.5))
+    sub = m[max(r0, 0):r1 + 1, int(np.ceil(a)):int(b)]
+    if sub.size == 0:
+        return np.zeros(sub.shape[1], dtype=bool)
+    cur = np.zeros(sub.shape[1], dtype=np.int32)
+    best = cur.copy()
+    for row in sub:
+        cur = (cur + 1) * row
+        best = np.maximum(best, cur)
+    return best >= max(2.0, SOLID_RUN * w.thick)
+
+
+def _open_parts(m: np.ndarray, w: PxWall, a: float, b: float) -> list[tuple[float, float, bool]]:
+    """끊긴 자리 [a, b] 중 정말 열린 곳들 (시작, 끝, 창 선이 있는지).
+
+    벽에 붙은 주방 상판처럼 띠가 굵어졌다 줄었다 하면 가운데 자리가 흔들려 조각이 나뉘지만, 벽 띠 가운데가
+    그대로 칠해져 있으면 벽은 이어져 있다. 창살 선처럼 벽 두께보다 짧게 칠해진 곳은 열린 자리로 잇는다."""
+    c0 = int(np.ceil(a))
+    solid = solid_cols(m, w, a, b)
+    if len(solid) == 0:
+        return [(a, b, _glazed(m, w, a, b))]
+    s, e = _runs(solid)
+    for x, y in zip(s, e):
+        if y - x <= max(3, w.thick):
+            solid[x:y] = False
+    out = []
+    s, e = _runs(~solid)
+    for x, y in zip(s.tolist(), e.tolist()):
+        ga, gb = (a if x == 0 else c0 + x), (b if y == len(solid) else c0 + y)
+        if gb - ga >= MIN_OPEN_PX:
+            out.append((ga, gb, _glazed(m, w, ga, gb)))
+    return out
+
+
 def _join(segs: list[PxWall], span: float, m: np.ndarray) -> list[PxWall]:
     """같은 줄에서 끊긴 조각을 잇는다. 겹치면 합치고, 벌어진 자리는 gaps로 남긴다"""
     out: list[PxWall] = []
@@ -162,7 +203,7 @@ def _join(segs: list[PxWall], span: float, m: np.ndarray) -> list[PxWall]:
             out.append(PxWall(s.horiz, s.pos, s.a, s.b, s.thick, list(s.gaps)))
             continue
         if s.a > prev.b:
-            prev.gaps.append((prev.b, s.a, _glazed(m, prev, prev.b, s.a)))
+            prev.gaps += _open_parts(m, prev, prev.b, s.a)
         w0, w1 = prev.length, s.length
         prev.pos = (prev.pos * w0 + s.pos * w1) / (w0 + w1)
         prev.thick = (prev.thick * w0 + s.thick * w1) / (w0 + w1)

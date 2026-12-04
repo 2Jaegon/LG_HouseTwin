@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import mimetypes
 import os
+import secrets
 import time
 from collections import defaultdict, deque
 from functools import lru_cache
@@ -52,6 +53,14 @@ if cors_origins():
         allow_headers=["content-type", "authorization"],
         max_age=600,
     )
+
+
+@app.middleware("http")
+async def _no_sniff(request, call_next):
+    # 올린 파일을 브라우저가 내용으로 짐작해 다른 종류(HTML 등)로 열지 않게
+    resp = await call_next(request)
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    return resp
 
 
 @app.exception_handler(NotFound)
@@ -481,8 +490,16 @@ def delete_project(pid: str, t: Optional[str] = None, u: Optional[dict] = ME_OPT
 
 
 @app.get("/api/projects/{pid}")
-def get_project(pid: str, s: Service = S):
-    return s.project_view(pid)
+def get_project(pid: str, t: Optional[str] = None, u: Optional[dict] = ME_OPT, s: Service = S):
+    """고객 링크 토큰은 이미 이 집에 들어올 수 있는 사람(링크를 가진 사람, 주인, 승인된 기사, 관리자)에게만 보인다.
+    집 번호는 p_001, p_002…로 이어져서, 아무에게나 보이면 남의 집을 가져가거나 지울 수 있다.
+    승인된 기사는 기사 화면 목록(/api/projects)에서 이미 모든 집의 링크를 보므로 여기서도 같게 둔다."""
+    p = s.project_view(pid)
+    has_link = bool(t) and secrets.compare_digest(str(t), str(p.get("share_token") or ""))
+    mine = is_approved_tech(u) or (bool(u) and u["user_id"] in (p.get("owner_id"), p.get("technician_id")))
+    if not (has_link or mine):
+        p = {k: v for k, v in p.items() if k not in ("share_token", "customer_url")}
+    return p
 
 
 @app.get("/api/projects/{pid}/version")
@@ -497,8 +514,10 @@ def get_room(pid: str, s: Service = S):
 
 
 @app.put("/api/projects/{pid}/walls/{wid}/measured")
-def set_measured(pid: str, wid: str, body: MeasureIn, s: Service = S):
-    return s.set_measurement(pid, wid, body.length_m, body.height_m, body.depth_m, body.by, confirm=body.confirm)
+def set_measured(pid: str, wid: str, body: MeasureIn, u: Optional[dict] = ME_OPT, s: Service = S):
+    # '기사 실측'은 승인된 기사만 적을 수 있다 (기사 실측은 판정 여유를 더 좁게 쓴다)
+    by = body.by if body.by != "technician" or is_approved_tech(u) else "customer"  # 관리자도 포함
+    return s.set_measurement(pid, wid, body.length_m, body.height_m, body.depth_m, by, confirm=body.confirm)
 
 
 @app.delete("/api/projects/{pid}/walls/{wid}/measured")
@@ -1662,8 +1681,8 @@ def install_check(pid: str, s: Service = S):
 @app.post("/api/projects/{pid}/floorplan", status_code=201)
 async def upload_floorplan(pid: str, file: UploadFile = File(...), s: Service = S):
     data = await file.read()
-    if len(data) > MAX_UPLOAD:
-        raise HTTPException(413, "파일이 너무 큽니다")
+    if len(data) > MAX_PLAN_UPLOAD:
+        raise HTTPException(413, "도면 파일이 너무 커요. 20MB 아래로 올려 주세요")
     s.set_floorplan(pid, data, file.filename or "floorplan.png")
     return await run_in_threadpool(s.apply_floorplan, pid)  # 스캔한 집이면 도면 치수로 벽 길이를 맞춘다
 

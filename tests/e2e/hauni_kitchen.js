@@ -26,8 +26,12 @@ const A = "G646GBB341", B = "G646GBB031";
     (await fetch(u, { method: m, headers: { "Content-Type": "application/json" }, body: b ? JSON.stringify(b) : undefined })).json(), [url, body, method]);
   const shot = async (n) => { if (SHOT) await page.screenshot({ path: path.join(SHOT, `${n}.png`) }); };
 
-  // 집을 하나 만들고 첫 화면으로 돌아온다
+  // 집을 하나 만들고 첫 화면으로 돌아온다. '최근에 만든 집'은 로그인한 사람 것만 보이니 고객으로 로그인한다
+  const auth = await (await fetch(BASE + "/api/auth/signup", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: `hauni${Date.now()}@example.com`, password: "pass-word-1", name: "지예", role: "customer" }) })).json();
   await page.goto(BASE + "/#/");
+  await page.evaluate((a) => localStorage.setItem("lgb.auth", JSON.stringify(a)), auth);
+  await page.reload();
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
