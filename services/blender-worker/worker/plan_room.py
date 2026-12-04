@@ -16,6 +16,7 @@ from pydantic.json_schema import SkipJsonSchema
 from core.models import Opening, Room, ScannedDims, Wall
 
 from worker.plan_dims import DimChain, fit_axis, plan_knots
+from worker.joints import split_at_joints
 from worker.plan_spaces import apply_spaces
 from worker.tidy import tidy_openings
 
@@ -219,7 +220,9 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = Room(source="floorplan_image", walls=out, openings=openings, objects=[])
     room = apply_spaces(room, plan.spaces, x0, y0, BALCONY)
     # 벽이 가로지르는 문, 서로 겹친 문처럼 있을 수 없는 자리는 바로잡는다
-    return tidy_openings(room)
+    room = tidy_openings(room)
+    # 벽이 만나는 자리마다 나눠 벽 한 장 길이 = 도면 치수 한 칸
+    return split_at_joints(room)
 
 
 def corrections(scan: Room, plan: Room) -> dict[str, float]:

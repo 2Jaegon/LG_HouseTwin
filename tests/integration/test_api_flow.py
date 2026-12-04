@@ -233,11 +233,12 @@ def test_plan_finds_where_the_scan_is_and_fixes_that_part(client):
     assert fp["place"]["found"] and fp["place"]["auto"] and fp["applied"]["by"] == "plan"
     assert fp["place"]["fit"] > 0.9
     walls = client.get(f"/api/projects/{pid}/room").json()["walls"]
-    # 3D 구조는 도면 집 전체 (벽 5개, 도면 치수 그대로). 자세한 건 test_plan_structure.py
-    assert len(walls) == 5
+    # 3D 구조는 도면 집 전체 (도면 치수 그대로). 가운데 벽이 닿는 위·아래 바깥 벽은 거기서 나뉘어 7장.
+    # 자세한 건 test_plan_structure.py
+    assert len(walls) == 7
     # 화면에 그릴 것
     view = client.get(f"/api/projects/{pid}/floorplan/place").json()
-    assert len(view["scan"]) == 4 and len(view["plan"]["walls"]) == 5 and view["place"]["found"]
+    assert len(view["scan"]) == 4 and len(view["plan"]["walls"]) == 7 and view["place"]["found"]
 
 
 def test_person_can_move_the_scan_on_the_plan(client):

@@ -50,8 +50,8 @@ def test_matched_plan_builds_the_whole_house_and_keeps_scanned_furniture(client)
     fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
     assert fp["place"]["found"] and fp["applied"]["by"] == "plan"
     after = _room(client, pid)
-    # 벽은 도면 집 전체 (바깥 4 + 가운데 칸막이 1), 바닥도 집 전체 (약 9.3 × 3.8)
-    assert len(after["walls"]) == 5
+    # 벽은 도면 집 전체 (바깥 4 + 가운데 칸막이 1, 칸막이가 닿는 위·아래 바깥벽은 거기서 나뉘어 7장), 바닥도 집 전체 (약 9.3 × 3.8)
+    assert len(after["walls"]) == 7
     assert _floor_area(after) == pytest.approx((5.28 + 3.95 + 0.1) * 3.8, rel=0.03)
     assert _floor_area(after) > _floor_area(before) * 1.6
     # 스캔 밖 방의 창도 생긴다
@@ -88,10 +88,11 @@ def test_plan_without_dimensions_takes_its_size_from_the_scan(client):
     fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
     assert fp["place"]["found"], fp
     after = _room(client, pid)
-    assert len(after["walls"]) == 5
-    # 스캔 방(5.2 m)을 덮는 바깥벽 길이는 도면 그대로의 1.1배가 아니라 스캔 크기 (집 전체 9.3 m 남짓)
-    longest = max(math.dist(w["start"], w["end"]) for w in after["walls"])
-    assert longest == pytest.approx(9.33, abs=0.25)
+    assert len(after["walls"]) == 7
+    # 집 크기는 도면 그대로의 1.1배가 아니라 스캔 크기 (집 전체 9.3 × 3.8 m 남짓, 대각선 10.1 m)
+    ends = [p for w in after["walls"] for p in (w["start"], w["end"])]
+    span = max(math.dist(a, b) for a in ends for b in ends)
+    assert span == pytest.approx(math.hypot(9.33, 3.8), abs=0.27)
 
 
 def test_plan_and_scan_almost_the_same_asks_nothing(client):
