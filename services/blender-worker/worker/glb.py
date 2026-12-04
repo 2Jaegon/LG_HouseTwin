@@ -13,7 +13,7 @@ from typing import Iterable
 
 from core.models import Room
 
-from .outline import floor_outline, is_rectangle
+from .outline import floor_outline
 
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
@@ -51,8 +51,8 @@ def _area(r) -> float:
 
 
 def _square_box(r) -> bool:
-    """축에 맞춘 네모: 바닥 상자 그대로 깔아도 되는 모양"""
-    return is_rectangle(r) and all(abs(a[0] - b[0]) < 1e-3 or abs(a[1] - b[1]) < 1e-3 for a, b in zip(r, list(r[1:]) + [r[0]]))
+    """축에 맞춘 네모: 바닥 상자 그대로 깔아도 되는 모양 (모서리 넷. 기둥 자리처럼 작게 들어간 곳이 있으면 아니다)"""
+    return len(r) == 4 and all(abs(a[0] - b[0]) < 1e-3 or abs(a[1] - b[1]) < 1e-3 for a, b in zip(r, list(r[1:]) + [r[0]]))
 
 
 def floor_rings(room: Room) -> list[list[tuple[float, float]]]:

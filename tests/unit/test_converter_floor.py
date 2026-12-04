@@ -62,7 +62,7 @@ def test_no_floor_prim_means_no_floor(tmp_path):
 def test_real_scan_floor_is_the_eight_corner_room():
     r = convert_usdz(config.ROOT / "data" / "samples" / "ugscan_2026-11-18.usdz")
     assert len(r.floor) == 8
-    assert (-5.857, -6.732) in [tuple(p) for p in r.floor]
+    assert (-5.6371, -6.9172) in [tuple(p) for p in r.floor]  # 벽 방향에 맞춰 1.846° 돌린 뒤 (원래 -5.857, -6.732)
 
 
 def test_open_walls_floor_uses_the_scan_floor(tmp_path):
