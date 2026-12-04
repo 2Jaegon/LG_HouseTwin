@@ -1,8 +1,9 @@
 // 화면: 내 집 스캔(첫 화면), 방문 스캔 신청, 기사 화면
-import { $app, cleanup, esc, mm, api, apiUrl, post, put, toast, guard, localHomes, forgetHome, sampleHome, rememberSample, currentUser, homeThumb } from "./core.js";
+import { $app, cleanup, esc, mm, api, apiUrl, post, put, toast, guard, localHomes, forgetHome, sampleHome, rememberSample, currentUser, homeThumb, onAuth } from "./core.js";
 import { makeViewer } from "./viewer.js";
 import { planView } from "./plan.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
+import { openLogin } from "./account.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
 // 골라지지 않거나 걸러진다. 그래서 그림 전체(image/*)를 받고, 올리기 전에 서버가 받는 확장자로 맞춘다.
@@ -156,15 +157,18 @@ export async function selfScan() {
     } finally { b.disabled = false; b.classList.remove("busy"); }
   })));
 
-  // ---- 최근에 만든 집: 내 계정의 집과 이 브라우저에서 만든 집만 ----
+  // ---- 최근에 만든 집: 로그인한 사람의 집만 (고객마다 따로인 목록이라 로그아웃하면 보이지 않는다) ----
   const box = document.getElementById("projects");
   const tokens = Object.fromEntries(localHomes().map((h) => [h.pid, h.token]));
-  const [mine, local] = await Promise.all([
-    currentUser() ? api("/api/me/projects").catch(() => []) : [],
-    Promise.all(localHomes().map((h) => api(`/api/projects/${h.pid}`).catch(() => { forgetHome(h.pid); return null; }))),
-  ]);
-  const seen = new Set();
-  const homes = [...local.filter(Boolean), ...mine.slice().reverse()].filter((p) => !seen.has(p.project_id) && seen.add(p.project_id)).slice(0, 8);
+  const offAuth = onAuth(() => { if (box.isConnected) selfScan(); else offAuth(); }); // 로그인·로그아웃하면 목록을 다시 그린다
+  if (!currentUser()) {
+    document.getElementById("hauniStart").hidden = true;
+    box.innerHTML = `<li class="muted">로그인하면 내가 만든 집이 여기에 보여요. <button type="button" class="link" id="recentLogin">로그인</button></li>`;
+    document.getElementById("recentLogin").onclick = () => openLogin({ reason: "로그인하면 내가 만든 집을 다시 열 수 있어요." });
+    return;
+  }
+  const mine = await api("/api/me/projects").catch(() => []);
+  const homes = mine.slice().reverse().slice(0, 8);
   // 하우니로 시작: 카드마다 붙이지 않고 버튼 하나. 집이 하나면 바로 열고, 여럿이면 고르게 한다
   const sec = box.closest(".recent"), hb = document.getElementById("hauniStart"), note = document.getElementById("pickNote");
   const homeUrl = (p, hauni) => `#/c/${p.project_id}?t=${encodeURIComponent(p.share_token)}${hauni ? "&start=hauni" : ""}`;

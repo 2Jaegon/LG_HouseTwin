@@ -30,7 +30,7 @@ def env(tmp_path):
     c = TestClient(main.app)
 
     def home(name="mid"):
-        return svc.create_project_from_plan(b"x", f"{name}.png", name=name, reader=lambda *a, plan=SPACES[name]: plan)["project_id"]
+        return svc.create_project_from_plan(b"\x89PNG\r\n\x1a\n", f"{name}.png", name=name, reader=lambda *a, plan=SPACES[name]: plan)["project_id"]
     yield c, home, svc
     main.app.dependency_overrides.clear()
 
