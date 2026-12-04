@@ -20,7 +20,8 @@ def room():
 
 def test_counts_match_prim_tree(room):
     assert len(room.walls) == 8
-    assert Counter(o.type for o in room.openings) == {"window": 4, "door": 1}
+    # 트인 곳 2개는 요소가 아니라 벽 메시 구멍에서 읽는다 (높은 창 자리, 문 옆 트인 곳)
+    assert Counter(o.type for o in room.openings) == {"window": 4, "door": 1, "opening": 2}
     assert Counter(o.category for o in room.objects) == {"chair": 18, "table": 10, "storage": 1}
 
 

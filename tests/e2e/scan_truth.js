@@ -80,7 +80,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
       const back = []; // 의자·소파 등받이 (모델 부품 이름 back)
       groups.forEach((g) => g.traverse((m) => { if (m.isMesh && m.userData.name === "back") back.push(m); }));
       const c = [o.position[0], o.position[2]];
-      objects.push({ id: o.object_id, cat: o.category, w: o.bbox_m.w, d: o.bbox_m.d, h: o.bbox_m.h,
+      objects.push({ id: o.object_id, cat: o.category, w: o.bbox_m.w, d: o.bbox_m.d, h: o.bbox_m.h, y0: o.position[1] - o.bbox_m.h / 2,
         s: meshes.length ? span(meshes, c, u, f) : null, back: back.length ? span(back, c, u, f) : null });
     }
     // 바닥: 깐 바닥 면 넓이 = 바닥 모양(glb outline·outlines) 넓이, 바닥 모양이 스캔 바닥을 다 덮는지
@@ -120,9 +120,12 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     if (!o.s) { check(`${o.id}(${o.cat}) 3D 가구가 있다`, false); continue; }
     const cu = (o.s.u[0] + o.s.u[1]) / 2, cf = (o.s.n[0] + o.s.n[1]) / 2;
     const W = o.s.u[1] - o.s.u[0], D = o.s.n[1] - o.s.n[0], H = o.s.y[1] - o.s.y[0];
-    check(`${o.id}(${o.cat}) 자리·크기`, Math.abs(cu) < TOL && Math.abs(cf) < TOL && Math.abs(W - o.w) < TOL && Math.abs(D - o.d) < TOL
-      && Math.abs(o.s.y[0]) < TOL && Math.abs(H - o.h) < TOL,
-    `가운데 ${cu.toFixed(3)},${cf.toFixed(3)} 폭 ${W.toFixed(3)}/${o.w} 깊이 ${D.toFixed(3)}/${o.d} 높이 ${o.s.y[0].toFixed(3)}~${o.s.y[1].toFixed(3)}/${o.h}`);
+    // 스캔 상자 밖으로 나오는 부품: 싱크 수전(위), 오븐 문 손잡이(앞 5 cm까지). 몸통 아래·옆은 스캔 그대로
+    const tallOk = o.cat === "sink" ? H >= o.h - TOL : Math.abs(H - o.h) < TOL;
+    const deepOk = o.cat === "oven" ? D >= o.d - TOL && D - o.d < 0.05 && cf >= -TOL : Math.abs(D - o.d) < TOL && Math.abs(cf) < TOL;
+    check(`${o.id}(${o.cat}) 자리·크기`, Math.abs(cu) < TOL && Math.abs(W - o.w) < TOL && deepOk
+      && Math.abs(o.s.y[0] - o.y0) < TOL && tallOk,
+    `가운데 ${cu.toFixed(3)},${cf.toFixed(3)} 폭 ${W.toFixed(3)}/${o.w} 깊이 ${D.toFixed(3)}/${o.d} 높이 ${o.s.y[0].toFixed(3)}~${o.s.y[1].toFixed(3)}/${o.y0.toFixed(3)}+${o.h}`);
     if (o.back) check(`${o.id}(${o.cat}) 등받이가 뒤`, (o.back.n[0] + o.back.n[1]) / 2 < 0, ((o.back.n[0] + o.back.n[1]) / 2).toFixed(3));
   }
   const f = res.floor, scanRings = res.room.floors || (res.room.floor ? [res.room.floor] : []);

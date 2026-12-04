@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 REAL = main.config.ROOT / "data" / "samples" / "ugscan_2026-11-18.usdz"
 FRIDGE = "G646GBB341"
-X0 = 1200  # 이 벽 왼쪽 끝에는 문(약 150~1,060 mm)이 있다. 장은 문 옆에서부터 놓는다
+X0 = 2400  # 이 벽 왼쪽 끝에는 문(약 150~1,060 mm)과 그 옆 트인 곳(약 1,110~2,330 mm)이 있다. 장은 그 옆에서부터 놓는다
 
 
 @pytest.fixture
