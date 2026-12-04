@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v172"; // 스캔 바닥 여러 장·뚫린 통로·천장 밑 틈. v171: 카메라 쪽 벽 다시 흐리게(서서히, 30% 밑으로는 안 비침)
+const VERSION = "lgb-shell-v173"; // 스캔: 얇은 레인지는 쿡탑 판으로. v172: 스캔 바닥 여러 장·뚫린 통로·천장 밑 틈
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

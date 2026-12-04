@@ -164,9 +164,11 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
     if (!cat) continue;
     // 허리 높이 수납장은 주방 하부장이다: 상판 있는 하부장 모델로 그린다
     const look = lookOf(cat, box.scale.y);
-    furnitureTemplate(look).then((t) => {
+    // 스캔 레인지가 몇 cm 두께면 상판에 얹힌 쿡탑이다: 서 있는 레인지 모델을 눌러 담지 않고 검은 유리판으로
+    const flat = cat === "stove" && box.scale.y < COOKTOP_MAX_M;
+    (flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
       if (!t || !isCurrent()) return;
-      const fitted = fitFurniture(t.scene, t.ref, box.scale);
+      const fitted = t.cooktop ? cooktop(box.scale) : fitFurniture(t.scene, t.ref, box.scale);
       fitted.position.set(box.position.x, box.position.y - box.scale.y / 2, box.position.z);
       fitted.quaternion.copy(box.quaternion);
       tintFurniture(fitted, look, colorOf(box.name), partColorsOf(box.name));
@@ -177,6 +179,19 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
       (box.parent || model).add(fitted);
     });
   }
+}
+
+const COOKTOP_MAX_M = 0.2;
+let cooktopMat = null;
+function cooktop(size) {
+  cooktopMat ||= new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: 0.22, metalness: 0.1 });
+  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), cooktopMat);
+  m.scale.copy(size);
+  m.position.y = size.y / 2;
+  m.castShadow = m.receiveShadow = true;
+  m.userData.shared = true;
+  g.add(m);
+  return g;
 }
 
 // ---------- 방 다듬기 ----------

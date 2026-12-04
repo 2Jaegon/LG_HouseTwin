@@ -284,9 +284,100 @@ def convert_stage(stage: Usd.Stage) -> Room:
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
     objects = [o if o.object_id in known else guessed[o.object_id] for o in objects]
-    return tidy_openings(Room(walls=walls, openings=openings, objects=objects,
-                              labels=_sections(stage, scale, up), floor=floors[0] if floors else None,
-                              floors=floors or None))
+    labels = _sections(stage, scale, up)
+    walls = drop_open_walls(walls, openings, floors, labels)
+    return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=labels,
+                                        floor=floors[0] if floors else None, floors=floors or None)))
+
+
+# ---------- 트인 곳에 세운 벽, 비스듬한 스캔 ----------
+OPEN_SIDE_M = 0.3   # 벽 양옆으로 이만큼 떨어진 두 점이 같은 바닥 안이면 바닥이 벽을 가로지른다
+OPEN_END_M = 0.35   # 벽 두 끝이 바닥 테두리에 이만큼 가까우면 벽이 바닥을 둘로 가른다
+OPEN_MIN_M = 1.0    # 이보다 짧은 벽은 보지 않는다
+SQUARE_MIN_DEG = 0.05  # 이보다 덜 돌아간 스캔은 그대로
+
+
+def _inside(p, ring) -> bool:
+    x, y, hit = p[0], p[1], False
+    for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            hit = not hit
+    return hit
+
+
+def _to_edge(p, ring) -> float:
+    p, best = np.asarray(p, float), math.inf
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        t = float(np.clip((p - a) @ (b - a) / max((b - a) @ (b - a), 1e-12), 0, 1))
+        best = min(best, float(np.linalg.norm(p - (a + t * (b - a)))))
+    return best
+
+
+def drop_open_walls(walls: list[Wall], openings: list[Opening], floors, labels: list[RoomLabel]) -> list[Wall]:
+    """RoomPlan이 트인 공간의 구역(거실·주방·식당) 경계에 세운 벽을 뺀다.
+
+    바닥 하나가 벽 양쪽을 다 덮고, 벽이 그 바닥을 둘로 가르고, 벽에 문·창이 없고, 양쪽 구역 이름이 다르면
+    걸어서 넘어간 트인 곳이다 (막힌 벽이면 바닥이 이어질 수 없다). 구역 이름이 없으면 알 수 없으니 둔다.
+    """
+    if not floors or len(labels) < 2:
+        return walls
+    used = {o.wall_id for o in openings}
+    keep = []
+    for w in walls:
+        a, b = np.array(w.start, float), np.array(w.end, float)
+        L = float(np.linalg.norm(b - a))
+        if w.wall_id in used or L < OPEN_MIN_M:
+            keep.append(w)
+            continue
+        u = (b - a) / L
+        n, m = np.array([-u[1], u[0]]), (a + b) / 2
+        ring = next((r for r in floors if _inside(m + n * OPEN_SIDE_M, r) and _inside(m - n * OPEN_SIDE_M, r)), None)
+        if ring is None or max(_to_edge(a, ring), _to_edge(b, ring)) > OPEN_END_M:
+            keep.append(w)
+            continue
+        sides: dict[bool, set[str]] = {True: set(), False: set()}
+        for lb in labels:
+            if _inside(lb.at, ring):
+                sides[bool((np.array(lb.at) - a) @ n > 0)].add(lb.text)
+        if not (sides[True] and sides[False] and sides[True].isdisjoint(sides[False])):
+            keep.append(w)
+    return keep
+
+
+def square_up(room: Room) -> Room:
+    """스캔 좌표는 폰을 든 방향대로 아무 각도로나 돌아가 있다: 벽 방향(길이로 가중, 90° 주기)에 맞춰 집 전체를 돌린다"""
+    c = s = 0.0
+    for w in room.walls:
+        dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
+        L, t = math.hypot(dx, dy), math.atan2(dy, dx)
+        c, s = c + L * math.cos(4 * t), s + L * math.sin(4 * t)
+    if c == s == 0.0:
+        return room
+    phi = -math.atan2(s, c) / 4
+    if abs(math.degrees(phi)) < SQUARE_MIN_DEG:
+        return room
+    cp, sp = math.cos(phi), math.sin(phi)
+
+    def rot(p):
+        return (_r(p[0] * cp - p[1] * sp), _r(p[0] * sp + p[1] * cp))
+
+    def ring(r):
+        return [rot(p) for p in r] if r else r
+
+    def place(o):
+        x, z = rot((o.position[0], o.position[2]))
+        yaw = o.yaw_rad + phi
+        return o.model_copy(update={"position": (x, o.position[1], z), "yaw_rad": _r(math.atan2(math.sin(yaw), math.cos(yaw)))})
+
+    return room.model_copy(update={
+        "walls": [w.model_copy(update={"start": rot(w.start), "end": rot(w.end)}) for w in room.walls],
+        "objects": [place(o) for o in room.objects],
+        "labels": [lb.model_copy(update={"at": rot(lb.at)}) for lb in room.labels],
+        "floor": ring(room.floor),
+        "floors": [ring(r) for r in room.floors] if room.floors else room.floors,
+        "turned_deg": _r(math.degrees(phi), 3),
+    })
 
 
 def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:
