@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_doors import balcony, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_doors import balcony, door_swing, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanWall
 from worker.plan_ticks import PxChain, find_chains, house_box
@@ -365,7 +365,11 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
                 kind = "window" if exterior or width < SLIDING_MIN_MM else "sliding_door"
             else:
                 kind = "door"
-            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width))
+            how = door_swing(ink, w, g0, g1, (sx + sy) / 2) if kind == "door" else None
+            swing = {}
+            if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
+                swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
+            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, **swing))
     xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
     outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)
     for i in outer:

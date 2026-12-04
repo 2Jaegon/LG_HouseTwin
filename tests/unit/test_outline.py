@@ -51,3 +51,10 @@ def test_two_rooms_joined_by_one_wall_fall_back_to_the_rectangle():
     a = [((0, 0), (3, 0)), ((3, 0), (3, 3)), ((3, 3), (0, 3)), ((0, 3), (0, 0))]
     b = [((6, 0), (9, 0)), ((9, 0), (9, 3)), ((9, 3), (6, 3)), ((6, 3), (6, 0))]
     assert floor_outline(walls(*a, *b, ((3, 1.5), (6, 1.5)))) is None
+
+
+def test_walls_that_cross_and_stick_out_still_close_the_outline():
+    # 도면 벽은 모서리에서 조금씩 튀어나와 서로 지난다
+    out = floor_outline(walls(((-0.3, 0), (8.3, 0)), ((8, -0.3), (8, 5.3)), ((8.3, 5), (-0.3, 5)), ((0, 5.3), (0, -0.3)),
+                              ((4, -0.3), (4, 5.3))))
+    assert out is not None and abs(area(out) - 40) < 1e-6 and is_rectangle(out)

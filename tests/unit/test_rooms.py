@@ -73,3 +73,23 @@ def _inside(p, poly):
         if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
             c = not c
     return c
+
+
+def test_crossing_walls_split_rooms_where_they_cross():
+    # 도면에서 읽은 벽은 방 여러 개를 지나 길게 이어져서 서로 + 자로 지난다 (끝이 다른 벽에 닿지 않는다)
+    rooms, _ = find_rooms(walls(*BOX, ((4, -0.2), (4, 5.2)), ((-0.2, 2), (8.2, 2))))
+    assert sorted(round(r["area_m2"]) for r in rooms) == [8, 8, 12, 12]
+
+
+def test_names_written_on_the_plan_win_over_guesses():
+    rooms, _ = find_rooms(walls(*BOX, ((3, 0), (3, 5))))  # 왼쪽 3×5, 오른쪽 5×5
+    labels = [W(text="침실", at=(1.5, 2.5)), W(text="거실", at=(6, 1)), W(text="주방 및 식당", at=(6, 4))]
+    named = {round(r["area_m2"]): r["name"] for r in name_rooms(rooms, [], labels)}
+    assert named == {15: "침실", 25: "거실·주방 및 식당"}
+
+
+def test_same_plan_name_gets_numbers_and_unlabelled_room_stays_plain():
+    rooms, _ = find_rooms(walls(*BOX, ((3, 0), (3, 5)), ((6, 0), (6, 5))))
+    labels = [W(text="침실", at=(1, 1)), W(text="침실", at=(4, 1))]
+    named = sorted(r["name"] for r in name_rooms(rooms, [], labels))
+    assert named == ["방", "침실 1", "침실 2"]

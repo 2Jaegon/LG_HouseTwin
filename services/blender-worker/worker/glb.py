@@ -72,7 +72,8 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         cx, cz = w.start[0] + dx / L * u, w.start[1] + dz / L * u
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
-                      "color": colors.get(o.type, colors["opening"])})
+                      "color": colors.get(o.type, colors["opening"]),
+                      **({"extras": {"hinge": o.hinge, "swing": o.swing}} if o.hinge and o.swing else {})})
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
@@ -144,7 +145,7 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
         nodes.append({"name": b["name"], "mesh": len(meshes) - 1, "translation": [float(c) for c in b["center"]],
                       "rotation": _quat_y(b["yaw"]), "scale": [max(float(s), 1e-4) for s in b["size"]],
                       "extras": {"kind": b["kind"], **({"category": b["category"]} if b.get("category") else {}),
-                                 **({"outline": b["outline"]} if b.get("outline") else {})}})
+                                 **({"outline": b["outline"]} if b.get("outline") else {}), **b.get("extras", {})}})
     gltf = {
         "asset": {"version": "2.0", "generator": "lg-ax-builtin glb fallback"},
         "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,

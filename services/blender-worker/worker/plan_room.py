@@ -16,6 +16,7 @@ from pydantic.json_schema import SkipJsonSchema
 from core.models import Opening, Room, ScannedDims, Wall
 
 from worker.plan_dims import DimChain, fit_axis, plan_knots
+from worker.plan_spaces import apply_spaces
 from worker.tidy import tidy_openings
 
 log = logging.getLogger(__name__)
@@ -54,6 +55,16 @@ class PlanOpening(BaseModel):
     wall: int = Field(description="walls 목록에서 몇 번째 벽인지 (0부터)")
     offset_mm: float = Field(description="그 벽의 (x1, y1)에서 문·창이 시작하는 곳까지")
     width_mm: float
+    # 문 경첩이 벽의 어느 끝인지(both = 양개문), 벽 (x1, y1)→(x2, y2)를 따라 서서 어느 쪽으로 열리는지. 그림에서 코드가 찾는다
+    hinge: SkipJsonSchema[Literal["start", "end", "both"] | None] = None
+    swing: SkipJsonSchema[Literal["left", "right"] | None] = None
+
+
+class PlanSpace(BaseModel):
+    """도면 칸 하나에 적힌 방 이름(들). x_mm·y_mm = 그 칸 안의 한 점 (벽과 같은 좌표)"""
+    names: list[str] = Field(default_factory=list)
+    x_mm: float
+    y_mm: float
 
 
 class PlanRead(BaseModel):
@@ -69,6 +80,7 @@ class PlanRead(BaseModel):
     exact: SkipJsonSchema[bool] = False
     notes: SkipJsonSchema[list[str]] = Field(default_factory=list)  # 치수가 서로 안 맞는 곳 같은 안내
     dim_values: SkipJsonSchema[dict[str, list[list[float]]]] = Field(default_factory=dict)  # AI가 읽은 치수 숫자
+    spaces: SkipJsonSchema[list[PlanSpace]] = Field(default_factory=list)  # 칸마다 방 이름 (worker/plan_spaces.py)
 
 
 def _straighten(w: PlanWall) -> PlanWall:
@@ -201,10 +213,13 @@ def room_from_plan(plan: PlanRead) -> Room:
         kind = "door" if o.type == "door" else "window"
         dims = {"door": DOOR, "sliding_door": SLIDING, "balcony_window": BALCONY}.get(o.type, WINDOW)
         count[kind] += 1
+        swing = {"hinge": o.hinge, "swing": o.swing} if kind == "door" and o.hinge and o.swing else {}
         openings.append(Opening(opening_id=f"{'d' if kind == 'door' else 'win'}{count[kind]}", type=kind, wall_id=wall_id,
-                                offset_m=round(offset, 3), width_m=round(width, 3), **dims))
+                                offset_m=round(offset, 3), width_m=round(width, 3), **dims, **swing))
+    room = Room(source="floorplan_image", walls=out, openings=openings, objects=[])
+    room = apply_spaces(room, plan.spaces, x0, y0, BALCONY)
     # 벽이 가로지르는 문, 서로 겹친 문처럼 있을 수 없는 자리는 바로잡는다
-    return tidy_openings(Room(source="floorplan_image", walls=out, openings=openings, objects=[]))
+    return tidy_openings(room)
 
 
 def corrections(scan: Room, plan: Room) -> dict[str, float]:

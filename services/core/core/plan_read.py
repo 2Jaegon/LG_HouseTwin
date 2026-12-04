@@ -14,7 +14,7 @@ from collections import OrderedDict
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from worker.plan_room import PlanRead, better_reading
+from worker.plan_room import PlanRead, PlanSpace, better_reading
 
 from .ai_style import MODEL, OPENAI_MODEL, openai_extra, pick_provider
 
@@ -98,6 +98,26 @@ class RowNums(BaseModel):
 
 class RowRead(BaseModel):
     rows: list[RowNums] = Field(default_factory=list)
+
+
+SPACE_SYSTEM = """집 평면도에서 방 하나씩 잘라 낸 그림들이다. 그림마다 빨간 테두리 안이 그 칸이다(칸 밖은 흐리게 했다).
+그림 번호마다 빨간 테두리 안에 적힌 방 이름을 옮겨 적는다. 그림 하나에 한 줄씩, 모든 그림을 적는다.
+
+- names: 빨간 테두리 안에 적힌 방 이름 글자를 적힌 그대로 (예: 침실, 거실, 주방 및 식당, 드레스룸, 발코니, 현관).
+  한 칸에 이름이 둘 이상 적혀 있으면 다 적는다. 흐린 칸 밖 글자는 적지 않는다.
+- 글자가 없으면 그려진 것으로 알 수 있을 때만 적는다 (변기·욕조·세면대 → 욕실, 계단 → 계단실, X 친 네모 → 엘리베이터).
+  모르면 비운다. 숫자 치수, 면적은 적지 않는다."""
+SPACE_ASK = "그림마다 빨간 테두리 안에 적힌 방 이름을 옮겨 적어 주세요. n은 그림 번호입니다."
+CROP_MIN_SIDE = 320
+
+
+class SpaceCell(BaseModel):
+    n: int
+    names: list[str] = Field(default_factory=list)
+
+
+class SpaceRead(BaseModel):
+    cells: list[SpaceCell] = Field(default_factory=list)
 
 
 class PlanReadError(Exception):
@@ -241,6 +261,96 @@ def _fits(img, values, walls):
     return res
 
 
+def _inner_point(poly: list) -> tuple[float, float]:
+    """칸 안에서 벽과 가장 먼 점 (ㄱ자 칸은 무게중심이 칸 밖일 수 있다)"""
+    from worker.rooms import _inside
+
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    edges = list(zip(poly, poly[1:] + poly[:1]))
+
+    def clear(x, y):
+        best = float("inf")
+        for (ax, ay), (bx, by) in edges:
+            dx, dy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy or 1)))
+            best = min(best, ((ax + t * dx - x) ** 2 + (ay + t * dy - y) ** 2) ** 0.5)
+        return best
+
+    n = 24
+    pts = [(min(xs) + (max(xs) - min(xs)) * (i + 0.5) / n, min(ys) + (max(ys) - min(ys)) * (j + 0.5) / n)
+           for i in range(n) for j in range(n)]
+    pts = [p for p in pts if _inside(p, poly)]
+    return max(pts, key=lambda p: clear(*p)) if pts else (sum(xs) / len(xs), sum(ys) / len(ys))
+
+
+def _to_px(knots, mm: float) -> float:
+    """눈금(px ↔ mm)을 거꾸로: mm → 그림 px. 눈금 밖은 가장 가까운 두 눈금으로 늘린다"""
+    ks = sorted({(k.mm, k.px) for k in knots})
+    if len(ks) < 2:
+        return mm
+    i = 1
+    while i < len(ks) - 1 and ks[i][0] < mm:
+        i += 1
+    (m0, p0), (m1, p1) = ks[i - 1], ks[i]
+    return p0 + (mm - m0) * (p1 - p0) / ((m1 - m0) or 1)
+
+
+def space_crops(img, res):
+    """벽으로 닫힌 칸마다 그 칸만 잘라 낸 그림(칸 테두리는 빨갛게, 칸 밖은 흐리게) → (그림 목록, 칸 안의 한 점 m 목록)"""
+    from types import SimpleNamespace
+
+    from PIL import Image, ImageDraw
+
+    from worker.rooms import find_rooms
+
+    walls = [SimpleNamespace(wall_id=f"w{i}", start=(w.x1 / 1000, w.y1 / 1000), end=(w.x2 / 1000, w.y2 / 1000))
+             for i, w in enumerate(res.plan.walls)]
+    cells, _ = find_rooms(walls)
+    k = max(DIM_MIN_SIDE / max(img.size), 1.0)
+    big = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS) if k > 1 else img
+    px = lambda p: (_to_px(res.knots["x"], p[0] * 1000) * k, _to_px(res.knots["y"], p[1] * 1000) * k)  # noqa: E731
+    crops, points = [], []
+    for c in cells:
+        poly = [px(p) for p in c["polygon"]]
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        pad = max(12, round((max(xs) - min(xs) + max(ys) - min(ys)) * 0.08))
+        box = (max(0, round(min(xs)) - pad), max(0, round(min(ys)) - pad),
+               min(big.width, round(max(xs)) + pad), min(big.height, round(max(ys)) + pad))
+        crop = big.crop(box).convert("RGB")
+        mask = Image.new("L", crop.size, 0)
+        ImageDraw.Draw(mask).polygon([(x - box[0], y - box[1]) for x, y in poly], fill=255)
+        crop = Image.composite(crop, Image.blend(crop, Image.new("RGB", crop.size, "white"), 0.7), mask)
+        ImageDraw.Draw(crop).line([(x - box[0], y - box[1]) for x, y in poly + poly[:1]], fill=(220, 0, 0), width=3)
+        if max(crop.size) < CROP_MIN_SIDE:  # 작은 칸은 키워서 글자가 보이게
+            f = CROP_MIN_SIDE / max(crop.size)
+            crop = crop.resize((round(crop.width * f), round(crop.height * f)), Image.LANCZOS)
+        crops.append(crop)
+        points.append(_inner_point(c["polygon"]))
+    return crops, points
+
+
+def _read_spaces(img, res, filename: str, client, provider: str) -> list[PlanSpace]:
+    """벽으로 닫힌 칸마다 잘라 낸 그림을 한 번에 보내 그림마다 적힌 방 이름을 받는다. 어느 칸인지는 코드가 안다."""
+    crops, points = space_crops(img, res)
+    if not crops:
+        return []
+    content: list[dict] = []
+    for i, c in enumerate(crops, 1):
+        content.append({"type": "text", "text": f"그림 {i}"})
+        content.append(_image_parts(_png(c), "image/png", filename, provider)[0])
+    content.append({"type": "text", "text": SPACE_ASK})
+    got = _ask(client, provider, SPACE_SYSTEM, content, schema=SpaceRead)
+    if not isinstance(got, SpaceRead):
+        return []
+    out = []
+    for cell in got.cells:
+        names = [n.strip() for n in cell.names if n.strip()]
+        if 1 <= cell.n <= len(points) and names:
+            x, y = points[cell.n - 1]
+            out.append(PlanSpace(names=names, x_mm=round(x * 1000, 1), y_mm=round(y * 1000, 1)))
+    return out
+
+
 def _from_pixels(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead | None:
     """픽셀 계산이 낯선 그림(3D 조감도 등)에서 터져도 업로드를 실패시키지 않는다: 예전 방식으로 읽는다."""
     try:
@@ -293,7 +403,12 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
         return None
     for n in res.warnings:
         log.warning(n)
-    return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values})
+    spaces: list[PlanSpace] = []
+    try:
+        spaces = _read_spaces(img, res, filename, client, provider)
+    except Exception as e:  # noqa: BLE001 - 방 이름·기호는 덤이다. 못 읽어도 벽은 그대로 쓴다
+        log.warning("도면 방 이름 읽기 실패 (%s): %s", provider, e)
+    return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values, "spaces": spaces})
 
 
 def read_plan(data: bytes, content_type: str, filename: str = "floorplan", client=None, provider: str | None = None) -> PlanRead:

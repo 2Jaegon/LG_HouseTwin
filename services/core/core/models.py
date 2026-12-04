@@ -52,6 +52,9 @@ class Opening(_Strict):
     width_m: float
     height_m: float
     sill_m: float = 0.0  # 바닥에서 개구부 하단까지 (창문)
+    # 문: 경첩이 벽 start·end 어느 쪽인지(both = 양개문), 벽 start→end를 따라 서서 어느 쪽으로 열리는지. 도면에서만 안다
+    hinge: Optional[Literal["start", "end", "both"]] = None
+    swing: Optional[Literal["left", "right"]] = None
 
 
 class BBox(_Strict):
@@ -68,12 +71,19 @@ class RoomObject(_Strict):
     yaw_rad: float = 0.0
 
 
+class RoomLabel(_Strict):
+    """도면에 적힌 방 이름과 그 글자가 있는 칸 안의 한 점 (평면 좌표, m)"""
+    text: str
+    at: Point2
+
+
 class Room(_Strict):
     units: Literal["m"] = "m"
     source: str = "ugscan_roomplan_usdz"
     walls: list[Wall]
     openings: list[Opening] = Field(default_factory=list)
     objects: list[RoomObject] = Field(default_factory=list)
+    labels: list[RoomLabel] = Field(default_factory=list)  # 도면에서 읽은 방 이름 (스캔은 비어 있다)
 
     def wall(self, wall_id: str) -> Wall:
         for w in self.walls:

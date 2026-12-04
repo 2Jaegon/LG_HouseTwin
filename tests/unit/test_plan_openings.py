@@ -85,3 +85,51 @@ def test_balcony_window_is_a_tall_window_in_3d():
                     openings=[PlanOpening(type="balcony_window", wall=0, offset_mm=1000, width_mm=4000)])
     o = room_from_plan(plan).openings[0]
     assert (o.type, o.sill_m, o.height_m) == ("window", 0.1, 2.1)
+
+
+def door_on(plan, axis, at, a):
+    w_ok = (lambda w: abs(w.x1 - at) < 30 and abs(w.x2 - at) < 30) if axis == "x" else (lambda w: abs(w.y1 - at) < 30 and abs(w.y2 - at) < 30)
+    for o in plan.openings:
+        w = plan.walls[o.wall]
+        s = (min(w.y1, w.y2) if axis == "x" else min(w.x1, w.x2)) + o.offset_mm
+        if o.type == "door" and w_ok(w) and abs(s - a) <= TOL:
+            return o
+    raise AssertionError("문 없음")
+
+
+def test_doors_remember_which_side_the_hinge_is_and_which_way_they_open(plan):
+    # 벽은 x·y가 커지는 쪽으로 간다. 왼쪽 = 벽을 따라 서서 왼쪽 (가로벽은 y+, 세로벽은 x-)
+    side = door_on(plan, "x", 5000, 5000)      # 경첩 (5000, 5000), 문짝이 x+ 쪽으로 열린다
+    assert (side.hinge, side.swing) == ("start", "right")
+    top = door_on(plan, "y", 4000, 4100)       # 경첩 (4100, 4000), 문짝이 y+ 쪽으로
+    assert (top.hinge, top.swing) == ("start", "left")
+    assert door_on(plan, "x", 5000, 2000).hinge == "both"
+
+
+def test_door_hinged_at_the_far_end():
+    import numpy as np
+
+    from worker.plan_doors import door_swing
+    from worker.plan_pixels import PxWall
+
+    ink = np.zeros((200, 200), dtype=bool)
+    w = PxWall(horiz=True, pos=100, a=50, b=110, thick=6)
+    for t in np.radians(np.linspace(0, 90, 400)):  # 경첩 = 끝(110, 100), 위쪽(y-)으로 열린다
+        ink[int(round(100 - 60 * np.sin(t))), int(round(110 - 60 * np.cos(t)))] = True
+    assert door_swing(ink, w, 50, 110) == ("end", -1)
+
+
+def test_plan_door_direction_reaches_room_json_and_glb():
+    import json
+
+    from worker.glb import boxes_for_room
+
+    p = PlanRead(readable=True, scale_from="dimensions", exact=True,
+                 walls=[PlanWall(x1=0, y1=0, x2=4000, y2=0), PlanWall(x1=4000, y1=0, x2=4000, y2=3000),
+                        PlanWall(x1=4000, y1=3000, x2=0, y2=3000), PlanWall(x1=0, y1=3000, x2=0, y2=0)],
+                 openings=[PlanOpening(type="door", wall=0, offset_mm=1000, width_mm=900, hinge="end", swing="left")])
+    room = room_from_plan(p)
+    assert (room.openings[0].hinge, room.openings[0].swing) == ("end", "left")
+    box = next(b for b in boxes_for_room(room) if b["kind"] == "door")
+    assert box["extras"] == {"hinge": "end", "swing": "left"}
+    json.dumps(box)

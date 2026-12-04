@@ -58,23 +58,39 @@ def _ring(ink: np.ndarray, w: PxWall, hinges, base: float, side: int, k: float) 
     return float(np.concatenate(got).mean())
 
 
-def arc_score(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None) -> float:
-    """벽 w의 [a, b] 자리 옆에 문이 열리는 호가 있는 정도 (-1~1): 호 위에 선이 있는 비율 - 호 안팎에 있는 비율.
-    외문·양개문, 벽 양쪽 중 가장 잘 맞는 것. mm_per_px를 주면 문이 될 수 없는 폭은 뺀다"""
+def _best_arc(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None):
+    """벽 w의 [a, b] 자리 옆 호 가운데 가장 잘 맞는 것 → (점수, 경첩 "a"·"b"·"both", 열리는 쪽 +1·-1).
+    점수 = 호 위에 선이 있는 비율 - 호 안팎에 있는 비율 (-1~1). 열리는 쪽은 벽 중심선 자리(pos)가 커지는 쪽이 +1"""
     L = b - a
     if L <= 2:
-        return 0.0
-    configs = [((a, 1, L),), ((b, -1, L),), ((a, 1, L / 2), (b, -1, L / 2))]
+        return 0.0, None, 0
+    configs = [("a", ((a, 1, L),)), ("b", ((b, -1, L),)), ("both", ((a, 1, L / 2), (b, -1, L / 2)))]
     if mm_per_px:
-        configs = [c for c in configs if L * mm_per_px <= (SINGLE_MM if len(c) == 1 else DOUBLE_MM)]
-    best = 0.0
+        configs = [c for c in configs if L * mm_per_px <= (SINGLE_MM if len(c[1]) == 1 else DOUBLE_MM)]
+    best = (0.0, None, 0)
     for side in (1, -1):
         for base in (w.pos, w.pos + side * w.thick / 2):  # 호 중심을 벽 가운데에 그리기도, 벽 면에 그리기도 한다
-            for hinges in configs:
+            for hinge, hinges in configs:
                 off = max(_ring(ink, w, hinges, base, side, q) for q in RING)
                 for k in RADII:
-                    best = max(best, _ring(ink, w, hinges, base, side, k) - off)
+                    got = _ring(ink, w, hinges, base, side, k) - off
+                    if got > best[0]:
+                        best = (got, hinge, side)
     return best
+
+
+def arc_score(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None) -> float:
+    """벽 w의 [a, b] 자리 옆에 문이 열리는 호가 있는 정도 (-1~1). 외문·양개문, 벽 양쪽 중 가장 잘 맞는 것.
+    mm_per_px를 주면 문이 될 수 없는 폭은 뺀다"""
+    return _best_arc(ink, w, a, b, mm_per_px)[0]
+
+
+def door_swing(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None) -> tuple[str, int] | None:
+    """문이 어떻게 열리는지: (경첩 "start"(a 쪽)·"end"(b 쪽)·"both"(양개문), 열리는 쪽 +1·-1). 호가 없으면 None"""
+    score, hinge, side = _best_arc(ink, w, a, b, mm_per_px)
+    if score < ARC_HIT or hinge is None:
+        return None
+    return {"a": "start", "b": "end"}.get(hinge, hinge), side
 
 
 def is_door(ink: np.ndarray, w: PxWall, a: float, b: float, mm_per_px: float | None = None) -> bool:

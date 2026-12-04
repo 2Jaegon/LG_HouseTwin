@@ -72,7 +72,7 @@ def test_each_dimension_row_is_read_from_its_own_crop():
     data, truth = draw_plan("c")
     c = Fake(rows=rows_of(data, truth["values"]))
     read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
-    assert c.asked == ["RowRead"]
+    assert c.asked == ["RowRead", "SpaceRead"]
     assert len(images(c.sent[0])) == 8   # 위·아래·왼쪽·오른쪽 두 줄씩, 한 번에
     assert read.exact and read.scale_from == "dimensions"
     room = room_from_plan(read)
@@ -88,7 +88,7 @@ def test_tilted_scan_is_straightened_before_cropping_rows():
     data, truth = draw_plan("c", rotate_deg=1.5)
     c = Fake(rows=rows_of(data, truth["values"]))
     read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
-    assert c.asked == ["RowRead"] and read.exact
+    assert c.asked == ["RowRead", "SpaceRead"] and read.exact
     room = room_from_plan(read)
     xs = [p[0] for w in room.walls for p in (w.start, w.end)]
     assert round(max(xs) - min(xs), 3) == 19.86
@@ -105,7 +105,7 @@ def test_rows_that_do_not_fit_are_asked_again_from_the_whole_picture():
     data, truth = draw_plan("c")
     c = Fake(rows=RowRead(rows=[]), dims=dims_of(truth["values"]))
     read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
-    assert c.asked == ["RowRead", "DimRead"] and read.exact
+    assert c.asked == ["RowRead", "DimRead", "SpaceRead"] and read.exact
     assert max(images(c.sent[1])[0].size) >= 1600   # 도면 전체도 숫자가 보이게 키운다
 
 
@@ -157,6 +157,6 @@ def test_any_error_in_the_picture_way_falls_back_instead_of_failing_the_upload(m
     c = Fake(rows=rows_of(data, truth["values"]) if "find_walls" not in where else None, dims=dims_of(truth["values"]))
     read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
     if "row_crop" in where:  # 줄 잘라 묻기만 안 되면 도면 전체로 숫자를 묻는다
-        assert c.asked == ["DimRead"] and read.exact
+        assert c.asked == ["DimRead", "SpaceRead"] and read.exact
     else:
         assert c.asked[-1] == "PlanRead" and not read.exact
