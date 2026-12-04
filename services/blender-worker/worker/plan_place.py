@@ -41,6 +41,8 @@ OPENING_NEAR_M = 0.35  # 스캔 문·창 점이 도면 문·창에서 이 안이
 OPENING_BONUS_M = 0.03  # 문·창이 다 겹치면 벽이 3 cm 더 잘 맞는 것으로 친다 (벽이 비슷하게 맞을 때만 갈린다, 거리 지도 칸 크기만큼)
 NUDGE_TOP, NUDGES = 4, (-0.3, -0.15, -0.05, 0.0, 0.05, 0.15, 0.3)  # 가장 좋은 몇 곳 둘레를 이만큼씩 비켜 다시 다듬는다
 ICP_ROUNDS = 12
+LABEL_GAIN = 0.5       # 스캔 구역 이름이 다 도면 같은 이름 자리에 떨어지면 벽 길이 절반이 더 올라간 것만큼 쳐 준다 (일부만 맞으면 안 친다)
+LABEL_FOUND_SHARE = 0.4  # 이름이 다 맞는 자리는 벽이 이만큼만 올라가도 찾은 것 (도면이 확장·조리대 오독 등으로 다를 때)
 
 
 @dataclass(frozen=True)
@@ -319,9 +321,51 @@ def _door_share(scan_ops, plan_ops, M, t) -> float:
     return hit / tot if tot else 0.0
 
 
-def place(scan_walls, plan_room, free_scale: bool, scan_openings=None) -> Place:
+def _words(text: str) -> set[str]:
+    return {w for w in text.replace("·", " ").replace("/", " ").replace(",", " ").split() if w not in ("및", "겸")}
+
+
+class _Names:
+    """스캔 구역 이름이 도면의 같은 이름 자리에 떨어지는지. 도면 칸(벽이 둘러싼 방)에 이름이 여럿이면
+    (주방과 거실이 벽 없이 이어진 칸 등) 그 칸에서 가장 가까운 도면 이름이 같아야 맞은 것으로 친다."""
+
+    def __init__(self, plan_room, scan_labels):
+        from .rooms import find_rooms
+        self.items, self.cells = [], []
+        if not scan_labels or not plan_room.labels:
+            return
+        at = np.array([l.at for l in plan_room.labels], float)
+        words = [_words(l.text) for l in plan_room.labels]
+        for c in find_rooms(plan_room.walls)[0]:
+            poly = np.array(c["polygon"], float)
+            idx = np.flatnonzero(_in_poly(at, poly))
+            if len(idx):
+                self.cells.append((poly, at[idx], [words[i] for i in idx]))
+        every = set().union(*words)
+        self.items = [(np.array(l.at, float), _words(l.text)) for l in scan_labels if _words(l.text) & every]  # 도면에 없는 이름은 안 쓴다
+
+    def share(self, M: np.ndarray, ts: np.ndarray) -> np.ndarray:
+        """옮기기 후보 ts (N, 2)마다 스캔 이름이 같은 이름 도면 자리에 떨어진 몫 (N,)"""
+        ts = np.atleast_2d(ts)
+        hit = np.zeros(len(ts))
+        if not self.items:
+            return hit
+        for at, want in self.items:
+            p = at @ M.T + ts
+            for poly, lat, lwords in self.cells:
+                inside = _in_poly(p, poly)
+                if not inside.any():
+                    continue
+                near = np.sqrt(((p[inside][:, None, :] - lat[None]) ** 2).sum(2)).argmin(1)
+                ok = np.array([bool(want & lwords[j]) for j in range(len(lwords))])
+                hit[np.flatnonzero(inside)] += ok[near]
+        return hit / len(self.items)
+
+
+def place(scan_walls, plan_room, free_scale: bool, scan_openings=None, scan_labels=None) -> Place:
     """스캔 벽(스캔 좌표, m)이 도면 집(Room, m)의 어디에 놓이는지. free_scale: 도면 축척을 믿을 수 없을 때.
-    scan_openings: 스캔 문·창. 벽만으로는 똑같이 잘 겹치는 자리(네모난 방을 180° 돌린 것 등)에서 문·창이 도면 문·창과 겹치는 쪽을 고른다."""
+    scan_openings: 스캔 문·창. 벽만으로는 똑같이 잘 겹치는 자리(네모난 방을 180° 돌린 것 등)에서 문·창이 도면 문·창과 겹치는 쪽을 고른다.
+    scan_labels: 스캔 구역 이름(스캔 좌표). 도면이 실제 집과 많이 달라 벽만으로는 엉뚱한 자리가 더 잘 맞을 때 이름 칸으로 가린다."""
     segs = faces(plan_room.walls)
     scan = [w for w in scan_walls if math.dist(w.start, w.end) > 0.2]
     if len(segs) < 2 or len(scan) < 2:
@@ -335,8 +379,10 @@ def place(scan_walls, plan_room, free_scale: bool, scan_openings=None) -> Place:
     base = main - _main_angle(scan_segs)
     scales = FREE_SCALES if free_scale else FIXED_SCALES
 
+    names = _Names(plan_room, scan_labels)
     cands = []  # (점수, 각도, 배율, t)
     corner_fits = []  # (그대로 올라간 몫, 각도, 배율, t)
+    name_fits = []  # 이름이 맞는 자리 가운데 그대로 올라간 몫이 큰 곳
     for m in range(4):
         deg = base + 90 * m
         R = _rot(deg)
@@ -352,6 +398,13 @@ def place(scan_walls, plan_room, free_scale: bool, scan_openings=None) -> Place:
             on = (dist < NEAR_M).mean(1)  # 그대로 올라간 몫: 벽 하나가 크게 다를 때 쓴다
             for i in np.argsort(-on)[:KEEP]:
                 corner_fits.append((float(on[i]), deg, float(k), ts[i]))
+            if names.items:  # 이름이 가장 많이 맞는 자리들 가운데 벽이 가까운 곳 (다듬기 전이라 5 cm 안에 딱 올라가지 않아도)
+                ns = names.share(M, ts)
+                best_ns = ns.max()
+                if best_ns > 0:
+                    idx = np.flatnonzero(ns >= best_ns - 1e-9)
+                    for i in idx[np.argsort(score[idx])[:KEEP]]:
+                        name_fits.append((float(best_ns), float(score[i]), deg, float(k), ts[i]))
             for i in np.argsort(score)[:KEEP]:
                 cands.append((float(score[i]), deg, float(k), ts[i]))
     cands.sort(key=lambda c: c[0])
@@ -389,7 +442,8 @@ def place(scan_walls, plan_room, free_scale: bool, scan_openings=None) -> Place:
                     best = (c, M, tv)
     _, M, t = best
     share = float((_score(field, fine, fdir, M, t) < NEAR_M).mean())
-    if share < FOUND_SHARE:
+    name_share = lambda Mx, tx_: float(names.share(Mx, np.asarray(tx_, float))[0]) if names.items else 0.0
+    if share < FOUND_SHARE or (names.items and name_share(M, t) < 1):
         # 벽 하나가 도면과 크게 다르면(확장·리모델링) 다듬기가 그 벽까지 끌어당겨 다 어긋난다.
         # 그때는 다듬기 전 모서리를 댄 자리를 포함해 가장 많은 벽이 그대로 올라가는 자리를 고른다 (지예, 2026-12-03)
         corner_fits.sort(key=lambda c: -c[0])
@@ -411,10 +465,17 @@ def place(scan_walls, plan_room, free_scale: bool, scan_openings=None) -> Place:
                 v -= INSIDE_COST * float(inside.sum()) * FACE_STEP_M / max(_perimeter(scan_segs), 1e-6)
             if ext_field is not None:
                 v += EXT_BONUS * float((_score(ext_field, fine, fdir, Mx, tx_) < NEAR_M).mean())
-            return v
+            return v + (LABEL_GAIN if name_share(Mx, tx_) >= 1 else 0.0)
 
         gain = share - stretch(M) + extra(M, t)
+        name_fits.sort(key=lambda c: (-c[0], c[1]))
         pool = [(c[1], c[2], c[3]) for c in picked[:NUDGE_TOP]] + [(c[1], c[2], c[3]) for c in corner_fits[:REFINE]]
+        if not free_scale:  # 다듬다 늘어난 자리도 축척 1로 다시 본다
+            pool.append((math.degrees(math.atan2(M[1, 0], M[0, 0])), 1.0, t))
+        for _, _, deg, k0, t0 in name_fits[:KEEP]:  # 이름이 맞는 자리는 넓게 끌어와 다듬은 자리도 본다
+            Mw, tw = _icp(fine, fdir, segs, k0 * _rot(deg), np.asarray(t0, float), fixed_scale=not free_scale)
+            pool.append((math.degrees(math.atan2(Mw[1, 0], Mw[0, 0])), k0, tw))  # 배율은 그대로 (끌어오는 동안 늘어난 것은 버린다)
+            pool.append((deg, k0, t0))
         for deg, k0, t0 in pool:
             M0 = k0 * _rot(deg)
             M1, t1 = _icp_trim(fine, fdir, segs, M0, np.asarray(t0, float))
@@ -423,7 +484,11 @@ def place(scan_walls, plan_room, free_scale: bool, scan_openings=None) -> Place:
                 gx = sh - stretch(Mx) + extra(Mx, tx_)
                 if gx > gain + 1e-9:
                     gain, share, M, t = gx, sh, Mx, tx_
-        found = share >= PARTIAL_SHARE
+        if names.items:  # 이름이 다 맞으면 벽이 덜 겹쳐도 찾은 것, 하나도 안 맞으면 못 찾은 것
+            ns = name_share(M, t)
+            found = ns > 0 and share >= (LABEL_FOUND_SHARE if ns >= 1 else PARTIAL_SHARE)
+        else:
+            found = share >= PARTIAL_SHARE
     else:
         found = True
     k = math.hypot(M[0, 0], M[1, 0])

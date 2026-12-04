@@ -687,7 +687,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             self._unscale_for_plan(pid, p)
         room = self._load_room(pid)
         base = self._scan_base(pid)
-        pl = find_place(base.walls, plan, free_scale=read.scale_from != "dimensions", scan_openings=base.openings)
+        pl = find_place(base.walls, plan, free_scale=read.scale_from != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
         fp = {**fp, "scale_from": read.scale_from, "image": self._plan_image(fp, plan)}
         return self._apply_place(p, fp, room, plan, pl)
 
@@ -881,7 +881,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         plan, room = self._plan_room(pid), self._load_room(pid)
         base = self._scan_base(pid)
         if auto:
-            pl = find_place(base.walls, plan, free_scale=fp.get("scale_from") != "dimensions", scan_openings=base.openings)
+            pl = find_place(base.walls, plan, free_scale=fp.get("scale_from") != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
         else:
             vals = (rot_deg, scale, tx, ty)
             if any(v is None or not math.isfinite(v) for v in vals) or not (0.3 <= scale <= 3):
