@@ -266,3 +266,19 @@ def test_not_a_plan_or_blurry_is_not_asked_again(monkeypatch, reason):
     monkeypatch.delenv("PLAN_AI_TILES", raising=False)
     c = TwoAnswers(PlanRead(readable=False, scale_from="none", reason=reason), box())
     assert read_plan(b"x", "image/png", client=c, provider="openai").readable is False and len(c.calls) == 1
+
+
+# ---- 문·창 가리기: 치수선을 못 찾아 AI가 벽·문·창을 다 읽을 때도 집도면처럼 그린 문·발코니 창을 가린다 ----
+def test_ai_is_told_how_double_doors_and_balcony_windows_look():
+    from core.plan_read import SYSTEM
+    from core.plan_tiles import TILE_SYSTEM
+
+    for text in (SYSTEM, TILE_SYSTEM):
+        assert "balcony_window" in text and "양개문" in text and "호" in text
+    assert "balcony_window" in str(PlanRead.model_json_schema())
+
+
+def test_ai_balcony_window_answer_is_accepted_by_tiles():
+    from worker.plan_merge import TileOpening
+
+    assert TileOpening(type="balcony_window", x1=0, y1=0, x2=10, y2=0).type == "balcony_window"

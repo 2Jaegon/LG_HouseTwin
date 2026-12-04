@@ -40,7 +40,10 @@ SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표
 - 치수도 없고 문도 전혀 보이지 않을 때만 scale_from="none"으로 하고 벽은 비운다.
 
 문과 창
-- door: 여닫이·미닫이 방문과 현관문. window: 벽에 난 창. sliding_door: 거실에서 발코니로 나가는 바닥까지 내려오는 큰 유리문.
+- door: 여닫이·미닫이 방문과 현관문. 열리는 호(부채꼴)가 그려져 있으면 문이다. 양개문(호 두 개가 가운데서 만나는 문)처럼 문짝이 벽 위 가는 선으로 그려져 있어도 창이 아니라 문이다.
+- window: 벽에 난 창 (벽 위 가는 겹줄이나 흰 칸, 호가 없다).
+- sliding_door: 방·거실에서 발코니로 나가는 바닥까지 내려오는 큰 유리문.
+- balcony_window: 발코니 바깥쪽 벽에 난 큰 창. 방과 발코니 사이 벽에 창이 있고 그 바깥 발코니 벽에도 창이 있으면 바깥쪽 창이 balcony_window다.
 - wall은 그 문·창이 있는 벽이 walls 목록에서 몇 번째인지(0부터), offset_mm는 그 벽의 (x1, y1) 끝에서 문·창이 시작하는 곳까지의 거리다.
 
 평면도가 아니거나 너무 흐려서 벽을 알아볼 수 없으면 readable=false로 하고 reason에 한국어 한 문장으로 이유를 쓴다.
@@ -119,7 +122,7 @@ REVIEW = """두 번째 그림은 방금 이 도면에서 옮겨 적은 결과를
 - 맞는 것은 좌표를 그대로 둔다. 좌표 원점과 크기 기준(scale_from)은 바꾸지 않는다.
 - 벽을 더하거나 빼면 문과 창의 wall 번호를 새 목록 순서에 맞게 다시 매긴다."""
 SKETCH_PX = 1000
-SKETCH_COLORS = {"door": (230, 126, 34), "window": (41, 128, 185), "sliding_door": (41, 128, 185)}
+SKETCH_COLORS = {"door": (230, 126, 34), "window": (41, 128, 185), "sliding_door": (41, 128, 185), "balcony_window": (41, 128, 185)}
 
 
 def plan_sketch(plan: PlanRead) -> bytes:
@@ -345,7 +348,7 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
 
     파일 이름은 보지 않고 내용과 읽는 설정(모델·생각 정도·다시 보기)만 본다. 못 읽은 결과는 남기지 않는다.
     """
-    key = hashlib.sha256(data).hexdigest() + "|px3|" + "|".join(os.getenv(k) or "" for k in (
+    key = hashlib.sha256(data).hexdigest() + "|px4|" + "|".join(os.getenv(k) or "" for k in (
         "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
         "PLAN_PIXELS"))
     if key in READ_CACHE:

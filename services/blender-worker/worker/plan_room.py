@@ -31,6 +31,7 @@ SIZE_RANGE_M = (1.5, 40.0)  # 집 한 변이 이 범위를 벗어나면 축척�
 DOOR = {"height_m": 2.1, "sill_m": 0.0}
 WINDOW = {"height_m": 1.2, "sill_m": 0.9}
 SLIDING = {"height_m": 2.1, "sill_m": 0.0}  # 베란다로 나가는 큰 유리문
+BALCONY = {"height_m": 2.1, "sill_m": 0.1}  # 발코니 바깥 통창: 바닥 0.1 m 위부터 2.2 m까지 (지예 결정 2026-12-04)
 # 스캔 벽을 도면 치수로 맞출 때: 아이폰 LiDAR 오차(1~3 cm)보다 넉넉하되 다른 벽과 헷갈리지 않을 만큼만
 MATCH_M, MATCH_RATIO = 0.08, 0.02
 MIN_MATCH_WALL_M = 1.0
@@ -49,7 +50,7 @@ class PlanWall(BaseModel):
 
 
 class PlanOpening(BaseModel):
-    type: Literal["door", "window", "sliding_door"]
+    type: Literal["door", "window", "sliding_door", "balcony_window"]
     wall: int = Field(description="walls 목록에서 몇 번째 벽인지 (0부터)")
     offset_mm: float = Field(description="그 벽의 (x1, y1)에서 문·창이 시작하는 곳까지")
     width_mm: float
@@ -198,7 +199,7 @@ def room_from_plan(plan: PlanRead) -> Room:
         width = min(o.width_mm / 1000, lengths[wall_id])
         offset = min(max(o.offset_mm / 1000, 0.0), lengths[wall_id] - width)  # 벽을 넘으면 안으로 밀어 넣는다
         kind = "door" if o.type == "door" else "window"
-        dims = DOOR if o.type == "door" else SLIDING if o.type == "sliding_door" else WINDOW
+        dims = {"door": DOOR, "sliding_door": SLIDING, "balcony_window": BALCONY}.get(o.type, WINDOW)
         count[kind] += 1
         openings.append(Opening(opening_id=f"{'d' if kind == 'door' else 'win'}{count[kind]}", type=kind, wall_id=wall_id,
                                 offset_m=round(offset, 3), width_m=round(width, 3), **dims))
