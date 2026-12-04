@@ -32,6 +32,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(3000);
+  // 새 집이면 '몇 인 가구인가요?'를 먼저 묻는다 (그 창이 떠 있으면 도면 맞추기 창은 닫힌 뒤에 뜬다): 나중에 하기
+  await page.locator(".onb").waitFor({ timeout: 6000 }).catch(() => {});
+  if (await page.locator(".onb").count()) await page.click(".onb >> text=나중에 할게요");
 
   // 도면·실측 창에서 도면 올리기
   // 데스크톱 웹에서는 도면·실측 창이 감춰져 있어 파일 칸에 바로 넣는다 (앱에서는 창에서 올린다)
@@ -50,6 +53,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("도면 문·창도 보인다", (await page.locator(".pf-op").count()) === 2);
   await shot("0-start-open.png");
   await page.click("#pfClose");
+  // 새 집이면 '몇 인 가구인가요?'를 먼저 묻는다: 이 점검과 상관없으니 나중에 하기
+  await page.locator(".onb").waitFor({ timeout: 6000 }).catch(() => {});
+  if (await page.locator(".onb").count()) await page.click(".onb >> text=나중에 할게요");
   await page.waitForSelector("#planFitBtn:not([hidden])");
   check("도구 줄에 '도면 맞추기'가 생긴다", await page.isVisible("#planFitBtn"));
   const say = await page.textContent("#fpBox");

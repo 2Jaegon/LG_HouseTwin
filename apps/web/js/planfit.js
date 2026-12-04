@@ -37,8 +37,8 @@ export function resultSentence(fp) {
   return "스캔한 곳을 도면에서 찾지 못했어요. '도면에 맞추기'에서 자리를 놓아 주세요";
 }
 
-/** 맞추기 화면을 연다. onDone(project): 자리를 저장한 뒤 */
-export async function openPlanFit(pid, onDone) {
+/** 맞추기 화면을 연다. onDone(project): 자리를 저장한 뒤. onClose(saved): 창이 닫힌 뒤 (다음 창을 차례로 열 때) */
+export async function openPlanFit(pid, onDone, { onClose } = {}) {
   if (document.querySelector(".pf")) return null; // 이미 열려 있다
   const view = await api(`/api/projects/${pid}/floorplan/place`);
   const free = view.scale_from !== "dimensions"; // 치수가 적힌 도면은 축척이 맞으니 키우기 손잡이를 감춘다
@@ -188,7 +188,8 @@ export async function openPlanFit(pid, onDone) {
     else if (e.key === "r" || e.key === "R") turn90();
   };
   document.addEventListener("keydown", onKey);
-  const close = () => { ro.disconnect(); document.removeEventListener("keydown", onKey); root.remove(); };
+  let saved = false;
+  const close = () => { ro.disconnect(); document.removeEventListener("keydown", onKey); root.remove(); onClose?.(saved); };
 
   root.querySelector("#pfTurn").onclick = turn90;
   root.querySelector("#pfClose").onclick = close;
@@ -210,6 +211,7 @@ export async function openPlanFit(pid, onDone) {
     try {
       const p = await put(`/api/projects/${pid}/floorplan/place`, { rot_deg: pl.rot_deg, scale: pl.scale, tx: pl.tx, ty: pl.ty });
       toast(resultSentence(p.floorplan));
+      saved = true;
       close();
       onDone?.(p, true);
     } finally { busy(false); }

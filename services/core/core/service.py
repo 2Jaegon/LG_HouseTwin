@@ -580,7 +580,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 raise Invalid(f"{src} 길이와 세 배 넘게 달라요. 고른 벽과 넣은 값을 다시 확인해 주세요")
             if reference.needs_confirm(scan, length_m) and not confirm:
                 pct = round(abs(length_m / scan - 1) * 100)
-                raise Conflict(f"{src} 길이({scan * 1000:,.0f} mm)와 {pct}% 달라요. 이 벽이 맞으면 한 번 더 저장해 주세요. 집 전체를 이 비율로 고쳐요")
+                raise Conflict(f"{src} 길이({scan * 1000:,.0f} mm)와 {pct}% 달라요. 이 벽이 맞으면 '이 벽이 맞아요'를 눌러 주세요. 집 전체를 이 비율로 고쳐요")
         elif old.by in ("floorplan", reference.ESTIMATED_BY):
             # 높이·깊이만 잰 벽: 길이는 여전히 도면·기준 벽에서 온 값이다
             w.measured = old.model_copy(update={"height_m": height_m if height_m is not None else old.height_m,

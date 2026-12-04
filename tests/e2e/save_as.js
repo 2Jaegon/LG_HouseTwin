@@ -38,6 +38,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForFunction(() => document.querySelector(".save-state.live"), null, { timeout: 30000 });
   await page.waitForTimeout(1500);
+  // 새 집이면 '몇 인 가구인가요?'를 먼저 묻는다: 이 점검과 상관없으니 나중에 하기
+  await page.locator(".onb").waitFor({ timeout: 6000 }).catch(() => {});
+  if (await page.locator(".onb").count()) await page.click(".onb >> text=나중에 할게요");
 
   // 처음 저장: 열린 저장본이 없으니 새로 하나
   await page.click("#saveBtn"); await settle();
