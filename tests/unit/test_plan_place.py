@@ -116,3 +116,43 @@ def test_finds_the_room_even_when_one_wall_differs_from_the_plan(gap):
     good = [w for w in range(len(scan)) if w != 1]
     assert off(pl, [scan[i] for i in good], [truth[i] for i in good]) < 0.05
     assert pl.scale == pytest.approx(1.0, abs=0.01)
+
+
+def _home_with_names():
+    """11 × 14 m 집. 왼쪽 6 m 줄: 위 2 m 발코니, 그 아래 주방·거실이 벽 없이 이어진다.
+    주방 조리대를 벽으로 잘못 읽었다 (5, 3) → (5, 6). 오른쪽 5 m 줄은 침실 셋"""
+    from core.models import RoomLabel
+    ws = [((0, 0), (11, 0), .2), ((11, 0), (11, 14), .2), ((11, 14), (0, 14), .2), ((0, 14), (0, 0), .2),
+          ((0, 2), (6, 2), .1), ((6, 0), (6, 14), .1), ((6, 5), (11, 5), .1), ((6, 9.5), (11, 9.5), .1), ((5, 3), (5, 6), .1)]
+    names = [("발코니", (3, 1)), ("주방 및 식당", (3, 4)), ("거실", (3, 10)), ("침실", (8.5, 2.5)), ("침실", (8.5, 7.2)), ("침실", (8.5, 11.7))]
+    return Room(source="floorplan_image", walls=[W(f"w{i}", a, b, t) for i, (a, b, t) in enumerate(ws, 1)],
+                labels=[RoomLabel(text=n, at=p) for n, p in names])
+
+
+def test_scanned_room_names_pick_the_right_spot_when_the_walls_alone_point_elsewhere():
+    # 집도면 + 전집 스캔 (지예, 2026-12-04): 스캔은 주방·거실만, 실제 집은 주방과 거실 사이에 벽이 있다.
+    # 도면은 그 벽이 없고 조리대를 벽으로 읽어서, 벽만 보면 위아래를 뒤집은 자리가 더 잘 맞는다.
+    # 스캔 구역 이름(주방·거실)이 도면 같은 이름 자리에 떨어지는 쪽을 고른다.
+    from core.models import RoomLabel
+    truth = [W("s1", (0.1, 2.05), (0.1, 13.9)), W("s2", (0.1, 13.9), (5.95, 13.9)), W("s3", (5.95, 13.9), (5.95, 2.05)),
+             W("s4", (5.95, 2.05), (0.1, 2.05)), W("s5", (0.1, 6.5), (5.95, 6.5))]
+    c, s = math.cos(math.radians(77)), math.sin(math.radians(77))
+    to_scan = lambda p: (c * p[0] - s * p[1] + 3, s * p[0] + c * p[1] - 4)
+    scan = moved(truth, 77, (3, -4))
+    labels = [RoomLabel(text="주방", at=to_scan((3, 4))), RoomLabel(text="거실", at=to_scan((3, 9)))]
+    pl = place(scan, _home_with_names(), free_scale=False, scan_labels=labels)
+    assert pl.found
+    good = [0, 1, 2, 3]  # 도면에도 있는 벽: 왼쪽, 아래, 오른쪽, 위
+    assert off(pl, [scan[i] for i in good], [truth[i] for i in good]) < 0.05
+    assert pl.scale == pytest.approx(1.0, abs=0.01)
+
+
+def test_names_in_the_wrong_rooms_do_not_count_as_found():
+    # 벽이 그럭저럭 겹쳐도 스캔 구역 이름이 도면의 다른 이름 칸에만 떨어지면 자동으로 놓지 않는다 (사람이 놓는다)
+    from core.models import RoomLabel
+    truth = room_a()
+    scan = moved(truth, 90, (7.3, -2.1))
+    at = (-3 + 7.3, 2 - 2.1)  # 방 A 가운데쯤 (2, 3)을 90° 돌려 옮긴 자리
+    plan = plan_home().model_copy(update={"labels": [RoomLabel(text="침실", at=(2, 3)), RoomLabel(text="욕실", at=(6.5, 1.5))]})
+    assert not place(scan, plan, free_scale=False, scan_labels=[RoomLabel(text="욕실", at=at)]).found
+    assert place(scan, plan, free_scale=False, scan_labels=[RoomLabel(text="침실", at=at)]).found
