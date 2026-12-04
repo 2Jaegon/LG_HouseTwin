@@ -1,7 +1,7 @@
 // '3D로 만들기' 흐름: 누르면 설문이 먼저 뜨고, 설문을 마치면 작업대 그림과 게이지가 보이고, 다 차면 집이 열린다.
 // 설문 답은 집이 생긴 뒤 들어가서 본 화면에서 다시 묻지 않아야 한다.
 //   uv run lgb-api   (다른 창)
-//   node tests/e2e/make_flow.js [http://localhost:8000]
+//   node tests/e2e/make_flow.js [http://localhost:8000]      (OLD_SERVER=1 이면 서버가 예전일 때)
 const { chromium } = require("playwright");
 const path = require("path");
 
@@ -19,6 +19,8 @@ const SAMPLE = path.join(__dirname, "..", "..", "data", "samples", "apt_living_k
     await new Promise((s) => setTimeout(s, 4000));
     await r.continue();
   });
+  // OLD_SERVER=1: 웹만 먼저 배포되고 서버는 아직 예전일 때 (설문 표·단계 API가 404). 그래도 설문이 먼저 떠야 한다
+  if (process.env.OLD_SERVER) await page.route(/\/api\/(home\/template|progress\/)/, (r) => r.fulfill({ status: 404, body: "{}" }));
   await page.goto(BASE + "/");
   await page.setInputFiles('[data-slot="scan"] input', SAMPLE);
   await page.click("#go");

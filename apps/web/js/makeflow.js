@@ -25,6 +25,18 @@ const LABEL = {
   done: () => "완성했어요. 집을 여는 중",
 };
 
+// 서버가 아직 /api/home/template을 모를 때(서버보다 웹이 먼저 배포됐을 때) 쓰는 빈 설문. 서버 표(service_home.py)와 같게 둔다
+const WET = ["power", "water", "drain"];
+const BLANK_HOME = {
+  pending: true, owned: [], pins: [], suggestions: { owned: [], pins: [] },
+  profile: { people: "unknown", remodel: "unknown", planned: [], spaces: {
+    kitchen: { on: false, sink: "unknown", utility: "unknown" }, living: { on: false, utility: "unknown" },
+    veranda: { on: false, utility: "unknown" }, other: { on: false, utility: "unknown" } } },
+  utility_needs: { dishwasher: WET, washer: WET, wash_tower: WET, washer_dryer: WET, water_purifier: ["power", "water"] },
+  space_cats: { kitchen: ["cooktop", "dishwasher", "freezer", "kimchi_refrigerator", "microwave", "oven", "refrigerator", "water_purifier", "wine_cellar"],
+    veranda: ["dryer", "wash_tower", "washer", "washer_dryer"] },
+};
+
 function send(url, fd, onUp) {
   return new Promise((resolve, reject) => {
     const x = new XMLHttpRequest();
@@ -130,7 +142,7 @@ export async function makeHome({ scan, plan, extra = null }) {
   const survey = new Promise((r) => (surveyDone = r)).then(() => { asked = true; el.classList.remove("mk-asking"); mini.classList.remove("on"); });
   el.classList.add("mk-asking");
   mini.classList.add("on");
-  Promise.all([api("/api/home/template"), api("/api/catalog")]).then(([home, catalog]) => {
+  Promise.all([api("/api/home/template").catch(() => BLANK_HOME), api("/api/catalog")]).then(([home, catalog]) => {
     if (failed || !el.isConnected) return surveyDone();
     openOnboarding({
       home, catalog,

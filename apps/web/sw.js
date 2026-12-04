@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v163"; // 3D로 만들기: 기다리는 동안 설문, 작업대 그림과 실제 진행 게이지 (v162: 집을 바꾸는 요청에 링크 토큰)
+const VERSION = "lgb-shell-v164"; // 서버가 설문 표를 몰라도 3D로 만들기 전에 설문이 뜨게 (v163: 설문 먼저, 작업대 그림과 게이지)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",
