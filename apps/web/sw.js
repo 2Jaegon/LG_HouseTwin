@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v161"; // 집을 바꾸는 요청에 링크 토큰 같이 보내기 (v160: 김치냉장고 서랍·광파오븐 트레이도 하나씩 열어 보기)
+const VERSION = "lgb-shell-v161"; // 집을 바꾸는 요청에 링크 토큰 같이 보내기 (v160까지는 main)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./app.js", "./manifest.webmanifest",

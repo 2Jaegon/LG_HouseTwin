@@ -276,6 +276,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("도면은 PNG·JPG·WEBP·PDF만 올릴 수 있습니다")
         if not data:
             raise Invalid("빈 파일")
+        ext = self._plan_ext(data, ext)
         name = (name or "").strip()
         if len(name) > HOME_NAME_MAX:
             raise Invalid(f"집 이름은 {HOME_NAME_MAX}자까지 쓸 수 있어요")
@@ -283,7 +284,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         try:
             plan = (reader or self.plan_reader or read_plan_cached)(data, self.FLOORPLAN_TYPES[ext], Path(filename).name)
             room = room_from_plan(plan)
-        except (PlanReadError, ValueError) as e:
+        except (PlanReadError, ValueError, OverflowError) as e:
             raise Invalid(str(e)) from e
         pid = self.db.next_id("p")
         d = self.pdir(pid)
@@ -493,14 +494,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 rest = m.model_copy(update={"length_m": None, "by": None, "at": None})
                 w.measured = rest if (rest.height_m is not None or rest.depth_m is not None) else None
 
-    def _rescale_house(self, p: dict, room: Room) -> bool:
+    def _rescale_house(self, p: dict, room: Room, k_target: float | None = None) -> bool:
         """잰 벽에서 구한 배율이 바뀌었으면 3D 집 전체(벽·문·창·스캔 가구·영역·놓은 제품 자리)를 그 비율로 다시 맞춘다.
 
         높이는 그대로. 놓은 LG 제품은 크기 그대로 자리만 옮긴다. 늘 지난 배율에서 새 배율로 한 번에 옮겨서
         잰 값을 지우면(배율 1) 처음 모양으로 돌아간다. 바뀌었으면 True."""
         ss = p["scene_state"]
         k_old = ss.get("house_scale") or 1.0
-        k_new = reference.estimate(room.walls, plan=room.source == "floorplan_image").scale
+        k_new = k_target if k_target is not None else reference.estimate(room.walls, plan=room.source == "floorplan_image").scale
         if abs(k_new - k_old) < 1e-6:
             return False
         f = k_new / k_old
@@ -518,8 +519,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             x, z = sc(ob.position[0], ob.position[2])
             ob.position = (x, ob.position[1], z)
             ob.bbox_m = ob.bbox_m.model_copy(update={"w": round(ob.bbox_m.w * f, 6), "d": round(ob.bbox_m.d * f, 6)})
-        for x in ss.get("placements") or []:
-            x["center_xz"] = list(sc(*x["center_xz"]))
+        for x in [*(ss.get("placements") or []), *(x for c in ss.get("cleared") or [] for x in c.get("placements") or [])]:
+            x["center_xz"] = list(sc(*x["center_xz"]))  # 모두 치우기로 치워 둔 것도 같이 (되돌리면 맞는 자리에)
         for q in (ss.get("object_poses") or {}).values():
             q["center_xz"] = list(sc(*q["center_xz"]))
         for z in self.list_zones(p["project_id"]):
@@ -532,9 +533,23 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             ss["house_scale"] = k_new
         return True
 
+    @staticmethod
+    def _plan_built(p: dict) -> bool:
+        """도면 기준 구조가 붙어 있나 (그동안은 도면 치수가 기준이라 잰 비율로 집을 늘리지 않는다)"""
+        return ((p.get("floorplan") or {}).get("applied") or {}).get("by") == "plan"
+
+    def _unscale_for_plan(self, pid: str, p: dict) -> None:
+        """도면을 맞추기 전에, 잰 비율로 늘렸던 집을 스캔 크기로 되돌린다 (잰 값은 남긴다)"""
+        if (p["scene_state"].get("house_scale") or 1.0) == 1.0:
+            return
+        room = self._load_room(pid)
+        self._rescale_house(p, room, 1.0)
+        self._save_room(pid, room)
+        self._save_project(p)
+
     def _after_measure(self, pid: str, p: dict, room: Room) -> None:
         self._reestimate(room)
-        moved = self._rescale_house(p, room)
+        moved = False if self._plan_built(p) else self._rescale_house(p, room)
         self._save_room(pid, room)
         if moved:
             self._rejudge_all(self.get_room(pid), p)
@@ -547,6 +562,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         p = self.get_project(pid)
         if by not in ("technician", "customer"):
             raise Invalid("by는 technician 또는 customer")
+        if length_m is None and height_m is None and depth_m is None:
+            raise Invalid("잰 길이·높이·깊이 가운데 하나는 넣어 주세요")
         for name, v in (("length_m", length_m), ("height_m", height_m), ("depth_m", depth_m)):
             if v is not None and not (0.05 <= v <= 30):
                 raise Invalid(f"{name} 값이 범위를 벗어남: {v}")
@@ -585,6 +602,19 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     FLOORPLAN_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".jfif": "image/jpeg",
                        ".webp": "image/webp", ".pdf": "application/pdf"}
 
+    # 파일 앞머리로 진짜 그 종류인지 본다: 이름만 .jpg로 바꾼 HTML 같은 것을 그림으로 내주지 않게.
+    # 이름과 속이 다른 그림(.jpg인데 속은 PNG 등)은 흔하니 막지 않고 속에 맞는 확장자로 고쳐 둔다.
+    _PLAN_MAGIC = ((b"\x89PNG\r\n\x1a\n", ".png"), (b"\xff\xd8\xff", ".jpg"), (b"%PDF-", ".pdf"))
+
+    @classmethod
+    def _plan_ext(cls, data: bytes, ext: str) -> str:
+        """data의 진짜 종류에 맞는 확장자. 그림·PDF가 아니면 Invalid."""
+        real = ".webp" if data[:4] == b"RIFF" and data[8:12] == b"WEBP" else next(
+            (e for magic, e in cls._PLAN_MAGIC if data.startswith(magic)), None)
+        if real is None:
+            raise Invalid("도면 파일이 그림(PNG·JPG·WEBP)이나 PDF가 아니에요. 도면 사진이나 PDF를 그대로 올려 주세요")
+        return ext if cls.FLOORPLAN_TYPES[ext] == cls.FLOORPLAN_TYPES[real] else real
+
     def set_floorplan(self, pid: str, data: bytes, filename: str) -> dict:
         """고객이 가진 도면(이미지·PDF)을 참고 자료로 붙인다. 판정에는 쓰지 않는다."""
         p = self.get_project(pid)
@@ -593,6 +623,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("도면은 PNG·JPG·WEBP·PDF만 올릴 수 있습니다")
         if not data:
             raise Invalid("빈 파일")
+        ext = self._plan_ext(data, ext)
         d = self.pdir(pid) / "plan"
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("floorplan.*"):
@@ -623,7 +654,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         try:
             read = (reader or self.plan_reader or read_plan_cached)((self.root / fp["file"]).read_bytes(), fp["content_type"], fp["name"])
             plan = room_from_plan(read)
-        except (PlanReadError, ValueError) as e:
+        except (PlanReadError, ValueError, OverflowError) as e:  # 무한대 같은 이상한 좌표도 못 읽은 것으로
             p["floorplan"] = {**fp, "applied": None, "place": None, "note": str(e)}
             if self._back_to_scan(pid, p):  # 전에 맞춘 도면이 있었으면 그 벽선·문·창·길이를 스캔 그대로 되돌린다
                 self._save_project(p)
@@ -632,6 +663,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             return self._save_project(p)
         d = self.pdir(pid) / "plan"
         (d / "read.json").write_text(PlanRead.model_validate(read).model_dump_json(), encoding="utf-8")
+        if not (d / "scan_room.json").exists():
+            self._unscale_for_plan(pid, p)
         room = self._load_room(pid)
         base = self._scan_base(pid)
         pl = find_place(base.walls, plan, free_scale=read.scale_from != "dimensions", scan_openings=base.openings)
@@ -692,7 +725,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         measured = {w.wall_id: w.measured for w in now_room.walls}
         walls = []
         for w in base.walls:
-            m = measured.get(w.wall_id)
+            m = measured.get(w.wall_id, w.measured)  # 도면 벽으로 바뀐 동안은 스캔 벽에 잰 값을 그대로 둔다
             if m and m.by == "floorplan":
                 rest = m.model_copy(update={"length_m": None, "by": None, "at": None})
                 m = rest if (rest.height_m is not None or rest.depth_m is not None) else None
@@ -732,6 +765,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             walls, openings, diffs = fixed_up.walls, fixed_up.openings, fixed_up.diffs
             room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings}))
             self._remap_walls(p, wall_map)
+            fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
             by = "plan"
         else:  # 못 찾으면 3D는 스캔 그대로. 스캔한 곳의 길이는 스캔을 믿는다 (지예, 2026-12-03)
             lengths, by = {}, "none"
@@ -761,7 +795,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if not wall_map:
             return
         ss = p["scene_state"]
-        for x in ss.get("placements") or []:
+        for x in [*(ss.get("placements") or []), *(x for c in ss.get("cleared") or [] for x in c.get("placements") or [])]:
             if x.get("wall_id") in wall_map:
                 x["wall_id"] = wall_map[x["wall_id"]]
         if ss.get("hidden_walls"):
@@ -856,14 +890,21 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         pl = Place(**fp["place"])
         return self._apply_place(p, fp, self._load_room(pid), self._plan_room(pid), pl)
 
-    def _back_to_scan(self, pid: str, p: dict) -> bool:
-        """도면에 맞춘 벽 자리·문·창·길이를 스캔 그대로 되돌린다. 맞춘 적이 없으면 False"""
+    def _back_to_scan(self, pid: str, p: dict, fp: dict | None = None) -> bool:
+        """도면에 맞춘 벽 자리·문·창·길이를 스캔 그대로 되돌린다. 맞춘 적이 없으면 False
+
+        도면 벽으로 옮겨 적었던 벽 연결(놓은 제품·영역·숨긴 벽)도 스캔 벽으로 돌려놓고, 잰 값이 있으면 그 비율로 다시 늘린다."""
         base = self.pdir(pid) / "plan" / "scan_room.json"
         if not base.exists():
             return False
         room = self._from_base(self._scan_base(pid), self._load_room(pid))
         base.unlink()
+        back = {}
+        for scan_id, plan_id in ((fp or p.get("floorplan") or {}).get("wall_map") or {}).items():
+            back.setdefault(plan_id, scan_id)
+        self._remap_walls(p, back)
         self._reestimate(room)
+        self._rescale_house(p, room)
         self._save_room(pid, room)
         self._rejudge_all(self.get_room(pid), p)
         return True
@@ -873,7 +914,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         fp = p.pop("floorplan", None)
         if fp:
             (self.root / fp["file"]).unlink(missing_ok=True)
-            if self._back_to_scan(pid, p):
+            if self._back_to_scan(pid, p, fp):
                 self._save_project(p)
                 self._rebuild(pid)
                 return self.get_project(pid)

@@ -19,7 +19,7 @@ def env(tmp_path_factory):
     svc = Service(storage=tmp_path_factory.mktemp("st") / "st")
     main.app.dependency_overrides[main.get_service] = lambda: svc
     c = TestClient(main.app)
-    pids = {k: svc.create_project_from_plan(b"x", f"{k}.png", name=k, reader=lambda *a, plan=v: plan)["project_id"]
+    pids = {k: svc.create_project_from_plan(b"\x89PNG\r\n\x1a\n", f"{k}.png", name=k, reader=lambda *a, plan=v: plan)["project_id"]
             for k, v in SPACES.items() if k != "tiny"}
     yield c, pids
     main.app.dependency_overrides.clear()
