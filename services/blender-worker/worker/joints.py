@@ -69,3 +69,69 @@ def split_at_joints(room: Room) -> Room:
         a, i = next((s for s in reversed(ps) if s[0] <= o.offset_m + 1e-9), ps[0])
         openings.append(o.model_copy(update={"wall_id": ids[i], "offset_m": round(max(0.0, o.offset_m - a), 3)}))
     return room.model_copy(update={"walls": walls, "openings": openings})
+
+
+def _same_line(a: Wall, b: Wall) -> tuple[bool, bool] | None:
+    """a.end == b.start처럼 이어지고 한 줄이면 (a를 뒤집어야 하는지, b를 뒤집어야 하는지). 아니면 None"""
+    for ra in (False, True):
+        for rb in (False, True):
+            a0, a1 = (a.end, a.start) if ra else (a.start, a.end)
+            b0, b1 = (b.end, b.start) if rb else (b.start, b.end)
+            if math.dist(a1, b0) > 1e-3:
+                continue
+            ux, uy = a1[0] - a0[0], a1[1] - a0[1]
+            vx, vy = b1[0] - b0[0], b1[1] - b0[1]
+            la, lb = math.hypot(ux, uy), math.hypot(vx, vy)
+            if la > 1e-9 and lb > 1e-9 and (ux * vx + uy * vy) / (la * lb) > 0.9999:
+                return ra, rb
+    return None
+
+
+def _flipped(o, length: float):
+    """벽 방향을 뒤집었을 때의 문·창: 자리는 반대 끝에서, 경첩·열리는 쪽도 반대"""
+    swap = {"start": "end", "end": "start", "left": "right", "right": "left"}
+    return o.model_copy(update={"offset_m": round(length - o.offset_m - o.width_m, 3),
+                                "hinge": swap.get(o.hinge, o.hinge), "swing": swap.get(o.swing, o.swing)})
+
+
+def rejoin(room: Room, at: list | None = None) -> Room:
+    """split_at_joints의 반대: 이어진 한 줄 두 조각 사이에 이제 닿는 벽이 없으면(사이 벽을 뺐으면) 다시 한 장으로.
+    at을 주면 그 점들(뺀 벽의 끝)에서만 잇는다 (도면에 원래 따로 그려진 벽은 그대로). 두께·높이가 다르면 다른 벽이라 그대로 둔다."""
+    walls, openings = list(room.walls), list(room.openings)
+    changed = True
+    while changed:
+        changed = False
+        for i, a in enumerate(walls):
+            for j, b in enumerate(walls):
+                if i == j or a.thickness_m != b.thickness_m or a.scanned.height_m != b.scanned.height_m:
+                    continue
+                how = _same_line(a, b)
+                if how is None:
+                    continue
+                ra, rb = how
+                joint = a.start if ra else a.end
+                if at is not None and not any(math.dist(joint, p) <= 1e-3 for p in at):
+                    continue
+                if sum(1 for w in walls if math.dist(w.start, joint) <= 1e-3 or math.dist(w.end, joint) <= 1e-3) > 2 or any(
+                        u for w in walls if w is not a and w is not b for u in _touches(a, w) if abs(u - (0 if ra else _len(a))) <= END_M):
+                    continue
+                la = _len(a)
+                s, e = (a.end if ra else a.start), (b.start if rb else b.end)
+                new = a.model_copy(update={"start": s, "end": e, "seen_m": None,
+                                           "scanned": ScannedDims(length_m=round(math.dist(s, e), 3), height_m=a.scanned.height_m)})
+                lb = _len(b)
+                moved = []
+                for o in openings:
+                    if o.wall_id == a.wall_id and ra:
+                        o = _flipped(o, la)
+                    elif o.wall_id == b.wall_id:
+                        o = _flipped(o, lb) if rb else o
+                        o = o.model_copy(update={"wall_id": a.wall_id, "offset_m": round(la + o.offset_m, 3)})
+                    moved.append(o)
+                openings = moved
+                walls = [new if k == i else w for k, w in enumerate(walls) if k != j]
+                changed = True
+                break
+            if changed:
+                break
+    return room.model_copy(update={"walls": walls, "openings": openings}) if len(walls) != len(room.walls) else room

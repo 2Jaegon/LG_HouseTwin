@@ -8,6 +8,16 @@ export const WALK = 1.4;      // 걷는 빠르기 (m/s)
 export const RUN = 2.6;       // Shift
 const MAX_STEP = RADIUS / 3;  // 한 번에 이보다 길게 움직이면 잘게 나눈다 (벽 뚫기 방지)
 
+// 천장 높이. 스캔은 벽마다 높이를 따로 재서 몇 cm씩 다르다. 가장 높은 벽에 천장을 대면 낮은 벽 위로 틈이 보이니
+// 천장까지 닿는 벽(가장 높은 벽에서 FULL_M 안) 중 가장 낮은 높이에 둔다. 허리벽·난간은 천장까지 안 닿는 벽이라 뺀다.
+const FULL_M = 0.3;
+/** 벽 윗면 높이들(m) → 천장 높이(m) */
+export function ceilingHeight(tops) {
+  if (!tops.length) return 2.4;
+  const top = Math.max(...tops);
+  return Math.min(...tops.filter((h) => h >= top - FULL_M));
+}
+
 /** 회전 상자: 가운데 c, 반폭 hw·반깊이 hd, 폭 축 u = (cos a, sin a). glb.py 회전 규칙과 같다. */
 const obb = (c, w, d, a) => ({ c, hw: w / 2, hd: d / 2, u: [Math.cos(a), Math.sin(a)] });
 
