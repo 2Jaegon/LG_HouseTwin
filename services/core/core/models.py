@@ -83,7 +83,8 @@ class Room(_Strict):
     walls: list[Wall]
     openings: list[Opening] = Field(default_factory=list)
     objects: list[RoomObject] = Field(default_factory=list)
-    labels: list[RoomLabel] = Field(default_factory=list)  # 도면에서 읽은 방 이름 (스캔은 비어 있다)
+    labels: list[RoomLabel] = Field(default_factory=list)  # 방 이름 글자: 도면에 적힌 이름, 스캔 구역 이름
+    floor: Optional[list[Point2]] = None  # 스캔 바닥 테두리 (m). 벽으로 바닥을 못 닫을 때 바닥이 이 모양을 따른다
 
     def wall(self, wall_id: str) -> Wall:
         for w in self.walls:

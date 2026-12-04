@@ -49,9 +49,12 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
     boxes: list[dict] = []
     xs = [p[0] for w in room.walls for p in (w.start, w.end)] or [0]
     zs = [p[1] for w in room.walls for p in (w.start, w.end)] or [0]
+    outline = floor_outline(room.walls)
+    if outline is None and room.floor and len(room.floor) >= 3:  # 벽이 안 닫힌 스캔: 스캔 바닥 모양을 따른다
+        outline = [tuple(p) for p in room.floor]
+        xs, zs = [p[0] for p in outline], [p[1] for p in outline]
     boxes.append({"name": "floor", "kind": "floor", "center": [(min(xs) + max(xs)) / 2, -0.01, (min(zs) + max(zs)) / 2],
                   "size": [max(xs) - min(xs), 0.02, max(zs) - min(zs)], "yaw": 0.0, "color": colors["floor"]})
-    outline = floor_outline(room.walls)
     if outline and not is_rectangle(outline):  # 꺾인 집: 상자는 그대로 두고 바닥이 따라갈 선을 같이 준다
         boxes[0]["outline"] = [[round(x, 3), round(z, 3)] for x, z in outline]
     for w in room.walls:

@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v162"; // 도면만으로 3D: 방 이름·문 열림 방향·발코니 통창, 첫 안내 넓이 (v161: 고객 흐름 창 하나씩)
+const VERSION = "lgb-shell-v163"; // 스캔만으로 3D: 냉장고·레인지·세탁기·TV·변기·욕조 등 모양 (v162: 도면만으로 3D 방 이름·문 열림·발코니 통창)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./app.js", "./manifest.webmanifest",

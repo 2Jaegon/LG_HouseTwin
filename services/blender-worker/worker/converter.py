@@ -6,19 +6,20 @@
 - 'Walls', 'Architecture'처럼 숫자 없는 컨테이너와 '_grp'로 끝나는 그룹은 요소가 아니다.
   실제 UGScan 내보내기는 Wall_N_grp 안에 WallN·WindowK·DoorK가 함께 들어 있어서,
   그룹을 요소로 잡으면 문·창이 사라진다. 같은 그룹의 벽에 개구부를 붙인다.
-- Section_grp(방 구역 라벨)는 가구가 아니므로 통째로 건너뛴다.
+- Section_grp(방 구역 라벨)는 가구가 아니다. 구역 이름(livingRoom0, bedroom1 …)과 가운데 점만 room.labels로 옮긴다.
 구조 분석: docs/specs/usdz-analysis-2026-11-18.md
 """
 from __future__ import annotations
 
 import math
 import re
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 from pxr import Gf, Usd, UsdGeom
 
-from core.models import BBox, Opening, Room, RoomObject, ScannedDims, Wall
+from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
 from .orient import orient_objects
 from .tidy import tidy_openings
@@ -32,6 +33,10 @@ CLASSIFY_RULES: list[tuple[str, str]] = [
     (r"(?i)^(floor|ceiling)", "skip"),
     (r"(?i)^([a-z]+?)(?:_?\d+)", "object"),  # Storage0, Refrigerator_1, washerDryer2 ...
 ]
+
+
+# RoomPlan 구역 라벨 → 방 이름. unidentified는 이름을 붙이지 않는다
+SECTION_NAMES = {"livingroom": "거실", "bedroom": "침실", "bathroom": "욕실", "kitchen": "주방", "diningroom": "식당"}
 
 
 def classify(name: str) -> tuple[str, str] | None:
@@ -77,6 +82,82 @@ def _obb_corners(prim, scale: float, up: str) -> np.ndarray:
     if up == "Z":  # Z-up → Y-up (x, z, -y)
         a = np.stack([a[:, 0], a[:, 2], -a[:, 1]], axis=1)
     return a
+
+
+def _sections(stage: Usd.Stage, scale: float, up: str) -> list[RoomLabel]:
+    """Section_grp 아래 구역마다 (방 이름, 가운데 점 평면 m)"""
+    out: list[RoomLabel] = []
+    for grp in stage.Traverse():
+        if grp.GetName().lower() != "section_grp":
+            continue
+        for sec in grp.GetChildren():
+            m = re.match(r"(?i)^([a-z]+?)_?\d+$", sec.GetName())
+            name = SECTION_NAMES.get(m.group(1).lower()) if m else None
+            if not name or not sec.IsA(UsdGeom.Xformable):
+                continue
+            t = UsdGeom.Xformable(sec).ComputeLocalToWorldTransform(Usd.TimeCode.Default()).ExtractTranslation()
+            x, z = t[0] * scale, (-t[1] if up == "Z" else t[2]) * scale
+            out.append(RoomLabel(text=name, at=(_r(x, 3), _r(z, 3))))
+    return out
+
+
+FLOOR_TOP_TOL_M = 0.005  # 바닥 윗면으로 보는 높이 차
+
+
+def _floor_ring(prim, scale: float, up: str) -> list[tuple[float, float]] | None:
+    """바닥 메시 윗면의 바깥 테두리 (평면 m). 윗면 세모들의 한 번만 쓰인 변을 이어 한 바퀴로"""
+    mesh = UsdGeom.Mesh(prim)
+    pts, counts, idx = (mesh.GetPointsAttr().Get(), mesh.GetFaceVertexCountsAttr().Get(),
+                        mesh.GetFaceVertexIndicesAttr().Get())
+    if not pts or not counts or not idx:
+        return None
+    m = mesh.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+    a = np.array([tuple(m.Transform(Gf.Vec3d(*p))) for p in pts]) * scale
+    if up == "Z":
+        a = np.stack([a[:, 0], a[:, 2], -a[:, 1]], axis=1)
+    top = a[:, 1].max()
+    key = [(round(float(x), 3), round(float(z), 3)) for x, z in a[:, [0, 2]]]
+    edges: Counter = Counter()
+    k = 0
+    for c in counts:
+        f = list(idx[k:k + c])
+        k += c
+        if all(abs(a[i, 1] - top) <= FLOOR_TOP_TOL_M for i in f):
+            for i, j in zip(f, f[1:] + f[:1]):
+                if key[i] != key[j]:
+                    edges[frozenset((key[i], key[j]))] += 1
+    nxt: dict = {}
+    for e, n in edges.items():
+        if n == 1:
+            p, q = tuple(e)
+            nxt.setdefault(p, []).append(q)
+            nxt.setdefault(q, []).append(p)
+    if len(nxt) < 3 or any(len(v) != 2 for v in nxt.values()):
+        return None  # 한 바퀴로 이어지지 않는 바닥
+    start = min(nxt)
+    ring, prev, cur = [start], None, start
+    while True:
+        q = nxt[cur][0] if nxt[cur][0] != prev else nxt[cur][1]
+        if q == start:
+            break
+        ring.append(q)
+        prev, cur = cur, q
+    if len(ring) != len(nxt):
+        return None
+    n = len(ring)
+    keep = [ring[i] for i in range(n)
+            if abs((ring[i][0] - ring[i - 1][0]) * (ring[(i + 1) % n][1] - ring[i - 1][1])
+                   - (ring[i][1] - ring[i - 1][1]) * (ring[(i + 1) % n][0] - ring[i - 1][0])) > 1e-6]
+    return [(_r(x, 3), _r(z, 3)) for x, z in keep] if len(keep) >= 3 else None
+
+
+def _floor(stage: Usd.Stage, scale: float, up: str) -> list[tuple[float, float]] | None:
+    """스캔 바닥 테두리. 방마다 바닥이 따로면 가장 넓은 것"""
+    def area(r):
+        return abs(sum(x0 * z1 - x1 * z0 for (x0, z0), (x1, z1) in zip(r, r[1:] + r[:1]))) / 2
+    rings = [r for p in stage.Traverse() if re.match(r"(?i)^floor_?\d+$", p.GetName()) and p.IsA(UsdGeom.Mesh)
+             if (r := _floor_ring(p, scale, up))]
+    return max(rings, key=area) if rings else None
 
 
 def _plan_obb(corners: np.ndarray):
@@ -162,7 +243,8 @@ def convert_stage(stage: Usd.Stage) -> Room:
                 position=(_r(center[0]), _r((y0 + y1) / 2 - floor_y), _r(center[1])),
                 yaw_rad=_r(math.atan2(axis[1], axis[0])),
             ))
-    return tidy_openings(Room(walls=walls, openings=openings, objects=orient_objects(objects, walls)))
+    return tidy_openings(Room(walls=walls, openings=openings, objects=orient_objects(objects, walls),
+                              labels=_sections(stage, scale, up), floor=_floor(stage, scale, up)))
 
 
 def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:
