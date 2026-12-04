@@ -132,30 +132,31 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("장: 화면 외곽 = 겹침 검사 외곽 (손잡이·천장 마감판·수전 포함)", cabRows.length > 5 && !cabBad.length, cabBad.map((r) => `${r.kind} ${r.drawn.join("/")} vs ${r.check.join("/")}`).join(" | "));
 
   // 6. 고른 인덕션의 '검사 치수' 칸과 장의 '본체 밖 부재'
+  // 적용하면 벽면 세트 편집기가 열려 있다. 사람처럼 '닫기'를 눌러야 오른쪽에 고른 가전 패널이 보인다
+  const closeRun = page.locator("#runEd button").filter({ hasText: /^\s*닫기\s*$/ }).first();
+  if (await closeRun.count()) { await closeRun.click().catch(() => {}); await wait(800); }
   const ck = proj.scene_state.placements.find((p) => p.sku === "BEI3HRBLE");
   await page.evaluate((id) => window.__lgbSelect(id), ck.placement_id); await wait(800);
-  const ckText = await page.$eval("#insp", (e) => e.innerText).catch(() => "");
-  check("인덕션: 검사 치수 칸 (상판 아래 높이까지)", /검사 치수/.test(ckText) && /855 ~ 914/.test(ckText) && /같은 크기·높이/.test(ckText), ckText.split("\n").filter((l) => /검사|화면|높이/.test(l)).join(" / "));
   await page.evaluate((c) => document.getElementById("viewer").viewer.lookAt?.(c), ck.center_xz); await wait(1500);
+  // 웹 화면은 오른쪽 패널이 없다 (지예). 고른 가전의 검사 치수는 3D 메뉴 '상세' 창에서 보인다. 눈에 보이는지까지 본다
+  await page.$eval("#actInfo", (b) => b.click()).catch(() => {}); await wait(800);
+  const pd = page.locator(".pd-modal .dims-basis:visible").first();
+  const ckText = (await pd.count()) ? await pd.innerText() : "";
+  check("인덕션: 상세 창에 검사 치수 (상판 아래 높이까지, 화면에 보임)", /검사 치수/.test(ckText) && /855 ~ 914/.test(ckText) && /같은 크기·높이/.test(ckText), ckText.replace(/\n/g, " / "));
+  await page.$eval(".pd-modal .dims-basis", (e) => e.scrollIntoView({ block: "center" })).catch(() => {}); await wait(300);
   await shot("k3_cooktop_dims.png");
-  const part = async (sel, name) => { // 보이는 첫 칸만 (가려진 패널에 같은 칸이 있을 수 있다)
-    if (!SHOTS) return;
-    const el = page.locator(`${sel}:visible`).first();
-    if (await el.count()) { await el.scrollIntoViewIfNeeded().catch(() => {}); await el.screenshot({ path: path.join(SHOTS, name) }).catch((e) => console.log("part shot", name, e.message)); }
-    else console.log("part shot", name, "안 보임");
-  };
-  await part(".dims-basis", "k3b_cooktop_dims_panel.png");
+  await page.$eval("#pdClose", (b) => b.click()).catch(() => {}); await wait(500);
+  await page.evaluate((id) => window.__lgbSelect(id), ck.placement_id); await wait(800); // 상세를 닫으면 선택이 풀릴 수 있다
   // 상판 높이에서 비스듬히: 선택 테두리(검사 상자)가 상판에 묻힌 인덕션 몸통과 같은 높이인지 눈으로 본다
   const [ckx, ckz] = ck.center_xz;
   await page.evaluate((c) => document.getElementById("viewer").viewer.setCamera?.(c), { pos: [ckx + 0.45, 1.12, ckz + 0.9], target: [ckx, 0.9, ckz] }); await wait(1500);
   await shot("k3c_cooktop_close.png");
   const fc = proj.scene_state.placements.find((p) => p.cab?.kind === "fridge");
   await page.evaluate((id) => window.__lgbSelect(id), fc.placement_id); await wait(800);
-  const fcText = await page.$eval("#insp", (e) => e.innerText).catch(() => "");
+  const fcText = await page.locator("#insp:visible").first().innerText().catch(() => ""); // 맞춤장은 오른쪽 장 패널에 보인다
   check("냉장고장: 본체 밖 부재에 손잡이·천장 마감판", /본체 밖 부재/.test(fcText) && /손잡이/.test(fcText) && /천장 마감판/.test(fcText), fcText.split("\n").filter((l) => /검사|화면|부재/.test(l)).join(" / "));
   check("냉장고장 안 냉장고 검사 치수도 보인다", /검사 치수/.test(fcText) && /914 × 1,860 × 709/.test(fcText));
   await shot("k4_fridgecab_dims.png");
-  await part(".dims-basis", "k4b_fridgecab_dims_panel.png");
   check("페이지 오류 없음", errors.length === 0, errors.slice(0, 3).join(" || "));
   console.log("pid", pid);
   await browser.close();
