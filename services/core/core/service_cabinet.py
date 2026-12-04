@@ -10,7 +10,7 @@ import copy
 import math
 
 from recommender import bay
-from recommender.cabinet import KINDS, cavity_floor_mm, kinds_list, normalize, palette, suggest
+from recommender.cabinet import KINDS, cavity_floor_mm, leg_lift_mm, kinds_list, normalize, palette, suggest
 from recommender.cabinet_fit import judge, load_rules
 from recommender.fronts import door_front_z, handles
 
@@ -221,7 +221,13 @@ class CabinetMixin:
                 continue
             if host is not None:
                 y["center_xz"], y["yaw_rad"] = self._cab_slot(host, y["size_m"], y["sku"], y.get("cab_off_mm") or 0)
-                y["base_m"] = round((host.get("base_m") or 0) + cavity_floor_mm(host["cab"]) / 1000, 3)  # 오븐 칸·TV 칸은 그 칸 밑에
+                # 오븐 칸·TV 칸은 그 칸 밑에, 식기세척기는 공식 범위 안에서 다리만 올린다 (본체 치수는 그대로)
+                lift = leg_lift_mm(host["cab"], self.cab_rules.get(y.get("sku")))
+                y["base_m"] = round((host.get("base_m") or 0) + (cavity_floor_mm(host["cab"]) + lift) / 1000, 3)
+                if lift:
+                    y["leg_lift_mm"] = lift
+                else:
+                    y.pop("leg_lift_mm", None)
                 y["on"], y["wall_id"], y["zone_id"] = None, None, None
                 y.pop("slot", None)
         for cab in cabs.values():

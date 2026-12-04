@@ -101,7 +101,7 @@ function layoutBody(cab) {
   const out = [];
   const zb = -D / 2;
   const kind = cab.kind;
-  if (kind === "counter") return { parts: [bx("counter", "top", [-W / 2, 0, zb, W / 2, H, D / 2])], cavity: null };
+  if (kind === "counter") return { parts: slabPieces(W, H, D, cab.parts?.holes), cavity: null };
   if (kind === "filler" || kind === "end_panel") return { parts: [bx(kind, "body", [-W / 2, 0, zb, W / 2, H, D / 2])], cavity: null };
   if (kind === "fridge") {
     const uh = P(cab, "upper_h");
@@ -159,9 +159,8 @@ function layoutBody(cab) {
   }
   if (ct > 0) {
     if (kind === "sink" && cab.parts?.bowl) {
-      // 싱크볼 자리만 상판을 비우고, 볼은 얇은 판 다섯 장(바닥 + 네 벽)으로
-      const bw = Math.min(W - 160, 760), bd = Math.min(D - 160, 440), bz = (zb + D / 2) / 2 + 10, deep = 200;
-      const a = -bw / 2, b = bw / 2, c = bz - bd / 2, e = bz + bd / 2;
+      // 싱크볼 자리만 상판을 비우고, 볼은 얇은 판 다섯 장(바닥 + 네 벽)으로. 연속 상판도 같은 자리(sinkBowl)에 구멍을 낸다
+      const { x0: a, x1: b, z0: c, z1: e, deep } = sinkBowl(cab);
       out.push(bx("counter_back", "top", [-W / 2, top, zb, W / 2, H, c]));
       out.push(bx("counter_front", "top", [-W / 2, top, e, W / 2, H, D / 2]));
       out.push(bx("counter_l", "top", [-W / 2, top, c, a, H, e]));
@@ -179,6 +178,62 @@ function layoutBody(cab) {
     }
   }
   return { parts: out, cavity: null };
+}
+
+/** 싱크볼 자리 (장 좌표 mm): 일반 싱크 구성의 설계 가정값이에요. 특정 싱크볼 제품의 공식 치수가 아니에요. */
+export function sinkBowl(cab) {
+  const { w: W, d: D } = cab.outer_mm;
+  const bw = Math.min(W - 160, 760), bd = Math.min(D - 160, 440), bz = 10;
+  return { x0: -bw / 2, x1: bw / 2, z0: bz - bd / 2, z1: bz + bd / 2, deep: 200 };
+}
+
+// 상판 한 장을 구멍([x0, z0, x1, z1] mm)을 피해 직사각형 조각으로 나눈다. 구멍끼리 겹쳐도 된다
+function slabPieces(W, H, D, holes = []) {
+  const hs = (holes || []).map(([x0, z0, x1, z1]) => [Math.max(x0, -W / 2), Math.max(z0, -D / 2), Math.min(x1, W / 2), Math.min(z1, D / 2)])
+    .filter(([x0, z0, x1, z1]) => x1 - x0 > EPS && z1 - z0 > EPS);
+  if (!hs.length) return [bx("counter", "top", [-W / 2, 0, -D / 2, W / 2, H, D / 2])];
+  const xs = [...new Set([-W / 2, W / 2, ...hs.flatMap((h) => [h[0], h[2]])])].sort((a, b) => a - b);
+  const out = [];
+  for (let i = 0; i + 1 < xs.length; i++) {
+    const a = xs[i], b = xs[i + 1];
+    const cut = hs.filter((h) => h[0] <= a + EPS && h[2] >= b - EPS).map((h) => [h[1], h[3]]).sort((p, q) => p[0] - q[0]);
+    let z = -D / 2;
+    for (const [z0, z1] of cut) {
+      if (z0 > z + EPS) out.push(bx(`counter${out.length + 1}`, "top", [a, 0, z, b, H, z0]));
+      z = Math.max(z, z1);
+    }
+    if (D / 2 > z + EPS) out.push(bx(`counter${out.length + 1}`, "top", [a, 0, z, b, H, D / 2]));
+  }
+  return out;
+}
+
+/** 연속 상판(box: center_xz·yaw_rad·size_m, 세계 m)에 낼 구멍을 상판 좌표 mm [x0, z0, x1, z1]로.
+ *  cabs: 그 상판 아래 장 배치 {center_xz, yaw_rad, cab}. 싱크장은 싱크볼 자리, 인덕션장은 공식 타공 치수를 알 때만. */
+export function counterHoles(box, cabs = []) {
+  const r = -((box.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+  const toLocal = ([x, z]) => {
+    const dx = (x - box.center_xz[0]) * 1000, dz = (z - box.center_xz[1]) * 1000;
+    return [dx * Math.cos(r) - dz * Math.sin(r), dx * Math.sin(r) + dz * Math.cos(r)];
+  };
+  const out = [];
+  for (const c of cabs) {
+    const cab = c.cab;
+    let rect = null;
+    if (cab?.kind === "sink" && cab.parts?.bowl) { const b = sinkBowl(cab); rect = [b.x0, b.z0, b.x1, b.z1]; }
+    else if (cab?.kind === "cooktop_base" && P(cab, "cutout_w") > 0 && P(cab, "cutout_d") > 0) {
+      const w = P(cab, "cutout_w"), d = P(cab, "cutout_d");
+      rect = [-w / 2, -d / 2, w / 2, d / 2];
+    }
+    if (!rect) continue;
+    const [ox, oz] = toLocal(c.center_xz);
+    const t = -((c.yaw_rad ?? Math.PI / 2) - Math.PI / 2) - r; // 장이 상판보다 더 돈 각도
+    const pts = [[rect[0], rect[1]], [rect[2], rect[1]], [rect[0], rect[3]], [rect[2], rect[3]]]
+      .map(([x, z]) => [ox + x * Math.cos(t) + z * Math.sin(t), oz - x * Math.sin(t) + z * Math.cos(t)]);
+    const h = [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+    const L = box.size_m[0] * 500;
+    if (h[2] > -L && h[0] < L) out.push(h);
+  }
+  return out;
 }
 
 // ---------- 벽면 맞춤가구 모듈 (하부장·키큰장·상부장·낮은장·코너·아일랜드·TV월·가전 매입부) ----------

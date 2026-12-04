@@ -36,6 +36,7 @@ from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from recommender.cabinet import KINDS as CAB_KINDS
+from recommender.cabinet import cavity_floor_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
 from .service_addons import AddonMixin
@@ -434,7 +435,18 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise NotFound(f"프로젝트 없음: {pid}")
         p["customer_url"] = f"{config.public_base_url()}/#/c/{pid}?t={p['share_token']}"
         p["technician_url"] = f"{config.public_base_url()}/#/t/{pid}"
+        self._fix_cooktop_height(p)
         return p
+
+    @staticmethod
+    def _fix_cooktop_height(p: dict) -> None:
+        """예전 저장본: 장 안 인덕션을 상판 아랫면 높이로 저장해 3D에서 상판 속에 묻혔다. 읽을 때 조리대 윗면으로 바로잡는다."""
+        pls = (p.get("scene_state") or {}).get("placements") or []
+        hosts = {x["placement_id"]: x for x in pls if (x.get("cab") or {}).get("kind") == "cooktop_base"}
+        for y in pls:
+            h = hosts.get(y.get("in_cab"))
+            if h is not None:
+                y["base_m"] = round((h.get("base_m") or 0) + cavity_floor_mm(h["cab"]) / 1000, 3)
 
     def _save_project(self, p: dict) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
