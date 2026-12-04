@@ -29,12 +29,30 @@ def _r(x: float) -> float:
     return round(x, 12)
 
 
+def env(x: dict) -> dict:
+    """본체 밖으로 그린 만큼 (m): front 손잡이·스펙보다 깊은 모델, top 천장 마감판·수전·스펙보다 큰 모델, left·right."""
+    e = x.get("env_m") or {}
+    return {k: float(e.get(k) or 0.0) for k in ("front", "top", "left", "right")}
+
+
+def span(x: dict, outer: bool = False) -> tuple[float, float]:
+    """배치의 밑면·윗면 높이 (m). base_m = 놓는 면 (바닥·가구 윗면·벽에 건 높이).
+    drop_m = 몸통이 그 면 아래로 들어간 깊이 (빌트인 인덕션: 상판에 닿는 면이 원점인 모델). 화면 모델과 같은 상자다.
+    outer면 본체 위로 나온 부재(env_m.top)까지."""
+    y0 = float(x.get("base_m") or 0.0) - float(x.get("drop_m") or 0.0)
+    return y0, y0 + float(x["size_m"][1]) + (env(x)["top"] if outer else 0.0)
+
+
 def body(x: dict, kind: str = "placement") -> dict:
-    """배치 하나 → 상자. base_m = 바닥에서 밑면까지 (벽에 건 장·올려 둔 가전)."""
-    w, h, d = x["size_m"]
-    y0 = float(x.get("base_m") or 0.0)
-    return {"id": x["placement_id"], "xz": [float(x["center_xz"][0]), float(x["center_xz"][1])], "yaw": float(x["yaw_rad"]),
-            "w": float(w), "d": float(d), "y0": y0, "y1": y0 + float(h)}
+    """배치 하나 → 상자. 겹침은 화면에 그린 외곽으로 본다: 본체 + 손잡이·마감판·수전(env_m), 높이는 span."""
+    w, _h, d = x["size_m"]
+    y0, y1 = span(x, outer=True)
+    e = env(x)
+    (ux, uy), (vx, vy) = _axes(float(x["yaw_rad"]))
+    du, dv = (e["right"] - e["left"]) / 2, e["front"] / 2  # 등은 그대로, 앞으로만 는다
+    cx, cz = float(x["center_xz"][0]) + ux * du + vx * dv, float(x["center_xz"][1]) + uy * du + vy * dv
+    return {"id": x["placement_id"], "xz": [cx, cz], "yaw": float(x["yaw_rad"]),
+            "w": float(w) + e["left"] + e["right"], "d": float(d) + e["front"], "y0": y0, "y1": y1}
 
 
 def _wall(wl: dict) -> dict | None:

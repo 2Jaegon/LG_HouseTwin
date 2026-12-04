@@ -109,6 +109,53 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   for (const s of SKUS) check(`적용 뒤 저장된 배치에 ${s}`, placed.has(s));
   if (clearCard) check("치우면 되는 안을 적용하면 그 가구만 숨김", (proj.scene_state.hidden_objects || []).length >= 1, JSON.stringify(proj.scene_state.hidden_objects));
   await shot("k2_applied.png");
+
+  // 5. 화면에 그린 크기 = 검사에 쓰는 크기 (⑥). 배치 상자(size_m·base_m)와 장면에서 잰 모델 외곽을 견준다
+  const drawn = await page.evaluate(() => document.getElementById("viewer").viewer.drawnBoxes());
+  const byId = new Map((proj.scene_state.placements || []).map((p) => [p.placement_id, p]));
+  const rows = drawn.filter((d) => byId.has(d.placement_id)).map((d) => {
+    const p = byId.get(d.placement_id), [w, h, dd] = p.size_m, y0 = (p.base_m || 0) - (p.drop_m || 0), mm = (v) => Math.round(v * 1000);
+    const e = { front: 0, top: 0, left: 0, right: 0, ...(p.env_m || {}) }; // 겹침 검사 외곽 = 본체 + 손잡이·마감판·수전·큰 모델 (collide.body)
+    return { sku: p.sku, kind: p.cab?.kind, asm: !!p.cab?.asm?.counter, drawn: [mm(d.w), mm(d.h), mm(d.d), mm(d.y0), mm(d.y1)],
+      check: [mm(w + e.left + e.right), mm(h + e.top), mm(dd + e.front), mm(y0), mm(y0 + h + e.top)], off: [mm(d.cx), mm(d.cz)], front: mm(e.front) };
+  });
+  fs.writeFileSync(path.join(SHOTS || ".", "drawn_vs_check.json"), JSON.stringify(rows, null, 1));
+  for (const r of rows) console.log("dims", r.sku, "drawn", r.drawn.join("/"), "check", r.check.join("/"), "off", r.off.join("/"));
+  for (const s of SKUS) {
+    const r = rows.find((q) => q.sku === s);
+    check(`${s}: 화면 모델 = 검사 상자 (폭·높이·깊이·밑면·윗면 3 mm 안)`, r && r.drawn.every((v, i) => Math.abs(v - r.check[i]) <= 3), r && `화면 ${r.drawn.join("/")} · 검사 ${r.check.join("/")}`);
+  }
+  // 장은 본체가 검사 치수다. 밖으로 나온 손잡이·마감판·수전 말고는 화면과 같다 (폭은 늘 같다)
+  // 장: 폭·깊이(손잡이 포함)는 겹침 외곽과 같다. 높이는 연속 상판을 장 밖에서 한 장으로 그리는 장(asm)이면 상판 두께만큼 낮게 잰다
+  const cabRows = rows.filter((r) => r.sku.startsWith("decor:cab_"));
+  const cabBad = cabRows.filter((r) => Math.abs(r.drawn[0] - r.check[0]) > 3 || Math.abs(r.drawn[2] - r.check[2]) > 3 || (!r.asm && Math.abs(r.drawn[4] - r.check[4]) > 3));
+  check("장: 화면 외곽 = 겹침 검사 외곽 (손잡이·천장 마감판·수전 포함)", cabRows.length > 5 && !cabBad.length, cabBad.map((r) => `${r.kind} ${r.drawn.join("/")} vs ${r.check.join("/")}`).join(" | "));
+
+  // 6. 고른 인덕션의 '검사 치수' 칸과 장의 '본체 밖 부재'
+  const ck = proj.scene_state.placements.find((p) => p.sku === "BEI3HRBLE");
+  await page.evaluate((id) => window.__lgbSelect(id), ck.placement_id); await wait(800);
+  const ckText = await page.$eval("#insp", (e) => e.innerText).catch(() => "");
+  check("인덕션: 검사 치수 칸 (상판 아래 높이까지)", /검사 치수/.test(ckText) && /855 ~ 914/.test(ckText) && /같은 크기·높이/.test(ckText), ckText.split("\n").filter((l) => /검사|화면|높이/.test(l)).join(" / "));
+  await page.evaluate((c) => document.getElementById("viewer").viewer.lookAt?.(c), ck.center_xz); await wait(1500);
+  await shot("k3_cooktop_dims.png");
+  const part = async (sel, name) => { // 보이는 첫 칸만 (가려진 패널에 같은 칸이 있을 수 있다)
+    if (!SHOTS) return;
+    const el = page.locator(`${sel}:visible`).first();
+    if (await el.count()) { await el.scrollIntoViewIfNeeded().catch(() => {}); await el.screenshot({ path: path.join(SHOTS, name) }).catch((e) => console.log("part shot", name, e.message)); }
+    else console.log("part shot", name, "안 보임");
+  };
+  await part(".dims-basis", "k3b_cooktop_dims_panel.png");
+  // 상판 높이에서 비스듬히: 선택 테두리(검사 상자)가 상판에 묻힌 인덕션 몸통과 같은 높이인지 눈으로 본다
+  const [ckx, ckz] = ck.center_xz;
+  await page.evaluate((c) => document.getElementById("viewer").viewer.setCamera?.(c), { pos: [ckx + 0.45, 1.12, ckz + 0.9], target: [ckx, 0.9, ckz] }); await wait(1500);
+  await shot("k3c_cooktop_close.png");
+  const fc = proj.scene_state.placements.find((p) => p.cab?.kind === "fridge");
+  await page.evaluate((id) => window.__lgbSelect(id), fc.placement_id); await wait(800);
+  const fcText = await page.$eval("#insp", (e) => e.innerText).catch(() => "");
+  check("냉장고장: 본체 밖 부재에 손잡이·천장 마감판", /본체 밖 부재/.test(fcText) && /손잡이/.test(fcText) && /천장 마감판/.test(fcText), fcText.split("\n").filter((l) => /검사|화면|부재/.test(l)).join(" / "));
+  check("냉장고장 안 냉장고 검사 치수도 보인다", /검사 치수/.test(fcText) && /914 × 1,860 × 709/.test(fcText));
+  await shot("k4_fridgecab_dims.png");
+  await part(".dims-basis", "k4b_fridgecab_dims_panel.png");
   check("페이지 오류 없음", errors.length === 0, errors.slice(0, 3).join(" || "));
   console.log("pid", pid);
   await browser.close();

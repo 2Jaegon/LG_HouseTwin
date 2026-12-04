@@ -131,17 +131,29 @@ def test_kitchen_zone_limits_walls(env):
 def test_existing_run_on_other_wall_gives_keep_and_replace_options(env):
     c, home = env
     pid = home("mid")
-    apply(c, pid, plans(c, pid, "wall", "w2", [KIMCHI])["candidates"][0])
+    # 마주 보는 벽(w3)의 기존 세트: 그 벽을 안 쓰는 안과 바꾸는 안이 둘 다 나온다
+    apply(c, pid, plans(c, pid, "wall", "w3", [KIMCHI])["candidates"][0])
     r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
     keeps = [x for x in r["candidates"] if not x["replaces"]]
     repl = [x for x in r["candidates"] if x["replaces"]]
     assert keeps and repl, [(x["layout"], [w["wall_id"] for w in x["walls"]], x["replaces"]) for x in r["candidates"]]
-    assert all("w2" not in [w["wall_id"] for w in x["walls"]] for x in keeps)
-    assert all(x["replaces"][0]["wall_id"] == "w2" and x["replaces"][0]["label"] for x in repl)
+    assert all("w3" not in [w["wall_id"] for w in x["walls"]] for x in keeps)
+    assert all(x["replaces"][0]["wall_id"] == "w3" and x["replaces"][0]["label"] for x in repl)
     before, _ = by_wall(c, pid)
     apply(c, pid, keeps[0])
     after, _ = by_wall(c, pid)
-    assert after["w2"] == before["w2"]  # 안 쓰는 안을 적용하면 기존 벽 세트는 그대로
+    assert after["w3"] == before["w3"]  # 안 쓰는 안을 적용하면 기존 벽 세트는 그대로
+
+
+def test_keep_plan_does_not_block_the_tall_cabinet_in_the_corner(env):
+    """옆 벽(w2) 모서리에 김치냉장고장이 있으면, 그 벽을 안 쓰는 안은 w1 끝 식기세척기장이 김치냉장고장 문 바로 앞을 막았다.
+    예전에는 손잡이를 겹침 검사에 안 넣어 본체끼리 맞닿기만 해서 통과했다 (⑥ Q1 이후 손잡이 30 mm에 걸려 빠진다)"""
+    c, home = env
+    pid = home("mid")
+    apply(c, pid, plans(c, pid, "wall", "w2", [KIMCHI])["candidates"][0])
+    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    assert r["candidates"] and all(x["replaces"] and x["replaces"][0]["wall_id"] == "w2" for x in r["candidates"])
+    assert any(e["layout"] == "galley" and "겹침" in e["why"] for e in r["excluded"])
 
 
 def test_empty_template_search_still_tries_the_selected_wall(env, monkeypatch):

@@ -25,6 +25,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
+import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesQuery, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
@@ -2665,6 +2666,9 @@ export async function customer(pid) {
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
     box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind), others, report, pick: cabAlso });
     if (app) { box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
+    // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
+    box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab))
+      + (app ? dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", `<b>${esc(nameOf(app.sku))} 검사 치수</b>`) : ""));
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
       patch: (body) => cabCall(() => { rememberPlacement(x.placement_id); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); }),
@@ -2713,6 +2717,7 @@ export async function customer(pid) {
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
+        ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
         ${doorRowHtml(x.placement_id)}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${p.source_url && !p.demo_only ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);

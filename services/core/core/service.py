@@ -35,8 +35,9 @@ from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
+from .model_datum import drop_m as model_drop_m, env_m as model_env_m
 from recommender.cabinet import KINDS as CAB_KINDS
-from recommender.cabinet import cavity_floor_mm
+from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
 from .service_addons import AddonMixin
@@ -1580,6 +1581,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             "verdict": r.verdict.value, "reasons": r.reasons, "kind": "decor", "host_of": x["placement_id"],
             **({"combo": x["combo"]} if x.get("combo") else {})})
 
+    @staticmethod
+    def _env_m(x: dict) -> dict | None:
+        """본체 밖으로 그린 만큼 (m). 맞춤장은 손잡이·천장 마감판·수전, LG 제품은 스펙보다 큰 모델. 설치 규격 검사는 본체(size_m) 그대로"""
+        if x.get("cab"):
+            e = {k: round(v / 1000, 4) for k, v in cab_envelope_mm(x["cab"]).items() if v > 0}
+            return e or None
+        return None if is_decor(x.get("sku")) else model_env_m(x.get("sku"), x.get("size_m"))
+
     def _rejudge_all(self, room: Room, p: dict) -> None:
         """한 제품이 움직이거나 가구를 치우면 나머지 배치도 다시 판정한다 (자유 배치만)."""
         self._runs_sync(room, p)  # 벽면 세트: 고치거나 지운 장이 있으면 남은 장을 다시 늘어놓는다
@@ -1610,6 +1619,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             except KeyError:
                 continue
             up = floats(prod)
+            if model_drop_m(x["sku"]):  # 화면 모델이 상판 아래로 들어간 만큼 판정 상자도 내린다 (⑥)
+                x["drop_m"] = model_drop_m(x["sku"])
+            else:
+                x.pop("drop_m", None)
+            env = self._env_m(x)  # 겹침·통로 검사는 화면에 그린 외곽으로 (손잡이·마감판·수전·스펙보다 큰 모델, 지예 ⑥ Q1)
+            if env:
+                x["env_m"] = env
+            else:
+                x.pop("env_m", None)
             r = self._judge(room, p, prod, Pose(tuple(x["center_xz"]), x["yaw_rad"], x.get("wall_id")), x["placement_id"],
                             base_m=x.get("base_m") if up and (x.get("hung") or x.get("float")) else None)
             self._seat(x, r)

@@ -22,6 +22,7 @@ from .fit import DOOR_CATEGORIES, FitConfig, Verdict, front_space, worst
 from .mount import BUILTIN, CABINET_SCANNED, CABINET_SKUS, TOUCH_M, WALL, clamp_base, default_base, mount_kind
 from .mount import LABELS as MOUNT_LABELS
 from .cabinet import KINDS as CAB_KINDS
+from .collide import env, span
 
 DEFAULT_WALL_THICKNESS_M = 0.1
 EPS = 1e-6
@@ -390,13 +391,15 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             continue  # 벽 속에 든 창, 이 벽에 달린 문은 겹침으로 보지 않는다
         sw, sh, sd = o["size_m"]
         oyaw = o.get("yaw_rad", 0.0) - math.pi / 2
-        lo = float(o.get("base_m") or 0.0)
+        lo, hi = span(o, outer=True)  # 상판에 묻힌 인덕션은 몸통이 상판 아래로, 마감판·수전은 위로 (⑥)
+        e = env(o)  # 겹침은 화면에 그린 외곽: 손잡이·스펙보다 큰 모델까지
         okind = "wall" if (mounted or hung) and o.get("sku") in WALL_LIKE else "placement"  # 문·벽걸이에게 가벽은 벽
         if o.get("sku") == DOOR_SKU and not door_free:  # 달아 둔 문 앞뒤도 문짝만큼 비워 둔다
             dep = min(sw, DOOR_SWING_MAX_M)
             if overlaps(F, rect(tuple(o["center_xz"]), oyaw, sw - 2 * DOOR_EDGE_M, sd, front=dep, back=dep)):
                 add("door_blocked", Verdict.NO_FIT, o.get("placement_id"))
-        obstacles.append((okind, o.get("placement_id") or o.get("sku"), rect(tuple(o["center_xz"]), oyaw, sw, sd), lo, lo + sh))
+        obstacles.append((okind, o.get("placement_id") or o.get("sku"),
+                          rect(tuple(o["center_xz"]), oyaw, sw, sd, left=e["left"], right=e["right"], front=e["front"]), lo, hi))
     if kind:  # 붙여 설치하는 제품: 등이 벽에 닿았는지, 빌트인은 옆이나 뒤에 장이 있는지
         reach = TOUCH_M + (0.0 if hung else back + margin)
         behind = rect(c, yaw, w_m, d_m, back=reach, front=-d_m)

@@ -10,9 +10,20 @@ const MAX_STEPS = 4000, BISECT = 40, WALL_H_M = 100;
 const axes = (yaw) => [[Math.sin(yaw), -Math.cos(yaw)], [Math.cos(yaw), Math.sin(yaw)]];
 const r12 = (x) => Math.round(x * 1e12) / 1e12 + 0; // +0: -0을 0으로
 
+/** 본체 밖으로 그린 만큼 (m): front 손잡이·스펙보다 깊은 모델, top 천장 마감판·수전, left·right */
+export const envOf = (x) => { const e = x.env_m || {}; return { front: Number(e.front || 0), top: Number(e.top || 0), left: Number(e.left || 0), right: Number(e.right || 0) }; };
+/** 밑면·윗면 높이. base_m = 놓는 면, drop_m = 몸통이 그 면 아래로 들어간 깊이 (상판에 묻힌 빌트인 인덕션). 화면 모델과 같은 상자.
+ *  outer면 본체 위로 나온 부재(env_m.top)까지 */
+export const span = (x, outer = false) => {
+  const y0 = Number(x.base_m || 0) - Number(x.drop_m || 0);
+  return [y0, y0 + Number(x.size_m[1]) + (outer ? envOf(x).top : 0)];
+};
+/** 겹침은 화면에 그린 외곽으로 본다: 본체 + 손잡이·마감판·수전(env_m). 등은 그대로, 앞으로만 는다 (서버 collide.body와 같다) */
 export const body = (x) => {
-  const [w, h, d] = x.size_m, y0 = Number(x.base_m || 0);
-  return { id: x.placement_id, xz: [Number(x.center_xz[0]), Number(x.center_xz[1])], yaw: Number(x.yaw_rad), w: Number(w), d: Number(d), y0, y1: y0 + Number(h) };
+  const [w, , d] = x.size_m, [y0, y1] = span(x, true), e = envOf(x);
+  const [[ux, uy], [vx, vy]] = axes(Number(x.yaw_rad)), du = (e.right - e.left) / 2, dv = e.front / 2;
+  return { id: x.placement_id, xz: [Number(x.center_xz[0]) + ux * du + vx * dv, Number(x.center_xz[1]) + uy * du + vy * dv], yaw: Number(x.yaw_rad),
+    w: Number(w) + e.left + e.right, d: Number(d) + e.front, y0, y1 };
 };
 const wallBody = (wl) => {
   const [sx, sy] = wl.start, [ex, ey] = wl.end, dx = ex - sx, dy = ey - sy, L = Math.hypot(dx, dy);

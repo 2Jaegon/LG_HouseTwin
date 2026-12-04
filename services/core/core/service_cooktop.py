@@ -10,6 +10,7 @@ import math
 
 from recommender import cooktop_install as ci
 from recommender.mount import hang
+from recommender.collide import span
 from recommender.pose import HOOD_GAP_M, MOUNT_SKUS, Pose, overlaps, rect
 
 from .decor import DECOR, PREFIX, decor_product, is_decor
@@ -48,7 +49,7 @@ class CooktopMixin:
         rules = ci.rules_for(x["sku"])
         above = ci.glass_above_mm(rules)
         if above is None:
-            return float(x.get("base_m") or 0) + x["size_m"][1]   # 규칙이 없는 모델: 화면 모델의 윗면
+            return span(x)[1]   # 규칙이 없는 모델: 화면 모델의 윗면 (상판 아래로 들어간 만큼 뺀다)
         s = x.get("install") or {}
         case = 0.0
         if s.get("config") == "freestanding_case":
