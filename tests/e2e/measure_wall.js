@@ -27,6 +27,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(4000);
+  // 새 집이면 '몇 인 가구인가요?'를 먼저 묻는다: 이 점검과 상관없으니 나중에 하기
+  await page.locator(".onb").waitFor({ timeout: 6000 }).catch(() => {});
+  if (await page.locator(".onb").count()) await page.click(".onb >> text=나중에 할게요");
 
   await page.click("#measureBtn");
   check("벽 재기를 켜면 할 일을 한 문장으로 알려 준다", (await page.isVisible("#measureAsk")) && !(await page.isVisible("#measureMm")), await page.textContent("#measureAsk"));

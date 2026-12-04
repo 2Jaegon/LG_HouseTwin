@@ -19,7 +19,7 @@ import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js"
 import { planView, placedSvg } from "./plan.js";
 import { renderPlanDiff } from "./plandiff.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
-import { openPlanFit } from "./planfit.js";
+import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
@@ -326,7 +326,10 @@ export async function customer(pid) {
   document.getElementById("keysClose").onclick = () => showKeys(false);
   // 도면·실측: 탭 대신 버튼 하나로 여는 창
   const extraPop = document.getElementById("extraPop"), extraBtn = document.getElementById("extraBtn");
-  const showExtra = (on) => { extraPop.hidden = !on; extraBtn.classList.toggle("on", on); extraBtn.setAttribute("aria-expanded", on); if (on) showKeys(false); };
+  const showExtra = (on) => {
+    extraPop.hidden = !on; extraBtn.classList.toggle("on", on); extraBtn.setAttribute("aria-expanded", on); if (on) showKeys(false);
+    if (studio.classList.contains("app")) document.getElementById("botBtn")?.toggleAttribute("hidden", on); // 폰에서 하우니 얼굴이 닫기 버튼을 가리지 않게
+  };
   extraBtn.onclick = () => showExtra(extraPop.hidden);
   document.getElementById("extraBtn2").onclick = () => showExtra(true);
   document.getElementById("extraClose").onclick = () => showExtra(false);
@@ -656,6 +659,16 @@ export async function customer(pid) {
   const svg = document.getElementById("plan");
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
   let homeInfo = null, onbShown = false, tourLater = null; // 우리 집 정보 (온보딩·보유 가전·설비 핀)
+  const popupOpen = () => !!document.querySelector(".pf, .onb");
+  // 도면을 붙였는데 아직 맞추기 창을 안 보여 준 집 (그 창이 먼저다)
+  const fitPending = () => { const at = project?.floorplan?.uploaded_at; return !!(project?.floorplan?.place && at && uiState(pid).planFitAsked !== at); };
+  // 앞 창이 닫히면: 도면 맞춘 결과를 한 문장으로 알리고, 아직 안 물은 우리 집 질문 → 둘러보기 안내 차례로 연다
+  const afterPopup = (saved) => {
+    // 저장하지 않고 닫으면 처음 맞춘 결과가 어디에도 안 보이니 한 문장으로 알린다 (저장했으면 이미 알렸다)
+    if (!saved && project?.floorplan?.applied) toast(resultSentence(project.floorplan));
+    if (homeInfo?.pending && !onbShown) { onbShown = true; setTimeout(() => openOnb(), 300); return; }
+    if (tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
+  };
   let tabletop = () => false; // 카탈로그를 받은 뒤 채운다
   let mountOf = () => null;   // 설치 방식: wall(벽에 건다) · flush(뒷면을 벽에) · builtin(벽이나 장에). 서버가 정한다
   let slotOf = () => false;   // 하부장·키큰장 칸에 끼워 넣는 빌트인인지 (서버가 정한다)
@@ -2147,9 +2160,13 @@ export async function customer(pid) {
   const measureCard = document.getElementById("measureCard"), measureMm = document.getElementById("measureMm");
   const MEASURE_HINT = "줄자로 잴 벽을 3D에서 누르세요 · Esc 취소";
   // 도면이 붙어 있으면 재기 전에 도면 치수로 먼저 맞춰 보라고 권한다 (줄자 없이 집 전체가 맞춰진다)
-  const MEASURE_ASK = () => project.floorplan?.place && project.scan?.source !== "floorplan_image"
-    ? "도면이 붙어 있어요. '도면 맞추기'로 도면 치수에 먼저 맞추면 재지 않아도 돼요. 그래도 재면 그 비율로 집 전체를 고쳐요."
-    : "줄자로 잴 벽을 눌러 주세요. 벽 하나만 재도 그 비율로 집 전체를 고쳐요. 더 재면 평균을 써요.";
+  // 도면이 붙었는지, 도면에서 자리를 찾았는지에 따라 할 일을 다르게 알린다 (못 찾았는데 '먼저 맞추면 된다'고 하지 않게)
+  const MEASURE_ASK = () => {
+    const fp = project.floorplan;
+    if (fp?.applied?.by === "plan") return "도면 치수로 집을 만들었어요. 줄자로 잰 값은 이 벽에 적어 두고, 도면을 빼면 그 비율로 집 전체를 고쳐요.";
+    if (fp?.place && !fp.place.found && project.scan?.source !== "floorplan_image") return "도면에서 이 집 자리를 아직 못 찾았어요. 벽 하나를 줄자로 재면 그 비율로 집 전체를 고쳐요.";
+    return "줄자로 잴 벽을 눌러 주세요. 벽 하나만 재도 그 비율로 집 전체를 고쳐요. 더 재면 평균을 써요.";
+  };
   const tapedBy = (w) => w.measured?.length_m != null && (w.measured.by === "customer" || w.measured.by === "technician");
   const measureBtn = document.getElementById("measureBtn");
   const setMeasuring = (on) => {
@@ -2178,7 +2195,7 @@ export async function customer(pid) {
     if (!w) return;
     measuring.wall = wid;
     viewer.setTape(w);
-    measureAsked = null; measureCard.querySelector("button[type=submit]").textContent = "맞추기"; measureCard.classList.remove("asking");
+    measureAsked = null; measureCard.querySelector("button[type=submit]").textContent = "맞추기"; measureCard.classList.remove("asking"); document.getElementById("botBtn")?.toggleAttribute("hidden", false);
     document.getElementById("measureAsk").textContent = MEASURE_ASK();
     measureMm.value = tapedBy(w) ? fmtMm(w.measured.length_m) : "";
     measureMm.placeholder = `${room.source === "floorplan_image" ? "도면" : "스캔"} ${fmtMm(w.scanned.length_m)}`;
@@ -2211,11 +2228,12 @@ export async function customer(pid) {
       measureAsked = key;
       document.getElementById("measureAsk").textContent = e.message;
       measureCard.classList.add("asking");
+      document.getElementById("botBtn")?.toggleAttribute("hidden", true); // 하우니 얼굴이 묻는 말 끝을 가리지 않게
       go.textContent = "이 벽이 맞아요";
       measureMm.focus();
       return;
     }
-    measureAsked = null; go.textContent = "맞추기"; measureCard.classList.remove("asking");
+    measureAsked = null; go.textContent = "맞추기"; measureCard.classList.remove("asking"); document.getElementById("botBtn")?.toggleAttribute("hidden", false);
     setMeasuring(false);
     await refresh(true);
     const k = project.scene_state.house_scale || 1;
@@ -2371,6 +2389,10 @@ export async function customer(pid) {
     trackFlowX();
     trackFurnX();
     trackMeasure();
+    if (!actBar.hidden && studio.classList.contains("app")) { // 폰: 버튼이 화면 밖으로 나가지 않게 3D 칸 폭 안에서 두 줄로
+      const cw = canvasEl.getBoundingClientRect().width;
+      Object.assign(actBar.style, { width: "max-content", maxWidth: `${Math.max(220, cw - 16)}px`, flexWrap: "wrap", justifyContent: "center", rowGap: "6px" });
+    }
     if (actBar.hidden || armed || studio.classList.contains("app") || studio.dataset.view !== "3d") { unNear(); return; }
     const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl);
     const o = !x && selObj && room?.objects.find((q) => q.object_id === selObj);
@@ -2771,7 +2793,8 @@ export async function customer(pid) {
   // ---- 우리 집 정보 · 설비·기존 가전 ----
   const openOnb = guard(async () => {
     const home = homeInfo || await api(`/api/projects/${pid}/home`);
-    openOnboarding({ pid, home, catalog, onDone: () => { refresh(true); if (tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); } } });
+    // 닫히면 다시 읽고(도면 맞추기 차례면 그 창이 뜬다), 아니면 둘러보기 안내
+    openOnboarding({ pid, home, catalog, onDone: () => { refresh(true); if (tourLater && !fitPending()) { const t = tourLater; tourLater = null; setTimeout(t, 400); } } });
   });
   document.getElementById("homeBtn").onclick = openOnb;
   document.getElementById("pinBtn").onclick = () => {
@@ -3797,8 +3820,11 @@ export async function customer(pid) {
     version = v;
     [project, room, zones, ROOMS, homeInfo] = got;
     viewer.setHomeMarks(homeMarks(homeInfo));
+    // 창은 한 번에 하나만 (지예 고객 점검, 2026-12-04): 도면 맞추기 → 우리 집 질문 → 둘러보기 안내 차례로
+    const fpAt = project.floorplan?.uploaded_at;
+    const needFit = !!(project.floorplan?.place && fpAt && uiState(pid).planFitAsked !== fpAt);
     // 새 집을 만든 직후 한 번: 가구 인원 → 보유 가전 → 구매 예정 → 공사 계획 → 꾸밀 공간 → 공간별 질문
-    if (homeInfo?.pending && !onbShown) { onbShown = true; setTimeout(() => openOnb(), 300); }
+    if (homeInfo?.pending && !onbShown && !needFit && !popupOpen()) { onbShown = true; setTimeout(() => openOnb(), 300); }
     if (selPl && !project.scene_state.placements.some((q) => q.placement_id === selPl)) selPl = null;
     const n = project.scene_state.placements.length;
     document.getElementById("sub").textContent = n ? `놓은 제품 ${n}개` : "제품을 골라 우리 집에 놓아 보세요";
@@ -3815,10 +3841,9 @@ export async function customer(pid) {
     floorplanBox(document.getElementById("fpBox"), pid, project, () => refresh(true));
     document.getElementById("planFitBtn").hidden = !project.floorplan?.place;
     // 도면을 처음 붙인 집: 스캔 평면을 도면 위에 놓는 화면을 한 번 바로 연다 (찾은 자리 확인, 못 찾았으면 직접 놓기)
-    const fpAt = project.floorplan?.uploaded_at;
-    if (project.floorplan?.place && fpAt && uiState(pid).planFitAsked !== fpAt) {
+    if (needFit && !popupOpen()) { // 우리 집 질문이 떠 있으면 그 창이 닫힌 뒤 다시 읽을 때 연다
       saveUiState(pid, { planFitAsked: fpAt });
-      guard(() => openPlanFit(pid, () => refresh(true)))();
+      guard(() => openPlanFit(pid, () => refresh(true), { onClose: afterPopup }))();
     }
     renderMeasured();
     renderPlanDiff(document.getElementById("diffBar"), { pid, project, room, viewer, put, refresh: () => refresh(true), toast });
@@ -3859,6 +3884,7 @@ export async function customer(pid) {
     setHint("놓은 제품 위 메뉴로 이동·회전·벽에 붙이기·삭제를 해 보세요. 오른쪽에서 설치 가능한지 바로 보여요");
   });
   const runTour = () => {
+    if (popupOpen() || fitPending()) { tourLater = runTour; return; } // 다른 창이 떠 있거나 뜰 차례면 닫힌 뒤에
     if (!project || !room) return;
     const area = (() => { // 바닥 넓이(m², 벽 끝점으로 만든 다각형)
       const pts = room.walls.map((w) => w.start);
