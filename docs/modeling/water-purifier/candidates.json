@@ -1,6 +1,7 @@
 {
  "schema_version": 1,
- "status": "후보 제안(사용자 확정 전)",
+ "status": "추천안 20개로 사용자 확정(2026-12-05)",
+ "confirmed": {"date": "2026-12-05", "choice": "recommended", "user_message": "추천안 20개"},
  "queried_at": "2026-12-05 03:27",
  "source_page": "https://www.lge.co.kr/category/water-purifiers",
  "category_id": {
