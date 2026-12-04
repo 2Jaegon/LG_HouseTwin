@@ -1,0 +1,58 @@
+@startuml usecase_full
+' ③-1 전체 버전 — 요구사항 정의서의 기능 전부 (MVP 이후는 회색)
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  BackgroundColor<<후속>> #E5E7EB
+  BorderColor<<후속>> #9CA3AF
+  FontColor<<후속>> #6B7280
+}
+
+actor "고객\n(P1·P2·P3)" as Customer
+actor "설치 기사" as Tech #E5E7EB
+actor "AI API\n(LLM)" as AI <<외부 시스템>>
+actor "제품 정보\n(LGE.COM 공개 자료)" as Catalog <<외부 시스템>>
+actor "이미지 생성 AI" as ImgAI <<외부 시스템>>
+
+rectangle "LG HouseTwin" {
+  usecase "UC-01 내 공간 만들기\n(REQ-01, REQ-02)" as UC01
+  usecase "UC-02 제품 모델·설치 방식 고르기\n(REQ-03)" as UC02
+  usecase "UC-03 조합 바꿔 비교하기\n(REQ-04)" as UC03
+  usecase "UC-04 보유 가전 놓아 보기\n(REQ-05)" as UC04
+  usecase "UC-05 설치 조건 검토 받기\n(REQ-06·07·08·10·11)" as UC05
+  usecase "UC-06 조정 방향 확인하기\n(REQ-09)" as UC06
+  usecase "UC-07 말로 요청하기\n(REQ-12)" as UC07
+  usecase "UC-08 가격 확인하기\n(REQ-13)" as UC08 <<후속>>
+  usecase "UC-09 부족한 값 측정·제출하기\n(REQ-14)" as UC09 <<후속>>
+  usecase "UC-10 선택안 저장·공유하기\n(REQ-15)" as UC10 <<후속>>
+  usecase "UC-11 실사로 미리 보기\n(REQ-16)" as UC11 <<후속>>
+  usecase "UC-12 문 열림 경로 검사 받기\n(REQ-17)" as UC12 <<후속>>
+  usecase "UC-13 현장 결과와 비교하기\n(REQ-18)" as UC13 <<후속>>
+}
+
+Customer --> UC01
+Customer --> UC02
+Customer --> UC03
+Customer --> UC04
+Customer --> UC05
+Customer --> UC06
+Customer --> UC07
+Customer --> UC08
+Customer --> UC09
+Customer --> UC10
+Customer --> UC11
+Customer --> UC12
+UC09 --> Tech
+UC10 --> Tech
+UC13 --> Tech
+UC02 --> Catalog
+UC05 --> Catalog
+UC07 --> AI
+UC11 --> ImgAI
+
+UC05 .> UC02 : <<include>>
+UC06 .> UC05 : <<extend>>\n공식 조건 미충족일 때
+UC09 .> UC05 : <<extend>>\n정보 부족일 때
+@enduml

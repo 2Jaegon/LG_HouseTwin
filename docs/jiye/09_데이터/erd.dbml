@@ -1,0 +1,139 @@
+// ⑨ LG HouseTwin ERD — dbdiagram.io 에 붙여 넣으면 그림이 나온다
+// 근거: 04_기능_비기능요구사항.md, 05_서비스흐름도/
+
+Table users { // TBL-USER
+  id bigint [pk, increment]
+  email varchar [unique, not null]
+  role varchar [not null, default: 'customer', note: 'customer | technician | admin']
+  created_at timestamp [not null]
+}
+
+Table spaces { // TBL-SPACE
+  id bigint [pk, increment]
+  user_id bigint [not null, ref: > users.id]
+  name varchar [not null]
+  source_type varchar [not null, note: 'scan | floorplan | demo']
+  scan_file_path varchar
+  model_3d_path varchar
+  is_demo boolean [not null, default: false]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table walls { // TBL-WALL
+  id bigint [pk, increment]
+  space_id bigint [not null, ref: > spaces.id]
+  wall_key varchar [not null]
+  start_x_mm int [not null]
+  start_y_mm int [not null]
+  end_x_mm int [not null]
+  end_y_mm int [not null]
+  height_mm int
+  length_mm int [not null]
+  value_source varchar [not null, note: 'scan_estimate | floorplan | customer_measure | technician_measure | demo']
+  scanned_length_mm int
+  measured_by bigint [ref: > users.id]
+  measured_at timestamp
+}
+
+Table products { // TBL-PRODUCT
+  id bigint [pk, increment]
+  model_code varchar [unique, not null, note: '전체 모델 코드']
+  category varchar [not null]
+  name varchar [not null]
+  width_mm int
+  height_mm int
+  depth_mm int
+  colors json
+  source_url varchar [not null]
+  source_checked_at date [not null]
+}
+
+Table install_rules { // TBL-RULE
+  id bigint [pk, increment]
+  product_id bigint [not null, ref: > products.id]
+  install_type varchar [not null, note: 'freestanding | insert | panel_door | stacked']
+  item varchar [not null, note: 'opening_w | opening_h | opening_d | clearance_side | door_swing ...']
+  min_mm int
+  max_mm int
+  is_required boolean [not null, default: true]
+  source_doc varchar [not null]
+  source_page varchar
+  source_revised_at date
+}
+
+Table owned_appliances { // TBL-OWNED
+  id bigint [pk, increment]
+  user_id bigint [not null, ref: > users.id]
+  category varchar [not null]
+  model_code varchar
+  width_mm int [not null]
+  height_mm int [not null]
+  depth_mm int [not null]
+  created_at timestamp [not null]
+}
+
+Table placements { // TBL-PLACE
+  id bigint [pk, increment]
+  space_id bigint [not null, ref: > spaces.id]
+  product_id bigint [ref: > products.id]
+  owned_appliance_id bigint [ref: > owned_appliances.id]
+  install_type varchar
+  pos_x_mm int [not null]
+  pos_y_mm int [not null]
+  rotation_deg int [not null, default: 0]
+  color varchar
+  updated_at timestamp [not null]
+  Note: 'product_id 와 owned_appliance_id 중 하나만 값이 있다'
+}
+
+Table check_results { // TBL-CHECK
+  id bigint [pk, increment]
+  placement_id bigint [not null, ref: > placements.id]
+  overall varchar [not null, note: 'met | not_met | insufficient']
+  checked_count int [not null]
+  unchecked_count int [not null]
+  rule_version varchar [not null]
+  created_at timestamp [not null]
+}
+
+Table check_items { // TBL-CHECK-ITEM
+  id bigint [pk, increment]
+  check_id bigint [not null, ref: > check_results.id]
+  rule_id bigint [ref: > install_rules.id]
+  item varchar [not null]
+  required_text varchar [not null]
+  input_value_mm int
+  input_source varchar
+  result varchar [not null, note: 'pass | fail | remeasure | unknown | not_checked']
+  shortfall_mm int
+  next_action varchar
+  action_owner varchar [note: 'customer | technician | furniture_maker']
+}
+
+Table event_log { // TBL-EVENT
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  space_id bigint [ref: > spaces.id]
+  event_type varchar [not null, note: 'space_created | product_placed | color_changed | check_viewed | ai_candidate_applied ...']
+  payload json
+  created_at timestamp [not null]
+}
+
+Table ai_call_log { // TBL-AI-LOG
+  id bigint [pk, increment]
+  user_id bigint [ref: > users.id]
+  space_id bigint [ref: > spaces.id]
+  feature varchar [not null, note: 'AI-01 자연어 조건 변환 | AI-02 도면 판독']
+  model varchar [not null]
+  prompt_version varchar [not null]
+  request_text text [not null, note: '이름·연락처·주소 제외']
+  response_json json
+  status varchar [not null, note: 'ok | retry_ok | invalid | timeout | error']
+  latency_ms int [not null]
+  input_tokens int
+  output_tokens int
+  candidate_count int
+  applied boolean [not null, default: false]
+  created_at timestamp [not null]
+}
