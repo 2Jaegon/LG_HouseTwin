@@ -66,7 +66,7 @@ def _token_id(token: str) -> str:
 
 
 def public(u: dict) -> dict:
-    out = {k: v for k, v in u.items() if k not in ("pw", "google_sub")}
+    out = {k: v for k, v in u.items() if k not in ("pw", "google_sub", "sessions_from")}
     if u.get("google_sub"):
         out["google"] = True
     return out
@@ -168,6 +168,8 @@ class Accounts:
             u["google_sub"] = g["sub"]
             # 남이 이 이메일로 먼저 비밀번호 가입해 뒀을 수 있다: 구글로 주인이 확인되면 그 비밀번호는 끈다
             u.pop("pw", None)
+            # 그 사람이 비밀번호로 받아 둔 로그인도 끊는다: 이 시각 전에 낸 토큰은 받지 않는다
+            u["sessions_from"] = _now().isoformat()
             self.db.put("gsub", g["sub"], {"user_id": u["user_id"]})
         self.db.put("user", u["user_id"], u)
         return self._issue(u), public(u)
@@ -175,7 +177,8 @@ class Accounts:
     def _issue(self, u: dict) -> str:
         token = secrets.token_urlsafe(32)
         exp = (_now() + timedelta(days=SESSION_DAYS)).isoformat()
-        self.db.put("session", _token_id(token), {"user_id": u["user_id"], "expires_at": exp})
+        self.db.put("session", _token_id(token), {"user_id": u["user_id"], "expires_at": exp,
+                                                   "issued_at": _now().isoformat()})
         return token
 
     def logout(self, token: str) -> None:
@@ -194,6 +197,9 @@ class Accounts:
             return None
         u = self.get(s["user_id"])
         if not u or u["status"] in ("suspended", "rejected"):
+            return None
+        if u.get("sessions_from") and (s.get("issued_at") or "") < u["sessions_from"]:
+            self.db.delete("session", sid)  # 구글로 주인이 확인되기 전에 낸 로그인
             return None
         return public(u)
 

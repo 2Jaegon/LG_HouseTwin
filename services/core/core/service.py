@@ -276,6 +276,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("도면은 PNG·JPG·WEBP·PDF만 올릴 수 있습니다")
         if not data:
             raise Invalid("빈 파일")
+        self._check_plan_bytes(data, ext)
         name = (name or "").strip()
         if len(name) > HOME_NAME_MAX:
             raise Invalid(f"집 이름은 {HOME_NAME_MAX}자까지 쓸 수 있어요")
@@ -585,6 +586,16 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     FLOORPLAN_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".jfif": "image/jpeg",
                        ".webp": "image/webp", ".pdf": "application/pdf"}
 
+    # 파일 앞머리로 진짜 그 종류인지 본다: 이름만 .jpg로 바꾼 HTML 같은 것을 그림으로 내주지 않게
+    _PLAN_MAGIC = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",),
+                   ".jpeg": (b"\xff\xd8\xff",), ".jfif": (b"\xff\xd8\xff",), ".pdf": (b"%PDF-",)}
+
+    @classmethod
+    def _check_plan_bytes(cls, data: bytes, ext: str) -> None:
+        ok = data[:4] == b"RIFF" and data[8:12] == b"WEBP" if ext == ".webp" else data.startswith(cls._PLAN_MAGIC.get(ext, (b"",)))
+        if not ok:
+            raise Invalid("도면 파일이 그림(PNG·JPG·WEBP)이나 PDF가 아니에요. 도면 사진이나 PDF를 그대로 올려 주세요")
+
     def set_floorplan(self, pid: str, data: bytes, filename: str) -> dict:
         """고객이 가진 도면(이미지·PDF)을 참고 자료로 붙인다. 판정에는 쓰지 않는다."""
         p = self.get_project(pid)
@@ -593,6 +604,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("도면은 PNG·JPG·WEBP·PDF만 올릴 수 있습니다")
         if not data:
             raise Invalid("빈 파일")
+        self._check_plan_bytes(data, ext)
         d = self.pdir(pid) / "plan"
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("floorplan.*"):
