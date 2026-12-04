@@ -1,7 +1,7 @@
 {
   "sku": "D646SLL041.CKOR",
   "asset_sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50",
-  "contract_sha256": "0cd493637bb6209620b24464be814bb60ee123dd437b545c73bf3d8af01679de",
+  "contract_sha256": "228cc06600dd7ab09a03fe86c048ebf2e018a0bc3e607b0827038ec1a01a6891",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 9
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

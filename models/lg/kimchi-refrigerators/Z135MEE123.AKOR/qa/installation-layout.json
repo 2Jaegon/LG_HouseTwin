@@ -1,7 +1,7 @@
 {
   "sku": "Z135MEE123.AKOR",
   "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
-  "contract_sha256": "e7661ea2d922f93be32c5405580300a60758bdc689a0fabda5bd6d3f521af2c4",
+  "contract_sha256": "8634791ec65ba28cee530751155442aa78f6cd6d97e519e9894a270054b83788",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     666.0000085830688,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 1
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

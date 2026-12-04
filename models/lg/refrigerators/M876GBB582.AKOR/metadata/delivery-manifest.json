@@ -63,11 +63,16 @@
   "old_interactive_asset_superseded_for_current_handoff": true,
   "derived_master_note": null,
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "628735f7ba849c417712861651151ba701f51f7ba32b4e38dd2c840d8133b8b6"
+      "sha256": "1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26"
     },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "d7180176a3799c69190c2a3917912b7e7550e3dbfee38c77d527255807d17734"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "freestanding",
     "default_profile": "manual_general",
     "registry": "docs/modeling/installation-20261204/registry.json",

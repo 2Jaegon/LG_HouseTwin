@@ -1,7 +1,7 @@
 {
   "sku": "M876GBB582.AKOR",
   "asset_sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2",
-  "contract_sha256": "628735f7ba849c417712861651151ba701f51f7ba32b4e38dd2c840d8133b8b6",
+  "contract_sha256": "1142ed00adf76642d7623e15a8a5cb7fadc74f15cef94a7245111f477fb8ad26",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     914.0000343322754,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 15
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

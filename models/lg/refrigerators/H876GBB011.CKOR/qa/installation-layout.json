@@ -1,7 +1,7 @@
 {
   "sku": "H876GBB011.CKOR",
   "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
-  "contract_sha256": "c09ac8bf8e4c26a9ee2bcb1088ebe2923e74b4594aebd92bb6236d68271e9d96",
+  "contract_sha256": "05ec2d8214fe0b22fc1d61d440d750724c9c769c0f94d6da7b1e64b005091787",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 12
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

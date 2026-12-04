@@ -1,7 +1,7 @@
 {
   "sku": "Z490MPSF11.AKOR",
   "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
-  "contract_sha256": "3168a46d2e819b9c772bb389abaef82c22517ebd9ba0f1c175cb3469a2d17b39",
+  "contract_sha256": "38e007f7e1ac480aa219b3dbe024f9ef83840e6d521321036653a0eb45972dcd",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     835.0000083446503,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 4
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

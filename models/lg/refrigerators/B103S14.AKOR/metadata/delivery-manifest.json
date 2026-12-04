@@ -58,12 +58,17 @@
   "old_interactive_asset_superseded_for_current_handoff": true,
   "derived_master_note": null,
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "deff71c43ff907ce8a90035d89d7774cdfad81b9b7e704c1e7e2b85fbfbed05f"
+      "sha256": "1d43ab9663dd9b375bddf834bb24843a9481f37c9ed7e2140cd809f4db7ade27"
     },
-    "normalized_type": "unknown",
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "2abdbdfd4e72aed3e21c0be667cd09d91cd1e88b15757bbcfdbbfebd3587de71"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "freestanding",
     "default_profile": "manual_general",
     "registry": "docs/modeling/installation-20261204/registry.json",
     "viewer": "tools/modeling/installation/index.html?sku=B103S14.AKOR",

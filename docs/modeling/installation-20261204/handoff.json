@@ -3,20 +3,23 @@
   "scope": "47 selected refrigerator and kimchi models only",
   "model_count": 47,
   "type_counts": {
-    "freestanding": 20,
+    "freestanding": 25,
     "kitchen_fit": 22,
     "fully_integrated": 0,
-    "unknown": 5
+    "unknown": 0
   },
   "viewer": "tools/modeling/installation/index.html",
   "runtime_sha256": {
     "layout-engine.mjs": "985e99c707e746e08c66175c4204872fc582db37e02740d1495951c6d94c0e2d",
     "rig-adapter.mjs": "af307990cf5d82e6c87a18fc255726916966adfb55a726f13c50eca3b77fce82",
-    "viewer.mjs": "046fcbb30bea0fb96a4242f8122ff1078fa8b73fe970ccaca9b46e93f06329bc",
+    "viewer.mjs": "bf473f2ba66c980c891a4baa2458d3a5416ac3b507567e1d7fc9419ab36151a6",
     "index.html": "cc8cc11ae6f2d5db6cb8fd4f2f10243c1b02b2bb3802574efe215265f120b8f8",
-    "verify.mjs": "0c8291d02bc9762be29d02ba22bc77e880b5850788325c88e243c6cb98d2dfb2"
+    "verify.mjs": "0c8291d02bc9762be29d02ba22bc77e880b5850788325c88e243c6cb98d2dfb2",
+    "site-assessment.mjs": "a6db27f90b9713a36cd514dd0c81ea9ff6263f4b7b502cf304fe9b326328648a",
+    "site-ui.mjs": "e1ce0dbb510ae02cbaf26dfbb9ddf3c20a7f090dceb799efe678c80e6712a6a5",
+    "verify_site.mjs": "df9809b671479bd307b9f2a7fd93e68bf984261715de7ead0fba61c865b7ac44"
   },
-  "registry_sha256": "dc20ee4d3169854fc68ff40afc3c0a81c2b5c6716a54c7e0e0ed16f2f20fb18c",
+  "registry_sha256": "7be0e885f392a787d8daf650256eedfd8d6e18470e1bd1b975b07f04d3df52c3",
   "node_regression": {
     "path": "docs/modeling/installation-20261204/regressions.json",
     "cases": 1521,
@@ -24,7 +27,7 @@
   },
   "actual_browser": {
     "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "passed_models": 47,
+    "passed_models": null,
     "revision": "160"
   },
   "current_revision_tool_use": {
@@ -32,7 +35,23 @@
     "Blender": "not used; previous BLEND and all GLBs preserved, hashes verified",
     "Three.js": "actual r160 browser GLB decoding/rendering, individual original controllers, independent clones, placement and rotation"
   },
-  "remaining_implementation_WIP": [],
+  "site_assessment": {
+    "version": "site-assessment-20261204-v2",
+    "rule_files": "model metadata/site-requirements.json",
+    "tests": "docs/modeling/installation-20261204/site-assessment-v2/regressions.json",
+    "checks": 100,
+    "outcomes": [
+      "space_satisfied",
+      "additional_work_required",
+      "not_feasible_current_conditions",
+      "needs_verification"
+    ],
+    "actual_site_approval": false,
+    "appearance_accuracy_validation": false
+  },
+  "remaining_implementation_WIP": [
+    "final browser UI edge cases and aggregate ZIP"
+  ],
   "physical_installation": "needs_verification",
   "production_deployed": false
 }

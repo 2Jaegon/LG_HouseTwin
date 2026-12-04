@@ -1,7 +1,7 @@
 {
   "sku": "G646GBB341.AKOR",
   "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
-  "contract_sha256": "2342d1eef3835633facf152b75b908e15dc1d73d4910ad2b30f2c77047364b36",
+  "contract_sha256": "1ccfadf91a6baf5f1f1b4084b450a22de154799b9f86302966c9759a74a8978a",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     914.0000343322754,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 14
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

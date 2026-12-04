@@ -1,7 +1,7 @@
 {
   "sku": "Q405MEE133.AKOR",
   "asset_sha256": "7f4b5b406dc7b2aabfce0f9203d33fc2ba409679f864274e8237555f6168384a",
-  "contract_sha256": "21d73f308844a75484083855ab2adeb2c8b38f154028e02073294b602eb8f442",
+  "contract_sha256": "c58c00194ab19ade5a880d5cc56641ba0020fce74ba4d728b7cc6b296c3d2a91",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     697.0000267028809,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 7
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

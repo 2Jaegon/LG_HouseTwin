@@ -68,11 +68,16 @@
   "old_interactive_asset_superseded_for_current_handoff": true,
   "derived_master_note": null,
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "a306dbbcd0af877bca29c1ccb3dd50b4b0fa9b309780186ae3d4c0b3e9ba9351"
+      "sha256": "6c88cb0b1fdf554b0972299b93b98cdfd569b05dc8064019a0b5daacf81b136f"
     },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "22f71030036077c2226546ca75e4edd0ae44bf3213744dfc280c8d5a2c467f9f"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "kitchen_fit",
     "default_profile": "guide_single",
     "registry": "docs/modeling/installation-20261204/registry.json",

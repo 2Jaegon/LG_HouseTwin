@@ -22,12 +22,12 @@ def package():
  for name in ['docs/modeling/progress.json','docs/modeling/NEXT.md','tools/modeling/viewer/inspection.html','tools/modeling/kimchi/viewer/index.html']:add(R/name)
  for c in registry['models']:
   m=R/c['model_path']
-  for name in ['metadata/installation-layout.json','metadata/delivery-manifest.json','qa/installation-layout.json','README.md']:add(m/name)
+  for name in ['metadata/installation-layout.json','metadata/site-requirements.json','metadata/delivery-manifest.json','qa/installation-layout.json','README.md']:add(m/name)
   for p in (m/'references/installation-20261204').rglob('*'):
    if p.is_file():add(p)
- OUT.mkdir(parents=True,exist_ok=True);target=OUT/'LG-fridges-and-kimchi-47-installation-20261204.zip'
+ OUT.mkdir(parents=True,exist_ok=True);target=OUT/'LG-fridges-and-kimchi-47-installation-v2-20261204.zip'
  assert target.resolve()!=old.resolve()
- start='LG 냉장고27종 + 김치냉장고20종 = 47종. 2026-12-04 방열·가구장 연동 전달본.\n\n모두 압축 해제하고 루트에서 python -m http.server 8781 --bind 127.0.0.1 실행 후 http://127.0.0.1:8781/tools/modeling/installation/index.html 을 여세요.\n현재 설치 기준/개발자 전달: docs/modeling/installation-20261204/DEVELOPER-HANDOFF.md 및 모델별 metadata/installation-layout.json.\n일반20, 키친핏 계열22, 타입 미확인5. 가구도어 부착형 완전 빌트인으로 확인된 모델0. 미확인 좌우/상부, 현장 통풍·개폐·설치 적합은 확인 필요. 공식 설명서/조건부 설치가이드 프로필은 합산하지 않습니다.\n기존 F3D/STEP/BLEND와 GLB는 그대로 포함하며 이번 수정은 배치·설치 데이터/Three.js 연결입니다. 운영 배포·현장 설치 승인은 아닙니다.\n'
+ counts=handoff['type_counts'];start='LG 냉장고27종 + 김치냉장고20종 = 47종. 2026-12-04 설치 판정 v2 전달본.\n\n모두 압축 해제하고 루트에서 python -m http.server 8781 --bind 127.0.0.1 실행 후 http://127.0.0.1:8781/tools/modeling/installation/index.html 을 여세요.\n현재 설치 기준/개발자 전달: docs/modeling/installation-20261204/DEVELOPER-HANDOFF.md 및 site-assessment-v2/DEVELOPER-HANDOFF.md, 모델별 metadata/installation-layout.json·site-requirements.json.\n'+f'일반{counts["freestanding"]}, 키친핏 계열{counts["kitchen_fit"]}, 타입 미확인{counts["unknown"]}. 가구도어 부착형 완전 빌트인으로 확인된 모델{counts["fully_integrated"]}.\n'+'공간 충족/추가 작업 필요/현재 조건 불가/확인 필요를 항목별로 반환합니다. 공사 허용만으로 통과하지 않습니다. 미확인 환기·급수·다리·실물 전체 경로·현장 설비는 확인 필요입니다.\n기존 F3D/STEP/BLEND와 GLB는 그대로 포함합니다. 운영 배포·현장 설치 승인·외관 정확도 재검증은 아닙니다.\n'
  with zipfile.ZipFile(old) as src,zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as dst:
   for n in src.namelist():
    if n in overlay or n=='START-HERE-47.txt':continue

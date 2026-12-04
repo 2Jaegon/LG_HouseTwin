@@ -73,11 +73,16 @@
     "unknown_limits_preserved": true
   },
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "a9bcfe5e06129ad2f45ea9d3b0766998dbf13c78f90b759f769378de8607a724"
+      "sha256": "c885a34d0d6e55a95f1924dacca99ae48a07067b42874f75ae5a919ee6ff98e7"
     },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "0322ede3011b52d44cfc288dae470295354beebeaa6f993ab4ce51a188f0ca22"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "kitchen_fit",
     "default_profile": "guide_single",
     "registry": "docs/modeling/installation-20261204/registry.json",

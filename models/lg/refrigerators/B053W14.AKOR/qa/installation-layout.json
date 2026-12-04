@@ -1,7 +1,7 @@
 {
   "sku": "B053W14.AKOR",
   "asset_sha256": "13bbde298a933e1adb87a479f0c1e210d6252763ecb72e69095ce93a22b32f97",
-  "contract_sha256": "385487df9609e1a688d12e34f03bc460715d0c57bcdeec72fd6ae59a0be9e9bc",
+  "contract_sha256": "dbc3c58c2cde4cf6d6844375e7141505d83ea9ad6911bf8a037f398c3badd49c",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     442.9999887943268,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 1
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

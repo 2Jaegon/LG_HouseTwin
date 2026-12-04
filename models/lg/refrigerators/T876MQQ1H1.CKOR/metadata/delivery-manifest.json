@@ -73,11 +73,16 @@
   "old_interactive_asset_superseded_for_current_handoff": true,
   "derived_master_note": "Existing T876MEE1H1 visible-geometry derivative retained; manufacturer CAD identity not asserted",
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "7b442da74103561574156ec3fc066bddeed2f478fe9f97325ac6358c41d2baa8"
+      "sha256": "556b5fc7cf574a760652496f37a00a3fffbdc41fdb98673e3661fb17ce76a91e"
     },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "e38bc8a90f59b276f30d2840d8a59c2d705977ae6c9aeeed47dc47e546c839a8"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "freestanding",
     "default_profile": "manual_general",
     "registry": "docs/modeling/installation-20261204/registry.json",

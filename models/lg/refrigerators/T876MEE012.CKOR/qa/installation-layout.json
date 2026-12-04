@@ -1,7 +1,7 @@
 {
   "sku": "T876MEE012.CKOR",
   "asset_sha256": "7383164470e3e0bb756e035f77d3f7a062ba172d0c7417c86c9a6d66bd67e87e",
-  "contract_sha256": "e7220826920fb59748f430a04b59ee8837417c0abbe9659db1f52fb5ab7d34c8",
+  "contract_sha256": "9a0a169e450bae4395e65b8c841b28183adacf561069c19af75d7f2eabcb5cc6",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     913.9999747276306,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 12
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

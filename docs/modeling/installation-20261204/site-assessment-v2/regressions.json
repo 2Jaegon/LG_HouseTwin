@@ -1,0 +1,410 @@
+{
+  "model_count": 47,
+  "checks": 100,
+  "results": [
+    {
+      "name": "A202S.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "A202W.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "B053S14.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "B053W14.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "B103S14.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "D646GBB041.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "D646MEE021.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "D646SLL041.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "G646GBB021.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "G646GBB031.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "G646GBB341.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "G646MEE021.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "H876GBB011.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "H876GBB111.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "M616GBB0M1.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "M876GBB231.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "M876GBB582.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "P606GBB092.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Q405MEE131.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Q405MEE133.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "S834MEE111.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "S836MDS002.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "S836MEE022.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "T873MEE111.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "T876MEE012.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "T876MEE1H1.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "T876MQQ1H1.CKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "K135LW123.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "K220S111.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "K225MB131.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z135MEE123.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z225MEE151.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z330MEEF11.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386GBB221.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386GBB281.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386GQQ261.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386MEE241.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386MQQ221.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386SLL261.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386SLL281.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386SVV261.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z386SVV281.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z484GBB172.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z484GBB173.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z490MPSF11.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z495GBB261.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "Z495GBB271.AKOR absent field data never approves",
+      "passed": true
+    },
+    {
+      "name": "five official listings independently confirm freestanding",
+      "passed": true
+    },
+    {
+      "name": "M876GBB582 pressure boundary 137.99",
+      "passed": true
+    },
+    {
+      "name": "M876GBB582 pressure boundary 138",
+      "passed": true
+    },
+    {
+      "name": "M876GBB582 pressure boundary 826.99",
+      "passed": true
+    },
+    {
+      "name": "M876GBB582 pressure boundary 827",
+      "passed": true
+    },
+    {
+      "name": "M876GBB582 pressure boundary 827.01",
+      "passed": true
+    },
+    {
+      "name": "P606GBB092 pressure boundary 137.99",
+      "passed": true
+    },
+    {
+      "name": "P606GBB092 pressure boundary 138",
+      "passed": true
+    },
+    {
+      "name": "P606GBB092 pressure boundary 826.99",
+      "passed": true
+    },
+    {
+      "name": "P606GBB092 pressure boundary 827",
+      "passed": true
+    },
+    {
+      "name": "P606GBB092 pressure boundary 827.01",
+      "passed": true
+    },
+    {
+      "name": "work permission never completes plumbing undefined",
+      "passed": true
+    },
+    {
+      "name": "work permission never completes plumbing false",
+      "passed": true
+    },
+    {
+      "name": "work permission never completes plumbing true",
+      "passed": true
+    },
+    {
+      "name": "missing evidence cannot pass or declare physical failure",
+      "passed": true
+    },
+    {
+      "name": "near direct distance cannot replace long actual route",
+      "passed": true
+    },
+    {
+      "name": "service loop counts at exact usable hose boundary",
+      "passed": true
+    },
+    {
+      "name": "incomplete water route 64",
+      "passed": true
+    },
+    {
+      "name": "incomplete water route 65",
+      "passed": true
+    },
+    {
+      "name": "incomplete water route 66",
+      "passed": true
+    },
+    {
+      "name": "incomplete water route 67",
+      "passed": true
+    },
+    {
+      "name": "incomplete water route 68",
+      "passed": true
+    },
+    {
+      "name": "water_penetration permission and completion distinct",
+      "passed": true
+    },
+    {
+      "name": "water_walkway permission and completion distinct",
+      "passed": true
+    },
+    {
+      "name": "water_island permission and completion distinct",
+      "passed": true
+    },
+    {
+      "name": "changing position invalidates actual utility routes",
+      "passed": true
+    },
+    {
+      "name": "rear gap never proves ventilation performance",
+      "passed": true
+    },
+    {
+      "name": "continuous route still needs official vent area",
+      "passed": true
+    },
+    {
+      "name": "blocked ventilation work not permission pass",
+      "passed": true
+    },
+    {
+      "name": "synthetic integrated vent area uses square centimetres and boundaries",
+      "passed": true
+    },
+    {
+      "name": "unknown leg range never inferred from door nut or permission",
+      "passed": true
+    },
+    {
+      "name": "zero recorded step and unchanged legs are separate facts",
+      "passed": true
+    },
+    {
+      "name": "actual floor raise invalidates routes even before renderer moved",
+      "passed": true
+    },
+    {
+      "name": "synthetic leg boundary and adjusted height recheck",
+      "passed": true
+    },
+    {
+      "name": "wall molding and cabinet toe kick kept separate",
+      "passed": true
+    },
+    {
+      "name": "bounding box overlap alone cannot declare physical collision",
+      "passed": true
+    },
+    {
+      "name": "whole temporary animation collision cannot approve or reject actual fit",
+      "passed": true
+    },
+    {
+      "name": "kimchi container removal and both lid paths mandatory",
+      "passed": true
+    },
+    {
+      "name": "four angle screenshots do not establish continuous range",
+      "passed": true
+    },
+    {
+      "name": "delivery exact boundary geometry versus missing turn",
+      "passed": true
+    },
+    {
+      "name": "delivery 0.1mm short and work forbidden",
+      "passed": true
+    },
+    {
+      "name": "unpublished service pullout not replaced by product depth",
+      "passed": true
+    },
+    {
+      "name": "synthetic sourced service extraction threshold",
+      "passed": true
+    },
+    {
+      "name": "electrical matching voltage not whole connection approval",
+      "passed": true
+    },
+    {
+      "name": "electric distance and permission without cord survey stay pending",
+      "passed": true
+    },
+    {
+      "name": "evidence and permission changes invalidate cached outcome",
+      "passed": true
+    },
+    {
+      "name": "foreign SKU field evidence cannot be reused",
+      "passed": true
+    },
+    {
+      "name": "profile checkboxes cannot replace source-to-mesh and kit evidence",
+      "passed": true
+    },
+    {
+      "name": "invalid numeric field remains unverified null",
+      "passed": true
+    },
+    {
+      "name": "invalid numeric field remains unverified NaN",
+      "passed": true
+    },
+    {
+      "name": "invalid numeric field remains unverified Infinity",
+      "passed": true
+    },
+    {
+      "name": "invalid numeric field remains unverified -1",
+      "passed": true
+    },
+    {
+      "name": "invalid numeric field remains unverified 0",
+      "passed": true
+    }
+  ],
+  "synthetic_fixtures_are_not_official_specs": true,
+  "field_approved": false,
+  "appearance_accuracy_reviewed": false,
+  "physical_installation": "needs_verification"
+}

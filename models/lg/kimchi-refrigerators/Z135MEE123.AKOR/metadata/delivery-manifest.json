@@ -73,11 +73,16 @@
     "unknown_limits_preserved": true
   },
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "e7661ea2d922f93be32c5405580300a60758bdc689a0fabda5bd6d3f521af2c4"
+      "sha256": "8634791ec65ba28cee530751155442aa78f6cd6d97e519e9894a270054b83788"
     },
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "139fcfe1167466ab18f292e6e75c683c79269abd95263bd2c7b01d6c50e7887b"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
     "normalized_type": "freestanding",
     "default_profile": "manual_general",
     "registry": "docs/modeling/installation-20261204/registry.json",

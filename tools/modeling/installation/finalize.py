@@ -12,7 +12,7 @@ def text(p,s):
 def finalize(final=False):
  registry=read(D/'registry.json');reg=read(D/'regressions.json');assert reg['model_count']==47
  counts={k:sum(c['type']['category']==k for c in registry['models']) for k in ['freestanding','kitchen_fit','fully_integrated','unknown']}
- files=['layout-engine.mjs','rig-adapter.mjs','viewer.mjs','index.html','verify.mjs']
+ files=['layout-engine.mjs','rig-adapter.mjs','viewer.mjs','index.html','verify.mjs','site-assessment.mjs','site-ui.mjs','verify_site.mjs']
  runtime={f:sha(R/'tools/modeling/installation'/f) for f in files}
  live=read(D/'r160-live-review.json') if final else None
  if final:
@@ -21,7 +21,9 @@ def finalize(final=False):
  for c in registry['models']:
   m=R/c['model_path'];p=m/'metadata/delivery-manifest.json';v=read(p)
   v['installation_layout']={
-   'revision':'thermal-layout-20261204-v1','contract':{'path':'metadata/installation-layout.json','sha256':c['contract_sha256']},
+   'revision':'site-assessment-20261204-v2','contract':{'path':'metadata/installation-layout.json','sha256':c['contract_sha256']},
+   'site_requirements':{'path':'metadata/site-requirements.json','sha256':sha(m/'metadata/site-requirements.json')},
+   'assessment':'tools/modeling/installation/site-assessment.mjs',
    'normalized_type':c['type']['category'],'default_profile':c['default_profile'],
    'registry':'docs/modeling/installation-20261204/registry.json',
    'viewer':'tools/modeling/installation/index.html?sku='+c['sku'],
@@ -48,16 +50,17 @@ def finalize(final=False):
   'node_regression':{'path':'docs/modeling/installation-20261204/regressions.json','cases':reg['cases'],'passed_models':47},
   'actual_browser':{'path':'docs/modeling/installation-20261204/r160-live-review.json','passed_models':47 if final else None,'revision':'160'},
   'current_revision_tool_use':{'Fusion':'not used; previous F3D/STEP preserved, hashes verified','Blender':'not used; previous BLEND and all GLBs preserved, hashes verified','Three.js':'actual r160 browser GLB decoding/rendering, individual original controllers, independent clones, placement and rotation'},
+  'site_assessment':{'version':'site-assessment-20261204-v2','rule_files':'model metadata/site-requirements.json','tests':'docs/modeling/installation-20261204/site-assessment-v2/regressions.json','checks':read(D/'site-assessment-v2/regressions.json')['checks'],'outcomes':['space_satisfied','additional_work_required','not_feasible_current_conditions','needs_verification'],'actual_site_approval':False,'appearance_accuracy_validation':False},
   'remaining_implementation_WIP':[] if final else ['final browser UI edge cases and aggregate ZIP'],
   'physical_installation':'needs_verification','production_deployed':False}
  write(D/'handoff.json',handoff)
  progress=read(R/'docs/modeling/progress.json');progress['installation_layout']={
-  'revision':'2026-12-04-v1','model_count':47,'status':'handoff_complete_physical_unverified' if final else 'engine_complete_browser_and_package_finalization_WIP',
+  'revision':'2026-12-04-v2','model_count':47,'status':'handoff_complete_physical_unverified' if final else 'engine_complete_browser_and_package_finalization_WIP',
   'type_counts':counts,'registry':'docs/modeling/installation-20261204/registry.json','handoff':'docs/modeling/installation-20261204/handoff.json',
   'geometry_preserved':True,'node_cases':reg['cases'],'actual_r160_passed':47 if final else None,
-  'remaining_implementation_WIP':handoff['remaining_implementation_WIP'],'physical_installation':'needs_verification','production_deployed':False,
+  'remaining_implementation_WIP':handoff['remaining_implementation_WIP'],'site_assessment':handoff['site_assessment'],'physical_installation':'needs_verification','production_deployed':False,
   'zip_manifest':'docs/modeling/installation-20261204/aggregate-package.json'};write(R/'docs/modeling/progress.json',progress)
- note='# 47종 방열·가구장 전달본 — 2026-12-04\n\n'+('실제 r160 47종 검수와 배치 구현을 완료했다. 구현 WIP 없음. 통합 ZIP은 aggregate-package.json 기준.\n' if final else '공식 47종 계약·배치 엔진·원본 보존 회귀 완료. 최종 UI 예외 처리 검수와 통합 ZIP은 WIP.\n')+'\n일반20 / 키친핏 계열22 / 설치 타입 미확인5 / 가구도어 결합형 완전 빌트인 확인0. 후면 이격은 정확 모델 설명서·해당 설치가이드의 독립 프로필로 보존했다. 배치·내측·외측 치수를 연동하며 얕은 장에서는 후면 여유 대신 전면 돌출을 표시한다. 부족한 좌우·상부 치수는 null/확인 필요다. 근거 없는 0mm로 확정하지 않는다.\n\n실물 통풍 경로, 정확 SKU/도면 기준면·키트·핸들 조건, 전기·급수·반입, 실제 경첩 전체 경로·서랍 인출량, 현장 공차는 확인 필요다. 다음 자료는 정확 SKU 설치 도면의 기준면과 흡·배기 경로, 현장 장 내측 WHD와 뒤판/콘센트 실측, 전체 개폐 경로/최대 손잡이 돌출이다. 새 근거가 생기면 해당 계약만 갱신하고 엔진→r160→ZIP 검수를 반복한다. 운영 배포·현장 설치 승인은 하지 않았다.\n'
+ note='# 47종 설치 항목별 판정 v2 — 2026-12-04\n\n'+('실제 r160 47종 재검수와 판정 구현을 완료했다. 구현 WIP 없음. 통합 ZIP은 aggregate-package.json 기준.\n' if final else '공식 47종 계약·배치 엔진·원본 보존 및 항목별 판정 회귀 완료. 최종 r160·통합 ZIP은 WIP.\n')+f'\n일반{counts["freestanding"]} / 키친핏 계열{counts["kitchen_fit"]} / 설치 타입 미확인{counts["unknown"]} / 가구도어 결합형 완전 빌트인 확인{counts["fully_integrated"]}. 기존 미확인5종은 공식 필터 적용 후 정확 SKU가 남는 것을 실제 웹에서 확인했다. 상세 스펙 필드 누락과 분류 근거는 별도 기록했다.\n'+'\n후면 이격·환기 경로·급수·단차/다리·조절 후 장 높이·벽 몰딩/하부장 걸레받이·전체 문/서랍/김치통/뚜껑 경로·반입·서비스 인출·전기를 각각 반환한다. 결과는 공간 충족/추가 작업 필요/현재 조건 불가/확인 필요로 분리하며 비교값, 사유, 실측 지점, 선행 작업, 입력 출처와 공사 허용을 기록한다. 허용만으로 통과하지 않고 제품 이동·상승 후 이전 경로는 무효화한다.\n\n미공개 환기 유효면적, 호스 길이/굽힘 한계, 조절다리 인출 범위, 실물 경첩 전체 경로, 서비스 인출량과 현장 설비는 확인 필요다. 다음 자료: 정확 SKU 흡배기 도면/호스·다리 사양, 실제 분기점~급수구 경로/수압, 네 지지점 높이와 조절 후 최고점, 몰딩/걸레받이 좌표, 전체 개폐·김치통 인출 영상, 포장/검증된 분해 외형으로 전 반입 경로 및 콘센트/서비스 접근 실측. 운영 배포·현장 설치 승인·외관 정확도 재검증은 하지 않았다.\n'
  text(D/'NEXT.md',note)
  p=R/'docs/modeling/NEXT.md';old=p.read_text('utf-8-sig');marker='<!-- installation-layout-20261204 -->'
  if marker in old:old=old.split('<!-- previous-modeling-next -->',1)[-1].lstrip()

@@ -63,12 +63,17 @@
   "old_interactive_asset_superseded_for_current_handoff": true,
   "derived_master_note": null,
   "installation_layout": {
-    "revision": "thermal-layout-20261204-v1",
+    "revision": "site-assessment-20261204-v2",
     "contract": {
       "path": "metadata/installation-layout.json",
-      "sha256": "0bbc1eacd613f55f8c4301fd0047bf11c5b9de8b982328c8099e76aac4f103ac"
+      "sha256": "fe71a093be869c8c798938b15e4c1dd5a3f97c4ba4c310135b84f1fcdcfe060f"
     },
-    "normalized_type": "unknown",
+    "site_requirements": {
+      "path": "metadata/site-requirements.json",
+      "sha256": "165e9172e23fed9742f86cce0eb614308e2275e019faab1b02ab5c98bae3237d"
+    },
+    "assessment": "tools/modeling/installation/site-assessment.mjs",
+    "normalized_type": "freestanding",
     "default_profile": "manual_general",
     "registry": "docs/modeling/installation-20261204/registry.json",
     "viewer": "tools/modeling/installation/index.html?sku=A202S.AKOR",

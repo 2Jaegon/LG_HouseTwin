@@ -1,7 +1,7 @@
 {
   "sku": "Z386MEE241.AKOR",
   "asset_sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
-  "contract_sha256": "f3eaa84892ebcf3a97d0061cd366261ab311891ab7d138d1c4783d274a575879",
+  "contract_sha256": "e5d7d18c402db0a75b9d541f6f84282c0492b545f64f25f93851b9da0ef7f613",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     697.0000267028809,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 3
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

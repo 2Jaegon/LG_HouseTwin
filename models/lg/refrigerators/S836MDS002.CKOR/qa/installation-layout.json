@@ -1,7 +1,7 @@
 {
   "sku": "S836MDS002.CKOR",
   "asset_sha256": "15e47be35efc34d772b698f414efe39336d532bc202ddfc7ef31f399b876955c",
-  "contract_sha256": "ec4812f9f869b798c2d817d6659ed6ea075ba6590e04412c33b3199e3b264f56",
+  "contract_sha256": "82746be7183330de5a50a3983726f32acd50a20b10c59c4f8488e12aaf5be06c",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     912.9999876022339,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 6
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

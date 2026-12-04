@@ -1,7 +1,7 @@
 {
   "sku": "A202W.AKOR",
   "asset_sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129",
-  "contract_sha256": "3c7a53bf1cd4af9fb29f46b1b3bdd94cad971e9e62bec42d300c3a27f0b4f77c",
+  "contract_sha256": "ecbc410861a4f0faab9d5f55c830a6cf450aa79c4e3af83b6e118ae982f066e3",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     600.0000238418579,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 8
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

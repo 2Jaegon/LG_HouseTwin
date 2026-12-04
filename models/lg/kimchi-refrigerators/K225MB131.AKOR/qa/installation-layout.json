@@ -1,7 +1,7 @@
 {
   "sku": "K225MB131.AKOR",
   "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
-  "contract_sha256": "d7ce1f74548b697f5100aef05060d1654c4d3f2961f4772d3cc6b4a104319386",
+  "contract_sha256": "cec0ece7753ee241103d18330a4412fb8040a11bff6825985247920c93751f38",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     920.0000166893005,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 2
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

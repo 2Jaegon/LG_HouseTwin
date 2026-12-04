@@ -1,7 +1,7 @@
 {
   "sku": "Z386GQQ261.AKOR",
   "asset_sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6",
-  "contract_sha256": "28a8cd7375e46c6ea422cdafb2edc9af5e725b1b20544beffe1caafb24f6b5a4",
+  "contract_sha256": "59bac4d0a435243e6dc1bd912ee4e6588bab839bca82efc93d96b5f216936b7f",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     697.0000267028809,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 3
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }

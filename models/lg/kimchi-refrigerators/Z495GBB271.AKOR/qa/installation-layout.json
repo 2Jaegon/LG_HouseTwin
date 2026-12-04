@@ -1,7 +1,7 @@
 {
   "sku": "Z495GBB271.AKOR",
   "asset_sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
-  "contract_sha256": "8cc3ff21dc65239c606ec144bb8ff3c4b7f46bf9bd4440e1d949aa3bf22ebb4e",
+  "contract_sha256": "5d91d55aceb1892a6d000fd42d3ab839aa88ce5464a754a34f08cdd26f8a2ea4",
   "three_revision": "160",
   "closed_actual_whd_mm": [
     835.0000083446503,
@@ -16,11 +16,5 @@
   "absolute_layout_no_drift": true,
   "source_and_GLB_hashes_preserved": true,
   "physical_installation": "needs_verification",
-  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser.",
-  "actual_browser_review": {
-    "path": "docs/modeling/installation-20261204/r160-live-review.json",
-    "revision": "160",
-    "passed": true,
-    "individual_controls": 4
-  }
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
 }
