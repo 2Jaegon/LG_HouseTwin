@@ -1,0 +1,20 @@
+{
+  "sku": "S834MEE111.CKOR",
+  "asset_sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc",
+  "contract_sha256": "211bc964f6e657b67a5645953e9d550cbdb4965fac75ed05d48b7c457518b017",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    912.9999876022339,
+    1789.9999860674143,
+    912.9999876022339
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 7,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

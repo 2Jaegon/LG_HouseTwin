@@ -1,0 +1,20 @@
+{
+  "sku": "A202S.AKOR",
+  "asset_sha256": "4eb5a4f498f1cfc0e32299ef929a834b506dfaaea889b0db2a2b7822330dcaf3",
+  "contract_sha256": "0bbc1eacd613f55f8c4301fd0047bf11c5b9de8b982328c8099e76aac4f103ac",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    600.0000238418579,
+    1383.0000162124634,
+    629.1699906165215
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 8,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

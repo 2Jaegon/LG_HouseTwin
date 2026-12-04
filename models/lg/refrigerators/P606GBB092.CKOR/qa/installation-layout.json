@@ -1,0 +1,20 @@
+{
+  "sku": "P606GBB092.CKOR",
+  "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
+  "contract_sha256": "285a78b0088d2ffc7a26f858174d26d5b3cb0c788ab076a499c767cd352bcf4b",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    914.0000194311142,
+    1863.0000352859497,
+    709.140044740798
+  ],
+  "official_rear_mm": 25,
+  "actual_closed_rear_mm": 65,
+  "obstruction_mm": 40,
+  "controller_count": 8,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

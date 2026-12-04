@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "scope": "47 selected refrigerator and kimchi models only",
+  "model_count": 47,
+  "type_counts": {
+    "freestanding": 20,
+    "kitchen_fit": 22,
+    "fully_integrated": 0,
+    "unknown": 5
+  },
+  "viewer": "tools/modeling/installation/index.html",
+  "runtime_sha256": {
+    "layout-engine.mjs": "985e99c707e746e08c66175c4204872fc582db37e02740d1495951c6d94c0e2d",
+    "rig-adapter.mjs": "af307990cf5d82e6c87a18fc255726916966adfb55a726f13c50eca3b77fce82",
+    "viewer.mjs": "046fcbb30bea0fb96a4242f8122ff1078fa8b73fe970ccaca9b46e93f06329bc",
+    "index.html": "d414166a2b13f98857a670ecb4af61ce93f75316584a520855f5a1e9b3337b3f",
+    "verify.mjs": "0c8291d02bc9762be29d02ba22bc77e880b5850788325c88e243c6cb98d2dfb2"
+  },
+  "registry_sha256": "dc20ee4d3169854fc68ff40afc3c0a81c2b5c6716a54c7e0e0ed16f2f20fb18c",
+  "node_regression": {
+    "path": "docs/modeling/installation-20261204/regressions.json",
+    "cases": 1521,
+    "passed_models": 47
+  },
+  "actual_browser": {
+    "path": "docs/modeling/installation-20261204/r160-live-review.json",
+    "passed_models": null,
+    "revision": "160"
+  },
+  "current_revision_tool_use": {
+    "Fusion": "not used; previous F3D/STEP preserved, hashes verified",
+    "Blender": "not used; previous BLEND and all GLBs preserved, hashes verified",
+    "Three.js": "actual r160 browser GLB decoding/rendering, individual original controllers, independent clones, placement and rotation"
+  },
+  "remaining_implementation_WIP": [
+    "final browser UI edge cases and aggregate ZIP"
+  ],
+  "physical_installation": "needs_verification",
+  "production_deployed": false
+}

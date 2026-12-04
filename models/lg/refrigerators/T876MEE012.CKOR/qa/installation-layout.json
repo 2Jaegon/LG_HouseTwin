@@ -1,0 +1,20 @@
+{
+  "sku": "T876MEE012.CKOR",
+  "asset_sha256": "7383164470e3e0bb756e035f77d3f7a062ba172d0c7417c86c9a6d66bd67e87e",
+  "contract_sha256": "e7220826920fb59748f430a04b59ee8837417c0abbe9659db1f52fb5ab7d34c8",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1786.9999408721924,
+    917.9999828338623
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 12,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

@@ -1,0 +1,20 @@
+{
+  "sku": "K220S111.AKOR",
+  "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+  "contract_sha256": "78fa7ea0b022917205973c294a378eb70b4613711ff0e5144ce6453ec7792683",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    920.0000166893005,
+    949.0000009536743,
+    690.9999847412109
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 2,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

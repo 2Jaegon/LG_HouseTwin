@@ -1,0 +1,20 @@
+{
+  "sku": "M616GBB0M1.AKOR",
+  "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
+  "contract_sha256": "4937ce146ee181afb0fbf6feaa1ffb57ee087e26497976e525dca62a5bdf3d9f",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    698.0000138282776
+  ],
+  "official_rear_mm": 25,
+  "actual_closed_rear_mm": 65,
+  "obstruction_mm": 40,
+  "controller_count": 12,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

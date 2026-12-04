@@ -1,0 +1,20 @@
+{
+  "sku": "Z330MEEF11.AKOR",
+  "asset_sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+  "contract_sha256": "fd0c54fd1a9e5a72d23f5f2ac7a81c63fe884385a4673416e203d3427dda38c2",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    666.0000085830688,
+    1786.9999408721924,
+    736.9999885559082
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 3,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

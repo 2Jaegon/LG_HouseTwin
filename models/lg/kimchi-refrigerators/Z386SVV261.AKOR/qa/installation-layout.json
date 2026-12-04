@@ -1,0 +1,20 @@
+{
+  "sku": "Z386SVV261.AKOR",
+  "asset_sha256": "2df08ca7d82525e4b2d8f82d484b28cb1f0bee137d5d69f60150a6ee8796f87c",
+  "contract_sha256": "11c48279372c1a7bd5a8afbded1189f6441a269eb3f4278cf9f4243f32558b09",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_rear_mm": 4,
+  "actual_closed_rear_mm": 64,
+  "obstruction_mm": 40,
+  "controller_count": 3,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

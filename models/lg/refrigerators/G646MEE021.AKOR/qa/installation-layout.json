@@ -1,0 +1,20 @@
+{
+  "sku": "G646MEE021.AKOR",
+  "asset_sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414",
+  "contract_sha256": "8526f3532a1244e44f0eb0363e37be6ed730743fb6beb8fd1444a961bbaa6bd9",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    708.9999914169312
+  ],
+  "official_rear_mm": 2,
+  "actual_closed_rear_mm": 50.99999999999999,
+  "obstruction_mm": 40,
+  "controller_count": 14,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

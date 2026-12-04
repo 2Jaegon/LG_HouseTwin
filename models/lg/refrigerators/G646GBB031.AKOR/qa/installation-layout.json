@@ -1,0 +1,20 @@
+{
+  "sku": "G646GBB031.AKOR",
+  "asset_sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe",
+  "contract_sha256": "2824d95a2fa8156c5209cfb6f3fd29229abe4761f8fe89913e15299ed94a4b2e",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    708.9999914169312
+  ],
+  "official_rear_mm": 2,
+  "actual_closed_rear_mm": 50.99999999999999,
+  "obstruction_mm": 40,
+  "controller_count": 14,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

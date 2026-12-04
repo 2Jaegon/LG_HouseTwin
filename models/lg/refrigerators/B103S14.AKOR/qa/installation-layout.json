@@ -1,0 +1,20 @@
+{
+  "sku": "B103S14.AKOR",
+  "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+  "contract_sha256": "deff71c43ff907ce8a90035d89d7774cdfad81b9b7e704c1e7e2b85fbfbed05f",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    462.99999952316284,
+    819.9999928474426,
+    482.16501871619687
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 1,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

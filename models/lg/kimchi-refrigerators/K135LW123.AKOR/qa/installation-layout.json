@@ -1,0 +1,20 @@
+{
+  "sku": "K135LW123.AKOR",
+  "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+  "contract_sha256": "e5934976c7fa1a4f24daf8a26bbde1f758b47a1f5429e47d661e8e6e7e911636",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    666.0000085830688,
+    899.9999761581421,
+    611.9999885559082
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 1,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

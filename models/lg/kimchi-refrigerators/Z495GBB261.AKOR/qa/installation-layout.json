@@ -1,0 +1,20 @@
+{
+  "sku": "Z495GBB261.AKOR",
+  "asset_sha256": "10a58cabd3d24ccfcb93a1a3ced519810047a8b9e9ab2d17c0784f4b36724aed",
+  "contract_sha256": "5bb3a21e5a8a15efc9a70da54d1ac15f725e7a889e7c69de20f724f420fd3195",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    835.0000083446503,
+    1860.0000739097595,
+    837.9999995231628
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 4,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

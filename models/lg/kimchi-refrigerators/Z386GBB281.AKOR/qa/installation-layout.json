@@ -1,0 +1,20 @@
+{
+  "sku": "Z386GBB281.AKOR",
+  "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+  "contract_sha256": "1006a0a84794968756a095e3519fe7b1f52bbb9def0ddcd7816245ee51aca5c9",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_rear_mm": 4,
+  "actual_closed_rear_mm": 64,
+  "obstruction_mm": 40,
+  "controller_count": 3,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

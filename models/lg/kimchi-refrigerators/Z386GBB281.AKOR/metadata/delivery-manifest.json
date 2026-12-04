@@ -71,5 +71,24 @@
     "closeup_review": "qa/details-closeups.json",
     "print_dimensions": "photo_estimate",
     "unknown_limits_preserved": true
+  },
+  "installation_layout": {
+    "revision": "thermal-layout-20261204-v1",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "1006a0a84794968756a095e3519fe7b1f52bbb9def0ddcd7816245ee51aca5c9"
+    },
+    "normalized_type": "kitchen_fit",
+    "default_profile": "guide_single",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=Z386GBB281.AKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
   }
 }

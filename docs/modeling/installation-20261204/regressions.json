@@ -1,0 +1,948 @@
+{
+  "model_count": 47,
+  "cases": 1521,
+  "models": [
+    {
+      "sku": "A202S.AKOR",
+      "asset_sha256": "4eb5a4f498f1cfc0e32299ef929a834b506dfaaea889b0db2a2b7822330dcaf3",
+      "contract_sha256": "0bbc1eacd613f55f8c4301fd0047bf11c5b9de8b982328c8099e76aac4f103ac",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        600.0000238418579,
+        1383.0000162124634,
+        629.1699906165215
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 8,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "A202W.AKOR",
+      "asset_sha256": "515bccb1abed03a102a5e99fce200abec6d46c90da1bb93af05d0dd681856129",
+      "contract_sha256": "3c7a53bf1cd4af9fb29f46b1b3bdd94cad971e9e62bec42d300c3a27f0b4f77c",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        600.0000238418579,
+        1383.0000162124634,
+        629.1699906165215
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 8,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "B053S14.AKOR",
+      "asset_sha256": "f9e0290eb332e246fc85f49ca53f7d34a86873ca88c5b7e95479b4b47ce5d5fb",
+      "contract_sha256": "f2822a7f67957b72d2b9c6e548106a697516c42889f10548abf4c20422e3fe12",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        442.9999887943268,
+        500.99998712539673,
+        450.1650060037615
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 1,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "B053W14.AKOR",
+      "asset_sha256": "13bbde298a933e1adb87a479f0c1e210d6252763ecb72e69095ce93a22b32f97",
+      "contract_sha256": "385487df9609e1a688d12e34f03bc460715d0c57bcdeec72fd6ae59a0be9e9bc",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        442.9999887943268,
+        500.99998712539673,
+        450.1650060037615
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 1,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "B103S14.AKOR",
+      "asset_sha256": "5c7692b3ceef121e7fbec19088fc0f0d86a28cc3c60b5f99b1f4154082a4ef54",
+      "contract_sha256": "deff71c43ff907ce8a90035d89d7774cdfad81b9b7e704c1e7e2b85fbfbed05f",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        462.99999952316284,
+        819.9999928474426,
+        482.16501871619687
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 1,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "D646GBB041.CKOR",
+      "asset_sha256": "98557a750c9064731029df56c753e99f539392068d0b607094ab7e073a51fc9f",
+      "contract_sha256": "6476ff95430980c34a96ada42fef40199dcff1334354438ac5498fa9dedc09a4",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        708.9999914169312
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 9,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "D646MEE021.CKOR",
+      "asset_sha256": "9eed25c358190290f7b27fe1e9a303ad2875e220adbdf8f714f82526e0a1d7ef",
+      "contract_sha256": "a306dbbcd0af877bca29c1ccb3dd50b4b0fa9b309780186ae3d4c0b3e9ba9351",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        708.9999914169312
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 9,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "D646SLL041.CKOR",
+      "asset_sha256": "d9d8d0e53c7c8c5f6ea1e77810c49631c4c5313715d2c0186d48ec4a54ca9e50",
+      "contract_sha256": "0cd493637bb6209620b24464be814bb60ee123dd437b545c73bf3d8af01679de",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        708.9999914169312
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 9,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "G646GBB021.AKOR",
+      "asset_sha256": "ac26f1cb0ea27cdb018c0ab8f5e08cc916a699ac427d90257d03348a7bb19072",
+      "contract_sha256": "289956b80841ef868c0c1c239d23a158b52f2c6a854417e81cbefc617dc94685",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        708.9999914169312
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 14,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "G646GBB031.AKOR",
+      "asset_sha256": "11c9a157e2bacb354e4499e3c93bce69b74404a3de14c24e690a377ad61205fe",
+      "contract_sha256": "2824d95a2fa8156c5209cfb6f3fd29229abe4761f8fe89913e15299ed94a4b2e",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        708.9999914169312
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 14,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "G646GBB341.AKOR",
+      "asset_sha256": "bd6594e9cf1edd420ab9aaf6cd9af7e572450027b7c0d081fd3b0ed5d3404268",
+      "contract_sha256": "2342d1eef3835633facf152b75b908e15dc1d73d4910ad2b30f2c77047364b36",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        914.0000343322754,
+        1860.0001335144043,
+        709.0000808238983
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 14,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "G646MEE021.AKOR",
+      "asset_sha256": "a16966bb6d9f5eaa4999afe86dfd68864d3d762cc0c4a3bab6eb2ee4d260c414",
+      "contract_sha256": "8526f3532a1244e44f0eb0363e37be6ed730743fb6beb8fd1444a961bbaa6bd9",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        708.9999914169312
+      ],
+      "official_rear_mm": 2,
+      "actual_closed_rear_mm": 50.99999999999999,
+      "obstruction_mm": 40,
+      "controller_count": 14,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "H876GBB011.CKOR",
+      "asset_sha256": "ff24799d83a9b4611665df85eeae1b0b3fe7f1317efcbb9b0992f19a8ba6a9d6",
+      "contract_sha256": "c09ac8bf8e4c26a9ee2bcb1088ebe2923e74b4594aebd92bb6236d68271e9d96",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 12,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "H876GBB111.CKOR",
+      "asset_sha256": "f2f30998ba0da4a2f3798e7e00541f05a8000059ae7d82453396a623d44d0d3d",
+      "contract_sha256": "274f392954765434d1e831491d02e921813fe5cadda6e2bd061bdd31fdcbf943",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 13,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "M616GBB0M1.AKOR",
+      "asset_sha256": "63c1614148b8bd5e9fe535604cf4bf93f1a47dbc2b338efc689a42de24222a41",
+      "contract_sha256": "4937ce146ee181afb0fbf6feaa1ffb57ee087e26497976e525dca62a5bdf3d9f",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        698.0000138282776
+      ],
+      "official_rear_mm": 25,
+      "actual_closed_rear_mm": 65,
+      "obstruction_mm": 40,
+      "controller_count": 12,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "M876GBB231.AKOR",
+      "asset_sha256": "5e594820c903fb850814cbf6963b32d07351a0d921717d419768213a17dd4167",
+      "contract_sha256": "17aca832965807a20a8f2508bc31f2d15b779e2427fecdc11893d39bb94abc8d",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1860.0000143051147,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 14,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "M876GBB582.AKOR",
+      "asset_sha256": "cdf9ece2718fef90ee0ebb1b6927b405124863a18fe78fdb178f81c3f31f90b2",
+      "contract_sha256": "628735f7ba849c417712861651151ba701f51f7ba32b4e38dd2c840d8133b8b6",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        914.0000343322754,
+        1860.0001335144043,
+        918.0000722408295
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 15,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "P606GBB092.CKOR",
+      "asset_sha256": "ef1f7e60f9e9a72d650da7f2144c29d9957483426936ba5ab9ac92faed566b79",
+      "contract_sha256": "285a78b0088d2ffc7a26f858174d26d5b3cb0c788ab076a499c767cd352bcf4b",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        914.0000194311142,
+        1863.0000352859497,
+        709.140044740798
+      ],
+      "official_rear_mm": 25,
+      "actual_closed_rear_mm": 65,
+      "obstruction_mm": 40,
+      "controller_count": 8,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Q405MEE131.AKOR",
+      "asset_sha256": "565ae2469831e11b0e0d23f74de2a939b9adfc9298b00e2516bff37fa4b82aea",
+      "contract_sha256": "b8074cc8cddbe2b7c68fee584f9f4f954b3048ead49859dd915c5469c5d5365a",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 7,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Q405MEE133.AKOR",
+      "asset_sha256": "7f4b5b406dc7b2aabfce0f9203d33fc2ba409679f864274e8237555f6168384a",
+      "contract_sha256": "21d73f308844a75484083855ab2adeb2c8b38f154028e02073294b602eb8f442",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 7,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "S834MEE111.CKOR",
+      "asset_sha256": "4d91130e2946e2ab82aee40c88532fa18c594bc7035d94bd0c93a7370c473dcc",
+      "contract_sha256": "211bc964f6e657b67a5645953e9d550cbdb4965fac75ed05d48b7c457518b017",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        912.9999876022339,
+        1789.9999860674143,
+        912.9999876022339
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 7,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "S836MDS002.CKOR",
+      "asset_sha256": "15e47be35efc34d772b698f414efe39336d532bc202ddfc7ef31f399b876955c",
+      "contract_sha256": "ec4812f9f869b798c2d817d6659ed6ea075ba6590e04412c33b3199e3b264f56",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        912.9999876022339,
+        1789.9999618530273,
+        912.9999876022339
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 6,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "S836MEE022.CKOR",
+      "asset_sha256": "4622526f0af7cbb717706b556c80131aa23d25c49bd1ff66da987106c0485fb1",
+      "contract_sha256": "402eb0abd255665ae31acee97eaeef2692417f1e6d29f82e1b8d5a0cab11297b",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        912.9999876022339,
+        1789.9999618530273,
+        912.9999876022339
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 6,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "T873MEE111.CKOR",
+      "asset_sha256": "8db37ef8625d28b1ab9e526b8f662c49e023eae579da518208c5cba38f38e042",
+      "contract_sha256": "bdf4b6562d213235c729cb5f617c25151e83bd61581ac145ac377779edd05cdb",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 13,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "T876MEE012.CKOR",
+      "asset_sha256": "7383164470e3e0bb756e035f77d3f7a062ba172d0c7417c86c9a6d66bd67e87e",
+      "contract_sha256": "e7220826920fb59748f430a04b59ee8837417c0abbe9659db1f52fb5ab7d34c8",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 12,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "T876MEE1H1.CKOR",
+      "asset_sha256": "270178fce1d273d7b39c76ed4e086fb6c1c3d98ee543336fb3d9ff8d2037e5c9",
+      "contract_sha256": "750eea229f4cf9acc7dbef0d30fc1eb9ba0e4f615df862879fa6d53097a5f0a7",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 13,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "T876MQQ1H1.CKOR",
+      "asset_sha256": "6ec160d5aaabb9e5169b072debf6cf5e02634d79b85e6fdce441cb4de86ba059",
+      "contract_sha256": "7b442da74103561574156ec3fc066bddeed2f478fe9f97325ac6358c41d2baa8",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        913.9999747276306,
+        1786.9999408721924,
+        917.9999828338623
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 13,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "K135LW123.AKOR",
+      "asset_sha256": "1ab4a91bbf76ec551a1dca8da4bb7685d1d879bf9dd8cd4eca1779f49dbc1eb1",
+      "contract_sha256": "e5934976c7fa1a4f24daf8a26bbde1f758b47a1f5429e47d661e8e6e7e911636",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        666.0000085830688,
+        899.9999761581421,
+        611.9999885559082
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 1,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "K220S111.AKOR",
+      "asset_sha256": "433850946a427bca316d49fe37e32c572ba1f5256f009974e3cff7711c9bafd4",
+      "contract_sha256": "78fa7ea0b022917205973c294a378eb70b4613711ff0e5144ce6453ec7792683",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        920.0000166893005,
+        949.0000009536743,
+        690.9999847412109
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 2,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "K225MB131.AKOR",
+      "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
+      "contract_sha256": "d7ce1f74548b697f5100aef05060d1654c4d3f2961f4772d3cc6b4a104319386",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        920.0000166893005,
+        949.0000009536743,
+        690.9999847412109
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 2,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z135MEE123.AKOR",
+      "asset_sha256": "03fcd1d026c3e3073211d0b72203ebefb6aa0655e2cfeec2e222c4997819544b",
+      "contract_sha256": "e7661ea2d922f93be32c5405580300a60758bdc689a0fabda5bd6d3f521af2c4",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        666.0000085830688,
+        899.9999761581421,
+        611.9999885559082
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 1,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z225MEE151.AKOR",
+      "asset_sha256": "d45559003e3964314948b410f18b104b39aeac70dba7003b4ba4e25c433642d0",
+      "contract_sha256": "da707a136b8e5123b16d4ca66ccbb65b20cf3f4b42d438d541f6fe54f8303745",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        920.0000166893005,
+        949.0000009536743,
+        690.9999847412109
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 2,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z330MEEF11.AKOR",
+      "asset_sha256": "c4ed05a0f2e597d014774fe5fbd17ff7e49b566565700fefbba7b5df18d91286",
+      "contract_sha256": "fd0c54fd1a9e5a72d23f5f2ac7a81c63fe884385a4673416e203d3427dda38c2",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        666.0000085830688,
+        1786.9999408721924,
+        736.9999885559082
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386GBB221.AKOR",
+      "asset_sha256": "b989a1c702200faadbe5720a603932b5981fe90675d3f2a2aa2231618d8561f8",
+      "contract_sha256": "35592fcc0c9e849ede2d2deb358b2eeef593b3e85d64325aac9a38fe08fcc892",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386GBB281.AKOR",
+      "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+      "contract_sha256": "1006a0a84794968756a095e3519fe7b1f52bbb9def0ddcd7816245ee51aca5c9",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386GQQ261.AKOR",
+      "asset_sha256": "0e6d4f45277dd30d2ea8e91c3fbccb15fe39b24ac86c528bd5856087216688d6",
+      "contract_sha256": "28a8cd7375e46c6ea422cdafb2edc9af5e725b1b20544beffe1caafb24f6b5a4",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386MEE241.AKOR",
+      "asset_sha256": "f73e8a3c35f8537f45ff52b499926ad5cb23e522a4128765321115381c8e6624",
+      "contract_sha256": "f3eaa84892ebcf3a97d0061cd366261ab311891ab7d138d1c4783d274a575879",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386MQQ221.AKOR",
+      "asset_sha256": "fc2bbf95be3d40f1b214ec2466581f2909a10af24c8bba476e4f0a124e7b302c",
+      "contract_sha256": "da2645f1e2dd5552ab2f48dabacbd684fd2ffd5b3347c1f145341284f29b3984",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386SLL261.AKOR",
+      "asset_sha256": "4cb653a1b27042e42901e5e0094cb7a003db42b2ffc9d068761ec4a117da56b4",
+      "contract_sha256": "65ab29b97aff2984949cb75130b06dd85dcf40942758570c48343185ad896509",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386SLL281.AKOR",
+      "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+      "contract_sha256": "ead1f57d802791deed2a8f599b568beac220e4c5322cbc59e058a3040d8a84f0",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386SVV261.AKOR",
+      "asset_sha256": "2df08ca7d82525e4b2d8f82d484b28cb1f0bee137d5d69f60150a6ee8796f87c",
+      "contract_sha256": "11c48279372c1a7bd5a8afbded1189f6441a269eb3f4278cf9f4243f32558b09",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z386SVV281.AKOR",
+      "asset_sha256": "fb3b3f8a07d92e8e625c662c8d43766794c7f7e9824b9e3cb871114579e65b85",
+      "contract_sha256": "a9bcfe5e06129ad2f45ea9d3b0766998dbf13c78f90b759f769378de8607a724",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        697.0000267028809,
+        1860.0000143051147,
+        695.9999799728394
+      ],
+      "official_rear_mm": 4,
+      "actual_closed_rear_mm": 64,
+      "obstruction_mm": 40,
+      "controller_count": 3,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z484GBB172.AKOR",
+      "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+      "contract_sha256": "918a7e1d037236a7f2a7cc61c39cb69a32eeb006aa72bcc916229daa3f933b82",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        835.0000083446503,
+        1860.0000143051147,
+        685.0000321865082
+      ],
+      "official_rear_mm": 25,
+      "actual_closed_rear_mm": 65,
+      "obstruction_mm": 40,
+      "controller_count": 4,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z484GBB173.AKOR",
+      "asset_sha256": "03e1afe13bd12aef4c3b26c7d99ccfac88b10479607c8f754b8d7db3c4111623",
+      "contract_sha256": "f52308a05cc9dd16fc981a057e39784ff983a8dda50597508db5d60ac126f400",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        835.0000083446503,
+        1860.0000143051147,
+        685.0000321865082
+      ],
+      "official_rear_mm": 25,
+      "actual_closed_rear_mm": 65,
+      "obstruction_mm": 40,
+      "controller_count": 4,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z490MPSF11.AKOR",
+      "asset_sha256": "e04b2262604d9a26106693474c559890a32c75037b3abfb0ba97789691d3c6c3",
+      "contract_sha256": "3168a46d2e819b9c772bb389abaef82c22517ebd9ba0f1c175cb3469a2d17b39",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        835.0000083446503,
+        1795.0000166893005,
+        837.9999995231628
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 4,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z495GBB261.AKOR",
+      "asset_sha256": "10a58cabd3d24ccfcb93a1a3ced519810047a8b9e9ab2d17c0784f4b36724aed",
+      "contract_sha256": "5bb3a21e5a8a15efc9a70da54d1ac15f725e7a889e7c69de20f724f420fd3195",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        835.0000083446503,
+        1860.0000739097595,
+        837.9999995231628
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 4,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    },
+    {
+      "sku": "Z495GBB271.AKOR",
+      "asset_sha256": "1afa5ff1badc5cffe5d0f77101d94d99874dd6f371a57e5eaf89c87069f11a26",
+      "contract_sha256": "8cc3ff21dc65239c606ec144bb8ff3c4b7f46bf9bd4440e1d949aa3bf22ebb4e",
+      "three_revision": "160",
+      "closed_actual_whd_mm": [
+        835.0000083446503,
+        1860.0000739097595,
+        837.9999995231628
+      ],
+      "official_rear_mm": 100,
+      "actual_closed_rear_mm": 140,
+      "obstruction_mm": 40,
+      "controller_count": 4,
+      "two_clones_independent": true,
+      "absolute_layout_no_drift": true,
+      "source_and_GLB_hashes_preserved": true,
+      "physical_installation": "needs_verification",
+      "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+    }
+  ],
+  "synthetic_integrated_not_a_real_product": true,
+  "physical_installation": "needs_verification"
+}

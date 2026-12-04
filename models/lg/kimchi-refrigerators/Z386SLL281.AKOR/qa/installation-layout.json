@@ -1,0 +1,20 @@
+{
+  "sku": "Z386SLL281.AKOR",
+  "asset_sha256": "dbbb5e51ceb71b828161a56e5479d0933294c6acc157d2715390e74e8df2d22f",
+  "contract_sha256": "ead1f57d802791deed2a8f599b568beac220e4c5322cbc59e058a3040d8a84f0",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    697.0000267028809,
+    1860.0000143051147,
+    695.9999799728394
+  ],
+  "official_rear_mm": 4,
+  "actual_closed_rear_mm": 64,
+  "obstruction_mm": 40,
+  "controller_count": 3,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

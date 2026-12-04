@@ -1,0 +1,20 @@
+{
+  "sku": "B053W14.AKOR",
+  "asset_sha256": "13bbde298a933e1adb87a479f0c1e210d6252763ecb72e69095ce93a22b32f97",
+  "contract_sha256": "385487df9609e1a688d12e34f03bc460715d0c57bcdeec72fd6ae59a0be9e9bc",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    442.9999887943268,
+    500.99998712539673,
+    450.1650060037615
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 1,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

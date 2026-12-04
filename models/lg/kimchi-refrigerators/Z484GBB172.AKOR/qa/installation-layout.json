@@ -1,0 +1,20 @@
+{
+  "sku": "Z484GBB172.AKOR",
+  "asset_sha256": "e088754b2cc3228287183b059210d2b07ec6340015210d7523736ffc992d4bee",
+  "contract_sha256": "918a7e1d037236a7f2a7cc61c39cb69a32eeb006aa72bcc916229daa3f933b82",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    835.0000083446503,
+    1860.0000143051147,
+    685.0000321865082
+  ],
+  "official_rear_mm": 25,
+  "actual_closed_rear_mm": 65,
+  "obstruction_mm": 40,
+  "controller_count": 4,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

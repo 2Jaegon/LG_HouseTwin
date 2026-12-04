@@ -1,0 +1,20 @@
+{
+  "sku": "K225MB131.AKOR",
+  "asset_sha256": "1bd8fe9b21f6aedf3e690794da715a8e3007c554369a0a28ce61de6acb1811c7",
+  "contract_sha256": "d7ce1f74548b697f5100aef05060d1654c4d3f2961f4772d3cc6b4a104319386",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    920.0000166893005,
+    949.0000009536743,
+    690.9999847412109
+  ],
+  "official_rear_mm": 100,
+  "actual_closed_rear_mm": 140,
+  "obstruction_mm": 40,
+  "controller_count": 2,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}

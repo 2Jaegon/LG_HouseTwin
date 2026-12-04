@@ -61,5 +61,24 @@
   "original_source_and_assets_preserved": true,
   "old_interactive_asset": "web/A202S-interactive.glb",
   "old_interactive_asset_superseded_for_current_handoff": true,
-  "derived_master_note": null
+  "derived_master_note": null,
+  "installation_layout": {
+    "revision": "thermal-layout-20261204-v1",
+    "contract": {
+      "path": "metadata/installation-layout.json",
+      "sha256": "0bbc1eacd613f55f8c4301fd0047bf11c5b9de8b982328c8099e76aac4f103ac"
+    },
+    "normalized_type": "unknown",
+    "default_profile": "manual_general",
+    "registry": "docs/modeling/installation-20261204/registry.json",
+    "viewer": "tools/modeling/installation/index.html?sku=A202S.AKOR",
+    "engine": "tools/modeling/installation/layout-engine.mjs",
+    "rig_adapter": "tools/modeling/installation/rig-adapter.mjs",
+    "legacy_policy_scope": "Historical sweep/scene evidence only. Current rear clearance and automatic cabinet planning MUST use installation-layout.json; do not merge profiles.",
+    "qa": "qa/installation-layout.json",
+    "physical_installation": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "source_and_GLB_geometry_unchanged": true,
+    "production_deployed": false
+  }
 }

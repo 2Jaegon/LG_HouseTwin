@@ -1,0 +1,20 @@
+{
+  "sku": "D646GBB041.CKOR",
+  "asset_sha256": "98557a750c9064731029df56c753e99f539392068d0b607094ab7e073a51fc9f",
+  "contract_sha256": "6476ff95430980c34a96ada42fef40199dcff1334354438ac5498fa9dedc09a4",
+  "three_revision": "160",
+  "closed_actual_whd_mm": [
+    913.9999747276306,
+    1860.0000143051147,
+    708.9999914169312
+  ],
+  "official_rear_mm": 2,
+  "actual_closed_rear_mm": 50.99999999999999,
+  "obstruction_mm": 40,
+  "controller_count": 9,
+  "two_clones_independent": true,
+  "absolute_layout_no_drift": true,
+  "source_and_GLB_hashes_preserved": true,
+  "physical_installation": "needs_verification",
+  "scope": "Node geometry/controller/contract regression. Embedded PNG bytes checked previously; actual texture decoding and UI are separately verified in live r160 browser."
+}
