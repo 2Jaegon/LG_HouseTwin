@@ -1690,7 +1690,7 @@
   "installation_layout": {
     "revision": "2026-12-04-v1",
     "model_count": 47,
-    "status": "engine_complete_browser_and_package_finalization_WIP",
+    "status": "handoff_complete_physical_unverified",
     "type_counts": {
       "freestanding": 20,
       "kitchen_fit": 22,
@@ -1701,10 +1701,8 @@
     "handoff": "docs/modeling/installation-20261204/handoff.json",
     "geometry_preserved": true,
     "node_cases": 1521,
-    "actual_r160_passed": null,
-    "remaining_implementation_WIP": [
-      "final browser UI edge cases and aggregate ZIP"
-    ],
+    "actual_r160_passed": 47,
+    "remaining_implementation_WIP": [],
     "physical_installation": "needs_verification",
     "production_deployed": false,
     "zip_manifest": "docs/modeling/installation-20261204/aggregate-package.json"

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "model_count": 47,
+  "type_counts": {
+    "freestanding": 20,
+    "kitchen_fit": 22,
+    "fully_integrated": 0,
+    "unknown": 5
+  },
+  "combined_47": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-installation-47-20261204\\LG-fridges-and-kimchi-47-installation-20261204.zip",
+    "bytes": 1002507933,
+    "sha256": "85c31f2425fdc5112580a1564bccd9e9a3c19542aff6cfaacc6368defe13e575",
+    "entries": 4345,
+    "crc_test": true
+  },
+  "baseline_package_preserved": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-kimchi-refined-20261203\\details-v2\\LG-fridges-and-kimchi-47-handoff-20261203.zip",
+    "bytes": 994481688,
+    "sha256": "ad46e9d963a961fc83f14e3e7bd2f76e8547a4349b15b74f5d1880b674c62287",
+    "crc_test": true,
+    "previous_27_model_payload_hashes_preserved": true
+  },
+  "all_previous_source_and_GLB_payloads_preserved": true,
+  "preserved_binary_entries": 329,
+  "overlay_files": 311,
+  "actual_r160_models_passed": 47,
+  "implementation_WIP": [],
+  "physical_installation": "needs_verification",
+  "production_deployed": false,
+  "zip_local_only": true,
+  "implementation_commit": "6a3c9d5fab64be25e47efa8d6efa9988734d322e",
+  "excluded": [
+    "unselected Z403 WIP",
+    "handoff input ZIPs",
+    "automatic backups",
+    "unrelated project changes",
+    "credentials",
+    "caches"
+  ]
+}

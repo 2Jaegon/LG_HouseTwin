@@ -1,0 +1,259 @@
+{
+  "revision": "160",
+  "engine_version": "thermal-layout-20261204-v1",
+  "ready": true,
+  "sku": "Z386GBB281.AKOR",
+  "asset_sha256": "107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04",
+  "contract_sha256": "1006a0a84794968756a095e3519fe7b1f52bbb9def0ddcd7816245ee51aca5c9",
+  "input_version": 16,
+  "layout": {
+    "version": "thermal-layout-20261204-v1",
+    "sku": "Z386GBB281.AKOR",
+    "category": "kitchen_fit",
+    "profile_id": "manual_general",
+    "physical_installation": "needs_verification",
+    "door_interference": "needs_verification",
+    "ventilation_performance": "needs_verification",
+    "site_verified": false,
+    "items": [
+      {
+        "id": "site_input",
+        "state": "needs_verification",
+        "reason": "현재 치수·장애물은 설계 입력이며 현장 실측 확인 필요"
+      },
+      {
+        "id": "width",
+        "state": "needs_verification",
+        "reason": "해당 축의 공식 이격 또는 설치 치수 미확인",
+        "required_mm": null,
+        "available_mm": 705
+      },
+      {
+        "id": "height",
+        "state": "needs_verification",
+        "reason": "해당 축의 공식 이격 또는 설치 치수 미확인",
+        "required_mm": null,
+        "available_mm": 1869
+      },
+      {
+        "id": "depth",
+        "state": "not_met",
+        "reason": "설계 공간 부족 · 제품을 축소하지 않음",
+        "required_mm": 761,
+        "available_mm": 700
+      },
+      {
+        "id": "rear_gap",
+        "state": "met",
+        "reason": "공식 후면 최소 이격을 제품 배치에 확보",
+        "required_mm": 25,
+        "designed_mm": 25,
+        "source": {
+          "category": "official_exact_support_linked_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+          "file": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/references/manual/manual-1.pdf",
+          "page": 35,
+          "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+          "render": "docs/modeling/installation-20261204/references/manual-pages/aa4a11aa4aa1-p35.png",
+          "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+        }
+      },
+      {
+        "id": "gap_left",
+        "state": "needs_verification",
+        "reason": "제품 본체의 닫힌 외형 기준 설계 간격",
+        "required_mm": null,
+        "designed_mm": 4
+      },
+      {
+        "id": "gap_right",
+        "state": "needs_verification",
+        "reason": "제품 본체의 닫힌 외형 기준 설계 간격",
+        "required_mm": null,
+        "designed_mm": 4
+      },
+      {
+        "id": "gap_top",
+        "state": "needs_verification",
+        "reason": "제품 상단과 장의 내측 기준 설계 간격",
+        "required_mm": null,
+        "designed_mm": 9
+      },
+      {
+        "id": "manual_cabinet_application",
+        "state": "needs_verification",
+        "reason": "가구장 안 설치 시 해당 모델 설치가이드·통풍 경로 추가 확인",
+        "acknowledgement_is_not_field_measurement": true
+      },
+      {
+        "id": "ventilation_path",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      },
+      {
+        "id": "door_and_drawer_full_path",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      },
+      {
+        "id": "electrical_and_water",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      },
+      {
+        "id": "site_tolerance",
+        "state": "needs_verification",
+        "reason": "독립 공식 근거·현장 조건 확인 필요"
+      }
+    ],
+    "placement": {
+      "product_center_mm": [
+        0,
+        0,
+        413
+      ],
+      "product_rear_from_inside_back_mm": 65,
+      "thermal_gap_after_obstruction_mm": 25,
+      "product_front_from_inside_back_mm": 761,
+      "front_protrusion_mm": 61,
+      "yaw_deg": 0,
+      "reference": "cabinet interior back plane z=0; front +Z; floor y=0; product floor-centre origin",
+      "confidence": "evidence_based_conservative_design"
+    },
+    "cabinet": {
+      "inner_whd_mm": [
+        705,
+        1869,
+        700
+      ],
+      "outer_whd_mm": [
+        753,
+        1917,
+        709
+      ],
+      "board_thickness_mm": 24,
+      "backboard_thickness_mm": 9,
+      "back_obstruction_mm": 40,
+      "back_plane_world_z_mm": 0,
+      "requires_open_front": true,
+      "ventilation_paths_approved": false
+    },
+    "official_minimum_whd_mm": [
+      null,
+      null,
+      null
+    ],
+    "proposal_whd_mm": [
+      null,
+      null,
+      761
+    ],
+    "official_rear_gap_mm": 25,
+    "minimum_design_whd_mm": [
+      null,
+      null,
+      761
+    ],
+    "source": [
+      {
+        "category": "official_exact_support_linked_manual",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aOpOP88mBsfR6Flq8xPtA",
+        "file": "models/lg/kimchi-refrigerators/Z386GBB281.AKOR/references/manual/manual-1.pdf",
+        "page": 35,
+        "sha256": "aa4a11aa4aa1eb8070f9c4a5001880dd6c9dd2e5a85f13e5bf6fee1f1ca9af2c",
+        "render": "docs/modeling/installation-20261204/references/manual-pages/aa4a11aa4aa1-p35.png",
+        "retrieval_scope": "Existing exact-SKU support-linked copy; relevant page visually reviewed on 2026-12-04; not a whole-manual review claim."
+      }
+    ],
+    "proposal_scope": "Conservative planning dimensions from preserved full nominal product envelope and independently applicable official constraints; not manufacturer revised minimums or a site approval.",
+    "design_state": "not_met",
+    "input_key": "{\"asset_sha256\":\"107fb4dec85df509b53d908a72229d3db5089119be87ea8d1dfd78531c1a4d04\",\"contract_revision\":\"2026-12-04-v1\",\"contract_sha256\":\"1006a0a84794968756a095e3519fe7b1f52bbb9def0ddcd7816245ee51aca5c9\",\"input\":{\"back_obstruction_mm\":40,\"backboard_thickness_mm\":9,\"base_height_mm\":0,\"board_thickness_mm\":24,\"confirmed_conditions\":[],\"inner_whd_mm\":[705,1869,700],\"input_scope\":\"unmeasured_design_example\",\"mode\":\"existing_niche\",\"profile_id\":\"manual_general\",\"sku\":\"Z386GBB281.AKOR\",\"use_recommended\":false,\"yaw_deg\":0},\"version\":\"thermal-layout-20261204-v1\"}"
+  },
+  "binding": {
+    "applied": true,
+    "translation_m": [
+      0,
+      0,
+      0.4129999899864197
+    ],
+    "closed_world_rear_mm": 65,
+    "closed_world_floor_mm": 0,
+    "world_units": "m",
+    "source_units": "mm",
+    "no_mesh_scaling": true
+  },
+  "A": {
+    "values": {
+      "drawer_middle": 0,
+      "drawer_lower": 0,
+      "door_right": 1
+    },
+    "root_translation_m": [
+      0,
+      0,
+      0.4129999899864197
+    ],
+    "yaw_deg": 0
+  },
+  "B": {
+    "values": {
+      "drawer_middle": 1,
+      "drawer_lower": 1,
+      "door_right": 1
+    }
+  },
+  "review": [],
+  "checks": [],
+  "ui_events": [
+    {
+      "kind": "change",
+      "id": "recommended",
+      "value": "on",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "click",
+      "id": "rotate",
+      "value": "제품 90° 회전",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "click",
+      "id": "resetPose",
+      "value": "배치 복귀",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "click",
+      "id": "open",
+      "value": "외문·서랍 열기",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "click",
+      "id": "close",
+      "value": "전체 닫기",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "change",
+      "id": "",
+      "value": "1",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "change",
+      "id": "showB",
+      "value": "on",
+      "sku": "Z386GBB281.AKOR"
+    },
+    {
+      "kind": "click",
+      "id": "openB",
+      "value": "복제 B 열기/닫기",
+      "sku": "Z386GBB281.AKOR"
+    }
+  ],
+  "production_deployed": false,
+  "physical_installation": "needs_verification"
+}

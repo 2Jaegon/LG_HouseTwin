@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04",
+  "scope": "Actual local IAB browser UI and r160 renderer. No production deployment.",
+  "actual_revision": "160",
+  "batch_state": "docs/modeling/installation-20261204/r160-live-review.json",
+  "manual_edge_state": "docs/modeling/installation-20261204/r160-ui-edge-state.json",
+  "models_passed_actual_GLB_batch": 47,
+  "observed_type_filters": {
+    "freestanding": 20,
+    "kitchen_fit": 22,
+    "unknown": 5,
+    "fully_integrated": 0
+  },
+  "observed_manual_cases": [
+    {"case": "Empty fully integrated inventory", "result": "No invented SKU, meshes hidden, previous dimensions/sources/controls cleared; exact model required"},
+    {"case": "Explicit blank obstruction input", "result": "placement null; automatic placement withheld, no coercion to zero"},
+    {"case": "Z386GBB281 guide, no recommended depth, obstruction40", "official_opening_whd_mm": [705,1869,700], "minimum_design_depth_mm": 740, "rear_gap_after_obstruction_mm": 4},
+    {"case": "Z386GBB281 existing cavity705x1869x700 guide, obstruction40", "rear_gap_after_obstruction_mm": 4, "front_protrusion_mm": 40, "depth_design_state": "not_met"},
+    {"case": "Same existing cavity, separate manual profile", "rear_gap_after_obstruction_mm": 25, "minimum_design_depth_mm": 761, "front_protrusion_mm": 61},
+    {"case": "Same cavity, board24, backboard9", "inner_whd_mm": [705,1869,700], "outer_whd_mm": [753,1917,709], "result": "Internal cavity unchanged"},
+    {"case": "Product yaw90 then reset", "result": "Auto-layout withheld during preview; original rear constraint restored after reset"},
+    {"case": "Z386 individual door slider End, open all and close all, independent B", "result": "A door1/drawers0 and B open separately; root placement retained"},
+    {"case": "T876MEE1H1 labels", "result": "Upper refrigerator135 official limit/path estimated; lower135 and magic110 remain temporary"}
+  ],
+  "console_errors_or_warnings_observed": [],
+  "visual_screen_reviewed": true,
+  "saved_canvas": "docs/modeling/installation-20261204/rear-gap-open-r160.png",
+  "physical_installation": "needs_verification",
+  "ventilation_performance": "needs_verification",
+  "door_interference": "needs_verification",
+  "production_deployed": false
+}
