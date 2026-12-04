@@ -2,6 +2,7 @@
 // 판정 숫자는 서버(cab_check)가 낸 값만 보여 준다. 문 열림 근사는 cabinet.js doorCheck가 계산한다.
 import { boxObstacle, cabObstacles, doorCheck, doorsOf, leafCorners, KIND_LABEL, OPEN_DEG, STEP_DEG } from "./cabinet.js";
 import { bayCardHtml } from "./baycard.js";
+import { span } from "./collide.js";
 import { esc } from "./core.js";
 
 export const CAB_PREFIX = "decor:cab_";
@@ -63,7 +64,7 @@ export function doorReport({ cab, app, product, placements, room, hidden = {} })
     if (q.sku === "decor:rug" || q.sku === "decor:window") continue;
     if (q.cab) { obs.push(...cabObstacles(q)); continue; }
     const label = q.sku === "decor:island" || q.sku === "decor:islandtable" ? "아일랜드" : q.label || "옆 가구";
-    obs.push(boxObstacle(q.placement_id, label, q.center_xz, q.yaw_rad, q.size_m[0], q.size_m[2], q.base_m || 0, (q.base_m || 0) + q.size_m[1]));
+    obs.push(boxObstacle(q.placement_id, label, q.center_xz, q.yaw_rad, q.size_m[0], q.size_m[2], ...span(q))); // 판정 상자와 같은 높이
   }
   const goneWalls = new Set(hidden.walls || []), goneObj = new Set(hidden.objects || []);
   for (const w of room?.walls || []) {

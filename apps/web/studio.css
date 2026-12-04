@@ -206,6 +206,9 @@
 .insp-close { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, .9); }
 #insp .insp-name { margin: 0 0 4px; font-size: 17px; line-height: 1.3; text-wrap: balance; }
 #insp .insp-meta { margin: 0; font-size: 13px; color: var(--graphite); }
+#insp .dims-basis, .cab-panel .dims-basis, .pd-modal .dims-basis { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: var(--paper, #f6f6f4); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dims-basis p { margin: 0; }
+.dims-basis .hint-sm { margin-top: 4px; }
 #insp .insp-dims { margin: 2px 0 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
 #insp .swatches { margin: 0 0 12px; }
 .door-row { display: flex; gap: 6px; margin: 0 0 10px; }

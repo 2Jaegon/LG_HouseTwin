@@ -154,6 +154,22 @@ def test_body_of_hung_placement_uses_base_height():
     assert (x["y0"], x["y1"]) == pytest.approx((1.45, 2.15))
 
 
+def test_body_of_sunk_cooktop_goes_below_counter():
+    """빌트인 인덕션: base_m은 상판 윗면(놓는 면), drop_m만큼 몸통이 상판 아래로 들어간다. 화면 모델과 같은 상자 (⑥)"""
+    x = body({"placement_id": "c", "center_xz": [0, 0], "yaw_rad": UP, "size_m": [0.575, 0.059, 0.515], "base_m": 0.91, "drop_m": 0.055})
+    assert (x["y0"], x["y1"]) == pytest.approx((0.855, 0.914))
+
+
+def test_body_includes_parts_outside_the_carcass():
+    """손잡이·천장 마감판·수전(env_m)까지 넣은 외곽으로 겹침을 본다 (지예 2026-12-04 Q1). 앞쪽만 늘고 등은 그대로"""
+    x = body({"placement_id": "w", "center_xz": [1.0, 0.0], "yaw_rad": UP, "size_m": [0.8, 0.95, 0.37], "base_m": 1.45,
+              "env_m": {"front": 0.03, "top": 0.131}})
+    assert x["d"] == pytest.approx(0.40) and x["w"] == pytest.approx(0.8)
+    assert (x["y0"], x["y1"]) == pytest.approx((1.45, 2.531))
+    # 깊이 축 v = (cos yaw, sin yaw): yaw = π/2면 +z가 앞. 등(-z 면)은 그대로라 가운데가 앞으로 15 mm
+    assert x["xz"] == pytest.approx([1.0, 0.015])
+
+
 # ---- 화면(JS)과 서버(Python)가 같은 답을 내는지 ----
 CASES = [
     {"movers": [b("a", 0.0)], "delta": [0.5, 0.0], "obs": [b("b", 0.7)]},
@@ -195,6 +211,9 @@ def test_js_and_python_pick_same_obstacles(tmp_path):
     c = {
         "pls": [cab("a", 0.0), cab("b", 0.6, on=None), cab("c", 1.2, in_cab="k"),
                 {"placement_id": "mw", "sku": "LG-MW", "center_xz": [0.0, 0.35], "yaw_rad": UP, "size_m": [0.5, 0.3, 0.4], "base_m": 0.85, "on": "a"},
+                {"placement_id": "wc", "sku": "decor:cab_wall", "center_xz": [2.0, 0.2], "yaw_rad": 0.3, "size_m": [0.8, 0.95, 0.37], "base_m": 1.45,
+                 "env_m": {"front": 0.03, "top": 0.131, "left": 0.01, "right": 0.02}},
+                {"placement_id": "ck", "sku": "LG-CK", "center_xz": [3.0, 0.35], "yaw_rad": UP, "size_m": [0.575, 0.059, 0.515], "base_m": 0.91, "drop_m": 0.055},
                 {"placement_id": "rug", "sku": "decor:rug", "center_xz": [5.0, 3.0], "yaw_rad": UP, "size_m": [2.0, 0.01, 1.4]}],
         "walls": [{"wall_id": "w1", "start": [0, 0], "end": [4, 0], "thickness_m": 0.1}, {"wall_id": "w2", "start": [4, 0], "end": [4, 4]}],
         "objs": [{"object_id": "o1", "category": "table", "position": [2.0, 0.375, 2.0], "yaw_rad": 0.4, "bbox_m": {"w": 1.2, "h": 0.75, "d": 0.8}}],

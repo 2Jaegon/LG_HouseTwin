@@ -978,6 +978,8 @@ export function makeViewer(el, handlers = {}) {
       });
       if (tmpl.decor && !preview) tintFurniture(m, p.sku.slice(p.sku.indexOf(":") + 1), p.hex, p.part_colors, p.top_hex); // 고른 가구 색 (부위별)
       if (!preview) bindRig(m, p, g);
+      // 스펙보다 깊은 모델(env_m.front, 서버 model_datum.env_m): 가운데가 원점이라 그대로면 등이 벽 속으로 들어간다. 등을 본체 등에 맞춘다
+      if (!tmpl.decor && p.env_m?.front) m.position.z += p.env_m.front / 2;
       g.add(m);
       if (p.sku === DOOR_SKU) g.add(...doorExtras(m, p, { selected, preview }));
       const holes = preview ? [] : builtWallHoles(p, last.list);
@@ -989,19 +991,23 @@ export function makeViewer(el, handlers = {}) {
         new THREE.MeshStandardMaterial({ color: new THREE.Color(p.hex || "#f2f2f0"), roughness: 0.55, metalness: 0.05,
           transparent: preview, opacity: preview ? 0.55 : 1 }),
       );
-      body.position.y = h / 2;
+      body.position.y = h / 2 - (p.drop_m || 0); // 판정 상자와 같은 높이 (상판에 묻힌 인덕션은 drop_m만큼 아래)
       body.castShadow = !preview;
       body.userData = { placementId: p.placement_id };
       // 정면 표시: 앞쪽 아래 굵은 띠
       const front = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9, 0.025, 0.012), new THREE.MeshBasicMaterial({ color: 0x1c2024 }));
       front.position.set(0, 0.05, d / 2 + 0.007);
       g.add(body, front);
+      if (p.sku) g.userData.placeholder = true; // 모델을 아직 못 불러온 임시 상자: 화면 외곽으로 재지 않는다 (drawnBoxes)
     }
     // 판정 색 테두리: 상자 모양일 때와 고른 제품·미리 보기일 때만 (모델 위에 늘 그리면 지저분하다)
     if (!tmpl || selected || preview) {
-      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.01, h + 0.01, d + 0.01)),
+      // 테두리 = 겹침 검사 외곽 (collide.js body와 같은 상자: 본체 + 손잡이·마감판·수전·스펙보다 큰 모델, 상판에 묻힌 만큼 아래로)
+      const e = { front: p.env_m?.front || 0, top: p.env_m?.top || 0, left: p.env_m?.left || 0, right: p.env_m?.right || 0 };
+      const ew = w + e.left + e.right, eh = h + e.top, ed = d + e.front;
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(ew + 0.01, eh + 0.01, ed + 0.01)),
         new THREE.LineBasicMaterial({ color: !tmpl || preview || p.verdict === "no_fit" ? vhex : SELECT_HEX }));
-      edges.position.y = h / 2;
+      edges.position.set((e.right - e.left) / 2, eh / 2 - (p.drop_m || 0), e.front / 2);
       g.add(edges);
     }
     // 장 칸에 끼운 빌트인: 옆 장 상판이 그 위로 이어진다 (키큰장 줄이면 위 가림판)
@@ -2333,7 +2339,33 @@ export function makeViewer(el, handlers = {}) {
       return true;
     },
     walkStop() { stopGlide(); },
-    /** 지금 선 자리 (E2E 확인용) */
+    /** 화면에 실제로 그린 크기 (점검용). 배치마다 모델 부재만 모아 배치 기준(가운데·정면 +Z)으로 잰 폭·높이·깊이(m)와 바닥에서 잰 밑·윗면.
+     *  판정 테두리·바닥 판·장 칸 덮개는 빼고, 숨긴 부재(연속 상판이 대신 그리는 장 상판 등)도 뺀다 */
+    drawnBoxes() {
+      const out = [], inv = new THREE.Matrix4(), m = new THREE.Matrix4(), part = new THREE.Box3();
+      for (const g of products.children) {
+        if (!g.userData.placementId || g.userData.placeholder) continue;
+        g.updateMatrixWorld(true);
+        inv.copy(g.matrixWorld).invert();
+        const box = new THREE.Box3();
+        const walk = (o) => {
+          if (!o.visible || o.isLineSegments || o.userData.verdictPlate || o.userData.cover) return;
+          if (o.isMesh && o.geometry) {
+            if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+            box.union(part.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld)));
+          }
+          o.children.forEach(walk);
+        };
+        g.children.forEach(walk);
+        if (box.isEmpty()) continue;
+        const r = (v) => +v.toFixed(4);
+        out.push({ placement_id: g.userData.placementId, sku: g.userData.sku, w: r(box.max.x - box.min.x), h: r(box.max.y - box.min.y), d: r(box.max.z - box.min.z),
+          y0: r(g.position.y + box.min.y), y1: r(g.position.y + box.max.y), cx: r((box.max.x + box.min.x) / 2), cz: r((box.max.z + box.min.z) / 2) });
+      }
+      return out;
+    },
+    /** 배치 하나의 화면 외곽 (검사 치수 칸이 견준다). 아직 안 그렸으면 null */
+    drawnBox(id) { return api.drawnBoxes().find((b) => b.placement_id === id) || null; },
     /** 그리기 상태 (점검용): 곱게 그린 한 장에 걸리는 시간(ms), 가볍게 그린 장 수 */
     renderInfo() { return { fullMs: Math.round(fullMs), liteFrames, warmCount, skipped }; },
     /** 느린 PC에서 움직일 때 쓰는 가벼운 그리기를 계속 켜 둔다 (점검용) */

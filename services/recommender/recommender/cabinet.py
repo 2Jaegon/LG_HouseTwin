@@ -97,6 +97,24 @@ KINDS: dict[str, dict] = {
 }
 # 가전을 넣는 장의 빈 공간 (부재 계산식이 다른 것)
 HOSTS = {k for k, v in KINDS.items() if v.get("host")}
+
+# 본체 밖 부재 (apps/web/js/cabinet.js layout과 같은 값, tests/unit/test_cabinet_envelope.py가 견준다).
+# 손잡이는 문 앞면에서 30 mm(HANDLE_OUT). 상판이 있는 하부장은 문 앞면이 상판 끝에서 20 mm(OVERHANG) 들어가 있어 10 mm 나온다
+HANDLE_OUT_MM, COUNTER_OVERHANG_MM, FAUCET_H_MM = 30, 20, 300
+_HANDLE_SET_BACK = {"sink", "drawer", "base", "corner", "island_storage", "cooktop_base"}
+_NO_HANDLE = {"dishwasher", "counter", "filler", "end_panel"}
+
+
+def envelope_mm(cab: dict) -> dict:
+    """장 본체(outer_mm) 밖으로 나온 만큼: front = 손잡이, top = 천장 마감판·수전 (mm). 겹침·통로 검사가 쓴다 (⑥ Q1)."""
+    kind, parts = cab.get("kind"), cab.get("parts") or {}
+    front = 0
+    if kind not in _NO_HANDLE and (cab.get("finish") or {}).get("handle") != "push":
+        front = HANDLE_OUT_MM - (COUNTER_OVERHANG_MM if kind in _HANDLE_SET_BACK else 0)
+    top = max(0, round(cab.get("top_fill_mm") or 0))
+    if kind == "sink" and parts.get("bowl") and (parts.get("counter") or 0) > 0:
+        top = max(top, FAUCET_H_MM)
+    return {"front": front, "top": top}
 MODES = ("new", "existing")
 FINISH_PARTS = {"front": "panel", "body": "panel", "top": "top", "handle": "handle"}
 DEFAULT_FINISH = {"front": "warmwhite_matte", "body": "warmwhite_matte", "top": "stone_white", "handle": "steel"}
