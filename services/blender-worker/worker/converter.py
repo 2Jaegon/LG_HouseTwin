@@ -6,6 +6,8 @@
 - 'Walls', 'Architecture'처럼 숫자 없는 컨테이너와 '_grp'로 끝나는 그룹은 요소가 아니다.
   실제 UGScan 내보내기는 Wall_N_grp 안에 WallN·WindowK·DoorK가 함께 들어 있어서,
   그룹을 요소로 잡으면 문·창이 사라진다. 같은 그룹의 벽에 개구부를 붙인다.
+- RoomPlan 가구 메시는 자기 변환 행렬(xformOp:transform)을 갖는다. 로컬 x가 폭, z가 깊이, +z가 앞이라
+  자리·크기·앞쪽을 그 행렬에서 그대로 읽는다. 행렬이 없는 파일만 앞쪽을 짐작한다(orient.py).
 - Section_grp(방 구역 라벨)는 가구가 아니다. 구역 이름(livingRoom0, bedroom1 …)과 가운데 점만 room.labels로 옮긴다.
 구조 분석: docs/specs/usdz-analysis-2026-11-18.md
 """
@@ -160,6 +162,32 @@ def _floor(stage: Usd.Stage, scale: float, up: str) -> list[tuple[float, float]]
     return max(rings, key=area) if rings else None
 
 
+def _scan_frame(prim, scale: float, up: str):
+    """RoomPlan 가구 메시의 자기 틀 → (가운데 x,y,z, 폭, 높이, 깊이, yaw). 행렬이 없는 메시는 None.
+    yaw는 로컬 x(폭) 방향이라 앞쪽 (-sin yaw, cos yaw)가 로컬 +z와 같다."""
+    if up != "Y" or not prim.IsA(UsdGeom.Mesh):  # RoomPlan 내보내기는 Y-up이다
+        return None
+    xf = UsdGeom.Xformable(prim)
+    if not any(op.GetOpType() == UsdGeom.XformOp.TypeTransform for op in xf.GetOrderedXformOps()):
+        return None
+    pts = UsdGeom.Mesh(prim).GetPointsAttr().Get()
+    if not pts:
+        return None
+    a = np.array(pts, dtype=float)
+    lo, hi = a.min(0), a.max(0)
+    m = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+    rows = m[:3, :3]
+    norms = np.linalg.norm(rows, axis=1)
+    if np.any(norms < 1e-9):
+        return None
+    c = (np.append((lo + hi) / 2, 1.0) @ m)[:3] * scale
+    ax = rows[0] / norms[0]
+    w, h, d = (hi - lo) * norms * scale
+    if abs(ax[1]) > 0.1:  # 눕혀 놓은 틀은 믿지 않는다
+        return None
+    return c, float(w), float(h), float(d), math.atan2(ax[2], ax[0])
+
+
 def _plan_obb(corners: np.ndarray):
     """평면(x,z) 투영의 주축 분석 → (중심, 주축 단위벡터, 길이, 두께), 높이 범위."""
     p = corners[:, [0, 2]]
@@ -187,7 +215,7 @@ def convert_stage(stage: Usd.Stage) -> Room:
     scale = UsdGeom.GetStageMetersPerUnit(stage) or 1.0
     up = UsdGeom.GetStageUpAxis(stage)
 
-    elements: list[tuple[str, str, str, np.ndarray]] = []  # (kind, category, parent path, corners)
+    elements: list[tuple[str, str, str, np.ndarray, object]] = []  # (kind, category, parent path, corners, 스캔 틀)
     it = iter(Usd.PrimRange(stage.GetPseudoRoot()))
     for prim in it:
         if not prim.IsA(UsdGeom.Imageable):
@@ -201,14 +229,15 @@ def convert_stage(stage: Usd.Stage) -> Room:
             continue
         corners = _obb_corners(prim, scale, up)
         if len(corners):
-            elements.append((kind, cat, str(prim.GetParent().GetPath()), corners))
+            frame = _scan_frame(prim, scale, up) if kind == "object" else None
+            elements.append((kind, cat, str(prim.GetParent().GetPath()), corners, frame))
 
     walls_raw = [e for e in elements if e[0] == "wall"]
     floor_y = min((e[3][:, 1].min() for e in walls_raw), default=0.0)
 
     walls: list[Wall] = []
     wall_by_group: dict[str, Wall] = {}
-    for i, (_, _, parent, cs) in enumerate(walls_raw):
+    for i, (_, _, parent, cs, _) in enumerate(walls_raw):
         center, axis, length, thick, (y0, y1) = _plan_obb(cs)
         s, e = center - axis * length / 2, center + axis * length / 2
         walls.append(Wall(
@@ -220,8 +249,9 @@ def convert_stage(stage: Usd.Stage) -> Room:
 
     openings: list[Opening] = []
     objects: list[RoomObject] = []
+    known: set[str] = set()  # 스캔이 앞쪽을 알려 준 가구
     counters: dict[str, int] = {}
-    for kind, cat, parent, cs in elements:
+    for kind, cat, parent, cs, frame in elements:
         if kind == "wall":
             continue
         center, axis, length, depth, (y0, y1) = _plan_obb(cs)
@@ -235,6 +265,14 @@ def convert_stage(stage: Usd.Stage) -> Room:
                 offset_m=_r(max(0.0, u - length / 2)), width_m=_r(length), height_m=_r(y1 - y0),
                 sill_m=_r(max(0.0, y0 - floor_y)),
             ))
+        elif frame is not None:
+            counters["o"] = counters.get("o", 0) + 1
+            (cx, cy, cz), w, h, d, yaw = frame
+            objects.append(RoomObject(
+                object_id=f"o{counters['o']}", category=cat, bbox_m=BBox(w=_r(w), h=_r(h), d=_r(d)),
+                position=(_r(cx), _r(cy - floor_y), _r(cz)), yaw_rad=_r(yaw),
+            ))
+            known.add(objects[-1].object_id)
         else:
             counters["o"] = counters.get("o", 0) + 1
             objects.append(RoomObject(
@@ -243,7 +281,9 @@ def convert_stage(stage: Usd.Stage) -> Room:
                 position=(_r(center[0]), _r((y0 + y1) / 2 - floor_y), _r(center[1])),
                 yaw_rad=_r(math.atan2(axis[1], axis[0])),
             ))
-    return tidy_openings(Room(walls=walls, openings=openings, objects=orient_objects(objects, walls),
+    guessed = {o.object_id: o for o in orient_objects(objects, walls)}
+    objects = [o if o.object_id in known else guessed[o.object_id] for o in objects]
+    return tidy_openings(Room(walls=walls, openings=openings, objects=objects,
                               labels=_sections(stage, scale, up), floor=_floor(stage, scale, up)))
 
 

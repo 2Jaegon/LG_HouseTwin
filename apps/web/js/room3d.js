@@ -6,6 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
+import { ceilingHeight } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
 const PLANK_M = 2.4;          // 바닥 무늬 한 장이 덮는 길이 (m)
@@ -445,10 +446,9 @@ export function shadowShell(model, extra = []) {
     else if (k === "floor") floor = o;
   });
   const inv = new THREE.Matrix4(), p = new THREE.Vector3();
-  let top = 0;
+  const top = walls.length ? ceilingHeight(walls.map((w) => w.position.y + w.scale.y / 2)) : 0; // 낮은 벽 위로 틈이 안 생기게 (walk.js)
   for (const w of walls) {
     const L = w.scale.x, H = w.scale.y, T = w.scale.z;
-    top = Math.max(top, w.position.y + H / 2);
     inv.compose(w.position, w.quaternion, new THREE.Vector3(1, 1, 1)).invert();
     const holes = holesOn(w, [...spotsOf(ops), ...extra], inv, p);
     const frame = new THREE.Group();

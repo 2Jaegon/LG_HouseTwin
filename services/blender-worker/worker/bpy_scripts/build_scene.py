@@ -261,7 +261,7 @@ def build(job):
     center = gl_to_bl(floor["center"]) if floor else Vector()
     center.z = 0
 
-    ceiling_h = max((b["size"][1] for b in walls.values()), default=2.4)
+    ceiling_h = ceiling_height([b["size"][1] for b in walls.values()])
     view, inside = VIEW_DIR, False
     if job.get("camera") and floor:  # 웹에서 보던 자리: 집 안이면 벽을 자르지 않고 천장도 보인다
         eye = gl_to_bl(job["camera"]["pos"])
@@ -429,6 +429,17 @@ def build(job):
             ceil.visible_camera = ceil.visible_glossy = ceil.visible_transmission = False
 
     return center, floor, ceiling_h, inside
+
+
+FULL_M = 0.3  # 웹 walk.js ceilingHeight와 같은 규칙
+
+
+def ceiling_height(tops: list[float]) -> float:
+    """천장까지 닿는 벽(가장 높은 벽에서 FULL_M 안) 중 가장 낮은 높이. 스캔 벽 높이가 몇 cm씩 달라도 낮은 벽 위로 틈이 안 생긴다"""
+    if not tops:
+        return 2.4
+    top = max(tops)
+    return min(h for h in tops if h >= top - FULL_M)
 
 
 def light_and_camera(center, floor, ceiling_h=2.4, sun_job=None, view=None, inside=False):

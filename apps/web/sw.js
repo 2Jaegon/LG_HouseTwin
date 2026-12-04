@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v169"; // 카메라 쪽 벽은 반투명 대신 허리 높이로 잘라 보이기 (v168: 도면만으로·스캔만으로 3D 방 이름·문 열림·발코니 통창)
+const VERSION = "lgb-shell-v170"; // 스캔 벽 높이가 몇 cm씩 달라도 걸어 보기 천장 밑에 틈이 안 생기게 (v169: 카메라 쪽 벽은 허리 높이로 잘라 보이기)
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",
