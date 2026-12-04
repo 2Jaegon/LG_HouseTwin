@@ -340,10 +340,11 @@ def _read_spaces(img, res, filename: str, client, provider: str) -> list[PlanSpa
         content.append(_image_parts(_png(c), "image/png", filename, provider)[0])
     content.append({"type": "text", "text": SPACE_ASK})
     got = _ask(client, provider, SPACE_SYSTEM, content, schema=SpaceRead)
-    if not isinstance(got, SpaceRead):
+    cells = getattr(got, "cells", None)  # 거절·빈 답이면 없다 (isinstance는 모듈을 다시 읽으면 어긋난다)
+    if not cells:
         return []
     out = []
-    for cell in got.cells:
+    for cell in cells:
         names = [n.strip() for n in cell.names if n.strip()]
         if 1 <= cell.n <= len(points) and names:
             x, y = points[cell.n - 1]
