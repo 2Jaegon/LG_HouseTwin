@@ -1,8 +1,8 @@
 # 정수기 다음 작업
 
-- **상태 (2026-12-05):** v01 완료 6/10 그룹 (DESK-168, LIGHTON-S, LIGHTON-CH, SLIM-WD522, WD525-MOVING, ICE-WD72X). 공용 파이프라인 `tools/modeling/water-purifier/`.
+- **상태 (2026-12-05):** v01 완료 7/10 그룹 (DESK-168, LIGHTON-S, LIGHTON-CH, SLIM-WD522, WD525-MOVING, ICE-WD72X, STAND-SLIM-WS511). 공용 파이프라인 `tools/modeling/water-purifier/`.
 - **막힌 것:** 없음 (저장 승인 받음·저장 완료 208개, Fusion MCP 연결됨).
-- **다음 그룹:** 7 `STAND-SLIM-WS511`.
+- **다음 그룹:** 8 `STAND-WS513`.
 
 ## 이번 대상 20개 (사용자 확정 2026-12-05, 커밋 18dc3f94)
 선정 규칙·대안·경계·구매/구독 구분은 `candidates.md`. 요약: 구매 목록 카드당 SKU 1개, 빌트인 5·스탠드 2 카드 전부 + 데스크 13개(최신순 상위 5, 판매량순 상위 5, 상하좌우·음성인식·냉정 판매량순 1위).
@@ -16,7 +16,7 @@
 | 4 | SLIM-WD522 | WD522MH (1) | 데스크 | 132 x 363 x 451 | **v01 완료** | 1개 `SLIM-WD522-desk.glb` 132×363×451(L자 몸체·검은 조작판·물받이), variant 1 |
 | 5 | WD525-MOVING | WD525ACB (1) | 데스크 | 170 x 419 x 550 | **v01 완료** | GLB 1개 WD525-MOVING-desk 170×460×550 (전체 높이 460 = 설치가이드 그림, 몸체 419 = 사양표), SKU 1개 WD525ACB, 치수 편차 0, 외관 90, 웹 검사 GLB 대체(DESK-168 기준) |
 | 6 | ICE-WD72X | WD723RH·WD724RE·WD721RE (3) | 데스크 | 240 x 465 x 497 | **v01 완료** | GLB 2개: ICE-WD72X-nocover(WD723RH) · ICE-WD72X-cover(WD724RE·WD721RE) 둘 다 240×465×497, SKU 3개, 치수 편차 0, 외관 90/90/90, 웹 검사 GLB 대체(DESK-168 기준) |
-| 7 | STAND-SLIM-WS511 | WS511SH (1) | 스탠드(바닥) | 260 x 1,158 x 467 | 대기 | 1개 |
+| 7 | STAND-SLIM-WS511 | WS511SH (1) | 스탠드(바닥) | 260 x 1,158 x 467 | **v01 완료** | GLB 1개 STAND-SLIM-WS511-stand 260×1158×467, SKU 1개 WS511SH, 치수 편차 0, 외관 90, 스탠드형 첫 그룹 브라우저 로더 검사 통과 |
 | 8 | STAND-WS513 | WS513SH (1) | 스탠드(바닥) | 360 x 1,257 x 462 | 대기 | 1개 |
 | 9 | BUILTIN-WU523 | WU523AWB·WU523ACB (2) | 빌트인 | 본체 170 x 420 x 410, 파우셋 Ø48 x 264 x 188 | 대기 | 본체 1 + 파우셋 1 (제안) |
 | 10 | BUILTIN-DUAL-WU9X3 | WU923AS·WU923ACB·WU823AS (3) | 빌트인 | 본체 170 x 420 x 410, 파우셋 Ø48 x 264 x 188 | 대기 | 본체 1 + 파우셋 1, variant 3 |

@@ -22,14 +22,15 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "STAND-SLIM-WS511",
+  "next": "STAND-WS513",
   "done_groups": [
    "DESK-168",
    "LIGHTON-S",
    "LIGHTON-CH",
    "SLIM-WD522",
    "WD525-MOVING",
-   "ICE-WD72X"
+   "ICE-WD72X",
+   "STAND-SLIM-WS511"
   ]
  },
  "downloads": {
@@ -229,6 +230,33 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-ICE-WD72X-source-v01.zip"
+   ]
+  },
+  "STAND-SLIM-WS511": {
+   "version": "v01",
+   "completed_at": "2026-12-05",
+   "glbs": {
+    "STAND-SLIM-WS511-stand.glb": {
+     "size_mm": [
+      260.0,
+      1158.0,
+      467.0
+     ],
+     "bytes": 596888,
+     "variants": [
+      "WS511SH.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WS511SH": 90
+   },
+   "install_tests": "통과",
+   "web_check": "통과(로더 검사, 스탠드형 첫 그룹) — 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-source-v01.zip"
    ]
   }
  }

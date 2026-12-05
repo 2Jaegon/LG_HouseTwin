@@ -1,0 +1,140 @@
+{
+ "STAND-SLIM-WS511-stand": {
+  "f3d": {
+   "bodies": {
+    "Plinth/Plinth": [
+     -124.0,
+     0.0,
+     -225.5,
+     124.0,
+     21.0,
+     200.0
+    ],
+    "Body/Body": [
+     -130.0,
+     21.0,
+     -233.5,
+     130.0,
+     1158.0,
+     233.5
+    ],
+    "BackPanel/BackPanel": [
+     -125.0,
+     737.0,
+     150.5,
+     125.0,
+     1029.0,
+     151.5
+    ],
+    "Faucets/FaucetL": [
+     -89.5,
+     897.0,
+     151.5,
+     -37.5,
+     986.0,
+     176.5
+    ],
+    "Faucets/FaucetR": [
+     37.5,
+     897.0,
+     151.5,
+     89.5,
+     986.0,
+     176.5
+    ],
+    "Spouts/SpoutL": [
+     -72.0,
+     1014.0,
+     179.0,
+     -56.0,
+     1029.0,
+     195.0
+    ],
+    "Spouts/SpoutR": [
+     56.0,
+     1014.0,
+     179.0,
+     72.0,
+     1029.0,
+     195.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 28,
+   "user_parameters": 6,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "STAND-SLIM-WS511",
+    "output": "STAND-SLIM-WS511-stand",
+    "install": "stand",
+    "skus": "WS511SH.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Plinth/본체1": [
+     -124.0,
+     0.0,
+     -225.5,
+     124.0,
+     21.0,
+     200.0
+    ],
+    "Body/본체1": [
+     -130.0,
+     21.0,
+     -233.5,
+     130.0,
+     1158.0,
+     233.5
+    ],
+    "BackPanel/본체1": [
+     -125.0,
+     737.0,
+     150.5,
+     125.0,
+     1029.0,
+     151.5
+    ],
+    "Faucets/본체1": [
+     -89.5,
+     897.0,
+     151.5,
+     -37.5,
+     986.0,
+     176.5
+    ],
+    "Faucets/본체2": [
+     37.5,
+     897.0,
+     151.5,
+     89.5,
+     986.0,
+     176.5
+    ],
+    "Spouts/본체1": [
+     -72.0,
+     1014.0,
+     179.0,
+     -56.0,
+     1029.0,
+     195.0
+    ],
+    "Spouts/본체2": [
+     56.0,
+     1014.0,
+     179.0,
+     72.0,
+     1029.0,
+     195.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 10,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ }
+}

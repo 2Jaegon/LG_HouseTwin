@@ -1455,7 +1455,7 @@
    "order": 7,
    "family_id": "STAND-SLIM-WS511",
    "candidate_group": "G7",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "stand",
    "shape": "슬림스탠드 260 x 1,158 x 467 (바닥 설치)",
    "size_wxhxd_mm": "260 x 1,158 x 467",

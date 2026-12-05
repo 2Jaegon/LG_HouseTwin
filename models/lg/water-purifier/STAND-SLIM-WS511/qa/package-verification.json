@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip": {
+  "files": 22,
+  "bytes": 1105233,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-source-v01.zip": {
+  "files": 27,
+  "bytes": 919639,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "STAND-SLIM-WS511-stand": {
+    "external_uris": [],
+    "variants": [
+     "WS511SH.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}
