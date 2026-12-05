@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip": {
+  "files": 24,
+  "bytes": 1461474,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-LIGHTON-CH-source-v01.zip": {
+  "files": 25,
+  "bytes": 617452,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "LIGHTON-CH-desk": {
+    "external_uris": [],
+    "variants": [
+     "WD520MH.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

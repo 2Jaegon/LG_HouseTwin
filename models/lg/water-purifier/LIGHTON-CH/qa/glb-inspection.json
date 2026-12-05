@@ -1,0 +1,285 @@
+{
+ "LIGHTON-CH-desk": {
+  "file": "LIGHTON-CH-desk.glb",
+  "bytes": 348080,
+  "sha256": "4227c870a7a674c8c94dd3feffd99088282be2050445e5e1322f2bced1796f13",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "WD520MH.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "wp_body_white",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7454041838645935,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_feet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.22322796285152435,
+     0.22322796285152435,
+     0.22322796285152435,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_front_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_nozzle",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.4019777774810791,
+     0.4125426113605499,
+     0.42869049310684204,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_outlet_white",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7605245113372803,
+     0.7605245113372803,
+     0.7529422044754028,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_plinth",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7011018991470337,
+     0.7011018991470337,
+     0.7011018991470337,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_top",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "wp_body_white",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -66.0,
+      10.0,
+      -212.5
+     ],
+     "max": [
+      66.0,
+      362.95,
+      150.5
+     ]
+    }
+   },
+   {
+    "name": "Feet",
+    "primitives": [
+     {
+      "material": "wp_feet",
+      "variant_mappings": [
+       {
+        "material": "wp_feet",
+        "variants": [
+         "WD520MH.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -57.0,
+      0,
+      -189.0
+     ],
+     "max": [
+      57.0,
+      5.0,
+      129.0
+     ]
+    }
+   },
+   {
+    "name": "FrontLogo",
+    "primitives": [
+     {
+      "material": "wp_print_front_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -61.5,
+      342.0,
+      150.55
+     ],
+     "max": [
+      -31.5,
+      354.0,
+      150.55
+     ]
+    }
+   },
+   {
+    "name": "Nozzle",
+    "primitives": [
+     {
+      "material": "wp_nozzle",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -6.0,
+      256.0,
+      186.5
+     ],
+     "max": [
+      6.0,
+      263.0,
+      198.5
+     ]
+    }
+   },
+   {
+    "name": "Outlet",
+    "primitives": [
+     {
+      "material": "wp_outlet_white",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -33.0,
+      263.0,
+      150.5
+     ],
+     "max": [
+      33.0,
+      335.0,
+      212.5
+     ]
+    }
+   },
+   {
+    "name": "Plinth",
+    "primitives": [
+     {
+      "material": "wp_plinth",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -63.0,
+      5.0,
+      -209.5
+     ],
+     "max": [
+      63.0,
+      10.0,
+      147.5
+     ]
+    }
+   },
+   {
+    "name": "TopPrint",
+    "primitives": [
+     {
+      "material": "wp_print_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -64.0,
+      363.0,
+      -210.5
+     ],
+     "max": [
+      64.0,
+      363.0,
+      148.5
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.066,
+    0,
+    -0.2125
+   ],
+   "max": [
+    0.066,
+    0.363,
+    0.2125
+   ]
+  },
+  "size_mm": {
+   "x_w": 132.0,
+   "y_h": 363.0,
+   "z_d": 425.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "WD520MH.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "WD520MH.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "WD520MH.AKOR": [
+     "wp_feet"
+    ]
+   }
+  }
+ }
+}

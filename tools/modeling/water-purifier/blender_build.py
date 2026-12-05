@@ -135,6 +135,9 @@ for dc in [d for d in F.cfg.get("decals", []) if d.get("output", OID) == OID]:
     objs[dc["name"]] = o
 
 # 3) KHR_materials_variants: 이름 = 전체 SKU, 역할 재질·데칼 재질이 SKU 마다 바뀐다
+if not VARMESH:  # SKU 하나이거나 바뀌는 재질이 없으면: 첫 물체에 같은 재질 매핑을 달아 variant 이름(전체 SKU)이 GLB 에 남게 한다
+    first = next(iter(objs.values()))
+    VARMESH.append((first.data, [first.data.materials[0]] * len(FULLS)))
 for i, full in enumerate(FULLS):
     v = scene.gltf2_KHR_materials_variants_variants.add()
     v.variant_idx = i

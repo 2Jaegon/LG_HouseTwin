@@ -1,0 +1,54 @@
+{
+ "LIGHTON-CH-desk|WD520MH_m01": {
+  "view": "front",
+  "photo": "WD520MH_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": 0.021,
+  "el_deg": 11.088,
+  "dist_mm": 2166.0,
+  "lens_mm": 159.795,
+  "shift_x": -0.00012,
+  "shift_y": -0.00995,
+  "max_err_px": 10.7,
+  "median_err_px": 1.1
+ },
+ "LIGHTON-CH-desk|WD520MH_m06": {
+  "view": "side",
+  "photo": "WD520MH_large-m06.jpg",
+  "image_px": 1500,
+  "az_deg": 96.006,
+  "el_deg": 1.534,
+  "dist_mm": 1523.8,
+  "lens_mm": 105.744,
+  "shift_x": -0.00612,
+  "shift_y": 0.00531,
+  "max_err_px": 35.2,
+  "median_err_px": 7.4
+ },
+ "LIGHTON-CH-desk|WD520MH_m07": {
+  "view": "top",
+  "photo": "WD520MH_large-m07.jpg",
+  "image_px": 1500,
+  "az_deg": 0.025,
+  "el_deg": 86.085,
+  "dist_mm": 1057.6,
+  "lens_mm": 64.032,
+  "shift_x": 0.00043,
+  "shift_y": 0.02214,
+  "max_err_px": 4.8,
+  "median_err_px": 0.6
+ },
+ "LIGHTON-CH-desk|WD520MH_m04": {
+  "view": "oblique",
+  "photo": "WD520MH_large-m04.jpg",
+  "image_px": 1500,
+  "az_deg": -24.172,
+  "el_deg": -3.22,
+  "dist_mm": 1528.5,
+  "lens_mm": 115.938,
+  "shift_x": 0.00193,
+  "shift_y": 0.0213,
+  "max_err_px": 16.9,
+  "median_err_px": 1.7
+ }
+}

@@ -795,7 +795,7 @@
    "order": 3,
    "family_id": "LIGHTON-CH",
    "candidate_group": "G3",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "desk",
    "shape": "라이트온 냉온정 132 x 363 x 425 (G2보다 깊고 높음)",
    "size_wxhxd_mm": "132 x 363 x 425",

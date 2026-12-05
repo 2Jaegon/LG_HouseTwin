@@ -1,0 +1,238 @@
+{
+ "family_id": "LIGHTON-CH",
+ "note": "좌표 = 최종 GLB mm (x 오른쪽, y 위·바닥 0, z 앞+). 원점 = bbox 바닥 가운데. 본체 뒷면 z=-212.5, 본체 앞면 z=150.5, 출수 큐브 앞면 z=212.5",
+ "outputs": {
+  "LIGHTON-CH-desk": {
+   "install": "desk",
+   "bbox_mm": {
+    "w": 132,
+    "h": 363,
+    "d": 425
+   },
+   "official": {
+    "body_mm": {
+     "w": 132,
+     "h": 363,
+     "d": 425,
+     "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' 132 x 363 x 425 (2026-12-05)"
+    },
+    "d_includes_outlet": {
+     "value": true,
+     "basis": "사진 비례: m03 옆(정사영) 본체+큐브 913 px : 높이 788 px → 420.6(×1.011 보정 425), 본체만 359. m07 위(정사영, 폭 391 px = 132) 본체 1095 + 큐브 179 px → 370 + 60 = 430. 그래서 425 = 출수 큐브 포함 전체 깊이로 읽음 (해석은 추정)",
+     "estimated": true
+    },
+    "nozzle_tip_h_mm": {
+     "value": 256,
+     "source": "갤러리 m02 치수 그림 '256mm' (바닥~노즐 끝으로 읽음, 해석은 추정)"
+    },
+    "weight_kg": {
+     "WD520MH": 9.01
+    },
+    "lcd": "6.1 cm (사양표)"
+   },
+   "bbox_basis": "폭 132·높이 363·깊이 425 모두 사양표. 깊이 425 는 출수 큐브 포함으로 읽음(사진 비례, 해석 추정). 본체 깊이 363 = 425 - 큐브 돌출 62(사진 추정)",
+   "user_parameters": [
+    [
+     "body_w",
+     132,
+     "사양표 폭"
+    ],
+    [
+     "total_h",
+     363,
+     "사양표 높이"
+    ],
+    [
+     "total_d",
+     425,
+     "사양표 깊이(큐브 포함으로 읽음)"
+    ],
+    [
+     "outlet_protrusion",
+     62,
+     "사진 추정"
+    ],
+    [
+     "body_d",
+     363,
+     "425-62"
+    ],
+    [
+     "nozzle_tip_h",
+     256,
+     "m02 치수 그림"
+    ]
+   ],
+   "estimates": [
+    {
+     "item": "사양표 깊이 425 를 출수 큐브 포함 전체로 읽음",
+     "basis": "m03 옆 사진·m07 위 사진 비례(위 official.d_includes_outlet)",
+     "estimated": true
+    },
+    {
+     "item": "출수 큐브 돌출 62 → 본체 깊이 363",
+     "basis": "m03 134 px(×0.465) = 62.4, m07 179 px / 2.962 = 60.4, 같은 계열 LIGHTON-S 62",
+     "estimated": true
+    },
+    {
+     "item": "출수 큐브 폭 66·높이 72 (263~335), x 가운데",
+     "basis": "m07 큐브 200 px / 2.962 = 67.5, m03 큐브 164 px ×0.4465 = 73, 아래 끝 = 노즐 끝 256 + 노즐 7",
+     "estimated": true
+    },
+    {
+     "item": "노즐 지름 12·길이 7, 큐브 앞에서 20 mm 뒤가 가운데",
+     "basis": "LIGHTON-S 와 같은 큐브로 봄(m01 노즐 모양 같음)",
+     "estimated": true
+    },
+    {
+     "item": "발 4개 지름 18·높이 5 (x ±48, z +120·-180), 밑 띠 5~10 (3 mm 안쪽)",
+     "basis": "m04 아래 사진 회색 발 4개와 옅은 밑 띠. 위치는 사진 비례 추정",
+     "estimated": true
+    },
+    {
+     "item": "모서리 반지름 세로 3·윗면 3",
+     "basis": "m01·m04 모서리 음영",
+     "estimated": true
+    },
+    {
+     "item": "윗면 LCD(검은 창 53×38)·버튼 인쇄 위치와 앞면 LG 위치",
+     "basis": "m07 위 사진 2.962 px/mm, m01 앞면 3.33 px/mm",
+     "estimated": true
+    }
+   ],
+   "parts": [
+    {
+     "name": "FootFL",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      -48,
+      120
+     ],
+     "r": 9,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "FootFR",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      48,
+      120
+     ],
+     "r": 9,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "FootBL",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      -48,
+      -180
+     ],
+     "r": 9,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "FootBR",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      48,
+      -180
+     ],
+     "r": 9,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "Plinth",
+     "comp": "Plinth",
+     "type": "box",
+     "x": [
+      -63,
+      63
+     ],
+     "y": [
+      5,
+      10
+     ],
+     "z": [
+      -209.5,
+      147.5
+     ],
+     "r_v": 2
+    },
+    {
+     "name": "Body",
+     "comp": "Body",
+     "type": "box",
+     "x": [
+      -66,
+      66
+     ],
+     "y": [
+      10,
+      362.95
+     ],
+     "z": [
+      -212.5,
+      150.5
+     ],
+     "r_v": 3,
+     "fillet_top": 3
+    },
+    {
+     "name": "Outlet",
+     "comp": "Outlet",
+     "type": "box",
+     "x": [
+      -33,
+      33
+     ],
+     "y": [
+      263,
+      335
+     ],
+     "z": [
+      150.5,
+      212.5
+     ],
+     "r_v": 2,
+     "fillet_top": 1.5
+    },
+    {
+     "name": "Nozzle",
+     "comp": "Nozzle",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      0,
+      192.5
+     ],
+     "r": 6,
+     "range": [
+      256,
+      263
+     ]
+    }
+   ]
+  }
+ }
+}
