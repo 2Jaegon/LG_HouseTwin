@@ -1,0 +1,186 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WD723RH": {
+   "photos": {
+    "front": "WD723RH_large-m01.jpg",
+    "side": "WD723RH_large-m06.jpg",
+    "oblique_l": "WD723RH_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD723RH-front.png",
+    "qa/renders/WD723RH-side.png",
+    "qa/renders/WD723RH-oblique_l.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD723RH-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD723RH-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD723RH-oblique_l-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.1,
+    "side": 1.6,
+    "oblique_l": 2.0
+   },
+   "note": "출수 가이드 판 없음(정면 m01·사선 m04 확인) → 별도 GLB ICE-WD72X-nocover",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 2.0~2.1%·옆 1.6~4.8%·사선 2.0~2.6% (9장)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "L자 몸체(머리 93.5 mm 돌출)·오목부 뒤판·출수 링(지름 76)·출수구·얼음 가이드 판(WD724RE·WD721RE)·받침·발 4개"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆 사진 칸별 ±7 안. 정면은 은색 뒤판이 사진보다 10 정도 밝음"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "LG·LCD(작은 화면 '정수 120ml', WD724RE 넓은 화면 온수·정수·냉수 타일)·버튼 4개·아래 버튼. 화면 그림은 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "뒤판 세로 골(WD723RH 로즈, WD724RE 회베이지)·옆 통풍구 9줄·받침 배수 홈·발"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "WD724RE": {
+   "photos": {
+    "front": "WD724RE_large-m01.jpg",
+    "side": "WD724RE_large-m06.jpg",
+    "oblique": "WD724RE_large-m12.jpg"
+   },
+   "renders": [
+    "qa/renders/WD724RE-front.png",
+    "qa/renders/WD724RE-side.png",
+    "qa/renders/WD724RE-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD724RE-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD724RE-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD724RE-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.0,
+    "side": 4.8,
+    "oblique": 2.6
+   },
+   "note": "넓은 LCD 17.3 cm(사양표), 회베이지 세로 골 뒤판",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 2.0~2.1%·옆 1.6~4.8%·사선 2.0~2.6% (9장)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "L자 몸체(머리 93.5 mm 돌출)·오목부 뒤판·출수 링(지름 76)·출수구·얼음 가이드 판(WD724RE·WD721RE)·받침·발 4개"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆 사진 칸별 ±7 안. 정면은 은색 뒤판이 사진보다 10 정도 밝음"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "LG·LCD(작은 화면 '정수 120ml', WD724RE 넓은 화면 온수·정수·냉수 타일)·버튼 4개·아래 버튼. 화면 그림은 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "뒤판 세로 골(WD723RH 로즈, WD724RE 회베이지)·옆 통풍구 9줄·받침 배수 홈·발"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "WD721RE": {
+   "photos": {
+    "front": "WD721RE_large-m01.jpg",
+    "side": "WD721RE_large-m05.jpg",
+    "oblique": "WD721RE_large-m11.jpg"
+   },
+   "renders": [
+    "qa/renders/WD721RE-front.png",
+    "qa/renders/WD721RE-side.png",
+    "qa/renders/WD721RE-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD721RE-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD721RE-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD721RE-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.0,
+    "side": 2.1,
+    "oblique": 2.0
+   },
+   "note": "은색 매끈한 뒤판(골 없음)",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 2.0~2.1%·옆 1.6~4.8%·사선 2.0~2.6% (9장)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "L자 몸체(머리 93.5 mm 돌출)·오목부 뒤판·출수 링(지름 76)·출수구·얼음 가이드 판(WD724RE·WD721RE)·받침·발 4개"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆 사진 칸별 ±7 안. 정면은 은색 뒤판이 사진보다 10 정도 밝음"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "LG·LCD(작은 화면 '정수 120ml', WD724RE 넓은 화면 온수·정수·냉수 타일)·버튼 4개·아래 버튼. 화면 그림은 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "뒤판 세로 골(WD723RH 로즈, WD724RE 회베이지)·옆 통풍구 9줄·받침 배수 홈·발"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

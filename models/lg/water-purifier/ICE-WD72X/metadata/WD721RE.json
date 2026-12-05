@@ -1,0 +1,48 @@
+{
+ "sku": "WD721RE",
+ "full_code": "WD721RE.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+ "color": "카밍 베이지",
+ "function": "냉온정수기(제빙기 겸용)",
+ "family_id": "ICE-WD72X",
+ "install": "desk",
+ "output": "ICE-WD72X-cover",
+ "glb": "web/ICE-WD72X-cover.glb",
+ "variant_name": "WD721RE.AKOR",
+ "variant_index": 1,
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wd721re",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 240.0,
+   "h": 465.0,
+   "d": 497.0
+  },
+  "faucet_mm": null,
+  "weight_kg": 18.2,
+  "features": {
+   "직수방식": "냉수(순간냉각), 얼음, 온수(순간가열), 정수",
+   "얼음 저장 용량": "550g (50알)"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 240,
+  "h": 465,
+  "d": 497
+ },
+ "installation": {
+  "file": "metadata/installation/WD721RE.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "은색 매끈한 뒤판(골 없음)"
+ ]
+}

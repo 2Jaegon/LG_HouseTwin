@@ -22,13 +22,14 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "ICE-WD72X",
+  "next": "STAND-SLIM-WS511",
   "done_groups": [
    "DESK-168",
    "LIGHTON-S",
    "LIGHTON-CH",
    "SLIM-WD522",
-   "WD525-MOVING"
+   "WD525-MOVING",
+   "ICE-WD72X"
   ]
  },
  "downloads": {
@@ -187,6 +188,47 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-WD525-MOVING-source-v01.zip"
+   ]
+  },
+  "ICE-WD72X": {
+   "version": "v01",
+   "completed_at": "2026-12-05",
+   "glbs": {
+    "ICE-WD72X-nocover.glb": {
+     "size_mm": [
+      240.0,
+      465.0,
+      497.0
+     ],
+     "bytes": 438404,
+     "variants": [
+      "WD723RH.AKOR"
+     ]
+    },
+    "ICE-WD72X-cover.glb": {
+     "size_mm": [
+      240.0,
+      465.0,
+      497.0
+     ],
+     "bytes": 502920,
+     "variants": [
+      "WD724RE.AKOR",
+      "WD721RE.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WD723RH": 90,
+    "WD724RE": 90,
+    "WD721RE": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-ICE-WD72X-source-v01.zip"
    ]
   }
  }

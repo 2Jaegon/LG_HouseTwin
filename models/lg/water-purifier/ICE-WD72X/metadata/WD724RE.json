@@ -1,0 +1,50 @@
+{
+ "sku": "WD724RE",
+ "full_code": "WD724RE.AKOR",
+ "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
+ "color": "카밍 베이지",
+ "function": "냉온정수기(제빙기 겸용)",
+ "family_id": "ICE-WD72X",
+ "install": "desk",
+ "output": "ICE-WD72X-cover",
+ "glb": "web/ICE-WD72X-cover.glb",
+ "variant_name": "WD724RE.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wd724re",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 240.0,
+   "h": 465.0,
+   "d": 497.0
+  },
+  "faucet_mm": null,
+  "weight_kg": 18.4,
+  "features": {
+   "직수방식": "냉수(순간냉각), 얼음, 온수(순간가열), 정수",
+   "LCD 크기": "17.3cm",
+   "음성 인식": "O",
+   "얼음 저장 용량": "1000g(90알)"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 240,
+  "h": 465,
+  "d": 497
+ },
+ "installation": {
+  "file": "metadata/installation/WD724RE.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "넓은 LCD 17.3 cm(사양표), 회베이지 세로 골 뒤판"
+ ]
+}
