@@ -22,23 +22,58 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "DESK-168",
-  "done_groups": []
+  "next": "LIGHTON-S",
+  "done_groups": [
+   "DESK-168"
+  ]
  },
  "downloads": {
-  "status": "사용자 승인 대기",
-  "dir": "_local/lge/water-purifier/"
+  "status": "승인·저장 완료 (2026-12-05, 208개)",
+  "dir": "_local/lge/water-purifier/",
+  "list": "_local/lge/water-purifier/downloads.json"
  },
  "pipeline": {
-  "status": "미작성(그룹 1에서 만듦)",
+  "status": "완성 (그룹 1)",
   "dir": "tools/modeling/water-purifier/",
   "run": "python tools/modeling/water-purifier/run_family.py <FAM> [단계,...] [--only <출력 id>]"
  },
  "canonical_layout": "models/lg/water-purifier/<family_id>/{source,web,metadata,references,qa,integration}",
  "local_only": "_local/ (내려받은 LG 원문·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
- "blockers": [
-  "다운로드 승인 대기",
-  "Fusion MCP 연결 안 됨(2026-12-05 ECONNREFUSED) — Fusion 360 실행 필요"
- ],
- "groups_done": {}
+ "blockers": [],
+ "groups_done": {
+  "DESK-168": {
+   "version": "v01",
+   "completed_at": "2026-12-05",
+   "glbs": {
+    "DESK-168-desk.glb": {
+     "size_mm": [
+      168,
+      418,
+      485
+     ],
+     "skus": [
+      "WD520VHT",
+      "WD523VCT",
+      "WD520AWB",
+      "WD524VHMT",
+      "WD323ACB"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WD520VHT": 91,
+    "WD523VCT": 91,
+    "WD520AWB": 91,
+    "WD524VHMT": 91,
+    "WD323ACB": 91
+   },
+   "install_tests": "통과",
+   "web_check": "브라우저 로더 검사 통과(편집기 배치 미실시)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-DESK-168-source-v01.zip"
+   ]
+  }
+ }
 }

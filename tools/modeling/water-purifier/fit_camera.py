@@ -1,0 +1,159 @@
+"""공식 사진마다 핀홀 카메라(Blender 와 같은 식)를 맞춘다. 사진이 정사영이 아니라 살짝 위에서 찍은 원근이라 렌더도 같은 카메라로 찍어 비교한다.
+
+사용: python tools/modeling/water-purifier/fit_camera.py <FAMILY> [<출력 id>]
+- 모델: geometry-spec 부품 상자(part_bbox)들의 투영 실루엣(볼록 껍질 합집합). 사진: 흰 배경(<250) 실루엣.
+- 실루엣 위·아래·왼·오른 끝과 가로 24줄·세로 24줄의 양 끝을 맞춘다(least_squares). 결과 metadata/photo-cameras.json
+- 카메라 식 (Blender 좌표: x, y = -z_glb, z = y_glb): 표적 = bbox 가운데, 위치 = 표적 + D·(sin az·cos el, -cos az·cos el, sin el),
+  화면 u = W/2 + f·xc/zc - shift_x·W, v = H/2 - f·yc/zc + shift_y·W, f = lens/36·W (Blender sensor_fit HORIZONTAL, 정사각 사진)
+build-config photos.views.<view> = 사진 m번호, skus[].photo_model = 사진을 가져온 SKU, photos.init.<view> = [az, el] 시작값(도)
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy.optimize import least_squares
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from family import GAL, Family, part_bbox  # noqa: E402
+
+N = 24
+
+
+def hull(pts):
+    pts = sorted(set(map(tuple, np.round(pts, 6))))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0:
+            up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def boxes_blender(F, oid):
+    out = []
+    for p in F.parts(oid):
+        if p.get("op", "new") != "new" or p.get("no_fit"):
+            continue
+        x0, x1, y0, y1, z0, z1 = part_bbox(p)
+        out.append(np.array([(x, -z, y) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float))
+    return out
+
+
+def project(P, prm, W, tgt):
+    az, el, D, lens, sx, sy = prm
+    az, el = np.radians(az), np.radians(el)
+    cam = tgt + D * np.array([np.sin(az) * np.cos(el), -np.cos(az) * np.cos(el), np.sin(el)])
+    fwd = (tgt - cam) / np.linalg.norm(tgt - cam)
+    right = np.cross(fwd, [0, 0, 1.0])
+    right /= np.linalg.norm(right)
+    up = np.cross(right, fwd)
+    v = P - cam
+    xc, yc, zc = v @ right, v @ up, v @ fwd
+    f = lens / 36 * W
+    return np.stack([W / 2 + f * xc / zc - sx * W, W / 2 - f * yc / zc + sy * W], 1)
+
+
+def polys(boxes, prm, W, tgt):
+    return [np.array(hull(project(b, prm, W, tgt))) for b in boxes]
+
+
+def span(polys_, val, axis):
+    """선 (axis=1: v=val 가로줄, axis=0: u=val 세로줄)과 다각형들의 교차 [최소, 최대] (없으면 None)"""
+    lo, hi = None, None
+    for q in polys_:
+        n = len(q)
+        for i in range(n):
+            a, b = q[i], q[(i + 1) % n]
+            if (a[axis] - val) * (b[axis] - val) <= 0 and a[axis] != b[axis]:
+                t = (val - a[axis]) / (b[axis] - a[axis])
+                c = a[1 - axis] + t * (b[1 - axis] - a[1 - axis])
+                lo = c if lo is None else min(lo, c)
+                hi = c if hi is None else max(hi, c)
+    return lo, hi
+
+
+def photo_lines(mask):
+    ys, xs = np.where(mask)
+    t, b, l, r = ys.min(), ys.max(), xs.min(), xs.max()
+    rows = np.linspace(t + 0.03 * (b - t), b - 0.03 * (b - t), N)
+    cols = np.linspace(l + 0.03 * (r - l), r - 0.03 * (r - l), N)
+    meas = []
+    for v in rows:
+        x = np.where(mask[int(round(v))])[0]
+        meas.append(("r", v, x.min(), x.max()) if len(x) else None)
+    for u in cols:
+        y = np.where(mask[:, int(round(u))])[0]
+        meas.append(("c", u, y.min(), y.max()) if len(y) else None)
+    return (t, b, l, r), [m for m in meas if m]
+
+
+def fit(boxes, mask, init, tgt):
+    W = mask.shape[1]
+    ext, lines = photo_lines(mask)
+
+    def res(prm):
+        ps = polys(boxes, prm, W, tgt)
+        allp = np.vstack(ps)
+        out = [allp[:, 1].min() - ext[0], allp[:, 1].max() - ext[1], allp[:, 0].min() - ext[2], allp[:, 0].max() - ext[3]]
+        for kind, val, a, b in lines:
+            lo, hi = span(ps, val, 1 if kind == "r" else 0)
+            if lo is None:
+                out += [W * 0.05, W * 0.05]
+            else:
+                out += [lo - a, hi - b]
+        return np.array(out)
+    best = None
+    for d0 in (1500, 3000, 6000):
+        x0 = [init[0], init[1], d0, 50 * d0 / 1500, 0.0, 0.0]
+        r = least_squares(res, x0, x_scale=[5, 5, 500, 10, 0.01, 0.01], diff_step=1e-3,
+                          bounds=([-200, -10, 200, 5, -0.5, -0.5], [200, 89.5, 50000, 2000, 0.5, 0.5]))
+        if best is None or r.cost < best.cost:
+            best = r
+    e = np.abs(best.fun)
+    return best.x, float(e.max()), float(np.median(e))
+
+
+def main():
+    F = Family(sys.argv[1])
+    only = sys.argv[2] if len(sys.argv) > 2 else None
+    out_p = F.dir / "metadata" / "photo-cameras.json"
+    res = json.loads(out_p.read_text(encoding="utf-8")) if out_p.exists() else {}
+    PH = F.cfg["photos"]
+    lines = []
+    for O in F.outputs:
+        if only and O["id"] != only:
+            continue
+        bb = F.geo(O["id"])["bbox_mm"]
+        tgt = np.array([0.0, 0.0, bb["h"] / 2])
+        boxes = boxes_blender(F, O["id"])
+        for sku in O["skus"]:
+            sc = F.sku_cfg(sku)
+            for view, m in sc.get("photo_views", PH["views"]).items():
+                key = f"{O['id']}|{sc['photo_model']}_{m}"
+                if key in res:
+                    continue
+                im = Image.open(GAL / f"{sc['photo_model']}_large-{m}.jpg").convert("L")
+                a = np.asarray(im).astype(int)
+                mask = a < PH.get("mask_threshold", 250)
+                prm, emax, emed = fit(boxes, mask, PH["init"][view], tgt)
+                res[key] = {"view": view, "photo": f"{sc['photo_model']}_large-{m}.jpg", "image_px": a.shape[1], "az_deg": round(prm[0], 3), "el_deg": round(prm[1], 3),
+                            "dist_mm": round(prm[2], 1), "lens_mm": round(prm[3], 3), "shift_x": round(prm[4], 5), "shift_y": round(prm[5], 5),
+                            "max_err_px": round(emax, 1), "median_err_px": round(emed, 1)}
+                lines.append(f"{key}:{view} err max {emax:.1f} med {emed:.1f}")
+                out_p.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("fit", len(lines), "; ".join(lines)[-900:])
+
+
+if __name__ == "__main__":
+    main()

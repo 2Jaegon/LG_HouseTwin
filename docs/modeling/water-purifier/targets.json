@@ -115,7 +115,7 @@
   "note": "bbox 가 본체 공식 크기와 같아 본체만 든 GLB 로 보임(파일은 열지 않음). WU923AWB 는 대상 밖이지만 같은 파일을 써서 지우면 안 됨"
  },
  "downloads": {
-  "status": "승인 대기",
+  "status": "승인·저장 완료 (2026-12-05, A·B·C 208개)",
   "plan": "NEXT.md '저장 승인 요청' 표"
  },
  "open_questions": [
@@ -127,7 +127,7 @@
    "order": 1,
    "family_id": "DESK-168",
    "candidate_group": "G1",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "desk",
    "shape": "데스크 폭 168 본체(맞춤 출수·맞춤 lite·음성인식). 정수기 파이프라인 기준 형상: 직육면체 본체 + 전면 출수부 + 앞으로 나온 물받이",
    "size_wxhxd_mm": "168 x 398 x 400",
@@ -239,7 +239,13 @@
      "existing_web_key": null,
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD520VHT/WD520VHT_OWM_20260424.pdf"
+      ],
+      "gallery_count": 9,
+      "gallery": "_local/lge/water-purifier/gallery/WD520VHT_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD523VCT",
@@ -314,7 +320,13 @@
       "WD523VST"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD520VHT/WD520VHT_OWM_20260424.pdf"
+      ],
+      "gallery_count": 9,
+      "gallery": "_local/lge/water-purifier/gallery/WD523VCT_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD520AWB",
@@ -393,7 +405,13 @@
       "WD520ACB"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD520AWB/WD520AWB_OWM_20260309.pdf"
+      ],
+      "gallery_count": 7,
+      "gallery": "_local/lge/water-purifier/gallery/WD520AWB_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD524VHMT",
@@ -467,7 +485,13 @@
      "notes": [
       "갤러리 사진이 다른 모델 폴더(md10597838) 것. 색·패널 차이는 사진으로 확인 못 할 수 있음"
      ],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD520VHT/WD520VHT_OWM_20260424.pdf"
+      ],
+      "gallery_count": 8,
+      "gallery": "_local/lge/water-purifier/gallery/WD524VHMT_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD323ACB",
@@ -547,7 +571,13 @@
       "WD323AWB"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD520AWB/WD520AWB_OWM_20260309.pdf"
+      ],
+      "gallery_count": 8,
+      "gallery": "_local/lge/water-purifier/gallery/WD323ACB_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -661,7 +691,13 @@
       "WD121MNB"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD121MCB/WD121MCB_OWM_20260813.pdf"
+      ],
+      "gallery_count": 11,
+      "gallery": "_local/lge/water-purifier/gallery/WD121MCB_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD221MCB",
@@ -745,7 +781,13 @@
       "WD221MNB"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD221MCB/WD221MCB_OWM_20260813.pdf"
+      ],
+      "gallery_count": 11,
+      "gallery": "_local/lge/water-purifier/gallery/WD221MCB_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -856,7 +898,13 @@
       "WD520MN"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD520MH/WD520MH_OWM_20260731.pdf"
+      ],
+      "gallery_count": 11,
+      "gallery": "_local/lge/water-purifier/gallery/WD520MH_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -967,7 +1015,13 @@
       "WD522MN"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD522MH/WD522MH_OWM_20261104.pdf"
+      ],
+      "gallery_count": 11,
+      "gallery": "_local/lge/water-purifier/gallery/WD522MH_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -1081,7 +1135,13 @@
       "WD525AS"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD525ACB/WD525ACB_OWM_20240605.pdf"
+      ],
+      "gallery_count": 11,
+      "gallery": "_local/lge/water-purifier/gallery/WD525ACB_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -1198,7 +1258,13 @@
       "WD723RK"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD723RH/WD723RH_OWM_20260305.pdf"
+      ],
+      "gallery_count": 8,
+      "gallery": "_local/lge/water-purifier/gallery/WD723RH_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD724RE",
@@ -1285,7 +1351,13 @@
       "WD724RK"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD724RE/WD724RE_OWM_20260629.pdf"
+      ],
+      "gallery_count": 13,
+      "gallery": "_local/lge/water-purifier/gallery/WD724RE_large-mNN.jpg"
+     }
     },
     {
      "sku": "WD721RE",
@@ -1369,7 +1441,13 @@
       "WD721RK"
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WD721RE/WD721RE_OWM_20250423.pdf"
+      ],
+      "gallery_count": 12,
+      "gallery": "_local/lge/water-purifier/gallery/WD721RE_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -1469,7 +1547,13 @@
      "existing_web_key": null,
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WS511SH/WS511SH_OWM_20250916.pdf"
+      ],
+      "gallery_count": 6,
+      "gallery": "_local/lge/water-purifier/gallery/WS511SH_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -1567,7 +1651,13 @@
      "existing_web_key": null,
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WS513SH/WS513SH_OWM_20250916.pdf"
+      ],
+      "gallery_count": 6,
+      "gallery": "_local/lge/water-purifier/gallery/WS513SH_large-mNN.jpg"
+     }
     }
    ]
   },
@@ -1664,7 +1754,13 @@
      "existing_web_key": "WU523AWB",
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null,
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WU523AWB/WU523AWB_OWM_20240712.pdf"
+      ],
+      "gallery_count": 6,
+      "gallery": "_local/lge/water-purifier/gallery/WU523AWB_large-mNN.jpg"
+     },
      "existing_web_file": "WU523-reuse-r1-3c87ee.glb",
      "existing_web_variant": "WU523AWB.AKOR",
      "existing_web_bbox_mm": {
@@ -1741,7 +1837,13 @@
      "existing_web_key": "WU523ACB",
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null,
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WU523AWB/WU523AWB_OWM_20240712.pdf"
+      ],
+      "gallery_count": 6,
+      "gallery": "_local/lge/water-purifier/gallery/WU523ACB_large-mNN.jpg"
+     },
      "existing_web_file": "WU523-reuse-r1-3c87ee.glb",
      "existing_web_variant": "WU523ACB.AKOR",
      "existing_web_bbox_mm": {
@@ -1861,7 +1963,13 @@
      "existing_web_key": "WU923AS",
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null,
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WU923AS/WU923AS_OWM_20240425.pdf"
+      ],
+      "gallery_count": 8,
+      "gallery": "_local/lge/water-purifier/gallery/WU923AS_large-mNN.jpg"
+     },
      "existing_web_file": "WU-dual-body-b66-facec5.glb",
      "existing_web_variant": "WU923AS.AKOR",
      "existing_web_bbox_mm": {
@@ -1954,7 +2062,13 @@
       "WU923AWB"
      ],
      "notes": [],
-     "local_files": null,
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WU923AS/WU923AS_OWM_20240425.pdf"
+      ],
+      "gallery_count": 8,
+      "gallery": "_local/lge/water-purifier/gallery/WU923ACB_large-mNN.jpg"
+     },
      "existing_web_file": "WU-dual-body-b66-facec5.glb",
      "existing_web_variant": "WU923ACB.AKOR",
      "existing_web_bbox_mm": {
@@ -2042,7 +2156,13 @@
      "existing_web_key": "WU823AS",
      "card_color_siblings": [],
      "notes": [],
-     "local_files": null,
+     "local_files": {
+      "user_manual_owm": [
+       "_local/lge/water-purifier/manuals/WU923AS/WU923AS_OWM_20240425.pdf"
+      ],
+      "gallery_count": 8,
+      "gallery": "_local/lge/water-purifier/gallery/WU823AS_large-mNN.jpg"
+     },
      "existing_web_file": "WU-dual-body-b66-facec5.glb",
      "existing_web_variant": "WU823AS.AKOR",
      "existing_web_bbox_mm": {

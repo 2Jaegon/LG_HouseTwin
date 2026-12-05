@@ -1,0 +1,320 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WD520VHT": {
+   "photos": {
+    "front": "WD520VHT_large-m01.jpg",
+    "side": "WD520VHT_large-m06.jpg",
+    "top": "WD520VHT_large-m08.jpg",
+    "oblique": "WD520VHT_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD520VHT-front.png",
+    "qa/renders/WD520VHT-side.png",
+    "qa/renders/WD520VHT-top.png",
+    "qa/renders/WD520VHT-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD520VHT-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520VHT-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520VHT-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520VHT-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.4,
+    "side": 1.0,
+    "top": 1.1,
+    "oblique": 3.1
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.7~2.4%·옆 1.0~1.5%·위 0.4~1.1%·사선 1.9~3.1%. 바닥 모서리(사진은 본체가 바닥 가까이까지)와 사선 윗면 원근 차이가 남음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·머리·광택 조작판·크롬 출수 블록·노즐·밑판·발 모두 있음. 노즐·출수 블록은 단순화, 뒷면 호스 연결부·통풍구는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆면 밝기가 사진과 1~2 단계 안. 조작판은 사진보다 약간 밝음(약 3~5)"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "SKU 마다 사진의 조작부 배치(줄·글자·아이콘)를 따로 그림. 왼쪽 작은 아이콘(UV·와이파이 등)과 눈송이는 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "아래 앞판 이음선·옆판 테두리·앞 발판·뒤 발 있음. 발은 사진보다 조금 더 보임"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 머리 옆 윗부분이 사진보다 약간 어두움"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "WD523VCT": {
+   "photos": {
+    "front": "WD523VCT_large-m01.jpg",
+    "side": "WD523VCT_large-m06.jpg",
+    "top": "WD523VCT_large-m08.jpg",
+    "oblique": "WD523VCT_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD523VCT-front.png",
+    "qa/renders/WD523VCT-side.png",
+    "qa/renders/WD523VCT-top.png",
+    "qa/renders/WD523VCT-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD523VCT-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD523VCT-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD523VCT-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD523VCT-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 1.8,
+    "side": 1.1,
+    "top": 1.0,
+    "oblique": 2.6
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.7~2.4%·옆 1.0~1.5%·위 0.4~1.1%·사선 1.9~3.1%. 바닥 모서리(사진은 본체가 바닥 가까이까지)와 사선 윗면 원근 차이가 남음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·머리·광택 조작판·크롬 출수 블록·노즐·밑판·발 모두 있음. 노즐·출수 블록은 단순화, 뒷면 호스 연결부·통풍구는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆면 밝기가 사진과 1~2 단계 안. 조작판은 사진보다 약간 밝음(약 3~5)"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "SKU 마다 사진의 조작부 배치(줄·글자·아이콘)를 따로 그림. 왼쪽 작은 아이콘(UV·와이파이 등)과 눈송이는 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "아래 앞판 이음선·옆판 테두리·앞 발판·뒤 발 있음. 발은 사진보다 조금 더 보임"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 머리 옆 윗부분이 사진보다 약간 어두움"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "WD520AWB": {
+   "photos": {
+    "front": "WD520AWB_large-m02.jpg",
+    "side": "WD520AWB_large-m05.jpg",
+    "top": "WD520AWB_large-m07.jpg",
+    "oblique": "WD520AWB_large-m03.jpg"
+   },
+   "renders": [
+    "qa/renders/WD520AWB-front.png",
+    "qa/renders/WD520AWB-side.png",
+    "qa/renders/WD520AWB-top.png",
+    "qa/renders/WD520AWB-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD520AWB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520AWB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520AWB-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520AWB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.4,
+    "side": 1.3,
+    "top": 0.7,
+    "oblique": 2.6
+   },
+   "note": "온수(℃) 40·75·85 빨간 글자, 냉수 아이콘은 '*' 로 단순화",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.7~2.4%·옆 1.0~1.5%·위 0.4~1.1%·사선 1.9~3.1%. 바닥 모서리(사진은 본체가 바닥 가까이까지)와 사선 윗면 원근 차이가 남음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·머리·광택 조작판·크롬 출수 블록·노즐·밑판·발 모두 있음. 노즐·출수 블록은 단순화, 뒷면 호스 연결부·통풍구는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆면 밝기가 사진과 1~2 단계 안. 조작판은 사진보다 약간 밝음(약 3~5)"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "SKU 마다 사진의 조작부 배치(줄·글자·아이콘)를 따로 그림. 왼쪽 작은 아이콘(UV·와이파이 등)과 눈송이는 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "아래 앞판 이음선·옆판 테두리·앞 발판·뒤 발 있음. 발은 사진보다 조금 더 보임"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 머리 옆 윗부분이 사진보다 약간 어두움"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "WD524VHMT": {
+   "photos": {
+    "front": "WD524VHMT_large-m02.jpg",
+    "side": "WD524VHMT_large-m05.jpg",
+    "top": "WD524VHMT_large-m07.jpg",
+    "oblique": "WD524VHMT_large-m03.jpg"
+   },
+   "renders": [
+    "qa/renders/WD524VHMT-front.png",
+    "qa/renders/WD524VHMT-side.png",
+    "qa/renders/WD524VHMT-top.png",
+    "qa/renders/WD524VHMT-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD524VHMT-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD524VHMT-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD524VHMT-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD524VHMT-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.2,
+    "side": 1.0,
+    "top": 1.0,
+    "oblique": 1.9
+   },
+   "note": "아래 앞판 크림하늘색(사진 맞춤). '*음성인식' 연분홍 글자",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.7~2.4%·옆 1.0~1.5%·위 0.4~1.1%·사선 1.9~3.1%. 바닥 모서리(사진은 본체가 바닥 가까이까지)와 사선 윗면 원근 차이가 남음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·머리·광택 조작판·크롬 출수 블록·노즐·밑판·발 모두 있음. 노즐·출수 블록은 단순화, 뒷면 호스 연결부·통풍구는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆면 밝기가 사진과 1~2 단계 안. 조작판은 사진보다 약간 밝음(약 3~5)"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "SKU 마다 사진의 조작부 배치(줄·글자·아이콘)를 따로 그림. 왼쪽 작은 아이콘(UV·와이파이 등)과 눈송이는 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "아래 앞판 이음선·옆판 테두리·앞 발판·뒤 발 있음. 발은 사진보다 조금 더 보임"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 머리 옆 윗부분이 사진보다 약간 어두움"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "WD323ACB": {
+   "photos": {
+    "front": "WD323ACB_large-m02.jpg",
+    "side": "WD323ACB_large-m05.jpg",
+    "top": "WD323ACB_large-m07.jpg",
+    "oblique": "WD323ACB_large-m03.jpg"
+   },
+   "renders": [
+    "qa/renders/WD323ACB-front.png",
+    "qa/renders/WD323ACB-side.png",
+    "qa/renders/WD323ACB-top.png",
+    "qa/renders/WD323ACB-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD323ACB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD323ACB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD323ACB-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD323ACB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 1.7,
+    "side": 1.5,
+    "top": 0.4,
+    "oblique": 2.8
+   },
+   "note": "냉정수기: 온수 버튼 없음(정수·냉수), 옆판이 앞판보다 밝은 베이지",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.7~2.4%·옆 1.0~1.5%·위 0.4~1.1%·사선 1.9~3.1%. 바닥 모서리(사진은 본체가 바닥 가까이까지)와 사선 윗면 원근 차이가 남음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·머리·광택 조작판·크롬 출수 블록·노즐·밑판·발 모두 있음. 노즐·출수 블록은 단순화, 뒷면 호스 연결부·통풍구는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "옆면 밝기가 사진과 1~2 단계 안. 조작판은 사진보다 약간 밝음(약 3~5)"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "SKU 마다 사진의 조작부 배치(줄·글자·아이콘)를 따로 그림. 왼쪽 작은 아이콘(UV·와이파이 등)과 눈송이는 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "아래 앞판 이음선·옆판 테두리·앞 발판·뒤 발 있음. 발은 사진보다 조금 더 보임"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 머리 옆 윗부분이 사진보다 약간 어두움"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  }
+ }
+}

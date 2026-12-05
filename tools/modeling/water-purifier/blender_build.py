@@ -1,0 +1,177 @@
+"""Blender(백그라운드)에서 실행: 정수기 출력 하나의 Fusion OBJ(mm)를 불러와 재질·색 variant·인쇄 데칼을 입히고 BLEND·GLB 를 저장한다.
+
+보통은 run_family.py 가 부른다. 직접 실행:
+  blender --background --factory-startup --python tools/modeling/water-purifier/blender_build.py -- <repo 루트> <FAMILY> <출력 id> <OBJ 폴더>
+축: Fusion·Blender 모두 Z 위, 정면 -Y. OBJ 불러올 때 0.001 배 한 번만. glTF 내보내기는 Y 위, 정면 +Z (웹 규약). 원점은 spec 좌표 그대로(bbox 바닥 가운데).
+재질 (build-config materials):
+  base.<이름> = {rgb, rough, metal, coat, alpha}            모든 SKU 공통
+  roles.<역할>.<SKU> = {rgb, rough, ...}                     SKU 마다 다른 색 → 재질 이름 <전체 SKU>__<역할>
+  parts.<컴포넌트> = "<base 이름>" 또는 "@<역할>"
+데칼 (build-config decals): [{"name", "kind" 또는 "kind_by_sku", "center": [x,y,z] mm, "size": [w,h] mm, "facing": "+z"|"+x"|"-x"}]
+variant 이름 = 전체 SKU(예: WD520VHT.AKOR). 역할 재질·데칼 재질만 바뀐다.
+"""
+import json
+import sys
+from pathlib import Path
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+ROOT, FID, OID, OBJ = Path(argv[0]), argv[1], argv[2], Path(argv[3])
+sys.path.insert(0, str(ROOT / "tools" / "modeling" / "water-purifier"))
+from family import Family  # noqa: E402
+
+F = Family(FID)
+O = F.output(OID)
+C = F.cfg["materials"]
+SKUS = O["skus"]
+FULLS = [F.full(s) for s in SKUS]
+
+import addon_utils
+import bpy
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+addon_utils.enable("io_scene_gltf2", default_set=True)
+bpy.context.preferences.addons["io_scene_gltf2"].preferences.KHR_materials_variants_ui = True
+scene = bpy.context.scene
+scene.unit_settings.system = "METRIC"
+
+
+def srgb(cv):
+    def f(v):
+        v /= 255
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+    return (f(cv[0]), f(cv[1]), f(cv[2]), 1.0)
+
+
+def principled(name, v):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.diffuse_color = srgb(v["rgb"])
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = srgb(v["rgb"])
+    b.inputs["Roughness"].default_value = v["rough"]
+    b.inputs["Metallic"].default_value = v.get("metal", 0.0)
+    if v.get("coat"):
+        b.inputs["Coat Weight"].default_value = v["coat"]
+        b.inputs["Coat Roughness"].default_value = 0.03
+    if v.get("alpha") is not None:
+        b.inputs["Alpha"].default_value = v["alpha"]
+    m.use_fake_user = True
+    return m
+
+
+BASE = {n: principled(n, v) for n, v in C["base"].items()}
+ROLE = {r: [principled(f"{full}__{r}", C["roles"][r][sku]) for sku, full in zip(SKUS, FULLS)] for r in C.get("roles", {})}
+VARMESH = []  # (mesh, [재질 SKU 순서])
+
+# 1) Fusion OBJ (컴포넌트 하나 = 물체 하나)
+objs = {}
+for name, mat in C["parts"].items():
+    p = OBJ / f"{name}.obj"
+    if not p.exists():
+        continue
+    before = set(bpy.data.objects)
+    bpy.ops.wm.obj_import(filepath=str(p), forward_axis="Y", up_axis="Z", global_scale=0.001)
+    new = [o for o in bpy.data.objects if o not in before]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in new:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = new[0]
+    if len(new) > 1:
+        bpy.ops.object.join()
+    o = bpy.context.view_layer.objects.active
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.name = o.data.name = name
+    o.data.materials.clear()
+    if mat.startswith("@"):
+        mats = ROLE[mat[1:]]
+        o.data.materials.append(mats[0])
+        VARMESH.append((o.data, mats))
+    else:
+        o.data.materials.append(BASE[mat])
+    objs[name] = o
+for m in list(bpy.data.materials):
+    if m not in BASE.values() and all(m not in v for v in ROLE.values()) and m.users == 0:
+        bpy.data.materials.remove(m)
+
+
+# 2) 인쇄 데칼: 면 앞 얇은 판, 투명 PNG 알파 잘라내기
+def decal_mat(kind):
+    name = f"wp_print_{kind}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(F.dir / "source" / "textures" / f"{FID}_{kind}.png"))
+    rnd = nt.nodes.new("ShaderNodeMath")
+    rnd.operation = "ROUND"
+    nt.links.new(tex.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(tex.outputs["Alpha"], rnd.inputs[0])
+    nt.links.new(rnd.outputs[0], b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.4
+    m.use_fake_user = True
+    return m
+
+
+for dc in [d for d in F.cfg.get("decals", []) if d.get("output", OID) == OID]:
+    kinds = [dc["kind_by_sku"][s] if "kind_by_sku" in dc else dc["kind"] for s in SKUS]
+    w, h = dc["size"]
+    x, y, z = dc["center"]
+    bpy.ops.mesh.primitive_plane_add(size=1)
+    o = bpy.context.active_object
+    o.name = o.data.name = dc["name"]
+    o.scale = (w / 1000, h / 1000, 1)
+    rot = {"+z": (1.5707963267948966, 0, 0), "+x": (1.5707963267948966, 0, 1.5707963267948966), "-x": (1.5707963267948966, 0, -1.5707963267948966),
+           "+y": (0, 0, 0)}[dc.get("facing", "+z")]
+    o.rotation_euler = rot
+    o.location = (x / 1000, -z / 1000, y / 1000)  # spec(x, y 위, z 앞) → Blender(x, -y 앞, z 위)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    mats = [decal_mat(k) for k in kinds]
+    o.data.materials.append(mats[0])
+    if len(set(kinds)) > 1:
+        VARMESH.append((o.data, mats))
+    objs[dc["name"]] = o
+
+# 3) KHR_materials_variants: 이름 = 전체 SKU, 역할 재질·데칼 재질이 SKU 마다 바뀐다
+for i, full in enumerate(FULLS):
+    v = scene.gltf2_KHR_materials_variants_variants.add()
+    v.variant_idx = i
+    v.name = full
+for mesh, mats in VARMESH:
+    dm = mesh.gltf2_variant_default_materials.add()
+    dm.material_slot_index = 0
+    dm.default_material = mats[0]
+    for i, mat in enumerate(mats):
+        e = mesh.gltf2_variant_mesh_data.add()
+        e.material_slot_index = 0
+        e.material = mat
+        vv = e.variants.add()
+        vv.variant.variant_idx = i
+
+# 4) 저장
+for o in bpy.data.objects:
+    o["housetwin_family"] = FID
+    o["housetwin_output"] = OID
+scene["housetwin_axes"] = "Blender Z-up, front -Y, origin = output bbox bottom centre; GLB Y-up, front +Z"
+world = bpy.data.worlds.new("preview_world")
+world.use_nodes = True
+bg = world.node_tree.nodes["Background"]
+bg.inputs[0].default_value = (1, 1, 1, 1)
+bg.inputs[1].default_value = 0.9
+scene.world = world
+bpy.ops.file.pack_all()
+bpy.context.preferences.filepaths.save_version = 0  # .blend1 백업 안 만듦
+glb = F.dir / "web" / f"{OID}.glb"
+glb.parent.mkdir(parents=True, exist_ok=True)
+kw = dict(filepath=str(glb), export_format="GLB", export_yup=True, export_apply=True, export_cameras=False,
+          export_lights=False, export_extras=False, export_materials="EXPORT", export_image_format="AUTO")
+props = {p.identifier for p in bpy.ops.export_scene.gltf.get_rna_type().properties}
+for k in ("export_gltf_variants", "export_variants"):
+    if k in props:
+        kw[k] = True
+bpy.ops.export_scene.gltf(**kw)
+bpy.ops.wm.save_as_mainfile(filepath=str(F.dir / "source" / f"{OID}.blend"), compress=True)
+info = {"glb": str(glb), "objects": {o.name: [round(v, 5) for v in (*o.bound_box[0], *o.bound_box[6])] for o in bpy.data.objects}}
+print("BUILD_INFO " + json.dumps(info))

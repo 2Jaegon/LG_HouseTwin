@@ -1,8 +1,8 @@
 # 정수기 다음 작업
 
-- **상태 (2026-12-05):** 대상 문서(`targets.json`·이 파일·`progress.json`) 작성 완료. 3D 모델은 아직 없음.
-- **막힌 것:** (1) `_local/lge/water-purifier/` 저장 승인 대기(아래 '저장 승인 요청'), (2) Fusion MCP 연결 안 됨(2026-12-05 ECONNREFUSED, 포트 27182) — Fusion 360 을 켜야 그룹 1 을 시작할 수 있다.
-- **다음 그룹:** 1 `DESK-168` (파이프라인 `tools/modeling/water-purifier/` 를 처음 만드는 그룹).
+- **상태 (2026-12-05):** 그룹 1 `DESK-168` v01 완료(GLB 1개·SKU 5개, 치수 편차 0 mm, 외관 91×5, 데스크 로더 브라우저 검사 통과). 공용 파이프라인 `tools/modeling/water-purifier/` 완성.
+- **막힌 것:** 없음 (저장 승인 받음·저장 완료 208개, Fusion MCP 연결됨).
+- **다음 그룹:** 2 `LIGHTON-S`.
 
 ## 이번 대상 20개 (사용자 확정 2026-12-05, 커밋 18dc3f94)
 선정 규칙·대안·경계·구매/구독 구분은 `candidates.md`. 요약: 구매 목록 카드당 SKU 1개, 빌트인 5·스탠드 2 카드 전부 + 데스크 13개(최신순 상위 5, 판매량순 상위 5, 상하좌우·음성인식·냉정 판매량순 1위).
@@ -10,7 +10,7 @@
 ## 그룹 표 (한 줄에 한 그룹)
 | 순서 | family_id | SKU(수) | 설치 | 사양표 W×H×D mm | 상태 | GLB 예상 |
 |---|---|---|---|---|---|---|
-| 1 | DESK-168 | WD520VHT·WD523VCT·WD520AWB·WD524VHMT·WD323ACB (5) | 데스크 | 168 x 398 x 400 | 대기 | 몸체가 같으면 1개 + 색 variant 5. 2023/2026형 조작부가 다르면 2개 |
+| 1 | DESK-168 | WD520VHT·WD523VCT·WD520AWB·WD524VHMT·WD323ACB (5) | 데스크 | 168 x 398 x 400 | **v01 완료** | 1개 `DESK-168-desk.glb` 168×418×485(출수부 포함), variant 5 (색 역할 4 + 조작부 인쇄 5종) |
 | 2 | LIGHTON-S | WD121MCB·WD221MCB (2) | 데스크 | 132 x 358 x 230 | 대기 | 1개(variant 2) |
 | 3 | LIGHTON-CH | WD520MH (1) | 데스크 | 132 x 363 x 425 | 대기 | 1개 |
 | 4 | SLIM-WD522 | WD522MH (1) | 데스크 | 132 x 363 x 451 | 대기 | 1개 |
@@ -42,19 +42,17 @@ python -X utf8 -c "import json;t=json.load(open('docs/modeling/water-purifier/ta
 - 그룹 9·10 은 교체 정보(기존 file)를 `integration/housetwin-index-entry.json` 에 적는다. WU923AWB 는 대상 밖이지만 같은 파일을 쓰므로 지우지 않는다.
 - 데스크·스탠드 15개 SKU 는 키가 없다(새 키).
 
-## 저장 승인 요청 (2026-12-05, 아직 받지 않음)
-| 묶음 | 출처 | 개수 | 크기 | 쓰임 |
-|---|---|---|---|---|
-| A. 사용설명서 PDF (OWM) | gscs-b2c.lge.com | 14개(20 SKU 공유) | 약 29.6 MB | 규격·설치·부위 이름, 치수 도면 있으면 사용 |
-| B. 갤러리 큰 사진 large-mNN | www.lge.co.kr (`/kr/images/water-purifiers/<model_id>/gallery/`) | 177장(SKU당 6~13장) | 약 2.8 MB | 앞·옆·뒤·사선 형상 추정, 렌더 비교 |
-| C. 설치가이드 사이즈 그림 | www.lge.co.kr (`/kr/story/user-guide/img/lg-water-purifiers-install-guide/*detail*`) | 17장 | 약 2.4 MB | 설치 QA(여유 공간·타공 그림) |
-| (권장 안 함) D. 바로보기용 설명서 PDF (OLM) | gscs-b2c.lge.com | 12개(6개는 HEAD 403) | 확인된 6개만 약 142 MB | OWM 과 같은 내용으로 보여 받지 않음 |
+## 내려받은 자료 (사용자 승인 2026-12-05: A 설명서 OWM 14 + B 갤러리 177 + C 설치가이드 그림 17 = 208개)
+- 위치: `_local/lge/water-purifier/{manuals/<SKU>/, gallery/<SKU>_large-mNN.jpg, install-guide/}`, 목록·sha256 `downloads.json`. 사진 바이트는 WebP(확장자만 jpg). WD524VHMT 갤러리는 md10597838 폴더 사진.
+- 사양표 깊이·높이는 **출수부 제외** 본체 값이다(그룹 1: 398·400). 출수부 포함 값은 설치가이드 사이즈 그림(`install-guide/desk-detail-image-*` 등)에서 읽어 bbox 로 쓴다.
 
-- 저장 위치: `_local/lge/water-purifier/{manuals/<SKU>/, gallery/<SKU>_large-mNN.jpg, install-guide/}`, 목록 `_local/lge/water-purifier/downloads.json`(출처·크기·sha256).
-- 사진 원본 바이트는 WebP(확장자만 jpg). WD524VHMT 갤러리는 다른 모델 폴더(md10597838) 사진이다.
-
-## 정수기 파이프라인에 필요한 부위 (그룹 1 에서 확정해 여기에 적는다)
-예상: 본체(둥근 모서리 상자), 전면 판·조작부/화면, 출수구·출수탭(무빙 여부), 물받이·받침(앞으로 나온 트레이), 측면 통풍구, 스탠드형 몸체, 빌트인 파우셋·언더싱크 본체. 색상 SKU 는 variant.
+## 새 그룹 만드는 법 (그룹 1 에서 확정)
+1. `models/lg/water-purifier/<FAM>/metadata/geometry-spec.json` — `outputs.<출력 id>` = {install, bbox_mm, bbox_basis, official{body_mm, with_outlet_mm, weight_kg{SKU:kg}, …}, user_parameters, estimates[{item, basis, estimated}], parts[]}.
+   좌표 = 최종 GLB mm (x 오른쪽, y 위·바닥 0, z 앞+), 원점 = bbox 바닥 가운데. 부품 type: box(x,y,z 범위·r_v 세로 모서리 둥글기·fillet_top), plan(pts [x,z] + y), side(pts [z,y] + x), front(pts [x,y] + z), cyl(axis, c, r, range). op new/cut/join + target.
+2. `metadata/build-config.json` — outputs[{id, install, skus}], skus[{sku, full, color, photo_model, photo_views{front,side,top,oblique: mNN}}], materials{base, roles.<역할>.<SKU>{rgb,rough,metal,coat}, parts.<컴포넌트>: 이름|"@역할"}, decal_kinds(+ decals[{name, kind|kind_by_sku, center, size, facing}]), photos{init{view:[az,el]}, mask_threshold}, render{world,key,fill,back} (DESK-168 값 0.86/22/15/12 에서 시작), qa{dims[], floor_parts}, installation.test_base, appearance{rubric, common, by_sku, per_sku_note}, package{version, created}, texts{shared_geometry, grouping_evidence, origin, coord_note_md, color_note, install_note, decide_md, test_md, not_verified_md}. 빌트인은 companion_offset_m.
+3. `python -X utf8 tools/modeling/water-purifier/run_family.py <FAM>` (decal, fusion, reopen, blender, inspect, fit, render, compare, qa, package). contact sheet 한 장 `_local/work/<FAM>/contact-sheet.jpg` 만 보고 고친다.
+4. `qa/web-check.json` 은 손으로 쓴다(브라우저 검사 그룹: `.claude/launch.json` 의 `wp-webcheck` 정적 서버 + `_local/webcheck/wp/check.html`, 나머지: 이유 + GLB 검사 요약).
+5. 재질 이름은 surface.js 패턴(`glass`, `finish`, `__case_finish`, `__door_finish`, `__trim_finish`, `__panel_`) 피하기. `__panel`(끝) 은 괜찮음.
 
 ## 토큰 절약 방식 (인덕션·TV 와 같음)
 1. 이 파일, `progress.json`, `targets.json` 의 자기 그룹만 읽고 시작한다. 앞 그룹 세부는 다시 열지 않는다.

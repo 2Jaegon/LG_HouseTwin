@@ -1,0 +1,29 @@
+{
+ "HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip": {
+  "files": 64,
+  "bytes": 7312024,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-DESK-168-source-v01.zip": {
+  "files": 27,
+  "bytes": 966921,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "DESK-168-desk": {
+    "external_uris": [],
+    "variants": [
+     "WD520VHT.AKOR",
+     "WD523VCT.AKOR",
+     "WD520AWB.AKOR",
+     "WD524VHMT.AKOR",
+     "WD323ACB.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

@@ -1,0 +1,78 @@
+"""정수기 공용 스크립트가 같이 쓰는 가족(형상 그룹) 경로·설정 읽기.
+
+가족 폴더: models/lg/water-purifier/<FAMILY>/
+  metadata/geometry-spec.json  출력(GLB)별 부품 목록(parts)과 공식값·근거. 좌표는 최종 GLB 좌표(mm): x 오른쪽, y 위(바닥 0), z 앞(+).
+                               원점 = 출력 bbox 바닥 가운데(x·z 는 bbox 가운데). 그래서 Fusion·Blender·QA 가 같은 숫자를 쓴다.
+  metadata/build-config.json   출력·SKU·재질(색 역할 role → SKU별 색)·인쇄 데칼·사진 구도·설치 시험·패키지 설정
+가족 하나가 GLB 여러 개를 낼 수 있다(데스크 1개, 빌트인 본체·파우셋 2개 등). 출력 하나 = build-config outputs 의 한 줄.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+TOOLS = Path(__file__).resolve().parent
+CATEGORY = "water-purifier"
+GAL = ROOT / "_local" / "lge" / CATEGORY / "gallery"
+
+
+class Family:
+    def __init__(self, fid):
+        self.id = fid
+        self.dir = ROOT / "models" / "lg" / CATEGORY / fid
+        self.cfg = self.json("metadata/build-config.json")
+        self.spec = self.json("metadata/geometry-spec.json")
+        self.outputs = self.cfg["outputs"]
+        self.skus = list(dict.fromkeys(s for o in self.outputs for s in o["skus"]))
+
+    def json(self, rel):
+        return json.loads((self.dir / rel).read_text(encoding="utf-8"))
+
+    def write(self, rel, obj):
+        p = self.dir / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def sku_cfg(self, sku):
+        return next(s for s in self.cfg["skus"] if s["sku"] == sku)
+
+    def full(self, sku):
+        return self.sku_cfg(sku)["full"]
+
+    def output(self, oid):
+        return next(o for o in self.outputs if o["id"] == oid)
+
+    def outputs_of(self, sku):
+        return [o for o in self.outputs if sku in o["skus"]]
+
+    def geo(self, oid):
+        """출력 하나의 형상: spec outputs.<id> (parts·official·bbox_mm)"""
+        return self.spec["outputs"][oid]
+
+    def parts(self, oid):
+        g = self.geo(oid)
+        base = self.spec.get("part_sets", {}).get(g.get("part_set", ""), [])  # 선택: 여러 출력이 같은 부품 묶음을 쓸 때
+        return base + g.get("parts", [])
+
+
+def part_bbox(p):
+    """부품 하나의 축 정렬 상자 [x0,x1,y0,y1,z0,z1] (mm). 사진 구도 맞추기·검사용 근사"""
+    t = p["type"]
+    if t == "box":
+        return [*p["x"], *p["y"], *p["z"]]
+    if t == "plan":  # [x, z] 다각형을 y 범위로
+        xs, zs = [q[0] for q in p["pts"]], [q[1] for q in p["pts"]]
+        return [min(xs), max(xs), *p["y"], min(zs), max(zs)]
+    if t == "side":  # [z, y] 다각형을 x 범위로
+        zs, ys = [q[0] for q in p["pts"]], [q[1] for q in p["pts"]]
+        return [*p["x"], min(ys), max(ys), min(zs), max(zs)]
+    if t == "front":  # [x, y] 다각형을 z 범위로
+        xs, ys = [q[0] for q in p["pts"]], [q[1] for q in p["pts"]]
+        return [min(xs), max(xs), min(ys), max(ys), *p["z"]]
+    if t == "cyl":
+        a, (u, v), r, (s0, s1) = p["axis"], p["c"], p["r"], p["range"]
+        if a == "y":
+            return [u - r, u + r, s0, s1, v - r, v + r]
+        if a == "z":
+            return [u - r, u + r, v - r, v + r, s0, s1]
+        return [s0, s1, u - r, u + r, v - r, v + r]
+    raise ValueError(t)
