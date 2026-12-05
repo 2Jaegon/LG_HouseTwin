@@ -22,7 +22,7 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "BUILTIN-DUAL-WU9X3",
+  "next": null,
   "done_groups": [
    "DESK-168",
    "LIGHTON-S",
@@ -32,7 +32,8 @@
    "ICE-WD72X",
    "STAND-SLIM-WS511",
    "STAND-WS513",
-   "BUILTIN-WU523"
+   "BUILTIN-WU523",
+   "BUILTIN-DUAL-WU9X3"
   ]
  },
  "downloads": {
@@ -327,6 +328,50 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-source-v01.zip"
+   ]
+  },
+  "BUILTIN-DUAL-WU9X3": {
+   "version": "v01",
+   "completed_at": "2026-12-06",
+   "glbs": {
+    "BUILTIN-DUAL-WU9X3-body.glb": {
+     "size_mm": [
+      170.0,
+      420.0,
+      410.0
+     ],
+     "bytes": 144252,
+     "variants": [
+      "WU923AS.AKOR",
+      "WU923ACB.AKOR",
+      "WU823AS.AKOR"
+     ]
+    },
+    "BUILTIN-DUAL-WU9X3-faucet.glb": {
+     "size_mm": [
+      48.0,
+      264.0,
+      188.0
+     ],
+     "bytes": 418396,
+     "variants": [
+      "WU923AS.AKOR",
+      "WU923ACB.AKOR",
+      "WU823AS.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WU923AS": 90,
+    "WU923ACB": 90,
+    "WU823AS": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 BUILTIN-WU523 에서 통과, 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-source-v01.zip"
    ]
   }
  }

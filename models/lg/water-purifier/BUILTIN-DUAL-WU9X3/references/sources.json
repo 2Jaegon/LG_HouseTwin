@@ -1,0 +1,109 @@
+{
+ "family_id": "BUILTIN-DUAL-WU9X3",
+ "checked_at": "2026-12-06",
+ "general": {
+  "PDP": "각 SKU product_url 의 사양표(2026-12-05 조회, 페이지 HTML 은 저장하지 않고 값만 옮김)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual",
+  "install_guide": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+  "web_index": "git show origin/jiye:apps/web/models/products/index.json (de54ff7b, 읽기만)",
+  "local_only": "내려받는 파일은 모두 _local/lge/water-purifier/ (Git 제외)"
+ },
+ "install_guide": {
+  "url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+  "checked_at": "2026-12-05",
+  "figures_local": "_local/lge/water-purifier/install-guide/"
+ },
+ "skus": [
+  {
+   "sku": "WU923AS",
+   "full_code": "WU923AS.AKOR",
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923as",
+   "spec_checked_at": "2026-12-06",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=XoaK2sDJUZtwyAiavHAcSg",
+     "bytes": 2929606,
+     "head_status": "ok"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tL8uexuTDPJpCO1rAMbQ",
+     "bytes": 12236425,
+     "head_status": "ok"
+    }
+   ],
+   "gallery_dir": "https://www.lge.co.kr/kr/images/water-purifiers/md10017840/gallery/",
+   "photos_used": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "side": "WU923AS_large-m07.jpg",
+    "front": "WU923AS_large-m06.jpg"
+   }
+  },
+  {
+   "sku": "WU923ACB",
+   "full_code": "WU923ACB.AKOR",
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+   "spec_checked_at": "2026-12-06",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tL8uexuTDPJpCO1rAMbQ",
+     "bytes": 12236425,
+     "head_status": "ok"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=XoaK2sDJUZtwyAiavHAcSg",
+     "bytes": 2929606,
+     "head_status": "ok"
+    }
+   ],
+   "gallery_dir": "https://www.lge.co.kr/kr/images/water-purifiers/md10017839/gallery/",
+   "photos_used": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "side": "WU923ACB_large-m07.jpg",
+    "front": "WU923ACB_large-m06.jpg"
+   }
+  },
+  {
+   "sku": "WU823AS",
+   "full_code": "WU823AS.AKOR",
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu823as",
+   "spec_checked_at": "2026-12-06",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=XoaK2sDJUZtwyAiavHAcSg",
+     "bytes": 2929606,
+     "head_status": "ok"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=tL8uexuTDPJpCO1rAMbQ",
+     "bytes": 12236425,
+     "head_status": "ok"
+    }
+   ],
+   "gallery_dir": "https://www.lge.co.kr/kr/images/water-purifiers/md10017841/gallery/",
+   "photos_used": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "side": "WU823AS_large-m07.jpg",
+    "front": "WU823AS_large-m06.jpg"
+   }
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/lge/water-purifier/ (Git 제외). 비교 이미지만 웹 ZIP qa/compare/ 에 들어감"
+}

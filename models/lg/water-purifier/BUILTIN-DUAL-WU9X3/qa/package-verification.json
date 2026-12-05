@@ -1,0 +1,35 @@
+{
+ "HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip": {
+  "files": 39,
+  "bytes": 2917177,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-source-v01.zip": {
+  "files": 34,
+  "bytes": 1276735,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "BUILTIN-DUAL-WU9X3-body": {
+    "external_uris": [],
+    "variants": [
+     "WU923AS.AKOR",
+     "WU923ACB.AKOR",
+     "WU823AS.AKOR"
+    ]
+   },
+   "BUILTIN-DUAL-WU9X3-faucet": {
+    "external_uris": [],
+    "variants": [
+     "WU923AS.AKOR",
+     "WU923ACB.AKOR",
+     "WU823AS.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

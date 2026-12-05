@@ -4,6 +4,7 @@
 - 기준 가족의 qa/web-check.json 로더 검사 결과를 가리키고, 이 가족 GLB 의 크기·원점·variant·재질 이름 규칙을 확인한다.
 """
 import json
+from datetime import date
 import re
 import sys
 from pathlib import Path
@@ -30,7 +31,7 @@ for O in F.outputs:
         "no_surface_js_pattern_in_materials": {"materials": mats, "pass": not any(SURF.search(m) for m in mats)},
         "no_external_uri_camera_light": {"pass": not g.get("cameras") and not g.get("lights") and not g.get("warnings")}}})
 ok = all(c["pass"] for x in checks for c in x["checks"].values())
-F.write("qa/web-check.json", {"checked_at": "2026-12-05", "browser_check": {
+F.write("qa/web-check.json", {"checked_at": date.today().isoformat(), "browser_check": {
     "result": f"GLB 검사로 대신함({'통과' if ok else '확인 필요'}) — 같은 설치 방식의 브라우저 로더 검사는 {REF} 에서 통과, 편집기 배치는 미실시",
     "basis": "docs/modeling/water-purifier/NEXT.md 규칙: 브라우저 검수는 새 설치 방식 첫 그룹만(데스크 1, 스탠드 7, 빌트인 9). 같은 파이프라인·같은 variant 방식이라 GLB 구조 검사로 대신",
     "reference_loader_check": f"models/lg/water-purifier/{REF}/qa/web-check.json", "glb_checks": checks, "all_pass": ok,
