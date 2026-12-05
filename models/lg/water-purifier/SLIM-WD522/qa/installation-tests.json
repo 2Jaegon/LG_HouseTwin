@@ -1,0 +1,400 @@
+{
+ "note": "site_test_values 는 시험용으로 만든 값이다. 공식값·현장 실측값이 아니다. 결과는 '적합 후보'가 최고이며 설치 승인이 아니다.",
+ "checker": "tools/modeling/water-purifier/install_check.py",
+ "geometry": {
+  "SLIM-WD522-desk": {
+   "bbox_mm": {
+    "glb": [
+     132.0,
+     363.0,
+     451.0
+    ],
+    "spec": [
+     132,
+     363,
+     451
+    ],
+    "pass": true
+   },
+   "origin_bottom_centre": {
+    "min_y": 0,
+    "centre_x": 0.0,
+    "centre_z": 0.0,
+    "pass": true
+   },
+   "floor_contact": {
+    "parts_at_y0": [
+     "Feet"
+    ],
+    "allowed": [
+     "Feet"
+    ],
+    "pass": true
+   }
+  }
+ },
+ "results": {
+  "WD522MH": [
+   {
+    "case": "기준값 그대로",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "받침 폭 = 제품 폭",
+    "site_test_values": {
+     "counter_w": 132,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "받침 폭 = 제품 폭 -1",
+    "site_test_values": {
+     "counter_w": 131,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "받침 폭(제품 폭) 131 < 132"
+     }
+    ]
+   },
+   {
+    "case": "받침 깊이 = 뒤 간격 + 제품 깊이",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 380,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "받침 깊이 = 뒤 간격 + 제품 깊이 -1",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 379,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "받침 깊이(뒤 간격 + 제품 깊이) 379 < 380"
+     }
+    ]
+   },
+   {
+    "case": "위 공간 150",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 150,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "위 공간 149",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 149,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "제품 위 공간 149 < 150"
+     }
+    ]
+   },
+   {
+    "case": "뒤 벽 10 (받침 깊이 넉넉)",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 10,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "뒤 벽 9",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 9,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "뒤 벽 9 < 10"
+     }
+    ]
+   },
+   {
+    "case": "좌우 100",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 100,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "좌우 99",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 99,
+     "top_gap": 200,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "좌우 99 < 100"
+     }
+    ]
+   },
+   {
+    "case": "받침 하중 = 제품 무게",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 9.6,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "받침 하중 < 제품 무게",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": 9.5,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "받침 허용 하중 9.5 kg < 제품 무게 9.6 kg"
+     }
+    ]
+   },
+   {
+    "case": "위 공간 값 누락",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": null,
+     "counter_load_kg": 50,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "제품 위 공간: 현장 값 없음"
+     }
+    ]
+   },
+   {
+    "case": "받침 하중 값 누락",
+    "site_test_values": {
+     "counter_w": 600,
+     "counter_d": 600,
+     "back_gap": 20,
+     "side_gap": 150,
+     "top_gap": 200,
+     "counter_load_kg": null,
+     "on_floor": true,
+     "hole_dia": 35,
+     "cabinet_w": 800,
+     "cabinet_h": 600,
+     "cabinet_d": 550,
+     "faucet_to_body": 500
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "받침 허용 하중: 현장 값 없음"
+     }
+    ]
+   }
+  ]
+ },
+ "expected_vs_actual_all_pass": true,
+ "expected_checks": {
+  "WD522MH": {
+   "기준값 그대로": true,
+   "받침 폭 = 제품 폭": true,
+   "받침 폭 = 제품 폭 -1": true,
+   "받침 깊이 = 뒤 간격 + 제품 깊이": true,
+   "받침 깊이 = 뒤 간격 + 제품 깊이 -1": true,
+   "위 공간 150": true,
+   "위 공간 149": true,
+   "뒤 벽 10 (받침 깊이 넉넉)": true,
+   "뒤 벽 9": true,
+   "좌우 100": true,
+   "좌우 99": true,
+   "받침 하중 = 제품 무게": true,
+   "받침 하중 < 제품 무게": true,
+   "위 공간 값 누락": true,
+   "받침 하중 값 누락": true
+  }
+ }
+}

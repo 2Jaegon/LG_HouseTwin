@@ -38,7 +38,7 @@
   "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
  },
  "qa": {
-  "appearance_total": 91,
+  "appearance_total": 92,
   "appearance_file": "qa/appearance-score.json",
   "dimension_file": "qa/dimension-check.json",
   "install_tests_file": "qa/installation-tests.json",

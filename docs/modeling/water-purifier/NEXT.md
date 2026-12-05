@@ -1,8 +1,8 @@
 # 정수기 다음 작업
 
-- **상태 (2026-12-05):** v01 완료 3/10 그룹 (DESK-168, LIGHTON-S, LIGHTON-CH). 공용 파이프라인 `tools/modeling/water-purifier/`.
+- **상태 (2026-12-05):** v01 완료 4/10 그룹 (DESK-168, LIGHTON-S, LIGHTON-CH, SLIM-WD522). 공용 파이프라인 `tools/modeling/water-purifier/`.
 - **막힌 것:** 없음 (저장 승인 받음·저장 완료 208개, Fusion MCP 연결됨).
-- **다음 그룹:** 4 `SLIM-WD522`.
+- **다음 그룹:** 5 `WD525-MOVING`.
 
 ## 이번 대상 20개 (사용자 확정 2026-12-05, 커밋 18dc3f94)
 선정 규칙·대안·경계·구매/구독 구분은 `candidates.md`. 요약: 구매 목록 카드당 SKU 1개, 빌트인 5·스탠드 2 카드 전부 + 데스크 13개(최신순 상위 5, 판매량순 상위 5, 상하좌우·음성인식·냉정 판매량순 1위).
@@ -13,7 +13,7 @@
 | 1 | DESK-168 | WD520VHT·WD523VCT·WD520AWB·WD524VHMT·WD323ACB (5) | 데스크 | 168 x 398 x 400 | **v01 완료** | 1개 `DESK-168-desk.glb` 168×418×485(출수부 포함), variant 5 (색 역할 4 + 조작부 인쇄 5종) |
 | 2 | LIGHTON-S | WD121MCB·WD221MCB (2) | 데스크 | 132 x 358 x 230 | **v01 완료** | 1개 `LIGHTON-S-desk.glb` 132×358×292(큐브 돌출 62 사진 추정), variant 2 (윗면 인쇄) |
 | 3 | LIGHTON-CH | WD520MH (1) | 데스크 | 132 x 363 x 425 | **v01 완료** | 1개 `LIGHTON-CH-desk.glb` 132×363×425(사양표 깊이를 큐브 포함으로 읽음), variant 1 |
-| 4 | SLIM-WD522 | WD522MH (1) | 데스크 | 132 x 363 x 451 | 대기 | 1개 |
+| 4 | SLIM-WD522 | WD522MH (1) | 데스크 | 132 x 363 x 451 | **v01 완료** | 1개 `SLIM-WD522-desk.glb` 132×363×451(L자 몸체·검은 조작판·물받이), variant 1 |
 | 5 | WD525-MOVING | WD525ACB (1) | 데스크 | 170 x 419 x 550 | 대기 | 1개 |
 | 6 | ICE-WD72X | WD723RH·WD724RE·WD721RE (3) | 데스크 | 240 x 465 x 497 | 대기 | 2~3개(전면 판·화면별) |
 | 7 | STAND-SLIM-WS511 | WS511SH (1) | 스탠드(바닥) | 260 x 1,158 x 467 | 대기 | 1개 |

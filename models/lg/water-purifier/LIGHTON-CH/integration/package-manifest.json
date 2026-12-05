@@ -20,7 +20,7 @@
  ],
  "verified": {
   "appearance_90": {
-   "WD520MH": 91
+   "WD520MH": 92
   },
   "dimension_max_dev_mm": 0.0,
   "install_tests": "qa/installation-tests.json",
@@ -45,7 +45,7 @@
   {
    "path": "metadata/WD520MH.json",
    "bytes": 1456,
-   "sha256": "e0539d1c74969fc6704743f0da7ba6953b9579e2775c3c16848ddba90f509737"
+   "sha256": "8e38c72ca0dd13c5ef37d44d875e8b1b9fd648500093f07309982bb05d107946"
   },
   {
    "path": "metadata/installation/WD520MH.json",
@@ -65,7 +65,7 @@
   {
    "path": "integration/README.md",
    "bytes": 956,
-   "sha256": "a77c6accf9dc90ec216e741106fa11dd891bc595889d2f6e23bcafd87e00eec0"
+   "sha256": "34b8d84d83e67e1b033caa70699a588a8d0ad73e533124f50fef312cbfa56483"
   },
   {
    "path": "integration/WEB-DEVELOPER-KO.md",
@@ -74,8 +74,8 @@
   },
   {
    "path": "qa/appearance-score.json",
-   "bytes": 2699,
-   "sha256": "c784d3f858a82b9146c4126f28913d1ba809b7489d9e89e15f3c9ad51f69db60"
+   "bytes": 2716,
+   "sha256": "852624fbf9cfcecdaac1e23cc0fff7840e34728122f622dcc10aac6cd22b9926"
   },
   {
    "path": "qa/dimension-check.json",
@@ -104,46 +104,46 @@
   },
   {
    "path": "qa/renders/WD520MH-front.png",
-   "bytes": 280389,
-   "sha256": "3f5188a3b2fcd4f00f3f29f3eb929d47b40274b22b7840a4be6116adfda06287"
+   "bytes": 280478,
+   "sha256": "891ea8dfa52aab20cd82dee79f46a894b52d63ad09ac1271821ea875a78f25e5"
   },
   {
    "path": "qa/renders/WD520MH-side.png",
-   "bytes": 359522,
-   "sha256": "2677f835e58226c70778b3ab717be5c031bf6d1fbdadaf8ee95af479537e9bc1"
+   "bytes": 362244,
+   "sha256": "151e209920180015ed515927d990e0ab79bcf399a725f5f0928af64ccb2c066e"
   },
   {
    "path": "qa/renders/WD520MH-top.png",
-   "bytes": 281705,
-   "sha256": "a32935777e57e08c9f3c056cd4b4249ff0a3344c4535f21e1b5dd693f25bdc1c"
+   "bytes": 281472,
+   "sha256": "49e89ae848a7780a7811d7e73e47766411cce9bea16beff968e83abcbd26b0d4"
   },
   {
    "path": "qa/renders/WD520MH-oblique.png",
-   "bytes": 350956,
-   "sha256": "f9c53d23ee817067ef85c8d6b41c6d1d81c6f3b087340f2e1e8d8eef289ffb60"
+   "bytes": 351225,
+   "sha256": "b0f1bf446d9f2d41d9749c9b5de66fdb66eaee35bb8f30b644f692170c5fea17"
   },
   {
    "path": "qa/compare/WD520MH-front-compare.jpg",
-   "bytes": 25946,
-   "sha256": "f29f341c5805cbff43eb8d61ad987be4321647c992bd2784a243c07369d5f3b8",
+   "bytes": 25987,
+   "sha256": "afea63f7f73a7ebd858f20a86f268f45b6aff9250621fae59f2dbf3c97395068",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/WD520MH-oblique-compare.jpg",
-   "bytes": 29959,
-   "sha256": "8ff691f096ec9650c24489b8ffc10d013883419e611a0bd79eb30c541f76a3d1",
+   "bytes": 29965,
+   "sha256": "a804e89c06dc1197ff0d74a81ce8b960add77be9cebacac686ef06a30cae0d76",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/WD520MH-side-compare.jpg",
-   "bytes": 29697,
-   "sha256": "d91feebb333e28ab866706038884710d2d4e1ec64ab1f1d91773b0a6af212372",
+   "bytes": 28614,
+   "sha256": "11991ee1814593d6fe687794e758086bd0480c1c97fdbdd89a46edd19851b73d",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/WD520MH-top-compare.jpg",
-   "bytes": 26281,
-   "sha256": "5eed16e224fb8ae33f9a84a7803938c253bb766c028294d9608573cc2c8c5b51",
+   "bytes": 26238,
+   "sha256": "d8dfca4b6eae830a28d252b21e2b0fc418b72547a58629a37b6ca04548405b94",
    "note": "공식 사진 포함"
   },
   {

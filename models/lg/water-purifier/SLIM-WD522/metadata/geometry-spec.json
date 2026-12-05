@@ -1,0 +1,279 @@
+{
+ "family_id": "SLIM-WD522",
+ "note": "좌표 = 최종 GLB mm (x 오른쪽, y 위·바닥 0, z 앞+). 원점 = bbox 바닥 가운데. 몸체 뒷면 z=-225.5, 아래 몸체 앞면 z=134.5, 머리 앞면(유리판) z=225.45",
+ "outputs": {
+  "SLIM-WD522-desk": {
+   "install": "desk",
+   "bbox_mm": {
+    "w": 132,
+    "h": 363,
+    "d": 451
+   },
+   "official": {
+    "body_mm": {
+     "w": 132,
+     "h": 363,
+     "d": 451,
+     "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' 132 x 363 x 451 (2026-12-05)"
+    },
+    "lower_body_d_mm": {
+     "value": 359,
+     "source": "갤러리 m02 치수 그림 '359mm' (아래 몸체 옆 밑 모서리)"
+    },
+    "head_bottom_or_nozzle_h_mm": {
+     "value": 230,
+     "source": "갤러리 m02 치수 그림 '230mm' (바닥~노즐 끝으로 읽음, 해석은 추정. 옆 사진 비례값 232)"
+    },
+    "weight_kg": {
+     "WD522MH": 9.6
+    },
+    "lcd": "6.1 cm (사양표)"
+   },
+   "bbox_basis": "폭 132·높이 363·깊이 451 모두 사양표 (m11 옆 사진 비례 451.5 로 머리 포함 전체 깊이임을 확인)",
+   "user_parameters": [
+    [
+     "total_w",
+     132,
+     "사양표"
+    ],
+    [
+     "total_h",
+     363,
+     "사양표"
+    ],
+    [
+     "total_d",
+     451,
+     "사양표"
+    ],
+    [
+     "lower_body_d",
+     360,
+     "m02 359 / m11 360.5"
+    ],
+    [
+     "head_protrusion",
+     91,
+     "451-360"
+    ],
+    [
+     "nozzle_tip_h",
+     230,
+     "m02"
+    ]
+   ],
+   "estimates": [
+    {
+     "item": "아래 몸체 깊이 360 (머리 돌출 91), 머리 아래 끝 241.5",
+     "basis": "m11 옆 사진 2.824 px/mm (높이 1025 px = 363): 아래 몸체 1018 px = 360.5 (m02 359), 머리 아래 끝 행 581",
+     "estimated": true
+    },
+    {
+     "item": "검은 유리 조작판 y 269~362.5 (높이 93.5), 그 아래 흰 띠",
+     "basis": "m01 정면 3.4~3.5 px/mm",
+     "estimated": true
+    },
+    {
+     "item": "출수판 59×50·노즐 지름 16 길이 8 (가운데 z 189)",
+     "basis": "m01 출수판 200 px, m11 노즐 x 180~247 px",
+     "estimated": true
+    },
+    {
+     "item": "물받이 x ±65, 높이 4~22, 깊이 79.5 (머리 아래 안)",
+     "basis": "m01·m09 물받이. m11 옆 사진에는 물받이가 없음(뺀 상태로 보임)",
+     "estimated": true
+    },
+    {
+     "item": "발 4개 지름 12·높이 5 (z +94·-198, x ±45)",
+     "basis": "m11 앞 발 x 466~500, 뒤 발 1289~1327 px. x 위치는 추정",
+     "estimated": true
+    },
+    {
+     "item": "옆 통풍구 z -181~-18, y 44~114 (양옆)",
+     "basis": "m11 통풍구 위치 비례",
+     "estimated": true
+    },
+    {
+     "item": "아래 몸체 앞면 세로 골 간격 11 mm (데칼 음영)",
+     "basis": "m01 골 37 px / 3.4",
+     "estimated": true
+    },
+    {
+     "item": "모서리 반지름 세로 3·윗면 2",
+     "basis": "m01·m07 모서리 음영",
+     "estimated": true
+    }
+   ],
+   "parts": [
+    {
+     "name": "FootFL",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      -45,
+      94
+     ],
+     "r": 6,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "FootFR",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      45,
+      94
+     ],
+     "r": 6,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "FootBL",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      -45,
+      -198
+     ],
+     "r": 6,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "FootBR",
+     "comp": "Feet",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      45,
+      -198
+     ],
+     "r": 6,
+     "range": [
+      0,
+      5
+     ]
+    },
+    {
+     "name": "Body",
+     "comp": "Body",
+     "type": "side",
+     "x": [
+      -65.95,
+      65.95
+     ],
+     "pts": [
+      [
+       -225.5,
+       5
+      ],
+      [
+       134.5,
+       5
+      ],
+      [
+       134.5,
+       241.5
+      ],
+      [
+       224.5,
+       241.5
+      ],
+      [
+       224.5,
+       363
+      ],
+      [
+       -225.5,
+       363
+      ]
+     ],
+     "fillet_v": 3,
+     "fillet_top": 2
+    },
+    {
+     "name": "Panel",
+     "comp": "Panel",
+     "type": "box",
+     "x": [
+      -65.5,
+      65.5
+     ],
+     "y": [
+      269,
+      363
+     ],
+     "z": [
+      224.4,
+      225.45
+     ],
+     "r_v": 1.5
+    },
+    {
+     "name": "OutletPlate",
+     "comp": "Outlet",
+     "type": "box",
+     "x": [
+      -29.5,
+      29.5
+     ],
+     "y": [
+      238,
+      241.5
+     ],
+     "z": [
+      164,
+      214
+     ],
+     "r_v": 3
+    },
+    {
+     "name": "Nozzle",
+     "comp": "Nozzle",
+     "type": "cyl",
+     "axis": "y",
+     "c": [
+      0,
+      189
+     ],
+     "r": 8,
+     "range": [
+      230,
+      238
+     ]
+    },
+    {
+     "name": "Tray",
+     "comp": "Tray",
+     "type": "box",
+     "x": [
+      -65,
+      65
+     ],
+     "y": [
+      4,
+      22
+     ],
+     "z": [
+      134.5,
+      214
+     ],
+     "r_v": 3,
+     "fillet_top": 1.5,
+     "no_fit": true
+    }
+   ]
+  }
+ }
+}

@@ -40,13 +40,30 @@ def hull(pts):
     return lo[:-1] + up[:-1]
 
 
+def strips(p):
+    """옆 모양(side) 다각형을 z 띠로 나눠 볼록 상자들로 (L자 몸체가 볼록 껍질로 메워지지 않게). [x0,x1,y0,y1,z0,z1] 목록"""
+    pts = p["pts"]
+    zs = sorted({q[0] for q in pts})
+    out = []
+    for a, b in zip(zs, zs[1:]):
+        zm = (a + b) / 2
+        ys = []
+        for i in range(len(pts)):
+            (z0, y0), (z1, y1) = pts[i], pts[(i + 1) % len(pts)]
+            if (z0 - zm) * (z1 - zm) < 0:
+                ys.append(y0 + (zm - z0) / (z1 - z0) * (y1 - y0))
+        if len(ys) >= 2:
+            out.append([*p["x"], min(ys), max(ys), a, b])
+    return out
+
+
 def boxes_blender(F, oid):
     out = []
     for p in F.parts(oid):
         if p.get("op", "new") != "new" or p.get("no_fit"):
             continue
-        x0, x1, y0, y1, z0, z1 = part_bbox(p)
-        out.append(np.array([(x, -z, y) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float))
+        for x0, x1, y0, y1, z0, z1 in (strips(p) if p["type"] == "side" else [part_bbox(p)]):
+            out.append(np.array([(x, -z, y) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float))
     return out
 
 
@@ -114,8 +131,9 @@ def fit(boxes, mask, init, tgt):
                 out += [lo - a, hi - b]
         return np.array(out)
     best = None
-    for d0 in (1500, 3000, 6000):
-        x0 = [init[0], init[1], d0, 50 * d0 / 1500, 0.0, 0.0]
+    starts = [(da, de, d0) for d0 in (1500, 3000, 6000) for da, de in ((0, 0), (-10, 0), (10, 0), (0, 8), (0, -4))]  # 시작값 여럿 (지역 최소 피하기)
+    for da, de, d0 in starts:
+        x0 = [init[0] + da, min(89, init[1] + de), d0, 50 * d0 / 1500, 0.0, 0.0]
         r = least_squares(res, x0, x_scale=[5, 5, 500, 10, 0.01, 0.01], diff_step=1e-3,
                           bounds=([-200, -10, 200, 5, -0.5, -0.5], [200, 89.5, 50000, 2000, 0.5, 0.5]))
         if best is None or r.cost < best.cost:
