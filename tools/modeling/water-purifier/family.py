@@ -38,6 +38,23 @@ class Family:
     def full(self, sku):
         return self.sku_cfg(sku)["full"]
 
+    def views(self, oid, sku):
+        """출력·SKU 의 사진 구도 {view: (사진 모델, m번호)}. 사진 파일 = GAL/<사진 모델>_large-<m>.jpg
+        출력에 photo_views({view: [사진 모델, m]})가 있으면 모든 SKU 가 그것을 쓴다(예: 빌트인 본체 = 설치 안내 그림을 자른 사진).
+        없으면 SKU 의 photo_views 와 photo_model. view 이름은 한 SKU 의 출력들 사이에서 겹치지 않게 짓는다(렌더 파일 <SKU>-<view>.png)"""
+        O = self.output(oid)
+        if "photo_views" in O:
+            return {v: tuple(pm) for v, pm in O["photo_views"].items()}
+        sc = self.sku_cfg(sku)
+        return {v: (sc["photo_model"], m) for v, m in sc.get("photo_views", self.cfg["photos"].get("views", {})).items()}
+
+    def sku_views(self, sku):
+        """SKU 의 모든 출력 사진 구도를 합친 것"""
+        out = {}
+        for O in self.outputs_of(sku):
+            out.update(self.views(O["id"], sku))
+        return out
+
     def output(self, oid):
         return next(o for o in self.outputs if o["id"] == oid)
 

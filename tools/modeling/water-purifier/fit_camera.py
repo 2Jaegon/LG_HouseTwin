@@ -5,7 +5,8 @@
 - 실루엣 위·아래·왼·오른 끝과 가로 24줄·세로 24줄의 양 끝을 맞춘다(least_squares). 결과 metadata/photo-cameras.json
 - 카메라 식 (Blender 좌표: x, y = -z_glb, z = y_glb): 표적 = bbox 가운데, 위치 = 표적 + D·(sin az·cos el, -cos az·cos el, sin el),
   화면 u = W/2 + f·xc/zc - shift_x·W, v = H/2 - f·yc/zc + shift_y·W, f = lens/36·W (Blender sensor_fit HORIZONTAL, 정사각 사진)
-build-config photos.views.<view> = 사진 m번호, skus[].photo_model = 사진을 가져온 SKU, photos.init.<view> = [az, el] 시작값(도)
+build-config photos.views.<view> = 사진 m번호, skus[].photo_model = 사진을 가져온 SKU, photos.init.<view> = [az, el] 시작값(도),
+선택 photos.el_range.<view> = [최소, 최대] 고도(도): 정면처럼 실루엣만으로 고도가 정해지지 않는 사진(빌트인 파우셋 정면)에서 높은 고도로 빠지는 것을 막는다
 """
 import json
 import sys
@@ -71,6 +72,16 @@ def boxes_blender(F, oid):
                     pts += [(cx + r * np.cos(a), -(cz + r * np.sin(a)), y) for y in (y0, y1)]
             out.append(np.array(pts, float))
             continue
+        if p["type"] == "cyl":  # 원기둥: 상자 대신 양 끝 원 위 점들 (사선에서 기둥이 √2 배 넓어 보이지 않게)
+            a, (u, v), r, (s0, s1) = p["axis"], p["c"], p["r"], p["range"]
+            pts = []
+            for t in np.radians(np.arange(0, 360, 15)):
+                cu, cv = u + r * np.cos(t), v + r * np.sin(t)
+                for sv in (s0, s1):
+                    x, y, z = {"y": (cu, sv, cv), "z": (cu, cv, sv), "x": (sv, cu, cv)}[a]
+                    pts.append((x, -z, y))
+            out.append(np.array(pts, float))
+            continue
         for x0, x1, y0, y1, z0, z1 in (strips(p) if p["type"] == "side" else [part_bbox(p)]):
             out.append(np.array([(x, -z, y) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float))
     return out
@@ -124,7 +135,8 @@ def photo_lines(mask):
     return (t, b, l, r), [m for m in meas if m]
 
 
-def fit(boxes, mask, init, tgt):
+def fit(boxes, mask, init, tgt, el_rng=(-10, 89.5), seeds=None):
+    """seeds 가 있으면 기본 시작값 대신 그 카메라 값들(같은 출력·같은 구도의 다른 사진에서 맞춘 값)에서 시작. 반환 (값, 최대 오차, 중간 오차, 비용)"""
     W = mask.shape[1]
     ext, lines = photo_lines(mask)
 
@@ -140,15 +152,22 @@ def fit(boxes, mask, init, tgt):
                 out += [lo - a, hi - b]
         return np.array(out)
     best = None
-    starts = [(da, de, d0) for d0 in (1500, 3000, 6000) for da, de in ((0, 0), (-10, 0), (10, 0), (0, 8), (0, -4))]  # 시작값 여럿 (지역 최소 피하기)
+    starts = [] if seeds else [(da, de, d0) for d0 in (1500, 3000, 6000) for da, de in ((0, 0), (-10, 0), (10, 0), (0, 8), (0, -4))]  # 시작값 여럿 (지역 최소 피하기)
     for da, de, d0 in starts:
-        x0 = [init[0] + da, min(89, init[1] + de), d0, 50 * d0 / 1500, 0.0, 0.0]
+        x0 = [init[0] + da, min(el_rng[1] - 0.5, max(el_rng[0] + 0.5, init[1] + de)), d0, 50 * d0 / 1500, 0.0, 0.0]
         r = least_squares(res, x0, x_scale=[5, 5, 500, 10, 0.01, 0.01], diff_step=1e-3,
-                          bounds=([-200, -10, 200, 5, -0.5, -0.5], [200, 89.5, 50000, 2000, 0.5, 0.5]))
+                          bounds=([-200, el_rng[0], 200, 5, -0.5, -0.5], [200, el_rng[1], 50000, 2000, 0.5, 0.5]))
+        if best is None or r.cost < best.cost:
+            best = r
+    for x0 in seeds or []:
+        x0 = list(x0)
+        x0[1] = min(el_rng[1] - 0.01, max(el_rng[0] + 0.01, x0[1]))
+        r = least_squares(res, x0, x_scale=[5, 5, 500, 10, 0.01, 0.01], diff_step=1e-3,
+                          bounds=([-200, el_rng[0], 200, 5, -0.5, -0.5], [200, el_rng[1], 50000, 2000, 0.5, 0.5]))
         if best is None or r.cost < best.cost:
             best = r
     e = np.abs(best.fun)
-    return best.x, float(e.max()), float(np.median(e))
+    return best.x, float(e.max()), float(np.median(e)), float(best.cost)
 
 
 def main():
@@ -157,7 +176,7 @@ def main():
     out_p = F.dir / "metadata" / "photo-cameras.json"
     res = json.loads(out_p.read_text(encoding="utf-8")) if out_p.exists() else {}
     PH = F.cfg["photos"]
-    lines = []
+    lines, new = [], {}
     for O in F.outputs:
         if only and O["id"] != only:
             continue
@@ -165,20 +184,34 @@ def main():
         tgt = np.array([0.0, 0.0, bb["h"] / 2])
         boxes = boxes_blender(F, O["id"])
         for sku in O["skus"]:
-            sc = F.sku_cfg(sku)
-            for view, m in sc.get("photo_views", PH.get("views", {})).items():
-                key = f"{O['id']}|{sc['photo_model']}_{m}"
+            for view, (pm, m) in F.views(O["id"], sku).items():
+                key = f"{O['id']}|{pm}_{m}"
                 if key in res:
                     continue
-                im = Image.open(GAL / f"{sc['photo_model']}_large-{m}.jpg").convert("L")
+                im = Image.open(GAL / f"{pm}_large-{m}.jpg").convert("L")
                 a = np.asarray(im).astype(int)
                 mask = a < PH.get("mask_threshold", 250)
-                prm, emax, emed = fit(boxes, mask, PH["init"][view], tgt)
-                res[key] = {"view": view, "photo": f"{sc['photo_model']}_large-{m}.jpg", "image_px": a.shape[1], "az_deg": round(prm[0], 3), "el_deg": round(prm[1], 3),
+                rng = tuple(PH.get("el_range", {}).get(view, (-10, 89.5)))
+                prm, emax, emed, cost = fit(boxes, mask, PH["init"][view], tgt, rng)
+                new[key] = (O["id"], view, boxes, mask, tgt, rng, cost)
+                res[key] = {"view": view, "photo": f"{pm}_large-{m}.jpg", "image_px": a.shape[1], "az_deg": round(prm[0], 3), "el_deg": round(prm[1], 3),
                             "dist_mm": round(prm[2], 1), "lens_mm": round(prm[3], 3), "shift_x": round(prm[4], 5), "shift_y": round(prm[5], 5),
                             "max_err_px": round(emax, 1), "median_err_px": round(emed, 1)}
                 lines.append(f"{key}:{view} err max {emax:.1f} med {emed:.1f}")
                 out_p.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 2차: 같은 출력·같은 구도의 다른 사진 카메라에서 다시 시작해 비용이 더 낮으면 바꾼다(색만 다른 같은 구도 사진에서 한쪽만 지역 최소에 빠지는 것 방지)
+    for key, (oid, view, boxes, mask, tgt, rng, cost) in new.items():
+        sib = [[res[k][n] for n in ("az_deg", "el_deg", "dist_mm", "lens_mm", "shift_x", "shift_y")] for k in res
+               if k != key and k.startswith(oid + "|") and res[k]["view"] == view]
+        if not sib:
+            continue
+        prm, emax, emed, c2 = fit(boxes, mask, None, tgt, rng, seeds=sib)
+        if c2 < cost * 0.98:
+            res[key].update({"az_deg": round(prm[0], 3), "el_deg": round(prm[1], 3), "dist_mm": round(prm[2], 1), "lens_mm": round(prm[3], 3),
+                             "shift_x": round(prm[4], 5), "shift_y": round(prm[5], 5), "max_err_px": round(emax, 1), "median_err_px": round(emed, 1),
+                             "seeded_from_sibling": True})
+            lines.append(f"{key}:{view} 2nd err max {emax:.1f} med {emed:.1f}")
+            out_p.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print("fit", len(lines), "; ".join(lines)[-900:])
 
 

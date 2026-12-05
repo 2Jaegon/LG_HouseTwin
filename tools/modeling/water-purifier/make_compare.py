@@ -35,9 +35,8 @@ def on_white(p):
 rows, firsts = {}, []
 for O in F.outputs:
     for k, sku in enumerate(O["skus"]):
-        sc = F.sku_cfg(sku)
-        for view, m in sc.get("photo_views", F.cfg["photos"].get("views", {})).items():
-            ph = Image.open(GAL / f"{sc['photo_model']}_large-{m}.jpg").convert("RGB").resize((S, S), Image.LANCZOS)
+        for view, (pm, m) in F.views(O["id"], sku).items():
+            ph = Image.open(GAL / f"{pm}_large-{m}.jpg").convert("RGB").resize((S, S), Image.LANCZOS)
             rd, al = on_white(REN / f"{sku}-{view}.png")
             rd = rd.resize((S, S), Image.LANCZOS)
             mp = np.asarray(ph.convert("L")) < TH
@@ -51,7 +50,7 @@ for O in F.outputs:
             c.paste(ph, (0, 26))
             c.paste(rd, (S, 26))
             c.paste(Image.fromarray(ov), (2 * S, 26))
-            ImageDraw.Draw(c).text((6, 6), f"{sku} {view} | LG photo {sc['photo_model']} {m} | final GLB render | silhouette XOR {x}% (red photo only, blue render only)", fill=(0, 0, 0))
+            ImageDraw.Draw(c).text((6, 6), f"{sku} {view} | LG photo {pm} {m} | final GLB render | silhouette XOR {x}% (red photo only, blue render only)", fill=(0, 0, 0))
             p = OUT / f"{sku}-{view}-compare.jpg"
             c.save(p, quality=88)
             rows[f"{sku}-{view}"] = x

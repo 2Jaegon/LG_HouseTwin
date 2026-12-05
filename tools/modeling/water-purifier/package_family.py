@@ -57,7 +57,7 @@ def bb(o):
 
 
 def views(sku):
-    return list(F.sku_cfg(sku).get("photo_views", CFG["photos"].get("views", {})))
+    return list(F.sku_views(sku))
 
 
 def max_dev():
@@ -107,7 +107,9 @@ def metadata():
         fo = faucet_out(sku)
         if fo:
             comps[sku] = {"file": f"{fo['id']}.glb", "variant": F.full(sku), "offset_m": CFG["companion_offset_m"]}
-    replaced = {s: {"existing_file": TG[s].get("existing_web_file"), "existing_bbox_mm": TG[s].get("existing_web_bbox")} for s in F.skus if TG[s].get("existing_web_key")}
+    replaced = {s: {"existing_file": TG[s].get("existing_web_file"), "existing_bbox_mm": TG[s].get("existing_web_bbox_mm", TG[s].get("existing_web_bbox")),
+                    **({"existing_companion": IE["existing_companions"][s]} if s in IE.get("existing_companions", {}) else {})}
+                for s in F.skus if TG[s].get("existing_web_key")}
     F.write("integration/housetwin-index-entry.json", {
         "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
         "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
@@ -124,7 +126,7 @@ def sources():
         sc, tg = F.sku_cfg(sku), TG[sku]
         skus.append({"sku": sku, "full_code": sc["full"], "product_url": tg["product_url"], "spec_checked_at": PK["created"],
                      "manuals": tg["manuals"], "gallery_dir": tg["gallery"]["dir"],
-                     "photos_used": {v: f"{sc['photo_model']}_large-{m}.jpg" for v, m in sc.get("photo_views", CFG["photos"].get("views", {})).items()}})
+                     "photos_used": {v: f"{pm}_large-{m}.jpg" for v, (pm, m) in F.sku_views(sku).items()}})
     F.write("references/sources.json", {"family_id": FID, "checked_at": PK["created"], "general": TARGETS["sources"],
                                         "install_guide": {"url": TARGETS["install_guide"]["url"], "checked_at": TARGETS["install_guide"]["queried_at"],
                                                           "figures_local": "_local/lge/water-purifier/install-guide/"},

@@ -1,0 +1,132 @@
+{
+ "checked_at": "2026-12-06",
+ "browser_check": {
+  "result": "통과(로더 검사, 빌트인 첫 그룹: 본체 index.json + 파우셋 companions.json) — 편집기 배치는 미실시",
+  "environment": {
+   "web_source": "origin/jiye de54ff7b 의 apps/web/vendor (three r160, GLTFLoader, meshopt decoder) 를 _local/webcheck/wp/ 에서 정적 서버(127.0.0.1:8771)로 실행. 웹 코드·저장소 수정 없음",
+   "page": "_local/webcheck/wp/check.html: viewer.js loadVariant·loadModel 과 같은 순서(index.json → 본체 glb → variant 선택 → companions.json offset_m 으로 파우셋 glb 를 본체 장면에 붙임)",
+   "temp_only": "임시 index.json 키 WU523AWB·WU523ACB → BUILTIN-WU523-body.glb, 임시 companions.json 같은 키 → BUILTIN-WU523-faucet.glb offset_m [0, 0.85, -0.03]"
+  },
+  "loader_check": {
+   "three_revision": "160",
+   "results": [
+    {
+     "key": "WU523AWB",
+     "glb": "BUILTIN-WU523-body.glb",
+     "variant": "WU523AWB.AKOR",
+     "variant_index": 0,
+     "size_mm": [
+      170,
+      420,
+      410
+     ],
+     "min_mm": [
+      -85,
+      0,
+      -205
+     ],
+     "companion": {
+      "glb": "BUILTIN-WU523-faucet.glb",
+      "variant": "WU523AWB.AKOR",
+      "offset_m": [
+       0,
+       0.85,
+       -0.03
+      ],
+      "min_mm": [
+       -24,
+       850,
+       -124
+      ],
+      "max_mm": [
+       24,
+       1114,
+       64
+      ],
+      "materials": [
+       "Column=WU523AWB.AKOR__faucet",
+       "Head=WU523AWB.AKOR__faucet",
+       "Nozzle=wp_nozzle",
+       "ThinQPrint=wp_print_thinq",
+       "TopPrint=wp_print_top"
+      ]
+     },
+     "materials": [
+      "BodyLG=wp_print_body_lg",
+      "Cap=wp_cap_black",
+      "Plinth=wp_plinth_grey",
+      "Shell=wp_shell_silver"
+     ],
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "WU523ACB",
+     "glb": "BUILTIN-WU523-body.glb",
+     "variant": "WU523ACB.AKOR",
+     "variant_index": 1,
+     "size_mm": [
+      170,
+      420,
+      410
+     ],
+     "min_mm": [
+      -85,
+      0,
+      -205
+     ],
+     "companion": {
+      "glb": "BUILTIN-WU523-faucet.glb",
+      "variant": "WU523ACB.AKOR",
+      "offset_m": [
+       0,
+       0.85,
+       -0.03
+      ],
+      "min_mm": [
+       -24,
+       850,
+       -124
+      ],
+      "max_mm": [
+       24,
+       1114,
+       64
+      ],
+      "materials": [
+       "Column=WU523ACB.AKOR__faucet",
+       "Head=WU523ACB.AKOR__faucet",
+       "Nozzle=wp_nozzle",
+       "ThinQPrint=wp_print_thinq",
+       "TopPrint=wp_print_top"
+      ]
+     },
+     "materials": [
+      "BodyLG=wp_print_body_lg",
+      "Cap=wp_cap_black",
+      "Plinth=wp_plinth_grey",
+      "Shell=wp_shell_silver"
+     ],
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "screenshot": "브라우저 패널 화면(로컬만)",
+   "notes": "본체 크기 = index bbox(170×420×410), 받침 밑면 y=0·x·z 가운데 원점, variant 0·1 이 SKU 대로 선택되고 파우셋 재질도 SKU 색(<SKU>__faucet)으로 바뀜. 파우셋 bbox y 850~1114(조리대 850 가정 위), 기둥 축 z = -0.03 - 0.07 = -0.10 m = 기존 웹 자리"
+  },
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 usd-core 등 추가 설치(다운로드)가 필요해 DESK-168 과 같이 하지 않음",
+   "substitute": "qa/glb-inspection.json + qa/installation-tests.json(타공·싱크대 아래 공간·파우셋~본체 거리 규칙)"
+  },
+  "not_verified": [
+   "앱 편집기에서 싱크대 아래 배치·파우셋 상판 위치",
+   "웹 조명에서 검은 뚜껑·은색 몸통이 사진처럼 보이는지",
+   "index.json·companions.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

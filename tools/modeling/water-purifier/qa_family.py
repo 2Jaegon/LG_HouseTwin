@@ -134,11 +134,11 @@ def appearance():
     xor = json.loads(xp.read_text(encoding="utf-8")) if xp.exists() else {}
     for sku in F.skus:
         sc = F.sku_cfg(sku)
-        views = sc.get("photo_views", CFG["photos"].get("views", {}))
+        views = F.sku_views(sku)
         items = dict(A["common"], **A.get("by_sku", {}).get(sku, {}))
         items = {k: {"score": v[0], "max": rubric[k], "reason": v[1]} for k, v in items.items()}
         total = sum(i["score"] for i in items.values())
-        out[sku] = {"photos": {v: f"{sc['photo_model']}_large-{m}.jpg" for v, m in views.items()},
+        out[sku] = {"photos": {v: f"{pm}_large-{m}.jpg" for v, (pm, m) in views.items()},
                     "renders": [f"qa/renders/{sku}-{v}.png" for v in views],
                     "compare_images": [f"qa/compare/{sku}-{v}-compare.jpg (전달 ZIP 에만, 공식 사진 포함)" for v in views],
                     "silhouette_xor_percent": {v: xor.get(f"{sku}-{v}") for v in views},

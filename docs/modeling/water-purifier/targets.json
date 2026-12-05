@@ -1665,7 +1665,7 @@
    "order": 9,
    "family_id": "BUILTIN-WU523",
    "candidate_group": "G10",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "builtin",
    "shape": "빌트인 싱글: 언더싱크 본체 170 x 420 x 410 + 파우셋 Ø48 x 264 x 188 1개",
    "size_wxhxd_mm": "170 x 420 x 410",

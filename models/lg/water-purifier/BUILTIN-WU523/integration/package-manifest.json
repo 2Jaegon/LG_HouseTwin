@@ -1,0 +1,223 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "BUILTIN-WU523",
+ "sku_count": 2,
+ "glb_count": 2,
+ "skus": [
+  "WU523AWB.AKOR",
+  "WU523ACB.AKOR"
+ ],
+ "outputs": {
+  "BUILTIN-WU523-body": [
+   "WU523AWB.AKOR",
+   "WU523ACB.AKOR"
+  ],
+  "BUILTIN-WU523-faucet": [
+   "WU523AWB.AKOR",
+   "WU523ACB.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WU523AWB": 90,
+   "WU523ACB": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "통과(로더 검사, 빌트인 첫 그룹: 본체 index.json + 파우셋 companions.json) — 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기에서 싱크대 아래 배치·파우셋 상판 위치",
+  "웹 조명에서 검은 뚜껑·은색 몸통이 사진처럼 보이는지",
+  "index.json·companions.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/BUILTIN-WU523-body.glb",
+   "bytes": 144192,
+   "sha256": "9f70dc84bffe45ee715b009651018f17cb4b1d9cd022ec047dc8d81e59fcea94"
+  },
+  {
+   "path": "web/BUILTIN-WU523-faucet.glb",
+   "bytes": 210516,
+   "sha256": "b3d38a5072a56a7855cf72fef3ac707bd6a441f14287c7b897be90f258d83545"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 3127,
+   "sha256": "3ff2c2e1779b92f7e7a30d5085cf180a0bd3f6c9c0c2e079a3c3336b7a0e562a"
+  },
+  {
+   "path": "metadata/WU523AWB.json",
+   "bytes": 1622,
+   "sha256": "72b76a1801d6f79300e3fae54e2b13f1f26e2df8835179ea5859c3e83330c370"
+  },
+  {
+   "path": "metadata/WU523ACB.json",
+   "bytes": 1615,
+   "sha256": "8c69af358359c368ef64b1a2029f39d4fc5146f90237f59ccb1ba1a5ceabc601"
+  },
+  {
+   "path": "metadata/installation/WU523AWB.json",
+   "bytes": 3025,
+   "sha256": "5371bc049c1420fdb56635d8c3ea1d373ed09fcc55444f6e0ff65e6223868641"
+  },
+  {
+   "path": "metadata/installation/WU523ACB.json",
+   "bytes": 3025,
+   "sha256": "405a9d2a942f8f743fb9eca64dd1aa9a753f3f516b13cb1f62bb0ae0f49df267"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 2429,
+   "sha256": "f6d140eaa8c0b27d29edac843f6d76f381c199c12c00c27481cca283e3a7ad0d"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1817,
+   "sha256": "66a2f026f4cff0f5a2c7d6f8545bfb9057f0c8fc5d3927211ea44058c84ad194"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1216,
+   "sha256": "b8d9711270eb26efc826daea01dc058fab2e38cdecb26986c0ca2d847d4cec61"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5693,
+   "sha256": "bafe747f24e8aa923683af2d857d26d19f54348f7de64827732ca19280ae9160"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 5241,
+   "sha256": "589e751938f398b14b8cee37e980fb72094d1dcaf1237ac8128969c0d3a6ee7e"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1747,
+   "sha256": "44b4d91b0f088195d728d46351121df5e2f3359955fc7de604a6903a677032f1"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 12765,
+   "sha256": "a5e6b0c7fa4a1f8981708740810852f0ef2a47f028a755a07131700af51a85a8"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 7410,
+   "sha256": "5dbd8c80b25c4a40bd30c848730ea4b054504c3421a148376770ca52460eb6f1"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 4023,
+   "sha256": "44dfe9234870f7ed9699e11162477f27eaddf2edc1ef1f3e9ac1b34e788ec50d"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2441,
+   "sha256": "afd445dcba9508212d8d2069c1aa46390792bd48a6e5ae6cb5186dae92bb427a"
+  },
+  {
+   "path": "qa/renders/WU523AWB-body_fig.png",
+   "bytes": 328360,
+   "sha256": "7f2ca1fdd960f77efd303175a9a8f1a5275e6597eed7bc9d7b45308c7204954a"
+  },
+  {
+   "path": "qa/renders/WU523AWB-oblique.png",
+   "bytes": 250805,
+   "sha256": "97bcc36bf57e1d53a5e796f8ed0f83bf9336f7681bc72726a2f0baa168404f12"
+  },
+  {
+   "path": "qa/renders/WU523AWB-side.png",
+   "bytes": 248851,
+   "sha256": "3b89724538a35db68704100c6107323b37a0515a540e9f5c5bc77344a04dbff2"
+  },
+  {
+   "path": "qa/renders/WU523AWB-front.png",
+   "bytes": 234725,
+   "sha256": "3fb5c70f6f7fb2d0c5d0ea8ae7218a50be085b26df006223e5b6a45e9e553aa7"
+  },
+  {
+   "path": "qa/renders/WU523ACB-body_fig.png",
+   "bytes": 328360,
+   "sha256": "307dd720194c28eae5f787fe70669d0b0efa626c374571a6708bf4354bd03b18"
+  },
+  {
+   "path": "qa/renders/WU523ACB-oblique.png",
+   "bytes": 257498,
+   "sha256": "5c6dcc2d56ef5dc55a27f1260d371ed057263a96620205ed02f15afd0a8268a7"
+  },
+  {
+   "path": "qa/renders/WU523ACB-side.png",
+   "bytes": 255616,
+   "sha256": "d067a6ac4c7c84ad3daf75382468dc0721b8d52c71e2425804433ac95cf96e6d"
+  },
+  {
+   "path": "qa/renders/WU523ACB-front.png",
+   "bytes": 237209,
+   "sha256": "a0a9cb36b12384c672eed979246c4f7693da51d2f6ddc0178658ed519102fb6b"
+  },
+  {
+   "path": "qa/compare/WU523ACB-body_fig-compare.jpg",
+   "bytes": 37655,
+   "sha256": "337a0616399e71dce1928869a5f1874bfb779771307f38cdd0127ff0d83479ba",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523ACB-front-compare.jpg",
+   "bytes": 22445,
+   "sha256": "95ad5bd7d7c95c05c9ef1141695c974ce859cf0d19210d1b25d4a6ece553c085",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523ACB-oblique-compare.jpg",
+   "bytes": 28848,
+   "sha256": "2e753e160170d1d47fac8a4e493219b3aa9aa795f7c362adc1cf8a494a21477e",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523ACB-side-compare.jpg",
+   "bytes": 27296,
+   "sha256": "b1c82e67db6acfe066d850c29f09a7fe5aac93ec7d408e77918914a4a588aebb",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523AWB-body_fig-compare.jpg",
+   "bytes": 37639,
+   "sha256": "8999f57816f163a53dd9a1f0caaac9addb61a5ee2850632203509108254fa48a",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523AWB-front-compare.jpg",
+   "bytes": 22012,
+   "sha256": "0bf82ec46d7f1803252e0808202cb5131dd99b67e1e79fa1b53c3fffa10987b9",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523AWB-oblique-compare.jpg",
+   "bytes": 27849,
+   "sha256": "17917f0277d95eac2870622dd74781d073c31a7ca1120a2d04d49002407c923b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU523AWB-side-compare.jpg",
+   "bytes": 26094,
+   "sha256": "92d2effb8807f04b0b40c5c95cad3cfac08071ed0125897e71ca2f6b1e801784",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-BUILTIN-WU523-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

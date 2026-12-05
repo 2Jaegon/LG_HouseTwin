@@ -22,7 +22,7 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "BUILTIN-WU523",
+  "next": "BUILTIN-DUAL-WU9X3",
   "done_groups": [
    "DESK-168",
    "LIGHTON-S",
@@ -31,7 +31,8 @@
    "WD525-MOVING",
    "ICE-WD72X",
    "STAND-SLIM-WS511",
-   "STAND-WS513"
+   "STAND-WS513",
+   "BUILTIN-WU523"
   ]
  },
  "downloads": {
@@ -285,6 +286,47 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-STAND-WS513-source-v01.zip"
+   ]
+  },
+  "BUILTIN-WU523": {
+   "version": "v01",
+   "completed_at": "2026-12-06",
+   "glbs": {
+    "BUILTIN-WU523-body.glb": {
+     "size_mm": [
+      170.0,
+      420.0,
+      410.0
+     ],
+     "bytes": 144192,
+     "variants": [
+      "WU523AWB.AKOR",
+      "WU523ACB.AKOR"
+     ]
+    },
+    "BUILTIN-WU523-faucet.glb": {
+     "size_mm": [
+      48.0,
+      264.0,
+      188.0
+     ],
+     "bytes": 210516,
+     "variants": [
+      "WU523AWB.AKOR",
+      "WU523ACB.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WU523AWB": 90,
+    "WU523ACB": 90
+   },
+   "install_tests": "통과",
+   "web_check": "통과(로더 검사, 빌트인 첫 그룹: 본체 index.json + 파우셋 companions.json) — 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-BUILTIN-WU523-source-v01.zip"
    ]
   }
  }
