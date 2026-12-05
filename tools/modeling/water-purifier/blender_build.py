@@ -7,10 +7,11 @@
   base.<이름> = {rgb, rough, metal, coat, alpha}            모든 SKU 공통
   roles.<역할>.<SKU> = {rgb, rough, ...}                     SKU 마다 다른 색 → 재질 이름 <전체 SKU>__<역할>
   parts.<컴포넌트> = "<base 이름>" 또는 "@<역할>"
-데칼 (build-config decals): [{"name", "kind" 또는 "kind_by_sku", "center": [x,y,z] mm, "size": [w,h] mm, "facing": "+z"|"+x"|"-x"}]
+데칼 (build-config decals): [{"name", "kind" 또는 "kind_by_sku", "center": [x,y,z] mm, "size": [w,h] mm, "facing": "+z"|"+x"|"-x"|"+y", 선택 "tilt_deg"(+y 만, 앞이 낮게)}]
 variant 이름 = 전체 SKU(예: WD520VHT.AKOR). 역할 재질·데칼 재질만 바뀐다.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -125,6 +126,9 @@ for dc in [d for d in F.cfg.get("decals", []) if d.get("output", OID) == OID]:
     o.scale = (w / 1000, h / 1000, 1)
     rot = {"+z": (1.5707963267948966, 0, 0), "+x": (1.5707963267948966, 0, 1.5707963267948966), "-x": (1.5707963267948966, 0, -1.5707963267948966),
            "+y": (0, 0, 0)}[dc.get("facing", "+z")]
+    if dc.get("tilt_deg"):  # +y 데칼만: 앞쪽이 낮아지게 x 축으로 기울임(기울어진 조작판 윗면)
+        assert dc.get("facing") == "+y", dc["name"]
+        rot = (math.radians(dc["tilt_deg"]), 0, 0)
     o.rotation_euler = rot
     o.location = (x / 1000, -z / 1000, y / 1000)  # spec(x, y 위, z 앞) → Blender(x, -y 앞, z 위)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)

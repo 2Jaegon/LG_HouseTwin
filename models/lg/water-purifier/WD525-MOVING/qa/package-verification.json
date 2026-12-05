@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip": {
+  "files": 22,
+  "bytes": 1313832,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-WD525-MOVING-source-v01.zip": {
+  "files": 27,
+  "bytes": 925843,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "WD525-MOVING-desk": {
+    "external_uris": [],
+    "variants": [
+     "WD525ACB.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

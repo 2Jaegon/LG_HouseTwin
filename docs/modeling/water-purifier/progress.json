@@ -22,12 +22,13 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "WD525-MOVING",
+  "next": "ICE-WD72X",
   "done_groups": [
    "DESK-168",
    "LIGHTON-S",
    "LIGHTON-CH",
-   "SLIM-WD522"
+   "SLIM-WD522",
+   "WD525-MOVING"
   ]
  },
  "downloads": {
@@ -159,6 +160,33 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-SLIM-WD522-source-v01.zip"
+   ]
+  },
+  "WD525-MOVING": {
+   "version": "v01",
+   "completed_at": "2026-12-05",
+   "glbs": {
+    "WD525-MOVING-desk.glb": {
+     "size_mm": [
+      170.0,
+      460.0,
+      550.0
+     ],
+     "bytes": 510656,
+     "variants": [
+      "WD525ACB.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WD525ACB": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-WD525-MOVING-source-v01.zip"
    ]
   }
  }

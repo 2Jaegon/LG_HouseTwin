@@ -1029,7 +1029,7 @@
    "order": 5,
    "family_id": "WD525-MOVING",
    "candidate_group": "G5",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "desk",
    "shape": "상하좌우 무빙 출수탭 170 x 419 x 550, 로테이션 트레이",
    "size_wxhxd_mm": "170 x 419 x 550",

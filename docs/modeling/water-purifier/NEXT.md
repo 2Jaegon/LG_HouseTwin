@@ -1,8 +1,8 @@
 # 정수기 다음 작업
 
-- **상태 (2026-12-05):** v01 완료 4/10 그룹 (DESK-168, LIGHTON-S, LIGHTON-CH, SLIM-WD522). 공용 파이프라인 `tools/modeling/water-purifier/`.
+- **상태 (2026-12-05):** v01 완료 5/10 그룹 (DESK-168, LIGHTON-S, LIGHTON-CH, SLIM-WD522, WD525-MOVING). 공용 파이프라인 `tools/modeling/water-purifier/`.
 - **막힌 것:** 없음 (저장 승인 받음·저장 완료 208개, Fusion MCP 연결됨).
-- **다음 그룹:** 5 `WD525-MOVING`.
+- **다음 그룹:** 6 `ICE-WD72X`.
 
 ## 이번 대상 20개 (사용자 확정 2026-12-05, 커밋 18dc3f94)
 선정 규칙·대안·경계·구매/구독 구분은 `candidates.md`. 요약: 구매 목록 카드당 SKU 1개, 빌트인 5·스탠드 2 카드 전부 + 데스크 13개(최신순 상위 5, 판매량순 상위 5, 상하좌우·음성인식·냉정 판매량순 1위).
@@ -14,7 +14,7 @@
 | 2 | LIGHTON-S | WD121MCB·WD221MCB (2) | 데스크 | 132 x 358 x 230 | **v01 완료** | 1개 `LIGHTON-S-desk.glb` 132×358×292(큐브 돌출 62 사진 추정), variant 2 (윗면 인쇄) |
 | 3 | LIGHTON-CH | WD520MH (1) | 데스크 | 132 x 363 x 425 | **v01 완료** | 1개 `LIGHTON-CH-desk.glb` 132×363×425(사양표 깊이를 큐브 포함으로 읽음), variant 1 |
 | 4 | SLIM-WD522 | WD522MH (1) | 데스크 | 132 x 363 x 451 | **v01 완료** | 1개 `SLIM-WD522-desk.glb` 132×363×451(L자 몸체·검은 조작판·물받이), variant 1 |
-| 5 | WD525-MOVING | WD525ACB (1) | 데스크 | 170 x 419 x 550 | 대기 | 1개 |
+| 5 | WD525-MOVING | WD525ACB (1) | 데스크 | 170 x 419 x 550 | **v01 완료** | GLB 1개 WD525-MOVING-desk 170×460×550 (전체 높이 460 = 설치가이드 그림, 몸체 419 = 사양표), SKU 1개 WD525ACB, 치수 편차 0, 외관 90, 웹 검사 GLB 대체(DESK-168 기준) |
 | 6 | ICE-WD72X | WD723RH·WD724RE·WD721RE (3) | 데스크 | 240 x 465 x 497 | 대기 | 2~3개(전면 판·화면별) |
 | 7 | STAND-SLIM-WS511 | WS511SH (1) | 스탠드(바닥) | 260 x 1,158 x 467 | 대기 | 1개 |
 | 8 | STAND-WS513 | WS513SH (1) | 스탠드(바닥) | 360 x 1,257 x 462 | 대기 | 1개 |
@@ -49,8 +49,8 @@ python -X utf8 -c "import json;t=json.load(open('docs/modeling/water-purifier/ta
 ## 새 그룹 만드는 법 (그룹 1 에서 확정)
 1. `models/lg/water-purifier/<FAM>/metadata/geometry-spec.json` — `outputs.<출력 id>` = {install, bbox_mm, bbox_basis, official{body_mm, with_outlet_mm, weight_kg{SKU:kg}, …}, user_parameters, estimates[{item, basis, estimated}], parts[]}.
    좌표 = 최종 GLB mm (x 오른쪽, y 위·바닥 0, z 앞+), 원점 = bbox 바닥 가운데. 부품 type: box(x,y,z 범위·r_v 세로 모서리 둥글기·fillet_top), plan(pts [x,z] + y), side(pts [z,y] + x), front(pts [x,y] + z), cyl(axis, c, r, range). op new/cut/join + target.
-2. `metadata/build-config.json` — outputs[{id, install, skus}], skus[{sku, full, color, photo_model, photo_views{front,side,top,oblique: mNN}}], materials{base, roles.<역할>.<SKU>{rgb,rough,metal,coat}, parts.<컴포넌트>: 이름|"@역할"}, decal_kinds(+ decals[{name, kind|kind_by_sku, center, size, facing}]), photos{init{view:[az,el]}, mask_threshold}, render{world,key,fill,back} (DESK-168 값 0.86/22/15/12 에서 시작), qa{dims[], floor_parts}, installation.test_base, appearance{rubric, common, by_sku, per_sku_note}, package{version, created}, texts{shared_geometry, grouping_evidence, origin, coord_note_md, color_note, install_note, decide_md, test_md, not_verified_md}. 빌트인은 companion_offset_m.
-3. `python -X utf8 tools/modeling/water-purifier/run_family.py <FAM>` (decal, fusion, reopen, blender, inspect, fit, render, compare, qa, package). contact sheet 한 장 `_local/work/<FAM>/contact-sheet.jpg` 만 보고 고친다.
+2. `metadata/build-config.json` — outputs[{id, install, skus}], skus[{sku, full, color, photo_model, photo_views{front,side,top,oblique: mNN}}], materials{base, roles.<역할>.<SKU>{rgb,rough,metal,coat}, parts.<컴포넌트>: 이름|"@역할"}, decal_kinds(+ decals[{name, kind|kind_by_sku, center, size, facing(+z|+x|-x|+y), 기울어진 윗면은 tilt_deg(+y 만, 앞이 낮게)}]), photos{init{view:[az,el]}, mask_threshold}, render{world,key,fill,back} (DESK-168 값 0.86/22/15/12 에서 시작), qa{dims[], floor_parts}, installation.test_base, appearance{rubric, common, by_sku, per_sku_note}, package{version, created}, texts{shared_geometry, grouping_evidence, origin, coord_note_md, color_note, install_note, decide_md, test_md, not_verified_md}. 빌트인은 companion_offset_m.
+3. `python -X utf8 tools/modeling/water-purifier/run_family.py <FAM>` (decal, fusion, reopen, blender, inspect, fit, render, compare, qa, package). contact sheet 한 장 `_local/work/<FAM>/contact-sheet.jpg` 만 보고 고친다. 사선 사진 XOR 이 크면 다른 사선 사진(mNN)으로 맞춰 보고 잘 맞는 것을 쓴다(WD525 는 m07 대신 m04). 사진 구도 맞추기는 r_v 상자를 둥근 모서리 점으로 본다(트랙 모양 몸체).
 4. `qa/web-check.json` 은 손으로 쓴다(브라우저 검사 그룹: `.claude/launch.json` 의 `wp-webcheck` 정적 서버 + `_local/webcheck/wp/check.html`, 나머지: 이유 + GLB 검사 요약).
 5. 재질 이름은 surface.js 패턴(`glass`, `finish`, `__case_finish`, `__door_finish`, `__trim_finish`, `__panel_`) 피하기. `__panel`(끝) 은 괜찮음.
 

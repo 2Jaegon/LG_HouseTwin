@@ -62,6 +62,15 @@ def boxes_blender(F, oid):
     for p in F.parts(oid):
         if p.get("op", "new") != "new" or p.get("no_fit"):
             continue
+        if p["type"] == "box" and p.get("r_v"):  # 둥근 세로 모서리: 상자 모서리 대신 1/4 원 점들 (트랙 모양 몸체가 커 보이지 않게)
+            (x0, x1), (y0, y1), (z0, z1) = p["x"], p["y"], p["z"]
+            r = min(p["r_v"], (x1 - x0) / 2, (z1 - z0) / 2)
+            pts = []
+            for cx, cz, a0 in ((x1 - r, z1 - r, 0), (x0 + r, z1 - r, 90), (x0 + r, z0 + r, 180), (x1 - r, z0 + r, 270)):
+                for a in np.radians(np.linspace(a0, a0 + 90, 7)):
+                    pts += [(cx + r * np.cos(a), -(cz + r * np.sin(a)), y) for y in (y0, y1)]
+            out.append(np.array(pts, float))
+            continue
         for x0, x1, y0, y1, z0, z1 in (strips(p) if p["type"] == "side" else [part_bbox(p)]):
             out.append(np.array([(x, -z, y) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], float))
     return out

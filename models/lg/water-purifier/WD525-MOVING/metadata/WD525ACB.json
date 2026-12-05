@@ -1,0 +1,49 @@
+{
+ "sku": "WD525ACB",
+ "full_code": "WD525ACB.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 정수기(상하좌우, 냉온정)",
+ "color": "카밍 베이지",
+ "function": "냉온정수기",
+ "family_id": "WD525-MOVING",
+ "install": "desk",
+ "output": "WD525-MOVING-desk",
+ "glb": "web/WD525-MOVING-desk.glb",
+ "variant_name": "WD525ACB.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 170.0,
+   "h": 419.0,
+   "d": 550.0
+  },
+  "faucet_mm": null,
+  "weight_kg": 11.6,
+  "features": {
+   "직수방식": "냉수(순간냉각), 온수(순간가열), 정수",
+   "상하좌우 무빙 출수탭": "O",
+   "로테이션 트레이": "O"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 170,
+  "h": 460,
+  "d": 550
+ },
+ "installation": {
+  "file": "metadata/installation/WD525ACB.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "무빙 출수탭·로테이션 트레이는 공식 사진 기본 위치"
+ ]
+}
