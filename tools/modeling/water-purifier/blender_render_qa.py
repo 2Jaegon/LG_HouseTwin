@@ -71,7 +71,7 @@ for sku in O["skus"]:
         if o.type == "MESH" and o.data.name in maps and vi in maps[o.data.name]:
             o.material_slots[0].material = bpy.data.materials[maps[o.data.name][vi]]
     sc = F.sku_cfg(sku)
-    for view, m in sc.get("photo_views", F.cfg["photos"]["views"]).items():
+    for view, m in sc.get("photo_views", F.cfg["photos"].get("views", {})).items():
         c = CAMS[f"{OID}|{sc['photo_model']}_{m}"]
         scene.render.resolution_x = scene.render.resolution_y = SIZE
         cam_data.type = "PERSP"

@@ -139,7 +139,7 @@ def main():
         boxes = boxes_blender(F, O["id"])
         for sku in O["skus"]:
             sc = F.sku_cfg(sku)
-            for view, m in sc.get("photo_views", PH["views"]).items():
+            for view, m in sc.get("photo_views", PH.get("views", {})).items():
                 key = f"{O['id']}|{sc['photo_model']}_{m}"
                 if key in res:
                     continue

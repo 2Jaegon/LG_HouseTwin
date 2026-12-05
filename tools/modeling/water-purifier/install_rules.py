@@ -33,7 +33,7 @@ def main():
                            "load_rule": "받침 허용 하중 숫자는 공식 자료에 없음. 앱은 허용 하중이 제품 무게보다 작으면 부적합, 값이 없으면 확인 필요로만 판정 (물 무게 제외)"}}
         if off.get("with_outlet_mm"):
             r["product_mm"]["with_outlet"] = {k: off["with_outlet_mm"][k] for k in ("h", "d")}
-            r["product_mm"]["with_outlet_source"] = off["with_outlet_mm"]["source"]
+            r["product_mm"]["with_outlet_source"] = off["with_outlet_mm"].get("source") or off["with_outlet_mm"].get("reason")
         if O["install"] == "desk":
             D = IG["desk"]
             fd = IC.get("footprint_d", {"value": off["body_mm"]["d"], "basis": "사양표 깊이(본체, 출수부 제외). 출수부는 위쪽에서 앞으로 나와 받침면에 닿지 않음"})

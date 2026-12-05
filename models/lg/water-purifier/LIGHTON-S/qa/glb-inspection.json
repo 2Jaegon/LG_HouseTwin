@@ -1,0 +1,308 @@
+{
+ "LIGHTON-S-desk": {
+  "file": "LIGHTON-S-desk.glb",
+  "bytes": 446596,
+  "sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "WD121MCB.AKOR",
+   "WD221MCB.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "wp_feet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.6104955673217773,
+     0.6104955673217773,
+     0.6104955673217773,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_body_white",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7835378050804138,
+     0.7835378050804138,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_front_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_front_beige",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7230551242828369,
+     0.672443151473999,
+     0.637596845626831,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_nozzle",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.4019777774810791,
+     0.4125426113605499,
+     0.42869049310684204,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_outlet_beige",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7605245113372803,
+     0.715693473815918,
+     0.672443151473999,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_top_121",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_top_221",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Base",
+    "primitives": [
+     {
+      "material": "wp_feet",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -63.0,
+      0,
+      -134.5
+     ],
+     "max": [
+      63.0,
+      3.5,
+      72.0
+     ]
+    }
+   },
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "wp_body_white",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -66.0,
+      3.5,
+      -146.0
+     ],
+     "max": [
+      66.0,
+      357.95,
+      83.0
+     ]
+    }
+   },
+   {
+    "name": "FrontLogo",
+    "primitives": [
+     {
+      "material": "wp_print_front_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -61.8,
+      339.4,
+      84.05
+     ],
+     "max": [
+      -31.8,
+      351.4,
+      84.05
+     ]
+    }
+   },
+   {
+    "name": "FrontPanel",
+    "primitives": [
+     {
+      "material": "wp_front_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -64.5,
+      4.0,
+      82.5
+     ],
+     "max": [
+      64.5,
+      357.45,
+      84.0
+     ]
+    }
+   },
+   {
+    "name": "Nozzle",
+    "primitives": [
+     {
+      "material": "wp_nozzle",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -6.0,
+      251.0,
+      120.0
+     ],
+     "max": [
+      6.0,
+      258.0,
+      132.0
+     ]
+    }
+   },
+   {
+    "name": "Outlet",
+    "primitives": [
+     {
+      "material": "wp_outlet_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -32.0,
+      258.0,
+      84.0
+     ],
+     "max": [
+      32.0,
+      330.0,
+      146.0
+     ]
+    }
+   },
+   {
+    "name": "TopPrint",
+    "primitives": [
+     {
+      "material": "wp_print_top_121",
+      "variant_mappings": [
+       {
+        "material": "wp_print_top_121",
+        "variants": [
+         "WD121MCB.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_top_221",
+        "variants": [
+         "WD221MCB.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -64.0,
+      358.0,
+      -144.0
+     ],
+     "max": [
+      64.0,
+      358.0,
+      82.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.066,
+    0,
+    -0.146
+   ],
+   "max": [
+    0.066,
+    0.358,
+    0.146
+   ]
+  },
+  "size_mm": {
+   "x_w": 132.0,
+   "y_h": 358.0,
+   "z_d": 292.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "WD121MCB.AKOR",
+    "WD221MCB.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "WD121MCB.AKOR": 0,
+    "WD221MCB.AKOR": 1
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "WD121MCB.AKOR": [
+     "wp_print_top_121"
+    ],
+    "WD221MCB.AKOR": [
+     "wp_print_top_221"
+    ]
+   }
+  }
+ }
+}

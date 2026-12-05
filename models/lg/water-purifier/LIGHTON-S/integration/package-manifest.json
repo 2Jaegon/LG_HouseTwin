@@ -1,0 +1,214 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "LIGHTON-S",
+ "sku_count": 2,
+ "glb_count": 1,
+ "skus": [
+  "WD121MCB.AKOR",
+  "WD221MCB.AKOR"
+ ],
+ "outputs": {
+  "LIGHTON-S-desk": [
+   "WD121MCB.AKOR",
+   "WD221MCB.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WD121MCB": 92,
+   "WD221MCB": 92
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/LIGHTON-S-desk.glb",
+   "bytes": 446596,
+   "sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2035,
+   "sha256": "c7f48ef8f1e8542d649e6ceffc92e3702b1ba60f9650b0dcb5fe68bcb78ff733"
+  },
+  {
+   "path": "metadata/WD121MCB.json",
+   "bytes": 1329,
+   "sha256": "b436d0df2ead421849b6206060e0cf880f16084f9cf714e7958f58b82509ac17"
+  },
+  {
+   "path": "metadata/WD221MCB.json",
+   "bytes": 1350,
+   "sha256": "33540120ccae9526c307e21646450c214de497a851688a41c6e485679d978826"
+  },
+  {
+   "path": "metadata/installation/WD121MCB.json",
+   "bytes": 3452,
+   "sha256": "994605b86223ee373113202ffebe48d3c4a35686830daaf6e6ebaad48c78cedd"
+  },
+  {
+   "path": "metadata/installation/WD221MCB.json",
+   "bytes": 3452,
+   "sha256": "80f85f9f0d2a49d2997bc40372845c00029483c95ca50139c8c1502b2433dbd9"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 2949,
+   "sha256": "06f06b1f866aff67333d40147a606714c4d5961eebfe07df9b3115f1464265b7"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 897,
+   "sha256": "82ca72d53381435de6a9729525886278e129b41e30f85dbabe7c02f4925cc18e"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 939,
+   "sha256": "b9aa774a22828a8785826c0b6bfd7815a278ce4db75435cebcf8447c54aff663"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4756,
+   "sha256": "93084346c2303a16d187a32dd2695d694d5a593d48bb2775d0ef4df2a97b0ee7"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 4949,
+   "sha256": "b65e38f76bb6c079a3aa0bb0cbf0623f2214ca7c655dfa8d22c451e239c3fb6f"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1615,
+   "sha256": "18302d012a5412c549615549e31649efd0f8d5e1d10a067080de3fd6e691778a"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 17454,
+   "sha256": "4282a8cb0e1579458b0516404b997cb66ae0586b250c47a0c59d294658750ecd"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 5025,
+   "sha256": "e87c312059666e2c3f6ae94114711281dc743f17fa0be6fef1de336bd6c1562e"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2061,
+   "sha256": "0680c334d745d7df614dc25730248defe7a8096c047b54d2dd295089783ea533"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 1624,
+   "sha256": "2e522f25a645547cda13815580e15c1bbcef48d3c7352e6ff4df3eb4caec2d03"
+  },
+  {
+   "path": "qa/renders/WD121MCB-front.png",
+   "bytes": 282786,
+   "sha256": "b779d795af50e4522061809da2993ec3c5b40563d13573630f5ec4cb1bede900"
+  },
+  {
+   "path": "qa/renders/WD121MCB-side.png",
+   "bytes": 360102,
+   "sha256": "b25899f4b9126db3f4bc1eb45798d9e68b556aa05fa80e3c9bb71ff1ad3cfb54"
+  },
+  {
+   "path": "qa/renders/WD121MCB-top.png",
+   "bytes": 305053,
+   "sha256": "c09ef510ffdf30d011a318e1943d42e931fefad4fe4c6bb8ff5635ef04209945"
+  },
+  {
+   "path": "qa/renders/WD121MCB-oblique.png",
+   "bytes": 329195,
+   "sha256": "09411ea11b8c67fc9578651c1d2d61da4b8285b01d4570acb2783bb350b7dc0e"
+  },
+  {
+   "path": "qa/renders/WD221MCB-front.png",
+   "bytes": 283328,
+   "sha256": "ec0b7d23005c79b870006ea891f6698b384fcc6ec470b0250837615697664aa2"
+  },
+  {
+   "path": "qa/renders/WD221MCB-side.png",
+   "bytes": 360942,
+   "sha256": "b61d8fa3aad79eb795c26b2aeb74f3569bfb86228fbd3d8438a0169d3327edca"
+  },
+  {
+   "path": "qa/renders/WD221MCB-top.png",
+   "bytes": 307998,
+   "sha256": "6d32b5fcf318ba7e3b969161f026919c6bc3b2bc02870576601c7d89a9625007"
+  },
+  {
+   "path": "qa/renders/WD221MCB-oblique.png",
+   "bytes": 329977,
+   "sha256": "2f920f6a8dbaa02a55e8fd6db615b80c5c4fb9e65f7dc1cc8e773ac07a2d48f1"
+  },
+  {
+   "path": "qa/compare/WD121MCB-front-compare.jpg",
+   "bytes": 25454,
+   "sha256": "58e78d62bc0c3e1503c3e030078f3cb1e6ff8e2444900367bf8a62b32eb5e42a",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD121MCB-oblique-compare.jpg",
+   "bytes": 30219,
+   "sha256": "8b2518258972f2eabdee5b864addd083a319957db48123d8299c98c59c422aa2",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD121MCB-side-compare.jpg",
+   "bytes": 28390,
+   "sha256": "e3539499571b7b1e94b700b1c9b20eb80fc4937a77841ec044e0caea36729a82",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD121MCB-top-compare.jpg",
+   "bytes": 27210,
+   "sha256": "041a94e39953787366ab5e779602203d83e1e4f7e8a3221a37c81facf2360bca",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD221MCB-front-compare.jpg",
+   "bytes": 25114,
+   "sha256": "7d4d8ff245f663c847a340ab8504cdc8bda8ea471cb0cafc150aea856098ccdb",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD221MCB-oblique-compare.jpg",
+   "bytes": 30442,
+   "sha256": "0d7ce37b03d38db2587ad21fc94e3e1099a8539d39023bb899e6b90772d83313",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD221MCB-side-compare.jpg",
+   "bytes": 27610,
+   "sha256": "21201e30dcea26bc5b8bb69d10fe52c810a58df8ef5d55478d933b004d051023",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD221MCB-top-compare.jpg",
+   "bytes": 27878,
+   "sha256": "1db7ce57c0c2855e7e2ce1d69434b71e98389aa24b1afd4f7c2d1a2c093bd9e3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-LIGHTON-S-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

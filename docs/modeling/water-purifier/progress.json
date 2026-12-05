@@ -22,9 +22,10 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "LIGHTON-S",
+  "next": "LIGHTON-CH",
   "done_groups": [
-   "DESK-168"
+   "DESK-168",
+   "LIGHTON-S"
   ]
  },
  "downloads": {
@@ -73,6 +74,35 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-DESK-168-source-v01.zip"
+   ]
+  },
+  "LIGHTON-S": {
+   "version": "v01",
+   "completed_at": "2026-12-05",
+   "glbs": {
+    "LIGHTON-S-desk.glb": {
+     "size_mm": [
+      132.0,
+      358.0,
+      292.0
+     ],
+     "bytes": 446596,
+     "variants": [
+      "WD121MCB.AKOR",
+      "WD221MCB.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WD121MCB": 92,
+    "WD221MCB": 92
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-LIGHTON-S-source-v01.zip"
    ]
   }
  }

@@ -585,7 +585,7 @@
    "order": 2,
    "family_id": "LIGHTON-S",
    "candidate_group": "G2",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "desk",
    "shape": "라이트온 소형(정수전용·온정) 132 x 358 x 230",
    "size_wxhxd_mm": "132 x 358 x 230",

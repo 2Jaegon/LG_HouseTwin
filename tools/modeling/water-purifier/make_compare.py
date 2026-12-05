@@ -36,7 +36,7 @@ rows, firsts = {}, []
 for O in F.outputs:
     for k, sku in enumerate(O["skus"]):
         sc = F.sku_cfg(sku)
-        for view, m in sc.get("photo_views", F.cfg["photos"]["views"]).items():
+        for view, m in sc.get("photo_views", F.cfg["photos"].get("views", {})).items():
             ph = Image.open(GAL / f"{sc['photo_model']}_large-{m}.jpg").convert("RGB").resize((S, S), Image.LANCZOS)
             rd, al = on_white(REN / f"{sku}-{view}.png")
             rd = rd.resize((S, S), Image.LANCZOS)

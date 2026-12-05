@@ -254,7 +254,7 @@ def src_files():
 
 
 TOOL_FILES = ["family.py", "run_family.py", "fusion_mcp.py", "fusion_build.py", "fusion_reopen_check.py", "make_decal.py", "blender_build.py",
-              "blender_render_qa.py", "inspect_glb.py", "fit_camera.py", "make_compare.py", "install_rules.py", "install_check.py", "qa_family.py", "package_family.py"]
+              "blender_render_qa.py", "inspect_glb.py", "fit_camera.py", "make_compare.py", "install_rules.py", "install_check.py", "qa_family.py", "package_family.py", "web_check_glb.py"]
 
 
 def manifest(compare):
