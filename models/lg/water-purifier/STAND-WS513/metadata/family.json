@@ -1,0 +1,53 @@
+{
+ "family_id": "STAND-WS513",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "stand",
+ "shared_geometry": "SKU 1개(WS513SH). 바닥 스탠드: 탑 몸체, 머리(조작부), 옆이 열린 오목부(베이지 세로 골 뒤판, 은색 출수구 블록 2개, 출수구 2개), 물받이 선반, 위가 앞으로 나온 곡선 아래 앞판, 들어간 받침대",
+ "grouping_evidence": "중형 스탠드 360×1,257×462 (사양표·설치가이드 그림). STAND-SLIM-WS511 과 같은 계열·같은 부품 생성 방식, 크기·위치는 새로 측정",
+ "outputs": [
+  {
+   "id": "STAND-WS513-stand",
+   "install": "stand",
+   "install_ko": "스탠드형(바닥)",
+   "glb": "web/STAND-WS513-stand.glb",
+   "glb_sha256": "984b20684f752cd89e6029c86f84b16c615fb508e62117db1ee51df75bafd1ce",
+   "bytes": 626320,
+   "size_mm_glb": {
+    "x_w": 360.0,
+    "y_h": 1257.0,
+    "z_d": 462.0
+   },
+   "bbox_mm": {
+    "w": 360,
+    "h": 1257,
+    "d": 462
+   },
+   "bbox_basis": "폭·높이·깊이 모두 사양표(설치가이드 그림과 같음). 깊이는 아래 앞판 위 끝(물받이 선반 앞)~뒷면",
+   "parts": {
+    "BackPanel": "wp_back_beige",
+    "Body": "wp_body_white",
+    "Faucets": "wp_faucet",
+    "FaucetWinL": "wp_print_faucet_win",
+    "FaucetWinR": "wp_print_faucet_win",
+    "HeadPrint": "wp_print_head",
+    "PanelRibs": "wp_print_ribs",
+    "Plinth": "wp_plinth",
+    "ShelfGrille": "wp_print_grille",
+    "Spouts": "wp_nozzle"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WS513SH.AKOR",
+     "sku": "WS513SH",
+     "metadata": "metadata/WS513SH.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [],
+ "origin": "원점 = bbox 바닥 가운데(받침대 밑면 y=0, x 가운데, 깊이 462 의 가운데 z=0). 뒷면 z = -231, 오목부 뒤판 z = +146.5, 머리 앞면 z = +211.5, 물받이 선반 앞 끝 z = +231 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

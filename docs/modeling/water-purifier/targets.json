@@ -1561,7 +1561,7 @@
    "order": 8,
    "family_id": "STAND-WS513",
    "candidate_group": "G8",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "stand",
    "shape": "스탠드 360 x 1,257 x 462 (바닥 설치)",
    "size_wxhxd_mm": "360 x 1,257 x 462",

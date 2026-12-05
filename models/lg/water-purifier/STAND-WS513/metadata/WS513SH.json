@@ -1,0 +1,48 @@
+{
+ "sku": "WS513SH",
+ "full_code": "WS513SH.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 정수기 (스탠드, 냉온정)",
+ "color": "에센스 화이트",
+ "function": "냉온정수기",
+ "family_id": "STAND-WS513",
+ "install": "stand",
+ "output": "STAND-WS513-stand",
+ "glb": "web/STAND-WS513-stand.glb",
+ "variant_name": "WS513SH.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 360.0,
+   "h": 1257.0,
+   "d": 462.0
+  },
+  "faucet_mm": null,
+  "weight_kg": 28.5,
+  "features": {
+   "직수방식": "정수",
+   "상하 무빙 출수구": "X"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 360,
+  "h": 1257,
+  "d": 462
+ },
+ "installation": {
+  "file": "metadata/installation/WS513SH.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "2구 출수(사양표 직수방식 '정수')"
+ ]
+}

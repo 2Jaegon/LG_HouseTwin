@@ -22,7 +22,7 @@
    "BUILTIN-WU523",
    "BUILTIN-DUAL-WU9X3"
   ],
-  "next": "STAND-WS513",
+  "next": "BUILTIN-WU523",
   "done_groups": [
    "DESK-168",
    "LIGHTON-S",
@@ -30,7 +30,8 @@
    "SLIM-WD522",
    "WD525-MOVING",
    "ICE-WD72X",
-   "STAND-SLIM-WS511"
+   "STAND-SLIM-WS511",
+   "STAND-WS513"
   ]
  },
  "downloads": {
@@ -257,6 +258,33 @@
    "zips": [
     "_local/dist/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip",
     "_local/dist/HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-source-v01.zip"
+   ]
+  },
+  "STAND-WS513": {
+   "version": "v01",
+   "completed_at": "2026-12-05",
+   "glbs": {
+    "STAND-WS513-stand.glb": {
+     "size_mm": [
+      360.0,
+      1257.0,
+      462.0
+     ],
+     "bytes": 626320,
+     "variants": [
+      "WS513SH.AKOR"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "WS513SH": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 STAND-SLIM-WS511 에서 통과, 편집기 배치는 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-WaterPurifier-STAND-WS513-web-v01.zip",
+    "_local/dist/HouseTwin-LG-WaterPurifier-STAND-WS513-source-v01.zip"
    ]
   }
  }
