@@ -13,6 +13,8 @@
 - AI를 Gemini 무료 키로 전환: 하우니·도면 읽기 기본 모델 `gemini-3.5-flash-lite`. OpenAI는 크레딧이 없어 쓰지 않음.
 - 할인은 재곤 님 실시간 방식(n8n → 구글 시트, `recommender/benefits.py`)을 기준으로, 예전 시트 저장본 할인은 `recommender/discounts.py`로 살림.
 - 구글 로그인(팝업 방식)과 관리자 계정을 서버에 설정.
+- 작업 속도: 테스트 병렬 실행이 기본(`-n auto`, 217초 → 59초), 코드 구조는 graphify 그래프부터 보기 (PR #12, AGENTS.md "빠르게 작업하기").
+- 어떤 AI 도구로 열어도 읽을 안내서 `PROJECT_GUIDE.md`와 이 문서. GEMINI.md·Cursor 규칙·Copilot 안내도 같은 곳을 가리킴.
 
 ### 2026-12-04
 - 빌트인 주방 설계: 주방 전체에서 쓸 벽 고르기, 벽 앞 가구 유지/치우기, 화면에 그린 치수 = 설치·겹침 검사 치수, 싱크볼 상판 구멍·인덕션 높이·식기세척기 다리·천장 마감 (자세한 건 [builtin-layout/PROGRESS.md](builtin-layout/PROGRESS.md)).
@@ -28,7 +30,6 @@
 
 | PR | 브랜치 | 내용 | 머지 전에 할 것 |
 |---|---|---|---|
-| #12 | `claude/test-speed` | 테스트 병렬 실행(217초 → 59초), graphify 코드 그래프를 기본 작업 방식으로. AGENTS.md·CLAUDE.md에 "빠르게 작업하기" | 최신 `jaegon` 합치고 머지 |
 | #6 | `jiyeonson-app` (Codex PC) | 이어진 벽면 전체 선택, 가구 배치 길이 통합. 웹 v176 | API 서버도 같이 바뀌어서 웹·API를 함께 배포 |
 | #8 | `claude/install-guide-conditions` (초안) | 받은 묶음 설치 설명서 조건을 판정·설치 전 확인 목록에 연결 | `jaegon`보다 200커밋 넘게 뒤라 최신을 먼저 합쳐야 함 |
 | #9 | `claude/lidar-scan-error` (초안) | 라이다 오차 조사, 길이에 따라 커지는 스캔 마진, 원본 깊이 보정(시험) | 최신 합치기, 실제 원본 깊이 캡처로 확인 |
