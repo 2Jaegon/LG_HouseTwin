@@ -55,6 +55,20 @@ def test_each_sku_reads_its_own_rule_file(sku):
     assert r["sku"] == sku and r["countertop_cutout"]["width"]["value"] == 560
 
 
+def test_bei3hrble_reads_its_own_manual_values():
+    """BEI3HRBLE은 설명서가 따로(MFL71922911): 제품 575×515×59, 타공 560×480, 식기세척기 위 20 mm.
+    다른 모델 그림에만 있던 값(조리대 아랫면 틈 5)은 빌려 오지 않는다."""
+    r = ci.rules_for("BEI3HRBLE")
+    assert r["product_envelope"]["width"]["value"] == 575 and r["product_envelope"]["depth"]["value"] == 515
+    assert r["countertop_cutout"]["width"]["value"] == 560 and r["countertop_cutout"]["depth"]["value"] == 480
+    assert r["under_space"]["with_dishwasher_below"]["value"] == 20
+    assert r["under_space"]["counter_underside_gap_min"]["value"] is None
+    low = run(setup(below="dishwasher", values={**site(), "bottom_to_below": {"mm": 15, "origin": "design"}}), sku="BEI3HRBLE")
+    assert item(low, "cooktop", "below")["verdict"] == ci.FAIL
+    rv = run(sku="BEI3HRBLE")
+    assert all(i.get("official") is None or "None" not in i["official"] for s in rv["sections"] for i in s["items"])
+
+
 def test_a_sibling_model_without_a_file_has_no_rules():
     assert ci.rules_for("BEI3ANHLOE") is None       # 이름이 비슷해도 넓혀 쓰지 않는다
     rv = ci.review("BEI3ANHLOE", None, setup(), GEOM, None)

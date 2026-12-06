@@ -1,6 +1,8 @@
 // 벽면 맞춤가구 패널의 시작 흐름: 범위 → 벽 → 가전 여러 개 → 배치안 미리보기 → 적용 (docs/builtin-layout/PROGRESS.md 2026-12-03)
 // 배치안은 서버 규칙 엔진(/assembly/plans)이 만든다. 하우니·레퍼런스·AI 없이. 카드를 누르면 미리보기만, '이 배치안 적용'을 눌러야 저장.
 // 여기는 상태 → HTML (순수 함수, node 테스트용)과 상태 바꾸기만. 서버 호출·3D는 wallrun.js가 한다.
+import { editorHtml, zoneSummaryHtml } from "./kitchenarea.js";
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export const SCOPES = [
@@ -16,19 +18,19 @@ const ROLE_KO = { tall: "냉장고장", sink: "싱크대", dishwasher: "식기�
 export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정 가전 {skus, cat}
   // walls: 주방 전체에서 직접 고른 벽 (null = 자동), clear: 치우고 계산할 스캔 가구, area: 다시 계산하는 동안에도 보여 줄 마지막 벽·가구 목록
   return { scope: null, wall_id: null, skus: [...(pre.skus || [])], cat: pre.cat || "refrigerator", q: "", plans: null, busy: false, error: null, previewId: null, requestSeq: 0,
-    walls: null, clear: [], area: null };
+    walls: null, clear: [], area: null, zone: undefined, ka: null, status: null };
 }
 
-const reset = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.requestSeq = (fs.requestSeq || 0) + 1; };
+const reset = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
 /** 범위·벽을 바꾸면 배치안만 지운다 (고른 가전은 그대로) */
 export function setScope(fs, scope) {
   if (fs.scope === scope) return false;
-  fs.scope = scope; fs.walls = null; fs.clear = []; fs.area = null; reset(fs);
+  fs.scope = scope; fs.walls = null; fs.clear = []; fs.area = null; fs.ka = null; reset(fs);
   return true;
 }
 export function setWall(fs, wid) {
   if (!fs.scope || fs.wall_id === wid) return false;
-  fs.wall_id = wid; fs.walls = null; fs.area = null; reset(fs); // 시작 벽을 바꾸면 쓸 벽은 다시 자동. 치우기로 고른 가구는 그대로
+  fs.wall_id = wid; fs.walls = null; fs.area = null; fs.ka = null; reset(fs); // 시작 벽을 바꾸면 쓸 벽은 다시 자동. 치우기로 고른 가구는 그대로
   return true;
 }
 const areaOf = (fs) => fs.plans && fs.plans.scope === "kitchen"
@@ -118,8 +120,13 @@ export function flowHtml(fs, h) {
     <div class="pfl-picked"><b>선택한 가전 ${fs.skus.length}개</b>${fs.skus.length ? `<ul>${fs.skus.map((s) => { const p = h.product(s); return `<li><span>${esc(p?.name || s)}<small>${esc(s)}${p?.color ? ` · ${esc(p.color)}` : ""}</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(p?.name || s)} 빼기">빼기</button></li>`; }).join("")}</ul>`
       : `<p class="hint-sm">장을 맞출 제품을 먼저 골라 주세요. 선택 전에는 장을 만들지 않아요.</p>`}</div></section>`;
   const ready = fs.scope && fs.wall_id && fs.skus.length;
-  const run = `<section class="pfl-step"><h4>선택한 가전에 맞는 배치안</h4><button class="primary" data-pf-run ${!ready || fs.busy ? "disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>
-    ${!ready ? `<p class="hint-sm">벽을 먼저 골라 주세요</p>` : ""}${fs.scope === "kitchen" && fs.wall_id ? areaHtml(fs, h) : ""}${plansHtml(fs, h)}</section>`;
+  // 주방 영역: 배치안을 만들기 전에 그린다 (zone === undefined 는 아직 못 읽음)
+  const room = fs.scope === "kitchen" && fs.wall_id && h.room?.();
+  const zone = !room ? "" : fs.zone === undefined
+    ? (fs.zoneError ? `<div class="ka-sum"><p class="pfl-err" role="alert">주방 영역을 읽지 못했어요: ${esc(fs.zoneError)}</p><button class="ghost small" data-ka-retry>다시 읽기</button></div>` : "")
+    : fs.ka ? editorHtml(fs.ka, room) : zoneSummaryHtml(fs.zone, fs.busy);
+  const run = `<section class="pfl-step"><h4>선택한 가전에 맞는 배치안</h4>${zone}<button class="primary" data-pf-run ${!ready || fs.busy || fs.ka ? "disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>
+    ${!ready ? `<p class="hint-sm">벽을 먼저 골라 주세요</p>` : ""}${fs.scope === "kitchen" && fs.wall_id ? areaHtml(fs, h) : ""}${fs.status ? statusHtml(fs.status, h) : ""}${plansHtml(fs, h)}</section>`;
   const choose = existing ? `<details class="pfl-catalog"${fs.skus.length ? " open" : ""}><summary>새로 놓을 가전 선택</summary>${apps}</details>` : apps;
   return `<div class="pfl">${existing}${choose}${fs.skus.length ? scope + (fs.scope ? wall + run : "") : ""}${manual}</div>`;
 }
@@ -147,7 +154,11 @@ export function plansHtml(fs, h) {
   if (!r) return "";
   const np = r.not_placed.length ? `<div class="pfl-np"><b>배치하지 않은 모델</b><ul>${r.not_placed.map((x) => `<li>${esc(h.nameOf(x.sku))} <small>${esc(x.why)}</small></li>`).join("")}</ul></div>` : "";
   const note = r.note ? `<p class="pfl-msg">${esc(r.note)}</p>` : "";
-  const ex = !r.candidates.length && r.excluded.length ? `<ul class="pfl-ex">${r.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul>` : "";
+  const exList = `<ul class="pfl-ex">${r.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul>`;
+  const oneWall = r.scope === "kitchen" && ["legacy", "review"].includes(r.source);
+  const ex = !r.excluded.length ? "" : !r.candidates.length || oneWall ? exList
+    : `<details class="pfl-part pfl-exd"><summary>뺀 형태 ${r.excluded.length}개 <small>왜 안 되는지 보기</small></summary>${exList}</details>`;
+  const draft = oneWall ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 한 면 초안</span> 주방 전체 배치안을 계산하지 못해 벽 한 면에만 놓은 초안이에요. 다른 벽·형태는 아직 보지 않았어요.</p>` : "";
   const cards = r.candidates.map((c) => cardHtml(c, fs, h, false)).join("");
   const part = r.partial.length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>일부 가전만 넣은 안 ${r.partial.length}개 <small>고른 가전이 다 들어가지 않아요</small></summary>${r.partial.map((c) => cardHtml(c, fs, h, true)).join("")}</details>` : "";
   const cp = r.clear_plans || [];
@@ -160,7 +171,7 @@ export function plansHtml(fs, h) {
     <ul class="pfl-un">${(c.blocking || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     <ol>${(c.actions || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
   const head = `<p class="pfl-count">배치안 ${r.candidates.length}개${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : r.walls_from === "picked" ? " (직접 고른 벽)" : ""}` : ""}</p>`;
-  return `${head}${np}${note}${ex}<div class="pfl-cards">${cards}</div>${clearPart}${part}${work}${adjustments}`;
+  return `${head}${draft}${np}${note}${ex}<div class="pfl-cards">${cards}</div>${clearPart}${part}${work}${adjustments}`;
 }
 
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */
@@ -168,4 +179,26 @@ export function findPlan(fs, id) {
   const r = fs.plans;
   const c = (r && [...r.candidates, ...(r.clear_plans || []), ...r.partial, ...(r.work_plans || [])].find((c) => c.id === id)) || null;
   return c && (r.work_plans || []).includes(c) ? { ...c, can_apply: false } : c;
+}
+
+const STATE_KO = {
+  shown: ["3D 표시 완료", "ok"],
+  loading: ["위치 계산 완료 · 3D 모델 불러오는 중", "check"],
+  box: ["위치 계산 완료 · 3D 모델을 못 불러와 치수 상자로 표시", "check"],
+  none: ["배치하지 못함", "no"],
+};
+/** 고른 가전마다 상태. placements = 미리보기 장면, missing = {sku: 못 놓은 까닭}, models = {sku: "ok"|"fail"|"loading"} */
+export function productStatus(skus, placements, missing = {}, models = {}) {
+  return skus.map((sku) => {
+    const placed = placements.some((p) => p.sku === sku && !p.cab);
+    if (!placed) return { sku, state: "none", why: missing[sku] || "이 배치안에 들어가지 않았어요" };
+    const m = models[sku];
+    return { sku, state: m === "ok" ? "shown" : m === "fail" ? "box" : "loading", why: null };
+  });
+}
+export function statusHtml(list, h) {
+  return `<div class="pfl-st" aria-live="polite"><p class="pfl-sub"><b>고른 가전 상태</b> <small>미리보기 기준</small></p><ul>${list.map((x) => {
+    const [label, tone] = STATE_KO[x.state];
+    return `<li class="st-${x.state}"><span>${esc(h.nameOf(x.sku))}<small>${esc(x.sku)}</small></span><span class="kit-tag ${tone}">${label}</span>${x.why ? `<small class="pfl-why">${esc(x.why)}</small>` : ""}</li>`;
+  }).join("")}</ul></div>`;
 }

@@ -113,6 +113,11 @@ class PlanMixin:
         got |= {f[1] for f in fs if f[0] == wall_id} | {f[0] for f in fs if f[1] == wall_id}
         return sorted(got), "linked"
 
+    def _kitchen_area(self, p: dict) -> list[list[list[float]]]:
+        """그린 주방 영역 다각형들 (없으면 빈 목록 = 영역 제한 없음)."""
+        return [[list(map(float, pt)) for pt in z["polygon_m"]] for z in self.list_zones(p["project_id"])
+                if z.get("purpose") == "kitchen" and len(z.get("polygon_m") or []) >= 3]
+
     def _wall_existing(self, p: dict) -> dict:
         """벽마다 이미 있는 세트의 장 개수. 배치안이 그 벽을 쓰면 바뀐다."""
         out = {}
@@ -202,6 +207,9 @@ class PlanMixin:
         specs = self._plan_specs(room, p0, scope, wall_id, apps, walls) if self._app_skus(apps) else []
         for spec in specs if clear else []:
             spec["clear_objects"] = list(clear)
+        area = self._kitchen_area(p0) if scope == "kitchen" else []
+        for spec in specs if area else []:  # 그린 주방 영역: 벽 구간 제한·영역 밖 배치 제외 (service_layouts._try_spec)
+            spec["area"] = area
         full, partial, why, failed = [], [], {}, []
         attempts = 0
 
