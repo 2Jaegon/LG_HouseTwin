@@ -1,12 +1,11 @@
 """도면 칸 읽기: 코드가 벽으로 닫힌 칸마다 잘라 보내고, AI는 그림마다 적힌 방 이름만 답한다."""
 from types import SimpleNamespace
 
+import pytest
 from core.plan_read import SpaceCell, SpaceRead, read_plan
 from plan_synth import draw_plan
 from test_plan_read_pixels import Fake as _Fake, images, rows_of
 from worker.plan_room import room_from_plan
-
-import pytest
 
 pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
 

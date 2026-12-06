@@ -22,11 +22,9 @@ def pytest_configure(config):
 
     --all, -m을 직접 주거나 테스트 파일을 골라 돌리면 그대로 둔다 (고른 파일의 느린 테스트도 돈다).
     """
-    from _pytest.config import Config
-
     if config.getoption("--all") or config.option.markexpr:
         return
-    if getattr(config, "args_source", None) != Config.ArgsSource.TESTPATHS:
+    if getattr(config, "args_source", None) != pytest.Config.ArgsSource.TESTPATHS:
         return
     config.option.markexpr = "not slow"
 
