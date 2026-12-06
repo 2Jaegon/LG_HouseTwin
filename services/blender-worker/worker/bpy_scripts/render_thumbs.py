@@ -17,6 +17,9 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_device import use_device  # noqa: E402  (.env BLENDER_DEVICE=GPU면 그래픽카드로)
+
 SIZE = 360
 SAMPLES = 48
 
@@ -27,7 +30,7 @@ def setup_scene() -> bpy.types.Scene:
     sc.render.engine = "CYCLES"
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = True
-    sc.cycles.device = "CPU"
+    use_device(sc)
     sc.render.film_transparent = True
     sc.render.resolution_x = sc.render.resolution_y = SIZE
     sc.render.image_settings.file_format = "WEBP"
