@@ -1,0 +1,31 @@
+{
+  "_note": "제품 종류별로 연결해야 하는 설비(전원·급수·배수)와, 그 필수 항목 목록이 공식 자료로 다 정해졌는지(complete). complete가 false면 화면에 비율을 만들지 않고 '공식 기준 추가 확인 필요'로 보여 준다. 수치(차단기 용량, 호스 길이)는 공식 자료에 있을 때만 넣고 없으면 null. 근거는 docs/specs/utility-pins.md '종류별 필요한 연결'.",
+  "categories": {
+    "air_purifier": {"needs": ["power"], "complete": true, "basis": "플러그형 제품: 콘센트 위치와 전원 조건 두 가지만 본다"},
+    "humidifier": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "dehumidifier": {"needs": ["power"], "complete": true, "basis": "플러그형 제품 (물통형 기준, 연속 배수는 따로 보지 않는다)"},
+    "tv": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "portable_tv": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "microwave": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "wine_cellar": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "plant_grower": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "shoe_care": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "massage_chair": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "vacuum": {"needs": ["power"], "complete": true, "basis": "충전 거치대 콘센트"},
+    "styler": {"needs": ["power"], "complete": true, "basis": "물통형이라 급배수 연결 없음, 콘센트만"},
+    "refrigerator": {"needs": ["power"], "complete": true, "basis": "플러그형 제품 (얼음정수기 모델은 급수도 본다)"},
+    "kimchi_refrigerator": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "freezer": {"needs": ["power"], "complete": true, "basis": "플러그형 제품"},
+    "oven": {"needs": ["power"], "complete": false, "missing": ["전용 회로·차단기 용량 공식 값"]},
+    "cooktop": {"needs": ["power"], "complete": false, "missing": ["차단기 용량·전용 회로 공식 값 (설명서에 수치 없음)", "콘센트 위치 공식 값"]},
+    "dishwasher": {"needs": ["power", "water", "drain"], "hose": true, "complete": false,
+                   "missing": ["모델별 급수·배수 호스 길이 공식 값", "배수 높이 공식 값"]},
+    "washer": {"needs": ["power", "water", "drain"], "complete": false, "missing": ["모델별 급수·배수 호스 길이 공식 값"]},
+    "wash_tower": {"needs": ["power", "water", "drain"], "complete": false, "missing": ["모델별 급수·배수 호스 길이·전용 회로 공식 값"]},
+    "washer_dryer": {"needs": ["power", "water", "drain"], "complete": false, "missing": ["모델별 급수·배수 호스 길이 공식 값"]},
+    "dryer": {"needs": ["power"], "complete": false, "missing": ["배수 연결 필요 여부(모델별) 공식 값"]},
+    "water_purifier": {"needs": ["power", "water"], "complete": false, "missing": ["모델별 급수 연결·배수 필요 여부 공식 값"]},
+    "air_conditioner": {"needs": ["power"], "complete": false, "missing": ["실외기 배관·전용 회로 조건 (이번 범위 밖)"]}
+  },
+  "water_name_words": ["얼음정수기", "정수기"]
+}

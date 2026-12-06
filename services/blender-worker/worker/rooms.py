@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import math
 
-from .outline import MIN_AREA, TOL, _area
+from .outline import MIN_AREA, TOL, _area, crossings
 
 PROBE_M = 0.2  # 떠 있는 벽: 면에서 이만큼 앞이 어느 방인지 본다
 
@@ -33,6 +33,8 @@ def _graph(walls, tol):
         return len(nodes) - 1
 
     ends = [(nid(w.start), nid(w.end)) for w in walls]
+    for p in crossings(walls):
+        nid(p)
     edges: dict[tuple[int, int], int] = {}  # (작은 번호, 큰 번호) → 벽 번호
     for wi, (a, b) in enumerate(ends):
         if a == b:
@@ -151,17 +153,30 @@ def find_rooms(walls, tol: float = TOL):
     return rooms, sides
 
 
-def name_rooms(rooms, things):
-    """방 이름을 안에 있는 것으로 붙인다. things = [(종류, (x, y))]. 단서가 없으면 가장 큰 방이 거실, 나머지는 방."""
+ORDER = ["거실", "주방", "침실", "욕실", "방"]  # 방 고르는 목록에서 보기 좋은 차례 (이 말이 들어간 이름끼리)
+
+
+def _rank(name: str) -> int:
+    return next((i for i, k in enumerate(ORDER) if k in name), len(ORDER))
+
+
+def name_rooms(rooms, things, labels=()):
+    """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ·로 잇는다),
+    없으면 안에 있는 것(things = [(종류, (x, y))])으로 정한다. 단서가 없으면 가장 큰 방이 거실, 나머지는 방.
+    도면 이름이 하나라도 있으면 이름 없는 방을 거실로 짐작하지 않는다 (도면 글자가 더 정확하다)."""
     got: dict[str, str] = {}
     for r in rooms:
+        texts = [lb.text.strip() for lb in labels if lb.text.strip() and _inside(lb.at, r["polygon"])]
+        if texts:
+            got[r["room_id"]] = "·".join(dict.fromkeys(texts))
+            continue
         cats = {c for c, p in things if _inside(p, r["polygon"])}
         for name, keys in CLUES:
             if cats & keys:
                 got[r["room_id"]] = name
                 break
     rest = sorted((r for r in rooms if r["room_id"] not in got), key=lambda r: -r["area_m2"])
-    if rest and "거실" not in got.values():
+    if rest and not labels and "거실" not in got.values():
         got[rest.pop(0)["room_id"]] = "거실" if len(rooms) > 1 else "방"
     for r in rest:
         got[r["room_id"]] = "방"
@@ -176,5 +191,4 @@ def name_rooms(rooms, things):
             seen[n] = seen.get(n, 0) + 1
             n = f"{n} {seen[n]}"
         out.append({**r, "name": n})
-    order = ["거실", "주방", "침실", "욕실", "방"]
-    return sorted(out, key=lambda r: (order.index(got[r["room_id"]]), r["name"]))  # 고를 때 보기 좋은 차례
+    return sorted(out, key=lambda r: (_rank(got[r["room_id"]]), r["name"]))  # 고를 때 보기 좋은 차례

@@ -38,6 +38,17 @@
 
 테스트: `tests/unit/test_converter_real.py`, `tests/integration/test_api_flow.py::test_real_ugscan_upload_builds_scene`
 
+## 스캔만으로 3D (2026-12-04)
+도면 없이 스캔만 올려도 집 모양·방 이름·물건이 스캔대로 나오게 했다.
+
+- 방 이름: `Section_grp/<라벨><번호>`(livingRoom0, bedroom1 …)의 이동값이 구역 가운데다. 거실·침실·욕실·주방·식당으로 바꿔
+  room.json `labels`에 넣는다(도면 방 이름과 같은 자리). unidentified는 이름을 붙이지 않는다. 이 강의실 스캔은 unidentified 하나뿐이라 그대로 "방".
+- 바닥: `Floor_grp/Floor0`은 바닥 다각형을 아래로 0.16 m 뽑은 메시다. 윗면 테두리를 room.json `floor`로 옮기고,
+  벽으로 바닥을 못 닫을 때(벽이 다 안 잡힌 트인 공간) 바닥이 이 모양을 따른다. 이 스캔은 8꼭짓점.
+- 물건: RoomPlan 16종 중 회색 상자로만 나오던 10종(냉장고·레인지·오븐·식기세척기·세탁기·TV·변기·욕조·벽난로·계단)
+  모양을 `build_furniture.py`로 만들었다. 제품 정보 없는 일반 모양이고 로고·글자는 없다. 크기는 스캔 상자에 맞춰 늘어난다.
+  `tests/unit/test_scan_furniture_models.py`가 16종 모두 모델이 있는지 본다.
+
 ## inspect_usdz 출력
 ```
 # data/samples/ugscan_2026-11-18.usdz

@@ -62,9 +62,11 @@ let authState = (() => { try { const a = JSON.parse(localStorage.getItem(AUTH_KE
 export const currentUser = () => authState?.user || null;
 export const authToken = () => authState?.token || null;
 export function setAuth(token, user) {
+  // 로그아웃하면 이 브라우저에 남은 '최근에 만든 집'·마지막 집 기억도 지운다 (같은 PC를 여럿이 쓴다)
+  if (!token && authState) { try { localHomes().forEach((h) => localStorage.removeItem(THUMB_KEY(h.pid))); } catch { /* 괜찮다 */ } writeStore(HOMES_KEY, null); writeStore(HOME_KEY, null); }
   authState = token ? { token, user } : null;
   try { authState ? localStorage.setItem(AUTH_KEY, JSON.stringify(authState)) : localStorage.removeItem(AUTH_KEY); } catch { /* 저장 못 해도 이번 창에선 로그인 유지 */ }
-  authListeners.forEach((f) => f(currentUser()));
+  [...authListeners].forEach((f) => f(currentUser())); // 사본으로: 듣는 쪽이 새로 그리며 다시 등록해도 끝없이 돌지 않게
 }
 export const onAuth = (f) => { authListeners.add(f); return () => authListeners.delete(f); };
 
@@ -72,6 +74,9 @@ export async function api(path, opt = {}) {
   const headers = { ...(opt.body && !(opt.body instanceof FormData) ? { "content-type": "application/json" } : {}), ...(opt.headers || {}) };
   const tok = authToken();
   if (tok && path.startsWith("/api/")) headers.authorization = `Bearer ${tok}`;
+  // 집을 바꾸는 요청은 그 집 링크를 가진 사람만 (서버 api/gate.py): 아는 링크 토큰을 같이 보낸다
+  const share = path.match(/^\/api\/projects\/([^/?]+)\//);
+  if (share && !headers["x-share-token"]) { const t = shareTokenFor(share[1]); if (t) headers["x-share-token"] = t; }
   const r = await fetch(apiUrl(path), { ...opt, headers });
   // 토큰이 만료됐거나 계정이 정지되면 로그아웃 상태로 돌린다
   if (r.status === 401 && tok && authToken() === tok) setAuth(null);
@@ -115,6 +120,13 @@ export const rememberHome = (pid, token) => {
   all.slice(HOMES_MAX).forEach((h) => { try { localStorage.removeItem(`lgb.thumb.${h.pid}`); } catch { /* 괜찮다 */ } });
   writeStore(HOMES_KEY, all.slice(0, HOMES_MAX));
 };
+/** 이 집의 고객 링크 토큰: 지금 주소의 ?t=, 아니면 이 브라우저가 기억하는 집 */
+export function shareTokenFor(pid) {
+  const [hp, q] = location.hash.slice(1).split("?");
+  if (hp.split("/").filter(Boolean)[1] === pid) { const t = new URLSearchParams(q || "").get("t"); if (t) return t; }
+  const last = lastHome();
+  return (last?.pid === pid && last.token) || localHomes().find((h) => h.pid === pid)?.token || "";
+}
 export const forgetHome = (pid) => {
   if (!pid || lastHome()?.pid === pid) writeStore(HOME_KEY, null);
   if (pid) writeStore(HOMES_KEY, localHomes().filter((h) => h.pid !== pid));

@@ -16,14 +16,45 @@
 
 방화벽: 22(내 IP만), 80, 443. 8000은 열지 않는다 (Caddy만 안에서 부른다).
 
-처음 한 번:
+코드는 팀 저장소 [2Jaegon/LG_HouseTwin](https://github.com/2Jaegon/LG_HouseTwin)의 `jiye` 브랜치에서 받는다. 비공개 저장소라 서버에 읽기 전용 deploy key를 하나 둔다.
+
+### deploy key (서버마다 한 번)
+
+서버에서:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/jiye-1111/lg-ax-builtin/main/deploy/setup-server.sh -o s.sh
-bash s.sh api-housetwin.13-238-79-150.sslip.io https://housetwin.pages.dev
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C housetwin-server
+cat ~/.ssh/id_ed25519.pub
 ```
 
-`setup-server.sh`가 하는 일: git·Caddy·uv 설치 → `~/apps/lg-ax-builtin`에 clone → `uv sync` → `.env` 생성(chmod 600) → systemd `lgb-api` 등록 → `/etc/caddy/Caddyfile` 적용.
+나온 공개 키 한 줄을 팀 저장소 Settings → Deploy keys → Add deploy key에 넣는다. **Allow write access는 끈다** (읽기만). 저장소 관리자 PC에서는 `gh repo deploy-key add key.pub -R 2Jaegon/LG_HouseTwin -t housetwin-server`로도 된다. 개인 키는 서버 밖으로 꺼내지 않는다.
+
+### 처음 한 번
+
+```bash
+ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+git clone -b jiye git@github.com:2Jaegon/LG_HouseTwin.git ~/apps/lg-ax-builtin
+bash ~/apps/lg-ax-builtin/deploy/setup-server.sh api-housetwin.13-238-79-150.sslip.io https://housetwin.pages.dev
+```
+
+폴더 이름 `lg-ax-builtin`은 systemd 서비스에 걸려 있어서 저장소를 옮긴 뒤에도 그대로 쓴다.
+
+`setup-server.sh`가 하는 일: git·Caddy·uv 설치 → `~/apps/lg-ax-builtin`에 팀 저장소 `jiye` 받기 → `uv sync` → `.env` 생성(chmod 600) → systemd `lgb-api` 등록 → `/etc/caddy/Caddyfile` 적용.
+
+### 예전 저장소에서 옮기기 (2026-12-06, 이미 돌던 서버에서 한 번만)
+
+예전에는 jiye-1111/lg-ax-builtin `main`에서 받았다. deploy key를 등록한 뒤:
+
+```bash
+cd ~/apps/lg-ax-builtin
+ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+git remote set-url origin git@github.com:2Jaegon/LG_HouseTwin.git
+git fetch origin jiye
+git checkout -B jiye origin/jiye
+bash deploy/update-server.sh
+```
+
+`.env`, `storage/`는 git에 없어서 그대로 남는다.
 
 서버 `.env`에서 배포용으로 바뀌는 값:
 
@@ -37,7 +68,7 @@ bash s.sh api-housetwin.13-238-79-150.sslip.io https://housetwin.pages.dev
 
 MCP HTTP는 서버에서 열지 않는다.
 
-코드를 고친 뒤 반영:
+코드를 고친 뒤 반영 (팀 저장소 `jiye` 최신을 받는다. 다른 브랜치를 올려 보려면 `BRANCH=<브랜치>`):
 
 ```bash
 bash ~/apps/lg-ax-builtin/deploy/update-server.sh
@@ -72,12 +103,15 @@ BLENDER_SAMPLES=16
 
 ## 2. 웹 (Cloudflare Pages)
 
-GitHub 연결로 만들었고, main에 push하면 자동 배포된다.
+GitHub 연결로 만들었고, 팀 저장소 `jiye`에 머지하면 자동 배포된다.
+Pages는 한번 연결한 저장소를 바꿀 수 없어서, 저장소를 옮길 때는 프로젝트를 지우고 같은 이름으로 다시 만든다.
+팀 저장소가 2Jaegon 개인 계정 것이라 Cloudflare의 GitHub 연결은 2Jaegon 계정으로 한다.
 
 | 설정 | 값 |
 |---|---|
 | 프로젝트 이름 | `housetwin` |
-| Production branch | `main` |
+| 저장소 | `2Jaegon/LG_HouseTwin` |
+| Production branch | `jiye` |
 | Framework preset | 없음(None) |
 | Root directory | (비움, 저장소 루트) |
 | Build command | `bash deploy/pages-build.sh` |
@@ -86,29 +120,22 @@ GitHub 연결로 만들었고, main에 push하면 자동 배포된다.
 
 `pages-build.sh`는 `API_BASE`를 `apps/web/config.js`에 적기만 한다. 환경변수를 바꾸면 다시 배포해야 적용된다.
 
-## 3. Google 로그인(OAuth) 준비
+## 3. Google 로그인
 
-아직 로그인 기능은 없다. 나중에 붙일 때 Google Cloud 콘솔에 넣을 값:
+로그인 창의 "Google 계정으로 계속하기" 버튼. 웹이 구글 버튼(Google Identity Services)으로 ID 토큰을 받고,
+API가 구글 tokeninfo로 확인한 뒤 우리 토큰을 내준다. 리디렉션·클라이언트 보안 비밀은 쓰지 않는다.
 
-**OAuth 동의 화면 (Google 인증 플랫폼 → 브랜딩)**
+**Google Cloud 콘솔 (Google 인증 플랫폼)**
 
 | 항목 | 값 |
 |---|---|
 | 앱 이름 | LG HouseTwin |
-| 앱 홈페이지 | https://housetwin.pages.dev |
-| 승인된 도메인 | `housetwin.pages.dev`, `13-238-79-150.sslip.io` |
-| 범위 | `openid`, `email`, `profile` |
-| 게시 상태 | 테스트 (테스트 사용자에 팀원 Gmail 추가) |
-
-**OAuth 클라이언트 ID (클라이언트 → 웹 애플리케이션)**
-
-| 항목 | 값 |
-|---|---|
+| 범위 | `openid`, `email`, `profile` (기본 범위라 구글 심사 없음) |
+| 클라이언트 | 웹 애플리케이션 |
 | 승인된 자바스크립트 원본 | `https://housetwin.pages.dev`, `http://localhost:8010` |
-| 승인된 리디렉션 URI | `https://api-housetwin.13-238-79-150.sslip.io/api/auth/google/callback`, `http://localhost:8010/api/auth/google/callback` |
+| 리디렉션 URI | 없음 (팝업 방식) |
 
-- 로그인 처리는 API 서버가 한다(코드 교환은 서버에서). 그래서 리디렉션 URI는 api 주소다.
-- 클라이언트 보안 비밀은 서버 `.env`(`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`)에만 둔다. 웹 코드나 GitHub에 올리지 않는다.
-- 웹(pages.dev)과 API(sslip.io)는 서로 다른 사이트다. 로그인 쿠키를 쓰면 `SameSite=None; Secure`가 필요하고, 브라우저가 제3자 쿠키를 막을 수 있으니 토큰을 응답 본문으로 받아 `Authorization` 헤더로 보내는 쪽이 안전하다(CORS에 이미 허용돼 있음).
-- 테스트 상태에서는 등록한 테스트 사용자(최대 100명)만 로그인된다. 정식 게시(누구나 로그인)하려면 개인정보처리방침과 도메인 소유 확인이 필요해서, 그때는 우리 도메인을 사서 옮긴다.
+- 서버 `.env`에 `GOOGLE_CLIENT_ID=...apps.googleusercontent.com` 한 줄만 넣고 `lgb-api`를 다시 시작한다. 비우면 웹에 구글 버튼이 안 뜬다.
+- 클라이언트 ID는 공개값이라 웹이 `GET /api/auth/google/config`로 받아 간다. 그래도 저장소에는 적지 않는다.
+- 웹 주소를 새로 쓰면(다른 도메인, 다른 포트) 콘솔의 자바스크립트 원본에 먼저 넣어야 버튼이 뜬다.
 - 이 OAuth는 고객이 Google 계정으로 로그인하는 용도다. 서버가 팀원 구독 계정으로 LLM을 부르는 데 쓰지 않는다(기획 §7).

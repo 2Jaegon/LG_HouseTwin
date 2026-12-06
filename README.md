@@ -6,6 +6,7 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스 — LG전자 AX 
 Claude(Code·앱)와 Codex에서 같은 MCP 서버로 대화하며 디자인합니다.
 
 - 기획: [기획.md](기획.md) · 구현 계획: [plan.md](plan.md) · 스펙: [docs/specs](docs/specs/README.md) · 규칙: [CLAUDE.md](CLAUDE.md)
+- 저장소: 팀 저장소 2Jaegon/LG_HouseTwin의 `jiye` 브랜치가 앱 코드 기준이다 (2026-12-06에 jiye-1111/lg-ax-builtin에서 옮김). 작업 방법은 [docs/two-pc.md](docs/two-pc.md)
 
 ## 빠른 시작 (Windows / macOS 공통)
 ```bash

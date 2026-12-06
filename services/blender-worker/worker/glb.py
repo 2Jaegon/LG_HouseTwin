@@ -14,7 +14,7 @@ from typing import Iterable
 from core.models import Room
 from core.store import atomic_write_bytes
 
-from .outline import floor_outline, is_rectangle
+from .outline import floor_outline
 
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
@@ -44,17 +44,41 @@ def _quat_y(yaw: float) -> list[float]:
     return [0.0, math.sin(-yaw / 2), 0.0, math.cos(-yaw / 2)]
 
 
+SCAN_FLOOR_SHARE = 0.8  # 스캔 바닥 넓이가 벽 모양 바닥의 이만큼은 돼야 스캔 바닥을 쓴다 (방 하나만 잡힌 바닥으로 집이 비지 않게)
+
+
+def _area(r) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, list(r[1:]) + [r[0]]))) / 2
+
+
+def _square_box(r) -> bool:
+    """축에 맞춘 네모: 바닥 상자 그대로 깔아도 되는 모양 (모서리 넷. 기둥 자리처럼 작게 들어간 곳이 있으면 아니다)"""
+    return len(r) == 4 and all(abs(a[0] - b[0]) < 1e-3 or abs(a[1] - b[1]) < 1e-3 for a, b in zip(r, list(r[1:]) + [r[0]]))
+
+
+def floor_rings(room: Room) -> list[list[tuple[float, float]]]:
+    """바닥이 따라갈 모양들. 스캔 바닥이 있으면 그것이 정답이다 (벽 가운데 선을 이으면 벽 끝이 어긋난 곳에서
+    모서리가 비틀어진다). 방마다 바닥이 따로면 모두. 다만 스캔 바닥이 벽이 닫는 집보다 훨씬 작으면 벽 모양을 쓴다."""
+    scan = [[tuple(p) for p in r] for r in (room.floors or ([room.floor] if room.floor else [])) if len(r) >= 3]
+    walls = floor_outline(room.walls)
+    if scan and (walls is None or sum(_area(r) for r in scan) >= SCAN_FLOOR_SHARE * _area(walls)):
+        return scan
+    return [walls] if walls else []
+
+
 def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
     state = state or {}
     colors = {**DEFAULT_COLORS, **(state.get("materials") or {})}
     boxes: list[dict] = []
-    xs = [p[0] for w in room.walls for p in (w.start, w.end)] or [0]
-    zs = [p[1] for w in room.walls for p in (w.start, w.end)] or [0]
+    rings = floor_rings(room)
+    pts = [p for r in rings for p in r] or [p for w in room.walls for p in (w.start, w.end)] or [(0, 0)]
+    xs, zs = [p[0] for p in pts], [p[1] for p in pts]
     boxes.append({"name": "floor", "kind": "floor", "center": [(min(xs) + max(xs)) / 2, -0.01, (min(zs) + max(zs)) / 2],
                   "size": [max(xs) - min(xs), 0.02, max(zs) - min(zs)], "yaw": 0.0, "color": colors["floor"]})
-    outline = floor_outline(room.walls)
-    if outline and not is_rectangle(outline):  # 꺾인 집: 상자는 그대로 두고 바닥이 따라갈 선을 같이 준다
-        boxes[0]["outline"] = [[round(x, 3), round(z, 3)] for x, z in outline]
+    if rings and not (len(rings) == 1 and _square_box(rings[0])):  # 상자는 그대로 두고 바닥이 따라갈 선을 같이 준다
+        boxes[0]["outline"] = [[round(x, 3), round(z, 3)] for x, z in rings[0]]
+        if len(rings) > 1:
+            boxes[0]["outlines"] = [[[round(x, 3), round(z, 3)] for x, z in r] for r in rings]
     for w in room.walls:
         dx, dz = w.end[0] - w.start[0], w.end[1] - w.start[1]
         L = math.hypot(dx, dz)
@@ -73,7 +97,8 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         cx, cz = w.start[0] + dx / L * u, w.start[1] + dz / L * u
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
-                      "color": colors.get(o.type, colors["opening"])})
+                      "color": colors.get(o.type, colors["opening"]),
+                      **({"extras": {"hinge": o.hinge, "swing": o.swing}} if o.hinge and o.swing else {})})
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
@@ -145,7 +170,7 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
         nodes.append({"name": b["name"], "mesh": len(meshes) - 1, "translation": [float(c) for c in b["center"]],
                       "rotation": _quat_y(b["yaw"]), "scale": [max(float(s), 1e-4) for s in b["size"]],
                       "extras": {"kind": b["kind"], **({"category": b["category"]} if b.get("category") else {}),
-                                 **({"outline": b["outline"]} if b.get("outline") else {})}})
+                                 **{k: b[k] for k in ("outline", "outlines") if b.get(k)}, **b.get("extras", {})}})
     gltf = {
         "asset": {"version": "2.0", "generator": "lg-ax-builtin glb fallback"},
         "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,

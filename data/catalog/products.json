@@ -300,6 +300,65 @@
       "demo_only": false
     },
     {
+      "sku": "P606GBB092",
+      "name": "LG 디오스 AI 오브제컬렉션 STEM 얼음정수 냉장고 Fit & Max (컨버터블 드로어)",
+      "category": "refrigerator",
+      "zone_fit": [
+        "kitchen"
+      ],
+      "install_type": "built_in_look",
+      "product_dims_mm": {
+        "w": 914,
+        "h": 1863,
+        "d": 709
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "제품 크기 (WxHxD, mm) 914 x 1,863 x 709: 제품 페이지 스펙 표",
+        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+      ],
+      "options": {
+        "kind": "상냉장/하냉동",
+        "doors": "4도어",
+        "door_material": "글라스",
+        "capacity_l": 579
+      },
+      "cmf_options": [
+        {
+          "color": "오브제컬렉션 베이지",
+          "material": "글라스",
+          "finish": null,
+          "hex_approx": "#EBE7E4"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/refrigerators/p606gbb092",
+      "source_checked_at": "2026-12-03",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 5400000,
+      "price_checked_at": "2026-12-03",
+      "energy_grade": 2,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-03",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
       "sku": "Z386GBB281",
       "name": "LG 디오스 AI 오브제컬렉션 김치톡톡 Fit & Max (386L)",
       "category": "kimchi_refrigerator",
@@ -3138,9 +3197,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/s834mee111",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 1790000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 1890000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -3197,9 +3256,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/t873mee111",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 2290000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 2400000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -3315,9 +3374,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/q405mee133",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 980000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 3,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -3374,9 +3433,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/s836mee022",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 1440000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 1500000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 2,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -3492,12 +3551,71 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/t876mee1h1",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 2490000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 2480000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "T876MQQ1H1",
+      "name": "LG 디오스 AI 오브제컬렉션 냉장고 (매직스페이스)",
+      "category": "refrigerator",
+      "zone_fit": [
+        "kitchen"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 914,
+        "h": 1787,
+        "d": 918
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "제품 크기 (WxHxD, mm) 914 x 1,787 x 918: 제품 페이지 스펙 표",
+        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+      ],
+      "options": {
+        "kind": "상냉장/하냉동",
+        "doors": "4도어",
+        "door_material": "메탈",
+        "capacity_l": 870
+      },
+      "cmf_options": [
+        {
+          "color": "오브제컬렉션 에센스화이트",
+          "material": "메탈",
+          "finish": null,
+          "hex_approx": "#F1F3F4"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/refrigerators/t876mqq1h1",
+      "source_checked_at": "2026-12-03",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 2500000,
+      "price_checked_at": "2026-12-03",
+      "energy_grade": 1,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-03",
       "model_3d": null,
       "demo_only": false
     },
@@ -3610,9 +3728,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/s836mds002",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 1310000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 1360000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 2,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -4141,9 +4259,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/m876gbb231",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 4550000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -4259,9 +4377,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/h876gbb111",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 3400000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -4436,9 +4554,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/t876mee012",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 2020000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 2,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -4495,9 +4613,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/h876gbb011",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 3200000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 2790000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -5321,9 +5439,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/q405mee131",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 1190000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -6968,12 +7086,69 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/a202s",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 650000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 670000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": null,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "A202W",
+      "name": "LG 냉동고",
+      "category": "freezer",
+      "zone_fit": [
+        "kitchen"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 600,
+        "h": 1383,
+        "d": 629
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "제품 크기 (WxHxD, mm) 600 x 1,383 x 629 mm: 제품 페이지 스펙 표",
+        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+      ],
+      "options": {
+        "kind": "일반형",
+        "capacity_l": 200
+      },
+      "cmf_options": [
+        {
+          "color": "슈퍼화이트",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#E6E8EA"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/refrigerators/a202w",
+      "source_checked_at": "2026-12-03",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 590000,
+      "price_checked_at": "2026-12-03",
+      "energy_grade": null,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-03",
       "model_3d": null,
       "demo_only": false
     },
@@ -7903,9 +8078,9 @@
       "source_url": "https://www.lge.co.kr/product/refrigerators/m876gbb582",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 5200000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 2,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -12376,9 +12551,9 @@
       "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z490mpsf11",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 1990000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 1980000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -12493,9 +12668,9 @@
       "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/k225mb131",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 1310000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -12551,9 +12726,9 @@
       "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/k220s111",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 920000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 880000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -13256,9 +13431,9 @@
       "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z135mee123",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 760000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 3,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -13314,9 +13489,9 @@
       "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/z225mee151",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
-      "price_krw": 1360000,
-      "price_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 1280000,
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -13430,9 +13605,9 @@
       "source_url": "https://www.lge.co.kr/product/kimchi-refrigerators/k135lw123",
       "source_checked_at": "2026-11-20",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 660000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 3,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -21282,11 +21457,11 @@
         }
       ],
       "source_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
-      "source_checked_at": "2026-11-20",
+      "source_checked_at": "2026-12-03",
       "sale_status": "ACTIVE",
-      "sale_checked_at": "2026-11-20",
+      "sale_checked_at": "2026-12-03",
       "price_krw": 1900000,
-      "price_checked_at": "2026-11-20",
+      "price_checked_at": "2026-12-03",
       "energy_grade": 1,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
@@ -64572,6 +64747,64 @@
       "energy_grade": null,
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
+      "model_3d": null,
+      "demo_only": false
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "name": "LG 디오스 오브제컬렉션 광파오븐",
+      "category": "oven",
+      "zone_fit": [
+        "kitchen"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 527,
+        "h": 394,
+        "d": 480
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": null,
+        "top": null,
+        "back": null
+      },
+      "door_swing_mm": null,
+      "cutout_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "spec_notes": [
+        "제품 크기 (WXHXD,mm) 527 x 394 x 480: 제품 페이지 스펙 표",
+        "설치 공간·이격은 이 모델 자료에서 확인하지 못해 null"
+      ],
+      "options": {
+        "kind": "광파오븐",
+        "door_type": "상하도어",
+        "capacity_l": 32
+      },
+      "cmf_options": [
+        {
+          "color": "카밍 핑크",
+          "material": null,
+          "finish": null,
+          "hex_approx": "#E8C4BE"
+        }
+      ],
+      "source_url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32pwso",
+      "source_checked_at": "2026-12-03",
+      "sale_status": "ACTIVE",
+      "sale_checked_at": "2026-12-03",
+      "price_krw": 689000,
+      "price_checked_at": "2026-12-03",
+      "energy_grade": null,
+      "energy_parts": {},
+      "energy_checked_at": "2026-12-03",
       "model_3d": null,
       "demo_only": false
     },
