@@ -8,7 +8,7 @@ import math
 
 from PIL import Image, ImageDraw
 
-from worker.plan_doors import closet_back, ink_mask
+from worker.plan_doors import closet_back, closet_leaves, ink_mask
 from worker.plan_pixels import PxWall
 from worker.plan_room import PlanOpening, PlanRead, PlanSpace, PlanSymbol, PlanWall, room_from_plan
 
@@ -51,6 +51,14 @@ def test_many_panes_with_a_deep_room_behind_is_still_a_window():
     assert closet_back(ink, walls[0], 80, 170, walls, MMPX) is None
 
 
+
+def test_closet_door_count_is_read_from_the_divider_lines():
+    # 집도면 오른쪽 침실 붙박이장은 문 8짝(두 짝씩 넷). 짝 수 = 구분선 + 1
+    for panels in (8, 5):
+        ink, walls = _wall_with_gap(panels=panels, back_px=900 / MMPX)
+        assert closet_leaves(ink, walls[0], 80, 170) == panels
+
+
 # ---- 3D: 문 자리는 트이고(창틀 없음) 뒤 칸에 붙박이장, 바깥벽은 그대로, 그 칸 이름은 붙박이장 ----
 CW = [PlanWall(x1=0, y1=0, x2=5000, y2=0), PlanWall(x1=5000, y1=0, x2=5000, y2=4000),
       PlanWall(x1=5000, y1=4000, x2=0, y2=4000), PlanWall(x1=0, y1=4000, x2=0, y2=0),
@@ -67,7 +75,7 @@ def test_closet_becomes_open_front_and_a_storage_unit_and_its_misread_name_goes(
     unit = [o for o in room.objects if o.category == "storage"]
     assert len(unit) == 1 and abs(unit[0].position[0] - 4.505) < 0.02 and abs(unit[0].position[2] - 2.0) < 0.02
     assert unit[0].bbox_m.w > 3.3 and unit[0].bbox_m.h >= 2.0
-    assert round(-math.sin(unit[0].yaw_rad)) == 1   # 등은 바깥벽 쪽, 문은 방 쪽
+    assert round(-math.sin(unit[0].yaw_rad)) == -1   # 정면(문, orient.front_of)은 방 쪽(-x), 등은 바깥벽 쪽
     assert sorted(l.text for l in room.labels) == ["붙박이장", "침실"]   # 잘못 읽은 '발코니' 대신
     assert all(w.scanned.height_m == 2.4 for w in room.walls)
 
@@ -83,3 +91,23 @@ def test_unnamed_closet_next_to_the_stair_core_is_not_taken_for_the_lobby():
                                            PlanSpace(names=["계단실"], x_mm=2500, y_mm=-1500)]))
     xs = {round(w.start[0], 2) for w in room.walls if abs(w.start[0] - w.end[0]) < 1e-6}
     assert 5.0 in xs  # 붙박이장 바깥 벽이 남는다
+
+
+def test_closet_front_swings_per_door_and_the_unit_is_split_by_pairs():
+    """붙박이장 문 8짝: 문 자리를 짝마다 나눠 두 짝씩 마주 열리게(경첩 start·end 번갈아), 방 쪽으로.
+    수납장도 한 덩이(3.4 m 문 두 짝)가 아니라 두 짝마다 한 칸(모델이 문 두 짝)"""
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)],
+                                   spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
+    fronts = sorted(room.openings, key=lambda o: o.offset_m)
+    assert [o.type for o in fronts] == ["opening"] * 8
+    assert all(abs(o.width_m - 0.425) < 0.002 for o in fronts)
+    assert [o.hinge for o in fronts] == ["start", "end"] * 4
+    assert {o.swing for o in fronts} == {"left"}            # 벽(아래로 감)의 왼쪽 = x− = 방 쪽
+    assert abs(fronts[0].offset_m - 0.3) < 0.002 and abs(fronts[-1].offset_m + fronts[-1].width_m - 3.7) < 0.002
+    units = sorted((o for o in room.objects if o.category == "storage"), key=lambda o: o.position[2])
+    assert len(units) == 4 and all(abs(u.bbox_m.w - 0.85) < 0.002 for u in units)
+    assert [round(u.position[2], 3) for u in units] == [0.725, 1.575, 2.425, 3.275]
+    assert all(abs(u.position[0] - 4.505) < 0.02 and u.yaw_rad == units[0].yaw_rad for u in units)
+    assert len({o.object_id for o in units}) == 4

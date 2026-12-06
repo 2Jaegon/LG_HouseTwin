@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_doors import balcony, closet_back, door_swing, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
 from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters, find_symbols
@@ -385,6 +385,8 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
             swing = {}
             if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
                 swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
+            if back is not None:
+                swing = {"leaves": closet_leaves(ink, w, g0, g1)}
             openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None, **swing))
     xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
     outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)

@@ -17,7 +17,7 @@ from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims,
 
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
-from worker.plan_fixtures import bath_fixtures
+from worker.plan_fixtures import bath_fixtures, yaw_with_back
 from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label
 from worker.rooms import find_rooms
 from worker.tidy import tidy_openings
@@ -67,6 +67,7 @@ class PlanOpening(BaseModel):
     hinge: SkipJsonSchema[Literal["start", "end", "both"] | None] = None
     swing: SkipJsonSchema[Literal["left", "right"] | None] = None
     closet: SkipJsonSchema[bool] = False  # 붙박이장 문 (창처럼 그렸지만 뒤가 얕은 수납 칸). 그림에서 코드가 찾는다
+    leaves: SkipJsonSchema[int | None] = None  # 붙박이장 문 짝 수 (구분선 + 1). 그림에서 코드가 찾는다
 
 
 class PlanSpace(BaseModel):
@@ -224,6 +225,7 @@ def room_from_plan(plan: PlanRead) -> Room:
                                             height_m=COUNTER_H_M if w.counter else WALL_HEIGHT_M)))
 
     openings, count = [], {"door": 0, "window": 0}
+    leaves: dict[str, int] = {}  # 붙박이장 문 자리 → 짝 수
     lengths = {w.wall_id: w.scanned.length_m for w in out}
     for o in plan_openings:
         wall_id = ids.get(o.wall)
@@ -236,6 +238,8 @@ def room_from_plan(plan: PlanRead) -> Room:
         count[kind] = count.get(kind, 0) + 1
         swing = {"hinge": o.hinge, "swing": o.swing} if kind == "door" and o.hinge and o.swing else {}
         prefix = {"door": "d", "window": "win", "opening": "op"}[kind]
+        if kind == "opening" and (o.leaves or 0) >= 2:
+            leaves[f"{prefix}{count[kind]}"] = o.leaves
         openings.append(Opening(opening_id=f"{prefix}{count[kind]}", type=kind, wall_id=wall_id,
                                 offset_m=round(offset, 3), width_m=round(width, 3), **dims, **swing))
     boxes = {k: [(m(min(s.x1, s.x2), x0), m(min(s.y1, s.y2), y0), m(max(s.x1, s.x2), x0), m(max(s.y1, s.y2), y0))
@@ -262,12 +266,74 @@ def room_from_plan(plan: PlanRead) -> Room:
     split = room
     room = entry_label(drop_shared(room))
     # 발코니 바깥은 난간 높이로 (창 줄 띠 칸은 발코니에 합친다)
-    room = balcony_edges(room)
+    room = balcony_edges(room, split.walls)
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
     left = {w.wall_id for w in room.walls}
     room = rejoin(room, [p for w in split.walls if w.wall_id not in left for p in (w.start, w.end)])
+    # 양개문·붙박이장 문은 문짝마다 나눈다 (벽을 다 다듬은 뒤: tidy_openings는 모서리를 같이 쓰는 두 문을 떼어 놓는다)
+    room = _split_leaves(room, leaves)
     # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
     return bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
+
+
+CLOSET_REACH_M = 1.5  # 붙박이장 문 자리에서 이 안에 가운데가 있는 수납장이 그 문의 수납장
+
+
+def _split_leaves(room: Room, closet_leaves: dict[str, int]) -> Room:
+    """문짝 수만큼 문 자리를 나눈다. 3D·평면도는 문 자리 하나에 문짝 한 장만 그리므로, 나누지 않으면 폭 전체가 한 문짝으로 돈다.
+    - 양개문(hinge both): 반씩 두 장, 앞 장은 벽 start 쪽 경첩, 뒷 장은 end 쪽. 열리는 쪽은 그대로.
+    - 붙박이장 문(closet_leaves): 같은 폭 n짝, 두 짝씩 마주 열리게 경첩 start·end 번갈아, 수납장 반대쪽(방 쪽)으로.
+      뒤 수납장도 두 짝마다 한 칸으로 나눈다 (수납장 모델이 문 두 짝)."""
+    walls = {w.wall_id: w for w in room.walls}
+    objects = list(room.objects)
+    out: list[Opening] = []
+    for o in room.openings:
+        n = 2 if o.hinge == "both" else closet_leaves.get(o.opening_id, 1)
+        if n < 2:
+            out.append(o)
+            continue
+        swing = o.swing
+        if o.type == "opening":
+            swing, objects = _closet_pairs(walls[o.wall_id], o, n, objects)
+        step = o.width_m / n
+        for i in range(n):
+            a, b = round(o.offset_m + i * step, 3), round(o.offset_m + (i + 1) * step, 3)
+            out.append(o.model_copy(update={"opening_id": f"{o.opening_id}{chr(ord('a') + i)}", "offset_m": a,
+                                            "width_m": round(b - a, 3), "hinge": "start" if i % 2 == 0 else "end",
+                                            "swing": swing}))
+    return room.model_copy(update={"openings": out, "objects": objects})
+
+
+def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]):
+    """붙박이장 문 자리 o 뒤 수납장을 두 짝마다 한 칸으로 나누고, 문이 열리는 쪽(수납장 반대쪽)을 돌려준다"""
+    L = math.dist(w.start, w.end) or 1
+    u = ((w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L)
+    t0, t1 = o.offset_m, o.offset_m + o.width_m
+
+    def local(ob: RoomObject):  # 벽 start에서 따라간 거리, 왼쪽으로 떨어진 거리
+        dx, dy = ob.position[0] - w.start[0], ob.position[2] - w.start[1]
+        return dx * u[0] + dy * u[1], -dx * u[1] + dy * u[0]
+
+    unit = next((ob for ob in objects if ob.category == "storage" and t0 - 0.05 <= local(ob)[0] <= t1 + 0.05
+                 and abs(local(ob)[1]) <= CLOSET_REACH_M), None)
+    if unit is None:
+        return None, objects
+    t, side = local(unit)
+    swing = "right" if side > 0 else "left"
+    pair = 2 * unit.bbox_m.w / n
+    lo, hi = t - unit.bbox_m.w / 2, t + unit.bbox_m.w / 2
+    parts = []
+    k = 0
+    while lo + k * pair < hi - 1e-6:
+        a, b = lo + k * pair, min(lo + (k + 1) * pair, hi)
+        mid = (a + b) / 2 - t
+        parts.append(unit.model_copy(update={"object_id": f"{unit.object_id}{chr(ord('a') + k)}",
+                                             "bbox_m": unit.bbox_m.model_copy(update={"w": round(b - a, 3)}),
+                                             "position": (round(unit.position[0] + u[0] * mid, 3), unit.position[1],
+                                                          round(unit.position[2] + u[1] * mid, 3))}))
+        k += 1
+    at = objects.index(unit)
+    return swing, objects[:at] + parts + objects[at + 1:]
 
 
 def _closets(boxes, fronts: list[Wall]) -> list[RoomObject]:
@@ -283,7 +349,7 @@ def _closets(boxes, fronts: list[Wall]) -> list[RoomObject]:
         back = (0, side) if along_x else (side, 0)
         w, d = (x1 - x0, y1 - y0) if along_x else (y1 - y0, x1 - x0)
         out.append(RoomObject(object_id=f"cl{n}", category="storage", bbox_m=BBox(w=round(w, 3), h=CLOSET_H_M, d=round(d, 3)),
-                              position=(round(cx, 3), CLOSET_H_M / 2, round(cy, 3)), yaw_rad=round(math.atan2(-back[0], back[1]), 4)))
+                              position=(round(cx, 3), CLOSET_H_M / 2, round(cy, 3)), yaw_rad=round(yaw_with_back(back), 4)))
     return out
 
 

@@ -133,3 +133,22 @@ def test_plan_door_direction_reaches_room_json_and_glb():
     box = next(b for b in boxes_for_room(room) if b["kind"] == "door")
     assert box["extras"] == {"hinge": "end", "swing": "left"}
     json.dumps(box)
+
+
+def test_double_door_becomes_two_leaves_each_hinged_at_its_own_end():
+    """양개문(호 두 개, hinge both)은 문짝 두 장: 반씩, 앞 장은 벽 start 쪽 경첩, 뒷 장은 end 쪽, 같은 쪽으로 열린다.
+    한 장으로 두면 3D·평면도에서 문 폭 전체가 한 문짝으로 크게 돈다"""
+    p = PlanRead(readable=True, scale_from="dimensions", exact=True,
+                 walls=[PlanWall(x1=0, y1=0, x2=4000, y2=0), PlanWall(x1=4000, y1=0, x2=4000, y2=3000),
+                        PlanWall(x1=4000, y1=3000, x2=0, y2=3000), PlanWall(x1=0, y1=3000, x2=0, y2=0)],
+                 openings=[PlanOpening(type="door", wall=0, offset_mm=1000, width_mm=1600, hinge="both", swing="left"),
+                           PlanOpening(type="door", wall=2, offset_mm=1000, width_mm=900, hinge="start", swing="left")])
+    room = room_from_plan(p)
+    doors = sorted(((o.wall_id, o.offset_m, o.width_m, o.hinge, o.swing) for o in room.openings), key=lambda d: (d[0], d[1]))
+    first, second = [d for d in doors if d[2] == 0.8]
+    assert first[0] == second[0]
+    assert (first[1], first[3], first[4]) == (1.0, "start", "left")
+    assert (second[1], second[3], second[4]) == (1.8, "end", "left")
+    assert sum(1 for d in doors if d[2] == 0.9) == 1 and len(doors) == 3   # 홑문은 그대로
+    assert not any(o.hinge == "both" for o in room.openings)
+    assert len({o.opening_id for o in room.openings}) == 3

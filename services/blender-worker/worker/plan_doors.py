@@ -192,6 +192,11 @@ def _splits(ink: np.ndarray, w: PxWall, a: float, b: float) -> int:
     return int(np.count_nonzero(np.diff(np.concatenate(([0], cross.astype(np.int8)))) == 1))
 
 
+def closet_leaves(ink: np.ndarray, w: PxWall, a: float, b: float) -> int:
+    """붙박이장 문 짝 수: 문 줄을 가로지르는 구분선 + 1"""
+    return _splits(ink, w, a, b) + 1
+
+
 def closet_back(ink: np.ndarray, w: PxWall, a: float, b: float, walls: list[PxWall], mm_per_px: float) -> PxWall | None:
     """끊긴 자리가 붙박이장 문이면 그 뒤 벽, 아니면 None"""
     if _splits(ink, w, a, b) < CLOSET_SPLITS:

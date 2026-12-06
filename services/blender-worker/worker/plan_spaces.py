@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 
-from core.models import Room, RoomLabel
+from core.models import Room, RoomLabel, Wall
 
 from .outline import floor_outline
 from .rooms import _inside, find_rooms
@@ -123,8 +123,9 @@ def _seen(sides: dict, wid: str) -> tuple[set[str], set[str]]:
     return {r for *_, r in s.get("left", [])}, {r for *_, r in s.get("right", [])}
 
 
-def balcony_edges(room: Room) -> Room:
+def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     """발코니 바깥쪽. 벽은 split_at_joints로 나눈 다음에 부른다.
+    building: 공용부(계단·엘리베이터)를 빼기 전 벽. 뺀 공용부 자리도 건물 안이라 그쪽을 보는 벽은 집 밖이 아니다.
     - 도면에 바깥 창이 그려진 발코니는 그대로 둔다 (방 창 + 바깥 창 2중, 지예 2026-12-04).
     - 창 없이 벽만 그린 발코니는 집 밖을 보는 벽을 난간 높이로 낮춘다(창틀 없이).
     - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 난간 자리(띠 바깥 벽만 난간),
@@ -159,7 +160,7 @@ def balcony_edges(room: Room) -> Room:
         rooms, sides = find_rooms(room.walls)
         balc = _balconies(_names_by_cell(room, rooms))
 
-    house = floor_outline(room.walls)
+    house = floor_outline(building if building is not None else room.walls)
 
     def outward(w, cells) -> bool:
         """한쪽은 cells, 반대쪽은 집 밖. 방으로 안 잡히는 작은 칸(덕트)이라도 집 테두리 안이면 집 밖이 아니다"""

@@ -43,13 +43,16 @@ def test_tub_sits_at_the_end_away_from_the_door_and_the_doorway_stays_clear():
 
 
 def test_fixture_backs_face_the_wall():
-    # 모델 등(물탱크)은 local +z. 놓은 뒤 등 쪽이 가까운 벽을 본다
+    # 모델 정면은 local +z(평면에서 orient.front_of 쪽), 물탱크는 뒤(-z). 놓은 뒤 정면은 방 안, 등은 가까운 벽을 본다
+    from worker.orient import front_of
+
     room = bath(2600, 1800)
-    toilet = next(o for o in room.objects if o.category == "toilet")
-    back = (toilet.position[0] - math.sin(toilet.yaw_rad) * 0.3, toilet.position[2] + math.cos(toilet.yaw_rad) * 0.3)
-    front = (toilet.position[0] + math.sin(toilet.yaw_rad) * 0.3, toilet.position[2] - math.cos(toilet.yaw_rad) * 0.3)
-    dist = lambda p: min(p[1], 1.8 - p[1], X0 + 2.6 - p[0])
-    assert dist(back) < dist(front)
+    for o in room.objects:
+        fx, fz = front_of(o.yaw_rad)
+        front = (o.position[0] + fx * 0.3, o.position[2] + fz * 0.3)
+        back = (o.position[0] - fx * 0.3, o.position[2] - fz * 0.3)
+        dist = lambda p: min(p[1], 1.8 - p[1], X0 + 2.6 - p[0], p[0] - X0)  # noqa: E731
+        assert dist(back) < dist(front), o
 
 
 def test_small_bathroom_has_no_tub():
