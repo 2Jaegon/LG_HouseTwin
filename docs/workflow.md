@@ -1,0 +1,92 @@
+# 작업 방식 (어떤 AI든 이대로)
+
+이 프로젝트를 이어받은 AI가 빠르고 안전하게 일하는 순서다. 설치는 [ai-setup.md](ai-setup.md), 프로젝트 전체는 [PROJECT_GUIDE.md](../PROJECT_GUIDE.md).
+짧은 규칙 원본은 AGENTS.md "빠르게 작업하기"이고, 이 문서는 그 이유와 자세한 쓰는 법이다. 둘이 다르면 AGENTS.md를 따르고 이 문서를 고친다.
+
+## 1. 기본은 ECC
+
+작업마다 먼저 ECC에서 맞는 스킬을 고르고, 모자라면 superpowers·matt pocock·karpathy 스킬을 함께 쓴다. 새 작업 종류면 find-skills로 더 찾는다.
+Claude Code는 `ecc:이름`, Codex는 `$이름`, 그 밖의 도구는 "<이름> 스킬대로 해"로 부른다.
+
+| 작업 | ECC | 함께 쓰는 것 |
+|---|---|---|
+| 요청 확인 | — | `grilling`(되묻기). 선택지는 추천안으로 바로 정하고 알린다 |
+| 조사·검색 | `search-first`, `deep-research`, `codebase-onboarding` | graphify(아래 3) |
+| 기획·계획 | `blueprint`(여러 단계 계획), `plan-orchestrate`(여러 에이전트로 나눌 계획), `/ecc:plan` | `writing-plans`, `brainstorming` |
+| 구현 | `tdd-workflow` | `test-driven-development`, `tdd`, `karpathy-guidelines`(작게, 필요한 만큼만) |
+| 디버깅 | — | `systematic-debugging`, `diagnosing-bugs` |
+| 검증 | `verification-loop` | `verification-before-completion` |
+| 디자인 | `frontend-design-direction`, `design-system` | `frontend-design` |
+| 커밋·PR | `git-workflow`(규칙), `/ecc:prp-commit` | `pr`(PR 본문) |
+| 리뷰 | `/ecc:code-review`, `python-review` | `requesting-code-review` |
+| 긴 세션 | `strategic-compact` | 아래 5 |
+| 위험한 명령 막기 | `gateguard` | 아래 6 |
+
+결과를 보고할 때는 쓴 스킬 이름을 같이 적는다.
+
+## 2. 한 작업의 순서
+
+1. **자리 잡기**: 내 작업 폴더를 만든다. 메인 폴더는 다른 스레드도 같이 쓰므로 작업 중에 브랜치가 바뀔 수 있다(2026-12-06에 실제로 다른 브랜치에 커밋이 들어간 일이 있었다).
+   ```powershell
+   git fetch origin
+   git worktree add .worktrees/<이름> -b claude/<기능> origin/jaegon
+   ```
+   Codex PC는 `jiyeonson-app` 브랜치를 그대로 쓴다.
+2. **겹침 확인**: `gh pr list --base jaegon`으로 열린 PR이 고치는 파일을 피한다. 바로 초안 PR(`gh pr create --draft --base jaegon`)을 올려 "지금 이거 하는 중"을 표시한다.
+3. **되묻기·계획**: 요청이 애매하면 되물어 할 일을 확정하고, 단계가 여럿이면 계획을 적는다.
+4. **테스트 먼저**: 변환기·recommender는 실패하는 테스트부터. 판정 규칙은 `docs/specs/fit-rules.md`와 맞춘다.
+5. **관련 테스트만 돌리며 구현** (아래 4).
+6. **끝내기**: `git merge origin/jaegon` → 전체 테스트 한 번 → 커밋 전 `git status -sb`로 브랜치 확인 → push → PR 준비 완료 → 통과하면 `gh pr merge --merge`.
+7. **기록**: 큰 작업이면 `docs/STATUS.md`(최근 한 일·남은 일)를, 빌트인 설계면 `docs/builtin-layout/PROGRESS.md`를 고친다. 서버 코드가 바뀌었으면 API도 배포한다([deploy.md](deploy.md)).
+
+## 3. graphify로 코드 찾기
+
+코드를 이해할 때 파일을 통째로 열거나 grep부터 하지 않는다. 그래프가 관련 파일·줄을 먼저 짚어 주고, 그 줄만 연다. 토큰과 시간이 크게 준다.
+
+| 하고 싶은 것 | 명령 |
+|---|---|
+| 질문으로 관련 코드 찾기 | `graphify query "도면에서 벽 길이 읽는 곳"` |
+| 이름 하나 설명 | `graphify explain "Service"` |
+| 정의 위치 / 부르는 곳 / 관련 테스트 | `graphify def 이름` · `graphify callers 이름` · `graphify tests 이름` |
+| 두 개가 어떻게 이어지나 | `graphify path "plan_read" "fit"` |
+| 전체 구조 | `graphify-out/GRAPH_REPORT.md` |
+
+- 코드를 바꾼 뒤에는 `graphify update .`(몇 초, LLM 안 씀). `git pull`·머지 뒤에도.
+- 워크트리마다 그래프가 따로 필요하면 그 폴더에서 `graphify extract . --code-only` 후 `graphify cluster-only . --no-label`.
+- `GRAPHIFY_BACKEND=none`을 꼭 켠다. 안 켜면 환경 변수의 AI 키로 LLM을 불러 돈이 든다.
+- 하위 에이전트에게 탐색을 맡길 때도 "graphify부터"를 지시에 넣는다.
+
+## 4. 테스트 빠르게
+
+- `uv run pytest`는 병렬이 기본이다(pytest-xdist, `-n auto`). 전체 테스트는 커밋·PR 전에 한 번만.
+- 고치는 중에는 관련 테스트만, 파일 몇 개면 `-n0`(워커 띄우는 시간이 더 걸림): `uv run pytest tests/unit/test_fit.py -n0`, `-k cabinet`, `--lf`(방금 실패한 것만), `--ff`(실패한 것부터).
+- 관련 테스트 찾기: `graphify tests 함수이름`.
+- 오래 걸리는 테스트(브라우저 e2e, 큰 스캔 변환 등)는 평소에는 빼고 PR 전에만 돈다. 어떻게 빼는지는 AGENTS.md "빠르게 작업하기"에 있다.
+- 웹 JS는 `node --test tests/web/*.test.mjs`.
+- Windows에서 `bash`가 WSL 껍데기로 잡히면 배포 스크립트 테스트가 실패한다. Git Bash(`C:\Program Files\Git\bin`)를 PATH 앞에 둔다.
+- 서버가 켜져 있으면 `uv sync`가 `lgb-api.exe`를 못 지운다. 서버를 끄거나 `uv run --no-sync pytest`.
+
+## 5. 맥락 관리 (strategic-compact, claude-mem)
+
+- 단계가 바뀔 때(조사 → 구현, 디버깅 끝, PR 머지 뒤) 맥락을 정리한다. Claude Code·Codex·Antigravity CLI는 `/compact`, Gemini CLI는 `/compress`. 정리 전에 남길 내용(결정, 남은 일, 재현 방법)을 먼저 파일에 적는다.
+- claude-mem은 Claude Code 세션을 자동으로 기록해 다음 세션이 찾아 쓰게 한다. 보조일 뿐이고, 다른 AI·다른 PC가 보는 기준은 저장소 파일(`docs/STATUS.md`, `PROGRESS.md`, PR 본문)이다.
+- 다음 AI는 채팅 기록을 못 본다. 결정은 그때그때 파일이나 PR에 남긴다.
+
+## 6. GateGuard
+
+ECC 훅이다. 처음 고치는 파일, 위험한 명령(삭제, 강제 체크아웃 등) 앞에서 멈추고 사실 확인을 요구한다. Claude Code에서 "[Fact-Forcing Gate]"로 보인다.
+
+- 답하는 법: 무엇을 바꾸거나 지우는지, 되돌리는 법 한 줄, 지예의 원래 요청(그대로 인용), 비슷한 문서·규칙이 이미 있는지 검색한 결과. 답한 뒤 같은 작업을 다시 보낸다.
+- 처음 쓰는 파일은 같은 메시지에 검색(Glob·Grep)을 먼저 해 두면 통과가 빠르다.
+- 끄기는 권하지 않는다. 꼭 필요할 때만 세션 단위로 `ECC_GATEGUARD=off`, 특정 경로 제외는 `GATEGUARD_EXEMPT_GLOBS`(예: `.venv/**,node_modules/**`).
+- 훅이 없는 도구(Codex·Gemini CLI 등)는 같은 질문을 스스로 답하고 진행한다.
+
+## 7. 여러 스레드·PC 동시 작업
+
+- 스레드(또는 PC)마다 워크트리 하나, 브랜치 하나. 다른 스레드의 워크트리 폴더(`.worktrees/<남의 이름>`)는 읽기만 한다.
+- 같은 파일을 두 곳에서 크게 고치지 않는다. 시작할 때 초안 PR로 자리를 표시하고, 겹치면 먼저 머지되는 쪽을 기다렸다가 합친다.
+- AGENTS.md·CLAUDE.md는 여러 스레드가 자주 고친다. 줄을 새로 넣을 때는 다른 PR이 고치는 줄과 떨어진 곳에 넣는다. 두 파일은 내용을 똑같이 맞춘다.
+- `apps/web/sw.js`의 `VERSION`은 거의 매번 충돌한다. 양쪽 중 큰 숫자 + 1.
+- git stash는 모든 워크트리가 같이 쓴다. 맨 `git stash`·`git stash pop` 대신 임시 커밋을 쓴다.
+- 이미 push한 브랜치는 rebase하지 않고 merge로 합친다. `jaegon`에는 직접 push하지 않는다.
+- 하위 에이전트·병렬 세션은 서로 다른 파일을 맡길 때만 쓴다. 결과는 직접 확인한 뒤 완료라고 말한다.

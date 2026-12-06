@@ -1,0 +1,133 @@
+# AI 도구 설치·확인 가이드
+
+어떤 AI 도구로 이 프로젝트를 이어받든, 작업 전에 이 순서로 설치하고 마지막 "확인"까지 통과시킨다.
+작업하는 방법은 [workflow.md](workflow.md), 프로젝트 전체는 [PROJECT_GUIDE.md](../PROJECT_GUIDE.md).
+
+명령은 Windows PowerShell 기준이다. 확인한 날짜는 2026-12-06이고, 근거를 "출처"에 적었다. "확인 못 함"은 실제로 확인하지 못한 것이라 그 도구에서 처음 쓸 때 직접 확인한다.
+
+## 1. 도구별로 되는 것 (한눈에)
+
+| 항목 | Claude Code | Codex | Cursor | Gemini CLI | Antigravity |
+|---|---|---|---|---|---|
+| 규칙 파일 | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` + `.cursor/rules/housetwin.mdc` | `GEMINI.md`(AGENTS.md를 불러옴) | `AGENTS.md`(2차 출처, 확인 못 함). 안 읽으면 첫 메시지로 읽으라고 한다 |
+| ECC | 플러그인 (전부) | 기본 플러그인 | 어댑터 (일부) | 어댑터 (일부) | 어댑터 (실험) |
+| SKILL.md 스킬 (superpowers 등) | 됨 | 됨 | 됨 | 됨 | 됨 |
+| 슬래시 명령 (`/ecc:plan` 등) | 됨 | 스킬은 `$이름`으로 부름 | 확인 못 함 | 확인 못 함 | 확인 못 함 |
+| 훅 (GateGuard, graphify 안내, claude-mem 기록) | 됨 | 확인 못 함 | ECC가 `.cursor/hooks`를 깔아 줌 | 확인 못 함 | `antigravity-home --enable-hooks`(실험) |
+| graphify | CLI + 스킬 | CLI + 스킬 (`$graphify`) | CLI + 규칙 | CLI + 스킬 | CLI + 스킬 |
+| claude-mem | 됨 | README상 지원 | README상 지원 | 확인 못 함 | `--ide antigravity` |
+| 맥락 정리 | `/compact` | `/compact` | 확인 못 함 | `/compress` | `/compact` (CLI 1.2.15+) |
+| MCP `lg-builtin` | `.mcp.json` 자동 | `.codex/config.toml` 자동 | 수동 등록 | 수동 등록 | 수동 등록 |
+| uv·pytest·pytest-xdist | 됨 | 됨 | 됨 | 됨 | 됨 (프로젝트 의존성이라 도구와 상관없음) |
+
+Claude Code에서만 온전히 되는 것은 **훅과 슬래시 명령**이다. 다른 도구에서는 이렇게 대신한다.
+- 스킬은 SKILL.md 형식이라 어느 도구든 설치하면 쓴다. 자동으로 안 잡히면 "superpowers의 test-driven-development 스킬대로 해"처럼 이름으로 부른다.
+- GateGuard 훅이 없는 도구에서는 [workflow.md](workflow.md) "GateGuard"의 질문(무엇을 바꾸나, 되돌리는 법, 지예의 원래 요청)을 스스로 답하고 진행한다.
+- graphify 훅이 없으면 탐색 전에 `graphify query`를 직접 부른다.
+- claude-mem이 없으면 `docs/STATUS.md`와 `docs/builtin-layout/PROGRESS.md`가 기억 역할을 한다. 원래 이 파일들이 기준이다.
+
+출처
+- ECC: https://github.com/affaan-m/ECC README, 설치된 ECC 2.2.3의 `scripts/install-apply.js`(대상 목록), `skills/gateguard/SKILL.md`
+- 스킬 폴더: `npx skills`(vercel-labs/skills) 패키지의 에이전트 목록. Codex `~/.agents/skills`, Cursor `~/.cursor/skills`, Gemini CLI `~/.gemini/skills`, Antigravity `~/.gemini/config/skills`, 프로젝트 단위는 모두 `.agents/skills`
+- graphify: `graphify install --help`의 플랫폼 목록, https://github.com/safishamsi/graphify README
+- claude-mem: https://github.com/thedotmack/claude-mem README
+- 맥락 정리: Codex·Gemini CLI 문서 요약, Antigravity 공식 문서 https://antigravity.google/docs/commands/compact/
+
+## 2. 공통 준비 (모든 도구, PC마다 한 번)
+
+```powershell
+winget install --id Git.Git
+winget install --id GitHub.cli
+winget install --id astral-sh.uv
+winget install --id OpenJS.NodeJS.LTS        # npx (스킬·claude-mem·ECC 설치에 씀). Node 20.19+ 또는 22.12+
+gh auth login                                 # 개발 PC는 2Jaegon, Codex PC는 sjijiy00
+git clone https://github.com/2Jaegon/LG_HouseTwin
+cd LG_HouseTwin
+git switch jaegon                             # Codex PC는 jiyeonson-app
+uv sync --extra dev                           # pytest-xdist·psutil까지 같이 깔린다
+copy .env.example .env                        # 키 값은 다른 PC의 .env·.env.ai에서 직접 옮겨 적는다
+```
+
+확인: `uv run pytest -q`가 통과하고 마지막 줄에 `passed`. 워커가 여러 개 뜨면 병렬이 켜진 것이다(`-n auto`가 pyproject에 기본으로 들어 있음).
+
+## 3. ECC (가장 먼저)
+
+ECC는 계획·TDD·검증·맥락 정리·GateGuard 등 이 프로젝트 작업 방식의 바탕이다. 도구마다 한 가지 방법으로만 설치한다(겹쳐 깔지 않는다).
+
+| 도구 | 설치 |
+|---|---|
+| Claude Code | 대화창에서 `/plugin marketplace add https://github.com/affaan-m/ECC` → `/plugin install ecc@ecc` → Claude Code 다시 시작 |
+| Codex | `codex plugin marketplace add affaan-m/ECC` → `codex plugin add ecc@ecc` |
+| Cursor | 아래 "ECC 저장소 받기" 뒤 프로젝트 폴더에서 `install.ps1 --target cursor --profile minimal` |
+| Gemini CLI | 같은 방식으로 `install.ps1 --target gemini --profile minimal` (`.gemini/`에 설치) |
+| Antigravity | 같은 방식으로 `install.ps1 --target antigravity --profile minimal` (`.agents/`에 설치). 전역 플러그인·훅은 `--target antigravity-home --profile core --enable-hooks`(실험) |
+| Copilot | 같은 방식으로 `install.ps1 --target copilot --profile full` (훅 없음) |
+
+ECC 저장소 받기 (Cursor·Gemini·Antigravity·Copilot, 그리고 Claude Code 규칙 복사에 씀):
+
+```powershell
+git clone https://github.com/affaan-m/ECC.git $HOME\src\ECC
+```
+
+프로젝트 폴더에 까는 대상(`.cursor`, `.gemini`, `.agents`)은 LG_HouseTwin 폴더에서 `& $HOME\src\ECC\install.ps1 --target <대상> --profile minimal`로 부른다. 생긴 폴더는 커밋하지 말고 각 PC에 둔다(`.git/info/exclude`에 넣는다).
+
+Claude Code 규칙 복사 (플러그인은 규칙을 못 깔아서 따로. 매 세션 읽히니 공통과 Python만):
+
+```powershell
+New-Item -ItemType Directory -Force $HOME\.claude\rules\ecc
+Copy-Item -Recurse $HOME\src\ECC\rules\common, $HOME\src\ECC\rules\python $HOME\.claude\rules\ecc\
+```
+
+확인
+- Claude Code: `/plugin list ecc@ecc`에 보이고, 스킬 목록에 `ecc:tdd-workflow`, `ecc:verification-loop`, `ecc:strategic-compact`, `ecc:blueprint`, `ecc:plan-orchestrate`, `ecc:gateguard`가 있다. `~\.claude\rules\ecc\common`이 있다.
+- Codex: `codex plugin list --json`에 `ecc@ecc`.
+- 나머지: 설치한 폴더(`.cursor`, `.gemini`, `.agents`)에 `skills`가 생겼는지.
+
+## 4. 스킬 묶음 (find-skills, superpowers, karpathy, matt pocock)
+
+전부 SKILL.md 형식이라 `npx skills`로 도구를 골라 설치한다. `-g`는 PC 전체, `-a`는 대상 도구(`claude-code`, `codex`, `cursor`, `gemini-cli`, `antigravity`, `github-copilot`). 쓰는 도구마다 `-a`를 바꿔 한 번씩.
+
+```powershell
+npx skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code
+npx skills add obra/superpowers -g -a claude-code
+npx skills add multica-ai/andrej-karpathy-skills -g -a claude-code
+npx skills add mattpocock/skills -g -a claude-code
+```
+
+확인: `npx skills list -g`에 `find-skills`, `test-driven-development`, `verification-before-completion`, `karpathy-guidelines`, `grilling`, `tdd` 등이 보인다.
+
+## 5. graphify (코드 지도)
+
+```powershell
+uv tool install graphifyy                  # 패키지 이름은 y가 두 개. 명령은 graphify
+uv tool update-shell                       # graphify를 못 찾으면 한 번, 터미널 다시 열기
+graphify install                           # Claude Code. 다른 도구는 --platform codex | cursor | gemini | antigravity (Windows Antigravity는 antigravity-windows)
+$env:GRAPHIFY_BACKEND = "none"             # LLM을 안 부르게. 영구로는 사용자 환경 변수에 넣는다
+graphify extract . --code-only
+graphify cluster-only . --no-label
+```
+
+확인: `graphify-out/GRAPH_REPORT.md`가 생기고 `graphify query "도면 읽기"`가 파일·줄을 돌려준다. `graphify-out/`은 커밋하지 않는다.
+
+## 6. claude-mem (세션 기억)
+
+```powershell
+npx claude-mem install                     # 쓰는 도구를 고른다. 특정 도구만이면 --ide antigravity 처럼
+```
+
+- 설치 중 로그인·제공자 선택이 나온다. 온라인을 쓰지 않으려면 `$env:CLAUDE_MEM_ONLINE_OPTIN = "false"`를 먼저 켠다. 사용 통계는 `npx claude-mem telemetry disable`.
+- Codex·Cursor는 README에 지원이라고 적혀 있다. `--ide` 정확한 이름은 `npx claude-mem --help`로 본다(확인 못 함).
+- 다 깔고 도구를 다시 시작한다.
+
+확인: `npx claude-mem doctor`가 Bun·uv·훅·워커를 모두 통과. 기록 보기 주소는 시작할 때 찍히는 워커 주소의 `/viewer`(포트는 `~/.claude-mem/settings.json`).
+
+## 7. 이 PC들의 현재 상태 (2026-12-06)
+
+- 개발 PC(DESKTOP-1TISKR6, Claude Code): ECC 2.2.3 플러그인과 규칙(common·python), 스킬 4묶음(전역, Codex·Cursor·Gemini CLI·Copilot에도 연결), graphify, claude-mem 17.2.4 설치됨. Codex·Gemini CLI·Antigravity는 안 깔림. graphify git 훅은 안 깔고 코드를 바꾼 뒤 `graphify update .`로 갱신한다.
+- Codex PC(sjijiy00): 확인 못 함. 위 2~6을 Codex 기준으로 따라 한다.
+
+## 8. 마지막 확인 (도구 상관없이)
+
+1. `git status -sb`가 내 브랜치를 가리킨다.
+2. `uv run pytest -q` 통과.
+3. AI에게 "PROJECT_GUIDE.md 요약하고, 지금 쓸 수 있는 스킬 중 tdd·검증·계획 스킬 이름을 말해 봐"라고 물어 제대로 답하면 준비 끝.

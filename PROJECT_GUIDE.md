@@ -4,6 +4,12 @@ Claude Code, Codex, Cursor, Gemini CLI, Copilot 등 어떤 AI 도구로 이 폴�
 코딩 규칙·금지 사항·실행 명령은 [AGENTS.md](AGENTS.md)(= CLAUDE.md)에 있고, 여기서는 반복하지 않는다.
 지금 진행 중인 일과 남은 일은 [docs/STATUS.md](docs/STATUS.md)에 있다.
 
+## 0. 이어받으면 먼저
+
+1. **설치**: [docs/ai-setup.md](docs/ai-setup.md) 순서대로 ECC → 스킬 묶음(find-skills, superpowers, karpathy, matt pocock) → graphify → claude-mem을 깔고 "확인"까지 통과시킨다. 도구별(Claude Code, Codex, Cursor, Gemini CLI, Antigravity)로 되는 것과 대신하는 방법이 표로 있다.
+2. **작업 방식**: [docs/workflow.md](docs/workflow.md). 기본은 ECC 스킬(계획 blueprint, 구현 tdd-workflow, 검증 verification-loop, 맥락 정리 strategic-compact, 위험 명령 gateguard)이고, 워크트리로 자리 잡기 → 관련 테스트만 병렬로 → graphify로 코드 찾기 → 끝낼 때 전체 테스트 → PR 머지 → STATUS.md 고치기 순서다.
+3. **지금 상황**: [docs/STATUS.md](docs/STATUS.md).
+
 ## 1. 무엇을 만드나
 
 LG HouseTwin은 우리 집을 3D로 옮겨 LG 가전(특히 빌트인)을 미리 놓아 보는 서비스다. LG전자 AX School 3차 프로젝트의 시연용 프로토타입이다.
@@ -96,5 +102,5 @@ start.bat                   # 서버를 켜고 브라우저를 연다
 - 커밋 메시지·문서·PR 등 저장소에 남는 글은 지예가 직접 쓴 것처럼 쓴다. 짧은 한국어 평서문, 커밋은 `feat:`·`fix:`·`docs:`·`chore:`·`test:` + 한글 요약. AI 이름이나 자동 서명(Co-Authored-By, Generated with … 등)은 넣지 않는다.
 - 선택지가 생기면 추천안으로 바로 진행하고 무엇을 골랐는지 알린다. 돈이 드는 일, 되돌릴 수 없는 삭제, 로그인·키처럼 지예 손이 필요한 일만 먼저 묻는다. 요청이 애매하면 시작 전에 되물어 무엇을 할지 확정한다.
 - 결과를 보고할 때는 쓴 스킬·도구 이름을 같이 적는다.
-- Claude Code는 ECC, find-skills, superpowers, karpathy-guidelines, mattpocock skills를 쓴다. 작업마다 맞는 스킬을 찾아 쓴다(기획 blueprint·plan-orchestrate, 구현 tdd-workflow, 검증 verification-loop, 디자인 frontend-design, 되묻기 grilling). 다른 AI 도구는 같은 순서(되묻기 → 계획 → 테스트 먼저 → 검증 후 완료)를 따른다.
+- 어떤 AI 도구든 ECC를 기본으로 find-skills, superpowers, karpathy-guidelines, mattpocock skills를 함께 쓴다. 작업 종류별 스킬과 도구별 부르는 법은 [docs/workflow.md](docs/workflow.md) 1장.
 - 단계가 끝나면 남길 내용을 `docs/builtin-layout/PROGRESS.md`나 `docs/STATUS.md` 같은 파일에 먼저 적는다. 다음 AI는 채팅 기록을 못 본다.
