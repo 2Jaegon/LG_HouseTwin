@@ -598,6 +598,152 @@ def glassdoor4(w, h, d):
     _sliding(w, h, d, low=0.06, S=0.066, rail_low=0.085, panels=4, handle_y=1.0, handle_long=0.2, crescent=False)
 
 
+# ---------- 스캔에 잡히는 가전·설비 (RoomPlan 종류) ----------
+# 제품 정보 없는 일반 모양이다. 어느 회사 제품처럼 보이지 않게 로고·글자는 넣지 않는다.
+def _bar_handle(name, x0, x1, y0, y1, zf, out=0.035, rig="pse"):
+    """문 앞으로 떠 있는 막대 손잡이 + 위아래(또는 양쪽) 받침"""
+    vertical = (y1 - y0) > (x1 - x0)
+    part(name, "handle:inox", x0, x1, zf + out - 0.016, zf + out, y0, y1, rig, 0.006)
+    for i, k in enumerate((0.1, 0.9)):
+        if vertical:
+            y = y0 + (y1 - y0) * k
+            part(f"{name}_post{i}", "handle:inox", x0, x1, zf, zf + out - 0.016, y - 0.012, y + 0.012, rig, 0.003)
+        else:
+            x = x0 + (x1 - x0) * k
+            part(f"{name}_post{i}", "handle:inox", x - 0.012, x + 0.012, zf, zf + out - 0.016, y0, y1, rig, 0.003)
+
+
+def refrigerator(w, h, d):
+    """냉장고: 위 두 짝 + 아래 서랍, 문마다 세로·가로 막대 손잡이, 문 사이 가는 틈."""
+    t, kick, g = 0.05, 0.03, 0.004
+    zf, split = d / 2, kick + (h - kick) * 0.34
+    part("kick", "plinth", -w / 2 + 0.03, w / 2 - 0.03, -d / 2 + 0.05, zf - t - 0.02, 0, kick, "ses", 0.002)
+    part("body", "body:appliance", -w / 2, w / 2, -d / 2, zf - t, kick, h, "sss", 0.012)
+    part("gap", "shadow", -w / 2 + 0.003, w / 2 - 0.003, zf - t - 0.004, zf - t + 0.002, kick + 0.003, h - 0.003, "sss", 0.0)
+    part("door_l", "door:inox", -w / 2, -g / 2, zf - t, zf, split + g / 2, h, "sss", 0.008)
+    part("door_r", "door:inox", g / 2, w / 2, zf - t, zf, split + g / 2, h, "sss", 0.008)
+    part("drawer", "door:inox", -w / 2, w / 2, zf - t, zf, kick, split - g / 2, "sss", 0.008)
+    for i, sx in enumerate((-1, 1)):
+        x = sx * 0.04
+        _bar_handle(f"handle{i}", x - 0.009, x + 0.009, split + 0.12, h - 0.14, zf)
+    _bar_handle("handle_drawer", -w / 2 + 0.12, w / 2 - 0.12, split - 0.07, split - 0.052, zf, rig="spe")
+
+
+def stove(w, h, d):
+    """레인지(아래 오븐 일체형): 검은 유리 상판에 화구 넷, 다이얼 줄, 유리창 오븐 문과 가로 손잡이."""
+    zf, kick, top = d / 2, 0.05, 0.012
+    dial_y = h - 0.09
+    door_top = dial_y - 0.05
+    part("kick", "plinth", -w / 2 + 0.02, w / 2 - 0.02, -d / 2 + 0.04, zf - 0.04, 0, kick, "ses", 0.002)
+    part("body", "body:inox", -w / 2, w / 2, -d / 2, zf - 0.025, kick, h - top, "sss", 0.004)
+    part("top", "top:dark_glass", -w / 2, w / 2, -d / 2, zf, h - top, h, "ses", 0.004)
+    for i, (sx, sz, r) in enumerate(((-1, -1, 0.07), (1, -1, 0.055), (-1, 1, 0.055), (1, 1, 0.07))):
+        cx, cz = sx * w / 4, sz * d / 4.5
+        cyl(f"burner{i}", "burner:metal", cx, cz, r, h, h + 0.006, "pep", 36)
+        cyl(f"burner{i}_cap", "burner:metal", cx, cz, r * 0.45, h + 0.006, h + 0.016, "pep", 24)
+    part("panel", "panel:dark_glass", -w / 2 + 0.01, w / 2 - 0.01, zf - 0.025, zf, door_top + 0.01, h - top - 0.01, "sps", 0.002)
+    for i in range(4):
+        x = -w / 2 + w * (i + 1) / 5
+        bar(f"dial{i}", "handle:inox", (x, dial_y, zf), (x, dial_y, zf + 0.022), 0.018, "pee")
+    part("oven_door", "door:inox", -w / 2 + 0.005, w / 2 - 0.005, zf - 0.025, zf, kick + 0.02, door_top, "sss", 0.004)
+    part("oven_glass", "glass:dark_glass", -w / 2 + 0.07, w / 2 - 0.07, zf, zf + 0.003, kick + 0.12, door_top - 0.12, "sss", 0.002)
+    _bar_handle("handle", -w / 2 + 0.07, w / 2 - 0.07, door_top - 0.06, door_top - 0.042, zf, rig="spe")
+
+
+def oven(w, h, d):
+    """오븐(붙박이·탁상): 위쪽 조작부, 큰 검은 유리창 문, 위 가로 손잡이."""
+    zf = d / 2
+    part("body", "body:inox", -w / 2, w / 2, -d / 2, zf - 0.025, 0, h, "sss", 0.004)
+    part("panel", "panel:dark_glass", -w / 2 + 0.01, w / 2 - 0.01, zf - 0.025, zf, h - 0.09, h - 0.01, "spe", 0.002)
+    part("door", "door:inox", -w / 2 + 0.005, w / 2 - 0.005, zf - 0.025, zf, 0.01, h - 0.1, "sss", 0.004)
+    part("glass", "glass:dark_glass", -w / 2 + 0.06, w / 2 - 0.06, zf, zf + 0.003, 0.07, h - 0.2, "sss", 0.002)
+    _bar_handle("handle", -w / 2 + 0.06, w / 2 - 0.06, h - 0.15, h - 0.132, zf, rig="spe")
+
+
+def dishwasher(w, h, d):
+    """식기세척기: 통문 하나, 위 조작 띠와 손끼움 홈, 들인 걸레받이."""
+    zf, kick = d / 2, 0.09
+    part("kick", "plinth", -w / 2 + 0.01, w / 2 - 0.01, -d / 2 + 0.05, zf - 0.06, 0, kick, "ses", 0.002)
+    part("body", "body:appliance", -w / 2, w / 2, -d / 2, zf - 0.03, kick, h, "sss", 0.004)
+    part("door", "door:inox", -w / 2 + 0.003, w / 2 - 0.003, zf - 0.03, zf, kick + 0.003, h - 0.07, "sss", 0.004)
+    part("panel", "panel:dark_glass", -w / 2 + 0.003, w / 2 - 0.003, zf - 0.03, zf, h - 0.065, h - 0.003, "spe", 0.003)
+    part("grip", "shadow", -w / 2 + 0.15, w / 2 - 0.15, zf - 0.002, zf + 0.001, h - 0.1, h - 0.075, "spe", 0.002)
+
+
+def washer_dryer(w, h, d):
+    """드럼 세탁기: 흰 몸통, 둥근 문(테 + 검은 유리), 왼쪽 위 세제 서랍, 오른쪽 위 조작부."""
+    zf = d / 2
+    part("body", "body:appliance", -w / 2, w / 2, -d / 2, zf, 0.02, h, "sss", 0.02)
+    part("feet", "plinth", -w / 2 + 0.03, w / 2 - 0.03, -d / 2 + 0.03, zf - 0.03, 0, 0.02, "ses", 0.002)
+    part("drawer", "drawer:appliance", -w / 2 + 0.03, -w / 2 + 0.03 + w * 0.36, zf, zf + 0.006, h - 0.11, h - 0.03, "ppe", 0.004)
+    part("panel", "panel:dark_glass", w * 0.05, w / 2 - 0.04, zf, zf + 0.004, h - 0.1, h - 0.04, "ppe", 0.003)
+    cy, r = 0.08 + (h - 0.08) * 0.42, min(w, h) * 0.3
+    bar("door_ring", "ring:inox", (0, cy, zf), (0, cy, zf + 0.03), r, "ppe")
+    bar("door_glass", "glass:dark_glass", (0, cy, zf + 0.03), (0, cy, zf + 0.04), r * 0.74, "ppe")
+
+
+def television(w, h, d):
+    """TV: 얇은 검은 테 화면. 깊이가 있으면(받침에 세운 TV) 아래 받침 발."""
+    panel = min(d, 0.06)
+    stand = d > 0.12
+    y0 = 0.08 if stand else 0.0
+    part("frame", "frame:black", -w / 2, w / 2, -panel / 2, panel / 2, y0, h, "sss" if not stand else "sss", 0.004)
+    part("screen", "screen", -w / 2 + 0.012, w / 2 - 0.012, panel / 2, panel / 2 + 0.002, y0 + 0.012, h - 0.012, "sss", 0.0)
+    if stand:
+        part("neck", "frame:black", -0.04, 0.04, -panel / 2 - 0.02, -panel / 2 + 0.01, 0.01, y0 + 0.1, "ppp", 0.004)
+        part("foot", "frame:black", -min(w, 0.6) / 2, min(w, 0.6) / 2, -d / 2, d / 2, 0, 0.012, "pes", 0.004)
+
+
+def toilet(w, h, d):
+    """양변기: 뒤 물탱크, 둥근 변기 몸통, 앞이 둥근 시트와 뚜껑, 물내림 버튼."""
+    seat = min(0.42, h * 0.55)
+    tank_d = min(0.2, d * 0.3)
+    soft("tank", "body:porcelain", -w / 2, w / 2, -d / 2, -d / 2 + tank_d, seat - 0.04, h, "sse", r=0.03)
+    part("tank_lid", "body:porcelain", -w / 2 - 0.005, w / 2 + 0.005, -d / 2 - 0.005, -d / 2 + tank_d + 0.005, h - 0.025, h, "sse", 0.01)
+    cyl("button", "handle:inox", 0, -d / 2 + tank_d / 2, 0.022, h, h + 0.006, "pep", 24)
+    soft("foot", "body:porcelain", -w * 0.28, w * 0.28, -d / 2 + tank_d - 0.02, d / 2 - 0.12, 0, seat - 0.05, "sps", r=0.06)
+    slab("bowl", "body:porcelain", -w / 2 + 0.01, w / 2 - 0.01, -d / 2 + tank_d - 0.02, d / 2, seat - 0.16, seat - 0.02, "sps",
+         corner=w / 2 - 0.02, edge=0.02)
+    slab("seat", "seat:porcelain", -w / 2 + 0.005, w / 2 - 0.005, -d / 2 + tank_d, d / 2 + 0.005, seat - 0.02, seat, "sps",
+         corner=w / 2 - 0.02, edge=0.008)
+    slab("lid", "seat:porcelain", -w / 2 + 0.01, w / 2 - 0.01, -d / 2 + tank_d + 0.01, d / 2, seat, seat + 0.025, "sps",
+         corner=w / 2 - 0.03, edge=0.01)
+
+
+def bathtub(w, h, d):
+    """욕조: 도기 테두리 네 변 + 낮게 들어간 바닥, 한쪽 끝 수전."""
+    rim = min(0.08, w / 8, d / 6)
+    part("apron", "body:porcelain", -w / 2, w / 2, -d / 2, d / 2, 0, h * 0.3, "sss", 0.01)
+    part("rim_l", "body:porcelain", -w / 2, -w / 2 + rim, -d / 2, d / 2, h * 0.3, h, "ess", 0.012)
+    part("rim_r", "body:porcelain", w / 2 - rim, w / 2, -d / 2, d / 2, h * 0.3, h, "ess", 0.012)
+    part("rim_b", "body:porcelain", -w / 2 + rim, w / 2 - rim, -d / 2, -d / 2 + rim, h * 0.3, h, "sse", 0.012)
+    part("rim_f", "body:porcelain", -w / 2 + rim, w / 2 - rim, d / 2 - rim, d / 2, h * 0.3, h, "sse", 0.012)
+    part("basin", "basin:porcelain", -w / 2 + rim, w / 2 - rim, -d / 2 + rim, d / 2 - rim, h * 0.3, h * 0.3 + 0.01, "sss", 0.0)
+    cyl("drain", "metal", w / 2 - rim - 0.12, 0, 0.03, h * 0.3 + 0.01, h * 0.3 + 0.014, "epp", 24)
+    x = -w / 2 + rim / 2
+    bar("spout", "handle:inox", (x, h, 0), (x, h + 0.08, 0), 0.012, "epe")
+    bar("spout_arm", "handle:inox", (x, h + 0.08, 0), (x + 0.14, h + 0.08, 0), 0.012, "epe")
+
+
+def fireplace(w, h, d):
+    """벽난로: 돌 테두리, 가운데 검은 화실, 위 선반."""
+    opening_w, opening_h = w * 0.55, h * 0.55
+    part("surround", "surround:stone", -w / 2, w / 2, -d / 2, d / 2 - 0.02, 0, h - 0.06, "sss", 0.006)
+    part("firebox", "shadow", -opening_w / 2, opening_w / 2, d / 2 - 0.03, d / 2 - 0.018, 0.08, 0.08 + opening_h, "sss", 0.0)
+    part("hearth", "hearth:brick", -w / 2 - 0.05, w / 2 + 0.05, -d / 2, d / 2 + 0.12, 0, 0.06, "ses", 0.004)
+    part("mantel", "mantel:oak_light", -w / 2 - 0.05, w / 2 + 0.05, -d / 2, d / 2 + 0.04, h - 0.06, h, "ses", 0.006)
+
+
+def stairs(w, h, d):
+    """계단: 앞(+z)에서 뒤로 올라가는 디딤판·챌판. 칸 높이는 약 18 cm."""
+    n = max(2, round(h / 0.18))
+    rise, run = h / n, d / n
+    for i in range(n):
+        z1 = d / 2 - i * run
+        part(f"riser{i}", "riser:white", -w / 2, w / 2, z1 - run, z1 - 0.02, 0, (i + 1) * rise - 0.03, "sss", 0.002)
+        part(f"tread{i}", "tread:oak_light", -w / 2, w / 2, z1 - run, z1, (i + 1) * rise - 0.03, (i + 1) * rise, "sss", 0.004)
+
+
 TEMPLATES = {  # 기준 크기 (m): 스캔에서 자주 나오는 크기 근처
     "chair": ((0.5, 0.85, 0.52), chair),
     "table": ((1.6, 0.74, 0.8), table),
@@ -628,6 +774,17 @@ TEMPLATES = {  # 기준 크기 (m): 스캔에서 자주 나오는 크기 근처
     "glassdoor": ((1.8, 2.1, 0.14), glassdoor),
     "glassdoor4": ((3.6, 2.2, 0.14), glassdoor4),
     "window4": ((2.8, 1.3, 0.14), window4),
+    # 스캔 가전·설비 (RoomPlan 종류 이름 그대로)
+    "refrigerator": ((0.91, 1.8, 0.74), refrigerator),
+    "stove": ((0.6, 0.9, 0.6), stove),
+    "oven": ((0.6, 0.6, 0.56), oven),
+    "dishwasher": ((0.6, 0.85, 0.6), dishwasher),
+    "washer_dryer": ((0.6, 0.85, 0.65), washer_dryer),
+    "television": ((1.45, 0.84, 0.06), television),
+    "toilet": ((0.4, 0.78, 0.7), toilet),
+    "bathtub": ((1.6, 0.55, 0.75), bathtub),
+    "fireplace": ((1.2, 1.1, 0.4), fireplace),
+    "stairs": ((1.0, 2.6, 3.4), stairs),
 }
 
 

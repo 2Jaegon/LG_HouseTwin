@@ -78,8 +78,9 @@ def test_security_headers_and_pdf_floorplan_attachment(tmp_path, monkeypatch):
     from api import main
 
     svc = Service(tmp_path)
-    monkeypatch.setattr(main, "get_service", lambda: svc)
+    # 라우트는 원래 get_service를 Depends로 잡고 있으니, 그 함수를 키로 먼저 덮어쓴 뒤에 바꾼다
     main.app.dependency_overrides[main.get_service] = lambda: svc
+    monkeypatch.setattr(main, "get_service", lambda: svc)
     main.reset_login_limits()
     client = TestClient(main.app)
     try:

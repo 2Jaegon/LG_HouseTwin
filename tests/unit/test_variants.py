@@ -22,8 +22,8 @@ def by_sku(fams):
 
 def test_lineup_products_group_into_models():
     fams = families(CAT, shapes())
-    assert len(fams) == 307  # 전달받은 묶음에서 새로 들어온 제품은 도면이 없어 따로 묶인다 (화면은 묶음의 제품군대로: test_lineup_only.py)
-    assert sum(len(f["variants"]) for f in fams) == 1240
+    assert len(fams) == 310  # 2026-12-03 냉장고 3개(P606GBB092·A202W·T876MQQ1H1) 추가. 전달받은 묶음에서 새로 들어온 제품은 도면이 없어 따로 묶인다 (화면은 묶음의 제품군대로: test_lineup_only.py)
+    assert sum(len(f["variants"]) for f in fams) == 1244  # 2026-12-03 광파오븐 MLJ32PWSO 추가
 
 
 def test_same_body_different_finish_is_one_model():

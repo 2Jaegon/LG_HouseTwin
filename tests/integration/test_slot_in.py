@@ -117,7 +117,10 @@ def test_auto_place_puts_a_dishwasher_into_the_cabinet_run(c, pid):
 def test_things_can_stand_on_the_countertop_over_the_dishwasher(c, pid):
     cab = cabinet(c, pid)
     x = c.post(f"/api/projects/{pid}/placements", json={"sku": DISH, "center_xz": along(cab, 0.0)}).json()["placement"]
-    oven = next(v["sku"] for f in c.get("/api/catalog/families").json() if f["category"] in ("microwave", "oven") for v in f["variants"])
+    # 상판 위에 올릴 수 있는지만 본다: 뒤·위 이격값이 있는 모델은 벽까지 여유를 따로 따지므로 뺀다
+    no_gap = {p["sku"] for p in c.get("/api/catalog").json() if not any((p.get("clearance_mm") or {}).values())}
+    oven = next(v["sku"] for f in c.get("/api/catalog/families").json() if f["category"] in ("microwave", "oven")
+                for v in f["variants"] if v["sku"] in no_gap)
     m = c.post(f"/api/projects/{pid}/placements", json={"sku": oven, "center_xz": x["center_xz"], "yaw_rad": cab["yaw_rad"], "snap": False}).json()["placement"]
     assert m["base_m"] == 0.85 and m["on"] == x["placement_id"]
     assert m["verdict"] != "no_fit", m["reasons"]

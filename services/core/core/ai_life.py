@@ -13,7 +13,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field
 from recommender.lifestyle import Life
 
-from .ai_style import OPENAI_MODEL, openai_extra, pick_provider
+from .ai_style import CHAT_PROVIDERS, chat_client, chat_extra, chat_model, pick_provider
 
 log = logging.getLogger(__name__)
 
@@ -75,19 +75,20 @@ def to_life(f: LifeFacts) -> Life:
 
 
 def read_life(text: str, *, client=None) -> tuple[Life, str]:
-    """(사실, engine). engine = openai | rules"""
-    if client is None and pick_provider() != "openai":
+    """(사실, engine). engine = openai | gemini | rules"""
+    provider = pick_provider() if client is None else "openai"
+    if provider not in CHAT_PROVIDERS:
         return to_life(rule_life(text)), "rules"
     try:
         if client is None:
-            import openai
-            client = openai.OpenAI(timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", "40")), max_retries=1)
-        r = client.chat.completions.parse(model=OPENAI_MODEL, response_format=LifeFacts, **openai_extra(),
+            client = chat_client(provider, timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", "40")), max_retries=1)
+        model = chat_model(provider)
+        r = client.chat.completions.parse(model=model, response_format=LifeFacts, **chat_extra(provider, model),
                                           messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}])
         msg = r.choices[0].message
         if getattr(msg, "refusal", None) or msg.parsed is None:
             return to_life(rule_life(text)), "rules"
-        return to_life(msg.parsed), "openai"
+        return to_life(msg.parsed), provider
     except Exception as e:  # noqa: BLE001 - 키·네트워크·한도: 규칙으로 계속
         log.warning("생활 이야기 해석 실패 → 규칙: %s", e)
         return to_life(rule_life(text)), "rules"

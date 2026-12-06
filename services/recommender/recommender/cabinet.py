@@ -59,7 +59,7 @@ KINDS: dict[str, dict] = {
     "fridge": {"label": "냉장고·김치냉장고장", "stage": 1, "host": ("refrigerator", "kimchi_refrigerator", "freezer"), "band": "tall",
                "outer": (958, 2300, 720), "parts": {**FRAME, "upper_h": 400, "doors": 2}},
     "dishwasher": {"label": "식기세척기 자리", "stage": 1, "host": ("dishwasher",), "band": "base",
-                   "outer": (636, 850, 600), "parts": {**FRAME, "counter": 30, "toe_kick": 150, "kick_across": False}},
+                   "outer": (636, 850, 600), "parts": {**FRAME, "counter": 30, "toe_kick": 150, "toe_recess": 50, "kick_across": False}},
     "sink": {"label": "싱크 하부장", "stage": 1, "band": "base", "outer": (900, 850, 600), "parts": {**BASE, "doors": 2, "bowl": True}},
     "drawer": {"label": "서랍형 하부장", "stage": 1, "band": "base", "outer": (600, 850, 600), "parts": {**BASE, "back": 9, "drawers": 3}},
     "base": {"label": "하부장", "stage": 1, "band": "base", "outer": (600, 910, 600),
@@ -97,6 +97,24 @@ KINDS: dict[str, dict] = {
 }
 # 가전을 넣는 장의 빈 공간 (부재 계산식이 다른 것)
 HOSTS = {k for k, v in KINDS.items() if v.get("host")}
+
+# 본체 밖 부재 (apps/web/js/cabinet.js layout과 같은 값, tests/unit/test_cabinet_envelope.py가 견준다).
+# 손잡이는 문 앞면에서 30 mm(HANDLE_OUT). 상판이 있는 하부장은 문 앞면이 상판 끝에서 20 mm(OVERHANG) 들어가 있어 10 mm 나온다
+HANDLE_OUT_MM, COUNTER_OVERHANG_MM, FAUCET_H_MM = 30, 20, 300
+_HANDLE_SET_BACK = {"sink", "drawer", "base", "corner", "island_storage", "cooktop_base"}
+_NO_HANDLE = {"dishwasher", "counter", "filler", "end_panel"}
+
+
+def envelope_mm(cab: dict) -> dict:
+    """장 본체(outer_mm) 밖으로 나온 만큼: front = 손잡이, top = 천장 마감판·수전 (mm). 겹침·통로 검사가 쓴다 (⑥ Q1)."""
+    kind, parts = cab.get("kind"), cab.get("parts") or {}
+    front = 0
+    if kind not in _NO_HANDLE and (cab.get("finish") or {}).get("handle") != "push":
+        front = HANDLE_OUT_MM - (COUNTER_OVERHANG_MM if kind in _HANDLE_SET_BACK else 0)
+    top = max(0, round(cab.get("top_fill_mm") or 0))
+    if kind == "sink" and parts.get("bowl") and (parts.get("counter") or 0) > 0:
+        top = max(top, FAUCET_H_MM)
+    return {"front": front, "top": top}
 MODES = ("new", "existing")
 FINISH_PARTS = {"front": "panel", "body": "panel", "top": "top", "handle": "handle"}
 DEFAULT_FINISH = {"front": "warmwhite_matte", "body": "warmwhite_matte", "top": "stone_white", "handle": "steel"}
@@ -168,11 +186,16 @@ def normalize(cfg: dict) -> dict:
         parts[k] = int(v) if k in ("shelves", "drawers", "doors") else _int_if(v)
     out = {"kind": kind, "mode": mode, "outer_mm": outer, "parts": parts}
     if mode == "existing":
-        m = cfg.get("measured_mm") or {}
-        out["measured_mm"] = {a: (None if m.get(a) is None else _int_if(_num(m[a], f"실측 {a}"))) for a in "whd"}
-        for a, v in out["measured_mm"].items():
-            if v is not None and not 1 <= v <= OUTER_RANGE[a][1]:
-                raise ValueError(f"실측 {a}가 너무 작거나 커요")
+        # 줄자 실측·도면·스캔 값은 따로 둔다 (판정은 실측 → 도면 → 스캔 순서, 서로 덮어쓰지 않는다)
+        for key, ko in (("measured_mm", "실측"), ("drawing_mm", "도면"), ("scanned_mm", "스캔")):
+            m = cfg.get(key)
+            if m is None and key != "measured_mm":
+                continue
+            m = m or {}
+            out[key] = {a: (None if m.get(a) is None else _int_if(_num(m[a], f"{ko} {a}"))) for a in "whd"}
+            for a, v in out[key].items():
+                if v is not None and not 1 <= v <= OUTER_RANGE[a][1]:
+                    raise ValueError(f"{ko} {a}가 너무 작거나 커요")
     finish = {**DEFAULT_FINISH}
     for k, v in (cfg.get("finish") or {}).items():
         if k not in FINISH_PARTS:
@@ -227,14 +250,16 @@ def _designed(c: dict) -> dict:
 
 
 def cavity_floor_mm(c: dict) -> float:
-    """장 안 가전이 놓이는 바닥 높이 (장 밑면 기준, mm). 냉장고·식기세척기는 바닥, 오븐 칸·TV 칸은 그 칸 밑, 인덕션은 상판 위."""
+    """장 안 가전이 놓이는 바닥 높이 (장 밑면 기준, mm). 냉장고·식기세척기는 바닥, 오븐 칸·TV 칸은 그 칸 밑.
+    인덕션은 조리대 윗면: 전달받은 인덕션 모델은 원점이 조리대 윗면이고 유리만 4 mm 위, 본체는 아래로 매립된다
+    (service_cooktop._glass_top도 같은 기준)."""
     kind, p, o = c["kind"], c["parts"], c["outer_mm"]
     if kind == "oven_tall":
         return p.get("niche_y", 0)
     if kind == "tvwall":
         return p.get("media_h", 0)
     if kind == "cooktop_base":
-        return o["h"] - p.get("counter", 0)
+        return o["h"]
     return 0.0
 
 
@@ -251,6 +276,10 @@ def suggest(kind: str, rule: dict | None, base: dict | None = None) -> dict | No
     if not rule:
         return None
     cfg = normalize({**(base or {}), "kind": kind, "mode": "new"})
+    if rule.get("schema") == 2:  # 가전 기준 맞춤장: 공식 조건으로 잡은 안쪽 + 판재 (recommender.bay)
+        from .bay import propose_outer
+        cfg["outer_mm"] = propose_outer(rule, cfg)
+        return normalize(cfg)
     want = {a: rule["axes"][a]["recommend"] for a in "whd"}
     p = cfg["parts"]
     cfg["outer_mm"] = {
@@ -259,6 +288,35 @@ def suggest(kind: str, rule: dict | None, base: dict | None = None) -> dict | No
         "d": _int_if(want["d"] + p.get("back", 0)),
     }
     return normalize(cfg)
+
+
+def _h_ok(rule: dict, inner_h: float) -> bool:
+    """공식 높이 구간(bands) 안이면 True (no_fit 구간·구간 밖은 False)."""
+    for b in ((rule.get("axes") or {}).get("h") or {}).get("bands") or []:
+        if b["lo"] <= inner_h and (b.get("hi") is None or inner_h < b["hi"]):
+            return b["verdict"] != "no_fit"
+    return False
+
+
+def counter_height(cfg: dict, rule: dict | None, base_h: float) -> int | None:
+    """식기세척기 장을 옆 하부장(연속 상판) 높이 base_h에 맞출 수 있으면 그 외경 높이, 아니면 None.
+    상판 아래 공간(base_h − 상판)이 그 모델의 공식 높이 구간 안일 때만 (다리 조절 범위 포함). 범위 밖은 늘리지 않는다."""
+    if not rule or rule.get("schema") == 2 or cfg.get("kind") != "dishwasher":
+        return None
+    inner = base_h - cfg["parts"].get("counter", 0)
+    return _int_if(base_h) if _h_ok(rule, inner) else None
+
+
+def leg_lift_mm(cfg: dict, rule: dict | None) -> float:
+    """식기세척기 다리를 올리는 높이 (mm): 공간 높이 − 공식 권장 공간 높이, 0 ~ 공식 최대 다리 조절값.
+    제품 본체를 늘리지 않고 다리만 올린다. 공식 최대 다리 조절값이 없으면 0 (그대로 바닥에)."""
+    if not rule or cfg.get("kind") != "dishwasher":
+        return 0
+    leg = rule.get("leg_adjust_max_mm") or 0
+    rec = ((rule.get("axes") or {}).get("h") or {}).get("recommend")
+    if not leg or rec is None:
+        return 0
+    return max(0, min(leg, interior(cfg)["h"] - rec))
 
 
 def kinds_list() -> list[dict]:

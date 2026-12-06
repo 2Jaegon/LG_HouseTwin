@@ -82,6 +82,12 @@ def test_appliance_bays_have_their_own_cavity():
     assert interior(cook)["w"] == 0  # 공식 타공 치수를 모르면 0 (판정 불가)
 
 
+def test_cooktop_sits_on_counter_top_surface():
+    # 인덕션 모델 원점은 조리대 윗면(유리 4 mm 위, 본체는 그 아래로 매립). 상판 아랫면에 두면 상판 속에 묻힌다
+    cook = normalize({"kind": "cooktop_base"})
+    assert cavity_floor_mm(cook) == cook["outer_mm"]["h"] == 910
+
+
 def test_old_saved_wall_cabinet_gets_default_style():
     c = normalize({"kind": "wall", "outer_mm": {"w": 800, "h": 700, "d": 350}, "parts": {"shelves": 2}})
     assert c["parts"]["style"] == "door"
@@ -105,3 +111,26 @@ def test_finishes_are_per_part_and_only_from_the_palette():
         normalize({**c, "finish": {"front": "stone_white"}})  # 상판 돌을 문짝에 쓰지 않는다
     with pytest.raises(ValueError):
         normalize({**c, "finish": {"front": "#ff0000"}})
+
+
+def test_dishwasher_bay_matches_base_height_when_official_range_allows():
+    # DUB61TBE: 공간 높이 815~880 (820 초과는 다리 조절). 연속 상판 아래(910 − 30 = 880)는 범위 안이라 하부장과 같은 높이로
+    from recommender.cabinet import counter_height
+    rule = RULES.get("DUB61TBE")
+    dw = suggest("dishwasher", rule)
+    assert dw["outer_mm"]["h"] == 850  # 권장 820 + 상판 30 (예전엔 이대로 두어 상판 아래 60 mm가 비었다)
+    assert counter_height(dw, rule, 910) == 910
+    assert counter_height(dw, rule, 950) is None  # 920은 공식 범위(880) 밖: 장을 늘리지 않는다
+    assert counter_height(dw, None, 910) is None  # 공식 기준이 없으면 모른다
+
+
+def test_dishwasher_leg_lift_stays_in_official_range():
+    from recommender.cabinet import leg_lift_mm
+    rule = RULES.get("DUB61TBE")
+    dw = suggest("dishwasher", rule)
+    tall = normalize({**dw, "outer_mm": {**dw["outer_mm"], "h": 910}})
+    assert leg_lift_mm(tall, rule) == 60   # 공간 880: 다리 60 mm 올림 → 제품 윗면 875, 상판 아래 5 mm (권장 820 − 제품 815와 같은 틈)
+    assert leg_lift_mm(dw, rule) == 0      # 권장 높이 820이면 그대로 바닥에
+    over = normalize({**dw, "outer_mm": {**dw["outer_mm"], "h": 990}})
+    assert leg_lift_mm(over, rule) == 60   # 다리는 공식 최대까지만 (장 판정은 따로 부적합)
+    assert leg_lift_mm(tall, None) == 0

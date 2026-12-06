@@ -261,7 +261,7 @@ def build(job):
     center = gl_to_bl(floor["center"]) if floor else Vector()
     center.z = 0
 
-    ceiling_h = max((b["size"][1] for b in walls.values()), default=2.4)
+    ceiling_h = ceiling_height([b["size"][1] for b in walls.values()])
     view, inside = VIEW_DIR, False
     if job.get("camera") and floor:  # 웹에서 보던 자리: 집 안이면 벽을 자르지 않고 천장도 보인다
         eye = gl_to_bl(job["camera"]["pos"])
@@ -277,12 +277,16 @@ def build(job):
 
     front = set() if inside else {n for n, b in walls.items() if faces_camera(b)}
 
-    if floor and floor.get("outline"):  # 꺾인 집: 바깥벽을 따라 깐다
-        pts = [(x, -z, 0.0) for x, z in floor["outline"]]
-        if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) < 0:
-            pts.reverse()  # 면이 위를 보게
+    if floor and floor.get("outline"):  # 꺾인 집·스캔 바닥 모양: 그 모양대로 깐다 (방마다 따로면 여러 장)
+        pts, faces = [], []
+        for ring in floor.get("outlines") or [floor["outline"]]:
+            ring = [(x, -z, 0.0) for x, z in ring]
+            if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1])) < 0:
+                ring.reverse()  # 면이 위를 보게
+            faces.append(list(range(len(pts), len(pts) + len(ring))))
+            pts += ring
         me = bpy.data.meshes.new("floor")
-        me.from_pydata(pts, [], [list(range(len(pts)))])
+        me.from_pydata(pts, [], faces)
         me.update()
         fl = bpy.data.objects.new("floor", me)
         coll.objects.link(fl)
@@ -429,6 +433,17 @@ def build(job):
             ceil.visible_camera = ceil.visible_glossy = ceil.visible_transmission = False
 
     return center, floor, ceiling_h, inside
+
+
+FULL_M = 0.3  # 웹 walk.js ceilingHeight와 같은 규칙
+
+
+def ceiling_height(tops: list[float]) -> float:
+    """천장까지 닿는 벽(가장 높은 벽에서 FULL_M 안) 중 가장 낮은 높이. 스캔 벽 높이가 몇 cm씩 달라도 낮은 벽 위로 틈이 안 생긴다"""
+    if not tops:
+        return 2.4
+    top = max(tops)
+    return min(h for h in tops if h >= top - FULL_M)
 
 
 def light_and_camera(center, floor, ceiling_h=2.4, sun_job=None, view=None, inside=False):

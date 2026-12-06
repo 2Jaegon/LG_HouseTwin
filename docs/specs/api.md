@@ -14,7 +14,7 @@
 | GET | `/api/me/projects` | 내 집(고객) · 맡은 집(기사) |
 | GET·PATCH | `/api/admin/technicians[/{uid}]` | 기사 목록 · 상태 바꾸기 `{status}` (관리자) |
 | POST | `/api/projects/{pid}/claim` | 로그인 전에 꾸민 집 가져오기 `{share_token}` |
-| GET·POST | `/api/projects/{pid}/saves` | 저장본 목록 · 저장 `{kind: manual\|auto, label?}` |
+| GET·POST | `/api/projects/{pid}/saves` | 저장본 목록 · 저장 `{kind: manual\|auto, label?, save_id?}` (save_id가 있으면 그 저장본에 덮어쓰기) |
 | POST | `/api/projects/{pid}/saves/{sid}/restore` | 저장본으로 되돌리기 |
 | DELETE | `/api/projects/{pid}/saves/{sid}` | 저장본 지우기 |
 
@@ -94,8 +94,10 @@
 ## 도면 (선택)
 | 메서드 | 경로 | 설명 |
 |---|---|---|
-| POST | `/api/projects/{pid}/floorplan` | multipart `file` (PNG·JPG·WEBP·PDF). 참고 자료로만 보관, 판정에는 쓰지 않음 → 201 프로젝트 |
-| DELETE | `/api/projects/{pid}/floorplan` | 도면 삭제 |
+| POST | `/api/projects/{pid}/floorplan` | multipart `file` (PNG·JPG·JFIF·WEBP·PDF, 웹은 그림 전체를 받아 올릴 때 jpg 등으로 맞춘다). 스캔한 집이면 도면을 읽어 스캔한 곳을 찾고(`floorplan.place`) 겹친 벽 길이를 맞춘다(`floorplan.applied`) → 201 프로젝트 |
+| GET | `/api/projects/{pid}/floorplan/place` | '도면에 맞추기' 화면용: `scan`·`scan_openings`(맞추기 전 스캔 벽·문·창), `plan.walls`·`plan.openings`(도면 집 m, 문·창은 `{type, a, b}` 선분), `image`(도면 m → 그림 px: `px = o + x·px_per_m`), `place`, `scale_from`, `applied`. 스캔한 집에 도면이 없으면 404 |
+| PUT | `/api/projects/{pid}/floorplan/place` | `{rot_deg, scale, tx, ty}` 사람이 놓은 자리, 또는 `{auto: true}` 코드가 다시 찾기 → 그 자리로 벽 길이·벽선·문·창을 다시 맞춘 프로젝트 (`floorplan.applied`에 바꾼 벽·문·창·새로 단 문·창 수) |
+| DELETE | `/api/projects/{pid}/floorplan` | 도면 삭제. 도면으로 맞춘 벽·문·창은 스캔 그대로 돌아간다 |
 | GET | `/api/projects/{pid}/files/floorplan` | 도면 파일 |
 
 실측 `PUT /api/projects/{pid}/walls/{wid}/measured`의 `by`는 `technician` 또는 `customer`. 고객도 직접 넣을 수 있다.
@@ -145,3 +147,18 @@ products: {
 - `POST /api/projects/{pid}/addons/{id}/apply` → 지금 상태로 다시 계산한 자리에 놓고 장면을 돌려준다 (`added`: 새 배치 id들).
 - `POST /api/projects/{pid}/assist`에 `budget`(원)을 주면 생활에 맞는 가전을 그 합계 안에서 고른다. 응답 `extras` = 함께 보면 좋은 가전.
 - 조합 항목에 `base_m`(올려 둔 높이)이 들어간다. 화면은 조합마다 `viewer.previewShot()`으로 놓아 본 모습을 찍어 1·2·3번 카드에 붙인다.
+
+## 우리 집 정보 · 보유 가전 · 설비 핀 (2026-12-03, `docs/specs/utility-pins.md`)
+
+| 메서드 | 경로 | 하는 일 |
+| --- | --- | --- |
+| GET | `/api/projects/{pid}/home` | `{pending, profile, owned, pins, suggestions, utility_needs, space_cats}`. 예전 집은 빈 값(아직 모름) |
+| PUT | `/api/projects/{pid}/home/profile` | 온보딩 답 저장 `{people, owned[{category, sku?}], planned[...], remodel, spaces{kitchen{on, sink, utility}, living, veranda, other}}`. 모르는 값은 422 |
+| POST | `/api/projects/{pid}/home/skip` | 온보딩 건너뛰기 (모두 아직 모름) |
+| PATCH | `/api/projects/{pid}/owned/{id}` | `{place{center_xz, yaw_rad, wall_id?, precision, approx_label?, source, host_id?, space?} \| null, plan_place?, keep?}` → `{item}` (place에 zone_id·space가 붙는다) |
+| POST | `/api/projects/{pid}/pins` | `{kind, status, source, xz, wall_id?, height_m?, route{length_m}?, conn_checked?, for_id?, from_pin?, space?}` → `{pin}` (zone_id·space가 붙는다) |
+| PATCH | `/api/projects/{pid}/pins/{id}` | 옮기기·높이·경로·연결 조건 확인. 상태는 estimated→existing(`confirm: true`)만 |
+| DELETE | `/api/projects/{pid}/pins/{id}` | 이설 후보가 남아 있으면 422 |
+| GET | `/api/projects/{pid}/utility-check` | 놓은 LG 제품마다 `{placement_id, verdict, headline, utility{items, summary, plan_kind, work_ko, missing}, default_hidden, owned_moves}` + `owned_unlocated` |
+
+`POST /assembly/plans` 응답에 `work_plans`(기본 추천에서 뺀 공사 필요 안)와 `blocked_by_owned`가 더해졌다.

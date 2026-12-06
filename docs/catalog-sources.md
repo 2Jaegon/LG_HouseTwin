@@ -227,3 +227,93 @@ LG 제품 카탈로그가 아니라 장 시작 치수다. 제품 정보처럼 �
 | `housetwin` | 나머지 (아일랜드·TV월·코너장·사이드보드·창가 벤치·거실 상부장·양념·분리수거·유리장·홈카페장·가전 매입부) | HouseTwin 시안용 시작값. 제작·시공 규격이 아니다. 가전 매입부는 모델별 LG 공식 기준(install_rules.json)이 있을 때만 그 치수를 제안한다 |
 
 마감색 베이지 무광(#E3D5BF)·그레이 무광(#B9BBBD)은 미리보기 색이다 (data/finishes/cabinet_finishes.json, LG 가전 색과 섞지 않음).
+
+## 2026-11-30 추가: 가전 기준 맞춤장 규칙 (install_rules.json schema 2)
+놓은 가전을 감싸는 장의 기준 (docs/specs/appliance-bay.md). 이 두 모델에만 연결했고 같은 계열 다른 모델로 넓히지 않았다.
+
+| 모델 | 출처 | 확인 | 메모 |
+|---|---|---|---|
+| G646GBB341 | [제품 페이지](https://www.lge.co.kr/product/refrigerators/g646gbb341) 스펙 표 914 × 1,860 × 709 · [냉장고 설치 가이드](https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide) '상냉장/하냉동 600L (26년형・G646)' 단독 도면·본문 · 핸드오프 3D 모델(손잡이 홈) | 2026-11-30 | 도면은 도어부 911 + 4 + 4 = 919, 본문은 "본체 측면과 가구장 사이 4 mm". 둘이 다르면 둘 다 두고 919~925를 "기준면 확인 필요"로 판정. 제품 페이지 4 mm는 도어 기준이라 안쪽을 외형 + 8로 잡지 않음. 깊이 700은 후면 운반핸들을 뗀 조건 |
+| DUE6BGL1E | [제품 페이지](https://www.lge.co.kr/product/dishwashers/due6bgl1e) 598 × 815 × 567, 걸레받이 150 · [식기세척기 설치 가이드](https://www.lge.co.kr/story/user-guide/dishwashers-install-guide) 폭·높이·깊이 표, 다리 60, 문 내림 590, 좌우 고정, 걸레받이 깊이 그림 | 2026-11-30 | 표 끝값(600·820·567·600)이 두 칸에 겹쳐 "경계값"으로 둠. 걸레받이 깊이 그림은 눈으로 읽은 값. 예전 DU 공통 규칙(dw-builtin-du)에서 이 모델을 빼고 이 규칙에 연결 |
+
+## 2026-11-30 추가: G646GBB341 문 열리는 모델
+
+- 웹 핸드오프 `G646GBB341-web-handoff.zip`(2026-11-30)의 `web/G646GBB341-interactive.glb`로 바꿨다. 예전 `G646-KnockOn-b36` 파일은 이 모델만 쓰던 것이라 뺐다.
+- 줄이기: 애니메이션 클립을 빼고(문은 컨트롤러로 움직인다) 같은 메시를 합친 뒤 meshopt로 눌러 담았다. 8.4 MB → 2.8 MB. 위치 값을 양자화하지 않아 노드 이름·부모·경첩 축이 그대로고, 닫힌 외형은 914 × 1,860 × 709 그대로다.
+- 문 컨트롤러는 핸드오프의 `integration/g646-controller.mjs`를 그대로 `apps/web/js/rigs/g646.js`에 두었다. 경첩·서랍 정보는 `metadata/parts-motion.json`에서 부품 목록(parts)만 빼고 `models/products/rigs/G646GBB341.json`에 두었다.
+- 문 각도: 위 냉장실 문 0~110°는 제품 공식 규격, 아래 냉동실 문 110°는 임시 상한이다(공식 최대각 확인 안 됨). 서랍 인출 길이는 추정값이다.
+- 핸드오프 경첩은 문 뒤 바깥 모서리 한 축이라, 그대로 열면 맞춤장 옆판을 최대 약 60 mm 파고들고 110°에서 몸통 옆으로 약 215 mm 나간다(공식 도면은 135 mm). 화면에서는 실제 제로 클리어런스 경첩처럼 문 앞 바깥 모서리를 축으로 돌렸다(`viewer.js` pinDoors, 2026-12-03 새 전달본으로 바꾸며 뺐다). 이렇게 하면 옆판 겹침이 없고 110°에서 옆으로 약 153 mm 나간다. 공식 궤적이 아니라 화면용이고, 설치 판정은 공식 도면 값(측면 135 mm)으로 한다.
+
+## 2026-12-01 추가: 인덕션 BEI3AN-E 설치 규칙과 모델 (HouseTwin-LG-Induction-web-v01)
+- 대상: BEI3ANHLE · BEI3ANBLE · BEI3ANPLE. 전달본의 `metadata/installation/<SKU>.json`과 `references/sources.json`을 `data/catalog/install/cooktop/`에 그대로 두었다. 값을 고치거나 채우지 않았다.
+- 출처 (전달본 기록, 2026-11-30 확인): 제품 상세 사양표(LGE.COM 제품 페이지), 제품 사용설명서 MFL71922909(#topic_9 설치하기, #topic_34 규격, #topic_8·#topic_11 후드 간격), 전기레인지 설치 가이드. 설치 가이드는 모델 표기가 BEI3W***라 규칙으로 쓰지 않고 대조용으로만 남아 있다.
+- 공식 자료에 없는 값은 `null`과 이유로 남아 있다: 타공 허용 범위, 모서리 반경, 차단기 용량, 콘센트 위치, 하부장 통풍구, 고정 부품. 판정은 이 항목을 '확인 필요'로 둔다.
+- 모델: `apps/web/models/products/BEI3AN-E.glb` 하나를 세 SKU가 같이 쓴다 (색은 `KHR_materials_variants`, 이름 = 전체 SKU). 전에 쓰던 `BEI3AN-10bcf3.glb`를 바꿨고 `index.json`은 세 항목의 `file`만 고쳤다. 다른 모델처럼 meshopt로 눌러 담았다 (108 KB → 80 KB, 위치 값·재질·색 묶음 그대로).
+- 후드(IKEA RYTMISK 60)의 설치 설명서 값은 아직 확인하지 않았다. 후드 쪽 높이·배기 조건은 '확인 필요'로 나온다.
+
+## 2026-12-03 교체: 냉장고 27개 (LG-fridges-all-handoff-20261202)와 인덕션 10개 모델 (HouseTwin-LG-Induction v01)
+- 전달받은 두 묶음의 모델로 기존 모델을 바꿨다. 우리가 만든 모델로 대신하지 않았다. 다시 하는 법: `node tools/catalog/import_fridge_induction_handoff.mjs <냉장고 폴더> <인덕션 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_fridge_induction_handoff.py`
+- 냉장고: 모델마다 `web/<모델>-interactive.glb`(문 열리는 모델)를 클립만 빼고 meshopt로 눌러 담았다(27개 합계 약 160 MB → 55 MB). 위치 값을 양자화하지 않아 노드 이름·부모·경첩 축·닫힌 치수가 그대로다. 닫힌 외형은 27개 모두 카탈로그 치수와 같다.
+- 문 컨트롤러는 모델마다 전달본 `integration/*-controller.mjs`를 고치지 않고 `apps/web/js/rigs/`에 두었다(내용이 같은 것은 한 파일, 16개 모델이 `selected.js`를 같이 쓴다). 화면이 부르는 모양은 `rigs/handoff.js`에서만 맞춘다. 경첩·서랍 정보는 `metadata/parts-motion.json` 그대로 `models/products/rigs/<모델>.json`. 문 하나짜리(A202·B053·B103)는 화면이 읽는 `hinges.door_main`만 덧붙였다.
+- 문 각도: 전달본 값 그대로다. 공식 값(냉장실 110°·135° 등)과 임시 상한(공식 최대각이 없는 문, 서랍 이동량)이 섞여 있고 근거는 각 모델 `parts-motion.json`·README에 있다. 화면 재현용이라 설치 판정에 쓰지 않는다.
+- 전에 G646GBB341에 쓰던 화면용 경첩 보정(pinDoors, 문 앞 모서리 축)은 뺐다. 새 전달본 컨트롤러가 문을 안쪽으로 비켜 여는 궤적(`g646-kinematics.mjs`, `visualization_motion`)을 직접 움직인다.
+- 노크온은 컨트롤러에 있는 모델(G646GBB341, M876GBB582)만 버튼이 보인다.
+- 전달본 상태: P606GBB092·A202S·A202W·B053S14·B053W14·B103S14는 전달 쪽 실제 브라우저 검수가 끝나지 않은 채로 왔다(`MODEL-STATUS.json`). T876MEE1H1은 검수 사진이 없어 썸네일을 닫힌 모델에서 찍어 넣었다. 나머지 썸네일은 전달본 `qa/closed-threequarter.png`.
+- 판매 상태·가격: 27개 제품 페이지를 2026-12-03에 다시 열었다(`tools/catalog/lgecom_fridges_20261203.json`). 모두 판매 중이다. 목록에 없던 16개는 그날 판매 상태·가격으로 고쳐 목록에 올렸고, 이미 목록에 있던 11개의 가격은 할인 시트 맞춤 기준이라 그대로 두었다.
+- 카탈로그에 없던 3개(P606GBB092, A202W, T876MQQ1H1)는 제품 페이지 값(이름·가격·치수·용량·색·도어·에너지 등급)만 넣었다. 종류·설치 방식은 같은 계열(D646GBB041, A202S, T876MEE1H1)을 따랐고 설치 공간·이격은 이 모델 자료에서 확인하지 못해 `null`이다.
+- 인덕션: 안내서(HANDOFF-v01.md) 표대로 모델 10개를 17개 SKU + BEI3AN-E 3개가 같이 쓴다. 색은 `KHR_materials_variants`(이름 = 전체 SKU 코드). meshopt로만 눌러 담았다. 설치 규칙 JSON은 이번에 바꾸지 않았다(BEI3AN-E 3개만 들어 있다).
+- 지운 옛 파일: 안내서 4번 표에서 "지워도 됨"이고 다른 SKU가 쓰지 않는 것만. `BEF3AN-b23-c113df.glb`(BEF3ANBLE·ANPLE·ANSLE), `BEI3A-framed-b19-5720fd.glb`(BEI3ASB4E), `G646-team-r1`·`D646-b35`·`G646-b36`·`B103-batch13`(묶음에 없는 다른 색)은 남겼다.
+- 전달본 재질 이름이 화면이 덧칠하는 이름(`glass`)과 겹치는 M876GBB582·P606GBB092는 재질 이름만 `handoff_glass`로 바꿨다. 값은 그대로다.
+
+## 2026-12-03 교체: 식기세척기 21개 (LG-dishwashers-21-web-20261203)
+- 전달받은 묶음의 문·래크가 움직이는 모델(`web/<모델>-interactive.glb`)로 21개 모두 바꿨다. 다시 하는 법: `node tools/catalog/import_dishwasher_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_dishwasher_handoff.py`
+- 클립만 빼고 meshopt로 눌러 담았다(21개 합계 약 51 MB → 22 MB). 노드(`DoorHinge`, `Rack_lower`, `Rack_upper`, `Rack_cutlery`)와 위치 값은 그대로이고, 닫힌 외형은 21개 모두 598×815×567mm로 카탈로그 치수와 같다.
+- 문 내리기·래크 빼기는 전달본 `dishwasher-controls.js`의 규칙(문은 아래 경첩에서 앞으로, 래크는 문이 85° 이상일 때만 나옴)을 `apps/web/js/rigs/dishwasher.js`로 옮겼다. 전달본 파일은 다른 저장소 구조(`core.js`)를 불러서 그대로 쓰지 못한다. 문 90°·래크 이동량은 `integration/dishwashers/index-delta.json`의 `dishwasher_motion` 값을 `models/products/rigs/<모델>.json`에 담았다. 전달본이 "시각화 추정"이라 밝힌 값이라 설치 판정에 쓰지 않는다.
+- 전달본의 설치 판정(`installation.py`)·현장 입력·통합 설치 결과 화면(patches)은 넣지 않았다(지예 결정). 설치 판정은 우리 `fit-rules` 그대로다.
+- 카탈로그는 바꾸지 않았다. 21개 모두 이미 카탈로그와 목록에 있고 판매 중이다. 목록(lineup.json)의 묶음 정보만 바꿨고, 제품군은 전달본 형상 그룹(DW-01~14)대로 묶어 색만 다른 모델(DUE6BGE·DUE6GLE 등)이 한 제품군이다.
+- 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다.
+- 지운 옛 파일: 이 21개만 쓰던 13개. 목록의 다른 식기세척기(DUE6BG·DFE5BGE·DFE6BGE·DFE6BGHE·DUE2BGE)가 쓰는 옛 모델은 남겼다.
+
+## 2026-12-03 교체: 김치냉장고 20개 (LG-fridges-and-kimchi-47-handoff-20261203)
+- 같은 묶음의 냉장고 27개는 지난 전달본 그대로 두고 김치냉장고 20개만 바꿨다. 다시 하는 법: `node tools/catalog/import_kimchi_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_kimchi_handoff.py`
+- 모델마다 `web/<모델>-interactive.glb`를 노드·클립 그대로 meshopt로 눌러 담았다(20개 합계 약 85 MB → 33 MB). 김치냉장고 컨트롤러는 GLB 클립(`<노드>_open`)을 감아 움직여서 냉장고·식기세척기와 달리 클립을 남겼다. 닫힌 외형은 20개 모두 카탈로그 치수와 같다.
+- 컨트롤러는 전달본 `tools/modeling/kimchi/viewer/kimchi-controller.mjs`를 three 경로만 바꿔 `apps/web/js/rigs/kimchi-controller.js`에 두고, 화면 쪽 모양은 `rigs/kimchi.js`에서 맞췄다. 화면(viewer.js)은 문 열리는 모델의 GLB 클립을 컨트롤러에 넘긴다. 움직이는 부분은 `metadata/parts-motion.json`의 `nodes` 그대로 `models/products/rigs/<모델>.json`.
+- 문·뚜껑 최대각은 공식 값이 있는 것만 공식(`official_max_deg`, 예: Z386GBB221 108°)이고, 뚜껑 90°·서랍 이동량은 전달본이 밝힌 시각화 임시값이다. 설치 판정에 쓰지 않는다. 전달본의 설치 조건 검사(`assessInstallation`, `installation-policy.json`)는 넣지 않았다.
+- 판매 상태·가격: 목록에 없던 6개(K135LW123, K220S111, K225MB131, Z135MEE123, Z225MEE151, Z490MPSF11)는 2026-12-03 제품 페이지에서 판매 중이라 그날 값으로 고쳐 목록에 올렸다(`tools/catalog/lgecom_kimchi_20261203.json`). 이미 목록에 있던 14개 가격은 그대로다. 목록 434개.
+- 썸네일은 전달본 `qa/closed-threequarter.png`. 지운 옛 파일은 이 20개만 쓰던 `Z386-b35-52ce76.glb` 하나다. 다른 색(Z386MEE221·Z495GBB212 등)이 쓰는 옛 모델은 남겼다.
+
+## 2026-12-03 교체: 광파오븐 14개 (LG-ovens-20-web-20261203-r2)
+- 묶음 20개 가운데 LGE.COM에서 판매 중인 14개만 옮겼다. 빌트인 6개(MZO38EBT·MZL94HBT 비매품, MZ941CLCAT·MZ385EBTA·MZ385EBT1 B2B, MZ3217BGS SKS 전용)는 팔지 않아 카탈로그에 넣지 않았다(전달본 `contract.json`의 판매 상태와 같다). 다시 하는 법: `node tools/catalog/import_oven_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_oven_handoff.py`
+- 모델마다 `web/<모델>.glb`를 클립만 빼고 meshopt로 눌러 담았다(14개 합계 약 72 MB → 27 MB). 닫힌 외형은 카탈로그 치수와 같다.
+- 문 내리기·트레이 빼기는 전달본 `oven-controls.js`의 `applyOvenPose` 규칙(문은 아래 경첩에서 앞으로 90°, 85° 이상이면 트레이가 0.2 m 앞으로)을 `apps/web/js/rigs/oven.js`로 옮겼다. 전달본 파일은 다른 저장소 구조(`core.js`)를 불러서 그대로 쓰지 못한다. 사진 기반 미리보기 값이라 설치 판정에 쓰지 않는다. 전달본의 설치 판정·현장 입력 화면은 넣지 않았다.
+- 카탈로그에 없던 MLJ32PWSO는 2026-12-03 제품 페이지 값(이름·가격·치수·용량·도어 색·도어 형태)만 넣었다(`tools/catalog/lgecom_ovens_20261203.json`). 종류·설치 방식은 MLJ32EWSO를 따랐고 설치 공간·이격은 `null`이다. 목록 435개.
+- 재질 이름 `finish`·`glass`는 화면이 덧칠하는 이름이라 `handoff_finish`·`handoff_glass`로 바꿨다. 썸네일은 전달본 `qa/oblique.png`. 이 14개만 쓰던 옛 GLB 5개를 지웠다.
+
+## 2026-12-03 교체: 세탁기·건조기 4개 (HouseTwin-LG-laundry R2 외관 + R3 변경분)
+- R2 웹 ZIP(`HouseTwin-LG-laundry-web-appearance-r2-20261203`)을 풀고 같은 폴더에 R3 변경분(`HouseTwin-LG-laundry-commerce-web-delta-r3-20261203`)을 덮어 푼 묶음으로 바꿨다. 다시 하는 법: `node tools/catalog/import_laundry_handoff.mjs <압축 푼 폴더> --deps <node_modules 폴더>` → `python tools/catalog/add_laundry_handoff.py`
+- 대상: FX25GAR.AKOR2 · FX25EAR.AKOR2 (형상 LW-FX25, 색만 다름) · RD20ENER.AKOR (LD-RD20ENER-824) · FG24EN.AKOR2 (LW-FG24EN). 문 열리는 모델(`web/<모델>-interactive.glb`)을 클립(DoorOpen)만 빼고 meshopt로 눌러 담았다(4개 합계 약 9.2 MB → 4.2 MB). 노드(`DoorHinge`)와 위치 값은 그대로이고, 닫힌 외형은 카탈로그 치수(700×990×830, RD20ENER 700×990×824)와 같다.
+- 문: 전달본 `laundry-controls.js`의 규칙(왼쪽 경첩 `DoorHinge`가 Y축으로 -각도만큼 돈다)을 `apps/web/js/rigs/laundry.js`로 옮겼다. 각도는 `integration/laundry/index-delta.json`의 `laundry_motion.angle_deg`(FX25 115°, RD20ENER 120°, FG24EN 140°)를 `models/products/rigs/<모델>.json`에 담았다. 전달본이 "공식 열린 사진에 맞춘 시각화 추정, 최대각 아님"이라 밝힌 값이라 설치 판정에 쓰지 않는다. 문 열림 깊이(1,410/1,380)는 원래 카탈로그 값(`door_swing_mm`) 그대로다.
+- FG24EN은 카탈로그에만 있고 3D 모델이 없어 목록에 없었다. 이번에 목록에 올렸다. 2026-12-03에 LGE.COM 제품 페이지(`fg24en-akor2`)를 직접 다시 열어 판매중(ACTIVE, AKOR2)·표시 판매가 1,900,000원·크기 700x990x830·도어 열림 시 700x990x1,410을 확인했다. 전달본이 같은 날 받아 둔 페이지와도 같고 카탈로그 값과도 같아 확인 날짜만 2026-12-03으로 바꿨다. 전달본은 FG24EN 외관 점수를 아직 승인하지 않았다(R3 안내: 구매 시연용 파생 형상).
+- FX25GAR·FX25EAR·RD20ENER의 카탈로그 값은 그대로 두었다(가격은 할인 시트 맞춤 기준). 같은 날 페이지 표시 판매가는 FX25GAR·FX25EAR 2,100,000원(같음), RD20ENER 1,590,000원(카탈로그 1,550,000원)이다.
+- RG20GN.AKOR는 LGE.COM이 "제품정보만 제공"이라 단품으로 살 수 없어 넣지 않았다(전달본도 단품 목록에서 뺐다).
+- 전달본의 세트 구매(KG24E-20G·KX25GA20ENR)·직렬 키트(WMKITG·WMKITE)·설치 판정(`installation.py`)·현장 입력 화면(patches, `commerce.json`)은 넣지 않았다(지예 결정). 설치 판정은 우리 `fit-rules` 그대로다.
+- 전달본 재질 이름 `finish`는 화면이 고른 색으로 덧칠하는 이름이라 `handoff_finish`로 바꿨다. 전달본 색 그대로 보인다. 썸네일은 검수 사진 `qa/closed-threequarter.png`(FG24EN은 `qa/closed-front.png`)로 바꿨다.
+- 옛 모델 `FX25-b27-43ecbf.glb`(FX25ENR·FX25GNR·FX25WSQR)와 `RD20-b26-fc524b.glb`(RD20GNGR·RD20WNR)는 다른 색이 계속 써서 남겼다.
+
+## 할인 (`data/catalog/discounts.json`)
+
+재곤이 n8n으로 LGE.COM(기획전·제품 페이지)에서 모아 검증한 할인 시트를 받아 둔 것. 시트를 손으로 옮기지 않고 스크립트로 받는다.
+
+```bash
+uv run python scripts/import_benefits.py   # .env의 BENEFITS_SHEET_ID 시트를 받아 discounts.json을 다시 쓴다
+```
+
+- 받는 탭: `요약_현황`(기준 시각·수집 상태), `혜택_마스터`(카드 결제일 할인 7%의 대상 카드·월 한도, 안내할 조건부 혜택), `상품_카탈로그`(모델별 판매가·쿠폰·카드 할인액·LG 표시 최대혜택가), `모델_결제혜택`(제품 페이지의 결제 수단별 할인율·한도·최소 결제), `번들_짝제품`(단짝 가전 번들가). 수집 상태가 `ok`가 아니면 저장하지 않는다. 탭을 연달아 받으면 구글이 막아서(429) 탭마다 3초 쉰다.
+- 우리 카탈로그에 있고 판매 중(`ACTIVE`)인 모델만 담는다.
+- **쿠폰**은 확정 할인으로 제품 가격·오른쪽 합계·추천 조합 카드·하우니 케이스 금액에 넣는다 (`discounts`, 종료일 `상시` = 원문에 기간 없음).
+- **단짝 번들가**는 짝이 되는 두 제품을 같이 놓았고, 번들가 합이 쿠폰가 합보다 쌀 때만 합계에 넣는다(쿠폰 대신 적용). 시트 판매가(번들가+번들 할인)가 지금 판매가와 다르면 쓰지 않는다. 같은 짝을 두 제품 페이지가 다르게 보여 주면 할인이 작은 쪽을 담는다 (`bundles`). 두 쌍 이상이면 아끼는 금액이 큰 짝부터 고른다.
+- **결제 수단별 할인**(카드 결제일 할인 7%·카카오페이·토스페이, LGE.COM 신한카드 제휴 10%)은 결제 수단·최소 결제(50만원)·한도가 있어 확정가에 넣지 않고 '○○로 결제 시 최대 ○○원 더'로 따로 보인다. 기본은 할인이 가장 큰 수단을 자동으로 고르고, 구매 및 설치 신청 창에서 수단을 바꾸거나 제휴카드 특가를 켤 수 있다(제휴카드는 기본 꺼짐). 금액은 결제 금액(쿠폰·번들 적용 뒤) × 할인율에서 100원 미만을 버린다. 이 식은 시트 `카드할인액` 418개와 모두 같다 (`payments`). 결제혜택 표가 없는 모델은 `혜택_마스터`의 결제일 할인 7% 대상 카드사로 계산한다 (`card`). 무이자 할부와 금액 없는 특별 캐시백은 계산하지 않는다.
+- **조건부 혜택**(다품목 캐시백·멤버십 포인트, 카드사 캐시백, 웨딩·이사 쿠폰 등)은 사람·결제 방식마다 조건이 달라 금액을 정할 수 없다. 합계에 넣지 않고 신청 창에 목록과 출처 링크로만 보인다. 다품목 혜택은 서로 다른 제품군을 2개 이상 놓았을 때 위에, 나머지는 접힌 '확인 필요 혜택'에 둔다. 놓은 제품 종류와 상관없는 혜택, 구독 전용 혜택, 끝난 행사는 뺀다 (`offers`).
+- 시트 판매가(`base_price_krw`)가 `products.json` 판매가와 다르면 그 모델 할인은 넣지 않고 '할인 확인 필요'로 보인다(시트가 구독 페이지 값을 잡은 경우 등). 판매가는 시트 값으로 바꾸지 않았다.
+- 화면에는 기준 시각과 '최종 혜택은 결제 시점의 LGE.COM·카드사 안내가 우선' 문구를 같이 보인다.
+- 시트 → 파일: `services/recommender/recommender/discounts.py` (저장본). 실시간 계산은 `benefits.py`(n8n·구글 시트 LgbClient). 여러 제품 합계·번들·결제 수단 계산과 표시: `apps/web/js/benefit.js`.
