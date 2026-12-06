@@ -2,7 +2,9 @@
 // 게이지는 실제 진행(target)을 넘지 않고, 실제가 먼저 끝났어도 PLAY_SEC 동안은 과정을 보여 준다.
 export const PLAY_SEC = 7;
 const FOLLOW_SEC = 0.35; // 실제 진행을 따라붙는 빠르기
-const MAX_STEP_SEC = 0.1; // 한 걸음에 쳐 주는 가장 긴 시간
+// 한 걸음에 쳐 주는 가장 긴 시간. 0.1초였을 때는 화면이 초당 2번만 그려지면 7초짜리가 39초 걸렸다.
+// 탭이 뒤에 있으면 타이머가 1초에 한 번 돈다. 그 한 번을 온전히 쳐 줘야 실제 시간대로 간다.
+const MAX_STEP_SEC = 1;
 
 /** 지금 보이는 값 shown(0~1)에서 dtSec초 뒤에 보일 값. 뒤로 가지 않는다. */
 export function stepGauge(shown, target, dtSec) {
