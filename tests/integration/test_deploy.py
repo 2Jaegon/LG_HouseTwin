@@ -93,13 +93,13 @@ def test_deploy_files_have_no_hardcoded_secrets():
     assert "127.0.0.1" in svc  # API는 Caddy 뒤에서만 열린다
 
 
-def test_deploy_scripts_pull_team_repo_jiye():
+def test_deploy_scripts_pull_team_repo_jaegon():
     setup = (ROOT / "deploy" / "setup-server.sh").read_text(encoding="utf-8")
     update = (ROOT / "deploy" / "update-server.sh").read_text(encoding="utf-8")
     # 팀 저장소는 비공개라 서버는 deploy key(SSH)로 받는다
     assert 'REPO="${REPO:-git@github.com:2Jaegon/LG_HouseTwin.git}"' in setup
     for text in (setup, update):
         assert "jiye-1111" not in text
-        assert 'BRANCH="${BRANCH:-jiye}"' in text
-    # 옛 저장소 main에서 넘어온 서버도 jiye로 갈아탄다
+        assert 'BRANCH="${BRANCH:-jaegon}"' in text
+    # jiye에 있던 서버도 jaegon으로 갈아탄다 (2026-12-06부터 배포 브랜치는 jaegon)
     assert 'git checkout -B "$BRANCH" "origin/$BRANCH"' in update

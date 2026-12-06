@@ -2898,7 +2898,7 @@ export async function customer(pid) {
     const sum = known.reduce((a, b) => a + b, 0);
     const sumStatus = bad
       ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>`
-      : (warn ? ` · <b class="cond">${warn}개는 현장 점검 또는 정보 보완이 필요해요</b>` : " · 모두 설치할 수 있는 자리예요");
+      : (warn ? ` · <b class="cond">${warn}개는 현장 점검 또는 정보 보완이 필요해요</b>` : ""); // 전원·급배수는 아래 제품별 확인에서 따로 본다
     orderSheet.innerHTML = `
       <div class="order-head"><h2>구매 및 설치 신청</h2><button class="ghost small" id="orderClose">닫기</button></div>
       ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${sumStatus}</p>
@@ -3055,7 +3055,7 @@ export async function customer(pid) {
           <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "치수·여유 공간 확인이 필요해요")}</span>
           <em>${esc(FIX[r?.code] || "자리를 다시 확인해 주세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>` : "";
     box.innerHTML = (!bad.length
-      ? (need || warnHtml ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>모두 설치할 수 있는 자리예요</b><small>전원·배관은 설치 기사가 방문해서 확인해요</small></span></p>`)
+      ? (need || warnHtml ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>설치하기 어려운 자리는 없어요</b><small>조건부 항목은 '구매 및 설치 신청'에서 제품별로 봐요</small></span></p>`)
       : `<p class="chk-head"><span class="mk bad" aria-hidden="true">✕</span><b>설치하기 어려운 제품 ${bad.length}개</b></p>
         <ul class="chk-list">${bad.map((x) => { const r = badReasons(x)[0]; return `<li><button data-chk="${esc(x.placement_id)}">
           <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "이 자리에는 안 들어가요")}</span>

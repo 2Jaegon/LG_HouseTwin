@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Lightsail Ubuntu 24.04에서 처음 한 번 실행: 코드 받기 → 파이썬 환경 → .env → systemd → Caddy(HTTPS)
-# 사용: bash setup-server.sh api-housetwin.13-238-79-150.sslip.io https://housetwin.pages.dev
+# 사용: bash setup-server.sh api-housetwin.54-116-67-76.sslip.io https://lg-housetwin.pages.dev
 set -euo pipefail
-API_DOMAIN="${1:?API 도메인 (예: api-housetwin.13-238-79-150.sslip.io)}"
-WEB_ORIGINS="${2:?웹 주소, 쉼표 구분 (예: https://housetwin.pages.dev)}"
+API_DOMAIN="${1:?API 도메인 (예: api-housetwin.54-116-67-76.sslip.io)}"
+WEB_ORIGINS="${2:?웹 주소, 쉼표 구분 (예: https://lg-housetwin.pages.dev)}"
 # 팀 저장소는 비공개라 서버의 읽기 전용 deploy key(~/.ssh/id_ed25519)로 받는다 (docs/deploy.md)
 REPO="${REPO:-git@github.com:2Jaegon/LG_HouseTwin.git}"
-BRANCH="${BRANCH:-jiye}"
+BRANCH="${BRANCH:-jaegon}"
 APP_DIR="${APP_DIR:-$HOME/apps/lg-ax-builtin}"
 APP_USER="$(whoami)"
 WEB_MAIN="${WEB_ORIGINS%%,*}"

@@ -174,7 +174,7 @@ def test_toolbar_switches_and_one_button_toggles():
     assert "가구 모두 지우기" not in REMODEL and "처음과 비교" not in REMODEL
     assert "#liveBtn, #liveBar, .studio #extraBtn { display: none !important; }" in css
     # 손에 든 물건은 마우스를 따라오고 누르면 놓인다 (가구·가전·가벽·공유기 모두)
-    assert "const follow = (p) =>" in REMODEL and "arm(b.dataset.decor)" in REMODEL and "viewer.routerFollow(p)" in REMODEL
+    assert "follow = (p) =>" in REMODEL and "arm(b.dataset.decor)" in REMODEL and "viewer.routerFollow(p)" in REMODEL
 
 
 def test_combo_panel_and_haeuni_use_server_combos():

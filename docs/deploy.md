@@ -4,11 +4,11 @@
 
 | 구분 | 어디에 | 주소 |
 |---|---|---|
-| 웹 (apps/web, 빌드 없는 정적 SPA) | Cloudflare Pages `housetwin` | https://housetwin.pages.dev |
-| API (FastAPI) | Lightsail `AX_PRACTICE` (시드니, 2 GB) 고정 IP 13.238.79.150 | https://api-housetwin.13-238-79-150.sslip.io |
+| 웹 (apps/web, 빌드 없는 정적 SPA) | Cloudflare Pages `lg-housetwin` | https://lg-housetwin.pages.dev |
+| API (FastAPI) | Lightsail `HouseTwin` (서울) 고정 IP 54.116.67.76 | https://api-housetwin.54-116-67-76.sslip.io |
 | HTTPS | Lightsail 안 Caddy → 127.0.0.1:8000 | Let's Encrypt 인증서 자동 발급·갱신 |
 
-`api-housetwin.13-238-79-150.sslip.io`는 sslip.io가 이름 속 IP(13.238.79.150)를 그대로 돌려줘서 DNS 등록이 필요 없다. 나중에 우리 도메인을 사면 Caddyfile 주소, Pages `API_BASE`, 서버 `.env` 세 군데만 바꾸면 된다.
+`api-housetwin.54-116-67-76.sslip.io`는 sslip.io가 이름 속 IP(54.116.67.76)를 그대로 돌려줘서 DNS 등록이 필요 없다. 나중에 우리 도메인을 사면 Caddyfile 주소, Pages `API_BASE`, 서버 `.env` 세 군데만 바꾸면 된다.
 
 팀 PC에서 `start.bat`으로 돌리는 방식은 그대로다. `apps/web/config.js`의 `LGB_API`가 비어 있으면 웹과 API가 같은 서버에서 돈다.
 
@@ -16,7 +16,7 @@
 
 방화벽: 22(내 IP만), 80, 443. 8000은 열지 않는다 (Caddy만 안에서 부른다).
 
-코드는 팀 저장소 [2Jaegon/LG_HouseTwin](https://github.com/2Jaegon/LG_HouseTwin)의 `jiye` 브랜치에서 받는다. 비공개 저장소라 서버에 읽기 전용 deploy key를 하나 둔다.
+코드는 팀 저장소 [2Jaegon/LG_HouseTwin](https://github.com/2Jaegon/LG_HouseTwin)의 `jaegon` 브랜치에서 받는다. 비공개 저장소라 서버에 읽기 전용 deploy key를 하나 둔다.
 
 ### deploy key (서버마다 한 번)
 
@@ -33,13 +33,13 @@ cat ~/.ssh/id_ed25519.pub
 
 ```bash
 ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
-git clone -b jiye git@github.com:2Jaegon/LG_HouseTwin.git ~/apps/lg-ax-builtin
-bash ~/apps/lg-ax-builtin/deploy/setup-server.sh api-housetwin.13-238-79-150.sslip.io https://housetwin.pages.dev
+git clone -b jaegon git@github.com:2Jaegon/LG_HouseTwin.git ~/apps/lg-ax-builtin
+bash ~/apps/lg-ax-builtin/deploy/setup-server.sh api-housetwin.54-116-67-76.sslip.io https://lg-housetwin.pages.dev
 ```
 
 폴더 이름 `lg-ax-builtin`은 systemd 서비스에 걸려 있어서 저장소를 옮긴 뒤에도 그대로 쓴다.
 
-`setup-server.sh`가 하는 일: git·Caddy·uv 설치 → `~/apps/lg-ax-builtin`에 팀 저장소 `jiye` 받기 → `uv sync` → `.env` 생성(chmod 600) → systemd `lgb-api` 등록 → `/etc/caddy/Caddyfile` 적용.
+`setup-server.sh`가 하는 일: git·Caddy·uv 설치 → `~/apps/lg-ax-builtin`에 팀 저장소 `jaegon` 받기 → `uv sync` → `.env` 생성(chmod 600) → systemd `lgb-api` 등록 → `/etc/caddy/Caddyfile` 적용.
 
 ### 예전 저장소에서 옮기기 (2026-12-06, 이미 돌던 서버에서 한 번만)
 
@@ -49,8 +49,8 @@ bash ~/apps/lg-ax-builtin/deploy/setup-server.sh api-housetwin.13-238-79-150.ssl
 cd ~/apps/lg-ax-builtin
 ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
 git remote set-url origin git@github.com:2Jaegon/LG_HouseTwin.git
-git fetch origin jiye
-git checkout -B jiye origin/jiye
+git fetch origin jaegon
+git checkout -B jaegon origin/jaegon
 bash deploy/update-server.sh
 ```
 
@@ -61,14 +61,14 @@ bash deploy/update-server.sh
 | 키 | 값 |
 |---|---|
 | `API_HOST` / `API_PORT` | `127.0.0.1` / `8000` |
-| `PUBLIC_BASE_URL` | `https://housetwin.pages.dev` (고객 링크에 쓰임) |
-| `CORS_ORIGINS` | `https://housetwin.pages.dev` |
+| `PUBLIC_BASE_URL` | `https://lg-housetwin.pages.dev` (고객 링크에 쓰임) |
+| `CORS_ORIGINS` | `https://lg-housetwin.pages.dev` |
 | `USE_BLENDER` | `0` (서버엔 Blender 없음, 렌더는 Python 폴백) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | 기사 승인용 관리자 계정. 비밀번호는 서버 `.env`에만 둔다 ([accounts.md](specs/accounts.md)) |
 
 MCP HTTP는 서버에서 열지 않는다.
 
-코드를 고친 뒤 반영 (팀 저장소 `jiye` 최신을 받는다. 다른 브랜치를 올려 보려면 `BRANCH=<브랜치>`):
+코드를 고친 뒤 반영 (팀 저장소 `jaegon` 최신을 받는다. 다른 브랜치를 올려 보려면 `BRANCH=<브랜치>`):
 
 ```bash
 bash ~/apps/lg-ax-builtin/deploy/update-server.sh
@@ -76,7 +76,7 @@ bash ~/apps/lg-ax-builtin/deploy/update-server.sh
 
 상태·로그: `sudo systemctl status lgb-api`, `journalctl -u lgb-api -n 100`, `journalctl -u caddy -n 50`.
 
-확인: https://api-housetwin.13-238-79-150.sslip.io/api/health 가 `{"ok":true,...}`
+확인: https://api-housetwin.54-116-67-76.sslip.io/api/health 가 `{"ok":true,...}`
 
 ### 서버에서 Blender 쓰기
 
@@ -103,7 +103,7 @@ BLENDER_SAMPLES=16
 
 ## 2. 웹 (Cloudflare Pages)
 
-GitHub 연결로 만들었고, 팀 저장소 `jiye`에 머지하면 자동 배포된다.
+GitHub 연결로 만들었고, 팀 저장소 `jaegon`에 머지하면 자동 배포된다.
 Pages는 한번 연결한 저장소를 바꿀 수 없어서, 저장소를 옮길 때는 프로젝트를 지우고 같은 이름으로 다시 만든다.
 팀 저장소가 2Jaegon 개인 계정 것이라 Cloudflare의 GitHub 연결은 2Jaegon 계정으로 한다.
 
@@ -111,12 +111,12 @@ Pages는 한번 연결한 저장소를 바꿀 수 없어서, 저장소를 옮길
 |---|---|
 | 프로젝트 이름 | `housetwin` |
 | 저장소 | `2Jaegon/LG_HouseTwin` |
-| Production branch | `jiye` |
+| Production branch | `jaegon` |
 | Framework preset | 없음(None) |
 | Root directory | (비움, 저장소 루트) |
 | Build command | `bash deploy/pages-build.sh` |
 | Build output directory | `apps/web` |
-| 환경변수 | `API_BASE` = `https://api-housetwin.13-238-79-150.sslip.io` |
+| 환경변수 | `API_BASE` = `https://api-housetwin.54-116-67-76.sslip.io` |
 
 `pages-build.sh`는 `API_BASE`를 `apps/web/config.js`에 적기만 한다. 환경변수를 바꾸면 다시 배포해야 적용된다.
 
@@ -132,7 +132,7 @@ API가 구글 tokeninfo로 확인한 뒤 우리 토큰을 내준다. 리디렉�
 | 앱 이름 | LG HouseTwin |
 | 범위 | `openid`, `email`, `profile` (기본 범위라 구글 심사 없음) |
 | 클라이언트 | 웹 애플리케이션 |
-| 승인된 자바스크립트 원본 | `https://housetwin.pages.dev`, `http://localhost:8010` |
+| 승인된 자바스크립트 원본 | `https://lg-housetwin.pages.dev`, `http://localhost:8010` |
 | 리디렉션 URI | 없음 (팝업 방식) |
 
 - 서버 `.env`에 `GOOGLE_CLIENT_ID=...apps.googleusercontent.com` 한 줄만 넣고 `lgb-api`를 다시 시작한다. 비우면 웹에 구글 버튼이 안 뜬다.

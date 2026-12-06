@@ -36,10 +36,10 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 
 ## 두 PC 작업 (개발 PC Claude Code + Codex PC)
 자세한 순서는 `docs/two-pc.md`.
-- 저장소는 팀 저장소 2Jaegon/LG_HouseTwin 하나. 앱 코드 기준·배포 브랜치는 `jiye`다 (웹으로 바로 자동 배포). 팀 `main`은 팀원 문서용이라 건드리지 않는다. 예전 jiye-1111/lg-ax-builtin은 쓰지 않는다.
-- `jiye`에 직접 push·force push 금지. 브랜치 → PR(`--base jiye`) → `uv run pytest` 통과하면 직접 머지.
+- 저장소는 팀 저장소 2Jaegon/LG_HouseTwin 하나. 앱 코드 기준·배포 브랜치는 `jaegon`이다 (웹으로 바로 자동 배포). 팀 `main`은 팀원 문서용이라 건드리지 않는다. 예전 jiye-1111/lg-ax-builtin은 쓰지 않는다.
+- `jaegon`에 직접 push·force push 금지. 브랜치 → PR(`--base jaegon`) → `uv run pytest` 통과하면 직접 머지.
 - 브랜치: 개발 PC(Claude Code, DESKTOP-1TISKR6, GitHub 2Jaegon) `claude/<기능>`, Codex PC(sjijiy00) `jiyeonson-app` 하나를 계속 쓴다. 다른 사람 브랜치(`jiyeonson` 모델 작업 등)에는 push하지 않는다.
 - `jiyeonson-app` PR은 일반 머지(`gh pr merge --merge`)만. squash·브랜치 삭제 금지 (다음 PR부터 충돌남).
-- 시작하면 바로 초안 PR(`gh pr create --draft --base jiye`)을 올리고, 시작 전에 `gh pr list --base jiye`로 열린 PR과 겹치는 기능·파일을 피한다.
-- 머지 전에 `git merge origin/jiye`로 최신을 합친다. 이미 push한 브랜치는 rebase하지 않는다.
+- 시작하면 바로 초안 PR(`gh pr create --draft --base jaegon`)을 올리고, 시작 전에 `gh pr list --base jaegon`으로 열린 PR과 겹치는 기능·파일을 피한다.
+- 머지 전에 `git merge origin/jaegon`으로 최신을 합친다. 이미 push한 브랜치는 rebase하지 않는다.
 - 웹 JS·CSS를 바꾸면 `apps/web/sw.js` `VERSION`을 올린다. 이 줄이 충돌하면 양쪽 중 큰 숫자 + 1.
