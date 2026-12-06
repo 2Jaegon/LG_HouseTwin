@@ -30,7 +30,7 @@ def openai_extra(model: str = OPENAI_MODEL) -> dict:
 
 # Gemini는 OpenAI 호환 주소로 같은 openai 라이브러리에 붙는다 (새 의존성 없음). 무료 등급에서도 그림을 읽는다.
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-# 하우니 짧은 해석은 가벼운 모델로 (1~2초). 큰 모델은 무료 등급에서 혼잡하면 40초씩 기다리다 끝난다. 도면은 plan_read에서 큰 모델로
+# 가벼운 모델이 기본 (하우니 1~2초, 도면 7초). 무료 등급 큰 모델은 혼잡하면 시간 초과까지 기다리다 끝난다 (2026-12-06 실측)
 GEMINI_MODEL = os.getenv("STYLE_AI_GEMINI_MODEL", "gemini-3.5-flash-lite")
 # Gemini 3·4 일부 모델은 minimal을 거절한다. low는 모든 모델이 받는다
 GEMINI_EFFORT = os.getenv("STYLE_AI_GEMINI_EFFORT", "low")

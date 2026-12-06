@@ -16,7 +16,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from worker.plan_room import PlanRead, PlanSpace, better_reading
 
-from .ai_style import CHAT_PROVIDERS, MODEL, OPENAI_MODEL, chat_client, openai_extra, pick_provider
+from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, MODEL, OPENAI_MODEL, chat_client, openai_extra, pick_provider
 
 log = logging.getLogger(__name__)
 # 한 번만 기다린다. 시간 초과 뒤 다시 보내면 실패를 알리기까지 3분이 걸린다
@@ -25,8 +25,9 @@ TIMEOUT_S = float(os.getenv("PLAN_AI_TIMEOUT_S") or 120)
 PLAN_OPENAI_EFFORT = os.getenv("PLAN_AI_OPENAI_EFFORT") or "low"
 PLAN_OPENAI_MODEL = os.getenv("PLAN_AI_OPENAI_MODEL") or OPENAI_MODEL
 PLAN_MODEL = os.getenv("PLAN_AI_MODEL") or MODEL
-# 그림 읽기는 큰 모델이 낫다. 혼잡(503)하면 ai_style.GeminiChat이 가벼운 모델로 다시 보낸다
-PLAN_GEMINI_MODEL = os.getenv("PLAN_AI_GEMINI_MODEL") or "gemini-3.8-flash"
+# 가벼운 모델이 치수 적힌 아파트 도면(19,860 mm)을 7초에 치수대로, 방 이름까지 읽었다. 무료 등급 큰 모델(3.8 flash·4 hydrogen)은
+# 혼잡해서 120초 시간 초과가 잦았다 (2026-12-06 실측). 큰 모델을 고르면 혼잡할 때 ai_style.GeminiChat이 가벼운 모델로 다시 보낸다
+PLAN_GEMINI_MODEL = os.getenv("PLAN_AI_GEMINI_MODEL") or GEMINI_MODEL
 PLAN_GEMINI_EFFORT = os.getenv("PLAN_AI_GEMINI_EFFORT") or "low"
 
 SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표로 옮겨 적는다.

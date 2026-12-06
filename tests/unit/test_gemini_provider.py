@@ -70,19 +70,21 @@ class FlakyChat(FakeChat):
 
 
 def test_busy_gemini_model_falls_back_to_the_light_one(only_gemini):
+    """.env로 큰 모델을 골라도 혼잡하면 가벼운 모델로 한 번 더 보낸다."""
     from core.ai_style import GEMINI_FALLBACK_MODEL, GeminiChat
-    from core.plan_read import PLAN_GEMINI_MODEL
-    assert PLAN_GEMINI_MODEL != GEMINI_FALLBACK_MODEL  # 도면은 큰 모델로 먼저 읽는다
+    big = "gemini-3.8-flash"
     want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
-    raw = FlakyChat(want, busy_model=PLAN_GEMINI_MODEL)
-    got = GeminiChat(raw).chat.completions.parse(model=PLAN_GEMINI_MODEL, messages=[], response_format=StyleIntent)
+    raw = FlakyChat(want, busy_model=big)
+    got = GeminiChat(raw).chat.completions.parse(model=big, messages=[], response_format=StyleIntent)
     assert got.choices[0].message.parsed == want
-    assert raw.models == [PLAN_GEMINI_MODEL, GEMINI_FALLBACK_MODEL]
+    assert raw.models == [big, GEMINI_FALLBACK_MODEL]
 
 
-def test_short_chat_uses_the_fast_model(only_gemini):
+def test_defaults_use_the_fast_model(only_gemini):
+    """무료 등급 큰 모델은 혼잡하면 2분씩 기다린다. 가벼운 모델이 집도면.jpg를 7초에 치수대로 읽었다 (2026-12-06)."""
     from core.ai_style import GEMINI_FALLBACK_MODEL, GEMINI_MODEL
-    assert GEMINI_MODEL == GEMINI_FALLBACK_MODEL  # 하우니 짧은 해석은 혼잡해도 기다리지 않게 가벼운 모델로
+    from core.plan_read import PLAN_GEMINI_MODEL
+    assert GEMINI_MODEL == PLAN_GEMINI_MODEL == GEMINI_FALLBACK_MODEL
 
 
 def test_fallback_model_failing_too_is_reported(only_gemini):
