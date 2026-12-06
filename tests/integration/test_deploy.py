@@ -91,3 +91,15 @@ def test_deploy_files_have_no_hardcoded_secrets():
         assert "MCP_HTTP_TOKEN=" not in text.replace("MCP_HTTP_TOKEN=\n", "")
     svc = (ROOT / "deploy" / "lgb-api.service").read_text(encoding="utf-8")
     assert "127.0.0.1" in svc  # API는 Caddy 뒤에서만 열린다
+
+
+def test_deploy_scripts_pull_team_repo_jiye():
+    setup = (ROOT / "deploy" / "setup-server.sh").read_text(encoding="utf-8")
+    update = (ROOT / "deploy" / "update-server.sh").read_text(encoding="utf-8")
+    # 팀 저장소는 비공개라 서버는 deploy key(SSH)로 받는다
+    assert 'REPO="${REPO:-git@github.com:2Jaegon/LG_HouseTwin.git}"' in setup
+    for text in (setup, update):
+        assert "jiye-1111" not in text
+        assert 'BRANCH="${BRANCH:-jiye}"' in text
+    # 옛 저장소 main에서 넘어온 서버도 jiye로 갈아탄다
+    assert 'git checkout -B "$BRANCH" "origin/$BRANCH"' in update
