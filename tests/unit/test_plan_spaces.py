@@ -30,7 +30,7 @@ def test_balcony_outer_walls_are_a_parapet_not_a_full_wall():
     # 가장 바깥 발코니(테라스) 벽이 천장까지 서 있으면 너무 높다 (지예, 2026-12-04): 난간 높이로 낮춘다
     room = room_from_plan(plan([PlanSpace(names=["발코니"], x_mm=2000, y_mm=700)]))
     assert _height_at(room, (2.0, 0.0)) == PARAPET_M           # 바깥쪽
-    assert _height_at(room, (0.0, 0.7)) == PARAPET_M           # 발코니 옆 바깥벽
+    assert _height_at(room, (0.0, 0.7)) == 2.4                 # 발코니 짧은 옆벽은 집 바깥벽이 이어진 벽이라 그대로 (지예, 2026-12-07)
     assert _height_at(room, (0.0, 3.0)) == 2.4                 # 방 바깥벽은 그대로
     assert _height_at(room, (2.0, 1.5)) == 2.4                 # 방과 발코니 사이 벽은 그대로
     assert 1.0 <= PARAPET_M <= 1.3

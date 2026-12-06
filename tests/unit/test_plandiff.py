@@ -1,16 +1,15 @@
-"""도면과 스캔이 다를 때 (지예, 2026-12-03): 도면은 뼈대, 스캔한 곳의 길이는 스캔.
+"""도면과 스캔이 다를 때 (지예, 2026-12-07): 벽의 구조·크기는 도면, 스캔은 디테일과 물건.
 
-- 5 cm 안쪽 차이는 묻지 않고 스캔에 맞춘다.
-- 더 크게 다르면 스캔대로 먼저 맞추고 '다른 벽'으로 알린다. 도면대로를 고르면 도면 그대로.
-- 스캔에만 있는 벽은 새로 달고, 스캔한 곳 안에 있는데 스캔에 없는 도면 벽은 뺀다.
-- 옮긴 벽에 이어진 도면 벽은 따라 늘고 준다.
+- 도면 벽은 스캔과 달라도 옮기지 않고, 스캔에만 있는 벽은 달지 않고, 스캔에 없는 도면 벽도 빼지 않는다.
+- 단, 스캔에서 뚫려 있는 곳(스캔 바닥이 지나가는 곳)을 도면 벽이 막으면 그 구간만 트인 곳으로 낸다.
+- 벽마다 스캔이 실제로 본 구간(seen_m)은 그대로 적는다.
 """
 import math
 
 import pytest
 
 from core.models import Opening, ScannedDims, Wall
-from recommender.plandiff import QUIET_M, reconcile
+from recommender.plandiff import reconcile
 
 
 def wall(wid, a, b, t=None):
@@ -33,90 +32,63 @@ def floor(ws):
     return [w.start for w in ws]
 
 
-def run(scan, plan=None, openings=(), choices=None):
+def run(scan, plan=None, openings=()):
     plan = plan or plan_house()
-    return reconcile(scan, plan, list(openings), floor(scan), choices or {})
+    return reconcile(scan, plan, list(openings), [floor(scan)])
 
 
 def by_id(ws):
     return {w.wall_id: w for w in ws}
 
 
-def test_matching_scan_changes_nothing_and_asks_nothing():
-    r = run(scan_room())
-    assert r.diffs == []
-    for w0, w1 in zip(plan_house(), r.walls):
-        assert w1.start == pytest.approx(w0.start, abs=1e-3) and w1.end == pytest.approx(w0.end, abs=1e-3)
+def same_walls(r, plan):
+    return [(w.wall_id, w.start, w.end, w.thickness_m, w.scanned.height_m) for w in r.walls] ==            [(w.wall_id, w.start, w.end, w.thickness_m, w.scanned.height_m) for w in plan]
 
 
-def test_small_difference_follows_the_scan_without_asking():
-    r = run(scan_room(x0=0.13))           # 왼쪽 벽이 도면보다 3 cm 안쪽
-    assert 0.03 < QUIET_M + 1e-9 and r.diffs == []
-    w = by_id(r.walls)
-    assert w["f4"].start[0] == pytest.approx(0.03, abs=1e-3)
-    assert w["f1"].start == pytest.approx((0.03, 0), abs=1e-3)   # 이어진 아래 벽이 따라 준다
+def test_plan_walls_stay_where_the_plan_drew_them_even_when_the_scan_differs():
+    for scan in (scan_room(), scan_room(x0=0.13), scan_room(x0=0.5)):   # 같음, 3 cm, 40 cm 안쪽
+        r = run(scan)
+        assert same_walls(r, plan_house()) and r.diffs == [] and r.openings == []
 
 
-def test_big_difference_follows_the_scan_and_is_reported():
-    r = run(scan_room(x0=0.5))            # 40 cm 안쪽
-    assert len(r.diffs) == 1
-    d = r.diffs[0]
-    assert d["kind"] == "moved" and d["key"] == "f4" and d["cm"] == 40 and d["inward"] and d["pick"] == "scan"
-    assert d["text"] == "스캔해 보니 이 벽이 도면보다 40cm 안쪽에 있어요"
-    w = by_id(r.walls)
-    assert w["f4"].start[0] == pytest.approx(0.4, abs=1e-3) and w["f4"].end[0] == pytest.approx(0.4, abs=1e-3)
-    # 이어진 위·아래 바깥벽이 따라 줄어 모서리가 붙어 있다
-    assert w["f1"].start == pytest.approx((0.4, 0), abs=1e-3)
-    assert w["f3"].end == pytest.approx((0.4, 4), abs=1e-3)
-    assert w["f1"].scanned.length_m == pytest.approx(7.6, abs=1e-3)
-
-
-def test_choosing_the_plan_keeps_the_plan_wall():
-    r = run(scan_room(x0=0.5), choices={"f4": "plan"})
-    assert r.diffs[0]["pick"] == "plan"
-    assert by_id(r.walls)["f4"].start[0] == pytest.approx(0.0, abs=1e-3)
-
-
-def test_outward_difference_says_bakkat():
-    plan = plan_house()
-    plan[3] = wall("f4", (0.4, 4), (0.4, 0), 0.2)
-    plan[0] = wall("f1", (0.4, 0), (8, 0), 0.2)
-    plan[2] = wall("f3", (8, 4), (0.4, 4), 0.2)
-    r = run(scan_room(), plan=plan)       # 스캔 벽이 도면보다 40 cm 바깥
-    assert r.diffs[0]["text"] == "스캔해 보니 이 벽이 도면보다 40cm 바깥쪽에 있어요"
-    assert not r.diffs[0]["inward"]
-
-
-def test_wall_only_in_the_scan_is_added():
+def test_wall_only_in_the_scan_is_not_added():
     r = run(scan_room(x1=2.9))            # 도면에는 x=5 칸막이뿐인데 스캔 방은 2.9에서 끝난다
-    added = [d for d in r.diffs if d["kind"] == "added"]
-    assert len(added) == 1 and added[0]["text"] == "도면에 없는 벽이 스캔에 있어요"
-    new = by_id(r.walls)[added[0]["wall_id"]]
-    assert new.start[0] == pytest.approx(new.end[0]) and 2.9 < new.start[0] < 3.1   # 스캔 면 바깥으로 두께 반
-    assert by_id(run(scan_room(x1=2.9), choices={added[0]["key"]: "plan"}).walls).get(added[0]["wall_id"]) is None
+    assert same_walls(r, plan_house()) and r.diffs == []
 
 
-def test_plan_wall_inside_the_scanned_room_is_removed():
-    plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 4), 0.1)])  # 스캔한 방 한가운데를 지나는 도면 벽
+def test_plan_wall_crossing_the_scanned_floor_stays_but_is_opened_there():
+    plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 4), 0.1)])  # 스캔한 방 한가운데를 지나는 도면 벽: 스캔에선 뚫려 있다
     r = run(scan_room(), plan=plan)
-    gone = [d for d in r.diffs if d["kind"] == "removed"]
-    assert [d["key"] for d in gone] == ["f6"] and gone[0]["text"] == "도면에 있는 벽이 스캔에는 없어요"
-    assert gone[0]["line"] == [[2.5, 0], [2.5, 4]]
-    assert "f6" not in by_id(r.walls)
-    assert "f6" in by_id(run(scan_room(), plan=plan, choices={"f6": "plan"}).walls)
+    assert same_walls(r, plan) and r.diffs == []
+    [o] = r.openings
+    assert o.type == "opening" and o.wall_id == "f6" and o.sill_m == 0 and o.height_m == pytest.approx(2.4)
+    assert o.offset_m == pytest.approx(0.18, abs=0.04) and o.offset_m + o.width_m == pytest.approx(3.82, abs=0.04)  # 바깥벽 면에서 조금 띄우고
 
 
-def test_door_on_a_moved_wall_stays_where_it_is():
-    door = Opening(opening_id="d1", type="door", wall_id="f1", offset_m=1.0, width_m=0.9, height_m=2.1)
-    r = run(scan_room(x0=0.5), openings=[door])
-    d = next(o for o in r.openings if o.opening_id == "d1")
-    assert d.offset_m == pytest.approx(0.6, abs=1e-3)    # 벽 시작이 0.4 옮겨져도 문은 x 1.0 그대로
+def test_only_the_part_inside_the_scanned_floor_is_opened():
+    plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 4), 0.1)])
+    r = run(scan_room(y1=1.9), plan=plan)   # 스캔은 아래쪽 반만: 위쪽 반은 스캔이 못 본 곳이라 도면 벽 그대로
+    [o] = r.openings
+    assert o.offset_m == pytest.approx(0.18, abs=0.04) and o.offset_m + o.width_m == pytest.approx(1.9, abs=0.03)
 
 
-def test_door_on_a_removed_wall_goes_with_it():
+def test_plan_wall_that_is_the_scanned_wall_a_little_off_is_not_opened():
+    r = run(scan_room(x1=5.3))              # 스캔 방이 도면보다 40 cm 넓다: 칸막이 f5는 스캔 벽 w2와 같은 벽
+    assert same_walls(r, plan_house()) and r.openings == []
+
+
+def test_door_already_in_the_opened_stretch_is_replaced_by_the_opening():
     plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 4), 0.1)])
     door = Opening(opening_id="fd", type="door", wall_id="f6", offset_m=1.0, width_m=0.9, height_m=2.1)
-    assert not run(scan_room(), plan=plan, openings=[door]).openings
+    away = Opening(opening_id="fw", type="window", wall_id="f2", offset_m=1.0, width_m=1.0, height_m=1.2, sill_m=0.9)
+    r = run(scan_room(), plan=plan, openings=[door, away])
+    assert sorted(o.type for o in r.openings) == ["opening", "window"]
+    assert next(o for o in r.openings if o.type == "window") == away
+
+
+def test_short_gap_is_not_opened():
+    plan = plan_house(extra=[wall("f6", (2.5, 0), (2.5, 0.35), 0.1)])   # 스캔 바닥 안으로 25 cm 들어온 벽 토막
+    assert run(scan_room(), plan=plan).openings == []
 
 
 def test_seen_span_marks_what_the_scan_actually_saw():
@@ -125,27 +97,3 @@ def test_seen_span_marks_what_the_scan_actually_saw():
     a, b = w["f1"].seen_m                                       # 아래 바깥벽: 왼쪽 방 부분만
     assert a == pytest.approx(0.1, abs=0.01) and b == pytest.approx(4.9, abs=0.01)
     assert w["f5"].seen_m is not None and w["f5"].seen_m[1] - w["f5"].seen_m[0] > 3.5
-
-
-def test_short_scanned_piece_still_moves_its_own_plan_wall():
-    """도면 벽이 두 장으로 나뉜 곳에서 스캔 벽도 짧은 조각(45 cm)으로 나뉘었다. 짧은 조각도 스캔이 잰 면이라 그 도면 벽을 민다
-    (우리 집 스캔 거실 동쪽 벽 49 cm 조각이 빠져 그 도면 벽만 42 cm 튀어나왔다)"""
-    plan = plan_house()
-    plan[3] = wall("f4", (0, 4), (0, 0.5), 0.2)
-    plan.append(wall("f6", (0, 0.5), (0, 0), 0.2))
-    scan = scan_room(x0=0.5)
-    scan[3] = wall("w4", (0.5, 3.9), (0.5, 0.55))
-    scan.append(wall("w5", (0.5, 0.55), (0.5, 0.1)))
-    w = by_id(run(scan, plan=plan).walls)
-    assert w["f4"].start[0] == pytest.approx(0.4, abs=1e-3)
-    assert w["f6"].start[0] == pytest.approx(0.4, abs=1e-3) and w["f6"].end[0] == pytest.approx(0.4, abs=1e-3)
-
-
-def test_wall_only_in_the_scan_is_the_scanned_wall_itself_when_its_centerline_is_known():
-    """도면에 견준 선은 스캔이 잰 면이지만, 3D에 새로 다는 벽은 스캔 벽 그대로 (가운데 줄·두께)"""
-    scan = scan_room(x1=2.9)
-    center = wall("w2", (2.98, 0.1), (2.98, 3.9), 0.16)
-    r = reconcile(scan, plan_house(), [], floor(scan), {}, scan_lines={"w2": center})
-    new = by_id(r.walls)["sw2"]
-    assert new.start[0] == pytest.approx(2.98) and new.end[0] == pytest.approx(2.98)
-    assert new.thickness_m == pytest.approx(0.16)
