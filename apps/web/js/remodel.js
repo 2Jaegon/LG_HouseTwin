@@ -2,7 +2,7 @@
 import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb } from "./core.js";
-import { makeViewer, setProductSurfaces } from "./viewer.js";
+import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
@@ -18,6 +18,7 @@ import { buildWorld } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
 import { renderPlanDiff } from "./plandiff.js";
+import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
@@ -957,6 +958,12 @@ export async function customer(pid) {
       planProducts: (cats) => catalog.filter((p) => cats.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w)
         .map((p) => ({ sku: p.sku, name: p.name, category: p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
       look: (xz) => viewer.lookAt(xz),
+      // 고른 가전 상태: 모델을 불러온 뒤 화면에 실제로 그렸으면 ok, 못 불러오면 fail(치수 상자), 아직이면 loading
+      modelShown: (sku) => modelReady(sku).then((ok) => (!ok ? "fail" : new Promise((res) => {
+        let n = 0; // 모델이 도착하면 viewer가 다시 그린다. 몇 장면 기다려 실제로 그려졌는지 본다
+        const look = () => (viewer.drawnBoxes().some((b) => b.sku === sku) ? res("ok") : ++n > 30 ? res("loading") : requestAnimationFrame(look));
+        look();
+      }))),
       onHist: () => syncUndo(),
     }, start);
     syncUndo();
@@ -4069,7 +4076,14 @@ export async function customer(pid) {
       $app.innerHTML = `<div class="panel"><h1>집을 찾을 수 없어요</h1><p class="sub">${esc(pid)} 프로젝트가 서버에 없습니다. 서버의 저장 폴더(STORAGE_DIR)가 바뀌었거나 지워졌을 수 있어요.</p><a class="btn" href="#/new">새로 스캔 올리기</a></div>`;
       return;
     }
-    toast(e.message, true);
+    if (project) toast(e.message, true); // 집 자료는 받았고 그리다 막힘: 보이는 화면은 그대로 둔다
+    else { // 집 자료를 못 받음: '불러오는 중…' 빈 화면 대신 까닭과 할 일. 다시 시도는 새로 고침 없이 이 화면을 다시 연다
+      const f = loadFailInfo(e);
+      $app.innerHTML = `<div class="panel"><h1>${esc(f.title)}</h1><p class="sub">${esc(f.reason)}</p>${f.retry ? '<button class="btn" id="retryLoad">다시 시도</button> ' : ""}<a class="btn ghost" href="#/new">시작 페이지로</a></div>`;
+      const retry = document.getElementById("retryLoad");
+      if (retry) retry.onclick = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+      return;
+    }
   }
   if (project) {
     rememberHome(pid, token || project.share_token);

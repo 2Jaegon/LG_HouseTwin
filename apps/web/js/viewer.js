@@ -161,6 +161,9 @@ function loadModel(sku) {
   return job;
 }
 
+/** 제품 3D 모델을 불러왔는지 (true) 못 불러와 치수 상자로 그리는지 (false). 같은 요청을 다시 쓰므로 여러 번 불러도 된다 */
+export const modelReady = (sku) => loadModel(sku).catch(() => false);
+
 export function makeViewer(el, handlers = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));

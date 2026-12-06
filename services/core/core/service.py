@@ -1016,6 +1016,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         room = self.get_room(pid)
         for wid in wall_ids or []:
             room.wall(wid)
+        self._check_kitchen_zone(room, purpose, polygon_m)
         zid = self.db.next_id("z")
         z = Zone(zone_id=zid, purpose=purpose, polygon_m=[tuple(map(float, pt)) for pt in polygon_m],
                  wall_ids=wall_ids or [])
@@ -1046,11 +1047,23 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise NotFound(f"영역 없음: {zid}")
         return z
 
+    @staticmethod
+    def _check_kitchen_zone(room, purpose: str, polygon_m) -> None:
+        """주방 영역은 배치 계산에 쓰이니 방 밖·넓이 없는 영역을 서버에서 거절한다 (core.kitchen_area)."""
+        if purpose != "kitchen":
+            return
+        from .kitchen_area import check_zone
+        why = check_zone(room, polygon_m)
+        if why:
+            raise Invalid(why)
+
     def update_zone(self, pid: str, zid: str, **fields) -> dict:
-        z = self.get_zone(pid, zid)
+        z = dict(self.get_zone(pid, zid))
         for k in ("purpose", "polygon_m", "wall_ids", "name"):
             if fields.get(k) is not None:
                 z[k] = fields[k]
+        if fields.get("polygon_m") is not None or fields.get("purpose") is not None:  # 이름만 바꾸면 모양은 다시 보지 않는다
+            self._check_kitchen_zone(self.get_room(pid), z.get("purpose"), z.get("polygon_m") or [])
         Zone.model_validate({k: z[k] for k in Zone.model_fields if k in z})
         self.db.put("zone", zid, z, parent=pid)
         self._save_project(self.get_project(pid))

@@ -1,0 +1,177 @@
+"""주방 영역(바닥 사각형)이 실제 계산에 쓰인다 (주방 설계 개선 10절).
+
+- 영역은 방 안에만 그릴 수 있다. 방 밖·잘못된 좌표는 서버가 거절한다 (화면 검사만 믿지 않는다).
+- 영역에 닿은 실제 벽만 쓴다. 영역 테두리를 벽으로 보지 않는다.
+- 영역이 벽의 일부만 덮으면 그 구간에만 장을 놓는다.
+- 장·가전의 전체 바닥 범위(중심점이 아니라)가 영역 안에 있어야 한다. 밖으로 나가는 안은 까닭과 함께 뺀다.
+- 영역은 통로까지 포함한 설계 범위다. 영역 전체를 장으로 채우지 않는다.
+"""
+import importlib.util
+import math
+from pathlib import Path
+
+import pytest
+from api import main
+from core.service import Service
+from fastapi.testclient import TestClient
+
+_spec = importlib.util.spec_from_file_location("spaces_builtin", Path(__file__).with_name("test_spaces_builtin.py"))
+_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+SPACES = _mod.SPACES
+
+FRIDGE, DW, COOK = "G646MEE021", "DUB61TBE", "BEI3HRBLE"
+TOL = 0.02  # 계산 오차 (설치 공차 아님)
+
+
+@pytest.fixture
+def env(tmp_path):
+    svc = Service(storage=tmp_path / "st")
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+
+    def home(name):
+        return svc.create_project_from_plan(b"\x89PNG\r\n\x1a\n", f"{name}.png", name=name, reader=lambda *a, plan=SPACES[name]: plan)["project_id"]
+    yield c, home
+    main.app.dependency_overrides.clear()
+
+
+def zone(c, pid, poly):
+    return c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": poly})
+
+
+def plans(c, pid, wall, skus):
+    r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": wall, "skus": skus})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def preview(c, pid, cand):
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def corners(p):
+    """배치 바닥 사각형 네 모서리. yaw = 장 앞쪽(벽 안쪽) 방향이라 깊이는 (cos, sin), 폭은 그에 수직."""
+    (cx, cz), (w, _h, d), yaw = p["center_xz"], p["size_m"], p.get("yaw_rad") or 0.0
+    vx, vz = math.cos(yaw), math.sin(yaw)
+    ux, uz = -math.sin(yaw), math.cos(yaw)
+    return [(cx + a * w / 2 * ux + b * d / 2 * vx, cz + a * w / 2 * uz + b * d / 2 * vz) for a in (-1, 1) for b in (-1, 1)]
+
+
+def inside(pt, box):
+    x0, z0, x1, z1 = box
+    return x0 - TOL <= pt[0] <= x1 + TOL and z0 - TOL <= pt[1] <= z1 + TOL
+
+
+def designed(p):
+    return bool(p.get("cab") or p.get("in_cab") or p.get("sku") in (FRIDGE, DW, COOK))
+
+
+def test_zone_outside_the_room_is_refused(env):
+    c, home = env
+    pid = home("mid")  # 3.8 × 3.0
+    r = zone(c, pid, [[-1.0, 0.0], [2.0, 0.0], [2.0, 2.0], [-1.0, 2.0]])
+    assert r.status_code == 422, r.text
+    assert "방" in r.json()["detail"]
+    ok = zone(c, pid, [[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0]])
+    assert ok.status_code == 201, ok.text
+    zid = ok.json()["zone_id"]
+    moved = c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[3.0, 0.0], [5.0, 0.0], [5.0, 2.0], [3.0, 2.0]]})
+    assert moved.status_code == 422, moved.text
+    # 거절한 값은 저장하지 않는다
+    assert c.get(f"/api/projects/{pid}/zones").json()[0]["polygon_m"][1] == [2.0, 0.0]
+
+
+def test_zone_with_no_area_is_refused(env):
+    c, home = env
+    pid = home("mid")
+    flat = zone(c, pid, [[0.5, 0.0], [2.0, 0.0], [2.0, 0.0], [0.5, 0.0]])  # 넓이 0
+    assert flat.status_code == 422, flat.text
+
+
+def test_area_on_part_of_a_wall_keeps_every_cabinet_inside(env):
+    c, home = env
+    pid = home("wide")  # 6.0 × 4.5
+    box = (2.6, 0.0, 6.0, 2.4)  # 아래 벽 오른쪽 3.4 m + 오른쪽 벽 아래쪽 2.4 m만
+    assert zone(c, pid, [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]).status_code == 201
+    r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
+    assert r["walls_from"] == "zone"
+    shown = r["candidates"] + r["partial"]
+    assert shown, r
+    for cand in shown:
+        ss = preview(c, pid, cand)["scene_state"]
+        for p in ss["placements"]:
+            if not designed(p):
+                continue
+            bad = [pt for pt in corners(p) if not inside(pt, box)]
+            assert not bad, (cand["layout"], p.get("sku"), p["center_xz"], bad)
+
+
+def test_area_does_not_fill_the_whole_floor(env):
+    c, home = env
+    pid = home("wide")
+    assert zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]]).status_code == 201  # 방 전체를 주방으로 그려도
+    r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
+    assert r["candidates"]
+    for cand in r["candidates"]:
+        ss = preview(c, pid, cand)["scene_state"]
+        used = sum(p["size_m"][0] * p["size_m"][2] for p in ss["placements"] if p.get("cab"))
+        assert used < 0.5 * 6 * 4.5, (cand["layout"], used)  # 통로를 남긴다
+
+
+def test_layout_leaving_the_area_is_excluded_with_a_reason(env):
+    c, home = env
+    pid = home("wide")
+    # 아래 벽을 따라 얇은 띠 (깊이 0.75 m): 벽 쪽 장은 들어가지만 다른 벽 줄·아일랜드는 영역 밖
+    box = (0.0, 0.0, 6.0, 0.75)
+    assert zone(c, pid, [[0, 0], [6, 0], [6, 0.75], [0, 0.75]]).status_code == 201
+    r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
+    for cand in r["candidates"] + r["partial"]:
+        assert {w["wall_id"] for w in cand["walls"]} == {"w1"}, cand["layout"]
+        assert not cand.get("island"), cand["layout"]
+        for p in preview(c, pid, cand)["scene_state"]["placements"]:
+            if designed(p):
+                assert all(inside(pt, box) for pt in corners(p)), (cand["layout"], p.get("sku"))
+    whys = " ".join(x["why"] for x in r["excluded"])
+    assert "주방 영역" in whys, r["excluded"]
+
+
+def apply(c, pid, cand):
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_refit_follows_the_zone_as_it_is_now(env):
+    """영역을 고친 뒤 '새 규칙으로 다시 맞추기'는 저장할 때의 영역이 아니라 지금 영역으로 채운다."""
+    c, home = env
+    pid = home("wide")
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 0.75], [0, 0.75]]).json()["zone_id"]  # 아래 벽 띠: 아래 벽 한 줄만
+    r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
+    apply(c, pid, (r["candidates"] + r["partial"])[0])  # 이 집에서는 장이 벽 오른쪽 끝(6 m)까지 간다
+    box = (0.0, 0.0, 4.6, 0.75)  # 오른쪽 끝을 잘라 장이 옮겨져야 한다
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[0, 0], [4.6, 0], [4.6, 0.75], [0, 0.75]]}).status_code == 200
+    out = c.post(f"/api/projects/{pid}/assembly/refit/preview").json()
+    kept = {k["wall_id"]: k["reason"] for k in out["kept"]}
+    if "w1" in kept:  # 새 영역에 다 안 들어가면 그대로 두고 영역 때문이라고 알려 준다
+        assert "주방 영역" in kept["w1"], kept
+        return
+    assert any("자리" in w for ch in out["changed"] for w in ch["what"]), out["changed"]  # 자리를 옮긴 것도 바뀐 것으로 알려 준다
+    for p in out["scene_state"]["placements"]:
+        if designed(p):
+            bad = [pt for pt in corners(p) if not inside(pt, box)]
+            assert not bad, (p.get("sku"), p["center_xz"], bad)
+
+
+def test_renaming_a_kitchen_zone_does_not_recheck_its_shape(env):
+    """이름만 바꾸는 요청은 모양을 다시 검사하지 않는다 (예전에 저장한 영역도 이름은 바꿀 수 있다)."""
+    c, home = env
+    pid = home("mid")
+    zid = zone(c, pid, [[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0]]).json()["zone_id"]
+    svc = main.app.dependency_overrides[main.get_service]()
+    z = dict(svc.get_zone(pid, zid)); z["polygon_m"] = [[-1.0, 0.0], [2.0, 0.0], [2.0, 2.0], [-1.0, 2.0]]  # 예전 규칙으로 저장된 방 밖 영역
+    svc.db.put("zone", zid, z, parent=pid)
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"name": "우리 주방"}).status_code == 200
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": z["polygon_m"]}).status_code == 422
