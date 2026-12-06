@@ -6,6 +6,8 @@
 import bpy, math, sys
 from pathlib import Path
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_device import use_device  # noqa: E402  (.env BLENDER_DEVICE=GPU면 그래픽카드로)
 M = str(Path(__file__).resolve().parents[4] / "apps" / "web" / "models" / "products") + "/"
 OUT = sys.argv[sys.argv.index("--")+1]
 W, H, SAMPLES = int(sys.argv[-3]), int(sys.argv[-2]), int(sys.argv[-1])
@@ -140,7 +142,7 @@ d = Vector((-0.75, 2.0, 1.1)) - co.location
 co.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
 
 sc.render.engine = "CYCLES"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
-sc.cycles.device = "CPU"; sc.render.resolution_x = W; sc.render.resolution_y = H
+use_device(sc); sc.render.resolution_x = W; sc.render.resolution_y = H
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.cycles.max_bounces = 6
 sc.view_settings.exposure = -0.3

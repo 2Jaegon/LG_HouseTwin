@@ -12,7 +12,7 @@ from worker.glb import room_to_glb
 
 EXE = os.getenv("BLENDER_BIN") or shutil.which("blender")
 if not EXE:
-    for v in ("5.2", "5.1", "5.0", "4.5", "4.4", "4.2"):
+    for v in ("5.3", "5.2", "5.1", "5.0", "4.5", "4.4", "4.2"):
         p = rf"C:\Program Files\Blender Foundation\Blender {v}\blender.exe"
         if os.path.exists(p):
             EXE = p
