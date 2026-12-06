@@ -53,6 +53,7 @@ start.bat                   # 서버를 켜고 브라우저를 연다
 - `start.bat`은 `.env`의 `API_PORT`로 연다. 개발 PC는 `API_PORT=8010`을 쓴다(http://localhost:8010). 기본값은 8000.
 - AI 키는 `.env.ai`에 따로 둔다(`GEMINI_API_KEY` 등). 키가 없으면 하우니·도면 읽기는 규칙 기반으로만 돈다.
 - Blender가 있으면 `.env`에 `BLENDER_BIN`(개발 PC: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`)과 `USE_BLENDER=1`. 없으면 Python 폴백으로 렌더한다.
+- 그래픽카드가 있는 PC는 `.env`에 `BLENDER_DEVICE=GPU`도 둔다. 렌더가 GPU(NVIDIA는 OptiX)로 돌아 개발 PC(RTX 5060)에서 렌더 테스트가 31초 → 16초. 비우면 CPU라서 GPU 없는 서버는 그대로다. Blender 창에서 직접 렌더할 때도 GPU로 돌게 하려면 한 번만 `blender -b -P services/blender-worker/worker/bpy_scripts/render_device.py -- --save`.
 - 집 데이터(`storage/`)는 PC마다 따로다. 다른 PC의 집은 보이지 않는다.
 - 쓰기 API(하우니 `/assist` 등)는 `x-share-token` 헤더가 필요하다. 값은 업로드 응답의 `share_token`.
 - uv가 PATH에 없으면 개발 PC는 `$env:APPDATA\Python\Python314\Scripts\uv.exe`.
