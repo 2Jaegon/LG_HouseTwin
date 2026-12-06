@@ -106,7 +106,7 @@ class PlanMixin:
             got = set()
             for z in zs:
                 got |= set(z.get("wall_ids") or []) or {w.wall_id for w in room.walls if _touches(w, z["polygon_m"])}
-            return sorted(got | {wall_id}), "zone"
+            return sorted({self._wall_info(room, wid, p)["wall_id"] for wid in got | {wall_id}}), "zone"
         geo = self._walls_geo(room, p)
         cs, fs = self._corners(geo), self._facing(geo)
         got = {wall_id} | {c[2] for c in cs if c[0] == wall_id} | {c[0] for c in cs if c[2] == wall_id}
@@ -191,6 +191,7 @@ class PlanMixin:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area)."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         room.wall(wall_id)  # 없는 벽이면 KeyError
+        wall_id = self._wall_info(room, wall_id, p0)["wall_id"]
         clear = list(dict.fromkeys(clear or []))
         self._area_check_clear(room, clear)
         apps, not_placed = self._plan_apps(skus)
@@ -198,6 +199,7 @@ class PlanMixin:
         walls = auto
         if scope == "kitchen" and walls_pick is not None:
             walls, how = self._area_walls(room, walls_pick, wall_id), "picked"
+            walls = list(dict.fromkeys(self._wall_info(room, wid, p0)["wall_id"] for wid in walls))
         existing = self._wall_existing(p0)
         specs = self._plan_specs(room, p0, scope, wall_id, apps, walls) if self._app_skus(apps) else []
         for spec in specs if clear else []:

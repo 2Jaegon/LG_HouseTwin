@@ -7,6 +7,7 @@
 import importlib
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -81,7 +82,15 @@ def test_service_worker_never_caches_api_even_cross_origin():
 def test_pages_build_writes_api_base(tmp_path):
     out = tmp_path / "config.js"
     env = {**os.environ, "API_BASE": "https://api-lgbuiltin.axworks.site/", "CONFIG_OUT": str(out)}
-    subprocess.run(["bash", str(ROOT / "deploy" / "pages-build.sh")], check=True, env=env, cwd=ROOT)
+    bash = shutil.which("bash")
+    if os.name == "nt" and (git := shutil.which("git")):
+        # Windows' system32/bash.exe can be a WSL launcher without a distribution.
+        # Use the Bash bundled with the Git executable used by this checkout.
+        git_bash = Path(git).resolve().parent.parent / "bin" / "bash.exe"
+        if git_bash.is_file():
+            bash = str(git_bash)
+    assert bash, "Cloudflare Pages build verification requires Bash"
+    subprocess.run([bash, str(ROOT / "deploy" / "pages-build.sh")], check=True, env=env, cwd=ROOT)
     assert out.read_text(encoding="utf-8").strip() == 'window.LGB_API = "https://api-lgbuiltin.axworks.site";'
 
 

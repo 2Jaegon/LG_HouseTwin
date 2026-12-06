@@ -66,13 +66,13 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 175));
 test('editor waits for latest preview, blocks oversized apply, and keeps failed previews unsavable', async () => {
   globalThis.document = { getElementById: () => null }; globalThis.window = {};
   const { openRunEditor } = await import('../../apps/web/js/wallrun.js');
-  const mount = new Mount(), requests = [], writes = [];
+  const mount = new Mount(), requests = [], writes = [], looks = [];
   const fridge = { id: 'fr1', label: '냉장고', s0: 100, s1: 800, h: 1850, check: { items: [], verdict: 'unknown' } };
   const ctx = {
     pid: 'test', room: { walls: [{ wall_id: 'w3', start: [0, 0], end: [3, 0] }] },
     presets: { presets: [{ id: 'over_fridge', kind: 'upper', label: '위 수납장', room: 'kitchen', options: {} }], sources: {} },
     kinds: { upper: { band: 'wall' } }, finishes: { panel: [] }, placed: () => [], runs: () => [], doors: () => [],
-    restore() {}, preview() {}, toast() {}, wallPick() {}, nameOf: s => s,
+    restore() {}, preview() {}, toast() {}, wallPick() {}, nameOf: s => s, look: xz => looks.push(xz),
     api: (path, opts) => {
       const spec = JSON.parse(opts.body);
       if (!path.endsWith('/preview')) { writes.push(spec); throw Error('unexpected write'); }
@@ -81,7 +81,8 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   };
   const respond = req => {
     const mods = req.spec.rows.wall.map((m, idx) => ({ id: 'c' + idx, label: '위 수납장', tier: 'wall', idx, s0: 100, s1: 800, y0: 1900, fill_state: 'none' }));
-    return { ...report(), fridges: [fridge], modules: mods, openings: [], fit: [], utilities: [], notes: [], simulation: true,
+    return { ...report(), wall: { length_mm: 5000, start: [0, 0], end: [5, 0] },
+      fridges: [fridge], modules: mods, openings: [], fit: [], utilities: [], notes: [], simulation: true,
       kitchen: { scope: 'fridge', ceiling: { mm: 2400, ok: true } }, required: { items: [], missing: [] },
       usage: { base: { free: [], used_mm: 0 }, wall: { free: [], used_mm: 700 } },
       scene_state: { placements: mods.map((m, i) => ({ placement_id: m.id, cab: { kind: 'upper', preset: 'over_fridge', outer_mm: { w: 700, h: 400, d: 650, ...req.spec.rows.wall[i].outer_mm }, parts: {}, finish: {} } })) },
@@ -89,6 +90,7 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   };
   const editor = openRunEditor(mount, ctx, { wall_id: 'w3' });
   await tick(); requests[0].resolve(respond(requests[0])); await tick();
+  assert.deepEqual(looks, [[2.5, 0]]); // center the entire face, not its first short source segment
   mount.fire('reTargetOver', 'click'); assert.equal(mount.querySelector('#rePlace').disabled, true);
   await tick(); requests[1].resolve(respond(requests[1])); await tick();
   assert.equal(mount.querySelector('#rePlace').disabled, false);
@@ -104,5 +106,6 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   assert.equal(mount.querySelector('#rePlace').disabled, true);
   requests[4].reject(Error('검증 서버 연결 실패')); await tick();
   assert.equal(writes.length, 0);
+  assert.equal(looks.length, 1); // editing a cabinet must not move the camera again
   editor.cancel();
 });

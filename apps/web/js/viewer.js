@@ -10,6 +10,7 @@ import { PointerLockControls } from "three/addons/controls/PointerLockControls.j
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
 import { lookYaw } from "./stops.js";
 import { wallFade } from "./cutaway.js";
+import { selectableWallChains } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
 import { DOOR_BACK_M } from "./slot.js";
@@ -1120,7 +1121,7 @@ export function makeViewer(el, handlers = {}) {
       const walls = [];
       model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
       const wh = ray.intersectObjects(walls, false)[0];
-      return wh ? { type: "wall", id: wh.object.name } : null;
+      return wh ? { type: "wall", id: wallHoverMode ? wallChainInfo().byId.get(wh.object.name)?.wall_id || wh.object.name : wh.object.name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible && h.object.isMesh);
@@ -1299,7 +1300,26 @@ export function makeViewer(el, handlers = {}) {
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
-  let wallHoverMode = false, hovered = null; // 맞춤가구 벽 고르기: 커서가 올라간 벽만 물들인다
+  let wallHoverMode = false, hovered = []; // 맞춤가구: 이어진 벽면 전체를 한 번에 고른다
+  let chainCache = null;
+  const wallChainInfo = () => {
+    const meshes = [];
+    model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) meshes.push(o); });
+    const runs = [...new Map(last.list.filter((p) => p.cab?.run && p.wall_id).map((p) => [p.cab.run.id,
+      { wall_id: p.wall_id, ...(p.cab.run.wall_ids ? { wall_ids: p.cab.run.wall_ids } : {}) }])).values()];
+    const key = meshes.map((o) => [o.uuid, ...o.position.toArray(), ...o.scale.toArray(), ...o.quaternion.toArray()].join(",")).join(";") + JSON.stringify(runs);
+    if (chainCache?.model === model && chainCache.key === key) return chainCache;
+    const data = meshes.map((o) => {
+      o.updateWorldMatrix(true, false);
+      const a = o.localToWorld(new THREE.Vector3(-.5, 0, 0)), b = o.localToWorld(new THREE.Vector3(.5, 0, 0));
+      const size = o.getWorldScale(new THREE.Vector3());
+      return { wall_id: o.name, start: [a.x, a.z], end: [b.x, b.z], thickness_m: size.z, scanned: { height_m: size.y } };
+    });
+    const chains = selectableWallChains(data, runs), byId = new Map();
+    for (const chain of chains) for (const id of chain.wall_ids) byId.set(id, chain);
+    chainCache = { model, key, meshes, data, byId };
+    return chainCache;
+  };
   // 벽 물들이기: 원래 재질을 두고 복제본에 빛을 넣는다. k = 0이면 원래대로.
   // 철거는 붉게, 맞춤가구 벽 고르기는 경고로 보이지 않게 '놓을 수 있어요'와 같은 초록빛으로
   const wallGlow = (o, k, hex = "#A50034") => {
@@ -1311,10 +1331,13 @@ export function makeViewer(el, handlers = {}) {
     if (!k && o.userData.pickMat) { [].concat(o.material).forEach((m) => m.dispose()); o.material = o.userData.pickMat; delete o.userData.pickMat; }
   };
   const hoverWall = (o) => {
-    if (hovered === o) return;
-    if (hovered) wallGlow(hovered, 0);
-    hovered = o;
-    if (o) wallGlow(o, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined);
+    const info = o && wallHoverMode ? wallChainInfo() : null;
+    const ids = info?.byId.get(o.name)?.wall_ids || [];
+    const next = info ? info.meshes.filter((m) => ids.includes(m.name)) : o ? [o] : [];
+    if (hovered.length === next.length && hovered.every((m, i) => m === next[i])) return;
+    hovered.forEach((m) => wallGlow(m, 0));
+    hovered = next;
+    hovered.forEach((m) => wallGlow(m, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined));
   };
   let look = null; // 둘러보기에서 마우스를 못 잠글 때(터치 등) 끌어서 둘러보기
   const onDown = (e) => {
@@ -2201,6 +2224,11 @@ export function makeViewer(el, handlers = {}) {
       wallMarkG.clear();
       wallMarkG.visible = !!seg;
       if (!seg) return;
+      if (wallHoverMode) {
+        const info = wallChainInfo(), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < .002;
+        const member = info.data.find((w) => (near(w.start, seg.start) && near(w.end, seg.end)) || (near(w.start, seg.end) && near(w.end, seg.start)));
+        seg = member && info.byId.get(member.wall_id) || seg;
+      }
       const [ax, az] = seg.start, [bx, bz] = seg.end, len = Math.hypot(bx - ax, bz - az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.02, 0.12), wallMarkMat);
       m.renderOrder = 51;

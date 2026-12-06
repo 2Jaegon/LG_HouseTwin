@@ -35,9 +35,12 @@ class LayoutMixin:
     def _walls_geo(self, room, p: dict) -> dict:
         out = {}
         for w in room.walls:
-            fr = frame(self._wall_info(room, w.wall_id, p))
+            info = self._wall_info(room, w.wall_id, p)
+            if info["wall_id"] in out or w.wall_id in p["scene_state"].get("hidden_walls", []):
+                continue
+            fr = frame(info)
             L = fr["L"] * 1000
-            out[w.wall_id] = {"fr": fr, "L": L, "ends": {"l": from_s(fr, 0, 0), "r": from_s(fr, L, 0)}}
+            out[info["wall_id"]] = {"fr": fr, "L": L, "ends": {"l": from_s(fr, 0, 0), "r": from_s(fr, L, 0)}}
         return out
 
     @staticmethod

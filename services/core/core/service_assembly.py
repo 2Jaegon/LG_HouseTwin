@@ -122,8 +122,9 @@ class AssemblyMixin:
         """다른 벽 문이 열리는 자리(문 폭 × 문 폭, 방 안쪽으로 연다고 보수적으로 가정)가 이 벽 장 깊이 안에 들어오면 그 구간을 비운다.
         자리를 다 놓은 뒤 판정(door_blocked)에서 걸리기 전에 처음부터 피한다."""
         out, depth = [], WALL_GAP_MM + 600 + 20
+        members = self._wall_info(room, wall_id, p).get("wall_ids", [wall_id])
         for o in room.openings:
-            if o.wall_id == wall_id or o.type not in ("door", "opening"):
+            if o.wall_id in members or o.type not in ("door", "opening"):
                 continue
             try:
                 ofr = frame(self._wall_info(room, o.wall_id, p))

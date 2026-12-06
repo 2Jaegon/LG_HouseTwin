@@ -170,7 +170,8 @@ def test_impossible_single_appliance_gets_an_explicit_adjustment_without_saving(
     c, home = env
     room = _mod.rect(2800, 1800, [])
     room.walls[0] = _mod.PlanWall(x1=0, y1=0, x2=500, y2=0, exterior=True)
-    room.walls.insert(1, _mod.PlanWall(x1=500, y1=0, x2=2800, y2=0, exterior=True))
+    # A genuine gap keeps this 500 mm wall separate; a source-only seam now joins.
+    room.walls.insert(1, _mod.PlanWall(x1=650, y1=0, x2=2800, y2=0, exterior=True))
     monkeypatch.setitem(SPACES, "closet", room)
     pid = home("closet")
     before = c.get(f"/api/projects/{pid}").json()["scene_state"]
@@ -182,6 +183,21 @@ def test_impossible_single_appliance_gets_an_explicit_adjustment_without_saving(
     assert draft["blocking"] and draft["actions"]
     assert draft["can_apply"] is False and draft["can_preview"] is False
     assert draft["spec"] is None
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
+
+
+def test_short_source_segments_form_one_usable_wall_face(env, monkeypatch):
+    c, home = env
+    room = _mod.rect(2800, 1800, [])
+    room.walls[0] = _mod.PlanWall(x1=0, y1=0, x2=500, y2=0, exterior=True)
+    room.walls.insert(1, _mod.PlanWall(x1=500, y1=0, x2=2800, y2=0, exterior=True))
+    monkeypatch.setitem(SPACES, "split", room)
+    pid = home("split")
+    before = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    result = plans(c, pid, "wall", "w2", [FRIDGE])
+    assert result["wall_id"] == "w1"
+    assert result["candidates"], result
+    assert all(p["walls"][0]["wall_id"] == "w1" for p in result["candidates"])
     assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
 
 

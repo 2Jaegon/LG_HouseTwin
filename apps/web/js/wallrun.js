@@ -155,7 +155,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   });
 
   // 미리보기: 고칠 때마다 (0.15초 모아서)
-  let timer = null;
+  let timer = null, lookPending = null;
   const refresh = () => { clearTimeout(timer); ++st.seq; st.checking = !!st.wall_id; st.previewError = null; timer = setTimeout(run, 150); };
   const run = async () => {
     if (!st.wall_id) { st.rep = null; st.checking = false; ctx.restore(); render(); return; }
@@ -164,6 +164,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await ctx.api(`/api/projects/${ctx.pid}/runs/preview`, { method: "POST", body: JSON.stringify(spec()) });
       if (seq !== st.seq) return;
       st.rep = r;
+      if (lookPending === st.wall_id) {
+        lookPending = null;
+        if (r.wall.start && r.wall.end && ctx.look) ctx.look([(r.wall.start[0] + r.wall.end[0]) / 2, (r.wall.start[1] + r.wall.end[1]) / 2]);
+        else ctx.lookWall?.(st.wall_id);
+      }
       if (!st.targetId && r.fridges?.length === 1) st.targetId = r.fridges[0].id;
       if (st.targetId && !st.sel && r.fridges?.some((f) => f.id === st.targetId)) st.sel = { type: "fridge", id: st.targetId };
       for (const t of TIERS) st.rows[t].forEach((m, i) => {
@@ -981,7 +986,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       st.pending = pm.uid; st.sel = { type: "mod", uid: pm.uid };
       first = [];
     }
-    ctx.lookWall?.(wid);
+    lookPending = wid; // 서버가 계산한 전체 벽면 가운데를 본다 (첫 짧은 원본 구간으로 치우치지 않게)
     histReset();
     refresh(); render();
   };
