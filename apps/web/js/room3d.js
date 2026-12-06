@@ -609,7 +609,7 @@ export const WIDE_DOOR_M = 3.2, WIDE_WINDOW_M = 2.4;
 
 /** 모델을 스캔한 자리 크기에 맞추고, 같은 재질끼리 한 덩이로 합친다 (창 하나에 그리는 횟수 서너 번). 안쪽 면이 방을 본다.
  *  방문은 문짝(leaf*)을 따로 떼어 경첩에 단다: 도면에서 읽은 문은 그린 대로, 스캔한 문은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 열린다 (walk.js doorLeaves).
- *  doors에 {pivot, hinge, mid}를 넣어 둔다 */
+ *  양개문(hinge both)은 반 폭 문짝 두 장을 양 끝 경첩에 단다. doors에 문짝마다 {pivot, hinge, mid}를 넣어 둔다 */
 function fittedOpening(o, t, roomMid, house, doors) {
   const s = o.scale, depth = Math.max(t.ref.d, s.z + 0.04), isDoor = o.userData.kind === "door";
   const g = fitFurniture(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
@@ -669,13 +669,25 @@ function fittedOpening(o, t, roomMid, house, doors) {
   if (mirror) root.scale.x = -1;
   const box = new THREE.Box3();
   leaf.forEach((m) => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
-  const pivot = new THREE.Group(); // 경첩 축: 문짝 앞면 왼쪽 모서리
-  pivot.position.set(box.min.x, 0, box.max.z);
-  leaf.forEach((m) => { m.position.set(-box.min.x, 0, -box.max.z); pivot.add(m); });
-  root.add(pivot, ...out);
-  [...out, ...leaf].forEach((m) => { m.userData.root = root; });
-  doors.push({ pivot, hinge: [hinge.x, hinge.z], mid: [o.position.x, o.position.z], open: 0 });
-  return [...out, ...leaf];
+  // 양개문(hinge both): 문짝을 경첩 쪽에서 문 가운데(모델 원점)까지 폭으로 줄여 두 장. 두 번째 장은 문 가운데를 두고
+  // 거울로 뒤집어 반대 끝 경첩에 단다 (같은 쪽으로 열림, 두 장이 가운데에서 맞닿음)
+  const both = drawn?.hinge === "both", far = hinge.clone().addScaledVector(along, s.x);
+  const leaves = both ? [leaf, leaf.map((m) => Object.assign(m.clone(), { raycast: m.raycast }))] : [leaf];
+  leaves.forEach((meshes, i) => {
+    const pivot = new THREE.Group(); // 경첩 축: 문짝 앞면 왼쪽 모서리
+    pivot.position.set(box.min.x, 0, box.max.z);
+    const k = !both ? 1 : box.min.x < 0 ? Math.min(1, -box.min.x / (box.max.x - box.min.x)) : 0.5;
+    meshes.forEach((m) => { m.scale.x = k; m.position.set(-box.min.x * k, 0, -box.max.z); pivot.add(m); });
+    let hold = pivot;
+    if (i === 1) { hold = new THREE.Group(); hold.scale.x = -1; hold.add(pivot); }
+    root.add(hold);
+    const at = i === 1 ? far : hinge;
+    doors.push({ pivot, hinge: [at.x, at.z], mid: [o.position.x, o.position.z], open: 0 });
+  });
+  root.add(...out);
+  const all = [...out, ...leaves.flat()];
+  all.forEach((m) => { m.userData.root = root; });
+  return all;
 }
 
 /** 모델 없이 그리는 단순한 문·창 (유리 한 장 + 틀). 모델을 못 받았을 때만 남는다 */
