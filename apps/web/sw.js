@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v176"; // jaegon 합침: 실시간 할인 칸·쿠폰 표시 같이. v175: 검사 치수: 상판에 묻힌 인덕션 판정 상자·테두리, 검사 치수 칸. v174: 스캔: 얇은 레인지는 쿡탑 판으로
+const VERSION = "lgb-shell-v177"; // v177: 평면도 글자를 크게 쓰고 줄여 Chrome 글자 겹침 없앰. v176: jaegon 합침: 실시간 할인 칸·쿠폰 표시 같이. v175: 검사 치수: 상판에 묻힌 인덕션 판정 상자·테두리, 검사 치수 칸. v174: 스캔: 얇은 레인지는 쿡탑 판으로
 const SHELL = [
   "./js/planclient.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

@@ -5,6 +5,11 @@ import { lookOf } from "./furncolors.js";
 
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
 const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
+// 평면도 글자: 좌표가 m라 글자 크기가 1보다 작으면 Chrome이 자간을 크게 틀려 글자가 겹친다.
+// TEXT_UP배 크게 쓰고 scale로 줄인다 (보이는 크기·자리는 같다). size = 보이는 글자 크기 (m)
+const TEXT_UP = 1000;
+export const svgText = (x, y, size, body, attrs = "", style = "") =>
+  `<text transform="scale(${1 / TEXT_UP})" x="${x * TEXT_UP}" y="${y * TEXT_UP}" ${attrs} style="font-size:${size * TEXT_UP}px${style ? ";" + style : ""}">${body}</text>`;
 
 export function planView(svg, room, opts = {}) {
   const pts = room.walls.flatMap((w) => [w.start, w.end]);
@@ -26,7 +31,7 @@ export function planView(svg, room, opts = {}) {
     const cls = z.purpose in { kitchen: 1, living: 1 } ? z.purpose : "other";
     const c = z.polygon_m.reduce((a, p) => [a[0] + p[0] / z.polygon_m.length, a[1] + p[1] / z.polygon_m.length], [0, 0]);
     html += `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
-    html += `<text x="${c[0]}" y="${c[1]}" text-anchor="middle" style="font-size:${sw(13)}px;font-weight:700">${esc(z.name || PURPOSE[z.purpose] || z.purpose)}</text>`;
+    html += svgText(c[0], c[1], sw(13), esc(z.name || PURPOSE[z.purpose] || z.purpose), `text-anchor="middle"`, "font-weight:700");
   }
   html += `<g id="overlay">${opts.overlay || ""}</g>`;
   const hidden = new Set(opts.hidden || []);
@@ -37,7 +42,7 @@ export function planView(svg, room, opts = {}) {
     const kind = lookOf(o.category, o.bbox_m.h), drawn = hasSymbol(kind) && !hidden.has(o.object_id);
     html += `<rect class="${cls}${drawn ? " has-sym" : ""}" data-obj="${esc(o.object_id)}" x="${x - o.bbox_m.w / 2}" y="${zz - o.bbox_m.d / 2}" width="${o.bbox_m.w}" height="${o.bbox_m.d}" transform="rotate(${deg} ${x} ${zz})" stroke-width="${sw(1)}"/>`;
     if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, opts.selectedObj === o.object_id ? " sel" : "");
-    else if (!hidden.has(o.object_id)) html += `<text x="${x}" y="${zz}" text-anchor="middle" dominant-baseline="middle" style="font-size:${sw(10)}px;pointer-events:none" fill="#6b6f76">${esc(OBJ[o.category] || o.category)}</text>`;
+    else if (!hidden.has(o.object_id)) html += svgText(x, zz, sw(10), esc(OBJ[o.category] || o.category), `text-anchor="middle" dominant-baseline="middle" fill="#6b6f76"`, "pointer-events:none");
   }
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
@@ -47,7 +52,7 @@ export function planView(svg, room, opts = {}) {
     const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     let nx = -dy / L, ny = dx / L;
     if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
-    html += `<text x="${mx + nx * sw(22)}" y="${my + ny * sw(22)}" text-anchor="middle" dominant-baseline="middle" style="font-size:${sw(11)}px">${w.wall_id} ${wallLen(w).toFixed(3)}m</text>`;
+    html += svgText(mx + nx * sw(22), my + ny * sw(22), sw(11), `${w.wall_id} ${wallLen(w).toFixed(3)}m`, `text-anchor="middle" dominant-baseline="middle"`);
   }
   const walls = Object.fromEntries(room.walls.map((w) => [w.wall_id, w]));
   for (const o of room.openings) {
@@ -58,33 +63,38 @@ export function planView(svg, room, opts = {}) {
     if ((opts.hiddenOpenings || []).includes(o.opening_id)) continue;
     const p1 = [w.start[0] + dx * a, w.start[1] + dy * a], p2 = [w.start[0] + dx * b, w.start[1] + dy * b];
     const thick = Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) + sw(1);
-    html += `<line class="${o.type === "window" ? "window" : "door"}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke-width:${thick}px"/>`;
+    html += `<line class="${o.type === "window" ? "window" : o.type === "opening" ? "door opening" : "door"}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke-width:${thick}px"/>`;
+    if (o.type === "opening") continue; // 문 없이 트인 곳: 벽만 비운다 (문짝·여는 호 없음)
     if (o.type === "window") { // 창: 벽 두께만큼 비우고 가운데 유리 선
       html += `<line class="glass" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`;
     } else { // 문: 방 안쪽으로 열린 문짝과 열리는 호
       let nx = -dy / L, ny = dx / L;
       const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
       if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
-      const tip = [p1[0] + nx * o.width_m, p1[1] + ny * o.width_m], sweep = nx * dy - ny * dx > 0 ? 1 : 0;
-      html += `<path class="swing" d="M ${p1[0]} ${p1[1]} L ${tip[0]} ${tip[1]} A ${o.width_m} ${o.width_m} 0 0 ${sweep} ${p2[0]} ${p2[1]}"/>`;
+      const sweep = nx * dy - ny * dx > 0 ? 1 : 0;
+      const leaf = (h, r, to, sw) => `<path class="swing" d="M ${h[0]} ${h[1]} L ${h[0] + nx * r} ${h[1] + ny * r} A ${r} ${r} 0 0 ${sw} ${to[0]} ${to[1]}"/>`;
+      if (o.hinge === "both") { // 양개문: 양 끝에 반 폭 문짝 둘
+        const mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+        html += leaf(p1, o.width_m / 2, mid, sweep) + leaf(p2, o.width_m / 2, mid, 1 - sweep);
+      } else html += leaf(p1, o.width_m, p2, sweep);
     }
   }
   for (const p of opts.placements || []) html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id));
   for (const c of opts.hoodCandidates || []) {  // 후드 후보 (미확정): 점선 테두리와 이름표만. 인덕션을 가리지 않게 속은 비운다
     const [w, , d] = c.size_m, [x, y] = c.center_xz, deg = ((c.yaw_rad - Math.PI / 2) * 180) / Math.PI;
     html += `<g class="hood-cand" data-cand="${esc(c.id)}"><rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" rx="0.02" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(5)} ${sw(4)}"/>
-      <text x="${x}" y="${y - Math.max(w, d) / 2 - sw(5)}" text-anchor="middle" style="font-size:${sw(10)}px">후드 후보 · 미확정</text></g>`;
+      ${svgText(x, y - Math.max(w, d) / 2 - sw(5), sw(10), "후드 후보 · 미확정", `text-anchor="middle"`)}</g>`;
   }
   if (opts.northDeg != null) {  // 나침반: 평면도 오른쪽 위
     const r = sw(18), cx = maxX + pad - sw(26), cy = minY - pad + sw(26);
     html += `<g class="compass" transform="rotate(${opts.northDeg} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" style="stroke-width:${sw(1)}px"/>
       <path d="M ${cx} ${cy - r * 0.85} L ${cx + r * 0.32} ${cy + r * 0.2} L ${cx} ${cy} L ${cx - r * 0.32} ${cy + r * 0.2} Z"/>
-      <text x="${cx}" y="${cy - r - sw(4)}" text-anchor="middle" style="font-size:${sw(11)}px;font-weight:700">N</text></g>`;
+      ${svgText(cx, cy - r - sw(4), sw(11), "N", `text-anchor="middle"`, "font-weight:700")}</g>`;
   }
   {  // 축척 막대 1 m: 평면도 왼쪽 아래
     const x0 = minX - pad + sw(14), y0 = maxY + pad - sw(14), t = sw(4);
     html += `<g class="scale"><path d="M ${x0} ${y0 - t} V ${y0} H ${x0 + 1} V ${y0 - t}" style="stroke-width:${sw(1.5)}px"/>
-      <text x="${x0 + 0.5}" y="${y0 - sw(7)}" text-anchor="middle" style="font-size:${sw(10)}px">1 m</text></g>`;
+      ${svgText(x0 + 0.5, y0 - sw(7), sw(10), "1 m", `text-anchor="middle"`)}</g>`;
   }
   html += `<g id="ghost"></g><g id="draft"></g>`;
   svg.innerHTML = html;
