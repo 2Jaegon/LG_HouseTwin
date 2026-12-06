@@ -45,6 +45,52 @@ def test_gemini_client_points_at_the_compatible_address(only_gemini):
     c = chat_client("gemini", timeout=5, max_retries=0)
     assert str(c.base_url) == GEMINI_URL
     assert c.api_key == "gm-test"
+    assert hasattr(c.chat.completions, "parse")
+
+
+def _overloaded():
+    import httpx
+    import openai
+    req = httpx.Request("POST", GEMINI_URL + "chat/completions")
+    return openai.InternalServerError("Error code: 503", response=httpx.Response(503, request=req), body=None)
+
+
+class FlakyChat(FakeChat):
+    """처음 모델은 503(혼잡)을 내고, 다른 모델이면 답한다."""
+
+    def __init__(self, parsed, busy_model):
+        super().__init__(parsed)
+        self.models, self._busy = [], busy_model
+
+    def _parse(self, **kw):
+        self.models.append(kw["model"])
+        if kw["model"] == self._busy:
+            raise _overloaded()
+        return super()._parse(**kw)
+
+
+def test_busy_gemini_model_falls_back_to_the_light_one(only_gemini):
+    from core.ai_style import GEMINI_FALLBACK_MODEL, GeminiChat
+    from core.plan_read import PLAN_GEMINI_MODEL
+    assert PLAN_GEMINI_MODEL != GEMINI_FALLBACK_MODEL  # 도면은 큰 모델로 먼저 읽는다
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    raw = FlakyChat(want, busy_model=PLAN_GEMINI_MODEL)
+    got = GeminiChat(raw).chat.completions.parse(model=PLAN_GEMINI_MODEL, messages=[], response_format=StyleIntent)
+    assert got.choices[0].message.parsed == want
+    assert raw.models == [PLAN_GEMINI_MODEL, GEMINI_FALLBACK_MODEL]
+
+
+def test_short_chat_uses_the_fast_model(only_gemini):
+    from core.ai_style import GEMINI_FALLBACK_MODEL, GEMINI_MODEL
+    assert GEMINI_MODEL == GEMINI_FALLBACK_MODEL  # 하우니 짧은 해석은 혼잡해도 기다리지 않게 가벼운 모델로
+
+
+def test_fallback_model_failing_too_is_reported(only_gemini):
+    from core.ai_style import GEMINI_FALLBACK_MODEL, GeminiChat
+    raw = FlakyChat(None, busy_model=GEMINI_FALLBACK_MODEL)
+    with pytest.raises(Exception):
+        GeminiChat(raw).chat.completions.parse(model=GEMINI_FALLBACK_MODEL, messages=[], response_format=StyleIntent)
+    assert raw.models == [GEMINI_FALLBACK_MODEL]  # 같은 모델로 또 보내지 않는다
 
 
 def test_style_goes_to_gemini_with_its_model(only_gemini):
