@@ -59,8 +59,9 @@ function mountedHole(p, walls) {
 
 export const LEAF_T_M = 0.04; // 문짝 두께
 
-/** 방문 문짝이 열린 자리 (평면도 plan.js 문 기호와 같은 규칙): 문 시작 쪽이 경첩, 집 가운데 쪽으로 90° 연다.
- *  반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
+/** 방문 문짝이 열린 자리 (평면도 plan.js 문 기호와 같은 규칙). 도면에서 읽은 문은 경첩 끝(hinge)·열리는 쪽(swing:
+ *  벽 start→end를 따라 서서 left·right) 그대로, 모르면(스캔한 문) 문 시작 쪽이 경첩이고 집 가운데 쪽으로 90° 연다.
+ *  양개문(hinge both)은 반 폭 문짝 두 장. 반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
 export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
   const walls = Object.fromEntries((room.walls || []).filter((w) => !noWall.has(w.wall_id)).map((w) => [w.wall_id, w]));
@@ -72,10 +73,14 @@ export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
     const w = walls[o.wall_id];
     if (!w || o.type !== "door" || shut.has(o.opening_id)) continue;
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
-    const p1 = [w.start[0] + (dx * o.offset_m) / L, w.start[1] + (dy * o.offset_m) / L];
+    const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
+    const p1 = at(o.offset_m), p2 = at(o.offset_m + o.width_m);
     let nx = -dy / L, ny = dx / L;
-    if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
-    out.push({ id: o.opening_id, hinge: p1, tip: [p1[0] + nx * o.width_m, p1[1] + ny * o.width_m], width: o.width_m });
+    if (o.swing) { if (o.swing === "right") { nx = -nx; ny = -ny; } }
+    else if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
+    const leaf = (h, r) => ({ id: o.opening_id, hinge: h, tip: [h[0] + nx * r, h[1] + ny * r], width: r });
+    if (o.hinge === "both") out.push(leaf(p1, o.width_m / 2), leaf(p2, o.width_m / 2));
+    else out.push(leaf(o.hinge === "end" ? p2 : p1, o.width_m));
   }
   return out;
 }
