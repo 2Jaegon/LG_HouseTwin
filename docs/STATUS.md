@@ -14,6 +14,7 @@
 - 할인은 재곤 님 실시간 방식(n8n → 구글 시트, `recommender/benefits.py`)을 기준으로, 예전 시트 저장본 할인은 `recommender/discounts.py`로 살림.
 - 구글 로그인(팝업 방식)과 관리자 계정을 서버에 설정.
 - 작업 속도: 테스트 병렬 실행이 기본(`-n auto`, 217초 → 59초), 코드 구조는 graphify 그래프부터 보기 (PR #12, AGENTS.md "빠르게 작업하기").
+- 느린 테스트(`@pytest.mark.slow`)는 평소 `uv run pytest`에서 빠지고 PR 전 `uv run pytest --all`로 전부 (2분 18초 → 1분, PR #14). 배포 스크립트 테스트가 Windows에서 Git Bash를 찾게 고침.
 - 어떤 AI 도구로 열어도 읽을 안내서 `PROJECT_GUIDE.md`와 이 문서 (PR #13). GEMINI.md·Cursor 규칙·Copilot 안내도 같은 곳을 가리킴.
 - 도구별 설치·확인 [ai-setup.md](ai-setup.md)(ECC·스킬·graphify·claude-mem, Claude Code·Codex·Cursor·Gemini CLI·Antigravity 호환 표)와 작업 방식 [workflow.md](workflow.md). 개발 PC에 ECC 규칙(common·python) 설치.
 
@@ -35,7 +36,6 @@
 | #8 | `claude/install-guide-conditions` (초안) | 받은 묶음 설치 설명서 조건을 판정·설치 전 확인 목록에 연결 | `jaegon`보다 200커밋 넘게 뒤라 최신을 먼저 합쳐야 함 |
 | #9 | `claude/lidar-scan-error` (초안) | 라이다 오차 조사, 길이에 따라 커지는 스캔 마진, 원본 깊이 보정(시험) | 최신 합치기, 실제 원본 깊이 캡처로 확인 |
 
-작업 중인 다른 일: 느린 테스트를 평소엔 빼는 작업(배포 스크립트 테스트가 Git Bash를 찾게 하는 것 포함)이 진행 중이다. 끝나면 AGENTS.md "빠르게 작업하기"에 방법이 들어간다.
 
 ## 남은 일
 

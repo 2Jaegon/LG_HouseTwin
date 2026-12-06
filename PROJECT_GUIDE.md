@@ -4,10 +4,13 @@ Claude Code, Codex, Cursor, Gemini CLI, Copilot 등 어떤 AI 도구로 이 폴�
 코딩 규칙·금지 사항·실행 명령은 [AGENTS.md](AGENTS.md)(= CLAUDE.md)에 있고, 여기서는 반복하지 않는다.
 지금 진행 중인 일과 남은 일은 [docs/STATUS.md](docs/STATUS.md)에 있다.
 
+> **스킬 없이 한 작업은 인정하지 않는다.**
+> 모든 작업은 시작할 때 맞는 스킬(ECC 먼저, 그다음 superpowers·matt pocock·karpathy)을 실제로 불러 쓰고, 결과 보고에 실제로 부른 스킬 이름을 적는다. 맞는 스킬을 모르면 find-skills로 찾는다. 작업 종류별 스킬은 [docs/workflow.md](docs/workflow.md) 1장.
+
 ## 0. 이어받으면 먼저
 
 1. **설치**: [docs/ai-setup.md](docs/ai-setup.md) 순서대로 ECC → 스킬 묶음(find-skills, superpowers, karpathy, matt pocock) → graphify → claude-mem을 깔고 "확인"까지 통과시킨다. 도구별(Claude Code, Codex, Cursor, Gemini CLI, Antigravity)로 되는 것과 대신하는 방법이 표로 있다.
-2. **작업 방식**: [docs/workflow.md](docs/workflow.md). 기본은 ECC 스킬(계획 blueprint, 구현 tdd-workflow, 검증 verification-loop, 맥락 정리 strategic-compact, 위험 명령 gateguard)이고, 워크트리로 자리 잡기 → 관련 테스트만 병렬로 → graphify로 코드 찾기 → 끝낼 때 전체 테스트 → PR 머지 → STATUS.md 고치기 순서다.
+2. **작업 방식**: [docs/workflow.md](docs/workflow.md). 기본은 ECC 스킬(계획 blueprint, 구현 tdd-workflow, 검증 verification-loop, 맥락 정리 strategic-compact, 위험 명령 gateguard)이고, 워크트리로 자리 잡기 → 관련 테스트만 병렬로 → graphify로 코드 찾기 → 끝낼 때 `uv run pytest --all` → PR 머지 → STATUS.md 고치기 순서다.
 3. **지금 상황**: [docs/STATUS.md](docs/STATUS.md).
 
 ## 1. 무엇을 만드나

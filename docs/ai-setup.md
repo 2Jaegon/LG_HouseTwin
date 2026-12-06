@@ -48,7 +48,7 @@ uv sync --extra dev                           # pytest-xdist·psutil까지 같�
 copy .env.example .env                        # 키 값은 다른 PC의 .env·.env.ai에서 직접 옮겨 적는다
 ```
 
-확인: `uv run pytest -q`가 통과하고 마지막 줄에 `passed`. 워커가 여러 개 뜨면 병렬이 켜진 것이다(`-n auto`가 pyproject에 기본으로 들어 있음).
+확인: `uv run pytest -q`가 통과하고 마지막 줄에 `passed`. 워커가 여러 개 뜨면 병렬이 켜진 것이다(`-n auto`가 pyproject에 기본으로 들어 있음). 느린 테스트까지는 `uv run pytest --all`.
 
 ## 3. ECC (가장 먼저)
 

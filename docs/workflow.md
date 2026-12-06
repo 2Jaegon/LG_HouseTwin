@@ -5,6 +5,8 @@
 
 ## 1. 기본은 ECC
 
+**스킬 없이 한 작업은 인정하지 않는다.** 시작할 때 스킬을 실제로 불러 쓰고(이름만 떠올리는 건 안 친다), 보고에 실제로 부른 스킬 이름을 적는다. 다른 스레드나 하위 에이전트에 일을 맡길 때도 이 규칙을 지시에 같이 적는다.
+
 작업마다 먼저 ECC에서 맞는 스킬을 고르고, 모자라면 superpowers·matt pocock·karpathy 스킬을 함께 쓴다. 새 작업 종류면 find-skills로 더 찾는다.
 Claude Code는 `ecc:이름`, Codex는 `$이름`, 그 밖의 도구는 "<이름> 스킬대로 해"로 부른다.
 
@@ -36,7 +38,7 @@ Claude Code는 `ecc:이름`, Codex는 `$이름`, 그 밖의 도구는 "<이름> 
 3. **되묻기·계획**: 요청이 애매하면 되물어 할 일을 확정하고, 단계가 여럿이면 계획을 적는다.
 4. **테스트 먼저**: 변환기·recommender는 실패하는 테스트부터. 판정 규칙은 `docs/specs/fit-rules.md`와 맞춘다.
 5. **관련 테스트만 돌리며 구현** (아래 4).
-6. **끝내기**: `git merge origin/jaegon` → 전체 테스트 한 번 → 커밋 전 `git status -sb`로 브랜치 확인 → push → PR 준비 완료 → 통과하면 `gh pr merge --merge`.
+6. **끝내기**: `git merge origin/jaegon` → `uv run pytest --all`(느린 테스트까지 전부) 한 번 → 커밋 전 `git status -sb`로 브랜치 확인 → push → PR 준비 완료 → 통과하면 `gh pr merge --merge`.
 7. **기록**: 큰 작업이면 `docs/STATUS.md`(최근 한 일·남은 일)를, 빌트인 설계면 `docs/builtin-layout/PROGRESS.md`를 고친다. 서버 코드가 바뀌었으면 API도 배포한다([deploy.md](deploy.md)).
 
 ## 3. graphify로 코드 찾기
@@ -58,10 +60,11 @@ Claude Code는 `ecc:이름`, Codex는 `$이름`, 그 밖의 도구는 "<이름> 
 
 ## 4. 테스트 빠르게
 
-- `uv run pytest`는 병렬이 기본이다(pytest-xdist, `-n auto`). 전체 테스트는 커밋·PR 전에 한 번만.
+- `uv run pytest`는 병렬이 기본이다(pytest-xdist, `-n auto`). 느린 테스트(`@pytest.mark.slow`: 도면 이미지 읽기·실사·실제 스캔)는 빠져서 약 1분이다.
+- 느린 테스트까지 전부는 `uv run pytest --all`. 커밋·PR 전에 한 번만 돈다. 테스트 파일을 직접 골라 돌리면 그 파일의 slow 테스트도 돈다.
+- 새로 만든 테스트가 몇 초씩 걸리면 `@pytest.mark.slow`를 붙인다.
 - 고치는 중에는 관련 테스트만, 파일 몇 개면 `-n0`(워커 띄우는 시간이 더 걸림): `uv run pytest tests/unit/test_fit.py -n0`, `-k cabinet`, `--lf`(방금 실패한 것만), `--ff`(실패한 것부터).
 - 관련 테스트 찾기: `graphify tests 함수이름`.
-- 오래 걸리는 테스트(브라우저 e2e, 큰 스캔 변환 등)는 평소에는 빼고 PR 전에만 돈다. 어떻게 빼는지는 AGENTS.md "빠르게 작업하기"에 있다.
 - 웹 JS는 `node --test tests/web/*.test.mjs`.
 - Windows에서 `bash`가 WSL 껍데기로 잡히면 배포 스크립트 테스트가 실패한다. Git Bash(`C:\Program Files\Git\bin`)를 PATH 앞에 둔다.
 - 서버가 켜져 있으면 `uv sync`가 `lgb-api.exe`를 못 지운다. 서버를 끄거나 `uv run --no-sync pytest`.
