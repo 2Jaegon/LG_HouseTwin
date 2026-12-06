@@ -70,6 +70,7 @@ async def _no_sniff(request, call_next):
 
 _REQ_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
 _ACCESS_LOG = logging.getLogger("housetwin.access")
+_ERROR_LOG = logging.getLogger("housetwin.error")
 
 
 @app.middleware("http")
@@ -77,7 +78,13 @@ async def _security_headers(request: Request, call_next):
     raw_id = (request.headers.get("x-request-id") or "").strip()
     req_id = raw_id if _REQ_ID_RE.match(raw_id) else secrets.token_hex(8)
     t0 = time.monotonic()
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception:
+        # 예상 못 한 오류: 여기서 500으로 바꿔야 바깥의 CORS가 허용 헤더를 붙인다.
+        # 그냥 올려 보내면 Starlette가 CORS 밖에서 답해서 다른 주소의 웹에는 'Failed to fetch'만 뜬다
+        _ERROR_LOG.exception("unhandled error %s %s request_id=%s", request.method, request.url.path, req_id)
+        response = JSONResponse({"detail": "서버에서 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요"}, status_code=500)
     ms = round((time.monotonic() - t0) * 1000, 1)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "no-referrer")

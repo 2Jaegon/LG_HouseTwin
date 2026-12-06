@@ -6,5 +6,7 @@ export function sunLevels(sun) {
   const direct = sun.up ? 6.0 * sun.intensity : 0;
   // 하늘빛: 해가 진 뒤에도 박명(sky)만큼 남았다가 서서히 어두워진다
   const sky = sun.sky ?? (sun.up ? 1 : 0);
-  return { sun: direct, hemi: 0.1 + 0.22 * sky + 0.24 * Math.min(1, sun.intensity * 1.4), env: 0.08 + 0.3 * sky };
+  // 낮 그늘도 바닥·가구 색이 보이게: 볕이 한 군데도 안 드는 집(창 밖이 막힌 집, 북향 방)은 집 전체가 그늘이다.
+  // 예전 값(하늘빛 0.56, 반사 0.38)으로는 밝은 마루가 (128,111,92)까지 어두워졌다. 지금 값은 (160,143,122)쯤
+  return { sun: direct, hemi: 0.1 + 0.5 * sky + 0.4 * Math.min(1, sun.intensity * 1.4), env: 0.08 + 0.52 * sky };
 }
