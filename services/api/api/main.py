@@ -1273,6 +1273,16 @@ def asm_redo(pid: str, s: Service = S):
     return s.assembly_undo(pid, redo=True)
 
 
+@app.post("/api/projects/{pid}/assembly/refit/preview")
+def asm_refit_preview(pid: str, s: Service = S):
+    return s.assembly_refit(pid, commit=False)
+
+
+@app.post("/api/projects/{pid}/assembly/refit/apply")
+def asm_refit_apply(pid: str, s: Service = S):
+    return s.assembly_refit(pid, commit=True)
+
+
 @app.post("/api/projects/{pid}/assembly/swap/preview")
 def preview_swap(pid: str, body: SwapIn, s: Service = S):
     return s.assembly_swap(pid, body.run_id, body.slot_id, body.sku, commit=False)

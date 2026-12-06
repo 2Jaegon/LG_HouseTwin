@@ -18,6 +18,7 @@ import { buildWorld } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
 import { renderPlanDiff } from "./plandiff.js";
+import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
@@ -4069,7 +4070,14 @@ export async function customer(pid) {
       $app.innerHTML = `<div class="panel"><h1>집을 찾을 수 없어요</h1><p class="sub">${esc(pid)} 프로젝트가 서버에 없습니다. 서버의 저장 폴더(STORAGE_DIR)가 바뀌었거나 지워졌을 수 있어요.</p><a class="btn" href="#/new">새로 스캔 올리기</a></div>`;
       return;
     }
-    toast(e.message, true);
+    if (project) toast(e.message, true); // 집 자료는 받았고 그리다 막힘: 보이는 화면은 그대로 둔다
+    else { // 집 자료를 못 받음: '불러오는 중…' 빈 화면 대신 까닭과 할 일. 다시 시도는 새로 고침 없이 이 화면을 다시 연다
+      const f = loadFailInfo(e);
+      $app.innerHTML = `<div class="panel"><h1>${esc(f.title)}</h1><p class="sub">${esc(f.reason)}</p>${f.retry ? '<button class="btn" id="retryLoad">다시 시도</button> ' : ""}<a class="btn ghost" href="#/new">시작 페이지로</a></div>`;
+      const retry = document.getElementById("retryLoad");
+      if (retry) retry.onclick = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+      return;
+    }
   }
   if (project) {
     rememberHome(pid, token || project.share_token);
