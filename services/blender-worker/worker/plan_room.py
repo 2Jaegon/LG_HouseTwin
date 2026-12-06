@@ -270,8 +270,8 @@ def room_from_plan(plan: PlanRead) -> Room:
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
     left = {w.wall_id for w in room.walls}
     room = rejoin(room, [p for w in split.walls if w.wall_id not in left for p in (w.start, w.end)])
-    # 양개문·붙박이장 문은 문짝마다 나눈다 (벽을 다 다듬은 뒤: tidy_openings는 모서리를 같이 쓰는 두 문을 떼어 놓는다)
-    room = _split_leaves(room, leaves)
+    # 붙박이장 수납장은 문 두 짝마다 한 칸 (수납장 모델이 문 두 짝이라 한 덩이면 3.4 m에 문 두 짝이 된다)
+    room = _closet_units(room, leaves)
     # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
     return bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
 
@@ -279,33 +279,21 @@ def room_from_plan(plan: PlanRead) -> Room:
 CLOSET_REACH_M = 1.5  # 붙박이장 문 자리에서 이 안에 가운데가 있는 수납장이 그 문의 수납장
 
 
-def _split_leaves(room: Room, closet_leaves: dict[str, int]) -> Room:
-    """문짝 수만큼 문 자리를 나눈다. 3D·평면도는 문 자리 하나에 문짝 한 장만 그리므로, 나누지 않으면 폭 전체가 한 문짝으로 돈다.
-    - 양개문(hinge both): 반씩 두 장, 앞 장은 벽 start 쪽 경첩, 뒷 장은 end 쪽. 열리는 쪽은 그대로.
-    - 붙박이장 문(closet_leaves): 같은 폭 n짝, 두 짝씩 마주 열리게 경첩 start·end 번갈아, 수납장 반대쪽(방 쪽)으로.
-      뒤 수납장도 두 짝마다 한 칸으로 나눈다 (수납장 모델이 문 두 짝)."""
+def _closet_units(room: Room, closet_leaves: dict[str, int]) -> Room:
+    """붙박이장 문 자리(트인 곳)마다 뒤 수납장을 문 두 짝마다 한 칸으로 나눈다. 문 자리는 그대로 둔다"""
+    if not closet_leaves:
+        return room
     walls = {w.wall_id: w for w in room.walls}
     objects = list(room.objects)
-    out: list[Opening] = []
     for o in room.openings:
-        n = 2 if o.hinge == "both" else closet_leaves.get(o.opening_id, 1)
-        if n < 2:
-            out.append(o)
-            continue
-        swing = o.swing
-        if o.type == "opening":
-            swing, objects = _closet_pairs(walls[o.wall_id], o, n, objects)
-        step = o.width_m / n
-        for i in range(n):
-            a, b = round(o.offset_m + i * step, 3), round(o.offset_m + (i + 1) * step, 3)
-            out.append(o.model_copy(update={"opening_id": f"{o.opening_id}{chr(ord('a') + i)}", "offset_m": a,
-                                            "width_m": round(b - a, 3), "hinge": "start" if i % 2 == 0 else "end",
-                                            "swing": swing, "leaf_of": o.opening_id}))
-    return room.model_copy(update={"openings": out, "objects": objects})
+        n = closet_leaves.get(o.opening_id, 1)
+        if o.type == "opening" and n >= 2 and o.wall_id in walls:
+            objects = _closet_pairs(walls[o.wall_id], o, n, objects)
+    return room.model_copy(update={"objects": objects})
 
 
-def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]):
-    """붙박이장 문 자리 o 뒤 수납장을 두 짝마다 한 칸으로 나누고, 문이 열리는 쪽(수납장 반대쪽)을 돌려준다"""
+def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]) -> list[RoomObject]:
+    """붙박이장 문 자리 o(문 n짝) 뒤 수납장을 두 짝마다 한 칸으로 나눈다"""
     L = math.dist(w.start, w.end) or 1
     u = ((w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L)
     t0, t1 = o.offset_m, o.offset_m + o.width_m
@@ -317,9 +305,8 @@ def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]):
     unit = next((ob for ob in objects if ob.category == "storage" and t0 - 0.05 <= local(ob)[0] <= t1 + 0.05
                  and abs(local(ob)[1]) <= CLOSET_REACH_M), None)
     if unit is None:
-        return None, objects
-    t, side = local(unit)
-    swing = "right" if side > 0 else "left"
+        return objects
+    t, _ = local(unit)
     pair = 2 * unit.bbox_m.w / n
     lo, hi = t - unit.bbox_m.w / 2, t + unit.bbox_m.w / 2
     parts = []
@@ -333,7 +320,7 @@ def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]):
                                                           round(unit.position[2] + u[1] * mid, 3))}))
         k += 1
     at = objects.index(unit)
-    return swing, objects[:at] + parts + objects[at + 1:]
+    return objects[:at] + parts + objects[at + 1:]
 
 
 def _closets(boxes, fronts: list[Wall]) -> list[RoomObject]:

@@ -93,23 +93,25 @@ def test_unnamed_closet_next_to_the_stair_core_is_not_taken_for_the_lobby():
     assert 5.0 in xs  # 붙박이장 바깥 벽이 남는다
 
 
-def test_closet_front_swings_per_door_and_the_unit_is_split_by_pairs():
-    """붙박이장 문 8짝: 문 자리를 짝마다 나눠 두 짝씩 마주 열리게(경첩 start·end 번갈아), 방 쪽으로.
-    수납장도 한 덩이(3.4 m 문 두 짝)가 아니라 두 짝마다 한 칸(모델이 문 두 짝)"""
+def test_closet_unit_is_split_by_door_pairs_and_its_front_stays_one_opening():
+    """붙박이장 문 8짝: 수납장을 한 덩이(3.4 m에 문 두 짝)로 두지 않고 두 짝마다 한 칸(수납장 모델이 문 두 짝).
+    문 자리는 트인 곳 하나 그대로 (도면도 문짝 줄만 긋고 여는 호는 없다)"""
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
                                    openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
                                    symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)],
                                    spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
-    fronts = sorted(room.openings, key=lambda o: o.offset_m)
-    assert [o.type for o in fronts] == ["opening"] * 8
-    assert all(abs(o.width_m - 0.425) < 0.002 for o in fronts)
-    assert [o.hinge for o in fronts] == ["start", "end"] * 4
-    assert {o.swing for o in fronts} == {"left"}            # 벽(아래로 감)의 왼쪽 = x− = 방 쪽
-    assert abs(fronts[0].offset_m - 0.3) < 0.002 and abs(fronts[-1].offset_m + fronts[-1].width_m - 3.7) < 0.002
+    assert [(o.type, o.width_m, o.hinge) for o in room.openings] == [("opening", 3.4, None)]
     units = sorted((o for o in room.objects if o.category == "storage"), key=lambda o: o.position[2])
     assert len(units) == 4 and all(abs(u.bbox_m.w - 0.85) < 0.002 for u in units)
     assert [round(u.position[2], 3) for u in units] == [0.725, 1.575, 2.425, 3.275]
     assert all(abs(u.position[0] - 4.505) < 0.02 and u.yaw_rad == units[0].yaw_rad for u in units)
     assert len({o.object_id for o in units}) == 4
-    from worker.tidy import tidy_openings
-    assert tidy_openings(room) == room   # 집을 다시 열 때 붙박이장 문짝이 서로 떨어지거나 빠지지 않는다
+
+
+def test_closet_with_an_odd_door_count_ends_with_a_single_door_unit():
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3000, closet=True, leaves=5)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3300)],
+                                   spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
+    widths = sorted(round(o.bbox_m.w, 3) for o in room.objects if o.category == "storage")
+    assert widths == [0.6, 1.2, 1.2]

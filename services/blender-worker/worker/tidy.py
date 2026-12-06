@@ -75,29 +75,12 @@ def _fit(o: Opening, free: list[tuple[float, float]]) -> float | None:
     return best
 
 
-def _units(openings: list[Opening]) -> tuple[list[Opening], dict[str, list[Opening]]]:
-    """문짝 여러 장인 문(leaf_of가 같은 것)은 한 덩이로 본다: 덩이 폭 = 맨 앞 짝 시작부터 맨 뒤 짝 끝까지"""
-    groups: dict[str, list[Opening]] = {}
-    for o in openings:
-        groups.setdefault(o.leaf_of or o.opening_id, []).append(o)
-    units = []
-    for key, members in groups.items():
-        if len(members) == 1 and members[0].opening_id == key:
-            units.append(members[0])
-            continue
-        a = min(m.offset_m for m in members)
-        b = max(m.offset_m + m.width_m for m in members)
-        units.append(members[0].model_copy(update={"opening_id": key, "offset_m": a, "width_m": round(b - a, 6)}))
-    return units, groups
-
-
 def tidy_openings(room: Room) -> Room:
-    units, groups = _units(room.openings)
     walls = {w.wall_id: w for w in room.walls}
     placed: dict[str, list[Opening]] = {}
     result: dict[str, Opening | None] = {}
     # 넓은 문부터 자리를 잡는다 (현관·거실문이 먼저). 창은 문 다음
-    order = sorted(units, key=lambda o: (o.type == "window", -o.width_m))
+    order = sorted(room.openings, key=lambda o: (o.type == "window", -o.width_m))
     for o in order:
         w = walls.get(o.wall_id) if o.wall_id else None
         if w is None:
@@ -127,17 +110,7 @@ def tidy_openings(room: Room) -> Room:
             continue
         mine.append(o)
         result[o.opening_id] = o
-    kept = []
-    for o in room.openings:
-        key = o.leaf_of or o.opening_id
-        u = result[key]
-        if u is None:
-            continue
-        if key == o.opening_id and len(groups[key]) == 1:
-            kept.append(u)
-            continue
-        shift = u.offset_m - min(m.offset_m for m in groups[key])  # 덩이가 옮긴 만큼 짝마다
-        kept.append(o if abs(shift) < 1e-6 else o.model_copy(update={"offset_m": round(o.offset_m + shift, 3)}))
+    kept = [result[o.opening_id] for o in room.openings if result[o.opening_id] is not None]
     return room if kept == room.openings else room.model_copy(update={"openings": kept})
 
 
