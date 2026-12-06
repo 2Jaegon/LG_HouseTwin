@@ -7,7 +7,8 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스. **시연 전용
 ## 실행 명령
 ```bash
 uv sync --extra dev                       # 설치 (Python 3.11+)
-uv run pytest                             # 전체 테스트 (병렬, 아래 '빠르게 작업하기')
+uv run pytest                             # 테스트 (병렬, 느린 것 빼고. 아래 '빠르게 작업하기')
+uv run pytest --all                       # 느린 테스트까지 전부 (커밋·PR 전에 한 번)
 uv run lgb-api                            # 웹 + API  → http://localhost:8000
 uv run python -m mcp_server               # MCP stdio (Claude Code·Codex가 자동 실행)
 uv run python -m mcp_server --http        # MCP Streamable HTTP → http://127.0.0.1:8765/mcp (MCP_HTTP_TOKEN 필요)
@@ -18,7 +19,8 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 - 테스트는 병렬이 기본이다. `uv run pytest`가 pytest-xdist로 물리 코어 수만큼 나눠 돌린다 (GPU PC 기준 전체 3분 37초 → 1분).
 - 고치는 중에는 관련 테스트만 돌린다. 파일 몇 개는 `-n0`이 더 빠르다 (워커 띄우는 시간이 없음).
   `uv run pytest tests/unit/test_fit.py -n0` · 이름으로 고르기 `-k cabinet` · 방금 실패한 것만 `--lf` · 실패한 것부터 `--ff`
-- 전체 테스트는 커밋·PR 전에 한 번만 돌린다. print·breakpoint로 디버깅할 때도 `-n0`.
+- 느린 테스트(도면 이미지 읽기·실사·실제 스캔)는 `@pytest.mark.slow`가 붙어 있어 그냥 `uv run pytest`에선 빠진다 (2분 18초 → 1분). 테스트 파일을 골라 돌리면 그 파일의 느린 테스트도 돈다. 새로 만든 테스트가 몇 초씩 걸리면 slow를 붙인다.
+- 느린 테스트까지 전부(`uv run pytest --all`)는 커밋·PR 전에 한 번만 돌린다. print·breakpoint로 디버깅할 때도 `-n0`.
 - 코드 구조를 알아볼 때는 파일을 열거나 grep하기 전에 graphify 그래프부터 본다. 그래프가 가리킨 줄만 연다. 하위 에이전트에 탐색을 맡길 때도 이 규칙을 같이 적는다.
   `graphify query "질문"` · `graphify explain "이름"` · `graphify def 이름` · `graphify callers 이름` · `graphify tests 이름` · `graphify path "A" "B"` · 전체 구조는 `graphify-out/GRAPH_REPORT.md`
 - 코드를 바꾼 뒤에는 `graphify update .`로 그래프를 새로 만든다 (코드만 읽고 LLM은 안 씀, 몇 초).
@@ -49,7 +51,7 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 ## 두 PC 작업 (개발 PC Claude Code + Codex PC)
 자세한 순서는 `docs/two-pc.md`.
 - 저장소는 팀 저장소 2Jaegon/LG_HouseTwin 하나. 앱 코드 기준·배포 브랜치는 `jaegon`이다 (웹으로 바로 자동 배포). 팀 `main`은 팀원 문서용이라 건드리지 않는다. 예전 jiye-1111/lg-ax-builtin은 쓰지 않는다.
-- `jaegon`에 직접 push·force push 금지. 브랜치 → PR(`--base jaegon`) → `uv run pytest` 통과하면 직접 머지.
+- `jaegon`에 직접 push·force push 금지. 브랜치 → PR(`--base jaegon`) → `uv run pytest --all` 통과하면 직접 머지.
 - 브랜치: 개발 PC(Claude Code, DESKTOP-1TISKR6, GitHub 2Jaegon) `claude/<기능>`, Codex PC(sjijiy00) `jiyeonson-app` 하나를 계속 쓴다. 다른 사람 브랜치(`jiyeonson` 모델 작업 등)에는 push하지 않는다.
 - `jiyeonson-app` PR은 일반 머지(`gh pr merge --merge`)만. squash·브랜치 삭제 금지 (다음 PR부터 충돌남).
 - 시작하면 바로 초안 PR(`gh pr create --draft --base jaegon`)을 올리고, 시작 전에 `gh pr list --base jaegon`으로 열린 PR과 겹치는 기능·파일을 피한다.

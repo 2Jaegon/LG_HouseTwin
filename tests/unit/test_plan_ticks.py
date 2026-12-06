@@ -8,6 +8,8 @@ from plan_synth import draw_plan
 from worker.plan_pixels import find_walls
 from worker.plan_ticks import find_chains, row_crop, row_span, text_side
 
+pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
+
 TOL = 1.5
 
 

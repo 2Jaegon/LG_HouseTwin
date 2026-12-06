@@ -6,6 +6,10 @@ from plan_synth import draw_plan
 from test_plan_read_pixels import Fake as _Fake, images, rows_of
 from worker.plan_room import room_from_plan
 
+import pytest
+
+pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
+
 
 class Fake(_Fake):
     def __init__(self, rows, spaces=None, boom=False):

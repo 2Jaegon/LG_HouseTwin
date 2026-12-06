@@ -7,9 +7,11 @@
 import importlib
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,10 +80,29 @@ def test_service_worker_never_caches_api_even_cross_origin():
     assert '"./config.js"' in sw
 
 
+def _real_bash() -> str | None:
+    """진짜 bash 경로. 윈도우의 bash.exe(WindowsApps)는 WSL 실행기라 WSL이 없으면 멈췄다가 실패하므로 Git Bash를 쓴다."""
+    if os.name != "nt":
+        return shutil.which("bash")
+    found = shutil.which("bash")
+    if found and "windowsapps" not in found.lower():
+        return found
+    git = shutil.which("git")
+    if git:
+        # git.exe는 <Git>/cmd 또는 <Git>/bin 아래에 있고, bash는 <Git>/bin/bash.exe
+        bash = Path(git).resolve().parents[1] / "bin" / "bash.exe"
+        if bash.exists():
+            return str(bash)
+    return None
+
+
 def test_pages_build_writes_api_base(tmp_path):
+    bash = _real_bash()
+    if bash is None:
+        pytest.skip("bash가 없는 PC (윈도우는 Git Bash 필요)")
     out = tmp_path / "config.js"
     env = {**os.environ, "API_BASE": "https://api-lgbuiltin.axworks.site/", "CONFIG_OUT": str(out)}
-    subprocess.run(["bash", str(ROOT / "deploy" / "pages-build.sh")], check=True, env=env, cwd=ROOT)
+    subprocess.run([bash, str(ROOT / "deploy" / "pages-build.sh")], check=True, env=env, cwd=ROOT, timeout=30)
     assert out.read_text(encoding="utf-8").strip() == 'window.LGB_API = "https://api-lgbuiltin.axworks.site";'
 
 

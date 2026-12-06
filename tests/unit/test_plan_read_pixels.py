@@ -17,6 +17,8 @@ from worker.plan_pixels import find_walls, straighten
 from worker.plan_room import PlanRead, PlanWall, room_from_plan
 from worker.plan_ticks import find_chains
 
+pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
+
 OLD = PlanRead(readable=True, scale_from="dimensions",
                walls=[PlanWall(x1=0, y1=0, x2=3000, y2=0), PlanWall(x1=3000, y1=0, x2=3000, y2=3000),
                       PlanWall(x1=3000, y1=3000, x2=0, y2=3000), PlanWall(x1=0, y1=3000, x2=0, y2=0)])
