@@ -18,7 +18,7 @@ QUIET_M = 0.05     # 이 안쪽 차이는 묻지 않고 스캔에 맞춘다
 MATCH_M = 0.6      # 스캔 벽에서 이 안쪽의 나란한 도면 벽 면이면 같은 벽 (넘으면 스캔에만 있는 벽)
 PARALLEL_SIN = 0.05
 OVERLAP = 0.5      # 스캔 벽 길이의 이만큼은 도면 벽과 겹쳐야 같은 벽
-MIN_SCAN_M = 0.5   # 이보다 짧은 스캔 벽은 견주지 않는다
+MIN_SCAN_M = 0.3   # 이보다 짧은 스캔 벽은 견주지 않는다 (벽 이음매 토막. 도면 벽이 나뉜 곳의 50 cm 조각은 견준다)
 JOIN_M = 0.15      # 벽 끝이 다른 벽(두께 반 포함)에서 이 안이면 이어진 벽
 CLEAR_M = 0.3      # 스캔 벽에서 이만큼 떨어져 스캔 바닥 안을 지나는 도면 벽은 스캔에 없는 벽
 DEFAULT_THICK_M = 0.1
@@ -93,9 +93,10 @@ def _match(sw, plan_walls, center):
     return best
 
 
-def reconcile(scan_walls, walls, openings, scan_floor, choices: dict[str, str]) -> Result:
+def reconcile(scan_walls, walls, openings, scan_floor, choices: dict[str, str], scan_lines: dict | None = None) -> Result:
     """walls·openings: 도면 기준 구조(스캔 좌표). scan_floor: 스캔 바닥 테두리(없으면 None).
-    choices: 다른 벽 key → 'scan' | 'plan' (사람이 고른 것, 없으면 스캔대로)."""
+    choices: 다른 벽 key → 'scan' | 'plan' (사람이 고른 것, 없으면 스캔대로).
+    scan_walls는 스캔이 잰 방 쪽 면. scan_lines(스캔 id → 가운데 줄 벽)가 있으면 스캔에만 있는 벽을 그 벽 그대로(자리·두께) 단다."""
     from core.models import ScannedDims, Wall
 
     pick = lambda key: "plan" if choices.get(key) == "plan" else "scan"  # noqa: E731
@@ -162,10 +163,14 @@ def reconcile(scan_walls, walls, openings, scan_floor, choices: dict[str, str]) 
         out_sign = -1 if (center[0] - mid[0]) * n[0] + (center[1] - mid[1]) * n[1] > 0 else 1
         h = thick_default / 2 * out_sign
         a, b = (sw.start[0] + n[0] * h, sw.start[1] + n[1] * h), (sw.end[0] + n[0] * h, sw.end[1] + n[1] * h)
+        thick = thick_default
+        own = (scan_lines or {}).get(sw.wall_id)
+        if own is not None:  # 스캔 벽 그대로: 칸막이처럼 양쪽 다 방인 벽도 스캔 자리에
+            a, b, thick = tuple(own.start), tuple(own.end), own.thickness_m or thick_default
         diffs.append({"key": key, "kind": "added", "wall_id": key, "cm": None, "inward": None, "pick": p,
                       "line": [[round(v, 4) for v in a], [round(v, 4) for v in b]], "text": "도면에 없는 벽이 스캔에 있어요"})
         if p == "scan":
-            out.append(Wall(wall_id=key, start=_r(a), end=_r(b), thickness_m=thick_default,
+            out.append(Wall(wall_id=key, start=_r(a), end=_r(b), thickness_m=thick,
                             scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=sw.scanned.height_m)))
             moved.add(key)
             seen[key] = [sw]

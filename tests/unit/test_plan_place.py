@@ -156,3 +156,43 @@ def test_names_in_the_wrong_rooms_do_not_count_as_found():
     plan = plan_home().model_copy(update={"labels": [RoomLabel(text="침실", at=(2, 3)), RoomLabel(text="욕실", at=(6.5, 1.5))]})
     assert not place(scan, plan, free_scale=False, scan_labels=[RoomLabel(text="욕실", at=at)]).found
     assert place(scan, plan, free_scale=False, scan_labels=[RoomLabel(text="침실", at=at)]).found
+
+
+def _scanned(walls, floors=None):
+    return Room(source="ugscan_roomplan_usdz", walls=walls, floors=floors, floor=floors[0] if floors else None)
+
+
+def test_scan_faces_move_each_wall_onto_its_room_side_surface():
+    """room.json 벽선은 두께 가운데 줄. 도면에 견줄 때는 스캔이 잰 방 쪽 면(가운데 줄에서 두께 반)으로 옮긴다"""
+    from worker.plan_place import scan_faces
+    t = 0.16
+    walls = [W("a", (-0.08, -0.08), (4.08, -0.08), t), W("b", (4.08, -0.08), (4.08, 3.08), t),
+             W("c", (4.08, 3.08), (-0.08, 3.08), t), W("d", (-0.08, 3.08), (-0.08, -0.08), t),
+             W("p", (2.0, -0.08), (2.0, 3.08), 0.1)]  # 스캔한 두 방 사이 칸막이: 양쪽 다 방이라 그대로
+    floor = [(0.0, 0.0), (4.0, 0.0), (4.0, 3.0), (0.0, 3.0)]
+    got = {w.wall_id: w for w in scan_faces(_scanned(walls, [floor])).walls}
+    assert got["a"].start == pytest.approx((-0.08, 0.0)) and got["a"].end == pytest.approx((4.08, 0.0))
+    assert got["b"].start == pytest.approx((4.0, -0.08)) and got["b"].end == pytest.approx((4.0, 3.08))
+    assert got["c"].start[1] == pytest.approx(3.0) and got["d"].start[0] == pytest.approx(0.0)
+    assert got["p"].start == (2.0, -0.08) and got["p"].end == (2.0, 3.08)
+    assert [w.thickness_m for w in got.values()] == [t, t, t, t, 0.1]
+
+
+def test_scan_faces_without_a_scanned_floor_use_the_wall_outline():
+    from worker.plan_place import scan_faces
+    walls = [W("a", (0, 0), (5, 0), 0.1), W("b", (5, 0), (5, 3), 0.1), W("c", (5, 3), (0, 3), 0.1), W("d", (0, 3), (0, 0), 0.1)]
+    got = {w.wall_id: w for w in scan_faces(_scanned(walls)).walls}
+    assert got["a"].start == pytest.approx((0, 0.05)) and got["c"].start == pytest.approx((5, 2.95))
+    assert got["b"].start == pytest.approx((4.95, 0)) and got["d"].start == pytest.approx((0.05, 3))
+
+
+def test_scan_faces_follow_the_side_the_scan_measured_when_both_sides_are_floor():
+    """칸막이·복도 벽처럼 양쪽 다 스캔 바닥이면 바닥으로는 못 정한다: 스캔이 잰 쪽(face_side)으로 옮긴다"""
+    from worker.plan_place import scan_faces
+    walls = [W("a", (-0.08, -0.08), (4.08, -0.08), 0.16), W("b", (4.08, -0.08), (4.08, 3.08), 0.16),
+             W("c", (4.08, 3.08), (-0.08, 3.08), 0.16), W("d", (-0.08, 3.08), (-0.08, -0.08), 0.16),
+             W("p", (2.0, -0.08), (2.0, 3.08), 0.16).model_copy(update={"face_side": -1}),
+             W("q", (4.08, -0.08), (-0.08, -0.08), 0.16).model_copy(update={"face_side": 1})]  # 잰 면이 바깥이라고 하면 그 말을 따른다
+    got = {w.wall_id: w for w in scan_faces(_scanned(walls, [[(0, 0), (4, 0), (4, 3), (0, 3)]])).walls}
+    assert got["p"].start == pytest.approx((2.08, -0.08))   # 왼쪽 법선 (-1, 0)의 반대쪽 = +x
+    assert got["q"].start == pytest.approx((4.08, -0.16))

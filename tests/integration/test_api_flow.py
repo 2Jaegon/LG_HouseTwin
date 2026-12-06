@@ -212,14 +212,16 @@ def test_plan_with_scan_keeps_the_scanned_lengths(client):
     assert all(w["measured"] is None for w in client.get(f"/api/projects/{pid}/room").json()["walls"])
 
 
-def _whole_plan(room_w=5.23, openings=()):
-    """스캔한 방(안쪽 5.2 × 3.6)이 왼쪽 방인 집 전체 도면. 도면에서는 왼쪽 방 폭이 room_w,
-    오른쪽 방(3.9 m)이 붙어 있다. 그림 기준으로 90° 돌아가 있다 (도면 (x, y) = (10 − y, x))."""
+def _whole_plan(room_w=5.18, openings=()):
+    """스캔한 방이 왼쪽 방인 집 전체 도면. 스캔 벽은 가운데 줄 0 ~ 5.2 × 0 ~ 3.6, 두께 0.1이라 스캔이 잰 안쪽 면은
+    0.05 ~ 5.15 × 0.05 ~ 3.55다. 도면 왼쪽 방은 안쪽 면 0.05 ~ room_w (바깥벽 0.2, 칸막이 0.1), 오른쪽 방(3.9 m)이 붙어 있다.
+    그림 기준으로 90° 돌아가 있다 (도면 (x, y) = (10 − y, x))."""
     from worker.plan_room import PlanRead, PlanWall
     f = lambda x, y: (round((10 - y) * 1000), round(x * 1000))
     mid = room_w + 0.05
-    lines = [((-0.1, -0.1), (mid + 3.95, -0.1), True), ((mid + 3.95, -0.1), (mid + 3.95, 3.7), True),
-             ((mid + 3.95, 3.7), (-0.1, 3.7), True), ((-0.1, 3.7), (-0.1, -0.1), True), ((mid, -0.1), (mid, 3.7), False)]
+    lo, top = -0.05, 3.65
+    lines = [((lo, lo), (mid + 3.95, lo), True), ((mid + 3.95, lo), (mid + 3.95, top), True),
+             ((mid + 3.95, top), (lo, top), True), ((lo, top), (lo, lo), True), ((mid, lo), (mid, top), False)]
     walls = [PlanWall(x1=f(*a)[0], y1=f(*a)[1], x2=f(*b)[0], y2=f(*b)[1], exterior=e) for a, b, e in lines]
     return PlanRead(readable=True, scale_from="dimensions", walls=walls, openings=list(openings))
 

@@ -50,9 +50,9 @@ def test_matched_plan_builds_the_whole_house_and_keeps_scanned_furniture(client)
     fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
     assert fp["place"]["found"] and fp["applied"]["by"] == "plan"
     after = _room(client, pid)
-    # 벽은 도면 집 전체 (바깥 4 + 가운데 칸막이 1, 칸막이가 닿는 위·아래 바깥벽은 거기서 나뉘어 7장), 바닥도 집 전체 (약 9.3 × 3.8)
+    # 벽은 도면 집 전체 (바깥 4 + 가운데 칸막이 1, 칸막이가 닿는 위·아래 바깥벽은 거기서 나뉘어 7장), 바닥도 집 전체 (약 9.2 × 3.7)
     assert len(after["walls"]) == 7
-    assert _floor_area(after) == pytest.approx((5.28 + 3.95 + 0.1) * 3.8, rel=0.03)
+    assert _floor_area(after) == pytest.approx((5.23 + 3.95 + 0.05) * 3.7, rel=0.03)
     assert _floor_area(after) > _floor_area(before) * 1.6
     # 스캔 밖 방의 창도 생긴다
     assert any(o["type"] == "window" for o in after["openings"] if o["opening_id"].startswith("f"))
@@ -81,7 +81,7 @@ def test_scan_door_on_a_plan_wall_keeps_its_id_and_height(client):
 def test_plan_without_dimensions_takes_its_size_from_the_scan(client):
     pid = _project(client)
     # 치수 없는 도면을 문 폭으로 어림했더니 실제보다 10% 크게 읽혔다 → 모양은 도면, 크기는 스캔
-    big = _whole_plan(room_w=5.23)
+    big = _whole_plan(room_w=5.18)
     big = big.model_copy(update={"scale_from": "door_width", "walls": [w.model_copy(update={
         "x1": round(w.x1 * 1.1), "y1": round(w.y1 * 1.1), "x2": round(w.x2 * 1.1), "y2": round(w.y2 * 1.1)}) for w in big.walls]})
     _reader(client, big)
@@ -89,15 +89,15 @@ def test_plan_without_dimensions_takes_its_size_from_the_scan(client):
     assert fp["place"]["found"], fp
     after = _room(client, pid)
     assert len(after["walls"]) == 7
-    # 집 크기는 도면 그대로의 1.1배가 아니라 스캔 크기 (집 전체 9.3 × 3.8 m 남짓, 대각선 10.1 m)
+    # 집 크기는 도면 그대로의 1.1배가 아니라 스캔 크기 (집 전체 9.2 × 3.7 m 남짓, 대각선 9.9 m)
     ends = [p for w in after["walls"] for p in (w["start"], w["end"])]
     span = max(math.dist(a, b) for a in ends for b in ends)
-    assert span == pytest.approx(math.hypot(9.33, 3.8), abs=0.27)
+    assert span == pytest.approx(math.hypot(9.23, 3.7), abs=0.27)
 
 
 def test_plan_and_scan_almost_the_same_asks_nothing(client):
     pid = _project(client)
-    _reader(client, _whole_plan())                # 도면 왼쪽 방 5.23, 스캔 5.2 → 3 cm
+    _reader(client, _whole_plan())                # 도면 왼쪽 방 안쪽 면 5.18, 스캔 5.15 → 3 cm
     fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
     assert fp["diffs"] == []
     walls = _room(client, pid)["walls"]
@@ -108,7 +108,7 @@ def test_plan_and_scan_almost_the_same_asks_nothing(client):
 
 def test_big_difference_follows_the_scan_and_can_go_back_to_the_plan(client):
     pid = _project(client)
-    _reader(client, _whole_plan(room_w=5.5))      # 도면은 왼쪽 방이 30 cm 더 넓다
+    _reader(client, _whole_plan(room_w=5.45))     # 도면은 왼쪽 방이 30 cm 더 넓다
     fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
     assert fp["place"]["found"], fp
     moved = [d for d in fp["diffs"] if d["kind"] == "moved"]
