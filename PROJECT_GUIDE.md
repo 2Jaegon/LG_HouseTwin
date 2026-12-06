@@ -56,7 +56,7 @@ start.bat                   # 서버를 켜고 브라우저를 연다
 
 ## 4. 테스트
 
-- 전체: `uv run pytest`. 속도 규칙(병렬 `-n auto`, 고치는 중에는 관련 테스트만, 코드 구조는 graphify 그래프부터)은 AGENTS.md "빠르게 작업하기"를 따른다.
+- 평소: `uv run pytest` (느린 `slow` 테스트는 빠짐, 약 1분). 커밋·PR 전에 한 번: `uv run pytest --all` (전부). 속도 규칙(병렬 `-n auto`, 고치는 중에는 관련 테스트만, 코드 구조는 graphify 그래프부터)은 AGENTS.md "빠르게 작업하기"를 따른다.
 - 웹 JS: `node --test tests/web/*.test.mjs`.
 - Windows에서 `bash`가 WSL 껍데기로 잡히면 `tests/integration/test_deploy.py`가 실패한다. `C:\Program Files\Git\bin`을 PATH 앞에 두고 돌린다.
 - 변환기·recommender는 테스트 먼저 쓴다(RED → GREEN). 판정 규칙은 `docs/specs/fit-rules.md`와 맞아야 한다.
@@ -82,7 +82,7 @@ start.bat                   # 서버를 켜고 브라우저를 연다
 - 저장소는 팀 저장소 `2Jaegon/LG_HouseTwin` 하나, 기준·배포 브랜치는 `jaegon`. `jiye` 브랜치와 옛 `jiye-1111/lg-ax-builtin`은 더 쓰지 않는다. 팀 `main`은 팀원 문서용이다.
 - 개발 PC는 GitHub `2Jaegon` 계정, `claude/<기능>` 브랜치. Codex PC는 `sjijiy00`, `jiyeonson-app` 브랜치.
 - 시작 전에 `gh pr list --base jaegon`으로 겹치는 파일을 피하고, 초안 PR(`--base jaegon`)부터 올린다.
-- 머지 전에 `git merge origin/jaegon`, `uv run pytest` 통과 후 직접 머지. `jaegon`에 직접 push·force push는 하지 않는다.
+- 머지 전에 `git merge origin/jaegon`, `uv run pytest --all` 통과 후 직접 머지. `jaegon`에 직접 push·force push는 하지 않는다.
 - 웹 JS·CSS를 바꾸면 `apps/web/sw.js`의 `VERSION`을 올린다.
 
 ## 7. 비밀값

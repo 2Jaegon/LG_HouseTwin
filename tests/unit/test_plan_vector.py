@@ -12,6 +12,8 @@ from plan_synth import draw_plan
 from worker.plan_room import room_from_plan
 from worker.plan_vector import vectorize
 
+pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
+
 MM = 10
 
 

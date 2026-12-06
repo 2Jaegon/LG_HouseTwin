@@ -11,6 +11,26 @@ os.environ.setdefault("SHARE_GATE", "0")
 os.environ.setdefault("PLAN_AI_PER_HOUR", "100000")  # 도면 올리기 횟수 제한도 test_share_gate.py에서만 본다
 
 
+def pytest_addoption(parser):
+    parser.addoption("--all", action="store_true", default=False,
+                     help="느린 테스트(@pytest.mark.slow)까지 전부 돌린다. 커밋·PR 전에 한 번")
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_configure(config):
+    """그냥 `pytest`로 돌리면 느린 테스트는 뺀다.
+
+    --all, -m을 직접 주거나 테스트 파일을 골라 돌리면 그대로 둔다 (고른 파일의 느린 테스트도 돈다).
+    """
+    from _pytest.config import Config
+
+    if config.getoption("--all") or config.option.markexpr:
+        return
+    if getattr(config, "args_source", None) != Config.ArgsSource.TESTPATHS:
+        return
+    config.option.markexpr = "not slow"
+
+
 @pytest.fixture(autouse=True)
 def _no_real_gemini(monkeypatch):
     """PC의 .env.ai에 Gemini 키가 있어도 테스트가 실제로 부르지 않게 한다. Gemini를 보는 테스트는 직접 넣는다."""

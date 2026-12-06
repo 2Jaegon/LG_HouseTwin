@@ -162,6 +162,7 @@ def test_built_in_water_purifier_comes_with_sink_cabinet(c, pid):
     assert not left
 
 
+@pytest.mark.slow  # 실제 스캔 집에 소품을 하나씩 다 놓아 봐서 오래 걸린다
 @pytest.mark.parametrize("cleared", [False, True])
 def test_every_decor_item_can_be_placed_in_the_real_scan(c, pid, cleared):
     """지예: 모든 물건이 놓이는지 확인. 스캔 가구가 있을 때와 다 치웠을 때 모두, 가구·소품마다 들어가는 자리가 있어야 한다."""
