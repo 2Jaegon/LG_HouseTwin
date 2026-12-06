@@ -699,7 +699,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         사람이 '도면에 맞추기'에서 직접 놓게 한다. 줄자로 잰 값(기사·고객 실측)이 있는 벽은 건드리지 않는다.
         도면을 못 읽어도 첨부는 그대로 두고 이유만 적는다.
         """
-        from worker.plan_place import place as find_place
+        from worker.plan_place import place as find_place, scan_faces
         from worker.plan_room import PlanRead, room_from_plan
 
         from .plan_read import PlanReadError, read_plan_cached
@@ -723,7 +723,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if not (d / "scan_room.json").exists():
             self._unscale_for_plan(pid, p)
         room = self._load_room(pid)
-        base = self._scan_base(pid)
+        base = scan_faces(self._scan_base(pid))  # 도면 면에는 스캔이 잰 방 쪽 면을 댄다 (벽선은 두께 가운데 줄)
         pl = find_place(base.walls, plan, free_scale=read.scale_from != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
         fp = {**fp, "scale_from": read.scale_from, "image": self._plan_image(fp, plan)}
         return self._apply_place(p, fp, room, plan, pl)
@@ -800,6 +800,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         from recommender.plandiff import reconcile
         from recommender.planfit import plan_structure
         from worker.outline import floor_outline
+        from worker.plan_place import scan_faces
         from worker.tidy import tidy_openings
 
         pid = p["project_id"]
@@ -815,11 +816,13 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
             heights = sorted(w.scanned.height_m for w in room.walls) or [2.4]
+            faces = scan_faces(room)  # 도면 벽 면은 스캔이 잰 방 쪽 면에 맞춘다 (벽선은 두께 가운데 줄)
             walls, openings, added, changed, wall_map, labels = plan_structure(
-                room.walls, room.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
+                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
                 plan_labels=plan.labels)
             # 도면과 스캔이 다를 때 (지예, 2026-12-03): 스캔한 곳은 스캔 길이로, 크게 다른 벽은 알린다
-            fixed_up = reconcile(room.walls, walls, openings, floor_outline(room.walls), fp.get("choices") or {})
+            fixed_up = reconcile(faces.walls, walls, openings, floor_outline(room.walls), fp.get("choices") or {},
+                                 scan_lines={w.wall_id: w for w in room.walls})
             walls, openings, diffs = fixed_up.walls, fixed_up.openings, fixed_up.diffs
             # 방 이름: 집 전체를 아는 도면 이름을 쓰고, 도면에 이름이 없으면 스캔 구역 이름 그대로
             room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings,
@@ -885,7 +888,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         fp = p.get("floorplan")
         if not fp or p["scan"].get("source") == "floorplan_image":
             raise NotFound("스캔한 집에 붙인 도면이 없어요")
-        plan, room = self._plan_room(pid), self._scan_base(pid)
+        from worker.plan_place import scan_faces
+
+        plan, room = self._plan_room(pid), scan_faces(self._scan_base(pid))  # 도면 면에 대 보는 것은 스캔이 잰 방 쪽 면
         line = lambda w: {"id": w.wall_id, "a": list(w.start), "b": list(w.end), "t": w.thickness_m}
 
         def gaps(r: Room) -> list[dict]:  # 문·창을 벽 위 선분으로
@@ -909,14 +914,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def set_floorplan_place(self, pid: str, rot_deg: float | None = None, scale: float | None = None,
                             tx: float | None = None, ty: float | None = None, auto: bool = False) -> dict:
         """사람이 도면 위에 놓은 자리(또는 auto=True면 코드가 다시 찾은 자리)로 벽 길이를 다시 바로잡는다."""
-        from worker.plan_place import Place, place as find_place, share_on_plan
+        from worker.plan_place import Place, place as find_place, scan_faces, share_on_plan
 
         p = self.get_project(pid)
         fp = p.get("floorplan")
         if not fp or p["scan"].get("source") == "floorplan_image":
             raise NotFound("스캔한 집에 붙인 도면이 없어요")
         plan, room = self._plan_room(pid), self._load_room(pid)
-        base = self._scan_base(pid)
+        base = scan_faces(self._scan_base(pid))
         if auto:
             pl = find_place(base.walls, plan, free_scale=fp.get("scale_from") != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
         else:

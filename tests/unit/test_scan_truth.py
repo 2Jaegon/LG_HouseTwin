@@ -149,3 +149,16 @@ def test_sofa_facing_wall_in_scan_is_not_flipped(tmp_path):
     room = _roomplan_like(tmp_path, [("Sofa0", 2.0, 0.8, 0.9, 2.0, 0.6, 180.0)])  # 앞(+z)이 벽(z=0) 쪽
     o, = room.objects
     assert front_of(o.yaw_rad)[1] < -0.99
+
+
+def test_walls_remember_which_side_the_scan_measured(tmp_path):
+    """RoomPlan 벽은 로컬 z = 0 면을 잰다(방 쪽). 벽선은 두께 가운데 줄이라 잰 면이 어느 쪽인지 face_side로 남긴다:
+    가운데 줄 + face_side × 왼쪽 법선(-dy, dx) × 두께 반 = 스캔이 잰 면 (도면에 견줄 때 쓴다)"""
+    room = _roomplan_like(tmp_path, [])   # 방 쪽 면이 0 ~ 4 m 네모
+    for w in room.walls:
+        (ax, ay), (bx, by) = w.start, w.end
+        L = math.dist(w.start, w.end)
+        k = w.face_side * w.thickness_m / 2 / L
+        fx, fy = (ax + bx) / 2 - (by - ay) * k, (ay + by) / 2 + (bx - ax) * k
+        assert min(abs(fx), abs(fx - 4), abs(fy), abs(fy - 4)) < 0.005, (w, fx, fy)
+        assert -0.005 < fx < 4.005 and -0.005 < fy < 4.005
