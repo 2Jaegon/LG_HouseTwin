@@ -7,12 +7,23 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스. **시연 전용
 ## 실행 명령
 ```bash
 uv sync --extra dev                       # 설치 (Python 3.11+)
-uv run pytest                             # 전체 테스트
+uv run pytest                             # 전체 테스트 (병렬, 아래 '빠르게 작업하기')
 uv run lgb-api                            # 웹 + API  → http://localhost:8000
 uv run python -m mcp_server               # MCP stdio (Claude Code·Codex가 자동 실행)
 uv run python -m mcp_server --http        # MCP Streamable HTTP → http://127.0.0.1:8765/mcp (MCP_HTTP_TOKEN 필요)
 uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 ```
+
+## 빠르게 작업하기 (모든 작업 기본)
+- 테스트는 병렬이 기본이다. `uv run pytest`가 pytest-xdist로 물리 코어 수만큼 나눠 돌린다 (GPU PC 기준 전체 3분 37초 → 1분).
+- 고치는 중에는 관련 테스트만 돌린다. 파일 몇 개는 `-n0`이 더 빠르다 (워커 띄우는 시간이 없음).
+  `uv run pytest tests/unit/test_fit.py -n0` · 이름으로 고르기 `-k cabinet` · 방금 실패한 것만 `--lf` · 실패한 것부터 `--ff`
+- 전체 테스트는 커밋·PR 전에 한 번만 돌린다. print·breakpoint로 디버깅할 때도 `-n0`.
+- 코드 구조를 알아볼 때는 파일을 열거나 grep하기 전에 graphify 그래프부터 본다. 그래프가 가리킨 줄만 연다. 하위 에이전트에 탐색을 맡길 때도 이 규칙을 같이 적는다.
+  `graphify query "질문"` · `graphify explain "이름"` · `graphify def 이름` · `graphify callers 이름` · `graphify tests 이름` · `graphify path "A" "B"` · 전체 구조는 `graphify-out/GRAPH_REPORT.md`
+- 코드를 바꾼 뒤에는 `graphify update .`로 그래프를 새로 만든다 (코드만 읽고 LLM은 안 씀, 몇 초).
+- 그래프가 없으면 `uv tool install graphifyy` 후 `graphify extract . --code-only`, `graphify cluster-only . --no-label`. 이때 `GRAPHIFY_BACKEND=none`(PowerShell은 `$env:GRAPHIFY_BACKEND="none"`)을 켜 둔다. 안 켜면 환경 변수에 있는 API 키로 LLM을 부를 수 있다. `graphify-out/`은 커밋하지 않는다.
+- 긴 세션은 단계가 바뀔 때(조사 → 구현, 디버깅 끝) `/compact`로 맥락을 정리한다 (ECC strategic-compact). 남길 내용은 먼저 파일에 적는다.
 
 ## 구조
 - `services/core` 모델(`models.py`)·저장소(SQLite)·서비스 계층. **api와 mcp-server는 반드시 `core.service.Service`를 통해서만 상태를 바꾼다** (채팅 ↔ 웹 동기화).
