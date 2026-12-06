@@ -13,6 +13,8 @@ _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 SPACES = _mod.SPACES
 
+pytestmark = pytest.mark.slow  # 여러 크기 집마다 레퍼런스를 적용해 봐서 오래 걸린다
+
 
 @pytest.fixture(scope="module")
 def env(tmp_path_factory):

@@ -12,6 +12,8 @@ from core.service import Service
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 
+pytestmark = pytest.mark.slow  # 실사 이미지를 만들고 합쳐서 오래 걸린다
+
 REAL = main.config.ROOT / "data" / "samples" / "ugscan_2026-11-18.usdz"
 W, H = 1536, 1024
 BOX = (600, 300, 800, 800)  # 냉장고 자리 (픽셀)
