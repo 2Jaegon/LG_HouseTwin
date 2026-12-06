@@ -20,7 +20,12 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   page.on("pageerror", (e) => errors.push(String(e.stack || e).split("\n").slice(0, 3).join(" ")));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   const wait = (ms) => page.waitForTimeout(ms);
-  const get = (u) => page.evaluate(async (u) => (await fetch(u)).json(), u);
+  // 운영처럼 웹(Pages)과 API 주소가 다르면 window.LGB_API로 부르고, 주소의 링크 토큰을 같이 보낸다
+  const get = (u) => page.evaluate(async (u) => {
+    const base = String(window.LGB_API || "").replace(/\/+$/, "");
+    const t = (location.hash.match(/[?&]t=([^&]+)/) || [])[1];
+    return (await fetch(base + u, { headers: t ? { "x-share-token": decodeURIComponent(t) } : {} })).json();
+  }, u);
   const shot = async (name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, name) }); } };
 
   // 1. 시작 페이지에서 예시 집
