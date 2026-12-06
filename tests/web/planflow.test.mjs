@@ -167,3 +167,45 @@ test("주방 전체: 벽 앞 스캔 가구를 유지/치우기로 고르고, 치
   toggleClear(fs, "o4");
   assert.equal(planRequest(fs).clear, undefined);
 });
+
+// ---- 제품별 상태 · 한 면 초안 표시 (주방 설계 개선 11·12절) ----
+import { productStatus, statusHtml } from "../../apps/web/js/planflow.js";
+
+test("제품별 상태: 위치 계산 · 3D 표시 · 모델 실패(치수 상자) · 배치 못 함을 따로 보여 준다", () => {
+  const placements = [{ placement_id: "p1", sku: "F1" }, { placement_id: "p2", sku: "D1" }, { placement_id: "c1", cab: true, sku: null }];
+  const list = productStatus(["F1", "D1", "C1", "K1"], placements, { C1: "벽 길이가 모자라요" }, { F1: "ok", D1: "fail", K1: "loading" });
+  const by = Object.fromEntries(list.map((x) => [x.sku, x]));
+  assert.equal(by.F1.state, "shown");
+  assert.equal(by.D1.state, "box");
+  assert.equal(by.C1.state, "none");
+  assert.equal(by.C1.why, "벽 길이가 모자라요");
+  assert.equal(by.K1.state, "none", "장면에 없으면 모델을 불러와도 배치 못 함");
+  assert.equal(by.K1.why, "이 배치안에 들어가지 않았어요");
+  const loading = productStatus(["F1"], placements, {}, {});
+  assert.equal(loading[0].state, "loading");
+  const html = statusHtml(list, h);
+  assert.match(html, /3D 표시 완료/);
+  assert.match(html, /치수 상자로 표시/);
+  assert.match(html, /배치하지 못함/);
+  assert.match(html, /벽 길이가 모자라요/);
+});
+
+test("주방 전체인데 한 면 초안만 나오면 '주방 전체 검토 미완료 · 한 면 초안'과 뺀 까닭을 보여 준다", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "kitchen"); setWall(fs, "w1");
+  fs.plans = { scope: "kitchen", source: "legacy", walls_allowed: ["w1"], candidates: [plan("legacy-wall-l", { can_apply: false, layout_ko: "일자형 · 배치 초안" })],
+    partial: [], not_placed: [], excluded: [{ layout: "l_shape", layout_ko: "ㄱ자형", why: "벽 2가 주방 영역에 닿지 않아요" }] };
+  const html = flowHtml(fs, { ...h, allWalls: () => ["w1", "w2"] });
+  assert.match(html, /주방 전체 검토 미완료 · 한 면 초안/);
+  assert.match(html, /ㄱ자형/);
+  assert.match(html, /주방 영역에 닿지 않아요/);
+});
+
+test("서버 배치안(주방 전체)이면 한 면 초안 표시를 하지 않고, 뺀 형태는 접어서 보여 준다", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "kitchen"); setWall(fs, "w1");
+  fs.plans = { scope: "kitchen", source: "plans", walls_allowed: ["w1", "w2"], candidates: [plan("a")], partial: [], not_placed: [],
+    excluded: [{ layout: "island", layout_ko: "아일랜드형", why: "통로가 900 mm보다 좁아요" }] };
+  const html = flowHtml(fs, { ...h, allWalls: () => ["w1", "w2"] });
+  assert.doesNotMatch(html, /한 면 초안/);
+  assert.match(html, /<details class="pfl-part pfl-exd"><summary>뺀 형태 1개/);
+  assert.match(html, /통로가 900 mm보다 좁아요/);
+});

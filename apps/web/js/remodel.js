@@ -2,7 +2,7 @@
 import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb } from "./core.js";
-import { makeViewer, setProductSurfaces } from "./viewer.js";
+import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
@@ -958,6 +958,12 @@ export async function customer(pid) {
       planProducts: (cats) => catalog.filter((p) => cats.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w)
         .map((p) => ({ sku: p.sku, name: p.name, category: p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
       look: (xz) => viewer.lookAt(xz),
+      // 고른 가전 상태: 모델을 불러온 뒤 화면에 실제로 그렸으면 ok, 못 불러오면 fail(치수 상자), 아직이면 loading
+      modelShown: (sku) => modelReady(sku).then((ok) => (!ok ? "fail" : new Promise((res) => {
+        let n = 0; // 모델이 도착하면 viewer가 다시 그린다. 몇 장면 기다려 실제로 그려졌는지 본다
+        const look = () => (viewer.drawnBoxes().some((b) => b.sku === sku) ? res("ok") : ++n > 30 ? res("loading") : requestAnimationFrame(look));
+        look();
+      }))),
       onHist: () => syncUndo(),
     }, start);
     syncUndo();

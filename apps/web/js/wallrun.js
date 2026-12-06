@@ -3,7 +3,8 @@
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, samePlanRequest, setScope, setWall, toggleClear, toggleWall } from "./planflow.js";
+import { kitchenZone, openEdit, rectPoly, wireEditor } from "./kitchenarea.js";
+import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, productStatus, samePlanRequest, setScope, setWall, toggleClear, toggleWall } from "./planflow.js";
 import { requestPlans } from "./planclient.js";
 import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
 
@@ -491,7 +492,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   // ---------- 범위 → 벽 → 가전 → 배치안 (planflow.js) ----------
   const flowH = {
     nameOf: (s) => ctx.nameOf(s), wallNo: (w) => ctx.room.walls.findIndex((q) => q.wall_id === w) + 1,
-    allWalls: () => ctx.room.walls.map((w) => w.wall_id),
+    allWalls: () => ctx.room.walls.map((w) => w.wall_id), room: () => ctx.room,
     products: (cat) => ctx.planProducts?.([cat]) || [], product: (s) => (ctx.planProducts?.(["refrigerator", "kimchi_refrigerator", "freezer", "dishwasher", "cooktop"]) || []).find((p) => p.sku === s),
     placed: () => ctx.placed().filter((p) => !p.cab && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(ctx.category(p.sku))).map((p) => {
       const xz = p.center_xz;
@@ -499,7 +500,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       return near ? { id: p.placement_id, sku: p.sku, name: ctx.nameOf(p.sku), wall_id: near.w.wall_id, wallNo: ctx.room.walls.indexOf(near.w) + 1, s: near.ax.sOf(xz) } : null;
     }).filter(Boolean),
   };
-  const flowOff = () => { if (st.flow?.previewId) { st.flow.previewId = null; ctx.restore(); } };
+  const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId) { st.flow.previewId = null; ctx.restore(); } };
   const flowRun = async () => {
     const fs = st.flow;
     if (!fs?.skus.length || !fs.scope || !fs.wall_id || fs.busy) return;
@@ -527,8 +528,45 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       if (!r.ok) { ctx.toast((r.issues || [])[0]?.label || "이 배치안은 지금 미리 볼 수 없어요", true); return; }
-      fs.previewId = id; ctx.preview(r.scene_state); render();
+      fs.previewId = id; ctx.preview(r.scene_state);
+      flowStatus(fs, id, c, r.scene_state.placements);
     } catch (e) { ctx.toast(e.message, true); }
+  };
+  // 고른 가전마다: 장면에 자리가 있는지(위치 계산) → 3D 모델을 실제로 그렸는지 (못 불러오면 치수 상자)
+  const flowStatus = (fs, id, c, placements) => {
+    const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
+    const models = {};
+    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
+    show();
+    fs.skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
+      .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
+  };
+  // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
+  const zoneLoad = async (fs) => {
+    if (fs.zone !== undefined || fs.zoneLoading) return;
+    fs.zoneLoading = true;
+    try { fs.zone = kitchenZone(await ctx.api(`/api/projects/${ctx.pid}/zones`)); } catch { fs.zone = null; }
+    finally { fs.zoneLoading = false; }
+    if (st.flow === fs) render();
+  };
+  const zoneSave = async (fs) => {
+    const ka = fs.ka;
+    if (!ka || ka.saving) return;
+    ka.saving = true; ka.error = null; render();
+    const polygon_m = rectPoly(ka.rect);
+    try {
+      const z = ka.zone_id
+        ? await ctx.api(`/api/projects/${ctx.pid}/zones/${ka.zone_id}`, { method: "PATCH", body: JSON.stringify({ polygon_m }) })
+        : await ctx.api(`/api/projects/${ctx.pid}/zones`, { method: "POST", body: JSON.stringify({ purpose: "kitchen", polygon_m, name: "주방" }) });
+      if (st.flow !== fs) return;
+      fs.zone = z; fs.ka = null;
+      flowOff(); fs.plans = null; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; // 예전 영역으로 만든 배치안·미리보기는 버린다
+      document.dispatchEvent(new Event("lgb:changed"));
+      ctx.toast("주방 영역을 저장했어요. 이 영역으로 배치안을 다시 만들어요");
+      if (fs.skus.length) await flowRun(); else render();
+    } catch (e) {
+      if (fs.ka === ka) { ka.saving = false; ka.error = e.message || "영역을 저장하지 못했어요"; render(); }
+    }
   };
   const flowApply = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
@@ -546,6 +584,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const flowWire = () => {
     const fs = st.flow;
+    if (fs.scope === "kitchen" && fs.wall_id) zoneLoad(fs);
+    mount.querySelector("[data-ka-open]")?.addEventListener("click", () => {
+      if (fs.busy) return;
+      flowOff(); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], fs.wall_id); render();
+    });
+    const ka = mount.querySelector(".ka");
+    if (ka && fs.ka) {
+      wireEditor(ka, fs.ka, ctx.room);
+      ka.querySelector("[data-ka-cancel]")?.addEventListener("click", () => { fs.ka = null; render(); });
+      ka.querySelector("[data-ka-ok]")?.addEventListener("click", () => zoneSave(fs));
+    }
     mount.querySelectorAll("[data-pf-existing]").forEach((b) => b.addEventListener("click", async () => {
       const p = flowH.placed().find((x) => x.id === b.dataset.pfExisting);
       if (!p || fs.busy) return;
@@ -657,6 +706,14 @@ export function openRunEditor(mount, ctx, start = {}) {
   const asmHtml = () => {
     const ar = asmRun();
     if (!ar) return "";
+    if (st.refit) {
+      const r = st.refit, wn = (w) => ctx.room.walls.findIndex((q) => q.wall_id === w) + 1;
+      return `<div class="re-auto" role="region" aria-label="새 규칙으로 다시 맞추기 미리보기"><h3>새 규칙으로 다시 맞추기 <small>아직 저장 안 됨</small></h3>
+        ${r.changed.length ? `<ul class="re-auto-list">${r.changed.map((c) => `<li>벽 ${wn(c.wall_id)}: ${esc(c.what.join(", "))}</li>`).join("")}</ul>` : `<p class="re-auto-row">지금 규칙으로 다시 맞춰도 바뀌는 곳이 없어요</p>`}
+        ${r.kept.length ? `<p class="re-auto-row">그대로 두는 벽</p><ul class="re-auto-issues">${r.kept.map((k) => `<li class="lv-warn">벽 ${wn(k.wall_id)}: ${esc(k.reason)}</li>`).join("")}</ul>` : ""}
+        <div class="re-acts"><button class="primary small" id="reRefitOk" ${st.busy || !r.changed.length ? "disabled" : ""}>적용</button><button class="ghost small" id="reRefitCancel">취소</button></div>
+        <p class="hint-sm">적용한 뒤에도 '설계안 되돌리기'로 예전 설계안으로 돌아갈 수 있어요</p></div>`;
+    }
     if (st.swap) {
       const ch = (st.swap.res.changed || []).map((k) => ar.cabinets.find((c) => c.module_id === k)).filter(Boolean);
       return `<div class="re-auto" role="region" aria-label="가전 바꾸기 미리보기"><h3>가전 바꾸기 미리보기 <small>아직 저장 안 됨</small></h3>
@@ -684,7 +741,28 @@ export function openRunEditor(mount, ctx, start = {}) {
       <label class="re-sel"><span>상판</span><select id="reAsmTop"><option value="">상판 재질 고르기</option>${(ctx.finishes.top || []).map((f) => `<option value="${esc(f.id)}">${esc(f.label)}</option>`).join("")}</select></label></div>`;
     return `<div class="re-asm"><h4>빌트인 조합 가전 <small>바꾸면 옆 장·상판을 다시 맞춰요</small></h4><ul>${rows}</ul>
       ${mod}${fin}
-      <div class="re-acts"><button class="ghost small" id="reAsmUndo" ${st.busy ? "disabled" : ""}>설계안 되돌리기</button><button class="ghost small" id="reAsmRedo" ${st.busy ? "disabled" : ""}>다시 하기</button></div></div>`;
+      <div class="re-acts"><button class="ghost small" id="reRefit" ${st.busy ? "disabled" : ""} title="천장 마감·식기세척기 다리 같은 지금 규칙으로 저장한 설계안을 다시 맞춰요">새 규칙으로 다시 맞추기</button><button class="ghost small" id="reAsmUndo" ${st.busy ? "disabled" : ""}>설계안 되돌리기</button><button class="ghost small" id="reAsmRedo" ${st.busy ? "disabled" : ""}>다시 하기</button></div></div>`;
+  };
+  // 예전 규칙으로 만든 설계안 → 지금 규칙으로 다시 채우기 (미리보기 → 적용, 적용 전 상태는 되돌리기로)
+  const refitPreview = async () => {
+    if (st.busy) return;
+    st.busy = true; render();
+    try {
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/refit/preview`, { method: "POST", body: "{}" });
+      st.refit = r; ctx.preview(r.scene_state);
+    } catch (e) { ctx.toast(e.message, true); }
+    finally { st.busy = false; render(); }
+  };
+  const refitCancel = () => { st.refit = null; ctx.restore(); render(); };
+  const refitApply = async () => {
+    if (!st.refit || st.busy) return;
+    st.busy = true; render();
+    try {
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/refit/apply`, { method: "POST", body: "{}" });
+      st.refit = null;
+      await afterSave(r, `새 규칙으로 벽 ${r.changed.length}곳을 다시 맞췄어요${r.kept.length ? ` (그대로 둔 벽 ${r.kept.length}곳)` : ""}`);
+    } catch (e) { ctx.toast(e.message, true); }
+    finally { st.busy = false; render(); }
   };
   const asmPost = async (path, body, msg) => {
     if (st.busy) return;
@@ -783,6 +861,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll("[data-asm-fin]").forEach((b) => b.addEventListener("click", () => asmPost("finish", { [b.dataset.asmFin]: b.dataset.fin }, "설계안 전체 색을 바꿨어요")));
     $("#reAsmTop")?.addEventListener("change", (e) => { if (e.target.value) asmPost("finish", { top: e.target.value }, "상판 재질을 바꿨어요"); });
     $("#reAsmUndo")?.addEventListener("click", () => asmPost("undo", {}, "설계안을 되돌렸어요"));
+    $("#reRefit")?.addEventListener("click", refitPreview);
+    $("#reRefitOk")?.addEventListener("click", refitApply);
+    $("#reRefitCancel")?.addEventListener("click", refitCancel);
     $("#reAsmRedo")?.addEventListener("click", () => asmPost("redo", {}, "다시 했어요"));
     $("#reFold")?.addEventListener("click", (e) => { e.stopPropagation(); st.folded = true; render(); ctx.resized?.(); });
     $("#reCancel")?.addEventListener("click", () => (st.dirty || st.pending ? (st.pending && !st.dirty ? (dropPending(false), close()) : (st.leaving = true, render())) : close()));
@@ -962,7 +1043,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   /** 벽 고르기: 그 벽만 정한다. 저장된 장·냉장고는 그대로 불러오고, 새 장은 만들지 않는다 */
   const loadWall = async (wid, targetId = null) => {
     st.wall_id = wid; st.folded = false; st.sel = null; st.pending = null; st.moves = {}; st.adding = false; st.rep = null; st.dirty = false;
-    st.targetId = targetId; st.kitchen = {};
+    st.targetId = targetId; st.kitchen = {}; st.refit = null;
     const saved = (ctx.runs() || []).find((r) => r.wall_id === wid);
     if (targetId && !saved) st.kitchen.scope = "fridge";
     st.run_id = saved?.run_id || null;
