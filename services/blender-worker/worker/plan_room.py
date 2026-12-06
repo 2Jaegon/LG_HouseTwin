@@ -300,7 +300,7 @@ def _split_leaves(room: Room, closet_leaves: dict[str, int]) -> Room:
             a, b = round(o.offset_m + i * step, 3), round(o.offset_m + (i + 1) * step, 3)
             out.append(o.model_copy(update={"opening_id": f"{o.opening_id}{chr(ord('a') + i)}", "offset_m": a,
                                             "width_m": round(b - a, 3), "hinge": "start" if i % 2 == 0 else "end",
-                                            "swing": swing}))
+                                            "swing": swing, "leaf_of": o.opening_id}))
     return room.model_copy(update={"openings": out, "objects": objects})
 
 

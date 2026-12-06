@@ -90,6 +90,24 @@ def test_tidy_twice_changes_nothing_more():
     assert tidy_openings(once) == once
 
 
+def leaf(oid, wid, off, width, hinge, of):
+    return Opening(opening_id=oid, type="door", wall_id=wid, offset_m=off, width_m=width, height_m=2.1, hinge=hinge, swing="left", leaf_of=of)
+
+
+def test_leaves_of_one_double_door_stay_side_by_side():
+    """양개문 두 짝(leaf_of 같음)은 모서리를 같이 써도 한 문이다. 떼어 놓거나 한 장을 빼지 않는다"""
+    room = box([leaf("d1a", "w1", 1.0, 0.8, "start", "d1"), leaf("d1b", "w1", 1.8, 0.8, "end", "d1")])
+    assert tidy_openings(room) == room
+
+
+def test_leaves_of_one_door_move_together():
+    # 칸막이 벽(x = 1.1)에 걸친 양개문은 두 짝이 같이 옮겨 간다
+    room = box([leaf("d1a", "w1", 1.0, 0.8, "start", "d1"), leaf("d1b", "w1", 1.8, 0.8, "end", "d1")],
+               extra=[wall("w5", (1.1, 0), (1.1, 2.0))])
+    a, b = by_id(tidy_openings(room))["d1a"], by_id(tidy_openings(room))["d1b"]
+    assert a.offset_m >= 1.1 + 0.05 - 1e-6 and abs(b.offset_m - (a.offset_m + 0.8)) < 1e-6
+
+
 def test_resize_keeps_the_middle_where_it_was():
     room = box([door("d1", "w1", 2.0, 0.9)])
     d = by_id(resize_opening(room, "d1", 1.1))["d1"]

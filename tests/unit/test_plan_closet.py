@@ -111,3 +111,5 @@ def test_closet_front_swings_per_door_and_the_unit_is_split_by_pairs():
     assert [round(u.position[2], 3) for u in units] == [0.725, 1.575, 2.425, 3.275]
     assert all(abs(u.position[0] - 4.505) < 0.02 and u.yaw_rad == units[0].yaw_rad for u in units)
     assert len({o.object_id for o in units}) == 4
+    from worker.tidy import tidy_openings
+    assert tidy_openings(room) == room   # 집을 다시 열 때 붙박이장 문짝이 서로 떨어지거나 빠지지 않는다

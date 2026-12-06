@@ -152,3 +152,5 @@ def test_double_door_becomes_two_leaves_each_hinged_at_its_own_end():
     assert sum(1 for d in doors if d[2] == 0.9) == 1 and len(doors) == 3   # 홑문은 그대로
     assert not any(o.hinge == "both" for o in room.openings)
     assert len({o.opening_id for o in room.openings}) == 3
+    from worker.tidy import tidy_openings
+    assert tidy_openings(room) == room   # 집을 다시 열 때(Service._load_room) 두 짝을 떼어 놓거나 빼지 않는다

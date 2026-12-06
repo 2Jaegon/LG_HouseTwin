@@ -55,6 +55,8 @@ class Opening(_Strict):
     # 문: 경첩이 벽 start·end 어느 쪽인지(both = 양개문), 벽 start→end를 따라 서서 어느 쪽으로 열리는지. 도면에서만 안다
     hinge: Optional[Literal["start", "end", "both"]] = None
     swing: Optional[Literal["left", "right"]] = None
+    # 문짝 여러 장인 문(양개문·붙박이장 문)의 한 장이면 그 문 번호. 같은 번호끼리는 한 문이라 모서리를 같이 쓴다
+    leaf_of: Optional[str] = None
 
 
 class BBox(_Strict):
