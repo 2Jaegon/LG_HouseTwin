@@ -176,6 +176,9 @@ def _cooktop_items(sku: str, rules: dict, setup: dict, geom: dict) -> list[dict]
     for code, label, key in (("cutout_tolerance", "타공 허용 범위", "tolerance"), ("corner_radius", "타공 모서리 반경", "corner_radius")):
         out.append(_item(code, label, CHECK, reason=cut[key]["reason"], action="설치 기사에게 확인해 주세요"))
     for code, label, rule in (("front_edge", "조리대 앞 끝 ~ 타공", cut["front_edge_min"]), ("underside_gap", "조리대 아랫면 틈", under["counter_underside_gap_min"])):
+        if rule.get("value") is None:  # 그 모델 설명서에 없는 값 (다른 모델 그림 값을 빌려 오지 않는다)
+            out.append(_item(code, label, INFO, counts=False, reason=rule.get("reason") or "이 모델 설명서에서 못 찾았어요"))
+            continue
         out.append(_item(code, label, INFO, rule=rule, sku=sku, official=f"그림에 '최소 {rule['value']}'", counts=False,
                          reason="그림에만 있고 무엇 사이인지 글 설명이 없어 판정에 쓰지 않아요"))
     return out

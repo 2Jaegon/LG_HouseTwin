@@ -1,9 +1,13 @@
 # 진행 상황 (최근 한 일 · 진행 중 · 남은 일)
 
-마지막 정리: 2026-12-06. 열린 PR은 `gh pr list --base jaegon`이 가장 정확하다. 이 문서와 다르면 그쪽을 믿고 이 문서를 고친다.
+마지막 정리: 2026-12-07. 열린 PR은 `gh pr list --base jaegon`이 가장 정확하다. 이 문서와 다르면 그쪽을 믿고 이 문서를 고친다.
 프로젝트 전체 안내는 [PROJECT_GUIDE.md](../PROJECT_GUIDE.md).
 
 ## 최근 끝낸 일
+
+### 2026-12-07
+- 주방 설계: 주방 영역 편집기(사각형 끌기·숫자·터치)와 영역 안에서만 배치, 고른 가전별 상태(3D 표시·치수 상자·배치 못 함), 예전 설계안을 새 규칙으로 다시 맞추기, 인덕션 BEI3HRBLE 설치 규칙, 집 불러오기 실패 안내, 설치 앱 캐시 누락 모듈 (PR #18, 자세한 건 [builtin-layout/PROGRESS.md](builtin-layout/PROGRESS.md)).
+- Blender 렌더를 GPU로 (PR #17, `.env BLENDER_DEVICE=GPU`).
 
 ### 2026-12-06
 - 팀 저장소 이전: jiye-1111/lg-ax-builtin → 2Jaegon/LG_HouseTwin (PR #10). 개발 PC는 GitHub 2Jaegon 계정 하나로 push·PR·머지.

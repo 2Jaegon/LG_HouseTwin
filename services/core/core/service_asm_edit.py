@@ -52,6 +52,61 @@ class AsmEditMixin:
         out["history"] = {"undo": len(h["past"]), "redo": len(h["future"])}
         return out
 
+    # ---- 새 규칙으로 다시 맞추기 ----
+    def assembly_refit(self, pid: str, commit: bool) -> dict:
+        """저장된 설계안을 지금 규칙으로 벽마다 다시 채운다 (저장한 가전·키큰장 쪽·벽 역할·코너 그대로, 저장 순서대로).
+        잠근 장이 있는 벽, 다시 채울 수 없는 벽은 그대로 두고 까닭을 돌려준다. 미리보기는 아무것도 저장하지 않는다."""
+        room, p0 = self.get_room(pid), self.get_project(pid)
+        p = copy.deepcopy(p0)
+        asm = self._asm(p)
+        if not asm or not asm.get("runs"):
+            raise self._invalid("저장된 설계안이 없어요")
+        changed, kept = [], []
+        for old in copy.deepcopy(asm["runs"]):
+            keep = {"wall_id": old["wall_id"], "run_id": old["run_id"]}
+            if any(c.get("locked") for c in old["cabinets"]):
+                kept.append({**keep, "reason": "고정한 장이 있어 그대로 뒀어요"})
+                continue
+            out = self._asm_fill(room, p, old["wall_id"], old.get("apps"), old.get("tall_side"), commit, old.get("fill_spec"))
+            if not out["ok"]:
+                why = [i["label"] for i in out["plan"].get("issues", []) if i.get("label")]
+                kept.append({**keep, "reason": ", ".join(why) or "지금 규칙으로 다시 채울 수 없어요"})
+                continue
+            new = next(r for r in self._asm(p)["runs"] if r["wall_id"] == old["wall_id"])
+            what = self._refit_notes(old, new)
+            if what:
+                changed.append({"wall_id": old["wall_id"], "what": what})
+        res = {"ok": True, "preview": not commit, "changed": changed, "kept": kept}
+        if not commit:
+            return {**res, "scene_state": p["scene_state"]}
+        self._asm_remember(p0, p)  # 다시 맞추기도 되돌릴 수 있게
+        p0["scene_state"] = p["scene_state"]
+        self._save_project(p0)
+        return {**self._rebuild(pid), **res}
+
+    @staticmethod
+    def _refit_notes(old: dict, new: dict) -> list[str]:
+        """한 벽의 예전·새 장 목록 비교 → 짧은 변경 설명 (높이·장 수·천장 마감판)."""
+        def mm(v: float) -> str:
+            return f"{round(v):,}"
+
+        notes = []
+        before = {c["module_id"]: c for c in old["cabinets"]}
+        for c in new["cabinets"]:
+            o = before.get(c["module_id"])
+            if o and o["kind"] == c["kind"] and round(o["h"]) != round(c["h"]):
+                label = KINDS.get(c["kind"], {}).get("label", c["kind"])
+                notes.append(f"{label} 높이 {mm(o['h'])}→{mm(c['h'])} mm")
+        moved = [c for c in new["cabinets"] if (o := before.get(c["module_id"])) and abs(o.get("s0", 0) - c.get("s0", 0)) > 0.5]
+        if moved:  # 주방 영역을 고쳤거나 가전 폭이 바뀌면 장 자리가 옮겨진다
+            notes.append(f"장 {len(moved)}개 자리 옮김")
+        if len(old["cabinets"]) != len(new["cabinets"]):
+            notes.append(f"장 수 {len(old['cabinets'])}→{len(new['cabinets'])}개")
+        tops = [len((r.get("finishes") or {}).get("ceiling_fills") or []) for r in (old, new)]
+        if tops[0] != tops[1]:
+            notes.append("천장 마감판 추가" if tops[1] > tops[0] else "천장 마감판 뺌")
+        return list(dict.fromkeys(notes))  # 같은 설명(상부장 여러 칸)은 한 번만
+
     # ---- 모듈 편집 ----
     def _asm_run(self, p: dict, run_id: str) -> tuple[dict, dict]:
         asm = self._asm(p)

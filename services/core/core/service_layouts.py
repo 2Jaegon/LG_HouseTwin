@@ -156,11 +156,22 @@ class LayoutMixin:
         if not spec.get("scope"):
             self._asm_clear(q)  # 지금 설계안(이전 조합)은 새 조합으로 바뀌니 빼고 본다. 손으로 만든 세트·가구는 그대로
         plans, reps = [], []
+        areas = [a for a in spec.get("area") or [] if len(a) >= 3]  # 주방 영역 (service_plans가 넣는다)
+        before = {x.get("placement_id") for x in q["scene_state"]["placements"]}
         for w in spec["walls"]:
             fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve") if w.get(k) is not None}
+            if areas:
+                lim = self._area_limit(room, q, w["wall_id"], areas)
+                if lim is None:
+                    return {"ok": False, "issues": [{"code": "out_of_area", "level": "no",
+                                                     "label": f"벽 {[x.wall_id for x in room.walls].index(w['wall_id']) + 1}이 주방 영역에 닿지 않아요"}]}, None
+                fs["limit"] = lim
             out = self._asm_fill(room, q, w["wall_id"], {**apps, "pantry": bool(spec.get("pantry"))}, w.get("tall_side"), False, fs)
             if not out["ok"]:
-                return {"ok": False, "issues": out["plan"]["issues"]}, None
+                issues = out["plan"]["issues"]
+                if fs.get("limit"):  # 영역이 벽 일부만 덮어 모자란 것인지 알 수 있게
+                    issues = [{**i, "label": f"{i['label']} (그린 주방 영역 안 구간 기준)"} for i in issues]
+                return {"ok": False, "issues": issues}, None
             w["tall_side"] = out["plan"]["tall_side"]
             plans.append((w["wall_id"], out["plan"]))
             reps.append(out["run"])
@@ -174,6 +185,13 @@ class LayoutMixin:
             if island is None:
                 return {"ok": False, "issues": [{"code": "peninsula_blocked", "level": "no",
                                                  "label": "반도형 작업대를 둘 통로가 모자라거나 다른 것과 겹쳐요"}]}, None
+        if areas:
+            from .kitchen_area import foot_inside
+            out = [x for x in q["scene_state"]["placements"]
+                   if x.get("placement_id") not in before and x.get("center_xz") and x.get("size_m") and not foot_inside(x, areas)]
+            if out:
+                return {"ok": False, "issues": [{"code": "out_of_area", "level": "no",
+                                                 "label": "주방 영역 밖으로 나가요 (장·가전 바닥 전체가 영역 안에 있어야 해요)"}]}, None
         asm = q["scene_state"]["kitchen_assembly"]
         asm["layout"] = spec["layout"]
         if island:
@@ -183,6 +201,15 @@ class LayoutMixin:
         bad = [i["label"] for r in reps for i in r["issues"] if i["level"] == "no"]
         bad += [f"{f['label']}: {f['summary']}" for r in reps for f in r["fit"] if f["verdict"] == "no_fit"]
         return {"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}, q
+
+    def _area_limit(self, room, q: dict, wall_id: str, areas: list) -> list[float] | None:
+        """이 벽에서 주방 영역이 덮는 구간 [s0, s1] mm (영역에 안 닿은 벽이면 None)."""
+        from recommender.runs import to_s
+
+        from .kitchen_area import wall_limit
+        from .service_plans import ZONE_TOUCH_M
+        fr = frame(self._wall_info(room, wall_id, q))
+        return wall_limit(fr, to_s, areas, fr["L"] * 1000, ZONE_TOUCH_M)
 
     def _asm_clear(self, q: dict) -> None:
         """설계안이 만든 세트·장·아일랜드를 장면에서 뺀다 (사본에서 다른 조합을 채워 볼 때)."""
@@ -318,6 +345,11 @@ class LayoutMixin:
         room, p0 = self.get_room(pid), self.get_project(pid)
         apps = apps or self._asm_default_apps()
         spec = copy.deepcopy(spec)
+        spec.pop("area", None)
+        if spec.get("scope") == "kitchen":  # 주방 영역은 화면이 보낸 값이 아니라 저장된 영역으로 (service_plans._kitchen_area)
+            area = self._kitchen_area(p0)
+            if area:
+                spec["area"] = area
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
             return {"ok": False, "issues": res["issues"]}
