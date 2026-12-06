@@ -25,6 +25,9 @@ import sys
 import bpy  # noqa: E402  (Blender 내부에서만 사용 가능)
 from mathutils import Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render_device import use_device  # noqa: E402  (.env BLENDER_DEVICE=GPU면 그래픽카드로)
+
 VIEW_DIR = Vector((-0.45, -0.7, 0.85)).normalized()  # 카메라가 방을 내려다보는 방향 (Blender Z-up)
 BASEBOARD_H, FRAME_W, CUT_WALL_H = 0.08, 0.05, 0.14
 BACKDROP = "#E7DFD3"  # 웹 3D 바탕과 같은 따뜻한 베이지
@@ -541,7 +544,7 @@ def render_settings(engine):
     engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
     if (engine or "CYCLES").upper() == "CYCLES":  # 기본: CPU 경로 추적 + 노이즈 제거 (i7 기준 30초 안팎)
         sc.render.engine = "CYCLES"
-        sc.cycles.device = os.getenv("BLENDER_DEVICE", "CPU")
+        print("render device:", use_device(sc))
         sc.cycles.samples = int(os.getenv("BLENDER_SAMPLES", 64))
         sc.cycles.use_denoising = True
         sc.cycles.max_bounces = 6
