@@ -1057,7 +1057,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         for k in ("purpose", "polygon_m", "wall_ids", "name"):
             if fields.get(k) is not None:
                 z[k] = fields[k]
-        self._check_kitchen_zone(self.get_room(pid), z.get("purpose"), z.get("polygon_m") or [])
+        if fields.get("polygon_m") is not None or fields.get("purpose") is not None:  # 이름만 바꾸면 모양은 다시 보지 않는다
+            self._check_kitchen_zone(self.get_room(pid), z.get("purpose"), z.get("polygon_m") or [])
         Zone.model_validate({k: z[k] for k in Zone.model_fields if k in z})
         self.db.put("zone", zid, z, parent=pid)
         self._save_project(self.get_project(pid))

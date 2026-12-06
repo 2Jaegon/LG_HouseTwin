@@ -136,3 +136,42 @@ def test_layout_leaving_the_area_is_excluded_with_a_reason(env):
                 assert all(inside(pt, box) for pt in corners(p)), (cand["layout"], p.get("sku"))
     whys = " ".join(x["why"] for x in r["excluded"])
     assert "주방 영역" in whys, r["excluded"]
+
+
+def apply(c, pid, cand):
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_refit_follows_the_zone_as_it_is_now(env):
+    """영역을 고친 뒤 '새 규칙으로 다시 맞추기'는 저장할 때의 영역이 아니라 지금 영역으로 채운다."""
+    c, home = env
+    pid = home("wide")
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 0.75], [0, 0.75]]).json()["zone_id"]  # 아래 벽 띠: 아래 벽 한 줄만
+    r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
+    apply(c, pid, (r["candidates"] + r["partial"])[0])  # 이 집에서는 장이 벽 오른쪽 끝(6 m)까지 간다
+    box = (0.0, 0.0, 4.6, 0.75)  # 오른쪽 끝을 잘라 장이 옮겨져야 한다
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[0, 0], [4.6, 0], [4.6, 0.75], [0, 0.75]]}).status_code == 200
+    out = c.post(f"/api/projects/{pid}/assembly/refit/preview").json()
+    kept = {k["wall_id"]: k["reason"] for k in out["kept"]}
+    if "w1" in kept:  # 새 영역에 다 안 들어가면 그대로 두고 영역 때문이라고 알려 준다
+        assert "주방 영역" in kept["w1"], kept
+        return
+    assert any("자리" in w for ch in out["changed"] for w in ch["what"]), out["changed"]  # 자리를 옮긴 것도 바뀐 것으로 알려 준다
+    for p in out["scene_state"]["placements"]:
+        if designed(p):
+            bad = [pt for pt in corners(p) if not inside(pt, box)]
+            assert not bad, (p.get("sku"), p["center_xz"], bad)
+
+
+def test_renaming_a_kitchen_zone_does_not_recheck_its_shape(env):
+    """이름만 바꾸는 요청은 모양을 다시 검사하지 않는다 (예전에 저장한 영역도 이름은 바꿀 수 있다)."""
+    c, home = env
+    pid = home("mid")
+    zid = zone(c, pid, [[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0]]).json()["zone_id"]
+    svc = main.app.dependency_overrides[main.get_service]()
+    z = dict(svc.get_zone(pid, zid)); z["polygon_m"] = [[-1.0, 0.0], [2.0, 0.0], [2.0, 2.0], [-1.0, 2.0]]  # 예전 규칙으로 저장된 방 밖 영역
+    svc.db.put("zone", zid, z, parent=pid)
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"name": "우리 주방"}).status_code == 200
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": z["polygon_m"]}).status_code == 422

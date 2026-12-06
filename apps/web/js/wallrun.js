@@ -544,8 +544,9 @@ export function openRunEditor(mount, ctx, start = {}) {
   // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
   const zoneLoad = async (fs) => {
     if (fs.zone !== undefined || fs.zoneLoading) return;
-    fs.zoneLoading = true;
-    try { fs.zone = kitchenZone(await ctx.api(`/api/projects/${ctx.pid}/zones`)); } catch { fs.zone = null; }
+    fs.zoneLoading = true; fs.zoneError = null;
+    // 못 읽었을 때 '영역 없음'으로 보면 새로 그린 영역을 또 만든다 (영역 두 개). 까닭을 보이고 다시 읽게 한다
+    try { fs.zone = kitchenZone(await ctx.api(`/api/projects/${ctx.pid}/zones`)); } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
     finally { fs.zoneLoading = false; }
     if (st.flow === fs) render();
   };
@@ -559,7 +560,9 @@ export function openRunEditor(mount, ctx, start = {}) {
         ? await ctx.api(`/api/projects/${ctx.pid}/zones/${ka.zone_id}`, { method: "PATCH", body: JSON.stringify({ polygon_m }) })
         : await ctx.api(`/api/projects/${ctx.pid}/zones`, { method: "POST", body: JSON.stringify({ purpose: "kitchen", polygon_m, name: "주방" }) });
       if (st.flow !== fs) return;
-      fs.zone = z; fs.ka = null;
+      fs.zone = z;
+      if (fs.ka !== ka || fs.scope !== "kitchen") { render(); return; } // 저장하는 동안 벽·범위를 바꿨으면 다시 계산하지 않는다
+      fs.ka = null;
       flowOff(); fs.plans = null; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; // 예전 영역으로 만든 배치안·미리보기는 버린다
       document.dispatchEvent(new Event("lgb:changed"));
       ctx.toast("주방 영역을 저장했어요. 이 영역으로 배치안을 다시 만들어요");
@@ -584,7 +587,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const flowWire = () => {
     const fs = st.flow;
-    if (fs.scope === "kitchen" && fs.wall_id) zoneLoad(fs);
+    if (fs.scope === "kitchen" && fs.wall_id && !fs.zoneError) zoneLoad(fs);
+    mount.querySelector("[data-ka-retry]")?.addEventListener("click", () => { fs.zoneError = null; zoneLoad(fs); });
     mount.querySelector("[data-ka-open]")?.addEventListener("click", () => {
       if (fs.busy) return;
       flowOff(); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], fs.wall_id); render();
@@ -747,8 +751,10 @@ export function openRunEditor(mount, ctx, start = {}) {
   const refitPreview = async () => {
     if (st.busy) return;
     st.busy = true; render();
+    const wid = st.wall_id;
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/refit/preview`, { method: "POST", body: "{}" });
+      if (st.wall_id !== wid) return; // 기다리는 동안 다른 벽으로 옮겼으면 늦은 미리보기는 버린다
       st.refit = r; ctx.preview(r.scene_state);
     } catch (e) { ctx.toast(e.message, true); }
     finally { st.busy = false; render(); }
@@ -1043,7 +1049,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   /** 벽 고르기: 그 벽만 정한다. 저장된 장·냉장고는 그대로 불러오고, 새 장은 만들지 않는다 */
   const loadWall = async (wid, targetId = null) => {
     st.wall_id = wid; st.folded = false; st.sel = null; st.pending = null; st.moves = {}; st.adding = false; st.rep = null; st.dirty = false;
-    st.targetId = targetId; st.kitchen = {}; st.refit = null;
+    st.targetId = targetId; st.kitchen = {};
+    if (st.refit) { st.refit = null; ctx.restore(); } // 다시 맞추기 미리보기 장면을 저장된 장면으로 되돌린다
     const saved = (ctx.runs() || []).find((r) => r.wall_id === wid);
     if (targetId && !saved) st.kitchen.scope = "fridge";
     st.run_id = saved?.run_id || null;

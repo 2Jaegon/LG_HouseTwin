@@ -97,6 +97,9 @@ class AsmEditMixin:
             if o and o["kind"] == c["kind"] and round(o["h"]) != round(c["h"]):
                 label = KINDS.get(c["kind"], {}).get("label", c["kind"])
                 notes.append(f"{label} 높이 {mm(o['h'])}→{mm(c['h'])} mm")
+        moved = [c for c in new["cabinets"] if (o := before.get(c["module_id"])) and abs(o.get("s0", 0) - c.get("s0", 0)) > 0.5]
+        if moved:  # 주방 영역을 고쳤거나 가전 폭이 바뀌면 장 자리가 옮겨진다
+            notes.append(f"장 {len(moved)}개 자리 옮김")
         if len(old["cabinets"]) != len(new["cabinets"]):
             notes.append(f"장 수 {len(old['cabinets'])}→{len(new['cabinets'])}개")
         tops = [len((r.get("finishes") or {}).get("ceiling_fills") or []) for r in (old, new)]

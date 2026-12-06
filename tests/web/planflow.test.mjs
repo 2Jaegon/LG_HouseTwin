@@ -209,3 +209,19 @@ test("서버 배치안(주방 전체)이면 한 면 초안 표시를 하지 않�
   assert.match(html, /<details class="pfl-part pfl-exd"><summary>뺀 형태 1개/);
   assert.match(html, /통로가 900 mm보다 좁아요/);
 });
+
+test("벽을 바꾸면 열어 둔 주방 영역 편집기를 닫는다 (시작 벽·초기화 기준이 바뀐다)", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "kitchen"); setWall(fs, "w1");
+  fs.ka = { rect: { x: 0, y: 0, w: 1, d: 1 }, wall_id: "w1" };
+  setWall(fs, "w2");
+  assert.equal(fs.ka, null);
+});
+
+test("주방 영역을 못 읽으면 '없음'으로 보지 않고 다시 읽기를 보여 준다 (영역이 두 개 생기지 않게)", () => {
+  const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "kitchen"); setWall(fs, "w1");
+  fs.zoneError = "서버에 연결하지 못했어요";
+  const room = { walls: [{ wall_id: "w1", start: [0, 0], end: [4, 0] }, { wall_id: "w2", start: [4, 0], end: [4, 3] }] };
+  const html = flowHtml(fs, { ...h, room: () => room });
+  assert.match(html, /data-ka-retry/);
+  assert.doesNotMatch(html, /data-ka-open/);
+});

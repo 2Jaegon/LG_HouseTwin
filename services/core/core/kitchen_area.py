@@ -7,7 +7,8 @@ from __future__ import annotations
 
 import math
 
-EDGE_TOL_M = 0.05   # 방 테두리 판정 계산 오차 (스캔 벽 두께 반쯤). 설치 공차가 아니다
+EDGE_TOL_M = 0.10   # 방 테두리 판정 여유: 스캔 바닥 테두리와 벽 안쪽 면 차이 (벽 두께 반쯤). 설치 공차가 아니다
+EDGE_STEP_M = 0.10  # 변을 이 간격으로 나눠 본다 (꼭짓점만 보면 ㄱ자 방의 빠진 곳을 지나는 변을 못 잡는다)
 FOOT_TOL_M = 0.02   # 배치 바닥이 영역 안인지 볼 때 계산 오차
 MIN_AREA_M2 = 0.25  # 이보다 좁은 영역은 잘못 그린 것으로 본다 (0.5 m × 0.5 m)
 
@@ -61,9 +62,20 @@ def check_zone(room, polygon) -> str | None:
     if poly_area(pts) < MIN_AREA_M2:
         return "영역이 너무 좁아요 (0.5 m × 0.5 m보다 넓게 그려 주세요)"
     outs = room_outlines(room)
-    if outs and not all(any(near_or_in(p, o, EDGE_TOL_M) for o in outs) for p in pts):
+    if outs and not all(any(near_or_in(p, o, EDGE_TOL_M) for o in outs) for p in _edge_points(pts)):
         return "주방 영역이 방 밖으로 나가요. 방 안쪽으로 다시 그려 주세요"
     return None
+
+
+def _edge_points(pts) -> list[tuple[float, float]]:
+    """꼭짓점 + 변 위 점(EDGE_STEP_M 간격) + 가운데. 변이 방 밖을 지나도 잡는다."""
+    out, n = [], len(pts)
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        k = max(1, math.ceil(math.dist(a, b) / EDGE_STEP_M))
+        out += [(a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k) for t in range(k)]
+    out.append((sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n))
+    return out
 
 
 def foot(p: dict) -> list[tuple[float, float]]:

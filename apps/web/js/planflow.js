@@ -30,7 +30,7 @@ export function setScope(fs, scope) {
 }
 export function setWall(fs, wid) {
   if (!fs.scope || fs.wall_id === wid) return false;
-  fs.wall_id = wid; fs.walls = null; fs.area = null; reset(fs); // 시작 벽을 바꾸면 쓸 벽은 다시 자동. 치우기로 고른 가구는 그대로
+  fs.wall_id = wid; fs.walls = null; fs.area = null; fs.ka = null; reset(fs); // 시작 벽을 바꾸면 쓸 벽은 다시 자동. 치우기로 고른 가구는 그대로
   return true;
 }
 const areaOf = (fs) => fs.plans && fs.plans.scope === "kitchen"
@@ -121,8 +121,10 @@ export function flowHtml(fs, h) {
       : `<p class="hint-sm">장을 맞출 제품을 먼저 골라 주세요. 선택 전에는 장을 만들지 않아요.</p>`}</div></section>`;
   const ready = fs.scope && fs.wall_id && fs.skus.length;
   // 주방 영역: 배치안을 만들기 전에 그린다 (zone === undefined 는 아직 못 읽음)
-  const room = fs.scope === "kitchen" && fs.wall_id && fs.zone !== undefined && h.room?.();
-  const zone = !room ? "" : fs.ka ? editorHtml(fs.ka, room) : zoneSummaryHtml(fs.zone, fs.busy);
+  const room = fs.scope === "kitchen" && fs.wall_id && h.room?.();
+  const zone = !room ? "" : fs.zone === undefined
+    ? (fs.zoneError ? `<div class="ka-sum"><p class="pfl-err" role="alert">주방 영역을 읽지 못했어요: ${esc(fs.zoneError)}</p><button class="ghost small" data-ka-retry>다시 읽기</button></div>` : "")
+    : fs.ka ? editorHtml(fs.ka, room) : zoneSummaryHtml(fs.zone, fs.busy);
   const run = `<section class="pfl-step"><h4>선택한 가전에 맞는 배치안</h4>${zone}<button class="primary" data-pf-run ${!ready || fs.busy || fs.ka ? "disabled" : ""}>${fs.busy ? "만드는 중…" : runLabel(fs.scope)}</button>
     ${!ready ? `<p class="hint-sm">벽을 먼저 골라 주세요</p>` : ""}${fs.scope === "kitchen" && fs.wall_id ? areaHtml(fs, h) : ""}${fs.status ? statusHtml(fs.status, h) : ""}${plansHtml(fs, h)}</section>`;
   const choose = existing ? `<details class="pfl-catalog"${fs.skus.length ? " open" : ""}><summary>새로 놓을 가전 선택</summary>${apps}</details>` : apps;
