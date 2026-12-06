@@ -1,6 +1,19 @@
 {
  "schema_version": 1,
- "status": "제안(사용자 확정 전)",
+ "status": "추천안 20개로 사용자 확정(2026-12-07)",
+ "confirmed": {
+  "date": "2026-12-07",
+  "choice": "recommended",
+  "user_message": "추천안으로 확정",
+  "not_adopted": [
+   "A",
+   "B",
+   "C"
+  ],
+  "deferred": [
+   "색상·벽걸이형 옵션 SKU는 이번 20개에 넣지 않고 나중 결정"
+  ]
+ },
  "queried_at": "2026-12-07",
  "source_page": "https://www.lge.co.kr/category/air-purifier",
  "category_id": {
