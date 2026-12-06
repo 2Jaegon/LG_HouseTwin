@@ -21,7 +21,7 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 - 코드 구조를 알아볼 때는 파일을 열거나 grep하기 전에 graphify 그래프부터 본다. 그래프가 가리킨 줄만 연다. 하위 에이전트에 탐색을 맡길 때도 이 규칙을 같이 적는다.
   `graphify query "질문"` · `graphify explain "이름"` · `graphify def 이름` · `graphify callers 이름` · `graphify tests 이름` · `graphify path "A" "B"` · 전체 구조는 `graphify-out/GRAPH_REPORT.md`
 - 코드를 바꾼 뒤에는 `graphify update .`로 그래프를 새로 만든다 (코드만 읽고 LLM은 안 씀, 몇 초).
-- 그래프가 없으면 `uv tool install graphifyy` 후 `graphify extract . --code-only`, `graphify cluster-only . --no-label`. 이때 `GRAPHIFY_BACKEND=none`(PowerShell은 `$env:GRAPHIFY_BACKEND="none"`)을 켜 둔다. 안 켜면 환경 변수에 있는 API 키로 LLM을 부를 수 있다.`graphify-out/`은 커밋하지 않는다.
+- 그래프가 없으면 `uv tool install graphifyy` 후 `graphify extract . --code-only`, `graphify cluster-only . --no-label`. 이때 `GRAPHIFY_BACKEND=none`(PowerShell은 `$env:GRAPHIFY_BACKEND="none"`)을 켜 둔다. 안 켜면 환경 변수에 있는 API 키로 LLM을 부를 수 있다. `graphify-out/`은 커밋하지 않는다.
 - 긴 세션은 단계가 바뀔 때(조사 → 구현, 디버깅 끝) `/compact`로 맥락을 정리한다 (ECC strategic-compact). 남길 내용은 먼저 파일에 적는다.
 
 ## 구조
