@@ -47,13 +47,8 @@ export function planView(svg, room, opts = {}) {
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
     html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;cursor:pointer"/>`;
-    const mx = (w.start[0] + w.end[0]) / 2, my = (w.start[1] + w.end[1]) / 2;
-    const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
-    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-    let nx = -dy / L, ny = dx / L;
-    if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
-    html += svgText(mx + nx * sw(22), my + ny * sw(22), sw(11), `${w.wall_id} ${wallLen(w).toFixed(3)}m`, `text-anchor="middle" dominant-baseline="middle"`);
   }
+  html += wallLabels(room.walls, sw, (minX + maxX) / 2, (minY + maxY) / 2, wallLen);
   const walls = Object.fromEntries(room.walls.map((w) => [w.wall_id, w]));
   for (const o of room.openings) {
     const w = walls[o.wall_id];
@@ -67,16 +62,19 @@ export function planView(svg, room, opts = {}) {
     if (o.type === "opening") continue; // 문 없이 트인 곳: 벽만 비운다 (문짝·여는 호 없음)
     if (o.type === "window") { // 창: 벽 두께만큼 비우고 가운데 유리 선
       html += `<line class="glass" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`;
-    } else { // 문: 방 안쪽으로 열린 문짝과 열리는 호
+    } else { // 문: 문짝과 열리는 호. 도면에서 읽은 문은 열리는 쪽(swing: 벽 start→end를 따라 서서 left·right)과 경첩 끝(hinge) 그대로,
+      // 모르면(스캔한 문) 집 가운데 쪽으로, 문 시작 쪽이 경첩
       let nx = -dy / L, ny = dx / L;
       const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-      if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
+      if (o.swing) { if (o.swing === "right") { nx = -nx; ny = -ny; } }
+      else if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
       const sweep = nx * dy - ny * dx > 0 ? 1 : 0;
       const leaf = (h, r, to, sw) => `<path class="swing" d="M ${h[0]} ${h[1]} L ${h[0] + nx * r} ${h[1] + ny * r} A ${r} ${r} 0 0 ${sw} ${to[0]} ${to[1]}"/>`;
       if (o.hinge === "both") { // 양개문: 양 끝에 반 폭 문짝 둘
         const mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
         html += leaf(p1, o.width_m / 2, mid, sweep) + leaf(p2, o.width_m / 2, mid, 1 - sweep);
-      } else html += leaf(p1, o.width_m, p2, sweep);
+      } else if (o.hinge === "end") html += leaf(p2, o.width_m, p1, 1 - sweep);
+      else html += leaf(p1, o.width_m, p2, sweep);
     }
   }
   for (const p of opts.placements || []) html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id));
@@ -106,6 +104,26 @@ export function planView(svg, room, opts = {}) {
     return [snap(p.x), snap(p.y)];
   };
   return { toWorld, sw };
+}
+
+/** 벽 이름표: 벽 바깥쪽(집 가운데 반대)에. 긴 벽부터 놓고, 이미 놓은 이름표와 겹치는 것은 뺀다
+ *  (짧은 벽·가까운 나란한 벽 이름표가 겹쳐 읽을 수 없었다. 뺀 벽도 눌러 고르면 길이가 보인다) */
+const CHAR_EM = 0.6; // 이름표 글자 하나 폭 (글자 크기 배)
+function wallLabels(walls, sw, cx, cy, wallLen) {
+  const placed = [], f = sw(11);
+  let out = "";
+  for (const w of [...walls].sort((a, b) => wallLen(b) - wallLen(a))) {
+    const mx = (w.start[0] + w.end[0]) / 2, my = (w.start[1] + w.end[1]) / 2;
+    const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+    let nx = -dy / L, ny = dx / L;
+    if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
+    const text = `${w.wall_id} ${wallLen(w).toFixed(3)}m`;
+    const box = { x: mx + nx * sw(22), y: my + ny * sw(22), w: text.length * CHAR_EM * f, h: f };
+    if (placed.some((b) => Math.abs(b.x - box.x) < (b.w + box.w) / 2 && Math.abs(b.y - box.y) < (b.h + box.h) / 2)) continue;
+    placed.push(box);
+    out += svgText(box.x, box.y, f, text, `text-anchor="middle" dominant-baseline="middle"`);
+  }
+  return out;
 }
 
 // 배치 제품 사각형 (yaw = 정면 방향, 폭 축 = yaw - 90°). 정면 쪽 변에 굵은 선

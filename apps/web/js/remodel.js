@@ -918,6 +918,7 @@ export async function customer(pid) {
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
   window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
   window.__lgbCam = (c) => viewer.setCamera(c);
+  window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   const endRun = () => { runEd = null; realState = null; viewer.markWall(null); studio.classList.remove("run-on"); setHint(); syncUndo(); };
   const openRun = (start = {}) => {

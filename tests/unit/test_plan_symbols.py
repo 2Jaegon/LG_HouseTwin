@@ -96,8 +96,8 @@ def _room(symbols):
 
 
 def _back(o):
-    """모델 등 쪽 단위 벡터 (평면): (−sin yaw, cos yaw)"""
-    return (round(-math.sin(o.yaw_rad)), round(math.cos(o.yaw_rad)))
+    """모델 등 쪽 단위 벡터 (평면). 정면이 (−sin yaw, cos yaw)(orient.front_of)라 등은 그 반대"""
+    return (round(math.sin(o.yaw_rad)), round(-math.cos(o.yaw_rad)))
 
 
 def test_fixtures_follow_the_drawn_symbols():

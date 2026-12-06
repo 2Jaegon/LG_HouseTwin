@@ -1869,6 +1869,13 @@ export function makeViewer(el, handlers = {}) {
       return { rot: [n.rotation.x, n.rotation.y, n.rotation.z], pos: n.position.toArray(), world: w.toArray(), body: { pos: g.position.toArray(), yaw: g.rotation.y } };
     },
     partNames: (id) => { const out = []; products.traverse((o) => { if (o.isMesh && o.name && o.userData.placementId === id) out.push(o.name); }); return out; },
+    /** 방문 문짝마다 경첩 자리(walk.js doorLeaves와 같은 값)와 3D 경첩 축이 실제로 놓인 자리 (평면 좌표). 확인용 */
+    roomDoors() {
+      return (model?.userData.doors || []).map((d) => {
+        const at = new THREE.Vector3().setFromMatrixPosition(d.pivot.matrixWorld);
+        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open };
+      });
+    },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
     /** 문이 열리는 모델인지, 지금 열려 있는지, 조작할 부위(문·서랍)와 열린 정도. 아니면 null */
     doorsOf(id) {

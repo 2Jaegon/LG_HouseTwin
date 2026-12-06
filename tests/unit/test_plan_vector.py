@@ -91,6 +91,20 @@ def test_two_walls_70mm_apart_keep_their_own_numbers():
     assert min(abs(x - dx - 10900) for x in xs) <= MM and min(abs(x - dx - 10970) for x in xs) <= MM
 
 
+def test_door_in_a_wall_split_between_two_numbers_stays_a_door():
+    """위 10,970 · 아래 10,900을 가리키는 한 줄 벽은 가장 큰 끊긴 자리에서 나눈다. 그 자리가 문이면 문으로 남는다
+    (집도면 현관 양개문: 위 14,520 · 아래 14,700 벽 사이)"""
+    res, truth = build("c")
+    dx, dy = shifted(res.plan, truth)
+    doors = []
+    for o in res.plan.openings:
+        w = res.plan.walls[o.wall]
+        if o.type == "door" and w.x1 == w.x2:
+            y = min(w.y1, w.y2) + o.offset_mm - dy
+            doors.append((round(w.x1 - dx, -1), round(y, -2), round(o.width_mm, -2)))
+    assert any(abs(x - 10970) <= 80 and y == 3000 and width == 900 for x, y, width in doors), doors
+
+
 def test_plan_becomes_a_room_with_exact_lengths():
     res, truth = build("a")
     room = room_from_plan(res.plan)

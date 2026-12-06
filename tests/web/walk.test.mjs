@@ -204,6 +204,22 @@ test("열린 문짝: 평면도처럼 문 시작 쪽 경첩에서 집 가운데 �
   assert.equal(doorLeaves(open).length, 0, "문짝 없이 뚫린 곳");
 });
 
+test("도면에서 읽은 문짝은 그린 경첩 끝과 열리는 쪽 그대로 (평면도·3D와 같은 자리)", async () => {
+  const { doorLeaves } = await import("../../apps/web/js/walk.js");
+  // w5는 (3,0)→(3,3): 왼쪽 = x−. 경첩 end = (3, 1.9), 오른쪽(x+)으로
+  const drawn = { ...TWO, openings: [{ ...TWO.openings[0], hinge: "end", swing: "right" }] };
+  const [leaf] = doorLeaves(drawn);
+  assert.deepEqual(leaf.hinge.map((v) => +v.toFixed(3)), [3, 1.9]);
+  assert.deepEqual(leaf.tip.map((v) => +v.toFixed(3)), [3.9, 1.9]);
+});
+
+test("양개문(경첩 양쪽)은 반 폭 문짝 두 장, 양 끝 경첩에서 같은 쪽으로", async () => {
+  const { doorLeaves } = await import("../../apps/web/js/walk.js");
+  const both = { ...TWO, openings: [{ ...TWO.openings[0], width_m: 1.6, hinge: "both", swing: "left" }] };
+  const leaves = doorLeaves(both).map((l) => ({ hinge: l.hinge.map((v) => +v.toFixed(3)), tip: l.tip.map((v) => +v.toFixed(3)), width: l.width }));
+  assert.deepEqual(leaves, [{ hinge: [3, 1], tip: [2.2, 1], width: 0.8 }, { hinge: [3, 2.6], tip: [2.2, 2.6], width: 0.8 }]);
+});
+
 // 조작감: 비스듬한 벽 미끄러짐, 러그, 부드러운 가속
 const wallOf = (id, a, b, t = 0.1) => ({ wall_id: id, start: a, end: b, thickness_m: t });
 

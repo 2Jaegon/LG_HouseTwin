@@ -9,7 +9,7 @@
 - 욕조: 긴 쪽 2.1 m, 짧은 쪽 1.4 m 이상일 때. 문에서 먼 끝 벽에 짧은 쪽을 가로질러.
   변기·세면대는 문에서 먼 긴 벽에 등을 대고 욕조 옆부터 문 쪽으로. 문짝이 열리는 자리는 비운다. 자리가 없으면 뺀다.
 - 욕조가 없는 작은 욕실: 문에서 먼 끝 벽에 변기와 세면대를 나란히.
-모델 등(물탱크 쪽)은 local +z: 평면에서 (−sin yaw, cos yaw) 쪽 (glb.py _quat_y와 build_furniture.py).
+모델 정면은 local +z라 평면에서 (−sin yaw, cos yaw) 쪽, 등(물탱크)은 그 반대다 (glb.py _quat_y, build_furniture.py, orient.front_of).
 """
 from __future__ import annotations
 
@@ -35,10 +35,15 @@ TUB_RIM_M = 0.08          # 욕조 안쪽 기호에서 바깥 테까지
 ROUND = 1.2               # bowl 긴 변/짧은 변이 이보다 작으면 둥글다 (세면대)
 
 
+def yaw_with_back(back) -> float:
+    """등이 back(평면 단위 벡터) 쪽을 보는 yaw. 정면 (−sin yaw, cos yaw) = −back"""
+    return math.atan2(back[0], -back[1])
+
+
 def _obj(n: int, cat: str, size, x: float, y: float, back) -> RoomObject:
     """평면 (x, y)에 놓고 등을 back(단위 벡터) 쪽 벽에 댄다"""
     w, h, d = size
-    yaw = math.atan2(-back[0], back[1])
+    yaw = yaw_with_back(back)
     return RoomObject(object_id=f"fx{n}", category=cat, bbox_m=BBox(w=round(w, 3), h=h, d=d),
                       position=(round(x, 3), round(h / 2, 3), round(y, 3)), yaw_rad=round(yaw, 4))
 

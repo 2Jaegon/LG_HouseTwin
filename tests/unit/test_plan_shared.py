@@ -54,3 +54,23 @@ def test_entrance_label_moves_inside_the_front_door_when_it_shares_a_cell():
     assert at["거실"] == (1.5, 2.0)
     x, y = at["현관"]
     assert 3.0 < x < 6.0 and 3.0 <= y < 4.0  # 현관문(위쪽 벽 x 4~5 m) 바로 안쪽
+
+
+def test_balcony_wall_beside_the_elevator_stays_full_height():
+    """창 없는 발코니의 집 밖 벽은 난간 높이로 낮추지만, 엘리베이터와 사이 벽은 집 밖이 아니다.
+    엘리베이터 칸을 뺀 뒤에도 그 자리는 건물 안이라 벽 높이 그대로 (집도면 오른쪽 위 발코니)"""
+    # 집 6 × 4 m (y 2~6 m). 위에 발코니 3 × 2 m (x 3~6 m, 창 없음), 그 오른쪽에 엘리베이터 3 × 2 m
+    lines = [((0, 2000), (3000, 2000)), ((3000, 2000), (6000, 2000)), ((6000, 2000), (6000, 6000)), ((6000, 6000), (0, 6000)),
+             ((0, 6000), (0, 2000)), ((3000, 0), (6000, 0)), ((3000, 0), (3000, 2000)), ((6000, 0), (6000, 2000)),
+             ((6000, 0), (9000, 0)), ((9000, 0), (9000, 2000)), ((6000, 2000), (9000, 2000))]
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", exact=True,
+                                   walls=[PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1]) for a, b in lines],
+                                   openings=[PlanOpening(type="door", wall=1, offset_mm=1000, width_mm=900)],
+                                   spaces=[PlanSpace(names=["거실"], x_mm=3000, y_mm=4000), PlanSpace(names=["발코니"], x_mm=4500, y_mm=1000),
+                                           PlanSpace(names=["엘리베이터"], x_mm=7500, y_mm=1000)]))
+    height = {(w.start, w.end): w.scanned.height_m for w in room.walls}
+    side = next(h for (a, b), h in height.items() if a[0] == b[0] == 6.0 and max(a[1], b[1]) <= 2.0)
+    top = next(h for (a, b), h in height.items() if a[1] == b[1] == 0.0)
+    assert top < 1.5        # 발코니 집 밖 벽은 난간
+    assert side > 2.0       # 엘리베이터 쪽 벽은 그대로
+    assert not any(min(a[0], b[0]) >= 6.0 and max(a[1], b[1]) <= 2.0 and a[0] != b[0] for (a, b) in height)  # 엘리베이터 칸은 빠졌다
