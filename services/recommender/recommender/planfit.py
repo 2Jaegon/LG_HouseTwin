@@ -249,6 +249,7 @@ def fit_openings(walls, openings, plan_walls, plan_openings, place, add_missing:
 
 # ---- 도면 기준 구조 (지예, 2026-12-02) ----
 # 도면을 맞추면 집 전체 벽·문·창·바닥은 도면으로 만들고, 스캔은 가구와 3D 표현에 쓴다.
+LOW_WALL_GAP_M = 0.3  # 도면 천장보다 이만큼 넘게 낮은 벽은 난간·허리벽 (walk.js ceilingHeight와 같은 기준)
 HOST_M = 0.3   # 스캔 벽·문·창이 도면 벽 면에서 이 안이면 그 도면 벽 위의 것
 
 
@@ -289,32 +290,50 @@ def _host(walls, pt, dir_xy, extra=0.0):
     return (best[0], best[1]) if best else (None, None)
 
 
+def _in_poly(p, poly) -> bool:
+    hit = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % len(poly)]
+        if (y1 > p[1]) != (y2 > p[1]) and p[0] < x1 + (p[1] - y1) * (x2 - x1) / (y2 - y1):
+            hit = not hit
+    return hit
+
+
 def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float,
-                   plan_labels=()):
+                   plan_labels=(), plan_objects=(), scan_floors=()):
     """도면 집 전체를 스캔 좌표의 벽·문·창으로 만든다. 순수 계산.
 
-    - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이.
+    - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·허리벽으로 본 낮은 벽은 그 높이 그대로.
     - 문·창: 도면 것. 같은 자리에 같은 종류 스캔 문·창이 있으면 그 id와 높이·창턱을 이어받는다(숨긴 문·창 기억이 이어진다).
       문 열림(경첩·열리는 쪽)은 도면 것을 쓴다. 도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
     - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
-    돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자)
+    - 도면 물건(plan_objects: 욕실 설비·붙박이장): 스캔이 안 본 곳(scan_floors 밖)의 것만 같은 식으로 옮겨 놓는다 (id 'f' + 도면 id).
+    돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자, 도면 물건)
     """
     from core.models import Opening, ScannedDims, Wall
 
     f, k = plan_transform(scan_walls, place, keep_size)
     labels = [lb.model_copy(update={"at": tuple(round(v, 3) for v in f(lb.at))}) for lb in plan_labels]
+    spots = [f((o.position[0], o.position[2])) for o in plan_objects]
     walls = []
+    ceiling = max((w.scanned.height_m for w in plan_walls), default=height_m)
     for w in plan_walls:
         a, b = f(w.start), f(w.end)
         a, b = (round(a[0], 4), round(a[1], 4)), (round(b[0], 4), round(b[1], 4))
+        low = w.scanned.height_m < ceiling - LOW_WALL_GAP_M
         walls.append(Wall(wall_id="f" + w.wall_id, start=a, end=b, thickness_m=w.thickness_m,
-                          scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=height_m)))
+                          scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=w.scanned.height_m if low else height_m)))
     if not keep_size:  # 어림한 도면: 겹쳐 맞춘 배율은 벽 바깥 면에 붙을 때가 있어, 스캔 방 안쪽 크기로 한 번 더 맞춘다
         walls, r = _match_scan_size(scan_walls, walls)
         k *= r
         cx, cy = _scan_center(scan_walls)
         labels = [lb.model_copy(update={"at": (round(cx + (lb.at[0] - cx) * r, 3), round(cy + (lb.at[1] - cy) * r, 3))})
                   for lb in labels]
+        spots = [(cx + (x - cx) * r, cy + (y - cy) * r) for x, y in spots]
+    # 정면은 평면 (−sin yaw, cos yaw): 도면 → 스캔은 −rot만큼 도는 것이라 yaw도 그만큼 뺀다
+    objects = [o.model_copy(update={"object_id": "f" + o.object_id, "position": (round(x, 3), o.position[1], round(y, 3)),
+                                    "yaw_rad": round(o.yaw_rad - math.radians(place[0]), 4)})
+               for o, (x, y) in zip(plan_objects, spots) if not any(_in_poly((x, y), fl) for fl in scan_floors)]
     by_id = {w.wall_id: w for w in walls}
 
     def center(o, ws):
@@ -383,7 +402,7 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         host, _ = _host(walls, mid, (ux, uy), extra=0.1)
         if host is not None:
             wall_map[sw.wall_id] = host.wall_id
-    return walls, openings, added, kept, wall_map, labels
+    return walls, openings, added, kept, wall_map, labels, objects
 
 
 def _scan_center(scan_walls):

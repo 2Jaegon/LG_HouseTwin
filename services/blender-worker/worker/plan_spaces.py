@@ -127,7 +127,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     """발코니 바깥쪽. 벽은 split_at_joints로 나눈 다음에 부른다.
     building: 공용부(계단·엘리베이터)를 빼기 전 벽. 뺀 공용부 자리도 건물 안이라 그쪽을 보는 벽은 집 밖이 아니다.
     - 도면에 바깥 창이 그려진 발코니는 그대로 둔다 (방 창 + 바깥 창 2중, 지예 2026-12-04).
-    - 창 없이 벽만 그린 발코니는 집 밖을 보는 벽을 난간 높이로 낮춘다(창틀 없이).
+    - 창 없이 벽만 그린 발코니는 집 밖을 보는 긴 앞쪽 벽을 난간 높이로 낮춘다(창틀 없이). 짧은 옆벽은 그대로 둔다.
     - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 난간 자리(띠 바깥 벽만 난간),
       창 없이 줄만 그은 띠는 발코니에 합친다."""
     rooms, sides = find_rooms(room.walls)
@@ -183,7 +183,20 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     # 바깥(또는 창 밖 난간 띠)으로 난 창이 그려진 발코니는 닫힌 발코니: 벽을 낮추지 않는다
     shut = {rid for rid in balc if any(w.wall_id in glazed and (outward(w, {rid}) or to_ledge(w, rid)) for w in room.walls)}
     open_ = (balc - shut) | ledges
-    low = {w.wall_id for w in room.walls if outward(w, open_)}
+    box = {}
+    for c in rooms:
+        xs, ys = [p[0] for p in c["polygon"]], [p[1] for p in c["polygon"]]
+        box[c["room_id"]] = (max(xs) - min(xs), max(ys) - min(ys))
+
+    def end_wall(w) -> bool:
+        """길쭉한 발코니의 짧은 옆벽: 집 바깥벽이 이어진 벽이라 난간이 아니다"""
+        l, r = _seen(sides, w.wall_id)
+        bx, by = box[next(iter(l or r))]
+        if max(bx, by) < END_RATIO * min(bx, by):
+            return False
+        return (abs(w.start[0] - w.end[0]) < abs(w.start[1] - w.end[1])) == (bx > by)
+
+    low = {w.wall_id for w in room.walls if outward(w, open_) and not end_wall(w)}
     if not low:
         return room
     walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": PARAPET_M})}) if w.wall_id in low else w
@@ -191,6 +204,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
 
 
+END_RATIO = 1.2     # 발코니 긴 변이 짧은 변의 이만큼은 돼야 앞·옆을 가린다
 OUT_PROBE_M = 0.15  # 벽 빈 쪽으로 이만큼 나간 점이 집 테두리 밖이면 집 밖
 
 ENTRY_WORDS = ("현관",)
