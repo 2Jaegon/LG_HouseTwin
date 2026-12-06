@@ -3,8 +3,8 @@
 생성형 AI(Claude)는 말을 스타일로 '옮기는' 일만 한다. 어떤 벽지·바닥재·가전 색이 맞는지
 점수는 recommender(finishes.py, cmf.py)가 계산한다 (CLAUDE.md: 판정·점수는 코드가 계산).
 
-API 키는 서버 .env에만 둔다. ANTHROPIC_API_KEY가 있으면 Claude, OPENAI_API_KEY만 있으면 OpenAI를 쓴다
-(둘 다 있으면 STYLE_AI_PROVIDER=claude|openai로 고른다). 키가 없거나 호출이 실패하면
+API 키는 서버 .env에만 둔다. ANTHROPIC_API_KEY가 있으면 Claude, 없으면 OpenAI, 그다음 Gemini(GEMINI_API_KEY)를 쓴다
+(여럿 있으면 STYLE_AI_PROVIDER=claude|openai|gemini로 고른다). 키가 없거나 호출이 실패하면
 키워드 규칙(rule_based_style)으로 대신 해석하고 engine="rules"로 알려 준다.
 """
 from __future__ import annotations
@@ -26,6 +26,62 @@ OPENAI_EFFORT = os.getenv("STYLE_AI_OPENAI_EFFORT", "minimal")
 
 def openai_extra(model: str = OPENAI_MODEL) -> dict:
     return {"reasoning_effort": OPENAI_EFFORT} if OPENAI_EFFORT and re.match(r"^(gpt-5|o\d)", model) else {}
+
+
+# Gemini는 OpenAI 호환 주소로 같은 openai 라이브러리에 붙는다 (새 의존성 없음). 무료 등급에서도 그림을 읽는다.
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+# 가벼운 모델이 기본 (하우니 1~2초, 도면 7초). 무료 등급 큰 모델은 혼잡하면 시간 초과까지 기다리다 끝난다 (2026-12-06 실측)
+GEMINI_MODEL = os.getenv("STYLE_AI_GEMINI_MODEL", "gemini-3.5-flash-lite")
+# Gemini 3·4 일부 모델은 minimal을 거절한다. low는 모든 모델이 받는다
+GEMINI_EFFORT = os.getenv("STYLE_AI_GEMINI_EFFORT", "low")
+# 무료 등급은 큰 모델이 자주 혼잡(503)하다. 그때는 가벼운 모델로 한 번 더 보낸다 (2026-12-06 실측: 3.8 flash 503, flash-lite 1초)
+GEMINI_FALLBACK_MODEL = os.getenv("STYLE_AI_GEMINI_FALLBACK", "gemini-3.5-flash-lite")
+CHAT_PROVIDERS = ("openai", "gemini")  # chat.completions.parse로 부르는 쪽
+
+
+def _gemini_busy(e: Exception) -> bool:
+    import openai
+    return isinstance(e, (openai.InternalServerError, openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError))
+
+
+class GeminiChat:
+    """openai 클라이언트를 감싸 chat.completions.parse가 혼잡하면 가벼운 모델로 다시 보낸다. 나머지는 그대로 넘긴다."""
+
+    def __init__(self, client, fallback: str = GEMINI_FALLBACK_MODEL):
+        from types import SimpleNamespace
+        self._client, self._fallback = client, fallback
+        self.chat = SimpleNamespace(completions=SimpleNamespace(parse=self._parse))
+
+    def __getattr__(self, name):
+        return getattr(self._client, name)
+
+    def _parse(self, **kw):
+        try:
+            return self._client.chat.completions.parse(**kw)
+        except Exception as e:
+            if not self._fallback or kw.get("model") == self._fallback or not _gemini_busy(e):
+                raise
+            log.warning("Gemini %s 혼잡 → %s로 다시: %s", kw.get("model"), self._fallback, e)
+            return self._client.chat.completions.parse(**{**kw, "model": self._fallback})
+
+
+def chat_client(provider: str, *, timeout: float, max_retries: int):
+    """OpenAI 또는 Gemini(호환 주소) 클라이언트. 키는 .env에서만 읽는다."""
+    import openai
+    if provider == "gemini":
+        return GeminiChat(openai.OpenAI(api_key=os.getenv("GEMINI_API_KEY"), base_url=os.getenv("GEMINI_BASE_URL") or GEMINI_BASE_URL,
+                                        timeout=timeout, max_retries=max_retries))
+    return openai.OpenAI(timeout=timeout, max_retries=max_retries)
+
+
+def chat_model(provider: str, openai_model: str = OPENAI_MODEL) -> str:
+    return GEMINI_MODEL if provider == "gemini" else openai_model
+
+
+def chat_extra(provider: str, model: str = OPENAI_MODEL) -> dict:
+    if provider == "gemini":
+        return {"reasoning_effort": GEMINI_EFFORT} if GEMINI_EFFORT else {}
+    return openai_extra(model)
 
 
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -77,11 +133,12 @@ SYSTEM = """너는 LG HouseTwin의 인테리어 스타일 해석기다.
 
 
 def pick_provider() -> Optional[str]:
-    has = {"claude": bool(os.getenv("ANTHROPIC_API_KEY")), "openai": bool(os.getenv("OPENAI_API_KEY"))}
+    has = {"claude": bool(os.getenv("ANTHROPIC_API_KEY")), "openai": bool(os.getenv("OPENAI_API_KEY")),
+           "gemini": bool(os.getenv("GEMINI_API_KEY"))}
     want = (os.getenv("STYLE_AI_PROVIDER") or "").strip().lower()
     if want in has and has[want]:
         return want
-    return "claude" if has["claude"] else "openai" if has["openai"] else None
+    return next((p for p in ("claude", "openai", "gemini") if has[p]), None)
 
 
 def interpret_style(prompt: str, catalog_brief: str = "", client=None) -> StyleIntent:
@@ -90,8 +147,8 @@ def interpret_style(prompt: str, catalog_brief: str = "", client=None) -> StyleI
         provider = pick_provider()
         if provider is None:
             return rule_based_style(prompt)
-        if provider == "openai":
-            return interpret_with_openai(prompt, catalog_brief)
+        if provider in CHAT_PROVIDERS:
+            return interpret_with_openai(prompt, catalog_brief, provider=provider)
         import anthropic
         client = anthropic.Anthropic(timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
     try:
@@ -116,28 +173,28 @@ def interpret_style(prompt: str, catalog_brief: str = "", client=None) -> StyleI
         return rule_based_style(prompt)
 
 
-def interpret_with_openai(prompt: str, catalog_brief: str = "", client=None) -> StyleIntent:
-    """OpenAI structured output으로 같은 StyleIntent를 받는다. 실패·거절이면 규칙 기반으로."""
+def interpret_with_openai(prompt: str, catalog_brief: str = "", client=None, provider: str = "openai") -> StyleIntent:
+    """OpenAI(또는 Gemini 호환 주소) structured output으로 같은 StyleIntent를 받는다. 실패·거절이면 규칙 기반으로."""
     try:
         if client is None:
-            import openai
-            client = openai.OpenAI(timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
+            client = chat_client(provider, timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
+        model = chat_model(provider)
         r = client.chat.completions.parse(
-            model=OPENAI_MODEL,
+            model=model,
             messages=[{"role": "system", "content": SYSTEM.format(catalog=catalog_brief or "(없음)")},
                       {"role": "user", "content": prompt}],
             response_format=StyleIntent,
-            **openai_extra(),
+            **chat_extra(provider, model),
         )
         msg = r.choices[0].message
         if getattr(msg, "refusal", None) or msg.parsed is None:
-            log.warning("스타일 해석(OpenAI) 거절/빈 응답 → 규칙 기반")
+            log.warning("스타일 해석(%s) 거절/빈 응답 → 규칙 기반", provider)
             return rule_based_style(prompt)
         out = msg.parsed
-        out.engine = "openai"
+        out.engine = provider
         return out
     except Exception as e:
-        log.warning("스타일 해석(OpenAI) 실패 → 규칙 기반: %s", e)
+        log.warning("스타일 해석(%s) 실패 → 규칙 기반: %s", provider, e)
         return rule_based_style(prompt)
 
 

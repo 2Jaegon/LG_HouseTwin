@@ -15,7 +15,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
-from .ai_style import MODEL, OPENAI_MODEL, openai_extra, pick_provider
+from .ai_style import CHAT_PROVIDERS, MODEL, chat_client, chat_extra, chat_model, pick_provider
 
 log = logging.getLogger(__name__)
 
@@ -120,8 +120,8 @@ def interpret_products(prompt: str, client=None) -> ProductIntent:
         provider = pick_provider()
         if provider is None:
             return rule_based_products(prompt)
-        if provider == "openai":
-            return interpret_products_with_openai(prompt)
+        if provider in CHAT_PROVIDERS:
+            return interpret_products_with_openai(prompt, provider=provider)
         import anthropic
         client = anthropic.Anthropic(timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
     try:
@@ -146,26 +146,26 @@ def interpret_products(prompt: str, client=None) -> ProductIntent:
         return rule_based_products(prompt)
 
 
-def interpret_products_with_openai(prompt: str, client=None) -> ProductIntent:
+def interpret_products_with_openai(prompt: str, client=None, provider: str = "openai") -> ProductIntent:
     try:
         if client is None:
-            import openai
-            client = openai.OpenAI(timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
+            client = chat_client(provider, timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
+        model = chat_model(provider)
         r = client.chat.completions.parse(
-            model=OPENAI_MODEL,
+            model=model,
             messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
             response_format=ProductIntent,
-            **openai_extra(),
+            **chat_extra(provider, model),
         )
         msg = r.choices[0].message
         if getattr(msg, "refusal", None) or msg.parsed is None:
-            log.warning("제품 조건 해석(OpenAI) 거절/빈 응답 → 규칙 기반")
+            log.warning("제품 조건 해석(%s) 거절/빈 응답 → 규칙 기반", provider)
             return rule_based_products(prompt)
         out = msg.parsed
-        out.engine = "openai"
+        out.engine = provider
         return out
     except Exception as e:
-        log.warning("제품 조건 해석(OpenAI) 실패 → 규칙 기반: %s", e)
+        log.warning("제품 조건 해석(%s) 실패 → 규칙 기반: %s", provider, e)
         return rule_based_products(prompt)
 
 

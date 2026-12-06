@@ -1,7 +1,7 @@
 """도면 그림(PNG·JPG·WEBP·PDF)에서 벽·문·창 좌표를 읽는다.
 
 그림을 읽는 일만 AI가 한다. 읽은 좌표를 다듬고 집 모양으로 만드는 계산은 worker/plan_room.py가 한다.
-API 키는 서버 .env에만 둔다 (ANTHROPIC_API_KEY가 있으면 Claude, OPENAI_API_KEY만 있으면 OpenAI).
+API 키는 서버 .env에만 둔다 (Claude > OpenAI > Gemini 순, STYLE_AI_PROVIDER로 고른다. ai_style.pick_provider).
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from worker.plan_room import PlanRead, PlanSpace, better_reading
 
-from .ai_style import MODEL, OPENAI_MODEL, openai_extra, pick_provider
+from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, MODEL, OPENAI_MODEL, chat_client, openai_extra, pick_provider
 
 log = logging.getLogger(__name__)
 # 한 번만 기다린다. 시간 초과 뒤 다시 보내면 실패를 알리기까지 3분이 걸린다
@@ -25,6 +25,10 @@ TIMEOUT_S = float(os.getenv("PLAN_AI_TIMEOUT_S") or 120)
 PLAN_OPENAI_EFFORT = os.getenv("PLAN_AI_OPENAI_EFFORT") or "low"
 PLAN_OPENAI_MODEL = os.getenv("PLAN_AI_OPENAI_MODEL") or OPENAI_MODEL
 PLAN_MODEL = os.getenv("PLAN_AI_MODEL") or MODEL
+# 가벼운 모델이 치수 적힌 아파트 도면(19,860 mm)을 7초에 치수대로, 방 이름까지 읽었다. 무료 등급 큰 모델(3.8 flash·4 hydrogen)은
+# 혼잡해서 120초 시간 초과가 잦았다 (2026-12-06 실측). 큰 모델을 고르면 혼잡할 때 ai_style.GeminiChat이 가벼운 모델로 다시 보낸다
+PLAN_GEMINI_MODEL = os.getenv("PLAN_AI_GEMINI_MODEL") or GEMINI_MODEL
+PLAN_GEMINI_EFFORT = os.getenv("PLAN_AI_GEMINI_EFFORT") or "low"
 
 SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표로 옮겨 적는다.
 
@@ -127,7 +131,9 @@ class PlanReadError(Exception):
 def _image_parts(data: bytes, content_type: str, filename: str, provider: str) -> list[dict]:
     b64 = base64.standard_b64encode(data).decode()
     pdf = content_type == "application/pdf"
-    if provider == "openai":
+    if provider == "gemini":  # Gemini 호환 주소는 PDF도 data URL로 받는다
+        part = {"type": "image_url", "image_url": {"url": f"data:{content_type};base64,{b64}"}}
+    elif provider == "openai":
         part = ({"type": "file", "file": {"filename": filename, "file_data": f"data:application/pdf;base64,{b64}"}} if pdf
                 else {"type": "image_url", "image_url": {"url": f"data:{content_type};base64,{b64}", "detail": "high"}})
     else:
@@ -179,12 +185,17 @@ def plan_sketch(plan: PlanRead) -> bytes:
 
 
 def _ask(client, provider: str, system: str, content: list[dict], schema=PlanRead):
-    if provider == "openai":
+    if provider in CHAT_PROVIDERS:
+        if provider == "gemini":
+            model, extra = PLAN_GEMINI_MODEL, {"reasoning_effort": PLAN_GEMINI_EFFORT}
+        else:
+            model = PLAN_OPENAI_MODEL
+            extra = {"reasoning_effort": PLAN_OPENAI_EFFORT} if openai_extra(PLAN_OPENAI_MODEL) else {}
         r = client.chat.completions.parse(
-            model=PLAN_OPENAI_MODEL,
+            model=model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
             response_format=schema,
-            **({"reasoning_effort": PLAN_OPENAI_EFFORT} if openai_extra(PLAN_OPENAI_MODEL) else {}),
+            **extra,
         )
         msg = r.choices[0].message
         return None if getattr(msg, "refusal", None) else msg.parsed
@@ -419,9 +430,8 @@ def read_plan(data: bytes, content_type: str, filename: str = "floorplan", clien
     content = _image_parts(data, content_type, filename, provider)
     try:
         if client is None:
-            if provider == "openai":
-                import openai
-                client = openai.OpenAI(timeout=TIMEOUT_S, max_retries=0)
+            if provider in CHAT_PROVIDERS:
+                client = chat_client(provider, timeout=TIMEOUT_S, max_retries=0)
             else:
                 import anthropic
                 client = anthropic.Anthropic(timeout=TIMEOUT_S, max_retries=0)
@@ -465,7 +475,8 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
     파일 이름은 보지 않고 내용과 읽는 설정(모델·생각 정도·다시 보기)만 본다. 못 읽은 결과는 남기지 않는다.
     """
     key = hashlib.sha256(data).hexdigest() + "|px4|" + "|".join(os.getenv(k) or "" for k in (
-        "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
+        "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_GEMINI_MODEL",
+        "PLAN_AI_GEMINI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
         "PLAN_PIXELS"))
     if key in READ_CACHE:
         READ_CACHE.move_to_end(key)

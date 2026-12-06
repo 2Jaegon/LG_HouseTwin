@@ -18,7 +18,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .ai_products import CATEGORY_KO, Category
-from .ai_style import HEX, MODEL, OPENAI_MODEL, TextureName, openai_extra, pick_provider
+from .ai_style import CHAT_PROVIDERS, HEX, MODEL, TextureName, chat_client, chat_extra, chat_model, pick_provider
 from .decor import DECOR
 
 log = logging.getLogger(__name__)
@@ -190,13 +190,14 @@ def ask_ideas(brief: str, image: Optional[tuple[str, str]] = None, *, client=Non
         return None
     system = SYSTEM.format(kinds=", ".join(k for k in DecorKind.__args__)) + (PHOTO_RULES if image else "")
     try:
-        if provider == "openai" or (client is not None and hasattr(client, "chat")):
+        if provider in CHAT_PROVIDERS or (client is not None and hasattr(client, "chat")):
+            chat = provider if provider in CHAT_PROVIDERS else "openai"
             if client is None:
-                import openai
-                client = openai.OpenAI(timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
+                client = chat_client(chat, timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", 40)), max_retries=1)
             user = brief if not image else [{"type": "text", "text": brief},
                                             {"type": "image_url", "image_url": {"url": f"data:{image[0]};base64,{image[1]}", "detail": "low"}}]
-            r = client.chat.completions.parse(model=OPENAI_MODEL, response_format=Ideas, **openai_extra(),
+            model = chat_model(chat)
+            r = client.chat.completions.parse(model=model, response_format=Ideas, **chat_extra(chat, model),
                                               messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
             msg = r.choices[0].message
             return None if getattr(msg, "refusal", None) else msg.parsed
