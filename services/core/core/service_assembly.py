@@ -93,8 +93,12 @@ class AssemblyMixin:
             obstacles.append({"s0": 0 if side == "l" else L - mm, "s1": mm if side == "l" else L, "y0": 0, "y1": 4000})
         for side, mm in (spec.get("reserve") or {}).items():  # 반도형 아일랜드가 벽에 붙을 자리 (그 끝은 열린 끝으로 본다)
             obstacles.append({"s0": 0 if side == "l" else L - mm, "s1": mm if side == "l" else L, "y0": 0, "y1": 4000})
+        lim = spec.get("limit")  # 주방 영역이 이 벽의 일부만 덮으면 그 구간 밖은 바닥부터 천장까지 비운다 (core.kitchen_area)
+        if lim:
+            obstacles += [{"s0": 0, "s1": lim[0], "y0": 0, "y1": 4000}, {"s0": lim[1], "s1": L, "y0": 0, "y1": 4000}]
         ctx = {"length_mm": L, "openings": lay["openings"], "obstacles": obstacles,
-               "ends": {s: "corner" if s in corner else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
+               "ends": {s: "corner" if s in corner else "open" if lim and (lim[0] > 1 if s == "l" else lim[1] < L - 1)
+                        else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         return ctx, wall

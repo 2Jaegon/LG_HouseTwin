@@ -1150,6 +1150,8 @@ class CandSpecIn(BaseModel):
     scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
     reference: Optional[dict] = None
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
+    # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
+    area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
 
 
 class CandApplyIn(BaseModel):

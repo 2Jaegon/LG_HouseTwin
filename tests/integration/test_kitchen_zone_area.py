@@ -53,10 +53,10 @@ def preview(c, pid, cand):
 
 
 def corners(p):
-    """배치 바닥 사각형 네 모서리 (yaw = 벽 yaw일 때 폭이 벽을 따른다)."""
+    """배치 바닥 사각형 네 모서리. yaw = 장 앞쪽(벽 안쪽) 방향이라 깊이는 (cos, sin), 폭은 그에 수직."""
     (cx, cz), (w, _h, d), yaw = p["center_xz"], p["size_m"], p.get("yaw_rad") or 0.0
-    ux, uz = math.cos(yaw), -math.sin(yaw)
-    vx, vz = math.sin(yaw), math.cos(yaw)
+    vx, vz = math.cos(yaw), math.sin(yaw)
+    ux, uz = -math.sin(yaw), math.cos(yaw)
     return [(cx + a * w / 2 * ux + b * d / 2 * vx, cz + a * w / 2 * uz + b * d / 2 * vz) for a in (-1, 1) for b in (-1, 1)]
 
 
