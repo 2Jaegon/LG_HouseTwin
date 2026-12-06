@@ -125,3 +125,27 @@ def test_seen_span_marks_what_the_scan_actually_saw():
     a, b = w["f1"].seen_m                                       # 아래 바깥벽: 왼쪽 방 부분만
     assert a == pytest.approx(0.1, abs=0.01) and b == pytest.approx(4.9, abs=0.01)
     assert w["f5"].seen_m is not None and w["f5"].seen_m[1] - w["f5"].seen_m[0] > 3.5
+
+
+def test_short_scanned_piece_still_moves_its_own_plan_wall():
+    """도면 벽이 두 장으로 나뉜 곳에서 스캔 벽도 짧은 조각(45 cm)으로 나뉘었다. 짧은 조각도 스캔이 잰 면이라 그 도면 벽을 민다
+    (우리 집 스캔 거실 동쪽 벽 49 cm 조각이 빠져 그 도면 벽만 42 cm 튀어나왔다)"""
+    plan = plan_house()
+    plan[3] = wall("f4", (0, 4), (0, 0.5), 0.2)
+    plan.append(wall("f6", (0, 0.5), (0, 0), 0.2))
+    scan = scan_room(x0=0.5)
+    scan[3] = wall("w4", (0.5, 3.9), (0.5, 0.55))
+    scan.append(wall("w5", (0.5, 0.55), (0.5, 0.1)))
+    w = by_id(run(scan, plan=plan).walls)
+    assert w["f4"].start[0] == pytest.approx(0.4, abs=1e-3)
+    assert w["f6"].start[0] == pytest.approx(0.4, abs=1e-3) and w["f6"].end[0] == pytest.approx(0.4, abs=1e-3)
+
+
+def test_wall_only_in_the_scan_is_the_scanned_wall_itself_when_its_centerline_is_known():
+    """도면에 견준 선은 스캔이 잰 면이지만, 3D에 새로 다는 벽은 스캔 벽 그대로 (가운데 줄·두께)"""
+    scan = scan_room(x1=2.9)
+    center = wall("w2", (2.98, 0.1), (2.98, 3.9), 0.16)
+    r = reconcile(scan, plan_house(), [], floor(scan), {}, scan_lines={"w2": center})
+    new = by_id(r.walls)["sw2"]
+    assert new.start[0] == pytest.approx(2.98) and new.end[0] == pytest.approx(2.98)
+    assert new.thickness_m == pytest.approx(0.16)

@@ -42,6 +42,8 @@ class Wall(_Strict):
     measured: Optional[MeasuredDims] = None
     # 도면으로 만든 벽에서 스캔이 실제로 본 구간 (벽 start에서 m). None이면 벽 전체가 스캔 값, (0, 0)이면 도면에만 있는 벽
     seen_m: Optional[Point2] = None
+    # 스캔이 잰 면 쪽 (RoomPlan 벽만): 가운데 줄 + face_side × 왼쪽 법선(-dy, dx) × 두께 반 = 스캔이 잰 면. 도면에 견줄 때 쓴다
+    face_side: Optional[Literal[-1, 1]] = None
 
 
 class Opening(_Strict):

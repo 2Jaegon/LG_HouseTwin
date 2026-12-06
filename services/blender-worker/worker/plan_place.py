@@ -181,6 +181,47 @@ def _in_poly(p: np.ndarray, poly: np.ndarray) -> np.ndarray:
     return hit
 
 
+FACE_PROBE_M = 0.2     # 벽 면에서 이만큼 더 나가 본 점이 스캔 바닥 안이면 그쪽이 방
+
+
+def scan_faces(room):
+    """스캔 집의 벽선(두께 가운데 줄)을 스캔이 실제로 잰 방 쪽 면으로 옮긴 집. 도면 면과 견줄 때 쓴다.
+
+    room.json 벽은 두께 가운데 줄이라(RoomPlan 벽 상자 z = -두께 ~ 0의 가운데) 그대로 도면 면에 대면 벽마다 두께 반씩 어긋난다.
+    스캔이 잰 쪽을 아는 벽(face_side, RoomPlan)은 그쪽으로, 모르면 벽 양쪽 가운데 스캔 바닥(없으면 벽이 두르는 바닥 모양) 안인 쪽으로
+    두께 반만큼 옮긴다. 그래도 못 정하면(양쪽 다 바닥이거나 둘 다 아님) 그대로 둔다. id·길이·두께·문·창은 그대로."""
+    from .outline import floor_outline
+    rings = [np.array(r, float) for r in (room.floors or ([room.floor] if room.floor else [])) if r and len(r) >= 3]
+    if not rings:
+        o = floor_outline(room.walls)
+        rings = [np.array(o, float)] if o and len(o) >= 3 else []
+
+    def inside(p) -> bool:
+        return any(bool(_in_poly(p[None], r)[0]) for r in rings)
+
+    walls = []
+    for w in room.walls:
+        a, b = np.array(w.start, float), np.array(w.end, float)
+        L = float(np.hypot(*(b - a)))
+        h = (w.thickness_m or 0.0) / 2
+        if L < 1e-6 or h <= 0:
+            walls.append(w)
+            continue
+        n = np.array([-(b - a)[1], (b - a)[0]]) / L
+        mid = (a + b) / 2
+        side = w.face_side
+        if side is None and rings:
+            left, right = inside(mid + n * (h + FACE_PROBE_M)), inside(mid - n * (h + FACE_PROBE_M))
+            side = None if left == right else (1 if left else -1)
+        if side is None:
+            walls.append(w)
+            continue
+        d = n * h * side
+        walls.append(w.model_copy(update={"start": tuple(round(float(v), 4) for v in a + d),
+                                          "end": tuple(round(float(v), 4) for v in b + d)}))
+    return room.model_copy(update={"walls": walls})
+
+
 def _perimeter(segs: np.ndarray) -> float:
     return float(np.hypot(*(segs[:, 1] - segs[:, 0]).T).sum())
 

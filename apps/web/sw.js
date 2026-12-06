@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v179"; // v179: 평면도 벽 이름표 글자 간격·겹침, 문짝 경첩대로 호. v178: 주방 영역 편집기(kitchenarea.js)·고른 가전 상태·새 규칙으로 다시 맞추기, 캐시 목록에 빠졌던 benefit.js·benefits.js 추가. v177: 집 불러오기 실패 안내(loadfail.js). v176: jaegon 합침: 실시간 할인 칸·쿠폰 표시 같이. v175: 검사 치수: 상판에 묻힌 인덕션 판정 상자·테두리, 검사 치수 칸. v174: 스캔: 얇은 레인지는 쿡탑 판으로
+const VERSION = "lgb-shell-v180"; // v180: 평면도 벽 이름표 겹침 빼기, 도면 문은 경첩·열리는 쪽 그대로, 3D 양개문 두 짝. v179: v179: 평면도 글자를 크게 쓰고 줄여 Chrome 글자 겹침 없앰, 트인 곳·양개문 그리기. v178: 주방 영역 편집기(kitchenarea.js)·고른 가전 상태·새 규칙으로 다시 맞추기, 캐시 목록에 빠졌던 benefit.js·benefits.js 추가. v177: 집 불러오기 실패 안내(loadfail.js). v176: jaegon 합침: 실시간 할인 칸·쿠폰 표시 같이. v175: 검사 치수: 상판에 묻힌 인덕션 판정 상자·테두리, 검사 치수 칸. v174: 스캔: 얇은 레인지는 쿡탑 판으로
 const SHELL = [
   "./js/planclient.js", "./js/kitchenarea.js", "./js/benefit.js", "./js/benefits.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

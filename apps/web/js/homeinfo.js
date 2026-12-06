@@ -1,7 +1,7 @@
 // 우리 집 정보: 온보딩 질문, 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
 // 판정은 서버(recommender/utility.py)가 한다. 여기서는 입력을 받고 결과를 보여 주기만 한다.
 import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard } from "./core.js";
-import { planView } from "./plan.js";
+import { planView, svgText } from "./plan.js";
 
 export const PIN_KIND = { power: "콘센트", water: "급수", drain: "배수" };
 export const PIN_STATUS = { existing: "기존 위치 확인", estimated: "기존 위치 추정", candidate: "신설·이설 후보" };
@@ -203,7 +203,7 @@ export function openHomePanel({ pid, room, placements, onChange }) {
       const on = sel?.type === "owned" && sel.id === o.id;
       h += `<g class="hp-own${o.keep ? " keep" : ""}${o.place.precision === "approx" ? " approx" : ""}${on ? " sel" : ""}" data-own="${esc(o.id)}">
         <rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" style="stroke-width:${sw(on ? 2.5 : 1.5)}px${o.place.precision === "approx" ? `;stroke-dasharray:${sw(5)} ${sw(3)}` : ""}"/>
-        <text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" style="font-size:${sw(10)}px">기존 ${esc(catKo(o.category))}</text></g>`;
+        ${svgText(x, y, sw(10), `기존 ${esc(catKo(o.category))}`, `text-anchor="middle" dominant-baseline="middle"`)}</g>`;
     }
     for (const p of home.pins) {
       const [x, y] = p.xz, r = sw(9), on = sel?.type === "pin" && sel.id === p.pin_id;
@@ -211,8 +211,8 @@ export function openHomePanel({ pid, room, placements, onChange }) {
       if (from) h += `<line class="hp-move" x1="${from.xz[0]}" y1="${from.xz[1]}" x2="${x}" y2="${y}" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(4)} ${sw(3)}"/>`;
       h += `<g class="hp-pin k-${p.kind} s-${p.status}${on ? " sel" : ""}" data-pin="${esc(p.pin_id)}">
         <circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${sw(p.status === "existing" ? 2 : 1.5)}px${p.status === "candidate" ? `;stroke-dasharray:${sw(3)} ${sw(2)}` : ""}"/>
-        <text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${sw(9)}px">${{ power: "콘", water: "급", drain: "배" }[p.kind]}</text>
-        <text class="hp-pin-l" x="${x}" y="${y + r + sw(10)}" text-anchor="middle" style="font-size:${sw(9)}px">${PIN_SHORT[p.status]}</text></g>`;
+        ${svgText(x, y, sw(9), { power: "콘", water: "급", drain: "배" }[p.kind], `text-anchor="middle" dominant-baseline="central"`)}
+        ${svgText(x, y + r + sw(10), sw(9), PIN_SHORT[p.status], `class="hp-pin-l" text-anchor="middle"`)}</g>`;
     }
     return h;
   };

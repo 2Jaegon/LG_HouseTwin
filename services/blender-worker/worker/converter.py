@@ -188,6 +188,23 @@ def _scan_frame(prim, scale: float, up: str):
     return c, float(w), float(h), float(d), math.atan2(ax[2], ax[0])
 
 
+def _wall_frame(prim, up: str):
+    """RoomPlan 벽 메시의 자기 틀 → (벽 방향, 잰 면 쪽) 평면 단위벡터. 로컬 x = 벽 방향, z = 0이 잰 면(방 쪽), z < 0 쪽으로 두께.
+    행렬이 없거나 눕힌 메시는 None"""
+    if up != "Y" or not prim.IsA(UsdGeom.Mesh):
+        return None
+    xf = UsdGeom.Xformable(prim)
+    if not any(op.GetOpType() == UsdGeom.XformOp.TypeTransform for op in xf.GetOrderedXformOps()):
+        return None
+    m = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+    x, z = m[0, :3], m[2, :3]
+    if np.linalg.norm(x) < 1e-9 or abs(x[1]) > 0.1 * np.linalg.norm(x) or np.linalg.norm(z[[0, 2]]) < 1e-9:
+        return None
+    return x[[0, 2]] / np.linalg.norm(x[[0, 2]]), z[[0, 2]] / np.linalg.norm(z[[0, 2]])
+
+
+SINGLE_DOOR_M = 1.3  # 이보다 넓은 문은 한 짝으로 세우면 큰 문 하나가 된다: 양개문으로 둔다 (도면 읽기 plan_doors.DOOR_MM 위 끝과 같은 기준)
+GLASS_DOOR_M = 2.4   # 이보다 넓은 '문'은 양개문도 아니다: 바닥까지 내려오는 유리문(창)으로 둔다 (도면 읽기 plan_doors.DOUBLE_MM과 같은 기준)
 HOLE_MIN_M = 0.3      # 이보다 좁거나 낮은 벽 메시 구멍은 보지 않는다
 HOLE_SHARE = 0.5      # 문·창이 구멍 폭의 이만큼 넘게 차지하면 그 문·창의 구멍이다
 
@@ -262,7 +279,7 @@ def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_
     """문·창 요소가 차지하지 않은 벽 메시 구멍 = 트인 곳 (벽 일부만 트인 거실·주방 사이 같은 곳)"""
     out: list[Opening] = []
     n = sum(1 for o in openings if o.type == "opening")
-    for (_, _, _, _, holes), w in zip(walls_raw, walls):
+    for (_, _, _, _, holes, _), w in zip(walls_raw, walls):
         a, b = np.array(w.start), np.array(w.end)
         L = float(np.linalg.norm(b - a))
         if not holes or L < 1e-6:
@@ -287,14 +304,15 @@ def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_
     return out
 
 
-def _plan_obb(corners: np.ndarray):
-    """평면(x,z) 투영의 주축 분석 → (중심, 주축 단위벡터, 길이, 두께), 높이 범위."""
+def _plan_obb(corners: np.ndarray, axis: np.ndarray | None = None):
+    """평면(x,z) 투영의 주축 분석 → (중심, 주축 단위벡터, 길이, 두께), 높이 범위.
+    axis: 스캔이 알려 준 방향(RoomPlan 벽 행렬의 로컬 x). 없으면 긴 쪽을 주축으로 본다."""
     p = corners[:, [0, 2]]
     c = (p.min(0) + p.max(0)) / 2
     q = p - p.mean(0)
-    if np.allclose(q, 0):
+    if axis is None and np.allclose(q, 0):
         axis = np.array([1.0, 0.0])
-    else:
+    elif axis is None:
         _, _, vt = np.linalg.svd(q, full_matrices=False)
         axis = vt[0]
     if axis[0] < -1e-9 or (abs(axis[0]) <= 1e-9 and axis[1] < 0):
@@ -314,7 +332,7 @@ def convert_stage(stage: Usd.Stage) -> Room:
     scale = UsdGeom.GetStageMetersPerUnit(stage) or 1.0
     up = UsdGeom.GetStageUpAxis(stage)
 
-    elements: list[tuple[str, str, str, np.ndarray, object]] = []  # (kind, category, parent path, corners, 스캔 틀)
+    elements: list[tuple[str, str, str, np.ndarray, object, object]] = []  # (kind, category, parent path, corners, 스캔 틀, 벽 방향)
     it = iter(Usd.PrimRange(stage.GetPseudoRoot()))
     for prim in it:
         if not prim.IsA(UsdGeom.Imageable):
@@ -329,19 +347,21 @@ def convert_stage(stage: Usd.Stage) -> Room:
         corners = _obb_corners(prim, scale, up)
         if len(corners):
             frame = _scan_frame(prim, scale, up) if kind == "object" else _wall_holes(prim, scale, up) if kind == "wall" else None
-            elements.append((kind, cat, str(prim.GetParent().GetPath()), corners, frame))
+            own = _wall_frame(prim, up) if kind == "wall" else None  # 벽 방향 = 행렬의 로컬 x (짧은 벽도 눕지 않게), 잰 면 쪽 = +z
+            elements.append((kind, cat, str(prim.GetParent().GetPath()), corners, frame, own))
 
     walls_raw = [e for e in elements if e[0] == "wall"]
     floor_y = min((e[3][:, 1].min() for e in walls_raw), default=0.0)
 
     walls: list[Wall] = []
     wall_by_group: dict[str, Wall] = {}
-    for i, (_, _, parent, cs, _) in enumerate(walls_raw):
-        center, axis, length, thick, (y0, y1) = _plan_obb(cs)
+    for i, (_, _, parent, cs, _, own) in enumerate(walls_raw):
+        center, axis, length, thick, (y0, y1) = _plan_obb(cs, own[0] if own else None)
         s, e = center - axis * length / 2, center + axis * length / 2
+        side = None if own is None else (1 if float(np.array([-axis[1], axis[0]]) @ own[1]) > 0 else -1)
         walls.append(Wall(
             wall_id=f"w{i + 1}", start=(_r(s[0]), _r(s[1])), end=(_r(e[0]), _r(e[1])),
-            thickness_m=_r(thick), scanned=ScannedDims(length_m=_r(length), height_m=_r(y1 - floor_y)),
+            thickness_m=_r(thick), scanned=ScannedDims(length_m=_r(length), height_m=_r(y1 - floor_y)), face_side=side,
         ))
         if parent.endswith("_grp"):
             wall_by_group[parent] = walls[-1]
@@ -350,11 +370,13 @@ def convert_stage(stage: Usd.Stage) -> Room:
     objects: list[RoomObject] = []
     known: set[str] = set()  # 스캔이 앞쪽을 알려 준 가구
     counters: dict[str, int] = {}
-    for kind, cat, parent, cs, frame in elements:
+    for kind, cat, parent, cs, frame, _ in elements:
         if kind == "wall":
             continue
         center, axis, length, depth, (y0, y1) = _plan_obb(cs)
         if kind in ("door", "window", "opening"):
+            if kind == "door" and length > GLASS_DOOR_M:  # 문짝으로 세울 수 없는 폭: 베란다 쪽 큰 유리문
+                kind = "window"
             own = wall_by_group.get(parent)
             wall, u = _nearest_wall([own] if own else walls, center)
             counters[kind] = counters.get(kind, 0) + 1
@@ -362,7 +384,7 @@ def convert_stage(stage: Usd.Stage) -> Room:
             openings.append(Opening(
                 opening_id=f"{prefix}{counters[kind]}", type=kind, wall_id=wall.wall_id if wall else None,
                 offset_m=_r(max(0.0, u - length / 2)), width_m=_r(length), height_m=_r(y1 - y0),
-                sill_m=_r(max(0.0, y0 - floor_y)),
+                sill_m=_r(max(0.0, y0 - floor_y)), hinge="both" if kind == "door" and length > SINGLE_DOOR_M else None,
             ))
         elif frame is not None:
             counters["o"] = counters.get("o", 0) + 1
