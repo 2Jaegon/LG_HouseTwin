@@ -109,7 +109,7 @@ Pages는 한번 연결한 저장소를 바꿀 수 없어서, 저장소를 옮길
 
 | 설정 | 값 |
 |---|---|
-| 프로젝트 이름 | `housetwin` |
+| 프로젝트 이름 | `lg-housetwin` |
 | 저장소 | `2Jaegon/LG_HouseTwin` |
 | Production branch | `jaegon` |
 | Framework preset | 없음(None) |
