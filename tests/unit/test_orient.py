@@ -67,3 +67,20 @@ def test_bed_lies_along_its_long_side_with_the_head_at_the_wall():
 def test_furniture_in_the_middle_of_the_room_is_left_alone():
     t = obj(1, "sofa", 3.0, 2.0, 2.0, 0.9, yaw=0.3)
     assert orient_objects([t], WALLS) == [t]
+
+
+def test_toilet_turns_long_side_to_depth_and_puts_tank_against_wall():
+    """스캔 상자가 긴 변을 폭(w=0.7, d=0.42)으로 잡은 변기도 깊이 0.7로 돌려 물탱크(등)를 벽에 붙인다"""
+    toilet = obj(1, "toilet", 0.45, 2.0, 0.7, 0.42, yaw=0.0, h=0.78)  # 왼쪽 벽(x=0)에 붙어 있음
+    out, = orient_objects([toilet], WALLS)
+    assert (out.bbox_m.w, out.bbox_m.d) == (0.42, 0.7)
+    assert front_of(out.yaw_rad) == pytest.approx((1.0, 0.0), abs=1e-3)
+
+
+def test_reversed_known_toilet_facing_straight_into_wall_flips_into_room():
+    """스캔 행렬이 앞뒤를 거꾸로 잡아 변기 앞코가 벽 5 cm 앞을 보고 있으면 방 안쪽으로 180° 뒤집는다"""
+    from worker.orient import fix_wall_facing_fixtures
+
+    toilet = obj(1, "toilet", 3.0, 0.4, 0.42, 0.7, yaw=math.pi, h=0.78)  # 위쪽 벽(z=0)을 정면(0,-1)으로 보고 있음
+    out, = fix_wall_facing_fixtures([toilet], WALLS)
+    assert front_of(out.yaw_rad) == pytest.approx((0.0, 1.0), abs=1e-3)

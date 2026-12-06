@@ -18,6 +18,10 @@ NEAR_WALL_M = 0.6     # 등이 벽에서 이 안에 있으면 벽에 붙인 가�
 TABLE_REACH_M = 1.0   # 의자가 식탁 가장자리에서 이 안에 있으면 그 식탁의 의자
 BETTER_M = 0.05       # 이만큼은 더 가까워야 돌린다 (스캔 오차로 뒤집히지 않게)
 SYMMETRIC = frozenset({"table"})  # 앞뒤가 없는 가구
+DEEP_KINDS = frozenset({"bed", "toilet"})  # 긴 변이 깊이(앞뒤)인 가구·설비
+WALL_BACKED_FIXTURES = frozenset({"toilet", "sink"})  # 정면이 벽 25cm 안에 박혀 있으면 거꾸로 잡힌 것
+FRONT_BLOCKED_M = 0.25
+FLIP_CLEAR_M = 0.35
 
 Point = tuple[float, float]
 
@@ -96,8 +100,26 @@ def orient_objects(objects: Sequence[RoomObject], walls: Sequence[Wall]) -> list
             out.append(o)
         elif o.category == "chair":
             out.append(_face_table(o, tables) or _back_to_wall(o, walls, (0, 1, 2, 3)))
-        elif o.category == "bed":  # 스캔은 긴 변을 폭으로 적는다. 침대는 긴 변이 눕는 방향(깊이)
+        elif o.category in DEEP_KINDS:  # 스캔은 긴 변을 폭으로 적는다. 침대·변기는 긴 변이 앞뒤(깊이)
             out.append(_back_to_wall(o, walls, (1, 3) if o.bbox_m.w > o.bbox_m.d else (0, 2)))
         else:
             out.append(_back_to_wall(o, walls, (0, 2)))
+    return out
+
+
+def fix_wall_facing_fixtures(objects: Sequence[RoomObject], walls: Sequence[Wall]) -> list[RoomObject]:
+    """스캔 행렬이 있더라도 변기·세면대 앞코가 벽 바로 앞을 보고 뒤가 방 안으로 뚫려 있으면 180° 바로잡는다."""
+    if not walls:
+        return list(objects)
+    out: list[RoomObject] = []
+    for o in objects:
+        if o.category in WALL_BACKED_FIXTURES:
+            f, c = front_of(o.yaw_rad), _centre(o)
+            hd = o.bbox_m.d / 2
+            front_d = _wall_dist((c[0] + f[0] * hd, c[1] + f[1] * hd), walls)
+            back_d = _wall_dist((c[0] - f[0] * hd, c[1] - f[1] * hd), walls)
+            if front_d <= FRONT_BLOCKED_M and back_d > front_d + FLIP_CLEAR_M:
+                out.append(_turned(o, 2))
+                continue
+        out.append(o)
     return out

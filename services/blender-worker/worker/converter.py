@@ -23,7 +23,7 @@ from pxr import Gf, Usd, UsdGeom
 
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
-from .orient import orient_objects
+from .orient import fix_wall_facing_fixtures, orient_objects
 from .tidy import GAP_M, tidy_openings
 
 CLASSIFY_RULES: list[tuple[str, str]] = [
@@ -244,7 +244,9 @@ def _wall_holes(prim, scale: float, up: str) -> list[tuple[np.ndarray, np.ndarra
                 return True
         return False
 
-    # 칸마다 비었는지 → 세로로 이어진 빈 칸 묶음 → 옆 칸과 같은 묶음이면 합친다
+    # 칸마다 비었는지 → 세로로 이어진 빈 칸 묶음 → 옆 칸과 세로 범위가 이어지면(아치·사선 포함) 하나로 합친다
+    norms = np.linalg.norm(m := np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))[:3, :3], axis=1)
+    sill_tol = 0.35 / max(norms[1] * scale, 1e-6)
     runs_by_col = []
     for i in range(len(xs) - 1):
         cx, runs, j = (xs[i] + xs[i + 1]) / 2, [], 0
@@ -257,20 +259,36 @@ def _wall_holes(prim, scale: float, up: str) -> list[tuple[np.ndarray, np.ndarra
                 j += 1
             runs.append((ys[j0], ys[j]))
         runs_by_col.append(runs)
-    rects, open_ = [], {}
+    rects, active = [], []  # [x0, min_y0, max_y1, prev_y0, prev_y1]
     for i, runs in enumerate(runs_by_col + [[]]):
-        for r in list(open_):
-            if r not in runs:
-                rects.append((open_.pop(r), xs[i], *r))
-        for r in runs:
-            open_.setdefault(r, xs[i])
-    m = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+        used = set()
+        still = []
+        for a in active:
+            x0, y0_min, y1_max, py0, py1 = a
+            match = None
+            for idx_r, (ry0, ry1) in enumerate(runs):
+                if idx_r in used:
+                    continue
+                ov = min(py1, ry1) - max(py0, ry0)
+                if ov >= 0.5 * min(py1 - py0, ry1 - ry0) and abs(ry0 - py0) <= sill_tol:
+                    match = idx_r
+                    break
+            if match is not None:
+                used.add(match)
+                ry0, ry1 = runs[match]
+                still.append([x0, min(y0_min, ry0), max(y1_max, ry1), ry0, ry1])
+            else:
+                rects.append((x0, xs[i], y0_min, y1_max))
+        for idx_r, (ry0, ry1) in enumerate(runs):
+            if idx_r not in used:
+                still.append([xs[i], ry0, ry1, ry0, ry1])
+        active = still
+    m4 = np.array(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
     out = []
     for x0, x1, y0, y1 in rects:
-        norms = np.linalg.norm(m[:3, :3], axis=1)
         if (x1 - x0) * norms[0] * scale < HOLE_MIN_M or (y1 - y0) * norms[1] * scale < HOLE_MIN_M:
             continue
-        p0, p1 = (np.array([x0, y0, 0.0, 1.0]) @ m)[:3] * scale, (np.array([x1, y1, 0.0, 1.0]) @ m)[:3] * scale
+        p0, p1 = (np.array([x0, y0, 0.0, 1.0]) @ m4)[:3] * scale, (np.array([x1, y1, 0.0, 1.0]) @ m4)[:3] * scale
         out.append((p0[[0, 2]], p1[[0, 2]], float(min(p0[1], p1[1])), float(max(p0[1], p1[1]))))
     return out
 
@@ -404,7 +422,7 @@ def convert_stage(stage: Usd.Stage) -> Room:
             ))
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
-    objects = [o if o.object_id in known else guessed[o.object_id] for o in objects]
+    objects = fix_wall_facing_fixtures([o if o.object_id in known else guessed[o.object_id] for o in objects], walls)
     openings += _hole_openings(walls_raw, walls, openings, floor_y)
     return tidy_openings(square_up(Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
                                         floor=floors[0] if floors else None, floors=floors or None)))
@@ -463,7 +481,21 @@ def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:
 
 
 def convert_usdz(path: str | Path) -> Room:
-    stage = Usd.Stage.Open(str(path))
+    p = Path(path).resolve()
+    try:
+        stage = Usd.Stage.Open(str(p))
+    except Exception:
+        stage = None
+    if stage is None and not str(p).isascii():
+        import shutil
+        import tempfile
+
+        with tempfile.TemporaryDirectory(prefix="lgb_usd_") as td:
+            tmp = Path(td) / f"scan{p.suffix or '.usdz'}"
+            shutil.copy2(p, tmp)
+            stage = Usd.Stage.Open(str(tmp))
+            if stage is not None:
+                return convert_stage(stage)
     if stage is None:
         raise ValueError(f"USD 파일을 열 수 없음: {path}")
     return convert_stage(stage)
