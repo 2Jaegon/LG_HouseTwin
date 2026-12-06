@@ -10,3 +10,4 @@ storage/
 .cache/
 docs/00_source/*
 !docs/00_source/README.md
+graphify-out/
