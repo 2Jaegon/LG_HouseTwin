@@ -89,10 +89,12 @@ def _real_bash() -> str | None:
         return found
     git = shutil.which("git")
     if git:
-        # git.exe는 <Git>/cmd 또는 <Git>/bin 아래에 있고, bash는 <Git>/bin/bash.exe
-        bash = Path(git).resolve().parents[1] / "bin" / "bash.exe"
-        if bash.exists():
-            return str(bash)
+        # git.exe는 <Git>/cmd·<Git>/bin 또는 <Git>/mingw64/bin 아래에 있고, bash는 <Git>/bin/bash.exe
+        here = Path(git).resolve()
+        for root in here.parents[1:3]:
+            bash = root / "bin" / "bash.exe"
+            if bash.exists():
+                return str(bash)
     return None
 
 
