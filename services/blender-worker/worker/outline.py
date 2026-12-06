@@ -12,6 +12,24 @@ MIN_AREA = 1.0      # 이보다 작은 고리는 방이 아니다 (m²)
 RECT_FILL = 0.97    # 감싸는 네모의 이만큼을 채우면 네모로 본다
 
 
+def crossings(walls) -> list[tuple[float, float]]:
+    """두 벽이 + 자로 지나는 점들. 도면 벽은 방 여러 개를 지나 길게 이어져서 끝이 아닌 곳에서 서로 지난다"""
+    out = []
+    segs = [(w.start, w.end) for w in walls]
+    for i, (a, b) in enumerate(segs):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        for c, d in segs[i + 1:]:
+            ex, ey = d[0] - c[0], d[1] - c[1]
+            den = dx * ey - dy * ex
+            if abs(den) < 1e-9:
+                continue
+            t = ((c[0] - a[0]) * ey - (c[1] - a[1]) * ex) / den
+            u = ((c[0] - a[0]) * dy - (c[1] - a[1]) * dx) / den
+            if 0 < t < 1 and 0 < u < 1:
+                out.append((a[0] + t * dx, a[1] + t * dy))
+    return out
+
+
 def _nodes_and_edges(walls, tol):
     nodes: list[tuple[float, float]] = []
 
@@ -23,6 +41,8 @@ def _nodes_and_edges(walls, tol):
         return len(nodes) - 1
 
     raw = [(nid(w.start), nid(w.end)) for w in walls]
+    for p in crossings(walls):
+        nid(p)
     edges: set[tuple[int, int]] = set()
     for a, b in raw:
         if a == b:

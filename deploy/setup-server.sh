@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Lightsail Ubuntu 24.04에서 처음 한 번 실행: 코드 받기 → 파이썬 환경 → .env → systemd → Caddy(HTTPS)
-# 사용: bash setup-server.sh api-housetwin.13-238-79-150.sslip.io https://housetwin.pages.dev
+# 사용: bash setup-server.sh api-housetwin.54-116-67-76.sslip.io https://lg-housetwin.pages.dev
 set -euo pipefail
-API_DOMAIN="${1:?API 도메인 (예: api-housetwin.13-238-79-150.sslip.io)}"
-WEB_ORIGINS="${2:?웹 주소, 쉼표 구분 (예: https://housetwin.pages.dev)}"
-REPO="${REPO:-https://github.com/jiye-1111/lg-ax-builtin.git}"
-BRANCH="${BRANCH:-main}"
+API_DOMAIN="${1:?API 도메인 (예: api-housetwin.54-116-67-76.sslip.io)}"
+WEB_ORIGINS="${2:?웹 주소, 쉼표 구분 (예: https://lg-housetwin.pages.dev)}"
+# 팀 저장소는 비공개라 서버의 읽기 전용 deploy key(~/.ssh/id_ed25519)로 받는다 (docs/deploy.md)
+REPO="${REPO:-git@github.com:2Jaegon/LG_HouseTwin.git}"
+BRANCH="${BRANCH:-jaegon}"
 APP_DIR="${APP_DIR:-$HOME/apps/lg-ax-builtin}"
 APP_USER="$(whoami)"
 WEB_MAIN="${WEB_ORIGINS%%,*}"
@@ -26,9 +27,11 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 
 echo "== 2. 코드 받기 ($REPO, $BRANCH)"
-mkdir -p "$(dirname "$APP_DIR")"
+mkdir -p "$(dirname "$APP_DIR")" "$HOME/.ssh"
+grep -q '^github.com ' "$HOME/.ssh/known_hosts" 2>/dev/null || ssh-keyscan -t ed25519 github.com >> "$HOME/.ssh/known_hosts"
 if [ -d "$APP_DIR/.git" ]; then
-  git -C "$APP_DIR" fetch origin "$BRANCH" && git -C "$APP_DIR" checkout "$BRANCH" && git -C "$APP_DIR" pull --ff-only origin "$BRANCH"
+  git -C "$APP_DIR" remote set-url origin "$REPO"
+  git -C "$APP_DIR" fetch origin "$BRANCH" && git -C "$APP_DIR" checkout -B "$BRANCH" "origin/$BRANCH"
 else
   git clone -b "$BRANCH" "$REPO" "$APP_DIR"
 fi

@@ -1,7 +1,7 @@
 // 맞춤장 부재 배치와 3D 문 열림 근사 검사 (apps/web/js/cabinet.js). 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { layout, doorsOf, doorCheck, cabObstacles, STEP_DEG, OPEN_DEG } from "../../apps/web/js/cabinet.js";
+import { layout, doorsOf, doorCheck, cabObstacles, counterHoles, sinkBowl, STEP_DEG, OPEN_DEG } from "../../apps/web/js/cabinet.js";
 
 const fridgeCab = (parts = {}) => ({ kind: "fridge", mode: "new", outer_mm: { w: 958, h: 2269, d: 720 },
   parts: { side_l: 18, side_r: 18, back: 0, filler_l: 0, filler_r: 0, end_l: 0, end_r: 0, upper_h: 400, doors: 2, ...parts },
@@ -112,4 +112,52 @@ test("다른 장은 부재마다 걸림 대상이 되고, 손잡이는 따로 �
   const obs = cabObstacles(pl);
   assert.ok(obs.some((o) => /손잡이/.test(o.label)));
   assert.ok(obs.every((o) => o.poly.length === 4 && o.y1 > o.y0));
+});
+
+test("빌트인 설계안에 묶인 장: 상판·걸레받이는 장에서 빼고(연속 상판이 따로 그린다) 치수는 그대로", () => {
+  const cab = { ...dwCab({ kick_across: true }) };
+  const own = layout(cab);
+  assert.ok(own.parts.some((p) => p.role === "top") && own.parts.some((p) => p.role === "kick"));
+  const asm = layout({ ...cab, asm: { id: "asm1", counter: true, plinth: true } });
+  assert.ok(!asm.parts.some((p) => p.role === "top" || p.role === "kick"));
+  assert.deepEqual(asm.cavity, own.cavity); // 가전 자리는 그대로
+  const onlyTop = layout({ ...cab, asm: { id: "asm1", counter: true, plinth: false } });
+  assert.ok(onlyTop.parts.some((p) => p.role === "kick"));
+});
+// ---- 연속 상판 개구부 (사용자 제보 ②: 수전만 보이고 싱크볼은 구멍 없는 상판에 덮였다) ----
+const sinkCab = (w = 800) => ({ kind: "sink", outer_mm: { w, h: 910, d: 600 },
+  parts: { side_l: 18, side_r: 18, back: 0, filler_l: 0, filler_r: 0, end_l: 0, end_r: 0, counter: 30, toe_kick: 80, doors: 2, bowl: true },
+  asm: { counter: true, plinth: true } });
+const area = (ps) => ps.reduce((s, p) => s + (p.box[3] - p.box[0]) * (p.box[5] - p.box[2]), 0);
+
+test("싱크볼 자리: 볼 안쪽 테두리와 같은 크기, 상판 아래로 깊이가 있다", () => {
+  const L = layout(sinkCab());
+  const b = sinkBowl(sinkCab());
+  const bottom = part(L, "bowl_bottom").box;
+  assert.deepEqual([b.x0, b.z0, b.x1, b.z1], [bottom[0], bottom[2], bottom[3], bottom[5]]);
+  assert.ok(b.deep >= 150 && bottom[1] < 910 - 150, "볼 바닥이 상판 아래로 내려가야 한다");
+});
+
+test("연속 상판에 구멍을 내면 구멍 자리에는 판이 없고 나머지 면적은 그대로", () => {
+  const holes = [[-380, -210, 380, 230]];
+  const L = layout({ kind: "counter", outer_mm: { w: 3000, h: 30, d: 620 }, parts: { holes } });
+  assert.ok(L.parts.length >= 4 && L.parts.every((p) => p.role === "top"));
+  const H = [-380, 0, -210, 380, 30, 230];
+  for (const p of L.parts) assert.ok(!overlap(p.box, H), `${p.name}가 구멍을 덮는다`);
+  assert.equal(area(L.parts), 3000 * 620 - 760 * 440);
+  assert.equal(layout({ kind: "counter", outer_mm: { w: 3000, h: 30, d: 620 }, parts: {} }).parts.length, 1);
+});
+
+test("상판 구멍 자리: 싱크장의 볼과 공식 타공을 아는 인덕션장만, 상판 좌표(mm)로", () => {
+  // p_025와 같은 배치: 벽 x = 0, 정면 +x (yaw 0), 상판 가운데 z 2.788
+  const box = { center_xz: [0.365, 2.788], yaw_rad: 0, size_m: [3.384, 0.03, 0.62], base_m: 0.88 };
+  const sink = { center_xz: [0.355, 2.044], yaw_rad: 0, cab: sinkCab() };
+  const cook = { center_xz: [0.355, 4.08], yaw_rad: 0, cab: { kind: "cooktop_base", outer_mm: { w: 800, h: 910, d: 600 }, parts: { cutout_w: 560, cutout_d: 480 } } };
+  const unknown = { ...cook, cab: { ...cook.cab, parts: { cutout_w: 0, cutout_d: 0 } } };
+  const H = counterHoles(box, [sink, cook, unknown]);
+  assert.equal(H.length, 2);
+  const b = sinkBowl(sinkCab());
+  // 상판 x축 = 벽을 따라 (세계 -z), 상판 z축 = 정면 (세계 +x). 상판 가운데가 장 가운데보다 10 mm 앞
+  assert.deepEqual(H[0].map((v) => Math.round(v)), [744 + b.x0, b.z0 - 10, 744 + b.x1, b.z1 - 10].map(Math.round));
+  assert.deepEqual(H[1].map((v) => Math.round(v)), [-1292 - 280, -10 - 240, -1292 + 280, -10 + 240]);
 });

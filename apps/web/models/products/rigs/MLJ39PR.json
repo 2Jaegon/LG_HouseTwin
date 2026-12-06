@@ -1,0 +1,16 @@
+{
+ "sku": "MLJ39PR",
+ "package_id": "LG-ovens-20-web-20261203-r2",
+ "hinges": {
+  "OvenDoorHinge": {
+   "min_deg": 0,
+   "max_deg": 90
+  }
+ },
+ "tray": {
+  "node": "OvenTray",
+  "travel_m": 0.2,
+  "min_door_deg": 85
+ },
+ "evidence": "전달본 oven_motion·oven-controls.js: 사진 기반 미리보기. 공식 축·최대각·이동량은 null. 설치 판정에 쓰지 않는다"
+}
