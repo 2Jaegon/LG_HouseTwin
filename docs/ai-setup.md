@@ -9,7 +9,7 @@
 
 | 항목 | Claude Code | Codex | Cursor | Gemini CLI | Antigravity |
 |---|---|---|---|---|---|
-| 규칙 파일 | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` + `.cursor/rules/housetwin.mdc` | `GEMINI.md`(AGENTS.md를 불러옴) | `AGENTS.md`(2차 출처, 확인 못 함). 안 읽으면 첫 메시지로 읽으라고 한다 |
+| 규칙 파일 | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` + `.cursor/rules/housetwin.mdc` | `GEMINI.md`(AGENTS.md를 불러옴) | `AGENTS.md`(공식 개요 문서에 지원이라고 나옴). 안 읽으면 첫 메시지로 읽으라고 한다 |
 | ECC | 플러그인 (전부) | 기본 플러그인 | 어댑터 (일부) | 어댑터 (일부) | 어댑터 (실험) |
 | SKILL.md 스킬 (superpowers 등) | 됨 | 됨 | 됨 | 됨 | 됨 |
 | 슬래시 명령 (`/ecc:plan` 등) | 됨 | 스킬은 `$이름`으로 부름 | 확인 못 함 | 확인 못 함 | 확인 못 함 |
@@ -19,6 +19,9 @@
 | 맥락 정리 | `/compact` | `/compact` | 확인 못 함 | `/compress` | `/compact` (CLI 1.2.15+) |
 | MCP `lg-builtin` | `.mcp.json` 자동 | `.codex/config.toml` 자동 | 수동 등록 | 수동 등록 | 수동 등록 |
 | uv·pytest·pytest-xdist | 됨 | 됨 | 됨 | 됨 | 됨 (프로젝트 의존성이라 도구와 상관없음) |
+
+Gemini CLI 문서에는 2026-06-18부터 무료·Google One 사용자는 Antigravity CLI로 바뀌었다고 적혀 있다. 무료로 쓰면 Antigravity 열을 본다.
+병렬·서브에이전트를 도구별로 쓰는 법은 [workflow.md](workflow.md) 9장.
 
 Claude Code에서만 온전히 되는 것은 **훅과 슬래시 명령**이다. 다른 도구에서는 이렇게 대신한다.
 - 스킬은 SKILL.md 형식이라 어느 도구든 설치하면 쓴다. 자동으로 안 잡히면 "superpowers의 test-driven-development 스킬대로 해"처럼 이름으로 부른다.

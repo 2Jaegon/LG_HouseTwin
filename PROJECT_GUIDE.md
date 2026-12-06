@@ -10,7 +10,7 @@ Claude Code, Codex, Cursor, Gemini CLI, Copilot 등 어떤 AI 도구로 이 폴�
 ## 0. 이어받으면 먼저
 
 1. **설치**: [docs/ai-setup.md](docs/ai-setup.md) 순서대로 ECC → 스킬 묶음(find-skills, superpowers, karpathy, matt pocock) → graphify → claude-mem을 깔고 "확인"까지 통과시킨다. 도구별(Claude Code, Codex, Cursor, Gemini CLI, Antigravity)로 되는 것과 대신하는 방법이 표로 있다.
-2. **작업 방식**: [docs/workflow.md](docs/workflow.md). 기본은 ECC 스킬(계획 blueprint, 구현 tdd-workflow, 검증 verification-loop, 맥락 정리 strategic-compact, 위험 명령 gateguard)이고, 워크트리로 자리 잡기 → 관련 테스트만 병렬로 → graphify로 코드 찾기 → 끝낼 때 `uv run pytest --all` → PR 머지 → STATUS.md 고치기 순서다.
+2. **작업 방식**: [docs/workflow.md](docs/workflow.md). 기본은 ECC 스킬(계획 blueprint, 구현 tdd-workflow, 검증 verification-loop, 맥락 정리 strategic-compact, 위험 명령 gateguard)이고, 워크트리로 자리 잡기 → 서로 안 겹치는 일은 서브에이전트·워크트리로 동시에 → 관련 테스트만 병렬로 → graphify로 코드 찾기 → 끝낼 때 `uv run pytest --all` → PR 머지 → STATUS.md 고치기 순서다.
 3. **지금 상황**: [docs/STATUS.md](docs/STATUS.md).
 
 ## 1. 무엇을 만드나
