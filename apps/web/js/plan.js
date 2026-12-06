@@ -4,6 +4,7 @@ import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
 
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
+const CHAR_EM = 0.6;     // 벽 이름표 글자 하나 폭 (글자 크기 배)
 const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
 
 export function planView(svg, room, opts = {}) {
@@ -12,6 +13,8 @@ export function planView(svg, room, opts = {}) {
   const minY = Math.min(...pts.map((p) => p[1])), maxY = Math.max(...pts.map((p) => p[1]));
   const pad = 0.5;
   svg.setAttribute("viewBox", `${minX - pad} ${minY - pad} ${maxX - minX + 2 * pad} ${maxY - minY + 2 * pad}`);
+  // 페이지 글자 간격(px)을 물려받으면 m 단위 SVG에서는 글자 하나 폭만큼이 돼 글자가 겹쳐 깨진다
+  svg.style.letterSpacing = "0";
   const k = (maxX - minX + 2 * pad) / 600; // 화면 1px ≈ k m
   const sw = (px) => px * k;
   const wallLen = (w) => (w.measured?.length_m ?? w.scanned.length_m);
@@ -42,13 +45,8 @@ export function planView(svg, room, opts = {}) {
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
     html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${w.start[0]}" y1="${w.start[1]}" x2="${w.end[0]}" y2="${w.end[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;cursor:pointer"/>`;
-    const mx = (w.start[0] + w.end[0]) / 2, my = (w.start[1] + w.end[1]) / 2;
-    const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
-    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-    let nx = -dy / L, ny = dx / L;
-    if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
-    html += `<text x="${mx + nx * sw(22)}" y="${my + ny * sw(22)}" text-anchor="middle" dominant-baseline="middle" style="font-size:${sw(11)}px">${w.wall_id} ${wallLen(w).toFixed(3)}m</text>`;
   }
+  html += wallLabels(room.walls, sw, (minX + maxX) / 2, (minY + maxY) / 2, wallLen);
   const walls = Object.fromEntries(room.walls.map((w) => [w.wall_id, w]));
   for (const o of room.openings) {
     const w = walls[o.wall_id];
@@ -61,12 +59,8 @@ export function planView(svg, room, opts = {}) {
     html += `<line class="${o.type === "window" ? "window" : "door"}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke-width:${thick}px"/>`;
     if (o.type === "window") { // 창: 벽 두께만큼 비우고 가운데 유리 선
       html += `<line class="glass" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`;
-    } else { // 문: 방 안쪽으로 열린 문짝과 열리는 호
-      let nx = -dy / L, ny = dx / L;
-      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-      if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
-      const tip = [p1[0] + nx * o.width_m, p1[1] + ny * o.width_m], sweep = nx * dy - ny * dx > 0 ? 1 : 0;
-      html += `<path class="swing" d="M ${p1[0]} ${p1[1]} L ${tip[0]} ${tip[1]} A ${o.width_m} ${o.width_m} 0 0 ${sweep} ${p2[0]} ${p2[1]}"/>`;
+    } else if (o.type === "door" || o.hinge) { // 문: 문짝과 열리는 호. 트인 곳(문짝 없음)은 호가 없다
+      html += swingPath(o, p1, p2, dx / L, dy / L, (minX + maxX) / 2, (minY + maxY) / 2);
     }
   }
   for (const p of opts.placements || []) html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id));
@@ -96,6 +90,38 @@ export function planView(svg, room, opts = {}) {
     return [snap(p.x), snap(p.y)];
   };
   return { toWorld, sw };
+}
+
+/** 문짝 호. 도면에서 읽은 문(hinge·swing)은 그 경첩 끝에서 그 쪽으로(벽 start→end를 따라 서서 left·right),
+ *  스캔한 문은 문 시작 쪽이 경첩이고 집 가운데 쪽으로 연다 */
+function swingPath(o, p1, p2, ux, uy, cx, cy) {
+  const drawn = o.hinge === "start" || o.hinge === "end";
+  const [h, far] = drawn && o.hinge === "end" ? [p2, p1] : [p1, p2];
+  let nx = -uy, ny = ux; // 벽 왼쪽
+  if (drawn && o.swing) { if (o.swing === "right") { nx = -nx; ny = -ny; } }
+  else if ((h[0] + nx - cx) ** 2 + (h[1] + ny - cy) ** 2 > (h[0] - cx) ** 2 + (h[1] - cy) ** 2) { nx = -nx; ny = -ny; }
+  const r = o.width_m, tip = [h[0] + nx * r, h[1] + ny * r];
+  const sweep = nx * (far[1] - h[1]) - ny * (far[0] - h[0]) > 0 ? 1 : 0;
+  return `<path class="swing" d="M ${h[0]} ${h[1]} L ${tip[0]} ${tip[1]} A ${r} ${r} 0 0 ${sweep} ${far[0]} ${far[1]}"/>`;
+}
+
+/** 벽 이름표: 벽 바깥쪽(집 가운데 반대)에. 긴 벽부터 놓고, 이미 놓은 이름표와 겹치는 것은 뺀다
+ *  (짧은 벽·가까운 나란한 벽 이름표가 겹쳐 읽을 수 없었다. 뺀 벽도 눌러 고르면 길이가 보인다) */
+function wallLabels(walls, sw, cx, cy, wallLen) {
+  const placed = [], f = sw(11);
+  let out = "";
+  for (const w of [...walls].sort((a, b) => wallLen(b) - wallLen(a))) {
+    const mx = (w.start[0] + w.end[0]) / 2, my = (w.start[1] + w.end[1]) / 2;
+    const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+    let nx = -dy / L, ny = dx / L;
+    if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; }
+    const text = `${w.wall_id} ${wallLen(w).toFixed(3)}m`;
+    const box = { x: mx + nx * sw(22), y: my + ny * sw(22), w: text.length * CHAR_EM * f, h: f };
+    if (placed.some((b) => Math.abs(b.x - box.x) < (b.w + box.w) / 2 && Math.abs(b.y - box.y) < (b.h + box.h) / 2)) continue;
+    placed.push(box);
+    out += `<text x="${box.x}" y="${box.y}" text-anchor="middle" dominant-baseline="middle" style="font-size:${f}px">${text}</text>`;
+  }
+  return out;
 }
 
 // 배치 제품 사각형 (yaw = 정면 방향, 폭 축 = yaw - 90°). 정면 쪽 변에 굵은 선
