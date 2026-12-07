@@ -53,23 +53,27 @@ def _evaluate_base(contracts,group,site,table):
         mount=combo.get('mounting',{});installed=mount.get('installed_height_mm')
         if not mount.get('offset_m') or installed is None:add('assembly_transform','unknown','정확한 키트 조립 치수·기준점·설치 완료 높이 미확인. 직렬 배치는 미리보기',combo.get('source'))
     width=sum(d['width'] for d in dims) if mode=='parallel' else max(d['width'] for d in dims)
-    height=installed if installed is not None else sum(d['height'] for d in dims) if mode=='stacked' else max(d['height'] for d in dims)
+    # Unknown kit interfaces may change feet/mounting datums. The sum is display information only.
+    height=installed if installed is not None else dims[0]['height'] if mode=='stacked' else max(d['height'] for d in dims)
     depth=max(d['depth'] for d in dims);lowerbound=mode=='stacked' and installed is None
     for axis,limit in [('width',width),('height',height),('depth',depth)]:
         row=site.get('space',{}).get(axis,{});value=row.get('value_mm');status='unknown'
-        if finite(value) and measured(row):status='no_fit' if value<limit else 'pass'
-        add('closed_'+axis,status,'공식 닫힌 외형을 이용한 '+('하한 검사; 설치 완료 높이 아님' if axis=='height' and lowerbound else '최소 외형 검사; 설치 여유 별도'),[c['sources']['product'] for c in contracts],actual=row,minimum_mm=limit,unit='mm',datum='유효 공간의 가장 좁은 지점')
+        assembly_unknown=axis=='height' and lowerbound
+        if finite(value) and measured(row):status='no_fit' if value<limit else 'unknown' if assembly_unknown else 'pass'
+        add('closed_'+axis,status,'공식 닫힌 외형을 이용한 '+('아래 세탁기 자체의 필요 공간 검사. 직렬 설치 완료 높이는 미확인이며 두 단품 높이의 합으로 판정하지 않음' if assembly_unknown else '최소 외형 검사; 설치 여유 별도'),[c['sources']['product'] for c in contracts],actual=row,minimum_mm=limit,unit='mm',datum='유효 공간의 가장 좁은 지점',assembly_height_unverified=assembly_unknown,body_nominal_height_sum_mm_display_only=sum(d['height'] for d in dims) if assembly_unknown else None)
     if mode=='stacked':
         add('installed_height','unknown' if installed is None else 'pass','조합별 설치 완료 높이와 상부 여유를 별도 확인',combo.get('source'),installed_height_mm=installed)
     if mode=='parallel':add('parallel_gaps','unknown','중앙·양옆 간격, 수도 위치와 양쪽 문 동시 개방을 해당 모델 설명서로 확인')
     for c in contracts:
         installation=c.get('installation',{});profile=installation.get('profiles',{}).get('stacked' if mode=='stacked' else 'standalone');product_site=site.get('products',{}).get(c['sku'],{})
-        if profile and installation.get('manual',{}).get('exact_support_current_link_verified'):
+        if profile and installation.get('manual',{}).get('exact_support_current_link_verified') and isinstance(profile.get('wall_clearance_mm'),dict):
             for side,limit in profile['wall_clearance_mm'].items():
                 if limit is None:continue
                 row=product_site.get('wall_clearance',{}).get(side,{});value=row.get('value_mm');status='unknown'
                 if measured(row) and finite(value):status='no_fit' if value<limit else 'pass'
                 add(c['sku']+'.wall.'+side,status,'공식 설명서의 벽 이격. 제품 간 중앙 간격에 복사하지 않음',profile['source'],actual=row,minimum_mm=limit,unit='mm',datum=profile['source']['datum'])
+        elif profile and profile.get('wall_clearance_mm') is None:
+            add(c['sku']+'.wall_clearance_requirements','unknown','해당 설치 방식의 공식 이격 조건을 확인해야 합니다. 단독 또는 타 모델의 값을 복사하지 않습니다.',profile.get('source'),minimum_mm=None,unit='mm',datum='해당 배치 방식의 제품 각 면과 장애물 사이')
         power=product_site.get('power',{});electrical=installation.get('electrical',{})
         if measured(power) and electrical:
             required={'voltage_v':electrical['voltage_v'],'grounded':True,'dedicated_outlet':True}
@@ -121,7 +125,7 @@ def evaluate(contracts,group,site,table):
         if not c:continue
         row=c.get('actual',{});fresh=not group.get('poses') or row.get('pose_signature')==group_signature
         if observed(row) and fresh and finite(row.get('value_mm')):
-            c['status']='no_fit' if row['value_mm']<c['minimum_mm'] else 'pass'
+            c['status']='no_fit' if row['value_mm']<c['minimum_mm'] else 'unknown' if c.get('assembly_height_unverified') else 'pass'
         elif group.get('poses'):
             c.update(status='unknown',reason=c['reason']+' · 현재 배치에 대응한 실측 위치·입력 근거를 다시 확인하세요.',revalidation_required=True)
     all_checks=decorate_checks(list(checks.values()));status=reduce_status(all_checks)

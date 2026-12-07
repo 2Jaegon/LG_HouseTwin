@@ -1,0 +1,68 @@
+{
+  "sku": "FX23GNGR",
+  "source_glb_sha256": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "18e0585bcfbd7aff532d71d012059c6232f729d201f80cc48ac2ca22f7f94711",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "67202df59c1d96429259ac745120b2c2b844c242b266384195b124f44676ef38",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "3a4b2e90196cffa86fe53ef13ceb39f4af54015d9945439f881a791de55020b8",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "12b2d2c8cad8cf8817f87b91f2ee6acd93ffe794b75eb67927993785effce64d",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "a15f4f36868131b436feb33a947e572913a062da2addd23e96a17d3c96419a0f",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "a04fe56fdfd5731529155847e9a672bb1d4158b9a2854ca5a182250609c88826",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "5c3d4b7351624372220004f5d2acefa3e427d9716b96b7fbe1d4e2687b34b48d",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "137e9ec23a1743874e83150cb7a19e0d6fccc66e4e20e60073bc45b968fa9f72",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

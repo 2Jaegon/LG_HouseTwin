@@ -1,0 +1,24 @@
+{
+  "set_sku": "KX23GNRENER.AKOR2",
+  "source": {
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx23gnrener",
+    "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx23gnrener",
+    "file": "docs/laundry/expansion-60/remaining-review/KX23GNRENER-product.html",
+    "sha256": "b10f76ae3542b11f1a13905ebd7f6ff3c2430d8744899732ece014a581931350",
+    "checked_at": "2026-12-07"
+  },
+  "exact_component_strings": [
+    "FX23GNGR (LG 트롬 오브제컬렉션 세탁기)",
+    "RD20ENER (LG 트롬 오브제컬렉션 건조기)",
+    "WMKITE (스태킹키트)"
+  ],
+  "lower": "FX23GNGR",
+  "upper": "RD20ENER",
+  "documented_kit": "WMKITE",
+  "physical_compatibility": "confirmed",
+  "bluetooth": "unverified",
+  "kit_stock_assumed": false,
+  "purchase_offer_added": false,
+  "actual_kit_transform_verified": false,
+  "white_FX23WNAR_cross_pair_inferred": false
+}

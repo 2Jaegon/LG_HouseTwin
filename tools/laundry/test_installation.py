@@ -14,7 +14,9 @@ class Tests(unittest.TestCase):
         for mm,status in [(699.9,'no_fit'),(700,'pass'),(700.1,'pass')]:
             r=evaluate([C['FX25GAR']],{'mode':'standalone'},{'space':{'width':{'value_mm':mm,'source':'measured'}}},T);self.assertEqual(next(c for c in r['site']['checks'] if c['id']=='closed_width')['status'],status);self.assertNotEqual(r['site']['status'],'fit')
     def test_no_mount_no_install_height(self):
-        r=evaluate([C['FX25GAR'],C['RD20ENER']],{'mode':'stacked','kit':'WMKITG'},{'space':{'height':{'value_mm':1950,'source':'measured'}}},T);self.assertEqual(r['site']['status'],'no_fit');self.assertIn('assembly_transform',str(r));self.assertIsNone(r['installed_height_mm'])
+        for height in [1950,1980,2500]:
+            r=evaluate([C['FX25GAR'],C['RD20ENER']],{'mode':'stacked','kit':'WMKITG'},{'space':{'height':{'value_mm':height,'source':'measured'}}},T);self.assertEqual(r['site']['status'],'unknown');self.assertIn('assembly_transform',str(r));self.assertIsNone(r['installed_height_mm'])
+        r=evaluate([C['FX25GAR'],C['RD20ENER']],{'mode':'stacked','kit':'WMKITG'},{'space':{'height':{'value_mm':900,'source':'measured'}}},T);self.assertEqual(r['site']['status'],'no_fit')
     def test_estimated_services_never_pass(self):
         r=evaluate([C['FX25GAR']],{'mode':'standalone'},{'connections':{'power':{'verified':True,'source':'estimated'}}},T);self.assertEqual(next(c for c in r['site']['checks'] if c['id']=='FX25GAR.power.connection')['status'],'unknown')
     def test_mid_sweep_unknown(self):

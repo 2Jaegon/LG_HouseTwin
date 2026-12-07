@@ -3,10 +3,13 @@ import json,copy
 from pathlib import Path
 from expansion_r6 import ROOT,MODELS,QA,SKUS,GROUPS,dump,digest
 REVISION='r6-batch01'
+PLAN_CATEGORY='dryers'
 
 def validate(sku,assessment,editor):
     assert assessment['reviewed_final_images'] is True, 'Final images require explicit review'
-    template=next(x for x in json.loads((ROOT/'docs/laundry/visual-review.json').read_text(encoding='utf-8')) if x['sku']=='RD20ENER')
+    contract=json.loads((MODELS/sku/'metadata/contract.json').read_text(encoding='utf-8'))
+    template_sku='FX25GAR' if contract['category']=='washer' else 'RD20ENER'
+    template=next(x for x in json.loads((ROOT/'docs/laundry/visual-review.json').read_text(encoding='utf-8')) if x['sku']==template_sku)
     scored={}
     for state in ['closed','open']:
         domains=[]
@@ -58,7 +61,7 @@ def main():
         dump(p,c)
         if sku not in registry['release_approved']:registry['release_approved'].append(sku)
         registry['review_skus']=[s for s in registry['review_skus'] if s!=sku]
-        row=next(r for r in plan['selected']['dryers'] if r['sku']==sku)
+        row=next(r for r in plan['selected'][PLAN_CATEGORY] if r['sku']==sku)
         row.update(asset_exists=True,appearance_approved=True,geometry_group=GROUPS[sku],modeling_status='r6_appearance_editor_pass_installation_pending',built_in_r6=True,physical_installation_approved=False)
         # Exact personal-order evidence remains independent of installation and other SKU states.
         commerce['records'][sku]={'sku':sku,'full_sales_code':c['full_sales_code'],'state':'orderable' if row['personal_orderable'] else 'needs_confirmation',

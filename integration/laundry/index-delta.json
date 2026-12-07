@@ -440,6 +440,50 @@
         "physical_collision_eligible": false,
         "rim_radius_m": 0.3
       }
+    },
+    "FX23GNGR": {
+      "file": "lg-laundry/FX23GNGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FX25",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official open photo05 and side09; approximate visualization posture, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FX23WNAR": {
+      "file": "lg-laundry/FX23WNAR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FX25",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official open photo05 and side09; approximate visualization posture, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
     }
   }
 }

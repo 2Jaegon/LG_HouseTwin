@@ -34,6 +34,7 @@ def details(sku,contract):
 
 pipeline.QA=QA;pipeline.SKUS=SKUS;pipeline.PALETTES=PALETTES;pipeline.GROUPS=GROUPS
 pipeline.VARIANT_TAG='batch02';pipeline.VARIANT_DETAIL_HOOK=details
+pipeline.GEOMETRY_ACCOUNTING={'new_unique_shapes':1,'reused_existing_shapes':2,'derived_steam_geometry':'LD-RD25-Steam-824-r6'}
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['export']
     if args[0]=='export':pipeline.export(args[1:] or SKUS)

@@ -71,7 +71,7 @@ def export(skus=None):
             suffix='-'+tag+'-variants.blend' if tag else ('-variants.blend' if gid.endswith('-r6') else '-r6-variants.blend')
             dest=MODELS/'groups'/gid/'source'/(gid+suffix);bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(dest));saved.add(gid)
         web=MODELS/sku/'web';web.mkdir(parents=True,exist_ok=True)
-        for kind,angle in [('interactive',0),('closed',0),('open',120)]:
+        for kind,angle in [('interactive',0),('closed',0),('open',c['motion']['preview']['angle_deg'])]:
             bpy.context.scene.frame_set(1);door.rotation_euler.z=-math.radians(angle);bpy.context.view_layer.update()
             path=web/(sku+'-'+kind+'.glb')
             bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_yup=True,export_animations=kind=='interactive',export_animation_mode='NLA_TRACKS',export_apply=True,export_extras=True)
@@ -80,19 +80,22 @@ def export(skus=None):
     dest=QA/'exports.json'
     old=json.loads(dest.read_text(encoding='utf-8'))['exports'] if dest.exists() else []
     rows=[r for r in old if r['sku'] not in (skus or SKUS)]+rows
-    dump(dest,{'source_blend_sha256':before,'source_unchanged':True,'shared_existing_geometry':GROUP,'new_unique_shapes':1,'derived_steam_geometry':'LD-RD20-Steam-824-r6','exports':rows,'appearance_approved':False})
+    accounting=globals().get('GEOMETRY_ACCOUNTING',{'new_unique_shapes':1,'reused_existing_shapes':1,'derived_steam_geometry':'LD-RD20-Steam-824-r6'})
+    dump(dest,{'source_blend_sha256':before,'source_unchanged':True,'shared_existing_geometry':GROUP,'used_geometry_groups':sorted(set(GROUPS.values())),**accounting,'exports':rows,'appearance_approved':False})
 
 def render(sku):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    contract=json.loads((MODELS/sku/'metadata/contract.json').read_text(encoding='utf-8'))
+    dims=contract['outer_dimensions_mm'];open_angle=contract['motion']['preview']['angle_deg']
     path=MODELS/sku/'web'/(sku+'-interactive.glb');bpy.ops.import_scene.gltf(filepath=str(path))
     scene=bpy.context.scene;door=bpy.data.objects['DoorHinge'];door.animation_data_clear();door.rotation_mode='XYZ';door.rotation_euler=(0,0,0)
-    bb=bounds(list(scene.objects));assert max(abs(a-b) for a,b in zip(bb['size'],[.7,.824,.99]))<.001
+    bb=bounds(list(scene.objects));assert max(abs(a-b) for a,b in zip(bb['size'],[dims[k]/1000 for k in ['width','depth','height']]))<.001
     scene.world=bpy.data.worlds.new('R6 neutral studio');scene.world.use_nodes=True
     wn=scene.world.node_tree.nodes;wl=scene.world.node_tree.links;wn['Background'].inputs['Color'].default_value=(.8,.8,.8,1)
     lp=wn.new('ShaderNodeLightPath');mix=wn.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(.18,.18,.18,1);mix.inputs[2].default_value=(.95,.95,.95,1)
     wl.new(lp.outputs['Is Glossy Ray'],mix.inputs[0]);wl.new(mix.outputs['Color'],wn['Background'].inputs['Strength'])
     scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
-    scene.render.threads_mode='FIXED';scene.render.threads=12
+    scene.render.threads_mode='FIXED';scene.render.threads=globals().get('RENDER_THREADS',12)
     scene.render.resolution_x=880;scene.render.resolution_y=1000;scene.render.resolution_percentage=100
     scene.render.film_transparent=True;scene.render.image_settings.color_mode='RGBA';scene.view_settings.view_transform='AgX'
     bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO'
@@ -102,11 +105,11 @@ def render(sku):
     views=[('closed-front',(0,-3.5,.80),(0,-.05,.50),1.10,0),
            ('closed-threequarter',(1.1,-3.5,.92),(0,-.05,.50),1.10,0),
            ('closed-side',(3.5,0,.73),(0,-.05,.50),1.10,0),
-           ('mid-threequarter',(1.5,-3.5,1.0),(-.075,-.05,.50),1.25,60),
-           ('open-front',(-.075,-3.5,.80),(-.075,-.05,.50),1.25,120),
-           ('open-threequarter',(1.6,-3.5,1.0),(-.075,-.05,.50),1.25,120),
+           ('mid-threequarter',(1.5,-3.5,1.0),(-.075,-.05,.50),1.25,open_angle/2),
+           ('open-front',(-.075,-3.5,.80),(-.075,-.05,.50),1.25,open_angle),
+           ('open-threequarter',(1.6,-3.5,1.0),(-.075,-.05,.50),1.25,open_angle),
            ('control-detail',(0,-3,.96),(0,-.362,.91),.43,0),
-           ('drum-detail',(0,-3,.75),(0,-.10,.55),.61,120)]
+           ('drum-detail',(0,-3,.75),(0,-.10,.55),.61,open_angle)]
     if os.environ.get('LAUNDRY_RENDER_DRAFT')=='1':views=[v for v in views if v[0] in ['closed-front','open-front']]
     controls_only=os.environ.get('LAUNDRY_RENDER_CONTROL_ONLY')=='1'
     if controls_only:views=[v for v in views if v[0]=='control-detail']

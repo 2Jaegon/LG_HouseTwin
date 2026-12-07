@@ -1,0 +1,60 @@
+{
+  "sku": "FX23GNGR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/01.jpg",
+      "sha256": "3a0db7268396e063ffbb1b05c8dd9a6a756f9e95ee43ceae87b0551aa2c9fb29"
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/qa/closed-front.png",
+      "sha256": "18e0585bcfbd7aff532d71d012059c6232f729d201f80cc48ac2ca22f7f94711"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/03.jpg",
+      "sha256": "c4327f0c087ffe742e025c66f70db1ed19ea7b961e318a1a473bf94462b0354f"
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/qa/closed-threequarter.png",
+      "sha256": "67202df59c1d96429259ac745120b2c2b844c242b266384195b124f44676ef38"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/08.jpg",
+      "sha256": "019bc21caaea3345f1ad57e6422b095e88638b599c00d70858193e3a4c13e5d3"
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/qa/closed-side.png",
+      "sha256": "3a4b2e90196cffa86fe53ef13ceb39f4af54015d9945439f881a791de55020b8"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/05.jpg",
+      "sha256": "693e7ecf6a6f62cc20582747bd6c1a01c43026053d27d3d0d6c4f043cd5d825b"
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/qa/open-front.png",
+      "sha256": "a15f4f36868131b436feb33a947e572913a062da2addd23e96a17d3c96419a0f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/12.jpg",
+      "sha256": "f4f30b22fd67a9591e2e1ce2819975b8a2ce03bf546717cf8dc2c5554631d2ea"
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/qa/control-detail.png",
+      "sha256": "5c3d4b7351624372220004f5d2acefa3e427d9716b96b7fbe1d4e2687b34b48d"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/05.jpg",
+      "sha256": "693e7ecf6a6f62cc20582747bd6c1a01c43026053d27d3d0d6c4f043cd5d825b"
+    },
+    {
+      "file": "models/lg/laundry/FX23GNGR/qa/drum-detail.png",
+      "sha256": "137e9ec23a1743874e83150cb7a19e0d6fccc66e4e20e60073bc45b968fa9f72"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "a5f48fbad828c65dbd48ed701d79cdce89e0ef0089caf2f3e31ac37f9797a5b6",
+    "interactive": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+    "open": "59712d03c0366469722a2e0cb58146d0ac297ff09661b2c0b22c3b625b093a0b"
+  },
+  "scored": false
+}

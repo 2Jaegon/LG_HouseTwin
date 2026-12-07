@@ -3,7 +3,7 @@
   "source_unchanged": true,
   "shared_existing_geometry": "LD-RD20ENER-824",
   "new_unique_shapes": 1,
-  "derived_steam_geometry": "LD-RD20-Steam-824-r6",
+  "derived_steam_geometry": "LD-RD25-Steam-824-r6",
   "exports": [
     {
       "sku": "RD25VSR",
@@ -237,5 +237,12 @@
       "bytes": 2121044
     }
   ],
-  "appearance_approved": false
+  "appearance_approved": false,
+  "used_geometry_groups": [
+    "LD-RD20ENER-824",
+    "LD-RD20-Steam-824-r6",
+    "LD-RD25-Steam-824-r6"
+  ],
+  "reused_existing_shapes": 2,
+  "stage": "export receipt; descriptive family correction only, all asset hashes unchanged"
 }

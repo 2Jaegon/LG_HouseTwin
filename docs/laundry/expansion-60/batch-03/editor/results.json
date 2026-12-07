@@ -1,0 +1,383 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "FX23GNGR",
+      "project_id": "local-laundry-r6-fx23gngr",
+      "asset_sha256": {
+        "interactive": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+        "closed": "a5f48fbad828c65dbd48ed701d79cdce89e0ef0089caf2f3e31ac37f9797a5b6",
+        "open": "59712d03c0366469722a2e0cb58146d0ac297ff09661b2c0b22c3b625b093a0b"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "FX23GNGR",
+          "finish_colors": [
+            "#263b33"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_039"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX23GNGR",
+          "size_m": [
+            0.7001999616622925,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.35009998083114624,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.35009998083114624,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 107,
+          "triangles": 89073,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "FX23 cosmetic side press",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_039",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7001999616622924,
+                0.9900000691413879,
+                0.8300000131130219
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "FX23GNGR",
+          "finish_colors": [
+            "#263b33"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_039"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX23GNGR",
+          "size_m": [
+            0.7001999616622925,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.35009998083114624,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.35009998083114624,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 107,
+          "triangles": 89073,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "FX23 cosmetic side press",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_039",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9065209074127683,
+                0.9900000691413879,
+                1.3361067299600002
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": true,
+      "documented_kit": "WMKITE",
+      "compatible_but_height_insufficient_verified": true,
+      "site_status": "no_fit",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FX23WNAR",
+      "project_id": "local-laundry-r6-fx23wnar",
+      "asset_sha256": {
+        "interactive": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d",
+        "closed": "e38ce3fd40c605606ce731b791fae8c247ce78a00e740f305736db6b15b131c8",
+        "open": "1bff5ec40cc084814a255dd3f5a16375ad85b46149803db85bab0acd3065cf16"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "FX23WNAR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_041"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX23WNAR",
+          "size_m": [
+            0.7001999616622925,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.35009998083114624,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.35009998083114624,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 107,
+          "triangles": 89073,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "FX23 cosmetic side press",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_041",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7001999616622924,
+                0.9900000691413879,
+                0.8300000131130219
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "FX23WNAR",
+          "finish_colors": [
+            "#efefeb"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_041"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "FX23WNAR",
+          "size_m": [
+            0.7001999616622925,
+            0.9900000691413879,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.35009998083114624,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.35009998083114624,
+            0.9900000691413879,
+            0.41499999165534973
+          ],
+          "meshes": 107,
+          "triangles": 89073,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Deep black door shell",
+            "Low glare control glass",
+            "finish",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "Edge nickel",
+            "black",
+            "steel",
+            "Recessed warm polymer",
+            "Satin stainless",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "FX23 cosmetic side press",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_041",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9065209074127683,
+                0.9900000691413879,
+                1.3361067299600002
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approval": false
+}

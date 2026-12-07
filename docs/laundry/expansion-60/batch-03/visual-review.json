@@ -1,0 +1,1088 @@
+[
+  {
+    "sku": "FX23GNGR",
+    "revision": "r6-batch03",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이830mm 외곽, 문과 후면 덮개의 분리를 유지한다. 국부 후면 형상은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU 사진의 왼쪽 세제함·중앙 원형 LCD·오른쪽 터치 표시·전면 문 위치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 1,
+              "reason": "원형 다이얼 내부 표준/온도 LCD와 외곽을 표현한다. 글자 두께·반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "오른쪽5개 터치 표시·범례와 전원/시작 표시를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU 사진을 바탕으로 녹색/화이트를 나눴으나 조명·화이트밸런스·실제 도장 색을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "녹색 SKU의 어두운 측판/상판과 화이트 SKU의 흰 측판/상판을 각각 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "녹색 모델의 어두운 문 안쪽과 화이트 모델의 회색 문 안쪽을 정확 SKU 열린 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "115도는 사진에 대응한 시각화 자세이다. 공식 최대각·실제 피벗이 미확인이므로 부분점수이며 설치 근거로 쓰지 않는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "녹색/화이트 도장, 안쪽 몰딩, 고무, 래치 금속, 타공 드럼 재질을 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-details.jpg",
+                "models/lg/laundry/FX23GNGR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FX23GNGR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/01.jpg",
+          "sha256": "3a0db7268396e063ffbb1b05c8dd9a6a756f9e95ee43ceae87b0551aa2c9fb29"
+        },
+        {
+          "file": "models/lg/laundry/FX23GNGR/qa/closed-front.png",
+          "sha256": "18e0585bcfbd7aff532d71d012059c6232f729d201f80cc48ac2ca22f7f94711"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/03.jpg",
+          "sha256": "c4327f0c087ffe742e025c66f70db1ed19ea7b961e318a1a473bf94462b0354f"
+        },
+        {
+          "file": "models/lg/laundry/FX23GNGR/qa/closed-threequarter.png",
+          "sha256": "67202df59c1d96429259ac745120b2c2b844c242b266384195b124f44676ef38"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/08.jpg",
+          "sha256": "019bc21caaea3345f1ad57e6422b095e88638b599c00d70858193e3a4c13e5d3"
+        },
+        {
+          "file": "models/lg/laundry/FX23GNGR/qa/closed-side.png",
+          "sha256": "3a4b2e90196cffa86fe53ef13ceb39f4af54015d9945439f881a791de55020b8"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/05.jpg",
+          "sha256": "693e7ecf6a6f62cc20582747bd6c1a01c43026053d27d3d0d6c4f043cd5d825b"
+        },
+        {
+          "file": "models/lg/laundry/FX23GNGR/qa/open-front.png",
+          "sha256": "a15f4f36868131b436feb33a947e572913a062da2addd23e96a17d3c96419a0f"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/12.jpg",
+          "sha256": "f4f30b22fd67a9591e2e1ce2819975b8a2ce03bf546717cf8dc2c5554631d2ea"
+        },
+        {
+          "file": "models/lg/laundry/FX23GNGR/qa/control-detail.png",
+          "sha256": "5c3d4b7351624372220004f5d2acefa3e427d9716b96b7fbe1d4e2687b34b48d"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/gallery/05.jpg",
+          "sha256": "693e7ecf6a6f62cc20582747bd6c1a01c43026053d27d3d0d6c4f043cd5d825b"
+        },
+        {
+          "file": "models/lg/laundry/FX23GNGR/qa/drum-detail.png",
+          "sha256": "137e9ec23a1743874e83150cb7a19e0d6fccc66e4e20e60073bc45b968fa9f72"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-03/visual/FX23GNGR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "a5f48fbad828c65dbd48ed701d79cdce89e0ef0089caf2f3e31ac37f9797a5b6",
+        "interactive": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+        "open": "59712d03c0366469722a2e0cb58146d0ac297ff09661b2c0b22c3b625b093a0b"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개 단순화",
+      "힌지 브라켓·문 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "열림 사선에서 문 끝 일부는 프레임 밖이며 정면 열림 렌더에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "FX23WNAR",
+    "revision": "r6-batch03",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이830mm 외곽, 문과 후면 덮개의 분리를 유지한다. 국부 후면 형상은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU 사진의 왼쪽 세제함·중앙 원형 LCD·오른쪽 터치 표시·전면 문 위치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 1,
+              "reason": "원형 다이얼 내부 표준/온도 LCD와 외곽을 표현한다. 글자 두께·반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "오른쪽5개 터치 표시·범례와 전원/시작 표시를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU 사진을 바탕으로 녹색/화이트를 나눴으나 조명·화이트밸런스·실제 도장 색을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "녹색 SKU의 어두운 측판/상판과 화이트 SKU의 흰 측판/상판을 각각 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "녹색 모델의 어두운 문 안쪽과 화이트 모델의 회색 문 안쪽을 정확 SKU 열린 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "115도는 사진에 대응한 시각화 자세이다. 공식 최대각·실제 피벗이 미확인이므로 부분점수이며 설치 근거로 쓰지 않는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "녹색/화이트 도장, 안쪽 몰딩, 고무, 래치 금속, 타공 드럼 재질을 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-details.jpg",
+                "models/lg/laundry/FX23WNAR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FX23WNAR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/gallery/01.jpg",
+          "sha256": "b54c1d12f9543da2b2303113ae66c775d7e48980e20884b95722fd04b7978189"
+        },
+        {
+          "file": "models/lg/laundry/FX23WNAR/qa/closed-front.png",
+          "sha256": "fbceaaf3d94766a6e1cea13d2215f3710c22af6e8a5e533031a2fd98300cd05a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/gallery/03.jpg",
+          "sha256": "8a123bcf629dea2783ac3017dbbf0cc3d5bce0b5971900517761c396ecf0a206"
+        },
+        {
+          "file": "models/lg/laundry/FX23WNAR/qa/closed-threequarter.png",
+          "sha256": "8e65d30b3b4136ef176dd1298928030505808c32cd5082786cd9bf31cc3ce8b7"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/gallery/08.jpg",
+          "sha256": "3673ee35bdc2880b67a93aa20fb0edaf68a8a86551f3616615e6ba2cc361c73b"
+        },
+        {
+          "file": "models/lg/laundry/FX23WNAR/qa/closed-side.png",
+          "sha256": "a760b1a41bb140d7ce0bc26e93b31d3a70bf12e044bc27b1508d2bc3ba7ba30b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/gallery/05.jpg",
+          "sha256": "de802a038ddbaa199c545be60e1f6526deacc72bbdfc20215d6eb5e176297556"
+        },
+        {
+          "file": "models/lg/laundry/FX23WNAR/qa/open-front.png",
+          "sha256": "9bae1456aff9562d35c2d44da68a01f3aafedb6518de75bbc3a67680b3264906"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/gallery/12.jpg",
+          "sha256": "9ee99a98f0f6f565989565e0bcceaf6ab858f17fd89ea034a28ae935bf5f47e0"
+        },
+        {
+          "file": "models/lg/laundry/FX23WNAR/qa/control-detail.png",
+          "sha256": "cda3369ba2ef5bd1ee1c7932849ed61672791103c1f6bda97f07db808467832d"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/gallery/05.jpg",
+          "sha256": "de802a038ddbaa199c545be60e1f6526deacc72bbdfc20215d6eb5e176297556"
+        },
+        {
+          "file": "models/lg/laundry/FX23WNAR/qa/drum-detail.png",
+          "sha256": "e247e7d9520a652a6b22029d2ac485699f908f822ebc2459a4ebfb787b1d1863"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-03/visual/FX23WNAR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "e38ce3fd40c605606ce731b791fae8c247ce78a00e740f305736db6b15b131c8",
+        "interactive": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d",
+        "open": "1bff5ec40cc084814a255dd3f5a16375ad85b46149803db85bab0acd3065cf16"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개 단순화",
+      "힌지 브라켓·문 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "열림 사선에서 문 끝 일부는 프레임 밖이며 정면 열림 렌더에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  }
+]

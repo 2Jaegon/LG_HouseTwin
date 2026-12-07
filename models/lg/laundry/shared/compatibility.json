@@ -203,6 +203,41 @@
         ],
         "physical_dimensions_verified": false
       }
+    },
+    {
+      "lower": "FX23GNGR",
+      "upper": "RD20ENER",
+      "mode": "stacked",
+      "method": "dedicated_kit",
+      "recommended_kit": "WMKITE",
+      "compatibility": "confirmed",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx23gnrener",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx23gnrener",
+        "file": "docs/laundry/expansion-60/remaining-review/KX23GNRENER-product.html",
+        "sha256": "b10f76ae3542b11f1a13905ebd7f6ff3c2430d8744899732ece014a581931350",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "정확 KX23GNRENER.AKOR2 제품 구성품 dd: FX23GNGR / RD20ENER / WMKITE",
+      "independently_verified": true,
+      "user_supplied_official_combination": false,
+      "bluetooth": "unverified",
+      "mounting": {
+        "offset_m": null,
+        "installed_height_mm": null,
+        "front_alignment_mm": null,
+        "source": null
+      },
+      "preview": {
+        "upper_offset_m": [
+          0,
+          1.005,
+          0
+        ],
+        "kit_thickness_m": 0.015,
+        "physical_dimensions_verified": false,
+        "derivation": "Existing visualization convention only; exact kit assembly dimensions and installed height remain null."
+      }
     }
   ],
   "exclusions": [

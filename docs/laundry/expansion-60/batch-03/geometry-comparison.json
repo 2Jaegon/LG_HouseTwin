@@ -1,0 +1,33 @@
+{
+  "review_scope": "Exact SKU photo comparison of display form; no installation interface equivalence claim",
+  "models": [
+    "FX23GNGR.AKOR2",
+    "FX23WNAR.AKOR2"
+  ],
+  "reused_group": "LW-FX25",
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 0,
+  "existing_shared_groups_reused": 1,
+  "official_dimensions_mm": [
+    700,
+    990,
+    830
+  ],
+  "official_single_product_open_depth_mm": 1410,
+  "photo_comparison": {
+    "front": "same round LCD, five touch legends, drawer at left, lower service hatch",
+    "door": "left hinge, black outer ring, green dark inner moulding / white grey inner moulding",
+    "drum": "washer three-sector perforated stamped rear and three lifters; local contours simplified",
+    "side": "three long press contours and two grips; photo-estimated contour detail only",
+    "installation_interface": "exact kit mounting coordinates, feet datums and plumbing port equivalence unverified"
+  },
+  "sources": [
+    "visual/FX23GNGR-comparison.jpg",
+    "visual/FX23WNAR-comparison.jpg",
+    "manual-review.json",
+    "new-compatibility-evidence.json"
+  ],
+  "physical_motion_verified": false,
+  "kit_mounting_dimensions_verified": false,
+  "color_cad_clones_created": false
+}

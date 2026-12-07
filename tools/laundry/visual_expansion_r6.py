@@ -3,6 +3,7 @@ import json,hashlib,sys
 from pathlib import Path
 from PIL import Image,ImageChops,ImageDraw
 from expansion_r6 import ROOT,MODELS,QA,SKUS,dump,digest
+PLAN_CATEGORY='dryers'
 
 def picture(path):
     im=Image.open(path).convert('RGBA')
@@ -16,7 +17,7 @@ def main():
     plan=json.loads((ROOT/'docs/laundry/expansion-60/PLAN-56.json').read_text(encoding='utf-8'))
     selected=sys.argv[1:] or SKUS
     for sku in selected:
-        row=next(r for r in plan['selected']['dryers'] if r['sku']==sku)
+        row=next(r for r in plan['selected'][PLAN_CATEGORY] if r['sku']==sku)
         gallery=ROOT/Path(row['source']['file']).parent/'gallery';qa=MODELS/sku/'qa';images=[]
         sheet=Image.new('RGB',(1100,1840),'white');draw=ImageDraw.Draw(sheet)
         layout=globals().get('PHOTO_LAYOUT',{}).get(sku,{'front':1,'threequarter':2,'side':7,'open':4,'control':11})

@@ -862,6 +862,40 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FX23GNGR": {
+      "sku": "FX23GNGR",
+      "full_sales_code": "FX23GNGR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/product.html",
+        "sha256": "cec678ec6c24693d14f6cf4f24a564324762ed5200d87fd0ba8dc8847d0005f7",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FX23WNAR": {
+      "sku": "FX23WNAR",
+      "full_sales_code": "FX23WNAR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/product.html",
+        "sha256": "9a8484d454688bd67168b286c25d5a60d23b4161e528c358d430b6fce511a58b",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {

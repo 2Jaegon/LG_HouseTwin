@@ -1,0 +1,68 @@
+{
+  "sku": "FX23WNAR",
+  "source_glb_sha256": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.35009998083114624,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.35009998083114624,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7001999616622925,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "fbceaaf3d94766a6e1cea13d2215f3710c22af6e8a5e533031a2fd98300cd05a",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "8e65d30b3b4136ef176dd1298928030505808c32cd5082786cd9bf31cc3ce8b7",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "a760b1a41bb140d7ce0bc26e93b31d3a70bf12e044bc27b1508d2bc3ba7ba30b",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "574577fdee5f525c752ec67a3244c552462468510c7b97373b051fed5af0c712",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "9bae1456aff9562d35c2d44da68a01f3aafedb6518de75bbc3a67680b3264906",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "6667fb3c55625a4e47ba2c238fc96129e8e0400a7d3ece6cd9b624231f36cca3",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "cda3369ba2ef5bd1ee1c7932849ed61672791103c1f6bda97f07db808467832d",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "e247e7d9520a652a6b22029d2ac485699f908f822ebc2459a4ebfb787b1d1863",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

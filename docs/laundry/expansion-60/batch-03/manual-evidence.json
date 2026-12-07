@@ -1,0 +1,38 @@
+[
+  {
+    "sku": "FX23GNGR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/manual-current.pdf",
+    "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FX23GNGR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FX23GNGR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/support-current.html",
+      "sha256": "c308a0039828cf296db7683aae5f1ccf1d0165e1217d0c81508ccd9e0c946efc",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  },
+  {
+    "sku": "FX23WNAR",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=xNrT8CK3QU2HfEUmwEFuEw",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/manual-current.pdf",
+    "sha256": "df3e184240fa756d2b1217d695f8fb68db6c678148363c7c39c5e726d206fde1",
+    "checked_at": "2026-12-07",
+    "exact_support_link_verified": true,
+    "support_source": {
+      "url": "https://www.lge.co.kr/support/product-FX23WNAR",
+      "resolved_url": "https://www.lge.co.kr/support/product-FX23WNAR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/support-current.html",
+      "sha256": "a955ce43240ca06161d31ea7d38c127d648b5bca6b1ae19425d3e16077816dbc",
+      "checked_at": "2026-12-07"
+    },
+    "model_rules_reviewed": false,
+    "category": "washers",
+    "modeling_approved": false
+  }
+]

@@ -56,8 +56,10 @@ class FieldTests(unittest.TestCase):
   self.site['products']['FX25GAR']['floor']={'base_raise':obs(value_mm=20)}
   for height,status in [(1014.9,'no_fit'),(1015,'pass')]:
    self.site['space']={'height':obs(value_mm=height)};self.mark_height();self.assertEqual(self.checks()['height.after_adjustment']['status'],status)
- def test_stack_sum_remains_lower_bound_after_raise(self):
-  self.cs.append(copy.deepcopy(C['RD20ENER']));self.g.update(mode='stacked',kit='WMKITG',poses=self.g['poses']+[{'origin_mm':[0,1005,0],'yaw_rad':0}]);self.site['products']['FX25GAR']['floor']={'base_raise':obs(value_mm=30)};self.site['space']={'height':obs(value_mm=2000)};self.mark_height();c=self.checks()['height.after_adjustment'];self.assertEqual(c['status'],'no_fit');self.assertTrue(c['comparison']['lower_bound_only'])
+ def test_unknown_stack_height_is_not_decided_from_body_sum(self):
+  self.cs.append(copy.deepcopy(C['RD20ENER']));self.g.update(mode='stacked',kit='WMKITG',poses=self.g['poses']+[{'origin_mm':[0,1005,0],'yaw_rad':0}]);self.site['products']['FX25GAR']['floor']={'base_raise':obs(value_mm=30)}
+  for height,status in [(1019.9,'no_fit'),(1020,'unknown'),(1950,'unknown'),(2000,'unknown')]:
+   self.site['space']={'height':obs(value_mm=height)};self.mark_height();c=self.checks()['height.after_adjustment'];self.assertEqual(c['status'],status);self.assertTrue(c['comparison']['lower_bound_only'])
  def test_height_and_circuit_observations_expire_after_move(self):
   self.site['products']['FX25GAR'].update(floor={'base_raise':obs(value_mm=0)},power=obs(circuit_id='C1',outlet_id='O1',hidden_wiring_confirmed=True));self.site['space']={'height':obs(value_mm=1100)};self.mark_height();self.assertEqual(self.checks()['height.after_adjustment']['status'],'pass');self.assertEqual(self.checks()['electrical.circuit_sharing']['status'],'pass');self.g['poses'][0]['origin_mm'][0]=10;c=self.checks();self.assertEqual(c['height.after_adjustment']['status'],'unknown');self.assertEqual(c['electrical.circuit_sharing']['status'],'unknown')
  def test_parallel_height_uses_each_unit_adjustment_and_upper_clearance(self):
