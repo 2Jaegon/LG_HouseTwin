@@ -19,6 +19,11 @@ def island_program(function, items, seating=0):
     if function in ("cooktop","mixed") and items.get("cooktop"):
         modules.append({"role":"cooktop","preset":"bay_cooktop",**items["cooktop"]})
     modules.append(storage("landing",300))
+    needed=seating*600-sum(m["w"] for m in modules)
+    if needed>0:
+        from recommender.assembly import split_width
+        i=next(i for i,m in enumerate(modules) if m["role"]=="prep")
+        modules[i:i+1]=[storage("prep",w) for w in split_width(modules[i]["w"]+needed)]
     d=max(600,max(m["d"] for m in modules))+(300 if seating else 0)
     return {"function":function,"modules":modules,"w":sum(m["w"] for m in modules),"d":d,
             "aisle_mm":1000,"seating":seating,"seating_clearance_mm":1100 if seating else 1000}

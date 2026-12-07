@@ -80,7 +80,6 @@ def pick(cands: list[dict], n: int = 4) -> list[dict]:
     막힌(설치 불가) 후보는 빼고, 유효 후보가 모자라면 있는 만큼만 돌려준다 (억지로 채우지 않는다)."""
     ok = [c for c in cands if not c.get("blocking")]
     if any(c.get("assessment") for c in ok):
-        from core.kitchen_design import rank_key
         ok=[c for c in ok if (c.get("assessment") or {}).get("installation",{}).get("status")!="blocked"]
         seen,out=set(),[]
         for c in sorted(ok,key=lambda c:tuple(c["assessment"]["rank_key"])+(c["id"],)):
