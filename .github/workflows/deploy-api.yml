@@ -1,0 +1,38 @@
+# jaegon에 서버 코드가 머지되면 API 서버(Lightsail)를 갱신한다 (docs/team.md 6장, docs/deploy.md).
+# 웹(apps/web)은 Cloudflare Pages가 jaegon을 보고 따로 올린다.
+# 서버 주소와 접속 키는 저장소 비밀값에 있다. 이 키는 서버에서 갱신 스크립트만 돌릴 수 있게 묶여 있다.
+name: API 서버 배포
+
+on:
+  push:
+    branches: [jaegon]
+    paths: ["services/**", "data/**", "deploy/**", "pyproject.toml", "uv.lock"]
+  workflow_dispatch:
+
+# 머지가 연달아 들어와도 한 번에 하나씩. 돌던 갱신은 끊지 않는다
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 서버에서 deploy/update-server.sh 돌리기
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # 스크립트가 jaegon 받기 → 패키지 맞추기 → 재시작 → /api/health 확인까지 하고, 하나라도 실패하면 이 단계가 실패한다
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            "$DEPLOY_USER@$DEPLOY_HOST" 'bash ~/apps/lg-ax-builtin/deploy/update-server.sh'

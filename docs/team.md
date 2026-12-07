@@ -28,7 +28,7 @@
 - PR은 기능 하나씩, 작게. 오래 들고 있을수록 충돌이 커진다.
 - 웹 JS·CSS를 바꾸면 `apps/web/sw.js`의 `VERSION` 숫자를 올린다. 안 올리면 화면에 옛 파일이 남는다.
 - `.env`, `.env.ai`, API 키는 커밋하지 않는다. 메신저에도 올리지 않고 직접 옮겨 적는다.
-- 서버 코드를 바꿨으면 머지 뒤 API 서버도 배포한다(6장). 머지만으로는 API 서버가 바뀌지 않는다.
+- 머지하면 웹도 API 서버도 자동으로 배포된다(6장). 그래서 테스트를 통과한 것만 머지하고, 시연 중에는 머지하지 않는다.
 
 ## 3. PC마다 처음 한 번
 
@@ -41,7 +41,7 @@ winget install --id astral-sh.uv
 gh auth login                      # 내 GitHub 계정으로
 ```
 
-저장소를 받는다. 기본 브랜치가 문서용 `main`이라 **꼭 `-b jaegon`을 붙인다.**
+저장소를 받는다. 기본 브랜치가 `jaegon`이라 그냥 받아도 앱 코드가 온다 (2026-12-07에 `main`에서 바꿨다. `-b jaegon`은 붙여도 같다).
 
 ```bash
 git clone -b jaegon https://github.com/2Jaegon/LG_HouseTwin.git
@@ -72,7 +72,7 @@ Windows는 Git Bash에서 돌린다. PowerShell의 `bash`는 WSL로 잡힐 수 �
 | `.env` | 없어도 된다. 스크립트가 `.env.example`로 만들어 준다 | 남의 `.env`를 통째로 복사하지 않는다. `BLENDER_BIN`·`API_PORT`처럼 PC마다 다른 값이 들어 있다. 필요한 줄만 맞춘다 (AI를 Gemini로 쓰려면 `STYLE_AI_PROVIDER=gemini`) |
 | 우리 집 시험 파일 (`집도면.jpg`, `RoomPlan.usdz`) | 지예 집으로 도면·스캔을 확인할 때만 | 개인 집 자료라 저장소에 없다. 필요한 사람에게 직접 전달한다. 평소에는 첫 화면의 샘플 집으로 충분하다 |
 | `storage/` (PC에 저장된 집들) | 필요 없다 | PC마다 따로 생긴다. 같은 집이 필요하면 같은 파일을 다시 올린다 |
-| 서버 접속 키 (`~/.ssh/lightsail_housetwin`) | API 서버를 배포할 사람만 | 개인 키는 복사하지 않는다. 배포할 PC에서 새 키를 만들어 공개 키만 서버에 등록한다 ([deploy.md](deploy.md)) |
+| 서버 접속 키 (`~/.ssh/lightsail_housetwin`) | 평소에는 필요 없다 (배포는 머지하면 자동). 서버에 직접 들어가 기록을 보거나 브랜치를 시험할 사람만 | 개인 키는 복사하지 않는다. 그 PC에서 새 키를 만들어 공개 키만 서버에 등록한다 ([deploy.md](deploy.md)) |
 | Blender | 실사 렌더를 돌릴 때만. 없으면 Python 폴백으로 그린다 | PC에 따로 깔고 `.env`의 `BLENDER_BIN`에 경로를 적는다 |
 
 다시 만들면 되는 것이라 옮기지 않는 것: `.venv/`(설치), `graphify-out/`(코드 지도), `.cache/`(모델 만들 때 받는 자료), `.claude/` 같은 도구별 PC 설정.
@@ -133,35 +133,47 @@ uv run lgb-api                        # 서버를 다시 켠다 (또는 start.ba
 
 ## 6. 서버에 반영하기
 
-배포된 서비스는 둘이다. 반영되는 방법이 다르다.
+**PR을 `jaegon`에 머지하면 끝이다.** PR을 올리기만 해서는 아무것도 바뀌지 않고, 머지되는 순간 둘 다 자동으로 나간다.
 
-| | 주소 | 반영 |
-|---|---|---|
-| 웹 | https://lg-housetwin.pages.dev | `jaegon`에 머지하면 Cloudflare Pages가 자동으로 올린다 (1~2분) |
-| API 서버 | https://api-housetwin.54-116-67-76.sslip.io | 머지와 별개로 직접 갱신한다 |
+| | 주소 | 누가 올리나 | 언제 |
+|---|---|---|---|
+| 웹 | https://lg-housetwin.pages.dev | Cloudflare Pages | `jaegon`에 머지될 때마다 (1~2분) |
+| API 서버 | https://api-housetwin.54-116-67-76.sslip.io | GitHub Actions `API 서버 배포` | 서버 코드가 바뀐 머지일 때만 (1~2분) |
 
-**웹만 바꿨을 때** (`apps/web`): PR을 머지하면 끝이다.
-확인: https://lg-housetwin.pages.dev/sw.js 둘째 줄의 `VERSION`이 내가 올린 숫자인지 본다.
-
-**서버 코드를 바꿨을 때** (`services/`, `data/`, `pyproject.toml`): 머지한 뒤 API 서버도 갱신한다.
-
-```bash
-ssh housetwin 'bash ~/apps/lg-ax-builtin/deploy/update-server.sh'
-```
-
-- 이 명령은 서버 접속 키가 있는 PC에서만 된다. 지금은 개발 PC(DESKTOP-1TISKR6, 2Jaegon) 한 대다.
-  키가 없는 사람은 PR에 "API 배포 필요"라고 적고 `jaegon` 담당에게 알린다. 다른 PC에도 키를 두려면 [deploy.md](deploy.md)를 본다.
-- 확인: https://api-housetwin.54-116-67-76.sslip.io/api/health 가 `{"ok":true,...}`.
-- 웹과 서버를 같이 바꾼 PR은 둘을 같이 반영한다. 웹만 먼저 나가면 화면이 옛 API를 부른다.
+- 서버 코드 = `services/`, `data/`, `deploy/`, `pyproject.toml`, `uv.lock`. 웹(`apps/web`)이나 문서만 바꾼 머지에서는 API 배포가 돌지 않는다.
+- API 배포가 돌면 서버가 몇 초 재시작된다. **시연 중에는 머지하지 않는다.**
 - 배포해도 전에 만든 집은 그대로다. 집 만드는 코드를 고쳤으면 도면·스캔을 다시 올려야 새 모양으로 나온다.
 
-**머지 전에 내 브랜치를 서버에서 시험하고 싶을 때:**
+확인:
+
+```bash
+gh run list --workflow deploy-api.yml --limit 3      # API 배포가 돌았는지, 성공했는지
+gh run view <번호> --log-failed                       # 실패했으면 까닭
+gh workflow run deploy-api.yml                        # 다시 돌리기 (jaegon 최신을 서버에 올린다)
+```
+
+- 웹: https://lg-housetwin.pages.dev/sw.js 둘째 줄의 `VERSION`이 내가 올린 숫자인지.
+- API: https://api-housetwin.54-116-67-76.sslip.io/api/health 가 `{"ok":true,...}`.
+- API 배포가 실패하면 서버는 전 코드로 계속 돈다(받기·설치·재시작·상태 확인 가운데 하나라도 실패하면 빨갛게 뜬다). 고쳐서 다시 머지하거나 위 명령으로 다시 돌린다.
+
+자동 배포가 서버에 들어갈 때 쓰는 키는 저장소 비밀값(`DEPLOY_SSH_KEY` 등)에 있고, 서버에서 갱신 스크립트만 돌릴 수 있게 묶여 있다. 사람은 이 키를 몰라도 된다.
+
+**머지 전에 내 브랜치를 서버에서 시험하고 싶을 때** (서버 접속 키가 있는 PC에서만. 지금은 개발 PC 한 대, 키 등록은 [deploy.md](deploy.md)):
 
 ```bash
 ssh housetwin 'BRANCH=<내 브랜치> bash ~/apps/lg-ax-builtin/deploy/update-server.sh'
 ```
 
 운영 서버가 통째로 그 브랜치로 바뀐다. 다른 사람이 쓰는 중일 수 있으니 미리 알리고, 끝나면 `BRANCH` 없이 다시 돌려 `jaegon`으로 되돌린다. 웹은 `jaegon`만 배포되므로, 화면까지 보려면 내 PC에서 `uv run lgb-api`로 보는 편이 낫다.
+
+### 먼저 머지한 사람의 작업이 사라지지 않나
+
+사라지지 않는다. 머지는 덮어쓰기가 아니라 바뀐 부분만 더하는 일이다.
+
+- 1번 기능이 A 파일을, 2번 기능이 B 파일을 고쳤으면 둘 다 머지한 뒤 `jaegon`에는 두 변경이 다 있다. 2번 브랜치에 1번 작업이 없었어도 git은 2번이 바꾼 부분만 가져온다.
+- 둘이 같은 파일의 같은 줄을 고쳤을 때만 git이 "충돌"이라며 머지를 막는다. 아무거나 고르지 않는다. 사람이 두 내용을 보고 합쳐야 머지된다(8장).
+- 그래서 머지 전에 내 브랜치에 최신 `jaegon`을 합치고 테스트를 돌린다. 이때 남의 작업이 내 PC로 들어오고, 내 작업과 같이 도는지 확인하고 올리게 된다.
+- 작업이 실제로 사라지는 건 세 경우뿐이다: `jaegon`에 force push(금지, 훅이 막는다), 충돌을 풀면서 남의 코드를 지움, 옛 파일을 통째로 복사해 덮음.
 
 ## 7. 충돌 줄이기
 

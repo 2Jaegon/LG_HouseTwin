@@ -78,6 +78,20 @@ bash ~/apps/lg-ax-builtin/deploy/update-server.sh
 
 확인: https://api-housetwin.54-116-67-76.sslip.io/api/health 가 `{"ok":true,...}`
 
+### 머지하면 자동으로 갱신 (GitHub Actions, 2026-12-07)
+
+`jaegon`에 서버 코드(`services/`, `data/`, `deploy/`, `pyproject.toml`, `uv.lock`)가 머지되면 `.github/workflows/deploy-api.yml`이 서버에 접속해 위 `update-server.sh`를 돌린다. 손으로 다시 돌리려면 `gh workflow run deploy-api.yml`.
+
+| 저장소 비밀값 | 내용 |
+|---|---|
+| `DEPLOY_SSH_KEY` | 자동 배포 전용 개인 키 (이름 `github-actions-deploy-housetwin`). 사람 PC에는 두지 않는다 |
+| `DEPLOY_KNOWN_HOSTS` | 서버 지문 (`ssh-keyscan 54.116.67.76` 결과). 엉뚱한 서버에 붙지 않게 확인한다 |
+| `DEPLOY_HOST` / `DEPLOY_USER` | 서버 주소 / 접속 계정 |
+
+서버 `~/.ssh/authorized_keys`에는 이 키의 공개 키가 `command="bash ~/apps/lg-ax-builtin/deploy/update-server.sh",no-pty,…`로 등록돼 있다. 이 키로 접속하면 무슨 명령을 보내든 갱신 스크립트만 돈다.
+키를 바꾸려면: 새 키를 만들어 `gh secret set DEPLOY_SSH_KEY < 새키`, 서버 `authorized_keys`의 그 줄을 새 공개 키로 바꾼다. 서버를 옮기면 `DEPLOY_HOST`와 `DEPLOY_KNOWN_HOSTS`도 바꾼다.
+
+
 ### 내 PC에서 서버 갱신하기 (배포할 PC마다 한 번)
 
 서버 안에서 위 명령을 치는 대신 내 PC에서 한 줄로 갱신한다. 2026-12-07 현재 접속 키가 있는 PC는 개발 PC(DESKTOP-1TISKR6) 한 대다.
