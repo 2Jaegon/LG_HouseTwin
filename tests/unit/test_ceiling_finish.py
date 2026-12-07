@@ -9,6 +9,8 @@ from types import SimpleNamespace
 import pytest
 
 from core.service_runs import RunMixin
+from core.service_asm_edit import AsmEditMixin
+from recommender.assembly import rule
 from recommender.cabinet import normalize
 from recommender.runs import layout
 from worker.glb import boxes_for_room
@@ -137,6 +139,40 @@ def test_clear_explicit_ceiling_falls_back_to_scan_or_unknown_and_preserves_orig
     assert RunMixin._ceiling(None, room, p, "w")["origin"] == "measured"
     RunMixin._kitchen_apply(p, {"ceiling_mm": 2800})
     assert RunMixin._ceiling(None, room, p, "w")["origin"] == "reported"
+
+
+@pytest.mark.parametrize("ceiling,expected", [(2700, 1000), (2400, 900), (None, 600)])
+def test_height_refit_uses_effective_wall_ceiling_even_after_explicit_value_cleared(ceiling, expected):
+    # 저장된 3000 높이에 맞췄던 장을 스캔/미확인 상태로 되돌린다.
+    cab = cabinet("wall", outer_mm={"w": 600, "h": 1000, "d": 370}, base_mm=1500)
+    cab["top_fill_mm"] = 500
+    x = {"placement_id": "u", "cab": cab, "size_m": [.6, 1., .37]}
+    p = {"scene_state": {"kitchen": {}, "placements": [x]}}
+    asm = {"runs": [{"wall_id": "w", "cabinets": [{"placement_id": "u", "type": "upper"}]}]}
+    effective = {"mm": ceiling, "ok": ceiling is not None, "confirmed": False, "src": "스캔" if ceiling else None}
+    svc = SimpleNamespace(_asm=lambda p: asm, _ceiling=lambda *args: effective, _cab_cfg=normalize,
+                          _runs_sync=lambda *args: None)
+    AsmEditMixin._asm_fit_ceiling(svc, SimpleNamespace(), p)
+    assert x["cab"]["outer_mm"]["h"] == min(rule("upper_h_max"), expected)
+
+
+def test_run_placement_replaces_stale_finish_and_never_scales_linked_appliance():
+    cab = cabinet("fridge")
+    cab["ceiling_finish"] = {"parts": [{"box": [0, 0, 0, 1, 1, 1]}]}
+    cab["top_fill_mm"] = 999
+    x = {"placement_id": "c", "cab": cab}
+    appliance = {"placement_id": "a", "sku": "LG_SELECTED", "in_cab": "c", "size_m": [.912, 1.86, .7]}
+    p = {"scene_state": {"placements": [x, appliance]}}
+    run = {"run_id": "r", "wall_id": "w", "rows": {"base": [{"id": "c", "s_mm": 0, "fill": True}]}}
+    wall = {**WALL, "wall_ids": ["w"]}
+    RunMixin._run_place(None, None, p, run, {"c": cab}, wall)
+    assert x["cab"]["ceiling_finish"]["ceiling"]["mm"] == 2700
+    assert x["cab"]["top_fill_mm"] == 400
+    unknown = {**wall, "ceiling": {"mm": None, "ok": False}}
+    RunMixin._run_place(None, None, p, run, {"c": x["cab"]}, unknown)
+    assert x["cab"]["ceiling_finish"]["parts"] == []
+    assert not x["cab"].get("top_fill_mm")
+    assert appliance["size_m"] == [.912, 1.86, .7]
 
 
 def test_canonical_geometry_agrees_between_web_worker_glb_and_keeps_body_size(tmp_path):
