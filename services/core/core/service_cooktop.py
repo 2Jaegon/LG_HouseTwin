@@ -58,8 +58,13 @@ class CooktopMixin:
             case = (rules["case_configs"]["freestanding_case"]["models"].get(s.get("case_model")) or {}).get("height_mm", 0)
         return float(x.get("base_m") or 0) + (above + case) / 1000
 
-    def _ceiling_info(self, room, c) -> dict:
+    def _ceiling_info(self, room, c, project: dict | None = None) -> dict:
         from recommender.pose import _nearest_wall
+        # 가구의 _ceiling과 같은 우선순위: 확인 입력 → 벽 실측 → 스캔.
+        kitchen = ((project or {}).get("scene_state") or {}).get("kitchen") or {}
+        supplied = kitchen.get("ceiling_mm")
+        if isinstance(supplied, (int, float)) and not isinstance(supplied, bool) and math.isfinite(supplied) and supplied > 0:
+            return {"height_m": supplied / 1000, "origin": "reported", "source": "입력"}
         if not room.walls:
             return {"height_m": None, "origin": None}
         wall = _nearest_wall(room, c)[0]
@@ -70,14 +75,14 @@ class CooktopMixin:
         origin = "measured" if measured and wall.measured.by in ("technician", "customer") else "scan"
         return {"height_m": height, "origin": origin, "wall_id": wall.wall_id}
 
-    def _ceiling_at(self, room, c) -> float | None:
-        return self._ceiling_info(room, c)["height_m"]
+    def _ceiling_at(self, room, c, project: dict | None = None) -> float | None:
+        return self._ceiling_info(room, c, project)["height_m"]
 
     def _hood_candidate(self, room, p: dict, x: dict) -> dict:
         """이 인덕션 위에 달 후드 후보. 벽부형은 가까운 벽에 맞춰 정렬하고(인덕션 각도를 따라 돌지 않는다),
         걸 벽이 없으면 공중에 띄우지 않고 '방식 변경 필요'로 돌려준다."""
         c, yaw = tuple(x["center_xz"]), x["yaw_rad"]
-        ceiling = self._ceiling_at(room, c)
+        ceiling = self._ceiling_at(room, c, p)
         if ceiling is None:
             kind = x.get("hood_kind") if x.get("hood_kind") in HOOD_SKU else "island"
             return {"state": "needs_change", "kind": kind, "sku": HOOD_SKU[kind],
@@ -135,11 +140,11 @@ class CooktopMixin:
         ux, uz = math.cos(h["yaw_rad"] - math.pi / 2), math.sin(h["yaw_rad"] - math.pi / 2)
         side = abs((x["center_xz"][0] - c[0]) * ux + (x["center_xz"][1] - c[1]) * uz)
         cover = "none" if not overlaps(body, mine) else "full" if side <= max(w - x["size_m"][0], 0) / 2 + 0.05 and off <= self.HOOD_WALL_REACH_M + 0.05 else "partial"
-        ceiling = self._ceiling_at(room, c)
+        ceiling = self._ceiling_at(room, c, p)
         preset = next((q["name"] for q in (h.get("preset"),) if q), None)
         return {"confirmed": confirmed, "state": h.get("state", "ok"), "kind": kind, "mount": "ceiling" if kind == "island" else "wall",
                 "wall_id": h.get("wall_id"), "model": preset, "base_m": base, "size_m": list(h["size_m"]), "ceiling_m": ceiling,
-                "ceiling_origin": self._ceiling_info(room, c)["origin"],
+                "ceiling_origin": self._ceiling_info(room, c, p)["origin"],
                 "clash": {"cabinets": cabs, "windows": wins, "over_ceiling": ceiling is not None and base + hh > ceiling + 0.002},
                 "cover": cover, "offset_mm": round(off * 1000), "note": h.get("note")}
 
@@ -227,10 +232,16 @@ class CooktopMixin:
             except KeyError:
                 # 사용자 정의 가구의 역할은 서버가 붙인 표식이다. 실제 LG 종류를 덮어쓰지 않는다.
                 x["category"] = x.get("category") or x.get("planning_role")
-                if sku == "decor:sink":
+                if x.get("cab"):
+                    # 싱크는 가구 자체가 설비다. 가전장은 별도 LG child의 설치를 중복 판정하지 않는다.
+                    x["category"] = "sink" if x["cab"].get("kind") == "sink" else None
+                elif sku == "decor:sink":
                     x["category"] = "sink"
             parent = by_id.get(x.get("in_cab") or x.get("on")) or {}
-            x["island"] = bool(x.get("island") or parent.get("island") or parent.get("sku") == "decor:islandtable")
+            parent_island = bool(parent.get("island") or ((parent.get("cab") or {}).get("parts") or {}).get("island")
+                                 or parent.get("sku") == "decor:islandtable")
+            # 재연결 전 child의 예전 표식보다 현재 실제 호스트를 우선한다.
+            x["island"] = parent_island if parent else bool(x.get("island"))
             normalized.append(x)
         # 후보의 위치에서 하부 제품 간섭을 검사한다. 이전 배치로 대신 검사하지 않는다.
         shadow = {**project, "scene_state": {**scene, "placements": list(by_id.values())}}
@@ -255,7 +266,7 @@ class CooktopMixin:
         at = next((x["center_xz"] for x in normalized if x.get("island") and x.get("category") == "cooktop"),
                   next((x["center_xz"] for x in normalized if x.get("center_xz")), (0, 0)))
         return ki.review(normalized, site, cooktop_reviews=cook_reviews, utility_reviews=utility_reviews,
-                         hood_rules=ci.hood_rules_for(site.get("hood_model")), ceiling=self._ceiling_info(room, at))
+                         hood_rules=ci.hood_rules_for(site.get("hood_model")), ceiling=self._ceiling_info(room, at, project))
 
     def _sync_hoods(self, room, p: dict) -> None:
         """인덕션마다 후보와 판정을 다시 적는다. 놓은 후드는 옮기지도 지우지도 않는다 (인덕션이 빠지면 연결만 푼다)."""

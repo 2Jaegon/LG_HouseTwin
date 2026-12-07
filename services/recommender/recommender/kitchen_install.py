@@ -153,7 +153,7 @@ def review(placements: list[dict], site: dict, *, cooktop_reviews: dict | None =
     checks, construction = [], False
     for placement in placements:
         pid = placement.get("placement_id")
-        category = placement.get("category") or placement.get("planning_role")
+        category = placement.get("category") if "category" in placement else placement.get("planning_role")
         if category == "cooktop":
             checks += _cooktop_checks(placement, (cooktop_reviews or {}).get(pid))
             checks.append(_site("cooktop_power", site, placement))

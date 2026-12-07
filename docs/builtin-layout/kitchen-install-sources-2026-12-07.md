@@ -66,3 +66,6 @@ HRBLE의 기존 설명서 자료는 후드 최소600mm, 벽 이격50mm, 본체 �
 - Windows sandbox의 asyncio loopback socketpair 초기화에서 API 테스트가 대기하는 현상을 스택으로 확인했다. 동일 runner를 sandbox 밖에서 실행해 위 회귀를 완료했다. 실제 AI 키는 빈 값으로 설정했고 외부 AI 호출은 하지 않았다.
 - Python compileall·비밀 패턴 검사·git diff whitespace 검사를 통과했다. 이 저장소에는 별도 Python type/lint 명령이 구성되지 않아 해당 명령은 실행하지 않았다.
 - API·배치·천장·웹 연결의 종단간 인수 검증은 상위 통합 작업에서 수행한다. 이 작업트리에서 배포·원격 push·PR은 하지 않았다.
+
+통합 후 추가 검토에서 벽 싱크의 역할 누락, 가구와 후드의 천장 입력 우선순위 차이, 가전 호스트 중복 판정, 벽으로 재연결한 가전의 옛 아일랜드 표식을 재현했다.
+RED `a74ee72`에서 새5개 모두 실패를 확인했다. 실제 호스트·싱크 kind와 공통 천장 입력을 우선하도록 수정 후 관련6파일 **165 passed in51.54s**, 순수 모듈 line coverage **98%**를 확인했다.
