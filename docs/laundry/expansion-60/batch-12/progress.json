@@ -20,6 +20,9 @@
   "prior_model_binaries_preserved": 221,
   "physical_installation_approved": false,
   "packages_verified": true,
-  "pushed_and_independently_downloaded": false,
-  "incomplete_new_candidates_remaining": 0
+  "pushed_and_independently_downloaded": true,
+  "incomplete_new_candidates_remaining": 0,
+  "verified_payload_commit": "d1688a958e22ee61071571f5ba7485a3a1310083",
+  "remote_payload_files_verified": 90,
+  "remote_unique_lfs_objects_verified": 44
 }
