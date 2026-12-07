@@ -64,14 +64,14 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 - 시연 경로에 임의 Python/Blender 코드 실행 도구를 넣지 않는다.
 - 공개 주소로 MCP를 열 때 `MCP_HTTP_TOKEN` 없이 열지 않는다 (서버가 시작을 거부함).
 
-## 두 PC 작업 (개발 PC Claude Code + Codex PC)
-자세한 순서는 `docs/two-pc.md`.
-- 저장소는 팀 저장소 2Jaegon/LG_HouseTwin 하나. 앱 코드 기준·배포 브랜치는 `jaegon`이다 (웹으로 바로 자동 배포). 팀 `main`은 팀원 문서용이라 건드리지 않는다. 예전 jiye-1111/lg-ax-builtin은 쓰지 않는다.
-- `jaegon`에 직접 push·force push 금지. 브랜치 → PR(`--base jaegon`) → `uv run pytest --all` 통과하면 직접 머지.
-- 머지하면 웹만 자동으로 나간다. API 서버는 따로 갱신한다(`docs/deploy.md`). 서버 코드가 바뀐 PR은 웹과 API를 같이 반영한다. 웹만 먼저 나가면 화면이 옛 API를 부른다.
-- 작업은 메인 폴더가 아니라 워크트리에서 한다: `git worktree add .worktrees/<이름> -b claude/<기능> origin/jaegon`. 메인 폴더는 여러 스레드가 같이 써서 브랜치가 바뀌거나 뒤처져 있을 수 있다. `git stash`는 워크트리끼리 같이 쓰니 임시 커밋을 쓴다.
-- 브랜치: 개발 PC(Claude Code, DESKTOP-1TISKR6, GitHub 2Jaegon) `claude/<기능>`, Codex PC(sjijiy00) `jiyeonson-app` 하나를 계속 쓴다. 다른 사람 브랜치(`jiyeonson` 모델 작업 등)에는 push하지 않는다.
-- `jiyeonson-app` PR은 일반 머지(`gh pr merge --merge`)만. squash·브랜치 삭제 금지 (다음 PR부터 충돌남).
+## 네 명 작업 (브랜치·PR·배포)
+자세한 순서는 `docs/team.md`. PC마다 처음 한 번 `bash scripts/setup-pc.sh <내 브랜치>`를 돌린다 (jaegon 직접 push를 막는 훅을 켜고 설치까지 한다).
+- 저장소는 팀 저장소 2Jaegon/LG_HouseTwin 하나. 앱 코드 기준·배포 브랜치는 `jaegon`이다 (웹으로 바로 자동 배포). 받을 때는 `git clone -b jaegon …` (기본 브랜치 `main`은 팀원 문서용이라 앱 코드가 없고, 건드리지 않는다). 예전 jiye-1111/lg-ax-builtin은 쓰지 않는다.
+- 사람마다 브랜치 하나를 계속 쓴다: `taeboshim`(taeboshim), `yumin`(a01020886714-source), `jiyeonson-app`(sjijiy00). `jaegon` 담당(2Jaegon, 개발 PC DESKTOP-1TISKR6의 Claude Code)은 `claude/<기능>`. `jiyeonson`은 3D 모델 자료 브랜치라 `jaegon`에 합치지 않는다. 다른 사람 브랜치에는 push하지 않는다.
+- `jaegon`에 직접 push·force push 금지. 내 브랜치 → PR(`--base jaegon`) → `uv run pytest --all` 통과하면 직접 머지.
+- 사람 브랜치의 PR은 일반 머지(`gh pr merge --merge`)만. squash·브랜치 삭제 금지 (다음 PR부터 충돌남).
+- 머지하면 웹만 자동으로 나간다. API 서버는 따로 갱신한다: 접속 키가 있는 PC에서 `ssh housetwin 'bash ~/apps/lg-ax-builtin/deploy/update-server.sh'` (`docs/deploy.md`). 서버 코드가 바뀐 PR은 웹과 API를 같이 반영한다. 웹만 먼저 나가면 화면이 옛 API를 부른다.
+- 한 PC에서 AI 스레드를 여럿 돌릴 때는 메인 폴더가 아니라 워크트리에서 한다: `git worktree add .worktrees/<이름> -b claude/<기능> origin/jaegon`. 메인 폴더는 여러 스레드가 같이 써서 브랜치가 바뀌거나 뒤처져 있을 수 있다. `git stash`는 워크트리끼리 같이 쓰니 임시 커밋을 쓴다.
 - 시작하면 바로 초안 PR(`gh pr create --draft --base jaegon`)을 올리고, 시작 전에 `gh pr list --base jaegon`으로 열린 PR과 겹치는 기능·파일을 피한다.
 - 머지 전에 `git merge origin/jaegon`으로 최신을 합친다. 이미 push한 브랜치는 rebase하지 않는다.
 - 웹 JS·CSS를 바꾸면 `apps/web/sw.js` `VERSION`을 올린다. 이 줄이 충돌하면 양쪽 중 큰 숫자 + 1.

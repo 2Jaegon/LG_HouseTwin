@@ -19,6 +19,7 @@
   - 스캔 + 도면: 도면 벽을 스캔 쪽으로 밀고 스캔 벽을 새로 달던 것을 그만둠(벽 90장 → 도면과 같은 85장). 스캔에서 뚫린 곳(거실·주방 사이)은 막지 않음. 스캔이 안 본 욕실의 변기·세면대·욕조와 붙박이장을 도면 자리 그대로 놓음(전에는 버림). "도면대로·스캔대로" 묻는 줄은 뜨지 않음.
   - 도면만: 발코니 짧은 옆벽까지 난간 높이로 낮추던 것을 긴 앞쪽만. 복도에서 침실 둘로 가는 전실 입구(문 두 짝)를 창으로 읽어 벽으로 막던 것을 문으로(`plan_spaces.open_sealed_rooms`).
   - 채광: 켜면 집 전체가 그늘이라 바닥이 평소의 60 %까지 어두워져 까맣게 보이던 것을 92 %로(거실 마루 125,108,90 → 191,176,155). 창으로 든 볕 자리는 그대로 보임.
+- 네 명 작업 방식: 브랜치 `taeboshim`·`yumin`·`jiyeonson-app`·`claude/<기능>` → PR → `jaegon`. PC마다 `bash scripts/setup-pc.sh <내 브랜치>` 한 번(jaegon 직접 push를 막는 훅, 설치). 직접 옮길 파일, 서버 반영 방법까지 [team.md](team.md) (예전 `two-pc.md`).
 
 ### 2026-12-06
 - 팀 저장소 이전: jiye-1111/lg-ax-builtin → 2Jaegon/LG_HouseTwin (PR #10). 개발 PC는 GitHub 2Jaegon 계정 하나로 push·PR·머지.
@@ -81,4 +82,4 @@
 
 ### 정리
 - `apps/web/sw.js` 버전 충돌은 PR마다 큰 숫자 + 1로 맞춘다.
-- 테스트 중 가끔 흔들리는 것: `test_ai_style`(환경 변수에 AI 키가 있으면 엔진이 바뀜), `tests/web/wifi.test.mjs` 시간 기준(PC 부하).
+- 테스트 중 가끔 흔들리는 것: `test_ai_style`(환경 변수에 AI 키가 있으면 엔진이 바뀜), `tests/web/wifi.test.mjs` 시간 기준(PC 부하). `tests/unit/test_plan_read.py::test_failures_become_a_plain_message`도 병렬 전체 실행에서 한 번 실패했다(단독으로는 통과, 2026-12-07).

@@ -78,6 +78,34 @@ bash ~/apps/lg-ax-builtin/deploy/update-server.sh
 
 확인: https://api-housetwin.54-116-67-76.sslip.io/api/health 가 `{"ok":true,...}`
 
+### 내 PC에서 서버 갱신하기 (배포할 PC마다 한 번)
+
+서버 안에서 위 명령을 치는 대신 내 PC에서 한 줄로 갱신한다. 2026-12-07 현재 접속 키가 있는 PC는 개발 PC(DESKTOP-1TISKR6) 한 대다.
+
+```bash
+ssh housetwin 'bash ~/apps/lg-ax-builtin/deploy/update-server.sh'
+```
+
+다른 PC에서도 하려면 그 PC에서 새 키를 만든다. 남의 개인 키 파일은 복사하지 않는다.
+
+```bash
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/lightsail_housetwin -C "<내 이름>-housetwin"
+cat ~/.ssh/lightsail_housetwin.pub        # 이 한 줄(공개 키)을 접속되는 사람에게 준다
+```
+
+접속되는 사람이 그 줄을 서버에 더한다: `ssh housetwin 'cat >> ~/.ssh/authorized_keys'`에 붙여 넣고 Ctrl+D.
+그다음 내 PC `~/.ssh/config`에 적는다:
+
+```
+Host housetwin
+    HostName 54.116.67.76
+    User ubuntu
+    IdentityFile ~/.ssh/lightsail_housetwin
+    IdentitiesOnly yes
+```
+
+누가 언제 갱신하는지는 [team.md](team.md) 6장.
+
 ### 서버에서 Blender 쓰기
 
 실사 버튼은 이미지 AI가 먼저 그리고, AI를 못 쓰거나 10분 한도를 넘기면 서버의 Blender가 보던 시점 그대로 그린다.
