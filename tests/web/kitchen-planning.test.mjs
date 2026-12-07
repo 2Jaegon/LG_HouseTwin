@@ -250,7 +250,7 @@ test('천장 정면도는 공통 부재의 분리된 통풍 공간을 통판으�
   assert.equal(view.ceilingFinishSvg({...mod,ceiling_finish:{parts:[]}},'#eee',2400,2500),'');
 });
 
-async function setupPlanner({zonesPending=false,previewPending=false,applyStale=false}={}) {
+async function setupPlanner({zonesPending=false,previewPending=false,applyStale=false,modelPending=false,candidates=1}={}) {
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
   const mount=new FlowMount(),requests=[],saves=[],previews=[],ready={},marks=[];
@@ -260,12 +260,13 @@ async function setupPlanner({zonesPending=false,previewPending=false,applyStale=
     const body=opts?.body&&JSON.parse(opts.body);requests.push({path,body});
     if(path.endsWith('/zones'))return zonesPending?new Promise(resolve=>{ready.zones=resolve;}):zones;
     if(path.endsWith('/context'))return {site_checks:{},hood_mount:'unknown',wall_options:[{wall_id:'w1',length_mm:6000,ranges_mm:[[0,6000]]}]};
-    if(path.endsWith('/plans'))return response(body.skus.length?[c]:[]);
+    if(path.endsWith('/plans'))return response(body.skus.length?[c,...(candidates>1?[{...c,id:'next'}]:[])]:[]);
     if(path.endsWith('/preview'))return previewPending?new Promise(resolve=>{ready.preview=resolve;}):{ok:true,scene_state:scene};
     if(path.endsWith('/apply'))return applyStale?{ok:false,issues:[{code:'planning_stale',label:'최신 조건으로 다시 만들어 주세요'}]}:{ok:true,scene_state:scene};
     throw Error('unexpected '+path);
   }};
   ctx.markKitchenArea=poly=>marks.push(poly ? structuredClone(poly) : null);
+  if(modelPending)ctx.modelShown=()=>new Promise(resolve=>{ready.model=resolve;});
   const editor=openRunEditor(mount,ctx);return {mount,editor,requests,saves,previews,ready,marks};
 }
 
@@ -313,12 +314,57 @@ test('오른쪽 숫자 편집과 취소가 저장 요청 없이 왼쪽 3D에 즉
   editor.cancel();
 });
 
+const generate = async mount => {
+  await mount.fire('[data-pf-scope="kitchen"]'); await tick();
+  await mount.fire('[data-pf-zone="two"]'); await tick();
+  await mount.fire('[data-pf-run]'); await tick();
+};
+test('미리보기 응답·모델 로딩 갱신에도 사용자가 현재 보던 배치안 위치를 유지한다',async()=>{
+  const {mount,editor,ready}=await setupPlanner({previewPending:true,modelPending:true,candidates:2});
+  await generate(mount);
+  mount.querySelector('.pfl').scrollTop=1650;
+  const pending=mount.fire('[data-pf-card="good"]');
+  mount.querySelector('.pfl').scrollTop=1700; // 응답을 기다리는 동안 계속 내린 위치
+  const before=mount.querySelector('[data-pf-card="good"]').getBoundingClientRect().top;
+  ready.preview({ok:true,scene_state:{placements:[{sku:'F'}]}}); await pending; await tick();
+  assert.equal(mount.querySelector('[data-pf-card="good"]').getBoundingClientRect().top,before);
+  assert.equal(mount.querySelector('.pfl').scrollTop,1880,'상태 안내가 위에 추가돼도 보고 있던 카드가 움직이지 않는다');
+  mount.querySelector('.pfl').scrollTop=1940;
+  ready.model('ok'); await tick();
+  assert.equal(mount.querySelector('.pfl').scrollTop,1940,'늦은 모델 완료가 최신 스크롤 위치를 덮지 않는다');
+  editor.cancel();
+});
+
+test('다음 배치안 선택과 미리보기 끄기도 목록을 맨 위로 되돌리지 않는다',async()=>{
+  const {mount,editor}=await setupPlanner({candidates:2}); await generate(mount);
+  mount.querySelector('.pfl').scrollTop=1700;
+  await mount.fire('[data-pf-card="good"]'); await tick();
+  mount.querySelector('.pfl').scrollTop=2420;
+  const before=mount.querySelector('[data-pf-card="next"]').getBoundingClientRect().top;
+  await mount.fire('[data-pf-card="next"]'); await tick();
+  assert.equal(mount.querySelector('[data-pf-card="next"]').getBoundingClientRect().top,before);
+  assert.ok(mount.querySelector('[data-pf-apply="next"]'));
+  await mount.fire('[data-pf-off]');
+  assert.equal(mount.querySelector('[data-pf-card="next"]').getBoundingClientRect().top,before);
+  assert.equal(mount.querySelector('.pfl').scrollTop,2240,'위의 상태 안내를 없앤 만큼만 보정한다');
+  editor.cancel();
+});
+
+test('미리보기 뒤에도 펼쳐 놓은 설치·동선 상세를 유지해 카드 높이가 갑자기 줄지 않는다',async()=>{
+  const {mount,editor}=await setupPlanner(); await generate(mount);
+  mount.querySelector('.pfl').scrollTop=1700;
+  mount.querySelector('[data-pf-card="good"]').querySelectorAll('details')[1].open=true;
+  await mount.fire('[data-pf-card="good"]'); await tick();
+  assert.equal(mount.querySelector('[data-pf-card="good"]').querySelectorAll('details')[1].open,true);
+  editor.cancel();
+});
+
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 class FlowMount {
   hidden=false;dataset={};classList={toggle(){}};elements=new Map();
-  set innerHTML(v){this.html=v;this.elements.clear();} get innerHTML(){return this.html;}
+  set innerHTML(v){this.html=v;this.elements.clear();this.pfl=v.includes('class="pfl"')?{scrollTop:0,getBoundingClientRect:()=>({top:100,bottom:700}),querySelectorAll:s=>this.tags(s)}:null;} get innerHTML(){return this.html;}
   querySelectorAll(selector){return this.tags(selector);}
-  querySelector(selector){return this.tags(selector)[0]||null;}
+  querySelector(selector){return selector==='.pfl'?this.pfl:this.tags(selector)[0]||null;}
   tags(selector){
     if(!selector.startsWith('[')&&!selector.startsWith('#'))return [];
     const attr=selector.startsWith('#')?'id':selector.slice(1,-1).split('=')[0];
@@ -329,6 +375,11 @@ class FlowMount {
       const key=m.index; if(!this.elements.has(key)){
         const dataset={}; for(const a of m[0].matchAll(/data-([\w-]+)="([^"]*)"/g))dataset[a[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=a[2];
         const el={dataset,handlers:{},disabled:/\sdisabled(?=\s|>)/.test(m[0]),value:m[0].match(/value="([^"]*)"/)?.[1],addEventListener(type,fn){this.handlers[type]=fn;},closest(){return null;}};
+        if(dataset.pfCard){
+          const details=[{open:false},{open:false},{open:false}];
+          el.querySelectorAll=s=>s==='details'?details:[];
+          el.getBoundingClientRect=()=>{const i=this.tags('[data-pf-card]').indexOf(el),top=100+1600+i*600+(this.html.includes('class="pfl-st"')?180:0)-this.pfl.scrollTop;return {top,bottom:top+500};};
+        }
         this.elements.set(key,el);
       }return this.elements.get(key);
     }).filter(Boolean);
