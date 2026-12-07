@@ -6,6 +6,9 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 const helper=()=>import('../../tools/catalog/import_uploaded_appliances.mjs');
+const deps=process.env.LGB_MODEL_IMPORT_DEPS || path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../model-import-deps');
+const optionalTools={skip:!process.env.LGB_MODEL_IMPORT_DEPS&&!fs.existsSync(path.join(deps,'node_modules/@gltf-transform/core/package.json'))
+  ? 'optional model-import dependencies not installed' : false};
 const plan=()=>({archives:[{name:'batch.zip',sha256:'a'.repeat(64)}],baseline:{},
   glbs:{G:{archive:'batch.zip',pack:'family.zip',file:'web/model.glb',source_sha256:'b'.repeat(64),variants:['INCOMING.AKOR'],bbox_mm:{w:100,h:200,d:300,y0:0,cx:0,cz:0}}},
   models:[{sku:'CANONICAL',incoming_sku:'INCOMING',archive:'batch.zip',pack:'family.zip',source_key:'G',index:{file:'model.glb',variant:'INCOMING.AKOR',bbox_mm:{w:100,h:200,d:300}},images:[]}]});
@@ -21,9 +24,9 @@ test('plan path traversal and hidden extra files cannot reach assets',async()=>{
   p=plan();p.glbs.G.file='../secret.glb';assert.throws(()=>validatePlan(p),/path/i);
   p=plan();p.glbs.EXTRA={...p.glbs.G};assert.throws(()=>validatePlan(p),/unused/i);
 });
-test('dry-run leaves public assets unchanged, apply preserves shared binaries and archives originals',async t=>{
+test('dry-run leaves public assets unchanged, apply preserves shared binaries and archives originals',optionalTools,async t=>{
   const {importPlan}=await helper();const {createTools,sha256}=await import('../../tools/catalog/uploaded_appliance_packer.mjs');
-  const deps=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../model-import-deps'),tools=await createTools(deps);
+  const tools=await createTools(deps);
   const req=createRequire(path.join(deps,'package.json')),{Document}=await import(pathToFileURL(req.resolve('@gltf-transform/core')).href);
   const doc=new Document(),buffer=doc.createBuffer(),pos=doc.createAccessor().setType('VEC3').setArray(new Float32Array([0,0,0,.1,.2,0,0,0,.3])).setBuffer(buffer);
   const prim=doc.createPrimitive().setAttribute('POSITION',pos),mesh=doc.createMesh('Body').addPrimitive(prim);

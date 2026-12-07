@@ -6,6 +6,8 @@ ECC TDD/verification 적용. 업로드 ZIP의 코드·설치 예제는 실행하
 
 Node 26.13.0 / npm 11.20.0에서 확인했다. 의존성 버전과 registry integrity는 `model-import-deps/package-lock.json`에 고정했다. 별도 빈 `work/model-import-deps`에 두 package 파일을 복사하고 설치한다. 전역 설치·홈 설정 변경·라이프사이클 스크립트 실행은 필요 없다.
 
+Node 검증에서는 `LGB_MODEL_IMPORT_DEPS`에 이 의존성 폴더를 명시할 수 있다. 명시한 경로가 잘못되면 실패하며, 명시하지 않고 선택적 패커 의존성이 없는 환경에서는 실제 압축·썸네일 관련 4개 검사만 이유와 함께 skip한다. 나머지 7개 경로·SKU·hash·공유/아카이브 검사는 계속 실행한다. 이번 작업에서는 의존성을 실제 설치하고 11개 모두 실행했다.
+
 ```powershell
 npm ci --prefix <workspace>/work/model-import-deps --cache <workspace>/work/npm-cache --ignore-scripts
 python tools/catalog/extract_uploaded_appliances.py --plan tools/catalog/uploaded-appliances-2026-12-07.plan.json --downloads <ZIP폴더> --out work/uploaded-appliance-inputs

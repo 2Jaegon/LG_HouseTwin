@@ -6,7 +6,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const helper = () => import('../../tools/catalog/uploaded_appliance_packer.mjs');
-const deps = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../model-import-deps');
+const deps = process.env.LGB_MODEL_IMPORT_DEPS || path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../model-import-deps');
+const optionalTools = {skip: !process.env.LGB_MODEL_IMPORT_DEPS && !fs.existsSync(path.join(deps,'node_modules/@gltf-transform/core/package.json'))
+  ? 'optional model-import dependencies not installed' : false};
 const fixture = () => {
   const bin=Buffer.alloc(56);
   [-.2,0,0,.2,.4,0,0,.2,.3].forEach((x,i)=>bin.writeFloatLE(x,i*4));
@@ -28,7 +30,7 @@ function glb(json,bin){const js=Buffer.from(JSON.stringify(json));const j=Buffer
   out.writeUInt32LE(j.length,12);out.write('JSON',16);j.copy(out,20);out.writeUInt32LE(bin.length,20+j.length);out.write('BIN\0',24+j.length);bin.copy(out,28+j.length);return out;}
 const temp=t=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'appliance-packer-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));return dir;};
 
-test('FILTER packing preserves origin, hierarchy, animation, variants and material values',async()=>{
+test('FILTER packing preserves origin, hierarchy, animation, variants and material values',optionalTools,async()=>{
   const {createTools,packGlb,glbJson}=await helper();const tools=await createTools(deps);const {json,bin}=fixture();
   const raw=glb(json,bin),a=await packGlb(raw,tools),b=await packGlb(raw,tools);
   assert.equal(a.output_sha256,b.output_sha256);assert.equal(a.raw_sha256.length,64);
@@ -40,7 +42,7 @@ test('FILTER packing preserves origin, hierarchy, animation, variants and materi
   assert.deepEqual(out.materials[1].pbrMetallicRoughness.baseColorFactor,[.4,.5,.6,1]);
   assert.ok(Math.abs(a.bbox_mm.y0+55)<.001);assert.ok(Math.abs(a.bbox_mm.cx-100)<.001);
 });
-test('external resources and unknown extensions are rejected before reading',async()=>{
+test('external resources and unknown extensions are rejected before reading',optionalTools,async()=>{
   const {createTools,packGlb}=await helper();const tools=await createTools(deps);const {json,bin}=fixture();
   json.images=[{uri:'https://example.invalid/tracker.png'}];await assert.rejects(packGlb(glb(json,bin),tools),/external/i);
   delete json.images;json.extensionsUsed.push('UNTRUSTED_script');await assert.rejects(packGlb(glb(json,bin),tools),/extension/i);
@@ -55,7 +57,7 @@ test('thumbnail selection follows the incoming SKU and never selects comparison/
   const {chooseThumbnail}=await helper();const model={incoming_sku:'M1',metadata:{family_id:'F'},images:['qa/compare/M1-oblique-compare.jpg','qa/renders/M2-oblique.png','qa/renders/M1-front.png','qa/renders/M1-oblique.png']};
   assert.equal(chooseThumbnail(model),'qa/renders/M1-oblique.png');model.images=['qa/renders/M2-oblique.png'];assert.equal(chooseThumbnail(model),null);
 });
-test('thumbnail output is a 360px webp from the uploaded image',async()=>{
+test('thumbnail output is a 360px webp from the uploaded image',optionalTools,async()=>{
   const {createTools,thumbnailBytes}=await helper();const tools=await createTools(deps);
   const image=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="40"><rect x="2" y="2" width="16" height="36" fill="#123456"/></svg>');
   const data=await thumbnailBytes(image,tools);const info=await tools.sharp(data).metadata();assert.equal(info.format,'webp');assert.equal(info.width,360);assert.equal(info.height,360);
