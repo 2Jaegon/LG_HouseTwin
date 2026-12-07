@@ -1,0 +1,112 @@
+"""실제 전체/한 면 설계 API의 영역·수량·조건 재검증 계약."""
+from collections import Counter
+import copy
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api import main
+from core.models import Room
+from core.service import Service
+
+FRIDGE, KIMCHI, DW, COOK = "G646MEE021", "Z386MEE221", "DUB61TBE", "BEI3HRBLE"
+
+
+@pytest.fixture
+def kitchen(tmp_path):
+    service = Service(storage=tmp_path / "storage")
+    sample = main.config.ROOT / "data/samples/synthetic_room.usdz"
+    pid = service.create_project_from_usdz(sample.read_bytes(), "sample.usdz")["project_id"]
+    points = [([0, 0], [6, 0]), ([6, 0], [6, 4.5]), ([6, 4.5], [0, 4.5]), ([0, 4.5], [0, 0])]
+    room = Room.model_validate({"walls": [{"wall_id": f"w{i+1}", "start": a, "end": b, "thickness_m": .1,
+                                         "scanned": {"length_m": 6, "height_m": 2.4}} for i, (a, b) in enumerate(points)],
+                                "floor": [[0, 0], [6, 0], [6, 4.5], [0, 4.5]]})
+    service._save_room(pid, room)
+    main.app.dependency_overrides[main.get_service] = lambda: service
+    try:
+        yield TestClient(main.app), service, pid
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def zone(client, pid, polygon):
+    result = client.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": polygon})
+    assert result.status_code == 201, result.text
+    return result.json()["zone_id"]
+
+
+def request(client, pid, **body):
+    result = client.post(f"/api/projects/{pid}/assembly/plans", json=body)
+    assert result.status_code == 200, result.text
+    return result.json()
+
+
+def test_whole_kitchen_context_starts_from_one_zone_without_a_wall(kitchen):
+    c, _service, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    result = request(c, pid, scope="kitchen", zone_id=zid, skus=[])
+    assert result["selected_zone"]["zone_id"] == zid
+    assert result["selected_zone"]["width_mm"] == 6000
+    assert result["selected_zone"]["depth_mm"] == 4500
+    assert result["wall_options"] and "items" in result
+    assert result["candidates"] == []
+
+
+def test_multiple_zones_are_not_implicitly_unioned(kitchen):
+    c, _service, pid = kitchen
+    zone(c, pid, [[0, 0], [2, 0], [2, 2], [0, 2]])
+    zid = zone(c, pid, [[4, 2.5], [6, 2.5], [6, 4.5], [4, 4.5]])
+    result = request(c, pid, scope="kitchen", zone_id=zid, skus=[])
+    assert set(result["walls_allowed"]) == {"w2", "w3"}
+    assert result["selected_zone"]["zone_id"] == zid
+    ambiguous = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": []})
+    assert ambiguous.status_code == 422
+
+
+def test_an_outside_start_wall_is_not_forced_into_the_selected_zone(kitchen):
+    c, _service, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [3, 0], [3, 2], [0, 2]])
+    result = request(c, pid, scope="kitchen", zone_id=zid, wall_id="w3", skus=[])
+    assert set(result["walls_allowed"]) == {"w1", "w4"}
+
+
+def test_duplicate_fridge_models_preserve_quantity(kitchen):
+    _c, service, _pid = kitchen
+    selected = [FRIDGE, FRIDGE, KIMCHI, DW, COOK]
+    apps, unplaced = service._plan_apps(selected)
+    assert not unplaced
+    assert Counter(sku for _slot, sku in service._app_skus(apps)) == Counter(selected)
+
+
+def test_wall_range_cannot_silently_apply_only_some_selected_models(kitchen):
+    c, _service, pid = kitchen
+    result = request(c, pid, scope="wall", wall_id="w1", wall_range_mm=[0, 1500], skus=[FRIDGE, KIMCHI, DW, COOK])
+    assert result["candidates"] == []
+    assert result["note"]
+    assert all(not item.get("can_apply", True) for item in result["partial"])
+    assert all(item.get("why") for item in result["not_placed"])
+
+
+def test_preview_and_apply_reject_stale_selected_zone_without_saving(kitchen):
+    c, service, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    result = request(c, pid, scope="kitchen", zone_id=zid, skus=[FRIDGE, DW, COOK])
+    assert result["candidates"], result
+    candidate = result["candidates"][0]
+    assert candidate["spec"]["zone_id"] == zid
+    assert candidate["spec"]["conditions_revision"]
+    changed = c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[0, 0], [1, 0], [1, 1], [0, 1]]})
+    assert changed.status_code == 200
+    before = copy.deepcopy(service.get_project(pid)["scene_state"])
+    for action in ("preview", "apply"):
+        response = c.post(f"/api/projects/{pid}/assembly/candidates/{action}", json={"spec": candidate["spec"], "apps": candidate["apps"]})
+        assert response.status_code == 200, response.text
+        assert response.json()["ok"] is False
+        assert any(issue["code"] == "planning_stale" for issue in response.json()["issues"])
+        assert service.get_project(pid)["scene_state"] == before
+
+
+def test_run_spec_preserves_explicit_unknown_ceiling():
+    body = main.RunIn(wall_id="w1", kitchen={"ceiling_mm": None})
+    assert "ceiling_mm" in main._run_spec(body)["kitchen"]
+    assert main._run_spec(body)["kitchen"]["ceiling_mm"] is None
