@@ -4,7 +4,7 @@ const skusOf = (a = {}) => [...list(a.fridges), a.dishwasher, a.cooktop].filter(
 
 function selectedApps(req, product) {
   const apps = { fridges: [], dishwasher: null, cooktop: null }, not_placed = [];
-  for (const sku of [...new Set(req.skus)]) {
+  for (const sku of req.skus) {
     const cat = product(sku)?.category;
     const key = ["refrigerator", "kimchi_refrigerator", "freezer"].includes(cat) ? "fridges" : cat;
     if (key === "fridges" && apps.fridges.length < 3) apps.fridges.push({ sku, recommended: false });
@@ -28,11 +28,11 @@ export function adjustmentDraft(req, blocking = [], reason = "space") {
 
 function complete(data, req) {
   const r = { ...data, scope: req.scope, wall_id: req.wall_id,
-    walls_allowed: list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id],
+    walls_allowed: list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id].filter(Boolean),
     candidates: list(data.candidates), partial: list(data.partial), not_placed: list(data.not_placed),
     work_plans: list(data.work_plans), excluded: list(data.excluded), adjustments: list(data.adjustments),
     clear_plans: list(data.clear_plans), items: list(data.items),
-    walls_auto: list(data.walls_auto).length ? data.walls_auto : list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id] };
+    walls_auto: list(data.walls_auto).length ? data.walls_auto : list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id].filter(Boolean) };
   if (!r.candidates.length && !r.clear_plans.length && !r.partial.length && !r.work_plans.length && !r.adjustments.length) {
     r.adjustments.push(adjustmentDraft(req, r.excluded.map(x => x.why).filter(Boolean)));
   }
@@ -69,6 +69,11 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
     primaryError = e;
   }
   const selected = selectedApps(req, product);
+  // 구형 서버는 영역·선택 구간·동일 모델 수량 계약을 검증하지 못한다. 조건을 버린 초안을 만들지 않는다.
+  if (req.zone_id || req.wall_range_mm || new Set(req.skus).size !== req.skus.length) {
+    return complete({ candidates: [], partial: [], source: "review", tried: 0,
+      adjustments: [adjustmentDraft(req, ["선택한 영역·벽 구간·가전 수량을 검증할 계산 서버에 연결하지 못했어요"], "connection")] }, req);
+  }
   try {
     const raw = await timedPost(api, pid, "/candidates", { apps: req.skus.length ? selected.apps : null }, timeoutMs);
     if (!raw || !Array.isArray(raw.candidates)) throw new TypeError("Invalid candidate response");

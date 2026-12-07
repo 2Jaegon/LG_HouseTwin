@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { placementErrors } from '../../apps/web/js/wallbuild.js';
-import { newFlow, addSku, setScope, setWall, flowHtml } from '../../apps/web/js/planflow.js';
+import { newFlow, addSku, setScope, setWall, setWallRange, flowHtml } from '../../apps/web/js/planflow.js';
 
 const report = () => ({ wall: { length_mm: 3000 }, kitchen: { ceiling: { mm: 2400, ok: true } }, issues: [], modules: [{ id: 'c1', label: '위 수납장', s0: 100, s1: 800, y0: 1900 }] });
 const cabs = () => ({ c1: { outer_mm: { w: 700, h: 400, d: 650 } } });
@@ -29,17 +29,16 @@ test('wall overflow, below-floor and server blockers cannot be saved', () => {
   assert.equal(placementErrors(r, cabs()).length, 3);
 });
 const helpers = { products: () => [{ sku: 'A', name: '냉장고 A' }], product: () => null, nameOf: s => s, wallNo: () => 3 };
-test('new customer selects an appliance before scope or layout actions', () => {
-  const fs = newFlow(), html = flowHtml(fs, helpers);
-  assert.match(html, /놓을 가전 먼저 선택/);
-  assert.doesNotMatch(html, /data-pf-run|data-pf-scope/);
-  addSku(fs, 'A');
-  assert.ok(flowHtml(fs, helpers).indexOf('놓을 가전 먼저 선택') < flowHtml(fs, helpers).indexOf('data-pf-scope'));
-  setScope(fs, 'wall'); setWall(fs, 'w3');
-  assert.match(flowHtml(fs, helpers), /data-pf-run/);
+test('new customer selects scope and usable wall range before appliance actions', () => {
+  const fs=newFlow(),html=flowHtml(fs,helpers);
+  assert.match(html,/data-pf-scope/);assert.doesNotMatch(html,/data-pf-add|data-pf-run/);
+  setScope(fs,'wall');setWall(fs,'w3');setWallRange(fs,[0,3000]);
+  assert.ok(flowHtml(fs,helpers).indexOf('data-pf-scope')<flowHtml(fs,helpers).indexOf('data-pf-add'));
 });
+
 test('identical placed models remain separate by placement id and position; labels escape HTML', () => {
-  const html = flowHtml(newFlow(), { ...helpers, placed: () => [
+  const fs=newFlow();setScope(fs,'wall');setWall(fs,'w3');setWallRange(fs,[0,3000]);
+  const html = flowHtml(fs, { ...helpers, placed: () => [
     { id: 'first', name: '<냉장고>', sku: 'A', wallNo: 3, s: 700 },
     { id: 'second', name: '<냉장고>', sku: 'A', wallNo: 3, s: 1500 },
   ] });

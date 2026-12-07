@@ -76,15 +76,35 @@ export function defaultRect(room, wallId) {
   return clampRect({ x: l, y: t, w: Math.min(x1, box.x1) - l, d: Math.min(y1, box.y1) - t }, box);
 }
 
-export function kitchenZone(zones) {
-  return (zones || []).find((z) => z.purpose === "kitchen" && z.polygon_m?.length >= 3) || null;
+export function kitchenZone(zones, id) {
+  const valid = (zones || []).filter(z => z.purpose === "kitchen" && z.polygon_m?.length >= 3);
+  return id ? valid.find(z => z.zone_id === id) || null : valid.length === 1 ? valid[0] : null;
 }
 
 /** 편집 시작: 저장한 주방 영역이 있으면 그 사각형, 없으면 시작 벽 기본 영역 */
-export function openEdit(room, zones, wallId) {
-  const z = kitchenZone(zones);
+export function openEdit(room, zones, wallId, zoneId) {
+  const z = kitchenZone(zones, zoneId);
   const rect = z ? clampRect(rectOfPoly(z.polygon_m), roomBox(room)) : defaultRect(room, wallId);
-  return { rect, start: rect, zone_id: z?.zone_id || null, wall_id: wallId, error: null, saving: false };
+  const corners = rectPoly(rect);
+  const rectangular = z?.polygon_m.length === 4 && z.polygon_m.every(p => corners.some(q=>Math.abs(p[0]-q[0])<0.001 && Math.abs(p[1]-q[1])<0.001));
+  return { rect, start: rect, polygon: z && !rectangular ? z.polygon_m.map(p=>[...p]) : null,
+    zone_id: z?.zone_id || null, wall_id: wallId, error: null, saving: false };
+}
+export const editPolygon = ed => ed.polygon ? ed.polygon.map(p=>[...p]) : rectPoly(ed.rect);
+export function setVertex(ed, index, axis, value, box) {
+  const n = Number(value) / 1000;
+  if (!ed.polygon?.[index] || ![0,1].includes(axis) || !Number.isFinite(n) || String(value).trim() === "") return false;
+  ed.polygon = ed.polygon.map(p=>[...p]);
+  ed.polygon[index][axis] = r3(clamp(n, axis === 0 ? box.x0 : box.y0, axis === 0 ? box.x1 : box.y1));
+  ed.rect = rectOfPoly(ed.polygon); ed.error = null; return true;
+}
+function polygonSvg(ed, box) {
+  const s = Math.max(box.x1-box.x0,box.y1-box.y0)/26;
+  return `<polygon class="ka-rect" data-ka-move tabindex="0" aria-label="선택한 주방 경계" points="${ed.polygon.map(p=>p.map(u).join(",")).join(" ")}"/>${ed.polygon.map((p,i)=>`<g class="ka-hg" data-ka-vertex="${i}"><title>꼭짓점 ${i+1} 옮기기</title><circle class="ka-hit" cx="${u(p[0])}" cy="${u(p[1])}" r="${u(s*1.8)}"/><circle class="ka-h" cx="${u(p[0])}" cy="${u(p[1])}" r="${u(s*0.7)}"/></g>`).join("")}`;
+}
+export function zonePickerHtml(zones, selected, busy) {
+  const valid = (zones || []).filter(z=>z.purpose === "kitchen" && z.polygon_m?.length>=3);
+  return `<p class="hint-sm">한 영역을 골라 주세요. 선택한 경계 안에서만 설계해요.</p><div class="re-chips">${valid.map(z=>{const r=rectOfPoly(z.polygon_m);return `<button class="re-chip${selected?.zone_id===z.zone_id ? " on" : ""}" data-pf-zone="${esc(z.zone_id)}" aria-pressed="${selected?.zone_id===z.zone_id}"${busy ? " disabled" : ""}>${esc(z.name || "주방 영역")} · ${mm(r.w)} × ${mm(r.d)} mm</button>`;}).join("")}</div><button class="ghost small" data-ka-new${busy ? " disabled" : ""}>새 주방 영역 그리기</button>`;
 }
 
 /** 사각형·손잡이·치수 (끄는 동안 이 부분만 다시 그린다) */
@@ -110,21 +130,23 @@ export function editorHtml(ed, room) {
   const walls = room.walls.map((w) => `<line class="ka-wall${w.wall_id === ed.wall_id ? " start" : ""}" x1="${u(w.start[0])}" y1="${u(w.start[1])}" x2="${u(w.end[0])}" y2="${u(w.end[1])}"/>`).join("");
   const off = ed.saving ? " disabled" : "";
   return `<div class="ka" role="group" aria-label="주방 영역 편집">
-    <p class="pfl-sub"><b>주방 영역</b> <small>사각형을 끌어 옮기고 모서리를 끌어 크기를 바꿔요. 통로까지 넉넉히 잡아 주세요</small></p>
-    <svg class="ka-plan" data-ka-svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="touch-action: none">${floors}${walls}<g data-ka-g>${rectSvg(ed.rect, box)}</g></svg>
-    <div class="ka-dims">${DIMS.map(([k, t]) => `<label><span>${t}</span><input type="number" inputmode="numeric" step="10" data-ka-dim="${k}" value="${dimMm(ed.rect, box, k)}"${off}><small>mm</small></label>`).join("")}</div>
+    <p class="pfl-sub"><b>주방 영역</b> <small>${ed.polygon ? "기존 경계를 그대로 편집해요. 꼭짓점을 옮겨 실제 모양에 맞춰 주세요" : "사각형을 끌어 옮기고 모서리를 끌어 크기를 바꿔요. 통로까지 넉넉히 잡아 주세요"}</small></p>
+    <svg class="ka-plan" data-ka-svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="touch-action: none">${floors}${walls}<g data-ka-g>${ed.polygon ? polygonSvg(ed,box) : rectSvg(ed.rect, box)}</g></svg>
+    ${ed.polygon ? `<p>선택 범위 가로 ${mm(ed.rect.w)} × 세로 ${mm(ed.rect.d)} mm</p><div class="ka-dims">${ed.polygon.map((p,i)=>p.map((n,j)=>`<label><span>점 ${i+1} ${j===0 ? "가로" : "세로"} 위치</span><input type="number" step="10" data-ka-point="${i},${j}" value="${Math.round(n*1000)}"${off}><small>mm</small></label>`).join("")).join("")}</div>` : `<div class="ka-dims">${DIMS.map(([k, t]) => `<label><span>${t}</span><input type="number" inputmode="numeric" step="10" data-ka-dim="${k}" value="${dimMm(ed.rect, box, k)}"${off}><small>mm</small></label>`).join("")}</div>`}
     <p class="hint-sm">영역에 닿은 실제 벽에만 장을 놓고, 장·가전 바닥 전체가 영역 안에 있어야 해요. 영역을 모두 장으로 채우지는 않아요.</p>
     ${ed.error ? `<p class="pfl-err" role="alert">${esc(ed.error)}</p>` : ""}
     <div class="re-acts"><button class="primary small" data-ka-ok${off}>${ed.saving ? "저장하는 중…" : "영역 확정"}</button>
-      <button class="ghost small" data-ka-reset${off}>초기화</button><button class="ghost small" data-ka-cancel${off}>취소</button></div></div>`;
+      ${ed.polygon ? "" : `<button class="ghost small" data-ka-reset${off}>초기화</button>`}<button class="ghost small" data-ka-cancel${off}>취소</button></div></div>`;
 }
 
-export function zoneSummaryHtml(zone, busy) {
+export function zoneSummaryHtml(zone, busy, room) {
   const off = busy ? " disabled" : "";
-  if (!zone) return `<div class="ka-sum"><p class="pfl-sub"><b>주방 영역</b> <small>아직 그리지 않았어요. 그리지 않으면 시작 벽과 이어진 벽을 모두 봐요</small></p>
+  if (!zone) return `<div class="ka-sum"><p class="pfl-sub"><b>주방 영역</b> <small>기존 영역을 고르거나 새로 그려 주세요. 벽 선택 없이 시작해요</small></p>
     <button class="ghost small" data-ka-open${off}>주방 영역 그리기</button></div>`;
   const r = rectOfPoly(zone.polygon_m);
-  return `<div class="ka-sum"><p class="pfl-sub"><b>주방 영역 ${mm(r.w)} × ${mm(r.d)} mm</b> <small>이 영역 안에서만 배치안을 만들어요</small></p>
+  const box = room && roomBox(room), pad = box ? Math.max(box.x1-box.x0,box.y1-box.y0)*0.05 : 0;
+  const plan = !room ? "" : `<svg class="ka-plan" viewBox="${[box.x0-pad,box.y0-pad,box.x1-box.x0+2*pad,box.y1-box.y0+2*pad].map(u).join(" ")}" aria-label="선택한 주방 영역과 실제 벽"><polygon class="ka-rect" points="${zone.polygon_m.map(p=>p.map(u).join(",")).join(" ")}"/>${room.walls.map(w=>`<line class="ka-wall" x1="${u(w.start[0])}" y1="${u(w.start[1])}" x2="${u(w.end[0])}" y2="${u(w.end[1])}"/>`).join("")}</svg>`;
+  return `<div class="ka-sum"><p class="pfl-sub"><b>${esc(zone.name || "주방 영역")} ${mm(r.w)} × ${mm(r.d)} mm</b> <small>이 영역 안에서만 배치안을 만들어요. 치수는 경계의 최대 가로·세로예요</small></p>${plan}
     <button class="ghost small" data-ka-open${off}>영역 고치기</button></div>`;
 }
 
@@ -134,8 +156,9 @@ export function wireEditor(root, ed, room, { changed } = {}) {
   if (!svg || !g) return;
   const box = roomBox(room);
   const show = () => {
-    g.innerHTML = rectSvg(ed.rect, box);
+    g.innerHTML = ed.polygon ? polygonSvg(ed,box) : rectSvg(ed.rect, box);
     root.querySelectorAll("[data-ka-dim]").forEach((i) => { if (i !== document.activeElement) i.value = dimMm(ed.rect, box, i.dataset.kaDim); });
+    root.querySelectorAll("[data-ka-point]").forEach(i=>{if(i !== document.activeElement){const [n,a]=i.dataset.kaPoint.split(",").map(Number);i.value=Math.round(ed.polygon[n][a]*1000);}});
     changed?.();
   };
   const at = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x / U, p.y / U]; };
@@ -143,15 +166,22 @@ export function wireEditor(root, ed, room, { changed } = {}) {
   svg.addEventListener("pointerdown", (e) => {
     if (ed.saving) return;
     const corner = e.target.closest("[data-ka-corner]")?.dataset.kaCorner;
-    if (!corner && !e.target.closest("[data-ka-move]")) return;
+    const vertex = e.target.closest("[data-ka-vertex]")?.dataset.kaVertex;
+    if (!corner && vertex === undefined && !e.target.closest("[data-ka-move]")) return;
     e.preventDefault();
     try { svg.setPointerCapture(e.pointerId); } catch { /* 포인터가 이미 끝났으면 잡지 않고 이어서 받는다 */ }
-    drag = { id: e.pointerId, corner, from: at(e), r0: ed.rect };
+    drag = { id: e.pointerId, corner, vertex, from: at(e), r0: ed.rect, p0: ed.polygon?.map(p=>[...p]) };
   });
   svg.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const [x, y] = at(e), dx = x - drag.from[0], dy = y - drag.from[1];
-    ed.rect = drag.corner ? resizeRect(drag.r0, drag.corner, dx, dy, box) : moveRect(drag.r0, dx, dy, box);
+    if (drag.p0) {
+      if (drag.vertex !== undefined) {
+        ed.polygon = drag.p0.map(p=>[...p]); const i=Number(drag.vertex);
+        ed.polygon[i]=[r3(clamp(drag.p0[i][0]+dx,box.x0,box.x1)),r3(clamp(drag.p0[i][1]+dy,box.y0,box.y1))];
+        ed.rect=rectOfPoly(ed.polygon);
+      } else { const r=moveRect(drag.r0,dx,dy,box); ed.polygon=drag.p0.map(p=>[r3(p[0]+r.x-drag.r0.x),r3(p[1]+r.y-drag.r0.y)]); ed.rect=r; }
+    } else ed.rect = drag.corner ? resizeRect(drag.r0, drag.corner, dx, dy, box) : moveRect(drag.r0, dx, dy, box);
     ed.error = null;
     show();
   });
@@ -163,7 +193,8 @@ export function wireEditor(root, ed, room, { changed } = {}) {
     if (!k || !e.target.closest("[data-ka-move]") || ed.saving) return;
     e.preventDefault();
     const step = e.shiftKey ? NUDGE_BIG_M : NUDGE_M;
-    ed.rect = moveRect(ed.rect, k[0] * step, k[1] * step, box);
+    const old=ed.rect; ed.rect = moveRect(ed.rect, k[0] * step, k[1] * step, box);
+    if(ed.polygon) ed.polygon=ed.polygon.map(p=>[r3(p[0]+ed.rect.x-old.x),r3(p[1]+ed.rect.y-old.y)]);
     show();
     svg.querySelector("[data-ka-move]")?.focus();
   });
@@ -174,5 +205,6 @@ export function wireEditor(root, ed, room, { changed } = {}) {
     i.value = dimMm(ed.rect, box, i.dataset.kaDim); // 방 밖이면 줄어든 값으로 바로 보여 준다
     show();
   }));
+  root.querySelectorAll("[data-ka-point]").forEach(i=>i.addEventListener("change",()=>{if(ed.saving)return;const [n,a]=i.dataset.kaPoint.split(",").map(Number);setVertex(ed,n,a,i.value,box);show();}));
   root.querySelector("[data-ka-reset]")?.addEventListener("click", () => { ed.rect = defaultRect(room, ed.wall_id); ed.error = null; show(); });
 }

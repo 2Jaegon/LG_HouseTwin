@@ -3,8 +3,9 @@
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
 import { esc } from "./core.js";
-import { kitchenZone, openEdit, rectPoly, wireEditor } from "./kitchenarea.js";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, productStatus, samePlanRequest, setScope, setWall, toggleClear, toggleWall } from "./planflow.js";
+import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
+import { addSku, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, samePlanRequest, setIsland, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
 import { josa, nextState, placeable, placementErrors, snapS, swapKinds } from "./wallbuild.js";
 
@@ -508,7 +509,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId) { st.flow.previewId = null; ctx.restore(); } };
   const flowRun = async () => {
     const fs = st.flow;
-    if (!fs?.skus.length || !fs.scope || !fs.wall_id || fs.busy) return;
+    if (!fs || !planReady(fs) || fs.busy) return;
     flowOff();
     const seq = fs.requestSeq = (fs.requestSeq || 0) + 1;
     fs.busy = true; fs.error = null; render();
@@ -517,6 +518,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await requestPlans(ctx.api, ctx.pid, req, { product: sku => ({ ...flowH.product(sku), category: ctx.category(sku) }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       fs.plans = r;
+      fs.area = { auto: r.walls_auto || r.walls_allowed || [], allowed: r.walls_allowed || [], items: r.items || [] };
       console.info("[배치안]", req, `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded); // 개발 로그: 막힌 까닭
     } catch (e) {
       if (st.flow === fs && fs.requestSeq === seq) fs.error = [401, 403].includes(e.status)
@@ -528,14 +530,15 @@ export function openRunEditor(mount, ctx, start = {}) {
     const fs = st.flow, c = findPlan(fs, id);
     if (!c || fs.busy || c.can_preview === false) return;
     if (fs.previewId === id) return;
-    const seq = fs.requestSeq, req = planRequest(fs);
+    const seq = ++fs.requestSeq, req = planRequest(fs);
+    flowOff();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
-      if (!r.ok) { ctx.toast((r.issues || [])[0]?.label || "이 배치안은 지금 미리 볼 수 없어요", true); return; }
+      if (!r.ok) { flowOff(); invalidateFlow(fs); fs.error = (r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; render(); return; }
       fs.previewId = id; ctx.preview(r.scene_state);
       flowStatus(fs, id, c, r.scene_state.placements);
-    } catch (e) { ctx.toast(e.message, true); }
+    } catch (e) { if(st.flow === fs && fs.requestSeq === seq){flowOff();invalidateFlow(fs);fs.error=e.message || "미리보기를 다시 확인해 주세요";render();} }
   };
   // 고른 가전마다: 장면에 자리가 있는지(위치 계산) → 3D 모델을 실제로 그렸는지 (못 불러오면 치수 상자)
   const flowStatus = (fs, id, c, placements) => {
@@ -548,30 +551,81 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
   const zoneLoad = async (fs) => {
-    if (fs.zone !== undefined || fs.zoneLoading) return;
+    if (fs.zones !== undefined || fs.zoneLoading) return;
     fs.zoneLoading = true; fs.zoneError = null;
     // 못 읽었을 때 '영역 없음'으로 보면 새로 그린 영역을 또 만든다 (영역 두 개). 까닭을 보이고 다시 읽게 한다
-    try { fs.zone = kitchenZone(await ctx.api(`/api/projects/${ctx.pid}/zones`)); } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
+    try { fs.zones = (await ctx.api(`/api/projects/${ctx.pid}/zones`)).filter(z=>z.purpose === "kitchen" && z.polygon_m?.length >= 3); fs.zone ??= null; } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
     finally { fs.zoneLoading = false; }
     if (st.flow === fs) render();
+  };
+  const siteLoad = async fs => {
+    if (fs.site !== undefined || fs.siteLoading) return;
+    fs.siteLoading = true; fs.siteError = null;
+    try {
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/context`);
+      if (st.flow !== fs) return;
+      setSite(fs,r); fs.wallOptions = r.wall_options || fs.wallOptions;
+    } catch(e) { fs.siteError = e.message || "연결을 확인해 주세요"; }
+    finally { fs.siteLoading = false; if (st.flow === fs) render(); }
+  };
+  const siteSave = async fs => {
+    if (!fs.siteDirty || fs.siteSaving) return;
+    flowOff(); invalidateFlow(fs); fs.siteSaving = true; fs.siteError = null; render();
+    const submitted = JSON.stringify(fs.site);
+    try {
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/context`, {method:"PATCH",body:submitted});
+      if (st.flow !== fs || JSON.stringify(fs.site) !== submitted) return;
+      setSite(fs,r); fs.siteDirty = false; fs.contextKey = null;
+      document.dispatchEvent(new Event("lgb:changed"));
+      ctx.toast("설비 정보를 저장했어요. 최신 조건으로 배치안을 다시 만들어 주세요");
+    } catch(e) { fs.siteError = e.message || "설비 정보를 저장하지 못했어요"; }
+    finally { fs.siteSaving = false; if (st.flow === fs) render(); }
+  };
+  const contextLoad = async fs => {
+    if (fs.scope !== "kitchen" || !fs.zone?.zone_id || fs.contextLoading || fs.siteDirty || fs.siteLoading) return;
+    const snapshot = planRequest(fs), key = JSON.stringify([snapshot.zone_id,fs.zone.polygon_m,fs.site]);
+    if (fs.contextKey === key) return;
+    fs.contextLoading = true; fs.contextKey = key;
+    try {
+      const r = await requestPlans(ctx.api, ctx.pid, {...snapshot,skus:[]});
+      if (st.flow !== fs || !samePlanRequest(fs,snapshot)) { fs.contextKey = null; return; }
+      fs.area = {auto:r.walls_auto || r.walls_allowed || [],allowed:r.walls_allowed || [],items:r.items || []};
+      fs.wallOptions = r.wall_options || fs.wallOptions;
+    } catch(e) { fs.contextError = e.message || "기존 가구 정보를 읽지 못했어요"; }
+    finally { fs.contextLoading = false; if (st.flow === fs) render(); }
+  };
+  const wallRangeLoad = async fs => {
+    if (fs.scope !== "wall" || !fs.wall_id || fs.wall_range_mm || fs.wallRangeLoading) return;
+    const wid = fs.wall_id; fs.wallRangeLoading = true; fs.wallRangeError = null;
+    try {
+      let option = fs.wallOptions.find(w=>w.wall_id === wid);
+      if (!option) {
+        const r = await ctx.api(`/api/projects/${ctx.pid}/runs/preview`, {method:"POST",body:JSON.stringify({wall_id:wid,absolute:true,rows:{base:[],wall:[]}})});
+        option = {wall_id:wid,length_mm:r.wall.length_mm,ranges_mm:r.usage?.base?.free || []};
+      }
+      if(st.flow !== fs || fs.wall_id !== wid || fs.scope !== "wall")return;
+      fs.wallOptions = [...fs.wallOptions.filter(w=>w.wall_id !== wid),option];
+      if(!Number.isFinite(option.length_mm) || option.length_mm <= 0)throw Error("벽 길이를 확인하지 못했어요");
+      setWallRange(fs,[0,option.length_mm]);
+    } catch(e) {fs.wallRangeError=e.message || "벽 구간을 읽지 못했어요";}
+    finally {fs.wallRangeLoading=false;if(st.flow===fs)render();}
   };
   const zoneSave = async (fs) => {
     const ka = fs.ka;
     if (!ka || ka.saving) return;
     ka.saving = true; ka.error = null; render();
-    const polygon_m = rectPoly(ka.rect);
+    const polygon_m = editPolygon(ka);
     try {
       const z = ka.zone_id
         ? await ctx.api(`/api/projects/${ctx.pid}/zones/${ka.zone_id}`, { method: "PATCH", body: JSON.stringify({ polygon_m }) })
         : await ctx.api(`/api/projects/${ctx.pid}/zones`, { method: "POST", body: JSON.stringify({ purpose: "kitchen", polygon_m, name: "주방" }) });
       if (st.flow !== fs) return;
-      fs.zone = z;
+      fs.zones = [...(fs.zones || []).filter(x=>x.zone_id !== z.zone_id),z];
       if (fs.ka !== ka || fs.scope !== "kitchen") { render(); return; } // 저장하는 동안 벽·범위를 바꿨으면 다시 계산하지 않는다
-      fs.ka = null;
-      flowOff(); fs.plans = null; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; // 예전 영역으로 만든 배치안·미리보기는 버린다
+      flowOff(); setZone(fs,z); fs.contextKey = null;
       document.dispatchEvent(new Event("lgb:changed"));
       ctx.toast("주방 영역을 저장했어요. 이 영역으로 배치안을 다시 만들어요");
-      if (fs.skus.length) await flowRun(); else render();
+      render();
     } catch (e) {
       if (fs.ka === ka) { ka.saving = false; ka.error = e.message || "영역을 저장하지 못했어요"; render(); }
     }
@@ -579,25 +633,47 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowApply = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
     if (!c || c.can_apply === false || fs.busy || fs.previewId !== id) return;
-    st.busy = true;
+    const seq = fs.requestSeq, req = planRequest(fs);
+    st.busy = true; render();
     try {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
+      if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs,req)) { ctx.restore(); return; }
+      if (r.ok === false) { flowOff(); invalidateFlow(fs); fs.error=(r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; return; }
       ctx.saved(r); st.savedAny = true;
       fs.previewId = null; fs.plans = null;
       st.flowKeep = fs; st.flow = null; ctx.markWall?.(null);
       ctx.toast(`${c.layout_ko} 배치안을 적용했어요. 이제 장·가전을 하나씩 고칠 수 있어요`);
+      if (fs.scope === "kitchen") { close(); return; }
       await loadWall(fs.wall_id);
-    } catch (e) { ctx.toast(e.message, true); }
-    finally { st.busy = false; render(); }
+    } catch (e) { flowOff(); invalidateFlow(fs); fs.error=e.message || "최신 조건으로 배치안을 다시 만들어 주세요"; ctx.toast(fs.error,true); }
+    finally { st.busy = false; if (!closed) render(); }
   };
   const flowWire = () => {
     const fs = st.flow;
-    if (fs.scope === "kitchen" && fs.wall_id && !fs.zoneError) zoneLoad(fs);
+    if (st.busy) return;
+    if (fs.scope === "kitchen" && !fs.zoneError) zoneLoad(fs);
+    if (fs.scope && !fs.siteError) siteLoad(fs);
+    if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
+    if (fs.scope === "kitchen" && fs.zone?.zone_id && !fs.contextError) contextLoad(fs);
     mount.querySelector("[data-ka-retry]")?.addEventListener("click", () => { fs.zoneError = null; zoneLoad(fs); });
     mount.querySelector("[data-ka-open]")?.addEventListener("click", () => {
       if (fs.busy) return;
-      flowOff(); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], fs.wall_id); render();
+      flowOff(); invalidateFlow(fs); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], null, fs.zone?.zone_id); render();
     });
+    mount.querySelector("[data-ka-new]")?.addEventListener("click",()=>{if(fs.busy)return;flowOff();invalidateFlow(fs);fs.ka=openEdit(ctx.room,[],null);render();});
+    mount.querySelectorAll("[data-pf-zone]").forEach(b=>b.addEventListener("click",()=>{const z=fs.zones?.find(z=>z.zone_id===b.dataset.pfZone);if(z){flowOff();setZone(fs,z);fs.contextKey=null;fs.contextError=null;render();}}));
+    mount.querySelectorAll("[data-pf-range]").forEach(i=>i.addEventListener("change",()=>{const range=[...(fs.wall_range_mm || [0,0])];range[Number(i.dataset.pfRange)]=Number(i.value);flowOff();if(!setWallRange(fs,range)){invalidateFlow(fs);fs.wall_range_mm=null;fs.wallRangeError="시작보다 큰 끝 위치를 입력해 주세요";}render();}));
+    mount.querySelector("[data-pf-range-retry]")?.addEventListener("click",()=>{fs.wallRangeError=null;wallRangeLoad(fs);});
+    mount.querySelector("[data-pf-site-retry]")?.addEventListener("click",()=>{fs.siteError=null;siteLoad(fs);});
+    mount.querySelector("[data-pf-site-save]")?.addEventListener("click",()=>siteSave(fs));
+    mount.querySelector("[data-pf-context-retry]")?.addEventListener("click",()=>{fs.contextError=null;fs.contextKey=null;contextLoad(fs);});
+    mount.querySelectorAll("[data-pf-site]").forEach(i=>i.addEventListener("change",()=>{flowOff();setSite(fs,siteAnswer(fs.site,i.dataset.pfSite,i.value));fs.siteDirty=true;render();}));
+    mount.querySelectorAll("[data-pf-site-field]").forEach(i=>i.addEventListener("change",()=>{
+      flowOff(); const key=i.dataset.pfSiteField; const value=key === "hood_height_mm" ? i.value.trim() === "" ? null : Number(i.value) : i.value;
+      setSite(fs,{...fs.site,[key]:value,...(key === "hood_height_mm" ? {hood_height_origin:"reported"} : {})});fs.siteDirty=true;render();
+    }));
+    mount.querySelectorAll("[data-pf-island]").forEach(i=>i.addEventListener("change",()=>{flowOff();const funcs=fs.island_functions.filter(x=>x!==i.dataset.pfIsland);if(i.checked)funcs.push(i.dataset.pfIsland);setIsland(fs,funcs,fs.island_seating);render();}));
+    mount.querySelector("[data-pf-seating]")?.addEventListener("change",e=>{flowOff();setIsland(fs,fs.island_functions,e.target.value);render();});
     const ka = mount.querySelector(".ka");
     if (ka && fs.ka) {
       wireEditor(ka, fs.ka, ctx.room);
@@ -797,7 +873,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.hidden = false;
     mount.classList.toggle("compact", !st.wall_id && !st.flow);
     mount.classList.toggle("folded", !!st.folded);
-    const pickOn = st.flow ? !!st.flow.scope : !st.wall_id; // 배치안 흐름: 범위를 고른 뒤에만 벽을 고른다
+    const pickOn = st.flow ? st.flow.scope === "wall" : !st.wall_id;
     if (pickOn !== st.picking) { st.picking = pickOn; ctx.wallPick(pickOn); }
     const wn = st.wall_id ? ctx.room.walls.findIndex((w) => w.wall_id === st.wall_id) + 1 : 0;
     if (st.folded) { // 접은 패널: 3D를 넓게 보고, 띠를 누르면 다시 펼친다

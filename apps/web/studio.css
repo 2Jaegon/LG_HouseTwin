@@ -1823,6 +1823,17 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-scope { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--sheet); display: flex; flex-direction: column; gap: 3px; font: inherit; cursor: pointer; }
 .pfl-scope b { font-size: 13.5px; } .pfl-scope small { font-size: 12px; color: var(--graphite); line-height: 1.4; }
 .pfl-scope.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fbf7f2; }
+.pfl-site { padding: 9px 10px; border: 1px solid var(--line-soft); border-radius: 10px; font-size: 12.5px; }
+.pfl-site summary { cursor: pointer; font-weight: 600; }
+.pfl-site summary small { color: var(--graphite); font-weight: 400; }
+.pfl-site[open] > * + * { margin-top: 9px; }
+.pfl-site-question { display: flex; flex-direction: column; gap: 4px; }
+.pfl-site-question select, .pfl-site-question input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--sheet); color: var(--ink); font: inherit; }
+.pfl-site-question small { color: var(--graphite); font-size: 11px; }
+.pfl-island { display: flex; align-items: center; gap: 7px; padding: 4px 0; }
+.pfl-island input { width: auto; margin: 0; }
+.pfl-card[role="group"] { cursor: default; }
+.pfl button:focus-visible, .pfl select:focus-visible, .pfl input:focus-visible { outline: 2px solid var(--lg, #a50034); outline-offset: 2px; }
 .pfl-on { color: var(--ink) !important; font-weight: 600; } .pfl-on small { font-weight: 400; color: var(--graphite); margin-left: 4px; }
 .pfl .re-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .pfl .re-chip.on { border-color: var(--ink); background: var(--ink); color: #fff; }

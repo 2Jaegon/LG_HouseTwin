@@ -80,7 +80,7 @@ test('영역·설비 답·아일랜드 기능 변경은 배치안과 기존 미�
 });
 
 test('설치불가·부분안은 전체 적용하지 않고 확인 필요·공사 검토를 구분한다', () => {
-  const fs = flow.newFlow({skus:['F']}); flow.setScope(fs,'wall'); flow.setWall(fs,'w1');
+  const fs = flow.newFlow({skus:['F']}); flow.setScope(fs,'wall'); flow.setWall(fs,'w1'); flow.setWallRange(fs,[0,6000]);
   fs.plans = {...response([card('blocked','blocked'),card('check','check',{assessment:{installation:{status:'check',checks:[{label:'후드 모델 확인'}]},construction_review:['배기 공사 검토']}})]), scope:'wall',partial:[card('partial','pass',{unplaced:[{sku:'F',why:'500 mm 부족'}]})]};
   fs.previewId = 'blocked';
   let html = flow.flowHtml(fs,h);
@@ -92,7 +92,7 @@ test('설치불가·부분안은 전체 적용하지 않고 확인 필요·공�
 });
 
 test('서버 추천 순서를 유지하고 설치→동선→미관 비교 순서를 표시한다', () => {
-  const fs=flow.newFlow({skus:['F']}); flow.setScope(fs,'wall'); flow.setWall(fs,'w1');
+  const fs=flow.newFlow({skus:['F']}); flow.setScope(fs,'wall'); flow.setWall(fs,'w1'); flow.setWallRange(fs,[0,6000]);
   fs.plans={...response([card('먼저','pass'),card('나중','check')]),scope:'wall'};
   const html=flow.flowHtml(fs,h);
   assert.ok(html.indexOf('먼저')<html.indexOf('나중'));
