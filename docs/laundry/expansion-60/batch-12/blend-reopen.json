@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "sku": "FG24EN",
+      "blend": "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN-batch12-variants.blend",
+      "blend_sha256": "8146c3a854acdc38d9282baeac66c192491fa2c4242f6fd09118c112b48c5aa2",
+      "source_blend_sha256": "3a4a620d4ac8e52bdd84d797b940311462e60205790d36e60c664e769ee8de22",
+      "reopened": true,
+      "packed_images": true,
+      "moving_glass_and_latch": true,
+      "exact_static_led_and_flat_mechanical_dial": true,
+      "exported_angle_deg": 139.99999869839212,
+      "metadata_angle_deg": 140,
+      "interactive_glb_sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496"
+    },
+    {
+      "sku": "RG20GN",
+      "blend": "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820-batch12-variants.blend",
+      "blend_sha256": "17fe81fb5723fd87f97199b130f5b163ca412e58da373e6173c75eff794d995a",
+      "source_blend_sha256": "9678bcbb13ae3773946ed9dec1daeec7796bdf08f19425163f44cdfb2ca6ac3a",
+      "reopened": true,
+      "packed_images": true,
+      "moving_glass_and_latch": true,
+      "exact_static_led_and_flat_mechanical_dial": true,
+      "exported_angle_deg": 145.0000046603441,
+      "metadata_angle_deg": 145,
+      "interactive_glb_sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d"
+    }
+  ],
+  "appearance_approved": false,
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

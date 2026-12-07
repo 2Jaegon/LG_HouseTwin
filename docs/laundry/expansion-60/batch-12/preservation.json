@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "prior_model_binaries": 227,
+  "intentionally_replaced_glbs": [
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb",
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb",
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb",
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb",
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb",
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb"
+  ],
+  "unchanged_prior_model_binaries": 221,
+  "original_f3d_step_blend_preserved": true,
+  "new_variants_blends": 2,
+  "new_product_geometry_groups": 0,
+  "new_skus": 0,
+  "other_appliance_paths_changed": []
+}

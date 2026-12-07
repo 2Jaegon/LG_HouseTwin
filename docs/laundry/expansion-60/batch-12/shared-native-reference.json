@@ -1,0 +1,30 @@
+{
+  "immutable_reused_files": [
+    {
+      "file": "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.f3d",
+      "sha256": "59825a0c56b97f3b5a21ce16425798ca1a28da9dcacea6b2ec425209d5c69fca"
+    },
+    {
+      "file": "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.step",
+      "sha256": "ab9d767d8c5c2dc0ed19571950f9958df741162c1331c830e8d4fd931cc999a9"
+    },
+    {
+      "file": "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.blend",
+      "sha256": "3a4a620d4ac8e52bdd84d797b940311462e60205790d36e60c664e769ee8de22"
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.f3d",
+      "sha256": "67bbc5002df17b197ec680e320e44223aa57653d57cdf2c4551b7140e9e412c3"
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.step",
+      "sha256": "ebbfadfb8777b4b5d6f8bfe378f01710350e0eec2d267e4da9609c066a4e6e61"
+    },
+    {
+      "file": "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.blend",
+      "sha256": "9678bcbb13ae3773946ed9dec1daeec7796bdf08f19425163f44cdfb2ca6ac3a"
+    }
+  ],
+  "new_native_CAD_files": 0,
+  "scope": "Original R3 editable Fusion/STEP/BLEND. Current local edits live in separate batch12 variants BLENDs."
+}

@@ -1,55 +1,5 @@
 {
-  "sku": "RG20GN",
-  "appearance_revision": "r3-demo",
-  "reimported_export": true,
-  "bounds_m": {
-    "min": [
-      -0.3500000238418579,
-      -0.4099999964237213,
-      0.0
-    ],
-    "max": [
-      0.3500000238418579,
-      0.4100000262260437,
-      0.9900000691413879
-    ],
-    "size": [
-      0.7000000476837158,
-      0.820000022649765,
-      0.9900000691413879
-    ]
-  },
-  "door_node": true,
-  "texture_embedded": true,
-  "renders": [
-    {
-      "file": "closed-front.png",
-      "preview_angle": 0
-    },
-    {
-      "file": "open-front.png",
-      "preview_angle": 145
-    }
-  ],
-  "physical_sweep_verified": false,
-  "native_to_glb_tolerance_mm": 1,
-  "tolerance_scope": "pipeline QA only, not LG manufacturing tolerance",
-  "studio": {
-    "transparent_background": true,
-    "comparison_composited_on_white": true,
-    "world_diffuse": 0.18,
-    "world_glossy": 0.95,
-    "exposure": 0.0
-  },
-  "appearance_profile": {
-    "washer": false,
-    "center_height_m": 0.55,
-    "door_radius_m": 0.3,
-    "drum_rear_m": 0.092,
-    "native_correspondence": "smooth cosmetic surfaces correspond to named CAD parts; photo estimates only",
-    "photographic_decals_used": false,
-    "control_profile": "FG/RG plain dial; independently photo-derived"
-  },
-  "appearance_approved": false,
-  "preview_pose_is_not_mechanical_maximum": true
+  "superseded": true,
+  "current_report": "glb-r6.json",
+  "history_report": "docs/laundry/expansion-60/batch-12/RG20GN-superseded-r3-glb-report.json"
 }

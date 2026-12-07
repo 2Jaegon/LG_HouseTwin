@@ -1,0 +1,25 @@
+{
+  "revision": "r6-batch12",
+  "completed_skus": [
+    "FG24EN",
+    "RG20GN"
+  ],
+  "new_completed_skus": 0,
+  "legacy_skus_improved": 2,
+  "used_geometry_groups": 2,
+  "new_unique_geometry_groups": 0,
+  "new_native_CAD_files": 0,
+  "new_variant_blends": 2,
+  "replaced_glbs": 6,
+  "appearance_approved": true,
+  "appearance_closed_score": 90,
+  "appearance_open_score": 90,
+  "actual_editor_verified": true,
+  "code_tests_passed": 152,
+  "focused_delivered_code_tests_passed": 6,
+  "prior_model_binaries_preserved": 221,
+  "physical_installation_approved": false,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": false,
+  "incomplete_new_candidates_remaining": 0
+}

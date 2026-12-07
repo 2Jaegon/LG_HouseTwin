@@ -1,0 +1,12 @@
+{
+  "used_geometry_groups": [
+    "LW-FG24EN",
+    "LD-RG20GN-820"
+  ],
+  "new_unique_geometry_groups": 0,
+  "new_native_CAD_files": 0,
+  "existing_product_groups_locally_improved": 2,
+  "color_cad_clones": 0,
+  "nominal_dimensions_preserved": true,
+  "physical_interface_approved": false
+}

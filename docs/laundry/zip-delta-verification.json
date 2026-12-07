@@ -1,7 +1,8 @@
 {
   "passed": true,
   "delivered_r2_plus_r3_delta_extracted": true,
-  "all_15_glb_hashes_match_worktree": true,
+  "all_15_glb_hashes_match_frozen_r5_upload_manifest": true,
+  "current_r6_assets_are_a_separate_revision": true,
   "delivered_applier_used": true,
   "target_only_catalog_merge": true,
   "rollback_restored": true,

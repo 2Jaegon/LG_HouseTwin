@@ -9026,9 +9026,9 @@
         "official_rank": 7,
         "rank_scope": "washer-ranking / 2026-12-07; official ranking, not actual sales",
         "asset_exists": true,
-        "appearance_approved": false,
+        "appearance_approved": true,
         "geometry_group": null,
-        "modeling_status": "existing_asset_review",
+        "modeling_status": "legacy_r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/care-solutions/washing_machines/fg24en-akor2?dpType=careTab&subscCategoryKeyId=242632?modelId=MD10420859&pdpType=PURCHASE",
@@ -23666,9 +23666,9 @@
         "official_rank": null,
         "rank_scope": null,
         "asset_exists": true,
-        "appearance_approved": false,
+        "appearance_approved": true,
         "geometry_group": null,
-        "modeling_status": "existing_asset_review",
+        "modeling_status": "legacy_r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rg20gn",

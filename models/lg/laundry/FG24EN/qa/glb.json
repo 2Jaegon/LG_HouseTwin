@@ -1,55 +1,5 @@
 {
-  "sku": "FG24EN",
-  "appearance_revision": "r3-demo",
-  "reimported_export": true,
-  "bounds_m": {
-    "min": [
-      -0.35011953115463257,
-      -0.41499999165534973,
-      0.0
-    ],
-    "max": [
-      0.35011953115463257,
-      0.4150000214576721,
-      0.9900000691413879
-    ],
-    "size": [
-      0.7002390623092651,
-      0.8300000131130219,
-      0.9900000691413879
-    ]
-  },
-  "door_node": true,
-  "texture_embedded": true,
-  "renders": [
-    {
-      "file": "closed-front.png",
-      "preview_angle": 0
-    },
-    {
-      "file": "open-front.png",
-      "preview_angle": 140
-    }
-  ],
-  "physical_sweep_verified": false,
-  "native_to_glb_tolerance_mm": 1,
-  "tolerance_scope": "pipeline QA only, not LG manufacturing tolerance",
-  "studio": {
-    "transparent_background": true,
-    "comparison_composited_on_white": true,
-    "world_diffuse": 0.18,
-    "world_glossy": 0.95,
-    "exposure": 0.0
-  },
-  "appearance_profile": {
-    "washer": true,
-    "center_height_m": 0.55,
-    "door_radius_m": 0.303,
-    "drum_rear_m": 0.092,
-    "native_correspondence": "smooth cosmetic surfaces correspond to named CAD parts; photo estimates only",
-    "photographic_decals_used": false,
-    "control_profile": "FG/RG plain dial; independently photo-derived"
-  },
-  "appearance_approved": false,
-  "preview_pose_is_not_mechanical_maximum": true
+  "superseded": true,
+  "current_report": "glb-r6.json",
+  "history_report": "docs/laundry/expansion-60/batch-12/FG24EN-superseded-r3-glb-report.json"
 }

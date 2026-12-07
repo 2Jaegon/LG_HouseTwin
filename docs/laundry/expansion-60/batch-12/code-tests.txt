@@ -1,0 +1,7 @@
+{"passed": true, "delivered_r2_plus_r3_delta_extracted": true, "all_15_glb_hashes_match_frozen_r5_upload_manifest": true, "current_r6_assets_are_a_separate_revision": true, "delivered_applier_used": true, "target_only_catalog_merge": true, "rollback_restored": true, "input_archives_read_only": true, "base_archive_sha256": "ae492bbcd9fad7955e04a41d90784fd769e8550cfce276ed20e574f2ead66a89", "delta_archive_sha256_tested": "a7441fa1016a5d47890f2707056da778938c2f7381f59ae02c1d79792a322fba"}
+{"passed": true, "relocated_apply": true, "target_skus_only": true, "unrelated_catalog_keys_retained": 22, "rollback_restored_code": true, "rollback_restored_index_semantics": true}
+........................................................................................................................................................
+----------------------------------------------------------------------
+Ran 152 tests in 34.067s
+
+OK

@@ -1,0 +1,772 @@
+[
+  {
+    "sku": "FG24EN",
+    "revision": "r6-batch12",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 공식 명목 폭700/높이990mm 비율과 바닥 기준 외곽을 유지했다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 공식 깊이830mm와 기존 별도 Fusion/STEP/BLEND 원본을 유지했다. 문 링 앞면이 약3mm 안쪽이던 초안을 공식 외곽 기준면으로 되돌리고 최종 재가져오기 외곽을 내부1mm 기준으로 검사했다. 제조 공차가 아니다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 문 중심·링 비율을 사진에 맞게 조정하고 조작부·서랍/물통 위치를 대응시켰다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 하단 서비스 해치의 둥근 모서리·절개선과 다리를 분리했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 측면 프레스와 후면 덮개는 존재하지만 홈 개수·단면과 배관/국부 돌출의 세부 윤곽은 사진보다 단순하다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 본체·문/손잡이·유리·잠금 수용부가 분리되어 열림에서도 올바른 계층을 유지한다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 공식01/02/10의 평평한 검정 전면 링·얇은 가장자리·내측 경사를 별도 연속 단면으로 보완했다. 둥근 타이어처럼 보이던 링 면을 평탄화했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 문 안쪽 곡선 손잡이 홈·립과 도어 파트가 함께 회전한다. 몰딩 단면의 세부 차이는 열림 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 세제함의 절개선·오목한 그립과 베이지 안쪽 면을 분리했다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 평면 원판을 안쪽으로 볼록한 유리 볼·실링 비드와 외측 곡면으로 분리했다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 힌지의 좌측 위치와 문 종속 관계는 구현했으나 공식 하드웨어의 세부 브라켓·핀 단면은 확인되지 않았다."
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 정확 조작부 사진10처럼 LCD 없는 평평한 기계식 검정 다이얼과 우측 LED 패널을 구분했다. 방사형 브러시 비트맵과 해당SKU LED 사진을 내장했고 종횡비·자르기·해시를 기록했다. 사진 추정 크기이며 화면은 정적이다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 전원/재생 벡터와 정확SKU LED의 코스·옵션·점등열을 대응했다. 사진 기반 표시이므로 워시 프로그램이나 미세 인쇄/광도 실측 일치를 뜻하지 않는다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 브랜드 표시를 공식 사진의 서랍 상단 왼쪽에 배치하고 SKU별 인쇄 대비를 보정했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 하단 해치 경계와 손톱 탭을 구분했다."
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 공식 네이처 베이지를 별도 도장 재질로 적용했으나 촬영 조명·화이트밸런스와 정합되지 않아 밝기·채도 차이가 남아 부분점수다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 도장은 낮은 금속성과 중간 거칠기로, 표면과 금속 드럼/고무 사이의 재질 차이가 식별된다."
+            },
+            {
+              "name": "해당 모델 문 링 색·재질",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 검정 문 링의 반사와 거친 측판·고무의 무광이 구분되고 단색 금속처럼 보이지 않는다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 투과 유리·굴곡·IOR를 분리했지만 공식 사진의 유리 어둠·실내 반사와 굴절 대비가 일치하지 않는다."
+            },
+            {
+              "name": "해당 모델 측판·상판 색·재질",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 검정 측판·상판을 도장 전면과 다른 낮은 반사 재질로 구분했다."
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 막힌 전면판을 실제 원형 개구와 안쪽 목으로 보완해 열린 상태의 내부를 확인할 수 있다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 고무 패킹의 둥근 단면·겹치는 안쪽 립을 별도 재질로 구현했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 속이 빈 드럼 벽과 앞쪽 말린 금속 목을 구분해 깊이와 입구 연결을 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 세탁부3개 후면 구획과 원통 벽에 타공 알베도·노멀맵을 내장했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 세 방향 프레스·중앙 금속 링과 닫힌 중심 캡은 구분했으나 실제 성형 폭/깊이·구획 단면·체결부 차이가 남아 부분점수다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 드럼 벽에 붙는 3개 리프터를 둥근 각기둥 형태로 분리해 내부 방향성을 표현했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 하부 패킹·드럼 목과 서비스 해치가 연결된 위치에서 구분된다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 드럼 벽·후면·리프터와 유리 볼이 각각 다른 깊이에 있어 평면 원판처럼 막히지 않는다."
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 문 안쪽 라이너 링과 실링 경계·상하 스톱을 분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 유리 볼의 깊이와 가장자리 물림을 실제 곡면으로 표현했다. 광학 차이는 별도 재질 항목의 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 곡선 그립 홈·립은 추가했지만 공식 사출물의 깊은 홈과 단면 굴곡 세부는 근사다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 래치 캐리어·금속 훅·중앙 슬롯과 나사를 추가하고 문과 동반 이동시켰다. 본체 잠금 수용부도 분리했다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 문 실링 비드와 본체 패킹이 분리되어 닫힘/열림 접점 위치가 구분된다. 실제 접촉력·수밀성 검증은 아니다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 해당 SKU의 공식 열린 사진처럼 정면 기준 왼쪽 힌지로 회전한다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 공식04의 왼쪽 개방을 대조했으나 140도와 피벗은 시각화 추정이다. 클립 끝점/메타데이터는 일치하지만 실제 최대각·손잡이 돌출·전체 회전경로·간섭 근거가 아니다. 투영 차이로 부분점수다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 문 링·유리·손잡이·래치·나사가 하나의 DoorHinge 아래에서 동반 이동한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 닫힘→중간→열림이 연속 회전하며 실제 편집기에서도 독립 제어된다. 실제 간섭 통과가 아닌 시각화 자세 검수다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 타공 금속과 매끄러운 프레스 면의 거칠기·금속성·노멀 차이가 식별된다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "FG24EN.AKOR2: 유리는 투과·곡면 재질이지만 공식 사진의 볼 굴곡 하이라이트가 더 풍부하고 이번 렌더의 안쪽 유리는 회색으로 평평하게 보인다. 반사·굴절/투과 대비 차이로 부분점수다. 표시IOR1.08/1.025는 실측 광학값이 아니다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "FG24EN.AKOR2: 금속 래치/나사, 무광 패킹·도어 라이너, 필터·도장 면의 재질이 구분된다."
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FG24EN",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/01.jpg",
+          "sha256": "82360dd4a22324a12bfaa38dae19a4c08649ad77afa2a66cdc89a9f7f2ab457c"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/closed-front.png",
+          "sha256": "afbb6a7a01773ffbd400ed17b4092d205fb83b9474d6431e64aadfd9fb039da9"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/02.jpg",
+          "sha256": "4d77265794bfe2d2540f05723da5513955b581777ba6dbdc9ac1ca1a5ef57896"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/closed-threequarter.png",
+          "sha256": "efd90a04a4e36cbd1a9f618d94ad44b4f3d2e33239f5863c7d258ea7936ec8b2"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/06.jpg",
+          "sha256": "dcc47f4d7216ac1aa4128818350e0928751c52785108a33f1b76c6c091f7ab32"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/closed-side.png",
+          "sha256": "40f14dfd9c54b00751bbb4571ce5d04d121919e886953db5bc2747167249b6e1"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg",
+          "sha256": "42b788a6fbc80abf146c52310faf1e85f1ad08856d440041df016c3599e92c31"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/open-front.png",
+          "sha256": "fec12b61d753f598070f22b83cd8759006dfc1e0a26982d3ba7ea5b0e54a3c35"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/10.jpg",
+          "sha256": "2243bdd34601de796aba956f6d3d3f06a682e15d2727bffb41d2817b59be6319"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/control-detail.png",
+          "sha256": "4e744589a64fefbc2df8c3c67dfc67062839bc093e09bdbcc04fa4c8bd077c48"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/04.jpg",
+          "sha256": "42b788a6fbc80abf146c52310faf1e85f1ad08856d440041df016c3599e92c31"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/drum-detail.png",
+          "sha256": "898e5f7cc25bab13b3c0cb3fee4103bd0e12911daff110bae2214f1b63e0aed6"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/closed-front.png",
+          "sha256": "afbb6a7a01773ffbd400ed17b4092d205fb83b9474d6431e64aadfd9fb039da9"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/closed-threequarter.png",
+          "sha256": "efd90a04a4e36cbd1a9f618d94ad44b4f3d2e33239f5863c7d258ea7936ec8b2"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/closed-side.png",
+          "sha256": "40f14dfd9c54b00751bbb4571ce5d04d121919e886953db5bc2747167249b6e1"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/control-detail.png",
+          "sha256": "4e744589a64fefbc2df8c3c67dfc67062839bc093e09bdbcc04fa4c8bd077c48"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/drum-detail.png",
+          "sha256": "898e5f7cc25bab13b3c0cb3fee4103bd0e12911daff110bae2214f1b63e0aed6"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/door-inner-detail.png",
+          "sha256": "2a99ce6fb381957c79dc12348b05cca70d15031441df848d1d8bc1436680073d"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/latch-detail.png",
+          "sha256": "0052d8dfc5256b929b6f5d31891924cdae144d4a2f824e1ca8606320d114d298"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/mid-threequarter.png",
+          "sha256": "f948461b757aa581db8f525ee11fe621f438cb1783caf987b7c50e6e7c69f051"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/open-front.png",
+          "sha256": "fec12b61d753f598070f22b83cd8759006dfc1e0a26982d3ba7ea5b0e54a3c35"
+        },
+        {
+          "file": "models/lg/laundry/FG24EN/qa/open-threequarter.png",
+          "sha256": "e308072b1e60d66c76c7e46dfbad58db8ee4cd52c1ca2d3eb16e4b706aa99994"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-12/visual/FG24EN-comparison.jpg",
+      "asset_sha256": {
+        "closed": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+        "interactive": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+        "open": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "側/후면 프레스 단면·배관·후면 커버와 힌지 핀/그립 몰딩 단순화.",
+      "도장 밝기·상판 대비·LG 미세 인쇄/LED 사진 조명 차이.",
+      "드럼 프레스 폭/깊이·타공 간격·래치 세부 차이.",
+      "안쪽 유리의 반사/굴절 하이라이트가 평평하며 공식 촬영과 광학 차이가 남음.",
+      "피벗·최대각·손잡이 돌출·전체 경로·키트 장착 치수 미확인."
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "RG20GN",
+    "revision": "r6-batch12",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 공식 명목 폭700/높이990mm 비율과 바닥 기준 외곽을 유지했다."
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 공식 깊이820mm와 기존 별도 Fusion/STEP/BLEND 원본을 유지했다. 문 링 앞면이 약3mm 안쪽이던 초안을 공식 외곽 기준면으로 되돌리고 최종 재가져오기 외곽을 내부1mm 기준으로 검사했다. 제조 공차가 아니다."
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 문 중심·링 비율을 사진에 맞게 조정하고 조작부·서랍/물통 위치를 대응시켰다."
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 세탁기 해치를 복사하지 않고 건조기 하단 면과 다리 형태를 유지했다."
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 측면 프레스와 후면 덮개는 존재하지만 홈 개수·단면과 배관/국부 돌출의 세부 윤곽은 사진보다 단순하다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 본체·문/손잡이·유리·잠금 수용부가 분리되어 열림에서도 올바른 계층을 유지한다."
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 공식01/02/10의 평평한 검정 전면 링·얇은 가장자리·내측 경사를 별도 연속 단면으로 보완했다. 둥근 타이어처럼 보이던 링 면을 평탄화했다."
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 문 안쪽 곡선 손잡이 홈·립과 도어 파트가 함께 회전한다. 몰딩 단면의 세부 차이는 열림 항목에서 부분점수다."
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 물통의 절개선·오목한 그립과 어두운 안쪽 면을 분리했다."
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 평면 원판을 안쪽으로 볼록한 유리 볼·실링 비드와 외측 곡면으로 분리했다."
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 힌지의 좌측 위치와 문 종속 관계는 구현했으나 공식 하드웨어의 세부 브라켓·핀 단면은 확인되지 않았다."
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 정확 조작부 사진10처럼 LCD 없는 평평한 기계식 검정 다이얼과 우측 LED 패널을 구분했다. 방사형 브러시 비트맵과 해당SKU LED 사진을 내장했고 종횡비·자르기·해시를 기록했다. 사진 추정 크기이며 화면은 정적이다."
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 전원/재생 벡터와 정확SKU LED의 코스·옵션·점등열을 대응했다. 사진 기반 표시이므로 워시 프로그램이나 미세 인쇄/광도 실측 일치를 뜻하지 않는다."
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 브랜드 표시를 공식 사진의 서랍 상단 왼쪽에 배치하고 SKU별 인쇄 대비를 보정했다."
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 문 개구 하단의 곡선 필터·환기 슬롯을 별도 부품으로 구분했다."
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 공식 네이처 그린를 별도 도장 재질로 적용했으나 촬영 조명·화이트밸런스와 정합되지 않아 밝기·채도 차이가 남아 부분점수다."
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 도장은 낮은 금속성과 중간 거칠기로, 표면과 금속 드럼/고무 사이의 재질 차이가 식별된다."
+            },
+            {
+              "name": "해당 모델 문 링 색·재질",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 검정 문 링의 반사와 거친 측판·고무의 무광이 구분되고 단색 금속처럼 보이지 않는다."
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 투과 유리·굴곡·IOR를 분리했지만 공식 사진의 유리 어둠·실내 반사와 굴절 대비가 일치하지 않는다."
+            },
+            {
+              "name": "해당 모델 측판·상판 색·재질",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 검정 측판·상판을 도장 전면과 다른 낮은 반사 재질로 구분했다."
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 막힌 전면판을 실제 원형 개구와 안쪽 목으로 보완해 열린 상태의 내부를 확인할 수 있다."
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 고무 패킹의 둥근 단면·겹치는 안쪽 립을 별도 재질로 구현했다."
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 속이 빈 드럼 벽과 앞쪽 말린 금속 목을 구분해 깊이와 입구 연결을 표현했다."
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 공식04의 하부 두 후면 타공 구획과 원통 벽에 알베도·노멀맵을 내장했다. 건조부 초안의 불필요한 위쪽 타공을 제거했다."
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 동심원 후면·중앙 허브·하부 두 타공 구획은 구분했으나 실제 성형 폭/깊이·구획 단면·체결부 차이가 남아 부분점수다."
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 드럼 벽에 붙는 3개 리프터를 둥근 각기둥 형태로 분리해 내부 방향성을 표현했다."
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 개구 하단의 곡선 보풀 필터와 작은 환기 슬롯을 추가했다. 실제 정비 접근 여유 검증과는 별개다."
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 드럼 벽·후면·리프터와 유리 볼이 각각 다른 깊이에 있어 평면 원판처럼 막히지 않는다."
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 문 안쪽 라이너 링과 실링 경계·상하 스톱을 분리했다."
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 유리 볼의 깊이와 가장자리 물림을 실제 곡면으로 표현했다. 광학 차이는 별도 재질 항목의 부분점수다."
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 곡선 그립 홈·립은 추가했지만 공식 사출물의 깊은 홈과 단면 굴곡 세부는 근사다."
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 래치 캐리어·금속 훅·중앙 슬롯과 나사를 추가하고 문과 동반 이동시켰다. 본체 잠금 수용부도 분리했다."
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 문 실링 비드와 본체 패킹이 분리되어 닫힘/열림 접점 위치가 구분된다. 실제 접촉력·수밀성 검증은 아니다."
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 해당 SKU의 공식 열린 사진처럼 정면 기준 왼쪽 힌지로 회전한다."
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 공식04의 왼쪽 개방을 대조했으나 145도와 피벗은 시각화 추정이다. 클립 끝점/메타데이터는 일치하지만 실제 최대각·손잡이 돌출·전체 회전경로·간섭 근거가 아니다. 투영 차이로 부분점수다."
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 문 링·유리·손잡이·래치·나사가 하나의 DoorHinge 아래에서 동반 이동한다."
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 닫힘→중간→열림이 연속 회전하며 실제 편집기에서도 독립 제어된다. 실제 간섭 통과가 아닌 시각화 자세 검수다."
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 타공 금속과 매끄러운 프레스 면의 거칠기·금속성·노멀 차이가 식별된다."
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "RG20GN.AKOR: 유리는 투과·곡면 재질이지만 공식 사진의 볼 굴곡 하이라이트가 더 풍부하고 이번 렌더의 안쪽 유리는 회색으로 평평하게 보인다. 반사·굴절/투과 대비 차이로 부분점수다. 표시IOR1.08/1.025는 실측 광학값이 아니다."
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "RG20GN.AKOR: 금속 래치/나사, 무광 패킹·도어 라이너, 필터·도장 면의 재질이 구분된다."
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "RG20GN",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/01.jpg",
+          "sha256": "a297fcfe5d4213c3a7157e9c640eca6717d952e0857853f24023b679ae861c29"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/closed-front.png",
+          "sha256": "47005be2d314fe3bdff7f0028e53c0d1c85feaf8d3017140e5e2bbe0d8eb101a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/02.jpg",
+          "sha256": "d068dd4c0dfb1894970a47f50e9e37a1cd01e72ec9d1c5a1e7d8c4b18996de20"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/closed-threequarter.png",
+          "sha256": "32946e6d472b0422226b16b9449785a06d90810283a100a3523f4c0a129c89f8"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/06.jpg",
+          "sha256": "43b5b706d266d38f679e4ed5b5428b248961c71be97a2281346439ef3f470c2b"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/closed-side.png",
+          "sha256": "8a19a9b3505d278a9da0fbc24cbb1154d3f4ce55d815789cf541dd83f3190061"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/04.jpg",
+          "sha256": "564afbb89d85401630f082ea3b756820749ea707cc10eee465741d3f0003e2f7"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/open-front.png",
+          "sha256": "f3c6d5fd00108b780024acc64a6bfe546b188d96d3a095999f103b6ee29cbcf2"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/10.jpg",
+          "sha256": "b58a98ca52a9f2c3c8ea05c6e82294b551725c15de5213c46f015f5241f8918e"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/control-detail.png",
+          "sha256": "982fca6a32d12e4b9f78c2a3ad3d33379255430a3394ee27202cfa4b8a10f274"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/04.jpg",
+          "sha256": "564afbb89d85401630f082ea3b756820749ea707cc10eee465741d3f0003e2f7"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/drum-detail.png",
+          "sha256": "0fd3e3076b42c0fee776cc9af30d0ce6562f31f9e6706061e85ac960b74c0067"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/closed-front.png",
+          "sha256": "47005be2d314fe3bdff7f0028e53c0d1c85feaf8d3017140e5e2bbe0d8eb101a"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/closed-threequarter.png",
+          "sha256": "32946e6d472b0422226b16b9449785a06d90810283a100a3523f4c0a129c89f8"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/closed-side.png",
+          "sha256": "8a19a9b3505d278a9da0fbc24cbb1154d3f4ce55d815789cf541dd83f3190061"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/control-detail.png",
+          "sha256": "982fca6a32d12e4b9f78c2a3ad3d33379255430a3394ee27202cfa4b8a10f274"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/drum-detail.png",
+          "sha256": "0fd3e3076b42c0fee776cc9af30d0ce6562f31f9e6706061e85ac960b74c0067"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/door-inner-detail.png",
+          "sha256": "0348edbc072431e5704a99c26149c634babd7eac0960194bd778221b4b0ea2ae"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/latch-detail.png",
+          "sha256": "1f7a972aea8e058c0aa0bb4b908eba958855768a9aeb872268ed66c2f9c74538"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/mid-threequarter.png",
+          "sha256": "4a9d079cec25415685ed5d8e833ddf5bd7d98d99c9b22b183c171c3e1d10b78d"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/open-front.png",
+          "sha256": "f3c6d5fd00108b780024acc64a6bfe546b188d96d3a095999f103b6ee29cbcf2"
+        },
+        {
+          "file": "models/lg/laundry/RG20GN/qa/open-threequarter.png",
+          "sha256": "a0c748a576dddd8a1577d76f9c6c7fb58bdb0a4cb38163c6e14634678e5794b3"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-12/visual/RG20GN-comparison.jpg",
+      "asset_sha256": {
+        "closed": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+        "interactive": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+        "open": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "側/후면 프레스 단면·배관·후면 커버와 힌지 핀/그립 몰딩 단순화.",
+      "도장 밝기·상판 대비·LG 미세 인쇄/LED 사진 조명 차이.",
+      "드럼 프레스 폭/깊이·타공 간격·래치 세부 차이.",
+      "안쪽 유리의 반사/굴절 하이라이트가 평평하며 공식 촬영과 광학 차이가 남음.",
+      "피벗·최대각·손잡이 돌출·전체 경로·키트 장착 치수 미확인."
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  }
+]

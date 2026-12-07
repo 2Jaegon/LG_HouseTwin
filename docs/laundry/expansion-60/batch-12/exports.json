@@ -1,0 +1,61 @@
+{
+  "source_blend_sha256": "7a320709b3528b8ca5142069dfd37aa65198081f48b25d8813bd3449b509490f",
+  "source_blend_sha256_by_path": {
+    "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.blend": "3a4a620d4ac8e52bdd84d797b940311462e60205790d36e60c664e769ee8de22",
+    "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.blend": "9678bcbb13ae3773946ed9dec1daeec7796bdf08f19425163f44cdfb2ca6ac3a"
+  },
+  "source_unchanged": true,
+  "shared_existing_geometry": "LD-RD20ENER-824",
+  "used_geometry_groups": [
+    "LD-RG20GN-820",
+    "LW-FG24EN"
+  ],
+  "new_unique_shapes": 1,
+  "reused_existing_shapes": 1,
+  "derived_steam_geometry": "LD-RD20-Steam-824-r6",
+  "exports": [
+    {
+      "sku": "FG24EN",
+      "state": "interactive",
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb",
+      "sha256": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+      "bytes": 2480804
+    },
+    {
+      "sku": "FG24EN",
+      "state": "closed",
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-closed.glb",
+      "sha256": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+      "bytes": 2479728
+    },
+    {
+      "sku": "FG24EN",
+      "state": "open",
+      "file": "models/lg/laundry/FG24EN/web/FG24EN-open.glb",
+      "sha256": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca",
+      "bytes": 2479780
+    },
+    {
+      "sku": "RG20GN",
+      "state": "interactive",
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb",
+      "sha256": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+      "bytes": 1789256
+    },
+    {
+      "sku": "RG20GN",
+      "state": "closed",
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-closed.glb",
+      "sha256": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+      "bytes": 1788180
+    },
+    {
+      "sku": "RG20GN",
+      "state": "open",
+      "file": "models/lg/laundry/RG20GN/web/RG20GN-open.glb",
+      "sha256": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e",
+      "bytes": 1788248
+    }
+  ],
+  "appearance_approved": false
+}

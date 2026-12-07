@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "source_file": "models/lg/laundry/shared/references/commerce-r3/FG24EN/10.jpg",
+      "source_sha256": "2243bdd34601de796aba956f6d3d3f06a682e15d2727bffb41d2817b59be6319",
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+      "source_checked_at": "2026-12-03",
+      "crop_px": [
+        650,
+        430,
+        882,
+        500
+      ],
+      "source_image_size_px": [
+        1000,
+        1000
+      ],
+      "texture_size_px": [
+        232,
+        70
+      ],
+      "texture_file": "models/lg/laundry/groups/LW-FG24EN/source/control-FG24EN.png",
+      "texture_sha256": "8840560f25ce64954a54e0dfe54aabfe8416016feb8149ebed4c35f821460f67",
+      "aspect_preserved": true,
+      "static_reference_display": true,
+      "engineering_dimensions_verified": false,
+      "sku": "FG24EN"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/10.jpg",
+      "source_sha256": "b58a98ca52a9f2c3c8ea05c6e82294b551725c15de5213c46f015f5241f8918e",
+      "official_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "source_checked_at": "2026-12-03",
+      "crop_px": [
+        650,
+        428,
+        880,
+        499
+      ],
+      "source_image_size_px": [
+        1000,
+        1000
+      ],
+      "texture_size_px": [
+        230,
+        71
+      ],
+      "texture_file": "models/lg/laundry/groups/LD-RG20GN-820/source/control-RG20GN.png",
+      "texture_sha256": "11c9440a9cbff6b3e04f885fc896add65669d29be9cc9c0dfe2f8a60cd327e0e",
+      "aspect_preserved": true,
+      "static_reference_display": true,
+      "engineering_dimensions_verified": false,
+      "sku": "RG20GN"
+    }
+  ],
+  "dial_finish": "Generated radial brush bitmap, display estimate; no measured LG material claim.",
+  "cad_files_modified": false
+}
