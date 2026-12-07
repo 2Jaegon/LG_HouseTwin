@@ -9,6 +9,7 @@ import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
 import { lookYaw } from "./stops.js";
+import { viewToWorld } from "./planmath.js";
 import { wallFade } from "./cutaway.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
@@ -764,13 +765,15 @@ export function makeViewer(el, handlers = {}) {
     const near = box.clone().expandByScalar(1);
     return cam.position.y >= 1.4 && cam.position.distanceTo(ctl.target) >= 2 && near.containsPoint(ctl.target);
   };
+  let viewTurn = 0; // 평면도를 돌려 그리는 각도(°, planmath.viewTurnDeg)
   const frame = (keep = false) => {
     if (!model) return;
     const box = new THREE.Box3().setFromObject(model);
     const c = box.getCenter(new THREE.Vector3());
     const s = box.getSize(new THREE.Vector3()).length() * Math.max(1, 1.2 / cam.aspect);
     if (!keep || !sensibleCam(box)) {
-      cam.position.set(c.x - s * 0.35, c.y + s * 1.05, c.z + s * 0.55);
+      const [ox, oz] = viewToWorld([-0.35, 0.55], viewTurn); // 평면도를 돌려 그리는 집은 그 방향에서 본다
+      cam.position.set(c.x + s * ox, c.y + s * 1.05, c.z + s * oz);
       ctl.target.copy(c);
     }
     // 그림자 범위를 방에 맞춘다
@@ -2264,6 +2267,8 @@ export function makeViewer(el, handlers = {}) {
       const target = new THREE.Vector3(x, 0.8, z);
       camGlide = { target, pos: target.clone().add(cam.position.clone().sub(ctl.target)) };
     },
+    /** 방 전체 보기의 방향을 평면도와 맞춘다. 아직 방을 안 잡았으면 처음 잡을 때 쓰고, 이미 잡았는데 각도가 바뀌면 다시 잡는다 */
+    setTurn(deg) { if (deg === viewTurn) return; viewTurn = deg; if (framed && !keepCam && !walk) frame(); },
     reframe(keep = false) { if (!keep) keepCam = false; setTimeout(() => { resize(); if (!walk) frame(keep && keepCam); }, 280); },
     /** 지금 카메라 자리 (다시 왔을 때 같은 눈높이로 보이게 저장용) */
     camera() { const c = walk ? walk.saved : { pos: cam.position, target: ctl.target };

@@ -174,22 +174,26 @@ export function findPath(a, b, world) {
   const s = cellNear(a), g = cellNear(b);
   if (!s || !g) return null;
   const key = (c) => c[1] * nx + c[0], goal = key(g);
-  const cost = new Float32Array(nx * ny).fill(Infinity), from = new Int32Array(nx * ny).fill(-1);
-  const open = [[0, key(s)]];
-  cost[key(s)] = 0;
+  // A*: 값이 가장 작은 칸부터 꺼내고(힙), 한 번 꺼낸 칸은 다시 보지 않는다. 그래서 칸 수만큼만 돈다.
+  // (전에는 길 값을 32비트로 적고 64비트로 견줘, 길이가 같은 길마다 "더 짧다"며 같은 칸을 끝없이 다시 넣었다)
+  const cost = new Float64Array(nx * ny).fill(Infinity), from = new Int32Array(nx * ny).fill(-1);
+  const done = new Uint8Array(nx * ny), open = minHeap();
   const h = (k) => Math.hypot((k % nx) - g[0], Math.floor(k / nx) - g[1]);
-  while (open.length) {
-    let mi = 0;
-    for (let i = 1; i < open.length; i++) if (open[i][0] < open[mi][0]) mi = i;
-    const [, k] = open.splice(mi, 1)[0];
+  cost[key(s)] = 0;
+  open.push(0, key(s));
+  while (open.size) {
+    const k = open.pop();
+    if (done[k]) continue;
+    done[k] = 1;
     if (k === goal) break;
     const i = k % nx, j = Math.floor(k / nx);
     for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
       if (!di && !dj) continue;
-      if (!ok(i + di, j + dj)) continue;
+      const nk = (j + dj) * nx + i + di;
+      if (!ok(i + di, j + dj) || done[nk]) continue;
       if (di && dj && (!ok(i + di, j) || !ok(i, j + dj))) continue; // 모서리를 비스듬히 뚫지 않는다
-      const nk = (j + dj) * nx + i + di, c = cost[k] + Math.hypot(di, dj);
-      if (c < cost[nk]) { cost[nk] = c; from[nk] = k; open.push([c + h(nk), nk]); }
+      const c = cost[k] + Math.hypot(di, dj);
+      if (c < cost[nk]) { cost[nk] = c; from[nk] = k; open.push(c + h(nk), nk); }
     }
   }
   if (cost[goal] === Infinity) return null;
@@ -197,4 +201,33 @@ export function findPath(a, b, world) {
   for (let k = goal; k >= 0; k = from[k]) cells.push(at(k % nx, Math.floor(k / nx)));
   cells.reverse();
   return smoothPath([[...a], ...cells, [...b]]);
+}
+
+/** 값이 작은 것부터 나오는 힙 (push(값, 칸), pop() → 칸) */
+function minHeap() {
+  const vs = [], ks = [];
+  const swap = (a, b) => { [vs[a], vs[b]] = [vs[b], vs[a]]; [ks[a], ks[b]] = [ks[b], ks[a]]; };
+  return {
+    get size() { return vs.length; },
+    push(v, k) {
+      let i = vs.push(v) - 1;
+      ks.push(k);
+      for (let p; i > 0 && vs[(p = (i - 1) >> 1)] > vs[i]; i = p) swap(i, p);
+    },
+    pop() {
+      const top = ks[0], v = vs.pop(), k = ks.pop();
+      if (vs.length) {
+        vs[0] = v; ks[0] = k;
+        for (let i = 0, n = vs.length; ;) {
+          const l = 2 * i + 1, r = l + 1;
+          let m = i;
+          if (l < n && vs[l] < vs[m]) m = l;
+          if (r < n && vs[r] < vs[m]) m = r;
+          if (m === i) break;
+          swap(i, m); i = m;
+        }
+      }
+      return top;
+    },
+  };
 }

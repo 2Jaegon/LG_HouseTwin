@@ -59,9 +59,21 @@ function mountedHole(p, walls) {
 
 export const LEAF_T_M = 0.04; // 문짝 두께
 
-/** 방문 문짝이 열린 자리 (평면도 plan.js 문 기호와 같은 규칙). 도면에서 읽은 문은 경첩 끝(hinge)·열리는 쪽(swing:
- *  벽 start→end를 따라 서서 left·right) 그대로, 모르면(스캔한 문) 문 시작 쪽이 경첩이고 집 가운데 쪽으로 90° 연다.
- *  양개문(hinge both)은 반 폭 문짝 두 장. 반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
+/** 문짝 다는 법 하나 (평면도 plan.js 문 기호와 같은 규칙. 걸어 보기 충돌과 3D room3d.js가 같이 쓴다).
+ *  o = { hinge, swing }, p1·p2 = 문 양 끝 (벽 start→end 순서, 평면 좌표), centre = 집 가운데.
+ *  경첩 끝(hinge start·end·both)은 아는 대로, 모르면 문 시작 쪽. 열리는 쪽(swing: 벽 start→end를 따라 서서 left·right)은
+ *  아는 대로, 모르면(스캔한 문, 도면에서 못 읽은 문) 집 가운데 쪽. 양개문(both)은 양 끝 경첩에 반 폭 두 짝.
+ *  반환 { ends: ["start"] | ["end"] | ["start", "end"], n: 열리는 쪽 단위 벡터 } */
+export function doorHang(o, p1, p2, centre) {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+  let nx = -dy / L, ny = dx / L; // 벽 왼쪽
+  const away = () => (p1[0] + nx - centre[0]) ** 2 + (p1[1] + ny - centre[1]) ** 2 > (p1[0] - centre[0]) ** 2 + (p1[1] - centre[1]) ** 2;
+  if (o.swing ? o.swing === "right" : away()) { nx = -nx; ny = -ny; }
+  return { ends: o.hinge === "both" ? ["start", "end"] : [o.hinge === "end" ? "end" : "start"], n: [nx + 0, ny + 0] };
+}
+
+/** 방문 문짝이 열린 자리 (doorHang 규칙으로 90° 연 자리). 양개문은 반 폭 문짝 두 장.
+ *  반환: [{id, hinge, tip, width}] (평면 좌표). 3D에서 걸어 갈 때 문을 이 자리로 연다 */
 export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
   const shut = new Set(hiddenOpenings || []), noWall = new Set(hiddenWalls || []);
   const walls = Object.fromEntries((room.walls || []).filter((w) => !noWall.has(w.wall_id)).map((w) => [w.wall_id, w]));
@@ -75,12 +87,8 @@ export function doorLeaves(room, hiddenOpenings = [], hiddenWalls = []) {
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
     const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
     const p1 = at(o.offset_m), p2 = at(o.offset_m + o.width_m);
-    let nx = -dy / L, ny = dx / L;
-    if (o.swing) { if (o.swing === "right") { nx = -nx; ny = -ny; } }
-    else if ((p1[0] + nx - cx) ** 2 + (p1[1] + ny - cy) ** 2 > (p1[0] - cx) ** 2 + (p1[1] - cy) ** 2) { nx = -nx; ny = -ny; }
-    const leaf = (h, r) => ({ id: o.opening_id, hinge: h, tip: [h[0] + nx * r, h[1] + ny * r], width: r });
-    if (o.hinge === "both") out.push(leaf(p1, o.width_m / 2), leaf(p2, o.width_m / 2));
-    else out.push(leaf(o.hinge === "end" ? p2 : p1, o.width_m));
+    const { ends, n } = doorHang(o, p1, p2, [cx, cy]), r = o.width_m / ends.length;
+    for (const e of ends) { const h = e === "end" ? p2 : p1; out.push({ id: o.opening_id, hinge: h, tip: [h[0] + n[0] * r, h[1] + n[1] * r], width: r }); }
   }
   return out;
 }
