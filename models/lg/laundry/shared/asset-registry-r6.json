@@ -34,7 +34,8 @@
     "F24VDSPR",
     "F24WDWPR",
     "F21VDSKR",
-    "F19WDWPR"
+    "F19WDWPR",
+    "F17NTPR"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."

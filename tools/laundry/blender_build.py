@@ -27,8 +27,8 @@ def texture(m):
             dx=(x+4*(y//16%2))%16-8;dy=y%16-8;v=.15 if dx*dx+dy*dy<7 else .62;pixels.extend([v,v,v,1])
     im.pixels=pixels;im.pack();n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.links.new(n.outputs['Color'],m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
     return im
-def build(gid,skus,control_profile=None,render_qa=True,import_criterion_mm=None):
-    folder=M/'groups'/gid;report=json.loads((folder/'qa/fusion.json').read_text('utf8'));first_contract=json.loads((M/skus[0]/'metadata/contract.json').read_text('utf8'));D=first_contract['outer_dimensions_mm']['depth'];washer=first_contract['category']=='washer';maxangle=first_contract['motion']['preview']['angle_deg'];z=.550
+def build(gid,skus,control_profile=None,render_qa=True,import_criterion_mm=None,details_builder=None):
+    folder=M/'groups'/gid;report=json.loads((folder/'qa/fusion.json').read_text('utf8'));first_contract=json.loads((M/skus[0]/'metadata/contract.json').read_text('utf8'));D=first_contract['outer_dimensions_mm']['depth'];washer=first_contract['category']=='washer';maxangle=first_contract['motion']['preview']['angle_deg'];preview_pivot=first_contract['motion']['preview']['pivot_m'];z=preview_pivot[1]
     bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.render.fps=30;scene.frame_end=31
     mats={k:mat(k,*v) for k,v in {'finish':((.88,.86,.80),.32,.12),'charcoal':((.11,.12,.12),.4,.25),'black':((.025,.028,.03),.22,.1),'rubber':((.26,.27,.27),.64,0),'steel':((.63,.66,.68),.22,.88),'grey':((.25,.27,.28),.43,.2),'glass':((.15,.19,.21),.12,.05),'label':((.56,.56,.53),.6,0)}.items()}
     n=mats['glass'].node_tree.nodes['Principled BSDF'];n.inputs['Transmission Weight'].default_value=.7;n.inputs['IOR'].default_value=1.48;n.inputs['Alpha'].default_value=.48;mats['glass'].surface_render_method='DITHERED'
@@ -44,7 +44,7 @@ def build(gid,skus,control_profile=None,render_qa=True,import_criterion_mm=None)
     mats['filter']=mat('Ivory lint filter',(.73,.75,.73),.45,0)
     perforated=mat('Perforated drum (photo estimate)',(.65,.68,.70),.3,.72);texture(perforated)
     bpy.ops.wm.obj_import(filepath=str(folder/'source'/(gid+'-mm.obj')),forward_axis='Y',up_axis='Z',use_split_groups=True,use_split_objects=True)
-    imported=[o for o in scene.objects if o.type=='MESH'];body=empty('Body',(0,0,0));door=empty('DoorHinge',(-.282,-D/2000+.030,z));new={p['name']:p for p in report['new_parts']}
+    imported=[o for o in scene.objects if o.type=='MESH'];body=empty('Body',(0,0,0));door=empty('DoorHinge',(preview_pivot[0],-preview_pivot[2],z));new={p['name']:p for p in report['new_parts']}
     for o in imported:
         o.scale*=.001;bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.select_set(False)
         name=o.name;p=new.get(name,{});key=p.get('material')
@@ -62,11 +62,11 @@ def build(gid,skus,control_profile=None,render_qa=True,import_criterion_mm=None)
         if not name.startswith('DoorGlass'):
             mod=o.modifiers.new('Photo edge radius estimate','BEVEL');mod.width=.001 if name not in ['FrontPanelWithAperture','DoorOuterRim'] else .002;mod.segments=3;o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
         parent(o,door if p.get('parent')=='DoorHinge' else body)
-    expected=[.7,D*.001,.99];actual=bounds(imported);import_tolerance=import_criterion_mm/1000 if import_criterion_mm is not None else .001 if skus[0] in ['FG24EN','RG20GN'] else .0001;assert max(abs(a-b) for a,b in zip(expected,actual['size']))<import_tolerance,(expected,actual)
+    expected=[first_contract['outer_dimensions_mm'][k]/1000 for k in ['width','depth','height']];actual=bounds(imported);import_tolerance=import_criterion_mm/1000 if import_criterion_mm is not None else .001 if skus[0] in ['FG24EN','RG20GN'] else .0001;assert max(abs(a-b) for a,b in zip(expected,actual['size']))<import_tolerance,(expected,actual)
     preserved_white_rim=None
     if control_profile=='traditional_white_door':
         native_rim=bpy.data.objects['DoorOuterRim'];preserved_white_rim=native_rim.copy();preserved_white_rim.data=native_rim.data.copy();preserved_white_rim.name='WhiteDoorOuterRimNative';bpy.context.collection.objects.link(preserved_white_rim)
-    detail_profile=add_details(body,door,D,washer,mats)
+    detail_profile=(details_builder or add_details)(body,door,D,washer,mats)
     if control_profile and control_profile.startswith('traditional'):
         from traditional_appearance import traditional_controls
         traditional_controls(body,door,D,mats,white_door=control_profile=='traditional_white_door',preserved_white_rim=preserved_white_rim);detail_profile['control_profile']=control_profile

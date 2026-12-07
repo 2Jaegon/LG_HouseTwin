@@ -1,26 +1,27 @@
 {
   "date": "2026-12-07",
-  "revision": "r6-batch05",
-  "status": "batch05_uploaded_verified_remaining_candidates_in_progress",
+  "revision": "r6-batch06",
+  "status": "batch06_appearance_editor_verified_delivery_in_progress",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
   "real_purchase_performed": false,
   "planned_candidates": 56,
   "original_asset_skus": 5,
-  "new_completed_skus_total": 27,
-  "remaining_new_candidates": 24,
+  "new_completed_skus_total": 28,
+  "remaining_new_candidates": 23,
   "asset_sku_counts": {
-    "washers": 15,
+    "washers": 16,
     "dryers": 17,
     "wash_towers": 0,
-    "total": 32
+    "total": 33
   },
   "unique_geometry_groups": [
     "LD-RD20-Steam-824-r6",
     "LD-RD20ENER-824",
     "LD-RD25-Steam-824-r6",
     "LD-RG20GN-820",
+    "LW-F17-650-780-r6",
     "LW-F19-WhiteDoor-770-r6",
     "LW-F21-Traditional-770-r6",
     "LW-F24-Traditional-830-r6",
@@ -28,7 +29,7 @@
     "LW-FG24EN",
     "LW-FX25"
   ],
-  "unique_geometry_count": 10,
+  "unique_geometry_count": 11,
   "appearance_rubric_approved_skus": [
     "FX25GAR",
     "FX25EAR",
@@ -59,7 +60,8 @@
     "F24VDSPR",
     "F24WDWPR",
     "F21VDSKR",
-    "F19WDWPR"
+    "F19WDWPR",
+    "F17NTPR"
   ],
   "appearance_legacy_pending": [
     "FG24EN",
@@ -69,28 +71,27 @@
   "official_exact_pair_known_kit_rows": 6,
   "official_guide_pair_unknown_kit_rows": 1,
   "new_compatibility_rows_this_batch": 0,
-  "last_completed_sku": "F19WDWPR.AKOR2",
+  "last_completed_sku": "F17NTPR.AKOR1",
   "current_batch": {
-    "new_completed_skus": 5,
-    "used_geometry_groups": 3,
-    "new_openable_derived_groups": 3,
-    "earlier_native_families_reused": 3,
+    "new_completed_skus": 1,
+    "used_geometry_groups": 1,
+    "new_openable_derived_groups": 1,
+    "earlier_native_families_reused": 1,
     "new_from_scratch_exterior_families": 0,
     "color_cad_clones": 0,
-    "new_glbs": 15,
-    "code_tests_passed": 104,
-    "actual_editor": "expansion-60/batch-05/editor/results.json",
-    "legacy_actual_editor": "expansion-60/batch-05/editor-legacy/results.json",
-    "preserved_prior_binaries": 107,
-    "packages": "expansion-60/batch-05/packages.json",
-    "delivery_verification": "expansion-60/batch-05/package-application.json",
-    "remote_verification": "expansion-60/batch-05/remote-verification.json",
-    "pushed_and_independently_downloaded": true,
+    "new_glbs": 3,
+    "code_tests_passed": 109,
+    "actual_editor": "expansion-60/batch-06/editor/results.json",
+    "additional_existing_editor": "expansion-60/batch-06/editor-prior/results.json",
+    "additional_existing_skus": 5,
+    "legacy_actual_editor": "expansion-60/batch-06/editor-legacy/results.json",
+    "preserved_prior_binaries": 134,
+    "packages": "expansion-60/batch-06/packages.json",
+    "delivery_verification": "expansion-60/batch-06/package-application.json",
+    "remote_verification": "expansion-60/batch-06/remote-verification.json",
+    "pushed_and_independently_downloaded": false,
     "packages_verified": true,
-    "legacy_editor_regression_checks_passed": 16,
-    "verified_payload_commit": "24757212348b8749c1af28661a007fa1b21403a3",
-    "remote_payload_files_verified": 201,
-    "remote_unique_lfs_objects_verified": 119
+    "legacy_editor_regression_checks_passed": 16
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -102,10 +103,9 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "F17NTPR dedicated650x950x780 family: native/GLB prototype in task tmp; validate exact manual and right service cover; no approval yet",
-    "RH10VTA/RH10WTW/RH10WTA compact dryers3",
+    "RH10VTA/RH10WTW/RH10WTA compact dryers3: inspect existing native source first",
     "20 WashTowers: dedicated one-body forms and two-door web control",
     "Legacy FG24EN/RG20GN appearance90 review with standalone/set purchase restrictions preserved"
   ],
-  "history": "history/r6/progress-after-batch04.json"
+  "history": "history/r6/progress-after-batch05.json"
 }

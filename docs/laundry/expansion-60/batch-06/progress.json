@@ -1,0 +1,27 @@
+{
+  "revision": "r6-batch06",
+  "completed_skus": [
+    "F17NTPR"
+  ],
+  "new_completed_skus": 1,
+  "used_geometry_groups": [
+    "LW-F17-650-780-r6"
+  ],
+  "new_openable_derived_groups": 1,
+  "earlier_native_families_reused": 1,
+  "new_from_scratch_exterior_families": 0,
+  "color_cad_clones": 0,
+  "appearance_approved": true,
+  "appearance_closed_score": 90,
+  "appearance_open_score": 90,
+  "actual_editor_verified": true,
+  "additional_existing_skus_editor_rechecked": 5,
+  "code_tests_passed": 109,
+  "legacy_editor_regression_checks_passed": 16,
+  "prior_model_binaries_preserved": 134,
+  "new_stacking_pairs": 0,
+  "physical_installation_approved": false,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": false,
+  "incomplete_new_candidates_remaining": 23
+}

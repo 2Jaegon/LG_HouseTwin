@@ -1,0 +1,41 @@
+{
+  "source_blend_sha256": "ae628a76c84d092eeec3e8c200ef60937ddb0dcf448068b65ad8055b84040669",
+  "source_blend_sha256_by_path": {
+    "models/lg/laundry/groups/LW-F17-650-780-r6/source/LW-F17-650-780-r6.blend": "ae628a76c84d092eeec3e8c200ef60937ddb0dcf448068b65ad8055b84040669"
+  },
+  "source_unchanged": true,
+  "shared_existing_geometry": "LW-F17-650-780-r6",
+  "used_geometry_groups": [
+    "LW-F17-650-780-r6"
+  ],
+  "new_unique_shapes": 1,
+  "new_from_scratch_exterior_families": 0,
+  "prior_native_families_reused": 1,
+  "new_openable_derived_groups": 1,
+  "existing_catalog_shapes_reused_unchanged": 0,
+  "scope": "Prior F17 native feet/dimension basis, dedicated650x950x780 hollow body and right-service dark full-front door.",
+  "exports": [
+    {
+      "sku": "F17NTPR",
+      "state": "interactive",
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-interactive.glb",
+      "sha256": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+      "bytes": 1818076
+    },
+    {
+      "sku": "F17NTPR",
+      "state": "closed",
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-closed.glb",
+      "sha256": "4ffe99852e34ff55127babfa59459379ff00298f1685ff25721e8b163b9b4cb5",
+      "bytes": 1817000
+    },
+    {
+      "sku": "F17NTPR",
+      "state": "open",
+      "file": "models/lg/laundry/F17NTPR/web/F17NTPR-open.glb",
+      "sha256": "bcaf19f486e7cf823c575ae71a043a6ab9fa90bd2b6d42ef246f24a81ca86ab1",
+      "bytes": 1817052
+    }
+  ],
+  "appearance_approved": false
+}

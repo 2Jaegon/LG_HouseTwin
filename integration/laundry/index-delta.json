@@ -704,6 +704,28 @@
         "physical_collision_eligible": false,
         "rim_radius_m": 0.303
       }
+    },
+    "F17NTPR": {
+      "file": "lg-laundry/F17NTPR-interactive.glb",
+      "size_m": [
+        0.65,
+        0.95,
+        0.78
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F17-650-780-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.268,
+          0.51,
+          0.36
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact F17NTPR opened photo04: display estimate, not a measured hinge or mechanical stop.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.288
+      }
     }
   }
 }

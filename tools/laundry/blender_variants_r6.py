@@ -33,8 +33,8 @@ def export(skus=None):
         dark_front=sum(int(c['finish']['hex_approx'][i:i+2],16) for i in [1,3,5])<360
         cabinet.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.24 if white_cabinet else .08
         cabinet.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.45 if white_cabinet else .62
-        color(bpy.data.materials['Recessed warm polymer'],'#252b2b' if dark_front else '#b2ada1')
-        color(bpy.data.materials['Brand print grey'],'#b0b1ae' if dark_front else '#454747')
+        if bpy.data.materials.get('Recessed warm polymer'):color(bpy.data.materials['Recessed warm polymer'],'#252b2b' if dark_front else '#b2ada1')
+        if bpy.data.materials.get('Brand print grey'):color(bpy.data.materials['Brand print grey'],'#b0b1ae' if dark_front else '#454747')
         if PALETTES[sku].get('inner_door'):
             color(bpy.data.materials['Inner door graphite moulding'],PALETTES[sku]['inner_door'])
         # Multiple open cosmetic glass shells otherwise double-refract in the GLB importer.
@@ -92,6 +92,8 @@ def render(sku,view_names=None):
     contract=json.loads((MODELS/sku/'metadata/contract.json').read_text(encoding='utf-8'))
     dims=contract['outer_dimensions_mm'];open_angle=contract['motion']['preview']['angle_deg']
     path=MODELS/sku/'web'/(sku+'-interactive.glb');bpy.ops.import_scene.gltf(filepath=str(path))
+    reimport_hook=globals().get('REIMPORT_MATERIAL_HOOK')
+    if reimport_hook:reimport_hook(sku,path)
     scene=bpy.context.scene;door=bpy.data.objects['DoorHinge'];door.animation_data_clear();door.rotation_mode='XYZ';door.rotation_euler=(0,0,0)
     bb=bounds(list(scene.objects));assert max(abs(a-b) for a,b in zip(bb['size'],[dims[k]/1000 for k in ['width','depth','height']]))<.001
     scene.world=bpy.data.worlds.new('R6 neutral studio');scene.world.use_nodes=True
@@ -132,7 +134,8 @@ def render(sku,view_names=None):
         replaced={r['file'] for r in renders};renders=[r for r in old['renders'] if r['file'] not in replaced]+renders
     dump(out/'glb-r6.json',{'sku':sku,'source_glb_sha256':digest(path),'export_reimported':True,'bounds_m':bb,
                            'native_to_glb_tolerance_mm':1,'tolerance_scope':'internal file QA, not manufacturer tolerance',
-                           'renders':renders,'preview_pivot_and_angle_estimated':True,'physical_collision_eligible':False})
+                           'renders':renders,'renderer_material_semantics':globals().get('REIMPORT_SEMANTICS'),
+                           'preview_pivot_and_angle_estimated':True,'physical_collision_eligible':False})
 
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []

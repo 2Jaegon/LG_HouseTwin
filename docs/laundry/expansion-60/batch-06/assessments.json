@@ -1,0 +1,487 @@
+{
+  "F17NTPR": {
+    "reviewed_final_images": true,
+    "method": "기존 R1/R2 배점·항목 수·0/0.5/1 척도를 유지하며 정확 SKU의 최종 정면/사선07/측면05/개방04·조작부11·드럼·중간/열림 및 실제 편집기 화면을 시각 검토했다. 제조사 승인이나 실물 동일성 비율이 아니다.",
+    "reviewed_asset_sha256": {
+      "closed": "4ffe99852e34ff55127babfa59459379ff00298f1685ff25721e8b163b9b4cb5",
+      "interactive": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+      "open": "bcaf19f486e7cf823c575ae71a043a6ab9fa90bd2b6d42ef246f24a81ca86ab1"
+    },
+    "reviewed_render_sha256": {
+      "closed-front.png": "a341a718c57da62c49230267eb409430d6d28164c7d92d02afce0ca4d143a806",
+      "closed-threequarter.png": "6560bb41825125912508f4e31aa5d7483181719af3f1552dec7a5ef038ab8d1b",
+      "closed-side.png": "cd06c6369d360ac69ee1eca9f216f95f4ed6d94b46412f583fedb1dfc7d271c4",
+      "mid-threequarter.png": "9a5cb94b6d90e1b0c46c2f37026c2b095db6fa65f5441e0e13cedf1530db0668",
+      "open-front.png": "903b5e2fbbf3644859a1f5abb8c68404e35021ffbd743bacde786dbf8549191f",
+      "open-threequarter.png": "40899add0c149e6815af0f5689378d480a82fba1b5f43e9aecca8114c1015022",
+      "control-detail.png": "792499c9836e2a8922b479972fc4b67d31104852097b1db58c8c9a37c36e5284",
+      "drum-detail.png": "1bdc225d18e7f710cffbb595eafff580bbdcf30513879c7ad9d804d8041ac5c5"
+    },
+    "remaining_differences": [
+      "후면 Y 프레스·캡의 투영 위치·힌지/그립/측면 프레스 국부 곡률 단순화",
+      "다이얼 미세 브러시·범례 세부·강한 유리 하이라이트와 색/광학 근사",
+      "공식 사진과 문면 투영 폭 차이; 실제 피벗·기구 최대각·핸들 돌출 및 전체 궤적 미확인",
+      "실제 급배수·키트·바닥·전기·반입/조립/정비 조건은 승인하지 않음"
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "공식650×950mm 폭·높이와 바닥 기준을 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식780mm 명목 깊이를 적용한 별도 캐비닛·드럼이며700mm 제품 전체를 축소하지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "큰 짙은 원형 문과 작은 기계식 다이얼·우측 LED·좌측 사각 세제함을 해당 사진에 맞춰 배치했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식 사진의 우측 서비스 커버와 바닥 다리를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "네 줄 측면 프레스·양쪽 두 개 그립을 반영했지만 홈 깊이·프레스 단면·후면 호스 부위는 단순화했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "본체와 별도 문 피벗·문 부속품을 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "짙은 전면 유리 전체와 가는 금속 외곽선을 갖는 원형 문을 반영했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 후면/내측 그립이 문과 함께 움직인다. 정면에 불필요한 손잡이 슬롯을 만들지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "해당 모델의 사각 세제함 테두리와 좁은 손잡이를 반영했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 안쪽에 독립적인 오목 유리 볼을 구성했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "좌측 힌지 브래킷·너클이 있지만 체결 형상과 금속 곡률은 단순화했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "LCD 다이얼을 가정하지 않고 작은 평면 기계식 다이얼·동일 높이의 전원/시작 버튼과 우측 LED를 반영했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "코스/옵션 범례를 분리했지만 글자·행간·미세 브러시·점등 세부는 공식 사진과 차이가 있다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "세제함 위쪽 LG와 우측 ThinQ 위치를 반영했다. 이 모델에 없는 TROMM/10 표시는 추가하지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "우측 하부 서비스 커버와 펌프 접근 위치·이음선을 반영했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 1,
+          "reason": "정확 SKU의 모던 스테인리스 색군을 사진 기반으로 구분했다. 제조사 색 계측값은 아니다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "도장·금속·고무의 거칠기 유형을 분리했다. 실제 미세 브러시는 미측정이다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "전면 전체의 짙은 유리와 가는 금속 외곽선·검은 문 틀을 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "유리 투과·반사·폐쇄 상태의 드럼 가시성은 공식 사진과 차이가 남는다. 광학값은 표시용 보정이다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "해당 모델의 검은 측판·상판과 회색 전면을 별도 재질로 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "전면의 원형 개구가 실제로 뚫려 있다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "짙은 개구 테두리와 고무 패킹을 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "안쪽으로 깊이를 갖는 드럼 외피가 있다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "드럼 벽과 후면 타공 영역에 색/노멀 텍스처가 내장돼 있다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "평평한 후면 캡을 반영했지만 Y 프레스 곡률과 캡 투영 위치는 공식 사진과 차이가 있다. 내부 기구 좌표는 미확인이다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "드럼 안에 세 방향 리프터를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "우측 서비스 커버·배수 펌프 필터 접근 위치를 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "드럼 내부와 오목한 내측 유리 볼의 깊이를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "모델별 회색 내측 링과 나사 위치를 분리한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "독립된 내측 유리 볼이 문과 함께 움직인다. 짙은 외부 유리의 뒷면을 중복해 막지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "내측 그립 위치는 반영했지만 몰딩·손잡이 안쪽 세부 곡률은 단순화했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 쪽 래치 훅과 본체 받이를 구분하며 훅은 문과 함께 이동한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 안쪽 링과 패킹 접점 위치를 구분한다. 실제 밀폐 치수를 승인한 것은 아니다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "해당 모델 열린 공식 사진의 좌힌지 방향을 확인했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 사진과 문면 투영 폭에 차이가 남는다.115도 자세는 표시 추정이고 실제 피벗·최대각이 아니다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "유리·링·그립·래치가 같은 문 피벗 아래 이동한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "닫힘·중간57.5도·표시상 완전 열림을 재현했다. 추정 경로로 실제 간섭을 통과시키지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "스테인리스 드럼·타공·후면 캡의 금속 재질을 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "내측 유리 볼과 투과가 있지만 강한 하이라이트·이중 굴절은 공식 사진과 차이가 남는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "고무 패킹·회색 문 안쪽 몰딩·짙은 개구부·금속 훅을 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/F17NTPR-details.jpg",
+            "docs/laundry/expansion-60/batch-06/visual/middle-open-final.jpg",
+            "models/lg/laundry/F17NTPR/qa/glb-r6.json",
+            "docs/laundry/expansion-60/batch-06/editor/F17NTPR-open-editor.png"
+          ]
+        }
+      ]
+    }
+  }
+}
