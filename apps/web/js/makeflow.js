@@ -83,7 +83,6 @@ export async function makeHome({ scan, plan, extra = null }) {
   el.setAttribute("aria-label", "우리 집을 3D로 만드는 중");
   const steps = scan ? ["올리기", "벽·문 읽기", "3D 짓기", ...(extra ? ["도면 맞추기"] : []), "완성"] : ["올리기", "도면 읽기", "3D 짓기", "완성"];
   el.innerHTML = `<div class="mk-card">
-      <p class="mk-eyebrow"><i aria-hidden="true"></i>${scan ? "LiDAR 스캔" : "평면 도면"} → 3D</p>
       <h2 class="mk-title">우리 집을 3D로 만드는 중</h2>
       <div class="mk-stage" id="mkStage"></div>
       <div class="mk-gauge" role="progressbar" aria-labelledby="mkStep" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">

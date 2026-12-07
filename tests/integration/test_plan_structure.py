@@ -196,10 +196,11 @@ def test_plan_fixtures_outside_the_scan_are_added_once_and_leave_with_the_plan(c
 def test_merged_plan_uses_whole_house_floor_and_restores_scan_floor_on_delete(client):
     """스캔 바닥이 일부만 덮더라도 도면을 합치면 부분 바닥을 비워 집 전체 바닥을 쓰고, 도면을 빼면 스캔 바닥으로 돌아간다"""
     pid = _project(client)
+    before_floor = _room(client, pid)["floor"]
     _reader(client, _whole_plan())
     client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
     after = _room(client, pid)
     assert after["floor"] is None and after["floors"] is None
     client.delete(f"/api/projects/{pid}/floorplan")
     back = _room(client, pid)
-    assert back["floor"] == _room(client, pid)["floor"]
+    assert back["floor"] == before_floor

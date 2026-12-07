@@ -5,6 +5,7 @@ import { planView } from "./plan.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
 import { makeHome } from "./makeflow.js";
+import { startPlan } from "./prefs.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
 // 골라지지 않거나 걸러진다. 그래서 그림 전체(image/*)를 받고, 올리기 전에 서버가 받는 확장자로 맞춘다.
@@ -47,10 +48,12 @@ export async function selfScan() {
       </picture>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><i aria-hidden="true"></i>LiDAR 셀프 스캔으로 시작하는 가상 리모델링</p>
-          <h1 id="heroH">스캔한 우리 집에<br>LG 빌트인을 미리.</h1>
-          <p class="lede">아이폰으로 찍은 집이 그대로 3D가 됩니다. 냉장고와 식기세척기를 원하는 자리에 놓아 보고,
-            들어가는지, 문이 열리는지, 볕과 와이파이, 다니는 길까지 살기 전에 확인하세요.</p>
+          <h1 id="heroH">우리 집에 LG 빌트인을<br>먼저 놓아 보세요</h1>
+          <p class="lede">
+            <span>아이폰으로 찍은 집이 그대로 3D가 됩니다.</span>
+            <span>냉장고와 식기세척기를 놓으면 들어가는지, 문이 열리는지 알려 드려요.</span>
+            <span>볕과 와이파이, 다니는 길까지 살기 전에 확인하세요.</span>
+          </p>
         </div>
         <div class="start">
           <section class="start-box" aria-labelledby="upH">
@@ -81,6 +84,13 @@ export async function selfScan() {
       <ul class="list" id="projects"><li class="muted">불러오는 중…</li></ul>
     </section>`;
 
+  // 가입 설문 답에 맞춘다: 둘러보기면 샘플 집을 앞에, 이사·입주면 도면만으로 된다고 알려 준다
+  const plan = startPlan(currentUser()?.prefs);
+  const startEl = document.querySelector(".start");
+  if (plan.sampleFirst) { startEl.prepend(startEl.lastElementChild); startEl.classList.add("sample-first"); } // 그림 셋이 넓은 칸에
+  const noteNone = plan.note || SLOT_NOTE.none;
+  document.getElementById("slotsNote").textContent = noteNone;
+
   // ---- 올리기: 스캔 파일(필수)과 도면(선택)을 칸을 나눠 받는다 ----
   const picked = { scan: null, plan: null };
   const go = document.getElementById("go");
@@ -98,7 +108,7 @@ export async function selfScan() {
     const mode = picked.scan ? (picked.plan ? "both" : "scan") : picked.plan ? "plan" : "none";
     const noteEl = document.getElementById("slotsNote");
     noteEl.dataset.mode = mode;
-    noteEl.textContent = SLOT_NOTE[mode];
+    noteEl.textContent = mode === "none" ? noteNone : (SLOT_NOTE[mode] || "");
   };
   document.querySelectorAll("[data-slot]").forEach((el) => {
     const kind = el.dataset.slot, input = el.querySelector("input");

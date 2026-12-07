@@ -8,6 +8,8 @@ from __future__ import annotations
 import math
 import re
 
+from typing import Iterable
+
 from core.models import Room, RoomLabel, Wall
 
 from .outline import floor_outline
@@ -208,31 +210,80 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
 
 
-def interior_doors(room: Room) -> Room:
-    """양쪽 다 발코니가 아닌 집 안 칸인 벽에 난 '창'(가는 두 줄 기호)은 실내 미닫이·두짝문이다 (집도면 복도 아래 수납칸 등)."""
-    rooms, sides = find_rooms(room.walls)
-    if len(rooms) < 2:
+DOOR_H_M = 2.1  # 문 높이 (plan_room.DOOR와 같다)
+
+
+def open_sealed_rooms(room: Room, two_leaf: Iterable[str] = ()) -> Room:
+    """현관에서 문으로 못 가는 방 앞 안쪽 벽의 '창'은 문이다.
+
+    도면이 문 두 짝을 흰 네모 둘로 그리면 창 기호와 같아 보여 창으로 읽힌다 (집도면: 복도 → 침실 둘 앞 전실).
+    그대로 두면 3D에서 그 자리가 벽으로 막히고 방이 갇힌다. 현관문(한쪽만 집인 벽의 문)에서 문·트인 곳을 따라가
+    닿지 못하는 칸이 있고, 닿는 칸과 그 칸 사이 벽에 창이 있으면 그 창을 문으로 바꾼다.
+    - 제 문이 있는 방 앞의 창(주방과 다용도실 사이 창)은 그대로 둔다.
+    - 발코니는 큰 유리문(창)으로 드나드니 건드리지 않는다. 창을 두 줄로 그려 생긴 얇은 띠 칸도 방이 아니다.
+    - 현관문을 못 읽은 도면은 어디서 출발할지 몰라 그대로 둔다.
+    벽은 split_at_joints로 나누고 공용부를 뺀 다음에 부른다."""
+    if not any(o.type == "window" for o in room.openings):
         return room
+    rooms, sides = find_rooms(room.walls)
+    walls = {w.wall_id: w for w in room.walls}
     balc = _balconies(_names_by_cell(room, rooms))
-    # 방 이름이 없는 도면에서도 바깥 발코니 통창(sill 0.1m)이 달린 칸은 발코니로 본다
+    thin = set()
+    for c in rooms:
+        xs, ys = [p[0] for p in c["polygon"]], [p[1] for p in c["polygon"]]
+        if min(max(xs) - min(xs), max(ys) - min(ys)) <= STRIP_M:
+            thin.add(c["room_id"])
+
+    def across(o) -> tuple[str | None, str | None]:
+        """문·창 자리에서 벽 양쪽 칸 (집 밖이면 None)"""
+        w = walls.get(o.wall_id)
+        if w is None:
+            return None, None
+        t = (o.offset_m + o.width_m / 2) / (math.dist(w.start, w.end) or 1)
+        s = sides.get(o.wall_id, {})
+        return tuple(next((r for t0, t1, r in s.get(side, []) if t0 - 1e-6 <= t <= t1 + 1e-6), None) for side in ("left", "right"))
+
+    span = {o.opening_id: across(o) for o in room.openings}
+    reached = {c for o in room.openings if o.type == "door" for a, b in [span[o.opening_id]] if (a is None) != (b is None)
+               for c in (a, b) if c is not None}
+    if not reached:
+        return room
+    turned: set[str] = set()
+
+    def walk() -> None:
+        grew = True
+        while grew:
+            grew = False
+            for o in room.openings:
+                a, b = span[o.opening_id]
+                if a is None or b is None or (o.type == "window" and o.opening_id not in turned):
+                    continue
+                if (a in reached) != (b in reached):
+                    reached.update((a, b))
+                    grew = True
+
+    walk()
     for o in room.openings:
-        if o.type == "window" and abs(o.sill_m - 0.1) < 1e-3:
-            l, r = _seen(sides, o.wall_id)
-            balc |= (l | r)
-    dn = max((int(m.group(1)) for o in room.openings if (m := re.match(r"^d(\d+)$", o.opening_id))), default=0)
-    ops = []
-    changed = False
+        a, b = span[o.opening_id]
+        if o.type != "window" or a is None or b is None or {a, b} & (balc | thin) or (a in reached) == (b in reached):
+            continue
+        turned.add(o.opening_id)
+        walk()
+    if not turned:
+        return room
+    two_leaf_set = set(two_leaf)
+    used = {o.opening_id for o in room.openings}
+    openings, n = [], 0
     for o in room.openings:
-        if o.type == "window":
-            l, r = _seen(sides, o.wall_id)
-            if l and r and not ((l | r) & balc):
-                dn += 1
-                oid = f"d{dn}" if o.opening_id.startswith("win") else o.opening_id
-                ops.append(o.model_copy(update={"opening_id": oid, "type": "door", "sill_m": 0.0, "height_m": 2.1, "hinge": o.hinge or "both"}))
-                changed = True
-                continue
-        ops.append(o)
-    return room.model_copy(update={"openings": ops}) if changed else room
+        if o.opening_id in turned:
+            n = next(k for k in range(n + 1, len(used) + len(turned) + 2) if f"d{k}" not in used)
+            used.add(f"d{n}")
+            upd = {"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0}
+            if o.opening_id in two_leaf_set and o.hinge is None:
+                upd["hinge"] = "both"
+            o = o.model_copy(update=upd)
+        openings.append(o)
+    return room.model_copy(update={"openings": openings})
 
 
 END_RATIO = 1.2     # 발코니 긴 변이 짧은 변의 이만큼은 돼야 앞·옆을 가린다

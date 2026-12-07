@@ -147,14 +147,18 @@ def test_double_door_stays_one_opening_hinged_at_both_ends_with_its_full_width()
 
 
 def test_thin_interior_wall_two_pane_gap_becomes_two_leaf_door_not_window():
-    """집 안 얇은 내벽에 두 짝 선으로 그린 문(수납칸·팬트리 미닫이/접이문)은 창턱 0.9m 창문이 아니라 두 짝 문으로 만든다"""
+    """현관이 있는 집에서 닫힌 안쪽 방 앞 얇은 내벽의 두 짝 선 문은 창턱 0.9m 창문이 아니라 두 짝 문으로 만든다"""
     from PIL import ImageDraw
 
     img = Image.new("RGB", (400, 300), "white")
     d = ImageDraw.Draw(img)
-    # 두꺼운 바깥벽(8 px): (40,40)-(360,240), 위·아래 치수선(10,000 mm, 6,000 mm)
+    # 두꺼운 바깥벽(8 px): (40,40)-(360,240), 위·아래 치수선(10,000 mm, 6,250 mm)
     for box in ([36, 36, 364, 44], [36, 236, 364, 244], [36, 36, 44, 244], [356, 36, 364, 244]):
         d.rectangle(box, fill="black")
+    # 현관문(아래 바깥벽 x=80..112): 현관문이 있어야 안쪽 닫힌 칸 앞 두 짝 문을 open_sealed_rooms가 연다
+    d.rectangle([80, 236, 112, 244], fill="white")
+    d.line([(80, 208), (80, 240)], fill="black", width=2)
+    d.arc([48, 208, 112, 272], 270, 360, fill="black", width=2)
     # 얇은 내벽(4 px): y=140, 가운데 x=180..213(약 1,030 mm) 끊기고 가는 가로선 두 줄 + 가운데 세로 구분선 1개
     d.rectangle([40, 138, 180, 142], fill="black")
     d.rectangle([213, 138, 360, 142], fill="black")
@@ -172,5 +176,7 @@ def test_thin_interior_wall_two_pane_gap_becomes_two_leaf_door_not_window():
     res = vectorize(img, {"top": [[10000]], "left": [[6250]]})
     assert res is not None
     room = room_from_plan(res.plan)
-    op, = room.openings
+    two_leaf = [o for o in room.openings if o.hinge == "both"]
+    assert len(two_leaf) == 1
+    op = two_leaf[0]
     assert op.type == "door" and op.sill_m == 0.0 and op.hinge == "both"

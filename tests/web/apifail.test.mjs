@@ -26,6 +26,12 @@ test("서버 오류(5xx)에 까닭이 없으면 빈 말 대신 안내와 코드�
   assert.equal(e.status, 502);
 });
 
+test("형식 검사 오류(422 목록)는 원본 JSON 대신 우리말로: 넣은 값(비밀번호)이 화면에 나오면 안 된다", async () => {
+  const detail = [{ type: "string_too_short", loc: ["body", "password"], msg: "String should have at least 8 characters", input: "123secret" }];
+  const e = await failWith(async () => ({ ok: false, status: 422, statusText: "", json: async () => ({ detail }) }));
+  assert.equal(e.message, "입력한 값을 다시 확인해 주세요");
+  assert.equal(e.status, 422);
+});
 test("서버가 까닭(detail)을 주면 그 말을 그대로 쓴다", async () => {
   const e = await failWith(async () => ({ ok: false, status: 422, statusText: "", json: async () => ({ detail: "색을 찾을 수 없어요" }) }));
   assert.equal(e.message, "색을 찾을 수 없어요");

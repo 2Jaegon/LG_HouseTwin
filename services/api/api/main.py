@@ -337,12 +337,26 @@ async def google_login(body: GoogleIn, request: Request, s: Service = S):
             _fails[k].append(time.monotonic())
         raise AuthError(str(e))
     try:
-        token, user = s.accounts.google_login(g, body.role, body.phone, body.center, body.employee_no)
+        token, user, created = s.accounts.google_login(g, body.role, body.phone, body.center, body.employee_no)
     except NeedInfo as e:
         raise HTTPException(428, str(e))
     except ValueError as e:
         raise HTTPException(422, str(e))
-    return {"token": token, "user": user}
+    return {"token": token, "user": user, "created": created}  # created: 방금 만든 계정 (웹이 가입 설문을 띄운다)
+
+
+class PrefsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    purpose: Optional[Literal["move", "remodel", "appliance", "browse"]] = None
+    interests: list[str] = Field(default_factory=list, max_length=20)
+
+
+@app.put("/api/me/prefs")
+def set_my_prefs(body: PrefsIn, u: dict = ME, s: Service = S):
+    try:
+        return s.set_prefs(u["user_id"], body.purpose, body.interests)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @app.post("/api/auth/logout", status_code=204)

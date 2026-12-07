@@ -32,9 +32,7 @@
   padding: 26px 28px 22px; border-radius: 20px; background: var(--sheet);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 24px 60px -24px rgba(60, 48, 30, .28), 0 0 0 1px rgba(29, 28, 26, .05);
 }
-.mk-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--graphite); letter-spacing: .01em; }
-.mk-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--lg); box-shadow: 0 0 0 4px var(--lg-soft); }
-.mk-title { margin: 6px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.mk-title { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
 .mk-stage { margin: 6px -8px 0; aspect-ratio: 640 / 420; }
 .mk-stage .iso-svg { width: 100%; height: 100%; }
 .mk-stage .iso-face-text { font-family: var(--font); font-weight: 700; letter-spacing: .08em; fill: var(--anatomy-mid); }

@@ -842,7 +842,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             scan_objs = fix_wall_facing_fixtures(calibrate_scan_objects(room.objects, faces.walls, walls), walls)
             calibrated = {n.object_id: [list(n.position), n.yaw_rad]
                           for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
-            # 방 이름·전체 바닥: 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다 (원본은 scan_room.json에 보관)
+            # 방 이름·전체 바닥: 집 전체를 아는 도면 이름을 쓰고(없으면 스캔 구역 이름 그대로), 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다
             room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings, "objects": scan_objs + plan_objects,
                                                          "floor": None, "floors": None,
                                                          **({"labels": labels} if labels else {})}))

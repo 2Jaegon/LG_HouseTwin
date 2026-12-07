@@ -194,20 +194,8 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 }
 .brand .wm { letter-spacing: -.035em; font-size: 18.5px; }
 
-/* 첫 화면 히어로 · 하이브리드 업로드 카드 */
-.eyebrow {
-  background: rgba(255, 255, 255, .84);
-  border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: 0 4px 16px -6px rgba(42, 34, 24, .12);
-  font-weight: 600;
-  letter-spacing: -.015em;
-}
-.start-box {
-  background: rgba(255, 255, 255, .86);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: 0 2px 4px rgba(29, 28, 26, .04), 0 24px 56px -20px rgba(42, 34, 24, .22);
-  padding: 22px;
-}
+/* 첫 화면 업로드 슬롯 상태 안내 */
+.start-box { padding: 20px; }
 .slot {
   background: rgba(247, 245, 241, .88);
   border: 1.5px solid rgba(29, 28, 26, .06);
