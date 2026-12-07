@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/product.html",
-      "sha256": "611ce9133280c1dd6f55a67951865e803275da0b880bf3ef96d4f59b9bd39f65",
-      "checked_at": "2026-12-07"
+      "sha256": "88633d5cfa01f010f4b71251aae3c0efb028d6e3366c217bf005c6e3c3a37784",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25TSR.html",
+      "bytes": 917947,
+      "collected_at_korea": "2026-12-08T03:47:51.117241+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 8,
@@ -69,7 +71,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "토프",
@@ -343,7 +348,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "e2702899fe5bad5102f2db9275b8ae9331e10d9e335b050696cab7729d5e7573",
+      "interactive": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797",
+      "open": "c46d2777612c60970cbb240d4e343a245ca4035e523b3969009fac7873555436"
+    }
   },
   "geometry_reuse": {
     "approved": true,

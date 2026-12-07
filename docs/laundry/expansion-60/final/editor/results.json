@@ -1,0 +1,1431 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "FX25GAR",
+      "full_sales_code": "FX25GAR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FX25",
+      "project_id": "local-laundry-final-fx25gar",
+      "asset_sha256": {
+        "closed": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+        "interactive": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+        "open": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FX25EAR",
+      "full_sales_code": "FX25EAR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FX25",
+      "project_id": "local-laundry-final-fx25ear",
+      "asset_sha256": {
+        "closed": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+        "interactive": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+        "open": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20ENER",
+      "full_sales_code": "RD20ENER.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20ENER-824",
+      "project_id": "local-laundry-final-rd20ener",
+      "asset_sha256": {
+        "closed": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+        "interactive": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+        "open": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FG24EN",
+      "full_sales_code": "FG24EN.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FG24EN",
+      "project_id": "local-laundry-final-fg24en",
+      "asset_sha256": {
+        "closed": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+        "interactive": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+        "open": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 14
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RG20GN",
+      "full_sales_code": "RG20GN.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RG20GN-820",
+      "project_id": "local-laundry-final-rg20gn",
+      "asset_sha256": {
+        "closed": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+        "interactive": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+        "open": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 15
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20KNTR",
+      "full_sales_code": "RD20KNTR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20ENER-824",
+      "project_id": "local-laundry-final-rd20kntr",
+      "asset_sha256": {
+        "closed": "fa4e070aac90e35f42ef197550e8998b8a0c552a6af6ab1b955586341d823141",
+        "interactive": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959",
+        "open": "8f8af6e76a998b5c04f374c035d18b8b54c9f2a5497e9c17e628f6c5b8dbc548"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD21ESER",
+      "full_sales_code": "RD21ESER.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "project_id": "local-laundry-final-rd21eser",
+      "asset_sha256": {
+        "closed": "7aa786fca643dbc974c46c1c72802d3203bad1f76b532c524a898a8e71e94f0c",
+        "interactive": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
+        "open": "79a4727780a955e1211d82ad68dc3bb2443cd31ebaa9d2d73975dfd2db9971a2"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20WSQR",
+      "full_sales_code": "RD20WSQR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "project_id": "local-laundry-final-rd20wsqr",
+      "asset_sha256": {
+        "closed": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a",
+        "interactive": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+        "open": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20VNR",
+      "full_sales_code": "RD20VNR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20ENER-824",
+      "project_id": "local-laundry-final-rd20vnr",
+      "asset_sha256": {
+        "closed": "57bfb627efe49b244b3dbed1bd52021cd9d05d7c73c3fb7cd475c9a3acd0acaf",
+        "interactive": "90e040009f4bc559432234f05e054940bc3cc9fe5476a7a51698db80f162545f",
+        "open": "6cc7c34294e2f2aecf2c553622ffd2bf4746b718821404d397554779a2d8ff80"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25VSR",
+      "full_sales_code": "RD25VSR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25vsr",
+      "asset_sha256": {
+        "closed": "1fc9b8c1773fe871a16133c152ecb921a74ac55ad63d10fba757ed745e395eee",
+        "interactive": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f",
+        "open": "03a0f96eeb3654499ecb4a5d0ebdca2699488895f6dcdf8b8965393290b0bfb9"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25ESER",
+      "full_sales_code": "RD25ESER.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25eser",
+      "asset_sha256": {
+        "closed": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056",
+        "interactive": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+        "open": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25TSR",
+      "full_sales_code": "RD25TSR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25tsr",
+      "asset_sha256": {
+        "closed": "e2702899fe5bad5102f2db9275b8ae9331e10d9e335b050696cab7729d5e7573",
+        "interactive": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797",
+        "open": "c46d2777612c60970cbb240d4e343a245ca4035e523b3969009fac7873555436"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20WNR",
+      "full_sales_code": "RD20WNR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20ENER-824",
+      "project_id": "local-laundry-final-rd20wnr",
+      "asset_sha256": {
+        "closed": "fc74c977eae5b20f673332219b8be170fafb10f4d06f7753443d3ba2f7fb88ba",
+        "interactive": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+        "open": "d179c885f1b5e6b6e2e57b867a85a16d6a627aeedfa991358653a3925505af0a"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD21GSGR",
+      "full_sales_code": "RD21GSGR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "project_id": "local-laundry-final-rd21gsgr",
+      "asset_sha256": {
+        "closed": "5f08ca75a962d16603cad673fbc7323da00ed5c6b34b44926020cdae2c08de51",
+        "interactive": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+        "open": "cd13eb986c3b228cdbac3a6b8e0c859075d441d5487bbc04430b40a6fcf3aa6f"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25GSGR",
+      "full_sales_code": "RD25GSGR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25gsgr",
+      "asset_sha256": {
+        "closed": "c84127a40f8069d6165586de6b2bebdfce30cba4214887923def3d514057d114",
+        "interactive": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+        "open": "8e1406a3821c727b3b7a259ad01d76ac3c963d20d83a0887d8fa7d05fb824989"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20GNGR",
+      "full_sales_code": "RD20GNGR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20ENER-824",
+      "project_id": "local-laundry-final-rd20gngr",
+      "asset_sha256": {
+        "closed": "2f51a18937c68d6df61e4db4adc3794ac1e5a6b6304b872ffc8652aa67694867",
+        "interactive": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+        "open": "4be63030b19ee96ce34b7ee5b979c195264b53255e91c686f639aec2bb46cc7b"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD20KNR",
+      "full_sales_code": "RD20KNR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD20ENER-824",
+      "project_id": "local-laundry-final-rd20knr",
+      "asset_sha256": {
+        "closed": "57ef86d15060bf6b1af0cdd15b42bb35eaab8a00a0b656766972154a94e5733f",
+        "interactive": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef",
+        "open": "22a5be4bc3f79570f194283d3355135f75617fc22e9059e259246d4e1fe07b19"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25ASR",
+      "full_sales_code": "RD25ASR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25asr",
+      "asset_sha256": {
+        "closed": "12136e6f3866805d24664044473912c3536bc1056524229cfda7f24ea49ae39f",
+        "interactive": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9",
+        "open": "211f9a146fe46156b66c2ae24002ef346e506146d65ceaa1eb7a4a940413aea1"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25ISR",
+      "full_sales_code": "RD25ISR.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25isr",
+      "asset_sha256": {
+        "closed": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+        "interactive": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+        "open": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RD25IS",
+      "full_sales_code": "RD25IS.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "project_id": "local-laundry-final-rd25is",
+      "asset_sha256": {
+        "closed": "c819688038b829978830f593a7ba42d937564c833733bdd30cd48bdd718b080c",
+        "interactive": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+        "open": "87d0521383e7b70bb7894b658ffb3c6acc22d6d3fb6ca8e369785f5aa83cdf2b"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FX23GNGR",
+      "full_sales_code": "FX23GNGR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FX25",
+      "project_id": "local-laundry-final-fx23gngr",
+      "asset_sha256": {
+        "closed": "a5f48fbad828c65dbd48ed701d79cdce89e0ef0089caf2f3e31ac37f9797a5b6",
+        "interactive": "73cd592f953a8f5474118f12b929ac798b01289099386b42b07a6f5fd6769e5b",
+        "open": "59712d03c0366469722a2e0cb58146d0ac297ff09661b2c0b22c3b625b093a0b"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FX23WNAR",
+      "full_sales_code": "FX23WNAR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FX25",
+      "project_id": "local-laundry-final-fx23wnar",
+      "asset_sha256": {
+        "closed": "e38ce3fd40c605606ce731b791fae8c247ce78a00e740f305736db6b15b131c8",
+        "interactive": "ccd8ee2641a8800d8abe07a48b0eae53911f1b53b6fcf5b3a4c7317e713cc52d",
+        "open": "1bff5ec40cc084814a255dd3f5a16375ad85b46149803db85bab0acd3065cf16"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FG19VNR",
+      "full_sales_code": "FG19VNR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "project_id": "local-laundry-final-fg19vnr",
+      "asset_sha256": {
+        "closed": "4b8f579b21d978700d705ce1edb257257db743681d9e97da9d1766d83d3d19df",
+        "interactive": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0",
+        "open": "57290633c1fa5bca73c1213addffbdab6120c633d2b10c4c467d736292d66916"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FG19WNR",
+      "full_sales_code": "FG19WNR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "project_id": "local-laundry-final-fg19wnr",
+      "asset_sha256": {
+        "closed": "cf4522891863fe52cf4de08cb439eb947a1a5d6a9b53ac3a3c2287013864ac6a",
+        "interactive": "38d5b70ad9cd02dbbcfc84b28d49d961f192dcff2a9fbbbff9a688f9f07d9bd2",
+        "open": "6ae87e4dd386d2229999ee492ce55eace4263ed354d11c9f6d14df1be2a2ebc0"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FG21GNR",
+      "full_sales_code": "FG21GNR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "project_id": "local-laundry-final-fg21gnr",
+      "asset_sha256": {
+        "closed": "8f17a8d8fc5824f71c9f7453f73118d9a929801b8b180088fe0f6ddfbd275e5a",
+        "interactive": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47",
+        "open": "29d6d7b6c1933de2ea7aef2f54f6b1374404576a0fed7b2a3a28958d8fb8effe"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FG21KNR",
+      "full_sales_code": "FG21KNR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "project_id": "local-laundry-final-fg21knr",
+      "asset_sha256": {
+        "closed": "9ea8850230959ba01972b9389ece7485a50b4984065b2e43a949d7f06a26f02a",
+        "interactive": "16a87aeaa4d732092aeca4e331f90e71db142784cc59dc8a2672690934aab4f6",
+        "open": "f06eebd489a15db28b2ce797e3acbb4a8dfbf0a53ead6dc8055f3143a256232b"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "FG21VNR",
+      "full_sales_code": "FG21VNR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "project_id": "local-laundry-final-fg21vnr",
+      "asset_sha256": {
+        "closed": "a24247117397969cfd76e155f37ee38c30c5b9c27b16e3b468e16d34199e5229",
+        "interactive": "40cb704e39e645f5134371bd45082bbd75c521f0f4bbe2c9c9ebf790499556af",
+        "open": "82c2cf0ca7a82e67483474877ab5469ffc0b48c00fcc119f5f6a9300f8d8a089"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F24WDLPR",
+      "full_sales_code": "F24WDLPR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "project_id": "local-laundry-final-f24wdlpr",
+      "asset_sha256": {
+        "closed": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3",
+        "interactive": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+        "open": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F24VDSPR",
+      "full_sales_code": "F24VDSPR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "project_id": "local-laundry-final-f24vdspr",
+      "asset_sha256": {
+        "closed": "1360fc4db3eb45cf5dedb6fb4201dc16cb5dd37141dfb363fb6ab9d1d9a2a4a8",
+        "interactive": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171",
+        "open": "0d8ae1a700a25b8b1fd19563ca31f8b7b12f8c77baad61a34e2a80749eed7683"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F24WDWPR",
+      "full_sales_code": "F24WDWPR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "project_id": "local-laundry-final-f24wdwpr",
+      "asset_sha256": {
+        "closed": "4933c60334b5add4b76a6d5be0a1ced1ed7a4f153e0e16609c923a55cbf224bb",
+        "interactive": "33ff3b63c7be59ec74d8562ae0884574f7aa34d3edb2530d687364a5531aa0f9",
+        "open": "c236d30cf40978ae1fe9253f1acfa5ffe0e6879ba42a0e9616d0ebdd39432228"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F21VDSKR",
+      "full_sales_code": "F21VDSKR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-F21-Traditional-770-r6",
+      "project_id": "local-laundry-final-f21vdskr",
+      "asset_sha256": {
+        "closed": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e",
+        "interactive": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+        "open": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F19WDWPR",
+      "full_sales_code": "F19WDWPR.AKOR2",
+      "category": "washer",
+      "geometry_group": "LW-F19-WhiteDoor-770-r6",
+      "project_id": "local-laundry-final-f19wdwpr",
+      "asset_sha256": {
+        "closed": "1d4844dcd0add73e1324460c30e9c3a3532df5ce9590d6ac1f4b8bcaf5427e4a",
+        "interactive": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+        "open": "619ed4e0555ccd6e92fcc27e26fd59e26f02199abbb3aca3baeb6cbbc344df0f"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "F17NTPR",
+      "full_sales_code": "F17NTPR.AKOR1",
+      "category": "washer",
+      "geometry_group": "LW-F17-650-780-r6",
+      "project_id": "local-laundry-final-f17ntpr",
+      "asset_sha256": {
+        "closed": "4ffe99852e34ff55127babfa59459379ff00298f1685ff25721e8b163b9b4cb5",
+        "interactive": "844e6c9286b4e4c0f1f1d9c766dfc06b0fc8de5c91c5886ac4079c890975beee",
+        "open": "bcaf19f486e7cf823c575ae71a043a6ab9fa90bd2b6d42ef246f24a81ca86ab1"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RH10VTA",
+      "full_sales_code": "RH10VTA.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "project_id": "local-laundry-final-rh10vta",
+      "asset_sha256": {
+        "closed": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08",
+        "interactive": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+        "open": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RH10WTW",
+      "full_sales_code": "RH10WTW.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "project_id": "local-laundry-final-rh10wtw",
+      "asset_sha256": {
+        "closed": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b",
+        "interactive": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+        "open": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RH10WTA",
+      "full_sales_code": "RH10WTA.AKOR",
+      "category": "dryer",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "project_id": "local-laundry-final-rh10wta",
+      "asset_sha256": {
+        "closed": "7882bcbf019f9388149e85e954bedc8c2654cbf4d64baf5b4604dc0a92bfe44d",
+        "interactive": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d",
+        "open": "833cec17af6fda5ac6af6a3d3a07f58886d8968d9e21574d16987874b9d9520e"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": null,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_deg": 12
+      },
+      "mode": "standalone",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421EEAMR",
+      "full_sales_code": "W2421EEAMR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "project_id": "local-laundry-final-w2421eeamr",
+      "asset_sha256": {
+        "closed": "89c8a6e3698a2e09dd02deb7625a22917d3e22ac0d736cbb1a5cd1c30726f6f9",
+        "interactive": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+        "open": "9d144d3037c47570c2fc200031a8857956850b6f03689ca4c760dfe9e7906c22"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2321EEAM",
+      "full_sales_code": "W2321EEAM.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "project_id": "local-laundry-final-w2321eeam",
+      "asset_sha256": {
+        "closed": "8f49af9f463d3ce9ef3bc975d1d94070d70f3262e78c8fbc1e5a3265606971a1",
+        "interactive": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+        "open": "c57c6fa3d313c42b942233051a6f1272548dfa573fcc47448e4ad9bcf60301eb"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421EGAMR",
+      "full_sales_code": "W2421EGAMR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "project_id": "local-laundry-final-w2421egamr",
+      "asset_sha256": {
+        "closed": "b8ddcc1dc3f86c04ad31c79739a561b450a5eb0d10c474bf725d1e400b6770fc",
+        "interactive": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec",
+        "open": "b0a6dfac00714b7ffb8b2cea80db2d15b6a604328c062e7af3578e9e5cfb6310"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421GEAMR",
+      "full_sales_code": "W2421GEAMR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "project_id": "local-laundry-final-w2421geamr",
+      "asset_sha256": {
+        "closed": "b5c86584c27331e9a53dda64a8cef2b6df8901a9fb711e675c028f90916892e7",
+        "interactive": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6",
+        "open": "bfa51e28d1c42ef32ddeb33d2e785360d0fd31ea5022aa2092160b7fad465531"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421GGAMR",
+      "full_sales_code": "W2421GGAMR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "project_id": "local-laundry-final-w2421ggamr",
+      "asset_sha256": {
+        "closed": "1a6f43c2991cd3fdecbcd45b9fcaf9a216821397d513813b3bc10bbbeb75ab68",
+        "interactive": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+        "open": "8b3d9db4177da76498d7cf7831d90bbab667d0de10cdbf35f9a1e7e05f4a1670"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421WAMR",
+      "full_sales_code": "W2421WAMR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-830-r6",
+      "project_id": "local-laundry-final-w2421wamr",
+      "asset_sha256": {
+        "closed": "640437e0f4a18eae87af459a2f30b25c2cc180bbb0c0820a7e432236848d2c31",
+        "interactive": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847",
+        "open": "0476d87958e7d63797d506b5ca088be892239f7a49864f4a0a871af9fb45c473"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2320WANR",
+      "full_sales_code": "W2320WANR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "project_id": "local-laundry-final-w2320wanr",
+      "asset_sha256": {
+        "closed": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163",
+        "interactive": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+        "open": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2520WZNM",
+      "full_sales_code": "W2520WZNM.AKOR3",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "project_id": "local-laundry-final-w2520wznm",
+      "asset_sha256": {
+        "closed": "40a463869756375908b76b40d2edaf6602496f8fb705a913639cf969d57ecfca",
+        "interactive": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+        "open": "acc299369e951648010b3aed19e840fe1498a36b3178d715083d5d1b18d81440"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2420WDR",
+      "full_sales_code": "W2420WDR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "project_id": "local-laundry-final-w2420wdr",
+      "asset_sha256": {
+        "closed": "873ef65b09e9d68629b905bfacd1b634a768d3b7863607c13f59d3b74ffa756c",
+        "interactive": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+        "open": "a6830f1dc82058bb0d819cae09d791a55f65fe56ba60effd0019fd7d030f4aa3"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2420EGZR",
+      "full_sales_code": "W2420EGZR.AKOR1",
+      "category": "wash_tower",
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "project_id": "local-laundry-final-w2420egzr",
+      "asset_sha256": {
+        "closed": "4c6db4c098b93fc661ee92e63fb5ea7008996694478c21fd12b66b4749b8ffd5",
+        "interactive": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+        "open": "72258da63ef76a9b56b82c0ae7891c3d8edceff639da44acd8354b9e6e179bbb"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521WDUR",
+      "full_sales_code": "WL2521WDUR.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "project_id": "local-laundry-final-wl2521wdur",
+      "asset_sha256": {
+        "closed": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865",
+        "interactive": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+        "open": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "full_sales_code": "WL2521EGZUR.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "project_id": "local-laundry-final-wl2521egzur",
+      "asset_sha256": {
+        "closed": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739",
+        "interactive": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+        "open": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "full_sales_code": "WL2522EGZUR.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "project_id": "local-laundry-final-wl2522egzur",
+      "asset_sha256": {
+        "closed": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8",
+        "interactive": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+        "open": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "full_sales_code": "WA2323EGZNR.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WA-LCD-Recessed-830-r6",
+      "project_id": "local-laundry-final-wa2323egznr",
+      "asset_sha256": {
+        "closed": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed",
+        "interactive": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+        "open": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521EGNR",
+      "full_sales_code": "WL2521EGNR.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "project_id": "local-laundry-final-wl2521egnr",
+      "asset_sha256": {
+        "closed": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2",
+        "interactive": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+        "open": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "full_sales_code": "WA2525YMP6R.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "project_id": "local-laundry-final-wa2525ymp6r",
+      "asset_sha256": {
+        "closed": "f013cb26658dc2ae7c5c760b3aedc70fbbb7b0fdc093de591671d79d70f81035",
+        "interactive": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+        "open": "d904662416de2bb7dcb549c82b69eb188149eb990967699074f56fae3872e867"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "full_sales_code": "WA2525TTP6R.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "project_id": "local-laundry-final-wa2525ttp6r",
+      "asset_sha256": {
+        "closed": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+        "interactive": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+        "open": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "full_sales_code": "WA2525UUP6R.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "project_id": "local-laundry-final-wa2525uup6r",
+      "asset_sha256": {
+        "closed": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+        "interactive": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+        "open": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "full_sales_code": "WA2525TAP6R.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "project_id": "local-laundry-final-wa2525tap6r",
+      "asset_sha256": {
+        "closed": "c33e270d516e537129f18af98017cb9f9f5bc004aa67734f31c4490400e649de",
+        "interactive": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+        "open": "76066ded81bfce4e3625e37bfd09fe1e3e6d95301610f2f3d3125a9fe4e47f69"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "full_sales_code": "WA2525EGP6R.AKOR",
+      "category": "wash_tower",
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "project_id": "local-laundry-final-wa2525egp6r",
+      "asset_sha256": {
+        "closed": "be338a535f119c2b79dba9c1106122818d5933b25771a5540938cf016069a611",
+        "interactive": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+        "open": "191f447ccc518a91ed306279da72a41f56e439fd7fa4a268dce377f277f5d660"
+      },
+      "actual_glb_loaded": true,
+      "native_door_controls_exercised": true,
+      "independent_door_channels": true,
+      "saved_reload_state_verified": true,
+      "state": {
+        "door_angles": {
+          "washer": 12,
+          "dryer": 120
+        }
+      },
+      "mode": "one_body",
+      "canonical_hownee_purchase_card_equal": true,
+      "site_status": "unknown",
+      "appearance_scoring_is_separate": true,
+      "physical_installation_approved": false
+    }
+  ],
+  "verified_model_skus": 56,
+  "resumed_unchanged_asset_receipts": 56,
+  "resume_scope": "SKU assertions are retained only with unchanged GLB hashes. Unordered material-color comparison and async panel readiness were corrected; final purchase/delivery/help cases rerun after current set delivery data correction.",
+  "verified_glb_http_hashes": 168,
+  "geometry_groups_seen": 17,
+  "unit_skus": 36,
+  "one_body_skus": 20,
+  "purchase_cases": {
+    "KX25GA20ENR_stacked_no_set_buy": true,
+    "KG24E_20G_exact_current_set_cta_only": true,
+    "RG20GN_in_set_no_unit_cta_or_catalog_entry": true,
+    "set_one_item_no_double_count": true,
+    "current_site_unknown_preserved": true,
+    "current_delivery_snapshot_not_guaranteed": true,
+    "canonical_card_hownee_purchase_equal": true
+  },
+  "errors": [],
+  "no_real_purchase_performed": true,
+  "field_installation_approval": false
+}

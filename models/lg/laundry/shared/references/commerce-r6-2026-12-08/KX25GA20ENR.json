@@ -1,0 +1,83 @@
+{
+  "sku": "KX25GA20ENR",
+  "expected_full_sales_code": null,
+  "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+  "checked_at": "2026-12-08",
+  "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD10955830",
+    "modelDisplayName": "LG 트롬 오브제컬렉션 세탁기 + 건조기 + 스태킹키트",
+    "modelName": "KX25GA20ENR",
+    "salesModelCode": "KX25GA20ENR",
+    "salesSuffixCode": "AKOR2",
+    "pageType": "PURCHASE",
+    "keywords": [],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "B2C",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/all-in-one-laundry/kx25ga20enr"
+  },
+  "modelStatus": {
+    "code": "READY_FOR_SALE",
+    "name": "판매예정",
+    "statusMessage": "11월 21일 판매 예정 상품입니다.\n상황에 따라 판매 예정일이 변경될 수 있습니다."
+  },
+  "buttonStatus": {
+    "areaVisibility": {
+      "floatingTabBarVisible": true,
+      "actionSheetVisible": true,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "READY_FOR_SALE",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "N",
+    "consultReserveUrl": "$undefined",
+    "subsConsultReserveFlag": "N",
+    "subsConsultReserveUrl": "$undefined",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "N",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "Y",
+    "installType": "$undefined",
+    "deliveryType": "$undefined",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": {
+      "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10955830",
+      "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10955830",
+      "newWindow": false
+    },
+    "storeVisitReserveYn": "Y"
+  },
+  "priceInfo": null,
+  "salesInfo": null,
+  "source": {
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+    "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+    "sha256": "bb1bbcef05bf8cd91c7c71cc0952c4f6fa833031228c31ca57a573b941bb74b4",
+    "checked_at": "2026-12-08",
+    "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KX25GA20ENR.html",
+    "bytes": 877380,
+    "collected_at_korea": "2026-12-08T03:47:52.833899+09:00"
+  },
+  "display_selling_price_krw": 3760000,
+  "deliverySlot": null,
+  "componentsSlot": null,
+  "personal_orderable": false
+}

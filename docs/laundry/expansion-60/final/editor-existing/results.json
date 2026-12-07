@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "original_projects_read_only": [
+    {
+      "project_id": "local-ugscan",
+      "opened_in_actual_editor": true,
+      "scene_state_sha256": "91e72b49106209aa1281b49931f1865cdf1aec54e8aa0ca713738fba2b9956ce",
+      "scene_state_unchanged": true
+    },
+    {
+      "project_id": "local-kitchen-check",
+      "opened_in_actual_editor": true,
+      "scene_state_sha256": "91e72b49106209aa1281b49931f1865cdf1aec54e8aa0ca713738fba2b9956ce",
+      "scene_state_unchanged": true
+    }
+  ],
+  "other_appliances_in_separate_synthetic_fixture": [
+    {
+      "sku": "DUE4BGL1E",
+      "category": "dishwasher"
+    }
+  ],
+  "glb_http_responses": [
+    {
+      "url": "http://127.0.0.1:4197/api/projects/local-ugscan/files/scene.glb?v=1796671569824",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4197/api/projects/local-kitchen-check/files/scene.glb?v=1796671572900",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4197/api/projects/local-laundry-other-appliances-qa/files/scene.glb?v=1796671574413",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4197/models/products/lg-dishwashers/DUE4BGL1E-interactive.glb",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "original_app_source_or_projects_modified": false,
+  "dishwasher_door_controls_preserved": true,
+  "appearance_and_installation_approval_not_claimed": true
+}

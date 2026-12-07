@@ -7,14 +7,16 @@ OUTPUT=ROOT.parent/'output/lg-laundry-20261207-r6-batch01'
 
 def archive(name,paths,virtual=None):
     dest=OUTPUT/name;files={p.relative_to(ROOT).as_posix():p for p in paths if p.is_file()}
-    manifest={n:{'sha256':digest(p),'bytes':p.stat().st_size} for n,p in files.items()}
     virtual=virtual or {}
+    files={n:p for n,p in files.items() if n not in virtual}
+    manifest={n:{'sha256':digest(p),'bytes':p.stat().st_size} for n,p in files.items()}
     for n,b in virtual.items():manifest[n]={'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b)}
     with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for n,p in sorted(files.items()):z.writestr(n,p.read_bytes())
         for n,b in virtual.items():z.writestr(n,b)
         z.writestr('SHA256-MANIFEST.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     with zipfile.ZipFile(dest) as z:
+        assert len(z.namelist())==len(set(z.namelist())), 'Duplicate ZIP entries'
         assert z.testzip() is None
         for n,row in manifest.items():assert hashlib.sha256(z.read(n)).hexdigest()==row['sha256'],n
     return {'file':str(dest),'sha256':digest(dest),'bytes':dest.stat().st_size,'files':len(files)+len(virtual),'integrity_verified':True}

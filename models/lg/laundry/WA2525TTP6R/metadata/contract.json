@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/product.html",
-      "sha256": "3a0416308fce41854c41d7ad409565792250cdccbf2a0ca0e95b8af20fbdbd3e",
-      "checked_at": "2026-12-07"
+      "sha256": "6f9f76a5558097394873480154c31f947f23d1f1284e9a10ffd3c689cc85c732",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525TTP6R.html",
+      "bytes": 1001621,
+      "collected_at_korea": "2026-12-08T03:47:52.592628+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 5,
@@ -71,7 +73,10 @@
     "purchase_catalog_visible": true,
     "review_only": false,
     "purchase_unit_count": 1,
-    "component_prices_added": false
+    "component_prices_added": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "토프 / 토프",
@@ -586,7 +591,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+      "interactive": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+      "open": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b"
+    }
   },
   "geometry_reuse": {
     "approved": true,

@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/product.html",
-      "sha256": "8e00e968854dd91565ba3ac870c3bd9319828b06037342ec25e16fc1ca0fe681",
-      "checked_at": "2026-12-07"
+      "sha256": "d1b6cd6d635c528eac73a4574bafa503186331d4c7525a45969bd45ff15a1bb8",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525UUP6R.html",
+      "bytes": 998942,
+      "collected_at_korea": "2026-12-08T03:47:52.915222+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 9,
@@ -71,7 +73,10 @@
     "purchase_catalog_visible": true,
     "review_only": false,
     "purchase_unit_count": 1,
-    "component_prices_added": false
+    "component_prices_added": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "럭스 실버 / 럭스 실버",
@@ -586,7 +591,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+      "interactive": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+      "open": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181"
+    }
   },
   "geometry_reuse": {
     "approved": true,

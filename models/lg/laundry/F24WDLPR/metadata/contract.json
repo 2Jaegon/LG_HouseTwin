@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/product.html",
-      "sha256": "8318663efc5e23c018141229c7eaa01abc81c0e1958753ad5e73753ae7c74104",
-      "checked_at": "2026-12-07"
+      "sha256": "4c2e44973bec4b65567fea50cea514ce3ca60daef8d99608a251bd2af086b67f",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F24WDLPR.html",
+      "bytes": 736833,
+      "collected_at_korea": "2026-12-08T03:47:50.217045+09:00"
     },
     "release_month": "2026-02",
     "official_rank": 28,
@@ -69,7 +71,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "화이트",
@@ -350,7 +355,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-05/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-05/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3",
+      "interactive": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+      "open": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597"
+    }
   },
   "geometry_reuse": {
     "approved": true,

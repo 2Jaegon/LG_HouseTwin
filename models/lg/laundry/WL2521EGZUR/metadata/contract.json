@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/product.html",
-      "sha256": "168eb2ec96d7f3db0c16651a7ca4f458220ecfbd04117635b301037b89e99990",
-      "checked_at": "2026-12-07"
+      "sha256": "d7cce01d238d244b546fbe4441f730c0b437b7dfbb1bd871209705820adf52cc",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WL2521EGZUR.html",
+      "bytes": 909134,
+      "collected_at_korea": "2026-12-08T03:47:52.198546+09:00"
     },
     "release_month": "2026-11",
     "official_rank": 21,
@@ -71,7 +73,10 @@
     "purchase_catalog_visible": true,
     "review_only": false,
     "purchase_unit_count": 1,
-    "component_prices_added": false
+    "component_prices_added": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "네이처 베이지 / 네이처 그린",
@@ -586,7 +591,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739",
+      "interactive": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+      "open": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987"
+    }
   },
   "geometry_reuse": {
     "approved": true,

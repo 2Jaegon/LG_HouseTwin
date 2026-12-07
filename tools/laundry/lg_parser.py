@@ -3,7 +3,7 @@ import json,re
 from urllib.parse import urljoin
 DEC=json.JSONDecoder()
 def values(text,key):
-    for m in re.finditer('"'+re.escape(key)+'"\\s*:',text):
+    for m in re.finditer('"'+re.escape(key)+'"\\s*:\\s*',text):
         try:yield DEC.raw_decode(text,m.end())[0]
         except ValueError:pass
 def rsc(raw):

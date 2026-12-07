@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
-      "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
-      "checked_at": "2026-12-07"
+      "sha256": "c07714ae3df2bf3beba544fde7581f72db210c83c9813863038e0a434093b0ab",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2321EEAM.html",
+      "bytes": 939948,
+      "collected_at_korea": "2026-12-08T03:47:52.212913+09:00"
     },
     "release_month": "2026-11",
     "official_rank": null,
@@ -71,7 +73,10 @@
     "purchase_catalog_visible": true,
     "review_only": false,
     "purchase_unit_count": 1,
-    "component_prices_added": false
+    "component_prices_added": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "네이처 베이지 / 네이처 베이지",
@@ -529,7 +534,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-09/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-09/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "8f49af9f463d3ce9ef3bc975d1d94070d70f3262e78c8fbc1e5a3265606971a1",
+      "interactive": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+      "open": "c57c6fa3d313c42b942233051a6f1272548dfa573fcc47448e4ad9bcf60301eb"
+    }
   },
   "geometry_reuse": {
     "approved": true,

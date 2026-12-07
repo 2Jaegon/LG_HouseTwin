@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
-  "revision": "r6-batch12",
-  "status": "batch12_uploaded_verified_remaining_candidates_in_progress",
+  "revision": "r6-final56",
+  "status": "all56_models_and_web_delivery_verified_remote_upload_pending",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
@@ -99,38 +99,21 @@
   "official_exact_pair_known_kit_rows": 6,
   "official_guide_pair_unknown_kit_rows": 1,
   "new_compatibility_rows_this_batch": 0,
-  "last_completed_sku": "RG20GN.AKOR",
+  "last_completed_sku": "WA2525EGP6R.AKOR",
   "current_batch": {
-    "revision": "r6-batch12",
-    "completed_skus": [
-      "FG24EN",
-      "RG20GN"
-    ],
     "new_completed_skus": 0,
-    "legacy_skus_improved": 2,
-    "used_geometry_groups": 2,
+    "all56_reverified": true,
+    "used_geometry_groups": 17,
     "new_unique_geometry_groups": 0,
-    "new_native_CAD_files": 0,
-    "new_variant_blends": 2,
-    "replaced_glbs": 6,
-    "appearance_approved": true,
-    "appearance_closed_score": 90,
-    "appearance_open_score": 90,
-    "actual_editor_verified": true,
-    "code_tests_passed": 152,
-    "focused_delivered_code_tests_passed": 6,
-    "prior_model_binaries_preserved": 221,
-    "physical_installation_approved": false,
+    "code_tests_passed": 160,
+    "actual_editor": "expansion-60/final/editor/results.json",
+    "existing_editor_regression": "expansion-60/final/editor-regression/results.json",
+    "existing_project_and_appliance_checks": "expansion-60/final/editor-existing",
+    "packages": "expansion-60/final/packages.json",
+    "delivery_verification": "expansion-60/final/package-application.json",
+    "remote_verification": "expansion-60/final/remote-verification.json",
     "packages_verified": true,
-    "pushed_and_independently_downloaded": true,
-    "incomplete_new_candidates_remaining": 0,
-    "actual_editor": "expansion-60/batch-12/editor/results.json",
-    "packages": "expansion-60/batch-12/packages.json",
-    "delivery_verification": "expansion-60/batch-12/package-application.json",
-    "remote_verification": "expansion-60/batch-12/remote-verification.json",
-    "verified_payload_commit": "d1688a958e22ee61071571f5ba7485a3a1310083",
-    "remote_payload_files_verified": 90,
-    "remote_unique_lfs_objects_verified": 44
+    "pushed_and_independently_downloaded": false
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -142,9 +125,8 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "Publish and independently download batch12 legacy improvements.",
-    "Recheck and apply exact current official sales evidence; verify purchase UI and same-result installation help.",
-    "Consolidate scoped56-SKU handoff and independently download/hash full inventory."
+    "Verify consolidated ZIP application and rollback.",
+    "Push final handoff and independently fetch all56 assets/native sources and payload bytes."
   ],
-  "history": "history/r6/progress-after-batch11.json"
+  "history": "history/r6/progress-after-batch12.json"
 }

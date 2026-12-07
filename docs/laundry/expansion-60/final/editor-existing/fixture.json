@@ -1,0 +1,13 @@
+{
+  "project_id": "local-laundry-other-appliances-qa",
+  "appliances": [
+    {
+      "sku": "DUE4BGL1E",
+      "category": "dishwasher"
+    }
+  ],
+  "unrelated_catalog_keys": 21,
+  "unrelated_index_sha256": "850ea0a6fbfc8dffffbdf94e54f3c49bb9905eec8477a8ef795c20cd8604ac08",
+  "synthetic_only": true,
+  "original_projects_not_modified": true
+}

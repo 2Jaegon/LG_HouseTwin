@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/product.html",
-      "sha256": "10482d5a43610e6e0d0fb5d68cfe1b96a3d65a95766ff87180f19efd54b16444",
-      "checked_at": "2026-12-07"
+      "sha256": "74dbd7e4135a6991493b9d1dcad9360d3495542827441d6d568c6ff0260e987e",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25GSGR.html",
+      "bytes": 898006,
+      "collected_at_korea": "2026-12-08T03:47:51.259371+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 23,
@@ -69,7 +71,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "네이처 그린",
@@ -343,7 +348,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "c84127a40f8069d6165586de6b2bebdfce30cba4214887923def3d514057d114",
+      "interactive": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+      "open": "8e1406a3821c727b3b7a259ad01d76ac3c963d20d83a0887d8fa7d05fb824989"
+    }
   },
   "geometry_reuse": {
     "approved": true,

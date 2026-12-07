@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/product.html",
-      "sha256": "7ed2df87686c3de9900b6439667260491f5ca9f381ea4709e55e96aa9dbd975c",
-      "checked_at": "2026-12-07"
+      "sha256": "003ab2020bf390ad4c71c0721bdefe949f43ff67ff54d8e8dc6d4f6e6a0e37c7",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20WSQR.html",
+      "bytes": 813405,
+      "collected_at_korea": "2026-12-08T03:47:50.929600+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 3,
@@ -69,7 +71,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "릴리 화이트",
@@ -344,7 +349,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-01/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-01/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "2c1c8d87bb619a79f7c9d4123f5afb7439e3c9fd0745acc3f21b0c9b02aeed5a",
+      "interactive": "c7bd9a1dce5edb5f5501c2ee54624d1c9d9d19cabd839cba9c2fefa76c044b5e",
+      "open": "58a61769312aeb4615c37da9007ddad0f5776dc1c67cfad900f16cf006ef5a7e"
+    }
   },
   "geometry_reuse": {
     "approved": true,

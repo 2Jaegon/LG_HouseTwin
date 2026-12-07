@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/product.html",
-      "sha256": "c82370ecf7db70b61d44411b6988513e37f07f39e1f4d74f796b574a7016ecf9",
-      "checked_at": "2026-12-07"
+      "sha256": "aba84fd889cd016468f9481c43351b349a23b7d7e107e9ae1cde5b0f9c857dd4",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20KNR.html",
+      "bytes": 787982,
+      "collected_at_korea": "2026-12-08T03:47:51.421176+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 25,
@@ -65,7 +67,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "스페이스 블랙",
@@ -310,7 +315,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "57ef86d15060bf6b1af0cdd15b42bb35eaab8a00a0b656766972154a94e5733f",
+      "interactive": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef",
+      "open": "22a5be4bc3f79570f194283d3355135f75617fc22e9059e259246d4e1fe07b19"
+    }
   },
   "geometry_reuse": {
     "approved": true,

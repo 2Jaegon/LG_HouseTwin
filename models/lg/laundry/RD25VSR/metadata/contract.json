@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/product.html",
-      "sha256": "8593a90fdf19665dbe73a1667c9b0d746c26dd695a2c0372bef72e305efb7d85",
-      "checked_at": "2026-12-07"
+      "sha256": "015013532b87b691c586d6a8aa529e95672d9798e3d6c6085ecafa4662b2e00f",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25VSR.html",
+      "bytes": 903453,
+      "collected_at_korea": "2026-12-08T03:47:51.014340+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 5,
@@ -69,7 +71,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "모던 스테인리스",
@@ -343,7 +348,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "1fc9b8c1773fe871a16133c152ecb921a74ac55ad63d10fba757ed745e395eee",
+      "interactive": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f",
+      "open": "03a0f96eeb3654499ecb4a5d0ebdca2699488895f6dcdf8b8965393290b0bfb9"
+    }
   },
   "geometry_reuse": {
     "approved": true,

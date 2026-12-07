@@ -22,15 +22,17 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rg20gn",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
-      "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN.html",
-      "sha256": "3a86713735034f878a34d3c47fcabc3354f1a6c0ee2026b6c2cd5bb3e08b7790",
-      "checked_at": "2026-12-03",
-      "bytes": 783657
+      "sha256": "76da7d263598ddb8bb43f86c4da9bf0b190f5a5c88c26b29be97c2dd31481cc4",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RG20GN.html",
+      "bytes": 783609,
+      "collected_at_korea": "2026-12-08T03:47:51.650278+09:00"
     },
     "url": "https://www.lge.co.kr/product/dryers/rg20gn",
     "full_sales_code": "RG20GN.AKOR",
     "model_ready": true,
-    "purchase_catalog_visible": false
+    "purchase_catalog_visible": false,
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "네이처 그린",
@@ -125,7 +127,13 @@
     "appearance_revision": "r6-batch12",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "f14060b6c8157e2839e87e291e190adc2a737448ecb40180586e2a6b1efbae49",
+      "interactive": "95f049ccbbd150166a8e08e3e7196b40883b25e474741bfd212aed5e29da161d",
+      "open": "2136c0bb9af4fcb0ca798ee9b3a852ff483092e1facb459760d09af016042d1e"
+    }
   },
   "geometry_reuse": {
     "approved": true,

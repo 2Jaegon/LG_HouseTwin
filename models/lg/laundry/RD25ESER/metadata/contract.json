@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/product.html",
-      "sha256": "e91dd96dcc6af8c666ff37442ebf15c998b1303d747ae2e3d837eb02ea69dd58",
-      "checked_at": "2026-12-07"
+      "sha256": "c73a10528613cf1dfea1169a7fc9f19939d1626a2ef0655d12503035d8a02cef",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25ESER.html",
+      "bytes": 917286,
+      "collected_at_korea": "2026-12-08T03:47:51.097917+09:00"
     },
     "release_month": "2026-10",
     "official_rank": 6,
@@ -69,7 +71,10 @@
     "new_purchase_eligible": true,
     "model_ready": true,
     "purchase_catalog_visible": true,
-    "review_only": false
+    "review_only": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "네이처 베이지",
@@ -343,7 +348,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-02/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056",
+      "interactive": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+      "open": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3"
+    }
   },
   "geometry_reuse": {
     "approved": true,

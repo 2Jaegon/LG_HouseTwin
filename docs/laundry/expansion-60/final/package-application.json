@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "actual_consolidated_web_zip_extracted": true,
+  "web_zip_sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+  "no_prior_laundry_zip_chain_required": true,
+  "delivered_applier_executed": true,
+  "target_model_skus": 56,
+  "target_glb_hashes_matched": 168,
+  "unrelated_index_keys_preserved": 21,
+  "actual_other_appliance_glb_files_preserved": 64,
+  "actual_delivered_boundary_unknown_commerce_tests_passed": 62,
+  "canonical_hownee_purchase_routes_installed": true,
+  "changed_host_anchor_rejected_before_mutation": true,
+  "rollback_restored_original_catalog_and_code": true,
+  "rollback_removed_new_laundry_assets_only": true,
+  "rollback_restored": true,
+  "actual_browser_validation_separate": "editor/results.json",
+  "production_deployed": false,
+  "real_purchase_performed": false,
+  "field_installation_approved": false
+}

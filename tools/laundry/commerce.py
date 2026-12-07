@@ -2,7 +2,7 @@
 import copy
 from datetime import datetime,timezone,timedelta
 from urllib.parse import urlparse
-STATES={'orderable':'주문 가능','sale_alert':'판매 알림','information_only':'정보만 제공','discontinued':'단종','sold_out':'품절','needs_confirmation':'확인 필요'}
+STATES={'orderable':'주문 가능','sale_alert':'판매 알림','ready_for_sale':'판매예정 · 알림','information_only':'정보만 제공','discontinued':'단종','sold_out':'품절','needs_confirmation':'확인 필요'}
 def korea_date():return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 def safe_official_url(row):
     u=urlparse(row.get('official_url') or '')
@@ -30,4 +30,6 @@ def commerce_context(skus,group,catalog,installation_result,as_of=None):
     elif sale and not sale['fresh_for_demo']:guidance='공식몰 판매 상태 재확인 필요 · '+installation_label
     else:guidance='판매 상태와 설치 조건을 각각 확인해 주세요.'
     kit_status={'sku':kit,'standalone_sale':kit_record,'supply_context':'included_in_set' if set_allowed else 'standalone_kit_orderable' if kit_record and kit_record['purchase_allowed'] else 'needs_confirmation','included_with_offer_sku':offer['sku'] if set_allowed else None,'independent_stock_assumed':False}
-    return {'schema_version':1,'as_of_korea_date':as_of,'physical_compatibility':physical,'installation_status':site.get('status','unknown'),'installation_label':installation_label,'offer_sku':offer['sku'] if offer else None,'set_sale':sale,'unit_sales':units,'kit_procurement':kit_status,'set_purchase_link':set_link,'set_purchase_label':'LG 공식몰에서 세트 구매' if set_link else None,'unit_purchase_links':unit_links,'purchase_summary':{'items':items,'purchase_item_count':len(items),'total_krw':total,'currency':'KRW','component_prices_added':False,'quote':False},'components':offer['components'] if offer else None,'guidance':guidance,'delivery_snapshot':offer.get('delivery_snapshot') if offer else None,'no_real_purchase_performed':True}
+    delivery=offer.get('delivery_snapshot') if set_allowed and offer else None
+    if delivery and delivery.get('source',{}).get('checked_at')!=as_of:delivery=None
+    return {'schema_version':1,'as_of_korea_date':as_of,'physical_compatibility':physical,'installation_status':site.get('status','unknown'),'installation_label':installation_label,'offer_sku':offer['sku'] if offer else None,'set_sale':sale,'unit_sales':units,'kit_procurement':kit_status,'set_purchase_link':set_link,'set_purchase_label':'LG 공식몰에서 세트 구매' if set_link else None,'unit_purchase_links':unit_links,'purchase_summary':{'items':items,'purchase_item_count':len(items),'total_krw':total,'currency':'KRW','component_prices_added':False,'quote':False},'components':offer['components'] if offer else None,'guidance':guidance,'delivery_snapshot':delivery,'no_real_purchase_performed':True}

@@ -2,6 +2,7 @@ import {esc,guard} from './core.js';
 import {commerceHtml} from './laundry-commerce.js';
 import {mountFieldSurvey,installationChecksHtml} from './laundry-field-survey.js';
 import {mountStackingChooser} from './laundry-stacking.js';
+import {mountHowneeAdvice,updateHowneeAdvice} from './laundry-hownee.js';
 export const LAUNDRY_SKUS=new Set(['FX25GAR','FX25EAR','RD20ENER','FG24EN','RG20GN']);
 export function applyLaundryPose(root,state={}){
   const meta=root.userData.laundryMotion;if(!meta)return false;
@@ -29,7 +30,7 @@ export function mountLaundryControls({box,project,placement,pid,viewer,api,put,r
   let alive=true,data,queue=Promise.resolve(),pending=0;const desired=new Map();const panel=document.createElement('section');panel.className='laundry-controls';box.append(panel);
   const url=`/api/projects/${pid}/placements/${placement.placement_id}/laundry`;
   panel._diagnostics=()=>({motion:viewer.laundryDiagnostics(placement.placement_id),asset:viewer.assetDiagnostics(placement.sku)});
-  const save=body=>{pending++;panel.dataset.motionBusy='true';if(body.state)desired.set(placement.placement_id,body.state);queue=queue.catch(()=>{}).then(async()=>{const latest=await put(url,body);if(!alive)return;data=latest;for(const m of data.members)viewer.setLaundryState(m.placement_id,desired.get(m.placement_id)||m.laundry_state);if(body.mode||body.offer_sku||'kit' in body){await refresh(true);}else {panel.querySelector('[data-results]').innerHTML=resultHtml(data.result);panel.querySelector('[data-purchase]').textContent='같은 설치 판정 전달 · '+data.result.site.label;panel.querySelector('[data-save]').textContent='저장됨';if(body.site){const expanded=new Set([...panel.querySelectorAll('[data-field-survey] details[open]')].map(e=>e.querySelector(':scope > summary')?.textContent));render();for(const e of panel.querySelectorAll('[data-field-survey] details'))if(expanded.has(e.querySelector(':scope > summary')?.textContent))e.open=true;}} });return queue.finally(()=>{pending--;if(alive)panel.dataset.motionBusy=String(pending>0);});};
+  const save=body=>{pending++;panel.dataset.motionBusy='true';if(body.state)desired.set(placement.placement_id,body.state);queue=queue.catch(()=>{}).then(async()=>{const latest=await put(url,body);if(!alive)return;data=latest;for(const m of data.members)viewer.setLaundryState(m.placement_id,desired.get(m.placement_id)||m.laundry_state);if(body.mode||body.offer_sku||'kit' in body){await refresh(true);}else {panel.querySelector('[data-results]').innerHTML=resultHtml(data.result);updateHowneeAdvice(panel,data.result);panel.querySelector('[data-purchase]').textContent='같은 설치 판정 전달 · '+data.result.site.label;panel.querySelector('[data-save]').textContent='저장됨';if(body.site){const expanded=new Set([...panel.querySelectorAll('[data-field-survey] details[open]')].map(e=>e.querySelector(':scope > summary')?.textContent));render();for(const e of panel.querySelectorAll('[data-field-survey] details'))if(expanded.has(e.querySelector(':scope > summary')?.textContent))e.open=true;}} });return queue.finally(()=>{pending--;if(alive)panel.dataset.motionBusy=String(pending>0);});};
   api(url).then(d=>{if(!alive)return;data=d;render();}).catch(e=>{if(alive)panel.textContent=e.message;});
   function render(){
     const g=data.group,st=data.state,m=data.contract,isTower=m.category==='wash_tower';const others=data.stacking?.options||[];
@@ -46,16 +47,17 @@ export function mountLaundryControls({box,project,placement,pid,viewer,api,put,r
       <p>열림 방향은 모델 공식 사진으로 확인했습니다. 축·최대각·손잡이 돌출의 실측은 미확인입니다.</p><p data-save aria-live="polite"></p>
       <button class="small ghost" data-camera>제품 보기</button>
       <div data-field-survey></div>
-      <div data-results>${resultHtml(data.result)}</div><details><summary>구매·하우니 전달 결과</summary><p>배치 카드와 같은 판정 결과를 읽습니다. 실제 하우니 대화 화면 연결은 미검수입니다.</p><p data-purchase>${'같은 설치 판정 전달'} · ${esc(data.result.site.label)}</p></details>`;
+      <div data-results>${resultHtml(data.result)}</div><div data-hownee-host></div><details><summary>구매 화면 설치 판정</summary><p data-purchase>${'같은 설치 판정 전달'} · ${esc(data.result.site.label)}</p></details>`;
     panel.querySelector('[data-mode]').value=g.mode;panel.querySelector('[data-kit-select]').disabled=g.mode!=='stacked';if(data.result.commerce?.offer_sku)panel.querySelector('[data-offer]').value=data.result.commerce.offer_sku;
     panel.querySelector('[data-apply-mode]').onclick=guard(()=>save({mode:panel.querySelector('[data-mode]').value,partner_id:panel.querySelector('[data-partner]').value||null}));
     panel.querySelector('[data-kit-select]').onchange=guard(e=>save({kit:e.target.value||null}));
     panel.querySelectorAll('[data-door]').forEach(input=>{
       const getState=()=>{const id=input.dataset.door,channel=input.dataset.channel;const member=data.members.find(x=>x.placement_id===id);const next=structuredClone(desired.get(id)||member.laundry_state||{});if(channel){next.door_angles??={};next.door_angles[channel]=Number(input.value);}else next.door_deg=Number(input.value);return next;};
       let timer;input.oninput=()=>{panel.dataset.motionBusy='true';const id=input.dataset.door;desired.set(id,getState());viewer.setLaundryState(id,desired.get(id));panel.querySelector(`[data-angle="${input.dataset.angleToken}"]`).textContent=input.value+'°';clearTimeout(timer);timer=setTimeout(()=>input.onchange(),250);};
-      input.onchange=guard(async()=>{clearTimeout(timer);const id=input.dataset.door;const body={state:getState()};desired.set(id,body.state);if(id===placement.placement_id)return save(body);panel.dataset.motionBusy='true';queue=queue.catch(()=>{}).then(()=>put(`/api/projects/${pid}/placements/${id}/laundry`,body)).then(d=>{if(alive){data.result=d.result;panel.querySelector('[data-results]').innerHTML=resultHtml(d.result);panel.dataset.motionBusy='false';}});return queue;});
+      input.onchange=guard(async()=>{clearTimeout(timer);const id=input.dataset.door;const body={state:getState()};desired.set(id,body.state);if(id===placement.placement_id)return save(body);panel.dataset.motionBusy='true';queue=queue.catch(()=>{}).then(()=>put(`/api/projects/${pid}/placements/${id}/laundry`,body)).then(d=>{if(alive){data.result=d.result;panel.querySelector('[data-results]').innerHTML=resultHtml(d.result);updateHowneeAdvice(panel,d.result);panel.dataset.motionBusy='false';}});return queue;});
     });
     panel.querySelector('[data-apply-offer]').onclick=guard(()=>save({offer_sku:panel.querySelector('[data-offer]').value,partner_id:panel.querySelector('[data-partner]').value||null}));
+    mountHowneeAdvice(panel,data.result);
     mountFieldSurvey(panel,data,save);
     mountStackingChooser(panel,data,save);
     panel.querySelector('[data-camera]').onclick=()=>{const a=placement.yaw_rad,c=placement.center_xz;viewer.setCamera({pos:[c[0]+Math.cos(a)*2.9-Math.sin(a)*.9,g.mode==='stacked'||g.mode==='one_body'?2.1:1.2,c[1]+Math.sin(a)*2.9+Math.cos(a)*.9],target:[c[0],g.mode==='stacked'||g.mode==='one_body'?1:.5,c[1]]});};

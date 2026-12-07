@@ -1,0 +1,35 @@
+{
+  "revision": "r6-final56",
+  "models": 56,
+  "unit_skus": 36,
+  "one_body_towers": 20,
+  "active_geometry_groups": 17,
+  "native_fusion_step_families": 13,
+  "glbs": 168,
+  "required_existing_laundry_assets": [],
+  "requires_existing_HouseTwin_host": true,
+  "packages": [
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\LG-Laundry-R6-56-FINAL\\LG-Laundry-R6-56-Web.zip",
+      "sha256": "bbddd34cb0705698b1e6376258155ec5477235c2d67c60dd27833e12f26d15d7",
+      "bytes": 174007754,
+      "files": 390,
+      "integrity_verified": true
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\LG-Laundry-R6-56-FINAL\\LG-Laundry-R6-56-Sources.zip",
+      "sha256": "544e2c4462206d817ebdcaaf05fd1acd9e65cc3f8e61cd57b973b76d3565e1b9",
+      "bytes": 295892848,
+      "files": 467,
+      "integrity_verified": true
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\LG-Laundry-R6-56-FINAL\\LG-Laundry-R6-56-QA.zip",
+      "sha256": "a4f2e8e44d497fdaf2037ce720289afaa78ec2430b462546df6f81e72703a617",
+      "bytes": 521397383,
+      "files": 1047,
+      "integrity_verified": true
+    }
+  ],
+  "field_installation_approved": false
+}

@@ -22,15 +22,17 @@
     "source": {
       "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
       "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
-      "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN.html",
-      "sha256": "067473016c71ccaf51c3ce5f02cd26368d87769dfda05bb08fe138800e240f0f",
-      "checked_at": "2026-12-03",
-      "bytes": 872495
+      "sha256": "06ae2bbec3a49243a2722e3dcf1b8eb8fbfe02bb1f3e8a96283f79b3af344aee",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG24EN.html",
+      "bytes": 872516,
+      "collected_at_korea": "2026-12-08T03:47:50.684760+09:00"
     },
     "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
     "full_sales_code": "FG24EN.AKOR2",
     "model_ready": true,
-    "purchase_catalog_visible": true
+    "purchase_catalog_visible": true,
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "네이처 베이지",
@@ -125,7 +127,13 @@
     "appearance_revision": "r6-batch12",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-12/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "1fe57b93af0c06733d753355d42e1f76de5c43fb56269c1afdc5c0d1ea3224cc",
+      "interactive": "7f2fd83748e1a0ffb09ca6d4286c8b384d2f13b4e9a86273d0e00a07d196b496",
+      "open": "01cc5ac88101986a1276aa243966f27c77c1ce08d8111c2f99feee5f8ea50fca"
+    }
   },
   "geometry_reuse": {
     "approved": true,

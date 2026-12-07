@@ -17,9 +17,11 @@
     "source": {
       "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
       "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
-      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
-      "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
-      "checked_at": "2026-12-07"
+      "sha256": "6cc9bb4c2f45b8eff63a20b0a2695a2a7cf0e7550f15ef18aa9ae3c45ff1c966",
+      "checked_at": "2026-12-08",
+      "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2320WANR.html",
+      "bytes": 846500,
+      "collected_at_korea": "2026-12-08T03:47:51.650278+09:00"
     },
     "release_month": "2026-11",
     "official_rank": 7,
@@ -67,7 +69,10 @@
     "purchase_catalog_visible": true,
     "review_only": false,
     "purchase_unit_count": 1,
-    "component_prices_added": false
+    "component_prices_added": false,
+    "state": "orderable",
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+    "checked_at": "2026-12-08"
   },
   "finish": {
     "name": "릴리 화이트 / 릴리 화이트",
@@ -617,7 +622,13 @@
     "release_gate": "appearance_and_editor_pass_installation_pending",
     "editor_verified": true,
     "physical_installation_approved": false,
-    "appearance_review": "docs/laundry/expansion-60/batch-10/visual-review.json"
+    "appearance_review": "docs/laundry/expansion-60/batch-10/visual-review.json",
+    "current_editor_review": "docs/laundry/expansion-60/final/editor/results.json",
+    "current_verified_asset_sha256": {
+      "closed": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163",
+      "interactive": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+      "open": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91"
+    }
   },
   "geometry_reuse": {
     "approved": true,

@@ -47,6 +47,7 @@ def main():
     write('dist/js/laundry-commerce.js',(R/'tools/laundry/laundry-commerce.js').read_bytes());write('tools/laundry_commerce.py',(R/'tools/laundry/commerce.py').read_bytes())
     write('tools/laundry_field_installation.py',(R/'tools/laundry/field_installation.py').read_bytes())
     write('dist/js/laundry-field-survey.js',(R/'tools/laundry/laundry-field-survey.js').read_bytes())
+    write('dist/js/laundry-hownee.js',(R/'tools/laundry/laundry-hownee.js').read_bytes())
     write('tools/laundry_stacking.py',(R/'tools/laundry/stacking.py').read_bytes())
     write('dist/js/laundry-stacking.js',(R/'tools/laundry/laundry-stacking.js').read_bytes())
     patch('tools/serve_housetwin.py','from dishwasher_service import DishwasherService as LocalService','from laundry_service import LaundryService as LocalService')
@@ -68,6 +69,15 @@ def laundry_update(pid:str,plid:str,body:LaundryUpdate,s:LocalService=S):return 
 '''+anchor
     server_text=planned.get('tools/serve_housetwin.py',(web/'tools/serve_housetwin.py').read_bytes()).decode('utf8')
     if 'class LaundryUpdate(BaseModel):' not in server_text:patch('tools/serve_housetwin.py',anchor,additions)
+    advice_anchor="@app.put('/api/projects/{pid}/placements/{plid}/laundry')"
+    advice_routes="""@app.get('/api/projects/{pid}/placements/{plid}/laundry/hownee')
+def laundry_hownee(pid:str,plid:str,s:LocalService=S):return s.laundry_hownee_context(pid,plid)
+
+@app.get('/api/projects/{pid}/placements/{plid}/laundry/purchase')
+def laundry_purchase(pid:str,plid:str,s:LocalService=S):return s.laundry_purchase_context(pid,plid)
+
+"""+advice_anchor
+    patch('tools/serve_housetwin.py',advice_anchor,advice_routes)
     patch('tools/serve_housetwin.py','    partner_id:str|None=None\n','    partner_id:str|None=None\n    offer_sku:str|None=None\n')
     patch('dist/js/viewer.js','import { dressRoom, furnish, shadowShell }','import { applyLaundryPose, laundryDiagnostics } from "./laundry-controls.js";\nimport { dressRoom, furnish, shadowShell }')
     patch('dist/js/viewer.js','g.scene.userData.dishwasherMotion=entry.dishwasher_motion;','g.scene.userData.laundryMotion=entry.laundry_motion; g.scene.userData.dishwasherMotion=entry.dishwasher_motion;')

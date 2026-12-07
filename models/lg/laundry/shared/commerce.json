@@ -1,23 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03",
+  "checked_at": "2026-12-08",
   "timezone": "Asia/Seoul",
-  "freshness": "purchase CTA requires same Korean calendar date as evidence; recheck official page before each later demo",
+  "freshness": "Purchase CTA requires same Korean calendar date as exact-PDP evidence; recheck before a later demo.",
   "records": {
     "KX25GA20ENR": {
       "sku": "KX25GA20ENR",
       "full_sales_code": "KX25GA20ENR.AKOR2",
-      "state": "sale_alert",
+      "state": "ready_for_sale",
       "orderable": false,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
-        "file": "models/lg/laundry/shared/references/commerce-r3/KX25GA20ENR.html",
-        "sha256": "d59fd154cb211d06f97d90fa50320f7be53284d4fef60923c8e9ec7b893290ab",
-        "checked_at": "2026-12-03",
-        "bytes": 872750
+        "sha256": "bb1bbcef05bf8cd91c7c71cc0952c4f6fa833031228c31ca57a573b941bb74b4",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KX25GA20ENR.html",
+        "bytes": 877380,
+        "collected_at_korea": "2026-12-08T03:47:52.833899+09:00"
       },
       "official_status": {
         "code": "READY_FOR_SALE",
@@ -62,9 +63,10 @@
         "storeVisitReserveYn": "Y"
       },
       "price_krw": null,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "KG24E-20G": {
       "sku": "KG24E-20G",
@@ -72,14 +74,15 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
-        "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.html",
-        "sha256": "caf9790de98b69612abe4576b4f0f1302d67c6bb6294f7f6d13371a74d8b821c",
-        "checked_at": "2026-12-03",
-        "bytes": 971881
+        "sha256": "0c64a8295a500d8e21bbcf975cb6522fec2357c707a9d69b9f0f9c20c2c456d3",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KG24E-20G.html",
+        "bytes": 972866,
+        "collected_at_korea": "2026-12-08T03:47:52.832900+09:00"
       },
       "official_status": {
         "code": "ACTIVE",
@@ -124,9 +127,10 @@
         "storeVisitReserveYn": "Y"
       },
       "price_krw": 3640000,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WMKITG": {
       "sku": "WMKITG",
@@ -134,14 +138,15 @@
       "state": "discontinued",
       "orderable": false,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkitg",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkitg",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkitg",
-        "file": "models/lg/laundry/shared/references/commerce-r3/WMKITG.html",
-        "sha256": "dd423ee0c75706a5397400e19aace2a15391e4d44a7adc4bbf15503685615c72",
-        "checked_at": "2026-12-03",
-        "bytes": 455721
+        "sha256": "077dae37cdc8478c980fd144f57dd80f4f8f97345049519254e17c703620d0b5",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WMKITG.html",
+        "bytes": 458617,
+        "collected_at_korea": "2026-12-08T03:47:52.894383+09:00"
       },
       "official_status": {
         "code": "DISCONTINUED",
@@ -182,9 +187,10 @@
         "storeVisitReserveYn": "N"
       },
       "price_krw": null,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WMKITE1": {
       "sku": "WMKITE1",
@@ -192,14 +198,15 @@
       "state": "discontinued",
       "orderable": false,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite1",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite1",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite1",
-        "file": "models/lg/laundry/shared/references/commerce-r3/WMKITE1.html",
-        "sha256": "7032f8b4fec693a00b56891141bbf47b81b719ecc7aa6e88eb6f5e1529aecec3",
-        "checked_at": "2026-12-03",
-        "bytes": 448116
+        "sha256": "54e6c5a79b6c24fb129684be082aa90e0c8737395b764daeaa63a2935b72f8ca",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WMKITE1.html",
+        "bytes": 450542,
+        "collected_at_korea": "2026-12-08T03:47:53.048408+09:00"
       },
       "official_status": {
         "code": "DISCONTINUED",
@@ -240,9 +247,10 @@
         "storeVisitReserveYn": "N"
       },
       "price_krw": null,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FX25GAR": {
       "sku": "FX25GAR",
@@ -250,14 +258,15 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
-        "file": "models/lg/laundry/shared/references/commerce-r3/FX25GAR.html",
-        "sha256": "f710d06e47d611a0b99f59d9f4e7a72f9595ce1edbbedb83ca298787b8f937be",
-        "checked_at": "2026-12-03",
-        "bytes": 880448
+        "sha256": "297c4d3b98b11ec96ec2d1460577cd3e26d6819c9a12c2e8c5a071ea4c642077",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FX25GAR.html",
+        "bytes": 885276,
+        "collected_at_korea": "2026-12-08T03:47:50.562322+09:00"
       },
       "official_status": {
         "code": "ACTIVE",
@@ -283,7 +292,7 @@
         "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10412844&sku=FX25GAR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
         "subsConsultReserveFlag": "Y",
         "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10412844&sku=FX25GAR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
-        "subsInstantConsultFlag": "Y",
+        "subsInstantConsultFlag": "N",
         "subsInstantConsultOpenType": "A",
         "wishListFlag": "Y",
         "priceBuyDisplayYn": "Y",
@@ -302,9 +311,10 @@
         "storeVisitReserveYn": "Y"
       },
       "price_krw": 2100000,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FX25EAR": {
       "sku": "FX25EAR",
@@ -312,14 +322,15 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
-        "file": "models/lg/laundry/shared/references/commerce-r3/FX25EAR.html",
-        "sha256": "5be830e66f3ff1e4ff03e20fb722d7ec14ed3b89d95c705eeaeda9462b667a10",
-        "checked_at": "2026-12-03",
-        "bytes": 871301
+        "sha256": "c427fa28be74919fef6f96b05670ed0187d7e639a2b084e9cfd5721240bc6e0f",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FX25EAR.html",
+        "bytes": 876170,
+        "collected_at_korea": "2026-12-08T03:47:50.629705+09:00"
       },
       "official_status": {
         "code": "ACTIVE",
@@ -345,7 +356,7 @@
         "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10412845&sku=FX25EAR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
         "subsConsultReserveFlag": "Y",
         "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10412845&sku=FX25EAR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
-        "subsInstantConsultFlag": "Y",
+        "subsInstantConsultFlag": "N",
         "subsInstantConsultOpenType": "A",
         "wishListFlag": "Y",
         "priceBuyDisplayYn": "Y",
@@ -364,9 +375,10 @@
         "storeVisitReserveYn": "Y"
       },
       "price_krw": 2100000,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WMKITE": {
       "sku": "WMKITE",
@@ -374,14 +386,15 @@
       "state": "discontinued",
       "orderable": false,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite",
-        "file": "models/lg/laundry/shared/references/commerce-r3/WMKITE.html",
-        "sha256": "425d44e52843635c79b5b8af8e79fc3df8d059b3d9056666f35146d46ba68b9d",
-        "checked_at": "2026-12-03",
-        "bytes": 454432
+        "sha256": "a2bd45b967d1c0907e55b0f73e674d99f88e188d8fce147dbee0ecaf7c4e4e1b",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WMKITE.html",
+        "bytes": 456749,
+        "collected_at_korea": "2026-12-08T03:47:53.082171+09:00"
       },
       "official_status": {
         "code": "DISCONTINUED",
@@ -422,24 +435,26 @@
         "storeVisitReserveYn": "N"
       },
       "price_krw": null,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20ENER": {
       "sku": "RD20ENER",
       "full_sales_code": "RD20ENER.AKOR",
       "state": "orderable",
       "orderable": true,
-      "official_url": "https://www.lge.co.kr/product/dryers/rd20ener",
-      "checked_at": "2026-12-03",
+      "official_url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+      "checked_at": "2026-12-08",
       "source": {
-        "url": "https://www.lge.co.kr/product/dryers/rd20ener",
-        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20ener",
-        "file": "models/lg/laundry/shared/references/commerce-r3/RD20ENER.html",
-        "sha256": "66d6bd8a5a89dd75adee01193bc89b2ac53b4f8e4f3bbbfead76aaae410a661b",
-        "checked_at": "2026-12-03",
-        "bytes": 748530
+        "url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20ener?modelId=MD10908830&pdpType=PURCHASE",
+        "sha256": "13fa76b4f99933028b7417e67318e33936d72101ee6a6b7f97204974c1dfcea5",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20ENER.html",
+        "bytes": 757159,
+        "collected_at_korea": "2026-12-08T03:47:51.188840+09:00"
       },
       "official_status": {
         "code": "ACTIVE",
@@ -480,9 +495,10 @@
         "storeVisitReserveYn": "N"
       },
       "price_krw": 1590000,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FG24EN": {
       "sku": "FG24EN",
@@ -490,14 +506,15 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
-        "file": "models/lg/laundry/shared/references/commerce-r3/FG24EN.html",
-        "sha256": "067473016c71ccaf51c3ce5f02cd26368d87769dfda05bb08fe138800e240f0f",
-        "checked_at": "2026-12-03",
-        "bytes": 872495
+        "sha256": "06ae2bbec3a49243a2722e3dcf1b8eb8fbfe02bb1f3e8a96283f79b3af344aee",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG24EN.html",
+        "bytes": 872516,
+        "collected_at_korea": "2026-12-08T03:47:50.684760+09:00"
       },
       "official_status": {
         "code": "ACTIVE",
@@ -523,7 +540,7 @@
         "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10420859&sku=FG24EN.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
         "subsConsultReserveFlag": "Y",
         "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10420859&sku=FG24EN.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
-        "subsInstantConsultFlag": "Y",
+        "subsInstantConsultFlag": "N",
         "subsInstantConsultOpenType": "A",
         "wishListFlag": "Y",
         "priceBuyDisplayYn": "Y",
@@ -542,9 +559,10 @@
         "storeVisitReserveYn": "Y"
       },
       "price_krw": 1900000,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RG20GN": {
       "sku": "RG20GN",
@@ -552,14 +570,15 @@
       "state": "information_only",
       "orderable": false,
       "official_url": "https://www.lge.co.kr/product/dryers/rg20gn",
-      "checked_at": "2026-12-03",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rg20gn",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rg20gn",
-        "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN.html",
-        "sha256": "3a86713735034f878a34d3c47fcabc3354f1a6c0ee2026b6c2cd5bb3e08b7790",
-        "checked_at": "2026-12-03",
-        "bytes": 783657
+        "sha256": "76da7d263598ddb8bb43f86c4da9bf0b190f5a5c88c26b29be97c2dd31481cc4",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RG20GN.html",
+        "bytes": 783609,
+        "collected_at_korea": "2026-12-08T03:47:51.650278+09:00"
       },
       "official_status": {
         "code": "ACTIVE",
@@ -585,7 +604,7 @@
         "consultReserveUrl": "$undefined",
         "subsConsultReserveFlag": "Y",
         "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10373833&sku=RG20GN.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
-        "subsInstantConsultFlag": "Y",
+        "subsInstantConsultFlag": "N",
         "subsInstantConsultOpenType": "A",
         "wishListFlag": "Y",
         "priceBuyDisplayYn": "N",
@@ -604,9 +623,10 @@
         "storeVisitReserveYn": "Y"
       },
       "price_krw": null,
-      "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
       "sales_channel": "KR personal LGE.COM",
-      "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20KNTR": {
       "sku": "RD20KNTR",
@@ -614,16 +634,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd20kntr?modelId=MD10908833&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd20kntr?modelId=MD10908833&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd20kntr?modelId=MD10908833&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/product.html",
-        "sha256": "59dddb37f9c167694ab22c27b7a7097031ad635abec91c197316159066033f58",
-        "checked_at": "2026-12-07"
+        "sha256": "ad8d83e8f07ea04c101c893e79549b88902cc471ff94ccd3ec2c76255c7ae45f",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20KNTR.html",
+        "bytes": 743623,
+        "collected_at_korea": "2026-12-08T03:47:50.928088+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908833",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908833",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1420000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD21ESER": {
       "sku": "RD21ESER",
@@ -631,16 +698,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd21eser?modelId=MD10908828&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/product.html",
-        "sha256": "2f242432916a62b15a40a649270e05fdff9a15863ec8a7bddd2132d78ab0dd1a",
-        "checked_at": "2026-12-07"
+        "sha256": "12a1f919f6a1b8045649684a04ef152e8111e1ffc791c7cdfec7da17b9994bfc",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD21ESER.html",
+        "bytes": 839460,
+        "collected_at_korea": "2026-12-08T03:47:50.866870+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10908828&sku=RD21ESER.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908828",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908828",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1840000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20WSQR": {
       "sku": "RD20WSQR",
@@ -648,16 +762,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wsqr?modelId=MD10908836&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/product.html",
-        "sha256": "7ed2df87686c3de9900b6439667260491f5ca9f381ea4709e55e96aa9dbd975c",
-        "checked_at": "2026-12-07"
+        "sha256": "003ab2020bf390ad4c71c0721bdefe949f43ff67ff54d8e8dc6d4f6e6a0e37c7",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20WSQR.html",
+        "bytes": 813405,
+        "collected_at_korea": "2026-12-08T03:47:50.929600+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908836",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908836",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1570000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20VNR": {
       "sku": "RD20VNR",
@@ -665,16 +826,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/product.html",
-        "sha256": "7bafe8950b513c7874659db8e9fadfbb064b4cd08c77aa2db44a28066079aba0",
-        "checked_at": "2026-12-07"
+        "sha256": "5a5f7cd6e26c65cd613bb5e056cb74412eeeccd87fa6603bbeb76698be6de87c",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20VNR.html",
+        "bytes": 776180,
+        "collected_at_korea": "2026-12-08T03:47:50.896111+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908834",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908834",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1410000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25VSR": {
       "sku": "RD25VSR",
@@ -682,16 +890,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/product.html",
-        "sha256": "8593a90fdf19665dbe73a1667c9b0d746c26dd695a2c0372bef72e305efb7d85",
-        "checked_at": "2026-12-07"
+        "sha256": "015013532b87b691c586d6a8aa529e95672d9798e3d6c6085ecafa4662b2e00f",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25VSR.html",
+        "bytes": 903453,
+        "collected_at_korea": "2026-12-08T03:47:51.014340+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10907845&sku=RD25VSR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907845",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907845",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2440000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25ESER": {
       "sku": "RD25ESER",
@@ -699,16 +954,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/product.html",
-        "sha256": "e91dd96dcc6af8c666ff37442ebf15c998b1303d747ae2e3d837eb02ea69dd58",
-        "checked_at": "2026-12-07"
+        "sha256": "c73a10528613cf1dfea1169a7fc9f19939d1626a2ef0655d12503035d8a02cef",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25ESER.html",
+        "bytes": 917286,
+        "collected_at_korea": "2026-12-08T03:47:51.097917+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10907839&sku=RD25ESER.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907839",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907839",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2360000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25TSR": {
       "sku": "RD25TSR",
@@ -716,16 +1018,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/product.html",
-        "sha256": "611ce9133280c1dd6f55a67951865e803275da0b880bf3ef96d4f59b9bd39f65",
-        "checked_at": "2026-12-07"
+        "sha256": "88633d5cfa01f010f4b71251aae3c0efb028d6e3366c217bf005c6e3c3a37784",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25TSR.html",
+        "bytes": 917947,
+        "collected_at_korea": "2026-12-08T03:47:51.117241+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10907844&sku=RD25TSR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907844",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907844",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2360000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20WNR": {
       "sku": "RD20WNR",
@@ -733,16 +1082,59 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/product.html",
-        "sha256": "be88b5cd9bdbe986c9aee9e9aeea8fb3fec976f18ef64c546dd637f4611c3867",
-        "checked_at": "2026-12-07"
+        "sha256": "64814f0a5ff8dcb0b5bd323ce78e096f0c3aa9568329cffb4f6df4832784d433",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20WNR.html",
+        "bytes": 780209,
+        "collected_at_korea": "2026-12-08T03:47:51.164671+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10908835&sku=RD20WNR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": "$undefined",
+        "storeVisitReserveYn": "N"
+      },
+      "price_krw": 1690000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD21GSGR": {
       "sku": "RD21GSGR",
@@ -750,16 +1142,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/product.html",
-        "sha256": "063ec930f1c5f7cb9bd469b62d36b2012d9003ed172650e5fda4139a87aaeb09",
-        "checked_at": "2026-12-07"
+        "sha256": "d24e36ecdb743132e3192df63271d9edb7c0508edea244b5552a608a1680da3c",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD21GSGR.html",
+        "bytes": 828462,
+        "collected_at_korea": "2026-12-08T03:47:51.143917+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10908829&sku=RD21GSGR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908829",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908829",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2140000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25GSGR": {
       "sku": "RD25GSGR",
@@ -767,16 +1206,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/product.html",
-        "sha256": "10482d5a43610e6e0d0fb5d68cfe1b96a3d65a95766ff87180f19efd54b16444",
-        "checked_at": "2026-12-07"
+        "sha256": "74dbd7e4135a6991493b9d1dcad9360d3495542827441d6d568c6ff0260e987e",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25GSGR.html",
+        "bytes": 898006,
+        "collected_at_korea": "2026-12-08T03:47:51.259371+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10907841&sku=RD25GSGR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907841",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907841",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2360000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20GNGR": {
       "sku": "RD20GNGR",
@@ -784,16 +1270,59 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/product.html",
-        "sha256": "9a33e78e84e51c20672a5a38117b35362b9b0f3a1b758cc11de1b41e89c09021",
-        "checked_at": "2026-12-07"
+        "sha256": "b89a6b2992ced4a1fcdc0e3a11c0aa0acb75e5c0917a76ffd62b82c7f9a06a03",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20GNGR.html",
+        "bytes": 745960,
+        "collected_at_korea": "2026-12-08T03:47:51.325615+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": "$undefined",
+        "storeVisitReserveYn": "N"
+      },
+      "price_krw": 1700000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD20KNR": {
       "sku": "RD20KNR",
@@ -801,16 +1330,59 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/product.html",
-        "sha256": "c82370ecf7db70b61d44411b6988513e37f07f39e1f4d74f796b574a7016ecf9",
-        "checked_at": "2026-12-07"
+        "sha256": "aba84fd889cd016468f9481c43351b349a23b7d7e107e9ae1cde5b0f9c857dd4",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20KNR.html",
+        "bytes": 787982,
+        "collected_at_korea": "2026-12-08T03:47:51.421176+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10908832&sku=RD20KNR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": "$undefined",
+        "storeVisitReserveYn": "N"
+      },
+      "price_krw": 1490000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25ASR": {
       "sku": "RD25ASR",
@@ -818,16 +1390,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/product.html",
-        "sha256": "06812e34f3de472f86da48017393d90764c02b125363fae041caa2f61ba19d15",
-        "checked_at": "2026-12-07"
+        "sha256": "5ff4fca1b5ef64db5668e3c17d21d17c9cada01e60fa1fd700798938cfaf6d2d",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25ASR.html",
+        "bytes": 909220,
+        "collected_at_korea": "2026-12-08T03:47:51.370674+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10905835&sku=RD25ASR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905835",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905835",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2360000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25ISR": {
       "sku": "RD25ISR",
@@ -835,16 +1454,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/product.html",
-        "sha256": "bcda3b713bc94f5c8b657fbd5ad74e632d0169951e625f143dc5d70f483e2a7a",
-        "checked_at": "2026-12-07"
+        "sha256": "34a9e62c33ce05a804af5e364a3c7af4c8257693ad28d3dbb9eaffc0e48b4820",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25ISR.html",
+        "bytes": 906264,
+        "collected_at_korea": "2026-12-08T03:47:51.407005+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10907842&sku=RD25ISR.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907842",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10907842",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2440000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RD25IS": {
       "sku": "RD25IS",
@@ -852,16 +1518,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/product.html",
-        "sha256": "fbac98b9ddc12476780e800737f7e170bf4964b695b1908e0063de2ebfa064bb",
-        "checked_at": "2026-12-07"
+        "sha256": "ea71ba94bf0a32f2d7f5120a7fa144a8067b3d08398638475c938ae6bfa39c23",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD25IS.html",
+        "bytes": 946973,
+        "collected_at_korea": "2026-12-08T03:47:51.687340+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10597912&sku=RD25IS.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10597912",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10597912",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 2440000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FX23GNGR": {
       "sku": "FX23GNGR",
@@ -869,16 +1582,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx23gngr?modelId=MD10732841&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23GNGR.AKOR2/product.html",
-        "sha256": "cec678ec6c24693d14f6cf4f24a564324762ed5200d87fd0ba8dc8847d0005f7",
-        "checked_at": "2026-12-07"
+        "sha256": "55f601869f66d7228fb92dc6f5456a6966b0de516ba9b9d9633f6fb3c0f89879",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FX23GNGR.html",
+        "bytes": 831397,
+        "collected_at_korea": "2026-12-08T03:47:50.483214+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732841&sku=FX23GNGR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732841&sku=FX23GNGR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732841",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732841",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1520000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FX23WNAR": {
       "sku": "FX23WNAR",
@@ -886,16 +1646,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx23wnar?modelId=MD10732840&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FX23WNAR.AKOR2/product.html",
-        "sha256": "9a8484d454688bd67168b286c25d5a60d23b4161e528c358d430b6fce511a58b",
-        "checked_at": "2026-12-07"
+        "sha256": "c624304a79c63c4d2abd37574f069713e36f059e81e2dedb114ba48cf14012db",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FX23WNAR.html",
+        "bytes": 832682,
+        "collected_at_korea": "2026-12-08T03:47:50.844434+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732840&sku=FX23WNAR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732840&sku=FX23WNAR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732840",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732840",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1400000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FG19VNR": {
       "sku": "FG19VNR",
@@ -903,16 +1710,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/product.html",
-        "sha256": "766e2e82f2fbad887b5f2a7bcb64a66408a4c5dab102c8e7f8b07da9afc025b5",
-        "checked_at": "2026-12-07"
+        "sha256": "a94690e9e66b40db7053434ef19326b3078ed96deabe04827f1d4fe857d9b390",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG19VNR.html",
+        "bytes": 859212,
+        "collected_at_korea": "2026-12-08T03:47:50.535517+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732850&sku=FG19VNR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732850&sku=FG19VNR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732850",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732850",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1550000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FG19WNR": {
       "sku": "FG19WNR",
@@ -920,16 +1774,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/product.html",
-        "sha256": "23a5184d8ed3e2413d607206b92bc8675602b3c25c339cbc57b7941eb286c7a4",
-        "checked_at": "2026-12-07"
+        "sha256": "c226d152103d44e0d5aead5ca91a7e92817828f0397b7e32698d7d6b6fa04598",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG19WNR.html",
+        "bytes": 858474,
+        "collected_at_korea": "2026-12-08T03:47:50.536024+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732851&sku=FG19WNR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732851&sku=FG19WNR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732851",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732851",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1180000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FG21GNR": {
       "sku": "FG21GNR",
@@ -937,16 +1838,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/product.html",
-        "sha256": "a3b386cde449299efc5c329416235131136f0a2a517291385cc121f57b9d7d33",
-        "checked_at": "2026-12-07"
+        "sha256": "39b3ffe678c5747d007505312a035ebc035b277a72ffdf14f6afe28449e668e0",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG21GNR.html",
+        "bytes": 858058,
+        "collected_at_korea": "2026-12-08T03:47:50.472214+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732844&sku=FG21GNR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732844&sku=FG21GNR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732844",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732844",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1400000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FG21KNR": {
       "sku": "FG21KNR",
@@ -954,16 +1902,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/product.html",
-        "sha256": "62621ba7b3153310820c6bbe451392a64656fc82bed0bf9471bef286ecaa3d1f",
-        "checked_at": "2026-12-07"
+        "sha256": "555bdce8b675535a42485e12ef04c196e3cf02d18a6721aa45e8e38971a40b7d",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG21KNR.html",
+        "bytes": 855754,
+        "collected_at_korea": "2026-12-08T03:47:50.405326+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732845&sku=FG21KNR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732845&sku=FG21KNR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732845",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732845",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1700000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "FG21VNR": {
       "sku": "FG21VNR",
@@ -971,16 +1966,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/product.html",
-        "sha256": "ef0296688e4c0af1a35b2fcf2e85f0f6774761fd475f9964bb1afb2521e67294",
-        "checked_at": "2026-12-07"
+        "sha256": "d1fba9c65529692f4e53d03cad54ec4ec7a8a4191a2fbf4cf69f8e909545a6fc",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/FG21VNR.html",
+        "bytes": 769766,
+        "collected_at_korea": "2026-12-08T03:47:50.419820+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732846&sku=FG21VNR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732846",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732846",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1410000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "F24WDLPR": {
       "sku": "F24WDLPR",
@@ -988,16 +2030,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/product.html",
-        "sha256": "8318663efc5e23c018141229c7eaa01abc81c0e1958753ad5e73753ae7c74104",
-        "checked_at": "2026-12-07"
+        "sha256": "4c2e44973bec4b65567fea50cea514ce3ca60daef8d99608a251bd2af086b67f",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F24WDLPR.html",
+        "bytes": 736833,
+        "collected_at_korea": "2026-12-08T03:47:50.217045+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732854&sku=F24WDLPR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732854",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732854",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1420000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "F24VDSPR": {
       "sku": "F24VDSPR",
@@ -1005,16 +2094,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/product.html",
-        "sha256": "c830b71ea79a90e9c127625a169dabbf11b276732e3146712c62800ea067de30",
-        "checked_at": "2026-12-07"
+        "sha256": "0cc7192d532d378232a08628749782cb532aa999b790917094ce9873e4b07a99",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F24VDSPR.html",
+        "bytes": 830300,
+        "collected_at_korea": "2026-12-08T03:47:50.229589+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732853&sku=F24VDSPR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732853&sku=F24VDSPR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732853",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732853",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1260000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "F24WDWPR": {
       "sku": "F24WDWPR",
@@ -1022,16 +2158,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/product.html",
-        "sha256": "9395c6620f0f149bcd609160c18047a762952f63bb898b1029f0019c9c01df3a",
-        "checked_at": "2026-12-07"
+        "sha256": "cc62fbc7e0778431a01477fbd947f1cd8e8ee1583eee560d0cdfff8f9d9b0641",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F24WDWPR.html",
+        "bytes": 832337,
+        "collected_at_korea": "2026-12-08T03:47:50.114034+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732856&sku=F24WDWPR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732856&sku=F24WDWPR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732856",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732856",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1250000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "F21VDSKR": {
       "sku": "F21VDSKR",
@@ -1039,16 +2222,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/product.html",
-        "sha256": "9489da8d199b8a5b319bcc660e9754dc5aae624d945bf2c7d635d788424a75ef",
-        "checked_at": "2026-12-07"
+        "sha256": "b34995d8faff131a018b4b13d2d4fa6f134f97a380502e82e3c8513e71cfec45",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F21VDSKR.html",
+        "bytes": 842498,
+        "collected_at_korea": "2026-12-08T03:47:50.139416+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732857&sku=F21VDSKR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732857&sku=F21VDSKR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732857",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732857",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1290000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "F19WDWPR": {
       "sku": "F19WDWPR",
@@ -1056,16 +2286,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/product.html",
-        "sha256": "9956879b4aea67bc64bce655d4cb896a52676db5bbea328a0804896d37437bb3",
-        "checked_at": "2026-12-07"
+        "sha256": "990af0e1b1a5100912b1c95848d1f053ca6d6034d0466d68538fd58f9d7cdbe7",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F19WDWPR.html",
+        "bytes": 841365,
+        "collected_at_korea": "2026-12-08T03:47:50.157264+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732861&sku=F19WDWPR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732861&sku=F19WDWPR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732861",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732861",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1080000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "F17NTPR": {
       "sku": "F17NTPR",
@@ -1073,16 +2350,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/washing-machines/f17ntpr?modelId=MD10732863&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F17NTPR.AKOR1/product.html",
-        "sha256": "07090a3b8ae1b24ded5a44be7bb48b5d2005ff3aadcd0d242d3abda6334bb773",
-        "checked_at": "2026-12-07"
+        "sha256": "1ba8e1047a0e8de39e834a33b012529ef9d397067f0ead75cfea4f71b72dfc33",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/F17NTPR.html",
+        "bytes": 799489,
+        "collected_at_korea": "2026-12-08T03:47:50.139416+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732863&sku=F17NTPR.AKOR1&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732863&sku=F17NTPR.AKOR1&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732863",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732863",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1030000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RH10VTA": {
       "sku": "RH10VTA",
@@ -1090,16 +2414,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/product.html",
-        "sha256": "96a52f78de6d93783be8eda6b6100358727069d1342b34f7d9f259e4ed450bf9",
-        "checked_at": "2026-12-07"
+        "sha256": "2264fb9803be0e0af3749f40e5f4ef516fe4106ba49e02be4c13fa2d4203be2e",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RH10VTA.html",
+        "bytes": 727262,
+        "collected_at_korea": "2026-12-08T03:47:51.379410+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10834844&sku=RH10VTA.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10834844",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10834844",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1150000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RH10WTW": {
       "sku": "RH10WTW",
@@ -1107,16 +2478,59 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/product.html",
-        "sha256": "84b43b79fff0ba095a9b3b02aa554e25b1804f4409ba0a41fffed8acfee5a087",
-        "checked_at": "2026-12-07"
+        "sha256": "fdbfc3643795f83750ffe43a03f62f9e6f55a62d9065b498b0cfc4d5ecc93a92",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RH10WTW.html",
+        "bytes": 728419,
+        "collected_at_korea": "2026-12-08T03:47:51.833421+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10241826&sku=RH10WTW.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": "$undefined",
+        "storeVisitReserveYn": "N"
+      },
+      "price_krw": 1090000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "RH10WTA": {
       "sku": "RH10WTA",
@@ -1124,16 +2538,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/product.html",
-        "sha256": "e1cac88475208cfc4d8853919198c763a3e89f499daaf8ec9c681cb2c851a5df",
-        "checked_at": "2026-12-07"
+        "sha256": "6692e4ec2d5e2b7805c495da2919c6b54294d99c5671f041da0daef86d6e7277",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RH10WTA.html",
+        "bytes": 747230,
+        "collected_at_korea": "2026-12-08T03:47:51.630093+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "N",
+        "consultReserveUrl": "$undefined",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10834843&sku=RH10WTA.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10834843",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10834843",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 1190000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2421EEAMR": {
       "sku": "W2421EEAMR",
@@ -1141,16 +2602,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/product.html",
-        "sha256": "124aa75945b0c4018514ecd502a1fdda769d3de10938f52bc81605e9168c2769",
-        "checked_at": "2026-12-07"
+        "sha256": "bb16f8a83657dcac55d10ad791e7b74a5abe175706844de1710d4b02b9e6b398",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2421EEAMR.html",
+        "bytes": 914726,
+        "collected_at_korea": "2026-12-08T03:47:52.095730+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888837&sku=W2421EEAMR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888837",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888837",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3470000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2321EEAM": {
       "sku": "W2321EEAM",
@@ -1158,16 +2666,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
-        "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
-        "checked_at": "2026-12-07"
+        "sha256": "c07714ae3df2bf3beba544fde7581f72db210c83c9813863038e0a434093b0ab",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2321EEAM.html",
+        "bytes": 939948,
+        "collected_at_korea": "2026-12-08T03:47:52.212913+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10905832&sku=W2321EEAM.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905832",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905832",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3250000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2421EGAMR": {
       "sku": "W2421EGAMR",
@@ -1175,16 +2730,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
-        "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
-        "checked_at": "2026-12-07"
+        "sha256": "8d12ec5717d290909eff42025a463aa594e33164e1280137edcb8a5193a18b3f",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2421EGAMR.html",
+        "bytes": 920161,
+        "collected_at_korea": "2026-12-08T03:47:52.232585+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888838&sku=W2421EGAMR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888838",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888838",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3470000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2421GEAMR": {
       "sku": "W2421GEAMR",
@@ -1192,16 +2794,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
-        "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
-        "checked_at": "2026-12-07"
+        "sha256": "2d09bc3c72687bc3a36409a745dcef28e030f663852b8f3a839c7298a4ccd265",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2421GEAMR.html",
+        "bytes": 914913,
+        "collected_at_korea": "2026-12-08T03:47:52.460761+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10905830&sku=W2421GEAMR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905830",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905830",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3470000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2421GGAMR": {
       "sku": "W2421GGAMR",
@@ -1209,16 +2858,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
-        "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
-        "checked_at": "2026-12-07"
+        "sha256": "f445b051b78c87200e531d6ad695c992174127b49877575a782e1b0832be8fa5",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2421GGAMR.html",
+        "bytes": 914833,
+        "collected_at_korea": "2026-12-08T03:47:52.303725+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10905834&sku=W2421GGAMR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905834",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10905834",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3470000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2421WAMR": {
       "sku": "W2421WAMR",
@@ -1226,16 +2922,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
-        "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
-        "checked_at": "2026-12-07"
+        "sha256": "aae4ef5a5301b330bdfbf5b3d9a2f48a95233cb8ae9d92715fb917c962ad9991",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2421WAMR.html",
+        "bytes": 916347,
+        "collected_at_korea": "2026-12-08T03:47:52.565706+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888839&sku=W2421WAMR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888839",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888839",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3390000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2320WANR": {
       "sku": "W2320WANR",
@@ -1243,16 +2986,59 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
-        "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
-        "checked_at": "2026-12-07"
+        "sha256": "6cc9bb4c2f45b8eff63a20b0a2695a2a7cf0e7550f15ef18aa9ae3c45ff1c966",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2320WANR.html",
+        "bytes": 846500,
+        "collected_at_korea": "2026-12-08T03:47:51.650278+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888840&sku=W2320WANR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888840&sku=W2320WANR.AKOR1&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": "$undefined",
+        "storeVisitReserveYn": "N"
+      },
+      "price_krw": 2620000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2520WZNM": {
       "sku": "W2520WZNM",
@@ -1260,16 +3046,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/product.html",
-        "sha256": "0f134629bb21d6a3ce15753a46ccfd570824f13f5d93f6cb8197a60e7171dbb0",
-        "checked_at": "2026-12-07"
+        "sha256": "d3133d6b06616eaa08375a6aa2a621f0a114e08f15529f577217d9985b0333da",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2520WZNM.html",
+        "bytes": 801373,
+        "collected_at_korea": "2026-12-08T03:47:52.189496+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10906834&sku=W2520WZNM.AKOR3&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10906834&sku=W2520WZNM.AKOR3&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10906834",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10906834",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3070000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2420WDR": {
       "sku": "W2420WDR",
@@ -1277,16 +3110,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/product.html",
-        "sha256": "ad0f56c83a23f4c470a8927fbb551c2963c2eff4ba7304ff2a3016f828c64fa3",
-        "checked_at": "2026-12-07"
+        "sha256": "c469fd30d8ad9c203d60b1fdbd0b55c03b1b12ca69dbd6029198aa96dc1d752e",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2420WDR.html",
+        "bytes": 862750,
+        "collected_at_korea": "2026-12-08T03:47:52.095730+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888841&sku=W2420WDR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888841&sku=W2420WDR.AKOR1&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888841",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888841",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3350000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "W2420EGZR": {
       "sku": "W2420EGZR",
@@ -1294,16 +3174,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/product.html",
-        "sha256": "8642c1082b388af96edee481ccddbed58b2d3b416e977fc8ea9c1f51f390b39a",
-        "checked_at": "2026-12-07"
+        "sha256": "8896d801b7435df3cd5d7de8e28734110f52219dd97bd47449ab2fd35f0d16b3",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/W2420EGZR.html",
+        "bytes": 784398,
+        "collected_at_korea": "2026-12-08T03:47:52.695585+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888833&sku=W2420EGZR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888833",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10888833",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3210000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WL2521WDUR": {
       "sku": "WL2521WDUR",
@@ -1311,16 +3238,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/product.html",
-        "sha256": "b8e465f3ff24a4b0db043d4a032c796355ffaf346a10e2ac9dfaba3a1a173d11",
-        "checked_at": "2026-12-07"
+        "sha256": "60c359b059fc908bd0c5dae289ae391e69c025199ba3888986e8c2f3449ed671",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WL2521WDUR.html",
+        "bytes": 926528,
+        "collected_at_korea": "2026-12-08T03:47:51.874312+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917865&sku=WL2521WDUR.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917865&sku=WL2521WDUR.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917865",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917865",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3240000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WL2521EGZUR": {
       "sku": "WL2521EGZUR",
@@ -1328,16 +3302,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/product.html",
-        "sha256": "168eb2ec96d7f3db0c16651a7ca4f458220ecfbd04117635b301037b89e99990",
-        "checked_at": "2026-12-07"
+        "sha256": "d7cce01d238d244b546fbe4441f730c0b437b7dfbb1bd871209705820adf52cc",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WL2521EGZUR.html",
+        "bytes": 909134,
+        "collected_at_korea": "2026-12-08T03:47:52.198546+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917864&sku=WL2521EGZUR.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917864&sku=WL2521EGZUR.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917864",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917864",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3310000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WL2522EGZUR": {
       "sku": "WL2522EGZUR",
@@ -1345,16 +3366,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/product.html",
-        "sha256": "d58f135d2dae3772ecc393fdd7dfe43a163cef101a498aa12bd7d7a3683b9872",
-        "checked_at": "2026-12-07"
+        "sha256": "6f9b952af24550a15a2b678d3f2bba9cd8508f76c600a8f52edb0a03ebfcc8e0",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WL2522EGZUR.html",
+        "bytes": 969305,
+        "collected_at_korea": "2026-12-08T03:47:51.915031+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917862&sku=WL2522EGZUR.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "N",
+        "subsConsultReserveUrl": "$undefined",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917862",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917862",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 4310000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WA2323EGZNR": {
       "sku": "WA2323EGZNR",
@@ -1362,16 +3430,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/product.html",
-        "sha256": "68e8380415db16aa8a8ddb6d800f590c95de89ea6f83a331bb41db0eea92022e",
-        "checked_at": "2026-12-07"
+        "sha256": "05308747116b867e102d580e478d79ab9d85bb79121dd44cc9ab718d54e0543b",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2323EGZNR.html",
+        "bytes": 890241,
+        "collected_at_korea": "2026-12-08T03:47:52.536338+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917859&sku=WA2323EGZNR.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917859&sku=WA2323EGZNR.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917859",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917859",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 4540000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WL2521EGNR": {
       "sku": "WL2521EGNR",
@@ -1379,16 +3494,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/product.html",
-        "sha256": "0c22789b3eef1a579a27e8dd6b0e2a71fdeee6a8a8f13ce255b40c12227dbad7",
-        "checked_at": "2026-12-07"
+        "sha256": "01a7fe2e69b1eb8ffb238652fa56e566cb262038b2ded480f7c6fecaf9d44bf0",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WL2521EGNR.html",
+        "bytes": 910252,
+        "collected_at_korea": "2026-12-08T03:47:52.564704+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917866&sku=WL2521EGNR.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917866&sku=WL2521EGNR.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917866",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917866",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 3130000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WA2525YMP6R": {
       "sku": "WA2525YMP6R",
@@ -1396,16 +3558,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
-        "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
-        "checked_at": "2026-12-07"
+        "sha256": "3638168f61e82ab9d42c9bd28d4259c46f3b820bfe22e5f36402cbaa21ab5fa5",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525YMP6R.html",
+        "bytes": 1007841,
+        "collected_at_korea": "2026-12-08T03:47:52.459738+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917857&sku=WA2525YMP6R.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917857&sku=WA2525YMP6R.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917857",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917857",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 5090000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WA2525TTP6R": {
       "sku": "WA2525TTP6R",
@@ -1413,16 +3622,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/product.html",
-        "sha256": "3a0416308fce41854c41d7ad409565792250cdccbf2a0ca0e95b8af20fbdbd3e",
-        "checked_at": "2026-12-07"
+        "sha256": "6f9f76a5558097394873480154c31f947f23d1f1284e9a10ffd3c689cc85c732",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525TTP6R.html",
+        "bytes": 1001621,
+        "collected_at_korea": "2026-12-08T03:47:52.592628+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917854&sku=WA2525TTP6R.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917854&sku=WA2525TTP6R.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917854",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917854",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 5090000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WA2525UUP6R": {
       "sku": "WA2525UUP6R",
@@ -1430,16 +3686,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/product.html",
-        "sha256": "8e00e968854dd91565ba3ac870c3bd9319828b06037342ec25e16fc1ca0fe681",
-        "checked_at": "2026-12-07"
+        "sha256": "d1b6cd6d635c528eac73a4574bafa503186331d4c7525a45969bd45ff15a1bb8",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525UUP6R.html",
+        "bytes": 998942,
+        "collected_at_korea": "2026-12-08T03:47:52.915222+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917852&sku=WA2525UUP6R.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917852&sku=WA2525UUP6R.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917852",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917852",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 5190000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WA2525TAP6R": {
       "sku": "WA2525TAP6R",
@@ -1447,16 +3750,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/product.html",
-        "sha256": "b1b8e737438b7f346e71d8b29545df0e0f5ab373a0560950cab3936556c6cfeb",
-        "checked_at": "2026-12-07"
+        "sha256": "acd84a63db820d8f8c5c64045ec7b75bcfc505eefa1b02633adad71ddbdde8d2",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525TAP6R.html",
+        "bytes": 992509,
+        "collected_at_korea": "2026-12-08T03:47:52.949755+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917853&sku=WA2525TAP6R.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917853&sku=WA2525TAP6R.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917853",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917853",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 5090000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     },
     "WA2525EGP6R": {
       "sku": "WA2525EGP6R",
@@ -1464,16 +3814,63 @@
       "state": "orderable",
       "orderable": true,
       "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
-      "checked_at": "2026-12-07",
+      "checked_at": "2026-12-08",
       "source": {
         "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
         "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
-        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/product.html",
-        "sha256": "2dbc7420078aacd4faa59bbd75b79c7f61647e3ee5a792a32bc6a38411e8aad5",
-        "checked_at": "2026-12-07"
+        "sha256": "5fe296fe226574563abf1c3c5557b84e3760d4f24f33b47737aca4da7c4951ca",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2525EGP6R.html",
+        "bytes": 986932,
+        "collected_at_korea": "2026-12-08T03:47:52.948247+09:00"
       },
-      "price_krw": null,
-      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+      "official_status": {
+        "code": "ACTIVE",
+        "name": "판매중",
+        "statusMessage": ""
+      },
+      "button_evidence": {
+        "areaVisibility": {
+          "floatingTabBarVisible": true,
+          "actionSheetVisible": true,
+          "statusMessage": "$undefined"
+        },
+        "areaConditions": {
+          "mixProductFlag": "N",
+          "rentalOnlyFlag": "N",
+          "displaySmartHomeBuybtn": "Y",
+          "kioskMode": false
+        },
+        "obsBtnRule": "enable",
+        "buttonDisplayType": "PURCHASE_CONSULT",
+        "restockDispFlag": "Y",
+        "consultReserveFlag": "Y",
+        "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917855&sku=WA2525EGP6R.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+        "subsConsultReserveFlag": "Y",
+        "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917855&sku=WA2525EGP6R.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+        "subsInstantConsultFlag": "N",
+        "subsInstantConsultOpenType": "A",
+        "wishListFlag": "Y",
+        "priceBuyDisplayYn": "Y",
+        "compareDisplayYn": "Y",
+        "cartDisplayYn": "Y",
+        "installType": "A",
+        "deliveryType": "H",
+        "directPurchaseYn": "Y",
+        "storeFinderUrl": "/bestshop/store-finder",
+        "termsAgreementRequiredYn": "N",
+        "storeConsultation": {
+          "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917855",
+          "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917855",
+          "newWindow": false
+        },
+        "storeVisitReserveYn": "Y"
+      },
+      "price_krw": 5090000,
+      "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
+      "sales_channel": "KR personal LGE.COM",
+      "exact_identity_verified": true,
+      "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
     }
   },
   "offers": {
@@ -1489,17 +3886,18 @@
       "set_sale": {
         "sku": "KX25GA20ENR",
         "full_sales_code": "KX25GA20ENR.AKOR2",
-        "state": "sale_alert",
+        "state": "ready_for_sale",
         "orderable": false,
         "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
-        "checked_at": "2026-12-03",
+        "checked_at": "2026-12-08",
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
           "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
-          "file": "models/lg/laundry/shared/references/commerce-r3/KX25GA20ENR.html",
-          "sha256": "d59fd154cb211d06f97d90fa50320f7be53284d4fef60923c8e9ec7b893290ab",
-          "checked_at": "2026-12-03",
-          "bytes": 872750
+          "sha256": "bb1bbcef05bf8cd91c7c71cc0952c4f6fa833031228c31ca57a573b941bb74b4",
+          "checked_at": "2026-12-08",
+          "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KX25GA20ENR.html",
+          "bytes": 877380,
+          "collected_at_korea": "2026-12-08T03:47:52.833899+09:00"
         },
         "official_status": {
           "code": "READY_FOR_SALE",
@@ -1544,9 +3942,10 @@
           "storeVisitReserveYn": "Y"
         },
         "price_krw": null,
-        "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+        "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
         "sales_channel": "KR personal LGE.COM",
-        "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+        "exact_identity_verified": true,
+        "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
       },
       "buy_button_permitted": false,
       "compatibility_source": {
@@ -1563,15 +3962,19 @@
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
           "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
-          "file": "models/lg/laundry/shared/references/commerce-r3/KX25GA20ENR.html",
-          "sha256": "d59fd154cb211d06f97d90fa50320f7be53284d4fef60923c8e9ec7b893290ab",
-          "checked_at": "2026-12-03",
-          "bytes": 872750
+          "sha256": "bb1bbcef05bf8cd91c7c71cc0952c4f6fa833031228c31ca57a573b941bb74b4",
+          "checked_at": "2026-12-08",
+          "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KX25GA20ENR.html",
+          "bytes": 877380,
+          "collected_at_korea": "2026-12-08T03:47:52.833899+09:00"
         },
-        "not_guaranteed": true
+        "not_guaranteed": true,
+        "address_provided": false
       },
       "purchase_item_count": 1,
-      "component_prices_additive": false
+      "component_prices_additive": false,
+      "current_composition_verified": false,
+      "current_composition_source": null
     },
     "KG24E-20G": {
       "sku": "KG24E-20G",
@@ -1588,14 +3991,15 @@
         "state": "orderable",
         "orderable": true,
         "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
-        "checked_at": "2026-12-03",
+        "checked_at": "2026-12-08",
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
           "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
-          "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.html",
-          "sha256": "caf9790de98b69612abe4576b4f0f1302d67c6bb6294f7f6d13371a74d8b821c",
-          "checked_at": "2026-12-03",
-          "bytes": 971881
+          "sha256": "0c64a8295a500d8e21bbcf975cb6522fec2357c707a9d69b9f0f9c20c2c456d3",
+          "checked_at": "2026-12-08",
+          "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KG24E-20G.html",
+          "bytes": 972866,
+          "collected_at_korea": "2026-12-08T03:47:52.832900+09:00"
         },
         "official_status": {
           "code": "ACTIVE",
@@ -1640,9 +4044,10 @@
           "storeVisitReserveYn": "Y"
         },
         "price_krw": 3640000,
-        "price_scope": "공식 페이지 표시 판매가. 카드·쿠폰·최대혜택가 아님; 결제 견적 아님",
+        "price_scope": "Official obsSellingPrice; excludes coupon/card assumptions. Not a checkout quote.",
         "sales_channel": "KR personal LGE.COM",
-        "evidence_locator": "modelInfo / modelStatus / buttonStatus / obsSellingPrice"
+        "exact_identity_verified": true,
+        "evidence_locator": "modelInfo.salesModelCode/salesSuffixCode/pageType/partnerGrps; modelStatus; buttonStatus; obsSellingPrice"
       },
       "buy_button_permitted": true,
       "compatibility_source": {
@@ -1655,19 +4060,39 @@
       },
       "composition_locator": "componentsSlot / 구성품",
       "delivery_snapshot": {
-        "schedule": null,
+        "schedule": {
+          "date": "12/9",
+          "day": "수",
+          "endDate": "1/8",
+          "endDay": "금",
+          "isTomorrow": true,
+          "deliveryDateSelectable": true,
+          "cutoffText": "오후 3시 이내 결제 시 내일 배송"
+        },
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
           "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
-          "file": "models/lg/laundry/shared/references/commerce-r3/KG24E-20G.html",
-          "sha256": "caf9790de98b69612abe4576b4f0f1302d67c6bb6294f7f6d13371a74d8b821c",
-          "checked_at": "2026-12-03",
-          "bytes": 971881
+          "sha256": "0c64a8295a500d8e21bbcf975cb6522fec2357c707a9d69b9f0f9c20c2c456d3",
+          "checked_at": "2026-12-08",
+          "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KG24E-20G.html",
+          "bytes": 972866,
+          "collected_at_korea": "2026-12-08T03:47:52.832900+09:00"
         },
-        "not_guaranteed": true
+        "not_guaranteed": true,
+        "address_provided": false
       },
       "purchase_item_count": 1,
-      "component_prices_additive": false
+      "component_prices_additive": false,
+      "current_composition_verified": true,
+      "current_composition_source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+        "sha256": "0c64a8295a500d8e21bbcf975cb6522fec2357c707a9d69b9f0f9c20c2c456d3",
+        "checked_at": "2026-12-08",
+        "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/KG24E-20G.html",
+        "bytes": 972866,
+        "collected_at_korea": "2026-12-08T03:47:52.832900+09:00"
+      }
     }
   },
   "physical_compatibility_source": "compatibility.json, independent of all sale states"

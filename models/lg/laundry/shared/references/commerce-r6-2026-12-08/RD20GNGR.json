@@ -1,0 +1,142 @@
+{
+  "sku": "RD20GNGR",
+  "expected_full_sales_code": "RD20GNGR.AKOR",
+  "url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+  "checked_at": "2026-12-08",
+  "resolved_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD10908831",
+    "modelDisplayName": "LG 트롬 오브제컬렉션 건조기",
+    "modelName": "RD20GNGR",
+    "salesModelCode": "RD20GNGR",
+    "salesSuffixCode": "AKOR",
+    "pageType": "PURCHASE",
+    "keywords": [
+      "20kg",
+      "1등급"
+    ],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "B2C",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/dryers/rd20gngr"
+  },
+  "modelStatus": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": ""
+  },
+  "buttonStatus": {
+    "areaVisibility": {
+      "floatingTabBarVisible": true,
+      "actionSheetVisible": true,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "PURCHASE",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "N",
+    "consultReserveUrl": "$undefined",
+    "subsConsultReserveFlag": "N",
+    "subsConsultReserveUrl": "$undefined",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "Y",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "Y",
+    "installType": "A",
+    "deliveryType": "H",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": "$undefined",
+    "storeVisitReserveYn": "N"
+  },
+  "priceInfo": null,
+  "salesInfo": null,
+  "source": {
+    "url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+    "resolved_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+    "sha256": "b89a6b2992ced4a1fcdc0e3a11c0aa0acb75e5c0917a76ffd62b82c7f9a06a03",
+    "checked_at": "2026-12-08",
+    "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/RD20GNGR.html",
+    "bytes": 745960,
+    "collected_at_korea": "2026-12-08T03:47:51.325615+09:00"
+  },
+  "display_selling_price_krw": 1700000,
+  "deliverySlot": [
+    "$",
+    "$L6a",
+    null,
+    {
+      "children": [
+        "$",
+        "$La5",
+        null,
+        {
+          "rows": [
+            {
+              "variant": "expert",
+              "title": "전문기사 설치",
+              "tooltip": {
+                "title": "유의사항",
+                "items": [
+                  "전문 설치기사가 직접 방문해 설치부터 사용법까지 안내해 드립니다.",
+                  "배송 전 알림톡이 발송되며, 당일에는 전문 설치기사가 직접 연락드립니다.",
+                  "내일배송 가능 제품의 경우 오후 3시 이내 결제 시 내일 배송이 가능합니다. (일요일/공휴일/물류 휴무일 제외)",
+                  "배송 가능일은 배송지, 주문 시점에 따라 달라질 수 있습니다.",
+                  "실제 배송일은 생산 지연, 물류 사정 등으로 인해 변경될 수 있습니다.",
+                  "제주/도서산간은 배송 일정이 달라질 수 있으며, 일부 지역은 실제 배송이 되지 않아 주문 취소가 될 수 있습니다.",
+                  "동일한 품목과 장소에 한하여 폐가전을 무료로 수거해드립니다."
+                ]
+              },
+              "schedule": {
+                "date": "12/9",
+                "day": "수",
+                "endDate": "2/5",
+                "endDay": "금",
+                "isTomorrow": true,
+                "deliveryDateSelectable": true,
+                "cutoffText": "오후 3시 이내 결제 시 내일 배송"
+              },
+              "badges": [
+                {
+                  "kind": "button"
+                },
+                {
+                  "kind": "text",
+                  "text": "폐가전 무료 수거"
+                }
+              ]
+            }
+          ],
+          "noticeButtonSlot": [
+            "$",
+            "$La6",
+            null,
+            {
+              "isMobile": false,
+              "label": "설치비 무료(환경별 상이)",
+              "modelId": "MD10908831",
+              "version": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "componentsSlot": null,
+  "personal_orderable": true
+}

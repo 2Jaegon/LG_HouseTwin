@@ -1,0 +1,211 @@
+{
+  "sku": "WA2323EGZNR",
+  "expected_full_sales_code": "WA2323EGZNR.AKOR",
+  "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+  "checked_at": "2026-12-08",
+  "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD10917859",
+    "modelDisplayName": "LG 트롬 AI 오브제컬렉션 워시타워",
+    "modelName": "WA2323EGZNR",
+    "salesModelCode": "WA2323EGZNR",
+    "salesSuffixCode": "AKOR",
+    "pageType": "PURCHASE",
+    "keywords": [
+      "23/23kg"
+    ],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "B2C",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/all-in-one-laundry/wa2323egznr"
+  },
+  "modelStatus": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": ""
+  },
+  "buttonStatus": {
+    "areaVisibility": {
+      "floatingTabBarVisible": true,
+      "actionSheetVisible": true,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "PURCHASE_CONSULT",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "Y",
+    "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917859&sku=WA2323EGZNR.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+    "subsConsultReserveFlag": "Y",
+    "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917859&sku=WA2323EGZNR.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "Y",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "Y",
+    "installType": "A",
+    "deliveryType": "H",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": {
+      "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917859",
+      "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917859",
+      "newWindow": false
+    },
+    "storeVisitReserveYn": "Y"
+  },
+  "priceInfo": null,
+  "salesInfo": null,
+  "source": {
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+    "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+    "sha256": "05308747116b867e102d580e478d79ab9d85bb79121dd44cc9ab718d54e0543b",
+    "checked_at": "2026-12-08",
+    "file": "models/lg/laundry/shared/references/commerce-r6-2026-12-08/WA2323EGZNR.html",
+    "bytes": 890241,
+    "collected_at_korea": "2026-12-08T03:47:52.536338+09:00"
+  },
+  "display_selling_price_krw": 4540000,
+  "deliverySlot": [
+    "$",
+    "$L6a",
+    null,
+    {
+      "children": [
+        "$",
+        "$Lb1",
+        null,
+        {
+          "rows": [
+            {
+              "variant": "expert",
+              "title": "전문기사 설치",
+              "tooltip": {
+                "title": "유의사항",
+                "items": [
+                  "전문 설치기사가 직접 방문해 설치부터 사용법까지 안내해 드립니다.",
+                  "배송 전 알림톡이 발송되며, 당일에는 전문 설치기사가 직접 연락드립니다.",
+                  "내일배송 가능 제품의 경우 오후 3시 이내 결제 시 내일 배송이 가능합니다. (일요일/공휴일/물류 휴무일 제외)",
+                  "배송 가능일은 배송지, 주문 시점에 따라 달라질 수 있습니다.",
+                  "실제 배송일은 생산 지연, 물류 사정 등으로 인해 변경될 수 있습니다.",
+                  "제주/도서산간은 배송 일정이 달라질 수 있으며, 일부 지역은 실제 배송이 되지 않아 주문 취소가 될 수 있습니다.",
+                  "동일한 품목과 장소에 한하여 폐가전을 무료로 수거해드립니다."
+                ]
+              },
+              "schedule": {
+                "date": "12/9",
+                "day": "수",
+                "endDate": "2/5",
+                "endDay": "금",
+                "isTomorrow": true,
+                "deliveryDateSelectable": true,
+                "cutoffText": "오후 3시 이내 결제 시 내일 배송"
+              },
+              "badges": [
+                {
+                  "kind": "button"
+                },
+                {
+                  "kind": "text",
+                  "text": "폐가전 무료 수거"
+                }
+              ]
+            }
+          ],
+          "noticeButtonSlot": [
+            "$",
+            "$Lb2",
+            null,
+            {
+              "isMobile": false,
+              "label": "설치비 무료(환경별 상이)",
+              "modelId": "MD10917859",
+              "version": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "componentsSlot": [
+    "$",
+    "$L6a",
+    null,
+    {
+      "children": [
+        "$",
+        "section",
+        null,
+        {
+          "className": "PdpPcInfoComponents_info_components__os_lt PdpPcInfoComponents_renewal_v4__ns4mB",
+          "data-component": "PdpPcInfoComponentsRenewalV4",
+          "children": [
+            "$",
+            "div",
+            null,
+            {
+              "className": "PdpPcInfoComponents_info_components_container__WEB_E",
+              "children": [
+                "$",
+                "div",
+                null,
+                {
+                  "className": "PdpPcInfoComponents_info_components_content__Ak9sy",
+                  "children": [
+                    "$",
+                    "dl",
+                    null,
+                    {
+                      "children": [
+                        [
+                          "$",
+                          "dt",
+                          null,
+                          {
+                            "children": "구성품"
+                          }
+                        ],
+                        [
+                          [
+                            "$",
+                            "dd",
+                            "FA23EJNBR (세탁기)",
+                            {
+                              "children": "FA23EJNBR (세탁기)"
+                            }
+                          ],
+                          [
+                            "$",
+                            "dd",
+                            "RA23GJNBR (건조기)",
+                            {
+                              "children": "RA23GJNBR (건조기)"
+                            }
+                          ]
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "personal_orderable": true
+}
