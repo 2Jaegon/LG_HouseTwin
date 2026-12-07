@@ -6,7 +6,7 @@
 ## 최근 끝낸 일
 
 ### 2026-12-07
-- 실제 주방 설계 개선(로컬 `jiyeonson-app` 통합 준비): 한 영역 우선·시작 벽 강제 해제, 벽 구간·모델 수량 보존, 네 기능형 아일랜드·반도형, 설치→실제 동선→미관 사전식 평가, LG 인덕션 후드 불가/미상 분리, 천장 공통 부재·선택 영역 천장, 최신 조건 재검증 적용을 연결했다. [검증 기록](builtin-layout/kitchen-design-verification-2026-12-07.md), [계약](../plans/kitchen-planning-e2e.plan.md). 운영 배포·원격 push는 하지 않았다.
+- 실제 주방 설계 개선(로컬 `jiyeonson-app`): 한 영역 우선·시작 벽 강제 해제, 벽 구간·모델 수량 보존, 네 기능형 아일랜드·반도형, 설치→실제 동선→미관 사전식 평가, LG 인덕션 후드 불가/미상 분리, 천장 공통 부재·선택 영역 천장, 최신 조건 재검증 적용을 연결했다. 최신 jaegon12c25994 통합, 웹 캐시`lgb-shell-v188`. 전체 Python3902통과, 마지막 판정 보정 후 집중315통과, 웹417통과. [검증 기록](builtin-layout/kitchen-design-verification-2026-12-07.md), [계약](../plans/kitchen-planning-e2e.plan.md). 원본 환경·미커밋 변경을 보존했고 운영 배포·원격 push는 하지 않았다.
 - 이어진 벽면 자동 채움(jiyeonson-app): 두 번째 벽 조각을 고르면 가구 세트와 설계안의 벽 ID가 달라지던 것을 정규 ID로 맞춤. 같은 세트로 다시 맞추기, 두 번째 조각에만 닿는 주방 영역과 영역 축소 후 다시 맞추기를 회귀 테스트로 확인. 최신 jaegon과 캐시 목록을 합치고 웹 캐시는 `lgb-shell-v185`.
 - 주방 설계: 주방 영역 편집기(사각형 끌기·숫자·터치)와 영역 안에서만 배치, 고른 가전별 상태(3D 표시·치수 상자·배치 못 함), 예전 설계안을 새 규칙으로 다시 맞추기, 인덕션 BEI3HRBLE 설치 규칙, 집 불러오기 실패 안내, 설치 앱 캐시 누락 모듈 (PR #18, 자세한 건 [builtin-layout/PROGRESS.md](builtin-layout/PROGRESS.md)).
 - Blender 렌더를 GPU로 (PR #17, `.env BLENDER_DEVICE=GPU`).

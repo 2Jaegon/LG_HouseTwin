@@ -1,6 +1,6 @@
 # 실제 주방 설계 검증 · 2026-12-07
 
-기준 커밋 b519ea5, 로컬 jiyeonson-app 통합용 개발. [계약과 단계](../../plans/kitchen-planning-e2e.plan.md), [설치 공식 출처](kitchen-install-sources-2026-12-07.md).
+시작 커밋 b519ea5에서 개발하고 최신 `origin/jaegon` 12c25994를 통합했다. 로컬 jiyeonson-app에 반영하는 작업이다. [계약과 단계](../../plans/kitchen-planning-e2e.plan.md), [설치 공식 출처](kitchen-install-sources-2026-12-07.md).
 
 ## 동작
 
@@ -29,18 +29,29 @@
 | 반도형·기존 추천 우선순위 | 9b8bd77, 2 failed | a465a4f, 29 passed/2 skipped |
 | 좌석 수에 따른 가변 모듈 | 5ab3453, 1 failed | baba163, 10 passed |
 | 조건 상세 접기·정렬 표시 | 3136061, 4 failed | 93613f3, 웹397 passed |
+| 레퍼런스 순위·실제 식세기 높이·영역/적용 조건 | 79f8074, b282fe6; 식세기 높이 별도 RED | 5f8244e, 43 passed |
+| 복수 영역과 벽 한 면 문맥 분리 | d580b12, RED | 6d911fd, 27 passed |
+| 재생성 시 이전 배치 교체·다른 영역/섬 보존·소유권 | 918b205, b9ce7e2, 7cfe1a0, RED | d02fde8, 35 passed |
+| 최신 영역·수량·설치 조건으로 재맞춤 | 70cdf5c, RED | 24d0b69, 관련30 passed |
+| 공식 매입부 설치불가 재맞춤 차단 | 21ffbcd, RED | 4d70524, 관련9 passed |
+| 후드 미상이어도 LG 공식 최소 높이 위반 차단 | 4d98486, 6 failed/5 passed | 9ef7b56(통합9fe9c7e), 관련182 passed, 128.76초 |
+| 같은 직선 위의 떨어진 경계·유효 오목 영역 | c33002b, 12 failed/5 passed | a777109(통합1f53d21), 신규17/관련43 passed, 6.45초 |
 
-새 순수 모듈 측정: kitchen_design 98%, kitchen_island 91%, kitchen_area 83%, kitchen_install 98%, ceiling_finish 96%; kitchensite JS line100%/branch94.34%/function100%. 측정 시점과 포함 테스트가 달라 최종 전체 커버리지 수치로 합산하지 않는다.
+최종 순수 모듈·설치·API 집중 측정 315 passed(91.17초): kitchen_design 98%, kitchen_island 99%, kitchen_area 89%, kitchen_install 98%, ceiling_finish 96%, 다섯 모듈 합계96%(536 statements/23 miss). kitchensite JS line100%/branch94.34%/function100%. 측정 범위가 달라 프로젝트 전체 커버리지로 표현하지 않는다.
 
 ## 실제 검증
 
-첫 전체 회귀: 3,865 passed / 6 failed / 2 skipped / 3 xfailed, 723.02초. 새 추천 순서에 종속된 기존 fixture와 사용 공간을 허용하지 않던 얇은 영역 가정, 재맞춤 경로를 보정한 뒤 최종 전체 회귀를 다시 실행한다.
+첫 전체 회귀: 3,865 passed / 6 failed / 2 skipped / 3 xfailed, 723.02초. 새 추천 순서에 종속된 기존 fixture와 사용 공간을 허용하지 않던 얇은 영역 가정, 재맞춤 경로를 보정했다.
+
+최신 jaegon을 통합한 a8bde9c에서 두 번째 전체 회귀: **3,902 passed / 0 failed / 2 skipped / 3 xfailed, 657.79초**. 이 전체 실행 뒤 후드 최소 높이와 평행선 교차의 두 순수 판정을 추가 보정했다. 마지막 소스1f53d21에서 설치·기하·천장·미리보기·적용 관련19파일 **315 passed / 0 failed, 91.17초**와 위 커버리지를 확인했다. 전체 결과를 이후 커밋에서 다시 실행한 것으로 표현하지 않는다.
 
 - Python: 원 가상환경 + 작업트리 우선 경로, `tests --all -q -n6 --durations=10`. 실제 AI 키는 빈 값, 테스트 저장소는 임시 디렉토리.
-- 웹: `node --test tests/web/*.test.mjs` → 403 passed / 0 failed.
+- 최종 집중: `tests/unit/test_kitchen_{area,region_exact,collinear,functional,install,ceiling_surface}.py`, `test_cooktop_install.py`, `test_utility.py`, `test_ceiling_finish.py`와 통합 `test_kitchen_{install_adapter,zone_area,design_contract,plans,realism,reference_scope}.py`, `test_hood.py`, `test_home_utility.py`, `test_ceiling_finish_api.py`, `test_assembly_refit.py`; `--all -q -n6 --cov=core.kitchen_area --cov=core.kitchen_design --cov=core.kitchen_island --cov=recommender.kitchen_install --cov=recommender.ceiling_finish --cov-report=term-missing`.
+- 웹: `node --test tests/web/*.test.mjs` → 417 passed / 0 failed, 1.94초.
 - 브라우저 CUA: 로컬8011의 별도 검증 집에서 두 영역 중 둘째 선택 → 같은 G646MEE021 2대 + BEI3HRBLE 1대 → 16개 규칙 후보 → 실제 3D 모델 3개 표시 → 적용 → 편집기 종료/저장 장면을 확인했다. 원본 집을 수정하지 않았다.
+- 브라우저 벽 한 면: 실제 벽 선택 → 끝 구간을 키보드로1500mm로 변경 → G646MEE021 2대 선택. 후보0개·466mm 부족·두 가전 이름·적용 버튼 없음으로 확인했다. 자바스크립트 콘솔 오류는 없었다.
 - Blender5.3: `tests/manual/verify_kitchen_ceiling_blender.py` 실제 메시 검증. 오목 선택 천장8㎡·2800mm, 기존 천장에 같은 구멍·영역 밖 유지, 후드 마감12개와 800×30×300mm 좌석 상판의 실치수를 확인했다. THREE ShapeGeometry도 48−8=40㎡ 구멍 면적을 검증했다.
-- Graphify: `GRAPHIFY_BACKEND=none`의 code-only extract/cluster, LLM 의미 추출 없음.
+- Graphify: `GRAPHIFY_BACKEND=none`의 code-only extract/cluster, LLM 의미 추출 없음. 마지막 소스8507 nodes/22041 edges. `compileall`, `git diff --check`, 환경 파일 미추적·변경 없음 검사 통과.
 
 ## 현장 확인
 
