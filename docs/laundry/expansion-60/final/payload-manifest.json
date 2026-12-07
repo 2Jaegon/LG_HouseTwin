@@ -1,6 +1,7 @@
 {
   "revision": "r6-final56",
-  "scope": "Laundry56 final metadata/current official sales/runtime/QA/handoff only; unchanged native/model binaries reverified separately by CORE-INVENTORY.",
+  "payload_base_commit": "3b403ef452bfa3171b6225a512f3dd2f6ecc5f00",
+  "scope": "Cumulative final56 delta since completed batch12 proof; unchanged native/model binaries separately reverified by CORE-INVENTORY.",
   "files": {
     "docs/laundry/NEXT.md": {
       "sha256": "fb7a802c254ce07bc43a795ea75a73c81ec74d35ef0beece3845d6c16d2f0162",
@@ -47,8 +48,8 @@
       "bytes": 150
     },
     "docs/laundry/expansion-60/final/archive-coverage.json": {
-      "sha256": "2f5646bb019ffabd69706139f86afa77fc4a5a6a743c176f3601bb0ac30b5cc9",
-      "bytes": 880
+      "sha256": "f2fb56936b1838e89fe023eb8bbcb7d7dffd6b8729f7b5152524fa5b1a5355cd",
+      "bytes": 940
     },
     "docs/laundry/expansion-60/final/code-tests.txt": {
       "sha256": "7d697506c633e3f941415048538848ddb33a33d89c22058d7f87b80eff5b87db",
@@ -77,10 +78,6 @@
     "docs/laundry/expansion-60/final/editor-existing/fixture.json": {
       "sha256": "6c561b96c20548ba02f7701966106d01ba7353f7882bee77916ed3ab89eed2d4",
       "bytes": 357
-    },
-    "docs/laundry/expansion-60/final/editor-existing/fridge-and-dishwasher-unchanged.png": {
-      "sha256": "c774f087b96afdc98bbf5ffdc938f61095a2604f16a5113d831045e5d747e717",
-      "bytes": 360375
     },
     "docs/laundry/expansion-60/final/editor-existing/fridge-results.json": {
       "sha256": "e737124a41b2c63bbb7360c0c04dd1534d82f55fc0cbf4302d0125ba28317024",
@@ -287,8 +284,8 @@
       "bytes": 880
     },
     "docs/laundry/expansion-60/final/packages.json": {
-      "sha256": "439a447697b2bfcedf809ae07c4fe3d4f6d7733ac307e737c9163b3698e12ac5",
-      "bytes": 1246
+      "sha256": "b4702c85372a114070137088f4f0434cd9870df4299b2df820432dfef50d3143",
+      "bytes": 1281
     },
     "docs/laundry/expansion-60/final/progress.json": {
       "sha256": "e2f9d075ad2c4eb323446e23284e4568f6ab9bea2eac228446f5d84b854aca2b",
