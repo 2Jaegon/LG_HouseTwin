@@ -228,3 +228,16 @@ def test_real_dishwasher_island_keeps_adjusted_worktop_level(kitchen):
     assert preview["ok"],preview
     heights=[p["cab"]["outer_mm"]["h"] for p in preview["scene_state"]["placements"] if p.get("island") and p.get("cab")]
     assert max(heights)-min(heights)<=2
+
+
+def test_wall_range_does_not_require_a_zone_even_with_multiple_kitchens(kitchen):
+    c,_service,pid=kitchen
+    zone(c,pid,[[0,0],[1,0],[1,1.5],[0,1.5]])
+    zone(c,pid,[[3,0],[6,0],[6,3],[3,3]])
+    result=request(c,pid,scope="wall",wall_id="w1",wall_range_mm=[0,1500],skus=[FRIDGE,FRIDGE])
+    assert result["candidates"]==[] and result["note"]
+    roomy=request(c,pid,scope="wall",wall_id="w1",wall_range_mm=[0,5800],skus=[FRIDGE])
+    assert roomy["candidates"]
+    candidate=roomy["candidates"][0]
+    out=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+    assert out["ok"],out
