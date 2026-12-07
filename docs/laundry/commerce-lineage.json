@@ -1,0 +1,35 @@
+[
+  {
+    "group": "LW-FG24EN",
+    "sku": "FG24EN",
+    "depth_mm": 830,
+    "control_profile": "plain_dial",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\work-in-progress\\continuation-batch65\\freestanding\\FG24-N\\cad\\FG24-N.f3d",
+        "sha256": "5b2eebfc9046bf9aec62196a21b39c8c923a1715cd23d09aa7d214dd940c4bde"
+      }
+    ],
+    "reuse": "기존 편집 CAD의 계보·발·측면 세부를 유지하고 개구/개별 문/해당 조작부를 파생. RG20GN은 신규 형상 검수 전 미리보기 자산",
+    "baseline_untouched": true,
+    "retain_prefixes": [
+      "LevelFoot",
+      "B63_SideChannel",
+      "B63_CarryGrip"
+    ]
+  },
+  {
+    "group": "LD-RG20GN-820",
+    "sku": "RG20GN",
+    "depth_mm": 820,
+    "control_profile": "plain_dial",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b26-r1\\freestanding\\RD20\\cad\\RD20.f3d",
+        "sha256": "af48f2d046f97d5c87c78b50fa8876e83e3d88f5851714e2f073bae6be76891b"
+      }
+    ],
+    "reuse": "기존 편집 CAD의 계보·발·측면 세부를 유지하고 개구/개별 문/해당 조작부를 파생. RG20GN은 신규 형상 검수 전 미리보기 자산",
+    "baseline_untouched": true
+  }
+]

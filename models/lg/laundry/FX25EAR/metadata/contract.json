@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "sku": "FX25EAR",
+  "full_sales_code": "FX25EAR.AKOR2",
+  "name": "LG 트롬 오브제컬렉션 세탁기",
+  "category": "washer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 830
+  },
+  "release_month": "2024-10",
+  "official_rank": null,
+  "commerce": {
+    "sku": "FX25EAR",
+    "full_sales_code": "FX25EAR.AKOR2",
+    "source": {
+      "url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+      "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+      "file": "models/lg/laundry/FX25EAR/references/product-akor2.html",
+      "sha256": "5c4094cef03f2a6984f33850d8981f7645e97b34f07aa38eaed3bc30610f1407",
+      "checked_at": "2026-12-03",
+      "bytes": 873823
+    },
+    "release_month": "2024-10",
+    "official_rank": null,
+    "rank_scope": "미확인 · 실판매량 아님",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE_CONSULT",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "Y",
+      "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10412845&sku=FX25EAR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+      "subsConsultReserveFlag": "Y",
+      "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10412845&sku=FX25EAR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+      "subsInstantConsultFlag": "Y",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10412845",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10412845",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true
+  },
+  "finish": {
+    "name": "네이처 베이지",
+    "hex_approx": "#ece8dc",
+    "measured_color": false,
+    "calibration_note": "공식 해당 SKU 갤러리 01/04 및 조작부 확대 사진과 중립 스튜디오 비교에 맞춘 PBR 추정 색조. 실물 계측 RGB 아님."
+  },
+  "geometry_group": "LW-FX25",
+  "asset": {
+    "file": "lg-laundry/FX25EAR-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "FX25EAR/references/gallery-akor2/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1410,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+        "file": "models/lg/laundry/FX25EAR/references/product-akor2.html",
+        "sha256": "5c4094cef03f2a6984f33850d8981f7645e97b34f07aa38eaed3bc30610f1407",
+        "checked_at": "2026-12-03",
+        "bytes": 873823
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.385
+      ],
+      "angle_deg": 115,
+      "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.303
+    }
+  },
+  "installation": {
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+        "file": "models/lg/laundry/FX25EAR/references/product-akor2.html",
+        "sha256": "5c4094cef03f2a6984f33850d8981f7645e97b34f07aa38eaed3bc30610f1407",
+        "checked_at": "2026-12-03",
+        "bytes": 873823
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "dryer_drain_modes_verified": null,
+    "required_unverified": [
+      "actual_door_path",
+      "delivery_route",
+      "site_power_water_drain",
+      "floor_level",
+      "service_and_drawer_access"
+    ],
+    "manual": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+      "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+      "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+      "checked_at": "2026-12-03",
+      "page": 47,
+      "model": "FX25EAR",
+      "unit": "mm",
+      "datum": "제품 해당 면과 벽/상부 경계 사이의 순수 여유",
+      "exact_support_current_link_verified": true,
+      "common_manual": true
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+          "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+          "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+          "checked_at": "2026-12-03",
+          "page": 47,
+          "model": "FX25EAR",
+          "unit": "mm",
+          "datum": "제품 해당 면과 벽/상부 경계 사이의 순수 여유"
+        },
+        "obstacle_scope": "wall; do not copy to parallel central gap"
+      }
+    },
+    "water_pressure_kpa": {
+      "min": 50,
+      "max": 1000,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+        "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+        "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+        "checked_at": "2026-12-03",
+        "page": 51,
+        "model": "FX25EAR",
+        "unit": "kPa",
+        "datum": "공급 급수 수압"
+      }
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=P4EpPsRoXr5SuKYZvBkH7w",
+        "file": "models/lg/laundry/FX25GAR/references/manual-baseline-current.pdf",
+        "sha256": "8c1c7ebc780359516f3af9bd3a36887e6bab4761c09aebda694de2b9a5475ef0",
+        "checked_at": "2026-12-03",
+        "page": 48,
+        "model": "FX25EAR",
+        "unit": "V",
+        "datum": "제품별 실제 연결 콘센트"
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+      "resolved_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+      "file": "models/lg/laundry/FX25EAR/references/product-akor2.html",
+      "sha256": "5c4094cef03f2a6984f33850d8981f7645e97b34f07aa38eaed3bc30610f1407",
+      "checked_at": "2026-12-03",
+      "bytes": 873823
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "release_gate": "appearance_pass_installation_pending",
+    "appearance_revision": "r2"
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "basis": "FX25GAR/FX25EAR AKOR2 공식 갤러리 정면·사선·좌힌지·조작부·세제함·규격도 비교. 설치 인터페이스의 비공개 치수는 미확인; 키트 규칙은 별도 SKU 조합."
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+}

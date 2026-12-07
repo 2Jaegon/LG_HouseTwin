@@ -1,0 +1,33 @@
+--- a/tools/serve_housetwin.py
++++ b/tools/serve_housetwin.py
+@@ -2,7 +2,7 @@
+ import os
+ from functools import lru_cache
+ from local_bootstrap import ROOT
+-from dishwasher_service import DishwasherService as LocalService
++from laundry_service import LaundryService as LocalService
+ from api.main import app, get_service
+ from fastapi import Depends
+ from fastapi.responses import Response
+@@ -57,6 +57,21 @@
+ @app.put('/api/projects/{pid}/placements/{plid}/dishwasher')
+ def dishwasher_update(pid:str,plid:str,body:DishwasherUpdate,s:LocalService=S):return s.set_dishwasher(pid,plid,state=body.state,site=body.site)
+ 
++class LaundryUpdate(BaseModel):
++    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
++    state:dict|None=None
++    mode:str|None=None
++    partner_id:str|None=None
++    offer_sku:str|None=None
++    kit:str|None=None
++    site:dict|None=None
++
++@app.get('/api/projects/{pid}/placements/{plid}/laundry')
++def laundry_data(pid:str,plid:str,s:LocalService=S):return s.laundry_data(pid,plid)
++
++@app.put('/api/projects/{pid}/placements/{plid}/laundry')
++def laundry_update(pid:str,plid:str,body:LaundryUpdate,s:LocalService=S):return s.set_laundry(pid,plid,body.model_dump(exclude_unset=True))
++
+ app.mount('/',StaticFiles(directory=ROOT/'dist',html=True),name='redesign')
+ 
+ if __name__=='__main__':

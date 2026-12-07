@@ -1,0 +1,17 @@
+{
+  "revision": "stacking-r5",
+  "base_commit": "9e93cd3",
+  "requires_r2_r3_r4_web_packages": true,
+  "delta_only": true,
+  "glb_and_native_sources_unchanged": true,
+  "archives": [
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-stacking-r5-20261204\\HouseTwin-LG-laundry-stacking-web-delta-r5-20261204.zip",
+      "bytes": 3486585,
+      "sha256": "4e566dd8a3e2eb1a240f4c4e9df24efa2e60587233fb87768b15fa099fd510a8",
+      "file_count": 31,
+      "zip_crc_verified": true,
+      "all_manifest_hashes_verified": true
+    }
+  ]
+}

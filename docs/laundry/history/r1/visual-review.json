@@ -1,0 +1,1232 @@
+[
+  {
+    "sku": "FX25GAR",
+    "review_scope": "공식 사진과 실제 GLB 재가져오기 렌더의 보수적 정성 검수. 실물 동일성 비율/제조사 승인이 아님",
+    "closed": {
+      "total": 77.5,
+      "items": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            0.5,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1,
+            1
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1,
+            0.5,
+            1
+          ],
+          "points": 17.5
+        }
+      ]
+    },
+    "open": {
+      "total": 72.5,
+      "items": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5,
+            1,
+            0.5,
+            0.5
+          ],
+          "points": 32.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "래치",
+              "grade": 0,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            0.5,
+            0,
+            0.5
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            0.5
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1
+          ],
+          "points": 10.0
+        }
+      ]
+    },
+    "target": 90,
+    "approved": false,
+    "specific_observation": "그린 코팅이 공식 사진보다 밝고 드럼 후면 프레스가 단순화됨",
+    "remaining_differences": [
+      "스튜디오 조명/카메라 정합 부족, 코팅색·상판 반사 차이",
+      "다이얼 내부 표시·전체 터치 범례와 손잡이 홈 단순화",
+      "드럼 프레스 형상·래치·필터 형상 일부는 사진 추정",
+      "실제 힌지·최대각·장착 기준점 미공개"
+    ],
+    "evidence_images": [
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/01.jpg",
+        "sha256": "c1cdbc8ab72d01313e170e66b4a705edbdcb7261dd2f8efc68875885e6ac32c7"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/closed-front.png",
+        "sha256": "e0246aac382e9d08c968893db7c07583242c3b28957a69efd48560a853142a70"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/02.jpg",
+        "sha256": "954737385def33f3a123d8cf0f6df99ec6653179c2cf11b738de9acfe3027605"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/closed-threequarter.png",
+        "sha256": "ade68e8891d63a9c58137f1c1316a83fa68f3ad7398a6493a5eba645a5c101c1"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/06.jpg",
+        "sha256": "627d98b983de5b84822a907447e23ec59e2f74795e9585819ae2d2c343694eca"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/closed-side.png",
+        "sha256": "81b2cd8fc171d90e557b6121fefe1d45bafdd78159f0e51ee64387556f5254f3"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/references/gallery-akor2/04.jpg",
+        "sha256": "c215cb07efe7d6f11e020f5b6072136cd1374e6219ef31d31444063360ceabff"
+      },
+      {
+        "path": "models/lg/laundry/FX25GAR/qa/open-front.png",
+        "sha256": "f6a3843b9c879a8d3f49d1c58cc2e0ac891747a17ad5c67749394ce0beeed238"
+      }
+    ],
+    "comparison": "docs\\laundry\\visual\\FX25GAR-comparison.jpg"
+  },
+  {
+    "sku": "FX25EAR",
+    "review_scope": "공식 사진과 실제 GLB 재가져오기 렌더의 보수적 정성 검수. 실물 동일성 비율/제조사 승인이 아님",
+    "closed": {
+      "total": 80.0,
+      "items": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            0.5,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1,
+            1
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            0.5,
+            1
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 72.5,
+      "items": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5,
+            1,
+            0.5,
+            0.5
+          ],
+          "points": 32.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "래치",
+              "grade": 0,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            0.5,
+            0,
+            0.5
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            0.5
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1
+          ],
+          "points": 10.0
+        }
+      ]
+    },
+    "target": 90,
+    "approved": false,
+    "specific_observation": "베이지 색조는 그린보다 가깝지만 다이얼 범례·래치·유리 광학이 단순화됨",
+    "remaining_differences": [
+      "스튜디오 조명/카메라 정합 부족, 코팅색·상판 반사 차이",
+      "다이얼 내부 표시·전체 터치 범례와 손잡이 홈 단순화",
+      "드럼 프레스 형상·래치·필터 형상 일부는 사진 추정",
+      "실제 힌지·최대각·장착 기준점 미공개"
+    ],
+    "evidence_images": [
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/01.jpg",
+        "sha256": "0a0e406086ef63c8983b86bf30924a627c1391e23d8763e0658c2a5c4493b7cc"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/closed-front.png",
+        "sha256": "5c969f99d2db9e9b0edeb7aa6e156787059ac0b05226f987e736d6cac6c0abca"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/02.jpg",
+        "sha256": "81fe1b29d652a1f47f2b271078a4e3bdecb62958c6251b6901a7086c5ceb827e"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/closed-threequarter.png",
+        "sha256": "e400492fb766cd3171a32e2fae3bd650d1a7524341a57d63c1fc082fd2cf8c4a"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/06.jpg",
+        "sha256": "9cff134080000f4503cba5ff7b72e1f7d925bc76758e029b1de5df08e0ca8b8f"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/closed-side.png",
+        "sha256": "43983c3cbf8005ab3173d070078de4bb62e662c8cf1a8c010b12055240045f35"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/references/gallery-akor2/04.jpg",
+        "sha256": "1871669def010e1fa6d6f5bbef031b8e688e5c3f9ec993a83ea19095f60a45ad"
+      },
+      {
+        "path": "models/lg/laundry/FX25EAR/qa/open-front.png",
+        "sha256": "c9bb8b6bc54d51bd76004c66697f1355b14217a5d06f98393ff8470b8a67c6f3"
+      }
+    ],
+    "comparison": "docs\\laundry\\visual\\FX25EAR-comparison.jpg"
+  },
+  {
+    "sku": "RD20ENER",
+    "review_scope": "공식 사진과 실제 GLB 재가져오기 렌더의 보수적 정성 검수. 실물 동일성 비율/제조사 승인이 아님",
+    "closed": {
+      "total": 80.0,
+      "items": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            0.5,
+            1,
+            1,
+            0.5
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "다이얼 내부 LCD",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1,
+            1
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            0.5,
+            1
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 75.0,
+      "items": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.5,
+            0.5
+          ],
+          "points": 35.0
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "래치",
+              "grade": 0,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            1,
+            0.5,
+            0,
+            0.5
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            1,
+            0.5,
+            1,
+            0.5
+          ],
+          "points": 15.0
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "evidence": "이 SKU의 비교 시트 및 해시 연결 이미지",
+              "scale": "1 충족 / 0.5 부분 / 0 미충족·미검토"
+            }
+          ],
+          "grades": [
+            0.5,
+            0.5,
+            1
+          ],
+          "points": 10.0
+        }
+      ]
+    },
+    "target": 90,
+    "approved": false,
+    "specific_observation": "건조 드럼 동심원·리프터는 추가되었으나 필터와 내부 유리/래치의 세부가 부족함",
+    "remaining_differences": [
+      "스튜디오 조명/카메라 정합 부족, 코팅색·상판 반사 차이",
+      "다이얼 내부 표시·전체 터치 범례와 손잡이 홈 단순화",
+      "드럼 프레스 형상·래치·필터 형상 일부는 사진 추정",
+      "실제 힌지·최대각·장착 기준점 미공개"
+    ],
+    "evidence_images": [
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/01.jpg",
+        "sha256": "afb8ddad237863e584d6770885e9fb25dcce6cb94b3fc6a52377b96881d4373e"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/closed-front.png",
+        "sha256": "56e2d5e87b1fa61b478540034acf6ee7abed1537f9d4a743f54da2396bd394a2"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/02.jpg",
+        "sha256": "e96899d966992ca519b561ce612c054547a685e5e4d7aeb5049f21b5d7fb945d"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/closed-threequarter.png",
+        "sha256": "a267d44aa00f04ac92e6b9d6423bc986b8aa74e2ccdc4d53ea69d878066adcc7"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/03.jpg",
+        "sha256": "ec31e03ad129da301996a378940513c57a226bc794ea0473899775e2b1b32e7c"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/closed-side.png",
+        "sha256": "879089fa2a91560bdfc2e2019d049d55a50b88f75baddd326a0147d5efaff58b"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/references/gallery/04.jpg",
+        "sha256": "442955415b41cc241bcac456aeb728f0d799619325ea7dd3389917186a6faa97"
+      },
+      {
+        "path": "models/lg/laundry/RD20ENER/qa/open-front.png",
+        "sha256": "b7d43eb33ca6972f603f5e3f37d6ac6f74ac25c0e411eb14c731c81094ea2ac6"
+      }
+    ],
+    "comparison": "docs\\laundry\\visual\\RD20ENER-comparison.jpg"
+  }
+]

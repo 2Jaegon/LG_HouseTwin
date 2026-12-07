@@ -1,0 +1,54 @@
+[
+  {
+    "group": "LW-FX25",
+    "format": "f3d",
+    "reopened": true,
+    "body_count": 159,
+    "size_mm": [
+      700.0,
+      830.0,
+      990.0
+    ],
+    "parameter_edit_restore": true,
+    "parameter_drives_solids": false
+  },
+  {
+    "group": "LW-FX25",
+    "format": "step",
+    "reopened": true,
+    "body_count": 159,
+    "size_mm": [
+      700.0,
+      830.0,
+      990.0
+    ],
+    "parameter_edit_restore": false,
+    "parameter_drives_solids": false
+  },
+  {
+    "group": "LD-RD20ENER-824",
+    "format": "f3d",
+    "reopened": true,
+    "body_count": 53,
+    "size_mm": [
+      700.0,
+      824.0,
+      990.0
+    ],
+    "parameter_edit_restore": true,
+    "parameter_drives_solids": false
+  },
+  {
+    "group": "LD-RD20ENER-824",
+    "format": "step",
+    "reopened": true,
+    "body_count": 53,
+    "size_mm": [
+      700.0,
+      824.0,
+      990.0
+    ],
+    "parameter_edit_restore": false,
+    "parameter_drives_solids": false
+  }
+]

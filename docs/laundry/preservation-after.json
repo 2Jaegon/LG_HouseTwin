@@ -1,0 +1,60 @@
+{
+  "all_recorded_sources_unchanged": true,
+  "files": [
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\js\\viewer.js",
+      "before": "99fd71acd0ac8f704da77b100e7c3bb8f132cad9679f2e9d3143a95e57ae5bc0",
+      "after": "99fd71acd0ac8f704da77b100e7c3bb8f132cad9679f2e9d3143a95e57ae5bc0",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\js\\remodel.js",
+      "before": "d5dd8a5bfa4f6ce918ea0b024804b6ac37b5a15edcc9d027b9b6df9927f5bd2b",
+      "after": "d5dd8a5bfa4f6ce918ea0b024804b6ac37b5a15edcc9d027b9b6df9927f5bd2b",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\dist\\models\\products\\index.json",
+      "before": "fd334f70267b7c86539ce3933db899268f83e766425ffbeb004b2824e7f8acd3",
+      "after": "fd334f70267b7c86539ce3933db899268f83e766425ffbeb004b2824e7f8acd3",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\tools\\serve_housetwin.py",
+      "before": "942b73a59e3d9d455a1b470a220392b9a52ba0e05a3fac8c21150e85f13dfec3",
+      "after": "942b73a59e3d9d455a1b470a220392b9a52ba0e05a3fac8c21150e85f13dfec3",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b27\\freestanding\\FX25\\cad\\FX25.f3d",
+      "before": "0070620f2f2525783652a25244505df52ce6072a12171d8c818d116a35ba2047",
+      "after": "0070620f2f2525783652a25244505df52ce6072a12171d8c818d116a35ba2047",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b27\\freestanding\\FX25\\blender\\FX25.blend",
+      "before": "4286e2d27dcd8bf81f0ba44224e7627b9df569527ea3ba88b9329e2cbf2b9a11",
+      "after": "4286e2d27dcd8bf81f0ba44224e7627b9df569527ea3ba88b9329e2cbf2b9a11",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b26-r1\\freestanding\\RD20\\cad\\RD20.f3d",
+      "before": "af48f2d046f97d5c87c78b50fa8876e83e3d88f5851714e2f073bae6be76891b",
+      "after": "af48f2d046f97d5c87c78b50fa8876e83e3d88f5851714e2f073bae6be76891b",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b26-r1\\freestanding\\RD20\\blender\\RD20.blend",
+      "before": "8e569cfbb2b915021308335c484cd0251f25cb923284c9f6b5b346a7c878565c",
+      "after": "8e569cfbb2b915021308335c484cd0251f25cb923284c9f6b5b346a7c878565c",
+      "unchanged": true
+    }
+  ],
+  "application_target": "isolated actual editor copy only",
+  "original_user_project_database_written": false,
+  "all_user_projects_reopened": false,
+  "seed_projects_opened": [
+    "local-kitchen-check",
+    "local-ugscan"
+  ]
+}

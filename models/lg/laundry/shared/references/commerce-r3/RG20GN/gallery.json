@@ -1,0 +1,101 @@
+[
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium-interior01.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium-interior01.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/00.jpg",
+    "sha256": "42f7eda3ccaa4831aca04eb038750e104353205074eb8086ee8f865eeae547dc",
+    "checked_at": "2026-12-03",
+    "bytes": 49086,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium01.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium01.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/01.jpg",
+    "sha256": "a297fcfe5d4213c3a7157e9c640eca6717d952e0857853f24023b679ae861c29",
+    "checked_at": "2026-12-03",
+    "bytes": 25378,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium02.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium02.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/02.jpg",
+    "sha256": "d068dd4c0dfb1894970a47f50e9e37a1cd01e72ec9d1c5a1e7d8c4b18996de20",
+    "checked_at": "2026-12-03",
+    "bytes": 33010,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium03.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium03.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/03.jpg",
+    "sha256": "b2388cdf38eea97d9f0a0a024f3035d0a6cc59bd4370e16d25acad53e15d1f97",
+    "checked_at": "2026-12-03",
+    "bytes": 31926,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium04.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium04.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/04.jpg",
+    "sha256": "564afbb89d85401630f082ea3b756820749ea707cc10eee465741d3f0003e2f7",
+    "checked_at": "2026-12-03",
+    "bytes": 46966,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium05.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium05.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/05.jpg",
+    "sha256": "2f072bf83c688329367e769d2315c79e6b8f56cbd043dce15d7e8829cbcaf2b6",
+    "checked_at": "2026-12-03",
+    "bytes": 11842,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium06.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium06.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/06.jpg",
+    "sha256": "43b5b706d266d38f679e4ed5b5428b248961c71be97a2281346439ef3f470c2b",
+    "checked_at": "2026-12-03",
+    "bytes": 7952,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium07.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/07.jpg",
+    "sha256": "09135804c74431dc72c2ea48bc3a50a96acde8de9336fc914fef57af0a9600b8",
+    "checked_at": "2026-12-03",
+    "bytes": 15014,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium08.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium08.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/08.jpg",
+    "sha256": "de260b602ba5632ad90506408927ba968222008a0864e8dcfd275cb6253363b8",
+    "checked_at": "2026-12-03",
+    "bytes": 28932,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium09.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium09.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/09.jpg",
+    "sha256": "0d16e4f72bd6aef307bd3a270289d0c85df1a19c5366ff0726de6ef41967758e",
+    "checked_at": "2026-12-03",
+    "bytes": 19920,
+    "alt": ""
+  },
+  {
+    "url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium10.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/dryers/md10373833/gallery/medium10.jpg",
+    "file": "models/lg/laundry/shared/references/commerce-r3/RG20GN/10.jpg",
+    "sha256": "b58a98ca52a9f2c3c8ea05c6e82294b551725c15de5213c46f015f5241f8918e",
+    "checked_at": "2026-12-03",
+    "bytes": 18312,
+    "alt": ""
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "remote_base": "4d9674378238b3c756bd0044b2febe7333e5a659",
+  "staged_paths": 487,
+  "other_tracked_paths_preserved": 5152,
+  "models_and_rules_from_r5": true,
+  "tests_passed": 60,
+  "operational_deployment": false,
+  "merge_performed": false
+}

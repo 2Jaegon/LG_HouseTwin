@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {
+      "id": "guide",
+      "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+      "resolved_url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+      "file": "models/lg/laundry/shared/references/stacking-r5/guide.html",
+      "sha256": "f2535e95671bd514f64e34a7bba2bd7253e6464fa9943e3c934340800a70d8a0",
+      "checked_at": "2026-12-04",
+      "locator": "전용 스태킹 키트 / 블루투스 연결 불가 / 범용 스태킹 키트 제외 / 원바디 유형",
+      "exact_tokens_verified": {
+        "FX25ESC": true,
+        "RD22ESE": true,
+        "F22": true
+      },
+      "scope": "stacking evidence only; sales state not normalized or refreshed"
+    },
+    {
+      "id": "KX25GA20ENR",
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+      "file": "models/lg/laundry/shared/references/stacking-r5/KX25GA20ENR.html",
+      "sha256": "4cfdefdd8bc25c4ae420fc47e4bd76825743e72bd612f9bcb5b5fd6c35001abf",
+      "checked_at": "2026-12-04",
+      "locator": "구성품",
+      "exact_tokens_verified": {
+        "FX25GAR": true,
+        "RD20ENER": true,
+        "WMKITG": true
+      },
+      "scope": "stacking evidence only; sales state not normalized or refreshed"
+    },
+    {
+      "id": "KX25EA20ENR",
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ea20enr",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ea20enr",
+      "file": "models/lg/laundry/shared/references/stacking-r5/KX25EA20ENR.html",
+      "sha256": "1d72356683586c9211e0db04383a83cdec8acc762e8c2f5ef0eb033b8de5f498",
+      "checked_at": "2026-12-04",
+      "locator": "구성품",
+      "exact_tokens_verified": {
+        "FX25EAR": true,
+        "RD20ENER": true,
+        "WMKITE": true
+      },
+      "scope": "stacking evidence only; sales state not normalized or refreshed"
+    },
+    {
+      "id": "KG24E-20G",
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "file": "models/lg/laundry/shared/references/stacking-r5/KG24E-20G.html",
+      "sha256": "9fa494ac76e8a3cbbcd767309a0479126f5bd21f8fd831258342d6b757cf2cb3",
+      "checked_at": "2026-12-04",
+      "locator": "구성품",
+      "exact_tokens_verified": {
+        "FG24EN": true,
+        "RG20GN": true,
+        "WMKITE1": true
+      },
+      "scope": "stacking evidence only; sales state not normalized or refreshed"
+    }
+  ],
+  "new_pairs_added": 0,
+  "commerce_registry_changed": false
+}

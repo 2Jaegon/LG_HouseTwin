@@ -1,0 +1,67 @@
+test_component_prices_never_add_to_set (test_commerce.CommerceTests.test_component_prices_never_add_to_set) ... ok
+test_every_non_order_state_blocks_cta (test_commerce.CommerceTests.test_every_non_order_state_blocks_cta) ... ok
+test_info_only_sku_not_in_solo_purchase (test_commerce.CommerceTests.test_info_only_sku_not_in_solo_purchase) ... ok
+test_no_external_or_unproven_buy_link (test_commerce.CommerceTests.test_no_external_or_unproven_buy_link) ... ok
+test_prepare_does_not_relabel_old_evidence_as_fresh (test_commerce.CommerceTests.test_prepare_does_not_relabel_old_evidence_as_fresh) ... ok
+test_set_one_item_without_component_price_double_count (test_commerce.CommerceTests.test_set_one_item_without_component_price_double_count) ... ok
+test_stale_evidence_hides_buy_links (test_commerce.CommerceTests.test_stale_evidence_hides_buy_links) ... ok
+test_validation_combo_compatibility_survives_alert_and_discontinued_kit (test_commerce.CommerceTests.test_validation_combo_compatibility_survives_alert_and_discontinued_kit) ... ok
+test_wrong_kit_and_unstack_clear_set_purchase_without_physical_rejection (test_commerce.CommerceTests.test_wrong_kit_and_unstack_clear_set_purchase_without_physical_rejection) ... ok
+test_offer_swap_persistence_and_component_catalog_scope (test_commerce_service.CommerceServiceTests.test_offer_swap_persistence_and_component_catalog_scope) ... ok
+test_actual_clear_and_obstructed_functional_sweep (test_field_installation.FieldTests.test_actual_clear_and_obstructed_functional_sweep) ... ok
+test_all_rows_expose_reasons_points_evidence_and_prerequisites (test_field_installation.FieldTests.test_all_rows_expose_reasons_points_evidence_and_prerequisites) ... ok
+test_connection_coordinates_require_a_common_frame (test_field_installation.FieldTests.test_connection_coordinates_require_a_common_frame) ... ok
+test_connection_type_cannot_be_reused_for_another_service (test_field_installation.FieldTests.test_connection_type_cannot_be_reused_for_another_service) ... ok
+test_delivery_and_assembly_are_separate (test_field_installation.FieldTests.test_delivery_and_assembly_are_separate) ... ok
+test_drain_height_boundary (test_field_installation.FieldTests.test_drain_height_boundary) ... ok
+test_drain_height_wrong_reference_is_unknown (test_field_installation.FieldTests.test_drain_height_wrong_reference_is_unknown) ... ok
+test_dryer_models_do_not_share_unconfirmed_stacked_modes (test_field_installation.FieldTests.test_dryer_models_do_not_share_unconfirmed_stacked_modes) ... ok
+test_electrical_scan_cannot_become_verified (test_field_installation.FieldTests.test_electrical_scan_cannot_become_verified) ... ok
+test_feasible_authorized_work_is_conditional_not_pass (test_field_installation.FieldTests.test_feasible_authorized_work_is_conditional_not_pass) ... ok
+test_floor_survey_cannot_follow_product_after_move (test_field_installation.FieldTests.test_floor_survey_cannot_follow_product_after_move) ... ok
+test_group_work_plan_requires_all_affected_models (test_field_installation.FieldTests.test_group_work_plan_requires_all_affected_models) ... ok
+test_height_and_circuit_observations_expire_after_move (test_field_installation.FieldTests.test_height_and_circuit_observations_expire_after_move) ... ok
+test_hose_plug_clearance_needs_a_real_observation (test_field_installation.FieldTests.test_hose_plug_clearance_needs_a_real_observation) ... ok
+test_movement_invalidates_verified_route (test_field_installation.FieldTests.test_movement_invalidates_verified_route) ... ok
+test_outlet_violation_and_shared_circuit_are_distinct (test_field_installation.FieldTests.test_outlet_violation_and_shared_circuit_are_distinct) ... ok
+test_parallel_height_uses_each_unit_adjustment_and_upper_clearance (test_field_installation.FieldTests.test_parallel_height_uses_each_unit_adjustment_and_upper_clearance) ... ok
+test_permission_alone_does_not_resolve_floor_failure (test_field_installation.FieldTests.test_permission_alone_does_not_resolve_floor_failure) ... ok
+test_pin_alone_does_not_pass_and_water_drain_are_separate (test_field_installation.FieldTests.test_pin_alone_does_not_pass_and_water_drain_are_separate) ... ok
+test_polyline_not_endpoint_distance (test_field_installation.FieldTests.test_polyline_not_endpoint_distance) ... ok
+test_preview_door_motion_is_never_functional_inspection (test_field_installation.FieldTests.test_preview_door_motion_is_never_functional_inspection) ... ok
+test_scan_cannot_verify_floor_support (test_field_installation.FieldTests.test_scan_cannot_verify_floor_support) ... ok
+test_scan_cannot_verify_hidden_pipes (test_field_installation.FieldTests.test_scan_cannot_verify_hidden_pipes) ... ok
+test_stack_sum_remains_lower_bound_after_raise (test_field_installation.FieldTests.test_stack_sum_remains_lower_bound_after_raise) ... ok
+test_top_clearance_after_base_adjustment (test_field_installation.FieldTests.test_top_clearance_after_base_adjustment) ... ok
+test_unknown_manufacturer_hose_total_stays_unknown (test_field_installation.FieldTests.test_unknown_manufacturer_hose_total_stays_unknown) ... ok
+test_wash_tower_is_one_body_without_inferred_unit_kit (test_field_installation.FieldTests.test_wash_tower_is_one_body_without_inferred_unit_kit) ... ok
+test_work_plan_action_must_match_failed_item (test_field_installation.FieldTests.test_work_plan_action_must_match_failed_item) ... ok
+test_older_saved_results_are_recomputed_without_a_write (test_field_service.ServiceFieldTests.test_older_saved_results_are_recomputed_without_a_write) ... ok
+test_site_evidence_and_work_permission_survive_reload_and_move_rechecks (test_field_service.ServiceFieldTests.test_site_evidence_and_work_permission_survive_reload_and_move_rechecks) ... ok
+test_dryer_drain_modes (test_installation.Tests.test_dryer_drain_modes) ... ok
+test_estimated_services_never_pass (test_installation.Tests.test_estimated_services_never_pass) ... ok
+test_estimated_undersize_is_not_official_violation (test_installation.Tests.test_estimated_undersize_is_not_official_violation) ... ok
+test_mid_sweep_unknown (test_installation.Tests.test_mid_sweep_unknown) ... ok
+test_model_manual_clearance_boundary (test_installation.Tests.test_model_manual_clearance_boundary) ... ok
+test_no_mount_no_install_height (test_installation.Tests.test_no_mount_no_install_height) ... ok
+test_pair_not_single_kit (test_installation.Tests.test_pair_not_single_kit) ... ok
+test_pins_not_connection (test_installation.Tests.test_pins_not_connection) ... ok
+test_unconfirmed_excluded_bluetooth (test_installation.Tests.test_unconfirmed_excluded_bluetooth) ... ok
+test_width_boundary (test_installation.Tests.test_width_boundary) ... ok
+test_wrong_kit_is_unknown_not_impossible (test_installation.Tests.test_wrong_kit_is_unknown_not_impossible) ... ok
+test_group_roundtrip_and_sku_kit (test_service.ServiceTests.test_group_roundtrip_and_sku_kit) ... ok
+test_choice_filters_same_kind_and_retains_pair_specific_facts (test_stacking.StackingTests.test_choice_filters_same_kind_and_retains_pair_specific_facts) ... ok
+test_official_exclusion_is_incompatible (test_stacking.StackingTests.test_official_exclusion_is_incompatible) ... ok
+test_pair_changes_required_kit_for_same_dryer (test_stacking.StackingTests.test_pair_changes_required_kit_for_same_dryer) ... ok
+test_roles_and_one_body_never_become_reversed_stacks (test_stacking.StackingTests.test_roles_and_one_body_never_become_reversed_stacks) ... ok
+test_unknown_pair_is_not_reported_incompatible_or_placeable (test_stacking.StackingTests.test_unknown_pair_is_not_reported_incompatible_or_placeable) ... ok
+test_unsupported_bluetooth_does_not_remove_physical_compatibility (test_stacking.StackingTests.test_unsupported_bluetooth_does_not_remove_physical_compatibility) ... ok
+test_dryer_selection_orders_roles_and_persists_without_changing_skus (test_stacking_service.StackingServiceTests.test_dryer_selection_orders_roles_and_persists_without_changing_skus) ... ok
+test_unconfirmed_new_stack_is_blocked_but_parallel_is_available (test_stacking_service.StackingServiceTests.test_unconfirmed_new_stack_is_blocked_but_parallel_is_available) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 15.917s
+
+OK
+{"passed": true, "delivered_r2_plus_r3_delta_extracted": true, "all_15_glb_hashes_match_worktree": true, "delivered_applier_used": true, "target_only_catalog_merge": true, "rollback_restored": true, "input_archives_read_only": true, "base_archive_sha256": "ae492bbcd9fad7955e04a41d90784fd769e8550cfce276ed20e574f2ead66a89", "delta_archive_sha256_tested": "a7441fa1016a5d47890f2707056da778938c2f7381f59ae02c1d79792a322fba"}
+{"passed": true, "relocated_apply": true, "target_skus_only": true, "unrelated_catalog_keys_retained": 22, "rollback_restored_code": true, "rollback_restored_index_semantics": true}

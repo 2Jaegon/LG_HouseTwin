@@ -1,0 +1,23 @@
+{
+  "base_r2_commit": "1839311",
+  "requires_r2_web_and_source_packages": true,
+  "delta_only": true,
+  "archives": [
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-20261203-r3\\HouseTwin-LG-laundry-commerce-web-delta-r3-20261203.zip",
+      "bytes": 24468580,
+      "sha256": "a7441fa1016a5d47890f2707056da778938c2f7381f59ae02c1d79792a322fba",
+      "file_count": 125,
+      "zip_crc_verified": true,
+      "all_manifest_hashes_verified": true
+    },
+    {
+      "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-20261203-r3\\HouseTwin-LG-laundry-commerce-source-delta-r3-20261203.zip",
+      "bytes": 19055813,
+      "sha256": "013b7598edf2be5d2273ec32e46dcec3f8b193e9c0a7d8694541190d146385f6",
+      "file_count": 29,
+      "zip_crc_verified": true,
+      "all_manifest_hashes_verified": true
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "group": "LW-FX25",
+    "blend_reopened": true,
+    "meshes": 159,
+    "native_fusion_parts": 159
+  },
+  {
+    "group": "LD-RD20ENER-824",
+    "blend_reopened": true,
+    "meshes": 53,
+    "native_fusion_parts": 53
+  },
+  {
+    "sku": "FX25GAR",
+    "kind": "closed",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [],
+    "bytes": 3329776
+  },
+  {
+    "sku": "FX25GAR",
+    "kind": "interactive",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [
+      "DoorOpen"
+    ],
+    "bytes": 3330852
+  },
+  {
+    "sku": "FX25GAR",
+    "kind": "open",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [],
+    "bytes": 3329832
+  },
+  {
+    "sku": "FX25EAR",
+    "kind": "closed",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [],
+    "bytes": 3329772
+  },
+  {
+    "sku": "FX25EAR",
+    "kind": "interactive",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [
+      "DoorOpen"
+    ],
+    "bytes": 3330848
+  },
+  {
+    "sku": "FX25EAR",
+    "kind": "open",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [],
+    "bytes": 3329828
+  },
+  {
+    "sku": "RD20ENER",
+    "kind": "closed",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [],
+    "bytes": 2498056
+  },
+  {
+    "sku": "RD20ENER",
+    "kind": "interactive",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [
+      "DoorOpen"
+    ],
+    "bytes": 2499132
+  },
+  {
+    "sku": "RD20ENER",
+    "kind": "open",
+    "embedded_texture": true,
+    "door_node": true,
+    "animation_clips": [],
+    "bytes": 2498112
+  }
+]

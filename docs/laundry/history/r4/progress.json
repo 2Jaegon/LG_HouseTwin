@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-04",
+  "revision": "installation-r4",
+  "branch": "laundry/phase1-20261203",
+  "status": "installation_code_and_isolated_editor_verified_field_pending",
+  "unit_visualization_skus": 5,
+  "unique_geometry_groups": 4,
+  "r2_appearance_approved_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "r2_appearance_scores": [
+    {
+      "sku": "FX25GAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "FX25EAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "RD20ENER",
+      "closed": 90.0,
+      "open": 90.0
+    }
+  ],
+  "new_component_skus": [
+    "FG24EN",
+    "RG20GN"
+  ],
+  "new_derived_geometry_groups": 2,
+  "new_geometry_from_scratch": 0,
+  "new_component_appearance_approved": false,
+  "official_initial_pairs": 5,
+  "official_guide_example_pairs": 1,
+  "actual_editor_verified_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "last_completed_editor_sku": "RD20ENER.AKOR",
+  "last_completed_stage": "R4 four result groups, provenance/work input, actual routes, movement invalidation, older project read, dual doors, persistence, layout transitions and GLB preservation",
+  "file_generation_complete": true,
+  "isolated_development_application_verified": true,
+  "field_installation_verified": false,
+  "exact_mechanical_motion_verified": false,
+  "exact_kit_assembly_dimensions_verified": false,
+  "hownee_ui_verified": false,
+  "model_and_code_checkpoint_commit": "a95b3be0a0bbcccf330e31221559a06fac4b1500",
+  "base_r2_commit": "1839311",
+  "production_deployed": false,
+  "merged": false,
+  "pushed": false,
+  "actual_purchase_performed": false,
+  "original_app_changed": false,
+  "unverified": [
+    "manufacturer total hose extension limits",
+    "exact kit transform/installed height/front alignment",
+    "actual mechanical pivots/full swept envelope",
+    "real site electrical/floor support/hidden pipes/wall fixing/access/assembly workspace",
+    "exact WashTower SKU profile and actual editor model",
+    "FG24EN/RG20GN >=90 appearance review",
+    "actual Hownee conversation UI",
+    "fresh official shop status before purchase demonstration"
+  ],
+  "next": "docs/laundry/NEXT.md",
+  "r2_packages": "docs/laundry/packages.json",
+  "r3_delta_packages": "docs/laundry/packages-commerce.json",
+  "new_unit_skus": 0,
+  "new_geometry_groups": 0,
+  "new_glbs": 0,
+  "manual_profiles_verified": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "actual_editor_current_revision_skus": [
+    "FX25GAR",
+    "RD20ENER"
+  ],
+  "code_test_count": 52,
+  "new_appearance_accuracy_reviewed": false,
+  "wash_tower_exact_sku_registered": false,
+  "wash_tower_scope": "one-body type logic and unknown SKU tests only",
+  "hownee_adapter_result_verified": true,
+  "sales_researched_in_r4": false,
+  "sales_registry_last_checked": "2026-12-03",
+  "commerce_ctas_expire_on_other_korea_date": true,
+  "r4_delta_package_receipt": "docs/laundry/installation-r4/packages.json"
+}

@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-03",
+  "revision": "r3-commerce",
+  "branch": "laundry/phase1-20261203",
+  "status": "commerce_split_and_actual_editor_verified_installation_pending",
+  "unit_visualization_skus": 5,
+  "unique_geometry_groups": 4,
+  "r2_appearance_approved_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER"
+  ],
+  "r2_appearance_scores": [
+    {
+      "sku": "FX25GAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "FX25EAR",
+      "closed": 90.0,
+      "open": 90.0
+    },
+    {
+      "sku": "RD20ENER",
+      "closed": 90.0,
+      "open": 90.0
+    }
+  ],
+  "new_component_skus": [
+    "FG24EN",
+    "RG20GN"
+  ],
+  "new_derived_geometry_groups": 2,
+  "new_geometry_from_scratch": 0,
+  "new_component_appearance_approved": false,
+  "official_initial_pairs": 5,
+  "official_guide_example_pairs": 1,
+  "actual_editor_verified_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "last_completed_editor_sku": "RG20GN.AKOR",
+  "last_completed_stage": "KX no set CTA; KG one set CTA and one purchase item; RG component-only; unknown installation; persisted components/kit/door; full R2 regression",
+  "file_generation_complete": true,
+  "isolated_development_application_verified": true,
+  "field_installation_verified": false,
+  "exact_mechanical_motion_verified": false,
+  "exact_kit_assembly_dimensions_verified": false,
+  "hownee_ui_verified": false,
+  "model_and_code_checkpoint_commit": "940a70b83879c04053f9e93fa1165e436c2dbbd2",
+  "base_r2_commit": "1839311",
+  "production_deployed": false,
+  "merged": false,
+  "pushed": false,
+  "actual_purchase_performed": false,
+  "original_app_changed": false,
+  "unverified": [
+    "new FG24EN/RG20GN full >=90 appearance review",
+    "exact kit transforms/installed height/front alignment",
+    "actual pivot/max angle/handle projection/swept envelope",
+    "site route/utilities/clearances/floor/support/wall fixing/service access",
+    "actual Hownee conversation UI"
+  ],
+  "next": "docs/laundry/NEXT.md",
+  "r2_packages": "docs/laundry/packages.json",
+  "r3_delta_packages": "docs/laundry/packages-commerce.json",
+  "scope": "R2 appearance approval and R3 commerce demo are separate; file generation/editor QA/site installation have separate completion flags",
+  "purchase_states": {
+    "KX25GA20ENR": {
+      "state": "sale_alert",
+      "full_sales_code": "KX25GA20ENR.AKOR2",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/kx25ga20enr",
+      "checked_at": "2026-12-03"
+    },
+    "KG24E-20G": {
+      "state": "orderable",
+      "full_sales_code": "KG24E-20G.AKOR2",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/kg24e-20g",
+      "checked_at": "2026-12-03"
+    },
+    "WMKITG": {
+      "state": "discontinued",
+      "full_sales_code": "WMKITG.AKOR",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkitg",
+      "checked_at": "2026-12-03"
+    },
+    "WMKITE1": {
+      "state": "discontinued",
+      "full_sales_code": "WMKITE1.AKOR",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite1",
+      "checked_at": "2026-12-03"
+    },
+    "FX25GAR": {
+      "state": "orderable",
+      "full_sales_code": "FX25GAR.AKOR2",
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fx25gar-akor2",
+      "checked_at": "2026-12-03"
+    },
+    "FX25EAR": {
+      "state": "orderable",
+      "full_sales_code": "FX25EAR.AKOR2",
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fx25ear-akor2",
+      "checked_at": "2026-12-03"
+    },
+    "WMKITE": {
+      "state": "discontinued",
+      "full_sales_code": "WMKITE.AKOR",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wmkite",
+      "checked_at": "2026-12-03"
+    },
+    "RD20ENER": {
+      "state": "orderable",
+      "full_sales_code": "RD20ENER.AKOR",
+      "official_url": "https://www.lge.co.kr/product/dryers/rd20ener",
+      "checked_at": "2026-12-03"
+    },
+    "FG24EN": {
+      "state": "orderable",
+      "full_sales_code": "FG24EN.AKOR2",
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+      "checked_at": "2026-12-03"
+    },
+    "RG20GN": {
+      "state": "information_only",
+      "full_sales_code": "RG20GN.AKOR",
+      "official_url": "https://www.lge.co.kr/product/dryers/rg20gn",
+      "checked_at": "2026-12-03"
+    }
+  },
+  "qa_receipts": [
+    "docs/laundry/web-qa/commerce-results.json",
+    "docs/laundry/commerce-asset-verification.json",
+    "docs/laundry/native-verification-commerce.json",
+    "docs/laundry/appearance-r2-installation-freeze.json"
+  ]
+}

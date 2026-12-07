@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "code_test_count": 52,
+  "new_field_rule_tests": 28,
+  "field_service_tests": 2,
+  "legacy_installation_tests": 11,
+  "commerce_tests": 9,
+  "existing_service_tests": 2,
+  "tests_command": "Python with existing development dependencies: -X utf8 -m unittest discover -s tools/laundry -p test_*.py -v",
+  "scope": "synthetic inputs only; code behavior, not actual site or new appearance approval",
+  "checks": {
+    "separate_polyline_connections": true,
+    "drain_height_499_9_500_500_1": true,
+    "wrong_height_datum_unknown": true,
+    "missing_coordinate_frame_unknown": true,
+    "movement_and_adjustment_invalidate_evidence": true,
+    "parallel_unit_specific_top_clearances": true,
+    "scan_cannot_confirm_hidden_conditions": true,
+    "permission_and_action_scoped_plan_do_not_complete_work": true,
+    "preview_door_does_not_pass_real_sweep": true,
+    "old_saved_result_recomputed_without_write": true,
+    "hownee_purchase_adapters_same_result": true,
+    "commerce_and_physical_compatibility_separate": true,
+    "relocated_apply_rollback": true,
+    "unrelated_catalog_keys_preserved": 22,
+    "group_work_plan_scoped_to_all_models": true
+  },
+  "field_installation_approval": false,
+  "appearance_accuracy_tested": false
+}

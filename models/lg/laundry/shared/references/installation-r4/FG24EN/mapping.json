@@ -1,0 +1,32 @@
+{
+  "sku": "FG24EN",
+  "full_sales_code": "FG24EN.AKOR2",
+  "product": {
+    "url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+    "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg24en-akor2",
+    "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/product.html",
+    "sha256": "a18124abab61198c2c3c1da4e284b13ad6e0739f4b4d7ec638ce6cc00eadab2d",
+    "checked_at": "2026-12-04",
+    "bytes": 874195
+  },
+  "official_body_codes": [
+    "F8Q6CNVKG.AKOR"
+  ],
+  "mapped_support": {
+    "url": "https://www.lge.co.kr/support/product-F8Q6CNVKG",
+    "resolved_url": "https://www.lge.co.kr/support/product-F8Q6CNVKG",
+    "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/mapped-support.html",
+    "sha256": "80d7733540c1b67b9f4e71c76c52f4cab2e3a3db9c988ff4409cc073707af097",
+    "checked_at": "2026-12-04",
+    "bytes": 338380
+  },
+  "mapped_link_verified": true,
+  "manual": {
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+    "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HePzePoyaPhap1gGHrQKw",
+    "file": "models/lg/laundry/shared/references/installation-r4/FG24EN/manual-0.pdf",
+    "sha256": "0a8d358e59cd067e60e83365dd8f4f92ee9435193bf92ee320f3f14b2194faab",
+    "checked_at": "2026-12-04",
+    "bytes": 5953331
+  }
+}

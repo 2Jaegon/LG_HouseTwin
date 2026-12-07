@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "group": "LW-FG24EN",
+      "format": "f3d",
+      "reopened": true,
+      "body_count": 62,
+      "size_mm": [
+        700.239,
+        830.0,
+        990.0
+      ],
+      "parameter_edit_restore": true,
+      "parameter_drives_solids": false
+    },
+    {
+      "group": "LW-FG24EN",
+      "format": "step",
+      "reopened": true,
+      "body_count": 62,
+      "size_mm": [
+        700.239,
+        830.0,
+        990.0
+      ],
+      "parameter_edit_restore": false,
+      "parameter_drives_solids": false
+    },
+    {
+      "group": "LD-RG20GN-820",
+      "format": "f3d",
+      "reopened": true,
+      "body_count": 50,
+      "size_mm": [
+        700.0,
+        820.0,
+        990.0
+      ],
+      "parameter_edit_restore": true,
+      "parameter_drives_solids": false
+    },
+    {
+      "group": "LD-RG20GN-820",
+      "format": "step",
+      "reopened": true,
+      "body_count": 50,
+      "size_mm": [
+        700.0,
+        820.0,
+        990.0
+      ],
+      "parameter_edit_restore": false,
+      "parameter_drives_solids": false
+    }
+  ],
+  "pipeline_tolerance_mm": 1,
+  "manufacturer_tolerance": false
+}

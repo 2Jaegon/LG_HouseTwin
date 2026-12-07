@@ -1,0 +1,50 @@
+[
+  {
+    "lower_sku": "F22TEST",
+    "upper_sku": "RD20ENER",
+    "status": "incompatible",
+    "label": "위아래 배치 불가",
+    "physical_compatibility": false,
+    "reason": "공식 제외 조건에 해당",
+    "required_kit": null,
+    "kit_status": "not_applicable",
+    "bluetooth": "unverified",
+    "method": null,
+    "source": {
+      "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+      "checked_at": "2026-12-03",
+      "file": "models/lg/laundry/shared/references/installation-guide.html",
+      "locator": "직렬 설치 가능한 세탁기 생산 연도 / F22** 제외",
+      "unit": null,
+      "datum": null
+    },
+    "preview_available": false,
+    "assembly_preview_only": true,
+    "field_installation_approval": false,
+    "kit_procurement_confirmed_by_compatibility": false
+  },
+  {
+    "lower_sku": "FX25ESC",
+    "upper_sku": "RD22ESE",
+    "status": "confirmed",
+    "label": "조합상 가능",
+    "physical_compatibility": true,
+    "reason": "공식 세트의 문서상 키트. 다른 키트의 물리적 불가를 의미하지 않음",
+    "required_kit": null,
+    "kit_status": "missing",
+    "bluetooth": "unsupported",
+    "method": "dedicated_kit",
+    "source": {
+      "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+      "checked_at": "2026-12-03",
+      "file": "models/lg/laundry/shared/references/installation-guide.html",
+      "locator": "전용 스태킹 키트 / 조합 2) / FX25ESC + RD22ESE 예시",
+      "unit": null,
+      "datum": null
+    },
+    "preview_available": false,
+    "assembly_preview_only": true,
+    "field_installation_approval": false,
+    "kit_procurement_confirmed_by_compatibility": false
+  }
+]

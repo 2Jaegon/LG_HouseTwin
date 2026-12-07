@@ -1,0 +1,2966 @@
+[
+  {
+    "kind": "washer",
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b27\\freestanding\\FX25\\blender\\FX25.blend",
+    "objects": [
+      {
+        "name": "control_dial",
+        "type": "MESH",
+        "dimensions": [
+          0.06799988448619843,
+          0.004500001668930054,
+          0.06799989938735962
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "glass"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_0",
+        "type": "MESH",
+        "dimensions": [
+          0.0029999911785125732,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_1",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_2",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_3",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_4",
+        "type": "MESH",
+        "dimensions": [
+          0.0029999911785125732,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_5",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_6",
+        "type": "MESH",
+        "dimensions": [
+          0.0029999911785125732,
+          3.001093864440918e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "detergent_drawer",
+        "type": "MESH",
+        "dimensions": [
+          0.14000000059604645,
+          0.0007000267505645752,
+          0.06599998474121094
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "finish"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_bottom",
+        "type": "MESH",
+        "dimensions": [
+          0.14000000059604645,
+          9.998679161071777e-05,
+          0.0006499886512756348
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_left",
+        "type": "MESH",
+        "dimensions": [
+          0.0006499886512756348,
+          9.998679161071777e-05,
+          0.06599998474121094
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_right",
+        "type": "MESH",
+        "dimensions": [
+          0.0006499886512756348,
+          9.998679161071777e-05,
+          0.06599998474121094
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_top",
+        "type": "MESH",
+        "dimensions": [
+          0.14000000059604645,
+          9.998679161071777e-05,
+          0.0006500482559204102
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "display_control",
+        "type": "MESH",
+        "dimensions": [
+          0.1499999463558197,
+          0.0020000040531158447,
+          0.03600001335144043
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "glass"
+        ]
+      },
+      {
+        "name": "display_door_glass",
+        "type": "MESH",
+        "dimensions": [
+          0.47199976444244385,
+          0.0020000040531158447,
+          0.47199997305870056
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "door_glass"
+        ]
+      },
+      {
+        "name": "door_shell",
+        "type": "MESH",
+        "dimensions": [
+          0.7000000476837158,
+          0.7800000309944153,
+          0.9739996790885925
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_metal"
+        ]
+      },
+      {
+        "name": "drawer_handle",
+        "type": "MESH",
+        "dimensions": [
+          0.11600001156330109,
+          0.0020000040531158447,
+          0.009999990463256836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "handle_shade"
+        ]
+      },
+      {
+        "name": "finish_front_panel",
+        "type": "MESH",
+        "dimensions": [
+          0.6960000395774841,
+          0.000299990177154541,
+          0.9700002074241638
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "finish"
+        ]
+      },
+      {
+        "name": "inner_drum_disc",
+        "type": "MESH",
+        "dimensions": [
+          0.43599849939346313,
+          0.0001500248908996582,
+          0.435998797416687
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "chrome"
+        ]
+      },
+      {
+        "name": "LevelFoot_-305_-310",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02400001883506775,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LevelFoot_-305_350",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02399998903274536,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LevelFoot_305_-310",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02400001883506775,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LevelFoot_305_350",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02399998903274536,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LowerServiceTabEstimate",
+        "type": "MESH",
+        "dimensions": [
+          0.015000000596046448,
+          2.9981136322021484e-05,
+          0.0029999911785125732
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "service_tab"
+        ]
+      },
+      {
+        "name": "service_hatch",
+        "type": "MESH",
+        "dimensions": [
+          0.13699999451637268,
+          0.0006000101566314697,
+          0.10700000822544098
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "finish"
+        ]
+      },
+      {
+        "name": "service_hatch_seam_bottom",
+        "type": "MESH",
+        "dimensions": [
+          0.13699999451637268,
+          9.998679161071777e-05,
+          0.0006500035524368286
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "service_hatch_seam_left",
+        "type": "MESH",
+        "dimensions": [
+          0.0006499886512756348,
+          9.998679161071777e-05,
+          0.10700000822544098
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "service_hatch_seam_right",
+        "type": "MESH",
+        "dimensions": [
+          0.0006499886512756348,
+          9.998679161071777e-05,
+          0.10700000822544098
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "service_hatch_seam_top",
+        "type": "MESH",
+        "dimensions": [
+          0.13699999451637268,
+          9.998679161071777e-05,
+          0.0006499886512756348
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788216531276703,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788221653550863,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194560296833515,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919270873069763,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986136764287949,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.01464477926492691,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644777402281761,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986131176352501,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374348938465118,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_145_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919276461005211,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194560296833515,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788221653550863,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788216531276703,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919276461005211,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374348938465118,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986131176352501,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644777402281761,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.01464477926492691,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986136764287949,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_0_850_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919270873069763,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882239818573,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882537841796875,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0031945407390594482,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374341487884521,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_145_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0031945407390594482,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882537841796875,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882239818573,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374341487884521,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_-1_1_850_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788216531276703,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788221653550863,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194560296833515,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919270873069763,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986136764287949,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.01464477926492691,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644777402281761,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986131176352501,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374348938465118,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_145_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919276461005211,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194560296833515,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788221653550863,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.006788216531276703,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919276461005211,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374348938465118,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986131176352501,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644777402281761,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.01464477926492691,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986136764287949,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_0_850_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919270873069763,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882239818573,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882537841796875,
+          0.013986140489578247
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0031945407390594482,
+          0.014644771814346313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374341487884521,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194555640220642
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.006788216531276703
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.00991927832365036
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_145_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374356389045715
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0031945407390594482,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882537841796875,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_10",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0067882239818573,
+          0.01398611068725586
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_11",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.003194555640220642,
+          0.014644742012023926
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_3",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374356389045715,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_4",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_5",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_6",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.014644771814346313,
+          0.003194570541381836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_7",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.013986140489578247,
+          0.0067882537841796875
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_8",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.012374341487884521,
+          0.009919226169586182
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelArcEstimate_1_1_850_9",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.009919285774230957,
+          0.012374401092529297
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_-1_0_-1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999996542930603,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_-1_0_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999996542930603,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_-1_1_-1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999922037124634,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_-1_1_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999773025512695,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_1_0_-1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999996542930603,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_1_0_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999996542930603,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_1_1_-1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999922037124634,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SideChannelLineEstimate_1_1_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999773025512695,
+          0.7050000429153442
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "trim_door_ring",
+        "type": "MESH",
+        "dimensions": [
+          0.5900019407272339,
+          0.04800000786781311,
+          0.590002179145813
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "dryer",
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261124-b26-r1\\freestanding\\RD20\\blender\\RD20.blend",
+    "objects": [
+      {
+        "name": "control_dial",
+        "type": "MESH",
+        "dimensions": [
+          0.06799988448619843,
+          0.00446745753288269,
+          0.06799989938735962
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "glass"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_0",
+        "type": "MESH",
+        "dimensions": [
+          0.0029999911785125732,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_1",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_2",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_3",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_4",
+        "type": "MESH",
+        "dimensions": [
+          0.0029999911785125732,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_5",
+        "type": "MESH",
+        "dimensions": [
+          0.003000006079673767,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "ControlMarkEstimate_6",
+        "type": "MESH",
+        "dimensions": [
+          0.0029999911785125732,
+          2.9981136322021484e-05,
+          0.001999974250793457
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "control_hint"
+        ]
+      },
+      {
+        "name": "detergent_drawer",
+        "type": "MESH",
+        "dimensions": [
+          0.14000000059604645,
+          0.000694960355758667,
+          0.06599998474121094
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "finish"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_bottom",
+        "type": "MESH",
+        "dimensions": [
+          0.14000000059604645,
+          0.00010001659393310547,
+          0.0006499886512756348
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_left",
+        "type": "MESH",
+        "dimensions": [
+          0.0006499886512756348,
+          0.00010001659393310547,
+          0.06599998474121094
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_right",
+        "type": "MESH",
+        "dimensions": [
+          0.0006499886512756348,
+          0.00010001659393310547,
+          0.06599998474121094
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "detergent_drawer_seam_top",
+        "type": "MESH",
+        "dimensions": [
+          0.14000000059604645,
+          0.00010001659393310547,
+          0.0006500482559204102
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "panel_seam"
+        ]
+      },
+      {
+        "name": "display_control",
+        "type": "MESH",
+        "dimensions": [
+          0.1499999463558197,
+          0.0019855499267578125,
+          0.03600001335144043
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "glass"
+        ]
+      },
+      {
+        "name": "display_door_glass",
+        "type": "MESH",
+        "dimensions": [
+          0.47199976444244385,
+          0.0019855499267578125,
+          0.47199997305870056
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "door_glass"
+        ]
+      },
+      {
+        "name": "door_shell",
+        "type": "MESH",
+        "dimensions": [
+          0.7000000476837158,
+          0.7743614912033081,
+          0.9739996790885925
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_metal"
+        ]
+      },
+      {
+        "name": "drawer_handle",
+        "type": "MESH",
+        "dimensions": [
+          0.11600001156330109,
+          0.001985520124435425,
+          0.009999990463256836
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "handle_shade"
+        ]
+      },
+      {
+        "name": "finish_front_panel",
+        "type": "MESH",
+        "dimensions": [
+          0.6960000395774841,
+          0.00029781460762023926,
+          0.9700002074241638
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "finish"
+        ]
+      },
+      {
+        "name": "inner_drum_disc",
+        "type": "MESH",
+        "dimensions": [
+          0.43599849939346313,
+          0.00014892220497131348,
+          0.435998797416687
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "chrome"
+        ]
+      },
+      {
+        "name": "LevelFoot_-305_-310",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02400001883506775,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LevelFoot_-305_350",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02399998903274536,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LevelFoot_305_-310",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02400001883506775,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "LevelFoot_305_350",
+        "type": "MESH",
+        "dimensions": [
+          0.02399998903274536,
+          0.02399998903274536,
+          0.020000001415610313
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "name": "SidePressLineEstimate_-1_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999996542930603,
+          0.6499999761581421
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SidePressLineEstimate_-1_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0013000071048736572,
+          0.6499999761581421
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SidePressLineEstimate_-1_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0013000071048736572,
+          0.6499999761581421
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SidePressLineEstimate_1_0",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0012999996542930603,
+          0.6499999761581421
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SidePressLineEstimate_1_1",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0013000071048736572,
+          0.6499999761581421
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "SidePressLineEstimate_1_2",
+        "type": "MESH",
+        "dimensions": [
+          5.9992074966430664e-05,
+          0.0013000071048736572,
+          0.6499999761581421
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "case_line"
+        ]
+      },
+      {
+        "name": "trim_door_ring",
+        "type": "MESH",
+        "dimensions": [
+          0.5900019407272339,
+          0.047653019428253174,
+          0.590002179145813
+        ],
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": null,
+        "materials": [
+          "trim"
+        ]
+      }
+    ]
+  }
+]

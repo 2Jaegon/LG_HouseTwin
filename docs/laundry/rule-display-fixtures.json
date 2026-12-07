@@ -1,0 +1,92 @@
+[
+  {
+    "name": "공식 F22 계열 제외 조건 표시용 합성 입력",
+    "result": {
+      "compatibility": {
+        "status": "incompatible",
+        "kit_status": "not_applicable",
+        "bluetooth": "unverified",
+        "recommended_kit": null,
+        "source": {
+          "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+          "checked_at": "2026-12-03",
+          "file": "models/lg/laundry/shared/references/installation-guide.html",
+          "locator": "직렬 설치 가능한 세탁기 생산 연도 / F22** 제외",
+          "unit": null,
+          "datum": null
+        },
+        "reason": "공식 제외 조건에 해당"
+      },
+      "site": {
+        "label": "확인 필요",
+        "checks": []
+      },
+      "motion": {
+        "reason": "규칙 표시 검수용. 해당 조합 형상을 배치한 검수가 아닙니다.",
+        "sampled_angles": 0,
+        "hits": [],
+        "simultaneous_swept_enclosures_overlap_preview": null
+      },
+      "statement": "규칙 표시 검수용 · 현장 설치 판정 아님"
+    }
+  },
+  {
+    "name": "공식 근거 없는 교차 조합",
+    "result": {
+      "compatibility": {
+        "status": "needs_confirmation",
+        "kit_status": "needs_confirmation",
+        "bluetooth": "unverified",
+        "recommended_kit": null,
+        "source": null,
+        "reason": "해당 세탁기 × 건조기 × 설치 방식의 공식 근거 없음"
+      },
+      "site": {
+        "label": "확인 필요",
+        "checks": []
+      },
+      "motion": {
+        "reason": "규칙 표시 검수용. 해당 조합 형상을 배치한 검수가 아닙니다.",
+        "sampled_angles": 0,
+        "hits": [],
+        "simultaneous_swept_enclosures_overlap_preview": null
+      },
+      "statement": "규칙 표시 검수용 · 현장 설치 판정 아님"
+    }
+  },
+  {
+    "name": "공식 가이드 블루투스 미지원 예시",
+    "result": {
+      "compatibility": {
+        "status": "confirmed",
+        "kit_status": "missing",
+        "bluetooth": "unsupported",
+        "recommended_kit": null,
+        "source": {
+          "url": "https://www.lge.co.kr/story/setup-guide/washer-installation-guide",
+          "checked_at": "2026-12-03",
+          "file": "models/lg/laundry/shared/references/installation-guide.html",
+          "locator": "전용 스태킹 키트 / 조합 2) / FX25ESC + RD22ESE 예시",
+          "unit": null,
+          "datum": null
+        },
+        "reason": "공식 세트의 문서상 키트. 다른 키트의 물리적 불가를 의미하지 않음",
+        "mounting": {
+          "offset_m": null,
+          "installed_height_mm": null
+        }
+      },
+      "site": {
+        "label": "확인 필요",
+        "checks": []
+      },
+      "motion": {
+        "reason": "규칙 표시 검수용. 해당 조합 형상을 배치한 검수가 아닙니다.",
+        "sampled_angles": 0,
+        "hits": [],
+        "simultaneous_swept_enclosures_overlap_preview": null
+      },
+      "statement": "규칙 표시 검수용 · 현장 설치 판정 아님"
+    }
+  }
+]
