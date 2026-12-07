@@ -1,0 +1,65 @@
+[
+  {
+    "group": "LW-F24-Traditional-830-r6",
+    "sku": "F24WDLPR",
+    "depth_mm": 830,
+    "control_profile": "traditional_dial",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b64\\freestanding\\F24-D-glass\\cad\\F24-D-glass.f3d",
+        "sha256": "1bb968579fabc25eb0936541cc994c68ec526d26041435c4fb6dfcf9235f997b"
+      }
+    ],
+    "retain_prefixes": [
+      "LevelFoot",
+      "B63_SideChannel",
+      "B63_CarryGrip"
+    ],
+    "reuse": "Exact prior native family; retain feet/side press/grips, replace closed filled body with hollow cabinet/drum and moving door; refine curved control fascia and white-door grip independently. Original remains unchanged.",
+    "physical_interface_equivalence_verified": false,
+    "rear_inset_mm": 20,
+    "rear_shape_scope": "Photo-based cabinet/rear cover refinement; official overall depth preserved. Not hose/kit mounting geometry."
+  },
+  {
+    "group": "LW-F21-Traditional-770-r6",
+    "sku": "F21VDSKR",
+    "depth_mm": 770,
+    "control_profile": "traditional_dial",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-21-D-glass\\cad\\F19-21-D-glass.f3d",
+        "sha256": "864a043e0b1d8faf0f18c207e08a075e87414c640ad6e1fe6fe8d84972af19e6"
+      }
+    ],
+    "retain_prefixes": [
+      "LevelFoot",
+      "B63_SideChannel",
+      "B63_CarryGrip"
+    ],
+    "reuse": "Exact prior native family; retain feet/side press/grips, replace closed filled body with hollow cabinet/drum and moving door; refine curved control fascia and white-door grip independently. Original remains unchanged.",
+    "physical_interface_equivalence_verified": false,
+    "rear_inset_mm": 20,
+    "rear_shape_scope": "Photo-based cabinet/rear cover refinement; official overall depth preserved. Not hose/kit mounting geometry."
+  },
+  {
+    "group": "LW-F19-WhiteDoor-770-r6",
+    "sku": "F19WDWPR",
+    "depth_mm": 770,
+    "control_profile": "traditional_white_door",
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b63\\freestanding\\F19-WDW-round\\cad\\F19-WDW-round.f3d",
+        "sha256": "8c4eae3300229f4f8580190ed6640fb9040ce98c88096e0bb357ef6fd333f7cc"
+      }
+    ],
+    "retain_prefixes": [
+      "LevelFoot",
+      "B63_SideChannel",
+      "B63_CarryGrip"
+    ],
+    "reuse": "Exact prior native family; retain feet/side press/grips, replace closed filled body with hollow cabinet/drum and moving door; refine curved control fascia and white-door grip independently. Original remains unchanged.",
+    "physical_interface_equivalence_verified": false,
+    "rear_inset_mm": 20,
+    "rear_shape_scope": "Photo-based cabinet/rear cover refinement; official overall depth preserved. Not hose/kit mounting geometry."
+  }
+]

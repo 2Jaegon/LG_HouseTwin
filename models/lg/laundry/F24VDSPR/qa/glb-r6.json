@@ -1,0 +1,68 @@
+{
+  "sku": "F24VDSPR",
+  "source_glb_sha256": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.4150000214576721,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.8300000131130219,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "64cae9137af68eb4c837871319249c38fa7f77ca4ded100df95d7341545d26b8",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "d3318618659af25ccba06938d97510be014cd7379946dfa4a29db719e735f43e",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "6e8d36da8a3945c71996f732270768122a33895cf222f0148b78139fe103354f",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "06b10438863bae57ba276ae609efe94b6d96b6cc37727862cbf815ce5f891a65",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "5d3cd57295ab5dddb1f24df2b5d5dfcb11f4c943c1ce1667f9fd9bdcba986840",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "2ad57e70472f05a6a349c418c2a86938e549b901e56da0012e6ae7e3493a3d2a",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "2b3ebd40bc54e47e06ae757d3bc5991028e3b531d9afd94409fc489eec2ef220",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "fd859f453e41c3366a8b3e5fd3a7bc886ce27c3af170bb1e83b45992f5e515fc",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

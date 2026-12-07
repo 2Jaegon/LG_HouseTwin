@@ -981,6 +981,91 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "F24WDLPR": {
+      "sku": "F24WDLPR",
+      "full_sales_code": "F24WDLPR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdlpr?modelId=MD10732854&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDLPR.AKOR2/product.html",
+        "sha256": "8318663efc5e23c018141229c7eaa01abc81c0e1958753ad5e73753ae7c74104",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "F24VDSPR": {
+      "sku": "F24VDSPR",
+      "full_sales_code": "F24VDSPR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24vdspr?modelId=MD10732853&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24VDSPR.AKOR2/product.html",
+        "sha256": "c830b71ea79a90e9c127625a169dabbf11b276732e3146712c62800ea067de30",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "F24WDWPR": {
+      "sku": "F24WDWPR",
+      "full_sales_code": "F24WDWPR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f24wdwpr?modelId=MD10732856&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F24WDWPR.AKOR2/product.html",
+        "sha256": "9395c6620f0f149bcd609160c18047a762952f63bb898b1029f0019c9c01df3a",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "F21VDSKR": {
+      "sku": "F21VDSKR",
+      "full_sales_code": "F21VDSKR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f21vdskr?modelId=MD10732857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/product.html",
+        "sha256": "9489da8d199b8a5b319bcc660e9754dc5aae624d945bf2c7d635d788424a75ef",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "F19WDWPR": {
+      "sku": "F19WDWPR",
+      "full_sales_code": "F19WDWPR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/f19wdwpr?modelId=MD10732861&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/product.html",
+        "sha256": "9956879b4aea67bc64bce655d4cb896a52676db5bbea328a0804896d37437bb3",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {

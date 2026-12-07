@@ -1,0 +1,68 @@
+{
+  "sku": "F19WDWPR",
+  "source_glb_sha256": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.38519999384880066,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.7702000141143799,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "ccab8f7c168725fc590a170eb7149a558f3dfe9ada3611d4f56728d9bef3896d",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "c2b99085e53f78956f563459acc2b1758ced44cfa150b099c2a59c9dbd8fe228",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "5711d5563b18f3986b8588eae128a89666dce5a60a8adc310122455de6070682",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "65784116fa72e1fb2b229ee6c36700274873d0f8f7a2400f17b4fd366c0cf6a8",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "15ce994edc43b7b8195ced7f6d70025c7b1c6a02dedcb228a82529b9abbb13bd",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "d538126e7c19a5825a9506f26633551492e98a46ba4f50954bd08f93d410b486",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "faa118b38ab1afac5dd090fa40de58bb9c056ff01ef68935fccc0e32514ec350",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "5246489172a4c8939337b0ebdcef1e66946e5c7987504151549ced0580d7286d",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

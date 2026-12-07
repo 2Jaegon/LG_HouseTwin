@@ -21,7 +21,7 @@ def main():
         gallery=ROOT/Path(row['source']['file']).parent/'gallery';qa=MODELS/sku/'qa';images=[]
         sheet=Image.new('RGB',(1100,1840),'white');draw=ImageDraw.Draw(sheet)
         layout=globals().get('PHOTO_LAYOUT',{}).get(sku,{'front':1,'threequarter':2,'side':7,'open':4,'control':11})
-        views=[('front',f"{layout['front']:02}.jpg",'closed-front.png'),('three-quarter',f"{layout['threequarter']:02}.jpg",'closed-threequarter.png'),('side',f"{layout['side']:02}.jpg",'closed-side.png'),('open',f"{layout['open']:02}.jpg",layout.get('open_render','open-front.png'))]
+        views=[('front',f"{layout['front']:02}.jpg",'closed-front.png'),('three-quarter',f"{layout['threequarter']:02}.jpg",'closed-threequarter.png'),('side',f"{layout['side']:02}.jpg",layout.get('side_render','closed-side.png')),('open',f"{layout['open']:02}.jpg",layout.get('open_render','open-front.png'))]
         for y,(name,reference,render) in enumerate(views):
             for x,path in enumerate([gallery/reference,qa/render]):
                 im=picture(path);im.thumbnail((530,414));sheet.paste(im,(x*550+(550-im.width)//2,y*460+36+(414-im.height)//2))

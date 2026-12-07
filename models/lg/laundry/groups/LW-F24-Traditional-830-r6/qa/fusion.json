@@ -1,0 +1,1118 @@
+{
+  "group": "LW-F24-Traditional-830-r6",
+  "sku": "F24WDLPR",
+  "baseline": "C:\\Users\\aicam\\Documents\\ChatGPT\\3\ucc28 \ud504\ub85c\uc81d\ud2b8\\LG-Official-Appliances-20261122\\handoffs\\LG-CONTINUATION-20261125-b64\\freestanding\\F24-D-glass\\cad\\F24-D-glass.f3d",
+  "retained_parts": [
+    "LevelFoot_-305_-310",
+    "LevelFoot_-305_350",
+    "LevelFoot_305_-310",
+    "LevelFoot_305_350",
+    "B63_SideChannel-1_0",
+    "B63_SideChannel-1_1",
+    "B63_SideChannel-1_2",
+    "B63_CarryGrip-1_0",
+    "B63_CarryGripShadow-1_0",
+    "B63_CarryGrip-1_1",
+    "B63_CarryGripShadow-1_1",
+    "B63_SideChannel1_0",
+    "B63_SideChannel1_1",
+    "B63_SideChannel1_2",
+    "B63_CarryGrip1_0",
+    "B63_CarryGripShadow1_0",
+    "B63_CarryGrip1_1",
+    "B63_CarryGripShadow1_1"
+  ],
+  "new_parts": [
+    {
+      "name": "CabinetSide_-1",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetSide_1",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetTop",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetBack",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "RearMotorCover",
+      "material": "grey",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetBottom",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "FrontPanelWithAperture",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "TraditionalCurvedControlFascia",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "PaintedApertureCollar",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "Gasket",
+      "material": "rubber",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumWall",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumBack",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_52",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_112",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_174",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearEmboss_211",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumCentralHub",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_0",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearSpoke_0",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_1",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearSpoke_1",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_2",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumRearSpoke_2",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorOuterRim",
+      "material": "black",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorInnerLiner",
+      "material": "black",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlass",
+      "material": "glass",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_0",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_1",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_2",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowlEnd",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorHandleGrip",
+      "material": "charcoal",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorLatchHook",
+      "material": "steel",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorLockReceptacle",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorLockScrew_523",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorLockScrew_577",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DetergentDrawer",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "DrawerHandleRecess",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "ControlDial",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "ControlDisplay",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "TouchButton_-80",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "TouchButton_80",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "LowerServiceHatch",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "ServiceHatchPull",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "HingeKnuckle_-275",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "HingeKnuckle_-263",
+      "material": "steel",
+      "parent": "Body"
+    }
+  ],
+  "parts_bounds_mm": [
+    {
+      "name": "LevelFoot_-305_-310",
+      "lo": [
+        -333.9998943333333,
+        -301.99989266666665,
+        0.0
+      ],
+      "hi": [
+        -313.9999023333333,
+        -281.99990066666663,
+        18.000000000000004
+      ]
+    },
+    {
+      "name": "LevelFoot_-305_350",
+      "lo": [
+        -333.9998943333333,
+        339.9998873333333,
+        0.0
+      ],
+      "hi": [
+        -313.9999023333333,
+        359.9998793333333,
+        18.000000000000004
+      ]
+    },
+    {
+      "name": "LevelFoot_305_-310",
+      "lo": [
+        313.9999023333333,
+        -301.99989266666665,
+        0.0
+      ],
+      "hi": [
+        333.9998943333333,
+        -281.99990066666663,
+        18.000000000000004
+      ]
+    },
+    {
+      "name": "LevelFoot_305_350",
+      "lo": [
+        313.9999023333333,
+        339.9998873333333,
+        0.0
+      ],
+      "hi": [
+        333.9998943333333,
+        359.9998793333333,
+        18.000000000000004
+      ]
+    },
+    {
+      "name": "B63_SideChannel-1_0",
+      "lo": [
+        -348.6500375443242,
+        -295.0,
+        77.5
+      ],
+      "hi": [
+        -348.5900375443242,
+        -169.0,
+        912.5
+      ]
+    },
+    {
+      "name": "B63_SideChannel-1_1",
+      "lo": [
+        -348.6500375443242,
+        -24.0,
+        77.5
+      ],
+      "hi": [
+        -348.5900375443242,
+        102.0,
+        912.5
+      ]
+    },
+    {
+      "name": "B63_SideChannel-1_2",
+      "lo": [
+        -348.6500375443242,
+        247.0,
+        77.5
+      ],
+      "hi": [
+        -348.5900375443242,
+        373.0,
+        912.5
+      ]
+    },
+    {
+      "name": "B63_CarryGrip-1_0",
+      "lo": [
+        -350.115,
+        -270.0,
+        304.3008130855949
+      ],
+      "hi": [
+        -350.04499999999996,
+        -194.0,
+        329.30081308559494
+      ]
+    },
+    {
+      "name": "B63_CarryGripShadow-1_0",
+      "lo": [
+        -350.1195,
+        -262.5,
+        309.8008130855949
+      ],
+      "hi": [
+        -350.11650000000003,
+        -201.5,
+        323.8008130855949
+      ]
+    },
+    {
+      "name": "B63_CarryGrip-1_1",
+      "lo": [
+        -350.115,
+        272.0,
+        304.3008130855949
+      ],
+      "hi": [
+        -350.04499999999996,
+        348.0,
+        329.30081308559494
+      ]
+    },
+    {
+      "name": "B63_CarryGripShadow-1_1",
+      "lo": [
+        -350.1195,
+        279.5,
+        309.8008130855949
+      ],
+      "hi": [
+        -350.11650000000003,
+        340.5,
+        323.8008130855949
+      ]
+    },
+    {
+      "name": "B63_SideChannel1_0",
+      "lo": [
+        348.5900375443242,
+        -295.0,
+        77.5
+      ],
+      "hi": [
+        348.6500375443242,
+        -169.0,
+        912.5
+      ]
+    },
+    {
+      "name": "B63_SideChannel1_1",
+      "lo": [
+        348.5900375443242,
+        -24.0,
+        77.5
+      ],
+      "hi": [
+        348.6500375443242,
+        102.0,
+        912.5
+      ]
+    },
+    {
+      "name": "B63_SideChannel1_2",
+      "lo": [
+        348.5900375443242,
+        247.0,
+        77.5
+      ],
+      "hi": [
+        348.6500375443242,
+        373.0,
+        912.5
+      ]
+    },
+    {
+      "name": "B63_CarryGrip1_0",
+      "lo": [
+        350.04499999999996,
+        -270.0,
+        304.3008130855949
+      ],
+      "hi": [
+        350.115,
+        -194.0,
+        329.30081308559494
+      ]
+    },
+    {
+      "name": "B63_CarryGripShadow1_0",
+      "lo": [
+        350.11650000000003,
+        -262.5,
+        309.8008130855949
+      ],
+      "hi": [
+        350.1195,
+        -201.5,
+        323.8008130855949
+      ]
+    },
+    {
+      "name": "B63_CarryGrip1_1",
+      "lo": [
+        350.04499999999996,
+        272.0,
+        304.3008130855949
+      ],
+      "hi": [
+        350.115,
+        348.0,
+        329.30081308559494
+      ]
+    },
+    {
+      "name": "B63_CarryGripShadow1_1",
+      "lo": [
+        350.11650000000003,
+        279.5,
+        309.8008130855949
+      ],
+      "hi": [
+        350.1195,
+        340.5,
+        323.8008130855949
+      ]
+    },
+    {
+      "name": "FrontPanelWithAperture",
+      "lo": [
+        -348.0,
+        -365.0,
+        20.0
+      ],
+      "hi": [
+        348.0,
+        -353.0,
+        974.0
+      ]
+    },
+    {
+      "name": "TraditionalCurvedControlFascia",
+      "lo": [
+        -348.0,
+        -365.5,
+        825.0321066786491
+      ],
+      "hi": [
+        348.0,
+        -364.5,
+        974.0
+      ]
+    },
+    {
+      "name": "PaintedApertureCollar",
+      "lo": [
+        -292.0,
+        -377.0,
+        258.0
+      ],
+      "hi": [
+        292.0,
+        -363.0,
+        842.0
+      ]
+    },
+    {
+      "name": "Gasket",
+      "lo": [
+        -242.0,
+        -379.0,
+        308.0
+      ],
+      "hi": [
+        242.0,
+        -351.0,
+        792.0
+      ]
+    },
+    {
+      "name": "DrumWall",
+      "lo": [
+        -230.0,
+        -349.0,
+        320.0
+      ],
+      "hi": [
+        230.0,
+        80.0,
+        780.0
+      ]
+    },
+    {
+      "name": "DrumBack",
+      "lo": [
+        -226.0,
+        80.0,
+        324.0
+      ],
+      "hi": [
+        226.0,
+        86.00000000000001,
+        776.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_52",
+      "lo": [
+        -52.0,
+        65.0,
+        498.0
+      ],
+      "hi": [
+        52.0,
+        80.0,
+        602.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_112",
+      "lo": [
+        -112.0,
+        65.0,
+        438.0
+      ],
+      "hi": [
+        112.0,
+        80.0,
+        662.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_174",
+      "lo": [
+        -174.0,
+        65.0,
+        376.0
+      ],
+      "hi": [
+        174.0,
+        80.0,
+        724.0
+      ]
+    },
+    {
+      "name": "DrumRearEmboss_211",
+      "lo": [
+        -211.0,
+        65.0,
+        339.0
+      ],
+      "hi": [
+        211.0,
+        80.0,
+        761.0
+      ]
+    },
+    {
+      "name": "DrumCentralHub",
+      "lo": [
+        -38.0,
+        35.0,
+        512.0
+      ],
+      "hi": [
+        38.0,
+        80.0,
+        588.0
+      ]
+    },
+    {
+      "name": "DrumLifter_0",
+      "lo": [
+        -23.0,
+        -315.0,
+        326.0
+      ],
+      "hi": [
+        23.0,
+        50.0,
+        346.0
+      ]
+    },
+    {
+      "name": "DrumRearSpoke_0",
+      "lo": [
+        -34.0,
+        45.0,
+        576.0
+      ],
+      "hi": [
+        34.0,
+        65.0,
+        750.0
+      ]
+    },
+    {
+      "name": "DrumLifter_1",
+      "lo": [
+        -205.48969044771428,
+        -315.0,
+        632.0814157129578
+      ],
+      "hi": [
+        -165.16918237202555,
+        50.0,
+        681.918584287042
+      ]
+    },
+    {
+      "name": "DrumRearSpoke_1",
+      "lo": [
+        5.516660498395396,
+        45.0,
+        420.5551362713291
+      ],
+      "hi": [
+        190.2050807568878,
+        65.0,
+        566.444863728671
+      ]
+    },
+    {
+      "name": "DrumLifter_2",
+      "lo": [
+        165.16918237202532,
+        -315.0,
+        632.081415712958
+      ],
+      "hi": [
+        205.48969044771414,
+        50.0,
+        681.9185842870421
+      ]
+    },
+    {
+      "name": "DrumRearSpoke_2",
+      "lo": [
+        -190.2050807568878,
+        45.0,
+        420.55513627132893
+      ],
+      "hi": [
+        -5.516660498395396,
+        65.0,
+        566.444863728671
+      ]
+    },
+    {
+      "name": "DoorOuterRim",
+      "lo": [
+        -303.0,
+        -415.0,
+        247.0
+      ],
+      "hi": [
+        303.0,
+        -380.99999999999994,
+        853.0
+      ]
+    },
+    {
+      "name": "DoorInnerLiner",
+      "lo": [
+        -294.0,
+        -380.99999999999994,
+        256.0
+      ],
+      "hi": [
+        294.0,
+        -375.0,
+        844.0
+      ]
+    },
+    {
+      "name": "DoorGlass",
+      "lo": [
+        -221.0,
+        -411.0000000000001,
+        329.0
+      ],
+      "hi": [
+        221.0,
+        -408.0,
+        771.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_0",
+      "lo": [
+        -220.0,
+        -379.0,
+        330.0
+      ],
+      "hi": [
+        220.0,
+        -359.0,
+        770.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_1",
+      "lo": [
+        -207.0,
+        -359.0,
+        343.0
+      ],
+      "hi": [
+        207.0,
+        -339.0,
+        757.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowl_2",
+      "lo": [
+        -192.0,
+        -339.0,
+        358.0
+      ],
+      "hi": [
+        192.0,
+        -319.0,
+        742.0
+      ]
+    },
+    {
+      "name": "DoorGlassBowlEnd",
+      "lo": [
+        -184.0,
+        -321.0,
+        366.0
+      ],
+      "hi": [
+        184.0,
+        -316.99999999999994,
+        734.0
+      ]
+    },
+    {
+      "name": "DoorHandleGrip",
+      "lo": [
+        255.0,
+        -389.00000000000006,
+        485.0
+      ],
+      "hi": [
+        280.0,
+        -380.0,
+        615.0
+      ]
+    },
+    {
+      "name": "DoorLatchHook",
+      "lo": [
+        263.0,
+        -376.0,
+        541.0
+      ],
+      "hi": [
+        278.0,
+        -354.0,
+        559.0
+      ]
+    },
+    {
+      "name": "DoorLockReceptacle",
+      "lo": [
+        276.0,
+        -369.0,
+        536.0
+      ],
+      "hi": [
+        293.0,
+        -353.00000000000006,
+        564.0
+      ]
+    },
+    {
+      "name": "DoorLockScrew_523",
+      "lo": [
+        282.0,
+        -370.0,
+        520.0
+      ],
+      "hi": [
+        288.0,
+        -368.0,
+        526.0
+      ]
+    },
+    {
+      "name": "DoorLockScrew_577",
+      "lo": [
+        282.0,
+        -370.0,
+        574.0
+      ],
+      "hi": [
+        288.0,
+        -368.0,
+        580.0
+      ]
+    },
+    {
+      "name": "DetergentDrawer",
+      "lo": [
+        -348.0,
+        -366.0,
+        825.0321066786491
+      ],
+      "hi": [
+        -125.0,
+        -365.4,
+        974.0
+      ]
+    },
+    {
+      "name": "DrawerHandleRecess",
+      "lo": [
+        -315.0,
+        -349.0,
+        858.0
+      ],
+      "hi": [
+        -155.0,
+        -336.99999999999994,
+        888.0
+      ]
+    },
+    {
+      "name": "ControlDial",
+      "lo": [
+        -40.0,
+        -377.0,
+        890.0
+      ],
+      "hi": [
+        40.0,
+        -367.0,
+        970.0
+      ]
+    },
+    {
+      "name": "ControlDisplay",
+      "lo": [
+        130.00000000000003,
+        -366.99999999999994,
+        882.0
+      ],
+      "hi": [
+        322.0,
+        -366.0,
+        963.9999999999999
+      ]
+    },
+    {
+      "name": "TouchButton_-80",
+      "lo": [
+        -92.0,
+        -366.4999999999999,
+        872.0
+      ],
+      "hi": [
+        -68.0,
+        -365.5,
+        896.0000000000001
+      ]
+    },
+    {
+      "name": "TouchButton_80",
+      "lo": [
+        68.0,
+        -366.4999999999999,
+        872.0
+      ],
+      "hi": [
+        92.0,
+        -365.5,
+        896.0000000000001
+      ]
+    },
+    {
+      "name": "LowerServiceHatch",
+      "lo": [
+        -291.0,
+        -365.99999999999994,
+        33.99999999999999
+      ],
+      "hi": [
+        -122.99999999999997,
+        -365.0,
+        145.0
+      ]
+    },
+    {
+      "name": "ServiceHatchPull",
+      "lo": [
+        -220.0,
+        -366.99999999999994,
+        139.0
+      ],
+      "hi": [
+        -204.0,
+        -366.0,
+        144.0
+      ]
+    },
+    {
+      "name": "HingeKnuckle_-275",
+      "lo": [
+        -275.0,
+        -383.0,
+        455.0
+      ],
+      "hi": [
+        -267.0,
+        -362.0,
+        645.0
+      ]
+    },
+    {
+      "name": "HingeKnuckle_-263",
+      "lo": [
+        -263.0,
+        -383.0,
+        455.0
+      ],
+      "hi": [
+        -255.0,
+        -362.0,
+        645.0
+      ]
+    },
+    {
+      "name": "CabinetSide_-1",
+      "lo": [
+        -350.0,
+        -357.0,
+        20.0
+      ],
+      "hi": [
+        -335.99999999999994,
+        395.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetSide_1",
+      "lo": [
+        335.99999999999994,
+        -357.0,
+        20.0
+      ],
+      "hi": [
+        350.0,
+        395.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetTop",
+      "lo": [
+        -336.0,
+        -357.0,
+        974.0
+      ],
+      "hi": [
+        336.0,
+        395.0,
+        990.0
+      ]
+    },
+    {
+      "name": "CabinetBack",
+      "lo": [
+        -336.0,
+        383.0,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        395.0,
+        974.0
+      ]
+    },
+    {
+      "name": "CabinetBottom",
+      "lo": [
+        -336.0,
+        -357.0,
+        20.0
+      ],
+      "hi": [
+        336.0,
+        383.0,
+        32.0
+      ]
+    },
+    {
+      "name": "RearMotorCover",
+      "lo": [
+        -253.0,
+        395.0,
+        287.0
+      ],
+      "hi": [
+        253.0,
+        415.0,
+        793.0
+      ]
+    }
+  ],
+  "bounds_mm": {
+    "min": [
+      -350.1195,
+      -415.0,
+      0.0
+    ],
+    "max": [
+      350.1195,
+      415.0,
+      990.0
+    ],
+    "size": [
+      700.239,
+      830.0,
+      990.0
+    ]
+  },
+  "fusion_version": "2706.1.17",
+  "cad_units": "cm internally / mm display / OBJ mm",
+  "datum": "floor center; -Y front Z up",
+  "reopened": true,
+  "physical_motion_verified": false,
+  "files": {
+    "LW-F24-Traditional-830-r6-mm.obj": {
+      "bytes": 4734697,
+      "sha256": "8dd7325b0ef368eeeeca44db90d82db41fbad6ebe644ed4e9de53aa05e6e50a2"
+    },
+    "LW-F24-Traditional-830-r6.f3d": {
+      "bytes": 240474,
+      "sha256": "799a7afabffc6b6a4158593d246d9fa16bcf15945631596c728365dc9dd89562"
+    },
+    "LW-F24-Traditional-830-r6.step": {
+      "bytes": 506732,
+      "sha256": "5ae9cd765fbdbc39654a8878b12422bc9f671732ebf71d6e38fe48673a37ef73"
+    }
+  },
+  "rear_shell_refinement": {
+    "rear_inset_mm": 20,
+    "scope": "Photo-estimated outer shell only. Overall official depth and source feet preserved. No plumbing/kit datum approval.",
+    "editable_structure": "Named BRep parts in a fresh base feature; immutable earlier native remains in lineage. Rebuild recipe drives dimensions.",
+    "source_timeline_retained": false,
+    "all_open_documents_preserved": true,
+    "old_native_sha256": "c2ec507607e4571aff9cebb531c482db50be53a0c23bdcd8e3e8f374a29ddf26"
+  },
+  "native_part_names_verified": true
+}

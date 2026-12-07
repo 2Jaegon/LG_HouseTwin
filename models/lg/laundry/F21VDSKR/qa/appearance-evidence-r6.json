@@ -1,0 +1,60 @@
+{
+  "sku": "F21VDSKR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/gallery/01.jpg",
+      "sha256": "71836be8fb2de1629fe70a74cca0ebd65ce626ccacd682299b4f076e6a94a0e5"
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/qa/closed-front.png",
+      "sha256": "0e7048bd43f941a7a96bd6602a2629d0374732b45b97313059d3d21b72f1c7fd"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/gallery/03.jpg",
+      "sha256": "55d7452319db6b04c4461501e8d571b00c0daf0434bfbc2d0723c55e7fbdd7fb"
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/qa/closed-threequarter.png",
+      "sha256": "4a9e3b932d56f0eb96fabcbf5d60836fab2348b8dd9bcf6141d807250ef34198"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/gallery/07.jpg",
+      "sha256": "6a6cb4973e4328cfb799c851b18d3d4d8589e876fed5988009d55507702162d5"
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/qa/open-side.png",
+      "sha256": "38b1ff01529b73f87b2fd1949d2a667efb3f665193f1d05aaf14f2b470575772"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/gallery/05.jpg",
+      "sha256": "7037cdf49153c2bdfb81dbd130c6c762b44684cef379556e2880730b1e586a0b"
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/qa/open-front.png",
+      "sha256": "10b8f63c696b3b7246b99cd11f560201af163a404404238f2d54167d99498c46"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/gallery/08.jpg",
+      "sha256": "f3340968d14aa001e8148d514fa88b63fd61006d00e2a1a9f1f45502af50f516"
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/qa/control-detail.png",
+      "sha256": "1111cd616e29e7f82960cec70f61817c4662b1f2769caad4dfc49ff1d0167741"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F21VDSKR.AKOR2/gallery/05.jpg",
+      "sha256": "7037cdf49153c2bdfb81dbd130c6c762b44684cef379556e2880730b1e586a0b"
+    },
+    {
+      "file": "models/lg/laundry/F21VDSKR/qa/drum-detail.png",
+      "sha256": "216f7ce64dbe80174bf1f294c20fb8724b0ac6b68936627816bddfac6a59248c"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-05/visual/F21VDSKR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e",
+    "interactive": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+    "open": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a"
+  },
+  "scored": false
+}

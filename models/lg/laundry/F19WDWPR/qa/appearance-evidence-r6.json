@@ -1,0 +1,60 @@
+{
+  "sku": "F19WDWPR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/gallery/01.jpg",
+      "sha256": "ca712ec57e0633fb53feb8b9bf936373097e4c99c90ba58e3e7cefdb3d610fcf"
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/qa/closed-front.png",
+      "sha256": "ccab8f7c168725fc590a170eb7149a558f3dfe9ada3611d4f56728d9bef3896d"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/gallery/03.jpg",
+      "sha256": "c152991f6e19a20ef6871617b2ff4a48502bd044cd308aebc63303e4c9deb9f4"
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/qa/closed-threequarter.png",
+      "sha256": "c2b99085e53f78956f563459acc2b1758ced44cfa150b099c2a59c9dbd8fe228"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/gallery/07.jpg",
+      "sha256": "168f8a0c0693ca169c86998a7f49e8b1186fdb4a50938e135d4b174cede969ac"
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/qa/closed-side.png",
+      "sha256": "5711d5563b18f3986b8588eae128a89666dce5a60a8adc310122455de6070682"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/gallery/05.jpg",
+      "sha256": "77fc9e8f52b58434f85e94b364259ad68b8eeae121527505011b93021145e784"
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/qa/open-front.png",
+      "sha256": "15ce994edc43b7b8195ced7f6d70025c7b1c6a02dedcb228a82529b9abbb13bd"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/gallery/09.jpg",
+      "sha256": "debc5a0b88af9b9d496454c8c1be69d0c80ed42c1d2f1e1260c6771be5636644"
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/qa/control-detail.png",
+      "sha256": "faa118b38ab1afac5dd090fa40de58bb9c056ff01ef68935fccc0e32514ec350"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/F19WDWPR.AKOR2/gallery/05.jpg",
+      "sha256": "77fc9e8f52b58434f85e94b364259ad68b8eeae121527505011b93021145e784"
+    },
+    {
+      "file": "models/lg/laundry/F19WDWPR/qa/drum-detail.png",
+      "sha256": "5246489172a4c8939337b0ebdcef1e66946e5c7987504151549ced0580d7286d"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-05/visual/F19WDWPR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "1d4844dcd0add73e1324460c30e9c3a3532df5ce9590d6ac1f4b8bcaf5427e4a",
+    "interactive": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+    "open": "619ed4e0555ccd6e92fcc27e26fd59e26f02199abbb3aca3baeb6cbbc344df0f"
+  },
+  "scored": false
+}

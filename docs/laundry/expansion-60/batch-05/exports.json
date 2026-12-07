@@ -1,0 +1,130 @@
+{
+  "source_blend_sha256": "8594f6e033c02c21b119e4b05fb6566174d7d55bd7d474905d8ad2d6cbbe2c8d",
+  "source_blend_sha256_by_path": {
+    "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6.blend": "8594f6e033c02c21b119e4b05fb6566174d7d55bd7d474905d8ad2d6cbbe2c8d",
+    "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/LW-F21-Traditional-770-r6.blend": "d69d4d402105747302e23f8ef8efa1206cf69aa524c587686f0fa80cb0493bf9",
+    "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6.blend": "581ae1008fb7136df1cdd0c7995bb7ea7ce96a89e559d2c1a2ab12052ff094c9"
+  },
+  "source_unchanged": true,
+  "shared_existing_geometry": "LW-F24-Traditional-830-r6",
+  "used_geometry_groups": [
+    "LW-F19-WhiteDoor-770-r6",
+    "LW-F21-Traditional-770-r6",
+    "LW-F24-Traditional-830-r6"
+  ],
+  "new_unique_shapes": 3,
+  "new_from_scratch_exterior_families": 0,
+  "prior_native_families_reused": 3,
+  "new_openable_derived_groups": 3,
+  "existing_catalog_shapes_reused_unchanged": 0,
+  "derived_steam_geometry": null,
+  "scope": "Three earlier closed families are improved into three openable catalog groups; no color CAD clones.",
+  "exports": [
+    {
+      "sku": "F24WDLPR",
+      "state": "interactive",
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-interactive.glb",
+      "sha256": "5577e5d7aa74026a566a333f9bd3611e44668be7104b54e1041635cb7ccef6b5",
+      "bytes": 2177352
+    },
+    {
+      "sku": "F24WDLPR",
+      "state": "closed",
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-closed.glb",
+      "sha256": "b029795c8eeca04a2641835f7e19d3fb37648a012197ba0ec53117005937bcd3",
+      "bytes": 2176276
+    },
+    {
+      "sku": "F24WDLPR",
+      "state": "open",
+      "file": "models/lg/laundry/F24WDLPR/web/F24WDLPR-open.glb",
+      "sha256": "8154fa72396fd04518e13d2b633182089279466f30ecf3ade04671c49d25c597",
+      "bytes": 2176328
+    },
+    {
+      "sku": "F24VDSPR",
+      "state": "interactive",
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-interactive.glb",
+      "sha256": "d9dc02009dc37738e035470e96e13f6f3dcbf0a9f43849aa64e1ab3b36723171",
+      "bytes": 2177348
+    },
+    {
+      "sku": "F24VDSPR",
+      "state": "closed",
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-closed.glb",
+      "sha256": "1360fc4db3eb45cf5dedb6fb4201dc16cb5dd37141dfb363fb6ab9d1d9a2a4a8",
+      "bytes": 2176272
+    },
+    {
+      "sku": "F24VDSPR",
+      "state": "open",
+      "file": "models/lg/laundry/F24VDSPR/web/F24VDSPR-open.glb",
+      "sha256": "0d8ae1a700a25b8b1fd19563ca31f8b7b12f8c77baad61a34e2a80749eed7683",
+      "bytes": 2176324
+    },
+    {
+      "sku": "F24WDWPR",
+      "state": "interactive",
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-interactive.glb",
+      "sha256": "33ff3b63c7be59ec74d8562ae0884574f7aa34d3edb2530d687364a5531aa0f9",
+      "bytes": 2177352
+    },
+    {
+      "sku": "F24WDWPR",
+      "state": "closed",
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-closed.glb",
+      "sha256": "4933c60334b5add4b76a6d5be0a1ced1ed7a4f153e0e16609c923a55cbf224bb",
+      "bytes": 2176276
+    },
+    {
+      "sku": "F24WDWPR",
+      "state": "open",
+      "file": "models/lg/laundry/F24WDWPR/web/F24WDWPR-open.glb",
+      "sha256": "c236d30cf40978ae1fe9253f1acfa5ffe0e6879ba42a0e9616d0ebdd39432228",
+      "bytes": 2176328
+    },
+    {
+      "sku": "F21VDSKR",
+      "state": "interactive",
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-interactive.glb",
+      "sha256": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+      "bytes": 2184252
+    },
+    {
+      "sku": "F21VDSKR",
+      "state": "closed",
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-closed.glb",
+      "sha256": "4cfad8559ad7a3721a34d1c218d9e2a4e9be88aece29cca0e49bf814366b146e",
+      "bytes": 2183176
+    },
+    {
+      "sku": "F21VDSKR",
+      "state": "open",
+      "file": "models/lg/laundry/F21VDSKR/web/F21VDSKR-open.glb",
+      "sha256": "b4d65569fa4fe0ee4d4ee50da0cfabcf64716ffa2bd6ddf389edc7f3aa4bc10a",
+      "bytes": 2183216
+    },
+    {
+      "sku": "F19WDWPR",
+      "state": "interactive",
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-interactive.glb",
+      "sha256": "f73f14dd27047b1d32343e1e63878ff33b50e063021c8eb0eeb9c572dafc7c76",
+      "bytes": 2410716
+    },
+    {
+      "sku": "F19WDWPR",
+      "state": "closed",
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-closed.glb",
+      "sha256": "1d4844dcd0add73e1324460c30e9c3a3532df5ce9590d6ac1f4b8bcaf5427e4a",
+      "bytes": 2409640
+    },
+    {
+      "sku": "F19WDWPR",
+      "state": "open",
+      "file": "models/lg/laundry/F19WDWPR/web/F19WDWPR-open.glb",
+      "sha256": "619ed4e0555ccd6e92fcc27e26fd59e26f02199abbb3aca3baeb6cbbc344df0f",
+      "bytes": 2409680
+    }
+  ],
+  "appearance_approved": false
+}

@@ -7,7 +7,8 @@ def run(_context: str):
     lineage_path=Path(_context['lineage']) if isinstance(_context,dict) and _context.get('lineage') else ROOT/'docs/laundry/lineage.json'
     lineage=json.loads(lineage_path.read_text('utf8'));reports=[]
     for item in lineage:
-        gid=item['group'];dryer=gid.startswith('LD');sku=item.get('sku','RD20ENER' if dryer else 'FX25GAR');D=item.get('depth_mm',824 if dryer else 830);front=-D/2+50;center=550;rear=D/2-65
+        gid=item['group'];dryer=gid.startswith('LD');sku=item.get('sku','RD20ENER' if dryer else 'FX25GAR');D=item.get('depth_mm',824 if dryer else 830);front=-D/2+50;center=550;rear=D/2-item.get('rear_inset_mm',65)
+        traditional=item.get('control_profile','').startswith('traditional');white_door=item.get('control_profile')=='traditional_white_door'
         baseline=next(x['path'] for x in item['baseline'] if x['path'].endswith('.f3d'))
         app.importManager.importToNewDocument(app.importManager.createFusionArchiveImportOptions(baseline));doc=app.activeDocument;doc.name='HouseTwin_Laundry_'+gid
         d=adsk.fusion.Design.cast(app.activeProduct);root=d.rootComponent;d.unitsManager.distanceDisplayUnits=adsk.fusion.DistanceUnits.MillimeterDistanceUnits
@@ -41,7 +42,10 @@ def run(_context: str):
         add('CabinetBack',box([-336,rear-12,20],[336,rear,974]),'charcoal')
         add('RearMotorCover',cyl(0,540,rear,D/2,253),'grey')
         add('CabinetBottom',box([-336,front+8,20],[336,rear-12,32]),'charcoal')
-        b=box([-348,front,20],[348,front+12,974]);assert temp.booleanOperation(b,cyl(0,center,front-2,front+14,237),adsk.fusion.BooleanTypes.DifferenceBooleanType);assert temp.booleanOperation(b,box([-305,front-2,858],[-160,front+14,888]),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('FrontPanelWithAperture',b,'finish')
+        grip_lo,grip_hi=(-315,-155) if traditional else (-305,-160)
+        b=box([-348,front,20],[348,front+12,974]);assert temp.booleanOperation(b,cyl(0,center,front-2,front+14,237),adsk.fusion.BooleanTypes.DifferenceBooleanType);assert temp.booleanOperation(b,box([grip_lo,front-2,858],[grip_hi,front+14,888]),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('FrontPanelWithAperture',b,'finish')
+        if traditional:
+            fascia=box([-348,front-.5,820],[348,front+.5,974]);assert temp.booleanOperation(fascia,cyl(0,-670,front-2,front+2,1535),adsk.fusion.BooleanTypes.DifferenceBooleanType);assert temp.booleanOperation(fascia,box([grip_lo,front-2,858],[grip_hi,front+2,888]),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('TraditionalCurvedControlFascia',fascia,'finish')
         ring('PaintedApertureCollar',0,center,front-12,front+2,292,237,'finish')
         ring('Gasket',0,center,front-14,front+14,242,222,'rubber')
         ring('DrumWall',0,center,front+16,80,230,226,'steel')
@@ -49,13 +53,18 @@ def run(_context: str):
         # Visible stamped drum details, approximated from this model's open gallery.
         for radius in ([44,91,139,193] if dryer else [52,112,174,211]):
             ring('DrumRearEmboss_'+str(radius),0,center,65,80,radius,radius-4,'steel')
-        add('DrumCentralHub',cyl(0,center,35,80,43 if dryer else 38),'steel')
+        add('DrumCentralHub',cyl(0,center,35,80,43 if dryer else 60 if white_door else 38),'steel')
         for i,angle in enumerate([0,120,240]):
             rib=box([-23,front+50,center-224],[23,50,center-204]);matrix=adsk.core.Matrix3D.create();matrix.setToRotation(math.radians(angle),V(0,1,0),P(0,0,center/10));assert temp.transform(rib,matrix);add('DrumLifter_'+str(i),rib,'grey' if dryer else 'steel')
             if not dryer:
                 spoke=box([-34,45,center+26],[34,65,center+200]);assert temp.transform(spoke,matrix);add('DrumRearSpoke_'+str(i),spoke,'steel')
         radius=300 if dryer else 303
-        ring('DoorOuterRim',0,center,-D/2,-D/2+34,radius,222,'black','DoorHinge')
+        if white_door:
+            rim=cyl(0,center,-D/2,-D/2+34,radius);assert temp.booleanOperation(rim,cyl(0,center,-D/2-1,-D/2+35,222),adsk.fusion.BooleanTypes.DifferenceBooleanType)
+            def handle_slot(y1,y2):
+                slot=cyl(0,center,y1,y2,286);assert temp.booleanOperation(slot,cyl(0,center,y1-1,y2+1,256),adsk.fusion.BooleanTypes.DifferenceBooleanType);assert temp.booleanOperation(slot,box([245,y1-1,center-90],[305,y2+1,center+90]),adsk.fusion.BooleanTypes.IntersectionBooleanType);return slot
+            assert temp.booleanOperation(rim,handle_slot(-D/2+24,-D/2+35),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('DoorOuterRim',rim,'finish','DoorHinge');add('DoorExternalHandlePocket',handle_slot(-D/2+24,-D/2+24.5),'black','DoorHinge')
+        else:ring('DoorOuterRim',0,center,-D/2,-D/2+34,radius,222,'black','DoorHinge')
         ring('DoorInnerLiner',0,center,-D/2+34,-D/2+40,radius-9,221,'black','DoorHinge')
         add('DoorGlass',cyl(0,center,-D/2+4,-D/2+7,221),'glass','DoorHinge')
         for i,(r1,r2) in enumerate([(220,207),(207,192),(192,184)]):
@@ -65,11 +74,13 @@ def run(_context: str):
         add('DoorLatchHook',box([263,-D/2+39,center-9],[278,-D/2+61,center+9]),'steel','DoorHinge')
         add('DoorLockReceptacle',box([276,front-4,center-14],[293,front+12,center+14]),'black')
         for zfix in [center-27,center+27]:add('DoorLockScrew_'+str(zfix),cyl(285,zfix,front-5,front-3,3),'steel')
-        drawer=box([-333,front-1,840],[-130,front+4,954]);assert temp.booleanOperation(drawer,box([-305,front-2,858],[-160,front+6,888]),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('TankDrawer' if dryer else 'DetergentDrawer',drawer,'finish')
-        add('DrawerHandleRecess',box([-305,front+16,858],[-160,front+28,888]),'grey' if dryer else 'black')
-        add('ControlDial',cyl(0,910,front-12,front-2,34 if item.get('control_profile')=='plain_dial' else 40),'black')
-        add('ControlDisplay',box([130,front-2,884],[322,front-1,942]),'black') if item.get('control_profile') else add('ControlDisplay',box([130,front-2,888],[301,front-1,932]),'black')
-        for x in [-80,80]:add('TouchButton_'+str(x),cyl(x,910,front-1.5,front-.5,12),'finish')
+        drawer=box([-348,front-1,820],[-125,front-.4,974]) if traditional else box([-333,front-1,840],[-130,front+4,954])
+        if traditional:assert temp.booleanOperation(drawer,cyl(0,-670,front-2,front+6,1535),adsk.fusion.BooleanTypes.DifferenceBooleanType)
+        assert temp.booleanOperation(drawer,box([grip_lo,front-2,858],[grip_hi,front+6,888]),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('TankDrawer' if dryer else 'DetergentDrawer',drawer,'finish')
+        add('DrawerHandleRecess',box([grip_lo,front+16,858],[grip_hi,front+28,888]),'grey' if dryer else 'black')
+        add('ControlDial',cyl(0,930 if traditional else 910,front-12,front-2,34 if item.get('control_profile')=='plain_dial' else 40),'black')
+        add('ControlDisplay',box([130,front-2,882 if traditional else 884],[322,front-1,964 if traditional else 942]),'black') if item.get('control_profile') else add('ControlDisplay',box([130,front-2,888],[301,front-1,932]),'black')
+        for x in [-80,80]:add('TouchButton_'+str(x),cyl(x,884 if traditional else 910,front-1.5,front-.5,12),'finish')
         if not dryer:
             add('LowerServiceHatch',box([-291,front-1,34],[-123,front,145]),'finish')
             add('ServiceHatchPull',box([-220,front-2,139],[-204,front-1,144]),'steel')

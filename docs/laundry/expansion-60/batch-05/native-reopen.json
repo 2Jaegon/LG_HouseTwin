@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "groups": [
+    {
+      "group": "LW-F24-Traditional-830-r6",
+      "passed": true,
+      "checks": [
+        {
+          "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6.f3d",
+          "sha256": "799a7afabffc6b6a4158593d246d9fa16bcf15945631596c728365dc9dd89562",
+          "bodies": 63,
+          "size_mm": [
+            700.239,
+            830.0,
+            990.0
+          ],
+          "nominal_file_error_mm": 0.23900000000003274,
+          "reopened": true,
+          "named_parts_matched": true
+        },
+        {
+          "file": "models/lg/laundry/groups/LW-F24-Traditional-830-r6/source/LW-F24-Traditional-830-r6.step",
+          "sha256": "5ae9cd765fbdbc39654a8878b12422bc9f671732ebf71d6e38fe48673a37ef73",
+          "bodies": 63,
+          "size_mm": [
+            700.239,
+            830.0,
+            990.0
+          ],
+          "nominal_file_error_mm": 0.23900000000003274,
+          "reopened": true,
+          "named_parts_matched": false
+        }
+      ],
+      "criterion_mm": 1,
+      "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+      "physical_installation_approved": false
+    },
+    {
+      "group": "LW-F21-Traditional-770-r6",
+      "passed": true,
+      "checks": [
+        {
+          "file": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/LW-F21-Traditional-770-r6.f3d",
+          "sha256": "21668fbc47d11043e9efc75eccf506132ba593ad984379db4bd3e39bf1e6e007",
+          "bodies": 63,
+          "size_mm": [
+            700.239,
+            770.0,
+            990.0
+          ],
+          "nominal_file_error_mm": 0.23900000000003274,
+          "reopened": true,
+          "named_parts_matched": true
+        },
+        {
+          "file": "models/lg/laundry/groups/LW-F21-Traditional-770-r6/source/LW-F21-Traditional-770-r6.step",
+          "sha256": "ae71029dbbbbb68ff17b48976f4c866c30e406d45adf223c3ca02af7d36e1059",
+          "bodies": 63,
+          "size_mm": [
+            700.239,
+            770.0,
+            990.0
+          ],
+          "nominal_file_error_mm": 0.23900000000003274,
+          "reopened": true,
+          "named_parts_matched": false
+        }
+      ],
+      "criterion_mm": 1,
+      "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+      "physical_installation_approved": false
+    },
+    {
+      "group": "LW-F19-WhiteDoor-770-r6",
+      "passed": true,
+      "checks": [
+        {
+          "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6.f3d",
+          "sha256": "cce953e94228b899a0da1cfc4ed02e32671e98ac2d34e9385f0e7c29b1f627d7",
+          "bodies": 60,
+          "size_mm": [
+            700.239,
+            770.0,
+            990.0
+          ],
+          "nominal_file_error_mm": 0.23900000000003274,
+          "reopened": true,
+          "named_parts_matched": true
+        },
+        {
+          "file": "models/lg/laundry/groups/LW-F19-WhiteDoor-770-r6/source/LW-F19-WhiteDoor-770-r6.step",
+          "sha256": "9b00a5c010f6e59d4cf0832b8d89f7d5436e4d84aa92e08a783f2c50483df127",
+          "bodies": 60,
+          "size_mm": [
+            700.239,
+            770.0,
+            990.0
+          ],
+          "nominal_file_error_mm": 0.23900000000003274,
+          "reopened": true,
+          "named_parts_matched": false
+        }
+      ],
+      "criterion_mm": 1,
+      "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+      "physical_installation_approved": false
+    }
+  ]
+}

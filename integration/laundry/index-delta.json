@@ -594,6 +594,116 @@
         "physical_collision_eligible": false,
         "rim_radius_m": 0.303
       }
+    },
+    "F24WDLPR": {
+      "file": "lg-laundry/F24WDLPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo04; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F24VDSPR": {
+      "file": "lg-laundry/F24VDSPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F24WDWPR": {
+      "file": "lg-laundry/F24WDWPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.83
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F24-Traditional-830-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.385
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F21VDSKR": {
+      "file": "lg-laundry/F21VDSKR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F21-Traditional-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "F19WDWPR": {
+      "file": "lg-laundry/F19WDWPR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-F19-WhiteDoor-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact SKU opened photo05; photo-based display pose, not verified maximum or actual pivot.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
     }
   }
 }

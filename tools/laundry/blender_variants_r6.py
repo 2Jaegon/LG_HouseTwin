@@ -18,10 +18,11 @@ def color(material, hexcode):
     material.diffuse_color=value
 
 def export(skus=None):
-    before=digest(SOURCE);rows=[]
+    before=digest(SOURCE);rows=[];source_hashes={}
     saved=set()
     for sku in (skus or SKUS):
-        bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
+        gid=GROUPS[sku];source=globals().get('SOURCE_BY_GROUP',{}).get(gid,SOURCE)
+        source_hashes[str(source)]=digest(source);bpy.ops.wm.open_mainfile(filepath=str(source))
         door=bpy.data.objects['DoorHinge'];door.rotation_euler.z=0
         c=json.loads((MODELS/sku/'metadata/contract.json').read_text(encoding='utf-8'))
         finish=bpy.data.materials['finish'];cabinet=bpy.data.materials['charcoal']
@@ -43,8 +44,7 @@ def export(skus=None):
         glass.inputs['Roughness'].default_value=.035
         glass.inputs['Specular IOR Level'].default_value=.28
         bpy.context.scene['glass_shader_ior_is_visual_correction']=True
-        gid=GROUPS[sku]
-        if gid!=GROUP:
+        if gid!=GROUP and gid not in globals().get('SOURCE_BY_GROUP',{}):
             native=MODELS/'groups'/gid
             report=json.loads((native/'qa/fusion.json').read_text(encoding='utf-8'))
             names={p['name']:p for p in report['new_parts']}
@@ -64,7 +64,7 @@ def export(skus=None):
         hook=globals().get('VARIANT_DETAIL_HOOK')
         if hook:hook(sku,c)
         bpy.context.scene['sku_material_presets']=json.dumps(PALETTES)
-        bpy.context.scene['reuse_source']=str(SOURCE.relative_to(ROOT))
+        bpy.context.scene['reuse_source']=str(source.relative_to(ROOT))
         bpy.context.scene['physical_motion_verified']=False
         if gid not in saved:
             tag=globals().get('VARIANT_TAG')
@@ -77,11 +77,15 @@ def export(skus=None):
             bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_yup=True,export_animations=kind=='interactive',export_animation_mode='NLA_TRACKS',export_apply=True,export_extras=True)
             rows.append({'sku':sku,'state':kind,'file':path.relative_to(ROOT).as_posix(),'sha256':digest(path),'bytes':path.stat().st_size})
     assert digest(SOURCE)==before
+    assert all(digest(Path(p))==sha for p,sha in source_hashes.items())
     dest=QA/'exports.json'
     old=json.loads(dest.read_text(encoding='utf-8'))['exports'] if dest.exists() else []
+    old_sources=json.loads(dest.read_text(encoding='utf-8')).get('source_blend_sha256_by_path',{}) if dest.exists() else {}
+    source_map={**old_sources,**{Path(p).relative_to(ROOT).as_posix():sha for p,sha in source_hashes.items()}}
+    assert all(digest(ROOT/p)==sha for p,sha in source_map.items())
     rows=[r for r in old if r['sku'] not in (skus or SKUS)]+rows
     accounting=globals().get('GEOMETRY_ACCOUNTING',{'new_unique_shapes':1,'reused_existing_shapes':1,'derived_steam_geometry':'LD-RD20-Steam-824-r6'})
-    dump(dest,{'source_blend_sha256':before,'source_unchanged':True,'shared_existing_geometry':GROUP,'used_geometry_groups':sorted(set(GROUPS.values())),**accounting,'exports':rows,'appearance_approved':False})
+    dump(dest,{'source_blend_sha256':before,'source_blend_sha256_by_path':source_map,'source_unchanged':True,'shared_existing_geometry':GROUP,'used_geometry_groups':sorted(set(GROUPS.values())),**accounting,'exports':rows,'appearance_approved':False})
 
 def render(sku,view_names=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -111,6 +115,7 @@ def render(sku,view_names=None):
            ('control-detail',(0,-3,.96),(0,-.362,.91),.43,0),
            ('drum-detail',(0,-3,.75),(0,-.10,.55),.61,open_angle)]
     views+=globals().get('EXTRA_RENDER_VIEWS',{}).get(sku,[])
+    overrides=globals().get('VIEW_OVERRIDES',{});views=[overrides.get(v[0],v) for v in views]
     if view_names is not None:views=[v for v in views if v[0] in view_names]
     if os.environ.get('LAUNDRY_RENDER_DRAFT')=='1':views=[v for v in views if v[0] in ['closed-front','open-front']]
     controls_only=os.environ.get('LAUNDRY_RENDER_CONTROL_ONLY')=='1'

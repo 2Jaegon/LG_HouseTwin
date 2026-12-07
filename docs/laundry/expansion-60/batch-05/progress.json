@@ -1,0 +1,32 @@
+{
+  "revision": "r6-batch05",
+  "completed_skus": [
+    "F24WDLPR",
+    "F24VDSPR",
+    "F24WDWPR",
+    "F21VDSKR",
+    "F19WDWPR"
+  ],
+  "new_completed_skus": 5,
+  "used_geometry_groups": [
+    "LW-F19-WhiteDoor-770-r6",
+    "LW-F21-Traditional-770-r6",
+    "LW-F24-Traditional-830-r6"
+  ],
+  "new_openable_derived_groups": 3,
+  "earlier_native_families_reused": 3,
+  "new_from_scratch_exterior_families": 0,
+  "color_cad_clones": 0,
+  "appearance_approved": true,
+  "appearance_closed_score": 90,
+  "appearance_open_score": 90,
+  "actual_editor_verified": true,
+  "code_tests_passed": 104,
+  "legacy_editor_regression_checks_passed": 16,
+  "prior_model_binaries_preserved": 107,
+  "new_stacking_pairs": 0,
+  "physical_installation_approved": false,
+  "packages_verified": true,
+  "pushed_and_independently_downloaded": false,
+  "incomplete_new_candidates_remaining": 24
+}

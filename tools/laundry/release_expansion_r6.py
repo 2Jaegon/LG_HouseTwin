@@ -14,6 +14,9 @@ def rubric_for(contract):
         domain=next(x for x in template['closed']['items'] if x['domain']=='glass_controls_and_detail')
         assert domain['criteria'][0]['name']=='다이얼 내부 LCD'
         domain['criteria'][0]['name']='모델별 기계식 다이얼·우측 LED 표시부'
+        finishes=next(x for x in template['closed']['items'] if x['domain']=='color_and_material')
+        finishes['criteria'][2]['name']='해당 모델 문 링 색·재질'
+        finishes['criteria'][4]['name']='해당 모델 측판·상판 색·재질'
     return template
 
 def validate(sku,assessment,editor):

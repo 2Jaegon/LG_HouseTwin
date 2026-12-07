@@ -129,6 +129,10 @@ def evaluate_site(contracts,group,site,rules=None):
             emit(sku+'.'+channel+'.hose_spec','unknown','별매 호스 한 개의 명목 길이를 조립 후 총 길이로 합산하지 않습니다. 정품·모델 적용·연결기 손실·최대 연장 조건의 공식 확인이 필요합니다.',sources.get('water_parts',channel_source) if channel=='water' else sources.get('hose_parts',channel_source),hose,actual={'configuration_id':hose.get('configuration_id'),'genuine':hose.get('genuine'),'model_match':hose.get('model_match')},required={'manufacturer_total_hose_limit_mm':published},unit='mm',sku=sku)
             cond=obj(connection.get('condition'));req_keys=['not_kinked','not_crushed']+([] if channel=='water' else ['not_submerged']);st='pass' if observed(cond,True) and all(cond.get(k) is True for k in req_keys) else 'no_fit' if observed(cond,True) and any(cond.get(k) is False for k in req_keys) else 'unknown'
             emit(sku+'.'+channel+'.condition',st,'호스 꺾임·눌림·배수 끝 잠김을 현장에서 확인합니다.',channel_source,cond,actual={k:cond.get(k) for k in req_keys},required={k:True for k in req_keys},sku=sku,action='relocate_water' if channel=='water' else 'relocate_drain')
+            if channel=='drain' and obj(profile.get('drain')).get('rear_retainer_must_stay') is True:
+                intact=cond.get('rear_retainer_intact');trusted_retainer=observed(cond,True)
+                status='pass' if trusted_retainer and intact is True else 'no_fit' if trusted_retainer and intact is False else 'unknown'
+                emit(sku+'.drain.rear_retainer',status,'제품 후면 배수호스 고정부를 제거하거나 자르지 않아야 합니다. 고정부의 실제 상태를 확인하고 훼손 시 LG 서비스 확인이 필요합니다.',channel_source,cond,actual=intact,required=True,sku=sku)
             h=facility.get('height_mm');drain_rule=profile.get('drain',{}) if channel!='water' else {};limit=drain_rule.get('max_end_height_mm');height_trusted=observed(facility) and not stale and facility.get('height_datum')==drain_rule.get('height_datum')=='finished_floor';st='pass' if height_trusted and finite(h) and limit is not None and 0<=h<=limit else 'no_fit' if height_trusted and finite(h) and limit is not None and (h<0 or h>limit) else 'unknown'
             emit(sku+'.'+channel+'.height',st,'마감 바닥 기준 설비 접속 끝의 높이입니다. 건조기의 ‘제품 높이보다 낮게’ 문구는 직렬 장착 기준면이 확인되기 전 임의 mm 값으로 바꾸지 않습니다.',channel_source,facility,actual=h,required=limit,operator='<=' if limit is not None else None,unit='mm',sku=sku,action='relocate_water' if channel=='water' else 'relocate_drain')
         if channels:
@@ -170,7 +174,7 @@ def evaluate_site(contracts,group,site,rules=None):
         if tower:
             escape=obj(workspace.get('technician_escape'));value=escape.get('value_mm');rear_tap=workspace.get('tap_location')=='rear';st='pass' if rear_tap and observed(escape) and finite(value) and value>=300 else 'no_fit' if rear_tap and observed(escape) and finite(value) and value<300 else 'unknown';emit('assembly.technician_escape',st,'워시타워 후면 수도 연결 후 기사 출입 통로. 정확 SKU 설치 도면·현장 조건은 별도 확인합니다.',common,escape,actual=value,required=300 if rear_tap else None,unit='mm',operator='>=')
     # Local surveys cannot follow a product to a different floor/outlet/obstacle location.
-    local_parts=['.floor.level','.floor.support','.floor.step','.floor.leveling_leg','.power.connection','.hose_plug_clearance','.hidden_pipes','.wall.']
+    local_parts=['.floor.level','.floor.support','.floor.step','.floor.leveling_leg','.power.connection','.hose_plug_clearance','.hidden_pipes','.wall.','.drain.rear_retainer']
     if group.get('poses'):
         for check in checks:
             sku=check.get('sku');p=obj(products.get(sku));marked=p.get('observation_pose_signature');local=any(part in check['id'] for part in local_parts)

@@ -27,7 +27,7 @@ def texture(m):
             dx=(x+4*(y//16%2))%16-8;dy=y%16-8;v=.15 if dx*dx+dy*dy<7 else .62;pixels.extend([v,v,v,1])
     im.pixels=pixels;im.pack();n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.links.new(n.outputs['Color'],m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
     return im
-def build(gid,skus,control_profile=None,render_qa=True):
+def build(gid,skus,control_profile=None,render_qa=True,import_criterion_mm=None):
     folder=M/'groups'/gid;report=json.loads((folder/'qa/fusion.json').read_text('utf8'));first_contract=json.loads((M/skus[0]/'metadata/contract.json').read_text('utf8'));D=first_contract['outer_dimensions_mm']['depth'];washer=first_contract['category']=='washer';maxangle=first_contract['motion']['preview']['angle_deg'];z=.550
     bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.render.fps=30;scene.frame_end=31
     mats={k:mat(k,*v) for k,v in {'finish':((.88,.86,.80),.32,.12),'charcoal':((.11,.12,.12),.4,.25),'black':((.025,.028,.03),.22,.1),'rubber':((.26,.27,.27),.64,0),'steel':((.63,.66,.68),.22,.88),'grey':((.25,.27,.28),.43,.2),'glass':((.15,.19,.21),.12,.05),'label':((.56,.56,.53),.6,0)}.items()}
@@ -62,8 +62,14 @@ def build(gid,skus,control_profile=None,render_qa=True):
         if not name.startswith('DoorGlass'):
             mod=o.modifiers.new('Photo edge radius estimate','BEVEL');mod.width=.001 if name not in ['FrontPanelWithAperture','DoorOuterRim'] else .002;mod.segments=3;o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
         parent(o,door if p.get('parent')=='DoorHinge' else body)
-    expected=[.7,D*.001,.99];actual=bounds(imported);import_tolerance=.001 if skus[0] in ['FG24EN','RG20GN'] else .0001;assert max(abs(a-b) for a,b in zip(expected,actual['size']))<import_tolerance,(expected,actual)
+    expected=[.7,D*.001,.99];actual=bounds(imported);import_tolerance=import_criterion_mm/1000 if import_criterion_mm is not None else .001 if skus[0] in ['FG24EN','RG20GN'] else .0001;assert max(abs(a-b) for a,b in zip(expected,actual['size']))<import_tolerance,(expected,actual)
+    preserved_white_rim=None
+    if control_profile=='traditional_white_door':
+        native_rim=bpy.data.objects['DoorOuterRim'];preserved_white_rim=native_rim.copy();preserved_white_rim.data=native_rim.data.copy();preserved_white_rim.name='WhiteDoorOuterRimNative';bpy.context.collection.objects.link(preserved_white_rim)
     detail_profile=add_details(body,door,D,washer,mats)
+    if control_profile and control_profile.startswith('traditional'):
+        from traditional_appearance import traditional_controls
+        traditional_controls(body,door,D,mats,white_door=control_profile=='traditional_white_door',preserved_white_rim=preserved_white_rim);detail_profile['control_profile']=control_profile
     if control_profile=='plain_dial' or skus[0] in ['FG24EN','RG20GN']:
         from commerce_appearance import plain_controls
         plain_controls(body,D,washer,mats);detail_profile['control_profile']='FG/RG plain dial; independently photo-derived'

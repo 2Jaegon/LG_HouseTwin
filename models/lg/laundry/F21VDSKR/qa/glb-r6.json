@@ -1,0 +1,73 @@
+{
+  "sku": "F21VDSKR",
+  "source_glb_sha256": "a85765d16bb475acb8a8a945cd113c3697ae401279c1284c74aafef87d0ff0e1",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3504300117492676,
+      -0.38499999046325684,
+      0.0
+    ],
+    "max": [
+      0.3504300117492676,
+      0.3850000202655792,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7008600234985352,
+      0.7700000107288361,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "0e7048bd43f941a7a96bd6602a2629d0374732b45b97313059d3d21b72f1c7fd",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "4a9e3b932d56f0eb96fabcbf5d60836fab2348b8dd9bcf6141d807250ef34198",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "09a9bd1a7dacfc123c5e5d3bbf3df06f5c1b2facb0d1ee64432ce79487d4fcec",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "2c699349cf6b8427db901f80e0d7e2697f39e76936093c8750ff33e2ff06dde4",
+      "preview_angle_deg": 57.5
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "10b8f63c696b3b7246b99cd11f560201af163a404404238f2d54167d99498c46",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "33607be2bd44650fc15ad55b3738fcab5300da80d3690503642087cdb695a7e9",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "1111cd616e29e7f82960cec70f61817c4662b1f2769caad4dfc49ff1d0167741",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "216f7ce64dbe80174bf1f294c20fb8724b0ac6b68936627816bddfac6a59248c",
+      "preview_angle_deg": 115
+    },
+    {
+      "file": "open-side.png",
+      "sha256": "38b1ff01529b73f87b2fd1949d2a667efb3f665193f1d05aaf14f2b470575772",
+      "preview_angle_deg": 115
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

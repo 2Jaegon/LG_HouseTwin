@@ -29,7 +29,12 @@
     "FG19WNR",
     "FG21GNR",
     "FG21KNR",
-    "FG21VNR"
+    "FG21VNR",
+    "F24WDLPR",
+    "F24VDSPR",
+    "F24WDWPR",
+    "F21VDSKR",
+    "F19WDWPR"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."
