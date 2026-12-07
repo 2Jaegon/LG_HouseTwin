@@ -69,8 +69,8 @@ class PlanMixin:
             raise Invalid("여러 주방 영역 중 한 영역을 선택해 주세요")
         return zones[0] if zones else None
 
-    def _planning_revision(self, room, p, zone_id, skus):
-        selected = self._selected_kitchen_zone(p, zone_id)
+    def _planning_revision(self, room, p, zone_id, skus, scope="kitchen"):
+        selected = self._selected_kitchen_zone(p, zone_id) if scope=="kitchen" else None
         products = []
         for sku in sorted(skus):
             try:
@@ -351,7 +351,7 @@ class PlanMixin:
         specs = self._plan_specs(room, p0, scope, None if selected or scope=="kitchen" and walls_pick is not None else wall_id, apps, walls) if self._app_skus(apps) else []
         if selected:
             specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating)
-        revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus)
+        revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
             spec.update(requested_skus=list(skus),conditions_revision=revision)
             if selected:

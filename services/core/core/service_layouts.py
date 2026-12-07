@@ -397,7 +397,7 @@ class LayoutMixin:
             from collections import Counter
             from .service import Invalid
             try:
-                current = self._planning_revision(room,p0,spec.get("zone_id"),spec.get("requested_skus") or [])
+                current = self._planning_revision(room,p0,spec.get("zone_id"),spec.get("requested_skus") or [],scope=spec.get("scope") or "kitchen")
             except Invalid:
                 current = None
             if current != spec["conditions_revision"]:
