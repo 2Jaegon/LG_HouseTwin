@@ -1,0 +1,161 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as flow from '../../apps/web/js/planflow.js';
+import * as area from '../../apps/web/js/kitchenarea.js';
+import { requestPlans } from '../../apps/web/js/planclient.js';
+
+const room = { walls: [{ wall_id: 'w1', start: [0, 0], end: [6, 0] }, { wall_id: 'w2', start: [6, 0], end: [6, 5] }], floor: [[0,0],[6,0],[6,5],[0,5]] };
+const zones = [
+  { zone_id: 'one', name: '작은 주방', purpose: 'kitchen', polygon_m: [[0,0],[2,0],[2,2],[0,2]] },
+  { zone_id: 'two', name: '안쪽 주방', purpose: 'kitchen', polygon_m: [[2,0],[6,0],[6,4],[4,4],[4,2],[2,2]] },
+];
+const h = { room: () => room, nameOf: s => s, wallNo: () => 1, products: () => [{sku:'F', name:'냉장고'}], product: () => null };
+const card = (id, status = 'pass', over = {}) => ({ id, layout_ko: id, walls: [], apps: {fridges:[{sku:'F'}]}, unplaced:[], notes:[], checks:[], replaces:[], assessment:{installation:{status,checks:[]}}, ...over });
+const response = (candidates = []) => ({ scope:'kitchen', candidates, partial:[], excluded:[], not_placed:[], walls_allowed:['w1'], items:[] });
+
+test('설계 시작은 범위 선택이며 전체 주방에는 시작 벽을 강제하지 않는다', () => {
+  const fs = flow.newFlow();
+  assert.match(flow.flowHtml(fs, h), /data-pf-scope/);
+  assert.doesNotMatch(flow.flowHtml(fs, h), /data-pf-add|data-pf-run/);
+  flow.setScope(fs, 'kitchen'); fs.zones = zones; fs.zone = null;
+  const html = flow.flowHtml(fs, h);
+  assert.match(html, /data-pf-zone="one"/);
+  assert.match(html, /data-pf-zone="two"/);
+  assert.doesNotMatch(html, /주방을 시작할 벽|벽 고르기|data-pf-add/);
+  assert.equal(flow.setWall(fs, 'w1'), false);
+});
+
+test('두 영역 중 선택한 한 영역과 오목 다각형을 그대로 유지한다', () => {
+  assert.equal(typeof flow.setZone, 'function');
+  const fs = flow.newFlow(); flow.setScope(fs, 'kitchen'); fs.zones = zones;
+  flow.setZone(fs, zones[1]);
+  assert.deepEqual(fs.zone.polygon_m, zones[1].polygon_m);
+  assert.equal(fs.wall_id, null);
+  assert.equal(flow.planRequest(fs).zone_id, 'two');
+  assert.equal('wall_id' in flow.planRequest(fs), false);
+  const html = flow.flowHtml(fs, h);
+  assert.match(html, /4,000 × 4,000 mm/);
+  assert.ok(html.indexOf('data-pf-zone') < html.indexOf('data-pf-add'));
+});
+
+test('오목 영역 편집 저장은 경계를 사각형으로 넓히지 않으며 직접 꼭짓점을 편집한다', () => {
+  const ed = area.openEdit(room, zones, null, 'two');
+  assert.equal(ed.zone_id, 'two');
+  assert.equal(typeof area.editPolygon, 'function');
+  assert.deepEqual(area.editPolygon(ed), zones[1].polygon_m);
+  const html = area.editorHtml(ed, room);
+  assert.match(html, /data-ka-vertex="4"/);
+  assert.doesNotMatch(html, /data-ka-corner/);
+});
+
+test('동일 모델을 두 대 선택하고 한 대만 빼며 요청과 상태가 수량을 보존한다', () => {
+  const fs = flow.newFlow(); flow.addSku(fs, 'F'); flow.addSku(fs, 'F');
+  assert.deepEqual(fs.skus, ['F','F']);
+  assert.deepEqual(flow.productStatus(fs.skus, [{sku:'F'}]).map(x=>x.state), ['loading','none']);
+  flow.dropSku(fs, 'F'); assert.deepEqual(fs.skus, ['F']);
+});
+
+test('벽 한 면은 벽과 사용 구간을 먼저 선택하고 범위 밖 가전 이동을 요청하지 않는다', () => {
+  assert.equal(typeof flow.setWallRange, 'function');
+  const fs = flow.newFlow(); flow.setScope(fs, 'wall'); flow.setWall(fs, 'w1');
+  assert.equal(flow.planReady(fs), false);
+  flow.setWallRange(fs, [200, 4800]); flow.addSku(fs, 'F');
+  assert.deepEqual(flow.planRequest(fs), {scope:'wall',wall_id:'w1',wall_range_mm:[200,4800],skus:['F']});
+  const req = flow.planRequest(fs); flow.setWallRange(fs, [200,4500]);
+  assert.equal(flow.samePlanRequest(fs, req), false);
+  assert.equal(flow.setWallRange(fs, [4500,200]), false);
+});
+
+test('영역·설비 답·아일랜드 기능 변경은 배치안과 기존 미리보기를 무효화한다', () => {
+  assert.equal(typeof flow.setSite, 'function');
+  const fs = flow.newFlow({skus:['F']}); flow.setScope(fs,'kitchen'); flow.setZone(fs,zones[1]);
+  const req = flow.planRequest(fs); fs.plans = response([card('old')]); fs.previewId = 'old';
+  const seq = fs.requestSeq;
+  flow.setSite(fs, {site_checks:{hood_support:{state:'unknown',origin:'reported'}}});
+  assert.equal(fs.plans,null); assert.equal(fs.previewId,null); assert.ok(fs.requestSeq > seq);
+  assert.equal(flow.samePlanRequest(fs,req),false);
+  flow.setIsland(fs, ['storage','sink'], 2);
+  assert.deepEqual(flow.planRequest(fs).island_functions,['storage','sink']);
+  assert.equal(flow.planRequest(fs).island_seating,2);
+});
+
+test('설치불가·부분안은 전체 적용하지 않고 확인 필요·공사 검토를 구분한다', () => {
+  const fs = flow.newFlow({skus:['F']}); flow.setScope(fs,'wall'); flow.setWall(fs,'w1');
+  fs.plans = {...response([card('blocked','blocked'),card('check','check',{assessment:{installation:{status:'check',checks:[{label:'후드 모델 확인'}]},construction_review:['배기 공사 검토']}})]), scope:'wall',partial:[card('partial','pass',{unplaced:[{sku:'F',why:'500 mm 부족'}]})]};
+  fs.previewId = 'blocked';
+  let html = flow.flowHtml(fs,h);
+  assert.doesNotMatch(html, /data-pf-card="blocked"|data-pf-apply="blocked"/);
+  assert.match(html,/설치불가/); assert.match(html,/확인 필요/); assert.match(html,/공사 검토/);
+  fs.previewId = 'partial'; html = flow.flowHtml(fs,h);
+  assert.doesNotMatch(html,/data-pf-apply="partial"/);
+  assert.equal(flow.findPlan(fs,'partial').can_apply,false);
+});
+
+test('서버 추천 순서를 유지하고 설치→동선→미관 비교 순서를 표시한다', () => {
+  const fs=flow.newFlow({skus:['F']}); flow.setScope(fs,'wall'); flow.setWall(fs,'w1');
+  fs.plans={...response([card('먼저','pass'),card('나중','check')]),scope:'wall'};
+  const html=flow.flowHtml(fs,h);
+  assert.ok(html.indexOf('먼저')<html.indexOf('나중'));
+  assert.match(html,/설치.*동선.*미관/);
+});
+
+test('명시 영역·벽 구간은 구형 서버 대체계산에서 조용히 무시하지 않는다', async () => {
+  for(const req of [{scope:'kitchen',zone_id:'two',skus:['F','F']},{scope:'wall',wall_id:'w1',wall_range_mm:[500,2500],skus:['F']}]) {
+    const calls=[];
+    const r=await requestPlans(async (url)=>{calls.push(url);throw Object.assign(Error('old'),{status:405});},'p',req);
+    assert.equal(calls.length,1);
+    assert.equal(r.candidates.length,0);
+    assert.deepEqual(r.adjustments[0].requested_skus,req.skus);
+    assert.ok(r.walls_allowed.every(Boolean));
+  }
+});
+
+test('전체 주방 적용은 null 벽의 수동편집기를 열지 않고 실제 저장 후 완료한다', async () => {
+  globalThis.document={getElementById:()=>null,dispatchEvent(){}}; globalThis.window={};
+  const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
+  const mount=new FlowMount(), calls=[], saves=[], confirmed=[];
+  const c=card('good','pass',{spec:{zone_id:'two',requested_skus:['F']}});
+  const scene={placements:[{sku:'F',placement_id:'p1'}]};
+  const ctx={pid:'p',room,presets:{presets:[],sources:{}},kinds:{},finishes:{panel:[]},placed:()=>[],runs:()=>[],doors:()=>[],planned:()=>({skus:['F']}),category:()=> 'refrigerator',planProducts:()=>[{sku:'F',name:'냉장고'}],nameOf:s=>s,wallPick(){},restore(){},preview(){},toast(){},saved:r=>saves.push(r),confirmed:r=>confirmed.push(r),api:async(path,opts)=>{
+    calls.push({path,body:opts?.body&&JSON.parse(opts.body)});
+    if(path.endsWith('/zones'))return zones;
+    if(path.endsWith('/context'))return {site_checks:{},hood_mount:'unknown'};
+    if(path.endsWith('/plans'))return response(opts&&JSON.parse(opts.body).skus.length?[c]:[]);
+    if(path.endsWith('/preview'))return {ok:true,scene_state:scene};
+    if(path.endsWith('/apply'))return {ok:true,scene_state:scene};
+    throw Error('unexpected '+path);
+  }};
+  const editor=openRunEditor(mount,ctx);
+  await mount.fire('[data-pf-scope="kitchen"]'); await tick();
+  await mount.fire('[data-pf-zone="two"]'); await tick();
+  await mount.fire('[data-pf-run]'); await tick();
+  await mount.fire('[data-pf-card="good"]'); await tick();
+  await mount.fire('[data-pf-apply="good"]'); await tick();
+  assert.equal(saves.length,1); assert.equal(confirmed.length,1);
+  assert.equal(calls.some(c=>c.body?.wall_id===null),false);
+  assert.equal(calls.find(c=>c.path.endsWith('/plans')&&c.body.skus.length)?.body.zone_id,'two');
+  editor.cancel();
+});
+
+const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
+class FlowMount {
+  hidden=false;dataset={};classList={toggle(){}};elements=new Map();
+  set innerHTML(v){this.html=v;this.elements.clear();} get innerHTML(){return this.html;}
+  querySelectorAll(selector){return this.tags(selector);}
+  querySelector(selector){return this.tags(selector)[0]||null;}
+  tags(selector){
+    if(!selector.startsWith('[')&&!selector.startsWith('#'))return [];
+    const attr=selector.startsWith('#')?'id':selector.slice(1,-1).split('=')[0];
+    const wanted=selector.startsWith('#')?selector.slice(1):selector.match(/="([^"]+)"/)?.[1];
+    return [...(this.html||'').matchAll(/<[^/!][^>]*>/g)].filter(m=>new RegExp('(?:^|\\s)'+attr+'(?:="([^"]*)")?(?=\\s|>)').test(m[0])).map(m=>{
+      const value=m[0].match(new RegExp(attr+'="([^"]*)"'))?.[1];
+      if(wanted!==undefined&&value!==wanted)return null;
+      const key=m.index; if(!this.elements.has(key)){
+        const dataset={}; for(const a of m[0].matchAll(/data-([\w-]+)="([^"]*)"/g))dataset[a[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=a[2];
+        const el={dataset,handlers:{},disabled:/\sdisabled(?=\s|>)/.test(m[0]),value:m[0].match(/value="([^"]*)"/)?.[1],addEventListener(type,fn){this.handlers[type]=fn;},closest(){return null;}};
+        this.elements.set(key,el);
+      }return this.elements.get(key);
+    }).filter(Boolean);
+  }
+  async fire(selector,type='click',value){const el=this.querySelector(selector);assert.ok(el,selector);assert.equal(el.disabled,false,selector+' enabled');return el.handlers[type]?.({target:value===undefined?el:{value},preventDefault(){}});}
+}
