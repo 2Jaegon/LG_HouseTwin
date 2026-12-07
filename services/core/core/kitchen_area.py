@@ -58,7 +58,7 @@ def _cuts(a, b, c, d):
     return [max(0., min(1.,t))] if -1e-9 <= t <= 1+1e-9 and -1e-9 <= s <= 1+1e-9 else []
 
 
-def polygon_inside(body, region, tol=FOOT_TOL_M):
+def polygon_inside(body, region, tol=FOOT_TOL_M, interior_tol=None):
     """변을 모든 경계 교차점에서 나눠 검사한다. 좁은 오목부도 건너뛰지 않는다."""
     if not all(near_or_in(p, region, tol) for p in body):
         return False
@@ -67,7 +67,8 @@ def polygon_inside(body, region, tol=FOOT_TOL_M):
         for x,y in zip(ts,ts[1:]):
             t=(x+y)/2
             p=(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
-            if not near_or_in(p,region,tol if tol > FOOT_TOL_M else 1e-8):
+            midpoint_tol = interior_tol if interior_tol is not None else tol if tol > FOOT_TOL_M else 1e-8
+            if not near_or_in(p,region,midpoint_tol):
                 return False
     return True
 

@@ -1599,10 +1599,10 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if model_review_for(prod.sku) is not None:
             # 벽 실측 깊이가 넉넉해도 사용자가 고른 다각형을 넘어갈 수 없다.
             from .kitchen_area import foot, polygon_inside
-            # FitResult의 저장 좌표/yaw는 반올림되어 있다. 같은 0.1 mm 정밀도로
-            # 꼭짓점의 부동소수 노이즈를 제거하며 제품·모델 치수 자체는 변경하지 않는다.
-            outline = [(round(x,4),round(z,4)) for x,z in foot(result.placement)] if result.placement else []
-            if outline and not polygon_inside(outline, zone.polygon_m):
+            # FitResult의 4자리 좌표/yaw 반올림에만 0.1 mm 계산 여유를 둔다.
+            # 본체·모델 치수는 그대로이며 제조사 설치 공차가 아니다.
+            outline = foot(result.placement) if result.placement else []
+            if outline and not polygon_inside(outline, zone.polygon_m, tol=1e-4, interior_tol=1e-4):
                 result.verdict, result.placement = Verdict.NO_FIT, None
                 result.notes.append("첨부 모델 외곽 기준으로 선택 영역 밖으로 나가요")
             checked = self._model_fit_dict(prod, result.to_dict())
