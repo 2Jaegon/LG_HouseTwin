@@ -45,6 +45,7 @@ from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
 from .service_addons import AddonMixin
+from .service_alternatives import AlternativesMixin
 from .service_assembly import AssemblyMixin
 from .service_layouts import LayoutMixin
 from .service_plans import PlanMixin
@@ -171,7 +172,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 
 class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin):
+              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, AlternativesMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())

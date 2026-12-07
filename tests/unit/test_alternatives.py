@@ -47,9 +47,9 @@ def test_unknown_asks_for_missing_info_instead():
 def test_no_fit_recommends_only_placeable_products_same_category():
     base = _p("base", w=914)
     cands = [_p("ok", w=830), _p("still_bad", w=900), _p("other_cat", w=600, cat="washer"),
-             _p("sold_out", w=800, status="SOLD_OUT"), base]
+             _p("discontinued", w=800, status="DISCONTINUED"), base]
     table = {"ok": FIT, "still_bad": {"verdict": "no_fit", "reasons": [_r("hits_wall")], "pose": FIT["pose"]},
-             "other_cat": FIT, "sold_out": FIT}
+             "other_cat": FIT, "discontinued": FIT}
     res = recommend_alternatives(base, {"verdict": "no_fit", "reasons": [_r("hits_wall")]}, cands, _judge(table))
     assert res["status"] == "recommend"
     assert skus(res) == ["ok"]
@@ -57,7 +57,7 @@ def test_no_fit_recommends_only_placeable_products_same_category():
 
 def test_fit_ranks_before_conditional_then_resolution_then_similarity():
     base = _p("base", w=914, cap=650, price=4_000_000)
-    cands = [_p("cond", w=850, cap=640, price=4_000_000), _p("fit_far", w=700, cap=300, price=1_500_000),
+    cands = [_p("cond", w=860, cap=640, price=4_000_000), _p("fit_far", w=700, cap=300, price=1_500_000),
              _p("fit_near", w=850, cap=620, price=3_800_000)]
     cond = {"verdict": "conditional", "reasons": [_r("tight", "conditional")], "pose": FIT["pose"]}
     res = recommend_alternatives(base, {"verdict": "no_fit", "reasons": [_r("hits_wall")]}, cands,
@@ -87,10 +87,19 @@ def test_top_three_and_one_per_family():
 
 def test_same_color_wins_when_everything_else_ties():
     base = _p("base", w=914, color="베이지")
-    cands = [_p("black", w=850, color="블랙", hex_="#111111"), _p("beige", w=850, color="베이지")]
+    cands = [_p("black", w=850, color="블랙", hex_="#111111"), _p("beige", w=851, color="베이지")]
     res = recommend_alternatives(base, {"verdict": "no_fit", "reasons": [_r("hits_wall")]}, cands,
                                  _judge({"black": FIT, "beige": FIT}))
     assert skus(res) == ["beige", "black"]
+
+
+def test_color_only_variants_show_once_closest_color_first():
+    """묶음(family) 정보가 없어도 크기·설치 형태가 같은 제품은 색만 다른 것으로 보고 하나만."""
+    base = _p("base", w=914, color="베이지")
+    cands = [_p("black", w=850, color="블랙", hex_="#111111"), _p("beige", w=850, color="베이지")]
+    res = recommend_alternatives(base, {"verdict": "no_fit", "reasons": [_r("hits_wall")]}, cands,
+                                 _judge({"black": FIT, "beige": FIT}))
+    assert skus(res) == ["beige"]
 
 
 def test_reasons_explain_width_capacity_and_price_differences():
@@ -135,7 +144,7 @@ def test_remaining_checks_and_utility_lines():
                   "items": [{"code": "power_loc", "status": "met"}, {"code": "water_loc", "status": "site"},
                             {"code": "drain_loc", "status": "site"}]}}
     res = recommend_alternatives(base, {"verdict": "no_fit", "reasons": [_r("hits_wall")]}, [_p("a", w=850, cat="dishwasher")],
-                                 _judge({"a": cond}), utility=lambda prod: util[prod.sku])
+                                 _judge({"a": cond}), utility=lambda prod: util.get(prod.sku))
     it = res["items"][0]
     assert "현재 콘센트 위치를 사용할 수 있어요." in it["reasons"]
     assert "급배수 연결은 현장 확인이 필요해요." in it["remaining"]
