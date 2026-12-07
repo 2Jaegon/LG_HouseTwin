@@ -1842,7 +1842,7 @@
    "order": 6,
    "family_id": "AERO-HIT",
    "candidate_group": "G11",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "소형 원통(에어로 Hit)",
    "size_wxhxd_mm": "240 x 500 x 240",

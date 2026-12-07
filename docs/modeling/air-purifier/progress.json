@@ -25,13 +25,14 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "AERO-HIT",
+  "next": "AERO-BOOSTER",
   "done_groups": [
    "PLUS-2T",
    "PLUS-1T",
    "OBJET-M-2T",
    "OBJET-M5-1T",
-   "HIT-360"
+   "HIT-360",
+   "AERO-HIT"
   ]
  },
  "downloads": {
@@ -164,7 +165,7 @@
     "HIT-360-floor.glb": {
      "size_mm": [
       315.0,
-      511.0,
+      510.95,
       315.02
      ],
      "skus": [
@@ -175,7 +176,7 @@
      ]
     }
    },
-   "max_dev_mm": 0.02,
+   "max_dev_mm": 0.05,
    "appearance": {
     "AS156HWWC": 90,
     "AS186HWWL": 90,
@@ -183,10 +184,36 @@
     "AS156HWWL": 90
    },
    "install_tests": "통과",
-   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-HIT-360-source-v01.zip"
+   ]
+  },
+  "AERO-HIT": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-HIT-floor.glb": {
+     "size_mm": [
+      239.98,
+      499.95,
+      240.04
+     ],
+     "skus": [
+      "AS105GWJC"
+     ]
+    }
+   },
+   "max_dev_mm": 0.05,
+   "appearance": {
+    "AS105GWJC": 91
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-HIT-source-v01.zip"
    ]
   }
  }

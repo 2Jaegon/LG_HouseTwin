@@ -1,0 +1,68 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS105GWJC": {
+   "photos": {
+    "front": "AS105GWJC_large-m01.jpg",
+    "top": "AS105GWJC_large-m06.jpg"
+   },
+   "renders": [
+    "qa/renders/AS105GWJC-front.png",
+    "qa/renders/AS105GWJC-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS105GWJC-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS105GWJC-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 1.5,
+    "top": 0.8
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 24,
+     "max": 25,
+     "reason": "XOR 정면 1.5 %·위 0.8 %. 곧은 원통·받침판·목·윗 테 비례 맞음. 받침판 양끝이 사진보다 약간 넓게 보임"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 받침판·흰 목·흰 몸체·윗면 검은 그릴(낮게)·흰 표시 원판(가장 높게) 있음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체 밝기 사진과 비슷. 윗면 그릴이 사진(회색 방사 살)보다 어둡게 칠해짐"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 무늬(위 민무늬, 아래로 촘촘), LG 로고, 표시 원판 아이콘(단순화). 윗면 그릴 방사형 살은 없음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "위 테·표시 원판 모서리·몸체 아래 말림·받침판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  }
+ }
+}

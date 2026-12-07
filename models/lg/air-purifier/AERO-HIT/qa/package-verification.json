@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip": {
+  "files": 20,
+  "bytes": 1196526,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-AERO-HIT-source-v01.zip": {
+  "files": 26,
+  "bytes": 818958,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "AERO-HIT-floor": {
+    "external_uris": [],
+    "variants": [
+     "AS105GWJC.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

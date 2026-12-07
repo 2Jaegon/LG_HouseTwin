@@ -1,0 +1,81 @@
+{
+ "family_id": "AERO-HIT",
+ "checked_at": "2026-12-07",
+ "general": {
+  "PDP": "각 SKU product_url 사양표(2026-12-07 조회, 페이지 HTML 은 저장하지 않고 값만 옮김)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual",
+  "manual_online": "각 SKU manuals 의 OLM html(gscs-manual.lge.com, 바로보기용 웹 설명서)",
+  "web_index": "git show origin/jiye:apps/web/models/products/index.json (c37982ea, de54ff7b 와 이 파일 내용 같음, 읽기만)",
+  "local_only": "내려받는 원문은 모두 _local/lge/air-purifier/ (Git 제외)"
+ },
+ "install_guide": {
+  "status": "설명서(OWM) 설치 장소 항목에서 채움 (2026-12-07)",
+  "values": {
+   "floor": {
+    "wall_min_mm": 1000,
+    "text": "벽면에서 1 m 이상 간격을 유지하여 설치(공기 흡입 공간이 부족하면 청정 능력이 떨어질 수 있음)",
+    "applies_to": "원통형·에어로 계열 전 그룹(1~9, 12, 13)",
+    "source": "각 SKU OWM '설치 장소' (예: AS305DWWL OWM p16, AS356NSMA OWM p19)",
+    "install_test": "벽까지 1000 mm 이상 = 적합, 미만 = 확인 필요(설명서가 금지가 아니라 성능 저하를 말함). 천장·선반 아래는 높이 미만 = 부적합, 클린부스터 작동 높이 미만 = 확인 필요"
+   },
+   "stand": {
+    "side_min_mm": 1000,
+    "text": "좌, 우로 1 m 이상 간격(스탠드형·벽걸이형 공통)",
+    "floor_text": "스탠드 제품은 바닥이 단단하고 수평인 장소, 턱이 없는 공간에 설치하고 반드시 하단 스탠드를 조립",
+    "back_wall_test_mm": 100,
+    "back_wall_test_text": "성능 시험 조건: 스탠드형 벽에서 0.1 m (벽걸이형은 바닥에서 1.5 m) — 설치 규정이 아니라 참고값",
+    "applies_to": "월핏 그룹(10, 11)",
+    "source": "AS186LSAA·AS185LGAA·AS356LSAA OWM p8, p18, p19",
+    "install_test": "바닥 위 = 필수(아니면 부적합), 좌우 1000 mm 이상 = 적합, 미만 = 확인 필요"
+   }
+  }
+ },
+ "skus": [
+  {
+   "sku": "AS105GWJC",
+   "full_code": "AS105GWJC.AKOR",
+   "product_url": "https://www.lge.co.kr/product/air-purifier/as105gwjc",
+   "spec_checked_at": "2026-12-07",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.12.04",
+     "format": "PDF",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=GmJwe3yu5VoUlr8XhSEAAw",
+     "bytes": 2230373,
+     "file_id": "GmJwe3yu5VoUlr8XhSEAAw"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.11.26",
+     "format": "ZIP",
+     "url": "https://gscs-b2c.lge.com/downloadFile?fileId=RowNSXDuOs9lP763IpPxg",
+     "bytes": 9130399
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.11.26",
+     "format": "html",
+     "url": "http://gscs-manual.lge.com/DLZ/MFL72146444/ko-kr/main.html"
+    }
+   ],
+   "gallery": [
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/AS105GWJC_gallery_m.png",
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m02.jpg",
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m03.jpg",
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m04.jpg",
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m05.jpg",
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m06.jpg",
+    "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m01.jpg"
+   ],
+   "photos_used": {
+    "front": "AS105GWJC_large-m01.jpg",
+    "top": "AS105GWJC_large-m06.jpg"
+   }
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/lge/air-purifier/ (Git 제외). 비교 이미지만 웹 ZIP qa/compare/ 에 들어감"
+}
