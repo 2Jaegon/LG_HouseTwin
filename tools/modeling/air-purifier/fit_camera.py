@@ -103,6 +103,24 @@ def boxes_blender(F, oid):
                     continue
                 out.append(np.array([(cx + r * np.cos(t), -(cz + r * np.sin(t)), y) for r, y in ((r0, y0), (r1, y1)) for t in ts], float))
             continue
+        if p["type"] == "pipe":  # 관: 경로 각 직선 토막을 짧은 원기둥 점들로 (꺾인 곳은 bend 만큼 안쪽으로 줄임, 둥근 곳은 생략)
+            r, b = p["d"] / 2, p.get("bend", 0)
+            Q = [np.array(q, float) for q in p["pts"]]
+            for k in range(len(Q) - 1):
+                a0, a1 = Q[k].copy(), Q[k + 1].copy()
+                u = (a1 - a0) / np.linalg.norm(a1 - a0)
+                if k > 0:
+                    a0 += u * b
+                if k < len(Q) - 2:
+                    a1 -= u * b
+                nz, ny = -u[1], u[0]  # 경로에 수직(z-y 평면 안)
+                pts = []
+                for t in np.radians(np.arange(0, 360, 30)):
+                    for c in (a0, a1):
+                        z, y = c[0] + r * np.sin(t) * nz, c[1] + r * np.sin(t) * ny
+                        pts.append((p["x"] + r * np.cos(t), -z, y))
+                out.append(np.array(pts, float))
+            continue
         if p["type"] == "cyl":  # 원기둥: 상자 대신 양 끝 원 위 점들 (사선에서 기둥이 √2 배 넓어 보이지 않게)
             a, (u, v), r, (s0, s1) = p["axis"], p["c"], p["r"], p["range"]
             pts = []
@@ -248,6 +266,9 @@ def main():
                 im = Image.open(photo_file(pm, m)).convert("L")
                 a = np.asarray(im).astype(int)
                 mask = a < PH.get("mask_threshold", 250)
+                if PH.get("fill_holes"):  # 밝은 타공 커버: 실루엣 안 구멍을 메움
+                    from scipy.ndimage import binary_fill_holes
+                    mask = binary_fill_holes(mask)
                 rng = tuple(PH.get("el_range", {}).get(view, (-10, 89.5)))
                 arng = tuple(PH.get("az_range", {}).get(view, (-200, 200)))
                 drng = tuple(PH.get("dist_range", {}).get(view, (200, 50000)))

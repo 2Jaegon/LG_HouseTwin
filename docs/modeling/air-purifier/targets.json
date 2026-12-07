@@ -2463,7 +2463,7 @@
    "order": 10,
    "family_id": "WALLFIT-S",
    "candidate_group": "G6",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "stand_or_wall",
    "shape": "얇은 판형(AI 오브제컬렉션 월핏 스탠드형): 앞 패널 + 얇은 몸체 + 스탠드 다리(포함 여부 확인)",
    "size_wxhxd_mm": "560 x 540 x 180",
@@ -2807,7 +2807,7 @@
     "result": "외형 2가지 → GLB 2개",
     "detail": [
      "AS186LSAA: 앞 패널 타공(점) 무늬 — 제품 페이지 갤러리 사진",
-     "AS185LGAA: 앞 패널 가로 슬랫(띠) 무늬 — 제품 페이지 갤러리 사진",
+     "AS185LGAA: 앞 패널 세로 슬랫(띠) 무늬 — 제품 페이지 갤러리 사진",
      "몸체 크기 560 x 540 x 180 은 두 SKU 같음(사양표)"
     ]
    },

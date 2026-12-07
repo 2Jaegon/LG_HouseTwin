@@ -104,6 +104,10 @@ def part_bbox(p):
         r = max(q[0] for q in p["pts"])
         ys = [q[1] for q in p["pts"]]
         return [cx - r, cx + r, min(ys), max(ys), cz - r, cz + r]
+    if t == "pipe":  # [z, y] 경로 + 관 반지름
+        r = p["d"] / 2
+        zs, ys = [q[0] for q in p["pts"]], [q[1] for q in p["pts"]]
+        return [p["x"] - r, p["x"] + r, min(ys) - r, max(ys) + r, min(zs) - r, max(zs) + r]
     if t == "cyl":
         a, (u, v), r, (s0, s1) = p["axis"], p["c"], p["r"], p["range"]
         if a == "y":

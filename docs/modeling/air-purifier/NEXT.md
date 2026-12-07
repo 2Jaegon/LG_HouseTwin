@@ -1,8 +1,8 @@
 # 공기청정기 다음 작업
 
-- **상태 (2026-12-07):** 그룹 1~9 v01 완료. 공용 파이프라인 `tools/modeling/air-purifier/` 있음.
+- **상태 (2026-12-07):** 그룹 1~10 v01 완료. 공용 파이프라인 `tools/modeling/air-purifier/` 있음.
 - **막힌 것:** 없음.
-- **다음 그룹:** 10 WALLFIT-S
+- **다음 그룹:** 11 WALLFIT-L
 
 ## 이번 대상 20개 (사용자 확정 2026-12-07, 커밋 da0188b4)
 선정 규칙·대안·경계·구매/구독 구분은 `candidates.md`. 요약: 구매 목록 판매 중 SKU 중 형상 그룹 13개마다 판매량순 1위 + 남는 7개는 판매량순 상위(무빙휠·선반 Kit 번들 제외). 색상·월핏 벽걸이형 옵션 SKU 는 범위 밖.
@@ -19,7 +19,7 @@
 | 7 | AERO-BOOSTER | G12 | AS155GWDL (1) | 바닥 | 240 x 997 x 240 | **v01 완료** | 1개 (GLB 266×997×266: 받침판, 외관 90) |
 | 8 | AERO-MINI | G13 | AS076MWHC (1) | 바닥 | 250 x 360 x 250 | **v01 완료** | 1개 (외관 90) |
 | 9 | AERO-TOWER | G8 | FS065PSKA (1) | 바닥 | 265 x 1,120 x 265 | **v01 완료** | 1개 (세이프 플레이트 포함 354×1140×354, 외관 90) |
-| 10 | WALLFIT-S | G6 | AS186LSAA·AS185LGAA (2) | 스탠드(벽걸이 옵션) | 560 x 540 x 180 (다리 포함 624) | 대기 | **2개** (타공 AS186LSAA / 슬랫 AS185LGAA, 사진 대조), 새 설치 방식 → 브라우저 검수 |
+| 10 | WALLFIT-S | G6 | AS186LSAA·AS185LGAA (2) | 스탠드(벽걸이 옵션) | 560 x 540 x 180 (다리 포함 624) | v01 완료 | **2개** (타공 AS186LSAA / 슬랫 AS185LGAA, 사진 대조), 새 설치 방식 → 브라우저 검수 |
 | 11 | WALLFIT-L | G7 | AS356LSAA (1) | 스탠드(벽걸이 옵션) | 1,011 x 540 x 180 (다리 포함 624) | 대기 | 1개 (설명서 폭 1010, 사양표·갤러리 1,011 → 1011) |
 | 12 | AERO-FURNITURE | G9 | AS065PWHA (1) | 바닥 | 410 x 561 x 410 | 대기 | 1개 (테이블 겸용) |
 | 13 | AERO-CATTOWER | G10 | AS065CWHA (1) | 바닥 | 710 x 800 x 422 | 대기 | 1개 (캣타워 겸용) |
@@ -56,6 +56,7 @@ python -X utf8 -c "import json;t=json.load(open('docs/modeling/air-purifier/targ
 6. 사진 맞추기: `photos.el_range`·`az_range` 로 정면 고도를 묶는다(그룹 1 정면 [6, 12]). 정면 XOR 은 흰 몸체 흡입 구멍 점이 사진 마스크에 구멍으로 남아 5~7 % 가 나옴(윤곽 오차는 중앙값 2 px 대) — 비교 그림에서 파란 점만이면 윤곽은 맞은 것.
 7. `python -X utf8 tools/modeling/air-purifier/run_family.py <FAM>` (decal, fusion, reopen, blender, inspect, fit, render, compare, qa, package). 단계만 골라 돌릴 수 있음(쉼표). contact sheet `_local/work/<FAM>/contact-sheet.jpg` 한 장만 본다. package 전에 `qa/web-check.json` 이 있어야 한다.
 8. `qa/web-check.json`: 브라우저 검사 그룹(바닥형 1 PLUS-2T 완료, 스탠드형 10 WALLFIT-S)은 `.claude/launch.json` 의 `ap-webcheck`(127.0.0.1:8772, `_local/webcheck/ap/`)에 GLB·임시 index.json 을 넣고 check.html 의 `window.RESULT` 를 옮겨 적는다. 나머지는 `python -X utf8 tools/modeling/air-purifier/web_check_glb.py <FAM> PLUS-2T`(스탠드형은 기준 WALLFIT-S) 로 GLB 검사 요약.
+   (스탠드형 브라우저 검사 그룹 10 WALLFIT-S 완료)
 9. 기존 웹 키 교체 정보는 targets.json `web_existing.keys` 에서 package 가 자동으로 넣는다. 대상 밖 키가 같은 파일을 쓰면 build-config `index_entry.keep_existing` 에 적는다.
 
 ## 토큰 절약 방식 (정수기와 같음)
@@ -74,6 +75,7 @@ python -X utf8 -c "import json;t=json.load(open('docs/modeling/air-purifier/targ
 - 7 AERO-BOOSTER: 사양표 240 = 몸체 지름(설명서 p40 치수선), 받침판 266 은 사진 추정 → GLB bbox 266×997×266, 치수 QA 는 Body 부품으로 240, 설치 놓을 자리는 `bbox_wd_estimated` 로 '추정'. 클린 부스터 머리 = 기울어진 축 회전체(`rev` + `axis_yz`·`o`, fit_camera·part_bbox 도 지원): 회전 타원체(120/100)를 테 윗점이 997 이 되게 자른 그릇, 얼굴 법선 46°, 얕은 홈(5)·파란 바닥 원판·위로 2 치우친 흰 원판. 각도는 m01 가운데 세로줄의 파란 줄·원판 높이로 맞춤. 다른 갤러리 사진은 머리가 옆으로 돈 자세라 정면 한 장만 비교.
 - 8 AERO-MINI: 윗면 지름 215 는 갤러리 치수 그림(m02) 공식. 아래 둥근 부분은 m02 옆 실루엣(반지름 약 35). 윗면 흰 살 그릴 = `plan` 부품(원을 앞 현으로 자름) + 새 UV `+y`. `plan` 상자 근사는 위 사진에서 원 밖으로 나가 `no_fit`. 위 사진은 원 실루엣이라 거리·방위가 안 정해짐 → `photos.dist_range`(새 옵션)·`az_range` 로 묶음. 정면은 실루엣만으로 고도 0° 로 빠져 `el_range` [4, 14]. 테이블·스트랩은 조립 액세서리라 뺌.
 - 9 AERO-TOWER: 세이프 플레이트는 '반드시 장착'(설명서 p6·p18) → GLB 에 넣음. 플레이트 지름 354·본체가 올라간 20 mm 는 사진 추정(공식 자료·제품 페이지에 치수 없음) → `bbox_wd_estimated`·`bbox_h_estimated`, 본체 265×1120 은 부품 기준 치수 QA. 앞뒤로 뚫린 홈은 맞추기 상자에 없어 `photos.cols_bottom_only`(새 옵션). 홈이 똑바로 뚫려 보여 정면 방위 0 으로 묶고, 홈 U 바닥까지 하얗게 보여 고도 음수 허용(맞춘 값 −1.2°·2.36 m). 조작부·숫자는 위 몸체 한 바퀴 텍스처(u0 = −둘레/2 로 앞이 가운데).
+- 10 WALLFIT-S: GLB 2개(형상 같음, 앞 커버 텍스처만 다름: 네모 타공 / 세로 슬랫 — targets photo_check 의 '가로 슬랫'은 '세로 슬랫'으로 고침). 높이 624 = 몸체 540(사양표) + 하단 스탠드 84(갤러리 치수 그림 m02). 평면 트랙 모양 `box` + `r_v` = 깊이/2, 앞 커버는 z −3 뒤를 잘라 양끝 반원까지 감쌈. 다리 = 새 부품 type `pipe`(z-y 꺾은선 경로 + bend + d, Fusion pipeFeatures, fit_camera·part_bbox 지원), 뒤집은 U 의 윗 가로대는 몸체 밑 안쪽(y 92) → 스탠드 높이 QA 는 몸체 밑면 min y 로 잼. 커버 무늬 UV = 새 map `obround`(L, r: 둘레 길이, 양끝에서 무늬가 사진처럼 좁아짐), 텍스처는 둘레 한 장. 밑 모서리 `fillet_bottom`(새 kind). 타공 커버 사이가 배경만큼 밝아 `photos.fill_holes`(새 옵션, 실루엣 안 구멍 메움) → XOR 1.5 / 1.2 %. 인쇄 데칼이 bbox 밖으로 나가지 않게 위 띠는 0.1 안쪽. 브라우저 로더 검사 통과.
 
 ## 정해진 방식
 - 브랜치 `taeboshim`. 그룹마다 로컬 커밋, push·병합·배포 금지. 다른 브랜치는 읽기만, 냉장고·다른 팀원 파일은 고치지 않는다.

@@ -10,7 +10,8 @@
    plan: pts [[x,z],..] + y[a,b]   side: pts [[z,y],..] + x[a,b]   front: pts [[x,y],..] + z[a,b]
    cyl: axis x|y|z, c [두 좌표(축 아닌 순서: y축이면 [x,z], z축이면 [x,y], x축이면 [y,z])], r, range [a,b]
    rev: pts [[r, y], ..] (r ≥ 0, 닫힌 윤곽) 를 세로축(c [x, z], 기본 [0, 0]) 둘레로 360° 회전 (공기청정기 원통 몸체·링·받침)
-   선택 모서리 둥글리기: "fillet": r (모든 모서리), "fillet_v": r (세로 직선 모서리), "fillet_top": r (윗면 모서리), "fillet_front": r (앞면 모서리)}
+   pipe: x (평면 위치), pts [[z, y], ..] (꺾인 선 경로, 열린 선), bend (꺾이는 곳 둥글기 mm), d (관 지름) — 둥근 관 (월핏 스탠드 다리)
+   선택 모서리 둥글리기: "fillet": r (모든 모서리), "fillet_v": r (세로 직선 모서리), "fillet_top": r (윗면 모서리), "fillet_front": r (앞면 모서리), "fillet_bottom": r (밑면 모서리)}
 Fusion 내부 길이 단위는 cm 라 mm 값을 10 으로 나눠 넣는다.
 """
 import adsk.core
@@ -116,6 +117,8 @@ def run(_context: str):
                 ok = isinstance(e.geometry, adsk.core.Line3D) and abs(a.x - b.x) < 1e-6 and abs(a.y - b.y) < 1e-6
             elif kind == "top":
                 ok = abs(a.z - bb.maxPoint.z) < 1e-5 and abs(b.z - bb.maxPoint.z) < 1e-5
+            elif kind == "bottom":
+                ok = abs(a.z - bb.minPoint.z) < 1e-5 and abs(b.z - bb.minPoint.z) < 1e-5
             elif kind == "front":
                 ok = abs(a.y - bb.minPoint.y) < 1e-5 and abs(b.y - bb.minPoint.y) < 1e-5
             else:
@@ -178,6 +181,24 @@ def run(_context: str):
                 c = PT(sm, u, v)
             sk.sketchCurves.sketchCircles.addByCenterRadius(sk.modelToSketchSpace(c), r * CM)
             f = extrude(comp, biggest(sk), s1 - s0, op, name, target)
+        elif t == "pipe":
+            xm = p["x"]
+            sk = comp.sketches.add(plane(comp, comp.yZConstructionPlane, "x", xm * CM))
+            m = sk.modelToSketchSpace
+            L = sk.sketchCurves.sketchLines
+            q = [m(PT(xm, y, z)) for z, y in p["pts"]]
+            ls = [L.addByTwoPoints(q[0], q[1])]
+            for qq in q[2:]:
+                ls.append(L.addByTwoPoints(ls[-1].endSketchPoint, qq))
+            if p.get("bend"):
+                for a, b in zip(ls, ls[1:]):
+                    sk.sketchCurves.sketchArcs.addFillet(a, a.endSketchPoint.geometry, b, b.startSketchPoint.geometry, p["bend"] * CM)
+            pi = comp.features.pipeFeatures.createInput(comp.features.createPath(ls[0], True), op)
+            pi.sectionSize = VI.createByReal(p["d"] * CM)
+            if target is not None:
+                pi.participantBodies = [target]
+            f = comp.features.pipeFeatures.add(pi)
+            f.name = name
         elif t == "rev" and "axis_yz" in p:
             # 기울어진 축 회전: 축 = 점 o [y, z] 을 지나는 방향 (0, ay, az)(x=0 평면 안), pts = [r, h](축에서 거리, 축 방향 거리)
             oy, oz = p["o"]
@@ -218,7 +239,7 @@ def run(_context: str):
             b.name = name
             bodies[name] = b
         b = bodies[name] if op == NEW else target
-        for kind in ("v", "top", "front", "all"):
+        for kind in ("v", "top", "front", "bottom", "all"):
             key = "fillet" if kind == "all" else f"fillet_{kind}"
             if p.get(key):
                 fillet(comp, b, kind, p[key], f"{name}_{key}")

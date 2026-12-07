@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import binary_fill_holes
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,6 +41,8 @@ for O in F.outputs:
             rd, al = on_white(REN / f"{sku}-{view}.png")
             rd = rd.resize((S, S), Image.LANCZOS)
             mp = np.asarray(ph.convert("L")) < TH
+            if F.cfg["photos"].get("fill_holes"):  # 밝은 타공 커버처럼 몸체 안쪽이 배경만큼 밝은 사진: 실루엣 안 구멍을 메움
+                mp = binary_fill_holes(mp)
             mr = np.asarray(Image.fromarray(al).resize((S, S))) > 128
             x = round(float((mp ^ mr).sum()) / max(1, (mp | mr).sum()) * 100, 1)
             ov = np.full((S, S, 3), 255, np.uint8)

@@ -1,0 +1,84 @@
+{
+ "checked_at": "2026-12-07",
+ "browser_check": {
+  "result": "통과(로더 검사, 스탠드형 첫 그룹) — 편집기 배치는 미실시",
+  "environment": {
+   "web_source": "바닥형 첫 그룹(PLUS-2T)과 같은 origin/jiye de54ff7b 의 apps/web/vendor (three r160, GLTFLoader, meshopt decoder) 복사본을 _local/webcheck/ap/ 에 두고 정적 서버(127.0.0.1:8772, launch 설정 ap-webcheck)로 실행. 웹 코드·저장소 수정 없음",
+   "page": "_local/webcheck/ap/check.html: viewer.js loadVariant 와 같은 순서(index.json → glb → KHR_materials_variants 선택)로 적재. companions.json 은 없음(404, 정상 — 딸린 부품 없음, 다리는 GLB 안에 포함)",
+   "temp_only": "임시 index.json 에 이 그룹 2개 키(AS186LSAA → WALLFIT-S-perf-stand.glb, AS185LGAA → WALLFIT-S-slat-stand.glb)"
+  },
+  "loader_check": {
+   "three_revision": "160",
+   "results": [
+    {
+     "key": "AS186LSAA",
+     "glb": "WALLFIT-S-perf-stand.glb",
+     "variant": "AS186LSAA.AKOR",
+     "variant_index": 0,
+     "size_mm": [
+      560,
+      624,
+      180
+     ],
+     "min_mm": [
+      -280,
+      0,
+      -90
+     ],
+     "materials": {
+      "body": "AS186LSAA.AKOR__body",
+      "cover": "AS186LSAA.AKOR__cover (네모 타공 텍스처 × 색)",
+      "vane": "AS186LSAA.AKOR__vane",
+      "grille": "AS186LSAA.AKOR__grille",
+      "legs": "ap_leg",
+      "print": "ap_print_lg_logo, ap_print_pill"
+     },
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "AS185LGAA",
+     "glb": "WALLFIT-S-slat-stand.glb",
+     "variant": "AS185LGAA.AKOR",
+     "variant_index": 0,
+     "size_mm": [
+      560,
+      624,
+      180
+     ],
+     "min_mm": [
+      -280,
+      0,
+      -90
+     ],
+     "materials": {
+      "body": "AS185LGAA.AKOR__body",
+      "cover": "AS185LGAA.AKOR__cover (세로 슬랫 텍스처 × 색)",
+      "vane": "AS185LGAA.AKOR__vane",
+      "grille": "AS185LGAA.AKOR__grille",
+      "legs": "ap_leg",
+      "print": "ap_print_lg_logo, ap_print_pill"
+     },
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "view": "두 키 모두 베이지 판형 몸체 + 은색 다리 2개로 그려지고 앞 커버 텍스처(타공 / 세로 슬랫)가 보임. 작은 미리보기에서 타공은 물결무늬(moiré)가 보임 — 텍스처 축소 표시 현상이며 확대하면 구멍으로 보임",
+   "floor": "y 최소 0 = 다리 끝, 몸체 밑면 y 84"
+  },
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 usd-core 등 추가 설치(다운로드)가 필요해 바닥형 그룹 1 과 같이 하지 않음",
+   "substitute": "qa/glb-inspection.json(원점·축·크기·variant) + qa/installation-tests.json(다리만 y=0 접지, bbox·원점, 스탠드형 규칙 경계 시험)"
+  },
+  "not_verified": [
+   "앱 편집기에서 바닥 배치·새로고침 유지",
+   "앱 surface.js·조명에서 베이지 밝기·타공 물결무늬(Blender 렌더로만 사진과 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}
