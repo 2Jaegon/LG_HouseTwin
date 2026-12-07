@@ -127,7 +127,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     """발코니 바깥쪽. 벽은 split_at_joints로 나눈 다음에 부른다.
     building: 공용부(계단·엘리베이터)를 빼기 전 벽. 뺀 공용부 자리도 건물 안이라 그쪽을 보는 벽은 집 밖이 아니다.
     - 도면에 바깥 창이 그려진 발코니는 그대로 둔다 (방 창 + 바깥 창 2중, 지예 2026-12-04).
-    - 창 없이 벽만 그린 발코니는 집 밖을 보는 벽을 난간 높이로 낮춘다(창틀 없이).
+    - 창 없이 벽만 그린 발코니는 집 밖을 보는 긴 앞쪽 벽을 난간 높이로 낮춘다(창틀 없이). 짧은 옆벽은 그대로 둔다.
     - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 난간 자리(띠 바깥 벽만 난간),
       창 없이 줄만 그은 띠는 발코니에 합친다."""
     rooms, sides = find_rooms(room.walls)
@@ -183,7 +183,20 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     # 바깥(또는 창 밖 난간 띠)으로 난 창이 그려진 발코니는 닫힌 발코니: 벽을 낮추지 않는다
     shut = {rid for rid in balc if any(w.wall_id in glazed and (outward(w, {rid}) or to_ledge(w, rid)) for w in room.walls)}
     open_ = (balc - shut) | ledges
-    low = {w.wall_id for w in room.walls if outward(w, open_)}
+    box = {}
+    for c in rooms:
+        xs, ys = [p[0] for p in c["polygon"]], [p[1] for p in c["polygon"]]
+        box[c["room_id"]] = (max(xs) - min(xs), max(ys) - min(ys))
+
+    def end_wall(w) -> bool:
+        """길쭉한 발코니의 짧은 옆벽: 집 바깥벽이 이어진 벽이라 난간이 아니다"""
+        l, r = _seen(sides, w.wall_id)
+        bx, by = box[next(iter(l or r))]
+        if max(bx, by) < END_RATIO * min(bx, by):
+            return False
+        return (abs(w.start[0] - w.end[0]) < abs(w.start[1] - w.end[1])) == (bx > by)
+
+    low = {w.wall_id for w in room.walls if outward(w, open_) and not end_wall(w)}
     if not low:
         return room
     walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": PARAPET_M})}) if w.wall_id in low else w
@@ -191,6 +204,79 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
 
 
+DOOR_H_M = 2.1  # 문 높이 (plan_room.DOOR와 같다)
+
+
+def open_sealed_rooms(room: Room) -> Room:
+    """현관에서 문으로 못 가는 방 앞 안쪽 벽의 '창'은 문이다.
+
+    도면이 문 두 짝을 흰 네모 둘로 그리면 창 기호와 같아 보여 창으로 읽힌다 (집도면: 복도 → 침실 둘 앞 전실).
+    그대로 두면 3D에서 그 자리가 벽으로 막히고 방이 갇힌다. 현관문(한쪽만 집인 벽의 문)에서 문·트인 곳을 따라가
+    닿지 못하는 칸이 있고, 닿는 칸과 그 칸 사이 벽에 창이 있으면 그 창을 문으로 바꾼다.
+    - 제 문이 있는 방 앞의 창(주방과 다용도실 사이 창)은 그대로 둔다.
+    - 발코니는 큰 유리문(창)으로 드나드니 건드리지 않는다. 창을 두 줄로 그려 생긴 얇은 띠 칸도 방이 아니다.
+    - 현관문을 못 읽은 도면은 어디서 출발할지 몰라 그대로 둔다.
+    벽은 split_at_joints로 나누고 공용부를 뺀 다음에 부른다."""
+    if not any(o.type == "window" for o in room.openings):
+        return room
+    rooms, sides = find_rooms(room.walls)
+    walls = {w.wall_id: w for w in room.walls}
+    balc = _balconies(_names_by_cell(room, rooms))
+    thin = set()
+    for c in rooms:
+        xs, ys = [p[0] for p in c["polygon"]], [p[1] for p in c["polygon"]]
+        if min(max(xs) - min(xs), max(ys) - min(ys)) <= STRIP_M:
+            thin.add(c["room_id"])
+
+    def across(o) -> tuple[str | None, str | None]:
+        """문·창 자리에서 벽 양쪽 칸 (집 밖이면 None)"""
+        w = walls.get(o.wall_id)
+        if w is None:
+            return None, None
+        t = (o.offset_m + o.width_m / 2) / (math.dist(w.start, w.end) or 1)
+        s = sides.get(o.wall_id, {})
+        return tuple(next((r for t0, t1, r in s.get(side, []) if t0 - 1e-6 <= t <= t1 + 1e-6), None) for side in ("left", "right"))
+
+    span = {o.opening_id: across(o) for o in room.openings}
+    reached = {c for o in room.openings if o.type == "door" for a, b in [span[o.opening_id]] if (a is None) != (b is None)
+               for c in (a, b) if c is not None}
+    if not reached:
+        return room
+    turned: set[str] = set()
+
+    def walk() -> None:
+        grew = True
+        while grew:
+            grew = False
+            for o in room.openings:
+                a, b = span[o.opening_id]
+                if a is None or b is None or (o.type == "window" and o.opening_id not in turned):
+                    continue
+                if (a in reached) != (b in reached):
+                    reached.update((a, b))
+                    grew = True
+
+    walk()
+    for o in room.openings:
+        a, b = span[o.opening_id]
+        if o.type != "window" or a is None or b is None or {a, b} & (balc | thin) or (a in reached) == (b in reached):
+            continue
+        turned.add(o.opening_id)
+        walk()
+    if not turned:
+        return room
+    used = {o.opening_id for o in room.openings}
+    openings, n = [], 0
+    for o in room.openings:
+        if o.opening_id in turned:
+            n = next(k for k in range(n + 1, len(used) + len(turned) + 2) if f"d{k}" not in used)
+            used.add(f"d{n}")
+            o = o.model_copy(update={"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0})
+        openings.append(o)
+    return room.model_copy(update={"openings": openings})
+
+
+END_RATIO = 1.2     # 발코니 긴 변이 짧은 변의 이만큼은 돼야 앞·옆을 가린다
 OUT_PROBE_M = 0.15  # 벽 빈 쪽으로 이만큼 나간 점이 집 테두리 밖이면 집 밖
 
 ENTRY_WORDS = ("현관",)

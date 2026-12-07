@@ -184,3 +184,40 @@ def test_glass_door_opening_counts_as_a_window():
     plan_ops = [op("pw", "window", "p0", 1.2, 1.5, h=1.2, sill=0.9)]
     out, changed, added = fit_openings(scan_box(), scan_ops, plan_box(), plan_ops, (0, 1, 0, 0))
     assert changed == ["o1"] and added == []
+
+
+def test_plan_structure_keeps_low_plan_walls_low_and_gives_the_rest_the_scanned_ceiling():
+    """도면이 난간·허리벽으로 본 낮은 벽은 스캔과 합쳐도 낮은 벽이다 (벽 구조는 도면, 지예 2026-12-07). 천장까지 닿는 벽만 스캔 천장 높이"""
+    from core.models import ScannedDims, Wall
+    from recommender.planfit import plan_structure
+
+    def wall(wid, a, b, h):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=math.dist(a, b), height_m=h))
+    scan = [wall("w1", (0, 0), (4, 0), 2.3), wall("w2", (4, 0), (4, 3), 2.3), wall("w3", (4, 3), (0, 3), 2.3), wall("w4", (0, 3), (0, 0), 2.3)]
+    plan = [wall("1", (0, 0), (4, 0), 2.4), wall("2", (4, 0), (4, 3), 2.4), wall("3", (4, 3), (0, 3), 1.2), wall("4", (0, 3), (0, 0), 2.4),
+            wall("5", (2, 0), (2, 1.5), 0.9)]
+    walls, *_ = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.3)
+    assert {w.wall_id: w.scanned.height_m for w in walls} == {"f1": 2.3, "f2": 2.3, "f3": 1.2, "f4": 2.3, "f5": 0.9}
+
+
+def test_plan_structure_brings_plan_fixtures_outside_the_scanned_floor_with_their_backs_still_on_the_wall():
+    """도면에서 읽은 욕실 설비·붙박이장은 스캔이 안 본 곳에 그대로 놓는다. 도면이 돌아가 있어도 등은 같은 벽을 본다.
+    스캔이 본 곳(스캔 바닥 안)은 스캔 물건이 맡으니 도면 물건을 놓지 않는다"""
+    from core.models import BBox, RoomObject, ScannedDims, Wall
+    from recommender.planfit import plan_structure
+
+    def wall(wid, a, b):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.4))
+    scan = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0))]
+    turn = lambda p: (-p[1], p[0])                      # 도면은 90° 돌아가 있다: 도면 = R(90°)·스캔
+    plan = [wall(w.wall_id[1:], turn(w.start), turn(w.end)) for w in scan]
+    box = BBox(w=0.4, h=0.78, d=0.7)
+    toilet = RoomObject(object_id="fx1", category="toilet", bbox_m=box, position=(-2.6, 0.39, 2.0), yaw_rad=-math.pi / 2)  # 등이 도면 -x (3번 벽)
+    sink = RoomObject(object_id="fx2", category="sink", bbox_m=box, position=(-0.5, 0.39, 0.5), yaw_rad=0.0)
+    *_, objects = plan_structure(scan, [], plan, [], (90.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
+                                 plan_objects=[toilet, sink], scan_floors=[[(0, 0), (1, 0), (1, 3), (0, 3)]])
+    [t] = objects                                        # 세면대 자리(스캔 0.5, 0.5)는 스캔 바닥 안이라 뺀다
+    assert t.object_id == "ffx1" and t.category == "toilet" and t.bbox_m == box
+    assert (t.position[0], t.position[2]) == pytest.approx((2.0, 2.6), abs=1e-3) and t.position[1] == 0.39
+    back = (math.sin(t.yaw_rad), -math.cos(t.yaw_rad))  # 정면 (-sin yaw, cos yaw)의 반대
+    assert back == pytest.approx((0.0, 1.0), abs=1e-3)   # 스캔 좌표에서 3번 벽(y = 3) 쪽
