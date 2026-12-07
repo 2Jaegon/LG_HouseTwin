@@ -87,7 +87,7 @@ export async function selfScan() {
   // 가입 설문 답에 맞춘다: 둘러보기면 샘플 집을 앞에, 이사·입주면 도면만으로 된다고 알려 준다
   const plan = startPlan(currentUser()?.prefs);
   const startEl = document.querySelector(".start");
-  if (plan.sampleFirst) startEl.prepend(startEl.lastElementChild);
+  if (plan.sampleFirst) { startEl.prepend(startEl.lastElementChild); startEl.classList.add("sample-first"); } // 그림 셋이 넓은 칸에
   const noteNone = plan.note || SLOT_NOTE.none;
   document.getElementById("slotsNote").textContent = noteNone;
 
