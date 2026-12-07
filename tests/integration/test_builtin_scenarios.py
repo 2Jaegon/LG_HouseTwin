@@ -164,14 +164,16 @@ def test_E_edit_then_preview_other_then_reload(env):
     c, home = env
     pid = home("wide")
     r = c.post(f"/api/projects/{pid}/assembly/candidates", json={}).json()
-    assert c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": r["candidates"][0]["spec"]}).status_code == 200
+    chosen = _mod.editable_candidate(r["candidates"])
+    assert c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": chosen["spec"]}).status_code == 200
     run = max(asm(c, pid)["runs"], key=lambda x: sum(1 for cb in x["cabinets"] if cb["variable"] and cb["tier"] == "base"))
     v = next(cb for cb in base_row(run) if cb["variable"])
     want = v["w"] - 100 if v["w"] - 100 >= v["min_w"] else v["w"] + 100
     assert c.post(f"/api/projects/{pid}/assembly/module", json={"run_id": run["run_id"], "placement_id": v["placement_id"],
                                                                "action": "resize", "w": want}).status_code == 200
     saved = c.get(f"/api/projects/{pid}").json()["scene_state"]
-    pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": r["candidates"][1]["spec"]}).json()
+    other = next(cand for cand in r["candidates"] if cand["id"] != chosen["id"])
+    pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": other["spec"]}).json()
     assert pv["ok"]
     assert c.get(f"/api/projects/{pid}").json()["scene_state"] == saved  # 미리보기는 저장된 수정을 건드리지 않는다
     r2 = next(x for x in asm(c, pid)["runs"] if x["run_id"] == run["run_id"])

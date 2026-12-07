@@ -9,6 +9,7 @@
 import copy
 import importlib.util
 import math
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -95,7 +96,7 @@ def test_zone_with_no_area_is_refused(env):
 def test_area_on_part_of_a_wall_keeps_every_cabinet_inside(env):
     c, home = env
     pid = home("wide")  # 6.0 × 4.5
-    box = (2.6, 0.0, 6.0, 2.4)  # 아래 벽 오른쪽 3.4 m + 오른쪽 벽 아래쪽 2.4 m만
+    box = (2.0, 0.0, 6.0, 3.0)  # 실제 장과 사용 공간이 함께 들어가는 부분 구간: 아래 벽 4 m + 오른쪽 벽 3 m
     assert zone(c, pid, [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]).status_code == 201
     r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
     assert r["walls_from"] == "zone"
@@ -103,6 +104,7 @@ def test_area_on_part_of_a_wall_keeps_every_cabinet_inside(env):
     assert shown, r
     for cand in shown:
         ss = preview(c, pid, cand)["scene_state"]
+        assert Counter(p["sku"] for p in ss["placements"] if not p.get("cab") and p["sku"] in (FRIDGE,DW,COOK)) == Counter([FRIDGE,DW,COOK])
         for p in ss["placements"]:
             if not designed(p):
                 continue
@@ -143,7 +145,10 @@ def test_area_on_second_wall_segment_stays_inside_after_refit(env, monkeypatch):
     refit = response.json()
     kept = [item for item in refit["kept"] if item["wall_id"] == "w1"]
     if kept:
-        assert all("주방 영역" in item["reason"] for item in kept)
+        assert all(item["reason"] and item.get("issues") for item in kept)
+        old_ids = {p["placement_id"] for p in before["placements"] if ((p.get("cab") or {}).get("run") or {}).get("id") == kept[0]["run_id"]}
+        assert [p for p in refit["scene_state"]["placements"] if p["placement_id"] in old_ids or p.get("in_cab") in old_ids] == [
+            p for p in before["placements"] if p["placement_id"] in old_ids or p.get("in_cab") in old_ids]
     else:
         for placement in refit["scene_state"]["placements"]:
             if designed(placement):
@@ -170,6 +175,7 @@ def test_layout_leaving_the_area_is_excluded_with_a_reason(env):
     box = (0.0, 0.0, 6.0, 0.75)
     assert zone(c, pid, [[0, 0], [6, 0], [6, 0.75], [0, 0.75]]).status_code == 201
     r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
+    assert r["candidates"] == [] and r["partial"] == []  # 몸체만 들어가도 앞 사용 공간이 없으면 적용할 부분안을 만들지 않는다
     for cand in r["candidates"] + r["partial"]:
         assert {w["wall_id"] for w in cand["walls"]} == {"w1"}, cand["layout"]
         assert not cand.get("island"), cand["layout"]
@@ -190,21 +196,92 @@ def test_refit_follows_the_zone_as_it_is_now(env):
     """영역을 고친 뒤 '새 규칙으로 다시 맞추기'는 저장할 때의 영역이 아니라 지금 영역으로 채운다."""
     c, home = env
     pid = home("wide")
-    zid = zone(c, pid, [[0, 0], [6, 0], [6, 0.75], [0, 0.75]]).json()["zone_id"]  # 아래 벽 띠: 아래 벽 한 줄만
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 1.8], [0, 1.8]]).json()["zone_id"]  # 아래 벽 한 줄과 필수 사용 공간
     r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
     apply(c, pid, (r["candidates"] + r["partial"])[0])  # 이 집에서는 장이 벽 오른쪽 끝(6 m)까지 간다
-    box = (0.0, 0.0, 4.6, 0.75)  # 오른쪽 끝을 잘라 장이 옮겨져야 한다
-    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[0, 0], [4.6, 0], [4.6, 0.75], [0, 0.75]]}).status_code == 200
+    box = (0.0, 0.0, 4.6, 1.8)  # 오른쪽 끝을 잘라 장이 옮겨져야 한다
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[0, 0], [4.6, 0], [4.6, 1.8], [0, 1.8]]}).status_code == 200
     out = c.post(f"/api/projects/{pid}/assembly/refit/preview").json()
     kept = {k["wall_id"]: k["reason"] for k in out["kept"]}
     if "w1" in kept:  # 새 영역에 다 안 들어가면 그대로 두고 영역 때문이라고 알려 준다
-        assert "주방 영역" in kept["w1"], kept
+        assert kept["w1"] and any(item.get("issues") for item in out["kept"] if item["wall_id"] == "w1"), kept
         return
     assert any("자리" in w for ch in out["changed"] for w in ch["what"]), out["changed"]  # 자리를 옮긴 것도 바뀐 것으로 알려 준다
     for p in out["scene_state"]["placements"]:
         if designed(p):
             bad = [pt for pt in corners(p) if not inside(pt, box)]
             assert not bad, (p.get("sku"), p["center_xz"], bad)
+
+
+def test_partial_area_cannot_drop_a_selected_model_to_become_applicable(env):
+    c,home = env
+    pid = home("wide")
+    assert zone(c,pid,[[2.6,0],[6,0],[6,2.4],[2.6,2.4]]).status_code == 201
+    out = plans(c,pid,"w1",[FRIDGE,DW,COOK])
+    assert out["candidates"] == [] and out["partial"] == []
+    assert out["excluded"]
+    assert not c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+
+
+def _wall_area_design(c,home,monkeypatch):
+    monkeypatch.setitem(SPACES,"refit_open_wall",_mod.rect(6000,4500,[]))
+    pid = home("refit_open_wall")
+    zid = zone(c,pid,[[0,0],[6,0],[6,1.8],[0,1.8]]).json()["zone_id"]
+    candidates = plans(c,pid,"w1",[FRIDGE,DW,COOK])["candidates"]
+    cand = next(cand for cand in candidates if cand["layout"] == "straight")
+    apply(c,pid,cand)
+    return pid,zid,main.app.dependency_overrides[main.get_service]()
+
+
+def test_refit_updates_only_selected_zone_ceiling_polygon_and_keeps_other_furniture(env,monkeypatch):
+    c,home = env
+    pid,zid,svc = _wall_area_design(c,home,monkeypatch)
+    # 영역 밖의 별도 가구는 이번 설계의 소유 부재가 아니다.
+    svc.add_cabinet(pid,"base",center_xz=[5,4],yaw_rad=0)
+    assert zone(c,pid,[[4,3],[6,3],[6,4.5],[4,4.5]]).status_code == 201
+    other = [p for p in svc.get_project(pid)["scene_state"]["placements"] if p.get("cab") and not p["cab"].get("run")]
+    latest = [[0,0],[6,0],[6,2.0],[0,2.0]]
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}",json={"polygon_m":latest}).status_code == 200
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    response = c.post(f"/api/projects/{pid}/assembly/refit/preview")
+    assert response.status_code == 200,response.text
+    out = response.json()
+    assert not out["kept"],out
+    assert out["scene_state"]["kitchen_assembly"]["zone_id"] == zid
+    assert out["scene_state"]["kitchen_assembly"]["zone_polygon_m"] == latest
+    assert [p for p in out["scene_state"]["placements"] if p["placement_id"] in {x["placement_id"] for x in other}] == other
+    assert svc.get_project(pid)["scene_state"] == before
+
+
+def test_refit_revalidates_current_installation_conditions_without_changing_selected_models(env,monkeypatch):
+    c,home = env
+    pid,zid,svc = _wall_area_design(c,home,monkeypatch)
+    update = c.patch(f"/api/projects/{pid}/assembly/context",json={"site_checks":{
+        "cooktop_power":{"state":"bad","origin":"measured","source":"현장 전원 미확보"}}})
+    assert update.status_code == 200,update.text
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    response = c.post(f"/api/projects/{pid}/assembly/refit/preview")
+    assert response.status_code == 200,response.text
+    out = response.json()
+    assert out["kept"] and not out["changed"],out
+    assert any(any(i["code"] == "installation_blocked" for i in item["issues"]) for item in out["kept"])
+    assert out["scene_state"]["placements"] == before["placements"]
+    assert svc.get_project(pid)["scene_state"] == before
+
+
+def test_refit_rejects_body_fitting_area_when_required_front_space_leaves_it(env,monkeypatch):
+    c,home = env
+    pid,zid,svc = _wall_area_design(c,home,monkeypatch)
+    latest = [[0,0],[6,0],[6,.75],[0,.75]]
+    assert c.patch(f"/api/projects/{pid}/zones/{zid}",json={"polygon_m":latest}).status_code == 200
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    response = c.post(f"/api/projects/{pid}/assembly/refit/preview")
+    assert response.status_code == 200,response.text
+    out = response.json()
+    assert out["kept"] and not out["changed"],out
+    assert all(any(i["code"] == "out_of_area" for i in item["issues"]) for item in out["kept"])
+    assert out["scene_state"]["placements"] == before["placements"]
+    assert svc.get_project(pid)["scene_state"] == before
 
 
 def test_renaming_a_kitchen_zone_does_not_recheck_its_shape(env):
