@@ -111,7 +111,7 @@ test('후보별 서버 동선·미관 수치와 경로 문제 및 설치 이유�
     aesthetics:{score:81,front_alignment:true,height_alignment:false,materials_known:false,checks:['후드 덕트 마감 확인']}
   }}),card('미관 점수 높은 다음 안','pass',{assessment:{installation:{status:'pass',checks:[]},aesthetics:{score:99,front_alignment:true,height_alignment:true,materials_known:true,checks:[]}}})]),scope:'wall'};
   const html=flow.flowHtml(fs,h);
-  for(const text of ['아일랜드 후드','모델별 높이 범위 확인 필요','출입구 확인 필요','연결되지 않은 경로 1개','좁은 경로 2개','12.35 m','냉장고','연결되지 않음','싱크 → 손질대','2.4 m','860 mm','문 열림 확인 필요','미관 점수 81','앞선 정렬 정렬됨','높이 정렬 어긋남','재질·마감 확인 필요','후드 덕트 마감 확인']) assert.ok(html.includes(text),text);
+  for(const text of ['아일랜드 후드','모델별 높이 범위 확인 필요','출입구 확인 필요','연결되지 않은 경로 1개','좁은 경로 2개','12.35 m','냉장고','연결되지 않음','싱크 → 손질대','2.4 m','860 mm','문 열림 확인 필요','미관 점수 81','장 앞선: 정렬됨','장 높이: 어긋남','재질·마감 확인 필요','후드 덕트 마감 확인']) assert.ok(html.includes(text),text);
   assert.ok(html.indexOf('수납보다 연결 우선')<html.indexOf('미관 점수 높은 다음 안'),'서버 후보 순서를 바꾸지 않는다');
 });
 
@@ -120,7 +120,7 @@ test('알 수 없는 경로 수치와 미관 값은 0점·적합으로 표시하
   fs.plans={...response([card('모름','check',{assessment:{installation:{status:'check',checks:[{reason:'<후드 미상>'}]},movement:{entrance_status:'known',entry_routes:[{label:'<입구>',reachable:true,length_m:null,min_width_m:null}],work_routes:[],checks:[]},aesthetics:{score:null,front_alignment:null,height_alignment:null,materials_known:null,checks:[{message:'<마감 미상>'}]}}})]),scope:'wall'};
   const html=flow.flowHtml(fs,h);
   assert.match(html,/출입구 위치 확인/);assert.match(html,/거리 확인 필요/);assert.match(html,/통로 폭 확인 필요/);
-  assert.match(html,/미관 점수 확인 필요/);assert.match(html,/앞선 정렬 미확인/);assert.match(html,/높이 정렬 미확인/);
+  assert.match(html,/미관 점수 확인 필요/);assert.match(html,/장 앞선: 미확인/);assert.match(html,/장 높이: 미확인/);
   assert.match(html,/&lt;후드 미상&gt;/);assert.match(html,/&lt;입구&gt;/);assert.match(html,/&lt;마감 미상&gt;/);
   assert.doesNotMatch(html,/미관 점수 0|앞선 정렬 0|높이 정렬 0|<입구>|<후드 미상>/);
 });

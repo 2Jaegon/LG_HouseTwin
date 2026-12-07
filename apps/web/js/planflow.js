@@ -114,14 +114,26 @@ function hasAllSelected(fs, c) {
 }
 const checkText = x => typeof x === "string" ? x : [...new Set([x?.label, x?.reason || x?.why || x?.message].filter(Boolean))].join(": ") || "확인 필요";
 const metric = (value, unit = "") => Number.isFinite(value) ? `${value.toLocaleString("ko-KR", {maximumFractionDigits:2})}${unit}` : "확인 필요";
+const alignment = value => value === true ? "정렬됨" : value === false ? "어긋남" : "미확인";
 const routeName = value => String(value ?? "작업 지점").replace(/\b(fridge|sink|prep|cooktop)\b/g, k=>({fridge:"냉장고",sink:"싱크",prep:"손질대",cooktop:"인덕션"}[k]));
+function installationHtml(install) {
+  if (!install) return "";
+  const blocked = install.status === "blocked", checks = install.checks || [];
+  const reasons = (install.blocked_reasons || []).length ? install.blocked_reasons : checks.filter(x=>x?.status === "blocked").map(checkText);
+  const remaining = blocked && reasons.length ? checks.filter(x=>x?.status !== "blocked") : checks;
+  const pending = remaining.filter(x=>!["pass","ok","blocked"].includes(x?.status)).length;
+  const badge = `<p><span class="kit-tag ${blocked ? "no" : install.status === "check" ? "check" : "ok"}">${blocked ? "설치불가" : install.status === "check" ? "확인 필요" : "설치 조건 통과"}</span></p>`;
+  const critical = blocked && reasons.length ? `<ul class="pfl-un">${reasons.map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : "";
+  const detail = `<details class="pfl-assessment pfl-install"><summary>설치 판정 상세 (확인 필요 ${pending}개)</summary>${remaining.length ? `<ul class="pfl-checks">${remaining.map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : `<p>${checks.length ? "나머지 확인 항목이 없어요" : install.status === "pass" ? "추가 확인 항목이 없어요" : "세부 확인 항목을 아직 받지 못했어요"}</p>`}</details>`;
+  return badge + critical + detail;
+}
 function assessmentHtml(assessment) {
   if (!assessment) return "";
   const movement = assessment.movement, aesthetics = assessment.aesthetics;
   const checks = items => (items || []).length ? `<ul class="pfl-checks">${items.map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : "";
   const routes = (items, title) => !items?.length ? "" : `<p><b>${title}</b></p><ul class="pfl-routes">${items.map(r=>`<li><b>${esc(routeName(r.label))}</b><span${r.reachable === false ? ' class="pfl-un"' : ""}>${r.reachable === true ? "연결됨" : r.reachable === false ? "연결되지 않음" : "경로 확인 필요"} · ${Number.isFinite(r.length_m) ? metric(r.length_m," m") : "거리 확인 필요"} · ${Number.isFinite(r.min_width_m) ? `최소 통로 폭 ${metric(Math.round(r.min_width_m*1000)," mm")}` : "통로 폭 확인 필요"}</span></li>`).join("")}</ul>`;
   const moveHtml = !movement ? "" : `<details class="pfl-assessment"><summary>동선·사용 편의</summary><p>${movement.entrance_status === "known" ? "출입구 위치 확인" : "출입구 확인 필요"}${Number.isFinite(movement.unreachable) ? ` · 연결되지 않은 경로 ${movement.unreachable}개` : ""}${Number.isFinite(movement.narrow_count) ? ` · 좁은 경로 ${movement.narrow_count}개` : ""}</p>${Number.isFinite(movement.length_m) ? `<p>계산한 경로 길이 합계 ${metric(movement.length_m," m")}</p>` : ""}${routes(movement.entry_routes,"출입구에서 작업 지점까지")}${routes(movement.work_routes,"세척·손질·조리 작업 경로")}${checks(movement.checks)}</details>`;
-  const aestheticHtml = !aesthetics ? "" : `<details class="pfl-assessment"><summary>미관 비교</summary><p>미관 점수 ${metric(aesthetics.score)} · 앞선 정렬 ${metric(aesthetics.front_alignment)} · 높이 정렬 ${metric(aesthetics.height_alignment)}</p><p>${aesthetics.materials_known === true ? "재질·마감 정보 확인됨" : "재질·마감 확인 필요"}</p><p class="hint-sm">수치는 비교용이에요. 설치·동선 조건이 같은 안끼리 미관을 비교해요.</p>${checks(aesthetics.checks)}</details>`;
+  const aestheticHtml = !aesthetics ? "" : `<details class="pfl-assessment"><summary>미관 비교</summary><p>미관 점수 ${metric(aesthetics.score)} · 장 앞선: ${alignment(aesthetics.front_alignment)} · 장 높이: ${alignment(aesthetics.height_alignment)}</p><p>${aesthetics.materials_known === true ? "재질·마감 정보 확인됨" : "재질·마감 확인 필요"}</p><p class="hint-sm">수치는 비교용이에요. 설치·동선 조건이 같은 안끼리 미관을 비교해요.</p>${checks(aesthetics.checks)}</details>`;
   return moveHtml + aestheticHtml;
 }
 
@@ -135,7 +147,7 @@ function cardHtml(c, fs, h, partial) {
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
   return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header><b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
-    ${install ? `<p><span class="kit-tag ${blocked ? "no" : install.status === "check" ? "check" : "ok"}">${blocked ? "설치불가" : install.status === "check" ? "확인 필요" : "설치 조건 통과"}</span></p><ul class="pfl-checks">${(install.checks || []).map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : ""}
+    ${installationHtml(install)}
     ${c.assessment?.construction_review?.length ? `<p class="pfl-note">공사 검토: ${esc(c.assessment.construction_review.map(checkText).join(" · "))}</p>` : c.assessment?.construction_review === true ? '<p class="pfl-note">공사 검토가 필요해요</p>' : ""}
     ${assessmentHtml(c.assessment)}
     <ul class="pfl-apps">${appsList(c.apps).map((s) => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ul>
