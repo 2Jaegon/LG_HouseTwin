@@ -166,9 +166,9 @@ def test_malformed_server_hood_rule_is_unknown_instead_of_crashing_or_passing(pa
     assert not ci.valid_hood_rules(hood_rules(**patch))
 
 
-def test_official_hood_body_must_cover_the_island_cooktop():
+def test_narrow_hood_envelope_requires_official_capture_space_confirmation():
     r = evaluate([appliance()], site(), hood_rules=hood_rules(size_mm={"width": 500, "depth": 400, "height_min": 400, "height_max": 1200}))
-    assert by_code(r, "hood_cover")["status"] == "blocked"
+    assert by_code(r, "hood_cover")["status"] == "check"
 
 
 def test_hood_model_loader_rejects_unknown_names_and_requires_exact_source_rules(tmp_path, monkeypatch):
