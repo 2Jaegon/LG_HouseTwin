@@ -1,0 +1,36 @@
+# 2026-12-07 제품 전달본 이관
+
+ECC TDD/verification 적용. 업로드 ZIP의 코드·설치 예제는 실행하거나 앱으로 복사하지 않는다. 확정된 정규 SKU 연결표는 `uploaded-appliances-2026-12-07.plan.json`이다. 원본 Downloads ZIP은 변경하지 않는다.
+
+## 재현
+
+Node 26.13.0 / npm 11.20.0에서 확인했다. 의존성 버전과 registry integrity는 `model-import-deps/package-lock.json`에 고정했다. 별도 빈 `work/model-import-deps`에 두 package 파일을 복사하고 설치한다. 전역 설치·홈 설정 변경·라이프사이클 스크립트 실행은 필요 없다.
+
+```powershell
+npm ci --prefix <workspace>/work/model-import-deps --cache <workspace>/work/npm-cache --ignore-scripts
+python tools/catalog/extract_uploaded_appliances.py --plan tools/catalog/uploaded-appliances-2026-12-07.plan.json --downloads <ZIP폴더> --out work/uploaded-appliance-inputs
+node tools/catalog/import_uploaded_appliances.mjs --plan tools/catalog/uploaded-appliances-2026-12-07.plan.json --inputs work/uploaded-appliance-inputs --repo . --deps <workspace>/work/model-import-deps --stage work/uploaded-appliance-stage
+```
+
+기본은 dry-run이다. stage의 모델·썸네일·index/handoff/companions와 차이 기록을 검토한 후 같은 명령에 `--apply`를 붙인다. 이관 전 baseline 원본 모델 SHA가 일치하는 체크아웃에서 재현한다. 이미 적용한 작업트리의 새 파일을 원본 입력으로 다시 압축하지 않는다.
+
+## 보존 계약
+
+모델은 기존 trusted importer처럼 `EXT_meshopt_compression.EncoderMethod.FILTER`만 적용한다. 추가 단위 변환·회전·재중심화·비균등 스케일·부재 병합·텍스처 축소를 하지 않는다. 노드명/부모·TRS/애니메이션/variant 매핑/재질 수치를 전후 비교하고 원본 bbox와 0.15mm 이내인지 다시 검사한다. 정확한 예약 이름 `glass`와 `finish`만 화면 덧칠을 피하도록 `handoff_glass`/`handoff_finish`로 바꾼다. [glTF Transform 공식 문서](https://gltf-transform.dev/modules/extensions/classes/EXTMeshoptCompression)에서 설명하는 FILTER 필터의 정밀도 특성과 구분해, 바이트 단위 무손실이라고 주장하지 않는다.
+
+썸네일은 incoming SKU의 oblique/front QA 이미지를 우선해 360×360 WebP로 만든다. 다른 색상·비교 합성·로고 확대 사진을 고르지 않는다. GLB는 출력 SHA를 포함한 새 파일명으로 쓰며 기존 다른 바이트를 덮어쓰지 않는다. index와 companions의 최종 used-set에서 제외된 파일만 경로를 검증한 뒤 `archive/superseded-models-2026-12-07`에 원래 SHA 그대로 보관한다. WU923AWB가 공유하는 기존 본체·파우셋과 다른 SKU가 계속 쓰는 모델은 유지한다.
+
+14개 모델에서 공식 본체 치수와 전달 GLB 외형의 차이가 10mm를 넘었다. 공식 치수를 GLB bbox로 바꾸거나 모델을 줄이지 않는다. handoff `size_note`/`size_comparison`에 실제 숫자·출처·raw SHA를 기록하고 `model_review.state=check`로 남긴다. 차이의 원인이 모두 받침이라고 단정하지 않는다.
+
+AS065CWHA는 공식 W710×H800×D422와 GLB X422×Y800×Z710의 기준축이 다르다. 제공 문서·노드 centroid·공식 정면/측면 사진을 비교한 결과 LG 로고·상태 표시·스툴을 향하는 +Z 작동 정면을 보존한다. 전체 90도 회전은 정면을 옆으로 바꾸므로 하지 않았다. handoff와 lineage manifest에 `axis_basis_review_required` 및 두 공식 사진 URL·판단 근거를 기록한다. 공식 본체 사양·제조사 설치 조건은 별도다.
+
+## 검증
+
+패커 RED `537b708`: 7 failed → GREEN `bf3a785`: 7 passed. 연결 검증 RED `16d6d12`: 3 failed. 후속 결합 검증은 Node 11 passed(패커 line100%, importer96% 이상), Python 추출기 6 passed/87% coverage다. 합성 ZIP의 업로드 스크립트 미실행, 경로·hash 오류 거부, dry-run 미저장, 정규 SKU↔incoming variant, 공유 파일 보존·원본 archive SHA를 확인한다.
+
+```powershell
+node --test --experimental-test-coverage tests/web/uploaded-appliance-packer.test.mjs tests/web/uploaded-appliance-importer.test.mjs
+python -m pytest tests/unit/test_uploaded_appliance_extract.py -n0 --cov=appliance_extract --cov-report=term-missing
+```
+
+실제 4 ZIP SHA 검증 후 50 GLB와 508 raster 이미지만 읽어 80 SKU/80 썸네일을 stage에 구성했다. source/output SHA는 `data/models/uploaded-appliances-2026-12-07.json`에 보관한다. 정규 SKU/카탈로그·판매 상태·설치 판정·전체 모델 회귀는 ROOT 통합 검증에서 확인한다.
