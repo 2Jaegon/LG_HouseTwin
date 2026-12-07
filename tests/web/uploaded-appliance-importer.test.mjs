@@ -51,4 +51,7 @@ test('dry-run leaves public assets unchanged, apply preserves shared binaries an
   const info=JSON.parse(fs.readFileSync(path.join(models,'handoff.json'),'utf8')).models.CANONICAL;
   assert.equal(info.model_review.state,'check');assert.equal(info.model_review.delta_mm.w,20);
   assert.equal(info.model_review.official_dims_mm.w,80);assert.equal(info.model_review.model_bbox_mm.w,100);
+  assert.equal(result.budget.previous_active_bytes,15);
+  assert.equal(result.budget.archived_bytes,3);
+  assert.equal(result.budget.active_bytes,fs.readdirSync(models).filter(f=>f.endsWith('.glb')).reduce((n,f)=>n+fs.statSync(path.join(models,f)).size,0));
 });
