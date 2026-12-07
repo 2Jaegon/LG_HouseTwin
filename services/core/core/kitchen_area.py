@@ -48,7 +48,11 @@ def _cuts(a, b, c, d):
         if abs(cross(ca, u)) > 1e-9:
             return []
         n = u[0]**2+u[1]**2 or 1e-12
-        return [max(0., min(1., ((p[0]-a[0])*u[0]+(p[1]-a[1])*u[1])/n)) for p in (c,d)]
+        t0, t1 = sorted(((p[0]-a[0])*u[0]+(p[1]-a[1])*u[1])/n for p in (c,d))
+        lo, hi = max(0., t0), min(1., t1)
+        if lo > hi:  # 먼저 구간 교집합을 구해야 떨어진 경계를 끝점 교차로 오인하지 않는다.
+            return []
+        return [lo] if lo == hi else [lo, hi]
     t, s = cross(ca,v)/den, cross(ca,u)/den
     return [max(0., min(1.,t))] if -1e-9 <= t <= 1+1e-9 and -1e-9 <= s <= 1+1e-9 else []
 
