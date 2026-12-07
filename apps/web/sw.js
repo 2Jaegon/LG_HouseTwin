@@ -1,5 +1,5 @@
 // 서비스 워커: 화면 파일과 three.js는 캐시에서 먼저, API는 항상 서버에서 받는다.
-const VERSION = "lgb-shell-v183"; // v183: 연결 실패·서버 오류 우리말 안내, 채광 그늘 밝게(sunlight.js). v182: 3D로 만드는 중 게이지가 느린 화면·뒤에 있는 탭에서도 제때 차서 집이 열림(makegauge.js). v181: 3D·걸어 보기 양개문 두 짝, 도면 문 경첩·여는 쪽 그대로.
+const VERSION = "lgb-shell-v184"; // v184: 도면 중심+스캔 디테일 하이브리드 안내·공간 스튜디오 UI 고도화, 스냅샷 재질 복원·업로드 재시도. v183: 연결 실패·서버 오류 우리말 안내, 채광 그늘 밝게(sunlight.js). v182: 3D로 만드는 중 게이지가 느린 화면·뒤에 있는 탭에서도 제때 차서 집이 열림(makegauge.js).
 const SHELL = [
   "./js/planclient.js", "./js/kitchenarea.js", "./js/benefit.js", "./js/benefits.js", "./js/sunlight.js",
   "./", "./index.html", "./config.js", "./style.css", "./studio.css", "./polish.css", "./home.css", "./doors.css", "./make.css", "./app.js", "./manifest.webmanifest",

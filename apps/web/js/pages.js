@@ -56,8 +56,8 @@ export async function selfScan() {
           <section class="start-box" aria-labelledby="upH">
             <h2 id="upH">내 집 올리기</h2>
             <div class="slots">
-              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "USDZ · UGScan 앱에서 내보낸 파일", ".usdz,.usd,.usda,.usdc")}
-              ${slotHtml("plan", ICON_PLAN, "도면", "", "이미지나 PDF · 치수가 적힌 평면도", PLAN_ACCEPT)}
+              ${slotHtml("plan", ICON_PLAN, "도면", "구조 · 치수", "이미지나 PDF · 치수가 적힌 평면도", PLAN_ACCEPT)}
+              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "가구 · 디테일", "USDZ · RoomPlan 방 구조 내보내기", ".usdz,.usd,.usda,.usdc")}
             </div>
             <p class="slots-note" id="slotsNote">${SLOT_NOTE.none}</p>
             <div class="start-foot"><a class="quiet" href="#/r">스캔이 어렵다면 기사 방문 신청</a>
@@ -95,7 +95,10 @@ export async function selfScan() {
     el.querySelector(".slot-file").hidden = !f;
     if (!f) el.querySelector("input").value = "";
     go.disabled = !picked.scan && !picked.plan;
-    document.getElementById("slotsNote").textContent = SLOT_NOTE[picked.scan ? (picked.plan ? "both" : "scan") : picked.plan ? "plan" : "none"];
+    const mode = picked.scan ? (picked.plan ? "both" : "scan") : picked.plan ? "plan" : "none";
+    const noteEl = document.getElementById("slotsNote");
+    noteEl.dataset.mode = mode;
+    noteEl.textContent = SLOT_NOTE[mode];
   };
   document.querySelectorAll("[data-slot]").forEach((el) => {
     const kind = el.dataset.slot, input = el.querySelector("input");
@@ -222,10 +225,10 @@ export async function selfScan() {
 
 // 무엇을 올렸는지에 따라 무슨 일이 일어나는지 한 줄로
 const SLOT_NOTE = {
-  none: "둘 중 하나만 있어도 돼요. 같이 올리면 집 전체는 도면으로, 스캔한 곳은 스캔 길이로 만들어요.",
-  scan: "스캔으로 집을 만들어요. 도면도 올리면 스캔 안 한 방까지 도면으로 이어 만들어요.",
-  plan: "도면에서 벽과 문, 창을 읽어 집을 만들어요. 가구는 비어 있어요.",
-  both: "집 전체는 도면으로, 스캔한 곳은 스캔 길이로 만들어요. 둘이 크게 다른 벽은 따로 알려 드려요.",
+  none: "둘 중 하나만 올려도 시작할 수 있어요. 함께 올리면 벽 구조·치수는 도면으로, 가구와 디테일은 스캔본으로 정밀 보정해 합쳐요.",
+  scan: "스캔본으로 가구와 방을 만들어요. 도면을 함께 올리면 집 전체 구조와 치수를 도면 기준으로 잡아 줘요.",
+  plan: "도면에서 벽·문·창·욕실 설비를 읽어 집 전체 구조를 정확하게 만들어요.",
+  both: "하이브리드 정밀 보정 · 벽 구조와 사이즈는 도면 기준으로, 가구·창턱·트인 통로는 스캔본으로 채워요.",
 };
 
 const ROUGH_SCALE = "도면에 치수가 없어서 방문 폭을 90cm로 보고 크기를 어림했어요";
