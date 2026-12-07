@@ -118,7 +118,8 @@ class PlanMixin:
         walls={w["wall_id"] for w in spec["walls"]}
         run_ids={r["run_id"] for r in self._runs(q) if r["wall_id"] in walls}
         island=(q["scene_state"].get("kitchen_assembly") or {}).get("island") or {}
-        ids=set(island.get("placement_ids") or [island.get("placement_id")])
+        ids=set(island.get("placement_ids") or [island.get("placement_id")]) if spec.get("island") or spec.get("peninsula") else set()
+        ids.discard(None)
         ids.update(x["placement_id"] for x in q["scene_state"]["placements"] if ((x.get("cab") or {}).get("run") or {}).get("id") in run_ids)
         return [x for x in q["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
 

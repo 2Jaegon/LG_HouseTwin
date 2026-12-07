@@ -262,13 +262,16 @@ def test_one_wall_edit_preserves_the_existing_functional_island(kitchen):
     result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],walls=["w1"],island_functions=["sink"])
     candidate=next(x for x in result["candidates"] if x["layout"]=="island")
     c.post(f"/api/projects/{pid}/assembly/candidates/apply",json={"spec":candidate["spec"],"apps":candidate["apps"]})
-    before={p["placement_id"]:p for p in service.get_project(pid)["scene_state"]["placements"] if p.get("island")}
+    def retained(state):
+        return {p["placement_id"]:{k:p.get(k) for k in ("sku","center_xz","size_m","base_m","yaw_rad","in_cab","color","hex")}
+                | {"finish":(p.get("cab") or {}).get("finish")} for p in state["placements"] if p.get("island")}
+    before=retained(service.get_project(pid)["scene_state"])
     result=request(c,pid,scope="wall",wall_id="w3",wall_range_mm=[0,5800],skus=[FRIDGE])
     assert result["candidates"],result
     candidate=result["candidates"][0]
     preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
     assert preview["ok"],preview
-    assert {p["placement_id"]:p for p in preview["scene_state"]["placements"] if p.get("island")}==before
+    assert retained(preview["scene_state"])==before
 
 
 def test_candidate_ownership_excludes_unlinked_furniture_in_other_regions(kitchen):

@@ -31,6 +31,25 @@ def _d(key: str) -> float:
 
 
 class LayoutMixin:
+    def _clear_planned_zone(self,q,zone_id):
+        """동일 영역의 이전 자동 설계만 교체한다. 다른 영역·수동 세트는 유지한다."""
+        ss=q["scene_state"]
+        asm=ss.get("kitchen_assembly") or {}
+        owned=[r for r in asm.get("runs",[]) if (r.get("planning_zone_id") or (r.get("fill_spec") or {}).get("zone_id"))==zone_id]
+        if any(c.get("locked") for r in owned for c in r.get("cabinets",[])):
+            return False
+        rids={r["run_id"] for r in owned}
+        ids={row["id"] for r in self._runs(q) if r["run_id"] in rids for t in TIERS for row in r["rows"][t]}
+        ids.update(p["placement_id"] for p in ss["placements"] if p.get("island") and p.get("cab") and p.get("planning_zone_id")==zone_id)
+        island=asm.get("island") or {}
+        if island.get("placement_id") in ids:
+            asm.pop("island",None)
+        self._drop_cabs(q,ids)
+        ss["cab_runs"]=[r for r in self._runs(q) if r["run_id"] not in rids]
+        if asm:
+            asm["runs"]=[r for r in asm.get("runs",[]) if r["run_id"] not in rids]
+        return True
+
     # ---- 벽 관계 ----
     def _walls_geo(self, room, p: dict) -> dict:
         out = {}
@@ -153,7 +172,10 @@ class LayoutMixin:
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
         q = copy.deepcopy(p0)
         # 새 후보가 기존 아일랜드를 이어 쓰거나 중복 생성하지 않게 소유 부재만 교체한다.
-        if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
+        if spec.get("scope")=="kitchen" and spec.get("zone_id"):
+            if not self._clear_planned_zone(q,spec["zone_id"]):
+                return {"ok":False,"issues":[{"code":"locked","level":"no","label":"선택 주방의 이전 설계에 잠근 장이 있어요. 잠금을 확인한 뒤 다시 설계해 주세요"}]},None
+        elif spec.get("scope")=="kitchen":
             previous=(q["scene_state"].get("kitchen_assembly") or {}).pop("island",None)
             if previous:
                 self._drop_cabs(q,set(previous.get("placement_ids") or [previous["placement_id"]]))
@@ -217,6 +239,9 @@ class LayoutMixin:
         if spec.get("zone_id"):
             asm["zone_id"]=spec["zone_id"]
             asm["zone_polygon_m"]=copy.deepcopy(areas[0])
+            for ar in asm.get("runs",[]):
+                if ar["wall_id"] in {w["wall_id"] for w in spec["walls"]}:
+                    ar["planning_zone_id"]=spec["zone_id"]
         if island:
             asm["island"] = island
         reps = [self._run_report(room, q, next(r for r in self._runs(q) if r["run_id"] == rep["run"]["run_id"]),
