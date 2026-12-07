@@ -1,0 +1,42 @@
+[project]
+name = "lg-ax-builtin"
+version = "0.1.0"
+description = "LiDAR 스캔 기반 빌트인 가전 공간 설계 서비스 (시연용 프로토타입)"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "usd-core>=24.0",
+  "numpy>=1.26",
+  "mcp>=2.3,<3",
+  "pillow>=10",
+  "anthropic>=0.70",
+  "openai>=1.60",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3.6", "psutil>=5.9", "httpx>=0.27", "anyio>=4"]
+
+[project.scripts]
+lgb-api = "api.main:run"
+lgb-mcp = "mcp_server.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { core = "services/core/core", recommender = "services/recommender/recommender", worker = "services/blender-worker/worker", api = "services/api/api", mcp_server = "services/mcp-server/mcp_server", sim = "services/sim/sim" }
+packages = ["core", "recommender", "worker", "api", "mcp_server", "sim"]
+
+[tool.setuptools.package-data]
+worker = ["bpy_scripts/*.py"]
+
+[tool.pytest.ini_options]
+pythonpath = ["services/core", "services/recommender", "services/blender-worker", "services/api", "services/mcp-server", "services/sim"]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib -n auto --dist worksteal"
+# 그냥 `pytest`는 slow를 뺀다 (tests/conftest.py). 커밋·PR 전에는 `pytest --all`로 전부 한 번
+markers = ["slow: 오래 걸리는 테스트(도면 이미지 읽기, 실사, 실제 스캔). 기본 실행에서 빠지고 --all에서 돈다"]
