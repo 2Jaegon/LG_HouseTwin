@@ -5,6 +5,7 @@
 import { api, apiUrl, authToken, esc } from "./core.js";
 import { openOnboarding } from "./homeinfo.js";
 import { createScene, ISO_CSS } from "./makescene.js";
+import { stepGauge } from "./makegauge.js";
 
 // 단계마다 게이지 구간 [시작, 끝, 차오르는 빠르기(초)]. 끝 값은 그 단계가 실제로 끝나야 넘는다.
 const PLAN_SEGS = {
@@ -98,8 +99,7 @@ export async function makeHome({ scan, plan, extra = null }) {
   const stepsEl = [...el.querySelectorAll(".mk-steps li")];
 
   // 그림과 게이지는 설문을 마친 뒤 0 %부터 돈다 (지예 결정 2026-12-04). 올리기·변환은 그 전에 이미 시작한다.
-  // 게이지는 실제 진행(target)을 넘지 않고, 실제가 먼저 끝났어도 PLAY_SEC 동안은 과정을 보여 준다.
-  const PLAY_SEC = 7;
+  // 게이지는 실제 진행(target)을 넘지 않고, 실제가 먼저 끝났어도 PLAY_SEC 동안은 과정을 보여 준다 (makegauge.js).
   let stage = "upload", since = performance.now(), upFrac = 0, shown = 0, finished = false, playing = false, failed = null, raf = 0;
   const go = (s) => { if (s !== stage && segs[s]) { stage = s; since = performance.now(); } };
   const target = (now) => {
@@ -112,14 +112,11 @@ export async function makeHome({ scan, plan, extra = null }) {
   const stageAt = (v) => SEG_ORDER.reduce((cur, k) => (v >= segs[k][0] ? k : cur), SEG_ORDER[0]); // 게이지가 지금 있는 단계
   const order = scan ? ["upload", "convert", "scene", ...(extra ? ["extra"] : []), "done"] : ["upload", "read", "scene", "done"];
   let last = performance.now();
-  const loop = (now) => {
-    const dt = Math.min(0.1, (now - last) / 1000);
-    last = now;
-    if (playing) {
-      const t = target(now), follow = shown + (t - shown) * (1 - Math.exp(-dt / 0.35));
-      shown = Math.max(shown, Math.min(follow, shown + dt / PLAY_SEC));
-      if (t >= 1 && 1 - shown < 0.002) shown = 1;
-    }
+  // 게이지는 그린 횟수가 아니라 실제로 흐른 시간만큼 간다. 화면이 느리게 그려져도 같은 시간에 끝난다
+  const tick = (now) => {
+    const dt = (now - last) / 1000;
+    last = Math.max(last, now);
+    if (playing) shown = stepGauge(shown, target(now), dt);
     const pct = Math.floor(shown * 100);
     scene.set(shown);
     $("mkFill").style.transform = `scaleX(${shown.toFixed(4)})`;
@@ -130,10 +127,12 @@ export async function makeHome({ scan, plan, extra = null }) {
     if ($("mkStep").textContent !== label) $("mkStep").textContent = label;
     const si = Math.max(0, order.indexOf(s === "wait" ? order[1] : s === "save" ? "done" : s));
     stepsEl.forEach((li, i) => { li.classList.toggle("on", i < si || (s === "done" && i === si)); li.classList.toggle("now", i === si && s !== "done"); });
-    raf = requestAnimationFrame(loop);
   };
-  raf = requestAnimationFrame(loop);
-  const close = () => { cancelAnimationFrame(raf); scene.destroy(); el.remove(); };
+  const frame = (now) => { tick(now); raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  // 탭이 뒤에 있으면 브라우저가 화면 그리기(requestAnimationFrame)를 멈춘다. 그때도 게이지가 가서 집이 열리게 타이머로도 민다
+  const beat = setInterval(() => tick(performance.now()), 250);
+  const close = () => { cancelAnimationFrame(raf); clearInterval(beat); scene.destroy(); el.remove(); };
 
   // ---- 설문: 올리기와 동시에 띄운다. 집이 생기기 전이라 답은 들고 있다가 집이 생기면 넣는다 ----
   let answers = null, surveyDone;
