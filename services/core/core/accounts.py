@@ -17,6 +17,7 @@ from .store import Store
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$")
 ROLES = ("customer", "technician")
+PURPOSES = ("move", "remodel", "appliance", "browse")  # 가입 설문: 이사·입주, 리모델링, 가전 바꾸기, 둘러보기
 TECH_STATUSES = ("pending", "approved", "suspended", "rejected")
 SESSION_DAYS = 30
 _SCRYPT = dict(n=2**14, r=8, p=1, dklen=32)
@@ -148,12 +149,13 @@ class Accounts:
         return self._issue(u), public(u)
 
     def google_login(self, g: dict, role: str = "customer", phone: str | None = None,
-                     center: str | None = None, employee_no: str | None = None) -> tuple[str, dict]:
+                     center: str | None = None, employee_no: str | None = None) -> tuple[str, dict, bool]:
         """구글이 확인한 계정 g={sub,email,name}으로 로그인. 같은 구글 계정·같은 이메일이 있으면 그 계정에 연결하고,
         없으면 새로 만든다(고객은 바로, 기사는 정보를 받아 승인 대기)."""
         ref = self.db.get("gsub", g["sub"])
         u = self.get(ref["user_id"]) if ref else self.find_by_email(g["email"])
-        if u is None:
+        created = u is None
+        if created:
             if role not in ROLES:
                 raise ValueError("가입 유형은 고객 또는 기사만 됩니다")
             tech = role == "technician"
@@ -180,7 +182,17 @@ class Accounts:
             u["sessions_from"] = _now().isoformat()
             self.db.put("gsub", g["sub"], {"user_id": u["user_id"]})
         self.db.put("user", u["user_id"], u)
-        return self._issue(u), public(u)
+        return self._issue(u), public(u), created
+
+    def set_prefs(self, uid: str, purpose: str | None, interests: list[str]) -> dict:
+        """가입 설문 답(또는 '나중에')을 계정에 적는다. prefs가 있으면 다시 묻지 않는다. 가전 종류는 Service.set_prefs가 본다."""
+        if purpose is not None and purpose not in PURPOSES:
+            raise ValueError("알 수 없는 목적이에요")
+        picked = list(dict.fromkeys(interests))
+        u = self.get(uid)
+        u["prefs"] = {"purpose": purpose, "interests": picked}
+        self.db.put("user", uid, u)
+        return public(u)
 
     def _issue(self, u: dict) -> str:
         token = secrets.token_urlsafe(32)

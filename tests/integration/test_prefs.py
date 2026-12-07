@@ -2,6 +2,8 @@
 
 답이 있거나 '나중에'를 누르면 계정에 prefs가 생기고, 없으면 아직 안 물어본 것이다.
 """
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -85,3 +87,17 @@ def test_google_tells_the_web_when_it_just_made_the_account(client, monkeypatch)
 
     assert first["created"] is True and "prefs" not in first["user"]
     assert second["created"] is False
+
+
+def test_every_appliance_the_screen_offers_is_accepted(client):
+    # 화면의 가전 고르기(core.js CATEGORY_GROUP)에 있는 것은 모두 저장돼야 한다
+    web = (main.config.ROOT / "apps" / "web" / "js" / "core.js").read_text(encoding="utf-8")
+    block = web.split("export const CATEGORY_GROUP = [", 1)[1].split("];", 1)[0]
+    offered = [c for group in re.findall(r"\[\"[a-z]+\", \"[^\"]+\", \[(.*?)\]\]", block) for c in re.findall(r"\"([a-z_]+)\"", group)]
+    assert len(offered) > 20
+    auth, _ = signup(client)
+
+    r = client.put("/api/me/prefs", json={"purpose": "appliance", "interests": offered[:20]}, headers=auth)
+    rest = client.put("/api/me/prefs", json={"purpose": "appliance", "interests": offered[20:]}, headers=auth)
+
+    assert r.status_code == 200 and rest.status_code == 200, (r.text, rest.text)
