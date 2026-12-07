@@ -261,3 +261,45 @@ def test_calibrate_scan_objects_snaps_cabinets_to_shifted_plan_wall_and_clears_w
     assert 0.10 <= out.position[2] - 0.3 <= 0.13
     # 오른쪽 끝(x + 0.6)이 오른쪽 도면 벽 안쪽 면(x=3.90)을 침범하지 않는다
     assert out.position[0] + 0.6 <= 3.901
+
+
+def _box_walls(prefix, x0, y0, x1, y1, h=2.4):
+    from core.models import ScannedDims, Wall
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    return [Wall(wall_id=f"{prefix}{i + 1}", start=pts[i], end=pts[(i + 1) % 4], thickness_m=0.2,
+                 scanned=ScannedDims(length_m=math.dist(pts[i], pts[(i + 1) % 4]), height_m=h)) for i in range(4)]
+
+
+def test_scan_door_opens_a_plan_window_that_has_a_sill():
+    """도면은 창턱 있는 창으로 봤는데 스캔에서는 드나드는 문인 자리: 스캔에서 뚫린 곳은 막지 않는다 (지예 2026-12-07).
+    자리·폭은 도면 창 그대로 두고, 문 종류·높이·창턱 0은 스캔 문에서 가져온다. 바닥부터 뚫린 도면 창(베란다 유리문)은 그대로 둔다"""
+    from recommender.planfit import plan_structure
+
+    scan, plan = _box_walls("w", 0, 0, 6, 4), _box_walls("", 0, 0, 6, 4)
+    plan_ops = [op("win1", "window", "1", 0.5, 2.0, h=2.1, sill=0.0), op("win2", "window", "1", 3.7, 1.0, h=1.2, sill=0.9)]
+    scan_ops = [op("d2", "door", "w1", 1.0, 1.35, h=2.2), op("d1", "door", "w1", 3.8, 0.9, h=2.2)]
+    _, openings, added, kept, *_ = plan_structure(scan, scan_ops, plan, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    by = {o.opening_id: o for o in openings}
+    assert set(by) == {"fwin1", "d1"}
+    d1 = by["d1"]
+    assert (d1.type, d1.wall_id, d1.offset_m, d1.width_m, d1.sill_m, d1.height_m) == ("door", "f1", 3.7, 1.0, 0.0, 2.2)
+    assert by["fwin1"].type == "window" and by["fwin1"].sill_m == 0.0
+    assert "d1" in kept and "fwin2" not in added
+
+
+def test_scan_window_on_a_wall_the_plan_draws_further_out_moves_to_that_plan_wall():
+    """실제 방이 도면보다 짧아 스캔 벽이 도면 바깥벽보다 안쪽에 있을 때: 벽은 도면 자리 그대로, 스캔 창은 그쪽 도면 바깥벽에 단다.
+    스캔에서 뚫려 있던 창이 막힌 벽이 되지 않는다. 문은 멀리 옮기지 않는다"""
+    from recommender.planfit import plan_structure
+
+    scan, plan = _box_walls("w", 0, 0, 6, 4), _box_walls("", 0, 0, 6, 5.8)   # 도면 방이 y쪽으로 1.8 m 더 길다
+    scan_ops = [op("win1", "window", "w3", 0.5, 4.9, h=2.2), ]             # w3: (6,4)→(0,4)
+    floor = [(0, 0), (6, 0), (6, 4), (0, 4)]
+    _, openings, _, kept, *_ = plan_structure(scan, scan_ops, plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
+                                              scan_floors=[floor])
+    [w] = openings
+    assert (w.opening_id, w.type, w.wall_id, w.width_m) == ("win1", "window", "f3", 4.9) and w.offset_m == pytest.approx(0.5, abs=1e-3)
+    assert kept == ["win1"]
+    door = [op("d9", "door", "w3", 2.0, 0.9)]
+    _, openings, *_ = plan_structure(scan, door, plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4, scan_floors=[floor])
+    assert openings == []

@@ -251,6 +251,9 @@ def fit_openings(walls, openings, plan_walls, plan_openings, place, add_missing:
 # 도면을 맞추면 집 전체 벽·문·창·바닥은 도면으로 만들고, 스캔은 가구와 3D 표현에 쓴다.
 LOW_WALL_GAP_M = 0.3  # 도면 천장보다 이만큼 넘게 낮은 벽은 난간·허리벽 (walk.js ceilingHeight와 같은 기준)
 HOST_M = 0.3   # 스캔 벽·문·창이 도면 벽 면에서 이 안이면 그 도면 벽 위의 것
+FAR_HOST_M = 2.5   # 실제 방이 도면보다 짧을 때, 스캔 창을 이 안쪽의 도면 바깥벽으로 옮겨 단다
+SILL_OPEN_M = 0.15  # 창턱이 이보다 높으면 드나들 수 없는 창
+DOOR_ON_WINDOW = 0.5  # 스캔 문이 도면 창과 좁은 쪽 폭의 이만큼 겹치면 같은 자리
 
 
 def plan_transform(scan_walls, place, keep_size: bool):
@@ -290,6 +293,26 @@ def _host(walls, pt, dir_xy, extra=0.0):
     return (best[0], best[1]) if best else (None, None)
 
 
+def _far_host(walls, pt, dir_xy, scan_floors, width):
+    """스캔 방 바깥쪽으로 FAR_HOST_M 안에서 처음 만나는 나란한 도면 벽 (벽, 벽 시작에서 거리). 바깥쪽을 모르면 없음"""
+    nx, ny = -dir_xy[1], dir_xy[0]
+    inside = [any(_in_poly((pt[0] + s * nx * HOST_M, pt[1] + s * ny * HOST_M), fl) for fl in scan_floors) for s in (1, -1)]
+    if inside[0] == inside[1]:
+        return None, None
+    s = -1 if inside[0] else 1
+    best = None
+    for w in walls:
+        L = math.dist(w.start, w.end)
+        ux, uy = _dir(w)
+        if L < width or abs(ux * dir_xy[1] - uy * dir_xy[0]) > SNAP_SIN * 2:
+            continue
+        t = (pt[0] - w.start[0]) * ux + (pt[1] - w.start[1]) * uy
+        d = ((w.start[0] - pt[0]) * nx + (w.start[1] - pt[1]) * ny) * s
+        if HOST_M < d <= FAR_HOST_M and 0 <= t <= L and (best is None or d < best[2]):
+            best = (w, t, d)
+    return (best[0], best[1]) if best else (None, None)
+
+
 def _in_poly(p, poly) -> bool:
     hit = False
     for i in range(len(poly)):
@@ -306,6 +329,7 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·허리벽으로 본 낮은 벽은 그 높이 그대로.
     - 문·창: 도면 것. 같은 자리에 같은 종류 스캔 문·창이 있으면 그 id와 높이·창턱을 이어받는다(숨긴 문·창 기억이 이어진다).
       문 열림(경첩·열리는 쪽)은 도면 것을 쓴다. 도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
+      스캔 문이 도면의 창턱 있는 창과 같은 자리면 그 창은 스캔 문이 된다. 가까운 도면 벽이 없는 스캔 창은 방 바깥쪽 도면 벽에 단다.
     - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
     - 도면 물건(plan_objects: 욕실 설비·붙박이장): 스캔이 안 본 곳(scan_floors 밖)의 것만 같은 식으로 옮겨 놓는다 (id 'f' + 도면 id).
     돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자, 도면 물건)
@@ -385,12 +409,24 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         if sc is None:
             continue
         host, t = _host(walls, sc, sd)
+        if host is None and so.type == "window":  # 실제 방이 도면보다 짧은 곳: 창은 그쪽 도면 바깥벽에 단다
+            host, t = _far_host(walls, sc, sd, scan_floors, so.width_m)
         if host is None:
             continue
         L = math.dist(host.start, host.end)
         width = min(so.width_m, L)
         offset = round(min(max(t - width / 2, 0.0), L - width), 4)
         mid_s = offset + width / 2
+        # 스캔에서는 드나드는 문인데 도면은 창턱 있는 창으로 본 자리: 자리·폭은 도면, 문·높이는 스캔 (뚫린 곳은 막지 않는다)
+        if so.type == "door":
+            sill = [o for o in openings if o.wall_id == host.wall_id and o.type == "window" and o.sill_m > SILL_OPEN_M
+                    and min(o.offset_m + o.width_m, offset + width) - max(o.offset_m, offset) >= DOOR_ON_WINDOW * min(o.width_m, width)]
+            if sill:
+                pw = min(sill, key=lambda o: abs(o.offset_m + o.width_m / 2 - mid_s))
+                openings[openings.index(pw)] = so.model_copy(update={"wall_id": host.wall_id, "offset_m": pw.offset_m, "width_m": pw.width_m})
+                added = [oid for oid in added if oid != pw.opening_id]
+                kept.append(so.opening_id)
+                continue
         # 스캔에서 바닥부터 크게 뚫린 통로(opening)는 같은 자리의 더 좁은 도면 방문을 대체해 막히지 않게 한다
         if so.type == "opening" and so.sill_m <= 0.15:
             narrow = [o.opening_id for o in openings

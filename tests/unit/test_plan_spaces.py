@@ -1,6 +1,6 @@
 """도면 글자(방 이름)를 3D로: AI는 칸마다 무엇이 적혔는지만 읽고, 자리는 코드가 정한다. 발코니 바깥은 도면에 창이 있으면 창, 없으면 난간."""
 from worker.plan_room import PlanOpening, PlanRead, PlanSpace, PlanWall, room_from_plan
-from worker.plan_spaces import PARAPET_M
+from worker.plan_spaces import LEDGE_M, PARAPET_M
 
 # 4 m × 6 m 집. 위 1.5 m는 발코니(바깥 창 없음), 아래 4.5 m는 왼쪽 2 m, 오른쪽 2 m 두 칸
 W = [PlanWall(x1=0, y1=0, x2=4000, y2=0), PlanWall(x1=4000, y1=0, x2=4000, y2=6000),
@@ -53,14 +53,16 @@ def test_balcony_without_a_drawn_outer_window_gets_no_made_up_window():
 
 
 def test_strip_outside_a_drawn_balcony_window_stays_outside_the_window():
-    # 집도면 아래 발코니: 바깥 창 줄 밖에 회색 띠(난간 자리). 창 줄 벽과 창은 그대로, 띠 바깥 벽은 난간
+    # 집도면 아래 발코니: 바깥 창 줄 밖에 회색 띠(창 밖 턱). 창 줄 벽과 창은 그대로.
+    # 띠 바깥 선을 난간 높이 벽으로 세우면 창 앞을 막아 햇빛이 안 들고 '반만 선 벽'으로 보인다: 낮은 턱으로 둔다
     walls = W + [PlanWall(x1=0, y1=400, x2=4000, y2=400, exterior=False)]
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True,
                                    openings=[PlanOpening(type="balcony_window", wall=6, offset_mm=300, width_mm=3400)],
                                    spaces=[PlanSpace(names=["발코니"], x_mm=2000, y_mm=900)]))
     assert _height_at(room, (2.0, 0.4)) == 2.4                 # 창 줄 벽은 그대로
     assert [o for o in room.openings if o.width_m == 3.4]      # 창도 그대로
-    assert _height_at(room, (2.0, 0.0)) == PARAPET_M           # 띠 바깥은 난간
+    assert _height_at(room, (2.0, 0.0)) == LEDGE_M             # 띠 바깥은 턱
+    assert LEDGE_M <= 0.3
     assert _height_at(room, (0.0, 1.0)) == 2.4                 # 창으로 닫힌 발코니 옆벽은 그대로
 
 
