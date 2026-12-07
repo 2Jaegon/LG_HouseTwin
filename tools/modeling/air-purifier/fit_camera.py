@@ -6,7 +6,7 @@
 - 카메라 식 (Blender 좌표: x, y = -z_glb, z = y_glb): 표적 = bbox 가운데, 위치 = 표적 + D·(sin az·cos el, -cos az·cos el, sin el),
   화면 u = W/2 + f·xc/zc - shift_x·W, v = H/2 - f·yc/zc + shift_y·W, f = lens/36·W (Blender sensor_fit HORIZONTAL, 정사각 사진)
 build-config photos.views.<view> = 사진 m번호, skus[].photo_model = 사진을 가져온 SKU, photos.init.<view> = [az, el] 시작값(도),
-선택 photos.el_range.<view>·az_range.<view> = [최소, 최대] 고도·방위(도): 정면처럼 실루엣만으로 고도가 정해지지 않는 사진(빌트인 파우셋 정면)에서 높은 고도로 빠지는 것을 막는다
+선택 photos.el_range.<view>·az_range.<view> = [최소, 최대] 고도·방위(도), photos.dist_range.<view> = [최소, 최대] 거리 mm(위 사진처럼 원 실루엣만으로 거리가 안 정해질 때): 정면처럼 실루엣만으로 고도가 정해지지 않는 사진(빌트인 파우셋 정면)에서 높은 고도로 빠지는 것을 막는다
 """
 import json
 import sys
@@ -198,15 +198,16 @@ def residuals(boxes, mask, tgt):
     return res
 
 
-def fit(boxes, mask, init, tgt, el_rng=(-10, 89.5), seeds=None, az_rng=(-200, 200)):
+def fit(boxes, mask, init, tgt, el_rng=(-10, 89.5), seeds=None, az_rng=(-200, 200), d_rng=(200, 50000)):
     """seeds 가 있으면 기본 시작값 대신 그 카메라 값들(같은 출력·같은 구도의 다른 사진에서 맞춘 값)에서 시작. 반환 (값, 최대 오차, 중간 오차, 비용)"""
     res = residuals(boxes, mask, tgt)
     best = None
-    starts = [] if seeds else [(da, de, d0) for d0 in (1500, 3000, 6000) for da, de in ((0, 0), (-10, 0), (10, 0), (0, 8), (0, -4))]  # 시작값 여럿 (지역 최소 피하기)
+    d0s = sorted({min(d_rng[1] * 0.999, max(d_rng[0] * 1.001, d)) for d in (1500, 3000, 6000)})
+    starts = [] if seeds else [(da, de, d0) for d0 in d0s for da, de in ((0, 0), (-10, 0), (10, 0), (0, 8), (0, -4))]  # 시작값 여럿 (지역 최소 피하기)
     for da, de, d0 in starts:
         x0 = [min(az_rng[1] - 0.01, max(az_rng[0] + 0.01, init[0] + da)), min(el_rng[1] - 0.5, max(el_rng[0] + 0.5, init[1] + de)), d0, 50 * d0 / 1500, 0.0, 0.0]
         r = least_squares(res, x0, x_scale=[5, 5, 500, 10, 0.01, 0.01], diff_step=1e-3,
-                          bounds=([az_rng[0], el_rng[0], 200, 5, -0.5, -0.5], [az_rng[1], el_rng[1], 50000, 2000, 0.5, 0.5]))
+                          bounds=([az_rng[0], el_rng[0], d_rng[0], 5, -0.5, -0.5], [az_rng[1], el_rng[1], d_rng[1], 2000, 0.5, 0.5]))
         if best is None or r.cost < best.cost:
             best = r
     for x0 in seeds or []:
@@ -244,7 +245,8 @@ def main():
                 mask = a < PH.get("mask_threshold", 250)
                 rng = tuple(PH.get("el_range", {}).get(view, (-10, 89.5)))
                 arng = tuple(PH.get("az_range", {}).get(view, (-200, 200)))
-                prm, emax, emed, cost = fit(boxes, mask, PH["init"][view], tgt, rng, az_rng=arng)
+                drng = tuple(PH.get("dist_range", {}).get(view, (200, 50000)))
+                prm, emax, emed, cost = fit(boxes, mask, PH["init"][view], tgt, rng, az_rng=arng, d_rng=drng)
                 new[key] = (O["id"], view, boxes, mask, tgt, rng, cost, arng)
                 res[key] = {"view": view, "photo": photo_file(pm, m).name, "image_px": a.shape[1], "az_deg": round(prm[0], 3), "el_deg": round(prm[1], 3),
                             "dist_mm": round(prm[2], 1), "lens_mm": round(prm[3], 3), "shift_x": round(prm[4], 5), "shift_y": round(prm[5], 5),

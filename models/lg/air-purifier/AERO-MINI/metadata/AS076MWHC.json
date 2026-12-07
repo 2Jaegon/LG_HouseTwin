@@ -1,0 +1,47 @@
+{
+ "sku": "AS076MWHC",
+ "full_code": "AS076MWHC.AKOR",
+ "name": "LG 퓨리케어 에어로미니",
+ "color": "화이트",
+ "category_sub": "에어로시리즈",
+ "family_id": "AERO-MINI",
+ "install": "floor",
+ "output": "AERO-MINI-floor",
+ "glb": "web/AERO-MINI-floor.glb",
+ "variant_name": "AS076MWHC.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 250.0,
+   "h": 360.0,
+   "d": 250.0
+  },
+  "weight_kg": 2.8,
+  "features": {
+   "청정 사용 면적 (㎡)": "21.5",
+   "색상": "화이트",
+   "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+   "공기청정 필터": "에어로 퓨리청정 H 필터 × 1개"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 250.0,
+  "h": 360.0,
+  "d": 250.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS076MWHC.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

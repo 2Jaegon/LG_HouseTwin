@@ -11,7 +11,7 @@
   facing "cyl": 원통 면을 따라 휜 데칼. "c": [x, z] 축, "r": 반지름 mm, center 의 (x, z) 방향이 데칼 가운데, size[0] = 호 길이.
 무늬 텍스처 (공기청정기에서 더함): 재질 값에 "tex": "<decal kind>" 를 주면 그 회색조 PNG(흰 = 재질 색, 어두운 = 구멍·틈)를 재질 색과 곱한다
   (glTF baseColorTexture × baseColorFactor 라 SKU variant 색이 그대로 바뀐다). UV 는 build-config materials.uv.<컴포넌트>:
-  {"map": "cyl"|"+z"|"+x", "tile_mm": [w, h], "c": [x, z](cyl 축), "r": mm(cyl 둘레 기준 반지름), "y0": mm, "u0": mm}
+  {"map": "cyl"|"+z"|"+x"|"+y", "tile_mm": [w, h], "c": [x, z](cyl 축), "r": mm(cyl 둘레 기준 반지름), "y0": mm, "u0": mm}
 variant 이름 = 전체 SKU(예: WD520VHT.AKOR). 역할 재질·데칼 재질만 바뀐다.
 """
 import json
@@ -131,6 +131,8 @@ for cname, U in C.get("uv", {}).items():
                 uvs.append([(x - u0) / tw, (y - y0) / th])
             elif U["map"] == "+x":
                 uvs.append([(-z - u0) / tw, (y - y0) / th])
+            elif U["map"] == "+y":  # 윗면 평면: u = x, v = z (y0 = z 기준)
+                uvs.append([(x - u0) / tw, (z - y0) / th])
             else:
                 raise ValueError(U["map"])
         if U["map"] == "cyl":  # 이음매(뒤 ±π)를 걸친 면: 작은 쪽에 한 바퀴 더함 (텍스처 반복이라 이어짐)

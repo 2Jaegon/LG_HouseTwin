@@ -1,0 +1,76 @@
+{
+ "AERO-MINI-floor": {
+  "f3d": {
+   "bodies": {
+    "Foot/Foot": [
+     -86.0,
+     0.0,
+     -86.0,
+     86.0,
+     3.5,
+     86.0
+    ],
+    "Body/Body": [
+     -125.0,
+     3.0,
+     -125.0,
+     125.0,
+     360.0,
+     125.0
+    ],
+    "TopGrille/TopGrille": [
+     -102.937,
+     357.9,
+     -103.0,
+     102.937,
+     359.85,
+     78.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 13,
+   "user_parameters": 3,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "AERO-MINI",
+    "output": "AERO-MINI-floor",
+    "install": "floor",
+    "skus": "AS076MWHC.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Foot/본체1": [
+     -86.0,
+     0.0,
+     -86.0,
+     86.0,
+     3.5,
+     86.0
+    ],
+    "Body/본체1": [
+     -125.0,
+     3.0,
+     -125.0,
+     125.0,
+     360.0,
+     125.0
+    ],
+    "TopGrille/본체1": [
+     -102.937,
+     357.9,
+     -103.0,
+     102.937,
+     359.85,
+     78.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 6,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ }
+}

@@ -25,7 +25,7 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "AERO-MINI",
+  "next": "AERO-TOWER",
   "done_groups": [
    "PLUS-2T",
    "PLUS-1T",
@@ -33,7 +33,8 @@
    "OBJET-M5-1T",
    "HIT-360",
    "AERO-HIT",
-   "AERO-BOOSTER"
+   "AERO-BOOSTER",
+   "AERO-MINI"
   ]
  },
  "downloads": {
@@ -241,6 +242,32 @@
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-AERO-BOOSTER-source-v01.zip"
+   ]
+  },
+  "AERO-MINI": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-MINI-floor.glb": {
+     "size_mm": [
+      250.0,
+      360.0,
+      250.0
+     ],
+     "skus": [
+      "AS076MWHC"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS076MWHC": 90
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-MINI-source-v01.zip"
    ]
   }
  }

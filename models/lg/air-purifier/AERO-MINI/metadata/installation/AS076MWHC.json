@@ -1,0 +1,78 @@
+{
+ "sku": "AS076MWHC",
+ "full_code": "AS076MWHC.AKOR",
+ "install": "floor",
+ "product_mm": {
+  "body": {
+   "w": 250,
+   "h": 360,
+   "d": 250
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+   "checked_at": "2026-12-07"
+  },
+  "glb_bbox": {
+   "w": 250.0,
+   "h": 360.0,
+   "d": 250.0
+  },
+  "glb_bbox_basis": "사양표·설명서 250 x 360 x 250 (가장 넓은 아래 지름 250, 윗면 215 는 갤러리 치수 그림)"
+ },
+ "weight_kg": {
+  "value": 2.8,
+  "status": "공식",
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+   "checked_at": "2026-12-07"
+  }
+ },
+ "footprint": {
+  "w": {
+   "value": 250.0,
+   "status": "공식",
+   "source": {
+    "title": "lge.co.kr 상세 페이지 사양표",
+    "url": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+    "checked_at": "2026-12-07"
+   }
+  },
+  "d": {
+   "value": 250.0,
+   "status": "공식",
+   "source": {
+    "title": "lge.co.kr 상세 페이지 사양표",
+    "url": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+    "checked_at": "2026-12-07"
+   }
+  }
+ },
+ "clearances": {
+  "top_min": {
+   "value": 360.0,
+   "status": "공식",
+   "text": "제품 높이(GLB bbox 높이)",
+   "basis": "사양표·설명서 250 x 360 x 250 (가장 넓은 아래 지름 250, 윗면 215 는 갤러리 치수 그림)"
+  },
+  "wall_min": {
+   "value": 1000,
+   "status": "공식",
+   "text": "벽면에서 1 m 이상 간격을 유지하여 설치하세요",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "AS076MWHC_OWM_20260709.pdf p16",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Riv5OwnfwGevt5KLhYBvg"
+   },
+   "rule": "미만이면 '확인 필요'(설명서: 확보되지 않으면 청정 능력이 떨어질 수 있음 — 설치 불가 문구 아님)"
+  }
+ },
+ "install_type": "바닥에 놓는 형(이동형)",
+ "reference_surfaces": {
+  "floor": "GLB y=0 = 바닥",
+  "centre": "GLB x=z=0 = 바닥 가운데(원통 축)",
+  "top": "GLB y = 360 mm"
+ },
+ "policy": "결과는 '적합 후보'가 최고이며 설치 승인이 아니다"
+}

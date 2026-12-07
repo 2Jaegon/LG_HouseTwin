@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip": {
+  "files": 20,
+  "bytes": 1069718,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-AERO-MINI-source-v01.zip": {
+  "files": 27,
+  "bytes": 931766,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "AERO-MINI-floor": {
+    "external_uris": [],
+    "variants": [
+     "AS076MWHC.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}
