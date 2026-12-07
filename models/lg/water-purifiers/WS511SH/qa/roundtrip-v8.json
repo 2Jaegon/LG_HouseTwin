@@ -1,0 +1,21 @@
+{
+  "sku": "WS511SH",
+  "bounds_xyz_mm": [
+    260.0000202655792,
+    467.00000762939453,
+    1158.000111579895
+  ],
+  "glb_sha256": "36a17e5e3fe830284367bb2b3e0137d11975c885ef04d84fdd51d067b7e65f0c",
+  "reopened_blend": true,
+  "reimported_final_glb": true,
+  "embedded_control_texture": true,
+  "mesh_count": 48,
+  "visual_score": null,
+  "browser_verified": false,
+  "estimated_details": [
+    "lever dimensions",
+    "flute pitch",
+    "material reflectance"
+  ],
+  "active_control_uv_verified": true
+}
