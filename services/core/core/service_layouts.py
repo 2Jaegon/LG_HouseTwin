@@ -152,6 +152,11 @@ class LayoutMixin:
         """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
         q = copy.deepcopy(p0)
+        # 새 후보가 기존 아일랜드를 이어 쓰거나 중복 생성하지 않게 소유 부재만 교체한다.
+        if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
+            previous=(q["scene_state"].get("kitchen_assembly") or {}).pop("island",None)
+            if previous:
+                self._drop_cabs(q,set(previous.get("placement_ids") or [previous["placement_id"]]))
         if spec.get("clear_objects"):  # 주방 영역에서 '치우기'로 고른 스캔 가구: 지우지 않고 숨긴다 (service_area)
             self._area_check_clear(room, spec["clear_objects"])
             hs = self._hidden(q)
@@ -185,31 +190,44 @@ class LayoutMixin:
             plans.append((w["wall_id"], out["plan"]))
             reps.append(out["run"])
         island = None
-        if spec.get("island"):
+        if (spec.get("island") or spec.get("peninsula")) and spec.get("island_function"):
+            from .kitchen_island import build
+            island=build(self,room,q,spec,apps,plans[0])
+            if island is None:
+                return {"ok":False,"issues":[{"code":"island_blocked","level":"no","label":"선택 기능의 본체·작업대·사방 통로·문 열림을 영역 안에 확보할 수 없어요"}]},None
+        elif spec.get("island"):
             island = self._asm_island(room, q, plans[0])
             if island is None:
                 return {"ok": False, "issues": [{"code": "island_blocked", "level": "no", "label": "아일랜드 둘레 통로가 모자라거나 다른 것과 겹쳐요"}]}, None
-        if spec.get("peninsula"):
+        if spec.get("peninsula") and not spec.get("island_function"):
             island = self._asm_peninsula(room, q, plans[0][0], spec["peninsula"])
             if island is None:
                 return {"ok": False, "issues": [{"code": "peninsula_blocked", "level": "no",
                                                  "label": "반도형 작업대를 둘 통로가 모자라거나 다른 것과 겹쳐요"}]}, None
         if areas:
             from .kitchen_area import foot_inside
-            out = [x for x in q["scene_state"]["placements"]
-                   if x.get("placement_id") not in before and x.get("center_xz") and x.get("size_m") and not foot_inside(x, areas)]
+            owned=self._candidate_placements(q,spec)
+            out = [x for x in owned if x.get("center_xz") and x.get("size_m") and
+                   not foot_inside(x, areas,required_front_m=(.6 if (x.get("base_m") or 0)<1.4 and not x.get("in_cab") else 0))]
             if out:
                 return {"ok": False, "issues": [{"code": "out_of_area", "level": "no",
                                                  "label": "주방 영역 밖으로 나가요 (장·가전 바닥 전체가 영역 안에 있어야 해요)"}]}, None
         asm = q["scene_state"]["kitchen_assembly"]
         asm["layout"] = spec["layout"]
+        if spec.get("zone_id"):
+            asm["zone_id"]=spec["zone_id"]
+            asm["zone_polygon_m"]=copy.deepcopy(areas[0])
         if island:
             asm["island"] = island
         reps = [self._run_report(room, q, next(r for r in self._runs(q) if r["run_id"] == rep["run"]["run_id"]),
                                  self._wall_info(room, wid, q), []) for (wid, _), rep in zip(plans, reps)]  # 다른 벽까지 다 놓은 뒤 다시 판정
         bad = [i["label"] for r in reps for i in r["issues"] if i["level"] == "no"]
         bad += [f"{f['label']}: {f['summary']}" for r in reps for f in r["fit"] if f["verdict"] == "no_fit"]
-        return {"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}, q
+        res={"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}
+        if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
+            res["assessment"]=self._candidate_assessment(room,q,spec,res)
+            res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]
+        return res,q
 
     def _area_limit(self, room, q: dict, wall_id: str, areas: list) -> list[float] | None:
         """이 벽에서 주방 영역이 덮는 구간 [s0, s1] mm (영역에 안 닿은 벽이면 None)."""
@@ -228,7 +246,7 @@ class LayoutMixin:
         rids = {r["run_id"] for r in asm.get("runs", [])}
         ids = {row["id"] for r in self._runs(q) if r["run_id"] in rids for t in TIERS for row in r["rows"][t]}
         if asm.get("island"):
-            ids.add(asm["island"]["placement_id"])
+            ids.update(asm["island"].get("placement_ids") or [asm["island"]["placement_id"]])
         self._drop_cabs(q, ids)
         q["scene_state"]["cab_runs"] = [r for r in self._runs(q) if r["run_id"] not in rids]
 
@@ -375,8 +393,11 @@ class LayoutMixin:
             return {"ok": False, "issues": res["issues"]}
         if res["blocking"]:
             return {"ok": False, "issues": [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]]}
+        latest_install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
+        if latest_install["status"]=="blocked":
+            return {"ok":False,"issues":[{"code":"installation_blocked","level":"no","label":x} for x in latest_install["blocked_reasons"]]}
         if not commit:
-            return {"ok": True, "preview": True, "spec": spec, "scene_state": q["scene_state"]}
+            return {"ok": True, "preview": True, "spec": spec, "scene_state": q["scene_state"],"assessment":res.get("assessment"),"installation":latest_install}
         if spec.get("scope"):  # 범위를 같이 저장한다: 벽 한 면이면 '필수 싱크대'를 묻지 않는다
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
         self._renumber(q)
@@ -384,7 +405,7 @@ class LayoutMixin:
         p0["scene_state"] = q["scene_state"]
         self._save_project(p0)
         out = self._rebuild(pid)
-        out["assembly_result"] = {"ok": True, "spec": spec}
+        out["assembly_result"] = {"ok": True, "spec": spec,"assessment":res.get("assessment"),"installation":latest_install}
         return out
 
     def _renumber(self, q: dict) -> None:
@@ -410,6 +431,8 @@ class LayoutMixin:
         asm["status"] = "applied"
         if asm.get("island"):
             asm["island"]["placement_id"] = ren.get(asm["island"]["placement_id"], asm["island"]["placement_id"])
+            if asm["island"].get("placement_ids"):
+                asm["island"]["placement_ids"]=[ren.get(i,i) for i in asm["island"]["placement_ids"]]
         for ar in asm["runs"]:
             ar["run_id"] = rruns.get(ar["run_id"], ar["run_id"])
             for cb in ar["cabinets"] + ar["slots"]:

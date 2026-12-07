@@ -109,6 +109,7 @@ def test_preview_and_apply_reject_stale_selected_zone_without_saving(kitchen):
 def test_run_spec_preserves_explicit_unknown_ceiling():
     body = main.RunIn(wall_id="w1", kitchen={"ceiling_mm": None})
     assert "ceiling_mm" in main._run_spec(body)["kitchen"]
+    assert main._run_spec(body)["kitchen"]["ceiling_mm"] is None
 
 
 def test_open_region_generates_all_island_functions_with_exact_appliances(kitchen):
@@ -163,4 +164,3 @@ def test_preview_matches_applied_geometry_and_rechecks_installation(kitchen):
     assert saved["assembly_result"]["ok"],saved
     assert geometry(preview["scene_state"])==geometry(service.get_project(pid)["scene_state"])
     assert service.get_project(pid)["scene_state"]["kitchen_assembly"]["zone_id"]==zid
-    assert main._run_spec(body)["kitchen"]["ceiling_mm"] is None

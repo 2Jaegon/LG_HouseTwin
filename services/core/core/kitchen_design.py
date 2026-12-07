@@ -27,7 +27,7 @@ def island_program(function, items, seating=0):
 def rank_key(installation, movement, aesthetics):
     """작은 값부터. 뒤의 기준은 앞의 기준을 상쇄할 수 없다."""
     return ( {"pass":0,"check":1,"blocked":2}[installation["status"]],
-        len(installation.get("checks") or []), movement.get("unreachable",0),
+        movement.get("unreachable",0),
         movement.get("narrow_count",0),movement.get("sequence_penalty",0),
         round(movement.get("length_m") or 0,2),-(aesthetics.get("score") or 0))
 

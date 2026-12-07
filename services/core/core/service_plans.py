@@ -78,7 +78,13 @@ class PlanMixin:
             except (KeyError, ValueError):
                 products.append(sku)
         data = [room.model_dump(mode="json"), selected, p.get("scene_state"), p.get("home"), products]
-        return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+        def canonical(value):
+            if isinstance(value,dict):
+                return {k:canonical(v) for k,v in value.items() if v is not None and v!={} and v!=[]}
+            if isinstance(value,list):
+                return [canonical(v) for v in value]
+            return value
+        return hashlib.sha256(json.dumps(canonical(data), sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
     def _planning_wall_options(self, room, p, selected=None):
         from recommender.runs import frame, to_s
@@ -107,6 +113,53 @@ class PlanMixin:
                 site[key]=copy.deepcopy(value)
         self._save_project(p)
         return self.kitchen_planning_context(pid)
+
+    def _candidate_placements(self,q,spec):
+        walls={w["wall_id"] for w in spec["walls"]}
+        run_ids={r["run_id"] for r in self._runs(q) if r["wall_id"] in walls}
+        island=(q["scene_state"].get("kitchen_assembly") or {}).get("island") or {}
+        ids=set(island.get("placement_ids") or [island.get("placement_id")])
+        ids.update(x["placement_id"] for x in q["scene_state"]["placements"] if ((x.get("cab") or {}).get("run") or {}).get("id") in run_ids)
+        return [x for x in q["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
+
+    def _candidate_assessment(self,room,q,spec,res):
+        from collections import Counter
+        from .kitchen_design import movement_review,rank_key
+        from recommender.assembly import ROLE_OF_KIND
+        owned=self._candidate_placements(q,spec)
+        installation=self._kitchen_install_review(room,q,spec,placements=owned)
+        installation["checks"] += [{"code":i["code"],"label":i["label"],"status":"check"} for r in res["reports"] for i in r["issues"] if i["level"]=="check"]
+        installation["checks"] += [{"code":"cabinet_fit","label":f["label"],"reason":f["summary"],"status":"check"}
+                                  for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown","conditional")]
+        actual=Counter(x["sku"] for x in owned if not x.get("cab") and self._cat(x.get("sku")) in SLOT_OF_CAT)
+        blocked=list(res["blocking"])
+        if "requested_skus" in spec and actual != Counter(spec["requested_skus"]):
+            blocked.append("선택한 가전 모델과 수량을 모두 배치하지 못했어요")
+        blocked += [self._label(x)+": 가구 본체·문 열림·설치 공간이 겹쳐요" for x in owned if x.get("verdict")=="no_fit"]
+        installation["blocked_reasons"]=list(dict.fromkeys(installation["blocked_reasons"]+blocked))
+        if installation["blocked_reasons"]:
+            installation["status"]="blocked"
+        elif any(c["status"]=="check" for c in installation["checks"]):
+            installation["status"]="check"
+        points={}
+        for x in owned:
+            if not x.get("cab"):
+                continue
+            role=x.get("planning_role") or ROLE_OF_KIND.get(x["cab"]["kind"])
+            role="fridge" if role=="tall" and x["cab"]["kind"]=="fridge" else role
+            if role in ("sink","cooktop","fridge","prep") and role not in points:
+                off=x["size_m"][2]/2+.45
+                points[role]=[x["center_xz"][0]+math.cos(x["yaw_rad"])*off,x["center_xz"][1]+math.sin(x["yaw_rad"])*off]
+        movement=movement_review(room,q["scene_state"]["placements"],points,q["scene_state"].get("hidden_objects") or [])
+        if "prep" not in points and "sink" in points and "cooktop" in points:
+            movement["sequence_penalty"]+=1
+            movement["checks"].append("싱크와 조리기기 사이 별도 손질 작업 공간 확인 필요")
+        front_bad=sum("front" in i["code"] for r in res["reports"] for i in r["issues"])
+        height_bad=sum("height" in i["code"] or "ceiling" in i["code"] for r in res["reports"] for i in r["issues"])
+        aesthetics={"score":max(0,100-10*front_bad-10*height_bad),"front_alignment":front_bad==0,"height_alignment":height_bad==0,
+                    "materials_known":all(bool((x.get("cab") or {}).get("finish")) for x in owned if x.get("cab")),"checks":[]}
+        return {"installation":installation,"movement":movement,"aesthetics":aesthetics,
+                "rank_key":list(rank_key(installation,movement,aesthetics)),"construction_review":installation["construction_review"]}
 
     # ---- 고른 가전 ----
     def _plan_apps(self, skus: list[str]) -> tuple[dict, list[dict]]:
@@ -218,6 +271,26 @@ class PlanMixin:
             return None, res["blocking"][0]
         return {"res": res, "q": q, "spec": spec}, None
 
+    def _functional_specs(self, room, p, specs, walls, apps, functions, seating):
+        """열린 경계에도 실제 뒤 벽이 있으면 섬을 검토한다. 영역 크기 검사는 실제 배치 후 수행한다."""
+        out=[s for s in specs if not s.get("island") and not s.get("peninsula")]
+        for wid in walls:
+            for function in functions:
+                if function in ("cooktop","mixed") and not apps.get("cooktop"):
+                    continue
+                roles=self._roles(apps,True)
+                if function in ("sink","mixed"):
+                    roles=[r for r in roles if r not in ("sink","dishwasher")]
+                if function in ("cooktop","mixed"):
+                    roles=[r for r in roles if r!="cooktop"]
+                out.append({"layout":"island","scope":"kitchen","island":True,"island_function":function,"island_seating":seating,
+                            "walls":[{"wall_id":wid,"roles":roles,"tall_side":None}]})
+            for side in ("l","r"):
+                out.append({"layout":"peninsula","scope":"kitchen","island_function":"storage","island_seating":seating,
+                            "peninsula":{"side":side,"len":1500},"walls":[{"wall_id":wid,"roles":self._roles(apps,True),
+                                "tall_side":"r" if side=="l" else "l","reserve":{side:600}}]})
+        return out
+
     def _plan_partial(self, room, p0: dict, spec: dict, apps: dict, err: str | None, try_plan=None) -> list[tuple[dict, dict, list[dict]]]:
         """다 못 넣는 배치안: 가장 적게 빼고 들어가는 조합들 (하나 빼기 → 둘 빼기 …). 빠진 모델과 까닭을 적는다.
         가전이 하나도 안 남는 조합은 만들지 않는다. 몰래 빼지 않도록 이 안은 partial로만 돌려준다."""
@@ -272,6 +345,8 @@ class PlanMixin:
                     "candidates":[],"partial":[],"work_plans":[],"clear_plans":[],"excluded":[],"not_placed":[],"note":None}
         existing = self._wall_existing(p0)
         specs = self._plan_specs(room, p0, scope, None if selected else wall_id, apps, walls) if self._app_skus(apps) else []
+        if selected:
+            specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating)
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus)
         for spec in specs:
             spec.update(requested_skus=list(skus),conditions_revision=revision)
@@ -284,7 +359,7 @@ class PlanMixin:
         area = self._kitchen_area(p0,zone_id) if scope == "kitchen" else []
         for spec in specs if area else []:  # 그린 주방 영역: 벽 구간 제한·영역 밖 배치 제외 (service_layouts._try_spec)
             spec["area"] = area
-        full, partial, why, failed = [], [], {}, []
+        full, partial, why, failed, rejected = [], [], {}, [], []
         attempts = 0
 
         def try_plan(*args):
@@ -292,7 +367,16 @@ class PlanMixin:
             if attempts >= MAX_PLAN_ATTEMPTS:
                 return None, "선택한 조합의 추가 배치 검토가 필요해요"
             attempts += 1
-            return self._plan_try(*args)
+            rr,pp,sp,aa=args
+            sp=copy.deepcopy(sp)
+            res,q=self._try_spec(rr,pp,sp,aa)
+            if not res["ok"]:
+                return None,(res.get("issues") or [{}])[0].get("label")
+            if res["blocking"]:
+                rejected.append({"spec":sp,"layout":sp["layout"],"layout_ko":LAYOUT_KO[sp["layout"]],
+                    "assessment":res.get("assessment"),"can_preview":False,"can_apply":False,"blocking":res["blocking"]})
+                return None,res["blocking"][0]
+            return {"res":res,"q":q,"spec":sp},None
 
         for spec in specs:
             got, err = try_plan(room, p0, spec, apps)
@@ -326,6 +410,8 @@ class PlanMixin:
         top = max((c["_m"]["storage_l"] for c in full + partial + work + cleared), default=0)
         for c in full + partial + work + cleared:
             c["score"] = score(c["_m"], {"storage_l": top})
+        if not_placed:
+            full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
         chosen = self._plan_pick(full)
         part = pick(partial, n=2)
         note = None
@@ -360,8 +446,9 @@ class PlanMixin:
                 "clear": clear, "clear_plans": [self._plan_out(c) for c in cleared],
                 "items": self._area_items(room, p0, walls, clear, blocks) if scope == "kitchen" else [],
                 "not_placed": not_placed, "candidates": [self._plan_out(c) for c in chosen],
-                "partial": [{**self._plan_out(c),"can_apply":False} for c in part], "tried": len(specs), "note": note,
+                "partial": [{**self._plan_out(c),"can_preview":False,"can_apply":False} for c in part], "tried": len(specs), "note": note,
                 "attempts": attempts, "search_limited": attempts >= MAX_PLAN_ATTEMPTS, "adjustments": adjustments,
+                "rejected":rejected,
                 "work_plans": [self._plan_out(c) for c in pick(work, n=2)], "blocked_by_owned": blocked,
                 "excluded": [{"layout": k, "layout_ko": LAYOUT_KO[k], "why": v} for k, v in why.items()
                              if v and k not in {c["layout"] for c in chosen}]}
@@ -413,11 +500,14 @@ class PlanMixin:
         sid = hashlib.sha1(json.dumps([spec, apps], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
         return {"id": f"plan_{sid}", "spec": spec, "layout": spec["layout"], "walls": spec["walls"], "island": res["island"],
                 "pantry": bool(spec.get("pantry")), "blocking": [], "modules": sum(len(pl["modules"]) for _, pl in res["plans"]),
-                "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res}
+                "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res,
+                "assessment":res.get("assessment")}
 
     @staticmethod
     def _plan_pick(full: list[dict]) -> list[dict]:
         """서로 다른 배치안 최대 4개. 기존 세트를 바꾸는 안만 뽑혔으면 안 바꾸는 안을 하나 넣고, 그 반대도 (둘 다 보여 준다)."""
+        if any(c.get("assessment") for c in full):
+            return pick(full,n=16)
         chosen = pick(full)
         for want in (False, True):
             if any(bool(c["replaces"]) == want for c in chosen):
@@ -434,6 +524,7 @@ class PlanMixin:
         return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": LAYOUT_KO[c["layout"]],
                 "spec": c["spec"], "apps": c["apps"], "score": c["score"], "checks": checks, "island": c["island"],
                 "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"], "clears": c.get("clears", []),
+                "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
                 "walls": [{"wall_id": wid, "roles": w["roles"], "fill_rate": pl["fill_rate"],
                            "modules": [{"role": m["role"], "w": m["w"], "tier": m["tier"], "sku": m.get("sku")} for m in pl["modules"]]}
                           for (wid, pl), w in zip(res["plans"], c["spec"]["walls"])]}

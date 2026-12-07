@@ -70,6 +70,12 @@ class CabinetMixin:
                 left = right = p.get("side_w", 0)
             du = (left - right) / 2 / 1000 + off_mm / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
+            if c["kind"] == "cooktop_base":
+                from recommender.cooktop_install import rules_for
+                rule = rules_for(sku)
+                clearance = ((rule or {}).get("clearances") or {}).get("front_side_back_from_wall_min") or {}
+                back = max(p.get("back",0),clearance.get("value") or 0)
+                df=(-o["d"]/2+back)/1000+size_m[2]/2
         u, f = _uf(cab["yaw_rad"])
         x, z = cab["center_xz"]
         return [x + u[0] * du + f[0] * df, z + u[1] * du + f[1] * df], cab["yaw_rad"]
