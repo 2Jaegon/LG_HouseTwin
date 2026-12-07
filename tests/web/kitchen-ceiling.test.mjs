@@ -18,6 +18,7 @@ test("선택 영역의 천장 출처와 실제 높이를 사용하고 전집 천
 test("미확인 높이 또는 벽한면 legacy에 영역천장을 만들지 않는다", () => {
   assert.equal(ceilingSurface(asm,[]), null);
   assert.equal(ceilingSurface({runs:asm.runs},placements),null);
+  assert.equal(ceilingSurface(asm,[...placements,{cab:{run:{id:"r"},ceiling_finish:{ceiling:{mm:null,ok:false}}}}]),null);
 });
 test("THREE 실제 천장 삼각형은 오목영역을 가로지르지 않고 전집 천장에서 같은 면적을 뺀다", () => {
   const surface = ceilingSurface(asm,placements);
