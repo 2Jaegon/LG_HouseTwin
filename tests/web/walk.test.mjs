@@ -220,6 +220,41 @@ test("양개문(경첩 양쪽)은 반 폭 문짝 두 장, 양 끝 경첩에서 �
   assert.deepEqual(leaves, [{ hinge: [3, 1], tip: [2.2, 1], width: 0.8 }, { hinge: [3, 2.6], tip: [2.2, 2.6], width: 0.8 }]);
 });
 
+// 2026-12-07 운영: 경첩이 양쪽(hinge both)인데 열리는 쪽(swing)을 모르는 문(스캔 양개문 d2·d3, 도면 fd5·fd14)이
+// 평면도에는 두 짝, 3D에는 넓은 한 짝으로 보였다. 3D(room3d.js)가 swing이 있어야만 hinge를 읽었다.
+// 문짝 다는 법은 doorHang 하나로 정하고 평면도 규칙·걸어 보기 충돌·3D가 같이 쓴다.
+test("문짝 다는 법: 열리는 쪽을 모르는 양개문도 두 짝, 집 가운데 쪽으로", async () => {
+  const { doorHang } = await import("../../apps/web/js/walk.js");
+  // 문은 (3,1)→(3,2.6), 집 가운데는 왼쪽(x−)
+  const scan = doorHang({ hinge: "both" }, [3, 1], [3, 2.6], [1, 1.5]);
+  assert.deepEqual(scan.ends, ["start", "end"]);
+  assert.deepEqual(scan.n.map((v) => +v.toFixed(6)), [-1, 0]);
+  assert.deepEqual(doorHang({ hinge: "both" }, [3, 1], [3, 2.6], [5, 1.5]).n.map((v) => +v.toFixed(6)), [1, 0], "가운데가 반대쪽이면 반대로");
+  // 도면에서 읽은 문은 그린 대로 (가운데가 어디든)
+  const drawn = doorHang({ hinge: "both", swing: "right" }, [3, 1], [3, 2.6], [1, 1.5]);
+  assert.deepEqual([drawn.ends, drawn.n.map((v) => +v.toFixed(6))], [["start", "end"], [1, 0]]);
+  assert.deepEqual(doorHang({ hinge: "end", swing: "left" }, [3, 1], [3, 2.6], [5, 1.5]), { ends: ["end"], n: [-1, 0] });
+  assert.deepEqual(doorHang({}, [3, 1], [3, 2.6], [1, 1.5]).ends, ["start"], "아무것도 모르는 스캔 문은 문 시작 쪽 경첩 한 짝");
+});
+
+test("운영 집의 swing 없는 양개문은 걸어 보기에서 반 폭 두 짝이고, 3D도 같은 doorHang으로 단다", async () => {
+  const { doorLeaves } = await import("../../apps/web/js/walk.js");
+  const fs = await import("node:fs");
+  const load = (n) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url)));
+  for (const [name, ids] of [["house-scan", ["d2", "d3"]], ["house-plan", ["d5", "d14"]], ["house-merged", ["fd5", "fd14"]]]) {
+    const room = load(name), leaves = doorLeaves(room);
+    for (const id of ids) {
+      const o = room.openings.find((x) => x.opening_id === id), mine = leaves.filter((l) => l.id === id);
+      assert.equal(o.hinge, "both"); assert.ok(!o.swing);
+      assert.equal(mine.length, 2, `${name} ${id}`);
+      for (const l of mine) assert.ok(Math.abs(l.width - o.width_m / 2) < 1e-9);
+    }
+  }
+  const src = fs.readFileSync(new URL("../../apps/web/js/room3d.js", import.meta.url), "utf8");
+  assert.ok(/import \{[^}]*\bdoorHang\b[^}]*\} from "\.\/walk\.js"/.test(src), "room3d.js가 doorHang을 쓴다");
+  assert.ok(!/userData\.swing \? o\.userData : null/.test(src), "swing이 있어야만 경첩을 읽던 줄");
+});
+
 // 조작감: 비스듬한 벽 미끄러짐, 러그, 부드러운 가속
 const wallOf = (id, a, b, t = 0.1) => ({ wall_id: id, start: a, end: b, thickness_m: t });
 
