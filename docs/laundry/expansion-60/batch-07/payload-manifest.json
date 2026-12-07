@@ -211,8 +211,8 @@
       "bytes": 21721
     },
     "integration/laundry/patches/dist__js__remodel.js.patch": {
-      "sha256": "63de909d98524d53b1dffedf4e98eae324e338caa615f15eed18e3affd4aef88",
-      "bytes": 9251
+      "sha256": "76a5ed4a60bee52f48179482ed176fa8b91a5520737405a3ac0294ce77b4be93",
+      "bytes": 9172
     },
     "models/lg/laundry/RH10VTA/metadata/contract.json": {
       "sha256": "c24543c984c386f11aa96e2510fcb038e5bdfbb7cd43e0ea202de0c3f3e48e99",
@@ -451,12 +451,12 @@
       "bytes": 1584
     },
     "tools/laundry/browser_batch07.cjs": {
-      "sha256": "411984deeeed90b4864d07354c21855ee8245c573d77f45664c0531171085058",
-      "bytes": 9963
+      "sha256": "238cabdaa66a13945f3127b27addba20213276068981ddae7f241bd56c497a24",
+      "bytes": 9910
     },
     "tools/laundry/browser_legacy_batch07.cjs": {
-      "sha256": "1068e91ffd14f3b51ee4087b9c8b7bca14980c14f7aaf4d155459455c6cdc56a",
-      "bytes": 1319
+      "sha256": "2987b0afa570be88ad152b603c0bc4e6424c1b22d22172c9b0e75f530d481eda",
+      "bytes": 1305
     },
     "tools/laundry/expansion_batch07.py": {
       "sha256": "43745f1d70cc490a11c5dcf30bf6b02bb18e2e517456e292279393ec04b01d90",
@@ -467,20 +467,20 @@
       "bytes": 6122
     },
     "tools/laundry/fusion_verify_batch07.py": {
-      "sha256": "afc2393081167a8ba24007dc20e9f68032d4185953462fc2231729ae3e0a39ed",
-      "bytes": 2091
+      "sha256": "fc438d889146a8ad241e835fa4df7c45bf705875379a8bad6d554443e158603d",
+      "bytes": 2076
     },
     "tools/laundry/manual_profiles_batch07.py": {
       "sha256": "6ad18e264768ba6172bb328df8cfff70d08298b64e084fca11690c090244847d",
       "bytes": 4183
     },
     "tools/laundry/package_batch07.py": {
-      "sha256": "86da499b15990adc1e3efb69bb395816080ead7cac057ede79c08dbc87d76293",
-      "bytes": 4629
+      "sha256": "f127e4cd3065ae0c9f4453e8cd710bf7ed6b2e2cc7d702c27a0cf319810cf773",
+      "bytes": 4585
     },
     "tools/laundry/release_batch07.py": {
-      "sha256": "25bcfc5f5e8eb8331cdce7c68761cb56f548bffcdcf62f19f8bb0f804243077a",
-      "bytes": 242
+      "sha256": "f405410ebb4c73a3df31cab93b246aaf77ca8c3af305043b532392bafd950d5a",
+      "bytes": 238
     },
     "tools/laundry/rh10_appearance.py": {
       "sha256": "02e7ba60d8ad3f235e9fc34971911e7ce4d38d7f7aa85c30638a4916618d5145",
@@ -491,16 +491,30 @@
       "bytes": 3683
     },
     "tools/laundry/verify_delivery_batch07.py": {
-      "sha256": "1d4d88d1554e1ee0c2842989b34eaa46cb5ea3e51ef7d5abe5d247635a4421ac",
-      "bytes": 5211
+      "sha256": "7a88bacaaaefc1b7db4c0be10604577eba714112884770246ef600d1d6f75bde",
+      "bytes": 5157
     },
     "tools/laundry/verify_remote_batch07.py": {
-      "sha256": "d3f21db1a2296c35726a6f591b5999e870e6110eb6a48908746d15482d69572e",
-      "bytes": 4339
+      "sha256": "ec9f5e9759ef40322fc846f71323645c80eb6758d1a87e4a26d0f3c36e146374",
+      "bytes": 4302
     },
     "tools/laundry/visual_batch07.py": {
       "sha256": "2c65bd3b60a877ea232d8b7646572ba5ad1eda89996252453ba18537ce2d40e5",
       "bytes": 270
     }
+  },
+  "original_asset_payload_commit": "0974964ae97f55c05c1a5714d4f70593522c037e",
+  "byte_manifest_correction": {
+    "paths": [
+      "integration/laundry/patches/dist__js__remodel.js.patch",
+      "tools/laundry/browser_batch07.cjs",
+      "tools/laundry/browser_legacy_batch07.cjs",
+      "tools/laundry/fusion_verify_batch07.py",
+      "tools/laundry/package_batch07.py",
+      "tools/laundry/release_batch07.py",
+      "tools/laundry/verify_delivery_batch07.py",
+      "tools/laundry/verify_remote_batch07.py"
+    ],
+    "reason": "Git text normalization produced LF; manifest initially hashed CRLF working bytes. Corrected to committed LF bytes. All model/LFS assets unchanged."
   }
 }
