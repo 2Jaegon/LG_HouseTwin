@@ -849,6 +849,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         from worker.orient import fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
+        from worker.plan_spaces import outside_walls
         from worker.tidy import tidy_openings
 
         pid = p["project_id"]
@@ -868,7 +869,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             floors = room.floors or ([room.floor] if room.floor else [o for o in [floor_outline(room.walls)] if o])
             walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
                 faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
-                plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors)
+                plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan))
             scan_objs = fix_wall_facing_fixtures(calibrate_scan_objects(room.objects, faces.walls, walls), walls)
             calibrated = {n.object_id: [list(n.position), n.yaw_rad]
                           for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
