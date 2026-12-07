@@ -133,3 +133,31 @@ test("가구·가전을 볼 때도 사이에 다른 가구가 끼지 않는 자�
     assert.ok(!isBlocked(p, world, 0.05, 1.2), `사이에 키 큰 가구가 있다: ${p}`);
   }
 });
+
+test("도면에 현관이 적힌 집은 그 옆 집 밖으로 난 문이 현관이다: 방 사이 문이 더 넓어도 그 문이 아니다", () => {
+  // 8 m × 4 m 집을 x = 5 벽이 둘로 나눈다. 가운데 벽에 1.7 m 양개문, 오른쪽 바깥벽에 0.9 m 현관문
+  const HOME = {
+    walls: [
+      { wall_id: "w1", start: [0, 0], end: [8, 0], thickness_m: 0.1 },
+      { wall_id: "w2", start: [8, 0], end: [8, 4], thickness_m: 0.1 },
+      { wall_id: "w3", start: [8, 4], end: [0, 4], thickness_m: 0.1 },
+      { wall_id: "w4", start: [0, 4], end: [0, 0], thickness_m: 0.1 },
+      { wall_id: "w5", start: [5, 0], end: [5, 4], thickness_m: 0.1 },
+    ],
+    openings: [
+      { opening_id: "d1", type: "door", wall_id: "w5", offset_m: 1.0, width_m: 1.7, hinge: "both" },
+      { opening_id: "d2", type: "door", wall_id: "w2", offset_m: 1.5, width_m: 0.9 },
+    ],
+    objects: [],
+    labels: [{ text: "거실", at: [2.5, 2] }, { text: "현관", at: [7.1, 1.95] }],
+  };
+  const stops = tourStops(HOME, [], [], buildWorld(HOME), NAMES);
+  const entry = stops[0];
+  assert.equal(entry.name, "현관");
+  assert.ok(entry.pos[0] > 6.5 && Math.abs(entry.pos[1] - 1.95) < 0.3, `현관문 안쪽에 선다: ${entry.pos}`);
+  assert.ok(-Math.sin(entry.yaw) < -0.9, "집 안쪽(-x)을 본다");
+  // 방 이름이 없는 스캔은 어느 문이 현관인지 몰라 전처럼 가장 넓은 문에서 시작한다
+  const scan = { ...HOME, labels: [] };
+  const first = tourStops(scan, [], [], buildWorld(scan), NAMES)[0];
+  assert.ok(first.name === "현관" && Math.abs(first.pos[0] - 5) < 1.2, `가장 넓은 문 옆: ${first.pos}`);
+});
