@@ -206,7 +206,8 @@ class LayoutMixin:
             if not out["ok"]:
                 issues = out["plan"]["issues"]
                 if fs.get("limit"):  # 영역이 벽 일부만 덮어 모자란 것인지 알 수 있게
-                    issues = [{**i, "label": f"{i['label']} (그린 주방 영역 안 구간 기준)"} for i in issues]
+                    basis="선택한 벽 구간 기준" if fs.get("range_source")=="wall" else "그린 주방 영역 안 구간 기준"
+                    issues = [{**i, "label": f"{i['label']} ({basis})"} for i in issues]
                 return {"ok": False, "issues": issues}, None
             w["tall_side"] = out["plan"]["tall_side"]
             plans.append((w["wall_id"], out["plan"]))
