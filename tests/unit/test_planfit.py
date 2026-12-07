@@ -221,3 +221,43 @@ def test_plan_structure_brings_plan_fixtures_outside_the_scanned_floor_with_thei
     assert (t.position[0], t.position[2]) == pytest.approx((2.0, 2.6), abs=1e-3) and t.position[1] == 0.39
     back = (math.sin(t.yaw_rad), -math.cos(t.yaw_rad))  # 정면 (-sin yaw, cos yaw)의 반대
     assert back == pytest.approx((0.0, 1.0), abs=1e-3)   # 스캔 좌표에서 3번 벽(y = 3) 쪽
+
+
+def test_wide_scan_opening_replaces_narrower_plan_door_on_same_wall():
+    """도면에는 0.9m 방문이지만 실제 스캔 벽에는 2.4m 트인 통로(아치·가벽 철거 구간)가 뚫려 있으면 막지 않고 2.4m 트인 곳으로 둔다"""
+    from core.models import Opening, ScannedDims, Wall
+    from recommender.planfit import plan_structure
+
+    def wall(wid, a, b):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=0.15, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.4))
+
+    scan_w = [wall("w1", (0, 0), (5, 0)), wall("w2", (5, 0), (5, 4)), wall("w3", (5, 4), (0, 4)), wall("w4", (0, 4), (0, 0))]
+    plan_w = [wall("1", (0, 0), (5, 0)), wall("2", (5, 0), (5, 4)), wall("3", (5, 4), (0, 4)), wall("4", (0, 4), (0, 0))]
+    scan_ops = [Opening(opening_id="op1", type="opening", wall_id="w1", offset_m=1.2, width_m=2.4, height_m=2.15, sill_m=0.0)]
+    plan_ops = [Opening(opening_id="d1", type="door", wall_id="1", offset_m=1.9, width_m=0.9, height_m=2.1, sill_m=0.0)]
+    _, openings, *_ = plan_structure(scan_w, scan_ops, plan_w, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    [got] = [o for o in openings if o.wall_id == "f1"]
+    assert got.type == "opening" and got.width_m == pytest.approx(2.4, abs=0.01)
+
+
+def test_calibrate_scan_objects_snaps_cabinets_to_shifted_plan_wall_and_clears_wall_overlap():
+    """스캔 수납장이 붙어 있던 벽이 도면에서 25cm 뒤에 있으면 도면 벽 안쪽 면에 깔끔하게 붙이고, 비스듬한 각도와 옆벽 침범도 바로잡는다"""
+    from core.models import BBox, RoomObject, ScannedDims, Wall
+    from recommender.planfit import calibrate_scan_objects
+
+    def wall(wid, a, b, t=0.2):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=t, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.4))
+
+    # 스캔 벽은 y=0.25(장 앞면 오차)에 잡혔고, 실제 도면 벽 중심선은 y=0.0(두께 0.2 -> 안쪽 면 y=0.10), 오른쪽 도면 벽 중심선은 x=4.0(안쪽 면 x=3.90)
+    scan_walls = [wall("w1", (0, 0.25), (4, 0.25), 0.0), wall("w2", (4, 0.25), (4, 3), 0.0)]
+    plan_walls = [wall("f1", (0, 0.0), (4, 0.0), 0.2), wall("f2", (4, 0.0), (4, 3.0), 0.2),
+                  wall("f3", (4, 3.0), (0, 3.0), 0.2), wall("f4", (0, 3.0), (0, 0.0), 0.2)]
+    # 수납장: 스캔 벽(y=0.25)에 등(y - 0.3 = 0.27)을 대고 있었고 살짝 2° 틀어져 있으며, 오른쪽 끝(x + 0.6 = 3.96)이 오른쪽 벽 안쪽 면(3.90)을 침범
+    cab = RoomObject(object_id="o1", category="storage", bbox_m=BBox(w=1.2, h=0.9, d=0.6),
+                     position=(3.36, 0.45, 0.57), yaw_rad=math.radians(2.0))
+    [out] = calibrate_scan_objects([cab], scan_walls, plan_walls)
+    assert out.yaw_rad == pytest.approx(0.0, abs=1e-3)
+    # 등(z - 0.3)이 도면 위벽 안쪽 면(y=0.10)에서 1~3cm 안에 붙는다
+    assert 0.10 <= out.position[2] - 0.3 <= 0.13
+    # 오른쪽 끝(x + 0.6)이 오른쪽 도면 벽 안쪽 면(x=3.90)을 침범하지 않는다
+    assert out.position[0] + 0.6 <= 3.901

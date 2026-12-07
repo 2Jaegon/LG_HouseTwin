@@ -378,7 +378,7 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
             oid = "f" + po.opening_id
             openings.append(po.model_copy(update={"opening_id": oid, "wall_id": host.wall_id, "offset_m": offset, "width_m": width}))
             added.append(oid)
-    for so in scan_openings:  # 도면에 없는 스캔 문·창
+    for so in scan_openings:  # 도면에 없는 스캔 문·창·트인 곳
         if so.opening_id in used:
             continue
         sc, sd = center(so, scan_by_wall)
@@ -390,7 +390,16 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         L = math.dist(host.start, host.end)
         width = min(so.width_m, L)
         offset = round(min(max(t - width / 2, 0.0), L - width), 4)
-        if any(o.wall_id == host.wall_id and abs(o.offset_m + o.width_m / 2 - (offset + width / 2)) < (o.width_m + width) / 2
+        mid_s = offset + width / 2
+        # 스캔에서 바닥부터 크게 뚫린 통로(opening)는 같은 자리의 더 좁은 도면 방문을 대체해 막히지 않게 한다
+        if so.type == "opening" and so.sill_m <= 0.15:
+            narrow = [o.opening_id for o in openings
+                      if o.wall_id == host.wall_id and width > o.width_m + 0.15
+                      and abs(o.offset_m + o.width_m / 2 - mid_s) < (o.width_m + width) / 2]
+            if narrow:
+                openings = [o for o in openings if o.opening_id not in narrow]
+                added = [oid for oid in added if oid not in narrow]
+        if any(o.wall_id == host.wall_id and abs(o.offset_m + o.width_m / 2 - mid_s) < (o.width_m + width) / 2
                for o in openings):
             continue
         openings.append(so.model_copy(update={"wall_id": host.wall_id, "offset_m": offset, "width_m": round(width, 4)}))
@@ -403,6 +412,136 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         if host is not None:
             wall_map[sw.wall_id] = host.wall_id
     return walls, openings, added, kept, wall_map, labels, objects
+
+
+WALL_SNAP_KINDS = frozenset({
+    "storage", "refrigerator", "stove", "oven", "dishwasher", "washer",
+    "washer_dryer", "sink", "toilet", "bathtub", "tvstand", "shelf", "dresser",
+})
+DESKEW_SIN = math.sin(math.radians(8.0))
+SCAN_BACK_M = 0.18
+PLAN_BACK_MAX_M = 0.55
+SHIFT_MIN_M = 0.08
+
+
+def _angle_diff(a: float, b: float) -> float:
+    return math.atan2(math.sin(a - b), math.cos(a - b))
+
+
+def calibrate_scan_objects(objects, scan_walls, plan_walls):
+    """도면 벽 구조에 맞춰 스캔 오브젝트의 미세 회전 오차·벽면 간격·옆벽 침범을 깔끔하게 보정한다."""
+    if not objects or not plan_walls:
+        return list(objects)
+    out = []
+    for o in objects:
+        cx, cy, cz = o.position
+        hw, hh, hd = o.bbox_m.w / 2, o.bbox_m.h / 2, o.bbox_m.d / 2
+        yaw = o.yaw_rad
+
+        # 1) 벽에 등을 댄 가구·설비의 미세 회전(0.1°~8°)을 도면 벽 각도에 맞춘다
+        if o.category not in ("table", "chair"):
+            wu = (math.cos(yaw), math.sin(yaw))
+            bu = (math.sin(yaw), -math.cos(yaw))
+            bp = (cx + bu[0] * hd, cz + bu[1] * hd)
+            best_yaw = None
+            for pw in plan_walls:
+                pL = math.dist(pw.start, pw.end)
+                if pL < 0.3 or pw.scanned.height_m < cy - hh + 0.1:
+                    continue
+                pu = _dir(pw)
+                if abs(pu[0] * wu[1] - pu[1] * wu[0]) > DESKEW_SIN:
+                    continue
+                t = (bp[0] - pw.start[0]) * pu[0] + (bp[1] - pw.start[1]) * pu[1]
+                if not (-0.1 <= t <= pL + 0.1):
+                    continue
+                dn = abs((bp[0] - pw.start[0]) * -pu[1] + (bp[1] - pw.start[1]) * pu[0])
+                if dn <= 0.65 and (best_yaw is None or dn < best_yaw[0]):
+                    au = pu if (pu[0] * wu[0] + pu[1] * wu[1]) >= 0 else (-pu[0], -pu[1])
+                    best_yaw = (dn, math.atan2(au[1], au[0]))
+            if best_yaw is not None and 0.002 < abs(_angle_diff(yaw, best_yaw[1])) <= math.radians(8.0):
+                yaw = round(best_yaw[1], 4)
+
+        wu = (math.cos(yaw), math.sin(yaw))
+        fu = (-math.sin(yaw), math.cos(yaw))
+        bu = (-fu[0], -fu[1])
+
+        # 2) 스캔 벽에 붙어 있던 장·가전·설비는 그 벽이 도면에서 밀린 만큼 도면 벽 안쪽 면에 맞춘다
+        if o.category in WALL_SNAP_KINDS and scan_walls:
+            bp = (cx + bu[0] * hd, cz + bu[1] * hd)
+            scan_gap = None
+            for sw in scan_walls:
+                sL = math.dist(sw.start, sw.end)
+                if sL < 0.3:
+                    continue
+                su = _dir(sw)
+                if abs(su[0] * wu[1] - su[1] * wu[0]) > DESKEW_SIN * 1.25:
+                    continue
+                tc = (cx - sw.start[0]) * su[0] + (cz - sw.start[1]) * su[1]
+                ov = min(tc + hw, sL) - max(tc - hw, 0.0)
+                if ov < 0.4 * min(o.bbox_m.w, sL):
+                    continue
+                g = (sw.start[0] - bp[0]) * bu[0] + (sw.start[1] - bp[1]) * bu[1]
+                if abs(g) <= SCAN_BACK_M and (scan_gap is None or abs(g) < abs(scan_gap)):
+                    scan_gap = g
+            if scan_gap is not None:
+                best_pw = None
+                for pw in plan_walls:
+                    pL = math.dist(pw.start, pw.end)
+                    if pL < 0.3 or (cy + hh > 1.35 and pw.scanned.height_m < 1.3):
+                        continue
+                    pu = _dir(pw)
+                    if abs(pu[0] * wu[1] - pu[1] * wu[0]) > DESKEW_SIN * 1.25:
+                        continue
+                    tc = (cx - pw.start[0]) * pu[0] + (cz - pw.start[1]) * pu[1]
+                    ov = min(tc + hw, pL) - max(tc - hw, 0.0)
+                    if ov < 0.4 * min(o.bbox_m.w, pL):
+                        continue
+                    dc = (pw.start[0] - cx) * bu[0] + (pw.start[1] - cz) * bu[1]
+                    if dc <= -0.15:
+                        continue
+                    pg = dc - (pw.thickness_m or DEFAULT_THICK_M) / 2 - hd
+                    if abs(pg) <= PLAN_BACK_MAX_M and (best_pw is None or abs(pg) < abs(best_pw)):
+                        best_pw = pg
+                if best_pw is not None and abs(best_pw - max(0.0, scan_gap)) >= SHIFT_MIN_M:
+                    want = max(0.01, min(max(0.01, scan_gap), 0.02))
+                    shift = best_pw - want
+                    cx, cz = cx + bu[0] * shift, cz + bu[1] * shift
+
+        # 3) 도면 벽 안쪽 면이 스캔보다 안으로 들어왔거나(8cm 이상) 벽 중심선까지 파고들면 안쪽 면 밖으로 빼낸다
+        for pw in plan_walls:
+            pL = math.dist(pw.start, pw.end)
+            if pL < 0.2 or pw.scanned.height_m <= cy - hh + 0.05:
+                continue
+            pu = _dir(pw)
+            pn = (-pu[1], pu[0])
+            tc = (cx - pw.start[0]) * pu[0] + (cz - pw.start[1]) * pu[1]
+            ext_u = hw * abs(wu[0] * pu[0] + wu[1] * pu[1]) + hd * abs(fu[0] * pu[0] + fu[1] * pu[1])
+            if min(tc + ext_u, pL) - max(tc - ext_u, 0.0) <= 0.05:
+                continue
+            dn = (cx - pw.start[0]) * pn[0] + (cz - pw.start[1]) * pn[1]
+            half_t = (pw.thickness_m or DEFAULT_THICK_M) / 2
+            ext_n = hw * abs(wu[0] * pn[0] + wu[1] * pn[1]) + hd * abs(fu[0] * pn[0] + fu[1] * pn[1])
+            need = half_t + ext_n
+            if not (0.01 < abs(dn) < need - 0.004):
+                continue
+            s = 1.0 if dn >= 0 else -1.0
+            face_x, face_z = pw.start[0] + pn[0] * s * half_t, pw.start[1] + pn[1] * s * half_t
+            inward_shift = True
+            if scan_walls:
+                near_sw = [abs((sw.start[0] - face_x) * pn[0] + (sw.start[1] - face_z) * pn[1])
+                           for sw in scan_walls if abs(pu[0] * _dir(sw)[1] - pu[1] * _dir(sw)[0]) <= DESKEW_SIN * 1.25]
+                if near_sw and min(near_sw) < SHIFT_MIN_M and abs(dn) >= ext_n:
+                    inward_shift = False
+            if inward_shift:
+                push = (need + 0.002 - abs(dn)) * s
+                cx, cz = cx + pn[0] * push, cz + pn[1] * push
+
+        pos = (round(cx, 4), cy, round(cz, 4))
+        if pos != o.position or yaw != o.yaw_rad:
+            out.append(o.model_copy(update={"position": pos, "yaw_rad": yaw}))
+        else:
+            out.append(o)
+    return out
 
 
 def _scan_center(scan_walls):
