@@ -6,6 +6,7 @@
 ## 최근 끝낸 일
 
 ### 2026-12-07
+- 배치 불가·조건부 제품의 대안 추천 (`yumin`, 유민): 놓은 제품이 불가·조건부면 같은 자리에 들어가는 같은 종류 제품 상위 3개를 이유·차이·남은 확인과 함께 보여 주고, "이 위치에 배치하기"로 바꿔 놓는다. 규칙 [specs/fit-rules.md](specs/fit-rules.md) "대안 추천". API `GET/POST …/placements/{plid}/alternatives[/apply]`, MCP `suggest_alternatives`(Claude Code·Codex에서 직접 불러 보는 확인은 아직), 웹 `lgb-shell-v189`.
 - 주방 설계: 주방 영역 편집기(사각형 끌기·숫자·터치)와 영역 안에서만 배치, 고른 가전별 상태(3D 표시·치수 상자·배치 못 함), 예전 설계안을 새 규칙으로 다시 맞추기, 인덕션 BEI3HRBLE 설치 규칙, 집 불러오기 실패 안내, 설치 앱 캐시 누락 모듈 (PR #18, 자세한 건 [builtin-layout/PROGRESS.md](builtin-layout/PROGRESS.md)).
 - Blender 렌더를 GPU로 (PR #17, `.env BLENDER_DEVICE=GPU`).
 - 도면 3D(1단계), 지예가 찾은 다섯 가지 (PR #21): 엘리베이터 옆 벽이 난간 높이로 낮아지던 것(코어를 빼기 전 외곽으로 발코니 판정), 양문을 3D·걷기에서 반 폭 두 짝으로, 장롱을 도면 칸막이 선으로 문짝 수를 읽어 두 짝씩 나누고 큰 열림 호 없앰, 평면도 벽 길이 글자가 겹치면 긴 벽 먼저 두고 겹치는 건 뺌, 변기·붙박이장 앞뒤가 반대이던 것(`plan_fixtures.yaw_with_back`). Gemini가 혼잡하면 3초 쉬고 한 번 더(`PLAN_AI_BUSY_WAIT_S`), 가벼운 모델로 넘어가도 창은 그림에서 찾음. 인수인계 [handoff/2026-12-07-plan-stage1.md](handoff/2026-12-07-plan-stage1.md).

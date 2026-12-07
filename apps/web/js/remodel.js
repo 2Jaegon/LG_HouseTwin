@@ -27,6 +27,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
+import { altButtonHtml, altPanelHtml } from "./alternatives.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
@@ -2762,6 +2763,40 @@ export async function customer(pid) {
       scroller.scrollTop = keep; scroller.dataset.cab = x.placement_id;
     }
   };
+  // ---- 대안 추천: 불가·조건부 제품을 고르면 같은 자리에 들어가는 같은 종류 제품을 보여 주고, 고르면 서버가 같은 자리에 바꿔 놓는다 ----
+  // 오른쪽 칸은 자주 다시 그려지므로(새로고침·할인 불러오기) 불러온 추천을 기억했다가 다시 그릴 때마다 붙인다.
+  // 제품·자리·판정이 바뀌면 다른 추천이 되므로 버린다.
+  let altShown = null; // { key, data }
+  const altKey = (x) => [x.placement_id, x.sku, x.verdict, ...(x.center_xz || []), x.yaw_rad].join("|");
+  const showAlternatives = (box, x, data) => {
+    const altBox = box.querySelector("#altBox");
+    if (!altBox) return;
+    altBox.innerHTML = altPanelHtml(data);
+    altBox.querySelectorAll("[data-alt-apply]").forEach((b) => (b.onclick = guard(async () => {
+      b.disabled = true;
+      try {
+        const r = await post(`/api/projects/${pid}/placements/${x.placement_id}/alternatives/apply`, { sku: b.dataset.altApply });
+        altShown = null;
+        selPl = r.placement.placement_id;
+        toast(r.placement.verdict === "fit" ? "같은 자리에 바꿔 놓았어요" : "바꿔 놓았어요. 남은 설치 전 확인을 봐 주세요");
+        await refresh(true);
+      } finally { if (b.isConnected) b.disabled = false; }
+    })));
+  };
+  const wireAlternatives = (box, x) => {
+    if (altShown?.key === altKey(x)) { showAlternatives(box, x, altShown.data); return; }
+    const btn = box.querySelector("#altOpen");
+    if (!btn) return;
+    btn.onclick = guard(async () => {
+      btn.disabled = true; btn.textContent = "같은 자리에 맞는 제품을 찾는 중…";
+      try {
+        const data = await api(`/api/projects/${pid}/placements/${x.placement_id}/alternatives`);
+        altShown = { key: altKey(x), data };
+      } finally { if (btn.isConnected) { btn.disabled = false; btn.textContent = "다시 찾기"; } }
+      const cur = project.scene_state.placements.find((q) => q.placement_id === selPl);
+      if (cur && altKey(cur) === altShown.key) showAlternatives(document.getElementById("insp"), cur, altShown.data);
+    });
+  };
   const renderInspector = () => {
     renderAct();
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
@@ -2785,11 +2820,13 @@ export async function customer(pid) {
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
+        ${altButtonHtml(x)}
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
         ${doorRowHtml(x.placement_id)}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
+      wireAlternatives(box, x);
       box.querySelector("#inspClose").onclick = () => { selPl = null; draw(); renderInspector(); renderPlacements(); };
       if (!p.demo_only) {
         const curSku = x.sku;

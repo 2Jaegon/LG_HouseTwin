@@ -90,6 +90,8 @@
 | PUT | `/api/projects/{pid}/objects/{oid}/color` | `{hex}` 스캔한 가구 색 바꾸기 (`null`이면 원래 색) |
 | GET | `/api/samples/{name}` | 샘플 스캔 (`apt_living_kitchen.usdz`, `studio_living.usdz`, `synthetic_room.usdz`, `ugscan_2026-11-18.usdz`) |
 | PUT | `/api/projects/{pid}/openings/{oid}/hidden` | 스캔한 창문 없애기·되돌리기 (`{hidden}`). 문은 안 된다 |
+| GET | `/api/projects/{pid}/placements/{plid}/alternatives?limit=3` | 불가·조건부 제품의 대안 추천 (저장 안 함). `status`: `recommend`·`not_needed`(적합)·`need_info`(판정 불가). 규칙은 fit-rules.md "대안 추천" |
+| POST | `/api/projects/{pid}/placements/{plid}/alternatives/apply` | `{sku}` 추천한 제품으로 바꿔 같은 자리에 놓기. 자리는 서버가 다시 계산하고, 추천 목록에 없는 제품은 422 |
 
 ## 도면 (선택)
 | 메서드 | 경로 | 설명 |
