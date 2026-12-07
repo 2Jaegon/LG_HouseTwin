@@ -138,5 +138,8 @@
     "source_manifest": "docs/laundry/expansion-60/photo-manifest.json",
     "list_sha256": "7c93e2aa5807b93b22fc0e853dd122d4984682ca36888be603c931092fcf896f"
   },
-  "next_expansion_stage": "CAD family comparisons and native/GLB/editor QA; no newly finished SKU yet"
+  "next_expansion_stage": "CAD family comparisons and native/GLB/editor QA; no newly finished SKU yet",
+  "expansion_remote_payload_commit": "540fa7bf86fa743fc73d59c1918684f2b33c3eb4",
+  "expansion_references_remote_download_verified": true,
+  "expansion_remote_verification": "docs/laundry/expansion-60/candidate-remote-verification.json"
 }

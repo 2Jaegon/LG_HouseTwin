@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "remote": "https://github.com/2Jaegon/LG_HouseTwin",
+  "branch": "jiyeonson",
+  "payload_commit": "540fa7bf86fa743fc73d59c1918684f2b33c3eb4",
+  "fresh_repository": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\tmp\\laundry-candidates-remote-20261207",
+  "separate_empty_lfs_storage_before_pull": true,
+  "downloaded_original_photos": 698,
+  "all_original_sha256_matched": true,
+  "downloaded_contact_sheets_matched": 14,
+  "copy_list_exact_match": true,
+  "other_appliance_paths_changed_in_payload": 0,
+  "new_completed_model_skus": 0,
+  "new_model_exterior_approved": false,
+  "new_model_editor_qa_passed": false,
+  "installation_approved": false
+}
