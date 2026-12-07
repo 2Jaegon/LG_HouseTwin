@@ -254,3 +254,18 @@ def test_replacing_a_whole_kitchen_on_another_wall_does_not_duplicate_appliances
         assert saved["assembly_result"]["ok"],saved
         products=[p["sku"] for p in service.get_project(pid)["scene_state"]["placements"] if p.get("sku") in selected]
         assert Counter(products)==Counter(selected)
+
+
+def test_one_wall_edit_preserves_the_existing_functional_island(kitchen):
+    c,service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],walls=["w1"],island_functions=["sink"])
+    candidate=next(x for x in result["candidates"] if x["layout"]=="island")
+    c.post(f"/api/projects/{pid}/assembly/candidates/apply",json={"spec":candidate["spec"],"apps":candidate["apps"]})
+    before={p["placement_id"]:p for p in service.get_project(pid)["scene_state"]["placements"] if p.get("island")}
+    result=request(c,pid,scope="wall",wall_id="w3",wall_range_mm=[0,5800],skus=[FRIDGE])
+    assert result["candidates"],result
+    candidate=result["candidates"][0]
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+    assert preview["ok"],preview
+    assert {p["placement_id"]:p for p in preview["scene_state"]["placements"] if p.get("island")}==before
