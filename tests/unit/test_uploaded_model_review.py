@@ -50,8 +50,8 @@ def service(tmp_path, product, room, monkeypatch):
     return svc
 
 
-def zone(w):
-    return Zone(zone_id="zone",purpose="living",wall_ids=["w1"],polygon_m=[(0,0),(w,0),(w,.8),(0,.8)])
+def zone(w,depth=.8):
+    return Zone(zone_id="zone",purpose="living",wall_ids=["w1"],polygon_m=[(0,0),(w,0),(w,depth),(0,depth)])
 
 
 def test_review_lookup_is_a_copy_and_does_not_turn_metadata_into_installation_approval(review):
@@ -90,6 +90,16 @@ def test_zone_fit_checks_visual_union_and_keeps_official_placement_size(review, 
 def test_unknown_official_dimension_is_never_filled_from_a_model_bbox(review, product, room, service):
     unknown=product.model_copy(update={"product_dims_mm":product.product_dims_mm.model_copy(update={"w":None})})
     assert service._model_fit(room,zone(.3),unknown).verdict==Verdict.UNKNOWN
+
+
+@pytest.mark.parametrize("concave",[False,True])
+def test_reviewed_zone_keeps_the_whole_visual_polygon_inside_even_if_measured_depth_is_larger(review, product, room, service,concave):
+    z=zone(.3,.25)
+    if concave:
+        z=z.model_copy(update={"polygon_m":[(0,0),(.4,0),(.4,.8),(.25,.8),(.25,.2),(.15,.2),(.15,.8),(0,.8)]})
+    result=service._model_fit(room,z,product)
+    assert result.verdict==Verdict.NO_FIT and result.placement is None
+    assert any("모델" in note and "영역" in note for note in result.notes)
 
 
 def test_free_pose_includes_own_front_and_retains_nominal_pose_and_size(review, product, room, service):
