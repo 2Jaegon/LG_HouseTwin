@@ -11,7 +11,7 @@
 ```text
 composition = {
   lower: mixed | drawers | doors,
-  upper: closed | glass_mixed | open,
+  upper: closed | glass_mixed | open | none,
   pantry: off | prefer,
   reference_id?: 기존 ReferenceAnalysis.referenceId
 }
@@ -19,6 +19,7 @@ composition = {
 
 - `COMPOSITION_PROFILES`: `balanced`, `storage`, `display`.
 - `from_reference(ref)`: 기존 검증된 ReferenceAnalysis 또는 dict의 명시적인 기능 필드를 위 계약으로 변환한다. 사진에서 치수나 가전 모델을 추측하지 않는다.
+- 상부 기능 우선순위는 없음/오픈 선반 → 명시적인 유리 기능·재질 → 미러 또는 불투명 재질이다. `flat`은 평면 형태이므로 유리/닫힌 수납과 독립적이다. `none`은 빈 자동 상부장만 제거하며 필수 후드·선택 모듈·기존/잠긴 장은 유지하고 천장 마감 목록과 상부 채움률을 다시 계산한다.
 - `pantry_request(context)`: 기존 가전 키큰장 블록에 최대 한 개의 비가전 `tall_pullout`을 제안한다. 이미 비가전 키큰 수납이 있으면 유지하고 추가하지 않는다.
 - `compose(plan, context)`: 빈 자동 수납 모듈의 실제 preset을 변경한다. `locked`, `preserve`, `existing`, `composition_preserve_keys`는 보호한다.
 - 결과 `plan.composition`은 `requested`, `applied`, `skipped`, `sources`를 반환한다. 생략 사유는 일반 `issues`에도 `composition_skipped/info`로 제공한다.
@@ -47,7 +48,12 @@ GREEN: **22 passed**, 신규 순수 모듈 **93%** statement coverage. Checkpoin
 ..\LG_HouseTwin\.venv\Scripts\python.exe ..\run_kitchen_tests.py --repo . tests/unit/test_kitchen_composition.py tests/unit/test_autofill.py tests/unit/test_assembly.py tests/unit/test_runs.py tests/unit/test_cabinet.py tests/unit/test_style_ref.py -n0 -q --tb=short
 ```
 
-관련 회귀: **97 passed**. 변경한 Python 두 파일의 AST 파싱 PASS, `git diff --check` PASS. 새 순수 코드에서 외부 호출·동적 실행·키 처리 패턴 없음. 이 가상환경에는 ruff/pyright가 없어 해당 도구 검사는 실행하지 않았다. 공유 API·웹·렌더러 파일 및 환경 파일은 변경하지 않았다.
+관련 회귀: **97 passed**. 변경한 Python 두 파일의 AST 파싱 PASS, `git diff --check` PASS. 새 순수 코드에서 외부 호출·동적 실행·키 처리 패턴 없음. 이 가상환경에는 ruff/pyright가 없어 해당 도구 검사는 실행하지 않았다. 이 구성 작업은 공유 API·웹·렌더러 파일 및 환경 파일을 변경하지 않았다.
+
+후속 기능 우선순위 TDD: 실제 원본 `ref_1`은 `upper_kind=mirror`, `ref_2`는 `matte`이며 둘 다 `door_style=flat`이다. 제공된 5개 원본에는 투명 유리 진열 상부장을 명시한 JSON이 없으므로 데이터를 바꾸거나 미러를 투명 유리라고 보고하지 않았다. 원본을 복사한 구조화 입력의 `upper_kind=glass`와 유리 상부장 명시 설명은 평면 앞판과 함께 존재할 수 있도록 검증했다. `upper=none`을 반대로 닫힌 장으로 바꾸던 실패도 포함한다.
+
+- RED checkpoint `4e8b60b`: **6 failed, 1 passed**.
+- GREEN checkpoint `585bc9f`: 전체 구성 **29 passed**, 순수 모듈 **96%** coverage; 기존 autofill/assembly/runs/cabinet/style_ref **75 passed**.
 
 | 보장 | 테스트 |
 |---|---|
@@ -73,4 +79,4 @@ GREEN: **22 passed**, 신규 순수 모듈 **93%** statement coverage. Checkpoin
 
 ROOT는 실제 신규 자동설계에 profile을 명시하고, spec → fill_spec → context 전달 및 저장·재검증, 레퍼런스 mapper 연결과 카드 설명을 맡는다. 비가전 tall 모듈도 계획한 `w/h/d`를 `_asm_rows`에서 정확히 넘겨 preset 기본 폭으로 되돌아가지 않게 해야 한다. 전체 2D 영역·설치·문 열림·동선 평가는 기존 서비스의 최종 후보 판정을 통과해야 한다.
 
-웹은 기존 cabinet preset의 유리·서랍 부재를 그릴 수 있다. worker의 기존 `glb.boxes_for_room` placement 본체와 Blender `build_scene.build`의 모델 없는 placement fallback은 단일 상자 경로이므로, 그 출력에서 실제 서랍·유리 형상 일치는 별도 렌더러 통합 검증 대상이다.
+웹은 기존 cabinet preset의 유리·서랍 부재를 그리는 코드가 있으며 실제 화면 검증은 ROOT가 수행한다. worker의 기존 `glb.boxes_for_room` placement 본체와 Blender `build_scene.build`의 모델 없는 placement fallback은 단일 상자 경로다. `tests/manual/verify_kitchen_ceiling_blender.py`를 실제 실행해 확인했다: `wall_glass`와 `tall_pullout`의 GLB 본체 POSITION accessor는 각각 **24 정점인 공유 단위 큐브**, Blender 5.3 본체는 각각 **8 정점의 단일 상자**였다. 따라서 현재 worker 본체에서 투명 유리문/선반/서랍 형상까지 웹과 같다고 주장하지 않는다. 천장·좌석 상판·탈착형 후면은 별도 공통 부재로 실제 렌더링하며 이 한계와 구분한다.
