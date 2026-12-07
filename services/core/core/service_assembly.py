@@ -295,6 +295,28 @@ class AssemblyMixin:
         lim = self._area_limit(room, p, wall_id, areas)
         return {**spec, "limit": lim} if lim else False
 
+    @staticmethod
+    def _asm_washing_corner(plan: dict, ctx: dict) -> dict:
+        """0 mm 예약 코너에는 싱크를 두어 DW 문 앞을 옆 벽 수납이 막지 않게 한다."""
+        out = copy.deepcopy(plan)
+        base = sorted((m for m in out["modules"] if m["tier"] == "base"), key=lambda m: m["s0"])
+        sink = next((m for m in base if m["role"] == "sink"), None)
+        dw = next((m for m in base if m["role"] == "dishwasher"), None)
+        if not sink or not dw or abs(base.index(sink)-base.index(dw)) != 1:
+            return out
+        a, b = sorted((sink, dw), key=lambda m: m["s0"])
+        if abs(a["s0"]+a["w"]-b["s0"]) > .5:
+            return out
+        depth = max(m["d"] for m in base if m["role"] != "tall") + WALL_GAP_MM + rule("counter_overhang")
+        for side, reserved in (ctx.get("corner_mm") or {}).items():
+            near = dw["s0"] if side == "l" else ctx["length_mm"]-dw["s0"]-dw["w"]
+            if reserved != 0 or near >= depth or (dw is a) != (side == "l"):
+                continue
+            b["s0"], a["s0"] = a["s0"], a["s0"]+b["w"]
+            out["finishes"] = finishes(out["modules"])
+            break
+        return out
+
     def _asm_fill(self, room, p: dict, wall_id: str, apps: dict | None, tall_side: str | None, commit: bool,
                   spec: dict | None = None) -> dict:
         wall_id = self._wall_info(room, wall_id, p)["wall_id"]
@@ -318,6 +340,7 @@ class AssemblyMixin:
             plan = fill_wall(ctx)
         if not plan["ok"]:
             return {"ok": False, "plan": plan, "apps": apps}
+        plan = self._asm_washing_corner(plan, ctx)
         old_ids = {c["module_id"]: c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("placement_id")}
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         old_cabs = {i: (by.get(i) or {}).get("cab") or {} for i in old_ids.values()}

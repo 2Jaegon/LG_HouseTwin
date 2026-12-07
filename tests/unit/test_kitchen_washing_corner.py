@@ -4,6 +4,7 @@ import pytest
 
 from core.service_assembly import AssemblyMixin
 from recommender.autofill import fill_wall
+from recommender.assembly import finishes
 
 
 def washing(side="l"):
@@ -29,6 +30,10 @@ def test_sink_takes_the_zero_reserved_corner_without_changing_models_dimensions_
         return {m["key"]: {k: v for k, v in m.items() if k != "s0"} for m in p["modules"]}
     assert fixed(out) == fixed(original)
     assert out["span"] == original["span"] and plan == original
+    assert [m for m in out["modules"] if m["tier"] == "wall"] == [m for m in original["modules"] if m["tier"] == "wall"]
+    assert out["finishes"] == finishes(out["modules"])
+    plinth = next(p for p in out["finishes"]["plinths"] if p["appliance"])
+    assert (plinth["s0"], plinth["s1"]) == (dw["s0"], dw["s0"]+dw["w"])
 
 
 @pytest.mark.parametrize("mode", ["no_corner", "reserved", "not_adjacent", "already_clear"])
