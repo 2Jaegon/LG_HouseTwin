@@ -14,6 +14,7 @@ import { toast } from "./core.js";
  import {updateWaterUtilities} from "./water-utilities.js";
 import { applyDishwasherPose, dishwasherDiagnostics } from "./dishwasher-controls.js";
 import { applyWaterPose, waterDiagnostics } from "./water-controls.js";
+import {WATER_SKUS,WATER_HEIGHTS} from "./water-catalog.js";
 import { dressRoom, furnish, shadowShell } from "./room3d.js";
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0xc98a00, no_fit: 0xb3261e, unknown: 0x5b6370 };
@@ -348,7 +349,7 @@ export function makeViewer(el, handlers = {}) {
     plate.position.y = 0.006;
     plate.userData.verdictPlate = true;
     g.add(plate);
-    g.position.set(p.center_xz[0], ["WD522MC","WU523ACB","WU923ACB"].includes(p.sku)?(p.water_state?.elevation_mm??850)/1000:0, p.center_xz[1]);
+    g.position.set(p.center_xz[0], WATER_SKUS.has(p.sku)?(p.water_state?.elevation_mm??WATER_HEIGHTS[p.sku])/1000:0, p.center_xz[1]);
     g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
     g.userData = { placementId: p.placement_id };
     return g;

@@ -1,0 +1,14 @@
+{
+  "sku": "WU923AS",
+  "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+  "bounds_xyz_mm": [
+    170.00000178813934,
+    468.9440578222275,
+    954.0000557899475
+  ],
+  "appearance_verified": false,
+  "appearance_score": null,
+  "native_cad_pending": false,
+  "physical_connections_modeled": false,
+  "rotation_render": "illustrative only"
+}

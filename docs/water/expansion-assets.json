@@ -1,0 +1,212 @@
+[
+  {
+    "sku": "WD522MC",
+    "glb_sha256": "2f94d7c98c52b92a7987a69f7b3d3aacd8e4084bf6248f08db4328d2bd4352df",
+    "node_count": 46,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD522MH",
+    "glb_sha256": "52a6df0529de0cc4d1e2ce9f7e7531120f188dfee9cc4cce6d3012411b897e4c",
+    "node_count": 45,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD522MN",
+    "glb_sha256": "71d53f00b32fcc3a07bb528a55177000a00c71abb264de22130325241443027f",
+    "node_count": 45,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD520MH",
+    "glb_sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0",
+    "node_count": 9,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD520MC",
+    "glb_sha256": "d30616a37454f2b30f8645ab415c2a7af649de271f680d3883e6aa0a4d647e53",
+    "node_count": 9,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD520AWB",
+    "glb_sha256": "be3a5615f5171d2348b124d1050ac1f99aff54e06fb557c9387de3aa6d65a6c6",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD520ACB",
+    "glb_sha256": "9c74150b77d780cb5c1e27a1e5410e83324908a7f9557aa0b2073a95238b8eaa",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD525ACB",
+    "glb_sha256": "41d25fa3378a228f20e8d462787ac1e06875dda5bf811852c06a541e07dbfa42",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD525AGB",
+    "glb_sha256": "08d71ba7fb3619844f707f263948005992676149c47eb591d6ac462abf78c0b0",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD525AS",
+    "glb_sha256": "c619c5ad7355e4d9297fbfda0fbd9d800be410ec2b087a51970d5a4859df7f10",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD525AHB",
+    "glb_sha256": "32cd92d1846d14b13a365a0990b0584502969c9059673396dffa782512f721e5",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD523VCT",
+    "glb_sha256": "94f4cb3059012aa1db26141ebabf13900ec8b769708e621f0d898c31d7d3d882",
+    "node_count": 9,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD523VHT",
+    "glb_sha256": "827ab6219e0f93a3882eb0b5c6ab1d5e065a802f77c84b96f894a7c0edd56b1a",
+    "node_count": 9,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD520VHT",
+    "glb_sha256": "52712180b5c2487fa930b7e9eb810f3e715d90e7e8cb736d1efacddff7a776f1",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD520VCT",
+    "glb_sha256": "c70db5872693b94e287edb19a8821bca447b0d614ba9ab81784413f3ab333546",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD323ACB",
+    "glb_sha256": "ba0b4ab2057adcd3eee5e0f59a4bcf142cca74332e775d48de6135de5b4f4644",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD323AWB",
+    "glb_sha256": "427569910494dee582da6eded3fbc847796bc29475f695627c32926d579efb01",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD325AS",
+    "glb_sha256": "5de6701517422894926f039642ac9b517619b6380575129699fbc036016381f0",
+    "node_count": 24,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD325AHB",
+    "glb_sha256": "2ac7b32ee099f9c05d6a059c5c5a9c31574f7dedf86f3c172692b4a99698a2fe",
+    "node_count": 10,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WD723RH",
+    "glb_sha256": "462e164b4d23affef8983eee4bd994ab989c59706e8175329844270343e2743e",
+    "node_count": 11,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU523ACB",
+    "glb_sha256": "47806499ed0f69e9317a083880f00ba69b5d72b79d712a358da5d624c70bd4cc",
+    "node_count": 8,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU523AWB",
+    "glb_sha256": "76cd95b3c3580556ca45ff8c529ed2b73c682cef04283829d47acfe6e245af59",
+    "node_count": 9,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU923ACB",
+    "glb_sha256": "5fa971366abfd5d37831e416d40659c18d2cc8cd8ac9ac5e5ff6dd52368db6d0",
+    "node_count": 12,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU923AWB",
+    "glb_sha256": "9eb06eef4f4461ae601a388f6731f6c11020517cf0bee6427da8a328f2e74367",
+    "node_count": 13,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU923ABB",
+    "glb_sha256": "ea5e4566f24af4d3f337271c0772ee280920a2ad5e01e08c40267de1e9eba04f",
+    "node_count": 13,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU923ANB",
+    "glb_sha256": "accffaa21c2a0cdadab09b784baf08d9218d2d3530d5377b294299d2bec0ff6f",
+    "node_count": 13,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU923AS",
+    "glb_sha256": "a16e7690a4012de21c637e9000320534f8a037786d745e587aa194094f33c6b8",
+    "node_count": 13,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WU823AS",
+    "glb_sha256": "1f8664b631f399b6638706c60aff81a2f01a6057125b15013e9f2493db459327",
+    "node_count": 13,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WS511SH",
+    "glb_sha256": "73bdd515802fb3f65f848f931e66ba435fffbbbcb9099b7cc377fbbe7ac4b15f",
+    "node_count": 15,
+    "native_cad_present": true,
+    "appearance_verified": false
+  },
+  {
+    "sku": "WS513SH",
+    "glb_sha256": "da4bba4031907a1dbada3dd486d0752e7a269c113c6bbddf0518b43cfbd565ba",
+    "node_count": 15,
+    "native_cad_present": true,
+    "appearance_verified": false
+  }
+]

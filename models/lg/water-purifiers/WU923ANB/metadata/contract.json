@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "sku": "WU923ANB",
+  "name": "LG 정수기 WU923ANB",
+  "placement": "under_sink",
+  "dual": true,
+  "geometry_group": "dual",
+  "supply": "mains",
+  "storage": "direct_flow",
+  "drainage": "unknown",
+  "manual_verified": false,
+  "faucet": {
+    "value": [
+      48,
+      264,
+      188
+    ],
+    "unit": "mm",
+    "sku": "WU923ANB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "출수부 직경×높이×깊이",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "rotation": {
+    "value": null,
+    "unit": "degree",
+    "sku": "WU923ANB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "총 회전량; 축과 영점 미확인",
+    "status": "unknown",
+    "checked_at": "2026-12-07"
+  },
+  "finish": {
+    "name": "솔리드 클레이 브라운",
+    "hex_approx": "#8b7768",
+    "colorimetry_verified": false
+  },
+  "external_components": {
+    "inventory_complete": false,
+    "items": [],
+    "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+  },
+  "connections": [],
+  "clearances": {},
+  "support_footprint": null,
+  "service_envelope": null,
+  "motion": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": null
+  },
+  "asset": {
+    "file": "water-purifiers/WU923ANB.glb",
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "faucet mounting center",
+    "lower_node": "LowerAssembly",
+    "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+    "native_cad_verified": true,
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+  },
+  "unknowns": [
+    "정확 SKU 설치 설명서 대조 미완료",
+    "연결점·실제 호스 경로·허용 길이",
+    "배수 조건 및 전원 연결",
+    "정비·필터교환 공간",
+    "연결부와 부품 상세 치수"
+  ],
+  "appearance": {
+    "score": null,
+    "status": "unverified",
+    "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+  },
+  "sales": {
+    "channel": "consumer_purchase",
+    "status": "purchase_ui_and_delivery_dates_observed",
+    "checked_at": "2026-12-07",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+    "order_submitted": false,
+    "subscription_separate": true,
+    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+  },
+  "dimensions": {
+    "value": [
+      170,
+      420,
+      410
+    ],
+    "unit": "mm",
+    "sku": "WU923ANB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "power": {
+    "value": 2820,
+    "unit": "W",
+    "sku": "WU923ANB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "family": "dual",
+  "default_elevation_mm": 850,
+  "model_detail_status": "preview_only"
+}

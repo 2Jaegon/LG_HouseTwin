@@ -1,0 +1,12 @@
+{
+  "sku": "WD325AS",
+  "components": 21,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    170.03999999999996,
+    550.0400000000001,
+    460.03999999999996
+  ],
+  "native_cad_generated": true
+}

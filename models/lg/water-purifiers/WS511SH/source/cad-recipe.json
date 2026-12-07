@@ -1,0 +1,223 @@
+{
+  "sku": "WS511SH",
+  "units": "mm",
+  "up": "+Z",
+  "front": "-Y",
+  "source": "same parameter expressions as blender_expand.py",
+  "reuse_candidate_sku": null,
+  "parts": [
+    {
+      "name": "FloorCabinet",
+      "size_xyz_mm": [
+        260,
+        467,
+        742
+      ],
+      "center_xyz_mm": [
+        0,
+        0,
+        371.0
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 8,
+      "detail_verified": false
+    },
+    {
+      "name": "RearRiser",
+      "size_xyz_mm": [
+        260,
+        327,
+        285
+      ],
+      "center_xyz_mm": [
+        0,
+        70,
+        884.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 6,
+      "detail_verified": false
+    },
+    {
+      "name": "DispensingRecess",
+      "size_xyz_mm": [
+        232,
+        5,
+        265
+      ],
+      "center_xyz_mm": [
+        0,
+        -91.5,
+        884.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false
+    },
+    {
+      "name": "UpperControls",
+      "size_xyz_mm": [
+        260,
+        467,
+        131
+      ],
+      "center_xyz_mm": [
+        0,
+        0,
+        1092.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 8,
+      "detail_verified": false
+    },
+    {
+      "name": "Tray",
+      "size_xyz_mm": [
+        242,
+        142,
+        16
+      ],
+      "center_xyz_mm": [
+        0,
+        -162.5,
+        750
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 3,
+      "detail_verified": false
+    },
+    {
+      "name": "Outlet",
+      "size_xyz_mm": [
+        20,
+        25,
+        27
+      ],
+      "center_xyz_mm": [
+        -57.2,
+        -165.5,
+        1014
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "nozzle_metal",
+      "edge_radius_preview_mm": 4,
+      "detail_verified": false
+    },
+    {
+      "name": "Lever",
+      "size_xyz_mm": [
+        32,
+        12,
+        55
+      ],
+      "center_xyz_mm": [
+        -57.2,
+        -205.5,
+        977
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 3,
+      "detail_verified": false
+    },
+    {
+      "name": "Outlet",
+      "size_xyz_mm": [
+        20,
+        25,
+        27
+      ],
+      "center_xyz_mm": [
+        57.2,
+        -165.5,
+        1014
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "nozzle_metal",
+      "edge_radius_preview_mm": 4,
+      "detail_verified": false
+    },
+    {
+      "name": "Lever",
+      "size_xyz_mm": [
+        32,
+        12,
+        55
+      ],
+      "center_xyz_mm": [
+        57.2,
+        -205.5,
+        977
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 3,
+      "detail_verified": false
+    },
+    {
+      "name": "StatusIndicator",
+      "size_xyz_mm": [
+        9,
+        3,
+        9
+      ],
+      "center_xyz_mm": [
+        -25,
+        -232.0,
+        1108
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false
+    },
+    {
+      "name": "StatusIndicator",
+      "size_xyz_mm": [
+        9,
+        3,
+        9
+      ],
+      "center_xyz_mm": [
+        0,
+        -232.0,
+        1108
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false
+    },
+    {
+      "name": "StatusIndicator",
+      "size_xyz_mm": [
+        9,
+        3,
+        9
+      ],
+      "center_xyz_mm": [
+        25,
+        -232.0,
+        1108
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false
+    }
+  ],
+  "appearance_verified": false,
+  "native_cad_generated": true,
+  "notes": [
+    "Preview geometry only; not manufacturer CAD",
+    "No guessed hose endpoints, external tanks or installation limits",
+    "Edge radii and part proportions are estimates",
+    "Color family form equivalence remains a verification item"
+  ],
+  "verification_scope": "exported native solids; not manufacturer detail validation"
+}

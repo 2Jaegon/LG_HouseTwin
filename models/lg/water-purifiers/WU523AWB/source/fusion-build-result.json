@@ -1,0 +1,12 @@
+{
+  "sku": "WU523AWB",
+  "components": 5,
+  "reuse_candidate": "WU523ACB",
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "native_cad_generated": true
+}

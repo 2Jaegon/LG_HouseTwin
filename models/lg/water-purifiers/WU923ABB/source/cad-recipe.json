@@ -1,0 +1,18 @@
+{
+  "sku": "WU923ABB",
+  "units": "mm",
+  "up": "+Z",
+  "front": "-Y",
+  "source": "same parameter expressions as blender_expand.py",
+  "reuse_candidate_sku": "WU923ACB",
+  "parts": [],
+  "appearance_verified": false,
+  "native_cad_generated": true,
+  "notes": [
+    "Preview geometry only; not manufacturer CAD",
+    "No guessed hose endpoints, external tanks or installation limits",
+    "Edge radii and part proportions are estimates",
+    "Color family form equivalence remains a verification item"
+  ],
+  "verification_scope": "exported native solids; not manufacturer detail validation"
+}

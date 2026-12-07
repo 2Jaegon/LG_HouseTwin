@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sku": "WD522MH",
+  "name": "LG 정수기 WD522MH",
+  "placement": "countertop",
+  "dual": false,
+  "geometry_group": "slim522",
+  "supply": "mains",
+  "storage": "direct_flow",
+  "drainage": "unknown",
+  "manual_verified": false,
+  "faucet": null,
+  "rotation": {
+    "value": null,
+    "unit": "degree",
+    "sku": "WD522MH",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "총 회전량; 축과 영점 미확인",
+    "status": "unknown",
+    "checked_at": "2026-12-07"
+  },
+  "finish": {
+    "name": "에센스 화이트",
+    "hex_approx": "#efeee7",
+    "colorimetry_verified": false
+  },
+  "external_components": {
+    "inventory_complete": false,
+    "items": [],
+    "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+  },
+  "connections": [],
+  "clearances": {},
+  "support_footprint": null,
+  "service_envelope": null,
+  "motion": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": null
+  },
+  "asset": {
+    "file": "water-purifiers/WD522MH.glb",
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "countertop base center",
+    "lower_node": null,
+    "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+    "native_cad_verified": true,
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+  },
+  "unknowns": [
+    "정확 SKU 설치 설명서 대조 미완료",
+    "연결점·실제 호스 경로·허용 길이",
+    "배수 조건 및 전원 연결",
+    "정비·필터교환 공간",
+    "연결부와 부품 상세 치수"
+  ],
+  "appearance": {
+    "score": null,
+    "status": "unverified",
+    "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+  },
+  "sales": {
+    "channel": "consumer_purchase",
+    "status": "purchase_ui_and_delivery_dates_observed",
+    "checked_at": "2026-12-07",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+    "order_submitted": false,
+    "subscription_separate": true,
+    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+  },
+  "dimensions": {
+    "value": [
+      132,
+      363,
+      451
+    ],
+    "unit": "mm",
+    "sku": "WD522MH",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "power": {
+    "value": 2900,
+    "unit": "W",
+    "sku": "WD522MH",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "family": "slim522",
+  "default_elevation_mm": 850,
+  "model_detail_status": "preview_only"
+}

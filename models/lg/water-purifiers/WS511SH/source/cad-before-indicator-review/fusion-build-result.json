@@ -1,0 +1,12 @@
+{
+  "sku": "WS511SH",
+  "components": 12,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    260.03999999999996,
+    469.5400000000001,
+    1158.0300000000002
+  ],
+  "native_cad_generated": true
+}

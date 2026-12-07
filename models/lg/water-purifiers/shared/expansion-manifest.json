@@ -1,0 +1,509 @@
+{
+  "requested": {
+    "countertop": 20,
+    "under_sink": 20,
+    "floor_standing": 20
+  },
+  "available": {
+    "countertop": 20,
+    "under_sink": 8,
+    "floor_standing": 2
+  },
+  "shortfall": {
+    "countertop": 0,
+    "under_sink": 12,
+    "floor_standing": 18
+  },
+  "checked_at": "2026-12-07",
+  "products": [
+    {
+      "sku": "WD522MC",
+      "family": "slim522",
+      "dimensions": [
+        132,
+        363,
+        451
+      ],
+      "color": "카밍 베이지",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mc",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD522MC.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD522MH",
+      "family": "slim522",
+      "dimensions": [
+        132,
+        363,
+        451
+      ],
+      "color": "에센스 화이트",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD522MH.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD522MN",
+      "family": "slim522",
+      "dimensions": [
+        132,
+        363,
+        451
+      ],
+      "color": "카밍 클레이 브라운",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd522mn",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD522MN.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD520MH",
+      "family": "light520",
+      "dimensions": [
+        132,
+        363,
+        425
+      ],
+      "color": "에센스 화이트",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD520MH.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD520MC",
+      "family": "light520",
+      "dimensions": [
+        132,
+        363,
+        425
+      ],
+      "color": "카밍 베이지",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520mc",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD520MC.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD520AWB",
+      "family": "lite520",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 크림 화이트",
+      "power_w": 2820,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD520AWB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD520ACB",
+      "family": "lite520",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 베이지",
+      "power_w": 2820,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520acb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD520ACB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD525ACB",
+      "family": "moving525",
+      "dimensions": [
+        170,
+        419,
+        550
+      ],
+      "color": "카밍 베이지",
+      "power_w": 2820,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD525ACB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD525AGB",
+      "family": "moving525",
+      "dimensions": [
+        170,
+        419,
+        550
+      ],
+      "color": "카밍 그린",
+      "power_w": 2820,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525agb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD525AGB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD525AS",
+      "family": "moving525",
+      "dimensions": [
+        170,
+        419,
+        550
+      ],
+      "color": "실버",
+      "power_w": 2820,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525as",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD525AS.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD525AHB",
+      "family": "moving525",
+      "dimensions": [
+        170,
+        419,
+        550
+      ],
+      "color": "카밍 에센스 화이트",
+      "power_w": 2820,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd525ahb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD525AHB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD523VCT",
+      "family": "moving523",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 베이지",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD523VCT.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD523VHT",
+      "family": "moving523",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 에센스 화이트",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD523VHT.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD520VHT",
+      "family": "fixed520",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 에센스 화이트",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD520VHT.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD520VCT",
+      "family": "fixed520",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 베이지",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd520vct",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD520VCT.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD323ACB",
+      "family": "cold323",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 베이지",
+      "power_w": null,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD323ACB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD323AWB",
+      "family": "cold323",
+      "dimensions": [
+        168,
+        398,
+        400
+      ],
+      "color": "카밍 크림 화이트",
+      "power_w": null,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd323awb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD323AWB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD325AS",
+      "family": "cold325",
+      "dimensions": [
+        170,
+        419,
+        550
+      ],
+      "color": "실버",
+      "power_w": null,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD325AS.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD325AHB",
+      "family": "cold325",
+      "dimensions": [
+        170,
+        419,
+        550
+      ],
+      "color": "에센스 화이트",
+      "power_w": null,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325ahb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD325AHB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WD723RH",
+      "family": "ice723",
+      "dimensions": [
+        240,
+        465,
+        497
+      ],
+      "color": "에센스 화이트",
+      "power_w": 2900,
+      "placement": "countertop",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wd723rh",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WD723RH.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU523ACB",
+      "family": "single",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "솔리드 베이지",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU523ACB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU523AWB",
+      "family": "single",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "솔리드 크림 화이트",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523awb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU523AWB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU923ACB",
+      "family": "dual",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "솔리드 베이지",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU923ACB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU923AWB",
+      "family": "dual",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "솔리드 크림 화이트",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923awb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU923AWB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU923ABB",
+      "family": "dual",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "솔리드 블랙",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923abb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU923ABB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU923ANB",
+      "family": "dual",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "솔리드 클레이 브라운",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU923ANB.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU923AS",
+      "family": "dual",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "실버",
+      "power_w": 2820,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923as",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU923AS.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WU823AS",
+      "family": "dual_cold",
+      "dimensions": [
+        170,
+        420,
+        410
+      ],
+      "color": "실버",
+      "power_w": null,
+      "placement": "under_sink",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/wu823as",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WU823AS.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WS511SH",
+      "family": "floor511",
+      "dimensions": [
+        260,
+        1158,
+        467
+      ],
+      "color": "에센스 화이트",
+      "power_w": 350,
+      "placement": "floor_standing",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/ws511sh",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WS511SH.glb",
+      "appearance_verified": false
+    },
+    {
+      "sku": "WS513SH",
+      "family": "floor513",
+      "dimensions": [
+        360,
+        1257,
+        462
+      ],
+      "color": "에센스 화이트",
+      "power_w": 350,
+      "placement": "floor_standing",
+      "source_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+      "sale_checked_at": "2026-12-07",
+      "asset": "water-purifiers/WS513SH.glb",
+      "appearance_verified": false
+    }
+  ],
+  "excluded_purchase_unconfirmed": [
+    "WD520MN",
+    "WD120MCB",
+    "WD220MCB",
+    "WD523ACB",
+    "WD523AWB"
+  ],
+  "completion_status": "30 SKU native CAD/Blend/GLB files generated; appearance, exact installation and browser acceptance incomplete",
+  "native_cad_count": 30
+}

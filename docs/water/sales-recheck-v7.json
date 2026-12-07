@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-07",
+  "scope": "shortfall recheck; not new checkout",
+  "floor_purchase_url": "https://www.lge.co.kr/category/water-purifiers?SUB_CATE_ID_PARAM=CT50000095&lineupId=CD00000224",
+  "floor_purchase_observed": [
+    "WS513SH",
+    "WS511SH"
+  ],
+  "dual_purchase_url": "https://www.lge.co.kr/category/water-purifiers?SUB_CATE_ID_PARAM=CT50000096&lineupId=CD00000027",
+  "dual_groups_observed": [
+    "WU923ACB",
+    "WU923AS",
+    "WU823AS"
+  ],
+  "single_url": "https://www.lge.co.kr/category/water-purifiers?lineupId=CD00000222",
+  "single_observed": [
+    "WU523ACB",
+    "WU523AWB"
+  ],
+  "new_eligible_skus": [],
+  "shortfall": {
+    "under_sink": 12,
+    "floor_standing": 18
+  },
+  "note": "No fabricated/B2B/subscription-only filler. Color counts remain existing SKU evidence."
+}

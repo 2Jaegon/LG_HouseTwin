@@ -7,18 +7,27 @@ from recommender.pose import PoseResult,rect
 from recommender.fit import Verdict
 from rules import evaluate,overlap,sweep,finite
 from geometry import measured_checks,valid_box
+from surfaces import valid_surface,support_result
 from installation_review import evaluate_installation as evaluate
 R=Path(__file__).resolve().parents[2]
 CONTRACTS={p.parent.parent.name:json.loads(p.read_text('utf8')) for p in (R/'models/lg/water-purifiers').glob('*/metadata/contract.json')}
+if not CONTRACTS:
+ CONTRACTS={p.stem:json.loads(p.read_text('utf8')) for p in (R/'catalog/water-purifiers').glob('*.json')}
 DEFAULT=dict(head_deg=0,wash_head_deg=0,outlet_drop_mm=0,equipment_visible=False,elevation_mm=850,lower_offset_mm=[0,-690,-100],pose_revision=0)
+def defaults(sku):
+ return {**copy.deepcopy(DEFAULT),'elevation_mm':CONTRACTS[sku].get('default_elevation_mm',850)}
+def travel(sku):
+ v=CONTRACTS[sku].get('motion',{}).get('vertical_movement',{});return v.get('travel_mm',0) if v.get('enabled') else 0
+def turn_limit(sku):
+ r=CONTRACTS[sku].get('motion',{}).get('preview_range_deg');return r[1] if r else 0
 class WaterCatalog(DishwasherCatalog):
  def __init__(self):
   super().__init__();self.products=[p for p in self.products if p.sku not in CONTRACTS]
   for sku,m in CONTRACTS.items():
-   dims=m['dimensions']['value'] if m['placement']=='countertop' else [48,264,188]
-   self.products.append(Product(sku=sku,name=m['name'],category='water_purifier',zone_fit=['kitchen'],install_type='freestanding' if m['placement']=='countertop' else 'built_in',product_dims_mm=dict(zip(['w','h','d'],dims)),cmf_options=[{'color':m['finish']['name'],'hex_approx':m['finish']['hex_approx']}],source_url=m['sales']['source_url'],source_checked_at='2026-12-04',sale_status='ACTIVE',sale_checked_at='2026-12-04',model_3d=m['asset']['file'],spec_notes=['설치 확인 필요 · 외관 미검증 모델']))
+   dims=m['dimensions']['value'] if m['placement']!='under_sink' else [48,264,188]
+   self.products.append(Product(sku=sku,name=m['name'],category='water_purifier',zone_fit=['kitchen'],install_type='freestanding' if m['placement']!='under_sink' else 'built_in',product_dims_mm=dict(zip(['w','h','d'],dims)),cmf_options=[{'color':m['finish']['name'],'hex_approx':m['finish']['hex_approx']}],source_url=m['sales']['source_url'],source_checked_at=m['sales']['checked_at'],sale_status='ACTIVE',sale_checked_at=m['sales']['checked_at'],model_3d=m['asset']['file'],spec_notes=['설치 확인 필요 · 외관 미검증 모델']))
  def families(self):
-  old=super().families();return old+[dict(family_id='water-'+sku,name=m['name'],category='water_purifier',demo_only=False,product_dims_mm=dict(zip(['w','h','d'],m['dimensions']['value'] if m['placement']=='countertop' else [48,264,188])),variants=[dict(sku=sku,color=m['finish']['name'],hex=m['finish']['hex_approx'])]) for sku,m in CONTRACTS.items() if not any(v['sku']==sku for f in old for v in f['variants'])]
+  old=super().families();return old+[dict(family_id='water-'+sku,name=m['name'],category='water_purifier',demo_only=False,product_dims_mm=dict(zip(['w','h','d'],m['dimensions']['value'] if m['placement']!='under_sink' else [48,264,188])),variants=[dict(sku=sku,color=m['finish']['name'],hex=m['finish']['hex_approx'])]) for sku,m in CONTRACTS.items() if not any(v['sku']==sku for f in old for v in f['variants'])]
 class WaterService(DishwasherService):
  def __init__(self,storage):super().__init__(storage=storage);self.catalog=WaterCatalog()
  def _judge(self,room,p,prod,pose,exclude=None):
@@ -30,9 +39,13 @@ class WaterService(DishwasherService):
   result=self._data(p,room,current)['result'] if current else evaluate(CONTRACTS[prod.sku],{})
   return PoseResult(Verdict.NO_FIT if result['verdict']=='no_fit' else Verdict.UNKNOWN,pose,[dict(code='water_installation',label='정수기 설치 판정: '+result['verdict'],ref=None,verdict=result['verdict'])],shape,shape,size)
  def _data(self,p,room,x):
-  m=CONTRACTS[x['sku']];state={**copy.deepcopy(DEFAULT),**x.get('water_state',{})};site=copy.deepcopy(x.get('water_site',{}));effective=copy.deepcopy(site)
+  m=CONTRACTS[x['sku']];state={**defaults(x['sku']),**x.get('water_state',{})};site=copy.deepcopy(x.get('water_site',{}));effective=copy.deepcopy(site)
   context=[x['center_xz'],x['yaw_rad'],state['elevation_mm'],state['lower_offset_mm']]
   if site.get('_pose_context')!=context:effective['routes']={}
+  if m['placement']!='under_sink':
+   effective['support']=support_result(m,x,state,site)
+   if effective['support'] is not None:
+    surface=site['selected_surface'];effective.setdefault('evidence',{})['support']=dict(kind=surface['evidence'],measurement_point=surface['id']+' top plane and support boundary')
   effective['pose_revision']=state['pose_revision'];effective['collisions']=[]
   # Utility pins share the editor's measured coordinate convention. A missing
   # position can describe existence, but cannot certify a routed connection.
@@ -52,7 +65,7 @@ class WaterService(DishwasherService):
   # Other purifier instances remain collision candidates even when hidden.
   for other in p['scene_state']['placements']:
    if other['placement_id']==x['placement_id'] or other['sku'] not in CONTRACTS:continue
-   om=CONTRACTS[other['sku']];ost={**DEFAULT,**other.get('water_state',{})};oa=math.pi/2-other['yaw_rad'];off=ost['lower_offset_mm'] if om['placement']=='under_sink' else [0,0,0]
+   om=CONTRACTS[other['sku']];ost={**defaults(other['sku']),**other.get('water_state',{})};oa=math.pi/2-other['yaw_rad'];off=ost['lower_offset_mm'] if om['placement']=='under_sink' else [0,0,0]
    ox=other['center_xz'][0]*1000+off[0]*math.cos(oa)+off[2]*math.sin(oa);oz=other['center_xz'][1]*1000-off[0]*math.sin(oa)+off[2]*math.cos(oa);oy=ost['elevation_mm']+off[1];ow,oh,od=om['dimensions']['value'];ex=abs(math.cos(oa))*ow+abs(math.sin(oa))*od;ez=abs(math.sin(oa))*ow+abs(math.cos(oa))*od
    obstacles.append(dict(id='placement:'+other['placement_id'],min=[ox-ex/2,oy,oz-ez/2],max=[ox+ex/2,oy+oh,oz+ez/2],verified=False))
   if m['placement']=='under_sink':
@@ -63,7 +76,7 @@ class WaterService(DishwasherService):
    for key,values in [('cabinet',internal),('opening',opening)]:
     if values and site.get('cabinet_measured') is True and any(a<b for a,b in zip(values,[w,h,d])):effective['cabinet']=False
   else:
-   a=math.pi/2-x['yaw_rad'];w,h,d=m['dimensions']['value'];cx=x['center_xz'][0]*1000;cz=x['center_xz'][1]*1000;bottom=state['elevation_mm']
+   a=math.pi/2-x['yaw_rad'];w,h,d=m.get('geometry_envelope_whd_mm',m['dimensions']['value']);cx=x['center_xz'][0]*1000;cz=x['center_xz'][1]*1000;bottom=state['elevation_mm']
    ex=abs(math.cos(a))*w+abs(math.sin(a))*d;ez=abs(math.sin(a))*w+abs(math.cos(a))*d
    box=dict(min=[cx-ex/2,bottom,cz-ez/2],max=[cx+ex/2,bottom+h,cz+ez/2])
    effective['collisions']+=measured_checks(box,site,obstacles)
@@ -95,16 +108,22 @@ class WaterService(DishwasherService):
    if x['sku'] not in CONTRACTS:raise Invalid('정수기 대상 아님')
    if state is not None:
     if set(state)-set(DEFAULT):raise Invalid('지원하지 않는 상태 필드')
-    merged={**copy.deepcopy(DEFAULT),**x.get('water_state',{}),**state}
-    if not finite(merged['outlet_drop_mm']) or not 0<=merged['outlet_drop_mm']<=(60 if x['sku']=='WD522MC' else 0):raise Invalid('Invalid outlet travel')
-    for key,maximum in [('head_deg',180 if x['sku'] in ['WU523ACB','WU923ACB'] else 0),('wash_head_deg',180 if x['sku']=='WU923ACB' else 0),('elevation_mm',3000)]:
+    merged={**defaults(x['sku']),**x.get('water_state',{}),**state}
+    if not finite(merged['outlet_drop_mm']) or not 0<=merged['outlet_drop_mm']<=travel(x['sku']):raise Invalid('Invalid outlet travel')
+    for key,maximum in [('head_deg',turn_limit(x['sku'])),('wash_head_deg',180 if x['sku']=='WU923ACB' else 0),('elevation_mm',3000)]:
      if not finite(merged[key]) or not 0<=merged[key]<=maximum:raise Invalid('동작/높이 범위 오류')
     offset=merged['lower_offset_mm']
     if not isinstance(offset,list) or len(offset)!=3 or any(not finite(v) or abs(v)>10000 for v in offset):raise Invalid('하부 위치 오류')
     if not isinstance(merged['equipment_visible'],bool):raise Invalid('설비 보기 형식 오류')
-    old=x.get('water_state',DEFAULT);merged['pose_revision']=old.get('pose_revision',0)+(old['lower_offset_mm']!=offset or old['elevation_mm']!=merged['elevation_mm']);x['water_state']=merged
+    old=x.get('water_state',defaults(x['sku']));merged['pose_revision']=old.get('pose_revision',0)+(old['lower_offset_mm']!=offset or old['elevation_mm']!=merged['elevation_mm']);x['water_state']=merged
    if site is not None:
     if not isinstance(site,dict) or len(json.dumps(site,allow_nan=False))>100000:raise Invalid('현장값 형식 오류')
+    if 'selected_surface' in site:
+     surface=site['selected_surface']
+     if not valid_surface(surface):raise Invalid('Invalid selected installation surface')
+     expected='floor' if CONTRACTS[x['sku']]['placement']=='floor_standing' else 'countertop'
+     if surface['kind']!=expected:raise Invalid('Installation surface type does not match SKU')
+     st={**defaults(x['sku']),**x.get('water_state',{})};st['pose_revision']+=int(st['elevation_mm']!=surface['top_y_mm']);st['elevation_mm']=surface['top_y_mm'];x['water_state']=st
     if site.get('work_scope','unknown') not in ['none','furniture','utilities','unknown']:raise Invalid('Invalid work scope')
     for key in ['evidence','work_plans']:
      if key in site and (not isinstance(site[key],dict) or any(not isinstance(v,dict) for v in site[key].values())):raise Invalid('Invalid '+key)
@@ -123,7 +142,7 @@ class WaterService(DishwasherService):
       if pos is not None and (not isinstance(pos,list) or len(pos)!=3 or not all(finite(v) for v in pos)):raise Invalid('설비 핀 좌표 오류')
     for ob in site.get('obstacles_mm',[]):
      if not isinstance(ob,dict) or not isinstance(ob.get('id'),str) or any(not isinstance(ob.get(k),list) or len(ob[k])!=3 or not all(finite(v) for v in ob[k]) for k in ['min','max']) or any(a>=b for a,b in zip(ob['min'],ob['max'])):raise Invalid('장애물 치수 오류')
-    st=x.get('water_state',DEFAULT);site=copy.deepcopy(site);site['_pose_context']=[x['center_xz'],x['yaw_rad'],st['elevation_mm'],st['lower_offset_mm']];x['water_site']=site
+    st=x.get('water_state',defaults(x['sku']));site=copy.deepcopy(site);site['_pose_context']=[x['center_xz'],x['yaw_rad'],st['elevation_mm'],st['lower_offset_mm']];x['water_site']=site
    self._rejudge_all(self.get_room(pid),p);self._save_project(p);return self.water_data(pid,plid)
  def results(self,pid):
   out=super().results(pid);out['water_results']={x['placement_id']:self.water_data(pid,x['placement_id'])['result'] for x in self.get_project(pid)['scene_state']['placements'] if x['sku'] in CONTRACTS};return out

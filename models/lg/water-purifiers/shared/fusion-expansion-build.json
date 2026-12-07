@@ -1,0 +1,329 @@
+{
+  "completed": [
+    {
+      "sku": "WD323ACB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        400.03,
+        398.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD323AWB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        400.03,
+        398.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD325AHB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        170.03999999999996,
+        550.03,
+        460.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD325AS",
+      "components": 21,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        170.03999999999996,
+        550.0400000000001,
+        460.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD520ACB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        400.03,
+        398.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD520AWB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        400.03,
+        398.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD520MC",
+      "components": 6,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        132.04000000000002,
+        425.03,
+        363.04
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD520MH",
+      "components": 6,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        132.04000000000002,
+        425.03,
+        363.04
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD520VCT",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        400.03,
+        398.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD520VHT",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        400.03,
+        398.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD522MH",
+      "components": 42,
+      "reuse_candidate": "WD522MC",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD522MN",
+      "components": 42,
+      "reuse_candidate": "WD522MC",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD523VCT",
+      "components": 6,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        485.03,
+        418.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD523VHT",
+      "components": 6,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        168.04,
+        485.03,
+        418.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD525ACB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        170.03999999999996,
+        550.03,
+        460.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD525AGB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        170.03999999999996,
+        550.03,
+        460.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD525AHB",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        170.03999999999996,
+        550.03,
+        460.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD525AS",
+      "components": 7,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        170.03999999999996,
+        550.03,
+        460.03999999999996
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WD723RH",
+      "components": 8,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        240.03999999999996,
+        497.03000000000003,
+        465.03
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WS511SH",
+      "components": 12,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        260.03999999999996,
+        467.0400000000001,
+        1158.0300000000002
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WS513SH",
+      "components": 12,
+      "reuse_candidate": null,
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        360.0400000000001,
+        462.0400000000001,
+        1257.0300000000002
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WU523AWB",
+      "components": 5,
+      "reuse_candidate": "WU523ACB",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WU823AS",
+      "components": 8,
+      "reuse_candidate": "WU923ACB",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WU923ABB",
+      "components": 8,
+      "reuse_candidate": "WU923ACB",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WU923ANB",
+      "components": 8,
+      "reuse_candidate": "WU923ACB",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WU923AS",
+      "components": 8,
+      "reuse_candidate": "WU923ACB",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    },
+    {
+      "sku": "WU923AWB",
+      "components": 8,
+      "reuse_candidate": "WU923ACB",
+      "appearance_verified": false,
+      "bounds_xyz_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_cad_generated": true
+    }
+  ],
+  "existing_documents_modified": false
+}

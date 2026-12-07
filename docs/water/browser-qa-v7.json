@@ -1,0 +1,13 @@
+{
+  "status": "blocked",
+  "browser_ui_verified": false,
+  "verified_skus": [],
+  "attempts": [
+    "http://127.0.0.1:4195/#/c/local-water-qa",
+    "http://localhost:4195/#/c/local-water-qa"
+  ],
+  "server": "serve_sync reported listening",
+  "error": "ERR_CONNECTION_TIMED_OUT",
+  "screenshots": [],
+  "production_deployed": false
+}

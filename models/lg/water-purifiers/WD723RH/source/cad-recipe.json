@@ -1,0 +1,155 @@
+{
+  "sku": "WD723RH",
+  "units": "mm",
+  "up": "+Z",
+  "front": "-Y",
+  "source": "same parameter expressions as blender_expand.py",
+  "reuse_candidate_sku": null,
+  "parts": [
+    {
+      "name": "Body",
+      "size_xyz_mm": [
+        240,
+        432,
+        465
+      ],
+      "center_xyz_mm": [
+        0,
+        32.5,
+        232.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 10,
+      "detail_verified": false
+    },
+    {
+      "name": "Recess",
+      "size_xyz_mm": [
+        222,
+        4,
+        251.10000000000002
+      ],
+      "center_xyz_mm": [
+        0,
+        -184.5,
+        139.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 4,
+      "detail_verified": false
+    },
+    {
+      "name": "ControlHead",
+      "size_xyz_mm": [
+        240,
+        85,
+        148.8
+      ],
+      "center_xyz_mm": [
+        0,
+        -206.0,
+        381.29999999999995
+      ],
+      "assembly": "DesktopOutletPivot",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 8,
+      "detail_verified": false
+    },
+    {
+      "name": "ControlPanel",
+      "size_xyz_mm": [
+        151.2,
+        4,
+        111.6
+      ],
+      "center_xyz_mm": [
+        0,
+        -246.5,
+        385.95
+      ],
+      "assembly": "DesktopOutletPivot",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false
+    },
+    {
+      "name": "WaterNozzle",
+      "size_xyz_mm": [
+        18,
+        23,
+        18
+      ],
+      "center_xyz_mm": [
+        0,
+        -213.5,
+        292.95
+      ],
+      "assembly": "DesktopOutletPivot",
+      "material_role": "nozzle_metal",
+      "edge_radius_preview_mm": 5,
+      "detail_verified": false
+    },
+    {
+      "name": "IceOutlet",
+      "size_xyz_mm": [
+        48,
+        40,
+        26
+      ],
+      "center_xyz_mm": [
+        -55.2,
+        -215.5,
+        302.25
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 8,
+      "detail_verified": false
+    },
+    {
+      "name": "DripTray",
+      "size_xyz_mm": [
+        240,
+        85,
+        16
+      ],
+      "center_xyz_mm": [
+        0,
+        -206.0,
+        8
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 10,
+      "detail_verified": false
+    },
+    {
+      "name": "TrayGrid",
+      "size_xyz_mm": [
+        226,
+        73,
+        3
+      ],
+      "center_xyz_mm": [
+        0,
+        -206.0,
+        17
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 5,
+      "detail_verified": false
+    }
+  ],
+  "appearance_verified": false,
+  "native_cad_generated": true,
+  "notes": [
+    "Preview geometry only; not manufacturer CAD",
+    "No guessed hose endpoints, external tanks or installation limits",
+    "Edge radii and part proportions are estimates",
+    "Color family form equivalence remains a verification item"
+  ],
+  "verification_scope": "exported native solids; not manufacturer detail validation"
+}

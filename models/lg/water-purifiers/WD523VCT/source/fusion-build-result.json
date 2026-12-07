@@ -1,0 +1,12 @@
+{
+  "sku": "WD523VCT",
+  "components": 6,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    168.04,
+    485.03,
+    418.03999999999996
+  ],
+  "native_cad_generated": true
+}

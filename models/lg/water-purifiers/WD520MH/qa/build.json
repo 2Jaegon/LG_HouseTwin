@@ -1,0 +1,14 @@
+{
+  "sku": "WD520MH",
+  "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+  "bounds_xyz_mm": [
+    131.99999928474426,
+    425.00001192092896,
+    363.0000054836273
+  ],
+  "appearance_verified": false,
+  "appearance_score": null,
+  "native_cad_pending": false,
+  "physical_connections_modeled": false,
+  "rotation_render": null
+}

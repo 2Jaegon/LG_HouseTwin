@@ -1,0 +1,121 @@
+{
+  "sku": "WD520MH",
+  "units": "mm",
+  "up": "+Z",
+  "front": "-Y",
+  "source": "same parameter expressions as blender_expand.py",
+  "reuse_candidate_sku": null,
+  "parts": [
+    {
+      "name": "Body",
+      "size_xyz_mm": [
+        132,
+        340,
+        363
+      ],
+      "center_xyz_mm": [
+        0,
+        42.5,
+        181.5
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 10,
+      "detail_verified": false
+    },
+    {
+      "name": "CompactOutletHead",
+      "size_xyz_mm": [
+        76,
+        85,
+        62
+      ],
+      "center_xyz_mm": [
+        0,
+        -170.0,
+        295
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 8,
+      "detail_verified": false
+    },
+    {
+      "name": "WaterNozzle",
+      "size_xyz_mm": [
+        18,
+        22,
+        8
+      ],
+      "center_xyz_mm": [
+        0,
+        -170.5,
+        260
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "nozzle_metal",
+      "edge_radius_preview_mm": 4,
+      "detail_verified": false
+    },
+    {
+      "name": "TopLCD",
+      "size_xyz_mm": [
+        68,
+        106,
+        0.8
+      ],
+      "center_xyz_mm": [
+        0,
+        -48,
+        362.6
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 0.2,
+      "detail_verified": false
+    },
+    {
+      "name": "DripTray",
+      "size_xyz_mm": [
+        132,
+        85,
+        16
+      ],
+      "center_xyz_mm": [
+        0,
+        -170.0,
+        8
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 10,
+      "detail_verified": false
+    },
+    {
+      "name": "TrayGrid",
+      "size_xyz_mm": [
+        118,
+        73,
+        2
+      ],
+      "center_xyz_mm": [
+        0,
+        -170.0,
+        17
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 2,
+      "detail_verified": false
+    }
+  ],
+  "appearance_verified": false,
+  "native_cad_generated": true,
+  "notes": [
+    "Preview geometry only; not manufacturer CAD",
+    "No guessed hose endpoints, external tanks or installation limits",
+    "Edge radii and part proportions are estimates",
+    "Color family form equivalence remains a verification item"
+  ],
+  "verification_scope": "exported native solids; not manufacturer detail validation"
+}

@@ -1,0 +1,138 @@
+{
+  "sku": "WD323AWB",
+  "units": "mm",
+  "up": "+Z",
+  "front": "-Y",
+  "source": "same parameter expressions as blender_expand.py",
+  "reuse_candidate_sku": null,
+  "parts": [
+    {
+      "name": "Body",
+      "size_xyz_mm": [
+        168,
+        335,
+        398
+      ],
+      "center_xyz_mm": [
+        0,
+        32.5,
+        199.0
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 10,
+      "detail_verified": false
+    },
+    {
+      "name": "Recess",
+      "size_xyz_mm": [
+        150,
+        4,
+        214.92000000000002
+      ],
+      "center_xyz_mm": [
+        0,
+        -136.0,
+        119.39999999999999
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 4,
+      "detail_verified": false
+    },
+    {
+      "name": "ControlHead",
+      "size_xyz_mm": [
+        120.96,
+        85,
+        127.36
+      ],
+      "center_xyz_mm": [
+        0,
+        -157.5,
+        326.35999999999996
+      ],
+      "assembly": "DesktopOutletPivot",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 8,
+      "detail_verified": false
+    },
+    {
+      "name": "ControlPanel",
+      "size_xyz_mm": [
+        105.84,
+        4,
+        95.52
+      ],
+      "center_xyz_mm": [
+        0,
+        -198.0,
+        330.34
+      ],
+      "assembly": "DesktopOutletPivot",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 1,
+      "detail_verified": false
+    },
+    {
+      "name": "WaterNozzle",
+      "size_xyz_mm": [
+        18,
+        23,
+        18
+      ],
+      "center_xyz_mm": [
+        0,
+        -165.0,
+        250.74
+      ],
+      "assembly": "DesktopOutletPivot",
+      "material_role": "nozzle_metal",
+      "edge_radius_preview_mm": 5,
+      "detail_verified": false
+    },
+    {
+      "name": "DripTray",
+      "size_xyz_mm": [
+        168,
+        85,
+        16
+      ],
+      "center_xyz_mm": [
+        0,
+        -157.5,
+        8
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "sku_finish",
+      "edge_radius_preview_mm": 10,
+      "detail_verified": false
+    },
+    {
+      "name": "TrayGrid",
+      "size_xyz_mm": [
+        154,
+        73,
+        3
+      ],
+      "center_xyz_mm": [
+        0,
+        -157.5,
+        17
+      ],
+      "assembly": "FixedAssembly",
+      "material_role": "dark_polymer",
+      "edge_radius_preview_mm": 5,
+      "detail_verified": false
+    }
+  ],
+  "appearance_verified": false,
+  "native_cad_generated": true,
+  "notes": [
+    "Preview geometry only; not manufacturer CAD",
+    "No guessed hose endpoints, external tanks or installation limits",
+    "Edge radii and part proportions are estimates",
+    "Color family form equivalence remains a verification item"
+  ],
+  "verification_scope": "exported native solids; not manufacturer detail validation"
+}

@@ -1,0 +1,608 @@
+{
+  "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-water-30-preview.zip",
+  "sha256_before": "a14c121e848e2cdf75b9526fe9c7de296a733bd9a96ab71ac022418b4c027621",
+  "sha256_after": "a14c121e848e2cdf75b9526fe9c7de296a733bd9a96ab71ac022418b4c027621",
+  "unchanged": true,
+  "source_asset_records": [
+    {
+      "path": "models/lg/water-purifiers/WD323ACB/source/WD323ACB.f3d",
+      "bytes": 164901,
+      "sha256": "3f37220f70f307503a8bb77d1c91d5ad3a8768c08e879c7e8e49d8331a6adb34"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323ACB/source/WD323ACB.step",
+      "bytes": 58610,
+      "sha256": "96e3aa49d6c8e76829b894c44c1534c4dd251a28b5fee6760ad34e788fab2f35"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323ACB/source/WD323ACB.blend",
+      "bytes": 101806,
+      "sha256": "539663f3cf609c9b24c30b6941ce8b0a2f7758eab999c7415d0c4ab13281cfb6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323ACB/web/WD323ACB.glb",
+      "bytes": 11568,
+      "sha256": "ba0b4ab2057adcd3eee5e0f59a4bcf142cca74332e775d48de6135de5b4f4644"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323AWB/source/WD323AWB.f3d",
+      "bytes": 165124,
+      "sha256": "b8c185549fb6f72e4c18e0bf6e75adc90569337f828cdff57b90d4c37ef65470"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323AWB/source/WD323AWB.step",
+      "bytes": 58610,
+      "sha256": "de47c440423e60e0244357126f56f68cbf0fac692f8073d0dbdd6b14e4a55523"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323AWB/source/WD323AWB.blend",
+      "bytes": 105105,
+      "sha256": "ca2e002a986fb7729cc23f8b5ed57a9e801ae4e9f9129ef910d5ccb444411e4f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD323AWB/web/WD323AWB.glb",
+      "bytes": 11604,
+      "sha256": "427569910494dee582da6eded3fbc847796bc29475f695627c32926d579efb01"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AHB/source/WD325AHB.f3d",
+      "bytes": 163816,
+      "sha256": "905fda273c104d89009d96ae4cb07130116e23459b6a2d1b175eeb4396167eeb"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AHB/source/WD325AHB.step",
+      "bytes": 58256,
+      "sha256": "8b49ba88e06a06eae48df0f1cf239e2c970e20c1389cfd8c2c142c6546519b04"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AHB/source/WD325AHB.blend",
+      "bytes": 107588,
+      "sha256": "353704968a7ace3479b8e0229db3f706b17d42da8480fa7729bb9a0654e4b4b0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AHB/web/WD325AHB.glb",
+      "bytes": 11580,
+      "sha256": "2ac7b32ee099f9c05d6a059c5c5a9c31574f7dedf86f3c172692b4a99698a2fe"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AS/source/WD325AS.f3d",
+      "bytes": 269177,
+      "sha256": "d6a382f53c746e359b07235676e9fa4b9777f4922c1ec3571bf75a767903bf3c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AS/source/WD325AS.step",
+      "bytes": 169305,
+      "sha256": "3dcfe454363a14f0f966cd47c16c9eaa5f676a6ba94c305cf5690e0856bb8eab"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AS/source/WD325AS.blend",
+      "bytes": 147737,
+      "sha256": "13a850727ada9a7e9b00e005e20c30e5b1a88f0173bc53438b08cc363368ae11"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD325AS/web/WD325AS.glb",
+      "bytes": 125236,
+      "sha256": "5de6701517422894926f039642ac9b517619b6380575129699fbc036016381f0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520ACB/source/WD520ACB.f3d",
+      "bytes": 164984,
+      "sha256": "8f1f4e14cb9c0a0fba894b04a2966199710e41ea557a7bc0f7b484791c0a11cf"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520ACB/source/WD520ACB.step",
+      "bytes": 58610,
+      "sha256": "12e45fff66d945071012e96145accb50746629cf4ee5d20b1c84e39bdfb689ca"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520ACB/source/WD520ACB.blend",
+      "bytes": 113194,
+      "sha256": "beb27919df22ea5a9f676f1cec533337be6c0133fdae6cd5b8ce37e7dbaf1afc"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520ACB/web/WD520ACB.glb",
+      "bytes": 11604,
+      "sha256": "9c74150b77d780cb5c1e27a1e5410e83324908a7f9557aa0b2073a95238b8eaa"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520AWB/source/WD520AWB.f3d",
+      "bytes": 164948,
+      "sha256": "acca9fbf4461b79fedf005c00f87c6d1743509a7ddabf59106b872320d960951"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520AWB/source/WD520AWB.step",
+      "bytes": 58610,
+      "sha256": "2b05776399740e1157b83001ba80e895bea26e0fd23e37af1b5b171b8fff7da6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520AWB/source/WD520AWB.blend",
+      "bytes": 101794,
+      "sha256": "a5f752db8c418dae0b3eab45a836581762215cf53ad2db5e91b867fa57d67d70"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520AWB/web/WD520AWB.glb",
+      "bytes": 11568,
+      "sha256": "be3a5615f5171d2348b124d1050ac1f99aff54e06fb557c9387de3aa6d65a6c6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MC/source/WD520MC.f3d",
+      "bytes": 154775,
+      "sha256": "0b6b5e2165df45851950924ffc023a7711f8232257d6715a795cb843c97e7bc6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MC/source/WD520MC.step",
+      "bytes": 50223,
+      "sha256": "5b8778cd9779a68d5a01067f37259edb4864895235713b29c6625531e4a32543"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MC/source/WD520MC.blend",
+      "bytes": 104551,
+      "sha256": "e1f998bd88aec48c007860986bf863a7f6828e61e9daa9d99a273998984b83f2"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MC/web/WD520MC.glb",
+      "bytes": 10112,
+      "sha256": "d30616a37454f2b30f8645ab415c2a7af649de271f680d3883e6aa0a4d647e53"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MH/source/WD520MH.f3d",
+      "bytes": 155251,
+      "sha256": "2db8e7118449ae79643ace045536342e622ac5c55768254090e9e0f8042f16f3"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MH/source/WD520MH.step",
+      "bytes": 50223,
+      "sha256": "5a40a2ad770fb64a04e9f213a3ed82d7a0851c41d2bcedd1b3408f044ca020f3"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MH/source/WD520MH.blend",
+      "bytes": 107024,
+      "sha256": "729646dae8dbb8437426ac8185de8a31191454a12e8ee59ab7a6b288eab41ff6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520MH/web/WD520MH.glb",
+      "bytes": 10120,
+      "sha256": "b480196170e6529409f7e049f40e2cb5d5e53d085f98d394dca208243dbe73e0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VCT/source/WD520VCT.f3d",
+      "bytes": 165095,
+      "sha256": "d4b3d9ac50f156cec06825bd0c44dcf47c9a841fe9f8ee9dda8ee6427daff784"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VCT/source/WD520VCT.step",
+      "bytes": 58610,
+      "sha256": "a0ad2074865401ad981132c6adeb0dac13872c8b9886771ff3d7330163468bac"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VCT/source/WD520VCT.blend",
+      "bytes": 109998,
+      "sha256": "b431adbf7a00b6da9bca413cda4959c82fbdb56b539c7733b3d8a8b03ffc8396"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VCT/web/WD520VCT.glb",
+      "bytes": 11604,
+      "sha256": "c70db5872693b94e287edb19a8821bca447b0d614ba9ab81784413f3ab333546"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VHT/source/WD520VHT.f3d",
+      "bytes": 164833,
+      "sha256": "37c8934f65bfdec295fe1bc84d02a255397544e74c1d819272f51fb7dfbf83ad"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VHT/source/WD520VHT.step",
+      "bytes": 58610,
+      "sha256": "d4cc3d6051042fcacfa34d17133b86f4d3a45d2c971b95a4df72dae2b2457a03"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VHT/source/WD520VHT.blend",
+      "bytes": 112892,
+      "sha256": "7b689345ac91998fa94d2739ee899d0c582e1eea7dc6567615d6cfbe947a066b"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD520VHT/web/WD520VHT.glb",
+      "bytes": 11604,
+      "sha256": "52712180b5c2487fa930b7e9eb810f3e715d90e7e8cb736d1efacddff7a776f1"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MC/source/WD522MC.f3d",
+      "bytes": 380817,
+      "sha256": "292229ef26d273618b8f4929464fe707e005d3296d9c56af47b0cdcb790a8d44"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MC/source/WD522MC.step",
+      "bytes": 342479,
+      "sha256": "26cdc9d3943d32d53a38ec0b22b979b57034aef2a408aec7d9f756db0af5331c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MC/source/WD522MC.blend",
+      "bytes": 138107,
+      "sha256": "b8a57e4c940a75713587bb29c599f0db30453e975bfa1b493504074bd38da769"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MC/web/WD522MC.glb",
+      "bytes": 91288,
+      "sha256": "2f94d7c98c52b92a7987a69f7b3d3aacd8e4084bf6248f08db4328d2bd4352df"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MH/source/WD522MH.f3d",
+      "bytes": 303112,
+      "sha256": "22c2a9dd0b233e1d3f1884b1a7488423a7d613de5891fb1333a380fe2a853578"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MH/source/WD522MH.step",
+      "bytes": 342479,
+      "sha256": "41c2688ceba7dd8f87e29ae9491a97942d6d8ec09533981a8e1f00010a62b48b"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MH/source/WD522MH.blend",
+      "bytes": 135914,
+      "sha256": "107f5910582b25ec726b6609b44fa61745684291a33d6df11bf806d8e126fa30"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MH/web/WD522MH.glb",
+      "bytes": 71356,
+      "sha256": "52a6df0529de0cc4d1e2ce9f7e7531120f188dfee9cc4cce6d3012411b897e4c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MN/source/WD522MN.f3d",
+      "bytes": 302825,
+      "sha256": "58411eaaa40e2cb4aa04c5b45ceba0fb000530675737dc9116d69167aea12156"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MN/source/WD522MN.step",
+      "bytes": 342479,
+      "sha256": "abc9324fa458d09436b58dec32a55eb33111ee15a69f8b8bc72406ad852e02b1"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MN/source/WD522MN.blend",
+      "bytes": 138010,
+      "sha256": "bb6acb54a4ce92a1b9089e270fc958dccafc75cf2bbb81676b795174d6d822d7"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD522MN/web/WD522MN.glb",
+      "bytes": 71520,
+      "sha256": "71d53f00b32fcc3a07bb528a55177000a00c71abb264de22130325241443027f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT.f3d",
+      "bytes": 153435,
+      "sha256": "6758f85eaeab5cc75b960b7b81fa859d270ab0cef1e30f0bca62d0df1227e3a6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT.step",
+      "bytes": 50239,
+      "sha256": "ca3ff0d8bfb3a5ce7460c4d56da642d8c0eb50f095a75fe5ccbd37cb1166764f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/source/WD523VCT.blend",
+      "bytes": 118471,
+      "sha256": "7fa241d71387fc42fbe4bb1066be2311940c05bf08a67e4bc56e1f7af121834f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VCT/web/WD523VCT.glb",
+      "bytes": 10136,
+      "sha256": "94f4cb3059012aa1db26141ebabf13900ec8b769708e621f0d898c31d7d3d882"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VHT/source/WD523VHT.f3d",
+      "bytes": 153269,
+      "sha256": "6758e22dce79a9f1c5714e2065ae7c4ff075879f886ba5721d96870114e4e61a"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VHT/source/WD523VHT.step",
+      "bytes": 50239,
+      "sha256": "e1763758af91f3710636d37d1557c7f666e7bdf608b1421bf5bf94acaa924dc0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VHT/source/WD523VHT.blend",
+      "bytes": 121675,
+      "sha256": "af7cc26147a35fb4b3986f1d206e945caad27a8b17aad81dd27c33ceb87609c7"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD523VHT/web/WD523VHT.glb",
+      "bytes": 10136,
+      "sha256": "827ab6219e0f93a3882eb0b5c6ab1d5e065a802f77c84b96f894a7c0edd56b1a"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525ACB/source/WD525ACB.f3d",
+      "bytes": 163796,
+      "sha256": "996a2567f5fc7c3eef9797e49499e6a9eb80782ecc7fe922437e200b0240bf71"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525ACB/source/WD525ACB.step",
+      "bytes": 58256,
+      "sha256": "303dfc403936d3f2e0b1db6e4a61b06a57b56d12a882744e43b756cc05f508be"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525ACB/source/WD525ACB.blend",
+      "bytes": 125014,
+      "sha256": "e50a6aaf7bc5e933ed74ae79cff25e1d58b729f7f77cde99f79e6ade1083210c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525ACB/web/WD525ACB.glb",
+      "bytes": 11580,
+      "sha256": "41d25fa3378a228f20e8d462787ac1e06875dda5bf811852c06a541e07dbfa42"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AGB/source/WD525AGB.f3d",
+      "bytes": 163628,
+      "sha256": "4eb02d10785d4f211f6c8d0db901c04b32fc547d2003a79c4b3e0ad941976626"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AGB/source/WD525AGB.step",
+      "bytes": 58256,
+      "sha256": "97486fd975ab5767ddb1f8a8c0d38b073e406976ec4de2dcdbfe89021416fbcb"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AGB/source/WD525AGB.blend",
+      "bytes": 127759,
+      "sha256": "383e7badb594674d17ca55e3319499fb3bf52e46a1c264c771799e8e816358df"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AGB/web/WD525AGB.glb",
+      "bytes": 11600,
+      "sha256": "08d71ba7fb3619844f707f263948005992676149c47eb591d6ac462abf78c0b0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AHB/source/WD525AHB.f3d",
+      "bytes": 163724,
+      "sha256": "24676b20bc13797aca6d126a7145a8a2f0371b93c5d47df92ce996cb731cb234"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AHB/source/WD525AHB.step",
+      "bytes": 58256,
+      "sha256": "61014af548ac1b7a1bc2146cee818d6133ffebbb7de5699f66dedeca881eb11e"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AHB/source/WD525AHB.blend",
+      "bytes": 130733,
+      "sha256": "556fb0e73d121c43e619fd19f1c9b01cb8a90bc084df4dcac6c36bbfae3b70c0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AHB/web/WD525AHB.glb",
+      "bytes": 11600,
+      "sha256": "32cd92d1846d14b13a365a0990b0584502969c9059673396dffa782512f721e5"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AS/source/WD525AS.f3d",
+      "bytes": 163754,
+      "sha256": "5a1a36c25b537dcbf59640b727c177c31f35352fd064c436a138c6f16a4a471c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AS/source/WD525AS.step",
+      "bytes": 58255,
+      "sha256": "8c485a4785b870677aabab88cc97ceb254945770e00fc5e1b20f29b4bf313748"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AS/source/WD525AS.blend",
+      "bytes": 133616,
+      "sha256": "00027e943be4e8688a6fa5cd38ea4d54d620ce4c4a68f369a92c40fcf08576df"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD525AS/web/WD525AS.glb",
+      "bytes": 11596,
+      "sha256": "c619c5ad7355e4d9297fbfda0fbd9d800be410ec2b087a51970d5a4859df7f10"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD723RH/source/WD723RH.f3d",
+      "bytes": 177366,
+      "sha256": "eac0c6202bfcb8c6a4d27eb33878e1c586d098e52d99e746b4942152d54e095e"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD723RH/source/WD723RH.step",
+      "bytes": 67037,
+      "sha256": "c21deb3c6e11466a09711b641038451699ae2a571bcc704d509a770dbcbc42fc"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD723RH/source/WD723RH.blend",
+      "bytes": 136606,
+      "sha256": "03de127c1fedb5fe5f518285966d15a4e1685f7e5248716fc1861d4267dce01d"
+    },
+    {
+      "path": "models/lg/water-purifiers/WD723RH/web/WD723RH.glb",
+      "bytes": 13076,
+      "sha256": "462e164b4d23affef8983eee4bd994ab989c59706e8175329844270343e2743e"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS511SH/source/WS511SH.f3d",
+      "bytes": 175863,
+      "sha256": "7e955872e1879cfdc172fdfdccaa45fba74f3cb577c40f6aa90ffd467e2b74a5"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS511SH/source/WS511SH.step",
+      "bytes": 100388,
+      "sha256": "753889354eb5eedda2a4559b4982cb98803c2bbd86b99a7b54ccb046cbec22e7"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS511SH/source/WS511SH.blend",
+      "bytes": 104202,
+      "sha256": "afa4985a4fa5ec7743c0d3c5f408eff82214e468e684cee45d28be88a4026145"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS511SH/web/WS511SH.glb",
+      "bytes": 18972,
+      "sha256": "73bdd515802fb3f65f848f931e66ba435fffbbbcb9099b7cc377fbbe7ac4b15f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS513SH/source/WS513SH.f3d",
+      "bytes": 178157,
+      "sha256": "74df2426a7db9bd5b5e00908b6a8d5ceac95b4dad6e1dcc08a15e5c4899509fd"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS513SH/source/WS513SH.step",
+      "bytes": 100264,
+      "sha256": "5af6f89db0cf0d47a61f25fa7e11aae5248bee2bde7d47001a090bac0fe00d56"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS513SH/source/WS513SH.blend",
+      "bytes": 107401,
+      "sha256": "83a0d9cef2ba8b1a6fee9e80d601341831ed3e8aa127987e764ef977e589811a"
+    },
+    {
+      "path": "models/lg/water-purifiers/WS513SH/web/WS513SH.glb",
+      "bytes": 19032,
+      "sha256": "da4bba4031907a1dbada3dd486d0752e7a269c113c6bbddf0518b43cfbd565ba"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523ACB/source/WU523ACB.f3d",
+      "bytes": 100382,
+      "sha256": "86b74814c1964b22ddcf52790aa23e5fdc80b93e6f90ed1f46399a711f00f074"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523ACB/source/WU523ACB.step",
+      "bytes": 31893,
+      "sha256": "17f336869d348944cd60777f84a6bcc768838b0776eac0c57dec66ff84937b5e"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523ACB/source/WU523ACB.blend",
+      "bytes": 160431,
+      "sha256": "5ae2ab4f1901c6cb47fb5771295a5b86e56bb41ec41243891cbf9f92dadb62f0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523ACB/web/WU523ACB.glb",
+      "bytes": 95892,
+      "sha256": "47806499ed0f69e9317a083880f00ba69b5d72b79d712a358da5d624c70bd4cc"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523AWB/source/WU523AWB.f3d",
+      "bytes": 65211,
+      "sha256": "ddeb178f01687eb1191bb43ab650de097fca6f0baa1b2592e313d2b1836825fb"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523AWB/source/WU523AWB.step",
+      "bytes": 31893,
+      "sha256": "46ccb04f4c727b05c5efa5d618e16d13994168f84a2f069714dd0fdc4e9f847a"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523AWB/source/WU523AWB.blend",
+      "bytes": 162974,
+      "sha256": "b3a3cd0ac52a7a52bff690a09281836024a7ff89b48c8d9e1491ea9b0179a445"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU523AWB/web/WU523AWB.glb",
+      "bytes": 36856,
+      "sha256": "76cd95b3c3580556ca45ff8c529ed2b73c682cef04283829d47acfe6e245af59"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU823AS/source/WU823AS.f3d",
+      "bytes": 81855,
+      "sha256": "406f10a7487fa9967d56880e7e96830a4b53bb337f207a8cdcaf97b2e0656237"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU823AS/source/WU823AS.step",
+      "bytes": 48840,
+      "sha256": "21bfc8d41246a9d5f034ecc61438a11ef3f626d108c64f7fff32f00754a159c6"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU823AS/source/WU823AS.blend",
+      "bytes": 173776,
+      "sha256": "7a12c10b2cc25d35c511189a67caec0685903efa204411d09cfb7b728156d06c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU823AS/web/WU823AS.glb",
+      "bytes": 55928,
+      "sha256": "1f8664b631f399b6638706c60aff81a2f01a6057125b15013e9f2493db459327"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ABB/source/WU923ABB.f3d",
+      "bytes": 81901,
+      "sha256": "424c1250d1d8263fbe647d6beab95c7ca9c872d28eb1beae7f098e175de0f12d"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ABB/source/WU923ABB.step",
+      "bytes": 48841,
+      "sha256": "9c0ce6458d424a002ef8c2c12fbd867d01bb4262bb64189ec991d72023c4c16f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ABB/source/WU923ABB.blend",
+      "bytes": 176342,
+      "sha256": "b9f1d02e4c0152ae61e14e98a02a4f2587c30049d264f5c79ebcdeb47e166d49"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ABB/web/WU923ABB.glb",
+      "bytes": 55948,
+      "sha256": "ea5e4566f24af4d3f337271c0772ee280920a2ad5e01e08c40267de1e9eba04f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ACB/source/WU923ACB.f3d",
+      "bytes": 121045,
+      "sha256": "8c1951dd938d92f233b82947bcdd61b3826a1e379ffd3d3dc9f76bc7e26dce9c"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ACB/source/WU923ACB.step",
+      "bytes": 48841,
+      "sha256": "69dc272a095ad7818577edca17115bd803520bcb772897fccab381b68084974b"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ACB/source/WU923ACB.blend",
+      "bytes": 179475,
+      "sha256": "2e971a57abe4edba8836ee0ce73c7f6cbb61f11f4f657e9627924981cfa5414a"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ACB/web/WU923ACB.glb",
+      "bytes": 135484,
+      "sha256": "5fa971366abfd5d37831e416d40659c18d2cc8cd8ac9ac5e5ff6dd52368db6d0"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ANB/source/WU923ANB.f3d",
+      "bytes": 81857,
+      "sha256": "82f36f6a75d617bad5e580b9e7bbd98a54269ac501c8654a56355f2b335ffac3"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ANB/source/WU923ANB.step",
+      "bytes": 48841,
+      "sha256": "6697fe8309e8df257fe4babaa3dcf0724d05e5646d41ae9a3edabbc038ecc6d2"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ANB/source/WU923ANB.blend",
+      "bytes": 179252,
+      "sha256": "79ba3b9f97ba3c32a9ea45c32d691c92f659a6cffa35aca1400994e1f9f58ef8"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923ANB/web/WU923ANB.glb",
+      "bytes": 55944,
+      "sha256": "accffaa21c2a0cdadab09b784baf08d9218d2d3530d5377b294299d2bec0ff6f"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AS/source/WU923AS.f3d",
+      "bytes": 81577,
+      "sha256": "6e1c7c79c93786cd62bfdafb5ca7938fc1096ed97853576a7917066815ed6387"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AS/source/WU923AS.step",
+      "bytes": 48840,
+      "sha256": "6a0974ee27cb61db4058feda16c3163db58be327e0d976015482e8a72c1d5edf"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AS/source/WU923AS.blend",
+      "bytes": 182175,
+      "sha256": "da1ee8a171ad6524565e54f102e411a6698a1bb0b021da0b97aeabcf62d896dc"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AS/web/WU923AS.glb",
+      "bytes": 55940,
+      "sha256": "a16e7690a4012de21c637e9000320534f8a037786d745e587aa194094f33c6b8"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AWB/source/WU923AWB.f3d",
+      "bytes": 82035,
+      "sha256": "e0d0f7041938c6bc440342f25657923b5a646431f3db902f1f9f1bdc14d495b7"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AWB/source/WU923AWB.step",
+      "bytes": 48841,
+      "sha256": "825b09d4b6d8f715b9992ebb7255252800bebbebc17650384d6a839dbfcb1701"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AWB/source/WU923AWB.blend",
+      "bytes": 184896,
+      "sha256": "8a4947c1a8a6b853f98c3e22bfc0cd4ed5ed00c5cc2ecfe9f92012786776e903"
+    },
+    {
+      "path": "models/lg/water-purifiers/WU923AWB/web/WU923AWB.glb",
+      "bytes": 55944,
+      "sha256": "9eb06eef4f4461ae601a388f6731f6c11020517cf0bee6427da8a328f2e74367"
+    }
+  ]
+}

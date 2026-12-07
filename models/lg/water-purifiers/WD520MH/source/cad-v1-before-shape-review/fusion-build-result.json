@@ -1,0 +1,12 @@
+{
+  "sku": "WD520MH",
+  "components": 7,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    132.04000000000002,
+    428.03000000000003,
+    363.03
+  ],
+  "native_cad_generated": true
+}

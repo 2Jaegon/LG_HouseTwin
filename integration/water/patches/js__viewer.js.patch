@@ -1,16 +1,17 @@
 --- a/js/viewer.js
 +++ b/js/viewer.js
-@@ -11,7 +11,9 @@
+@@ -11,7 +11,10 @@
  import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
  import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
  import { toast } from "./core.js";
 + import {updateWaterUtilities} from "./water-utilities.js";
  import { applyDishwasherPose, dishwasherDiagnostics } from "./dishwasher-controls.js";
 +import { applyWaterPose, waterDiagnostics } from "./water-controls.js";
++import {WATER_SKUS,WATER_HEIGHTS} from "./water-catalog.js";
  import { dressRoom, furnish, shadowShell } from "./room3d.js";
  
  const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0xc98a00, no_fit: 0xb3261e, unknown: 0x5b6370 };
-@@ -104,7 +106,8 @@
+@@ -104,7 +107,8 @@
    scene.add(overlay);
    const cabinetGuide=new THREE.Group();scene.add(cabinetGuide);
    let cabinetGuideKey=null;
@@ -20,7 +21,7 @@
    scene.add(products);
    const ghost = new THREE.Group();
    scene.add(ghost);
-@@ -289,6 +292,7 @@
+@@ -289,6 +293,7 @@
    }
  
    const dishwasherStates = new Map();
@@ -28,7 +29,7 @@
    const productBox = (p, { selected = false, preview = false } = {}) => {
      const [w, h, d] = p.size_m;
      const g = new THREE.Group();
-@@ -313,6 +317,7 @@
+@@ -313,6 +318,7 @@
          }
        });
        applyDishwasherPose(m,dishwasherStates.get(p.placement_id)||p.dishwasher_state||{});
@@ -36,16 +37,16 @@
        g.add(m);
      } else {
        if (p.sku) requestModel(p.sku);
-@@ -343,7 +348,7 @@
+@@ -343,7 +349,7 @@
      plate.position.y = 0.006;
      plate.userData.verdictPlate = true;
      g.add(plate);
 -    g.position.set(p.center_xz[0], 0, p.center_xz[1]);
-+    g.position.set(p.center_xz[0], ["WD522MC","WU523ACB","WU923ACB"].includes(p.sku)?(p.water_state?.elevation_mm??850)/1000:0, p.center_xz[1]);
++    g.position.set(p.center_xz[0], WATER_SKUS.has(p.sku)?(p.water_state?.elevation_mm??WATER_HEIGHTS[p.sku])/1000:0, p.center_xz[1]);
      g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
      g.userData = { placementId: p.placement_id };
      return g;
-@@ -510,7 +515,11 @@
+@@ -510,7 +516,11 @@
        const lines=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:0x367488,transparent:true,opacity:.7}));
        lines.position.set(opening.front_center_xz[0]-Math.cos(a)*d/2,h/2,opening.front_center_xz[1]-Math.sin(a)*d/2);lines.rotation.y=Math.PI/2-a;lines.raycast=()=>{};cabinetGuide.add(lines);
      },
@@ -58,7 +59,7 @@
        dishwasherStates.set(id,structuredClone(state));
        const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.dishwasher_state=structuredClone(state);
        const root=products.children.find(o=>o.userData.placementId===id);
-@@ -521,6 +530,7 @@
+@@ -521,6 +531,7 @@
        return root?dishwasherDiagnostics(root):null;
      },
      setPlacements(list, selectedId) {
@@ -66,7 +67,7 @@
        for(const p of list)if(p.dishwasher_state)dishwasherStates.set(p.placement_id,structuredClone(p.dishwasher_state));
        last = { ...last, list, selectedId };
        if (dragging || (held?.kind === "placement" && !held.dropping)) return;
-@@ -622,7 +632,8 @@
+@@ -622,7 +633,8 @@
        return { fwd: [f.x, f.z], right: [-f.z, f.x] };
      },
      /** 스캔 가구 종류 (3D 파일에 종류가 없을 때 씀). load 전에 부른다 */

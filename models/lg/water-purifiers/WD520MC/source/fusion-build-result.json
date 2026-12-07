@@ -1,0 +1,12 @@
+{
+  "sku": "WD520MC",
+  "components": 6,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    132.04000000000002,
+    425.03,
+    363.04
+  ],
+  "native_cad_generated": true
+}

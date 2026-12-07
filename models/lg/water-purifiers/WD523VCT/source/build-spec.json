@@ -1,0 +1,7 @@
+{
+  "sku": "WD523VCT",
+  "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+  "native_cad_pending": false,
+  "appearance_verified": false,
+  "detail_dimensions_estimated": true
+}

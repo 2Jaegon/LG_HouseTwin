@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "cases": 8,
+  "checks": [
+    "no selected surface unknown",
+    "measured countertop elevation",
+    "support independent of missing supply",
+    "surface persistence",
+    "too small support blocked",
+    "scan does not certify",
+    "wrong surface rejected",
+    "actual floor elevation"
+  ],
+  "browser_verified": false
+}

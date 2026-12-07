@@ -6,10 +6,15 @@ import path from 'node:path';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const THREE=await import(pathToFileURL(path.resolve(root,'../housetwin-redesign/dist/vendor/three/three.module.min.js')));
 const code=fs.readFileSync(path.join(root,'tools/water/water-controls.js'),'utf8').replace(/^import [^\r\n]+\r?\n/gm,'').replaceAll('export ','');
-const ctx={structuredClone,Math,Number,Set};vm.createContext(ctx);vm.runInContext(code+'\nthis.apply=applyWaterPose;this.diagnostics=waterDiagnostics;',ctx);
+const ctx={structuredClone,Math,Number,Set,WATER_SKUS:new Set()};vm.createContext(ctx);vm.runInContext(code+'\nthis.apply=applyWaterPose;this.diagnostics=waterDiagnostics;',ctx);
+const unrelated=new THREE.Group();assert.equal(ctx.apply(unrelated,{head_deg:90}),false);assert.equal(unrelated.userData.waterState,undefined);
 const template=new THREE.Group();const head=new THREE.Group();head.name='WaterHeadPivot';const lower=new THREE.Group();lower.name='LowerAssembly';const wash=new THREE.Group();wash.name='WashHeadPivot';template.add(head,lower,wash);
 const a=template.clone(true),b=template.clone(true);ctx.apply(a,{head_deg:90,equipment_visible:true,lower_offset_mm:[500,-690,-100]});ctx.apply(b,{head_deg:0});
-const desktop=template.clone(true),vertical=new THREE.Group();vertical.name='DesktopOutletPivot';desktop.add(vertical);ctx.apply(desktop,{outlet_drop_mm:60});assert.equal(vertical.position.y,-.06);
+// Real desktop GLBs do not contain the built-in WaterHeadPivot.
+const desktop=new THREE.Group(),vertical=new THREE.Group();vertical.name='DesktopOutletPivot';desktop.add(vertical);
+const desktopOther=desktop.clone(true);ctx.apply(desktop,{outlet_drop_mm:60});assert.equal(vertical.position.y,-.06);
+assert.equal(desktopOther.getObjectByName('DesktopOutletPivot').position.y,0);
+ctx.apply(desktopOther,JSON.parse(JSON.stringify(desktop.userData.waterState)));assert.equal(desktopOther.getObjectByName('DesktopOutletPivot').position.y,-.06);
 assert.equal(ctx.diagnostics(a).head_deg,90);assert.equal(ctx.diagnostics(b).head_deg,0);assert.equal(a.getObjectByName('LowerAssembly').position.x,.5);
 ctx.apply(a,{head_deg:90,wash_head_deg:45,equipment_visible:true,lower_offset_mm:[500,-690,-100]});assert.equal(a.getObjectByName('WashHeadPivot').rotation.y,Math.PI/4);assert.equal(b.getObjectByName('WashHeadPivot').rotation.y,0);
 const snapshot=JSON.parse(JSON.stringify(a.userData.waterState));const restored=template.clone(true);ctx.apply(restored,snapshot);assert.equal(ctx.diagnostics(restored).head_deg,90);

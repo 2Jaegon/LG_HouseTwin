@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "contracts": 30,
+  "counts": {
+    "countertop": 20,
+    "floor_standing": 2,
+    "under_sink": 8
+  },
+  "checks": [
+    "real SKU category counts",
+    "floor and upper body catalog bounds",
+    "missing utilities never pass",
+    "floor default zero",
+    "hidden state preserves verdict",
+    "fixed outlet rejects movement",
+    "100 mm boundary and persistence",
+    "internal storage is not manual supply",
+    "cold-only wattage not inherited",
+    "drainage not inherited"
+  ],
+  "browser_ui_verified": false,
+  "appearance_verified": false,
+  "physical_verified": false
+}

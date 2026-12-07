@@ -2,7 +2,7 @@
   {
     "path": "js/viewer.js",
     "base_sha256": "99fd71acd0ac8f704da77b100e7c3bb8f132cad9679f2e9d3143a95e57ae5bc0",
-    "overlay_sha256": "599aed33ed91307c2b3bb4187cd32174bfc8c3e10e54aab81bc885cad0c7061a"
+    "overlay_sha256": "14f9c9e468b827a4dd264fc1869aa6f32258711b7996f60e4420398816933b6b"
   },
   {
     "path": "js/remodel.js",

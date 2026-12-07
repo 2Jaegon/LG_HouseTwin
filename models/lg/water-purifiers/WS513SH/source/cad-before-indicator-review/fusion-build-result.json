@@ -1,0 +1,12 @@
+{
+  "sku": "WS513SH",
+  "components": 12,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    360.0400000000001,
+    464.5400000000001,
+    1257.0300000000002
+  ],
+  "native_cad_generated": true
+}

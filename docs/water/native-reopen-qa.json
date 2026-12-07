@@ -1,0 +1,38 @@
+[
+  {
+    "sku": "WD520MH",
+    "format": "f3d",
+    "solid_count": 6,
+    "all_solid": true
+  },
+  {
+    "sku": "WD520MH",
+    "format": "step",
+    "solid_count": 6,
+    "all_solid": true
+  },
+  {
+    "sku": "WU523AWB",
+    "format": "f3d",
+    "solid_count": 5,
+    "all_solid": true
+  },
+  {
+    "sku": "WU523AWB",
+    "format": "step",
+    "solid_count": 5,
+    "all_solid": true
+  },
+  {
+    "sku": "WS511SH",
+    "format": "f3d",
+    "solid_count": 12,
+    "all_solid": true
+  },
+  {
+    "sku": "WS511SH",
+    "format": "step",
+    "solid_count": 12,
+    "all_solid": true
+  }
+]

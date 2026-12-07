@@ -1,0 +1,24 @@
+{
+  "review_date": "2026-12-07",
+  "render_source": "final GLB import, workbench material-color rendering",
+  "reference_method": "G646GBB341 weighted fulfillment method; purifier-specific criteria require matched reference views",
+  "score": null,
+  "over_90_verified": false,
+  "material_render_limitation": "Workbench does not verify PBR roughness, metal reflections or colorimetry.",
+  "criteria": [
+    {"id":"silhouette_proportions","weight":35,"fulfillment":null},
+    {"id":"outlet_controls_tray","weight":35,"fulfillment":null},
+    {"id":"finish_material","weight":20,"fulfillment":null},
+    {"id":"visible_small_details","weight":10,"fulfillment":null}
+  ],
+  "observed_final_glb": [
+    {"sku":"WD522MC","view":"threequarter","observation":"Fluted front, tray and small control marks are present; body edges and control marks remain simplified. Matched official angle scoring pending."},
+    {"sku":"WU523ACB","view":"threequarter","observation":"Upper outlet and separate lower assembly present. Lower body is a plain box and upper controls/connection detail cannot be certified."},
+    {"sku":"WU923ACB","view":"threequarter","observation":"Two outlet arms and lower body present. Precise dual-head relationship, base and controls need matched official reference review."},
+    {"sku":"WS511SH","view":"threequarter","observation":"Floor body, recessed water area and two nozzle blocks present. Control graphics and panel detailing insufficiently represented for a 90-point claim."},
+    {"sku":"WD325AS","view":"threequarter","observation":"Preserved rounded body, narrow outlet, sloping panel and grooved tray. Control markings and material fidelity not verified. AHB height datum remains independent."}
+  ],
+  "next_actions": ["Capture matched official front/side/oblique references", "Score final GLB against those references before claiming pass", "Only amend CAD after a dimension or shape discrepancy is evidenced", "Use Blender material rendering for material assessment"],
+  "physical_installation_verified": false,
+  "browser_ui_verified": false
+}

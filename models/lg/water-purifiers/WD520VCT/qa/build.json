@@ -1,0 +1,14 @@
+{
+  "sku": "WD520VCT",
+  "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+  "bounds_xyz_mm": [
+    168.0000126361847,
+    400.0000059604645,
+    398.000031709671
+  ],
+  "appearance_verified": false,
+  "appearance_score": null,
+  "native_cad_pending": false,
+  "physical_connections_modeled": false,
+  "rotation_render": null
+}

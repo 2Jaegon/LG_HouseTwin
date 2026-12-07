@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "sku": "WD325AS",
+  "name": "LG 정수기 WD325AS",
+  "placement": "countertop",
+  "dual": false,
+  "geometry_group": "cold325",
+  "supply": "mains",
+  "storage": "direct_flow",
+  "drainage": "sink_connection",
+  "manual_verified": false,
+  "faucet": null,
+  "rotation": {
+    "value": null,
+    "unit": "degree",
+    "sku": "WD325AS",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "총 회전량; 축과 영점 미확인",
+    "status": "unknown",
+    "checked_at": "2026-12-07"
+  },
+  "finish": {
+    "name": "실버",
+    "hex_approx": "#a5a7a9",
+    "colorimetry_verified": false
+  },
+  "external_components": {
+    "inventory_complete": false,
+    "items": [],
+    "note": "내장 필터는 외장 통으로 만들지 않음; 필수 외장품 목록 확인 필요"
+  },
+  "connections": [],
+  "clearances": {},
+  "support_footprint": null,
+  "service_envelope": null,
+  "motion": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": null
+  },
+  "asset": {
+    "file": "water-purifiers/WD325AS.glb",
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "countertop base center",
+    "lower_node": null,
+    "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+    "native_cad_verified": true,
+    "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
+  },
+  "unknowns": [
+    "정확 SKU 설치 설명서 대조 미완료",
+    "연결점·실제 호스 경로·허용 길이",
+    "배수 조건 및 전원 연결",
+    "정비·필터교환 공간",
+    "연결부와 부품 상세 치수"
+  ],
+  "appearance": {
+    "score": null,
+    "status": "unverified",
+    "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+  },
+  "sales": {
+    "channel": "consumer_purchase",
+    "status": "purchase_ui_and_delivery_dates_observed",
+    "checked_at": "2026-12-07",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+    "order_submitted": false,
+    "subscription_separate": true,
+    "evidence_section": "구매 / 배송일 지정 / 구매하기"
+  },
+  "dimensions": {
+    "value": [
+      170,
+      419,
+      550
+    ],
+    "unit": "mm",
+    "sku": "WD325AS",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "power": {
+    "value": null,
+    "unit": "W",
+    "sku": "WD325AS",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+    "page": null,
+    "section": "제품 상세 스펙",
+    "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
+    "status": "unknown",
+    "checked_at": "2026-12-07"
+  },
+  "family": "cold325",
+  "default_elevation_mm": 850,
+  "drainage_evidence": {
+    "value": "sink_connection",
+    "unit": "enum",
+    "sku": "WD325AS",
+    "installation": "countertop",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+    "page": null,
+    "section": "설치 비용 안내 / 대상 WD525A*B, WD325A**",
+    "datum": "하부장 배수 호스 연결; 트레이는 폐수통 아님",
+    "status": "verified",
+    "checked_at": "2026-12-07"
+  },
+  "model_detail_status": "preview_only",
+  "geometry_envelope_whd_mm": [
+    170,
+    460,
+    550
+  ],
+  "dimension_datum_review": {
+    "status": "separate_official_datums_verified",
+    "sku": "WD325AS",
+    "source_url": "https://static.lge.co.kr/kr/images/spec/wd325as.akor_2p.jpg",
+    "page": "spec image front/side",
+    "unit": "mm",
+    "body_whd": [
+      170,
+      419,
+      410
+    ],
+    "outlet_included_whd": [
+      170,
+      460,
+      550
+    ],
+    "outlet_clearance": 242,
+    "note": "419 body height and 460 overall height are different reference points"
+  },
+  "visual_evidence": {
+    "sources": [
+      "https://static.lge.co.kr/kr/images/spec/wd325as.akor_2p.jpg",
+      "https://www.lge.co.kr/product/water-purifiers/wd325as",
+      "https://static.lge.co.kr/kr/images/water-purifiers/md09018829/gallery/wd305as.akor_f2.jpg"
+    ],
+    "observed_features": [
+      "rounded horizontal capsule body",
+      "narrow vertical outlet",
+      "inclined black controls",
+      "separate drip tray grooves"
+    ],
+    "limitations": [
+      "gallery asset filename WD305AS, displayed on WD325AS PDP; component identity not independently proven",
+      "exact collar/outlet dimensions and control markings unavailable",
+      "rear connections and mounting details unverified"
+    ],
+    "appearance_score": null,
+    "appearance_over_90": false
+  }
+}

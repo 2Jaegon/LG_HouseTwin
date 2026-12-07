@@ -1,0 +1,12 @@
+{
+  "sku": "WD723RH",
+  "components": 8,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    240.03999999999996,
+    497.03000000000003,
+    465.03
+  ],
+  "native_cad_generated": true
+}

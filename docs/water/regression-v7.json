@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": {"service":17,"rules":14,"geometry":6,"installation_review":12,"motion_assertions":6,"surface":8},
+  "total_cases_and_assertions":63,
+  "expansion_checks":10,
+  "catalog_skus":30,
+  "meaning":"Automated code checks only; not SKU-level installation certification",
+  "browser_ui_verified":false,
+  "appearance_over_90_verified":false,
+  "physical_verified":false
+}

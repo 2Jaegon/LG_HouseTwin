@@ -1,0 +1,12 @@
+{
+  "sku": "WU923AS",
+  "components": 8,
+  "reuse_candidate": "WU923ACB",
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "native_cad_generated": true
+}

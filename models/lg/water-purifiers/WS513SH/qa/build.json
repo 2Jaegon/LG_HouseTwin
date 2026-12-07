@@ -1,0 +1,14 @@
+{
+  "sku": "WS513SH",
+  "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+  "bounds_xyz_mm": [
+    360.00001430511475,
+    462.0000123977661,
+    1257.0000886917114
+  ],
+  "appearance_verified": false,
+  "appearance_score": null,
+  "native_cad_pending": false,
+  "physical_connections_modeled": false,
+  "rotation_render": null
+}

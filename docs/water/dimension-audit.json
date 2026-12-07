@@ -1,0 +1,614 @@
+[
+  {
+    "sku": "WD323ACB",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      400.0000059604645,
+      398.000031709671
+    ],
+    "comparison_whd_mm": [
+      168,
+      398,
+      400
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD323AWB",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      400.0000059604645,
+      398.000031709671
+    ],
+    "comparison_whd_mm": [
+      168,
+      398,
+      400
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD325AHB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      550.000011920929,
+      460.00000834465027
+    ],
+    "comparison_whd_mm": [
+      170,
+      419,
+      550
+    ],
+    "delta_whd_mm": [
+      0.0,
+      41.0,
+      0.0
+    ],
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD325AS",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      549.8866438865662,
+      459.89999175071716
+    ],
+    "comparison_whd_mm": [
+      170,
+      460,
+      550
+    ],
+    "delta_whd_mm": [
+      0.0,
+      -0.1,
+      -0.113
+    ],
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD520ACB",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      400.0000059604645,
+      398.000031709671
+    ],
+    "comparison_whd_mm": [
+      168,
+      398,
+      400
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD520AWB",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      400.0000059604645,
+      398.000031709671
+    ],
+    "comparison_whd_mm": [
+      168,
+      398,
+      400
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD520MC",
+    "measured_xyz_mm": [
+      131.99999928474426,
+      425.00001192092896,
+      363.0000054836273
+    ],
+    "comparison_whd_mm": [
+      132,
+      363,
+      425
+    ],
+    "delta_whd_mm": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD520MH",
+    "measured_xyz_mm": [
+      131.99999928474426,
+      425.00001192092896,
+      363.0000054836273
+    ],
+    "comparison_whd_mm": [
+      132,
+      363,
+      425
+    ],
+    "delta_whd_mm": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD520VCT",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      400.0000059604645,
+      398.000031709671
+    ],
+    "comparison_whd_mm": [
+      168,
+      398,
+      400
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD520VHT",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      400.0000059604645,
+      398.000031709671
+    ],
+    "comparison_whd_mm": [
+      168,
+      398,
+      400
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD522MC",
+    "measured_xyz_mm": null,
+    "comparison_whd_mm": [
+      132,
+      363,
+      451
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD522MH",
+    "measured_xyz_mm": [
+      131.99999928474426,
+      451.2000232934952,
+      363.0000054836273
+    ],
+    "comparison_whd_mm": [
+      132,
+      363,
+      451
+    ],
+    "delta_whd_mm": [
+      -0.0,
+      0.0,
+      0.2
+    ],
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD522MN",
+    "measured_xyz_mm": [
+      131.99999928474426,
+      451.2000232934952,
+      363.0000054836273
+    ],
+    "comparison_whd_mm": [
+      132,
+      363,
+      451
+    ],
+    "delta_whd_mm": [
+      -0.0,
+      0.0,
+      0.2
+    ],
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD523VCT",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      485.00001430511475,
+      418.0000126361847
+    ],
+    "comparison_whd_mm": [
+      168,
+      418,
+      485
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD523VHT",
+    "measured_xyz_mm": [
+      168.0000126361847,
+      485.00001430511475,
+      418.0000126361847
+    ],
+    "comparison_whd_mm": [
+      168,
+      418,
+      485
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD525ACB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      550.000011920929,
+      460.00000834465027
+    ],
+    "comparison_whd_mm": [
+      170,
+      460,
+      550
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD525AGB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      550.000011920929,
+      460.00000834465027
+    ],
+    "comparison_whd_mm": [
+      170,
+      460,
+      550
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD525AHB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      550.000011920929,
+      460.00000834465027
+    ],
+    "comparison_whd_mm": [
+      170,
+      460,
+      550
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD525AS",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      550.000011920929,
+      460.00000834465027
+    ],
+    "comparison_whd_mm": [
+      170,
+      460,
+      550
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WD723RH",
+    "measured_xyz_mm": [
+      240.00000953674316,
+      497.0000088214874,
+      465.0000333786011
+    ],
+    "comparison_whd_mm": [
+      240,
+      465,
+      497
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WS511SH",
+    "measured_xyz_mm": [
+      260.0000202655792,
+      467.00000762939453,
+      1158.000111579895
+    ],
+    "comparison_whd_mm": [
+      260,
+      1158,
+      467
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WS513SH",
+    "measured_xyz_mm": [
+      360.00001430511475,
+      462.0000123977661,
+      1257.0000886917114
+    ],
+    "comparison_whd_mm": [
+      360,
+      1257,
+      462
+    ],
+    "delta_whd_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimension_status": "envelope_matches_within_0.1mm",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU523ACB",
+    "measured_xyz_mm": null,
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU523AWB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      468.9440578222275,
+      954.0000557899475
+    ],
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU823AS",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      468.9440578222275,
+      954.0000557899475
+    ],
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU923ABB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      468.9440578222275,
+      954.0000557899475
+    ],
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU923ACB",
+    "measured_xyz_mm": null,
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU923ANB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      468.9440578222275,
+      954.0000557899475
+    ],
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU923AS",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      468.9440578222275,
+      954.0000557899475
+    ],
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  },
+  {
+    "sku": "WU923AWB",
+    "measured_xyz_mm": [
+      170.00000178813934,
+      468.9440578222275,
+      954.0000557899475
+    ],
+    "comparison_whd_mm": [
+      170,
+      420,
+      410
+    ],
+    "delta_whd_mm": null,
+    "dimension_status": "different_or_unverified_datum",
+    "appearance_score": null,
+    "appearance_verified": false,
+    "installation_verified": false
+  }
+]

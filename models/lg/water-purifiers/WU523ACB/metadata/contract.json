@@ -8,10 +8,11 @@
   "sales": {
     "channel": "consumer_purchase",
     "status": "purchase_ui_and_delivery_dates_observed",
-    "checked_at": "2026-12-04",
+    "checked_at": "2026-12-07",
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
     "order_submitted": false,
-    "subscription_separate": true
+    "subscription_separate": true,
+    "evidence_section": "구매 / 배송일 지정 / 구매하기"
   },
   "supply": "mains",
   "storage": "direct_flow",
@@ -28,10 +29,10 @@
     "installation": "under_sink",
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
     "page": null,
-    "section": "스펙 / 제품 크기 WxHxD",
-    "datum": "제품 외형; WD 돌출 포함 범위 미확인",
+    "section": "제품 상세 스펙",
+    "datum": "공식 제품 크기 W×H×D; 돌출부 포함 범위는 별도 확인",
     "status": "verified",
-    "checked_at": "2026-12-04"
+    "checked_at": "2026-12-07"
   },
   "faucet": {
     "value": [
@@ -68,10 +69,10 @@
     "installation": "under_sink",
     "source_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
     "page": null,
-    "section": "스펙 / 정격입력",
-    "datum": "정격입력",
+    "section": "제품 상세 스펙",
+    "datum": "정격 입력; 전류에서 소비전력 추정하지 않음",
     "status": "verified",
-    "checked_at": "2026-12-04"
+    "checked_at": "2026-12-07"
   },
   "finish": {
     "name": "솔리드 베이지",
@@ -167,7 +168,8 @@
     "up": "+Y",
     "front": "+Z",
     "origin": "faucet mounting center",
-    "lower_node": "LowerAssembly"
+    "lower_node": "LowerAssembly",
+    "source_pipeline": "Fusion -> Blender -> GLB"
   },
   "unknowns": [
     "배수 요구와 연결점",
@@ -318,5 +320,8 @@
       "external": false,
       "note": "Manual accessory figure shows two replacement filters; not modeled as external tanks"
     }
-  ]
+  ],
+  "family": "single",
+  "default_elevation_mm": 850,
+  "model_detail_status": "preview_only"
 }

@@ -1,0 +1,12 @@
+{
+  "sku": "WD520AWB",
+  "components": 7,
+  "reuse_candidate": null,
+  "appearance_verified": false,
+  "bounds_xyz_mm": [
+    168.04,
+    400.03,
+    398.03
+  ],
+  "native_cad_generated": true
+}
