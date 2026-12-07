@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_closets, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
 from worker.plan_symbols import counter_parts, counter_runs, drop_counter_lines, find_counters, find_symbols
@@ -335,6 +335,7 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     walls = _split_conflicts(walls, ax, ay)
     ink = ink_mask(img)
     end_doors(ink, walls, (sx + sy) / 2, dark_mask(img))
+    end_closets(ink, walls, (sx + sy) / 2, dark_mask(img))
     split_at_walls(walls)
 
     # 벽 중심선 mm. 가로벽은 y, 세로벽은 x. 눈금은 그 벽에 가까운 쪽 변의 치수를 쓴다
@@ -378,9 +379,10 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
                 kind = "door"
             if back is not None:  # 붙박이장 문: 뒤 칸을 수납장 상자로 (벽 면 사이, 끊긴 자리 폭)
                 side = 1 if back.pos > w.pos else -1
-                c0, c1 = sorted((w.pos + side * w.thick / 2, back.pos - side * back.thick / 2))
-                (bx0, bx1), (by0, by1) = ((g0, g1), (c0, c1)) if w.horiz else ((c0, c1), (g0, g1))
-                closets.append(PlanSymbol(kind="closet", x1=ax.free(bx0), y1=ay.free(by0), x2=ax.free(bx1), y2=ay.free(by1)))
+                far = next(v for q, v in zip(walls, pos_mm) if q is back)  # 깊이는 3D에 서는 두 벽 자리(mm)에서 잰다
+                c0, c1 = sorted((m + side * w.thick / 2 * mmpx, far - side * back.thick / 2 * mmpx))
+                (bx0, bx1), (by0, by1) = ((s, e), (c0, c1)) if w.horiz else ((c0, c1), (s, e))
+                closets.append(PlanSymbol(kind="closet", x1=bx0, y1=by0, x2=bx1, y2=by1))
             how = door_swing(ink, w, g0, g1, (sx + sy) / 2) if kind == "door" else None
             leaves = closet_leaves(ink, w, g0, g1)
             swing = {}

@@ -311,8 +311,8 @@ def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]) -> lis
         dx, dy = ob.position[0] - w.start[0], ob.position[2] - w.start[1]
         return dx * u[0] + dy * u[1], -dx * u[1] + dy * u[0]
 
-    unit = next((ob for ob in objects if ob.category == "storage" and t0 - 0.05 <= local(ob)[0] <= t1 + 0.05
-                 and abs(local(ob)[1]) <= CLOSET_REACH_M), None)
+    unit = min((ob for ob in objects if ob.category == "storage" and t0 - 0.05 <= local(ob)[0] <= t1 + 0.05
+                and abs(local(ob)[1]) <= CLOSET_REACH_M), key=lambda ob: abs(local(ob)[1]), default=None)  # 등을 맞댄 수납장은 가까운 쪽
     if unit is None:
         return objects
     t, _ = local(unit)

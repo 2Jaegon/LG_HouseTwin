@@ -31,6 +31,7 @@ OVERLAP = 0.5                # 발코니 두 창이 좁은 쪽 폭의 이만큼 
 CLOSET_MM = 1200.0           # 붙박이장 깊이: 문 줄 뒤 나란한 벽까지 이만큼 안
 CLOSET_SPLITS = 3            # 문 줄에 구분선이 이만큼 넘게 있으면 여러 짝 (창은 두 짝, 구분선 하나)
 SPLIT_COVER = 0.7            # 벽 띠를 이만큼 넘게 가로지른 선이 구분선
+LEAF_MID = 0.15              # 두 짝 문 구분선은 문 줄 한가운데에서 폭의 이만큼 안
 
 
 def ink_mask(img: Image.Image) -> np.ndarray:
@@ -168,7 +169,7 @@ def balcony(walls, openings, center: tuple[float, float], depth_mm: tuple[float,
     나란한 두 벽(depth_mm만큼 떨어진)에 거의 같은 자리로 난 창 둘 중 집 가운데서 먼 쪽이 바깥 창"""
     glass = []
     for i, o in enumerate(openings):
-        if o.type != "door" and 0 <= o.wall < len(walls) and (sp := _span(walls[o.wall], o)) is not None:
+        if o.type != "door" and not o.closet and 0 <= o.wall < len(walls) and (sp := _span(walls[o.wall], o)) is not None:
             glass.append((i, *sp))
     outer, inner = set(), set()
     for i, h, pos, s, e in glass:
@@ -197,9 +198,32 @@ def closet_leaves(ink: np.ndarray, w: PxWall, a: float, b: float) -> int:
     return _splits(ink, w, a, b) + 1
 
 
+def _two_leaf(ink: np.ndarray, w: PxWall, a: float, b: float) -> bool:
+    """문 두 짝 기호: 벽 띠 양쪽 가에 문 줄을 따라 그은 선 둘, 그 사이 한가운데에 구분선 하나"""
+    lo, hi = int(np.floor(w.pos - w.thick / 2)), int(np.ceil(w.pos + w.thick / 2))
+    t0, t1 = int(np.ceil(a)) + 2, int(np.floor(b)) - 2
+    if t1 - t0 < 4:
+        return False
+    band = ink[max(lo, 0):hi + 1, t0:t1] if w.horiz else ink[t0:t1, max(lo, 0):hi + 1].T
+    rows = np.flatnonzero(band.mean(axis=1) >= SPLIT_COVER)
+    if len(rows) < 2 or rows[-1] - rows[0] < 2:
+        return False
+    cols = np.flatnonzero(band[rows[0] + 1:rows[-1]].mean(axis=0) >= SPLIT_COVER)
+    n = band.shape[1]
+    return len(cols) > 0 and cols[-1] - cols[0] <= 2 and abs(cols.mean() - (n - 1) / 2) <= LEAF_MID * n
+
+
+def _side(w: PxWall, e: float, walls: list[PxWall]) -> PxWall | None:
+    """벽 w 줄의 e 자리 바로 옆에 와 닿는 벽 (문 줄 끝의 벽 토막만큼은 떨어져 있어도 된다)"""
+    return next((p for p in walls if _crosses(p, w) and abs(p.pos - e) <= p.thick / 2 + w.thick), None)
+
+
 def closet_back(ink: np.ndarray, w: PxWall, a: float, b: float, walls: list[PxWall], mm_per_px: float) -> PxWall | None:
-    """끊긴 자리가 붙박이장 문이면 그 뒤 벽, 아니면 None"""
-    if _splits(ink, w, a, b) < CLOSET_SPLITS:
+    """끊긴 자리가 붙박이장 문이면 그 뒤 벽, 아니면 None.
+    여러 짝(구분선 CLOSET_SPLITS 넘게)이거나, 두 짝이어도 옆벽에서 옆벽까지 칸 앞을 다 막은 문(문 두 짝 폭 안)이면 붙박이장"""
+    sides = (_side(w, a, walls), _side(w, b, walls))
+    pair = None not in sides and (b - a) * mm_per_px <= DOUBLE_MM and _two_leaf(ink, w, a, b)
+    if _splits(ink, w, a, b) < CLOSET_SPLITS and not pair:
         return None
     best = None
     for q in walls:
@@ -210,6 +234,39 @@ def closet_back(ink: np.ndarray, w: PxWall, a: float, b: float, walls: list[PxWa
             continue
         if min(q.b, b) - max(q.a, a) < 0.8 * (b - a):
             continue
+        if pair and not all(p.a - 2 <= min(q.pos, w.pos) and max(q.pos, w.pos) <= p.b + 2 for p in sides):
+            continue  # 옆벽이 뒤 벽까지 가야 닫힌 칸이다
         if best is None or d < abs(best.pos - w.pos):
             best = q
     return best
+
+
+def end_closets(ink: np.ndarray, walls: list[PxWall], mm_per_px: float, dark: np.ndarray) -> int:
+    """벽 없이 문 두 짝 기호만으로 앞을 막은 얕은 칸(복도·방 옆 수납장): 문 줄이 벽으로 잡히지 않아 빈 칸으로 남는다.
+    벽 끝에 닿은 옆벽 너머가 그런 칸이면 벽을 칸 건너편 벽까지 잇고 문 자리를 끊긴 자리(창 선 있음)로 남긴다. 이은 수를 돌려준다"""
+    lo, hi = DOOR_MM[0] / mm_per_px, DOUBLE_MM / mm_per_px
+    n = 0
+    for w in walls:
+        for end, d in (("a", -1), ("b", 1)):
+            near = next((p for p in walls if _crosses(p, w) and abs(p.pos - getattr(w, end)) <= max(p.thick, w.thick) / 2 + 2), None)
+            if near is None:
+                continue
+            ahead = [p for p in walls if _crosses(p, w) and lo <= (p.pos - near.pos) * d - (p.thick + near.thick) / 2 <= hi]
+            if not ahead:
+                continue
+            far = min(ahead, key=lambda p: (p.pos - near.pos) * d)
+            g0, g1 = sorted((near.pos + d * near.thick / 2, far.pos - d * far.thick / 2))
+            if any(q is not w and q.horiz == w.horiz and abs(q.pos - w.pos) <= (q.thick + w.thick) / 2 and q.a < g1 and q.b > g0
+                   for q in walls):
+                continue  # 그 자리에 이미 벽이 있다
+            open_ = np.flatnonzero(~solid_cols(dark if w.horiz else dark.T, w, g0, g1))  # 양 끝 벽 토막은 문 자리가 아니다
+            if len(open_) == 0:
+                continue
+            c0 = int(np.ceil(g0))
+            g0, g1 = max(g0, c0 + open_[0] - 0.5), min(g1, c0 + open_[-1] + 0.5)
+            if not _two_leaf(ink, w, g0, g1) or closet_back(ink, w, g0, g1, walls, mm_per_px) is None:
+                continue
+            setattr(w, end, far.pos)
+            w.gaps = sorted(w.gaps + [(g0, g1, True)])
+            n += 1
+    return n

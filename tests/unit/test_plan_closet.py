@@ -191,14 +191,14 @@ def test_two_door_closet_is_one_unit_filling_its_niche_with_the_front_at_the_doo
 
 
 def test_closets_back_to_back_each_keep_their_own_unit():
-    """집도면: 복도 쪽 수납장과 침실 쪽 수납장이 등을 맞대고 있다. 문 자리마다 제 뒤 칸의 수납장을 나눈다"""
-    walls = NICHE + [PlanWall(x1=3200, y1=1000, x2=3200, y2=3000, exterior=False), PlanWall(x1=3200, y1=1000, x2=4060, y2=1000, exterior=False),
-                     PlanWall(x1=3200, y1=3000, x2=4060, y2=3000, exterior=False)]
+    """집도면: 복도 쪽 수납장과 침실 쪽 수납장이 등을 맞대고 있다 (x=4060이 같이 쓰는 뒤 벽). 문 자리마다 제 뒤 칸의 수납장을 나눈다"""
+    walls = NICHE + [PlanWall(x1=3200, y1=1000, x2=3200, y2=3000, exterior=False), PlanWall(x1=4800, y1=1000, x2=4800, y2=3000, exterior=False),
+                     PlanWall(x1=3200, y1=1000, x2=4060, y2=1000, exterior=False), PlanWall(x1=3200, y1=3000, x2=4060, y2=3000, exterior=False)]
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True,
-                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=1150, width_mm=1700, closet=True, leaves=4),
-                                             PlanOpening(type="sliding_door", wall=7, offset_mm=150, width_mm=1700, closet=True, leaves=4)],
-                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=1150, x2=4900, y2=2850),
+                                   openings=[PlanOpening(type="sliding_door", wall=7, offset_mm=150, width_mm=1700, closet=True, leaves=4),
+                                             PlanOpening(type="sliding_door", wall=8, offset_mm=150, width_mm=1700, closet=True, leaves=4)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=1150, x2=4750, y2=2850),
                                             PlanSymbol(kind="closet", x1=3250, y1=1150, x2=4010, y2=2850)],
                                    spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
     units = [o for o in room.objects if o.category == "storage"]
-    assert sorted((round(u.position[0], 2), u.bbox_m.w) for u in units) == [(3.63, 0.85), (3.63, 0.85), (4.5, 0.85), (4.5, 0.85)]
+    assert sorted((round(u.position[0], 2), u.bbox_m.w) for u in units) == [(3.63, 0.85), (3.63, 0.85), (4.43, 0.85), (4.43, 0.85)]
