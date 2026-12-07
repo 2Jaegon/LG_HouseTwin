@@ -112,6 +112,8 @@ graphify cluster-only . --no-label
 
 확인: `graphify-out/GRAPH_REPORT.md`가 생기고 `graphify query "도면 읽기"`가 파일·줄을 돌려준다. `graphify-out/`은 커밋하지 않는다.
 
+Windows에서 Claude 데스크톱 앱(스토어 설치판) 세션으로 `pip install --user uv`나 `uv tool install`을 하면 앱 전용 폴더(`%LOCALAPPDATA%\Packages\Claude_…\LocalCache\Roaming`)에 깔린다. 그러면 VS Code나 일반 터미널에서는 `uv`가 없다고 나오고 graphify는 `uv trampoline failed to canonicalize script path`로 죽는다. `.mcp.json`의 `lg-builtin`도 `uv`를 못 찾아 연결이 끊긴다. 일반 터미널에서 한 번 더 깔면 된다: `python -m pip install --user uv` → `uv tool install graphifyy --force`.
+
 ## 6. claude-mem (세션 기억)
 
 ```powershell

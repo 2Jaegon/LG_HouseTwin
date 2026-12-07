@@ -51,6 +51,29 @@ def test_no_cors_header_when_unset(monkeypatch):
     importlib.reload(importlib.import_module("api.main"))
 
 
+def test_server_error_keeps_cors_header_and_says_why(monkeypatch):
+    """서버 안에서 예상 못 한 오류가 나도 허용 헤더가 붙은 500으로 답한다.
+    헤더가 빠지면 다른 주소의 웹(Pages)은 응답을 못 읽어 까닭 없이 'Failed to fetch'만 뜬다."""
+    origin = "https://lgbuiltin.pages.dev"
+    monkeypatch.setenv("CORS_ORIGINS", origin)
+    from api import main
+    main = importlib.reload(main)
+
+    @main.app.get("/api/_boom")
+    def _boom():
+        raise RuntimeError("secret detail")
+
+    routes = main.app.router.routes
+    routes.insert(0, routes.pop())  # 웹 정적 파일 mount보다 앞에
+    r = TestClient(main.app, raise_server_exceptions=False).get("/api/_boom", headers={"Origin": origin})
+    importlib.reload(main)
+    assert r.status_code == 500
+    assert r.headers["access-control-allow-origin"] == origin
+    assert r.headers["x-request-id"]
+    assert r.json()["detail"] == "서버에서 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요"
+    assert "secret detail" not in r.text  # 안쪽 오류 내용은 밖으로 내보내지 않는다
+
+
 def test_index_loads_config_before_app():
     html = (WEB / "index.html").read_text(encoding="utf-8")
     assert '<script src="config.js"></script>' in html

@@ -1,4 +1,5 @@
 // 공통: API 호출, 라벨, 알림
+import { NO_SERVER } from "./loadfail.js";
 export const $app = document.getElementById("app");
 export const cleanup = [];
 // 화면에는 놓을 수 없는 것만 알린다: 조건부(옆·뒤 여유 모름 등)는 적합으로 보인다 (판정 자체는 서버 값 그대로)
@@ -77,13 +78,15 @@ export async function api(path, opt = {}) {
   // 집을 바꾸는 요청은 그 집 링크를 가진 사람만 (서버 api/gate.py): 아는 링크 토큰을 같이 보낸다
   const share = path.match(/^\/api\/projects\/([^/?]+)\//);
   if (share && !headers["x-share-token"]) { const t = shareTokenFor(share[1]); if (t) headers["x-share-token"] = t; }
-  const r = await fetch(apiUrl(path), { ...opt, headers });
+  // 서버에 닿지 못하면(꺼짐·다시 켜는 중·응답에 허용 헤더 없음) 브라우저는 "Failed to fetch"만 준다: 우리말 안내로 바꾼다
+  const r = await fetch(apiUrl(path), { ...opt, headers }).catch((e) => { throw e?.name === "AbortError" ? e : new Error(NO_SERVER); });
   // 토큰이 만료됐거나 계정이 정지되면 로그아웃 상태로 돌린다
   if (r.status === 401 && tok && authToken() === tok) setAuth(null);
   if (r.status === 204) return null;
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const err = new Error(data.detail ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)) : r.statusText);
+    // 까닭 없는 서버 오류(프록시의 502 등)는 HTTP/2에서 statusText도 비어 있다: 빈 알림 대신 안내와 코드
+    const err = new Error(data.detail ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)) : r.status >= 500 ? `${NO_SERVER} (오류 ${r.status})` : r.statusText);
     err.status = r.status;
     throw err;
   }

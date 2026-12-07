@@ -1,5 +1,5 @@
 // 집(프로젝트)을 불러오지 못했을 때 보일 안내: 까닭(상태 코드 + 짧은 말)과 다시 시도할 만한지. 404(집 없음)는 remodel.js가 따로 다룬다.
-const NO_SERVER = "서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요";
+export const NO_SERVER = "서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요";
 const NO_ACCESS = "이 집을 볼 권한이 없어요. 받은 링크 전체(…?t=…)로 다시 열어 주세요";
 
 export function loadFailInfo(err) {
