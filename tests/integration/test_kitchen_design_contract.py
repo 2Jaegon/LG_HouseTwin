@@ -171,3 +171,31 @@ def test_wall_preparation_role_is_preserved_in_movement_review(kitchen):
     result=request(c,pid,scope="kitchen",wall_id="w1",skus=[FRIDGE,DW,COOK])
     candidate=next(x for x in result["candidates"] if x["layout"] in ("straight","l","u","galley"))
     assert any("prep" in r["label"] for r in candidate["assessment"]["movement"]["work_routes"])
+
+
+def test_seating_has_real_rear_worktop_parts_and_preserves_appliance_bodies(kitchen):
+    c,service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],island_functions=["storage"],island_seating=2)
+    candidate=next(x for x in result["candidates"] if x["layout"]=="island")
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+    assert preview["ok"],preview
+    island=[x for x in preview["scene_state"]["placements"] if x.get("island") and x.get("cab")]
+    assert island and all(x["cab"].get("worktop_extension_parts") for x in island)
+    for x in island:
+        box=x["cab"]["worktop_extension_parts"][0]["box"]
+        assert box[5]-box[2]==300
+        assert box[5]==-x["size_m"][2]*500
+
+
+def test_removing_conditions_token_cannot_bypass_confirmed_hood_failure(kitchen):
+    c,_service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK])
+    candidate=next(x for x in result["candidates"] if x["spec"].get("island_function")=="cooktop")
+    c.patch(f"/api/projects/{pid}/assembly/context",json={"site_checks":{"exhaust_exit":{"state":"bad","origin":"reported"}}})
+    candidate["spec"].pop("conditions_revision")
+    for route in ("preview","apply"):
+        out=c.post(f"/api/projects/{pid}/assembly/candidates/{route}",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+        assert out["ok"] is False
+        assert any(i["code"] in ("blocked","installation_blocked") for i in out["issues"])
