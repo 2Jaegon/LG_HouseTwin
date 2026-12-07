@@ -18,7 +18,7 @@ from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims,
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
 from worker.plan_fixtures import bath_fixtures, yaw_with_back
-from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label
+from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label, interior_doors
 from worker.rooms import find_rooms
 from worker.tidy import tidy_openings
 
@@ -236,7 +236,7 @@ def room_from_plan(plan: PlanRead) -> Room:
         kind = "opening" if o.closet else "door" if o.type == "door" else "window"
         dims = CLOSET_FRONT if o.closet else {"door": DOOR, "sliding_door": SLIDING, "balcony_window": BALCONY}.get(o.type, WINDOW)
         count[kind] = count.get(kind, 0) + 1
-        swing = {"hinge": o.hinge, "swing": o.swing} if kind == "door" and o.hinge and o.swing else {}
+        swing = {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v} if kind == "door" else {}
         prefix = {"door": "d", "window": "win", "opening": "op"}[kind]
         if kind == "opening" and (o.leaves or 0) >= 2:
             leaves[f"{prefix}{count[kind]}"] = o.leaves
@@ -265,8 +265,8 @@ def room_from_plan(plan: PlanRead) -> Room:
     # 계단·엘리베이터·현관 밖 로비는 공용부라 고객 집 3D에 넣지 않는다
     split = room
     room = entry_label(drop_shared(room))
-    # 발코니 바깥은 난간 높이로 (창 줄 띠 칸은 발코니에 합친다)
-    room = balcony_edges(room, split.walls)
+    # 발코니 바깥은 난간 높이로 (창 줄 띠 칸은 발코니에 합친다), 발코니 아닌 실내 칸 사이 창 기호는 두 짝 문으로
+    room = interior_doors(balcony_edges(room, split.walls))
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
     left = {w.wall_id for w in room.walls}
     room = rejoin(room, [p for w in split.walls if w.wall_id not in left for p in (w.start, w.end)])

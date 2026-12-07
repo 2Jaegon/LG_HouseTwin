@@ -98,7 +98,7 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
                       "color": colors.get(o.type, colors["opening"]),
-                      **({"extras": {"hinge": o.hinge, "swing": o.swing}} if o.hinge and o.swing else {})})
+                      **({"extras": {k: v for k, v in (("hinge", o.hinge), ("swing", o.swing)) if v}} if o.hinge else {})})
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],

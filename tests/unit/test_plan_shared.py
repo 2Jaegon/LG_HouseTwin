@@ -92,3 +92,25 @@ def test_balcony_end_wall_stays_full_height_and_only_the_front_is_a_railing():
     ends = [h for (a, b), h in height.items() if a[0] == b[0] and max(a[1], b[1]) <= top + 1.2]
     assert front and all(h < 1.5 for h in front)
     assert len(ends) == 2 and all(h > 2.0 for h in ends)
+
+
+def test_unnamed_niche_behind_solid_wall_next_to_stairs_stays_in_home():
+    """계단실과 맞닿아 있어도 그 사이가 문 없는 막힌 벽이면 공용 로비가 아니라 집 안 수납칸(현관 신발장 등)이다"""
+    # 집(거실+현관 0~5m, y 0~4m) 오른쪽에 이름 없는 신발장 칸(5~6m, y 0~2m, 현관 쪽 문 열림)과 계단실(6~9m, y 0~4m, 신발장과는 막힌 벽)
+    lines = [
+        ((0, 0), (5000, 0)), ((5000, 0), (6000, 0)), ((6000, 0), (9000, 0)),
+        ((0, 0), (0, 4000)), ((0, 4000), (6000, 4000)), ((6000, 4000), (9000, 4000)),
+        ((9000, 0), (9000, 4000)), ((6000, 0), (6000, 2000)), ((6000, 2000), (6000, 4000)),
+        ((5000, 0), (5000, 2000)), ((5000, 2000), (6000, 2000)),
+    ]
+    openings = [
+        PlanOpening(type="door", wall=9, offset_mm=300, width_mm=900),   # 집 ↔ 이름 없는 신발장 칸
+        PlanOpening(type="door", wall=8, offset_mm=500, width_mm=1000),  # 집 ↔ 계단실(현관문)
+    ]
+    spaces = [PlanSpace(names=["현관"], x_mm=2500, y_mm=2000), PlanSpace(names=["계단실"], x_mm=7500, y_mm=2000)]
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", exact=True,
+                                   walls=[PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1]) for a, b in lines],
+                                   openings=openings, spaces=spaces))
+    # 계단실(6~9m)만 빠지고 신발장 칸(5~6m, y 0~2m)의 위벽·오른쪽벽은 남아야 한다
+    top_niche = [w for w in room.walls if w.start[1] == w.end[1] == 0.0 and max(w.start[0], w.end[0]) == 6.0 and min(w.start[0], w.end[0]) == 5.0]
+    assert len(top_niche) == 1

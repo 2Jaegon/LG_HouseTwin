@@ -144,3 +144,33 @@ def test_double_door_stays_one_opening_hinged_at_both_ends_with_its_full_width()
                  openings=[PlanOpening(type="door", wall=0, offset_mm=1000, width_mm=1600, hinge="both", swing="left")])
     room = room_from_plan(p)
     assert [(o.offset_m, o.width_m, o.hinge, o.swing) for o in room.openings] == [(1.0, 1.6, "both", "left")]
+
+
+def test_thin_interior_wall_two_pane_gap_becomes_two_leaf_door_not_window():
+    """집 안 얇은 내벽에 두 짝 선으로 그린 문(수납칸·팬트리 미닫이/접이문)은 창턱 0.9m 창문이 아니라 두 짝 문으로 만든다"""
+    from PIL import ImageDraw
+
+    img = Image.new("RGB", (400, 300), "white")
+    d = ImageDraw.Draw(img)
+    # 두꺼운 바깥벽(8 px): (40,40)-(360,240), 위·아래 치수선(10,000 mm, 6,000 mm)
+    for box in ([36, 36, 364, 44], [36, 236, 364, 244], [36, 36, 44, 244], [356, 36, 364, 244]):
+        d.rectangle(box, fill="black")
+    # 얇은 내벽(4 px): y=140, 가운데 x=180..213(약 1,030 mm) 끊기고 가는 가로선 두 줄 + 가운데 세로 구분선 1개
+    d.rectangle([40, 138, 180, 142], fill="black")
+    d.rectangle([213, 138, 360, 142], fill="black")
+    d.line([(180, 139), (213, 139)], fill=(90, 90, 90))
+    d.line([(180, 141), (213, 141)], fill=(90, 90, 90))
+    d.line([(196, 138), (196, 142)], fill=(50, 50, 50))
+    # 치수선 (위 y=16: x=40..360 -> 10000mm, 왼쪽 x=16: y=40..240 -> 6250mm)
+    d.line([(40, 16), (360, 16)], fill=(60, 60, 60))
+    for tx in (40, 360):
+        d.line([(tx, 11), (tx, 21)], fill=(60, 60, 60))
+    d.line([(16, 40), (16, 240)], fill=(60, 60, 60))
+    for ty in (40, 240):
+        d.line([(11, ty), (21, ty)], fill=(60, 60, 60))
+
+    res = vectorize(img, {"top": [[10000]], "left": [[6250]]})
+    assert res is not None
+    room = room_from_plan(res.plan)
+    op, = room.openings
+    assert op.type == "door" and op.sill_m == 0.0 and op.hinge == "both"

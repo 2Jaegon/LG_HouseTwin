@@ -6,6 +6,7 @@ AI는 칸마다 무엇이 적혔는지만 읽는다(core/plan_read.py). 칸 모�
 from __future__ import annotations
 
 import math
+import re
 
 from core.models import Room, RoomLabel, Wall
 
@@ -77,8 +78,11 @@ def drop_shared(room: Room) -> Room:
         if c is not None:
             named.setdefault(c["room_id"], []).append(l.text)
     shared = {rid for rid, ns in named.items() if all(_shared(n) for n in ns)}
-    touching: dict[str, set[str]] = {}  # 칸 → 벽을 사이에 둔 옆 칸들
-    for s in sides.values():
+    opened = {o.wall_id for o in room.openings if o.wall_id}
+    touching: dict[str, set[str]] = {}  # 문·트인 곳으로 통하는 옆 칸들 (막힌 벽 너머 집 안 신발장·수납칸은 번지지 않게)
+    for wid, s in sides.items():
+        if wid not in opened:
+            continue
         left, right = {r for *_, r in s.get("left", [])}, {r for *_, r in s.get("right", [])}
         for a in left:
             touching.setdefault(a, set()).update(right)
@@ -202,6 +206,33 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": PARAPET_M})}) if w.wall_id in low else w
              for w in room.walls]
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
+
+
+def interior_doors(room: Room) -> Room:
+    """양쪽 다 발코니가 아닌 집 안 칸인 벽에 난 '창'(가는 두 줄 기호)은 실내 미닫이·두짝문이다 (집도면 복도 아래 수납칸 등)."""
+    rooms, sides = find_rooms(room.walls)
+    if len(rooms) < 2:
+        return room
+    balc = _balconies(_names_by_cell(room, rooms))
+    # 방 이름이 없는 도면에서도 바깥 발코니 통창(sill 0.1m)이 달린 칸은 발코니로 본다
+    for o in room.openings:
+        if o.type == "window" and abs(o.sill_m - 0.1) < 1e-3:
+            l, r = _seen(sides, o.wall_id)
+            balc |= (l | r)
+    dn = max((int(m.group(1)) for o in room.openings if (m := re.match(r"^d(\d+)$", o.opening_id))), default=0)
+    ops = []
+    changed = False
+    for o in room.openings:
+        if o.type == "window":
+            l, r = _seen(sides, o.wall_id)
+            if l and r and not ((l | r) & balc):
+                dn += 1
+                oid = f"d{dn}" if o.opening_id.startswith("win") else o.opening_id
+                ops.append(o.model_copy(update={"opening_id": oid, "type": "door", "sill_m": 0.0, "height_m": 2.1, "hinge": o.hinge or "both"}))
+                changed = True
+                continue
+        ops.append(o)
+    return room.model_copy(update={"openings": ops}) if changed else room
 
 
 END_RATIO = 1.2     # 발코니 긴 변이 짧은 변의 이만큼은 돼야 앞·옆을 가린다
