@@ -148,3 +148,41 @@ def door_front_check(product, rule, context):
     if context.get("front_checked") is True and isinstance(raw, list) and len(known) == len(items):
         return {**out, "status": "ok", "detail": f"공식 문 앞 확보량 {requirement['mm']:g} mm 안에 장애물이 없어요. 사람 통행은 별도로 확인해요"}
     return out
+
+
+def wall_solid_obstacles(room, hidden_walls=(), hidden_openings=()) -> list[dict]:
+    """벽의 실제 s/y 구간에서 문·창·열린 개구부를 뺀 solid만 반환한다. 단위 m."""
+    out, hidden, gone = [], set(hidden_walls), set(hidden_openings)
+    for wall in _get(room, "walls") or []:
+        wid = _get(wall, "wall_id")
+        if wid in hidden:
+            continue
+        a, b = _get(wall, "start"), _get(wall, "end")
+        length = math.dist(a, b)
+        height = _get(_get(wall, "measured"), "height_m") or _get(_get(wall, "scanned"), "height_m")
+        if length <= 1e-9 or not _num(height) or height <= 0:
+            out.append({"id": wid, "label": "벽 치수 확인 필요"})
+            continue
+        thickness = _get(wall, "thickness_m") or .1  # 기존 Room 렌더의 벽 두께 기본값과 동일
+        u = ((b[0]-a[0])/length, (b[1]-a[1])/length)
+        normal = (-u[1], u[0])
+        holes, ss, yy = [], {0., length}, {0., height}
+        for opening in _get(room, "openings") or []:
+            if _get(opening, "wall_id") != wid or _get(opening, "opening_id") in gone:
+                continue
+            s0 = max(0., _get(opening, "offset_m"))
+            s1 = min(length, _get(opening, "offset_m")+_get(opening, "width_m"))
+            y0 = max(0., _get(opening, "sill_m") or 0.)
+            y1 = min(height, y0+_get(opening, "height_m"))
+            if s1 > s0 and y1 > y0:
+                holes.append((s0, s1, y0, y1)); ss.update((s0, s1)); yy.update((y0, y1))
+        ss, yy = sorted(ss), sorted(yy)
+        for s0, s1 in zip(ss, ss[1:]):
+            for y0, y1 in zip(yy, yy[1:]):
+                s, y = (s0+s1)/2, (y0+y1)/2
+                if any(lo <= s <= hi and low <= y <= high for lo, hi, low, high in holes):
+                    continue
+                poly = [[a[i]+u[i]*s+normal[i]*off for i in (0, 1)] for s, off in (
+                    (s0, -thickness/2), (s1, -thickness/2), (s1, thickness/2), (s0, thickness/2))]
+                out.append({"id": wid, "label": "벽", "poly": poly, "y0": y0, "y1": y1})
+    return out

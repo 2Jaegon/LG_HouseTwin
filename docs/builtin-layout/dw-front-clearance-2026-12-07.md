@@ -41,6 +41,12 @@ obstacles는 실제 placement 형식 또는 `{id,label,poly:[[x,z],...],y0,y1}`�
 전면은 `(cos(yaw),sin(yaw))`, 폭 축은 `(sin(yaw),-cos(yaw))`다. 장애물 다각형을 실제 제품 폭의 전면 strip으로 잘라 가장 가까운 거리를 구한다.
 중심점이나 회전 상자의 AABB만 비교하지 않는다. geometry가 빠진 장애물이 있으면 front_checked=False로 남긴다.
 
+`CabinetMixin._cab_front_context`는 현재 scene의 배치에 `core.kitchen_area.foot`을 적용하고,
+자기 장·자기 가전만 제외한다. 다른 장에 끼워진 가전도 장애물로 남긴다.
+Room 벽은 실제 문·창 개구부의 s/y 구간을 차감한 solid로 전달하고 숨긴 벽·스캔은 제외한다.
+RoomObject의 yaw는 폭 축 방향이므로 기존 `pose.rect`를 사용한다. 이를 가전의 전면 yaw로 해석하면 90도 어긋난다.
+이 계산에 Room이 없거나 벽 높이를 확인할 수 없으면 전면 검사를 확정하지 않는다.
+
 legacy `cabinet_fit.judge`에는 기존 neighbours 값과 context를 합쳐 전달한다.
 공식590mm보다 작은 알려진 전면 거리는 다른 미확인 항목이 있어도 blocked/no_fit다.
 장면 문맥 또는 공식 출처가 없으면 check이며, 폭·높이·깊이만 맞는다는 이유로 전면까지 적합 처리하지 않는다.
@@ -54,5 +60,13 @@ ROOT 동선 입력은 `{placement,projection_m,source,confirmed}`다. projection
 - 추가 RED `e91fa3f`: 공식 출처 종류·잘못된 규칙 형식·불완전 장애물 높이에서4실패/1통과를 확인했다.
 - 단위 GREEN: 신규25개+기존 cabinet_fit14개,39 passed. 새 door_clearance113 statements,100% line coverage.
 - 관련 기존 cabinet/bay/envelope/kitchen_install까지 확장한 단위6파일은138 passed in4.32s였다.
-- 실제 API의 core 호출 연결은 ROOT 소유의 service_cabinet에서 수행한다. API 회귀는 그 연결을 통합한 후 실행한다.
+- 추가 RED `5f7df92`: 실제 벽 개구부·스캔·다른 hosted 가전 수집 테스트 6개 실패를 확인했다.
+- core hook을 연결한 단위 45개는 모두 통과했고, 새 helper 147 statements의 line coverage는 98%였다.
+- 실제 API + 기존 cabinet/bay API 19개가 통과했다. 전면 100mm 장애물은 blocked이며 장 회전 후 재판정한다.
+  같은 DUE5BGL2E 한 대와 본체 치수 598×815×567mm 및 host-child yaw 동기화를 확인했다.
+- core 연결 뒤 cabinet/bay/envelope, cooktop/kitchen_install, 주방 설계 계약·설치 adapter·가구 Room API를 묶어
+  214 passed in 130.14s를 확인했다. 이 실행에서도 새 helper의 line coverage는 98%였다.
+- `py_compile`, `git diff --check`, Graphify code-only extract와 no-label cluster 갱신을 완료했다.
+  환경 파일은 읽거나 수정하지 않았으며 그래프 산출물은 커밋하지 않는다. 전체 통합 회귀는 ROOT에서 이어서 수행한다.
+- service_cabinet 소유권을 명시적으로 재배정받아 legacy `_cab_judge` 호출과 scene 수집을 함께 연결했다.
 - 실제 키는 테스트 runner에서 빈 값으로 시작한다. 환경 파일·가전 치수·모델 수량·renderer·yaw 생산 코드는 변경하지 않았다.
