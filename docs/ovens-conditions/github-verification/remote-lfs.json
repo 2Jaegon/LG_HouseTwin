@@ -1,0 +1,349 @@
+{
+  "passed": true,
+  "date": "2026-12-07",
+  "remote": "https://github.com/2Jaegon/LG_HouseTwin.git",
+  "verified_commit": "23ec62ec4fd3948e338964ed5982c47403ab3dce",
+  "method": "Git LFS fetch into separate lfs.storage, followed by SHA-256 and byte-size verification",
+  "model_files_verified": 66,
+  "asset_counts": {
+    "glb": 22,
+    "blend": 22,
+    "f3d": 11,
+    "step": 11
+  },
+  "models": 22,
+  "actual_site_approval": false,
+  "appearance_revalidation": false,
+  "records": [
+    {
+      "path": "models/lg/ovens/MZO38EBT/source/MZO38EBT.blend",
+      "sha256": "7b41f83d46701cd9765c1b8a9157714659b1f58d931277ee0d64b62ed9533b6b",
+      "bytes": 530099
+    },
+    {
+      "path": "models/lg/ovens/MZO38EBT/web/MZO38EBT.glb",
+      "sha256": "13c6182fb576862e581d13da1700426e84804cbfac6a1097b3f3cf561303db7b",
+      "bytes": 8577712
+    },
+    {
+      "path": "models/lg/ovens/MZL94HBT/source/MZL94HBT.blend",
+      "sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977",
+      "bytes": 524613
+    },
+    {
+      "path": "models/lg/ovens/MZL94HBT/web/MZL94HBT.glb",
+      "sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+      "bytes": 8412688
+    },
+    {
+      "path": "models/lg/ovens/MZ941CLCATD/source/MZ941CLCATD.blend",
+      "sha256": "e1180a93de7b111ed9871df51a1813d31b1793f03c331ef506430448b8a2a7c3",
+      "bytes": 449149
+    },
+    {
+      "path": "models/lg/ovens/MZ941CLCATD/web/MZ941CLCATD.glb",
+      "sha256": "1b090b908e13387f5e28cb8aea3e62a6b79fa1994c6463d3624bc6bbdf15ff65",
+      "bytes": 5550996
+    },
+    {
+      "path": "models/lg/ovens/MZ941CLCAT/source/MZ941CLCAT.blend",
+      "sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00",
+      "bytes": 363073
+    },
+    {
+      "path": "models/lg/ovens/MZ941CLCAT/web/MZ941CLCAT.glb",
+      "sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+      "bytes": 4481184
+    },
+    {
+      "path": "models/lg/ovens/MZ385EBTAD/source/MZ385EBTAD.blend",
+      "sha256": "b0313489de1c5b8439d7f78e44fbb0fc5e7f31c7991d737bdc01558e3731575a",
+      "bytes": 418481
+    },
+    {
+      "path": "models/lg/ovens/MZ385EBTAD/web/MZ385EBTAD.glb",
+      "sha256": "53211ba5f863f4c788e8e94bc7e5b63601690427a5c355b2cbd1c65491486106",
+      "bytes": 5548356
+    },
+    {
+      "path": "models/lg/ovens/MZ385EBTA/source/MZ385EBTA.blend",
+      "sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+      "bytes": 363357
+    },
+    {
+      "path": "models/lg/ovens/MZ385EBTA/web/MZ385EBTA.glb",
+      "sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+      "bytes": 4618176
+    },
+    {
+      "path": "models/lg/ovens/MZ385EBT1/source/MZ385EBT1.blend",
+      "sha256": "6a717dc2a4af309d7da54475ada8e9d010cf6996b20c87ecb986bb7bef8c31f3",
+      "bytes": 362906
+    },
+    {
+      "path": "models/lg/ovens/MZ385EBT1/web/MZ385EBT1.glb",
+      "sha256": "da15f6ece821dded1a2a066d7921b85a330a5044e8a801d0d1ff46f7fe2882d7",
+      "bytes": 4617804
+    },
+    {
+      "path": "models/lg/ovens/MZ3217BGS/source/MZ3217BGS.blend",
+      "sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa",
+      "bytes": 300378
+    },
+    {
+      "path": "models/lg/ovens/MZ3217BGS/web/MZ3217BGS.glb",
+      "sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+      "bytes": 4009080
+    },
+    {
+      "path": "models/lg/ovens/MLJ39WW/source/MLJ39WW.blend",
+      "sha256": "aa2bb95aa9134caf7f42291338796072b797488a325b4f1505a3036591603374",
+      "bytes": 409577
+    },
+    {
+      "path": "models/lg/ovens/MLJ39WW/web/MLJ39WW.glb",
+      "sha256": "7308431a4707b273e6848943fe26ce0c8cbb49bbe9aa5b56ddee495e3ec58db3",
+      "bytes": 5230696
+    },
+    {
+      "path": "models/lg/ovens/MLJ39PR/source/MLJ39PR.blend",
+      "sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38",
+      "bytes": 362949
+    },
+    {
+      "path": "models/lg/ovens/MLJ39PR/web/MLJ39PR.glb",
+      "sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+      "bytes": 5186108
+    },
+    {
+      "path": "models/lg/ovens/MLJ39KR/source/MLJ39KR.blend",
+      "sha256": "4c273b083835a53227d656d6337dc8572451e2f52ce46160f7ee814de14f286d",
+      "bytes": 363123
+    },
+    {
+      "path": "models/lg/ovens/MLJ39KR/web/MLJ39KR.glb",
+      "sha256": "81022c0d5e902b763977f52a3b6eb52ceccb026aa75fb19d1ab239424b55b7bf",
+      "bytes": 5185800
+    },
+    {
+      "path": "models/lg/ovens/MLJ39HW/source/MLJ39HW.blend",
+      "sha256": "b6db850643b200bba02b4df50e214e3cd941228e0859328bd58b0ce2f815ee0d",
+      "bytes": 361130
+    },
+    {
+      "path": "models/lg/ovens/MLJ39HW/web/MLJ39HW.glb",
+      "sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+      "bytes": 5186260
+    },
+    {
+      "path": "models/lg/ovens/MLJ39EWO/source/MLJ39EWO.blend",
+      "sha256": "3c002f7da765236f38d42cdf8a2e3e372229af767cc9fdf65c6b22122cb45cf6",
+      "bytes": 415796
+    },
+    {
+      "path": "models/lg/ovens/MLJ39EWO/web/MLJ39EWO.glb",
+      "sha256": "19232c56d96fb841a4e494e2655c4c4b7c8e70c8399cc8d9bed400ef2931c59b",
+      "bytes": 5235252
+    },
+    {
+      "path": "models/lg/ovens/MLJ39EW/source/MLJ39EW.blend",
+      "sha256": "0d12ad7218e5b3d5ea60168eedb042894a8a6acb861be4e269de758a1472e126",
+      "bytes": 429937
+    },
+    {
+      "path": "models/lg/ovens/MLJ39EW/web/MLJ39EW.glb",
+      "sha256": "f535809d29ef2a0a6a5c5307c9ac437f06b53486f598d9d2c34b9a32204db0e6",
+      "bytes": 5249052
+    },
+    {
+      "path": "models/lg/ovens/MLJ39ER/source/MLJ39ER.blend",
+      "sha256": "f300afc9ac5b4bfffb9bac9260eac7969124a6341c5323dcaffb079572a01f24",
+      "bytes": 363487
+    },
+    {
+      "path": "models/lg/ovens/MLJ39ER/web/MLJ39ER.glb",
+      "sha256": "9837379aa8eb7907c140589635657ed302ac8adcc2df2b17c49a6a4e57174537",
+      "bytes": 5185560
+    },
+    {
+      "path": "models/lg/ovens/MLJ32PWSO/source/MLJ32PWSO.blend",
+      "sha256": "7de04f17e6b3af073eeeb37c4921f1465b1cf78656604dedd0e2b00c579a7f5c",
+      "bytes": 375710
+    },
+    {
+      "path": "models/lg/ovens/MLJ32PWSO/web/MLJ32PWSO.glb",
+      "sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+      "bytes": 5306516
+    },
+    {
+      "path": "models/lg/ovens/MLJ32MRS/source/MLJ32MRS.blend",
+      "sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976",
+      "bytes": 390796
+    },
+    {
+      "path": "models/lg/ovens/MLJ32MRS/web/MLJ32MRS.glb",
+      "sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+      "bytes": 5319524
+    },
+    {
+      "path": "models/lg/ovens/MLJ32HWS/source/MLJ32HWS.blend",
+      "sha256": "c680f5b0930f51bd541d999c38dd0abfe3b1e426c10db6fbc0939e0fe45de737",
+      "bytes": 373512
+    },
+    {
+      "path": "models/lg/ovens/MLJ32HWS/web/MLJ32HWS.glb",
+      "sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+      "bytes": 5304312
+    },
+    {
+      "path": "models/lg/ovens/MLJ32HRS/source/MLJ32HRS.blend",
+      "sha256": "5362c8c6ee893632c1740e022d34242a471d93851fabde1b3d93af50f4b7ff62",
+      "bytes": 383549
+    },
+    {
+      "path": "models/lg/ovens/MLJ32HRS/web/MLJ32HRS.glb",
+      "sha256": "c43f15d6237a68626b5272c1d8df7b3f0fbda45cf28243c25c292bdc2124189e",
+      "bytes": 5313120
+    },
+    {
+      "path": "models/lg/ovens/MLJ32EWSO/source/MLJ32EWSO.blend",
+      "sha256": "98d074f876f2605be524de0e920d78093948ba322c00be40e3f8ff083efc3775",
+      "bytes": 374968
+    },
+    {
+      "path": "models/lg/ovens/MLJ32EWSO/web/MLJ32EWSO.glb",
+      "sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+      "bytes": 5306820
+    },
+    {
+      "path": "models/lg/ovens/MLJ32ERS/source/MLJ32ERS.blend",
+      "sha256": "a9e91b659520c0a831ee93b5a54a817734558e43e5eb18cf8d5e4c7fb322301c",
+      "bytes": 375471
+    },
+    {
+      "path": "models/lg/ovens/MLJ32ERS/web/MLJ32ERS.glb",
+      "sha256": "027880ca638060baf9833b9191fa82c26aab54bd2e51a111a5d468f9c01e10a0",
+      "bytes": 5305220
+    },
+    {
+      "path": "models/lg/ovens/ML39BW/source/ML39BW.blend",
+      "sha256": "926ac5b025d2fbfc9857d74594bcf33220385d0afe2fc4ad3452dcdf25508eb9",
+      "bytes": 379986
+    },
+    {
+      "path": "models/lg/ovens/ML39BW/web/ML39BW.glb",
+      "sha256": "b645e91bbef367737e6d190f28911c11cf3c22c5e788ad397c0daa27cdffffe5",
+      "bytes": 5201884
+    },
+    {
+      "path": "models/lg/ovens/groups/OV11/source/OV11.f3d",
+      "sha256": "ff08c7d4a0ca3749baa4ec7b55c1cdd82c207f27435bb04685f216c8da33616a",
+      "bytes": 270638
+    },
+    {
+      "path": "models/lg/ovens/groups/OV11/source/OV11.step",
+      "sha256": "f143c0a717920d4ae93e238cef91b3b7c46744d7c3ebd26231e3783e5b635731",
+      "bytes": 250058
+    },
+    {
+      "path": "models/lg/ovens/groups/OV10/source/OV10.f3d",
+      "sha256": "3cfb015336a3bdf3ce58b630a12f02cf708cada2ee2cb79bd4e2e32e01d456fe",
+      "bytes": 271140
+    },
+    {
+      "path": "models/lg/ovens/groups/OV10/source/OV10.step",
+      "sha256": "6e2e4495f34665f8d0d24035a504ef7e158e6ee16b74b161bfea0fb5c35cbeed",
+      "bytes": 250058
+    },
+    {
+      "path": "models/lg/ovens/groups/OV09/source/OV09.f3d",
+      "sha256": "6a6345e885fecc2470be38d0326f405d1fa8375b5651e8f3e72f63f4258ec20c",
+      "bytes": 226222
+    },
+    {
+      "path": "models/lg/ovens/groups/OV09/source/OV09.step",
+      "sha256": "0f2f6bbad2e209b4277ee24cc9477bb4eb16242c9ad1473ddfc61f7fbf8b33cb",
+      "bytes": 155380
+    },
+    {
+      "path": "models/lg/ovens/groups/OV08/source/OV08.f3d",
+      "sha256": "945b2f2ed334f06af3593f6372db193b8893832888e819116b754f5e6743b1dc",
+      "bytes": 242313
+    },
+    {
+      "path": "models/lg/ovens/groups/OV08/source/OV08.step",
+      "sha256": "ac19f8a7dbd098312b8248b7e3f0dac6127baaed741ec8946948503a4d9b04f9",
+      "bytes": 174022
+    },
+    {
+      "path": "models/lg/ovens/groups/OV07/source/OV07.f3d",
+      "sha256": "f96fcbf28bafa5650cca47ac7d72b848bb06d3cb5d77d49bf0a362b786ede8d5",
+      "bytes": 242359
+    },
+    {
+      "path": "models/lg/ovens/groups/OV07/source/OV07.step",
+      "sha256": "1e6d21b96fdd7ec84dabfbdddceca38f2a390212ddf7d0775101bbf13348f716",
+      "bytes": 174022
+    },
+    {
+      "path": "models/lg/ovens/groups/OV06/source/OV06.f3d",
+      "sha256": "d65437edc0c55cc117385399159587d539a8aee8e650e32f17b2ebdef39d8d01",
+      "bytes": 232665
+    },
+    {
+      "path": "models/lg/ovens/groups/OV06/source/OV06.step",
+      "sha256": "558707a09ccaa35258e84c3aa6711ab95572d4b2f7344b9fe248e71b892a2fbf",
+      "bytes": 173808
+    },
+    {
+      "path": "models/lg/ovens/groups/OV05/source/OV05.f3d",
+      "sha256": "be7e3c4d805da0c5340ccf0aeb37078c3ec9edaff894bdcc43bbb5e134f5b8db",
+      "bytes": 232656
+    },
+    {
+      "path": "models/lg/ovens/groups/OV05/source/OV05.step",
+      "sha256": "1d3d69ce723ee3a3f0620240fff9e17f94f7344bb93dc23e44405de803a5fe57",
+      "bytes": 173808
+    },
+    {
+      "path": "models/lg/ovens/groups/OV04/source/OV04.f3d",
+      "sha256": "dc58e5b41d6d44b8170fd8998579486fb4e34c8cc287aea3211f0422876f7a59",
+      "bytes": 217846
+    },
+    {
+      "path": "models/lg/ovens/groups/OV04/source/OV04.step",
+      "sha256": "a35ea2b450088abb9db821d9005495f476de3e0d75dafcfff10930529b869b5c",
+      "bytes": 167037
+    },
+    {
+      "path": "models/lg/ovens/groups/OV03/source/OV03.f3d",
+      "sha256": "82c7643d938cdf8e0c55227d5e76b4fb2ee9f36e1416303928ee62e65bcf3426",
+      "bytes": 217319
+    },
+    {
+      "path": "models/lg/ovens/groups/OV03/source/OV03.step",
+      "sha256": "55dba714b84abceeea67eccfd931d6fc016f21cb01ae30d4263c1684dc47fef0",
+      "bytes": 167037
+    },
+    {
+      "path": "models/lg/ovens/groups/OV02/source/OV02.f3d",
+      "sha256": "6935aa0cb715ff8a67dcf71b8078bb76c14a08159b55c53ab5840d5835175398",
+      "bytes": 217890
+    },
+    {
+      "path": "models/lg/ovens/groups/OV02/source/OV02.step",
+      "sha256": "355dfc366f19ae7eeeaf5573c0af1b95d4d82a8a2400296001d0d70c94a24e0b",
+      "bytes": 167150
+    },
+    {
+      "path": "models/lg/ovens/groups/OV01/source/OV01.f3d",
+      "sha256": "72666653c5ec929913d21904e40b1f650f5051294e4671c7a949dee48fc3c351",
+      "bytes": 216714
+    },
+    {
+      "path": "models/lg/ovens/groups/OV01/source/OV01.step",
+      "sha256": "4336222698983b25e2820ea52396bd83be5416c666b6355c71656346436f98c1",
+      "bytes": 167153
+    }
+  ]
+}

@@ -28,5 +28,8 @@
   "concurrent_upstream_preserved": {
     "commit": "5b7fae293d4162f8acba653a2336910ddf1fc509",
     "scope": "laundry R5 and dishwasher models, code and remote verification"
-  }
+  },
+  "published_snapshot_commit": "23ec62ec4fd3948e338964ed5982c47403ab3dce",
+  "remote_model_files_download_verified": 66,
+  "remote_verification": "github-verification/remote-lfs.json"
 }
