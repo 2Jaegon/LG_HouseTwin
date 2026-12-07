@@ -69,6 +69,21 @@ export function moduleFrom(preset, over = {}) {
 
 // ---------- 정면도 ----------
 const WALL_GAP = 5; // 장 등과 벽 면 사이 (서버 runs.WALL_GAP_MM)
+/** 공통 천장 마감 부재를 정면도로 투영한다. 통풍을 위한 부재 사이 빈 공간을 보존한다. */
+export function ceilingFinishSvg(m, color, bodyTop, ceiling) {
+  if (m.ceiling_finish) {
+    return (m.ceiling_finish.parts || []).map(p => {
+      const b=p.box;
+      if (!Array.isArray(b) || b.length !== 6 || !b.every(Number.isFinite) || b[3] <= b[0] || b[4] <= b[1]) return "";
+      const x=m.s0+(m.s1-m.s0)/2+b[0], y=-(m.y0+b[4]), w=b[3]-b[0], h=b[4]-b[1];
+      const attrs=`x="${x}" y="${y}" width="${w}" height="${h}"`;
+      return m.ceiling_finish.ceiling?.confirmed === false ? `<rect class="el-fill-wait" ${attrs}/>`
+        : `<rect class="el-fill" ${attrs} style="fill:${esc(color)}"/><rect class="el-fill-hatch" ${attrs}/>`;
+    }).join("");
+  }
+  return m.top_fill_mm > 0 ? `<rect class="el-fill" x="${m.s0}" y="${-bodyTop-m.top_fill_mm}" width="${m.s1-m.s0}" height="${m.top_fill_mm}" style="fill:${esc(color)}"/><rect class="el-fill-hatch" x="${m.s0}" y="${-bodyTop-m.top_fill_mm}" width="${m.s1-m.s0}" height="${m.top_fill_mm}"/>`
+    : m.fill_state === "need_ceiling" && ceiling > bodyTop ? `<rect class="el-fill-wait" x="${m.s0}" y="${-ceiling}" width="${m.s1-m.s0}" height="${ceiling-bodyTop}"/>` : "";
+}
 function elevationSvg(rep, st, cabs, palette, H, ceil) {
   const L = rep.wall.length_mm, pad = 120;
   const fs = Math.round(Math.max(80, L / 58)); // 글자 크기 (정면도 mm 단위). 긴 벽도 읽히게
@@ -97,8 +112,7 @@ function elevationSvg(rep, st, cabs, palette, H, ceil) {
     const cav = m.kind === "fridge" || m.kind === "dishwasher" ? `<rect class="el-cav" x="${m.s0 + 24}" y="${y + (m.kind === "fridge" ? (c.parts.upper_h || 0) : (c.parts.counter || 0))}" width="${w - 48}" height="${h - (m.kind === "fridge" ? (c.parts.upper_h || 0) : (c.parts.counter || 0))}"/>` : "";
     const tvCav = m.kind === "tvwall" ? `<rect class="el-cav" x="${m.s0 + c.parts.side_w}" y="${y + c.parts.upper_h}" width="${w - 2 * c.parts.side_w}" height="${h - c.parts.upper_h - c.parts.media_h}"/>` : "";
     // 천장 마감판: 몸체와 따로, 결이 다른 판으로. 천장을 확인하기 전에는 점선으로 자리만
-    const fill = m.top_fill_mm > 0 ? `<rect class="el-fill" x="${m.s0}" y="${y - m.top_fill_mm}" width="${w}" height="${m.top_fill_mm}" style="fill:${hexOf(c.finish?.front)}"/><rect class="el-fill-hatch" x="${m.s0}" y="${y - m.top_fill_mm}" width="${w}" height="${m.top_fill_mm}"/>`
-      : m.fill_state === "need_ceiling" && ceil > -y ? `<rect class="el-fill-wait" x="${m.s0}" y="${-ceil}" width="${w}" height="${ceil + y}"/>` : "";
+    const fill = ceilingFinishSvg(m,hexOf(c.finish?.front),-y,ceil);
     const cls = `${m.id === selMod ? " on" : ""}${m.id === pend ? " pend" : ""}${bad.has(m.id) ? " bad" : ""}`;
     return `<g class="el-mod${cls}" data-mid="${esc(m.id)}" tabindex="0" role="button" aria-label="${esc(m.label)}">
       ${fill}<rect class="el-body" x="${m.s0}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:${isGlass ? "#dfeaf0" : open ? "#f7f4ee" : hexOf(c.finish?.front)}"/>${cav}${tvCav}${txt}</g>`;
@@ -651,6 +665,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowWire = () => {
     const fs = st.flow;
     if (st.busy) return;
+    mount.querySelector("#reCancel")?.addEventListener("click",close);
+    mount.querySelector("#reFold")?.addEventListener("click",e=>{e.stopPropagation();st.folded=true;render();ctx.resized?.();});
     if (fs.scope === "kitchen" && !fs.zoneError) zoneLoad(fs);
     if (fs.scope && !fs.siteError) siteLoad(fs);
     if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
@@ -869,6 +885,7 @@ export function openRunEditor(mount, ctx, start = {}) {
 
   const FOLD_IC = (open) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${open ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`;
   const render = () => {
+    if (closed) return;
     const rep = st.rep;
     mount.hidden = false;
     mount.classList.toggle("compact", !st.wall_id && !st.flow);
@@ -1168,6 +1185,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const close = () => {
     if (closed) return;
     closed = true;
+    if (st.flow) { invalidateFlow(st.flow); st.flow = null; }
     clearTimeout(timer);
     st.seq++;
     ctx.wallPick(false);

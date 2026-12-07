@@ -49,10 +49,17 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const later = await page.$$("text=나중에 할게요");
   if (later.length) { await later[0].click(); await wait(500); }
 
-  // 2. 맞춤가구 → 가전 고르기 → 주방 전체 → 주방 벽
+  // 2. 맞춤가구 → 주방 전체 → 한 영역 → 가전 고르기
   await page.$eval('#libTabs [data-tab="kitchen"]', (b) => b.click());
   await page.waitForSelector("[data-run-new]", { timeout: 60000 });
   for (let i = 0; i < 5 && !(await page.$(".pfl")); i++) { await page.$eval("[data-run-new]", (b) => b.click()).catch(() => {}); await wait(1000); }
+  // 설계 범위 → 한 주방 영역 → 기존 가구·설비 → 가전. 시작 벽은 선택하지 않는다.
+  await page.$eval('[data-pf-scope="kitchen"]', b=>b.click());
+  await page.waitForSelector('[data-ka-new]', {timeout:30000});
+  if (await page.$('[data-pf-zone]')) await page.$eval('[data-pf-zone]', b=>b.click());
+  else { await page.$eval('[data-ka-new]', b=>b.click()); await page.$eval('[data-ka-ok]', b=>b.click()); }
+  await page.waitForSelector('#pfQ', {timeout:30000});
+  check("전체 주방은 시작 벽 없이 영역으로 시작", !(await page.$('[data-pf-range]')) && !!(await page.$('[data-pf-zone][aria-pressed="true"]')));
   for (const s of SKUS) {
     const cat = s.startsWith("DU") ? "dishwasher" : s.startsWith("BE") ? "cooktop" : "refrigerator";
     await page.$eval(`[data-pf-cat="${cat}"]`, (b) => b.click()); await wait(150);
@@ -60,10 +67,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.$eval(`[data-pf-add="${s}"]`, (b) => b.click()); await wait(200);
   }
   await page.fill("#pfQ", ""); await wait(150);
-  await page.$eval('[data-pf-scope="kitchen"]', (b) => b.click()); await wait(300);
   const room = await get(`/api/projects/${pid}/room`);
   const kw = room.walls.find((w) => Math.abs(w.start[1]) < 0.05 && Math.abs(w.end[1]) < 0.05); // 주방 벽 (z = 0)
-  await page.evaluate((w) => window.__lgbRunPick?.(w), kw.wall_id); await wait(500);
   await page.$eval("[data-pf-run]", (b) => b.click());
   await page.waitForFunction(() => { const b = document.querySelector("[data-pf-run]"); return b && !b.disabled && (document.querySelector(".pfl-count") || document.querySelector(".pfl-err")); }, null, { timeout: 120000 });
   await wait(300);
@@ -106,7 +111,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
 
   // 4. 적용 → 저장된 설계
   await page.$eval("[data-pf-apply]", (b) => b.click());
-  await page.waitForFunction(() => !document.querySelector(".pfl") && document.querySelector("#reOk"), null, { timeout: 90000 }).catch(() => {});
+  await page.waitForFunction(() => !document.querySelector(".pfl"), null, { timeout: 90000 }).catch(() => {});
   await wait(3000);
   const proj = await get(`/api/projects/${pid}`);
   fs.writeFileSync(path.join(SHOTS || ".", "applied_scene.json"), JSON.stringify(proj.scene_state, null, 1));
