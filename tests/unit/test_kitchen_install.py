@@ -158,3 +158,33 @@ def test_legacy_review_does_not_accept_arbitrary_hood_rules_as_official_model():
     r = ci.review("BEI3HRBLE", None, {"hood_plan": "new"}, {}, h, {"model": "made-up"})
     row = next(x for s in r["sections"] for x in s["items"] if x["code"] == "hood_model")
     assert row["verdict"] == "check"
+
+
+@pytest.mark.parametrize("patch", [{"source": "official"}, {"mounts": "ceiling"}, {"mounts": [["ceiling"]]},
+                                   {"height_above_cooktop": "650-750"}, {"size_mm": True}])
+def test_malformed_server_hood_rule_is_unknown_instead_of_crashing_or_passing(patch):
+    assert not ci.valid_hood_rules(hood_rules(**patch))
+
+
+def test_official_hood_body_must_cover_the_island_cooktop():
+    r = evaluate([appliance()], site(), hood_rules=hood_rules(size_mm={"width": 500, "depth": 400, "height_min": 400, "height_max": 1200}))
+    assert by_code(r, "hood_cover")["status"] == "blocked"
+
+
+def test_hood_model_loader_rejects_unknown_names_and_requires_exact_source_rules(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(ci, "HOOD_RULES_DIR", tmp_path)
+    for name in (None, "../TEST-HOOD", "MISSING", 7):
+        assert ci.hood_rules_for(name) is None
+    path = tmp_path / "TEST-HOOD.json"
+    path.write_text(json.dumps(hood_rules()), encoding="utf-8")
+    assert ci.hood_rules_for("TEST-HOOD")["model"] == "TEST-HOOD"
+    path.write_text(json.dumps(hood_rules(model="OTHER")), encoding="utf-8")
+    assert ci.hood_rules_for("TEST-HOOD") is None
+
+
+def test_legacy_hood_space_is_unknown_without_any_ceiling_height():
+    h = {"confirmed": True, "base_m": 1.6, "size_m": [.9, .6, .6], "cover": "full"}
+    r = ci.review("BEI3HRBLE", None, {"hood_plan": "new"}, {}, h)
+    row = next(x for s in r["sections"] for x in s["items"] if x["code"] == "space")
+    assert row["verdict"] == "check"

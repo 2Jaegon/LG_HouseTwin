@@ -61,7 +61,7 @@ def test_in_cab_parent_island_marker_moves_hood_requirement_with_cooktop(svc):
 def test_sink_and_dishwasher_utility_evaluation_uses_new_candidate_location(svc):
     p = project()
     sink = cook(sku="decor:sink", placement_id="s1", planning_role="sink", size_m=[.8, .9, .6])
-    dw = cook(sku="DUBJ4HL", placement_id="d1", planning_role="dishwasher", size_m=[.6, .815, .6])
+    dw = cook(sku="DUE6BGE", placement_id="d1", planning_role="dishwasher", size_m=[.6, .815, .6])
     p["scene_state"]["home"]["pins"] = [{"kind": k, "pin_id": k, "status": "candidate", "xz": [2, 2]} for k in ("water", "drain", "power")]
     before = deepcopy(p)
     r = svc._kitchen_install_review(room(), p, {"island_function": "sink"}, placements=[sink, dw])
@@ -73,7 +73,7 @@ def test_sink_and_dishwasher_utility_evaluation_uses_new_candidate_location(svc)
 
 def test_below_geometry_accounts_for_raised_dishwasher_and_body_bottom(svc):
     c = cook(in_cab=None, on="counter", base_m=1.0)
-    dw = cook(sku="DUBJ4HL", placement_id="d1", in_cab=None, base_m=.2, size_m=[.6, .75, .6])
+    dw = cook(sku="DUE6BGE", placement_id="d1", in_cab=None, base_m=.2, size_m=[.6, .75, .6])
     p = project(); p["scene_state"]["placements"] = [c, dw]
     g = svc._cook_geom(room(), p, c)
     assert g["below"]["kind"] == "dishwasher"
