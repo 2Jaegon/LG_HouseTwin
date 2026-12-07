@@ -382,12 +382,16 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
                 (bx0, bx1), (by0, by1) = ((g0, g1), (c0, c1)) if w.horiz else ((c0, c1), (g0, g1))
                 closets.append(PlanSymbol(kind="closet", x1=ax.free(bx0), y1=ay.free(by0), x2=ax.free(bx1), y2=ay.free(by1)))
             how = door_swing(ink, w, g0, g1, (sx + sy) / 2) if kind == "door" else None
+            leaves = closet_leaves(ink, w, g0, g1)
             swing = {}
             if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
                 swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
+            elif kind == "door" and back is None and leaves >= 2:  # 호 없이 구분선으로 그린 두 짝 접이·미닫이문(드레스룸 등)
+                swing = {"hinge": "both"}
             if back is not None:
-                swing = {"leaves": closet_leaves(ink, w, g0, g1)}
-            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None, **swing))
+                swing = {"leaves": leaves}
+            openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None,
+                                        **({"leaves": leaves} if back is None and leaves >= 2 and "leaves" not in swing else {}), **swing))
     xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
     outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)
     for i in outer:

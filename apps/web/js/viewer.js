@@ -2056,14 +2056,16 @@ export function makeViewer(el, handlers = {}) {
       renderer.setSize(cw, ch, false); composer.setSize(cw, ch);
       cam.updateProjectionMatrix();
       let image, mask, boxes = [], objects = [];
+      const swapped = [], prevBg = scene.background, prevTm = renderer.toneMapping;
+      let black = null, white = null;
       try {
         composer.render();
         image = onBoard("edge");
         boxes = productBoxes().map((x) => ({ ...x, box: toBoard(x.box) }));
         objects = objectBoxes().map((x) => ({ ...x, box: toBoard(x.box) }));
-        const black = new THREE.MeshBasicMaterial({ color: 0x000000 }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        black = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        white = new THREE.MeshBasicMaterial({ color: 0xffffff });
         const lgOf = (o) => { for (let q = o; q && q !== scene; q = q.parent) if (q.parent === products) return !!q.userData.sku && !q.userData.sku.startsWith("decor:"); return false; };
-        const swapped = [];
         scene.traverse((o) => {
           if (!o.visible) return;
           if (o.isMesh) {
@@ -2073,14 +2075,13 @@ export function makeViewer(el, handlers = {}) {
             swapped.push([o, o.material]); o.material = lgOf(o) ? white : black;
           } else if (o.isLine || o.isPoints || o.isSprite) hide(o);
         });
-        const bg = scene.background, tm = renderer.toneMapping;
         scene.background = new THREE.Color(0x000000); renderer.toneMapping = THREE.NoToneMapping;
         renderer.render(scene, cam);
         mask = onBoard("#000");
-        swapped.forEach(([o, m]) => (o.material = m));
-        scene.background = bg; renderer.toneMapping = tm;
-        black.dispose(); white.dispose();
       } finally {
+        swapped.forEach(([o, m]) => { o.material = m; });
+        scene.background = prevBg; renderer.toneMapping = prevTm;
+        black?.dispose(); white?.dispose();
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
         cam.aspect = aspect; cam.updateProjectionMatrix();

@@ -6,6 +6,9 @@ AI는 칸마다 무엇이 적혔는지만 읽는다(core/plan_read.py). 칸 모�
 from __future__ import annotations
 
 import math
+import re
+
+from typing import Iterable
 
 from core.models import Room, RoomLabel, Wall
 
@@ -77,8 +80,11 @@ def drop_shared(room: Room) -> Room:
         if c is not None:
             named.setdefault(c["room_id"], []).append(l.text)
     shared = {rid for rid, ns in named.items() if all(_shared(n) for n in ns)}
-    touching: dict[str, set[str]] = {}  # 칸 → 벽을 사이에 둔 옆 칸들
-    for s in sides.values():
+    opened = {o.wall_id for o in room.openings if o.wall_id}
+    touching: dict[str, set[str]] = {}  # 문·트인 곳으로 통하는 옆 칸들 (막힌 벽 너머 집 안 신발장·수납칸은 번지지 않게)
+    for wid, s in sides.items():
+        if wid not in opened:
+            continue
         left, right = {r for *_, r in s.get("left", [])}, {r for *_, r in s.get("right", [])}
         for a in left:
             touching.setdefault(a, set()).update(right)
@@ -207,7 +213,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
 DOOR_H_M = 2.1  # 문 높이 (plan_room.DOOR와 같다)
 
 
-def open_sealed_rooms(room: Room) -> Room:
+def open_sealed_rooms(room: Room, two_leaf: Iterable[str] = ()) -> Room:
     """현관에서 문으로 못 가는 방 앞 안쪽 벽의 '창'은 문이다.
 
     도면이 문 두 짝을 흰 네모 둘로 그리면 창 기호와 같아 보여 창으로 읽힌다 (집도면: 복도 → 침실 둘 앞 전실).
@@ -265,13 +271,17 @@ def open_sealed_rooms(room: Room) -> Room:
         walk()
     if not turned:
         return room
+    two_leaf_set = set(two_leaf)
     used = {o.opening_id for o in room.openings}
     openings, n = [], 0
     for o in room.openings:
         if o.opening_id in turned:
             n = next(k for k in range(n + 1, len(used) + len(turned) + 2) if f"d{k}" not in used)
             used.add(f"d{n}")
-            o = o.model_copy(update={"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0})
+            upd = {"opening_id": f"d{n}", "type": "door", "height_m": DOOR_H_M, "sill_m": 0.0}
+            if o.opening_id in two_leaf_set and o.hinge is None:
+                upd["hinge"] = "both"
+            o = o.model_copy(update=upd)
         openings.append(o)
     return room.model_copy(update={"openings": openings})
 

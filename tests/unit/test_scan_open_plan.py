@@ -188,3 +188,34 @@ def test_scanned_door_wider_than_one_leaf_opens_both_ways(tmp_path):
 def test_scanned_single_door_keeps_hinge_unknown(tmp_path):
     o, = [o for o in _scan(tmp_path, front_door=0.9).openings if o.wall_id == "w1"]
     assert o.type == "door" and o.hinge is None
+
+
+def test_arched_hole_in_scanned_wall_becomes_an_opening(tmp_path):
+    """구멍 윗부분이 호(아치)를 그려 세로 칸마다 윗높이가 조금씩 달라도 막힌 벽이 아니라 하나의 트인 곳으로 읽는다"""
+    slices = []
+    n = 12
+    x0, x1 = -0.9, 0.9
+    for i in range(n):
+        xa, xb = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
+        xm = (xa + xb) / 2
+        # 호: 양 끝 1.65 m(y=0.45)에서 한가운데 2.15 m(y=0.95)로 둥글게 올라간다 (칸 폭 0.15 m < HOLE_MIN_M 0.3 m)
+        top = 0.45 + 0.50 * math.sqrt(max(0.0, 1.0 - (xm / 0.9) ** 2))
+        slices.append((round(xa, 4), round(xb, 4), -1.2, round(top, 4)))
+    r = _scan(tmp_path, divider_holes=slices)
+    op, = r.openings
+    assert op.type == "opening"
+    assert op.width_m == pytest.approx(1.8, abs=0.03)
+    assert op.sill_m == pytest.approx(0.0, abs=0.01)
+    assert op.height_m == pytest.approx(2.15, abs=0.03)
+
+
+def test_convert_usdz_opens_non_ascii_korean_path(tmp_path, monkeypatch):
+    """Windows에서 '문서' 같은 한글 폴더 아래 USDZ도 상대·절대 경로 모두 오류 없이 연다"""
+    _scan(tmp_path)
+    ko_dir = tmp_path / "우리집_문서"
+    ko_dir.mkdir()
+    ko_usdz = ko_dir / "거실스캔.usdz"
+    ko_usdz.write_bytes((tmp_path / "rp.usdz").read_bytes())
+    monkeypatch.chdir(ko_dir)
+    assert len(convert_usdz("거실스캔.usdz").walls) == 5
+    assert len(convert_usdz(ko_usdz).walls) == 5

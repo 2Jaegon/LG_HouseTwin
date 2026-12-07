@@ -32,7 +32,6 @@ test("형식 검사 오류(422 목록)는 원본 JSON 대신 우리말로: 넣�
   assert.equal(e.message, "입력한 값을 다시 확인해 주세요");
   assert.equal(e.status, 422);
 });
-
 test("서버가 까닭(detail)을 주면 그 말을 그대로 쓴다", async () => {
   const e = await failWith(async () => ({ ok: false, status: 422, statusText: "", json: async () => ({ detail: "색을 찾을 수 없어요" }) }));
   assert.equal(e.message, "색을 찾을 수 없어요");

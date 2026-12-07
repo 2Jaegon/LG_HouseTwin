@@ -175,3 +175,182 @@ button:focus-visible, .btn:focus-visible, .fbtn:focus-visible, a:focus-visible {
 .order-list a.btn:hover, .order-list .order-fix:hover { background: none; color: var(--ink); }
 .order-sheet { border-radius: var(--r-big); padding: 20px 20px 18px; }
 .order-all { padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* ---- 4차 (2026-12-07): AI Studio · LG 오브제컬렉션 공간 스튜디오 UI 고도화 ---- */
+:root {
+  --surface-glass: rgba(255, 255, 255, .86);
+  --surface-rail: #fcfbf9;
+  --border-hairline: rgba(29, 28, 26, .07);
+  --shadow-elevated: 0 1px 2px rgba(29, 28, 26, .04), 0 12px 32px -12px rgba(42, 34, 24, .14);
+  --shadow-floating-pill: 0 1px 2px rgba(29, 28, 26, .06), 0 8px 24px -8px rgba(42, 34, 24, .18);
+}
+
+/* 상단 바: 정제된 글래스 헤더 */
+.top {
+  background: rgba(250, 248, 244, .82);
+  border-bottom: 1px solid var(--border-hairline);
+  -webkit-backdrop-filter: saturate(1.8) blur(22px);
+  backdrop-filter: saturate(1.8) blur(22px);
+}
+.brand .wm { letter-spacing: -.035em; font-size: 18.5px; }
+
+/* 첫 화면 업로드 슬롯 상태 안내 */
+.start-box { padding: 20px; }
+.slot {
+  background: rgba(247, 245, 241, .88);
+  border: 1.5px solid rgba(29, 28, 26, .06);
+  border-radius: 16px;
+  padding: 18px 14px;
+  gap: 7px;
+  transition: transform .16s var(--ease), background-color .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.slot:hover, .slot:focus-visible {
+  background: #fff;
+  border-color: rgba(29, 28, 26, .22);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -12px rgba(42, 34, 24, .18);
+}
+.slot.has {
+  background: #fff;
+  border-color: var(--lg);
+  box-shadow: 0 0 0 3px rgba(165, 0, 52, .08), 0 8px 20px -12px rgba(165, 0, 52, .22);
+}
+.slot-t em {
+  background: rgba(29, 28, 26, .06);
+  color: #4f4a43;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+.slot.has .slot-t em {
+  background: var(--lg-soft);
+  color: var(--lg);
+}
+.slots-note {
+  margin: 2px 0 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(247, 245, 241, .78);
+  border: 1px solid rgba(29, 28, 26, .05);
+  color: #544f48;
+  font-size: 12.5px;
+  line-height: 1.5;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.slots-note[data-mode="both"] {
+  background: #eef7f2;
+  border-color: rgba(30, 122, 79, .22);
+  color: var(--fit);
+  font-weight: 600;
+}
+
+/* 3D 리모델링 스튜디오 레이아웃 · 패널 입체감 */
+@media (min-width: 1280px) {
+  .studio {
+    grid-template-columns: 308px minmax(0, 1fr) 352px;
+    gap: 14px;
+    padding: 12px 16px 16px;
+  }
+}
+.lib, .side {
+  background: var(--surface-rail);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-elevated);
+}
+.stage {
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-elevated);
+}
+.stage .toolbar {
+  padding: 10px 12px;
+  gap: 6px;
+}
+.stage .toolbar .icon-row {
+  background: var(--surface-glass);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: var(--shadow-floating-pill);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
+}
+.stage .toolbar .icon-btn {
+  border-radius: 10px;
+  transition: background-color .14s var(--ease), color .14s var(--ease), transform .12s var(--ease);
+}
+.stage .toolbar .icon-btn:hover:not(:disabled):not(.on) {
+  background: rgba(29, 28, 26, .06);
+}
+.stage .toolbar #pinBtn, .stage .toolbar #homeBtn, .stage .toolbar .furn-btn {
+  background: var(--surface-glass);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: var(--shadow-floating-pill);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
+}
+.stage .toolbar .furn-btn.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* 왼쪽 라이브러리 검색·필터·카드 */
+.lib #q {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.lib #q:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(29, 28, 26, .07);
+}
+.lib .lib-tabs {
+  background: #ece7de;
+  padding: 3.5px;
+  border-radius: 12px;
+}
+.studio .lib .prod {
+  border-radius: 12px;
+  transition: background-color .14s var(--ease), transform .14s var(--ease);
+}
+.studio .lib .prod:hover {
+  background: #f3efe8;
+}
+
+/* 오른쪽 인스펙터 · 도면 정합 카드 · 하우니 대화창 */
+.side-tabs {
+  background: rgba(247, 245, 241, .6);
+  padding: 8px 12px 0;
+}
+.fit-card {
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 2px 10px -6px rgba(29, 28, 26, .08);
+}
+.fp-fit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--drafting);
+}
+.fp-fit .hint-sm { margin: 0; }
+.bot-panel {
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 255, 255, .97);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.bot-head {
+  background: rgba(247, 245, 241, .8);
+}
+/* 온보딩 설문이 3D 생성 창 위에 뜰 때 위계가 또렷하게 보이도록 */
+body:has(.mk) .onb {
+  background: rgba(29, 28, 26, .34);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body:has(.mk) .onb-card {
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 24px 64px -16px rgba(29, 28, 26, .34);
+}
