@@ -8,8 +8,8 @@ import math
 
 from PIL import Image, ImageDraw
 
-from worker.plan_doors import closet_back, closet_leaves, ink_mask
-from worker.plan_pixels import PxWall
+from worker.plan_doors import closet_back, closet_leaves, end_closets, ink_mask
+from worker.plan_pixels import PxWall, dark_mask
 from worker.plan_room import PlanOpening, PlanRead, PlanSpace, PlanSymbol, PlanWall, room_from_plan
 
 MMPX = 40.0
@@ -57,6 +57,62 @@ def test_closet_door_count_is_read_from_the_divider_lines():
     for panels in (8, 5):
         ink, walls = _wall_with_gap(panels=panels, back_px=900 / MMPX)
         assert closet_leaves(ink, walls[0], 80, 170) == panels
+
+
+def _niche(depth_px: float | None = 20, panels: int = 2):
+    """복도 벽(y=100, x 150~280)이 옆벽(x=150)에서 끝나고, 그 너머 x=100 벽까지는 문 두 짝 기호만 그린 칸 (집도면 복도·침실 옆 수납장).
+    depth_px: 문 줄에서 칸 뒤 벽까지 px (None이면 뒤 벽 없음)"""
+    img = Image.new("RGB", (300, 300), "white")
+    d = ImageDraw.Draw(img)
+    d.rectangle([150, 98, 280, 102], fill="black")                       # 복도 벽
+    d.rectangle([98, 60, 102, 200], fill="black")                        # 칸 왼쪽 벽 (위아래로 더 간다)
+    walls = [PxWall(True, 100.0, 150.0, 280.0, 5.0), PxWall(False, 100.0, 60.0, 200.0, 5.0)]
+    end = 100 + (depth_px or 80)
+    d.rectangle([148, 98, 152, end], fill="black")                       # 칸 오른쪽 벽
+    walls.append(PxWall(False, 150.0, 100.0, float(end), 5.0))
+    if depth_px is not None:
+        d.rectangle([100, end - 2, 150, end + 2], fill="black")          # 칸 뒤 벽
+        walls.append(PxWall(True, float(end), 100.0, 150.0, 5.0))
+    if panels:
+        d.line([(103, 98), (147, 98)], fill=(90, 90, 90))
+        d.line([(103, 102), (147, 102)], fill=(90, 90, 90))
+        for i in range(1, panels):
+            x = 103 + 44 * i / panels
+            d.line([(x, 98), (x, 102)], fill=(60, 60, 60), width=1)
+    return ink_mask(img), dark_mask(img), walls
+
+
+def test_two_door_symbol_closing_a_shallow_niche_from_wall_to_wall_is_a_closet():
+    # 지예(2026-12-08): 복도 쪽·침실 쪽 두 짝 문 수납장이 빈 칸으로 나왔다. 문 줄이 벽 조각 없이 기호뿐이라 벽에 끊긴 자리로 잡히지 않았다
+    ink, dark, walls = _niche(depth_px=20)
+    front, back = walls[0], walls[3]
+
+    assert end_closets(ink, walls, MMPX, dark) == 1
+
+    assert front.a == 100.0                                  # 복도 벽이 칸 건너편 벽까지 이어지고
+    (g0, g1, glazed), = front.gaps                           # 그 사이가 문 자리
+    assert abs(g0 - 102.5) <= 1 and abs(g1 - 147.5) <= 1 and glazed
+    assert closet_back(ink, front, g0, g1, walls, MMPX) is back
+    assert closet_leaves(ink, front, g0, g1) == 2
+
+
+def test_two_door_symbol_in_front_of_a_deep_room_stays_as_it_was():
+    # 전실·드레스룸 입구도 같은 두 짝 기호지만 뒤가 방이다
+    for depth in (60, None):
+        ink, dark, walls = _niche(depth_px=depth)
+        assert end_closets(ink, walls, MMPX, dark) == 0
+        assert walls[0].a == 150.0 and walls[0].gaps == []
+
+
+def test_open_niche_without_a_door_symbol_stays_open():
+    ink, dark, walls = _niche(depth_px=20, panels=0)
+    assert end_closets(ink, walls, MMPX, dark) == 0
+    assert walls[0].a == 150.0 and walls[0].gaps == []
+
+
+def test_one_wide_pane_across_a_shallow_niche_is_not_a_closet():
+    ink, dark, walls = _niche(depth_px=20, panels=1)
+    assert end_closets(ink, walls, MMPX, dark) == 0
 
 
 # ---- 3D: 문 자리는 트이고(창틀 없음) 뒤 칸에 붙박이장, 바깥벽은 그대로, 그 칸 이름은 붙박이장 ----
@@ -115,3 +171,34 @@ def test_closet_with_an_odd_door_count_ends_with_a_single_door_unit():
                                    spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
     widths = sorted(round(o.bbox_m.w, 3) for o in room.objects if o.category == "storage")
     assert widths == [0.6, 1.2, 1.2]
+
+
+NICHE = CW + [PlanWall(x1=4060, y1=1000, x2=5000, y2=1000, exterior=False), PlanWall(x1=4060, y1=3000, x2=5000, y2=3000, exterior=False)]
+
+
+def test_two_door_closet_is_one_unit_filling_its_niche_with_the_front_at_the_door_line():
+    """두 짝 문 수납장(복도 옆): 칸 깊이만큼, 두 짝이라 한 칸, 문은 문 줄 쪽"""
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=NICHE, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=1150, width_mm=1700, closet=True, leaves=2)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=1150, x2=4900, y2=2850)],
+                                   spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
+    assert [(o.type, o.width_m) for o in room.openings] == [("opening", 1.7)]
+    unit, = [o for o in room.objects if o.category == "storage"]
+    assert (unit.bbox_m.w, unit.bbox_m.d) == (1.7, 0.79)
+    assert abs(unit.position[0] - 4.505) < 0.002 and abs(unit.position[2] - 2.0) < 0.002
+    assert round(-math.sin(unit.yaw_rad)) == -1               # 정면은 복도 쪽(-x)
+    assert "붙박이장" in [l.text for l in room.labels]
+
+
+def test_closets_back_to_back_each_keep_their_own_unit():
+    """집도면: 복도 쪽 수납장과 침실 쪽 수납장이 등을 맞대고 있다. 문 자리마다 제 뒤 칸의 수납장을 나눈다"""
+    walls = NICHE + [PlanWall(x1=3200, y1=1000, x2=3200, y2=3000, exterior=False), PlanWall(x1=3200, y1=1000, x2=4060, y2=1000, exterior=False),
+                     PlanWall(x1=3200, y1=3000, x2=4060, y2=3000, exterior=False)]
+    room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True,
+                                   openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=1150, width_mm=1700, closet=True, leaves=4),
+                                             PlanOpening(type="sliding_door", wall=7, offset_mm=150, width_mm=1700, closet=True, leaves=4)],
+                                   symbols=[PlanSymbol(kind="closet", x1=4110, y1=1150, x2=4900, y2=2850),
+                                            PlanSymbol(kind="closet", x1=3250, y1=1150, x2=4010, y2=2850)],
+                                   spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
+    units = [o for o in room.objects if o.category == "storage"]
+    assert sorted((round(u.position[0], 2), u.bbox_m.w) for u in units) == [(3.63, 0.85), (3.63, 0.85), (4.5, 0.85), (4.5, 0.85)]
