@@ -37,6 +37,7 @@ PART_RANGE: dict[str, tuple] = {
     "overhang": (0, 600),                      # 아일랜드 상판 돌출 (앉는 쪽)
     "storage": (ENUM, ("front", "back", "both")),  # 아일랜드 수납 방향
     "attach_wall": (False, True),              # 아일랜드 한쪽을 벽에 붙임 (반도형)
+    "island": (False, True),                   # 기능형 아일랜드의 하부 모듈 (벽면 천장 마감 제외)
     "side_w": (0, 1200),                       # TV월 좌우 키큰 수납 폭
     "media_h": (0, 1200),                      # TV월 아래 미디어장 높이
     "cable": (False, True),                    # TV월 배선 통로
@@ -111,7 +112,12 @@ def envelope_mm(cab: dict) -> dict:
     front = 0
     if kind not in _NO_HANDLE and (cab.get("finish") or {}).get("handle") != "push":
         front = HANDLE_OUT_MM - (COUNTER_OVERHANG_MM if kind in _HANDLE_SET_BACK else 0)
-    top = max(0, round(cab.get("top_fill_mm") or 0))
+    if kind == "island_storage" or parts.get("island") or cab.get("island"):
+        top = 0
+    elif "ceiling_finish" in cab:
+        top = max([0] + [p["box"][4] - cab["outer_mm"]["h"] for p in cab["ceiling_finish"].get("parts", [])])
+    else:
+        top = max(0, round(cab.get("top_fill_mm") or 0))
     if kind == "sink" and parts.get("bowl") and (parts.get("counter") or 0) > 0:
         top = max(top, FAUCET_H_MM)
     return {"front": front, "top": top}
@@ -166,7 +172,7 @@ def normalize(cfg: dict) -> dict:
         outer[a] = _int_if(v)
     parts = dict(spec["parts"])
     for k, v in (cfg.get("parts") or {}).items():
-        if k not in spec["parts"]:
+        if k not in spec["parts"] and k != "island":
             raise ValueError(f"{spec['label']}에는 {k} 부재가 없어요")
         lo, hi = PART_RANGE[k]
         if lo == ENUM:
@@ -222,6 +228,9 @@ def normalize(cfg: dict) -> dict:
         out["dims_by"] = "user"
     if isinstance(cfg.get("run"), dict):  # 벽면 세트에 묶인 장
         out["run"] = copy.deepcopy(cfg["run"])
+    if "installation_voids_mm" in cfg:
+        from .ceiling_finish import validated_voids
+        out["installation_voids_mm"] = validated_voids(cfg["installation_voids_mm"])
     return out
 
 

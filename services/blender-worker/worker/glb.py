@@ -110,10 +110,38 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       # placement yaw는 벽 안쪽 법선 방향 → 제품 정면 축과 맞추기 위해 90° 보정
                       "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"]})
         boxes.extend(cover_boxes(pl))
+        boxes.extend(ceiling_finish_boxes(pl))
     return boxes
 
 
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
+
+
+def ceiling_finish_boxes(pl: dict) -> list[dict]:
+    """cabinet.js와 같은 로컬 부재를 월드 좌표로 옮긴다. 제품/가구 몸체는 늘리지 않는다."""
+    cab = pl.get("cab") or {}
+    if not cab or (cab.get("parts") or {}).get("island") or pl.get("island") or cab.get("kind") == "island_storage":
+        return []
+    finish = cab.get("ceiling_finish")
+    if finish is not None:
+        parts = finish.get("parts") or []
+    elif (cab.get("top_fill_mm") or 0) > 0:  # 이전 저장본도 웹과 같은 모양
+        w, h, d = (cab["outer_mm"][a] for a in "whd")
+        parts = [{"name": "top_fill", "box": [-w/2, h, d/2-18, w/2, h+cab["top_fill_mm"], d/2]}]
+    else:
+        return []
+    q = pl["yaw_rad"] - math.pi / 2
+    out = []
+    for p in parts:
+        b = p["box"]
+        x, y, z = ((b[i] + b[i+3]) / 2000 for i in range(3))
+        out.append({"name": f"ceiling:{pl.get('placement_id', pl['sku'])}:{p['name']}", "kind": "product", "part": "ceiling_finish",
+                    "center": [pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z, (pl.get("base_m") or 0)+y,
+                               pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
+                    "size": [(b[i+3]-b[i])/1000 for i in range(3)], "yaw": q, "color": pl.get("hex") or CABINET_HEX,
+                    "extras": {"ceiling_finish": True, "placement_id": pl.get("placement_id"),
+                               "ceiling": (finish or {}).get("ceiling"), "installation_verified": False}})
+    return out
 
 
 def cover_boxes(pl: dict) -> list[dict]:

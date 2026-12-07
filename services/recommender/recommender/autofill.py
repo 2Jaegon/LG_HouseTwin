@@ -176,7 +176,7 @@ def _uppers(c: dict, z: dict, base: list[dict], ends: dict, issues: list) -> lis
     if cook:
         hs = cook["s0"] + (cook["w"] - HOOD_W) / 2
         if _inside(z["wall"], hs, hs + HOOD_W):
-            out.append({**_mod("hood", "wall", "hood", "bay_hood", "hood_cab", HOOD_W, HOOD_H, 350), "s0": round(hs, 1), "base_mm": HOOD_BASE})
+            out.append({**_mod("hood", "wall", "hood", "bay_hood", "hood_cab", HOOD_W, HOOD_H, 350, fill=True), "s0": round(hs, 1), "base_mm": HOOD_BASE})
             holes.append((hs, hs + HOOD_W))
         else:
             issues.append({"code": "hood_window", "level": "check", "label": "조리기기 위가 창이라 후드장을 두지 않았어요. 후드 자리를 따로 정해 주세요"})

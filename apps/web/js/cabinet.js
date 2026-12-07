@@ -87,9 +87,12 @@ export function layout(cab) {
   // 빌트인 설계안에 묶인 장: 상판·걸레받이는 벽면 전체를 잇는 한 장으로 따로 그린다 (viewer.setAssembly). 장 치수는 그대로
   if (cab.asm?.counter) res.parts = res.parts.filter((p) => p.role !== "top");
   if (cab.asm?.plinth) res.parts = res.parts.filter((p) => p.role !== "kick");
-  // 천장까지 마감: 몸체 위에 따로 붙는 마감판 (수납 아님). 높이는 서버가 확인된 천장으로 계산한 값
+  // 서버의 공통 부재를 웹·GLB·렌더에서 그대로 사용한다. 빈 배열도 최신 미확인/창 간섭 결과다.
   const fill = cab.top_fill_mm || 0;
-  if (fill > 0) {
+  const island = cab.parts?.island || cab.island || cab.kind === "island_storage";
+  if (!island && cab.ceiling_finish) {
+    res.parts.push(...cab.ceiling_finish.parts.map((p) => ({ ...p, box: [...p.box], ceiling_finish: true })));
+  } else if (!island && fill > 0) {
     const { w: W, h: H, d: D } = cab.outer_mm;
     res.parts.push(bx("top_fill", "front", [-W / 2, H, D / 2 - 18, W / 2, H + fill, D / 2]));
   }

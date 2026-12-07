@@ -59,10 +59,11 @@ class RunMixin:
         meas = scan if all(w.measured and w.measured.height_m for w in members) else None
         kk = p["scene_state"].get("kitchen") or {}
         if kk.get("ceiling_mm"):
-            return {"mm": kk["ceiling_mm"], "ok": True, "confirmed": True, "src": "입력", "suggest_mm": meas or scan}
+            return {"mm": kk["ceiling_mm"], "ok": True, "confirmed": True, "src": "입력", "origin": "reported", "suggest_mm": meas or scan}
         if meas:
-            return {"mm": meas, "ok": True, "confirmed": True, "src": "실측", "suggest_mm": meas}
-        return {"mm": scan, "ok": bool(scan), "confirmed": False, "src": "스캔" if scan else None, "suggest_mm": scan}
+            return {"mm": meas, "ok": True, "confirmed": True, "src": "실측", "origin": "measured", "suggest_mm": meas}
+        return {"mm": scan, "ok": bool(scan), "confirmed": False, "src": "스캔" if scan else None,
+                "origin": "scan" if scan else "unknown", "suggest_mm": scan}
 
     @staticmethod
     def _kitchen_apply(p: dict, k: dict | None) -> None:
@@ -72,8 +73,11 @@ class RunMixin:
         for key in ("scope", "keep_sink"):
             if k.get(key) is not None:
                 kk[key] = k[key]
-        if k.get("ceiling_mm"):
-            kk["ceiling_mm"] = round(k["ceiling_mm"])
+        if "ceiling_mm" in k:
+            if k["ceiling_mm"] is None:
+                kk.pop("ceiling_mm", None)
+            else:
+                kk["ceiling_mm"] = round(k["ceiling_mm"])
 
     def _wall_span(self, room, wall_id: str, p: dict | None = None) -> dict:
         """New runs use the whole face. Saved runs retain their original member set/origin."""
@@ -562,6 +566,7 @@ class RunMixin:
             x["center_xz"], x["yaw_rad"], x["wall_id"] = m["center_xz"], m["yaw_rad"], run["wall_id"]
             x["size_m"] = [cfg["outer_mm"][a] / 1000 for a in "whd"]
             cfg.pop("top_fill_mm", None)
+            cfg["ceiling_finish"] = copy.deepcopy(m["ceiling_finish"])
             if m.get("top_fill_mm"):  # 천장 마감판: 몸체(size_m)와 따로 그린다
                 cfg["top_fill_mm"] = m["top_fill_mm"]
             x["cab"] = cfg

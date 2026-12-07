@@ -13,6 +13,7 @@ import copy
 from recommender.assembly import doors_for, rule
 from recommender.cabinet import KINDS
 from recommender.runs import TIERS, layout, presets
+from recommender.autofill import UPPER_PRESET_H
 
 HIST_MAX = 10
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
@@ -258,17 +259,18 @@ class AsmEditMixin:
         asm = self._asm(p)
         if not asm:
             return
-        ceil = (p["scene_state"].get("kitchen") or {}).get("ceiling_mm")
-        if not ceil:
-            return
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         for ar in asm["runs"]:
+            members = next(((x.get("cab") or {}).get("run", {}).get("wall_ids") for x in by.values()
+                            if (x.get("cab") or {}).get("run", {}).get("id") == ar.get("run_id")), None)
+            ceiling = self._ceiling(room, p, ar["wall_id"], members)
+            ceil = ceiling.get("mm") if ceiling.get("ok") else None
             for cb in ar["cabinets"]:
                 x = by.get(cb.get("placement_id"))
                 if not x or cb.get("type") != "upper" or cb.get("locked") or not x.get("cab"):
                     continue
                 base = x["cab"].get("base_mm") or rule("upper_base_mm")
-                h = min(rule("upper_h_max"), ceil - base)
+                h = min(rule("upper_h_max"), ceil - base) if ceil else UPPER_PRESET_H
                 if h < rule("storage_min_w") or abs(h - x["cab"]["outer_mm"]["h"]) < 0.5:
                     continue
                 cur = {**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "h": h}}
@@ -304,7 +306,7 @@ class AsmEditMixin:
                     cfg = self._cab_cfg(cur)
                 except Exception as e:
                     raise self._invalid(str(e)) from None
-                for k in ("run", "asm", "top_fill_mm", "preset", "over", "dims_by"):
+                for k in ("run", "asm", "top_fill_mm", "ceiling_finish", "preset", "over", "dims_by"):
                     if k in x["cab"]:
                         cfg[k] = x["cab"][k]
                 x["cab"] = cfg
