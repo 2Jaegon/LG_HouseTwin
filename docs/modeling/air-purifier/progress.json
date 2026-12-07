@@ -25,11 +25,12 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "OBJET-M5-1T",
+  "next": "HIT-360",
   "done_groups": [
    "PLUS-2T",
    "PLUS-1T",
-   "OBJET-M-2T"
+   "OBJET-M-2T",
+   "OBJET-M5-1T"
   ]
  },
  "downloads": {
@@ -127,6 +128,32 @@
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M-2T-source-v01.zip"
+   ]
+  },
+  "OBJET-M5-1T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "OBJET-M5-1T-floor.glb": {
+     "size_mm": [
+      346.98,
+      612.0,
+      346.99
+     ],
+     "skus": [
+      "AS206NSHA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "AS206NSHA": 91
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M5-1T-source-v01.zip"
    ]
   }
  }

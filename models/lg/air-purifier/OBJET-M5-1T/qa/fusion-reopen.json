@@ -1,0 +1,124 @@
+{
+ "OBJET-M5-1T-floor": {
+  "f3d": {
+   "bodies": {
+    "Base/Base": [
+     -158.0,
+     0.0,
+     -158.0,
+     158.0,
+     30.0,
+     158.0
+    ],
+    "Body/Body": [
+     -173.5,
+     30.0,
+     -173.5,
+     173.5,
+     512.0,
+     173.5
+    ],
+    "Band/Band": [
+     -163.5,
+     512.0,
+     -163.5,
+     163.5,
+     540.0,
+     163.5
+    ],
+    "Booster/Booster": [
+     -157.6,
+     540.0,
+     -157.6,
+     157.6,
+     612.0,
+     157.6
+    ],
+    "BoosterGrille/BoosterGrille": [
+     -152.0,
+     602.0,
+     -152.0,
+     152.0,
+     611.4,
+     152.0
+    ],
+    "Display/Display": [
+     -117.0,
+     602.0,
+     -117.0,
+     117.0,
+     611.9,
+     117.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 18,
+   "user_parameters": 3,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "OBJET-M5-1T",
+    "output": "OBJET-M5-1T-floor",
+    "install": "floor",
+    "skus": "AS206NSHA.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Base/본체1": [
+     -158.0,
+     -0.0,
+     -158.0,
+     158.0,
+     30.0,
+     158.0
+    ],
+    "Body/본체1": [
+     -173.5,
+     30.0,
+     -173.5,
+     173.5,
+     512.0,
+     173.5
+    ],
+    "Band/본체1": [
+     -163.5,
+     512.0,
+     -163.5,
+     163.5,
+     540.0,
+     163.5
+    ],
+    "Booster/본체1": [
+     -157.6,
+     540.0,
+     -157.6,
+     157.6,
+     612.0,
+     157.6
+    ],
+    "BoosterGrille/본체1": [
+     -152.0,
+     602.0,
+     -152.0,
+     152.0,
+     611.4,
+     152.0
+    ],
+    "Display/본체1": [
+     -117.0,
+     602.0,
+     -117.0,
+     117.0,
+     611.9,
+     117.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 12,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ }
+}

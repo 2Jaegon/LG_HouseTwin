@@ -1,0 +1,135 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "OBJET-M5-1T",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS206NSHA.AKOR"
+ ],
+ "outputs": {
+  "OBJET-M5-1T-floor": [
+   "AS206NSHA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS206NSHA": 91
+  },
+  "dimension_max_dev_mm": 0.02,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/OBJET-M5-1T-floor.glb",
+   "bytes": 910880,
+   "sha256": "0ea46ef6fb22347fd99dde5d5261478e047943141c5ca453ef2c25021ee6927a"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1807,
+   "sha256": "6570b8c72c1cfbe6f6f35580aba1dfbbd6b11c36746b993bd2100577e14d29bb"
+  },
+  {
+   "path": "metadata/AS206NSHA.json",
+   "bytes": 1434,
+   "sha256": "8329d09e2720f7ec81ba31fff6239c91f65c088dca196d44660f878da8baf3bf"
+  },
+  {
+   "path": "metadata/installation/AS206NSHA.json",
+   "bytes": 2906,
+   "sha256": "48cca9f0674dc367c8a07becdd078b507ddf2ceee6e595ae8f1a114ea4c3f7bb"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3930,
+   "sha256": "d740cfe54b864591c49ff4fbb51732396db0d388479463a55158e725d30aaa4b"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 980,
+   "sha256": "938932cc68fd91c23911916533dfa2925fb1a3f8dbee86df25baddbcaf5da36b"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 916,
+   "sha256": "0b62a765506b692e8880d1f5dbcc6973f2e92318d9aa61c7b44dd48a20394021"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4040,
+   "sha256": "8ecef7cf11f459f28e8d120f9d94e50273ecffd8ba75d28b3cb59c9bece0bccd"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2385,
+   "sha256": "e5aa9e6350cbff4382375876b13da5273762571228cbfa634b4b4346659d536f"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1134,
+   "sha256": "a1d495161d29066dccc825737c56bf299e8fef78dc708e4c7722bfcaa66b1dfd"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4991,
+   "sha256": "b9f167b7af4f48b16d818cccd4b08fd2cc556314ac17d982ed6b6d28c7221763"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 5467,
+   "sha256": "4dfbc03589ceda91e93b9868166c503da6436addfca47fc0340398dc525ca752"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2064,
+   "sha256": "8ba64f6a5640ee4eed1b774620460f589a31a7e520c6c09ea0c59e0577bb5bb9"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 1897,
+   "sha256": "92f772218ddaf6ecf0d56ffebe927c0a98c6eef118a95d0a08c878bac6166c6c"
+  },
+  {
+   "path": "qa/renders/AS206NSHA-front.png",
+   "bytes": 269715,
+   "sha256": "64fe4b2cf16504392a1e0aaac62fe3b5a0cfeeb20d2cdbf5dac2c9e023a54f97"
+  },
+  {
+   "path": "qa/renders/AS206NSHA-top.png",
+   "bytes": 383240,
+   "sha256": "10611ca24f3c4a9908eb529bdb057b97493db568fb808698bd85e1b055ae38fd"
+  },
+  {
+   "path": "qa/compare/AS206NSHA-front-compare.jpg",
+   "bytes": 38388,
+   "sha256": "997782e6d7c6f337501084cee7eaaa0d4efa64b95c22845b3536eeb6f6c2f8e9",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS206NSHA-top-compare.jpg",
+   "bytes": 58954,
+   "sha256": "f815c8cdc452d0511492733409325bb0a774df9757299eecb0a4ada0cbf62e43",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-OBJET-M5-1T-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}
