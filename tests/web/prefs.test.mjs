@@ -2,7 +2,29 @@
 // 답이 화면을 바꾸지 않는 질문은 두지 않는다: 목적 → 첫 화면, 관심 가전 → 제품 목록과 집 설문.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PURPOSES, needsSurvey, startPlan, wants, plannedFor, surveyHtml } from "../../apps/web/js/prefs.js";
+import { PURPOSES, needsSurvey, startPlan, wants, plannedFor, surveyHtml, pickAnswer, paintChips } from "../../apps/web/js/prefs.js";
+
+test("칩을 누르면 목적은 하나만(다시 누르면 해제), 가전은 여러 개. 원래 답은 바꾸지 않는다", () => {
+  const s = { purpose: null, interests: ["tv"] };
+  const a = pickAnswer(s, { purpose: "move" });
+  assert.deepEqual(a, { purpose: "move", interests: ["tv"] });
+  assert.equal(pickAnswer(a, { purpose: "move" }).purpose, null);
+  assert.deepEqual(pickAnswer(a, { cat: "oven" }).interests, ["tv", "oven"]);
+  assert.deepEqual(pickAnswer(a, { cat: "tv" }).interests, []);
+  assert.deepEqual(s, { purpose: null, interests: ["tv"] });
+});
+
+// 누를 때 창을 새로 그리면 키보드 초점이 사라진다: 있는 단추의 눌림 표시만 바꾼다
+test("눌림 표시는 있는 단추를 그 자리에서 바꾼다", () => {
+  const chip = (dataset) => {
+    const on = new Set();
+    return { dataset, on, attrs: {}, classList: { toggle: (c, v) => (v ? on.add(c) : on.delete(c)) }, setAttribute(k, v) { this.attrs[k] = v; } };
+  };
+  const chips = [chip({ purpose: "move" }), chip({ purpose: "browse" }), chip({ cat: "tv" }), chip({ cat: "oven" })];
+  paintChips(chips, { purpose: "browse", interests: ["tv"] });
+  assert.deepEqual(chips.map((c) => c.attrs["aria-pressed"]), ["false", "true", "true", "false"]);
+  assert.deepEqual(chips.map((c) => c.on.has("on")), [false, true, true, false]);
+});
 
 test("새 고객 계정에만 묻는다: 답했거나 건너뛰었으면, 기사·관리자면 묻지 않는다", () => {
   assert.equal(needsSurvey({ role: "customer" }), true);
