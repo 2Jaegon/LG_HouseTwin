@@ -11,7 +11,18 @@
     "RD20KNTR",
     "RD21ESER",
     "RD20WSQR",
-    "RD20VNR"
+    "RD20VNR",
+    "RD25VSR",
+    "RD25ESER",
+    "RD25TSR",
+    "RD20WNR",
+    "RD21GSGR",
+    "RD25GSGR",
+    "RD20GNGR",
+    "RD20KNR",
+    "RD25ASR",
+    "RD25ISR",
+    "RD25IS"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."

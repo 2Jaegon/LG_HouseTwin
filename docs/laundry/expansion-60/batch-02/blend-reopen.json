@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LD-RD20-Steam-824-r6",
+      "file": "models/lg/laundry/groups/LD-RD20-Steam-824-r6/source/LD-RD20-Steam-824-r6-batch02-variants.blend",
+      "sha256": "8e7bf3be5d59828f2e6b1c0352ca9fcbd937d481b10153d1abaa0895f0b4423f",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "steam_detail_parts": 7,
+      "service_cover_separate": false,
+      "packed_color_presets": true
+    },
+    {
+      "group": "LD-RD20ENER-824",
+      "file": "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824-batch02-variants.blend",
+      "sha256": "2d4f9a0fe60c5baf840b55e74478b912a18c394739f065f52a57bdcd71b2afc9",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "steam_detail_parts": 0,
+      "service_cover_separate": false,
+      "packed_color_presets": true
+    },
+    {
+      "group": "LD-RD25-Steam-824-r6",
+      "file": "models/lg/laundry/groups/LD-RD25-Steam-824-r6/source/LD-RD25-Steam-824-r6-batch02-variants.blend",
+      "sha256": "688628215d9a86691cbc32c0341786aaed34a53cee903fd746060549e25c3df2",
+      "reopened": true,
+      "door_animation": true,
+      "embedded_images": true,
+      "steam_detail_parts": 7,
+      "service_cover_separate": true,
+      "packed_color_presets": true
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

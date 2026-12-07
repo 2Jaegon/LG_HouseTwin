@@ -2,6 +2,7 @@
 import json,copy
 from pathlib import Path
 from expansion_r6 import ROOT,MODELS,QA,SKUS,GROUPS,dump,digest
+REVISION='r6-batch01'
 
 def validate(sku,assessment,editor):
     assert assessment['reviewed_final_images'] is True, 'Final images require explicit review'
@@ -29,8 +30,13 @@ def validate(sku,assessment,editor):
     for kind in ['closed','interactive','open']:
         actual=digest(MODELS/sku/'web'/(sku+'-'+kind+'.glb'))
         assert actual==evidence['asset_sha256'][kind]==editor['asset_sha256'][kind],(sku,kind,'stale QA receipt')
+        if 'reviewed_asset_sha256' in assessment:
+            assert actual==assessment['reviewed_asset_sha256'][kind],(sku,kind,'appearance assessment belongs to different binaries')
+    if 'reviewed_render_sha256' in assessment:
+        for row in renders['renders']:
+            assert row['sha256']==assessment['reviewed_render_sha256'][row['file']],(sku,row['file'],'appearance images changed after review')
     assert renders['source_glb_sha256']==evidence['asset_sha256']['interactive']
-    return {'sku':sku,'revision':'r6-batch01','target':90,'approved':True,
+    return {'sku':sku,'revision':REVISION,'target':90,'approved':True,
             'review_scope':'Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.',
             'closed':scored['closed'],'open':scored['open'],'evidence':evidence,'remaining_differences':assessment['remaining_differences'],
             'physical_motion_verified':False,'field_installation_approved':False,'actual_editor_verified':True}
@@ -46,7 +52,7 @@ def main():
     planpath=ROOT/'docs/laundry/expansion-60/PLAN-56.json';plan=json.loads(planpath.read_text(encoding='utf-8'))
     for review in reviews:
         sku=review['sku'];p=MODELS/sku/'metadata/contract.json';c=json.loads(p.read_text(encoding='utf-8'))
-        c['qa'].update(appearance_closed_score=review['closed']['total'],appearance_open_score=review['open']['total'],release_gate='appearance_and_editor_pass_installation_pending',editor_verified=True,appearance_review='docs/laundry/expansion-60/batch-01/visual-review.json')
+        c['qa'].update(appearance_closed_score=review['closed']['total'],appearance_open_score=review['open']['total'],release_gate='appearance_and_editor_pass_installation_pending',editor_verified=True,appearance_review=(QA/'visual-review.json').relative_to(ROOT).as_posix())
         c['commerce'].update(model_ready=True,purchase_catalog_visible=True,review_only=False)
         c['geometry_reuse'].update(approved=True,scope='Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.')
         dump(p,c)
@@ -60,7 +66,9 @@ def main():
                                   'source':row['source'],'price_krw':None,'purchase_source':'exact standalone SKU official PDP; no set availability inference'}
     assert commerce['offers']==preserved['offers']
     assert all(commerce['records'][k]==v for k,v in preserved['records'].items() if k not in SKUS)
-    plan.update(completed_new_skus=len(registry['release_approved']),remaining_new_candidates=51-len(registry['release_approved']),new_unique_geometry_count=1)
+    legacy_groups={json.loads((MODELS/s/'metadata/contract.json').read_text(encoding='utf-8'))['geometry_group'] for s in registry['legacy_skus']}
+    released_groups={json.loads((MODELS/s/'metadata/contract.json').read_text(encoding='utf-8'))['geometry_group'] for s in registry['release_approved']}
+    plan.update(completed_new_skus=len(registry['release_approved']),remaining_new_candidates=51-len(registry['release_approved']),new_unique_geometry_count=len(released_groups-legacy_groups))
     dump(MODELS/'shared/asset-registry-r6.json',registry);dump(commerce_path,commerce);dump(planpath,plan);dump(QA/'visual-review.json',reviews)
     print('RELEASE_GATES_PASSED',[(r['sku'],r['closed']['total'],r['open']['total']) for r in reviews])
 

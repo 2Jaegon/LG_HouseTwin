@@ -27,11 +27,15 @@ def export(skus=None):
         finish=bpy.data.materials['finish'];cabinet=bpy.data.materials['charcoal']
         color(finish,c['finish']['hex_approx']);color(cabinet,c['finish']['cabinet_hex_approx'])
         finish.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=PALETTES[sku]['metallic']
-        finish.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.35 if sku=='RD20VNR' else .4
-        cabinet.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.24 if sku=='RD20WSQR' else .08
-        cabinet.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.45 if sku=='RD20WSQR' else .62
-        color(bpy.data.materials['Recessed warm polymer'],'#252b2b' if sku in ['RD20KNTR','RD20VNR'] else '#b2ada1')
-        color(bpy.data.materials['Brand print grey'],'#b0b1ae' if sku in ['RD20KNTR','RD20VNR'] else '#454747')
+        finish.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=PALETTES[sku].get('roughness',.35 if sku=='RD20VNR' else .4)
+        white_cabinet=sum(int(c['finish']['cabinet_hex_approx'][i:i+2],16) for i in [1,3,5])>600
+        dark_front=sum(int(c['finish']['hex_approx'][i:i+2],16) for i in [1,3,5])<360
+        cabinet.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.24 if white_cabinet else .08
+        cabinet.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.45 if white_cabinet else .62
+        color(bpy.data.materials['Recessed warm polymer'],'#252b2b' if dark_front else '#b2ada1')
+        color(bpy.data.materials['Brand print grey'],'#b0b1ae' if dark_front else '#454747')
+        if PALETTES[sku].get('inner_door'):
+            color(bpy.data.materials['Inner door graphite moulding'],PALETTES[sku]['inner_door'])
         # Multiple open cosmetic glass shells otherwise double-refract in the GLB importer.
         # This is a display shader correction, not a measured optical property of LG glass.
         glass=bpy.data.materials['Clear viewing glass approximation'].node_tree.nodes['Principled BSDF']
@@ -57,11 +61,15 @@ def export(skus=None):
                 parent(o,bpy.data.objects['Body'])
             assert all(bpy.data.objects.get(n) is not None for n in names)
             bpy.context.scene['cad_extension_source']=(native/'source'/(gid+'.f3d')).relative_to(ROOT).as_posix()
+        hook=globals().get('VARIANT_DETAIL_HOOK')
+        if hook:hook(sku,c)
         bpy.context.scene['sku_material_presets']=json.dumps(PALETTES)
         bpy.context.scene['reuse_source']=str(SOURCE.relative_to(ROOT))
         bpy.context.scene['physical_motion_verified']=False
         if gid not in saved:
-            dest=MODELS/'groups'/gid/'source'/(gid+('-variants.blend' if gid.endswith('-r6') else '-r6-variants.blend'));bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(dest));saved.add(gid)
+            tag=globals().get('VARIANT_TAG')
+            suffix='-'+tag+'-variants.blend' if tag else ('-variants.blend' if gid.endswith('-r6') else '-r6-variants.blend')
+            dest=MODELS/'groups'/gid/'source'/(gid+suffix);bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(dest));saved.add(gid)
         web=MODELS/sku/'web';web.mkdir(parents=True,exist_ok=True)
         for kind,angle in [('interactive',0),('closed',0),('open',120)]:
             bpy.context.scene.frame_set(1);door.rotation_euler.z=-math.radians(angle);bpy.context.view_layer.update()

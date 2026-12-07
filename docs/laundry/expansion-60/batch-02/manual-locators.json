@@ -1,0 +1,123 @@
+[
+  {
+    "sku": "RD25VSR",
+    "manual_sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+    "anatomy_page": 12,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD25ESER",
+    "manual_sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+    "anatomy_page": 12,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD25TSR",
+    "manual_sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+    "anatomy_page": 12,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD20WNR",
+    "manual_sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+    "anatomy_page": 12,
+    "installation_page": 38,
+    "electrical_page": 39,
+    "drain_page": 40,
+    "floor_page": 41,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD21GSGR",
+    "manual_sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+    "anatomy_page": 12,
+    "installation_page": 43,
+    "electrical_page": 44,
+    "drain_page": 46,
+    "floor_page": 47,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD25GSGR",
+    "manual_sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+    "anatomy_page": 12,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD20GNGR",
+    "manual_sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+    "anatomy_page": 12,
+    "installation_page": 38,
+    "electrical_page": 39,
+    "drain_page": 40,
+    "floor_page": 41,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD20KNR",
+    "manual_sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+    "anatomy_page": 12,
+    "installation_page": 38,
+    "electrical_page": 39,
+    "drain_page": 40,
+    "floor_page": 41,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD25ASR",
+    "manual_sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+    "anatomy_page": 12,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD25ISR",
+    "manual_sha256": "8838b2f8ea3eebc37e26a6e8bc69bd2d351cbe99f84b22661b66d07299c459e3",
+    "anatomy_page": 12,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  },
+  {
+    "sku": "RD25IS",
+    "manual_sha256": "c99cdea55dfaff8441994adce005e6d40bfc8f0ae229b2bc64bf842e6926db74",
+    "anatomy_page": 13,
+    "installation_page": 44,
+    "electrical_page": 45,
+    "drain_page": 47,
+    "floor_page": 48,
+    "numerical_mounting_coordinates_verified": false,
+    "physical_motion_verified": false
+  }
+]

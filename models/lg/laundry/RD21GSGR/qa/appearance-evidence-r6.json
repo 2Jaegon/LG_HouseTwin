@@ -1,0 +1,60 @@
+{
+  "sku": "RD21GSGR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/01.jpg",
+      "sha256": "d07927de2ec06174ac632698229910ec21628d095965e8e59caa60eb1f2bd621"
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/qa/closed-front.png",
+      "sha256": "ff57c614c8a3c836a158e66e7fa4a1025b852d024fa6e896edfc58938ad99227"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/02.jpg",
+      "sha256": "2c39ef2963b9421329960049d903e43315af5a3c779084043a461d0a83133e74"
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/qa/closed-threequarter.png",
+      "sha256": "62a6ffccd1b8a79607db2a5c2518d66a96ce355653340b17faa18711e45ab342"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/07.jpg",
+      "sha256": "6337e4aec099de60ec88e2c53e05cbddf2354b2415cd6e61371484c808d658b2"
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/qa/closed-side.png",
+      "sha256": "1147a4a35992ff03921f87cc155027446a9aee21df61ab7da48a351e7ff3a399"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/04.jpg",
+      "sha256": "42d7551ff56854fa3d759fb99bae2fe5aa6581316e16800be3f90f7173e03f03"
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/qa/open-front.png",
+      "sha256": "5468163829c9ae076a95c90a499a2fc58edc11adf6cf6c99ea4d49015eb242b7"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/11.jpg",
+      "sha256": "27bb0d83e4a675006789226d8a0628ad39bc81f1c18df12d8ef62ef1c0e0c6ba"
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/qa/control-detail.png",
+      "sha256": "975436f3782d0bbeb2432483e7b109483fc9873a73e33e7404d9be10c7653a65"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/04.jpg",
+      "sha256": "42d7551ff56854fa3d759fb99bae2fe5aa6581316e16800be3f90f7173e03f03"
+    },
+    {
+      "file": "models/lg/laundry/RD21GSGR/qa/drum-detail.png",
+      "sha256": "9330dce8c500772ffb120fbcce26090a363e665d5f86c51ddf8d01109eff87f3"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-02/visual/RD21GSGR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "5f08ca75a962d16603cad673fbc7323da00ed5c6b34b44926020cdae2c08de51",
+    "interactive": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+    "open": "cd13eb986c3b228cdbac3a6b8e0c859075d441d5487bbc04430b40a6fcf3aa6f"
+  },
+  "scored": false
+}

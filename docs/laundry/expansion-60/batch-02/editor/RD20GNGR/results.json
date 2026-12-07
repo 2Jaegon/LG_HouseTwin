@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "RD20GNGR",
+      "project_id": "local-laundry-r6-rd20gngr",
+      "asset_sha256": {
+        "interactive": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+        "closed": "2f51a18937c68d6df61e4db4adc3794ac1e5a6b6304b872ffc8652aa67694867",
+        "open": "4be63030b19ee96ce34b7ee5b979c195264b53255e91c686f639aec2bb46cc7b"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RD20GNGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_028"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20GNGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 93231,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_028",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.7005000114440917,
+                0.9900000691413879,
+                0.8240000307559967
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 119.99999999999999,
+          "sku": "RD20GNGR",
+          "finish_colors": [
+            "#354942"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0.9,
+            0,
+            0.2
+          ],
+          "group": "laundry-pl_028"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RD20GNGR",
+          "size_m": [
+            0.7005000114440918,
+            0.9900000691413879,
+            0.8240000307559967
+          ],
+          "min_m": [
+            -0.3502500057220459,
+            0,
+            -0.41200003027915955
+          ],
+          "max_m": [
+            0.3502500057220459,
+            0.9900000691413879,
+            0.41200000047683716
+          ],
+          "meshes": 137,
+          "triangles": 93231,
+          "materials": [
+            "Brand print grey",
+            "charcoal",
+            "Edge nickel",
+            "Low glare control glass",
+            "Ivory lint filter",
+            "Subtle printed legends",
+            "Warm white control ink",
+            "black",
+            "steel",
+            "Deep black door shell",
+            "Recessed warm polymer",
+            "finish",
+            "Inner door graphite moulding",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "grey",
+            "Clear viewing glass approximation"
+          ],
+          "normalMappedMeshes": 5,
+          "placements": [
+            {
+              "placement_id": "pl_028",
+              "position_m": [
+                0.9,
+                0,
+                0.2
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                0,
+                0,
+                1
+              ],
+              "world_size_m": [
+                0.9492307826962392,
+                0.9900000691413879,
+                1.3050268287175029
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "steam_supply_specific": false,
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approval": false
+}

@@ -1,0 +1,398 @@
+{
+  "reviewed_models": [
+    {
+      "sku": "RD25VSR",
+      "full_sales_code": "RD25VSR.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD25ESER",
+      "full_sales_code": "RD25ESER.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD25TSR",
+      "full_sales_code": "RD25TSR.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD20WNR",
+      "full_sales_code": "RD20WNR.AKOR",
+      "geometry_group": "LD-RD20ENER-824",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/02.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/07.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/04.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/gallery/11.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": false,
+        "lower_right_service_cover": false,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD21GSGR",
+      "full_sales_code": "RD21GSGR.AKOR",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/02.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/07.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/04.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/gallery/11.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": false,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD25GSGR",
+      "full_sales_code": "RD25GSGR.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD20GNGR",
+      "full_sales_code": "RD20GNGR.AKOR",
+      "geometry_group": "LD-RD20ENER-824",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/gallery/02.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/gallery/07.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/gallery/04.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/gallery/11.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": false,
+        "lower_right_service_cover": false,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD20KNR",
+      "full_sales_code": "RD20KNR.AKOR",
+      "geometry_group": "LD-RD20ENER-824",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/gallery/02.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/gallery/07.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/gallery/04.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/gallery/11.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": false,
+        "lower_right_service_cover": false,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD25ASR",
+      "full_sales_code": "RD25ASR.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD25ISR",
+      "full_sales_code": "RD25ISR.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/01.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    },
+    {
+      "sku": "RD25IS",
+      "full_sales_code": "RD25IS.AKOR",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "official_open_depth_mm": 1380,
+      "front_and_controls": {
+        "reviewed": true,
+        "observation": "중앙 LCD 다이얼·좌측 물통 서랍·우측 터치 표시 배치 대응; SKU별 전면/측판 재질 분리"
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "observation": "좌측 힌지, 내측 손잡이·래치·유리 볼, 곡선 린트 필터와 네 타공 영역을 구분. 세부 프레스·광학은 부분점수."
+      },
+      "official_photos": {
+        "front": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/07.jpg",
+        "threequarter": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/03.jpg",
+        "side": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/08.jpg",
+        "open": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/05.jpg",
+        "control": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/gallery/12.jpg"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_review": "docs/laundry/expansion-60/batch-02/manual-review.json",
+        "steam_water_interface_present": true,
+        "lower_right_service_cover": true,
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "reuse_scope": "Cosmetic display geometry only; capacity, finish, sales, source and installation conditions remain exact-SKU data."
+    }
+  ],
+  "used_geometry_groups": 3,
+  "new_unique_shapes": 1,
+  "new_group": "LD-RD25-Steam-824-r6",
+  "reused_groups": [
+    "LD-RD20ENER-824",
+    "LD-RD20-Steam-824-r6"
+  ],
+  "not_51_or_56_completed": true,
+  "physical_installation_approved": false
+}

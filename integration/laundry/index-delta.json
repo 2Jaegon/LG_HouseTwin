@@ -198,6 +198,248 @@
         "physical_collision_eligible": false,
         "rim_radius_m": 0.3
       }
+    },
+    "RD25VSR": {
+      "file": "lg-laundry/RD25VSR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25ESER": {
+      "file": "lg-laundry/RD25ESER-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25TSR": {
+      "file": "lg-laundry/RD25TSR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20WNR": {
+      "file": "lg-laundry/RD20WNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD21GSGR": {
+      "file": "lg-laundry/RD21GSGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25GSGR": {
+      "file": "lg-laundry/RD25GSGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20GNGR": {
+      "file": "lg-laundry/RD20GNGR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20KNR": {
+      "file": "lg-laundry/RD20KNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo04; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25ASR": {
+      "file": "lg-laundry/RD25ASR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25ISR": {
+      "file": "lg-laundry/RD25ISR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD25IS": {
+      "file": "lg-laundry/RD25IS-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD25-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact SKU official open photo05; visualization only, mechanical maximum and pivot unknown.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
     }
   }
 }

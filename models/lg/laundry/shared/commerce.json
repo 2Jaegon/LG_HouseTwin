@@ -675,6 +675,193 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25VSR": {
+      "sku": "RD25VSR",
+      "full_sales_code": "RD25VSR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25VSR.AKOR/product.html",
+        "sha256": "8593a90fdf19665dbe73a1667c9b0d746c26dd695a2c0372bef72e305efb7d85",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25ESER": {
+      "sku": "RD25ESER",
+      "full_sales_code": "RD25ESER.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/product.html",
+        "sha256": "e91dd96dcc6af8c666ff37442ebf15c998b1303d747ae2e3d837eb02ea69dd58",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25TSR": {
+      "sku": "RD25TSR",
+      "full_sales_code": "RD25TSR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25TSR.AKOR/product.html",
+        "sha256": "611ce9133280c1dd6f55a67951865e803275da0b880bf3ef96d4f59b9bd39f65",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD20WNR": {
+      "sku": "RD20WNR",
+      "full_sales_code": "RD20WNR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WNR.AKOR/product.html",
+        "sha256": "be88b5cd9bdbe986c9aee9e9aeea8fb3fec976f18ef64c546dd637f4611c3867",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD21GSGR": {
+      "sku": "RD21GSGR",
+      "full_sales_code": "RD21GSGR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21GSGR.AKOR/product.html",
+        "sha256": "063ec930f1c5f7cb9bd469b62d36b2012d9003ed172650e5fda4139a87aaeb09",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25GSGR": {
+      "sku": "RD25GSGR",
+      "full_sales_code": "RD25GSGR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25GSGR.AKOR/product.html",
+        "sha256": "10482d5a43610e6e0d0fb5d68cfe1b96a3d65a95766ff87180f19efd54b16444",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD20GNGR": {
+      "sku": "RD20GNGR",
+      "full_sales_code": "RD20GNGR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20GNGR.AKOR/product.html",
+        "sha256": "9a33e78e84e51c20672a5a38117b35362b9b0f3a1b758cc11de1b41e89c09021",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD20KNR": {
+      "sku": "RD20KNR",
+      "full_sales_code": "RD20KNR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNR.AKOR/product.html",
+        "sha256": "c82370ecf7db70b61d44411b6988513e37f07f39e1f4d74f796b574a7016ecf9",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25ASR": {
+      "sku": "RD25ASR",
+      "full_sales_code": "RD25ASR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ASR.AKOR/product.html",
+        "sha256": "06812e34f3de472f86da48017393d90764c02b125363fae041caa2f61ba19d15",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25ISR": {
+      "sku": "RD25ISR",
+      "full_sales_code": "RD25ISR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ISR.AKOR/product.html",
+        "sha256": "bcda3b713bc94f5c8b657fbd5ad74e632d0169951e625f143dc5d70f483e2a7a",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RD25IS": {
+      "sku": "RD25IS",
+      "full_sales_code": "RD25IS.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25IS.AKOR/product.html",
+        "sha256": "fbac98b9ddc12476780e800737f7e170bf4964b695b1908e0063de2ebfa064bb",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {

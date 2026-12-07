@@ -25,6 +25,10 @@ def main():
             if digest(web/row['path'])!=row['after']:raise RuntimeError('외부 변경 충돌: '+row['path'])
     registry_path=M/'shared/asset-registry-r6.json'
     registry=json.loads(registry_path.read_text('utf8')) if registry_path.exists() else {'legacy_skus':['FX25GAR','RD20ENER','FX25EAR','FG24EN','RG20GN'],'release_approved':[],'review_skus':[]}
+    for required in registry.get('required_existing_skus',[]):
+        contract=web/'dist/catalog/lg/laundry'/(required+'.json')
+        if not contract.is_file() or not all((web/'dist/models/products/lg-laundry'/(required+'-'+kind+'.glb')).is_file() for kind in ['closed','interactive','open']):
+            raise RuntimeError('선행 전달본의 모델이 필요합니다: '+required)
     if a.include_review_assets and not web.is_relative_to(R/'tmp'):
         raise RuntimeError('Review assets are restricted to this laundry worktree tmp editor copy.')
     skus=list(dict.fromkeys(registry['legacy_skus']+registry['release_approved']+(registry['review_skus'] if a.include_review_assets else [])))

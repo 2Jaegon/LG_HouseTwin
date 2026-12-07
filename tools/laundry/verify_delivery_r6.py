@@ -4,7 +4,7 @@ import hashlib,json,shutil,subprocess,sys,zipfile
 from expansion_r6 import ROOT,MODELS,QA,SKUS,dump,digest
 
 def run(script,target,*extra):
-    p=subprocess.run([sys.executable,str(script),'--web-root',str(target),*extra],capture_output=True,text=True,encoding='utf-8')
+    p=subprocess.run([sys.executable,'-X','utf8',str(script),'--web-root',str(target),*extra],capture_output=True,text=True,encoding='utf-8')
     if p.returncode:raise RuntimeError(p.stdout+p.stderr)
 
 def main():

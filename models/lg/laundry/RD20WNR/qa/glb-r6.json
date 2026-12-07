@@ -1,0 +1,68 @@
+{
+  "sku": "RD20WNR",
+  "source_glb_sha256": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "39ac33efc7ebe5732e13346ae5ddfff57483d3815fc9e7432619b282916ca63f",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "2ed5e8dd3b814d9bc167b9d90fb8090d86a6d6ae06fb4540d39c9353363e7230",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "4c601250fb08970f4d405d0c02c69a38a26b7958a0a9c2180dd22a6e420fd685",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "4ba1954267c1ba810651c3160027a632c8f9f6409145c42bcd0cdbbcb83d8463",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "08677b23121f22104fed7ae641ceb5c17097f21d2c13116d7ff0cbedae7272b0",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "f8d364ff4ff63d3ef887faea193cddf353b3c92a56b57a0f3c302ebf75e732a8",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "041b6b05a3e928e2d61e88a2fb3446bd09e7ea27fc0fc151a99801aaa2eec12c",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "e6d3078c23697a2e0d5aa8aaafc5cd54d86062fe7580ca0aea97fe82ed42bd31",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

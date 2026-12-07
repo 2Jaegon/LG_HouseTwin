@@ -18,8 +18,8 @@
     "FG24EN",
     "RG20GN"
   ],
-  "completed_new_skus": 4,
-  "new_unique_geometry_count": 1,
+  "completed_new_skus": 15,
+  "new_unique_geometry_count": 2,
   "shared_geometry_requires": [
     "nominal envelope",
     "front",
@@ -13707,10 +13707,10 @@
         "category": "dryers",
         "official_rank": 5,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25vsr?modelId=MD10907845&pdpType=PURCHASE",
@@ -14380,7 +14380,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD25ESER",
@@ -14388,10 +14389,10 @@
         "category": "dryers",
         "official_rank": 6,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25eser?modelId=MD10907839&pdpType=PURCHASE",
@@ -15061,7 +15062,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD25TSR",
@@ -15069,10 +15071,10 @@
         "category": "dryers",
         "official_rank": 8,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25tsr?modelId=MD10907844&pdpType=PURCHASE",
@@ -15742,7 +15744,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD20ENER",
@@ -16409,10 +16412,10 @@
         "category": "dryers",
         "official_rank": 17,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD20ENER-824",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd20wnr?modelId=MD10908835&pdpType=PURCHASE",
@@ -17096,7 +17099,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 12,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD21GSGR",
@@ -17104,10 +17108,10 @@
         "category": "dryers",
         "official_rank": 19,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD20-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd21gsgr?modelId=MD10908829&pdpType=PURCHASE",
@@ -17782,7 +17786,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 12,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD25GSGR",
@@ -17790,10 +17795,10 @@
         "category": "dryers",
         "official_rank": 23,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25gsgr?modelId=MD10907841&pdpType=PURCHASE",
@@ -18463,7 +18468,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD20GNGR",
@@ -18471,10 +18477,10 @@
         "category": "dryers",
         "official_rank": 24,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD20ENER-824",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd20gngr?modelId=MD10908831&pdpType=PURCHASE",
@@ -19122,7 +19128,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 12,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD20KNR",
@@ -19130,10 +19137,10 @@
         "category": "dryers",
         "official_rank": 25,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD20ENER-824",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd20knr?modelId=MD10908832&pdpType=PURCHASE",
@@ -19781,7 +19788,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 12,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD25ASR",
@@ -19789,10 +19797,10 @@
         "category": "dryers",
         "official_rank": 26,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25asr?modelId=MD10905835&pdpType=PURCHASE",
@@ -20462,7 +20470,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RD25ISR",
@@ -20470,10 +20479,10 @@
         "category": "dryers",
         "official_rank": 30,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25isr?modelId=MD10907842&pdpType=PURCHASE",
@@ -21173,7 +21182,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 16,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RH10VTA",
@@ -22952,10 +22962,10 @@
         "category": "dryers",
         "official_rank": 27,
         "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LD-RD25-Steam-824-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/dryers/rd25is?modelId=MD10597912&pdpType=PURCHASE",
@@ -23630,7 +23640,8 @@
         "nominal_dimensions_text": "700 x 990 x 824",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "RG20GN",
@@ -35589,5 +35600,5 @@
   "reference_photos_acquired": 698,
   "unconfirmed_models_may_be_removed": true,
   "selection_basis": "Official nominal dimensions and source photos acquired; SKU identity verified for all51 new candidates. Shared shape, exterior90 approval, open-door accuracy and editor QA remain separate checks.",
-  "remaining_new_candidates": 47
+  "remaining_new_candidates": 36
 }

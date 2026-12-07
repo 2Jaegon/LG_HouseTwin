@@ -1,164 +1,92 @@
 {
   "date": "2026-12-07",
-  "revision": "r6-batch01",
-  "branch": "laundry/phase1-20261203",
-  "status": "r6_batch01_uploaded_verified_remaining_candidates_in_progress",
-  "unit_visualization_skus": 5,
-  "unique_geometry_groups": 4,
-  "r2_appearance_approved_skus": [
-    "FX25GAR",
-    "FX25EAR",
-    "RD20ENER"
+  "revision": "r6-batch02",
+  "status": "batch02_appearance_editor_and_delivery_verified_ready_to_upload",
+  "upload_branch": "jiyeonson",
+  "operational_deployment": false,
+  "merge_performed": false,
+  "real_purchase_performed": false,
+  "planned_candidates": 56,
+  "original_asset_skus": 5,
+  "new_completed_skus_total": 15,
+  "remaining_new_candidates": 36,
+  "asset_sku_counts": {
+    "washers": 3,
+    "dryers": 17,
+    "wash_towers": 0,
+    "total": 20
+  },
+  "unique_geometry_groups": [
+    "LD-RD20-Steam-824-r6",
+    "LD-RD20ENER-824",
+    "LD-RD25-Steam-824-r6",
+    "LD-RG20GN-820",
+    "LW-FG24EN",
+    "LW-FX25"
   ],
-  "r2_appearance_scores": [
-    {
-      "sku": "FX25GAR",
-      "closed": 90.0,
-      "open": 90.0
-    },
-    {
-      "sku": "FX25EAR",
-      "closed": 90.0,
-      "open": 90.0
-    },
-    {
-      "sku": "RD20ENER",
-      "closed": 90.0,
-      "open": 90.0
-    }
-  ],
-  "new_component_skus": [
-    "FG24EN",
-    "RG20GN"
-  ],
-  "new_derived_geometry_groups": 2,
-  "new_geometry_from_scratch": 0,
-  "new_component_appearance_approved": false,
-  "official_initial_pairs": 5,
-  "official_guide_example_pairs": 1,
-  "actual_editor_verified_skus": [
+  "unique_geometry_count": 6,
+  "appearance_rubric_approved_skus": [
     "FX25GAR",
     "FX25EAR",
     "RD20ENER",
-    "FG24EN",
-    "RG20GN"
-  ],
-  "last_completed_editor_sku": "RD20VNR.AKOR",
-  "last_completed_stage": "R6 first4 exterior closed/open90 qualitative; actual editor standalone/parallel/independent doors/persistence; official-only stacking maintained; ZIP apply/rollback passed",
-  "file_generation_complete": true,
-  "isolated_development_application_verified": true,
-  "field_installation_verified": false,
-  "exact_mechanical_motion_verified": false,
-  "exact_kit_assembly_dimensions_verified": false,
-  "hownee_ui_verified": false,
-  "model_and_code_checkpoint_commit": "a3f82e03975e5d69d9202599957fe76172beb319",
-  "base_r2_commit": "1839311",
-  "production_deployed": false,
-  "merged": false,
-  "pushed": true,
-  "actual_purchase_performed": false,
-  "original_app_changed": false,
-  "unverified": [
-    "manufacturer total hose extension limits",
-    "exact kit transform/installed height/front alignment",
-    "actual mechanical pivots/full swept envelope",
-    "real site electrical/floor support/hidden pipes/wall fixing/access/assembly workspace",
-    "exact WashTower SKU profile and actual editor model",
-    "FG24EN/RG20GN >=90 appearance review",
-    "actual Hownee conversation UI",
-    "fresh official shop status before purchase demonstration"
-  ],
-  "next": "docs/laundry/NEXT.md",
-  "r2_packages": "docs/laundry/packages.json",
-  "r3_delta_packages": "docs/laundry/packages-commerce.json",
-  "new_unit_skus": 4,
-  "new_geometry_groups": 1,
-  "new_glbs": 12,
-  "manual_profiles_verified": [
-    "FX25GAR",
-    "FX25EAR",
-    "RD20ENER",
-    "FG24EN",
-    "RG20GN"
-  ],
-  "actual_editor_current_revision_skus": [
-    "FX25GAR",
-    "FX25EAR",
-    "RD20ENER",
-    "RG20GN"
-  ],
-  "code_test_count": 67,
-  "new_appearance_accuracy_reviewed": false,
-  "wash_tower_exact_sku_registered": false,
-  "wash_tower_scope": "one-body type logic and unknown SKU tests only",
-  "hownee_adapter_result_verified": true,
-  "sales_researched_in_r4": false,
-  "sales_registry_last_checked": "2026-12-03",
-  "commerce_ctas_expire_on_other_korea_date": true,
-  "r4_delta_package_receipt": "docs/laundry/installation-r4/packages.json",
-  "actual_editor_rg20gn_scope": "existing component used only for unknown cross-pair selection and rejection; no new solo purchase or appearance approval",
-  "r5_delta_package_receipt": "docs/laundry/stacking-r5/packages.json",
-  "unconfirmed_new_stacking_blocked": true,
-  "remote_branch": "jiyeonson",
-  "remote_payload_commit": "e1ad8f501849714909ab042bc699fd17b2ea1312",
-  "remote_download_verified": true,
-  "remote_upload_receipt": "docs/laundry/expansion-60/batch-01/remote-verification.json",
-  "expansion_target_max": {
-    "washer": 20,
-    "dryer": 20,
-    "wash_tower": 20
-  },
-  "expansion_current_plan": {
-    "washer": 16,
-    "dryer": 20,
-    "wash_tower": 20
-  },
-  "expansion_new_skus_built": 4,
-  "expansion_plan": "docs/laundry/expansion-60/PLAN-56.json",
-  "automatic_verified_checkpoint_push": true,
-  "expansion_reference_checkpoint": {
-    "date": "2026-12-07",
-    "scope": "candidate identity, nominal dimension availability and downloaded official reference photo integrity only",
-    "counts": {
-      "washers": 16,
-      "dryers": 20,
-      "towers": 20
-    },
-    "unique_skus": 56,
-    "existing_asset_skus": 5,
-    "new_candidates": 51,
-    "new_identity_verified": 51,
-    "official_original_photos": 698,
-    "photo_sha256_verified": true,
-    "new_completed_skus": 0,
-    "new_unique_shapes": null,
-    "new_appearance90_approved": false,
-    "new_editor_approved": false,
-    "physical_installation_approved": false,
-    "source_manifest": "docs/laundry/expansion-60/photo-manifest.json",
-    "list_sha256": "7c93e2aa5807b93b22fc0e853dd122d4984682ca36888be603c931092fcf896f"
-  },
-  "next_expansion_stage": "CAD family comparisons and native/GLB/editor QA; no newly finished SKU yet",
-  "expansion_remote_payload_commit": "540fa7bf86fa743fc73d59c1918684f2b33c3eb4",
-  "expansion_references_remote_download_verified": true,
-  "expansion_remote_verification": "docs/laundry/expansion-60/candidate-remote-verification.json",
-  "cumulative_visualization_skus": 9,
-  "cumulative_unique_geometry_groups": 5,
-  "remaining_new_sku_candidates": 47,
-  "current_batch_editor_verified_skus": [
     "RD20KNTR",
     "RD21ESER",
     "RD20WSQR",
-    "RD20VNR"
+    "RD20VNR",
+    "RD25VSR",
+    "RD25ESER",
+    "RD25TSR",
+    "RD20WNR",
+    "RD21GSGR",
+    "RD25GSGR",
+    "RD20GNGR",
+    "RD20KNR",
+    "RD25ASR",
+    "RD25ISR",
+    "RD25IS"
   ],
-  "appearance_pending_existing_skus": [
+  "appearance_legacy_pending": [
     "FG24EN",
     "RG20GN"
   ],
-  "r6_progress": "docs/laundry/expansion-60/batch-01/progress.json",
-  "r5_remote_payload_commit": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
-  "r6_remote_payload_commit": "e1ad8f501849714909ab042bc699fd17b2ea1312",
-  "remote_r6_download_verified": true,
-  "remote_verification": "docs/laundry/expansion-60/batch-01/remote-verification.json",
-  "r5_remote_upload_receipt": "docs/laundry/remote-upload/verification.json"
+  "official_compatibility_rows": 6,
+  "official_exact_pair_known_kit_rows": 5,
+  "official_guide_pair_unknown_kit_rows": 1,
+  "new_compatibility_rows_this_batch": 0,
+  "last_completed_sku": "RD25IS.AKOR",
+  "current_batch": {
+    "new_completed_skus": 11,
+    "used_geometry_groups": 3,
+    "new_unique_shapes": 1,
+    "reused_existing_shapes": 2,
+    "new_glbs": 33,
+    "code_tests_passed": 83,
+    "actual_editor": "expansion-60/batch-02/editor/results.json",
+    "legacy_actual_editor": "expansion-60/batch-02/editor-legacy/results.json",
+    "preserved_prior_binaries": 43,
+    "packages": "expansion-60/batch-02/packages.json",
+    "delivery_verification": "expansion-60/batch-02/package-application.json",
+    "remote_verification": "expansion-60/batch-02/remote-verification.json",
+    "pushed_and_independently_downloaded": false,
+    "packages_verified": true,
+    "legacy_editor_regression_checks_passed": 16
+  },
+  "physical_installation_approved": false,
+  "installation_unknowns": [
+    "mechanical_door_pivots_max_angles_handles_swept_path",
+    "kit_offsets_assembly_datums_installed_height_top_clearance",
+    "actual_water_and_drain_routes_model_hose_limits_connection_height",
+    "floor_support_step_correction_final_leveling",
+    "electrical_grounding_circuit_and_hidden_connections",
+    "actual_service_delivery_assembly_workspace"
+  ],
+  "next_actions": [
+    "Finish ZIP apply/rollback and remote byte verification for batch02",
+    "FX23 two washers: exact common-form/source audit and new official set KX23GNRENER component review",
+    "Remaining washer front/control families and RH10 compact dryers: native geometry and exact manual profiles",
+    "20 WashTowers: mapped component manuals available; dedicated one-body native form and two door controls are not built yet",
+    "Verify/strengthen explicit hidden-pipe item for dryers with active external water/drain routes",
+    "Legacy FG24EN/RG20GN closed/open appearance90 rework"
+  ],
+  "history": "history/r6/progress-after-batch01.json"
 }

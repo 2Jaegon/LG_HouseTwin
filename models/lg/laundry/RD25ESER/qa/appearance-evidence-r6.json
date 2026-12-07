@@ -1,0 +1,60 @@
+{
+  "sku": "RD25ESER",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/01.jpg",
+      "sha256": "4449b1451144afc473e437f37342b4da10efd1718fadd66cc70f9820ff12d6ee"
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/qa/closed-front.png",
+      "sha256": "9ac3800a1e63c177ce341beda8f090cc9c7302ba6557f51b059bc5f21fa7a65f"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/03.jpg",
+      "sha256": "c2adb96bb7389835459fc7d8e8dea8408cad9df45353b1cdae78c3e4217a24d2"
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/qa/closed-threequarter.png",
+      "sha256": "798460e615f385c32bd306464b3a1240ad493ffc2670b14c9f0f95f60453ed37"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/08.jpg",
+      "sha256": "88b62fd4032ee937f1da11d17e2918318fa8719cf3fedd05f1d1802d31988680"
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/qa/closed-side.png",
+      "sha256": "97cf4bcdbabf930638bc59289c1252382d199cdbb987ed71660d1d635e1c1f80"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/05.jpg",
+      "sha256": "068eccda3647d9c468e7ec583c06891246edf1facd6ffb49a2253f6827e4e209"
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/qa/open-front.png",
+      "sha256": "6dc5bf068feaaa86596ac048718ae3e204ab4c8b36c950955510bb0e4b848868"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/12.jpg",
+      "sha256": "042601045a153e04da8f30006724d3d752733de7b1d0fba95781d8ff6484a085"
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/qa/control-detail.png",
+      "sha256": "255010b269d36592aef34f203de6524dc96d59aec040b5779b7fdcb643a1275d"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD25ESER.AKOR/gallery/05.jpg",
+      "sha256": "068eccda3647d9c468e7ec583c06891246edf1facd6ffb49a2253f6827e4e209"
+    },
+    {
+      "file": "models/lg/laundry/RD25ESER/qa/drum-detail.png",
+      "sha256": "4d959e1107469bf6ec6e9ab8c0991142a832486442c47aa6e6c21f607f2d8b22"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-02/visual/RD25ESER-comparison.jpg",
+  "asset_sha256": {
+    "closed": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056",
+    "interactive": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+    "open": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3"
+  },
+  "scored": false
+}

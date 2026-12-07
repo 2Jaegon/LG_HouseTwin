@@ -1,0 +1,68 @@
+{
+  "sku": "RD25GSGR",
+  "source_glb_sha256": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3502500057220459,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3502500057220459,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7005000114440918,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "0f411ccd3ff46ea39299b26b5138487e315ebd2295f5ffd2329137d75f9107f6",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "8ca9c8122fe5f8cc781f428217c410a8e31511437b70d59d2b53d935c2db02cc",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "259f2bb55674269b022705d219656d6b222e93bdb849cccd2558c650f7f37427",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "5225a8631734f164e1124ee06f35b88c3ae373db7fbea9ff6f1358acd2794940",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "53f48b922b0ca723fd6ff4691495a9d7806b698fdf1750c4f09271f7eb054823",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "53b5811c97cd755488f58fda724855f6b0e30a6fea9abc1c039bb24663878078",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "72dee3571813eb3a8e00ff5e31570a7eaa37e531351a220e021a01ba3e579af1",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "60048c088806860e5732b2aee0ef99fed1c7f6f681f764a0ad89a2b99c13881d",
+      "preview_angle_deg": 120
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

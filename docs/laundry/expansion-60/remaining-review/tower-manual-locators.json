@@ -1,0 +1,816 @@
+[
+  {
+    "sku": "W2320WANR",
+    "manuals": {
+      "washer": {
+        "component": "FX23WXNWR",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e-manual.txt",
+        "pages": 72,
+        "installation_pages": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20WXNW",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e-manual.txt",
+        "pages": 72,
+        "installation_pages": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2521WDUR",
+    "manuals": {
+      "washer": {
+        "component": "FL25WJUQ",
+        "sha256": "13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a-manual.txt",
+        "pages": 96,
+        "installation_pages": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RL21WJUR",
+        "sha256": "7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be-manual.txt",
+        "pages": 96,
+        "installation_pages": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "manuals": {
+      "washer": {
+        "component": "FL25EJUEQ",
+        "sha256": "13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a-manual.txt",
+        "pages": 96,
+        "installation_pages": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RL21GJUGR",
+        "sha256": "7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be-manual.txt",
+        "pages": 96,
+        "installation_pages": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "manuals": {
+      "washer": {
+        "component": "FL25EJUERR",
+        "sha256": "b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2-manual.txt",
+        "pages": 96,
+        "installation_pages": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RL22GJUGR",
+        "sha256": "b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2-manual.txt",
+        "pages": 96,
+        "installation_pages": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2520WZNM",
+    "manuals": {
+      "washer": {
+        "component": "FX25WJNS",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e-manual.txt",
+        "pages": 72,
+        "installation_pages": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20WJNS",
+        "sha256": "3a6b5e264374bd05cbbcab914263a5d913fd6c1e5980a7290f3600db3e641d53",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/3a6b5e264374bd05cbbcab914263a5d913fd6c1e5980a7290f3600db3e641d53-manual.txt",
+        "pages": 68,
+        "installation_pages": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2321EEAM",
+    "manuals": {
+      "washer": {
+        "component": "FX23EJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2420WDR",
+    "manuals": {
+      "washer": {
+        "component": "FX24WXDR",
+        "sha256": "1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20WXD",
+        "sha256": "cd4dd31c44e4158e17929379c4746a5366a05d757ec801eb7fd4d606468c6f79",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/cd4dd31c44e4158e17929379c4746a5366a05d757ec801eb7fd4d606468c6f79-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421EEAMR",
+    "manuals": {
+      "washer": {
+        "component": "FX24EJADR",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421EGAMR",
+    "manuals": {
+      "washer": {
+        "component": "FX24EJADR",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21GJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421GEAMR",
+    "manuals": {
+      "washer": {
+        "component": "FX24GJADR",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421GGAMR",
+    "manuals": {
+      "washer": {
+        "component": "FX24GJADR",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21GJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421WAMR",
+    "manuals": {
+      "washer": {
+        "component": "FX24WJADR",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21WJAD",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "manuals": {
+      "washer": {
+        "component": "FA23EJNBR",
+        "sha256": "596cd6c380f73739f87482a1530c4c3610ff8ac839172ff49ab78d3c577356e1",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/596cd6c380f73739f87482a1530c4c3610ff8ac839172ff49ab78d3c577356e1-manual.txt",
+        "pages": 92,
+        "installation_pages": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RA23GJNBR",
+        "sha256": "b99b2acb830b12cca90727dc41700ce814ced824794a0feb25b74f2bca88f70d",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/b99b2acb830b12cca90727dc41700ce814ced824794a0feb25b74f2bca88f70d-manual.txt",
+        "pages": 92,
+        "installation_pages": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2521EGNR",
+    "manuals": {
+      "washer": {
+        "component": "FL25EJNRR",
+        "sha256": "43e53532406b1d7c0d8e13bd4fce209f4d60e0a8fd1765c542f50bbfb809a7dc",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/43e53532406b1d7c0d8e13bd4fce209f4d60e0a8fd1765c542f50bbfb809a7dc-manual.txt",
+        "pages": 92,
+        "installation_pages": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RL21GJNR",
+        "sha256": "1a8236261e8130596632f6bb2b3c7f8f76f0351845184a7f1a07e29d15217aaf",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/1a8236261e8130596632f6bb2b3c7f8f76f0351845184a7f1a07e29d15217aaf-manual.txt",
+        "pages": 92,
+        "installation_pages": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "manuals": {
+      "washer": {
+        "component": "FA25YJPBR",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25MJFBR",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "manuals": {
+      "washer": {
+        "component": "FA25TJPBR",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25TJFBR",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "manuals": {
+      "washer": {
+        "component": "FA25UJPHR",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25UJFHR",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2420EGZR",
+    "manuals": {
+      "washer": {
+        "component": "FX24EJDER",
+        "sha256": "1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20GJDG",
+        "sha256": "cd4dd31c44e4158e17929379c4746a5366a05d757ec801eb7fd4d606468c6f79",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/cd4dd31c44e4158e17929379c4746a5366a05d757ec801eb7fd4d606468c6f79-manual.txt",
+        "pages": 76,
+        "installation_pages": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "manuals": {
+      "washer": {
+        "component": "FA25TJPBR",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25AJFBR",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "manuals": {
+      "washer": {
+        "component": "FA25EJPBR",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25GJFBR",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "text_file": "docs/laundry/expansion-60/remaining-review/cache/7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816-manual.txt",
+        "pages": 100,
+        "installation_pages": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "anatomy_pages": [],
+        "explicit_numeric_values_reviewed": false
+      }
+    }
+  }
+]

@@ -1,0 +1,902 @@
+[
+  {
+    "sku": "W2320WANR",
+    "full_sales_code": "W2320WANR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+      "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX23WXNWR",
+      "dryer": "RD20WXNW"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX23WXNWR",
+        "support_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+        "support_sha256": "ab09a192316d0bc77cdcd305c9be696741006c2e683ce0d4b2b05b4f1d9f7755",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20WXNW",
+        "support_url": "https://www.lge.co.kr/support/product-RD20WXNW",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD20WXNW",
+        "support_sha256": "c778a2af1a38d2cbd1df7ffdac99c074c5ec13d690cb480d2ff741d72854ff30",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MV9VQaiEhpTDC2gAl48w",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD20WXNW.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2521WDUR",
+    "full_sales_code": "WL2521WDUR.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/product.html",
+      "sha256": "b8e465f3ff24a4b0db043d4a032c796355ffaf346a10e2ac9dfaba3a1a173d11",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FL25WJUQ",
+      "dryer": "RL21WJUR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FL25WJUQ",
+        "support_url": "https://www.lge.co.kr/support/product-FL25WJUQ",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FL25WJUQ",
+        "support_sha256": "b9479c015fd106b80e7b9468d71aa7112de6ab1f224ada5e7e90606a6dc93266",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qoXD0Xs9APop2BGWjUjWvQ",
+        "sha256": "13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FL25WJUQ.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RL21WJUR",
+        "support_url": "https://www.lge.co.kr/support/product-RL21WJUR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RL21WJUR",
+        "support_sha256": "e6ba2753a018d41565e6f9fc3f8966b525069121f3859682253036f3469e1e41",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=kmiRhzyt2Mgjyr0bKGTxwQ",
+        "sha256": "7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RL21WJUR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "full_sales_code": "WL2521EGZUR.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/product.html",
+      "sha256": "168eb2ec96d7f3db0c16651a7ca4f458220ecfbd04117635b301037b89e99990",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FL25EJUEQ",
+      "dryer": "RL21GJUGR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FL25EJUEQ",
+        "support_url": "https://www.lge.co.kr/support/product-FL25EJUEQ",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FL25EJUEQ",
+        "support_sha256": "d0e6e2c43f2a82f1bc40525f8e74ac03004d7ae2046bdb0d12428f021193238e",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qoXD0Xs9APop2BGWjUjWvQ",
+        "sha256": "13b1193514d40a7a23771d9b1829f174326c78826a09974eb99de82c4fee398a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FL25EJUEQ.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RL21GJUGR",
+        "support_url": "https://www.lge.co.kr/support/product-RL21GJUGR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RL21GJUGR",
+        "support_sha256": "a32568e51b5031d752113912bf2c846612d9962329be9e0d443132165b8f3dea",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=kmiRhzyt2Mgjyr0bKGTxwQ",
+        "sha256": "7bcb09f75d52505de191093b714ee03b7980f2d8adcbeb525d820a257a19b2be",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RL21GJUGR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "full_sales_code": "WL2522EGZUR.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/product.html",
+      "sha256": "d58f135d2dae3772ecc393fdd7dfe43a163cef101a498aa12bd7d7a3683b9872",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FL25EJUERR",
+      "dryer": "RL22GJUGR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FL25EJUERR",
+        "support_url": "https://www.lge.co.kr/support/product-FL25EJUERR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FL25EJUERR",
+        "support_sha256": "3db57e9caa00cde247006774e11afd140e4f2d8f425722ed9744a72ba26da085",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U2mwu7Ti86xW5p4FLx6Ebw",
+        "sha256": "b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FL25EJUERR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RL22GJUGR",
+        "support_url": "https://www.lge.co.kr/support/product-RL22GJUGR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RL22GJUGR",
+        "support_sha256": "8cdb06916990b427833b90aa7c8bd873100a044dd2a8fc7606614005b2a5af0b",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ANE93EtqEuZlweT7Y6Gkw",
+        "sha256": "b479dd29019467ee23b4199c808cbfd4fd13bc62442d9d3219f34831832d36a2",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RL22GJUGR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2520WZNM",
+    "full_sales_code": "W2520WZNM.AKOR3",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/product.html",
+      "sha256": "0f134629bb21d6a3ce15753a46ccfd570824f13f5d93f6cb8197a60e7171dbb0",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX25WJNS",
+      "dryer": "RD20WJNS"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX25WJNS",
+        "support_url": "https://www.lge.co.kr/support/product-FX25WJNS",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX25WJNS",
+        "support_sha256": "8f0ce51e64e3f11592b856f8467917f7576d2e4aa79d83cf83c63446bf94c566",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MV9VQaiEhpTDC2gAl48w",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX25WJNS.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20WJNS",
+        "support_url": "https://www.lge.co.kr/support/product-RD20WJNS",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD20WJNS",
+        "support_sha256": "474b68fe8bdcaf9561245b94b7880843bc6d666f313922321a15f5054e461fcf",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=7YradxrjmX0nYxtSZcXYtw",
+        "sha256": "3a6b5e264374bd05cbbcab914263a5d913fd6c1e5980a7290f3600db3e641d53",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD20WJNS.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2321EEAM",
+    "full_sales_code": "W2321EEAM.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+      "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX23EJAD",
+      "dryer": "RD21EJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX23EJAD",
+        "support_url": "https://www.lge.co.kr/support/product-FX23EJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX23EJAD",
+        "support_sha256": "687c6da3e9c80a0043961393d2ef7c71c1cb639b731620e4bfcd6ad0dbd5deb0",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_sha256": "b58a0a45ec43fcd2ae61ca766d8b3b3bf09b2f7958ba9383673713184b1afc1c",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21EJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2420WDR",
+    "full_sales_code": "W2420WDR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/product.html",
+      "sha256": "ad0f56c83a23f4c470a8927fbb551c2963c2eff4ba7304ff2a3016f828c64fa3",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24WXDR",
+      "dryer": "RD20WXD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24WXDR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24WXDR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24WXDR",
+        "support_sha256": "0d9ba88ea5594232a7e92913f44cd42c74372c14c8ee237cd01892adf043dd51",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NrcgOse8yFPXw3zrBxAQ",
+        "sha256": "1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WXDR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20WXD",
+        "support_url": "https://www.lge.co.kr/support/product-RD20WXD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD20WXD",
+        "support_sha256": "172ea5027ff0e269bdd60739243bf76357dbae87ea95a4eddef76a8a6bc46865",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aYgXp4bXIhCWq82n4TlDPw",
+        "sha256": "cd4dd31c44e4158e17929379c4746a5366a05d757ec801eb7fd4d606468c6f79",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD20WXD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421EEAMR",
+    "full_sales_code": "W2421EEAMR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421eeamr-akor1?modelId=MD10888837&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EEAMR.AKOR1/product.html",
+      "sha256": "124aa75945b0c4018514ecd502a1fdda769d3de10938f52bc81605e9168c2769",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24EJADR",
+      "dryer": "RD21EJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24EJADR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+        "support_sha256": "2f7abe53c68d252aa5005f7101404805a8ae9642f34cf40d4d2375cd12ae7a19",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_sha256": "b58a0a45ec43fcd2ae61ca766d8b3b3bf09b2f7958ba9383673713184b1afc1c",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21EJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421EGAMR",
+    "full_sales_code": "W2421EGAMR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+      "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24EJADR",
+      "dryer": "RD21GJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24EJADR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24EJADR",
+        "support_sha256": "2f7abe53c68d252aa5005f7101404805a8ae9642f34cf40d4d2375cd12ae7a19",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21GJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+        "support_sha256": "96c83ead2aaa240cb83b1b3a6fbcd5766b1a3713c8e1d5332752a6596884a61c",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21GJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421GEAMR",
+    "full_sales_code": "W2421GEAMR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+      "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24GJADR",
+      "dryer": "RD21EJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24GJADR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+        "support_sha256": "10b68b054f88c945d80cfe62dce60b5cb74fa03f1bcf37c50610793cc8e40767",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21EJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21EJAD",
+        "support_sha256": "b58a0a45ec43fcd2ae61ca766d8b3b3bf09b2f7958ba9383673713184b1afc1c",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21EJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421GGAMR",
+    "full_sales_code": "W2421GGAMR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+      "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24GJADR",
+      "dryer": "RD21GJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24GJADR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24GJADR",
+        "support_sha256": "10b68b054f88c945d80cfe62dce60b5cb74fa03f1bcf37c50610793cc8e40767",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21GJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21GJAD",
+        "support_sha256": "96c83ead2aaa240cb83b1b3a6fbcd5766b1a3713c8e1d5332752a6596884a61c",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21GJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2421WAMR",
+    "full_sales_code": "W2421WAMR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+      "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24WJADR",
+      "dryer": "RD21WJAD"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24WJADR",
+        "support_url": "https://www.lge.co.kr/support/product-FX24WJADR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24WJADR",
+        "support_sha256": "fec6514b43b40eb9da7ac975fc147923201c36c55e5cf2c738b9e0f7ea254e9e",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD21WJAD",
+        "support_url": "https://www.lge.co.kr/support/product-RD21WJAD",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD21WJAD",
+        "support_sha256": "8483c81496842a8aee6fff1ab472587b7b9da47ffaf01af993d19af5a90a55b9",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Uv5JLMumesuz0qpfWklzoQ",
+        "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD21WJAD.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "full_sales_code": "WA2323EGZNR.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/product.html",
+      "sha256": "68e8380415db16aa8a8ddb6d800f590c95de89ea6f83a331bb41db0eea92022e",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FA23EJNBR",
+      "dryer": "RA23GJNBR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FA23EJNBR",
+        "support_url": "https://www.lge.co.kr/support/product-FA23EJNBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FA23EJNBR",
+        "support_sha256": "c8859876332b52b3bc050c424e309a3de79f2670c98e739a9756d366e74e0c62",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=4zKhH2Si3HKodIDwrtxaw",
+        "sha256": "596cd6c380f73739f87482a1530c4c3610ff8ac839172ff49ab78d3c577356e1",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA23EJNBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RA23GJNBR",
+        "support_url": "https://www.lge.co.kr/support/product-RA23GJNBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RA23GJNBR",
+        "support_sha256": "30b95b4bd22f3970523c4d94709c9240375408f525bde41723fcf5fd332a2d34",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=rLjZUS8bJa3HkLwB6IinQ",
+        "sha256": "b99b2acb830b12cca90727dc41700ce814ced824794a0feb25b74f2bca88f70d",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RA23GJNBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WL2521EGNR",
+    "full_sales_code": "WL2521EGNR.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/product.html",
+      "sha256": "0c22789b3eef1a579a27e8dd6b0e2a71fdeee6a8a8f13ce255b40c12227dbad7",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FL25EJNRR",
+      "dryer": "RL21GJNR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FL25EJNRR",
+        "support_url": "https://www.lge.co.kr/support/product-FL25EJNRR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FL25EJNRR",
+        "support_sha256": "4b148f8640fcb2aea9b464ba1a39500056607b3d86a184372e4ae62fe2cab613",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yo0M1ybkGiwKvk2SMvNQ",
+        "sha256": "43e53532406b1d7c0d8e13bd4fce209f4d60e0a8fd1765c542f50bbfb809a7dc",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FL25EJNRR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RL21GJNR",
+        "support_url": "https://www.lge.co.kr/support/product-RL21GJNR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RL21GJNR",
+        "support_sha256": "457edf0a1458ddf131fed665a60a5a0332809b4311b50fa9d4ddc374a61eb025",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=7x8cfgh21v0Gn4XT7V7iLQ",
+        "sha256": "1a8236261e8130596632f6bb2b3c7f8f76f0351845184a7f1a07e29d15217aaf",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RL21GJNR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "full_sales_code": "WA2525YMP6R.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+      "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FA25YJPBR",
+      "dryer": "RA25MJFBR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FA25YJPBR",
+        "support_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+        "support_sha256": "7c99b921e6b1de26a87aa88882dd18043e9a3ea7dd9cad86622b3cc67e9ffeeb",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25MJFBR",
+        "support_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+        "support_sha256": "2d7b5a45b53e7d28846908e466902aac0a9e0acfff799d9d38692952d7ecec57",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RA25MJFBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "full_sales_code": "WA2525TTP6R.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/product.html",
+      "sha256": "3a0416308fce41854c41d7ad409565792250cdccbf2a0ca0e95b8af20fbdbd3e",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FA25TJPBR",
+      "dryer": "RA25TJFBR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FA25TJPBR",
+        "support_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+        "support_sha256": "056bdf75431a640c2b27052eaacb70a7d717b443d00b6082ab753cdc20ea43af",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25TJPBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25TJFBR",
+        "support_url": "https://www.lge.co.kr/support/product-RA25TJFBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RA25TJFBR",
+        "support_sha256": "0672b7cf96ab6b8968f5a707082d75092dbc48cc96d37ba5c98747250c161b09",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RA25TJFBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "full_sales_code": "WA2525UUP6R.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/product.html",
+      "sha256": "8e00e968854dd91565ba3ac870c3bd9319828b06037342ec25e16fc1ca0fe681",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FA25UJPHR",
+      "dryer": "RA25UJFHR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FA25UJPHR",
+        "support_url": "https://www.lge.co.kr/support/product-FA25UJPHR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FA25UJPHR",
+        "support_sha256": "3cef733e2e70fc75b4b1e401b8bc5ecc4f8f168dd089a17a310f544707d36ad9",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25UJPHR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25UJFHR",
+        "support_url": "https://www.lge.co.kr/support/product-RA25UJFHR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RA25UJFHR",
+        "support_sha256": "e6918d30bb6e2b189915237255ee36bb2811357d9cd4b86db9b3786bd7e407fb",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RA25UJFHR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "W2420EGZR",
+    "full_sales_code": "W2420EGZR.AKOR1",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/product.html",
+      "sha256": "8642c1082b388af96edee481ccddbed58b2d3b416e977fc8ea9c1f51f390b39a",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FX24EJDER",
+      "dryer": "RD20GJDG"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FX24EJDER",
+        "support_url": "https://www.lge.co.kr/support/product-FX24EJDER",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FX24EJDER",
+        "support_sha256": "93228d17d1726634f18d43314102831eb18c206b90717ea7e41be03e09599ba5",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NrcgOse8yFPXw3zrBxAQ",
+        "sha256": "1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJDER.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RD20GJDG",
+        "support_url": "https://www.lge.co.kr/support/product-RD20GJDG",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RD20GJDG",
+        "support_sha256": "a3895224eb33c023b158956eaa5519dc396979d5844736c008ab71245f424794",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aYgXp4bXIhCWq82n4TlDPw",
+        "sha256": "cd4dd31c44e4158e17929379c4746a5366a05d757ec801eb7fd4d606468c6f79",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RD20GJDG.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "full_sales_code": "WA2525TAP6R.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/product.html",
+      "sha256": "b1b8e737438b7f346e71d8b29545df0e0f5ab373a0560950cab3936556c6cfeb",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FA25TJPBR",
+      "dryer": "RA25AJFBR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FA25TJPBR",
+        "support_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FA25TJPBR",
+        "support_sha256": "056bdf75431a640c2b27052eaacb70a7d717b443d00b6082ab753cdc20ea43af",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25TJPBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25AJFBR",
+        "support_url": "https://www.lge.co.kr/support/product-RA25AJFBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RA25AJFBR",
+        "support_sha256": "834634503cad7a5ce67d1690ce2b0756a0afbc905c55264fd9eddc4187de5919",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RA25AJFBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "full_sales_code": "WA2525EGP6R.AKOR",
+    "product_kind": "wash_tower_one_body",
+    "component_mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/product.html",
+      "sha256": "2dbc7420078aacd4faa59bbd75b79c7f61647e3ee5a792a32bc6a38411e8aad5",
+      "checked_at": "2026-12-07"
+    },
+    "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "declared_components": {
+      "washer": "FA25EJPBR",
+      "dryer": "RA25GJFBR"
+    },
+    "standalone_substitution_allowed": false,
+    "modeling_approved": false,
+    "manuals": {
+      "washer": {
+        "component": "FA25EJPBR",
+        "support_url": "https://www.lge.co.kr/support/product-FA25EJPBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-FA25EJPBR",
+        "support_sha256": "15c1d487dc6cde5523d056113a69de45de6865a4a34abbdc6238124d79137215",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25EJPBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      },
+      "dryer": {
+        "component": "RA25GJFBR",
+        "support_url": "https://www.lge.co.kr/support/product-RA25GJFBR",
+        "support_resolved_url": "https://www.lge.co.kr/support/product-RA25GJFBR",
+        "support_sha256": "370b8f9342bcae7c45884b286c12e1eadeb69c7d97b7d79af0c618fe716617d0",
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+        "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/RA25GJFBR.pdf",
+        "checked_at": "2026-12-07",
+        "exact_component_support_link_verified": true,
+        "manual_content_reviewed": false
+      }
+    }
+  }
+]

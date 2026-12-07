@@ -1,0 +1,241 @@
+{
+  "source_blend_sha256": "7a320709b3528b8ca5142069dfd37aa65198081f48b25d8813bd3449b509490f",
+  "source_unchanged": true,
+  "shared_existing_geometry": "LD-RD20ENER-824",
+  "new_unique_shapes": 1,
+  "derived_steam_geometry": "LD-RD20-Steam-824-r6",
+  "exports": [
+    {
+      "sku": "RD25VSR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-interactive.glb",
+      "sha256": "12d189af54e898375d2cf5ebdd63646e0a2cc65fc8286c4eb0edc81a28dbe52f",
+      "bytes": 2122068
+    },
+    {
+      "sku": "RD25VSR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-closed.glb",
+      "sha256": "1fc9b8c1773fe871a16133c152ecb921a74ac55ad63d10fba757ed745e395eee",
+      "bytes": 2120992
+    },
+    {
+      "sku": "RD25VSR",
+      "state": "open",
+      "file": "models/lg/laundry/RD25VSR/web/RD25VSR-open.glb",
+      "sha256": "03a0f96eeb3654499ecb4a5d0ebdca2699488895f6dcdf8b8965393290b0bfb9",
+      "bytes": 2121052
+    },
+    {
+      "sku": "RD25ESER",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-interactive.glb",
+      "sha256": "664e650d1f1391f931543a0054abf1e1710f64f4b7a1033b10324954f8fc9861",
+      "bytes": 2122068
+    },
+    {
+      "sku": "RD25ESER",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-closed.glb",
+      "sha256": "6fd4074ec49731e789bcf00aa4332dbe07fd5a8c42d3388a7e7ceea21ad59056",
+      "bytes": 2120992
+    },
+    {
+      "sku": "RD25ESER",
+      "state": "open",
+      "file": "models/lg/laundry/RD25ESER/web/RD25ESER-open.glb",
+      "sha256": "6c86eb7ae96fefce59213771557e50cf8f8e62edd45752c35b6654e01a1b1ca3",
+      "bytes": 2121048
+    },
+    {
+      "sku": "RD25TSR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-interactive.glb",
+      "sha256": "5e81d3ee973a577e67c29687441542ec720370f8bbe3f28b16640af73ff76797",
+      "bytes": 2122072
+    },
+    {
+      "sku": "RD25TSR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-closed.glb",
+      "sha256": "e2702899fe5bad5102f2db9275b8ae9331e10d9e335b050696cab7729d5e7573",
+      "bytes": 2120996
+    },
+    {
+      "sku": "RD25TSR",
+      "state": "open",
+      "file": "models/lg/laundry/RD25TSR/web/RD25TSR-open.glb",
+      "sha256": "c46d2777612c60970cbb240d4e343a245ca4035e523b3969009fac7873555436",
+      "bytes": 2121052
+    },
+    {
+      "sku": "RD20WNR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-interactive.glb",
+      "sha256": "e76f22437cc20fb3632b2d2978df53d0682fe2dc9b24642e1e5cb4a6ae0f8b69",
+      "bytes": 2093168
+    },
+    {
+      "sku": "RD20WNR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-closed.glb",
+      "sha256": "fc74c977eae5b20f673332219b8be170fafb10f4d06f7753443d3ba2f7fb88ba",
+      "bytes": 2092092
+    },
+    {
+      "sku": "RD20WNR",
+      "state": "open",
+      "file": "models/lg/laundry/RD20WNR/web/RD20WNR-open.glb",
+      "sha256": "d179c885f1b5e6b6e2e57b867a85a16d6a627aeedfa991358653a3925505af0a",
+      "bytes": 2092148
+    },
+    {
+      "sku": "RD21GSGR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-interactive.glb",
+      "sha256": "14dc4851c693da91c21b6aa717443717f2f3eaf070f7d63d46f58588b2e733c5",
+      "bytes": 2106576
+    },
+    {
+      "sku": "RD21GSGR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-closed.glb",
+      "sha256": "5f08ca75a962d16603cad673fbc7323da00ed5c6b34b44926020cdae2c08de51",
+      "bytes": 2105500
+    },
+    {
+      "sku": "RD21GSGR",
+      "state": "open",
+      "file": "models/lg/laundry/RD21GSGR/web/RD21GSGR-open.glb",
+      "sha256": "cd13eb986c3b228cdbac3a6b8e0c859075d441d5487bbc04430b40a6fcf3aa6f",
+      "bytes": 2105556
+    },
+    {
+      "sku": "RD25GSGR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-interactive.glb",
+      "sha256": "3f5dd49276c211fdbdf65db8d687a880b8a265b898f217357016abe58b7e9643",
+      "bytes": 2122072
+    },
+    {
+      "sku": "RD25GSGR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-closed.glb",
+      "sha256": "c84127a40f8069d6165586de6b2bebdfce30cba4214887923def3d514057d114",
+      "bytes": 2120996
+    },
+    {
+      "sku": "RD25GSGR",
+      "state": "open",
+      "file": "models/lg/laundry/RD25GSGR/web/RD25GSGR-open.glb",
+      "sha256": "8e1406a3821c727b3b7a259ad01d76ac3c963d20d83a0887d8fa7d05fb824989",
+      "bytes": 2121052
+    },
+    {
+      "sku": "RD20GNGR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-interactive.glb",
+      "sha256": "1a48665cb5d2c59b3cb5c607a940630c18435361043bc73fd485e284549470d3",
+      "bytes": 2082220
+    },
+    {
+      "sku": "RD20GNGR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-closed.glb",
+      "sha256": "2f51a18937c68d6df61e4db4adc3794ac1e5a6b6304b872ffc8652aa67694867",
+      "bytes": 2081144
+    },
+    {
+      "sku": "RD20GNGR",
+      "state": "open",
+      "file": "models/lg/laundry/RD20GNGR/web/RD20GNGR-open.glb",
+      "sha256": "4be63030b19ee96ce34b7ee5b979c195264b53255e91c686f639aec2bb46cc7b",
+      "bytes": 2081200
+    },
+    {
+      "sku": "RD20KNR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-interactive.glb",
+      "sha256": "776b2ffc5f07a1d821964c52cf8466b0d873ffdfba8b70cb90e230f41e61feef",
+      "bytes": 2082224
+    },
+    {
+      "sku": "RD20KNR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-closed.glb",
+      "sha256": "57ef86d15060bf6b1af0cdd15b42bb35eaab8a00a0b656766972154a94e5733f",
+      "bytes": 2081148
+    },
+    {
+      "sku": "RD20KNR",
+      "state": "open",
+      "file": "models/lg/laundry/RD20KNR/web/RD20KNR-open.glb",
+      "sha256": "22a5be4bc3f79570f194283d3355135f75617fc22e9059e259246d4e1fe07b19",
+      "bytes": 2081204
+    },
+    {
+      "sku": "RD25ASR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-interactive.glb",
+      "sha256": "e1cfd13e5a6b076e682f5746a3e00d2c5a8cf4de4630435a8b74ca247ff538c9",
+      "bytes": 2122068
+    },
+    {
+      "sku": "RD25ASR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-closed.glb",
+      "sha256": "12136e6f3866805d24664044473912c3536bc1056524229cfda7f24ea49ae39f",
+      "bytes": 2120992
+    },
+    {
+      "sku": "RD25ASR",
+      "state": "open",
+      "file": "models/lg/laundry/RD25ASR/web/RD25ASR-open.glb",
+      "sha256": "211f9a146fe46156b66c2ae24002ef346e506146d65ceaa1eb7a4a940413aea1",
+      "bytes": 2121048
+    },
+    {
+      "sku": "RD25ISR",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-interactive.glb",
+      "sha256": "79709336063feac0294f5330cacee88e0c456e7e7f182ad6aa0bd8dd9e178f09",
+      "bytes": 2122064
+    },
+    {
+      "sku": "RD25ISR",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-closed.glb",
+      "sha256": "758ad1527190d3bbbd31bd126a0aa18106510b2ab17fab9d14e96302bb9c77fe",
+      "bytes": 2120988
+    },
+    {
+      "sku": "RD25ISR",
+      "state": "open",
+      "file": "models/lg/laundry/RD25ISR/web/RD25ISR-open.glb",
+      "sha256": "72ef45498d211910a625dc45b0dae50002a1763fd82dd9cb6b95bc6bc37bfbbc",
+      "bytes": 2121044
+    },
+    {
+      "sku": "RD25IS",
+      "state": "interactive",
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-interactive.glb",
+      "sha256": "ef52280e92525c0043012d53dc0b375f226a341d4b51291937e70c897f8e9641",
+      "bytes": 2122064
+    },
+    {
+      "sku": "RD25IS",
+      "state": "closed",
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-closed.glb",
+      "sha256": "c819688038b829978830f593a7ba42d937564c833733bdd30cd48bdd718b080c",
+      "bytes": 2120988
+    },
+    {
+      "sku": "RD25IS",
+      "state": "open",
+      "file": "models/lg/laundry/RD25IS/web/RD25IS-open.glb",
+      "sha256": "87d0521383e7b70bb7894b658ffb3c6acc22d6d3fb6ca8e369785f5aa83cdf2b",
+      "bytes": 2121044
+    }
+  ],
+  "appearance_approved": false
+}
