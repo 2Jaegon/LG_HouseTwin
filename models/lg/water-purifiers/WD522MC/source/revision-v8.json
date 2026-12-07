@@ -1,0 +1,21 @@
+{
+  "source_url": "https://static.lge.co.kr/kr/images/water-purifiers/md10822828/gallery/medium03.jpg",
+  "change": "Replace thin stem with wide rectangular moving outlet housing",
+  "size_xyz_mm": [
+    60,
+    52,
+    60
+  ],
+  "dimension_status": "photo-estimated width/height; depth unverified",
+  "use_for_installation": false,
+  "removed_invented_raised_print_markers": [
+    "DeskDisplay",
+    "DeskControlSeam",
+    "DeskControlIcon_0",
+    "DeskControlIcon_1",
+    "DeskControlIcon_2",
+    "DeskControlIcon_3",
+    "DeskControlIcon_4",
+    "DeskDispenseIcon"
+  ]
+}

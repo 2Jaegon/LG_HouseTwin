@@ -1,0 +1,22 @@
+[
+  {
+    "format": "f3d",
+    "bodies": 34,
+    "bounds_xyz_mm": [
+      132.0,
+      451.2,
+      363.0
+    ],
+    "method": "reopened BRep union"
+  },
+  {
+    "format": "step",
+    "bodies": 34,
+    "bounds_xyz_mm": [
+      132.0,
+      451.2,
+      363.0
+    ],
+    "method": "reopened BRep union"
+  }
+]
