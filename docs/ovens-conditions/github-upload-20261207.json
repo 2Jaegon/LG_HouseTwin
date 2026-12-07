@@ -27,6 +27,6 @@
   "integration_parent": "5b7fae293d4162f8acba653a2336910ddf1fc509",
   "concurrent_upstream_preserved": {
     "commit": "5b7fae293d4162f8acba653a2336910ddf1fc509",
-    "scope": "laundry R5; no oven path collision"
+    "scope": "laundry R5 and dishwasher models, code and remote verification"
   }
 }
