@@ -34,8 +34,11 @@
   "new_stacking_pairs": 0,
   "physical_installation_approved": false,
   "packages_verified": true,
-  "pushed_and_independently_downloaded": false,
+  "pushed_and_independently_downloaded": true,
   "incomplete_new_candidates_remaining": 0,
   "unique_render_calls": 110,
-  "documented_identical_view_aliases": 10
+  "documented_identical_view_aliases": 10,
+  "verified_payload_commit": "28491e8dae09f3500206429bca7144ed8af371d9",
+  "remote_payload_files_verified": 394,
+  "remote_unique_lfs_objects_verified": 262
 }
