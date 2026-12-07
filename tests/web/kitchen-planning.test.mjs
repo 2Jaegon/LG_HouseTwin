@@ -287,7 +287,7 @@ test('오른쪽 숫자 편집과 취소가 저장 요청 없이 왼쪽 3D에 즉
   const {mount,editor,marks,requests}=await setupPlanner();
   const controls=new Map();
   const input={dataset:{kaDim:'d'},value:'3000',addEventListener(t,fn){this[t]=fn;}};
-  const svg={addEventListener(){}}; const g={innerHTML:''};
+  const svg={handlers:{},addEventListener(t,fn){this.handlers[t]=fn;},setPointerCapture(){},getScreenCTM(){return {inverse(){return {};}};}}; const g={innerHTML:''};
   const root={querySelector:s=>s==='[data-ka-svg]'?svg:s==='[data-ka-g]'?g:controls.get(s)||null,
     querySelectorAll:s=>s==='[data-ka-dim]'?[input]:[]};
   for(const s of ['[data-ka-cancel]','[data-ka-ok]'])controls.set(s,{addEventListener(t,fn){this[t]=fn;}});
@@ -297,6 +297,16 @@ test('오른쪽 숫자 편집과 취소가 저장 요청 없이 왼쪽 3D에 즉
   await mount.fire('[data-pf-zone="one"]'); await tick();
   await mount.fire('[data-ka-open]');
   input.input(); assert.deepEqual(marks.at(-1),[[0,0],[2,0],[2,3],[0,3]]);
+  // 숫자에 커서가 남아 있어도 SVG 모서리를 끌면 숫자와 3D 모두 같은 치수여야 한다.
+  const originalPoint=globalThis.DOMPoint;
+  globalThis.DOMPoint=class {constructor(x,y){this.x=x;this.y=y;}matrixTransform(){return this;}};
+  document.activeElement=input;
+  try {
+    svg.handlers.pointerdown({pointerId:1,clientX:2000,clientY:3000,preventDefault(){},target:{closest:s=>s==='[data-ka-corner]'?{dataset:{kaCorner:'se'}}:null}});
+    svg.handlers.pointermove({pointerId:1,clientX:2000,clientY:3500});
+    assert.deepEqual(marks.at(-1),[[0,0],[2,0],[2,3.5],[0,3.5]]);
+    assert.equal(input.value,3500);
+  } finally {globalThis.DOMPoint=originalPoint;document.activeElement=null;}
   controls.get('[data-ka-cancel]').click();
   assert.deepEqual(marks.at(-1),zones[0].polygon_m);
   assert.equal(requests.some(r=>r.body?.polygon_m),false);
