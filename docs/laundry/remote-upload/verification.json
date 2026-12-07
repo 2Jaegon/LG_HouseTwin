@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "verified_payload_commit": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
+  "repository": "https://github.com/2Jaegon/LG_HouseTwin",
+  "branch": "jiyeonson",
+  "checked_at_korea": "2026-12-07",
+  "clean_remote_clone_downloaded": true,
+  "fresh_lfs_cache_used": true,
+  "unique_lfs_objects_downloaded_and_hashed": 184,
+  "copied_files_byte_identical": 474,
+  "git_normalized_patches": [
+    {
+      "path": "integration/laundry/patches/dist__js__core.js.patch",
+      "reason": "Git LF checkout under the scoped .gitattributes; unified patch content preserved",
+      "download_sha256": "c4e5e9423a10bcd26ee4d393937f1a494d61fa35a66092d17b55cb403c0b1a41"
+    },
+    {
+      "path": "integration/laundry/patches/dist__js__remodel.js.patch",
+      "reason": "Git LF checkout under the scoped .gitattributes; unified patch content preserved",
+      "download_sha256": "ea60baf34443605f7469134d69dd39fb21c4eff02fea65b7ba3cd50d2bd13eab"
+    },
+    {
+      "path": "integration/laundry/patches/dist__js__viewer.js.patch",
+      "reason": "Git LF checkout under the scoped .gitattributes; unified patch content preserved",
+      "download_sha256": "068296acc719b3efbd4ec3a3c0236fb8a82f9801a2a1591ffa641ad2ca4dce3c"
+    },
+    {
+      "path": "integration/laundry/patches/tools__serve_housetwin.py.patch",
+      "reason": "Git LF checkout under the scoped .gitattributes; unified patch content preserved",
+      "download_sha256": "b24a672b838d6b6a875bdcc4529b32910a7c57f965f27743808de287552085be"
+    }
+  ],
+  "all_payload_content_preserved": true,
+  "glb_files_verified": {
+    "models/lg/laundry/FG24EN/web/FG24EN-closed.glb": "2850a662e689b0eac330cd8f888777109fe131c3590d8692696dae40be98774e",
+    "models/lg/laundry/FG24EN/web/FG24EN-interactive.glb": "0e08339daeb284fb8e4eb0778d892c1d6f9e388229e8c13826234d3cace80b6d",
+    "models/lg/laundry/FG24EN/web/FG24EN-open.glb": "c8db49d41dd40eda5e46a2c64a9f7f8829b70fd83e069853f9f0b45851d75167",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-closed.glb": "7e0a7319192a25337bb2c5d234a666d9f11fc07fcdc362f33e32d3b5601d8b27",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-interactive.glb": "99a870560a1938b538bc54e74c4bb5838607bd523cb525d459b584f559568d62",
+    "models/lg/laundry/FX25EAR/web/FX25EAR-open.glb": "ad4110f5971535c4f2aff18af46a986e82d5076c988f483c044050c114b2f130",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-closed.glb": "e0e702f9eba3905936ae0da2533c4482750315fd9c2366363049b931ec9e233c",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-interactive.glb": "bc45aa1d181baeb7536dee1f0ab3d12fe0f8b2a993f8084ccaf974d4d69edd13",
+    "models/lg/laundry/FX25GAR/web/FX25GAR-open.glb": "3a7f4f3bd91fa550d7046d4e04ff78303264823f5cda953036e55a32aed722b9",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-closed.glb": "9835e8eefa7056f46439db69e5a0ceda561363a84b665b10d88d948146c07790",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-interactive.glb": "9c310e9fc262d74d5244a016aed64f5d244d9f7e86393b61bf0b821a91f1d191",
+    "models/lg/laundry/RD20ENER/web/RD20ENER-open.glb": "cf89b332cbc9e47c21f2a2a31d764a3c51de7db5ff3c6fb672193b9bcb030638",
+    "models/lg/laundry/RG20GN/web/RG20GN-closed.glb": "7f53367c248c3a237b39e1d5d6832a77ee9269015aa083fba421074554426f27",
+    "models/lg/laundry/RG20GN/web/RG20GN-interactive.glb": "7453a8565535335108b34ca10005fb9ec5100db883f34b393c1daf145a9a74fa",
+    "models/lg/laundry/RG20GN/web/RG20GN-open.glb": "2e950f0b21737783e2dd4f4ac82ba0551a95c2d3b094f0e119dd84841e93384e"
+  },
+  "native_editable_sources_verified": {
+    "f3d": {
+      "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.f3d": "e578895b8139bb424fdb18f323efd5ec2b8ad614fbe0b569a58017425e82025f",
+      "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.f3d": "67bbc5002df17b197ec680e320e44223aa57653d57cdf2c4551b7140e9e412c3",
+      "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.f3d": "59825a0c56b97f3b5a21ce16425798ca1a28da9dcacea6b2ec425209d5c69fca",
+      "models/lg/laundry/groups/LW-FX25/source/LW-FX25.f3d": "a2fe89832674f32fb4246a7f4fb0f3ad7eea4a4f1f75553b3797b13b0852e272"
+    },
+    "step": {
+      "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.step": "109947af948e994ae247ffa60f7b3bf7c38ec72060bb4d046890e7319ec94739",
+      "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.step": "ebbfadfb8777b4b5d6f8bfe378f01710350e0eec2d267e4da9609c066a4e6e61",
+      "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.step": "ab9d767d8c5c2dc0ed19571950f9958df741162c1331c830e8d4fd931cc999a9",
+      "models/lg/laundry/groups/LW-FX25/source/LW-FX25.step": "d0264d0841508a33ea51277452cc5b6ef74364a92afff13004525aea6d90ef5a"
+    },
+    "blend": {
+      "models/lg/laundry/groups/LD-RD20ENER-824/source/LD-RD20ENER-824.blend": "7a320709b3528b8ca5142069dfd37aa65198081f48b25d8813bd3449b509490f",
+      "models/lg/laundry/groups/LD-RG20GN-820/source/LD-RG20GN-820.blend": "9678bcbb13ae3773946ed9dec1daeec7796bdf08f19425163f44cdfb2ca6ac3a",
+      "models/lg/laundry/groups/LW-FG24EN/source/LW-FG24EN.blend": "3a4a620d4ac8e52bdd84d797b940311462e60205790d36e60c664e769ee8de22",
+      "models/lg/laundry/groups/LW-FX25/source/LW-FX25.blend": "6356567202c0fabce717bb6e35be736fbdb2d4071395ce03768ece9d6aea95b5"
+    }
+  },
+  "other_appliance_paths_preserved": 5152,
+  "r5_code_tests_passed": 60,
+  "production_deployed": false,
+  "merged": false,
+  "field_installation_approved": false,
+  "new_appearance_review_performed": false
+}

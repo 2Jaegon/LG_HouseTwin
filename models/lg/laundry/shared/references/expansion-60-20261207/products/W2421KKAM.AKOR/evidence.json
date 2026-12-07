@@ -1,0 +1,538 @@
+{
+  "sku": "W2421KKAM",
+  "full_sales_code": "W2421KKAM.AKOR",
+  "category": "towers",
+  "official_rank": 18,
+  "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
+  "asset_exists": false,
+  "appearance_approved": false,
+  "geometry_group": null,
+  "modeling_status": "planned_not_built",
+  "physical_installation_approved": false,
+  "source": {
+    "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421kkam?modelId=MD10798828&pdpType=PURCHASE",
+    "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421kkam?modelId=MD10798828&pdpType=PURCHASE",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421KKAM.AKOR/product.html",
+    "sha256": "cf21598d1ce3584acb8ca3c23b893f5b5c56e83847071ee1f70e6e0a70032ca5",
+    "checked_at": "2026-12-07"
+  },
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD10798828",
+    "modelDisplayName": "LG 트롬 오브제컬렉션 워시타워",
+    "modelName": "W2421KKAM",
+    "salesModelCode": "W2421KKAM",
+    "salesSuffixCode": "AKOR",
+    "pageType": "PURCHASE",
+    "keywords": [
+      "24/21kg"
+    ],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "B2C",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/all-in-one-laundry/w2421kkam"
+  },
+  "status": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": ""
+  },
+  "button_evidence": {
+    "areaVisibility": {
+      "floatingTabBarVisible": true,
+      "actionSheetVisible": true,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "PURCHASE_CONSULT",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "Y",
+    "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10798828&sku=W2421KKAM.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+    "subsConsultReserveFlag": "Y",
+    "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10798828&sku=W2421KKAM.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "Y",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "Y",
+    "installType": "A",
+    "deliveryType": "H",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": {
+      "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10798828",
+      "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10798828",
+      "newWindow": false
+    },
+    "storeVisitReserveYn": "Y"
+  },
+  "release_month": "2026-06",
+  "spec_units": [
+    {
+      "key": "MD10798828",
+      "tabLabel": "W2421KKAM",
+      "tabImageUrl": "/kr/images/wash-tower/md10798828/md10798828-280x280.jpg",
+      "summaryImageUrl": "/kr/images/spec/w2421kkam_2p.jpg",
+      "keyFeatures": [
+        {
+          "name": "색상 (세탁/건조)",
+          "value": "스페이스 블랙 / 스페이스 블랙"
+        },
+        {
+          "name": "트루스팀",
+          "value": "O 스팀건조, 스팀리프레쉬, 스팀살균, 스팀통살균"
+        }
+      ],
+      "sections": [
+        {
+          "title": "기본사양",
+          "items": [
+            {
+              "name": "용량 (kg)",
+              "value": "세탁 24 / 건조 21",
+              "glossary": null
+            },
+            {
+              "name": "색상 (세탁/건조)",
+              "value": "스페이스 블랙 / 스페이스 블랙",
+              "glossary": null
+            },
+            {
+              "name": "크기 (WxHxD, mm)",
+              "value": "700 x 1,890 x 830",
+              "glossary": null
+            },
+            {
+              "name": "도어 열림 시 크기 (WxHxD, mm)",
+              "value": "700 x 1,890 x 1,410",
+              "glossary": null
+            },
+            {
+              "name": "무게 (kg)",
+              "value": "전체 162 / 세탁 91 / 건조 71",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "세탁 방식",
+          "items": [
+            {
+              "name": "AI DD(무게, 의류 재질 감지)",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "5방향 터보샷",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "5방향 터보샷",
+                "textContent": "기존의 3방향 터보 샷에 2방향을 추가하여 세탁력을 강화한 기능으로 드럼통 내부에서 5방향으로 강력하게 물줄기를 뿌려줍니다. 12시 방향의 노즐은 급수 호스에 연결돼 깨끗한 물을 분사 하고, 다른 노즐은 순환수(세제수/헹굼수)를 강력하게 분사합니다. 빈틈없는 강력한 물줄기로 빠른 시간에 깨끗한 세탁이 가능합니다."
+              }
+            },
+            {
+              "name": "6모션",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "6모션",
+                "textContent": "인버터 DD 모터 기술로 세탁통과 세탁판을 움직이는 기능입니다. 모터의 힘과 회전 방향을 자유롭게 조절하여 손 빨래 하듯 섬세한 세탁이 가능합니다. 두드리기, 주무르기, 비비기, 풀어주기, 꼭꼭 짜기, 흔들기 총 6가지 동작으로 구성되어 있습니다.\n\n① 두드리기 : 높은 곳에서 세탁물을 떨어뜨리는 동작\n② 주무르기 : 옷감에 세제와 물을 조물조물 적시는 동작\n③ 비비기 : 강력하게 좌우로 비벼빠는 동작\n④ 풀어주기 : 일정한 회전 속도로 옷감을 풀어주는 동작\n⑤ 꼭꼭 짜기 : 손으로 짜는 것처럼 회전해 탈수하는 동작\n⑥ 흔들기 : 부드럽게 살살 흔들어 섬세하게 세탁하는 동작"
+              }
+            }
+          ]
+        },
+        {
+          "title": "건조 방식",
+          "items": [
+            {
+              "name": "듀얼 인버터 히트펌프",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "듀얼 인버터 히트펌프",
+                "textContent": "듀얼 인버터 히트 펌프는 냉매를 압축하는 실린더를 1개 사용하는 기존 컴프레서와 다르게 실린더를 2개 사용한 기술입니다. 인버터에서 한 번 더 진화된 기술로 더욱 편리하게 건조하고, 전기료는 더 아낄수 있습니다."
+              }
+            },
+            {
+              "name": "트루스팀",
+              "value": "O 스팀건조, 스팀리프레쉬, 스팀살균, 스팀통살균",
+              "glossary": {
+                "type": "TEXT",
+                "title": "트루스팀",
+                "textContent": "고온의 미세스팀으로 세균과 바이러스를 최대 99.999% 제거하는 LG만의 특허 기술입니다. 스팀 생성기(스팀 제너레이터)에 물을 채우고 직접 가열한 후 고온의 미세스팀이 만들어지면 압력차로 스팀이 배출됩니다. 세탁기, 건조기, 스타일러에서는 의류 구김, 냄새를 제거해 주고 식기세척기에서는 트루스팀과 연수장치를 같이 사용해 물 얼룩을 87%까지 감소시키며 식기의 온도를 높여 표면의 물기를 없애 높은 건조 성능도 누릴 수 있습니다."
+              }
+            },
+            {
+              "name": "6모션",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "6모션",
+                "textContent": "인버터 DD 모터가 옷의 무게와 재질을 스스로 감지해, 6가지 최적의 모션으로 섬세하게 건조합니다. \n\n① 털기 : 구김을 펴고 수분제거 효과\n② 펴주기 : 형태 보전과 수축완화 효과 \n③ 널기 : 마찰을 줄여 건조하는 효과 \n④ 휘날리기 : 강한 바람에 골고루 건조하는 효과 \n⑤ 살랑이기 : 살랑 바람에 섬세 건조하는 효과\n⑥ 뒤집기 : 뒤집어 골고루 건조하는 효과\n\n* 직접 빨래를 말리는 동작과 자연 바람의 움직임을 본뜬 6가지 건조 모션으로 건조코스별 최적화된 효율을 위해 코스별 모션은 다르게 적용됩니다."
+              }
+            },
+            {
+              "name": "모터형식",
+              "value": "DD모터",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "세탁 코스",
+          "items": [
+            {
+              "name": "기본 코스",
+              "value": "표준, 인공지능세탁, 이불, 알뜰삶음, 소량급속, 다운로드코스",
+              "glossary": null
+            },
+            {
+              "name": "클라우드 다운로드코스",
+              "value": "울/섬세, 꼼꼼헹굼, 장마철 세탁, 땀얼룩 제거, 컬러 케어, 한벌 세탁, 키즈옷, 셔츠, 교복, 조용조용,옷감 보호, 찬물세탁, 아기옷, 찌든때, 기능성의류, 타월, 셔츠 한 벌, 세탁단독, 헹굼단독, 탈수 단독",
+              "glossary": {
+                "type": "TEXT",
+                "title": "클라우드 다운로드코스",
+                "textContent": "기본으로 제공되지 않는 새로운 세탁 코스를 내려 받아 내 라이프스타일에 맞게 세탁기를 사용할 수 있는 기능입니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "건조 코스",
+          "items": [
+            {
+              "name": "기본 코스",
+              "value": "표준, 인공지능건조, 이불, 침구털기, 소량급속, 다운로드코스",
+              "glossary": null
+            },
+            {
+              "name": "클라우드 다운로드코스",
+              "value": "운동복, 장마철건조, 다림질용건조, 강력건조, 구김완화건조, 아웃도어리프레쉬, 타월, 셔츠, 기능성의류, 송풍, 패딩리프레쉬, 선반건조, 셔츠한벌, 아기옷, 울/섬세, 수축완화, 조용조용",
+              "glossary": {
+                "type": "TEXT",
+                "title": "클라우드 다운로드코스",
+                "textContent": "기본으로 제공되지 않는 새로운 세탁 코스를 내려 받아 내 라이프스타일에 맞게 세탁기를 사용할 수 있는 기능입니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "세탁 부가기능",
+          "items": [
+            {
+              "name": "빨래추가",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "빨래추가",
+                "textContent": "세탁기 작동 중 세탁물을 추가로 투입하거나 이물질을 제거하고 싶을 때 사용하는 기능입니다."
+              }
+            },
+            {
+              "name": "탈수선택",
+              "value": "최강/강/중/약/섬세",
+              "glossary": {
+                "type": "TEXT",
+                "title": "탈수선택",
+                "textContent": "탈수 세기를 6단계(안 함, 섬세, 약, 중, 강, 건조맞춤)로 나누어 선택할 수 있습니다."
+              }
+            },
+            {
+              "name": "물온도",
+              "value": "냉수,30,40,60,95 ℃",
+              "glossary": {
+                "type": "TEXT",
+                "title": "물온도",
+                "textContent": "물 온도를 변경하고 싶을 때 사용하는 기능입니다. 물 온도는 표시창에 표시되며 냉수, 30℃, 40℃, 60℃, 95℃ 중에서 선택할 수 있습니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "건조 부가기능",
+          "items": [
+            {
+              "name": "콘덴서 자동세척",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "콘덴서 자동세척",
+                "textContent": "건조 코스를 사용할 때마다 건조가 끝나기 전에 자동으로 콘덴서를 세척해줍니다. 건조기를 30회 사용할 때마다 자동으로 콘덴서를 세척하는 기능도 있어 더욱 편리하게 사용할 수 있습니다."
+              }
+            },
+            {
+              "name": "스마트 타이머",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 타이머",
+                "textContent": "세탁기나 건조기에서 세탁물의 무게를 감지해 세탁, 건조의 예상 소요 시간을 미리 표시해 주는 기능입니다."
+              }
+            },
+            {
+              "name": "2중 안심필터",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "2중 안심필터",
+                "textContent": "2중 안심 필터는 고무 패킹을 사용하여 필터와 필터 입구 간격을 줄여 먼지가 제품으로 들어오는 것을 막아줍니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "디자인",
+          "items": [
+            {
+              "name": "코스 선택",
+              "value": "풀터치버튼 및 LED 디스플레이",
+              "glossary": null
+            },
+            {
+              "name": "도어디자인",
+              "value": "글라스 도어",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "ThinQ",
+          "items": [
+            {
+              "name": "건조준비",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "건조준비",
+                "textContent": "세탁이 완료되기 전에 건조를 미리 준비하고 싶을 때 사용하는 기능입니다."
+              }
+            },
+            {
+              "name": "다이렉트 페어링",
+              "value": "O",
+              "glossary": {
+                "type": "VIDEO",
+                "title": "다이렉트 페어링",
+                "videoUrl": "https://www.youtube.com/embed/qtIa1myPvf8",
+                "textContent": "워시타워에서 세탁 코스에 맞춰 건조 코스를 알아서 세팅해 주는 기능입니다. 별도의 ThinQ 앱이나 연동 작업으로 건조 코스를 지정할 필요 없이 세탁 코스에 따라 자동으로 건조 코스가 설정되어 편리하게 사용하실 수 있습니다."
+              }
+            },
+            {
+              "name": "UP 가전",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "UP 가전",
+                "textContent": "쓰고 있는 제품을 업데이트할 수 있는 기능입니다. 라이프스타일과 취향에 맞춰 업그레이드된 기능으로 매일 새롭고 더 좋은 경험을 하실 수 있습니다. 게다가 제품 사용 중에 불편이나 문제가 있을 때 새로운 기능을 알려주거나 문제를 해결해 주기도 합니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "고지정보",
+          "items": [
+            {
+              "name": "KC 인증 필 유무",
+              "value": "<div data-kc-cert=\"true\" style=\"display:flex;align-items:center;\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\" ui-modules=\"LazyLoaderSwitch,LazyLoader\" style=\"max-width:27px;\"><span style=\"margin-left:5px;\">R-R-LGE-WT21 (전자파 적합등록)<br>R-C-LGE-LCWB-001 (전자파 적합등록 - 무선모듈)<br>SM07003-21005 (전기용품 안전확인)</span></div>",
+              "glossary": null
+            },
+            {
+              "name": "KC인증조회",
+              "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+              "glossary": null
+            },
+            {
+              "name": "에너지 소비효율등급",
+              "value": "세탁기 1등급 / 건조기 3등급",
+              "glossary": null
+            },
+            {
+              "name": "정격전압",
+              "value": "220 V~, 60 Hz",
+              "glossary": null
+            },
+            {
+              "name": "소비전력 (W)",
+              "value": "3,500  (세탁 : 2,100 , 건조 : 1,400)",
+              "glossary": null
+            },
+            {
+              "name": "모델명 (세탁기)",
+              "value": "FX24KJAD",
+              "glossary": null
+            },
+            {
+              "name": "모델명 (건조기)",
+              "value": "RD21KJAD",
+              "glossary": null
+            },
+            {
+              "name": "동일모델의 출시년월",
+              "value": "2026-06",
+              "glossary": null
+            },
+            {
+              "name": "제조자 (수입자)",
+              "value": "LG전자(주)",
+              "glossary": null
+            },
+            {
+              "name": "제조국",
+              "value": "건조기 : 한국 / 세탁기 : 한국",
+              "glossary": null
+            },
+            {
+              "name": "품질보증기준",
+              "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+              "glossary": null
+            },
+            {
+              "name": "A/S 책임자와 전화번호",
+              "value": "LG전자서비스센터 / 1544-7777",
+              "glossary": null
+            }
+          ]
+        }
+      ],
+      "kcMarkYn": false
+    }
+  ],
+  "media": [
+    {
+      "id": "MD10798828-media-0",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium-interior01.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/w2421kkam.akor_Interior_mo.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small-interior01.jpg",
+      "alt": "",
+      "isInterior": true,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-1",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium01.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m01.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small01.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-2",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium02.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m02.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small02.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-3",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium03.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m03.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small03.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-4",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium04.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m04.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small04.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-5",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium05.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m05.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small05.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-6",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium06.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m06.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small06.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-7",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium07.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m07.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small07.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-8",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium08.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m08.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small08.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-9",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium09.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m09.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small09.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-10",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium10.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m10.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small10.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10798828-media-11",
+      "type": "IMAGE",
+      "url": "/kr/images/wash-tower/md10798828/gallery/medium11.jpg",
+      "mobileUrl": "/kr/images/wash-tower/md10798828/gallery/large-m11.jpg",
+      "thumbnailUrl": "/kr/images/wash-tower/md10798828/gallery/small11.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    }
+  ],
+  "option_group": null,
+  "personal_orderable": true
+}

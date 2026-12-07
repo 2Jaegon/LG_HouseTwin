@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "revision": "stacking-r5",
   "branch": "laundry/phase1-20261203",
-  "status": "pair_specific_stacking_ui_and_preview_verified_field_pending",
+  "status": "r5_uploaded_verified_expansion56_in_progress",
   "unit_visualization_skus": 5,
   "unique_geometry_groups": 4,
   "r2_appearance_approved_skus": [
@@ -55,7 +55,7 @@
   "base_r2_commit": "1839311",
   "production_deployed": false,
   "merged": false,
-  "pushed": false,
+  "pushed": true,
   "actual_purchase_performed": false,
   "original_app_changed": false,
   "unverified": [
@@ -104,5 +104,22 @@
     "docs/laundry/stacking-r5/preservation.json",
     "docs/laundry/stacking-r5/regression.json"
   ],
-  "scope": "web behavior and code tested; no new field installation or appearance approval"
+  "scope": "web behavior and code tested; no new field installation or appearance approval",
+  "remote_branch": "jiyeonson",
+  "remote_payload_commit": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
+  "remote_download_verified": true,
+  "remote_upload_receipt": "docs/laundry/remote-upload/verification.json",
+  "expansion_target_max": {
+    "washer": 20,
+    "dryer": 20,
+    "wash_tower": 20
+  },
+  "expansion_current_plan": {
+    "washer": 16,
+    "dryer": 20,
+    "wash_tower": 20
+  },
+  "expansion_new_skus_built": 0,
+  "expansion_plan": "docs/laundry/expansion-60/PLAN-56.json",
+  "automatic_verified_checkpoint_push": true
 }

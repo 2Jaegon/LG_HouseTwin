@@ -1,0 +1,668 @@
+{
+  "sku": "FG21GNR",
+  "full_sales_code": "FG21GNR.AKOR2",
+  "category": "washers",
+  "official_rank": null,
+  "rank_scope": null,
+  "asset_exists": false,
+  "appearance_approved": false,
+  "geometry_group": null,
+  "modeling_status": "planned_not_built",
+  "physical_installation_approved": false,
+  "source": {
+    "url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+    "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+    "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/product.html",
+    "sha256": "a3b386cde449299efc5c329416235131136f0a2a517291385cc121f57b9d7d33",
+    "checked_at": "2026-12-07"
+  },
+  "identity_verified": true,
+  "model_info": {
+    "modelId": "MD10732844",
+    "modelDisplayName": "LG 트롬 오브제컬렉션 세탁기",
+    "modelName": "FG21GNR",
+    "salesModelCode": "FG21GNR",
+    "salesSuffixCode": "AKOR2",
+    "pageType": "PURCHASE",
+    "keywords": [
+      "21kg",
+      "1등급"
+    ],
+    "partnerGrps": [
+      "AFC",
+      "AFF",
+      "B2C",
+      "ENT",
+      "LGE"
+    ],
+    "aihomePackageUrl": "$undefined",
+    "url": "/washing-machines/fg21gnr"
+  },
+  "status": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": ""
+  },
+  "button_evidence": {
+    "areaVisibility": {
+      "floatingTabBarVisible": true,
+      "actionSheetVisible": true,
+      "statusMessage": "$undefined"
+    },
+    "areaConditions": {
+      "mixProductFlag": "N",
+      "rentalOnlyFlag": "N",
+      "displaySmartHomeBuybtn": "Y",
+      "kioskMode": false
+    },
+    "obsBtnRule": "enable",
+    "buttonDisplayType": "PURCHASE_CONSULT",
+    "restockDispFlag": "Y",
+    "consultReserveFlag": "Y",
+    "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732844&sku=FG21GNR.AKOR2&categoryId=CT50000101&subCategoryId=CT50000102&gubun=J",
+    "subsConsultReserveFlag": "Y",
+    "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10732844&sku=FG21GNR.AKOR2&categoryId=CT50136000&subCategoryId=CT50175004&gubun=C",
+    "subsInstantConsultFlag": "N",
+    "subsInstantConsultOpenType": "A",
+    "wishListFlag": "Y",
+    "priceBuyDisplayYn": "Y",
+    "compareDisplayYn": "Y",
+    "cartDisplayYn": "Y",
+    "installType": "A",
+    "deliveryType": "H",
+    "directPurchaseYn": "Y",
+    "storeFinderUrl": "/bestshop/store-finder",
+    "termsAgreementRequiredYn": "N",
+    "storeConsultation": {
+      "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732844",
+      "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10732844",
+      "newWindow": false
+    },
+    "storeVisitReserveYn": "Y"
+  },
+  "release_month": "2026-02",
+  "spec_units": [
+    {
+      "key": "MD10732844",
+      "tabLabel": "FG21GNR",
+      "tabImageUrl": "/kr/images/washing-machines/md10412829/md10412829-280x280.jpg",
+      "summaryImageUrl": "/kr/images/spec/fg21gn.akor_2p.jpg",
+      "keyFeatures": [
+        {
+          "name": "세탁 용량 (kg)",
+          "value": "21"
+        },
+        {
+          "name": "색상",
+          "value": "네이처 그린"
+        }
+      ],
+      "sections": [
+        {
+          "title": "용량",
+          "items": [
+            {
+              "name": "세탁 용량 (kg)",
+              "value": "21",
+              "glossary": {
+                "type": "IMAGE",
+                "title": "세탁 용량 (kg)",
+                "images": [
+                  {
+                    "url": "/kr/upload/admin/specPoolPdr/SP00218387[20230801_103744]_20260616_192813.jpg",
+                    "alt": "1인 기준 일주일치 빨랫감 평균을 설명하는 이미지입니다. 셔츠 3장, 티 4장, 바지 2장, 수건 7장, 양말 7켤레, 속옷 7장이 포함되어 있으며, 이 빨랫감의 평균 무게는 4~5kg이라고 표시되어 있습니다. 오른쪽에는 빨래 바구니 그림이 있으며, 하단에는 *국가기술표준원 세탁물 무게 산정 기준이라는 설명이 추가되어 있습니다."
+                  }
+                ],
+                "textContent": "1인 기준 일주일치 빨랫감은 평균 4~5kg* 으로 구성원 수와 사용패턴을 고려하여, 용량 선택에 참고 하실 수 있습니다.\n\n[가구 유형별 추천 용량]\n\n1-2인 가구\n· 트롬 : 12~15kg\n· 통돌이 세탁기: 10~12kg\n\n1인 가구 일주일 치 세탁물이 4kg임을 감안해 10kg 초반 작은 용량을 추천드립니다.\n\n2-3인 가구\n· 트롬 : 21~23kg\n· 통돌이 세탁기: 15~16kg\n\n겉옷이나 속옷을 나눠 세탁하거나 땀 흘린 운동복, 반려동물 장난감 등 별도 세탁물이 많다면 기존 트롬에 미니워시를 추가해도 좋습니다.\n\n3인 이상 가구\n· 트롬 : 21~25kg\n· 통돌이 세탁기: 20~24kg\n· 트롬 트윈워시: 28~29kg\n\n드럼 방식은 세탁시 낙차를 이용한 여유 공간이 필요해 통돌이 세탁기보다 세탁 용량을 20~30% 크게 잡으면 좋습니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "크기 & 무게",
+          "items": [
+            {
+              "name": "크기 (WxHxD, mm)",
+              "value": "700 x 990 x 770",
+              "glossary": null
+            },
+            {
+              "name": "도어 열림 시 크기 (WxHxD, mm)",
+              "value": "700 x 990 x 1,360",
+              "glossary": null
+            },
+            {
+              "name": "무게 (kg)",
+              "value": "91.0",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "디자인",
+          "items": [
+            {
+              "name": "색상",
+              "value": "네이처 그린",
+              "glossary": null
+            },
+            {
+              "name": "도어 디자인",
+              "value": "글라스 도어",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "조작부",
+          "items": [
+            {
+              "name": "조작 및 표현 방식",
+              "value": "다이얼+풀터치버튼 및 LED 디스플레이",
+              "glossary": {
+                "type": "TEXT",
+                "title": "조작 및 표현 방식",
+                "textContent": "판넬과 도어의 경계를 허물어 고급스럽고 엣지 있게, 다이얼과 터치 디스플레이로 조작을 간편하게 할 수 있습니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "특장점",
+          "items": [
+            {
+              "name": "AI DD(무게, 의류 재질 감지)",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "인버터 DD모터",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "인버터 DD모터",
+                "textContent": "벨트와 풀리 없이 세탁통과 모터를 직접 연결해 구동할 수 있는 LG만의 모터입니다. 기존 벨트 모터보다 부품 간 마찰이 적어 에너지 손실이 적고 오래 써도 성능이 떨어지지 않아 주기적인 부품 교체도 필요하지 않습니다. 특허받은 정밀 제어기술로 모터 힘과 회전 방향을 자유자재로 조절해 섬세한 세탁 모션 구현이 가능합니다."
+              }
+            },
+            {
+              "name": "6모션",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "6모션",
+                "textContent": "모터의 힘과 회전 방향을 자유자재로 조절하는 인버터 DD 모터 기술로 세탁통과 세탁판을 돌려 6가지 정교한 모션을 구현하는 기능입니다. \n손빨래 동작을 닮은 6가지 동작으로 마치 손빨래하듯 섬세하게 세탁하는 것이 특징이며 두드리기, 주무르기, 비비기, 풀어주기, 꼭꼭 짜기, 흔들기로 구성되어 있습니다."
+              }
+            },
+            {
+              "name": "5방향 터보샷+",
+              "value": "O",
+              "glossary": {
+                "type": "VIDEO",
+                "title": "5방향 터보샷+",
+                "videoUrl": "https://www.lge.co.kr/kr/images/washing-machines/md09082831/usp/img_scene07_pc.mp4",
+                "textContent": "5방향 터보 샷+는 코스에 따라 강도와 방향을 자동으로 조절하여 세탁을 30분 내에 완료하면서 시간과 물을 절약합니다. 5방향은 좌우 측에 4개의 분사 물살과 1개의 낙수 물살을 말합니다. 수압에 따라 분사 세기나 물의 흐름 형태가 변할 수 있으며, 실제 사용 환경과 과정에 따라 터보 샷 작동이 다를 수 있습니다.\n\n* 인터텍 시험 결과 자사가 제시한 기준으로 북미 에너지 규격 시험 부하 3kg, 표준 코스+터보샷 옵션 세탁 시 30분. 표준코스+터보샷 옵션 미적용 대비 물 사용량 30 %, 세탁 시간 24%가 절약되었습니다. (24kg 드럼세탁기 기준)\n* 세탁 시간과 물 사용량은 사용 환경에 따라 차이가 있을 수 있습니다."
+              }
+            },
+            {
+              "name": "드럼 라이트",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "스테인리스 세탁통",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "UP 가전",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "UP 가전",
+                "textContent": "쓰고 있는 제품을 업데이트할 수 있는 기능입니다. 라이프스타일과 취향에 맞춰 업그레이드된 기능으로 매일 새롭고 더 좋은 경험을 하실 수 있습니다. 게다가 제품 사용 중에 불편이나 문제가 있을 때 새로운 기능을 알려주거나 문제를 해결해 주기도 합니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "제품 코스",
+          "items": [
+            {
+              "name": "표준",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "표준",
+                "textContent": "일반적인 의류를 세탁해주는 코스입니다."
+              }
+            },
+            {
+              "name": "알뜰삶음",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "알뜰삶음",
+                "textContent": "트롬 세탁기에 적용된 세탁 코스로 순면, 아기 옷, 속옷, 수건 등 위생에 민감한 의류를 고온(95℃)으로 삶아 세탁하는 코스 입니다. 자체 가열 시스템으로 물을 가열하므로 냉수 호스만 연결되어도 사용할 수 있습니다."
+              }
+            },
+            {
+              "name": "통살균",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "통살균",
+                "textContent": "* 가열된 세탁수로 세탁조 내부를 살균해 주는 코스입니다. 세탁통의 물을 최대 60도까지 가열하고 회전시켜 세탁통 내부의 대장균, 황색포도상구균을 99.9% 제거하고 찌든 때를 없애는 데 도움을 줍니다. \n* 살균 효과는 세균의 종류, 사용환경 등에 따라 차이가 있을 수 있습니다."
+              }
+            },
+            {
+              "name": "이불",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "이불",
+                "textContent": "물세탁 표시가 있는 담요 또는 이불을 세탁해주는 코스입니다.\r\n* 전기 담요, 커튼, 발 닦이용 발판, 매트 등을 세탁하면 제품과 세탁물이 손상될 수 있습니다.\r\n* 매뉴얼에 기재된 중량 및 크기를 초과하는 대형 이불을 세탁할 경우 세탁물이 손상될 수 있습니다.\r\n* 이불은 일반 세탁물과 분리하여 한 장씩 세탁하세요. 두 장 이상 세탁할 경우 서로 엉키거나 치우침에 의해 세탁이 잘 안되거나 탈수 이상 현상이 발생할 수 있습니다.\r\n* 이불은 고르게 펴서 드럼 내에 80 %까지 차도록 넣으세요. 이불을 말아서 넣으면 불균형으로 제품이 오작동될 수도 있습니다.\r\n* 이불을 넣을 때는 드럼 안으로 확실히 들어가도록 넣으세요. 이불이 세탁기 문과 고무 패킹 사이에 놓이면 제품과 세탁물이 손상될 수 있습니다."
+              }
+            },
+            {
+              "name": "소량급속",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "소량급속",
+                "textContent": "오염 부위가 적은 소량의 세탁물을 짧은 시간에 세탁해주는 코스 입니다."
+              }
+            },
+            {
+              "name": "AI세탁(인공지능세탁)",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "다운로드 코스",
+          "items": [
+            {
+              "name": "컬러케어",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "아기옷",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "헹굼+탈수",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "헹굼단독",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "조용조용",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "기능성의류",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "찌든때",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "타월",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "세탁단독",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "울/섬세",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "찬물세탁",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "탈수단독",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "셔츠",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "장마철세탁",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "교복",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "한벌세탁",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "꼼꼼헹굼",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "땀얼룩제거",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "부가기능",
+          "items": [
+            {
+              "name": "물온도",
+              "value": "냉수, 30, 40, 60, 95℃",
+              "glossary": {
+                "type": "TEXT",
+                "title": "물온도",
+                "textContent": "물 온도를 변경하고 싶을 때 사용하는 기능입니다. 물 온도는 표시창에 표시됩니다."
+              }
+            },
+            {
+              "name": "탈수선택",
+              "value": "5단계",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "ThinQ",
+          "items": [
+            {
+              "name": "스마트 페어링 (건조기 연동 시)",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 페어링 (건조기 연동 시)",
+                "textContent": "LG 트롬 건조기를 함께 사용 중이라면 진행 중인 세탁 정보가 그대로 공유됩니다. 따로 설정 없이도 세탁 코스에 맞게 최적의 건조 코스를 곧바로 진행할 수 있습니다."
+              }
+            },
+            {
+              "name": "스마트 원격제어",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 원격제어",
+                "textContent": "제품의 전원을 켜고 원격제어 기능을 설정하면 언제 어디서나 제품을 작동할 수 있습니다."
+              }
+            },
+            {
+              "name": "스마트 진단",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 진단",
+                "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+              }
+            },
+            {
+              "name": "다운로드코스",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "다운로드코스",
+                "textContent": "LG ThinQ 앱으로 기본 코스 외에 추가로 새로운 세탁 또는 건조 코스를 다운로드하고 사용할 수 있는 기능입니다."
+              }
+            },
+            {
+              "name": "에너지 모니터링",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "통 살균(세척) 코치",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "통 살균(세척) 코치",
+                "textContent": "세탁 횟수 정보를 통해 통살균(통세척) 적정 시기를 확인할 수 있습니다."
+              }
+            },
+            {
+              "name": "스마트케어",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트케어",
+                "textContent": "스마트케어 기능은 사용자의 세탁 습관과 날씨까지 고려하여 세탁 옵션을 추천 해주는 기능입니다."
+              }
+            }
+          ]
+        },
+        {
+          "title": "고지정보",
+          "items": [
+            {
+              "name": "KC 인증 필 유무",
+              "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+              "glossary": null
+            },
+            {
+              "name": "KC인증조회",
+              "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+              "glossary": null
+            },
+            {
+              "name": "전기용품 안전인증(확인신고) 번호",
+              "value": "SM07003-21002",
+              "glossary": null
+            },
+            {
+              "name": "전자파 적합성 인증(등록) 번호",
+              "value": "R-R-LGE-FX27G",
+              "glossary": null
+            },
+            {
+              "name": "전자파 적합성 인증(등록) 번호 (무선모듈)",
+              "value": "R-C-LGE-LCWB-001",
+              "glossary": null
+            },
+            {
+              "name": "에너지 소비효율등급",
+              "value": "1등급",
+              "glossary": null
+            },
+            {
+              "name": "정격전압",
+              "value": "220V / 60Hz",
+              "glossary": null
+            },
+            {
+              "name": "소비전력(W)",
+              "value": "2,100",
+              "glossary": null
+            },
+            {
+              "name": "동일모델의 출시년월",
+              "value": "2026-02",
+              "glossary": null
+            },
+            {
+              "name": "제조자 (수입자)",
+              "value": "LG전자(주)",
+              "glossary": null
+            },
+            {
+              "name": "제조국",
+              "value": "베트남",
+              "glossary": null
+            },
+            {
+              "name": "품질보증기준",
+              "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+              "glossary": null
+            },
+            {
+              "name": "A/S 책임자와 전화번호",
+              "value": "LG서비스센터 / 1544-7777",
+              "glossary": null
+            }
+          ]
+        }
+      ],
+      "kcMarkYn": true
+    }
+  ],
+  "media": [
+    {
+      "id": "MD10732844-media-0",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10732844/gallery/medium-interior01.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10732844/gallery/fg21gn.akor_MO_Interior-Scene-1.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10732844/gallery/small-interior01.jpg",
+      "alt": "",
+      "isInterior": true,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-1",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium01.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m01.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small01.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-2",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10732844/gallery/medium12.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10732844/gallery/large-m12.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10732844/gallery/small12.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-3",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium02.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m02.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small02.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-4",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium03.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m03.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small03.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-5",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium04.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m04.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small04.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-6",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium05.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m05.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small05.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-7",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium06.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m06.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small06.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-8",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium07.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m07.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small07.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-9",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium08.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m08.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small08.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-10",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium09.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m09.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small09.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-11",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium10.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m10.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small10.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    },
+    {
+      "id": "MD10732844-media-12",
+      "type": "IMAGE",
+      "url": "/kr/images/washing-machines/md10412829/gallery/medium11.jpg",
+      "mobileUrl": "/kr/images/washing-machines/md10412829/gallery/large-m11.jpg",
+      "thumbnailUrl": "/kr/images/washing-machines/md10412829/gallery/small11.jpg",
+      "alt": "",
+      "isInterior": false,
+      "aiTags": "$undefined"
+    }
+  ],
+  "option_group": null,
+  "personal_orderable": true
+}
