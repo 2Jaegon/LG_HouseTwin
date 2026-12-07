@@ -190,3 +190,50 @@ test("갈 수 없는 곳은 집 전체를 한 번만 훑고 길이 없다고 답
   assert.equal(findPath(from, far, world), null);
   assert.ok(performance.now() - t0 < 200);
 });
+
+// 2026-12-08: 우리 집 현관은 깊이 2.35 m라, 현관문을 등지고 똑바로 보면 걸어 보기 첫 화면이 맞은편 회색 벽이었다.
+// 현관에서는 집 안으로 들어가는 중문 쪽을 본다 (도면만 올린 집, 스캔 + 도면을 합쳐 270° 돌아간 집 둘 다).
+const MERGED = JSON.parse(fs.readFileSync(new URL("./fixtures/house-merged.json", import.meta.url)));
+const fwdOf = (s) => [-Math.sin(s.yaw), -Math.cos(s.yaw)];
+/** s가 보는 쪽으로 벽·키 큰 가구에 막히기 전까지 트인 거리 (m, 5 cm 간격) */
+const openAhead = (s, world, max = 6) => {
+  const f = fwdOf(s);
+  for (let d = 0.05; d <= max; d += 0.05) if (isBlocked([s.pos[0] + f[0] * d, s.pos[1] + f[1] * d], world, 0.05, 1.2)) return d;
+  return max;
+};
+const openingMid = (room, id) => {
+  const o = room.openings.find((x) => x.opening_id === id), w = room.walls.find((x) => x.wall_id === o.wall_id);
+  const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), t = (o.offset_m + o.width_m / 2) / L;
+  return [w.start[0] + (w.end[0] - w.start[0]) * t, w.start[1] + (w.end[1] - w.start[1]) * t];
+};
+
+for (const [what, house, inner] of [["도면만 올린 집", HOUSE, "d7"], ["스캔 + 도면을 합친 집", MERGED, "fd7"]]) {
+  test(`${what}: 현관에서는 맞은편 벽이 아니라 집 안으로 들어가는 중문 쪽을 본다`, () => {
+    const world = buildWorld(house, [], []);
+    const entry = tourStops(house, [], [], world, { objects: {} })[0];
+    assert.equal(entry.name, "현관");
+    assert.ok(openAhead(entry, world) >= 3, `보는 쪽이 ${openAhead(entry, world).toFixed(2)} m 앞에서 막힌다`);
+    const c = openingMid(house, inner), d = Math.hypot(c[0] - entry.pos[0], c[1] - entry.pos[1]), f = fwdOf(entry);
+    const cos = (f[0] * (c[0] - entry.pos[0]) + f[1] * (c[1] - entry.pos[1])) / d;
+    assert.ok(cos > 0.95, `중문(${inner}) 쪽을 보지 않는다: cos ${cos.toFixed(2)}`);
+  });
+}
+
+test("현관 앞이 벽으로 막혔고 보이는 안쪽 문도 없으면 집 가운데 쪽을 본다", () => {
+  // 8 m × 4 m 집. 오른쪽 벽에 현관문, 문에서 2 m 앞(x = 6)에 위쪽 절반만 가리는 벽이 서 있다
+  const home = {
+    walls: [
+      { wall_id: "w1", start: [0, 0], end: [8, 0], thickness_m: 0.1 },
+      { wall_id: "w2", start: [8, 0], end: [8, 4], thickness_m: 0.1 },
+      { wall_id: "w3", start: [8, 4], end: [0, 4], thickness_m: 0.1 },
+      { wall_id: "w4", start: [0, 4], end: [0, 0], thickness_m: 0.1 },
+      { wall_id: "w5", start: [6, 0], end: [6, 2.2], thickness_m: 0.1 },
+    ],
+    openings: [{ opening_id: "d1", type: "door", wall_id: "w2", offset_m: 0.5, width_m: 0.9 }],
+    objects: [],
+    labels: [{ text: "현관", at: [7.1, 1] }],
+  };
+  const world = buildWorld(home), entry = tourStops(home, [], [], world, NAMES)[0], f = fwdOf(entry);
+  const to = [4 - entry.pos[0], 2 - entry.pos[1]], cos = (f[0] * to[0] + f[1] * to[1]) / Math.hypot(...to);
+  assert.ok(cos > 0.99, `집 가운데(4, 2) 쪽을 보지 않는다: cos ${cos.toFixed(2)}`);
+});
