@@ -15,5 +15,6 @@
   "appearance_score": null,
   "browser_verified": false,
   "active_control_uv_verified": true,
-  "mesh_count": 5
+  "mesh_count": 5,
+  "bounds_scope": "combined upper and lower preview placement; not product installation dimensions"
 }

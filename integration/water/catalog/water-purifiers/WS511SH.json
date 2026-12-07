@@ -55,7 +55,7 @@
     "front": "+Z",
     "origin": "floor base center",
     "lower_node": null,
-    "source_pipeline": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up",
+    "source_pipeline": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge",
     "native_cad_verified": true,
     "native_cad_verified_scope": "file export and solid existence only; geometry detail not certified"
   },
@@ -68,8 +68,9 @@
   ],
   "appearance": {
     "score": null,
-    "status": "unverified",
-    "reason": "공식 외관 대조 및 90점 초과 검수 미완료"
+    "status": "partially_reviewed",
+    "reason": "공식 사진 기반 실제 수정. 전체 방향 및 하부/후면 미검수; >90 미확정.",
+    "revision_v8": "Fusion 형상·Blender 재질 수정"
   },
   "sales": {
     "channel": "consumer_purchase",

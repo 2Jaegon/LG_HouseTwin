@@ -1,0 +1,12 @@
+{
+  "branch":"jiyeonson",
+  "remote_push":false,
+  "merge":false,
+  "production_deploy":false,
+  "checkpoints":[
+    {"commit":"e035abd1","sku":"WS511SH","source_changes":["F3D","STEP","BLEND","GLB"],"appearance_score":null,"editor_verified":false,"remaining":["official side/rear comparison","exact lever depth","utility and drainage installation evidence"],"next_sku":"WU523ACB"},
+    {"commit":"1165d3b2","sku":"WU523ACB","source_changes":["BLEND","GLB"],"cad_preserved":true,"appearance_score":null,"editor_verified":false,"remaining":["lower body details","pivot and connection coordinates","installation evidence"],"next_sku":"WD522MC"},
+    {"commit":"6303bede","sku":"WD522MC","source_changes":["F3D","STEP","BLEND","GLB"],"appearance_score":null,"editor_verified":false,"remaining":["housing depth","rear and side detail","installation evidence"],"next_sku":"WU923ACB"}
+  ],
+  "next_after_WU923ACB":"WD325AS reassessment, then evidence-supported geometry groups; do not propagate AHB height from AS"
+}

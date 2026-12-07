@@ -54,7 +54,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD323AWB": {
       "file": "water-purifiers/WD323AWB.glb",
@@ -109,7 +110,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD325AHB": {
       "file": "water-purifiers/WD325AHB.glb",
@@ -164,7 +166,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD325AS": {
       "file": "water-purifiers/WD325AS.glb",
@@ -233,7 +236,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD520ACB": {
       "file": "water-purifiers/WD520ACB.glb",
@@ -288,7 +292,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD520AWB": {
       "file": "water-purifiers/WD520AWB.glb",
@@ -343,7 +348,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD520MC": {
       "file": "water-purifiers/WD520MC.glb",
@@ -397,7 +403,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD520MH": {
       "file": "water-purifiers/WD520MH.glb",
@@ -451,7 +458,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD520VCT": {
       "file": "water-purifiers/WD520VCT.glb",
@@ -506,7 +514,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD520VHT": {
       "file": "water-purifiers/WD520VHT.glb",
@@ -561,7 +570,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD522MC": {
       "file": "water-purifiers/WD522MC.glb",
@@ -578,7 +588,7 @@
       "geometry_group": "slim522",
       "finish": {
         "name": "카밍 베이지",
-        "hex_approx": "#c8c0ad",
+        "hex_approx": "#e8e1d7",
         "colorimetry_verified": false
       },
       "water_motion": {
@@ -606,19 +616,11 @@
       },
       "parts": [
         "DeskNozzle",
-        "DeskNozzleStem",
+        "DeskNozzleHousing",
         "DesktopOutletPivot",
         "DeskBlackPanel",
         "DeskBody",
         "DeskCanopy",
-        "DeskControlIcon_0",
-        "DeskControlIcon_1",
-        "DeskControlIcon_2",
-        "DeskControlIcon_3",
-        "DeskControlIcon_4",
-        "DeskControlSeam",
-        "DeskDispenseIcon",
-        "DeskDisplay",
         "DeskFlute_0",
         "DeskFlute_1",
         "DeskFlute_2",
@@ -652,7 +654,8 @@
         "LowerAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge"
     },
     "WD522MH": {
       "file": "water-purifiers/WD522MH.glb",
@@ -742,7 +745,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD522MN": {
       "file": "water-purifiers/WD522MN.glb",
@@ -832,7 +836,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD523VCT": {
       "file": "water-purifiers/WD523VCT.glb",
@@ -886,7 +891,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD523VHT": {
       "file": "water-purifiers/WD523VHT.glb",
@@ -940,7 +946,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD525ACB": {
       "file": "water-purifiers/WD525ACB.glb",
@@ -995,7 +1002,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD525AGB": {
       "file": "water-purifiers/WD525AGB.glb",
@@ -1050,7 +1058,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD525AHB": {
       "file": "water-purifiers/WD525AHB.glb",
@@ -1105,7 +1114,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD525AS": {
       "file": "water-purifiers/WD525AS.glb",
@@ -1160,7 +1170,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WD723RH": {
       "file": "water-purifiers/WD723RH.glb",
@@ -1216,7 +1227,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WS511SH": {
       "file": "water-purifiers/WS511SH.glb",
@@ -1261,22 +1273,59 @@
       },
       "parts": [
         "DesktopOutletPivot",
+        "DispenseLever0",
+        "DispenseLever1",
         "DispensingRecess",
         "FloorCabinet",
-        "Lever",
-        "Lever:1",
         "Outlet",
         "Outlet:1",
         "RearRiser",
-        "StatusIndicator",
-        "StatusIndicator:1",
-        "StatusIndicator:2",
+        "RecessFlute00",
+        "RecessFlute01",
+        "RecessFlute02",
+        "RecessFlute03",
+        "RecessFlute04",
+        "RecessFlute05",
+        "RecessFlute06",
+        "RecessFlute07",
+        "RecessFlute08",
+        "RecessFlute09",
+        "RecessFlute10",
+        "RecessFlute11",
+        "RecessFlute12",
+        "RecessFlute13",
+        "RecessFlute14",
+        "RecessFlute15",
+        "RecessFlute16",
+        "RecessFlute17",
+        "RecessFlute18",
+        "RecessFlute19",
+        "RecessFlute20",
+        "RecessFlute21",
+        "RecessFlute22",
+        "RecessFlute23",
+        "RecessFlute24",
+        "RecessFlute25",
+        "RecessFlute26",
+        "RecessFlute27",
+        "RecessFlute28",
+        "RecessFlute29",
+        "RecessFlute30",
+        "RecessFlute31",
+        "RecessFlute32",
+        "RecessFlute33",
+        "RecessFlute34",
+        "RecessFlute35",
+        "RecessFlute36",
+        "RecessFlute37",
+        "RecessFlute38",
         "Tray",
         "UpperControls",
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge"
     },
     "WS513SH": {
       "file": "water-purifiers/WS513SH.glb",
@@ -1336,7 +1385,8 @@
         "FixedAssembly",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WU523ACB": {
       "file": "water-purifiers/WU523ACB.glb",
@@ -1353,7 +1403,7 @@
       "geometry_group": "single",
       "finish": {
         "name": "솔리드 베이지",
-        "hex_approx": "#c8c0ad",
+        "hex_approx": "#e6e3df",
         "colorimetry_verified": false
       },
       "water_motion": {
@@ -1392,7 +1442,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion -> Blender -> GLB"
     },
     "WU523AWB": {
       "file": "water-purifiers/WU523AWB.glb",
@@ -1446,7 +1497,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WU823AS": {
       "file": "water-purifiers/WU823AS.glb",
@@ -1504,7 +1556,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WU923ABB": {
       "file": "water-purifiers/WU923ABB.glb",
@@ -1562,7 +1615,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WU923ACB": {
       "file": "water-purifiers/WU923ACB.glb",
@@ -1622,7 +1676,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion -> Blender -> GLB"
     },
     "WU923ANB": {
       "file": "water-purifiers/WU923ANB.glb",
@@ -1680,7 +1735,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WU923AS": {
       "file": "water-purifiers/WU923AS.glb",
@@ -1738,7 +1794,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     },
     "WU923AWB": {
       "file": "water-purifiers/WU923AWB.glb",
@@ -1796,7 +1853,8 @@
         "HeadNozzle",
         "WaterHeadPivot"
       ],
-      "appearance_verified": false
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
     }
   }
 }

@@ -1,5 +1,5 @@
 """Direct LFS clean invocation when the Git-for-Windows shell cannot launch."""
-import subprocess,shutil,json,hashlib,tempfile
+import subprocess,shutil,json,hashlib,tempfile,os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 R=Path(__file__).resolve().parents[2];T=R.parent/'HouseTwin-kimchi-20261203'
@@ -10,9 +10,11 @@ assert not git('diff','--cached','--name-only').strip(), 'Stage must initially b
 files=[]
 for rel in roots:
  for p in (T/rel).rglob('*'):
-  if p.is_file() and not any(x=='__pycache__' or 'backup' in x.lower() for x in p.relative_to(T).parts) and p.suffix not in ['.pyc','.blend1','.log']:files.append(p)
+  if p.is_file() and not any(x=='__pycache__' or 'backup' in x.lower() or x=='before-v8' for x in p.relative_to(T).parts) and p.suffix not in ['.pyc','.blend1','.log']:files.append(p)
 attrs=git('check-attr','-z','--stdin','filter',data=b'\0'.join(p.relative_to(T).as_posix().encode() for p in files)+b'\0').split(b'\0')
 filters={attrs[i].decode():attrs[i+2].decode() for i in range(0,len(attrs)-1,3)}
+prefixes=[v for v in os.environ.get('WATER_STAGE_PREFIXES','').split(',') if v]
+if prefixes:files=[p for p in files if any(p.relative_to(T).as_posix().startswith(v) for v in prefixes)]
 index=[];lfs=0;temp=Path(tempfile.mkdtemp(prefix='water-stage-'));pending=[]
 media=next(x.split('=',1)[1] for x in subprocess.check_output([shutil.which('git-lfs'),'env'],cwd=T).decode('utf8').splitlines() if x.startswith('LocalMediaDir='))
 def prepare(pair):

@@ -1,0 +1,20 @@
+{
+  "web": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-water-web-v8-20261207.zip",
+    "bytes": 31500424,
+    "sha256": "840d7f6c7eae2129555ce5e57718f57d3320b00e3a443478582937ccff0a34e5",
+    "files": 335
+  },
+  "source": {
+    "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-water-source-v8-20261207.zip",
+    "bytes": 40624737,
+    "sha256": "fb2456571f3467a9ea5e7dc879caee1bdae00a5254f63504e613032349e40228",
+    "files": 513
+  },
+  "geometry_modified": 2,
+  "material_or_geometry_modified": 3,
+  "appearance_over_90": 0,
+  "installation_evidence_complete": 0,
+  "actual_editor_passed": 0,
+  "denominator": 30
+}

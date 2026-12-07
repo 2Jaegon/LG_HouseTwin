@@ -1,0 +1,13 @@
+{
+  "passed":true,
+  "service_cases":17,
+  "catalog_contracts":30,
+  "expansion_checks":10,
+  "motion_assertions":6,
+  "commands":["python tools/water/test_service.py","python tools/water/test_expansion.py","node tools/water/test_motion.mjs"],
+  "exit_codes":[0,0,0],
+  "synthetic_data_only":true,
+  "browser_ui_verified":false,
+  "physical_installation_approved":false,
+  "note":"Existing installation-rule tests from v7 remain separate. This regression run does not certify complete official installation evidence per SKU."
+}

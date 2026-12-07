@@ -61,7 +61,7 @@
   },
   "finish": {
     "name": "카밍 베이지",
-    "hex_approx": "#c8c0ad",
+    "hex_approx": "#e8e1d7",
     "colorimetry_verified": false
   },
   "external_components": {
@@ -107,7 +107,7 @@
     "front": "+Z",
     "origin": "countertop base center",
     "lower_node": "LowerAssembly",
-    "source_pipeline": "Fusion -> Blender -> GLB"
+    "source_pipeline": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge"
   },
   "unknowns": [
     "배수 요구와 연결점",
@@ -122,8 +122,9 @@
   ],
   "appearance": {
     "score": null,
-    "status": "unverified",
-    "reason": "사진 다각도 대조 미완료. 90점 초과 미주장"
+    "status": "partially_reviewed",
+    "reason": "공식 사진 기반 실제 수정. 전체 방향 및 하부/후면 미검수; >90 미확정.",
+    "revision_v8": "Fusion 이동 하우징·Blender 재질 수정"
   },
   "manual": {
     "id": "MFL05897501",

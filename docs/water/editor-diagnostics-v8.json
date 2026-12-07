@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "command": "powershell -File tools/water/start_editor_v8.ps1",
+  "working_directory": "C:/Users/aicam/Documents/ChatGPT/3차 프로젝트",
+  "server_pid_observed": 49520,
+  "base": "LG_HouseTwin/tmp/water-editor-v8",
+  "overlay": "LG_HouseTwin/tmp/water-editor-v8/dist",
+  "binding_observed_from_live_server_socket": {
+    "address": "127.0.0.1",
+    "port": 4195
+  },
+  "os_netstat_listener": "not independently confirmed",
+  "url": "http://127.0.0.1:4195/#/c/local-water-qa",
+  "same_pc_http": {
+    "verified": false,
+    "request": "GET /api/catalog",
+    "first_failure": "socket connection",
+    "error": "PermissionError WinError 10013; connect_ex returned 10013"
+  },
+  "isolated_copy_startup_error": {
+    "error": "local_bootstrap ROOT missing",
+    "fixed": true,
+    "verification": "new isolated service initialized and bound its server socket"
+  },
+  "catalog_request_stage": "not reached over HTTP",
+  "model_control_stage": "not reached in browser",
+  "browser_verified_skus": [],
+  "screenshots": [],
+  "build_reference": "editor-build-v8.json",
+  "previous_v7_browser_observation": "localhost and 127.0.0.1 timed out; not reused as a new successful test",
+  "no_security_bypass": true,
+  "needed_next": "Run the isolated development editor in an environment where local HTTP is permitted, then capture catalog, GLB, control and restoration results. Do not infer UI success from binding or unit tests.",
+  "production_deployed": false,
+  "process_retention": "PID 49520 was observed bound, then absent after execution session interruption; server is not claimed to remain running"
+}

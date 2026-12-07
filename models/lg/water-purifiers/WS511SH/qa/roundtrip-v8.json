@@ -17,5 +17,6 @@
     "flute pitch",
     "material reflectance"
   ],
-  "active_control_uv_verified": true
+  "active_control_uv_verified": true,
+  "bounds_scope": "full exported model envelope"
 }

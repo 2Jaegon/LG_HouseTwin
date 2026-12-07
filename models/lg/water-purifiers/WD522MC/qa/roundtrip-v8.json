@@ -14,5 +14,6 @@
     451.2000232934952,
     363.0000054836273
   ],
-  "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac"
+  "glb_sha256": "ebed62dc8b5ee34bf8c27f5f49b08fef2dfd2bdb156ca96acc291a26bc2262ac",
+  "bounds_scope": "full exported model envelope"
 }

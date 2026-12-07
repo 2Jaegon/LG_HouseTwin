@@ -1,0 +1,48 @@
+{
+  "score": null,
+  "threshold": "strictly greater than 90 with all required views reviewed",
+  "reviews": [
+    {
+      "sku": "WS511SH",
+      "source": "references-v8/WS511SH-front-official.jpg",
+      "resolved": [
+        "silver vertical fluting",
+        "wider levers",
+        "control printing",
+        "removed invented raised markers"
+      ],
+      "unreviewed": [
+        "official side/rear comparison",
+        "precise lever depth",
+        "calibrated color"
+      ]
+    },
+    {
+      "sku": "WU523ACB",
+      "source": "references-v8/WU523ACB-top-official.jpg",
+      "resolved": [
+        "missing upper control print",
+        "dark nozzle finish"
+      ],
+      "unreviewed": [
+        "lower enclosure details",
+        "rotation pivot",
+        "rear connections",
+        "color calibration"
+      ]
+    },
+    {
+      "sku": "WD522MC",
+      "source": "references-v8/WD522MC-lowered-official.jpg",
+      "resolved": [
+        "missing moving outlet housing",
+        "missing front control print"
+      ],
+      "unreviewed": [
+        "housing depth",
+        "rear vents",
+        "side comparison"
+      ]
+    }
+  ]
+}

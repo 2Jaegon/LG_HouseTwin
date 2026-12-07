@@ -18,7 +18,11 @@ ALLOWED={'/api/catalog','/api/catalog/families','/api/health','/api/projects/{pi
  '/api/projects/{pid}/placements/{plid}/water'}
 ROUTES=[r for r in serve.app.routes if isinstance(r,APIRoute) and r.path in ALLOWED]
 class Handler(BaseHTTPRequestHandler):
- def log_message(self,*args):pass
+ def log_message(self,fmt,*args):
+  if os.environ.get('HOUSETWIN_WATER_REQUEST_LOG'):
+   from pathlib import Path
+   with Path(os.environ['HOUSETWIN_WATER_REQUEST_LOG']).open('a',encoding='utf8') as log:
+    log.write(json.dumps(dict(path=self.path,method=self.command,message=fmt%args),ensure_ascii=False)+'\n')
  def response(self,status,body,kind='application/json'):
   if not isinstance(body,bytes):body=json.dumps(jsonable_encoder(body),ensure_ascii=False,allow_nan=False).encode('utf8')
   self.send_response(status);self.send_header('Content-Type',kind);self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(body)
@@ -59,4 +63,6 @@ class Handler(BaseHTTPRequestHandler):
  do_GET=do_POST=do_PUT=do_PATCH=do_DELETE=handle_request
 if __name__=='__main__':
  serve.service();server=ThreadingHTTPServer(('127.0.0.1',int(os.environ.get('HOUSETWIN_WATER_PORT','4195'))),Handler)
- print('Water development editor http://127.0.0.1:4195/#/c/local-water-qa',flush=True);server.serve_forever()
+ host,port=server.server_address
+ print(json.dumps(dict(pid=os.getpid(),cwd=os.getcwd(),base=str(serve.BASE),overlay=str(serve.OVER),bound_address=host,bound_port=port,url=f'http://{host}:{port}/#/c/local-water-qa',http_verified=False)),flush=True)
+ server.serve_forever()

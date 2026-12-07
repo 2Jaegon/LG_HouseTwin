@@ -26,7 +26,7 @@ def config():return Response('window.LGB_API="";window.LGB_LOCAL=true;',media_ty
 def get_water(pid:str,plid:str,s:WaterService=S):return s.water_data(pid,plid)
 @app.put('/api/projects/{pid}/placements/{plid}/water')
 def put_water(pid:str,plid:str,body:Update,s:WaterService=S):return s.set_water(pid,plid,body.state,body.site)
-OVER=R/'integration/water/overlay/dist'
+OVER=Path(os.environ.get('HOUSETWIN_WATER_OVERLAY',R/'integration/water/overlay/dist'))
 class Overlay(StaticFiles):
  async def get_response(self,path,scope):
   p=(OVER/path).resolve()

@@ -1,1 +1,3406 @@
-{"models": {"DUE6BGE": {"file": "lg-dishwashers/DUE6BGE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6BGE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-03", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE4BGL1E": {"file": "lg-dishwashers/DUE4BGL1E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE4BGL1E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-01", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.47, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.1, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE1BGL1E": {"file": "lg-dishwashers/DUE1BGL1E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE1BGL1E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-02", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.47, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.1, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6BGL2E": {"file": "lg-dishwashers/DUE6BGL2E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6BGL2E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-04", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6EWL2E": {"file": "lg-dishwashers/DUE6EWL2E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6EWL2E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-04", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DEE6BGE": {"file": "lg-dishwashers/DEE6BGE-interactive.glb", "catalog": "catalog/lg/dishwashers/DEE6BGE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-05", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.07, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6BGL1E": {"file": "lg-dishwashers/DUE6BGL1E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6BGL1E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-06", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE5BGL1E": {"file": "lg-dishwashers/DUE5BGL1E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE5BGL1E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-07", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6BGL3E": {"file": "lg-dishwashers/DUE6BGL3E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6BGL3E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-08", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE4BGE": {"file": "lg-dishwashers/DUE4BGE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE4BGE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-01", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.47, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.1, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE1BGLE": {"file": "lg-dishwashers/DUE1BGLE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE1BGLE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-02", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.47, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.1, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE5BGL2E": {"file": "lg-dishwashers/DUE5BGL2E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE5BGL2E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-09", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DEE6EWE": {"file": "lg-dishwashers/DEE6EWE-interactive.glb", "catalog": "catalog/lg/dishwashers/DEE6EWE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-05", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.07, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE5MBL2E": {"file": "lg-dishwashers/DUE5MBL2E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE5MBL2E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-09", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUB61TBE": {"file": "lg-dishwashers/DUB61TBE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUB61TBE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-10", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.47, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6GLE": {"file": "lg-dishwashers/DUE6GLE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6GLE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-03", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE5BGHE": {"file": "lg-dishwashers/DUE5BGHE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE5BGHE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-11", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE5BGE": {"file": "lg-dishwashers/DUE5BGE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE5BGE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-12", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6BGLE": {"file": "lg-dishwashers/DUE6BGLE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6BGLE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-13", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6GLHE": {"file": "lg-dishwashers/DUE6GLHE-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6GLHE.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-14", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "DUE6PFL3E": {"file": "lg-dishwashers/DUE6PFL3E-interactive.glb", "catalog": "catalog/lg/dishwashers/DUE6PFL3E.json", "size_m": [0.598, 0.815, 0.567], "origin": "floor_center", "front": "+Z", "geometry_group": "DW-08", "dishwasher_motion": {"pivot_m": [0, 0.18, 0.2585], "axis": [1, 0, 0], "max_deg": 90, "rack_unlock_deg": 85, "auto_deg": 10, "rack_travel_m": {"lower": 0.49, "upper": 0.43, "cutlery": 0.4}, "evidence": "시각화 추정", "use_for_installation_pass": false, "rack_envelopes_m": {"lower": {"min": [-0.2625, 0.186, -0.22], "max": [0.2625, 0.39, 0.254], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "upper": {"min": [-0.272, 0.472, -0.213], "max": [0.272, 0.67, 0.249], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}, "cutlery": {"min": [-0.256, 0.703, -0.20500000000000002], "max": [0.256, 0.778, 0.246], "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"}}, "door_bottom_m": 0.12, "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"}}, "WD323ACB": {"file": "water-purifiers/WD323ACB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD323AWB": {"file": "water-purifiers/WD323AWB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD325AHB": {"file": "water-purifiers/WD325AHB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD325AS": {"file": "water-purifiers/WD325AS.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD520ACB": {"file": "water-purifiers/WD520ACB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD520AWB": {"file": "water-purifiers/WD520AWB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD520MC": {"file": "water-purifiers/WD520MC.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD520MH": {"file": "water-purifiers/WD520MH.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD520VCT": {"file": "water-purifiers/WD520VCT.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD520VHT": {"file": "water-purifiers/WD520VHT.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD522MC": {"file": "water-purifiers/WD522MC.glb", "source": "Fusion -> Blender -> GLB", "appearance_verified": false}, "WD522MH": {"file": "water-purifiers/WD522MH.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD522MN": {"file": "water-purifiers/WD522MN.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD523VCT": {"file": "water-purifiers/WD523VCT.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD523VHT": {"file": "water-purifiers/WD523VHT.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD525ACB": {"file": "water-purifiers/WD525ACB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD525AGB": {"file": "water-purifiers/WD525AGB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD525AHB": {"file": "water-purifiers/WD525AHB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD525AS": {"file": "water-purifiers/WD525AS.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WD723RH": {"file": "water-purifiers/WD723RH.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WS511SH": {"file": "water-purifiers/WS511SH.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WS513SH": {"file": "water-purifiers/WS513SH.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WU523ACB": {"file": "water-purifiers/WU523ACB.glb", "source": "Fusion -> Blender -> GLB", "appearance_verified": false}, "WU523AWB": {"file": "water-purifiers/WU523AWB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WU823AS": {"file": "water-purifiers/WU823AS.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WU923ABB": {"file": "water-purifiers/WU923ABB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WU923ACB": {"file": "water-purifiers/WU923ACB.glb", "source": "Fusion -> Blender -> GLB", "appearance_verified": false}, "WU923ANB": {"file": "water-purifiers/WU923ANB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WU923AS": {"file": "water-purifiers/WU923AS.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}, "WU923AWB": {"file": "water-purifiers/WU923AWB.glb", "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up", "appearance_verified": false}}}
+{
+  "models": {
+    "DUE6BGE": {
+      "file": "lg-dishwashers/DUE6BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-03",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE4BGL1E": {
+      "file": "lg-dishwashers/DUE4BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE4BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-01",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE1BGL1E": {
+      "file": "lg-dishwashers/DUE1BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE1BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-02",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL2E": {
+      "file": "lg-dishwashers/DUE6BGL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-04",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6EWL2E": {
+      "file": "lg-dishwashers/DUE6EWL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6EWL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-04",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DEE6BGE": {
+      "file": "lg-dishwashers/DEE6BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DEE6BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-05",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.07,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL1E": {
+      "file": "lg-dishwashers/DUE6BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-06",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGL1E": {
+      "file": "lg-dishwashers/DUE5BGL1E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGL1E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-07",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGL3E": {
+      "file": "lg-dishwashers/DUE6BGL3E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGL3E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-08",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE4BGE": {
+      "file": "lg-dishwashers/DUE4BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE4BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-01",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE1BGLE": {
+      "file": "lg-dishwashers/DUE1BGLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE1BGLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-02",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.1,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGL2E": {
+      "file": "lg-dishwashers/DUE5BGL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-09",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DEE6EWE": {
+      "file": "lg-dishwashers/DEE6EWE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DEE6EWE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-05",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.07,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5MBL2E": {
+      "file": "lg-dishwashers/DUE5MBL2E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5MBL2E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-09",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUB61TBE": {
+      "file": "lg-dishwashers/DUB61TBE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUB61TBE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-10",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.47,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6GLE": {
+      "file": "lg-dishwashers/DUE6GLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6GLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-03",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGHE": {
+      "file": "lg-dishwashers/DUE5BGHE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGHE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-11",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE5BGE": {
+      "file": "lg-dishwashers/DUE5BGE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE5BGE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-12",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6BGLE": {
+      "file": "lg-dishwashers/DUE6BGLE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6BGLE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-13",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6GLHE": {
+      "file": "lg-dishwashers/DUE6GLHE-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6GLHE.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-14",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "DUE6PFL3E": {
+      "file": "lg-dishwashers/DUE6PFL3E-interactive.glb",
+      "catalog": "catalog/lg/dishwashers/DUE6PFL3E.json",
+      "size_m": [
+        0.598,
+        0.815,
+        0.567
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "DW-08",
+      "dishwasher_motion": {
+        "pivot_m": [
+          0,
+          0.18,
+          0.2585
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "max_deg": 90,
+        "rack_unlock_deg": 85,
+        "auto_deg": 10,
+        "rack_travel_m": {
+          "lower": 0.49,
+          "upper": 0.43,
+          "cutlery": 0.4
+        },
+        "evidence": "시각화 추정",
+        "use_for_installation_pass": false,
+        "rack_envelopes_m": {
+          "lower": {
+            "min": [
+              -0.2625,
+              0.186,
+              -0.22
+            ],
+            "max": [
+              0.2625,
+              0.39,
+              0.254
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "upper": {
+            "min": [
+              -0.272,
+              0.472,
+              -0.213
+            ],
+            "max": [
+              0.272,
+              0.67,
+              0.249
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          },
+          "cutlery": {
+            "min": [
+              -0.256,
+              0.703,
+              -0.20500000000000002
+            ],
+            "max": [
+              0.256,
+              0.778,
+              0.246
+            ],
+            "evidence": "시각화 재구성의 보수적 랙·손잡이·휠 외곽"
+          }
+        },
+        "door_bottom_m": 0.12,
+        "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+      }
+    },
+    "WD323ACB": {
+      "file": "water-purifiers/WD323ACB.glb",
+      "catalog": "catalog/water-purifiers/WD323ACB.json",
+      "size_m": [
+        0.168,
+        0.398,
+        0.4
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "cold323",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD323AWB": {
+      "file": "water-purifiers/WD323AWB.glb",
+      "catalog": "catalog/water-purifiers/WD323AWB.json",
+      "size_m": [
+        0.168,
+        0.398,
+        0.4
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "cold323",
+      "finish": {
+        "name": "카밍 크림 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD325AHB": {
+      "file": "water-purifiers/WD325AHB.glb",
+      "catalog": "catalog/water-purifiers/WD325AHB.json",
+      "size_m": [
+        0.17,
+        0.419,
+        0.55
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "cold325",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlDisplay",
+        "Nozzle",
+        "OutletArm",
+        "DesktopOutletPivot",
+        "DripTray",
+        "RoundedBody",
+        "TopPanel",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD325AS": {
+      "file": "water-purifiers/WD325AS.glb",
+      "catalog": "catalog/water-purifiers/WD325AS.json",
+      "size_m": [
+        0.17,
+        0.46,
+        0.55
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "cold325",
+      "finish": {
+        "name": "실버",
+        "hex_approx": "#a5a7a9",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "OutletBlackRim",
+        "SlenderOutlet",
+        "TiltedControls",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "BottomRim",
+        "DripTray",
+        "OutletCollar",
+        "RoundedBody",
+        "TopPanel",
+        "TrayGroove0",
+        "TrayGroove1",
+        "TrayGroove2",
+        "TrayGroove3",
+        "TrayGroove4",
+        "TrayGroove5",
+        "TrayGroove6",
+        "TrayGroove7",
+        "TrayGroove8",
+        "TrayGroove9",
+        "TrayGroove10",
+        "TrayGroove11",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD520ACB": {
+      "file": "water-purifiers/WD520ACB.glb",
+      "catalog": "catalog/water-purifiers/WD520ACB.json",
+      "size_m": [
+        0.168,
+        0.398,
+        0.4
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "lite520",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD520AWB": {
+      "file": "water-purifiers/WD520AWB.glb",
+      "catalog": "catalog/water-purifiers/WD520AWB.json",
+      "size_m": [
+        0.168,
+        0.398,
+        0.4
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "lite520",
+      "finish": {
+        "name": "카밍 크림 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD520MC": {
+      "file": "water-purifiers/WD520MC.glb",
+      "catalog": "catalog/water-purifiers/WD520MC.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.425
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "light520",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "Body",
+        "CompactOutletHead",
+        "DripTray",
+        "TopLCD",
+        "TrayGrid",
+        "WaterNozzle",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD520MH": {
+      "file": "water-purifiers/WD520MH.glb",
+      "catalog": "catalog/water-purifiers/WD520MH.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.425
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "light520",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "Body",
+        "CompactOutletHead",
+        "DripTray",
+        "TopLCD",
+        "TrayGrid",
+        "WaterNozzle",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD520VCT": {
+      "file": "water-purifiers/WD520VCT.glb",
+      "catalog": "catalog/water-purifiers/WD520VCT.json",
+      "size_m": [
+        0.168,
+        0.398,
+        0.4
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "fixed520",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD520VHT": {
+      "file": "water-purifiers/WD520VHT.glb",
+      "catalog": "catalog/water-purifiers/WD520VHT.json",
+      "size_m": [
+        0.168,
+        0.398,
+        0.4
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "fixed520",
+      "finish": {
+        "name": "카밍 에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD522MC": {
+      "file": "water-purifiers/WD522MC.glb",
+      "catalog": "catalog/water-purifiers/WD522MC.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.451
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "slim522",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#e8e1d7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": 60,
+          "enabled": true
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DeskNozzle",
+        "DeskNozzleHousing",
+        "DesktopOutletPivot",
+        "DeskBlackPanel",
+        "DeskBody",
+        "DeskCanopy",
+        "DeskFlute_0",
+        "DeskFlute_1",
+        "DeskFlute_2",
+        "DeskFlute_3",
+        "DeskFlute_4",
+        "DeskFlute_5",
+        "DeskFlute_6",
+        "DeskFlute_7",
+        "DeskFlute_8",
+        "DeskFlute_9",
+        "DeskFlute_10",
+        "DeskFlute_11",
+        "DeskFlute_12",
+        "DeskFlute_13",
+        "DeskFlute_14",
+        "DeskFlute_15",
+        "DeskFlute_16",
+        "DeskFlute_17",
+        "DeskFlute_18",
+        "DeskFlute_19",
+        "DeskFlute_20",
+        "DeskFlute_21",
+        "DeskFlute_22",
+        "DeskFlute_23",
+        "DeskFlute_24",
+        "DeskFlute_25",
+        "DeskFlute_26",
+        "DripTray",
+        "DripTrayInset",
+        "FixedAssembly",
+        "LowerAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge"
+    },
+    "WD522MH": {
+      "file": "water-purifiers/WD522MH.glb",
+      "catalog": "catalog/water-purifiers/WD522MH.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.451
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "slim522",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DeskNozzle",
+        "DeskNozzleStem",
+        "DesktopOutletPivot",
+        "DeskBlackPanel",
+        "DeskBody",
+        "DeskCanopy",
+        "DeskControlIcon_0",
+        "DeskControlIcon_1",
+        "DeskControlIcon_2",
+        "DeskControlIcon_3",
+        "DeskControlIcon_4",
+        "DeskControlSeam",
+        "DeskDispenseIcon",
+        "DeskDisplay",
+        "DeskFlute_0",
+        "DeskFlute_1",
+        "DeskFlute_2",
+        "DeskFlute_3",
+        "DeskFlute_4",
+        "DeskFlute_5",
+        "DeskFlute_6",
+        "DeskFlute_7",
+        "DeskFlute_8",
+        "DeskFlute_9",
+        "DeskFlute_10",
+        "DeskFlute_11",
+        "DeskFlute_12",
+        "DeskFlute_13",
+        "DeskFlute_14",
+        "DeskFlute_15",
+        "DeskFlute_16",
+        "DeskFlute_17",
+        "DeskFlute_18",
+        "DeskFlute_19",
+        "DeskFlute_20",
+        "DeskFlute_21",
+        "DeskFlute_22",
+        "DeskFlute_23",
+        "DeskFlute_24",
+        "DeskFlute_25",
+        "DeskFlute_26",
+        "DripTray",
+        "DripTrayInset",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD522MN": {
+      "file": "water-purifiers/WD522MN.glb",
+      "catalog": "catalog/water-purifiers/WD522MN.json",
+      "size_m": [
+        0.132,
+        0.363,
+        0.451
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "slim522",
+      "finish": {
+        "name": "카밍 클레이 브라운",
+        "hex_approx": "#8b7768",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DeskNozzle",
+        "DeskNozzleStem",
+        "DesktopOutletPivot",
+        "DeskBlackPanel",
+        "DeskBody",
+        "DeskCanopy",
+        "DeskControlIcon_0",
+        "DeskControlIcon_1",
+        "DeskControlIcon_2",
+        "DeskControlIcon_3",
+        "DeskControlIcon_4",
+        "DeskControlSeam",
+        "DeskDispenseIcon",
+        "DeskDisplay",
+        "DeskFlute_0",
+        "DeskFlute_1",
+        "DeskFlute_2",
+        "DeskFlute_3",
+        "DeskFlute_4",
+        "DeskFlute_5",
+        "DeskFlute_6",
+        "DeskFlute_7",
+        "DeskFlute_8",
+        "DeskFlute_9",
+        "DeskFlute_10",
+        "DeskFlute_11",
+        "DeskFlute_12",
+        "DeskFlute_13",
+        "DeskFlute_14",
+        "DeskFlute_15",
+        "DeskFlute_16",
+        "DeskFlute_17",
+        "DeskFlute_18",
+        "DeskFlute_19",
+        "DeskFlute_20",
+        "DeskFlute_21",
+        "DeskFlute_22",
+        "DeskFlute_23",
+        "DeskFlute_24",
+        "DeskFlute_25",
+        "DeskFlute_26",
+        "DripTray",
+        "DripTrayInset",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD523VCT": {
+      "file": "water-purifiers/WD523VCT.glb",
+      "catalog": "catalog/water-purifiers/WD523VCT.json",
+      "size_m": [
+        0.168,
+        0.418,
+        0.485
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving523",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD523VHT": {
+      "file": "water-purifiers/WD523VHT.glb",
+      "catalog": "catalog/water-purifiers/WD523VHT.json",
+      "size_m": [
+        0.168,
+        0.418,
+        0.485
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving523",
+      "finish": {
+        "name": "카밍 에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD525ACB": {
+      "file": "water-purifiers/WD525ACB.glb",
+      "catalog": "catalog/water-purifiers/WD525ACB.json",
+      "size_m": [
+        0.17,
+        0.46,
+        0.55
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving525",
+      "finish": {
+        "name": "카밍 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlDisplay",
+        "Nozzle",
+        "OutletArm",
+        "DesktopOutletPivot",
+        "DripTray",
+        "RoundedBody",
+        "TopPanel",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD525AGB": {
+      "file": "water-purifiers/WD525AGB.glb",
+      "catalog": "catalog/water-purifiers/WD525AGB.json",
+      "size_m": [
+        0.17,
+        0.46,
+        0.55
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving525",
+      "finish": {
+        "name": "카밍 그린",
+        "hex_approx": "#797b66",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlDisplay",
+        "Nozzle",
+        "OutletArm",
+        "DesktopOutletPivot",
+        "DripTray",
+        "RoundedBody",
+        "TopPanel",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD525AHB": {
+      "file": "water-purifiers/WD525AHB.glb",
+      "catalog": "catalog/water-purifiers/WD525AHB.json",
+      "size_m": [
+        0.17,
+        0.46,
+        0.55
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving525",
+      "finish": {
+        "name": "카밍 에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": 100,
+          "enabled": true
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlDisplay",
+        "Nozzle",
+        "OutletArm",
+        "DesktopOutletPivot",
+        "DripTray",
+        "RoundedBody",
+        "TopPanel",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD525AS": {
+      "file": "water-purifiers/WD525AS.glb",
+      "catalog": "catalog/water-purifiers/WD525AS.json",
+      "size_m": [
+        0.17,
+        0.46,
+        0.55
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "moving525",
+      "finish": {
+        "name": "실버",
+        "hex_approx": "#a5a7a9",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlDisplay",
+        "Nozzle",
+        "OutletArm",
+        "DesktopOutletPivot",
+        "DripTray",
+        "RoundedBody",
+        "TopPanel",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WD723RH": {
+      "file": "water-purifiers/WD723RH.glb",
+      "catalog": "catalog/water-purifiers/WD723RH.json",
+      "size_m": [
+        0.24,
+        0.465,
+        0.497
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "countertop base center",
+      "geometry_group": "ice723",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "ControlHead",
+        "ControlPanel",
+        "WaterNozzle",
+        "DesktopOutletPivot",
+        "Body",
+        "DripTray",
+        "IceOutlet",
+        "Recess",
+        "TrayGrid",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WS511SH": {
+      "file": "water-purifiers/WS511SH.glb",
+      "catalog": "catalog/water-purifiers/WS511SH.json",
+      "size_m": [
+        0.26,
+        1.158,
+        0.467
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "floor base center",
+      "geometry_group": "floor511",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "DispenseLever0",
+        "DispenseLever1",
+        "DispensingRecess",
+        "FloorCabinet",
+        "Outlet",
+        "Outlet:1",
+        "RearRiser",
+        "RecessFlute00",
+        "RecessFlute01",
+        "RecessFlute02",
+        "RecessFlute03",
+        "RecessFlute04",
+        "RecessFlute05",
+        "RecessFlute06",
+        "RecessFlute07",
+        "RecessFlute08",
+        "RecessFlute09",
+        "RecessFlute10",
+        "RecessFlute11",
+        "RecessFlute12",
+        "RecessFlute13",
+        "RecessFlute14",
+        "RecessFlute15",
+        "RecessFlute16",
+        "RecessFlute17",
+        "RecessFlute18",
+        "RecessFlute19",
+        "RecessFlute20",
+        "RecessFlute21",
+        "RecessFlute22",
+        "RecessFlute23",
+        "RecessFlute24",
+        "RecessFlute25",
+        "RecessFlute26",
+        "RecessFlute27",
+        "RecessFlute28",
+        "RecessFlute29",
+        "RecessFlute30",
+        "RecessFlute31",
+        "RecessFlute32",
+        "RecessFlute33",
+        "RecessFlute34",
+        "RecessFlute35",
+        "RecessFlute36",
+        "RecessFlute37",
+        "RecessFlute38",
+        "Tray",
+        "UpperControls",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Existing Fusion amendment -> STEP verification -> Blender -> GLB; OBJ mm transfer bridge"
+    },
+    "WS513SH": {
+      "file": "water-purifiers/WS513SH.glb",
+      "catalog": "catalog/water-purifiers/WS513SH.json",
+      "size_m": [
+        0.36,
+        1.257,
+        0.462
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "floor base center",
+      "geometry_group": "floor513",
+      "finish": {
+        "name": "에센스 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": false
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "DispensingRecess",
+        "FloorCabinet",
+        "Lever",
+        "Lever:1",
+        "Outlet",
+        "Outlet:1",
+        "RearRiser",
+        "StatusIndicator",
+        "StatusIndicator:1",
+        "StatusIndicator:2",
+        "Tray",
+        "UpperControls",
+        "FixedAssembly",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WU523ACB": {
+      "file": "water-purifiers/WU523ACB.glb",
+      "catalog": "catalog/water-purifiers/WU523ACB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "single",
+      "finish": {
+        "name": "솔리드 베이지",
+        "hex_approx": "#e6e3df",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": [
+            0,
+            180
+          ],
+          "enabled": true
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion -> Blender -> GLB"
+    },
+    "WU523AWB": {
+      "file": "water-purifiers/WU523AWB.glb",
+      "catalog": "catalog/water-purifiers/WU523AWB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "single",
+      "finish": {
+        "name": "솔리드 크림 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WU823AS": {
+      "file": "water-purifiers/WU823AS.glb",
+      "catalog": "catalog/water-purifiers/WU823AS.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual_cold",
+      "finish": {
+        "name": "실버",
+        "hex_approx": "#a5a7a9",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WU923ABB": {
+      "file": "water-purifiers/WU923ABB.glb",
+      "catalog": "catalog/water-purifiers/WU923ABB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "솔리드 블랙",
+        "hex_approx": "#333333",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WU923ACB": {
+      "file": "water-purifiers/WU923ACB.glb",
+      "catalog": "catalog/water-purifiers/WU923ACB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "솔리드 베이지",
+        "hex_approx": "#c8c0ad",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": [
+            0,
+            180
+          ],
+          "enabled": true
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion -> Blender -> GLB"
+    },
+    "WU923ANB": {
+      "file": "water-purifiers/WU923ANB.glb",
+      "catalog": "catalog/water-purifiers/WU923ANB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "솔리드 클레이 브라운",
+        "hex_approx": "#8b7768",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WU923AS": {
+      "file": "water-purifiers/WU923AS.glb",
+      "catalog": "catalog/water-purifiers/WU923AS.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "실버",
+        "hex_approx": "#a5a7a9",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    },
+    "WU923AWB": {
+      "file": "water-purifiers/WU923AWB.glb",
+      "catalog": "catalog/water-purifiers/WU923AWB.json",
+      "size_m": [
+        0.048,
+        0.264,
+        0.188
+      ],
+      "units": "m",
+      "up": "+Y",
+      "front": "+Z",
+      "origin": "faucet mounting center",
+      "geometry_group": "dual",
+      "finish": {
+        "name": "솔리드 크림 화이트",
+        "hex_approx": "#efeee7",
+        "colorimetry_verified": false
+      },
+      "water_motion": {
+        "rotation": {
+          "node": "WaterHeadPivot",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "range_deg": null,
+          "enabled": false
+        },
+        "vertical": {
+          "node": "DesktopOutletPivot",
+          "travel_mm": null,
+          "enabled": false
+        },
+        "lower": {
+          "node": "LowerAssembly",
+          "enabled": true
+        },
+        "preview_only": true,
+        "use_for_installation_pass": false
+      },
+      "parts": [
+        "DesktopOutletPivot",
+        "FixedBase",
+        "FixedColumn",
+        "FixedAssembly",
+        "LowerBody",
+        "LowerAssembly",
+        "WashArm",
+        "WashCollar",
+        "WashNozzle",
+        "WashHeadPivot",
+        "HeadArm",
+        "HeadNozzle",
+        "WaterHeadPivot"
+      ],
+      "appearance_verified": false,
+      "source": "Fusion native -> OBJ mm -> Blender m -> GLB Y-up"
+    }
+  }
+}
