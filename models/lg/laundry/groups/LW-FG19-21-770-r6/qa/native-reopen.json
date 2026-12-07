@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "file": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/LW-FG19-21-770-r6.f3d",
+      "sha256": "85779af2f960d675f37bb42c36b2efb6e39709e05ebe2ed418f70a0215d013e7",
+      "bodies": 48,
+      "size_mm": [
+        700.0,
+        770.0,
+        990.0
+      ],
+      "reopened": true
+    },
+    {
+      "file": "models/lg/laundry/groups/LW-FG19-21-770-r6/source/LW-FG19-21-770-r6.step",
+      "sha256": "ae2272f31b70c786e95efcf1b76620f7d966179980382d8e76d55f44ada1d965",
+      "bodies": 48,
+      "size_mm": [
+        700.0,
+        770.0,
+        990.0
+      ],
+      "reopened": true
+    }
+  ],
+  "criterion_mm": 1,
+  "criterion_scope": "internal CAD/export check; not LG manufacturing tolerance",
+  "appearance_approved": false,
+  "physical_installation_approved": false
+}

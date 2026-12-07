@@ -83,7 +83,7 @@ def export(skus=None):
     accounting=globals().get('GEOMETRY_ACCOUNTING',{'new_unique_shapes':1,'reused_existing_shapes':1,'derived_steam_geometry':'LD-RD20-Steam-824-r6'})
     dump(dest,{'source_blend_sha256':before,'source_unchanged':True,'shared_existing_geometry':GROUP,'used_geometry_groups':sorted(set(GROUPS.values())),**accounting,'exports':rows,'appearance_approved':False})
 
-def render(sku):
+def render(sku,view_names=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     contract=json.loads((MODELS/sku/'metadata/contract.json').read_text(encoding='utf-8'))
     dims=contract['outer_dimensions_mm'];open_angle=contract['motion']['preview']['angle_deg']
@@ -110,6 +110,8 @@ def render(sku):
            ('open-threequarter',(1.6,-3.5,1.0),(-.075,-.05,.50),1.25,open_angle),
            ('control-detail',(0,-3,.96),(0,-.362,.91),.43,0),
            ('drum-detail',(0,-3,.75),(0,-.10,.55),.61,open_angle)]
+    views+=globals().get('EXTRA_RENDER_VIEWS',{}).get(sku,[])
+    if view_names is not None:views=[v for v in views if v[0] in view_names]
     if os.environ.get('LAUNDRY_RENDER_DRAFT')=='1':views=[v for v in views if v[0] in ['closed-front','open-front']]
     controls_only=os.environ.get('LAUNDRY_RENDER_CONTROL_ONLY')=='1'
     if controls_only:views=[v for v in views if v[0]=='control-detail']
@@ -120,9 +122,9 @@ def render(sku):
         renders.append({'file':name+'.png','sha256':digest(out/(name+'.png')),'preview_angle_deg':angle})
         print('R6_RENDER_DONE',sku,name,flush=True)
     previous=out/'glb-r6.json'
-    if controls_only and previous.exists():
+    if (controls_only or view_names is not None) and previous.exists():
         old=json.loads(previous.read_text(encoding='utf-8'));assert old['source_glb_sha256']==digest(path)
-        renders=[r for r in old['renders'] if r['file']!='control-detail.png']+renders
+        replaced={r['file'] for r in renders};renders=[r for r in old['renders'] if r['file'] not in replaced]+renders
     dump(out/'glb-r6.json',{'sku':sku,'source_glb_sha256':digest(path),'export_reimported':True,'bounds_m':bb,
                            'native_to_glb_tolerance_mm':1,'tolerance_scope':'internal file QA, not manufacturer tolerance',
                            'renders':renders,'preview_pivot_and_angle_estimated':True,'physical_collision_eligible':False})

@@ -484,6 +484,116 @@
         "physical_collision_eligible": false,
         "rim_radius_m": 0.303
       }
+    },
+    "FG19VNR": {
+      "file": "lg-laundry/FG19VNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo09; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG19WNR": {
+      "file": "lg-laundry/FG19WNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG21GNR": {
+      "file": "lg-laundry/FG21GNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG21KNR": {
+      "file": "lg-laundry/FG21KNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
+    },
+    "FG21VNR": {
+      "file": "lg-laundry/FG21VNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.77
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LW-FG19-21-770-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.355
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact-SKU official opened photo05; photo-based visualization posture only, never a verified mechanical maximum.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.303
+      }
     }
   }
 }

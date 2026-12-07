@@ -27,7 +27,7 @@ def texture(m):
             dx=(x+4*(y//16%2))%16-8;dy=y%16-8;v=.15 if dx*dx+dy*dy<7 else .62;pixels.extend([v,v,v,1])
     im.pixels=pixels;im.pack();n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;m.node_tree.links.new(n.outputs['Color'],m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
     return im
-def build(gid,skus):
+def build(gid,skus,control_profile=None,render_qa=True):
     folder=M/'groups'/gid;report=json.loads((folder/'qa/fusion.json').read_text('utf8'));first_contract=json.loads((M/skus[0]/'metadata/contract.json').read_text('utf8'));D=first_contract['outer_dimensions_mm']['depth'];washer=first_contract['category']=='washer';maxangle=first_contract['motion']['preview']['angle_deg'];z=.550
     bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.render.fps=30;scene.frame_end=31
     mats={k:mat(k,*v) for k,v in {'finish':((.88,.86,.80),.32,.12),'charcoal':((.11,.12,.12),.4,.25),'black':((.025,.028,.03),.22,.1),'rubber':((.26,.27,.27),.64,0),'steel':((.63,.66,.68),.22,.88),'grey':((.25,.27,.28),.43,.2),'glass':((.15,.19,.21),.12,.05),'label':((.56,.56,.53),.6,0)}.items()}
@@ -64,7 +64,7 @@ def build(gid,skus):
         parent(o,door if p.get('parent')=='DoorHinge' else body)
     expected=[.7,D*.001,.99];actual=bounds(imported);import_tolerance=.001 if skus[0] in ['FG24EN','RG20GN'] else .0001;assert max(abs(a-b) for a,b in zip(expected,actual['size']))<import_tolerance,(expected,actual)
     detail_profile=add_details(body,door,D,washer,mats)
-    if skus[0] in ['FG24EN','RG20GN']:
+    if control_profile=='plain_dial' or skus[0] in ['FG24EN','RG20GN']:
         from commerce_appearance import plain_controls
         plain_controls(body,D,washer,mats);detail_profile['control_profile']='FG/RG plain dial; independently photo-derived'
     dump(folder/'qa/appearance-r2-profile.json',detail_profile)
@@ -79,6 +79,8 @@ def build(gid,skus):
             bpy.ops.export_scene.gltf(filepath=str(dest/f'{sku}-{kind}.glb'),export_format='GLB',export_yup=True,export_animations=kind=='interactive',export_animation_mode='NLA_TRACKS',export_apply=True,export_extras=True)
         door.rotation_euler.z=0
         if sku==skus[0]:bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(folder/'source'/(gid+'.blend')))
+    if not render_qa:
+        print('FUSION_TO_BLEND_SOURCE_BUILT',gid,skus,flush=True);return
     # Every comparison render below comes from reimporting the exported GLB.
     for sku in skus:
         bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;bpy.ops.import_scene.gltf(filepath=str(M/sku/'web'/f'{sku}-interactive.glb'));meshes=[o for o in scene.objects if o.type=='MESH'];door=bpy.data.objects.get('DoorHinge');assert door;door.animation_data_clear();door.rotation_mode='XYZ';door.rotation_euler=(0,0,0);bb=bounds(meshes)

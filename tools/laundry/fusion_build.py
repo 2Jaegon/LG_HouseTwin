@@ -12,9 +12,20 @@ def run(_context: str):
         app.importManager.importToNewDocument(app.importManager.createFusionArchiveImportOptions(baseline));doc=app.activeDocument;doc.name='HouseTwin_Laundry_'+gid
         d=adsk.fusion.Design.cast(app.activeProduct);root=d.rootComponent;d.unitsManager.distanceDisplayUnits=adsk.fusion.DistanceUnits.MillimeterDistanceUnits
         original={b.name for b in root.bRepBodies};replace={'door_shell','trim_door_ring','display_door_glass','finish_front_panel','inner_drum_disc','display_control','control_dial','detergent_drawer','drawer_handle','service_hatch','LowerServiceTabEstimate'}
-        for b in list(root.bRepBodies):
-            if (item.get('retain_prefixes') and not b.name.startswith(tuple(item['retain_prefixes']))) or b.name in replace or b.name.startswith(('ControlMarkEstimate','detergent_drawer_seam','service_hatch_seam')):b.deleteMe()
+        # Timeline edits can invalidate previously enumerated body wrappers. Resolve each name again.
+        for name in [b.name for b in root.bRepBodies]:
+            b=root.bRepBodies.itemByName(name)
+            if b and ((item.get('retain_prefixes') and not name.startswith(tuple(item['retain_prefixes']))) or name in replace or name.startswith(('ControlMarkEstimate','detergent_drawer_seam','service_hatch_seam'))):b.deleteMe()
         retained=[b.name for b in root.bRepBodies]
+        # A shorter family needs new local foot positions; do not stretch the entire source.
+        if item.get('foot_depth_shift_mm'):
+            for side in [-1,1]:
+                collection=adsk.core.ObjectCollection.create()
+                for body in root.bRepBodies:
+                    if body.name.startswith('LevelFoot') and (body.preciseBoundingBox.minPoint.y<0)==(side<0):collection.add(body)
+                if collection.count:
+                    transform=adsk.core.Matrix3D.create();transform.translation=adsk.core.Vector3D.create(0,-side*item['foot_depth_shift_mm']/10,0)
+                    move=root.features.moveFeatures.createInput2(collection);assert move.defineAsFreeMove(transform);root.features.moveFeatures.add(move)
         temp=adsk.fusion.TemporaryBRepManager.get();P=adsk.core.Point3D.create;V=adsk.core.Vector3D.create
         bf=root.features.baseFeatures.add();bf.name='Laundry_OpenStructure_Revision';bf.startEdit();parts=[]
         def box(lo,hi):
@@ -56,7 +67,7 @@ def run(_context: str):
         for zfix in [center-27,center+27]:add('DoorLockScrew_'+str(zfix),cyl(285,zfix,front-5,front-3,3),'steel')
         drawer=box([-333,front-1,840],[-130,front+4,954]);assert temp.booleanOperation(drawer,box([-305,front-2,858],[-160,front+6,888]),adsk.fusion.BooleanTypes.DifferenceBooleanType);add('TankDrawer' if dryer else 'DetergentDrawer',drawer,'finish')
         add('DrawerHandleRecess',box([-305,front+16,858],[-160,front+28,888]),'grey' if dryer else 'black')
-        add('ControlDial',cyl(0,910,front-12,front-2,40),'black')
+        add('ControlDial',cyl(0,910,front-12,front-2,34 if item.get('control_profile')=='plain_dial' else 40),'black')
         add('ControlDisplay',box([130,front-2,884],[322,front-1,942]),'black') if item.get('control_profile') else add('ControlDisplay',box([130,front-2,888],[301,front-1,932]),'black')
         for x in [-80,80]:add('TouchButton_'+str(x),cyl(x,910,front-1.5,front-.5,12),'finish')
         if not dryer:
@@ -72,6 +83,8 @@ def run(_context: str):
             else:d.userParameters.add(name,adsk.core.ValueInput.createByString(str(value)+' mm'),'mm',comment)
         for name,value in [('official_width',700),('official_height',990),('official_depth',D)]:parameter(name,value,'Official exact sales SKU nominal envelope. Rebuild script drives solids; not manufacturing tolerance.')
         parameter('preview_hinge_x',-282,'Photo estimate only, actual collision must not pass from this value')
+        for old_plane in root.constructionPlanes:
+            if old_plane.name.startswith('LaundryDatum_'):old_plane.name='Inherited_'+old_plane.name
         for name,plane,offset in [('Floor',root.xYConstructionPlane,0),('RearProduct',root.xZConstructionPlane,D/20),('ClosedFrontProduct',root.xZConstructionPlane,-D/20)]:
             inp=root.constructionPlanes.createInput();inp.setByOffset(plane,adsk.core.ValueInput.createByReal(offset));cp=root.constructionPlanes.add(inp);cp.name='LaundryDatum_'+name;cp.isLightBulbOn=False
         allparts=[]

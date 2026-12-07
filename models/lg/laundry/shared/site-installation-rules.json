@@ -4574,6 +4574,1091 @@
         "service_pullout_minimum",
         "stack_installed_height"
       ]
+    },
+    "FG19VNR": {
+      "sku": "FG19VNR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19VNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "단독 설치 도면 A(후면), B(좌우), C(상부); 본체 외곽에서 벽·상부 경계",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19VNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "실제 220V 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19VNR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "정확 SKU 공통 설명서 / PDF p.39",
+          "datum": "네 다리 접촉 바닥면·수평 조정·조임너트",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19VNR",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "page": 36,
+          "locator": "정확 SKU 공통 설명서 / PDF p.36",
+          "datum": "제품 배수구부터 설비 연결 끝까지 실제 경로, 마감 바닥 기준 끝 높이",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19VNR",
+          "pdf_page": 37,
+          "printed_page": 37,
+          "page": 37,
+          "locator": "정확 SKU 공통 설명서 / PDF p.37",
+          "datum": "냉수 급수구 연결과 실측 수압; 온수 사용 시 별도 연결 확인 필요",
+          "unit": "kPa",
+          "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19VNR",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "page": 13,
+          "locator": "정확 SKU 공통 설명서 / PDF p.13",
+          "datum": "정확 제품의 문·세제함·서비스 커버·배수 펌프 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/manual-current.pdf",
+            "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+            "checked_at": "2026-12-07",
+            "model": "FG19VNR",
+            "pdf_page": 5,
+            "printed_page": 5,
+            "page": 5,
+            "locator": "정확 SKU 공통 설명서 / PDF p.5",
+            "datum": "새 접지형16A 이상 멀티 콘센트에 이 제품만 단독 연결할 수 있는 예외; 실제 배선/회로 확인 필요",
+            "unit": null,
+            "support_url": "https://www.lge.co.kr/support/product-FG19VNR",
+            "mapping": "exact SKU support page current manual link",
+            "installation_modes": [
+              "standalone",
+              "parallel",
+              "stacked"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "new_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_hot_connection_if_used",
+        "assembly_working_space",
+        "exact_kit_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_hose_part_applicability",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
+    },
+    "FG19WNR": {
+      "sku": "FG19WNR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19WNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "단독 설치 도면 A(후면), B(좌우), C(상부); 본체 외곽에서 벽·상부 경계",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19WNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "실제 220V 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19WNR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "정확 SKU 공통 설명서 / PDF p.39",
+          "datum": "네 다리 접촉 바닥면·수평 조정·조임너트",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19WNR",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "page": 36,
+          "locator": "정확 SKU 공통 설명서 / PDF p.36",
+          "datum": "제품 배수구부터 설비 연결 끝까지 실제 경로, 마감 바닥 기준 끝 높이",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19WNR",
+          "pdf_page": 37,
+          "printed_page": 37,
+          "page": 37,
+          "locator": "정확 SKU 공통 설명서 / PDF p.37",
+          "datum": "냉수 급수구 연결과 실측 수압; 온수 사용 시 별도 연결 확인 필요",
+          "unit": "kPa",
+          "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG19WNR",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "page": 13,
+          "locator": "정확 SKU 공통 설명서 / PDF p.13",
+          "datum": "정확 제품의 문·세제함·서비스 커버·배수 펌프 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/manual-current.pdf",
+            "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+            "checked_at": "2026-12-07",
+            "model": "FG19WNR",
+            "pdf_page": 5,
+            "printed_page": 5,
+            "page": 5,
+            "locator": "정확 SKU 공통 설명서 / PDF p.5",
+            "datum": "새 접지형16A 이상 멀티 콘센트에 이 제품만 단독 연결할 수 있는 예외; 실제 배선/회로 확인 필요",
+            "unit": null,
+            "support_url": "https://www.lge.co.kr/support/product-FG19WNR",
+            "mapping": "exact SKU support page current manual link",
+            "installation_modes": [
+              "standalone",
+              "parallel",
+              "stacked"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "new_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_hot_connection_if_used",
+        "assembly_working_space",
+        "exact_kit_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_hose_part_applicability",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
+    },
+    "FG21GNR": {
+      "sku": "FG21GNR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21GNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "단독 설치 도면 A(후면), B(좌우), C(상부); 본체 외곽에서 벽·상부 경계",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21GNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "실제 220V 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21GNR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "정확 SKU 공통 설명서 / PDF p.39",
+          "datum": "네 다리 접촉 바닥면·수평 조정·조임너트",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21GNR",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "page": 36,
+          "locator": "정확 SKU 공통 설명서 / PDF p.36",
+          "datum": "제품 배수구부터 설비 연결 끝까지 실제 경로, 마감 바닥 기준 끝 높이",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21GNR",
+          "pdf_page": 37,
+          "printed_page": 37,
+          "page": 37,
+          "locator": "정확 SKU 공통 설명서 / PDF p.37",
+          "datum": "냉수 급수구 연결과 실측 수압; 온수 사용 시 별도 연결 확인 필요",
+          "unit": "kPa",
+          "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21GNR",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "page": 13,
+          "locator": "정확 SKU 공통 설명서 / PDF p.13",
+          "datum": "정확 제품의 문·세제함·서비스 커버·배수 펌프 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/manual-current.pdf",
+            "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+            "checked_at": "2026-12-07",
+            "model": "FG21GNR",
+            "pdf_page": 5,
+            "printed_page": 5,
+            "page": 5,
+            "locator": "정확 SKU 공통 설명서 / PDF p.5",
+            "datum": "새 접지형16A 이상 멀티 콘센트에 이 제품만 단독 연결할 수 있는 예외; 실제 배선/회로 확인 필요",
+            "unit": null,
+            "support_url": "https://www.lge.co.kr/support/product-FG21GNR",
+            "mapping": "exact SKU support page current manual link",
+            "installation_modes": [
+              "standalone",
+              "parallel",
+              "stacked"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "new_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_hot_connection_if_used",
+        "assembly_working_space",
+        "exact_kit_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_hose_part_applicability",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
+    },
+    "FG21KNR": {
+      "sku": "FG21KNR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21KNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "단독 설치 도면 A(후면), B(좌우), C(상부); 본체 외곽에서 벽·상부 경계",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21KNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "실제 220V 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21KNR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "정확 SKU 공통 설명서 / PDF p.39",
+          "datum": "네 다리 접촉 바닥면·수평 조정·조임너트",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21KNR",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "page": 36,
+          "locator": "정확 SKU 공통 설명서 / PDF p.36",
+          "datum": "제품 배수구부터 설비 연결 끝까지 실제 경로, 마감 바닥 기준 끝 높이",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21KNR",
+          "pdf_page": 37,
+          "printed_page": 37,
+          "page": 37,
+          "locator": "정확 SKU 공통 설명서 / PDF p.37",
+          "datum": "냉수 급수구 연결과 실측 수압; 온수 사용 시 별도 연결 확인 필요",
+          "unit": "kPa",
+          "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21KNR",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "page": 13,
+          "locator": "정확 SKU 공통 설명서 / PDF p.13",
+          "datum": "정확 제품의 문·세제함·서비스 커버·배수 펌프 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/manual-current.pdf",
+            "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+            "checked_at": "2026-12-07",
+            "model": "FG21KNR",
+            "pdf_page": 5,
+            "printed_page": 5,
+            "page": 5,
+            "locator": "정확 SKU 공통 설명서 / PDF p.5",
+            "datum": "새 접지형16A 이상 멀티 콘센트에 이 제품만 단독 연결할 수 있는 예외; 실제 배선/회로 확인 필요",
+            "unit": null,
+            "support_url": "https://www.lge.co.kr/support/product-FG21KNR",
+            "mapping": "exact SKU support page current manual link",
+            "installation_modes": [
+              "standalone",
+              "parallel",
+              "stacked"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "new_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_hot_connection_if_used",
+        "assembly_working_space",
+        "exact_kit_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_hose_part_applicability",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
+    },
+    "FG21VNR": {
+      "sku": "FG21VNR",
+      "kind": "washer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21VNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "단독 설치 도면 A(후면), B(좌우), C(상부); 본체 외곽에서 벽·상부 경계",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21VNR",
+          "pdf_page": 33,
+          "printed_page": 33,
+          "page": 33,
+          "locator": "정확 SKU 공통 설명서 / PDF p.33",
+          "datum": "실제 220V 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21VNR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "정확 SKU 공통 설명서 / PDF p.39",
+          "datum": "네 다리 접촉 바닥면·수평 조정·조임너트",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21VNR",
+          "pdf_page": 36,
+          "printed_page": 36,
+          "page": 36,
+          "locator": "정확 SKU 공통 설명서 / PDF p.36",
+          "datum": "제품 배수구부터 설비 연결 끝까지 실제 경로, 마감 바닥 기준 끝 높이",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21VNR",
+          "pdf_page": 37,
+          "printed_page": 37,
+          "page": 37,
+          "locator": "정확 SKU 공통 설명서 / PDF p.37",
+          "datum": "냉수 급수구 연결과 실측 수압; 온수 사용 시 별도 연결 확인 필요",
+          "unit": "kPa",
+          "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+          "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+          "checked_at": "2026-12-07",
+          "model": "FG21VNR",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "page": 13,
+          "locator": "정확 SKU 공통 설명서 / PDF p.13",
+          "datum": "정확 제품의 문·세제함·서비스 커버·배수 펌프 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 20,
+          "right": 20,
+          "rear": 100,
+          "top": 5
+        },
+        "stacked": null
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u5wCkEr3mrG8aaEDzmoSSA",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/manual-current.pdf",
+            "sha256": "b1acad211db56f12f6ffe6624b465935d3cd21eaf3a5c981b6b1d534dc28cb89",
+            "checked_at": "2026-12-07",
+            "model": "FG21VNR",
+            "pdf_page": 5,
+            "printed_page": 5,
+            "page": 5,
+            "locator": "정확 SKU 공통 설명서 / PDF p.5",
+            "datum": "새 접지형16A 이상 멀티 콘센트에 이 제품만 단독 연결할 수 있는 예외; 실제 배선/회로 확인 필요",
+            "unit": null,
+            "support_url": "https://www.lge.co.kr/support/product-FG21VNR",
+            "mapping": "exact SKU support page current manual link",
+            "installation_modes": [
+              "standalone",
+              "parallel",
+              "stacked"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "new_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": null,
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": false,
+        "height_datum_unresolved": false
+      },
+      "dryer_modes": null,
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "pump_filter"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_hot_connection_if_used",
+        "assembly_working_space",
+        "exact_kit_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_hose_part_applicability",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
     }
   },
   "product_types": {

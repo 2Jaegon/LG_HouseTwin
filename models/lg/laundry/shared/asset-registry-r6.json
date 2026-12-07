@@ -24,7 +24,12 @@
     "RD25ISR",
     "RD25IS",
     "FX23GNGR",
-    "FX23WNAR"
+    "FX23WNAR",
+    "FG19VNR",
+    "FG19WNR",
+    "FG21GNR",
+    "FG21KNR",
+    "FG21VNR"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."

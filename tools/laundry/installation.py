@@ -77,9 +77,11 @@ def _evaluate_base(contracts,group,site,table):
         power=product_site.get('power',{});electrical=installation.get('electrical',{})
         if measured(power) and electrical:
             required={'voltage_v':electrical['voltage_v'],'grounded':True,'dedicated_outlet':True}
-            wrong=[k for k,v in required.items() if power.get(k) is not None and power[k]!=v]
-            status='no_fit' if wrong else 'pass' if all(k in power for k in required) and power.get('connection_verified') is True else 'unknown'
-            add(c['sku']+'.electrical',status,'제품별 정격·접지·전용 콘센트와 실제 연결 확인',electrical['source'],actual=power)
+            alternative_pending=bool(electrical.get('grounded_single_product_multi_outlet_option')) and power.get('dedicated_outlet') is False
+            wrong=[k for k,v in required.items() if power.get(k) is not None and power[k]!=v and not (k=='dedicated_outlet' and alternative_pending)]
+            status='no_fit' if wrong else 'pass' if not alternative_pending and all(k in power for k in required) and power.get('connection_verified') is True else 'unknown'
+            reason='제품별 정격·접지·전용 콘센트와 실제 연결 확인'+(' · 이 모델 설명서의 단독 멀티 콘센트 예외 조건은 별도 확인이 필요하며 자동 통과하지 않습니다.' if alternative_pending else '')
+            add(c['sku']+'.electrical',status,reason,electrical['source'],actual=power)
         if c['category']=='washer' and installation.get('water_pressure_kpa'):
             pressure=product_site.get('water_pressure',{});value=pressure.get('value_kpa');rule=installation['water_pressure_kpa'];status='unknown'
             if measured(pressure) and finite(value):status='pass' if rule['min']<=value<=rule['max'] else 'no_fit'

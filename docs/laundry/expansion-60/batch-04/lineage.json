@@ -1,0 +1,19 @@
+[
+  {
+    "group": "LW-FG19-21-770-r6",
+    "sku": "FG21VNR",
+    "depth_mm": 770,
+    "baseline": [
+      {
+        "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\HouseTwin-laundry-upload-r5-20261207\\models\\lg\\laundry\\groups\\LW-FG24EN\\source\\LW-FG24EN.f3d",
+        "sha256": "59825a0c56b97f3b5a21ce16425798ca1a28da9dcacea6b2ec425209d5c69fca"
+      }
+    ],
+    "retain_prefixes": [
+      "LevelFoot"
+    ],
+    "foot_depth_shift_mm": 30,
+    "control_profile": "plain_dial",
+    "reuse": "Reuse four editable foot bodies; rebuild shallower cabinet, separate front/door/drum at official770mm depth. Local foot/hinge/port positions are display estimates, not certified installation datums."
+  }
+]

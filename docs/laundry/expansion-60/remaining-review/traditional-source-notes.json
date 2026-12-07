@@ -1,0 +1,84 @@
+{
+  "review_status": "pre-modeling source audit; not completed assets",
+  "new_skus": [
+    "F24WDLPR",
+    "F24VDSPR",
+    "F21VDSKR",
+    "F19WDWPR",
+    "F24WDWPR",
+    "F17NTPR"
+  ],
+  "observed_differences": [
+    "F24WDLPR/F24VDSPR/F24WDWPR:700x990x830, curved upper control fascia, course labels beside metal dial, power/start below dial, large black door; WDLPR champagne bezel is SKU material detail",
+    "F21VDSKR:700x990x770; traditional control fascia, different depth requires separate family from830mm",
+    "F19WDWPR:700x990x770 but white moving door shell, exterior right grip recess and different pressed drum hub; do not treat as color-only black-door clone",
+    "F17NTPR:650x950x780, dark glazing and different panel/drum; service cover at right; needs dedicated geometry instead of uniform scaling"
+  ],
+  "exact_photo_indexes": {
+    "F24WDLPR": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 4,
+      "side": 7,
+      "control": 9
+    },
+    "F24VDSPR": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 5,
+      "side": 7,
+      "control": 9
+    },
+    "F21VDSKR": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 5,
+      "side_and_open_side": 7,
+      "control": 8
+    },
+    "F19WDWPR": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 5,
+      "side": 7,
+      "control": 9
+    },
+    "F24WDWPR": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 5,
+      "side": 7,
+      "control": 9
+    },
+    "F17NTPR": {
+      "front": 1,
+      "threequarter": 3,
+      "open": 4,
+      "side": 5,
+      "control": 11
+    }
+  },
+  "manual_locators_draft": {
+    "F24WDLPR_shared_other_four": {
+      "pdf_pages": 56,
+      "installation": 34,
+      "electrical_exception": 5,
+      "drain": 37,
+      "water_pressure_cold_only": 38,
+      "content_visual_review_complete": false
+    },
+    "F17NTPR": {
+      "pdf_pages": 52,
+      "installation": 32,
+      "electrical_exception": 5,
+      "drain": 35,
+      "water_pressure_cold_only": 36,
+      "content_visual_review_complete": false
+    }
+  },
+  "physical_compatibility_added": false,
+  "geometry_approved": false,
+  "appearance_approved": false,
+  "installation_approved": false,
+  "geometry_count_not_finalized": true
+}

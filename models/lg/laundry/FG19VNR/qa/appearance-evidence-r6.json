@@ -1,0 +1,60 @@
+{
+  "sku": "FG19VNR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/01.jpg",
+      "sha256": "c59942bdb8213799cf8503d6ee9c7be7b0c793d2688e5c978b3b847610338e1b"
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/qa/closed-front.png",
+      "sha256": "4e935e246b6a8dcd6771cb867f1f91daa2994e4fada9803f4df97607eae613a6"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/03.jpg",
+      "sha256": "03b1c9534692ec9459c7ec76abf652504508ad5a74620eb31e03f7f70f6cb569"
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/qa/closed-threequarter.png",
+      "sha256": "4af9973ff9ab88060db9b82a32267505bb4ca78fc5f9083d2fca5e937c94c924"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/08.jpg",
+      "sha256": "274200f53bc32c2ec903acf567a4de5186e79a636529276e29080a3c6d49fcfb"
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/qa/closed-side.png",
+      "sha256": "e47d57ca7ae5176831bc3c5e3151d049d145cdc2aeb6875e4d185e17cd352470"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/09.jpg",
+      "sha256": "94514df63cf0b72db0476854043eba23b1f329fb25ab04bba3d85b9f3fd850eb"
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/qa/open-side.png",
+      "sha256": "23be8f9af1af7e70ab166d0d742befcd803c92bcfb4f38c7e64dbc5f9c294059"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/12.jpg",
+      "sha256": "0f16504aee597f3504c627321a56c8834b0e42373b25418e823917122430785a"
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/qa/control-detail.png",
+      "sha256": "1c4ebfa80ebe0ceec1641a855337cfd2317749937f378daf87064a6ee1bffdde"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/01.jpg",
+      "sha256": "c59942bdb8213799cf8503d6ee9c7be7b0c793d2688e5c978b3b847610338e1b"
+    },
+    {
+      "file": "models/lg/laundry/FG19VNR/qa/drum-detail.png",
+      "sha256": "5e976b6ac79999fa421a571fd76f98d71382a89de27b669e055db3f0ebeb8f3d"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "4b8f579b21d978700d705ce1edb257257db743681d9e97da9d1766d83d3d19df",
+    "interactive": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0",
+    "open": "57290633c1fa5bca73c1213addffbdab6120c633d2b10c4c467d736292d66916"
+  },
+  "scored": false
+}

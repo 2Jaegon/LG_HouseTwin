@@ -1,0 +1,2927 @@
+[
+  {
+    "sku": "FG19VNR",
+    "revision": "r6-batch04",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이770mm 외형과 문/후면 덮개를 반영한 새 캐비닛·드럼이며830mm 본체 전체를 축소하지 않았다. 국부 후면은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU의 좌측 세제함·중앙 기계식 다이얼·우측 LED 패널·원형 문 배치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "공식 사진과 같은 기계식 선택 다이얼이며 내부 LCD를 만들지 않았다. 과도한 유광을 줄여 새틴 표면으로 보완했다. 미세 브러시와 반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "우측 코스/옵션 범례·시간 표시 획·세탁/헹굼/탈수/물온도와 전원·시작 표시를 분리했다. 미세 인쇄 두께·명암은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU별 스테인리스/화이트/녹색/블랙을 나눴으나 도장/금속 색과 조명을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "화이트 SKU는 흰 측판/상판, 나머지는 어두운 측판/상판을 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "정확 SKU 열린 사진의 어두운 내측 몰딩·씰·범퍼를 별도 파트와 재질로 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "공식 열린 측면09에 대응한 추가 측면 렌더를 제공했다.115도는 사진 기반 표시 자세이며 실제 최대각·피벗이 미확인이므로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "본체 도장/스테인리스, 기계식 다이얼, 문 안쪽 몰딩, 고무, 래치 금속과 타공 드럼을 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FG19VNR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/01.jpg",
+          "sha256": "c59942bdb8213799cf8503d6ee9c7be7b0c793d2688e5c978b3b847610338e1b"
+        },
+        {
+          "file": "models/lg/laundry/FG19VNR/qa/closed-front.png",
+          "sha256": "4e935e246b6a8dcd6771cb867f1f91daa2994e4fada9803f4df97607eae613a6"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/03.jpg",
+          "sha256": "03b1c9534692ec9459c7ec76abf652504508ad5a74620eb31e03f7f70f6cb569"
+        },
+        {
+          "file": "models/lg/laundry/FG19VNR/qa/closed-threequarter.png",
+          "sha256": "4af9973ff9ab88060db9b82a32267505bb4ca78fc5f9083d2fca5e937c94c924"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/08.jpg",
+          "sha256": "274200f53bc32c2ec903acf567a4de5186e79a636529276e29080a3c6d49fcfb"
+        },
+        {
+          "file": "models/lg/laundry/FG19VNR/qa/closed-side.png",
+          "sha256": "e47d57ca7ae5176831bc3c5e3151d049d145cdc2aeb6875e4d185e17cd352470"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/09.jpg",
+          "sha256": "94514df63cf0b72db0476854043eba23b1f329fb25ab04bba3d85b9f3fd850eb"
+        },
+        {
+          "file": "models/lg/laundry/FG19VNR/qa/open-side.png",
+          "sha256": "23be8f9af1af7e70ab166d0d742befcd803c92bcfb4f38c7e64dbc5f9c294059"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/12.jpg",
+          "sha256": "0f16504aee597f3504c627321a56c8834b0e42373b25418e823917122430785a"
+        },
+        {
+          "file": "models/lg/laundry/FG19VNR/qa/control-detail.png",
+          "sha256": "1c4ebfa80ebe0ceec1641a855337cfd2317749937f378daf87064a6ee1bffdde"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/gallery/01.jpg",
+          "sha256": "c59942bdb8213799cf8503d6ee9c7be7b0c793d2688e5c978b3b847610338e1b"
+        },
+        {
+          "file": "models/lg/laundry/FG19VNR/qa/drum-detail.png",
+          "sha256": "5e976b6ac79999fa421a571fd76f98d71382a89de27b669e055db3f0ebeb8f3d"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-04/visual/FG19VNR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "4b8f579b21d978700d705ce1edb257257db743681d9e97da9d1766d83d3d19df",
+        "interactive": "52525ca4ce0258d9b1b5ede262209260cceedfe0b0a7513f17920c5b2a5876a0",
+        "open": "57290633c1fa5bca73c1213addffbdab6120c633d2b10c4c467d736292d66916"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·스테인리스 미세 브러시·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개/호스 국부 형상 단순화",
+      "힌지 브라켓·문 안쪽 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "일부 열림 사선 렌더는 문 끝 일부가 프레임 밖이며 정면 또는 추가 측면 열림에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same weights and 0/0.5/1 scale; control-type criterion follows exact official model photo, rather than requiring an LCD on a mechanical dial.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "FG19WNR",
+    "revision": "r6-batch04",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이770mm 외형과 문/후면 덮개를 반영한 새 캐비닛·드럼이며830mm 본체 전체를 축소하지 않았다. 국부 후면은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU의 좌측 세제함·중앙 기계식 다이얼·우측 LED 패널·원형 문 배치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "공식 사진과 같은 기계식 선택 다이얼이며 내부 LCD를 만들지 않았다. 과도한 유광을 줄여 새틴 표면으로 보완했다. 미세 브러시와 반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "우측 코스/옵션 범례·시간 표시 획·세탁/헹굼/탈수/물온도와 전원·시작 표시를 분리했다. 미세 인쇄 두께·명암은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU별 스테인리스/화이트/녹색/블랙을 나눴으나 도장/금속 색과 조명을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "화이트 SKU는 흰 측판/상판, 나머지는 어두운 측판/상판을 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "정확 SKU 열린 사진의 어두운 내측 몰딩·씰·범퍼를 별도 파트와 재질로 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "정확 SKU 열린 정면05에 대응한115도 시각화 자세이다. 실제 최대각·피벗은 미확인으로 부분점수이며 설치 근거로 쓰지 않는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "본체 도장/스테인리스, 기계식 다이얼, 문 안쪽 몰딩, 고무, 래치 금속과 타공 드럼을 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG19WNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG19WNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FG19WNR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/gallery/01.jpg",
+          "sha256": "71dc8f3f6d068930b82b9a85a9fc4105f1d76572f24835b9489abf46d0c7ee75"
+        },
+        {
+          "file": "models/lg/laundry/FG19WNR/qa/closed-front.png",
+          "sha256": "729178fb5b59379d7f3dec564d976d54f198073e72ef17d6da947db42db9edb4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/gallery/03.jpg",
+          "sha256": "08ca8b1ea0c5d20619b1b8f6a83519d67ce0e1b5895c1c954f50e19839d3c99d"
+        },
+        {
+          "file": "models/lg/laundry/FG19WNR/qa/closed-threequarter.png",
+          "sha256": "f1f9cfdb8c62ce9fa875925d5c91dd3129c06bd857f0393654fd532a06a8ad75"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/gallery/08.jpg",
+          "sha256": "02fba7a49264ac4790c0485d5a6f402eac3d8eb48fa9cc46791daa037c884993"
+        },
+        {
+          "file": "models/lg/laundry/FG19WNR/qa/closed-side.png",
+          "sha256": "4d62c028c42cabc6c7d7c68eaefb3e0f1657bf2c4b9f5ebaea213a088cb1a0b4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/gallery/05.jpg",
+          "sha256": "66a13fa288bd08814f0869fb8bda808254d4621acceee369310249a573b2b750"
+        },
+        {
+          "file": "models/lg/laundry/FG19WNR/qa/open-front.png",
+          "sha256": "eff7665482d34bdea11226d173d7f9d582bb13abe868b94e3fcfe22a4f50bda1"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/gallery/12.jpg",
+          "sha256": "e0c01950e4811e7721dd0470ddc6dc13f0bc0116530cf31c7638b90069692647"
+        },
+        {
+          "file": "models/lg/laundry/FG19WNR/qa/control-detail.png",
+          "sha256": "6b594d38d419da79057ec76ed5a0eab1b74c6e359cb0fe0e14890826b9eb7b6a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/gallery/05.jpg",
+          "sha256": "66a13fa288bd08814f0869fb8bda808254d4621acceee369310249a573b2b750"
+        },
+        {
+          "file": "models/lg/laundry/FG19WNR/qa/drum-detail.png",
+          "sha256": "70a73cdc7e24e18b33599504b7cc95148c7299a810893f6c120addbbf5d72508"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-04/visual/FG19WNR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "cf4522891863fe52cf4de08cb439eb947a1a5d6a9b53ac3a3c2287013864ac6a",
+        "interactive": "38d5b70ad9cd02dbbcfc84b28d49d961f192dcff2a9fbbbff9a688f9f07d9bd2",
+        "open": "6ae87e4dd386d2229999ee492ce55eace4263ed354d11c9f6d14df1be2a2ebc0"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·스테인리스 미세 브러시·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개/호스 국부 형상 단순화",
+      "힌지 브라켓·문 안쪽 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "일부 열림 사선 렌더는 문 끝 일부가 프레임 밖이며 정면 또는 추가 측면 열림에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same weights and 0/0.5/1 scale; control-type criterion follows exact official model photo, rather than requiring an LCD on a mechanical dial.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "FG21GNR",
+    "revision": "r6-batch04",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이770mm 외형과 문/후면 덮개를 반영한 새 캐비닛·드럼이며830mm 본체 전체를 축소하지 않았다. 국부 후면은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU의 좌측 세제함·중앙 기계식 다이얼·우측 LED 패널·원형 문 배치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "공식 사진과 같은 기계식 선택 다이얼이며 내부 LCD를 만들지 않았다. 과도한 유광을 줄여 새틴 표면으로 보완했다. 미세 브러시와 반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "우측 코스/옵션 범례·시간 표시 획·세탁/헹굼/탈수/물온도와 전원·시작 표시를 분리했다. 미세 인쇄 두께·명암은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU별 스테인리스/화이트/녹색/블랙을 나눴으나 도장/금속 색과 조명을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "화이트 SKU는 흰 측판/상판, 나머지는 어두운 측판/상판을 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "정확 SKU 열린 사진의 어두운 내측 몰딩·씰·범퍼를 별도 파트와 재질로 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "정확 SKU 열린 정면05에 대응한115도 시각화 자세이다. 실제 최대각·피벗은 미확인으로 부분점수이며 설치 근거로 쓰지 않는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "본체 도장/스테인리스, 기계식 다이얼, 문 안쪽 몰딩, 고무, 래치 금속과 타공 드럼을 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21GNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21GNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FG21GNR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/01.jpg",
+          "sha256": "7461fed0d5e93b38d63a5bdd2151b85f825c7ad5dfe62168c111d6770bfe7fea"
+        },
+        {
+          "file": "models/lg/laundry/FG21GNR/qa/closed-front.png",
+          "sha256": "4df3588f3fd6f6dce78bf86ffcf7ad7bfdf040bcf470feb982542038692e8efa"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/03.jpg",
+          "sha256": "ec1b0c33b4eed3735461ca25d2021439bac8ce33c8595871ea6ad638a5309585"
+        },
+        {
+          "file": "models/lg/laundry/FG21GNR/qa/closed-threequarter.png",
+          "sha256": "5183c73ec72aa80910f606171f2014dcf4dd2b59fee1cc6c6e7fabdc1edc33bf"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/08.jpg",
+          "sha256": "99e1947d25339835737bba9caf61abd6e6cab453aaf3bdaab07091461c8e4e35"
+        },
+        {
+          "file": "models/lg/laundry/FG21GNR/qa/closed-side.png",
+          "sha256": "a0cd0a960996df39c8a44f50cda96d5fec4c1f77974122a3e803a5748ca63b80"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/05.jpg",
+          "sha256": "09bf6859eda055d0735227fcf9f9b98fc0fa317e689e8605951ca82c31b81e13"
+        },
+        {
+          "file": "models/lg/laundry/FG21GNR/qa/open-front.png",
+          "sha256": "305d8ab6fca43ab111ceecca22d11ad526a2a35440a1e34b92a202343da9b3d1"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/12.jpg",
+          "sha256": "7161a222b51ec7e71537bfd51dbb63f724c6ad9356155dd17d229362e0f58115"
+        },
+        {
+          "file": "models/lg/laundry/FG21GNR/qa/control-detail.png",
+          "sha256": "14aa12e60c11295fc3cdca3f4f0eb65f2f805009744506c6ed3e3711710dedc4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/gallery/05.jpg",
+          "sha256": "09bf6859eda055d0735227fcf9f9b98fc0fa317e689e8605951ca82c31b81e13"
+        },
+        {
+          "file": "models/lg/laundry/FG21GNR/qa/drum-detail.png",
+          "sha256": "424fc9af1e280bcc064a4ebc2671be31d473ebe133816820e8deffa34f01c569"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-04/visual/FG21GNR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "8f17a8d8fc5824f71c9f7453f73118d9a929801b8b180088fe0f6ddfbd275e5a",
+        "interactive": "35b2d8d4ea02b3cf028f1043ba6271f96f96af4e4b68256d88c503ff54613f47",
+        "open": "29d6d7b6c1933de2ea7aef2f54f6b1374404576a0fed7b2a3a28958d8fb8effe"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·스테인리스 미세 브러시·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개/호스 국부 형상 단순화",
+      "힌지 브라켓·문 안쪽 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "일부 열림 사선 렌더는 문 끝 일부가 프레임 밖이며 정면 또는 추가 측면 열림에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same weights and 0/0.5/1 scale; control-type criterion follows exact official model photo, rather than requiring an LCD on a mechanical dial.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "FG21KNR",
+    "revision": "r6-batch04",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이770mm 외형과 문/후면 덮개를 반영한 새 캐비닛·드럼이며830mm 본체 전체를 축소하지 않았다. 국부 후면은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU의 좌측 세제함·중앙 기계식 다이얼·우측 LED 패널·원형 문 배치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "공식 사진과 같은 기계식 선택 다이얼이며 내부 LCD를 만들지 않았다. 과도한 유광을 줄여 새틴 표면으로 보완했다. 미세 브러시와 반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "우측 코스/옵션 범례·시간 표시 획·세탁/헹굼/탈수/물온도와 전원·시작 표시를 분리했다. 미세 인쇄 두께·명암은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU별 스테인리스/화이트/녹색/블랙을 나눴으나 도장/금속 색과 조명을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "화이트 SKU는 흰 측판/상판, 나머지는 어두운 측판/상판을 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "정확 SKU 열린 사진의 어두운 내측 몰딩·씰·범퍼를 별도 파트와 재질로 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "정확 SKU 열린 정면05에 대응한115도 시각화 자세이다. 실제 최대각·피벗은 미확인으로 부분점수이며 설치 근거로 쓰지 않는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "본체 도장/스테인리스, 기계식 다이얼, 문 안쪽 몰딩, 고무, 래치 금속과 타공 드럼을 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21KNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21KNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FG21KNR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/gallery/01.jpg",
+          "sha256": "8b60847e0eb53960f0e2db65bd674985ecd38780f4ffa4e551700037cb5451d3"
+        },
+        {
+          "file": "models/lg/laundry/FG21KNR/qa/closed-front.png",
+          "sha256": "e5f53c176abb7b790d0a30785f0fb1b18d37eaadc371a94ff151ecdd15f8c35a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/gallery/03.jpg",
+          "sha256": "f9655a8ea73b33dca6b19e298c9d6831a2b8acb0dd4c49ec9afa50681dfbffa4"
+        },
+        {
+          "file": "models/lg/laundry/FG21KNR/qa/closed-threequarter.png",
+          "sha256": "309611415b18ab5eafc369779420c3e79bad1ad9eeffb5abb4c105796afb2330"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/gallery/07.jpg",
+          "sha256": "a85f5d4d9a9afa32e20d49eaee2c2d0cbf1a0bc2d965dca92eda42438bbdc50b"
+        },
+        {
+          "file": "models/lg/laundry/FG21KNR/qa/closed-side.png",
+          "sha256": "8d5f7d7fa8ec294b0c510ea96e076665f28c011e64b0916af09b0ba88c636a9b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/gallery/05.jpg",
+          "sha256": "df018e3641a2bc8ac5ca039869c8dc6b7e4e88133d946814f894738d0628065f"
+        },
+        {
+          "file": "models/lg/laundry/FG21KNR/qa/open-front.png",
+          "sha256": "c7c724e1542d83b9d5d2b113ec401b0d5fe82b59b8cc369eaef2b1a90c76db0f"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/gallery/10.jpg",
+          "sha256": "fab22590685e70be582abf7bc90417935e5a387bfc47fbb067a14440535c57e8"
+        },
+        {
+          "file": "models/lg/laundry/FG21KNR/qa/control-detail.png",
+          "sha256": "74fc19883d33d50d138f3154ac89254ba81e3d26e3aec00c5a3e143932f0f703"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/gallery/05.jpg",
+          "sha256": "df018e3641a2bc8ac5ca039869c8dc6b7e4e88133d946814f894738d0628065f"
+        },
+        {
+          "file": "models/lg/laundry/FG21KNR/qa/drum-detail.png",
+          "sha256": "df4051cf7f284f72b753b8719a6cb0f421423811cc81e79f2e8986d9aa29f21e"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-04/visual/FG21KNR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "9ea8850230959ba01972b9389ece7485a50b4984065b2e43a949d7f06a26f02a",
+        "interactive": "16a87aeaa4d732092aeca4e331f90e71db142784cc59dc8a2672690934aab4f6",
+        "open": "f06eebd489a15db28b2ce797e3acbb4a8dfbf0a53ead6dc8055f3143a256232b"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·스테인리스 미세 브러시·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개/호스 국부 형상 단순화",
+      "힌지 브라켓·문 안쪽 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "일부 열림 사선 렌더는 문 끝 일부가 프레임 밖이며 정면 또는 추가 측면 열림에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same weights and 0/0.5/1 scale; control-type criterion follows exact official model photo, rather than requiring an LCD on a mechanical dial.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  },
+  {
+    "sku": "FG21VNR",
+    "revision": "r6-batch04",
+    "target": 90,
+    "approved": true,
+    "review_scope": "Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.",
+    "closed": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "silhouette_and_proportion",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "명목 폭/높이 비율",
+              "grade": 1,
+              "reason": "공식700×990mm 본체 비율과 바닥 기준을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "명목 깊이 외곽",
+              "grade": 1,
+              "reason": "공식 깊이770mm 외형과 문/후면 덮개를 반영한 새 캐비닛·드럼이며830mm 본체 전체를 축소하지 않았다. 국부 후면은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "전면 문/조작부 배치",
+              "grade": 1,
+              "reason": "정확 SKU의 좌측 세제함·중앙 기계식 다이얼·우측 LED 패널·원형 문 배치를 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 패널/다리",
+              "grade": 1,
+              "reason": "좌측 하부 서비스 해치의 둥근 절개선·탭과 다리를 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "측면/후면 프레스와 돌출",
+              "grade": 0.5,
+              "reason": "겹치던 원본 측면 윤곽을 제거하고 사진의 세 프레스와 두 손잡이를 표시했다. 실제 프레스 단면·그립 음각·후면 국부 돌출은 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "door_handle_and_parts",
+          "weight": 30,
+          "criteria": [
+            {
+              "name": "본체/문 분리",
+              "grade": 1,
+              "reason": "본체·문·유리·손잡이·래치가 분리되고 문 파트 계층으로 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "외부 링 곡면",
+              "grade": 1,
+              "reason": "검정 외측 링의 내외 경사·둥근 가장자리와 금속 가장자리 선을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 홈",
+              "grade": 1,
+              "reason": "문 안쪽 곡선 손잡이 홈과 립이 문과 함께 회전한다. 세부 몰딩은 열린 상태 항목에서 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "세제함 또는 물통",
+              "grade": 1,
+              "reason": "세제함 외곽 절개선과 파인 손잡이를 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내측 유리 볼",
+              "grade": 1,
+              "reason": "외측 유리와 안쪽 볼록한 유리 볼·실링 비드를 별도 표면으로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "힌지 세부",
+              "grade": 0.5,
+              "reason": "사진의 좌힌지와 브라켓 위치를 대응시켰으나 정확 핀/브라켓 단면은 미확인으로 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 27.5
+        },
+        {
+          "domain": "glass_controls_and_detail",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "모델별 기계식 다이얼·우측 LED 표시부",
+              "grade": 1,
+              "reason": "공식 사진과 같은 기계식 선택 다이얼이며 내부 LCD를 만들지 않았다. 과도한 유광을 줄여 새틴 표면으로 보완했다. 미세 브러시와 반사 차이는 남는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "터치 표시 범례",
+              "grade": 1,
+              "reason": "우측 코스/옵션 범례·시간 표시 획·세탁/헹굼/탈수/물온도와 전원·시작 표시를 분리했다. 미세 인쇄 두께·명암은 단순화됐다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "브랜드 위치",
+              "grade": 1,
+              "reason": "세제함 왼쪽 위 LG 표시 위치를 유지한다. 로고는 사진 스티커가 아닌 벡터/문자 근사다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "하부 해치 또는 필터 접점",
+              "grade": 1,
+              "reason": "하부 해치·탭·문 잠금 수용부를 별도 파트로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        },
+        {
+          "domain": "color_and_material",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "도장 색조",
+              "grade": 0.5,
+              "reason": "정확 SKU별 스테인리스/화이트/녹색/블랙을 나눴으나 도장/금속 색과 조명을 계측하지 않아 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "도장 거칠기",
+              "grade": 1,
+              "reason": "본체 무광 도장과 문 링·조작부의 광택 차이를 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 링",
+              "grade": 1,
+              "reason": "검정 링과 작은 가장자리 하이라이트를 별도 재질로 표현한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 광학",
+              "grade": 0.5,
+              "reason": "유리 투명도와 볼록 형상은 있으나 셰이더 보정값은 표시용이며 실제 반사·굴절과 차이가 있어 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "검정 측판/상판",
+              "grade": 1,
+              "reason": "화이트 SKU는 흰 측판/상판, 나머지는 어두운 측판/상판을 공식 사진에 대응시켰다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 20.0
+        }
+      ]
+    },
+    "open": {
+      "total": 90.0,
+      "domains": [
+        {
+          "domain": "interior_structure",
+          "weight": 40,
+          "criteria": [
+            {
+              "name": "원형 개구",
+              "grade": 1,
+              "reason": "전면 원형 관통 개구와 도장 테두리가 유지된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹",
+              "grade": 1,
+              "reason": "고무 패킹의 겹친 단면과 목 부분을 분리했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "드럼 외피",
+              "grade": 1,
+              "reason": "속이 빈 원통형 드럼 외피와 목 부분을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "타공 표현",
+              "grade": 1,
+              "reason": "드럼 외피·후면3섹터의 타공 색/노멀 텍스처가 GLB에 내장된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "후면 프레스",
+              "grade": 0.5,
+              "reason": "후면 허브와3섹터 프레스는 표현했으나 공식 스탬핑의 삼각 곡면·반사 윤곽 차이가 커 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "리프터",
+              "grade": 1,
+              "reason": "드럼 안쪽3개 리프터를 벽/후면과 구분했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "필터/하부 접근",
+              "grade": 1,
+              "reason": "하부 펌프/서비스 해치와 별도 접근 부위가 닫힘·열림에서 보존된다. 실제 접근 공간은 미확인이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "내부 깊이 곡면",
+              "grade": 1,
+              "reason": "드럼 벽·목·후면의 깊이와 내부 곡면이 구분된다. 국부 치수는 사진 기반이다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 37.5
+        },
+        {
+          "domain": "inner_door_gasket",
+          "weight": 25,
+          "criteria": [
+            {
+              "name": "내측 링",
+              "grade": 1,
+              "reason": "정확 SKU 열린 사진의 어두운 내측 몰딩·씰·범퍼를 별도 파트와 재질로 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "유리 볼",
+              "grade": 1,
+              "reason": "안쪽 유리 볼의 곡면과 씰을 표현했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "손잡이 안쪽",
+              "grade": 0.5,
+              "reason": "곡선 손잡이 홈·립은 있으나 몰딩 단면과 손가락 홈의 국부 형상이 단순하여 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "래치",
+              "grade": 1,
+              "reason": "문 래치 후크·캐리어·나사와 본체 수용부가 분리되어 함께 회전한다. 정확 기구 치수 검증은 아니다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "패킹 접점",
+              "grade": 1,
+              "reason": "본체 패킹·문 씰을 따로 표현하고 열린 문에서 두 부품이 분리된다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 22.5
+        },
+        {
+          "domain": "open_pose_and_relationships",
+          "weight": 20,
+          "criteria": [
+            {
+              "name": "좌힌지 방향",
+              "grade": 1,
+              "reason": "정확 SKU 열린 정면/측면 사진의 좌측 힌지 방향을 유지한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "공식 열린 사진 자세 대응",
+              "grade": 0.5,
+              "reason": "정확 SKU 열린 정면05에 대응한115도 시각화 자세이다. 실제 최대각·피벗은 미확인으로 부분점수이며 설치 근거로 쓰지 않는다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "문 부속품 동반 이동",
+              "grade": 1,
+              "reason": "유리·손잡이·래치·내측 링이 문과 함께 움직인다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "중간 각도 재현",
+              "grade": 1,
+              "reason": "중간57.5도 렌더와 실제 편집기12도 조작을 확인했다. 추정 궤적의 실제 간섭 통과는 보류한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 17.5
+        },
+        {
+          "domain": "interior_material",
+          "weight": 15,
+          "criteria": [
+            {
+              "name": "스테인리스 반사",
+              "grade": 1,
+              "reason": "스테인리스 드럼·리프터와 고무 패킹을 구분하고 금속 반사를 보완했다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "투명 내측 유리",
+              "grade": 0.5,
+              "reason": "투명 유리 볼과 씰은 보이나 공식 사진의 하이라이트·굴절과 달라 부분점수다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            },
+            {
+              "name": "기타 재질 구분",
+              "grade": 1,
+              "reason": "본체 도장/스테인리스, 기계식 다이얼, 문 안쪽 몰딩, 고무, 래치 금속과 타공 드럼을 구분한다.",
+              "evidence": [
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/FG21VNR-details.jpg",
+                "docs/laundry/expansion-60/batch-04/visual/middle-open-supplement.jpg",
+                "models/lg/laundry/FG21VNR/qa/glb-r6.json"
+              ]
+            }
+          ],
+          "points": 12.5
+        }
+      ]
+    },
+    "evidence": {
+      "sku": "FG21VNR",
+      "image_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/gallery/01.jpg",
+          "sha256": "c59942bdb8213799cf8503d6ee9c7be7b0c793d2688e5c978b3b847610338e1b"
+        },
+        {
+          "file": "models/lg/laundry/FG21VNR/qa/closed-front.png",
+          "sha256": "a48531a85fe2907ffb3d14c0dbfa3a0cd31a0ad8c6ac6245b2c5aa043d92400c"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/gallery/03.jpg",
+          "sha256": "03b1c9534692ec9459c7ec76abf652504508ad5a74620eb31e03f7f70f6cb569"
+        },
+        {
+          "file": "models/lg/laundry/FG21VNR/qa/closed-threequarter.png",
+          "sha256": "1b90fd9bdedfcdedb0a83cadd61dd2d30a3fb7a4ef4157fc3e72104b64a34d59"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/gallery/08.jpg",
+          "sha256": "274200f53bc32c2ec903acf567a4de5186e79a636529276e29080a3c6d49fcfb"
+        },
+        {
+          "file": "models/lg/laundry/FG21VNR/qa/closed-side.png",
+          "sha256": "960d04cd829e88dbe81ee93a8b1c2e34b38e71f1d95ae0aa0ff576854f792dfd"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/gallery/05.jpg",
+          "sha256": "96e669752526c8f92967457c01ffa661db1e9954e68f29149f6feb5143968ab6"
+        },
+        {
+          "file": "models/lg/laundry/FG21VNR/qa/open-front.png",
+          "sha256": "657805097866ff3b4573abd8395d5bbaa08dcdbb2f8fe9cff22bc2347d4405ec"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/gallery/12.jpg",
+          "sha256": "0f16504aee597f3504c627321a56c8834b0e42373b25418e823917122430785a"
+        },
+        {
+          "file": "models/lg/laundry/FG21VNR/qa/control-detail.png",
+          "sha256": "598bd9e9119e8836486ebffb33810afd83edd3bd09a7765a7e4d8494561b3c25"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/gallery/05.jpg",
+          "sha256": "96e669752526c8f92967457c01ffa661db1e9954e68f29149f6feb5143968ab6"
+        },
+        {
+          "file": "models/lg/laundry/FG21VNR/qa/drum-detail.png",
+          "sha256": "a5300a11c6cfc8eda6c9aad869f49b663b09139a14d2a59fe19acca172c96a67"
+        }
+      ],
+      "comparison": "docs/laundry/expansion-60/batch-04/visual/FG21VNR-comparison.jpg",
+      "asset_sha256": {
+        "closed": "a24247117397969cfd76e155f37ee38c30c5b9c27b16e3b468e16d34199e5229",
+        "interactive": "40cb704e39e645f5134371bd45082bbd75c521f0f4bbe2c9c9ebf790499556af",
+        "open": "82c2cf0ca7a82e67483474877ab5469ffc0b48c00fcc119f5f6a9300f8d8a089"
+      },
+      "scored": false
+    },
+    "remaining_differences": [
+      "계측되지 않은 도장 색·거칠기·스테인리스 미세 브러시·유리 광학값",
+      "측면 프레스 단면·손잡이 음각·후면 덮개/호스 국부 형상 단순화",
+      "힌지 브라켓·문 안쪽 손잡이 몰딩·드럼 후면 프레스 곡면 차이",
+      "일부 열림 사선 렌더는 문 끝 일부가 프레임 밖이며 정면 또는 추가 측면 열림에서 전체 문을 확인함",
+      "실제 피벗·최대각·키트 기준점·현장 설치 조건 미확인"
+    ],
+    "rubric_control_profile": "plain_dial_right_led",
+    "rubric_adaptation_scope": "Same weights and 0/0.5/1 scale; control-type criterion follows exact official model photo, rather than requiring an LCD on a mechanical dial.",
+    "physical_motion_verified": false,
+    "field_installation_approved": false,
+    "actual_editor_verified": true
+  }
+]

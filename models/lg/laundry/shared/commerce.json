@@ -896,6 +896,91 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FG19VNR": {
+      "sku": "FG19VNR",
+      "full_sales_code": "FG19VNR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg19vnr?modelId=MD10732850&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19VNR.AKOR2/product.html",
+        "sha256": "766e2e82f2fbad887b5f2a7bcb64a66408a4c5dab102c8e7f8b07da9afc025b5",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FG19WNR": {
+      "sku": "FG19WNR",
+      "full_sales_code": "FG19WNR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg19wnr?modelId=MD10732851&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG19WNR.AKOR2/product.html",
+        "sha256": "23a5184d8ed3e2413d607206b92bc8675602b3c25c339cbc57b7941eb286c7a4",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FG21GNR": {
+      "sku": "FG21GNR",
+      "full_sales_code": "FG21GNR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21gnr?modelId=MD10732844&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21GNR.AKOR2/product.html",
+        "sha256": "a3b386cde449299efc5c329416235131136f0a2a517291385cc121f57b9d7d33",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FG21KNR": {
+      "sku": "FG21KNR",
+      "full_sales_code": "FG21KNR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21knr?modelId=MD10732845&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21KNR.AKOR2/product.html",
+        "sha256": "62621ba7b3153310820c6bbe451392a64656fc82bed0bf9471bef286ecaa3d1f",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "FG21VNR": {
+      "sku": "FG21VNR",
+      "full_sales_code": "FG21VNR.AKOR2",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/washing-machines/fg21vnr?modelId=MD10732846&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/FG21VNR.AKOR2/product.html",
+        "sha256": "ef0296688e4c0af1a35b2fcf2e85f0f6774761fd475f9964bb1afb2521e67294",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {
