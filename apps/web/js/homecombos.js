@@ -8,6 +8,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const ROLE_KO = { tall: "냉장고장", sink: "싱크", dishwasher: "식기세척기", cooktop: "인덕션" };
 const PART_KO = { flow: "동선", counter: "작업대", storage: "수납", keep: "구조 유지", design: "일체감" };
 const won = (v) => `${Math.round(v).toLocaleString("ko-KR")}원`;
+const issueMessage = (r, fallback) => {
+  const issue = (r?.issues || [])[0];
+  return typeof issue === "string" ? issue : issue?.label || fallback;
+};
 
 /** 서버 결과 → 카드 HTML (순수 함수, 테스트용). st: {list, busy, previewId, note, error} */
 export function combosHtml(st, { nameOf = (s) => s, priceOf = () => null, benefitOf = () => null, benefitMeta = null } = {}) {
@@ -77,9 +81,9 @@ export function mountHomeCombos(box, ctx, st) {
       st.refBusy = true; draw();
       try {
         const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/reference/preview`, { method: "POST", body: JSON.stringify({ reference_id: b.dataset.ref }) });
-        if (!r.ok) { ctx.toast((r.issues || [])[0] || "이 레퍼런스는 이 집에 적용할 수 없어요", true); return; }
+        if (!r.ok) { ctx.toast(issueMessage(r,"이 레퍼런스는 이 집에 적용할 수 없어요"), true); return; }
         const ref = st.refs.find((x) => x.id === b.dataset.ref) || {};
-        st.refPreview = { id: b.dataset.ref, layout_ko: r.layout_ko, fit: r.fit, report: r.report, source: ref.source, photo_checked: ref.photo_checked };
+        st.refPreview = { id: b.dataset.ref, conditions_revision: r.conditions_revision, zone_id: r.zone_id, layout_ko: r.layout_ko, fit: r.fit, report: r.report, source: ref.source, photo_checked: ref.photo_checked };
         ctx.preview(r.scene_state);
       } catch (e) { ctx.toast(e.message, true); }
       finally { st.refBusy = false; draw(); }
@@ -87,9 +91,10 @@ export function mountHomeCombos(box, ctx, st) {
     el.querySelector("[data-ref-cancel]")?.addEventListener("click", () => { st.refPreview = null; ctx.restore(); draw(); });
     el.querySelector("[data-ref-apply]")?.addEventListener("click", async () => {
       try {
-        const id = st.refPreview.id;
-        const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/reference`, { method: "POST", body: JSON.stringify({ reference_id: id }) });
+        const {id,conditions_revision,zone_id} = st.refPreview;
+        const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/reference`, { method: "POST", body: JSON.stringify({ reference_id: id,conditions_revision,zone_id }) });
         st.refPreview = null;
+        if (r.ok === false) { ctx.restore(); draw(); ctx.toast(issueMessage(r,"조건이 바뀌었어요. 레퍼런스를 다시 미리 봐 주세요"),true); return; }
         await ctx.applied(r);
         if (box.isConnected) draw();
         ctx.toast("레퍼런스를 이 집에 맞춰 적용했어요. 반영·변경·제외 내용은 설계안에 같이 저장했어요");
@@ -101,7 +106,7 @@ export function mountHomeCombos(box, ctx, st) {
       card.querySelector("[data-hc-preview]")?.addEventListener("click", async () => {
         try {
           const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec }) });
-          if (!r.ok) { ctx.toast((r.issues[0] || {}).label || "이 조합은 지금 미리 볼 수 없어요", true); return; }
+          if (!r.ok) { ctx.toast(issueMessage(r,"이 조합은 지금 미리 볼 수 없어요"), true); return; }
           st.previewId = c.id; ctx.preview(r.scene_state); draw();
         } catch (e) { ctx.toast(e.message, true); }
       });
@@ -110,6 +115,7 @@ export function mountHomeCombos(box, ctx, st) {
         try {
           const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: c.spec }) });
           st.previewId = null;
+          if (r.ok === false) { ctx.restore(); draw(); ctx.toast(issueMessage(r,"조건이 바뀌었어요. 조합을 다시 미리 봐 주세요"),true); return; }
           await ctx.applied(r);
           if (box.isConnected) draw();
           ctx.toast(`${c.type_ko} ${c.layout_ko} 조합을 적용했어요. 벽면 맞춤가구에서 장·가전을 고칠 수 있어요`);

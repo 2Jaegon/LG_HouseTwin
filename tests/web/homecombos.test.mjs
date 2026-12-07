@@ -113,7 +113,7 @@ class ComboBox {
   querySelector(selector){return selector==='.hc'?this.root:null;}
   insertAdjacentHTML(_,html){this.setHtml(html);}
   setHtml(html){this.root=new ComboSurface(this,html);}
-  async fire(selector){const el=this.root.querySelector(selector);assert.ok(el,selector);return el.handlers.click?.({target:el});}
+  async fire(selector){let el=this.root.querySelector(selector);if(!el?.handlers?.click)el=this.root.querySelectorAll('[data-hc]').map(card=>card.querySelector(selector)).find(el=>el?.handlers?.click)||el;assert.ok(el,selector);return el.handlers.click?.({target:el});}
 }
 class ComboSurface {
   constructor(box,html,dataset={}){this.box=box;this.html=html;this.dataset=dataset;this.cache=new Map();}
