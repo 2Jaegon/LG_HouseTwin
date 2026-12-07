@@ -1,0 +1,665 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "RH10VTA",
+      "project_id": "local-laundry-r6-rh10vta",
+      "asset_sha256": {
+        "interactive": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+        "closed": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08",
+        "open": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RH10VTA",
+          "finish_colors": [
+            "#5b5e60"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_068"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RH10VTA",
+          "size_m": [
+            0.6005800366401672,
+            0.8500000238418579,
+            0.6600000094175336
+          ],
+          "min_m": [
+            -0.3002900183200836,
+            0,
+            -0.33000001311302185
+          ],
+          "max_m": [
+            0.3002900183200836,
+            0.8500000238418579,
+            0.3299999963045117
+          ],
+          "meshes": 156,
+          "triangles": 72964,
+          "materials": [
+            "charcoal",
+            "finish",
+            "Ivory lint filter",
+            "black",
+            "Stamped steel perforation",
+            "Inner door graphite moulding",
+            "Moulded matte door gasket",
+            "steel",
+            "Satin stainless",
+            "grey",
+            "RH10 printed ink",
+            "RH10 SKU dial bezel",
+            "RH10 dial radial brushed sector 0",
+            "RH10 dial radial brushed sector 1",
+            "RH10 dial radial brushed sector 2",
+            "RH10 dial radial brushed sector 3",
+            "RH10 dial radial brushed sector 4",
+            "RH10 dial radial brushed sector 5",
+            "RH10 dial radial brushed sector 6",
+            "RH10 dial radial brushed sector 7",
+            "RH10 dial radial brushed sector 8",
+            "RH10 dial radial brushed sector 9",
+            "RH10 dial radial brushed sector 10",
+            "RH10 dial radial brushed sector 11",
+            "RH10 black trim",
+            "RH10 brushed silver",
+            "RH10 dim LED",
+            "Polished stamped stainless",
+            "RH10 hub centre blue",
+            "RH10 side press",
+            "Clear viewing glass approximation",
+            "Edge nickel",
+            "Deep black door shell"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_068",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.6600000094175337,
+                0.8500000238418579,
+                0.6005800366401673
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "RH10VTA",
+          "finish_colors": [
+            "#5b5e60"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_068"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RH10VTA",
+          "size_m": [
+            0.6005800366401672,
+            0.8500000238418579,
+            0.6600000094175336
+          ],
+          "min_m": [
+            -0.3002900183200836,
+            0,
+            -0.33000001311302185
+          ],
+          "max_m": [
+            0.3002900183200836,
+            0.8500000238418579,
+            0.3299999963045117
+          ],
+          "meshes": 156,
+          "triangles": 72964,
+          "materials": [
+            "charcoal",
+            "finish",
+            "Ivory lint filter",
+            "black",
+            "Stamped steel perforation",
+            "Inner door graphite moulding",
+            "Moulded matte door gasket",
+            "steel",
+            "Satin stainless",
+            "grey",
+            "RH10 printed ink",
+            "RH10 SKU dial bezel",
+            "RH10 dial radial brushed sector 0",
+            "RH10 dial radial brushed sector 1",
+            "RH10 dial radial brushed sector 2",
+            "RH10 dial radial brushed sector 3",
+            "RH10 dial radial brushed sector 4",
+            "RH10 dial radial brushed sector 5",
+            "RH10 dial radial brushed sector 6",
+            "RH10 dial radial brushed sector 7",
+            "RH10 dial radial brushed sector 8",
+            "RH10 dial radial brushed sector 9",
+            "RH10 dial radial brushed sector 10",
+            "RH10 dial radial brushed sector 11",
+            "RH10 black trim",
+            "RH10 brushed silver",
+            "RH10 dim LED",
+            "Polished stamped stainless",
+            "RH10 hub centre blue",
+            "RH10 side press",
+            "Clear viewing glass approximation",
+            "Edge nickel",
+            "Deep black door shell"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_068",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.08579947913108,
+                0.8500000238418579,
+                0.797687641697002
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_gap_100mm_ui_boundary_save_reload": true,
+      "tank_mode_requires_verified_connection": true,
+      "professional_grounding_alternative_pending": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RH10WTW",
+      "project_id": "local-laundry-r6-rh10wtw",
+      "asset_sha256": {
+        "interactive": "c5a5f4add3506032d0df093ba2479942c8d8ae6db0a4cf00aba601fff81c0035",
+        "closed": "90deebe725f3fc735c0ecb3fc595ff1bc9a475e72d3c116a1bb8835bb7c5083b",
+        "open": "41cd82064932f821f4a801b156cacb3d6d77302baedee65ecfc0872eb93ed0a7"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RH10WTW",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_070"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RH10WTW",
+          "size_m": [
+            0.6005800366401672,
+            0.8500000238418579,
+            0.6600000094175336
+          ],
+          "min_m": [
+            -0.3002900183200836,
+            0,
+            -0.33000001311302185
+          ],
+          "max_m": [
+            0.3002900183200836,
+            0.8500000238418579,
+            0.3299999963045117
+          ],
+          "meshes": 156,
+          "triangles": 72964,
+          "materials": [
+            "charcoal",
+            "finish",
+            "Ivory lint filter",
+            "black",
+            "Stamped steel perforation",
+            "Inner door graphite moulding",
+            "Moulded matte door gasket",
+            "steel",
+            "Satin stainless",
+            "grey",
+            "RH10 printed ink",
+            "RH10 SKU dial bezel",
+            "RH10 dial radial brushed sector 0",
+            "RH10 dial radial brushed sector 1",
+            "RH10 dial radial brushed sector 2",
+            "RH10 dial radial brushed sector 3",
+            "RH10 dial radial brushed sector 4",
+            "RH10 dial radial brushed sector 5",
+            "RH10 dial radial brushed sector 6",
+            "RH10 dial radial brushed sector 7",
+            "RH10 dial radial brushed sector 8",
+            "RH10 dial radial brushed sector 9",
+            "RH10 dial radial brushed sector 10",
+            "RH10 dial radial brushed sector 11",
+            "RH10 black trim",
+            "RH10 brushed silver",
+            "RH10 dim LED",
+            "Polished stamped stainless",
+            "RH10 hub centre blue",
+            "RH10 side press",
+            "Clear viewing glass approximation",
+            "Edge nickel",
+            "Deep black door shell"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_070",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.6600000094175337,
+                0.8500000238418579,
+                0.6005800366401673
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "RH10WTW",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_070"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RH10WTW",
+          "size_m": [
+            0.6005800366401672,
+            0.8500000238418579,
+            0.6600000094175336
+          ],
+          "min_m": [
+            -0.3002900183200836,
+            0,
+            -0.33000001311302185
+          ],
+          "max_m": [
+            0.3002900183200836,
+            0.8500000238418579,
+            0.3299999963045117
+          ],
+          "meshes": 156,
+          "triangles": 72964,
+          "materials": [
+            "charcoal",
+            "finish",
+            "Ivory lint filter",
+            "black",
+            "Stamped steel perforation",
+            "Inner door graphite moulding",
+            "Moulded matte door gasket",
+            "steel",
+            "Satin stainless",
+            "grey",
+            "RH10 printed ink",
+            "RH10 SKU dial bezel",
+            "RH10 dial radial brushed sector 0",
+            "RH10 dial radial brushed sector 1",
+            "RH10 dial radial brushed sector 2",
+            "RH10 dial radial brushed sector 3",
+            "RH10 dial radial brushed sector 4",
+            "RH10 dial radial brushed sector 5",
+            "RH10 dial radial brushed sector 6",
+            "RH10 dial radial brushed sector 7",
+            "RH10 dial radial brushed sector 8",
+            "RH10 dial radial brushed sector 9",
+            "RH10 dial radial brushed sector 10",
+            "RH10 dial radial brushed sector 11",
+            "RH10 black trim",
+            "RH10 brushed silver",
+            "RH10 dim LED",
+            "Polished stamped stainless",
+            "RH10 hub centre blue",
+            "RH10 side press",
+            "Clear viewing glass approximation",
+            "Edge nickel",
+            "Deep black door shell"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_070",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.08579947913108,
+                0.8500000238418579,
+                0.797687641697002
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_gap_100mm_ui_boundary_save_reload": true,
+      "tank_mode_requires_verified_connection": true,
+      "professional_grounding_alternative_pending": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "RH10WTA",
+      "project_id": "local-laundry-r6-rh10wta",
+      "asset_sha256": {
+        "interactive": "32699d6760981eb8c6c2d37303bea02ef539b81591fc69c10b20fe759a3f067d",
+        "closed": "7882bcbf019f9388149e85e954bedc8c2654cbf4d64baf5b4604dc0a92bfe44d",
+        "open": "833cec17af6fda5ac6af6a3d3a07f58886d8968d9e21574d16987874b9d9520e"
+      },
+      "closed": {
+        "motion": {
+          "door_deg": 0,
+          "sku": "RH10WTA",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_072"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RH10WTA",
+          "size_m": [
+            0.6005800366401672,
+            0.8500000238418579,
+            0.6600000094175336
+          ],
+          "min_m": [
+            -0.3002900183200836,
+            0,
+            -0.33000001311302185
+          ],
+          "max_m": [
+            0.3002900183200836,
+            0.8500000238418579,
+            0.3299999963045117
+          ],
+          "meshes": 156,
+          "triangles": 72964,
+          "materials": [
+            "charcoal",
+            "finish",
+            "Ivory lint filter",
+            "black",
+            "Stamped steel perforation",
+            "Inner door graphite moulding",
+            "Moulded matte door gasket",
+            "steel",
+            "Satin stainless",
+            "grey",
+            "RH10 printed ink",
+            "RH10 SKU dial bezel",
+            "RH10 dial radial brushed sector 0",
+            "RH10 dial radial brushed sector 1",
+            "RH10 dial radial brushed sector 2",
+            "RH10 dial radial brushed sector 3",
+            "RH10 dial radial brushed sector 4",
+            "RH10 dial radial brushed sector 5",
+            "RH10 dial radial brushed sector 6",
+            "RH10 dial radial brushed sector 7",
+            "RH10 dial radial brushed sector 8",
+            "RH10 dial radial brushed sector 9",
+            "RH10 dial radial brushed sector 10",
+            "RH10 dial radial brushed sector 11",
+            "RH10 black trim",
+            "RH10 brushed silver",
+            "RH10 dim LED",
+            "Polished stamped stainless",
+            "RH10 hub centre blue",
+            "RH10 side press",
+            "Clear viewing glass approximation",
+            "Edge nickel",
+            "Deep black door shell"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_072",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.6600000094175337,
+                0.8500000238418579,
+                0.6005800366401673
+              ]
+            }
+          ]
+        }
+      },
+      "opened": {
+        "motion": {
+          "door_deg": 114.99999999999999,
+          "sku": "RH10WTA",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_072"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "RH10WTA",
+          "size_m": [
+            0.6005800366401672,
+            0.8500000238418579,
+            0.6600000094175336
+          ],
+          "min_m": [
+            -0.3002900183200836,
+            0,
+            -0.33000001311302185
+          ],
+          "max_m": [
+            0.3002900183200836,
+            0.8500000238418579,
+            0.3299999963045117
+          ],
+          "meshes": 156,
+          "triangles": 72964,
+          "materials": [
+            "charcoal",
+            "finish",
+            "Ivory lint filter",
+            "black",
+            "Stamped steel perforation",
+            "Inner door graphite moulding",
+            "Moulded matte door gasket",
+            "steel",
+            "Satin stainless",
+            "grey",
+            "RH10 printed ink",
+            "RH10 SKU dial bezel",
+            "RH10 dial radial brushed sector 0",
+            "RH10 dial radial brushed sector 1",
+            "RH10 dial radial brushed sector 2",
+            "RH10 dial radial brushed sector 3",
+            "RH10 dial radial brushed sector 4",
+            "RH10 dial radial brushed sector 5",
+            "RH10 dial radial brushed sector 6",
+            "RH10 dial radial brushed sector 7",
+            "RH10 dial radial brushed sector 8",
+            "RH10 dial radial brushed sector 9",
+            "RH10 dial radial brushed sector 10",
+            "RH10 dial radial brushed sector 11",
+            "RH10 black trim",
+            "RH10 brushed silver",
+            "RH10 dim LED",
+            "Polished stamped stainless",
+            "RH10 hub centre blue",
+            "RH10 side press",
+            "Clear viewing glass approximation",
+            "Edge nickel",
+            "Deep black door shell"
+          ],
+          "normalMappedMeshes": 4,
+          "placements": [
+            {
+              "placement_id": "pl_072",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                1.08579947913108,
+                0.8500000238418579,
+                0.797687641697002
+              ]
+            }
+          ]
+        }
+      },
+      "standalone_and_parallel": true,
+      "independent_doors": true,
+      "unknown_stacking_rejected": true,
+      "saved_reload_pose_and_skus": true,
+      "documented_stacking_preview_verified": false,
+      "documented_kit": null,
+      "compatible_but_height_insufficient_verified": false,
+      "site_status": "unknown",
+      "rear_gap_100mm_ui_boundary_save_reload": true,
+      "tank_mode_requires_verified_connection": true,
+      "professional_grounding_alternative_pending": true,
+      "model_specific_power_exception_remains_unverified": true,
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approval": false
+}

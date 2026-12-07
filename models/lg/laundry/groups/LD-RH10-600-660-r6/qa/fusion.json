@@ -1,0 +1,219 @@
+{
+  "group": "LD-RH10-600-660-r6",
+  "retained_parts": [],
+  "new_parts": [
+    {
+      "name": "LevelFoot_-265_-240",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "LevelFoot_-265_265",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "LevelFoot_265_-240",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "LevelFoot_265_265",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetSide_-1",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetSide_1",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetTop",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetBack",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "CabinetBottom",
+      "material": "charcoal",
+      "parent": "Body"
+    },
+    {
+      "name": "RearMotorCover",
+      "material": "grey",
+      "parent": "Body"
+    },
+    {
+      "name": "FrontPanelWithAperture",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "PaintedApertureCollar",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "Gasket",
+      "material": "rubber",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumWall",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumBack",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumCentralHub",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_0",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_1",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DrumLifter_2",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "DoorOuterRim",
+      "material": "black",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorInnerLiner",
+      "material": "grey",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlass",
+      "material": "glass",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_0",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowl_1",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorGlassBowlEnd",
+      "material": "glass_clear",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorHandleGrip",
+      "material": "grey",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorLatchHook",
+      "material": "steel",
+      "parent": "DoorHinge"
+    },
+    {
+      "name": "DoorLockReceptacle",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "HingeKnuckle_-247",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "HingeKnuckle_-235",
+      "material": "steel",
+      "parent": "Body"
+    },
+    {
+      "name": "CondensateTankDrawer",
+      "material": "finish",
+      "parent": "Body"
+    },
+    {
+      "name": "TankHandleRecess",
+      "material": "grey",
+      "parent": "Body"
+    },
+    {
+      "name": "ControlDial",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "ControlDisplay",
+      "material": "black",
+      "parent": "Body"
+    },
+    {
+      "name": "LintFilterAccess",
+      "material": "grey",
+      "parent": "Body"
+    }
+  ],
+  "body_count": 35,
+  "bounds_mm": {
+    "min": [
+      -300.0,
+      -330.0,
+      0.0
+    ],
+    "max": [
+      300.0,
+      330.0,
+      850.0
+    ],
+    "size": [
+      600.0,
+      660.0,
+      850.0
+    ]
+  },
+  "native_part_names_verified": true,
+  "all_documents_preserved": true,
+  "reopened": false,
+  "source_timeline_retained": false,
+  "appearance_approved": false,
+  "physical_motion_verified": false,
+  "files": {
+    "LD-RH10-600-660-r6-mm.obj": {
+      "bytes": 2700339,
+      "sha256": "7679db5893521a1a303dd3db2c0fc77b5cee9fc366dab9a6ec0286e08176f5b2"
+    },
+    "LD-RH10-600-660-r6.f3d": {
+      "bytes": 230797,
+      "sha256": "da7acc48f1cbdb78d6d0117d1ab898f303e28ef133bf1a0d5cf43c6b8ed42d6d"
+    },
+    "LD-RH10-600-660-r6.step": {
+      "bytes": 187245,
+      "sha256": "6bb243ec6af734f42b7d44f02f1e6a9a148fc3845fe0c3685b894f8200f85be0"
+    }
+  }
+}

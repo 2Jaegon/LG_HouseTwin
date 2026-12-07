@@ -1083,6 +1083,57 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RH10VTA": {
+      "sku": "RH10VTA",
+      "full_sales_code": "RH10VTA.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rh10vta-akor?modelId=MD10834844&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/product.html",
+        "sha256": "96a52f78de6d93783be8eda6b6100358727069d1342b34f7d9f259e4ed450bf9",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RH10WTW": {
+      "sku": "RH10WTW",
+      "full_sales_code": "RH10WTW.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wtw-akor?modelId=MD10241826&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTW.AKOR/product.html",
+        "sha256": "84b43b79fff0ba095a9b3b02aa554e25b1804f4409ba0a41fffed8acfee5a087",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "RH10WTA": {
+      "sku": "RH10WTA",
+      "full_sales_code": "RH10WTA.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/product.html",
+        "sha256": "e1cac88475208cfc4d8853919198c763a3e89f499daaf8ec9c681cb2c851a5df",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {

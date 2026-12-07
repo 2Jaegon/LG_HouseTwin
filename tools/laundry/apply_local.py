@@ -102,6 +102,8 @@ def laundry_update(pid:str,plid:str,body:LaundryUpdate,s:LocalService=S):return 
     s=s.replace('.laundry-controls form[data-dirty="true"]\'', '.laundry-controls form[data-dirty="true"],.laundry-controls input[type="range"]:focus\'')
     if 'data-stacking-dirty' not in s:s=s.replace('.laundry-controls input[type="range"]:focus', '.laundry-controls[data-stacking-dirty="true"],.laundry-controls input[type="range"]:focus')
     s=s.replace("${localMode?(x.verdict==='no_fit'?", "${x.laundry_result?x.laundry_result.site.label:localMode?(x.verdict==='no_fit'?")
+    if 'data-laundry-sku-label' not in s:
+        s=s.replace('${esc(finishLabel(v))}</button>', '${esc(finishLabel(v))}${LAUNDRY_SKUS.has(v.sku)?`<small data-laundry-sku-label>${esc(v.sku)}</small>`:""}</button>')
     write(p,s)
     patch('dist/js/core.js','washer: "세탁기",','washer: "세탁기", dryer:"건조기",')
     indexpath=web/'dist/models/products/index.json';index=json.loads(indexpath.read_text('utf8'));before=previous['index_before'] if previous and not previous.get('rolled_back') else {};delta={}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "group": "LD-RH10-600-660-r6",
+      "file": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/LD-RH10-600-660-r6-batch07-variants.blend",
+      "sha256": "b81804c589efcf72759715caa1c3fd2ba319dbd6cbbdd1ef56f77b9b75f11159",
+      "reopened": true,
+      "door_animation": true,
+      "packed_images": true,
+      "side_press_count": 10,
+      "rear_drum_sectors": 3,
+      "moving_latch": true,
+      "upper_condensate_tank": true
+    }
+  ],
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

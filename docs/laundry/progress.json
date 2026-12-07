@@ -1,26 +1,27 @@
 {
   "date": "2026-12-07",
-  "revision": "r6-batch06",
-  "status": "batch06_uploaded_verified_remaining_candidates_in_progress",
+  "revision": "r6-batch07",
+  "status": "batch07_appearance_editor_verified_delivery_in_progress",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
   "real_purchase_performed": false,
   "planned_candidates": 56,
   "original_asset_skus": 5,
-  "new_completed_skus_total": 28,
-  "remaining_new_candidates": 23,
+  "new_completed_skus_total": 31,
+  "remaining_new_candidates": 20,
   "asset_sku_counts": {
     "washers": 16,
-    "dryers": 17,
+    "dryers": 20,
     "wash_towers": 0,
-    "total": 33
+    "total": 36
   },
   "unique_geometry_groups": [
     "LD-RD20-Steam-824-r6",
     "LD-RD20ENER-824",
     "LD-RD25-Steam-824-r6",
     "LD-RG20GN-820",
+    "LD-RH10-600-660-r6",
     "LW-F17-650-780-r6",
     "LW-F19-WhiteDoor-770-r6",
     "LW-F21-Traditional-770-r6",
@@ -29,7 +30,7 @@
     "LW-FG24EN",
     "LW-FX25"
   ],
-  "unique_geometry_count": 11,
+  "unique_geometry_count": 12,
   "appearance_rubric_approved_skus": [
     "FX25GAR",
     "FX25EAR",
@@ -61,7 +62,10 @@
     "F24WDWPR",
     "F21VDSKR",
     "F19WDWPR",
-    "F17NTPR"
+    "F17NTPR",
+    "RH10VTA",
+    "RH10WTW",
+    "RH10WTA"
   ],
   "appearance_legacy_pending": [
     "FG24EN",
@@ -71,30 +75,25 @@
   "official_exact_pair_known_kit_rows": 6,
   "official_guide_pair_unknown_kit_rows": 1,
   "new_compatibility_rows_this_batch": 0,
-  "last_completed_sku": "F17NTPR.AKOR1",
+  "last_completed_sku": "RH10WTA.AKOR",
   "current_batch": {
-    "new_completed_skus": 1,
+    "new_completed_skus": 3,
     "used_geometry_groups": 1,
-    "new_openable_derived_groups": 1,
-    "earlier_native_families_reused": 1,
-    "new_from_scratch_exterior_families": 0,
+    "new_unique_geometry_groups": 1,
+    "earlier_native_families_reused": 0,
+    "new_from_scratch_exterior_families": 1,
     "color_cad_clones": 0,
-    "new_glbs": 3,
-    "code_tests_passed": 109,
-    "actual_editor": "expansion-60/batch-06/editor/results.json",
-    "additional_existing_editor": "expansion-60/batch-06/editor-prior/results.json",
-    "additional_existing_skus": 5,
-    "legacy_actual_editor": "expansion-60/batch-06/editor-legacy/results.json",
-    "preserved_prior_binaries": 134,
-    "packages": "expansion-60/batch-06/packages.json",
-    "delivery_verification": "expansion-60/batch-06/package-application.json",
-    "remote_verification": "expansion-60/batch-06/remote-verification.json",
-    "pushed_and_independently_downloaded": true,
+    "new_glbs": 9,
+    "code_tests_passed": 115,
+    "actual_editor": "expansion-60/batch-07/editor/results.json",
+    "legacy_actual_editor": "expansion-60/batch-07/editor-legacy/results.json",
+    "preserved_prior_binaries": 141,
+    "packages": "expansion-60/batch-07/packages.json",
+    "delivery_verification": "expansion-60/batch-07/package-application.json",
+    "remote_verification": "expansion-60/batch-07/remote-verification.json",
+    "pushed_and_independently_downloaded": false,
     "packages_verified": true,
-    "legacy_editor_regression_checks_passed": 16,
-    "verified_payload_commit": "d662e535665700125cc8267c0964d5f344f31397",
-    "remote_payload_files_verified": 119,
-    "remote_unique_lfs_objects_verified": 59
+    "legacy_editor_regression_checks_passed": 16
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -106,9 +105,8 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "RH10VTA/RH10WTW/RH10WTA compact dryers3: inspect existing native source first",
-    "20 WashTowers: dedicated one-body forms and two-door web control",
-    "Legacy FG24EN/RG20GN appearance90 review with standalone/set purchase restrictions preserved"
+    "20 WashTowers: inspected prior WL21 one-body native700x1890x830; front gallery20 reviewed, classify control/drum/interface families before shared geometry; add two independent channels",
+    "Legacy FG24EN/RG20GN appearance90 review; preserve set/standalone purchase restrictions"
   ],
-  "history": "history/r6/progress-after-batch05.json"
+  "history": "history/r6/progress-after-batch06.json"
 }

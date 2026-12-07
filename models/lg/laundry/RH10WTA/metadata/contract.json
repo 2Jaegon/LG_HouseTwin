@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "sku": "RH10WTA",
+  "full_sales_code": "RH10WTA.AKOR",
+  "name": "LG 트롬 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 600,
+    "height": 850,
+    "depth": 660
+  },
+  "release_month": "2026-07",
+  "official_rank": 18,
+  "commerce": {
+    "sku": "RH10WTA",
+    "full_sales_code": "RH10WTA.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/product.html",
+      "sha256": "e1cac88475208cfc4d8853919198c763a3e89f499daaf8ec9c681cb2c851a5df",
+      "checked_at": "2026-12-07"
+    },
+    "release_month": "2026-07",
+    "official_rank": 18,
+    "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "N",
+      "consultReserveUrl": "$undefined",
+      "subsConsultReserveFlag": "Y",
+      "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10834843&sku=RH10WTA.AKOR&categoryId=CT50000178&subCategoryId=CT50390002&gubun=C",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10834843",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10834843",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false
+  },
+  "finish": {
+    "name": "화이트",
+    "hex_approx": "#efefed",
+    "cabinet_hex_approx": "#efefed",
+    "inner_door_hex_approx": "#8a8c8d",
+    "measured_color": false,
+    "calibration_note": "Exact-SKU photo PBR estimate, no measured optical properties."
+  },
+  "geometry_group": "LD-RH10-600-660-r6",
+  "asset": {
+    "file": "lg-laundry/RH10WTA-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/05.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1115,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/product.html",
+        "sha256": "e1cac88475208cfc4d8853919198c763a3e89f499daaf8ec9c681cb2c851a5df",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.247,
+        0.44,
+        0.292
+      ],
+      "angle_deg": 115,
+      "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.265
+    }
+  },
+  "installation": {
+    "manual": {
+      "sku": "RH10WTA",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+      "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+      "checked_at": "2026-12-07",
+      "exact_support_link_verified": true,
+      "support_source": {
+        "url": "https://www.lge.co.kr/support/product-RH10WTA",
+        "resolved_url": "https://www.lge.co.kr/support/product-RH10WTA",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/support-current.html",
+        "sha256": "83ce91a98d8ebd0de025270668159ac8e49962ea21d5afe0101b9502cce7cb56",
+        "checked_at": "2026-12-07"
+      },
+      "model_rules_reviewed": true,
+      "category": "dryers",
+      "page": 33,
+      "pdf_page": 33,
+      "unit": "mm",
+      "datum": "제품 후면100/좌우50mm 벽 이격; 상부 숫자는 미공개",
+      "exact_support_current_link_verified": true
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+          "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+          "checked_at": "2026-12-07",
+          "model": "RH10WTA",
+          "page": 33,
+          "pdf_page": 33,
+          "printed_page": 33,
+          "locator": "정확 SKU 지원 설명서 / PDF p.33",
+          "datum": "제품 후면100/좌우50mm 벽 이격; 상부 숫자는 미공개",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RH10WTA",
+          "mapping": "exact support current PDF",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "stacked": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+          "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+          "checked_at": "2026-12-07",
+          "model": "RH10WTA",
+          "page": 33,
+          "pdf_page": 33,
+          "printed_page": 33,
+          "locator": "정확 SKU 지원 설명서 / PDF p.33",
+          "datum": "제품 후면100/좌우50mm 벽 이격; 상부 숫자는 미공개",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RH10WTA",
+          "mapping": "exact support current PDF",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "required_unverified": [
+      "actual_door_path",
+      "exact_pair_and_kit",
+      "actual_hose_and_connections",
+      "floor_power_delivery_service"
+    ],
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/product.html",
+        "sha256": "e1cac88475208cfc4d8853919198c763a3e89f499daaf8ec9c681cb2c851a5df",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded_required": true,
+      "dedicated_outlet_required": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "checked_at": "2026-12-07",
+        "model": "RH10WTA",
+        "page": 33,
+        "pdf_page": 33,
+        "printed_page": 33,
+        "locator": "정확 SKU 지원 설명서 / PDF p.33",
+        "datum": "220V·접지·다른 제품 동시 연결 금지",
+        "unit": "V",
+        "support_url": "https://www.lge.co.kr/support/product-RH10WTA",
+        "mapping": "exact support current PDF",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      },
+      "grounded_single_product_multi_outlet_option": {
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+          "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+          "checked_at": "2026-12-07",
+          "model": "RH10WTA",
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 SKU 지원 설명서 / PDF p.4",
+          "datum": "새 접지형16A 이상 멀티 콘센트에 본 제품만 연결",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RH10WTA",
+          "mapping": "exact support current PDF",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "minimum_rating_a": 16,
+        "new_required": true,
+        "only_this_appliance": true,
+        "automatic_acceptance_enabled": false
+      },
+      "professional_grounding_alternative_review": {
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+          "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+          "checked_at": "2026-12-07",
+          "model": "RH10WTA",
+          "page": 34,
+          "pdf_page": 34,
+          "printed_page": 34,
+          "locator": "정확 SKU 지원 설명서 / PDF p.34",
+          "datum": "전문 기술자 누전차단기·접지 대안; 현장 적용 확인 필요",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RH10WTA",
+          "mapping": "exact support current PDF",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "professional_assessment_required": true,
+        "automatic_acceptance_enabled": false
+      }
+    },
+    "dryer_drain_modes_verified": {
+      "standalone": [
+        "tank",
+        "external_hose"
+      ],
+      "parallel": [
+        "tank",
+        "external_hose"
+      ],
+      "stacked": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=6DMCSoZokxdE79nJBewl3w",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/manual-current.pdf",
+        "sha256": "35ba1296823ceb9c95beac0486d87293a05264dc217ee881525c49d312393b2e",
+        "checked_at": "2026-12-07",
+        "model": "RH10WTA",
+        "page": 34,
+        "pdf_page": 34,
+        "printed_page": 34,
+        "locator": "정확 SKU 지원 설명서 / PDF p.34",
+        "datum": "스태킹 키트550/600방향과 깊이550–599/600–650mm 표; 정확 세탁기×건조기×키트 SKU 지정 아님",
+        "unit": "mm",
+        "support_url": "https://www.lge.co.kr/support/product-RH10WTA",
+        "mapping": "exact support current PDF",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/product.html",
+      "sha256": "e1cac88475208cfc4d8853919198c763a3e89f499daaf8ec9c681cb2c851a5df",
+      "checked_at": "2026-12-07"
+    },
+    "support": {
+      "url": "https://www.lge.co.kr/support/product-RH10WTA",
+      "resolved_url": "https://www.lge.co.kr/support/product-RH10WTA",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/support-current.html",
+      "sha256": "83ce91a98d8ebd0de025270668159ac8e49962ea21d5afe0101b9502cce7cb56",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6-batch07",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-07/visual-review.json"
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "derived_group": "LD-RH10-600-660-r6",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted."
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개.",
+  "appearance_interface": {
+    "control_profile": "plain_dial_right_led",
+    "geometry_profile": "compact_RH10_three_spoke_drum",
+    "dial_bezel_material": "black",
+    "source": {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10WTA.AKOR/gallery/09.jpg",
+      "sha256": "b1e6885a046a82f31be71a471102e668030b1244888e907996cd15f610b961ab",
+      "official_url": "https://www.lge.co.kr/product/dryers/rh10wta-akor?modelId=MD10834843&pdpType=PURCHASE",
+      "checked_at": "2026-12-07"
+    }
+  }
+}

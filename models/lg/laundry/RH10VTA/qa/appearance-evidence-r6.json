@@ -1,0 +1,60 @@
+{
+  "sku": "RH10VTA",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/01.jpg",
+      "sha256": "5eed7f2fe844a8b5afb129ca2ebf19a5ac4aebb45091093d4ff7d18f84dd79ee"
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/qa/closed-front.png",
+      "sha256": "bd158ad03cf50f1cc63522f136bb10e17ac323346bcdd5d4821af47cd523d818"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/03.jpg",
+      "sha256": "f0fcd43d42aeaf7e9b6754bfc43667d454c56a4d3f669a275d991e9d62e42ada"
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/qa/closed-threequarter.png",
+      "sha256": "5be474ea7d12b676f7a82ea86744e27f967acaf016206b4ed6d4ee5c4a60ee10"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/06.jpg",
+      "sha256": "8a7bde427cd3c2b780b00b72bd8661a4372d27ba6a20eb9ec863b9fb35e0b86f"
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/qa/closed-side.png",
+      "sha256": "678769e72b0678d5cdadbb900ca71d77d1d0bb32877bccb4531dc29c4d4f654c"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/05.jpg",
+      "sha256": "d338cec8bb4ddf72fc9974573c7d80a06f28a01774a0acf176b724535d995dca"
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/qa/open-front.png",
+      "sha256": "5eaaf8ba86e1697653e655a68839f7da4d50011bb1b0ac76f3b3559059a74ae1"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/09.jpg",
+      "sha256": "e988de3fe2b57141b8d819f7a7a202df160ed8e3e66e204d07258e267e203dd5"
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/qa/control-detail.png",
+      "sha256": "2be84cb304b7375c194f7630e8e97a1d4cca45e46f8305d7db1dac32d7de8ff8"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RH10VTA.AKOR/gallery/05.jpg",
+      "sha256": "d338cec8bb4ddf72fc9974573c7d80a06f28a01774a0acf176b724535d995dca"
+    },
+    {
+      "file": "models/lg/laundry/RH10VTA/qa/drum-detail.png",
+      "sha256": "97782aba99be519b7243586b3c02028c8753b92490f2e2a281b47d359c9b1376"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-07/visual/RH10VTA-comparison.jpg",
+  "asset_sha256": {
+    "closed": "2bb203a22dbb02007526067a6d954850d754621252f720bbbb403eac0020ae08",
+    "interactive": "9b8d37ba54e8791269034151db67ba2464b9ad262f98f3f38ebd25ea4893bf3a",
+    "open": "2842ec9bc50a4d122c6876af02a17ed16c936dad0d9a4a66425e450e919dbef0"
+  },
+  "scored": false
+}

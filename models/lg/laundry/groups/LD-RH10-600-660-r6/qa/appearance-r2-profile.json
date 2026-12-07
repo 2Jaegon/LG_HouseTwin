@@ -1,0 +1,12 @@
+{
+  "washer": false,
+  "center_height_m": 0.44,
+  "door_radius_m": 0.265,
+  "drum_rear_m": 0.092,
+  "native_correspondence": "smooth cosmetic surfaces correspond to named CAD parts; photo estimates only",
+  "photographic_decals_used": false,
+  "control_profile": "RH10 mechanical dial/right LED",
+  "drum_rear_sectors": 3,
+  "geometry_local_transform": "Only photo cosmetic parts; dedicated native body is not scaled.",
+  "physical_motion_verified": false
+}

@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "groups": [
+    {
+      "group": "LD-RH10-600-660-r6",
+      "passed": true,
+      "checks": [
+        {
+          "file": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/LD-RH10-600-660-r6.f3d",
+          "sha256": "da7acc48f1cbdb78d6d0117d1ab898f303e28ef133bf1a0d5cf43c6b8ed42d6d",
+          "bodies": 35,
+          "size_mm": [
+            600.0,
+            660.0,
+            850.0
+          ],
+          "nominal_file_error_mm": 0.0,
+          "reopened": true,
+          "named_parts_matched": true
+        },
+        {
+          "file": "models/lg/laundry/groups/LD-RH10-600-660-r6/source/LD-RH10-600-660-r6.step",
+          "sha256": "6bb243ec6af734f42b7d44f02f1e6a9a148fc3845fe0c3685b894f8200f85be0",
+          "bodies": 35,
+          "size_mm": [
+            600.0,
+            660.0,
+            850.0
+          ],
+          "nominal_file_error_mm": 0.0,
+          "reopened": true,
+          "named_parts_matched": false
+        }
+      ],
+      "criterion_mm": 1,
+      "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+      "physical_installation_approved": false
+    }
+  ]
+}

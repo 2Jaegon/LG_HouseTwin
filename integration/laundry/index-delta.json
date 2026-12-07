@@ -726,6 +726,72 @@
         "physical_collision_eligible": false,
         "rim_radius_m": 0.288
       }
+    },
+    "RH10VTA": {
+      "file": "lg-laundry/RH10VTA-interactive.glb",
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.247,
+          0.44,
+          0.292
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.265
+      }
+    },
+    "RH10WTW": {
+      "file": "lg-laundry/RH10WTW-interactive.glb",
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.247,
+          0.44,
+          0.292
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.265
+      }
+    },
+    "RH10WTA": {
+      "file": "lg-laundry/RH10WTA-interactive.glb",
+      "size_m": [
+        0.6,
+        0.85,
+        0.66
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RH10-600-660-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.247,
+          0.44,
+          0.292
+        ],
+        "angle_deg": 115,
+        "angle_source": "Exact RH10 opened photo05: display estimate, not mechanical stop; reversal not verified.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.265
+      }
     }
   }
 }
