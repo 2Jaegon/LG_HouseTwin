@@ -1236,6 +1236,74 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "W2320WANR": {
+      "sku": "W2320WANR",
+      "full_sales_code": "W2320WANR.AKOR1",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+        "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "W2520WZNM": {
+      "sku": "W2520WZNM",
+      "full_sales_code": "W2520WZNM.AKOR3",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2520wznm-akor3?modelId=MD10906834&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/product.html",
+        "sha256": "0f134629bb21d6a3ce15753a46ccfd570824f13f5d93f6cb8197a60e7171dbb0",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "W2420WDR": {
+      "sku": "W2420WDR",
+      "full_sales_code": "W2420WDR.AKOR1",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420wdr-akor1?modelId=MD10888841&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/product.html",
+        "sha256": "ad0f56c83a23f4c470a8927fbb551c2963c2eff4ba7304ff2a3016f828c64fa3",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "W2420EGZR": {
+      "sku": "W2420EGZR",
+      "full_sales_code": "W2420EGZR.AKOR1",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/product.html",
+        "sha256": "8642c1082b388af96edee481ccddbed58b2d3b416e977fc8ea9c1f51f390b39a",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {

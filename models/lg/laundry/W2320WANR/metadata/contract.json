@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "sku": "W2320WANR",
+  "full_sales_code": "W2320WANR.AKOR1",
+  "name": "LG 트롬 워시타워",
+  "category": "wash_tower",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 1890,
+    "depth": 830
+  },
+  "release_month": "2026-11",
+  "official_rank": 7,
+  "commerce": {
+    "sku": "W2320WANR",
+    "full_sales_code": "W2320WANR.AKOR1",
+    "source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+      "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+      "checked_at": "2026-12-07"
+    },
+    "release_month": "2026-11",
+    "official_rank": 7,
+    "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE_CONSULT",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "Y",
+      "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888840&sku=W2320WANR.AKOR1&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+      "subsConsultReserveFlag": "Y",
+      "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10888840&sku=W2320WANR.AKOR1&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": "$undefined",
+      "storeVisitReserveYn": "N"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false,
+    "purchase_unit_count": 1,
+    "component_prices_added": false
+  },
+  "finish": {
+    "name": "릴리 화이트 / 릴리 화이트",
+    "hex_approx": "#efefed",
+    "upper_hex_approx": "#efefed",
+    "cabinet_hex_approx": "#efefed",
+    "measured_color": false,
+    "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate."
+  },
+  "geometry_group": "LT-W-Classic-D20-830-r6",
+  "asset": {
+    "file": "lg-laundry/W2320WANR-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_nodes": {
+      "washer": "DoorHingeWasher",
+      "dryer": "DoorHingeDryer"
+    },
+    "direction": "two_left_hinged_doors_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "swept_envelope_official": null,
+    "official_open_depth": {
+      "value": 1406,
+      "unit": "mm",
+      "datum": "Official whole one-body product depth reference; no per-door mechanism or mounting path inferred",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+        "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 도어 열림 시 크기",
+      "applies_to": "one_body"
+    },
+    "per_door_official_open_depth": {
+      "washer": null,
+      "dryer": null
+    },
+    "preview": {
+      "type": "one_body_two_independent_doors",
+      "angle_deg": 120,
+      "pivot_m": [
+        -0.282,
+        0.52,
+        0.385
+      ],
+      "rim_radius_m": 0.303,
+      "thickness_m": 0.08,
+      "physical_collision_eligible": false,
+      "doors": [
+        {
+          "key": "washer",
+          "label": "세탁부 문",
+          "node": "DoorHingeWasher",
+          "angle_deg": 120,
+          "pivot_m": [
+            -0.282,
+            0.52,
+            0.385
+          ],
+          "rim_radius_m": 0.303,
+          "thickness_m": 0.08,
+          "physical_collision_eligible": false,
+          "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+        },
+        {
+          "key": "dryer",
+          "label": "건조부 문",
+          "node": "DoorHingeDryer",
+          "angle_deg": 120,
+          "pivot_m": [
+            -0.282,
+            1.478,
+            0.385
+          ],
+          "rim_radius_m": 0.303,
+          "thickness_m": 0.08,
+          "physical_collision_eligible": false,
+          "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "estimate_scope": "Exact-SKU photo07 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+        }
+      ]
+    },
+    "source_discrepancies": [
+      {
+        "field": "whole_one_body_open_depth_mm",
+        "exact_pdp_value": 1406,
+        "linked_manual_table_value": 1410,
+        "manual_source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "checked_at": "2026-12-07",
+          "model": "W2320WANR",
+          "component_mapping": {
+            "washer": "FX23WXNWR",
+            "dryer": "RD20WXNW"
+          },
+          "page": 48,
+          "pdf_page": 48,
+          "printed_page": 48,
+          "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.48",
+          "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+            "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23WXNWR",
+            "https://www.lge.co.kr/support/product-RD20WXNW"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "use_for_pivot_or_sweep": false
+      }
+    ]
+  },
+  "installation": {
+    "manual_mapping": {
+      "sku": "W2320WANR",
+      "full_sales_code": "W2320WANR.AKOR1",
+      "product_kind": "wash_tower_one_body",
+      "component_mapping_source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+        "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+        "checked_at": "2026-12-07"
+      },
+      "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+      "declared_components": {
+        "washer": "FX23WXNWR",
+        "dryer": "RD20WXNW"
+      },
+      "standalone_substitution_allowed": false,
+      "manuals": {
+        "washer": {
+          "component": "FX23WXNWR",
+          "support_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "support_sha256": "ab09a192316d0bc77cdcd305c9be696741006c2e683ce0d4b2b05b4f1d9f7755",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 48,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 50,
+            "hose": 51,
+            "water_pressure": 52,
+            "floor": 53
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RD20WXNW",
+          "support_url": "https://www.lge.co.kr/support/product-RD20WXNW",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD20WXNW",
+          "support_sha256": "c778a2af1a38d2cbd1df7ffdac99c074c5ec13d690cb480d2ff741d72854ff30",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MV9VQaiEhpTDC2gAl48w",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD20WXNW.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 48,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 50,
+            "hose": 51,
+            "water_pressure": 52,
+            "floor": 53
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "exact_main_sku_component_mapping_verified": true
+    },
+    "manual": {
+      "component": "FX23WXNWR",
+      "support_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+      "support_resolved_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+      "support_sha256": "ab09a192316d0bc77cdcd305c9be696741006c2e683ce0d4b2b05b4f1d9f7755",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+      "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+      "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+      "checked_at": "2026-12-07",
+      "exact_component_support_link_verified": true,
+      "manual_content_reviewed": true,
+      "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+      "model_rule_pages": {
+        "location": 48,
+        "electrical_option": 4,
+        "anatomy": 14,
+        "parts": 50,
+        "hose": 51,
+        "water_pressure": 52,
+        "floor": 53
+      },
+      "reviewed_at_korea": "2026-12-08",
+      "page": 48,
+      "pdf_page": 48,
+      "unit": "mm",
+      "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+      "model_rules_reviewed": true,
+      "exact_component_mapping_verified": true
+    },
+    "profiles": {},
+    "required_unverified": [
+      "model_specific_tap_layout_clearances",
+      "official_electrical_connection_configuration_and_circuit",
+      "separate_water_and_drain_paths",
+      "actual_door_sweeps",
+      "floor_support_level_and_adjusted_height",
+      "delivery_and_one_body_assembly_workspace",
+      "hose_total_limits"
+    ],
+    "conditional_tap_clearance_mm": {
+      "rear": {
+        "rear": 200,
+        "left": 300,
+        "right": 50,
+        "top": null
+      },
+      "left_side_as_illustrated": {
+        "rear": 100,
+        "left": 150,
+        "right": 50,
+        "top": null
+      }
+    },
+    "minimum_site_height_mm_by_tap_case": {
+      "rear": 2000,
+      "left_side_as_illustrated": 2000
+    },
+    "connection_channels": [
+      "water",
+      "drain",
+      "dryer_drain"
+    ],
+    "optional_hot_connection_channel": "water_hot",
+    "cold_branch_assembly_required": false,
+    "access_required": [
+      "washer_door_full_sweep",
+      "dryer_door_full_sweep",
+      "drawer",
+      "dryer_filter",
+      "washer_pump_filter",
+      "service_cover",
+      "service_pullout"
+    ],
+    "dryer_drain_modes_verified": {
+      "one_body": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "checked_at": "2026-12-07",
+        "model": "W2320WANR",
+        "component_mapping": {
+          "washer": "FX23WXNWR",
+          "dryer": "RD20WXNW"
+        },
+        "page": 51,
+        "pdf_page": 51,
+        "printed_page": 51,
+        "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.51",
+        "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+        "unit": "mm",
+        "mapping_source": {
+          "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+          "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+          "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+          "checked_at": "2026-12-07"
+        },
+        "support_urls": [
+          "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "https://www.lge.co.kr/support/product-RD20WXNW"
+        ],
+        "installation_modes": [
+          "one_body"
+        ]
+      }
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded": true,
+      "dedicated_outlet": true,
+      "dedicated_circuit_required": null,
+      "circuit_shared_load_approval": null,
+      "official_connection_configuration_verified": false,
+      "required_connection_count": null,
+      "grounded_single_product_multi_outlet_option": {
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "checked_at": "2026-12-07",
+          "model": "W2320WANR",
+          "component_mapping": {
+            "washer": "FX23WXNWR",
+            "dryer": "RD20WXNW"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+            "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23WXNWR",
+            "https://www.lge.co.kr/support/product-RD20WXNW"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "minimum_rating_a": 16,
+        "minimum_power_rating_w": 3500,
+        "portable_grounded_required": true,
+        "only_this_appliance": true,
+        "automatic_acceptance_enabled": false
+      },
+      "professional_grounding_alternative_review": {
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "checked_at": "2026-12-07",
+          "model": "W2320WANR",
+          "component_mapping": {
+            "washer": "FX23WXNWR",
+            "dryer": "RD20WXNW"
+          },
+          "page": 49,
+          "pdf_page": 49,
+          "printed_page": 49,
+          "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.49",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+            "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23WXNWR",
+            "https://www.lge.co.kr/support/product-RD20WXNW"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "professional_assessment_required": true,
+        "automatic_acceptance_enabled": false
+      },
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "checked_at": "2026-12-07",
+        "model": "W2320WANR",
+        "component_mapping": {
+          "washer": "FX23WXNWR",
+          "dryer": "RD20WXNW"
+        },
+        "page": 49,
+        "pdf_page": 49,
+        "printed_page": 49,
+        "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.49",
+        "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+        "unit": "V",
+        "mapping_source": {
+          "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+          "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+          "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+          "checked_at": "2026-12-07"
+        },
+        "support_urls": [
+          "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "https://www.lge.co.kr/support/product-RD20WXNW"
+        ],
+        "installation_modes": [
+          "one_body"
+        ]
+      }
+    },
+    "drain_rear_retainer_requirement": {
+      "required": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+        "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+        "checked_at": "2026-12-07",
+        "model": "W2320WANR",
+        "component_mapping": {
+          "washer": "FX23WXNWR",
+          "dryer": "RD20WXNW"
+        },
+        "page": 51,
+        "pdf_page": 51,
+        "printed_page": 51,
+        "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.51",
+        "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+        "unit": "mm",
+        "mapping_source": {
+          "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+          "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+          "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+          "checked_at": "2026-12-07"
+        },
+        "support_urls": [
+          "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "https://www.lge.co.kr/support/product-RD20WXNW"
+        ],
+        "installation_modes": [
+          "one_body"
+        ]
+      }
+    },
+    "water_pressure_kpa": [
+      50,
+      1000
+    ],
+    "nominal_hose_parts_scope": "Individual replacement parts only; not original supplied usable length, allowed assembly maximum or a summed reach approval.",
+    "water_connection_assembly_required": true,
+    "drain_bundle_required": true,
+    "dryer_external_water_required": false,
+    "manual_document_variation_note": null
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+      "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+      "checked_at": "2026-12-07"
+    },
+    "component_manual_mapping": {
+      "sku": "W2320WANR",
+      "full_sales_code": "W2320WANR.AKOR1",
+      "product_kind": "wash_tower_one_body",
+      "component_mapping_source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+        "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+        "checked_at": "2026-12-07"
+      },
+      "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+      "declared_components": {
+        "washer": "FX23WXNWR",
+        "dryer": "RD20WXNW"
+      },
+      "standalone_substitution_allowed": false,
+      "manuals": {
+        "washer": {
+          "component": "FX23WXNWR",
+          "support_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FX23WXNWR",
+          "support_sha256": "ab09a192316d0bc77cdcd305c9be696741006c2e683ce0d4b2b05b4f1d9f7755",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 48,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 50,
+            "hose": 51,
+            "water_pressure": 52,
+            "floor": 53
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RD20WXNW",
+          "support_url": "https://www.lge.co.kr/support/product-RD20WXNW",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RD20WXNW",
+          "support_sha256": "c778a2af1a38d2cbd1df7ffdac99c074c5ec13d690cb480d2ff741d72854ff30",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MV9VQaiEhpTDC2gAl48w",
+          "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RD20WXNW.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 48,
+            "electrical_option": 4,
+            "anatomy": 14,
+            "parts": 50,
+            "hose": 51,
+            "water_pressure": 52,
+            "floor": 53
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "exact_main_sku_component_mapping_verified": true
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6-batch10",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-10/visual-review.json"
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "prior_native_family": "WL21",
+    "derived_group": "LT-W-Classic-D20-830-r6",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
+    "reuse_source_sku": "W2421EEAMR",
+    "native_source_group": "LT-W-Classic-830-r6"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개.",
+  "product_kind": "one_body_wash_tower",
+  "components": {
+    "declared": {
+      "washer": "FX23WXNWR",
+      "dryer": "RD20WXNW"
+    },
+    "mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+      "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+      "checked_at": "2026-12-07"
+    },
+    "locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "single_purchase_item": true,
+    "standalone_substitution_allowed": false,
+    "dedicated_one_body_frame": true,
+    "stacking_kit_not_applicable": true
+  },
+  "appearance_interface": {
+    "control_profile": "one_body_classic_central_touch",
+    "source": {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/11.jpg",
+      "sha256": "2895356663425c60db1b9d7597915cfcdb8d2eff944c6e03810dc2f36f376e87",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+      "checked_at": "2026-12-07"
+    },
+    "native_reference_family": "WL21 one-body, not standalone stacking",
+    "additional_required_render_views": [
+      "washer-only-open.png",
+      "dryer-only-open.png",
+      "washer-drum-detail.png",
+      "dryer-drum-detail.png"
+    ],
+    "dryer_rear_profile": "D20 broad flat central cap, small fastener and surrounding pressed/perforated dish",
+    "dryer_inner_hex": "#777c7b",
+    "right_brand": "TROMM ThinQ",
+    "warranty_10_badge": true,
+    "dryer_steam_controls": false
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "W2320WANR",
+      "asset_sha256": {
+        "interactive": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+        "closed": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163",
+        "open": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2320WANR",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_091"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2320WANR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 230,
+          "triangles": 143992,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Polished stamped stainless.001",
+            "D20 flat grey central cap",
+            "Stamped steel perforation.001",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 10,
+          "placements": [
+            {
+              "placement_id": "pl_091",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2520WZNM",
+      "asset_sha256": {
+        "interactive": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+        "closed": "40a463869756375908b76b40d2edaf6602496f8fb705a913639cf969d57ecfca",
+        "open": "acc299369e951648010b3aed19e840fe1498a36b3178d715083d5d1b18d81440"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2520WZNM",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_094"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2520WZNM",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 227,
+          "triangles": 143380,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Polished stamped stainless.001",
+            "D20 flat grey central cap",
+            "Stamped steel perforation.001",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 10,
+          "placements": [
+            {
+              "placement_id": "pl_094",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2420WDR",
+      "asset_sha256": {
+        "interactive": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+        "closed": "873ef65b09e9d68629b905bfacd1b634a768d3b7863607c13f59d3b74ffa756c",
+        "open": "a6830f1dc82058bb0d819cae09d791a55f65fe56ba60effd0019fd7d030f4aa3"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2420WDR",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_097"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2420WDR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 230,
+          "triangles": 143843,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Polished stamped stainless.001",
+            "D20 flat grey central cap",
+            "Stamped steel perforation.001",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 10,
+          "placements": [
+            {
+              "placement_id": "pl_097",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2420EGZR",
+      "asset_sha256": {
+        "interactive": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+        "closed": "4c6db4c098b93fc661ee92e63fb5ea7008996694478c21fd12b66b4749b8ffd5",
+        "open": "72258da63ef76a9b56b82c0ae7891c3d8edceff639da44acd8354b9e6e179bbb"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2420EGZR",
+          "finish_colors": [
+            "#ece8dc",
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_100"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2420EGZR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 228,
+          "triangles": 143501,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Polished stamped stainless.001",
+            "D20 flat grey central cap",
+            "Stamped steel perforation.001",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 10,
+          "placements": [
+            {
+              "placement_id": "pl_100",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "individual_receipts": [
+    {
+      "sku": "W2320WANR",
+      "file": "docs/laundry/expansion-60/batch-10/editor/W2320WANR/results.json",
+      "sha256": "4152891479d914690215366fc3d63215d210fc5e0425dd52fd19db32fd8e9769",
+      "recorded_file_mtime_utc": "2026-12-07T16:51:25.192Z"
+    },
+    {
+      "sku": "W2520WZNM",
+      "file": "docs/laundry/expansion-60/batch-10/editor/W2520WZNM/results.json",
+      "sha256": "e90a9835ade172096b7180e9114f1b1eac013a71582c891d935f328e70bc8ccc",
+      "recorded_file_mtime_utc": "2026-12-07T16:52:30.835Z"
+    },
+    {
+      "sku": "W2420WDR",
+      "file": "docs/laundry/expansion-60/batch-10/editor/W2420WDR/results.json",
+      "sha256": "10414bfe9d58b981cb09e7a781a266bdc9e6b49b80956bc1eb55260c677297dd",
+      "recorded_file_mtime_utc": "2026-12-07T16:53:43.742Z"
+    },
+    {
+      "sku": "W2420EGZR",
+      "file": "docs/laundry/expansion-60/batch-10/editor/W2420EGZR/results.json",
+      "sha256": "95faf52ebd7878c51939f26815b549d15ea1a2f2eea278d0e3e52690556eb820",
+      "recorded_file_mtime_utc": "2026-12-07T16:54:49.932Z"
+    }
+  ],
+  "resumed_existing_asset_matched_passes": [],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approved": false
+}

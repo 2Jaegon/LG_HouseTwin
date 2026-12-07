@@ -44,7 +44,11 @@
     "W2421EGAMR",
     "W2421GEAMR",
     "W2421GGAMR",
-    "W2421WAMR"
+    "W2421WAMR",
+    "W2320WANR",
+    "W2520WZNM",
+    "W2420WDR",
+    "W2420EGZR"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."

@@ -1,0 +1,289 @@
+{
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 1,
+  "new_native_CAD_files": 0,
+  "new_from_scratch_exterior_families": 0,
+  "earlier_native_families_reused": 1,
+  "color_CAD_clones": 0,
+  "rows": [
+    {
+      "sku": "W2320WANR",
+      "full_sales_code": "W2320WANR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1406,
+      "source_discrepancies": [
+        {
+          "field": "whole_one_body_open_depth_mm",
+          "exact_pdp_value": 1406,
+          "linked_manual_table_value": 1410,
+          "manual_source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=U11YcQs3Na8HSQB3Z5CrYg",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX23WXNWR.pdf",
+            "sha256": "5a4f0b2709f4bd7114f7043d9ace5c9907847764521b0540b83fde7f16be659e",
+            "checked_at": "2026-12-07",
+            "model": "W2320WANR",
+            "component_mapping": {
+              "washer": "FX23WXNWR",
+              "dryer": "RD20WXNW"
+            },
+            "page": 48,
+            "pdf_page": 48,
+            "printed_page": 48,
+            "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.48",
+            "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2320wanr-akor1?modelId=MD10888840&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/product.html",
+              "sha256": "bf0671e606fca1589a386fd35dcf78ec58cdc785f63e99f8bdf3b8dad8514f2c",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX23WXNWR",
+              "https://www.lge.co.kr/support/product-RD20WXNW"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "use_for_pivot_or_sweep": false
+        }
+      ],
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "D20 flat-centre dryer rear; not a whole-frame/color CAD clone",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": false,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 7,
+        "side": 8,
+        "control": 11
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/01.jpg",
+          "sha256": "cecc758e75876df8b6e91812c9a80aee5f414fcec4d98cb9f4faf4b00765636d"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/03.jpg",
+          "sha256": "bc1fd310940dde8f081cff38129a4717f4e5828758a460c80b888641a5ae2dad"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/07.jpg",
+          "sha256": "b1736bc19d2e57e06e04fc1566fa8bad5d796d7ec656aadf0c979cf7e496d5bb"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/08.jpg",
+          "sha256": "86f7d46faf65e34514e3f43a3104a84019a125d4db7ae49377672f557e6da6f3"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2320WANR.AKOR1/gallery/11.jpg",
+          "sha256": "2895356663425c60db1b9d7597915cfcdb8d2eff944c6e03810dc2f36f376e87"
+        }
+      ]
+    },
+    {
+      "sku": "W2520WZNM",
+      "full_sales_code": "W2520WZNM.AKOR3",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "D20 flat-centre dryer rear; not a whole-frame/color CAD clone",
+      "dryer_inner_hex": "#252a2c",
+      "connection_channels": [
+        "water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": false,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 7,
+        "open": 5,
+        "side": 12,
+        "control": 4
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/01.jpg",
+          "sha256": "83299b71894e7eca468756cc60af4a2fb7315d82f52fa12a238a608b73d914ed"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/07.jpg",
+          "sha256": "eb9413996c62e270a71de8f91453875b9d8aaaf7bbb159c52c86e37165e5cecf"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/05.jpg",
+          "sha256": "df5ffd508e35528e5b36352b8f9c1b8906963624b3cb1aa500307a97a62b7bd1"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/12.jpg",
+          "sha256": "abd408ed74b3cc3faf946983c0415aa67a110f646009b8242b00c836da3657cc"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2520WZNM.AKOR3/gallery/04.jpg",
+          "sha256": "5f7263bfd1bd811aa5d67032ed2d0e56509772134be0fe9a343ae7d3051a2b49"
+        }
+      ]
+    },
+    {
+      "sku": "W2420WDR",
+      "full_sales_code": "W2420WDR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "D20 flat-centre dryer rear; not a whole-frame/color CAD clone",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 7,
+        "side": 8,
+        "control": 11
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/01.jpg",
+          "sha256": "67ae88a3871a51317833a949681e460c64e4c42e7a51887d7d383ed4eabe22d9"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/03.jpg",
+          "sha256": "4da357f6b91841480eccc8a5ad4922ddee0e1a67c0f2b25820ee3ee83a6681fa"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/07.jpg",
+          "sha256": "2d86f7ed03f47a8804b1e60a8b6c1bb941640c549ffbbe5a28b26ecbbdc82aea"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/08.jpg",
+          "sha256": "9e54c7de35d59297210a0546caef50036402c2a6af729cc5ef8a01a88af6b52b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420WDR.AKOR1/gallery/11.jpg",
+          "sha256": "7fa426dde6bf5b2147ef0225cd8b6831ae305e8cc95faf8d05543cf969b52e34"
+        }
+      ]
+    },
+    {
+      "sku": "W2420EGZR",
+      "full_sales_code": "W2420EGZR.AKOR1",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1406,
+      "source_discrepancies": [
+        {
+          "field": "whole_one_body_open_depth_mm",
+          "exact_pdp_value": 1406,
+          "linked_manual_table_value": 1410,
+          "manual_source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=NrcgOse8yFPXw3zrBxAQ",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJDER.pdf",
+            "sha256": "1d62ec5a1c2570a4665075776845361daaaf0c1b51925121b7c2880d3741f44d",
+            "checked_at": "2026-12-07",
+            "model": "W2420EGZR",
+            "component_mapping": {
+              "washer": "FX24EJDER",
+              "dryer": "RD20GJDG"
+            },
+            "page": 50,
+            "pdf_page": 50,
+            "printed_page": 50,
+            "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.50",
+            "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2420egzr-akor1?modelId=MD10888833&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/product.html",
+              "sha256": "8642c1082b388af96edee481ccddbed58b2d3b416e977fc8ea9c1f51f390b39a",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24EJDER",
+              "https://www.lge.co.kr/support/product-RD20GJDG"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "use_for_pivot_or_sweep": false
+        }
+      ],
+      "geometry_group": "LT-W-Classic-D20-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "D20 flat-centre dryer rear; not a whole-frame/color CAD clone",
+      "dryer_inner_hex": "#252a2c",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 8,
+        "side": 9,
+        "control": 12
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/01.jpg",
+          "sha256": "fd79ad4c882e4b979461d285c4f71cae03ba3401b7256d8a1dbc591cb1671820"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/03.jpg",
+          "sha256": "3cce518c78636be14b1d451e10dd2c20e9bacde15541b829b07f7f2ee9452b2a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/08.jpg",
+          "sha256": "1917db264b954943928861891a67c619ba43989f35643a2dcc3ed43efac2f22e"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/09.jpg",
+          "sha256": "77ce9044c0c560110f95ac5ed615ed41d8f6d8a253ad642f3bcc945deeb71cee"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2420EGZR.AKOR1/gallery/12.jpg",
+          "sha256": "2271792c0cb7bcd07b63edca4934a62cd4f7b6a44f2e9222d677dc55ee7d91c0"
+        }
+      ]
+    }
+  ],
+  "physical_installation_interface_equivalence_approved": false
+}

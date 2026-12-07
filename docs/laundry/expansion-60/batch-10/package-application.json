@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "delivered_applier_executed": true,
+  "web_zip_sha256": "4b59bf3e6b2c2e6b44c7a07d95dd68c7172debc6e40eb5038da147d597f0136f",
+  "prior_baseline": "independent R5 payload5309db3 plus frozen R6 batches01/02/03/04/05/06/07/08/09 ZIPs",
+  "new_skus": [
+    "W2320WANR",
+    "W2520WZNM",
+    "W2420WDR",
+    "W2420EGZR"
+  ],
+  "new_glb_hashes_matched": 12,
+  "actual_delivered_boundary_unknown_tests_passed": 24,
+  "prior_glb_bytes_preserved": 126,
+  "existing_index_keys": 63,
+  "all_existing_catalog_keys_preserved": true,
+  "missing_prerequisites_rejected_without_mutation": true,
+  "rollback_restored": true,
+  "actual_browser_validation_is_separate": "editor/results.json",
+  "original_app_or_projects_changed": false
+}

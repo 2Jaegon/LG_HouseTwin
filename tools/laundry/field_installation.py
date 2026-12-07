@@ -114,6 +114,9 @@ def evaluate_site(contracts,group,site,rules=None):
                 channels.append(profile['optional_hot_connection_channel']);pressure=obj(p.get('hot_water_pressure'));limits=obj(profile.get('inlet')).get('pressure_kpa');v=pressure.get('value_kpa');trusted=observed(pressure) and pressure.get('source')!='scan';state='pass' if trusted and limits and finite(v) and limits[0]<=v<=limits[1] else 'no_fit' if trusted and limits and finite(v) else 'unknown';emit(sku+'.water_hot_pressure',state,'온수 사용 시 별도 온수 공급의 실제 수압도 확인합니다.',sources.get('water_pressure',sources.get('water')),pressure,actual=v,required=limits,unit='kPa',operator='between',sku=sku)
         if profile.get('cold_branch_assembly_required'):
             branch=obj(p.get('cold_branch_assembly'));state='pass' if observed(branch,True) and branch.get('verified_connection') is True else 'no_fit' if observed(branch,True) and branch.get('verified_connection') is False else 'unknown';emit(sku+'.water.branch_assembly',state,'세탁부 냉수·건조부 급수·수도 연결 호스의 분기와 패킹을 공식 순서에 따라 실제 확인해야 합니다.',sources.get('water'),branch,actual=branch.get('verified_connection'),required=True,sku=sku)
+        if profile.get('water_connection_assembly_required'):
+            connection=obj(p.get('water_connection_assembly'));state='pass' if observed(connection,True) and connection.get('verified_connection') is True else 'no_fit' if observed(connection,True) and connection.get('verified_connection') is False else 'unknown';emit(sku+'.water.connection_assembly',state,'세탁부 냉수·사용하는 온수의 실제 연결과 고무 패킹을 확인합니다.',sources.get('water'),connection,actual=connection.get('verified_connection'),required=True,sku=sku,action='replace_hose')
+        if profile.get('drain_bundle_required') or profile.get('cold_branch_assembly_required'):
             bundle=obj(p.get('drain_bundle'));state='pass' if observed(bundle,True) and bundle.get('secured') is True else 'no_fit' if observed(bundle,True) and bundle.get('secured') is False else 'unknown';emit(sku+'.drain.bundle',state,'세탁부와 건조부 배수 호스를 묶어 고정한 실제 상태를 확인합니다.',hose_source,bundle,actual=bundle.get('secured'),required=True,sku=sku)
         if kind=='wash_tower':
             dryer_power=obj(p.get('power_dryer'));powers.append((sku+'.dryer',dryer_power,electrical));documented=req.get('official_connection_configuration_verified') is True
@@ -185,7 +188,8 @@ def evaluate_site(contracts,group,site,rules=None):
             all_fresh=all_fresh and (not group.get('poses') or p.get('observation_pose_signature')==signatures[s])
         needed=max(requirements) if requirements else None;lift=adjustments
         st='no_fit' if all_fresh and observed(ceiling) and finite(actual) and needed is not None and actual<needed else 'pass' if all_fresh and observed(ceiling) and finite(actual) and len(requirements)==len(contracts) else 'unknown'
-    emit('height.after_adjustment',st,'높이 조정 후 상부 경계를 다시 비교합니다. 직렬 조립 치수가 없으면 아래 세탁기 자체의 필요 공간만 검사하고 전체 설치 높이는 보류합니다. 두 단품 높이의 합은 판정 기준으로 사용하지 않습니다.',profiles.get(lower.get('sku'),{}).get('sources',{}).get('location',common),ceiling,actual=actual,required=needed,operator='>=',unit='mm',lower_bound_only=mode=='stacked',base_raise_input=lift)
+    height_reason='원바디 본체 높이와 현장에서 확인한 높이 조정값으로 상부 경계를 검사합니다. 공식 설치 공간 높이와 실제 문·정비 접근은 별도이며, 상부 여유가 미확인이면 확인이 필요합니다.' if mode=='one_body' else '높이 조정 후 상부 경계를 다시 비교합니다. 직렬 조립 치수가 없으면 아래 세탁기 자체의 필요 공간만 검사하고 전체 설치 높이는 보류합니다. 두 단품 높이의 합은 판정 기준으로 사용하지 않습니다.'
+    emit('height.after_adjustment',st,height_reason,profiles.get(lower.get('sku'),{}).get('sources',{}).get('location',common),ceiling,actual=actual,required=needed,operator='>=',unit='mm',lower_bound_only=mode=='stacked',base_raise_input=lift)
     checks[-1]['comparison']['lower_bound_only']=mode=='stacked'
     delivery=obj(site.get('delivery_route'));segments=delivery.get('segments',[]);delivery_state='unknown';details=[]
     if observed(delivery) and delivery.get('complete') is True and delivery.get('transport_state')=='bare' and isinstance(segments,list) and segments:
@@ -201,7 +205,7 @@ def evaluate_site(contracts,group,site,rules=None):
             st='pass' if minimum is not None and trusted and finite(value) and value>=minimum and escape.get('clear') is True else 'no_fit' if minimum is not None and trusted and (finite(value) and value<minimum or escape.get('clear') is False) else 'unknown'
             emit('assembly.technician_escape',st,'후면 수도 도면의 왼쪽 공간과 실제 작업자 퇴출 통로를 함께 확인합니다. 정확 모델 도면/수도 위치가 없으면 일반 예시300mm를 통과 근거로 쓰지 않습니다.',obj(model_profile.get('sources')).get('location',common),escape,actual={'width_mm':value,'clear':escape.get('clear')},required=minimum,unit='mm',operator='>=')
     # Local surveys cannot follow a product to a different floor/outlet/obstacle location.
-    local_parts=['.floor.level','.floor.support','.floor.step','.floor.leveling_leg','.power.connection','.power.dryer_connection','.hose_plug_clearance','.hidden_pipes','.wall.','.tap_layout','.water_pressure','.water_hot_pressure','.condition','.end_on_floor','.branch_assembly','.drain.bundle','.drain.rear_retainer']
+    local_parts=['.floor.level','.floor.support','.floor.step','.floor.leveling_leg','.power.connection','.power.dryer_connection','.hose_plug_clearance','.hidden_pipes','.wall.','.tap_layout','.water_pressure','.water_hot_pressure','.condition','.end_on_floor','.branch_assembly','.water.connection_assembly','.drain.bundle','.drain.rear_retainer']
     if group.get('poses'):
         for check in checks:
             sku=check.get('sku');p=obj(products.get(sku));marked=p.get('observation_pose_signature');local=any(part in check['id'] for part in local_parts)

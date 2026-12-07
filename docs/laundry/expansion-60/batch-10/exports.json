@@ -1,0 +1,93 @@
+{
+  "one_body": true,
+  "single_product_purchase": true,
+  "separate_door_channels": true,
+  "source_unchanged": true,
+  "exports": [
+    {
+      "sku": "W2320WANR",
+      "state": "interactive",
+      "file": "models/lg/laundry/W2320WANR/web/W2320WANR-interactive.glb",
+      "sha256": "4eb10c63206aecad8c4d3c174eee98a0c50ed385b734b852426b04c301bfa483",
+      "bytes": 3097232
+    },
+    {
+      "sku": "W2320WANR",
+      "state": "closed",
+      "file": "models/lg/laundry/W2320WANR/web/W2320WANR-closed.glb",
+      "sha256": "0aad2f6ff1c7e760740722c7e8fb8b7448677f07d901b3701328bd0cafbf5163",
+      "bytes": 3095992
+    },
+    {
+      "sku": "W2320WANR",
+      "state": "open",
+      "file": "models/lg/laundry/W2320WANR/web/W2320WANR-open.glb",
+      "sha256": "f10c585b1c7eb7a80854637d95f7169e0c9a805cbe8bf773f231f19bf2f74f91",
+      "bytes": 3096076
+    },
+    {
+      "sku": "W2520WZNM",
+      "state": "interactive",
+      "file": "models/lg/laundry/W2520WZNM/web/W2520WZNM-interactive.glb",
+      "sha256": "f10ed265503a0e7ca8d6e1f5837b58beedee5ddb700e1831462aa6c906a3e499",
+      "bytes": 3070680
+    },
+    {
+      "sku": "W2520WZNM",
+      "state": "closed",
+      "file": "models/lg/laundry/W2520WZNM/web/W2520WZNM-closed.glb",
+      "sha256": "40a463869756375908b76b40d2edaf6602496f8fb705a913639cf969d57ecfca",
+      "bytes": 3068832
+    },
+    {
+      "sku": "W2520WZNM",
+      "state": "open",
+      "file": "models/lg/laundry/W2520WZNM/web/W2520WZNM-open.glb",
+      "sha256": "acc299369e951648010b3aed19e840fe1498a36b3178d715083d5d1b18d81440",
+      "bytes": 3068924
+    },
+    {
+      "sku": "W2420WDR",
+      "state": "interactive",
+      "file": "models/lg/laundry/W2420WDR/web/W2420WDR-interactive.glb",
+      "sha256": "a04599afe0154a2bcded89f69253124871be153df3a7cf4cacd48df1cfbca857",
+      "bytes": 3091368
+    },
+    {
+      "sku": "W2420WDR",
+      "state": "closed",
+      "file": "models/lg/laundry/W2420WDR/web/W2420WDR-closed.glb",
+      "sha256": "873ef65b09e9d68629b905bfacd1b634a768d3b7863607c13f59d3b74ffa756c",
+      "bytes": 3090132
+    },
+    {
+      "sku": "W2420WDR",
+      "state": "open",
+      "file": "models/lg/laundry/W2420WDR/web/W2420WDR-open.glb",
+      "sha256": "a6830f1dc82058bb0d819cae09d791a55f65fe56ba60effd0019fd7d030f4aa3",
+      "bytes": 3090212
+    },
+    {
+      "sku": "W2420EGZR",
+      "state": "interactive",
+      "file": "models/lg/laundry/W2420EGZR/web/W2420EGZR-interactive.glb",
+      "sha256": "a9936ed8c31c5fce7a32aea012c0f086a6f99160604ad0a88d0ca8d6a96a6700",
+      "bytes": 3076140
+    },
+    {
+      "sku": "W2420EGZR",
+      "state": "closed",
+      "file": "models/lg/laundry/W2420EGZR/web/W2420EGZR-closed.glb",
+      "sha256": "4c6db4c098b93fc661ee92e63fb5ea7008996694478c21fd12b66b4749b8ffd5",
+      "bytes": 3074288
+    },
+    {
+      "sku": "W2420EGZR",
+      "state": "open",
+      "file": "models/lg/laundry/W2420EGZR/web/W2420EGZR-open.glb",
+      "sha256": "72258da63ef76a9b56b82c0ae7891c3d8edceff639da44acd8354b9e6e179bbb",
+      "bytes": 3074380
+    }
+  ],
+  "appearance_approved": false
+}

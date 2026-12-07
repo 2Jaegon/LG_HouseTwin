@@ -21,7 +21,7 @@ def commerce_context(skus,group,catalog,installation_result,as_of=None):
     items=[]
     if set_allowed:
         items=[{'kind':'set','sku':offer['sku'],'full_sales_code':sale['full_sales_code'],'quantity':1,'unit_price_krw':sale['price_krw'],'component_skus':[offer['components'][k] for k in ['lower','upper','kit']],'components_included_in_set_price':True,'component_prices_added':False,'price_source':sale['source'],'checked_at':sale['checked_at']}]
-    elif group.get('mode')=='standalone' and len(units)==1 and units[0]['purchase_allowed']:
+    elif group.get('mode') in ['standalone','one_body'] and len(units)==1 and units[0]['purchase_allowed']:
         r=units[0];items=[{'kind':'unit','sku':r['sku'],'full_sales_code':r['full_sales_code'],'quantity':1,'unit_price_krw':r.get('price_krw'),'price_source':r['source'],'checked_at':r['checked_at']}]
     total=sum(i['unit_price_krw']*i['quantity'] for i in items) if items and all(isinstance(i['unit_price_krw'],int) for i in items) else None
     physical=installation_result.get('compatibility',{}).get('status','needs_confirmation');site=installation_result.get('site',{});installation_label='설치 확인 필요' if site.get('status')=='unknown' else site.get('label','설치 확인 필요')
