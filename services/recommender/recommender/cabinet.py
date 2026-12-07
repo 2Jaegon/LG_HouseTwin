@@ -245,6 +245,9 @@ def normalize(cfg: dict) -> dict:
                     or any(b[i+3] <= b[i] for i in range(3))):
                 raise ValueError("돌출 상판 부재는 이름과 양의 크기를 가진 로컬 mm 상자가 필요해요")
             out["worktop_extension_parts"].append({"name": p["name"], "box": list(b)})
+    if "rear_finish" in cfg:
+        from .island_finish import validate_rear_finish
+        out["rear_finish"] = validate_rear_finish(cfg["rear_finish"])
     return out
 
 

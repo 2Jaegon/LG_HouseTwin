@@ -98,6 +98,7 @@ export function layout(cab) {
   }
   // 좌석용 돌출 상판은 본체 상판/타공과 별개다. 연속 상판이 본체 top을 숨겨도 유지한다.
   res.parts.push(...(cab.worktop_extension_parts || []).map(p=>({ ...p, role:"top", box:[...p.box], worktop_extension:true })));
+  res.parts.push(...(cab.rear_finish?.parts || []).map(p=>({ ...p, box:[...p.box], rear_finish:true })));
   return res;
 }
 

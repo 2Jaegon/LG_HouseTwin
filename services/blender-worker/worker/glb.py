@@ -114,6 +114,7 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         boxes.extend(cover_boxes(pl))
         boxes.extend(ceiling_finish_boxes(pl))
         boxes.extend(worktop_extension_boxes(pl))
+        boxes.extend(rear_finish_boxes(pl))
     surface = surface_for_state(state)
     if surface:
         xs, zs = zip(*surface["polygon_m"])
@@ -127,25 +128,36 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
 
 
+def _cabinet_part_boxes(pl,parts,prefix,extras,*,default_role="top",part=None):
+    """웹과 같은 로컬 mm 상자 부재의 공통 좌표·재질 변환."""
+    cab = pl.get("cab") or {}
+    q,out = pl["yaw_rad"]-math.pi/2,[]
+    for p in parts:
+        b,role = p["box"],p.get("role",default_role)
+        finishes = palette()["top" if role=="top" else "panel"]
+        selected = (cab.get("finish") or {}).get(role)
+        color = next((f["hex"] for f in finishes if f["id"]==selected),finishes[0]["hex"])
+        x,y,z = ((b[i]+b[i+3])/2000 for i in range(3))
+        out.append({"name":f"{prefix}:{pl.get('placement_id',pl['sku'])}:{p['name']}","kind":"product","part":part or role,
+                    "center":[pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z,(pl.get("base_m") or 0)+y,
+                              pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
+                    "size":[(b[i+3]-b[i])/1000 for i in range(3)],"yaw":q,"color":color,
+                    "extras":{"placement_id":pl.get("placement_id"),**extras}})
+    return out
+
+
+def rear_finish_boxes(pl):
+    return _cabinet_part_boxes(pl,((pl.get("cab") or {}).get("rear_finish") or {}).get("parts") or [],"rear",
+                              {"rear_finish":True,"installation_verified":False},default_role="body")
+
+
 def worktop_extension_boxes(pl: dict) -> list[dict]:
     """좌석 쪽 돌출 상판의 공통 local-mm 부재. 몸체/가전 치수와 기존 타공은 그대로다."""
     cab = pl.get("cab") or {}
     parts = cab.get("worktop_extension_parts") or []
     if not parts:
         return []
-    finishes = palette()["top"]
-    selected = (cab.get("finish") or {}).get("top")
-    color = next((p["hex"] for p in finishes if p["id"] == selected), finishes[0]["hex"])
-    q, out = pl["yaw_rad"]-math.pi/2, []
-    for p in parts:
-        b = p["box"]
-        x,y,z = ((b[i]+b[i+3])/2000 for i in range(3))
-        out.append({"name":f"worktop:{pl.get('placement_id',pl['sku'])}:{p['name']}","kind":"product","part":"top",
-                    "center":[pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z,(pl.get("base_m") or 0)+y,
-                              pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
-                    "size":[(b[i+3]-b[i])/1000 for i in range(3)],"yaw":q,"color":color,
-                    "extras":{"worktop_extension":True,"placement_id":pl.get("placement_id")}})
-    return out
+    return _cabinet_part_boxes(pl,parts,"worktop",{"worktop_extension":True})
 
 
 def ceiling_finish_boxes(pl: dict) -> list[dict]:
@@ -161,21 +173,8 @@ def ceiling_finish_boxes(pl: dict) -> list[dict]:
         parts = [{"name": "top_fill", "box": [-w/2, h, d/2-18, w/2, h+cab["top_fill_mm"], d/2]}]
     else:
         return []
-    q = pl["yaw_rad"] - math.pi / 2
-    panels = palette()["panel"]
-    selected = (cab.get("finish") or {}).get("front")
-    color = next((p["hex"] for p in panels if p["id"] == selected), panels[0]["hex"])
-    out = []
-    for p in parts:
-        b = p["box"]
-        x, y, z = ((b[i] + b[i+3]) / 2000 for i in range(3))
-        out.append({"name": f"ceiling:{pl.get('placement_id', pl['sku'])}:{p['name']}", "kind": "product", "part": "ceiling_finish",
-                    "center": [pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z, (pl.get("base_m") or 0)+y,
-                               pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
-                    "size": [(b[i+3]-b[i])/1000 for i in range(3)], "yaw": q, "color": color,
-                    "extras": {"ceiling_finish": True, "placement_id": pl.get("placement_id"),
-                               "ceiling": (finish or {}).get("ceiling"), "installation_verified": False}})
-    return out
+    return _cabinet_part_boxes(pl,parts,"ceiling",{"ceiling_finish":True,"ceiling":(finish or {}).get("ceiling"),
+                                                     "installation_verified":False},default_role="front",part="ceiling_finish")
 
 
 def cover_boxes(pl: dict) -> list[dict]:
