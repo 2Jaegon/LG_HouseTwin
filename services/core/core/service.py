@@ -197,11 +197,22 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid("올바르지 않은 프로젝트 ID")
         return target
 
-    # ---- F1 상담 요청 (목업) ----
-    def create_request(self, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
+    # ---- F1 방문 스캔 상담 요청 ----
+    def create_request(self, name: str, contact: str, address: str, preferred_at: str | None,
+                       scope: str | None = None, note: str | None = None, user: dict | None = None) -> dict:
         rid = self.db.next_id("r")
-        req = {"request_id": rid, "customer": {"name": name, "contact": contact}, "address": address,
-               "preferred_at": preferred_at, "status": "requested", "created_at": now()}
+        req = {
+            "request_id": rid,
+            "customer": {"name": name.strip(), "contact": contact.strip()},
+            "address": address.strip(),
+            "preferred_at": preferred_at,
+            "scope": (scope or "").strip() or None,
+            "note": (note or "").strip() or None,
+            "user_id": user["user_id"] if user else None,
+            "customer_user_id": user["user_id"] if user and user.get("role") == "customer" else None,
+            "status": "requested",
+            "created_at": now(),
+        }
         return self.db.put("request", rid, req)
 
     def create_install_request(self, pid: str, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
@@ -238,18 +249,36 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def list_requests(self) -> list[dict]:
         return self.db.list("request")
 
+    def my_requests(self, user: dict) -> list[dict]:
+        """로그인한 사용자가 신청한 방문 스캔 요청 목록. 스캔이 끝났으면 3D 집 링크 토큰을 같이 돌려준다."""
+        uid = user["user_id"]
+        out = []
+        for r in self.db.list("request"):
+            if r.get("user_id") != uid:
+                continue
+            item = dict(r)
+            pid = item.get("project_id")
+            if pid:
+                p = self.db.get("project", pid)
+                if p and (user.get("role") == "admin" or uid in (p.get("owner_id"), p.get("technician_id")) or p.get("owner_id") is None):
+                    item["share_token"] = p.get("share_token")
+            out.append(item)
+        return out
+
     def get_request(self, rid: str) -> dict:
         r = self.db.get("request", rid)
         if r is None:
             raise NotFound(rid)
         return r
 
-    def _set_request_status(self, rid: str | None, status: str) -> None:
+    def _set_request_status(self, rid: str | None, status: str, project_id: str | None = None) -> None:
         if not rid:
             return
         r = self.db.get("request", rid)
         if r:
             r["status"] = status
+            if project_id:
+                r["project_id"] = project_id
             self.db.put("request", rid, r)
 
     # ---- F2·F4 스캔 등록 ----
@@ -258,8 +287,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                                  name: str | None = None, on_stage=None) -> dict:
         from worker.runner import process_scan  # 지연 import: pxr 로딩 비용
 
-        if request_id:
-            self.get_request(request_id)
+        req = self.get_request(request_id) if request_id else None
         if scanned_by not in ("technician", "customer"):
             raise Invalid("scanned_by는 technician 또는 customer")
         name = (name or "").strip()
@@ -288,13 +316,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Invalid(SCAN_NO_WALLS)
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
-        self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id))
-        self._set_request_status(request_id, "scanned")
+        self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id, req=req))
+        self._set_request_status(request_id, "scanned", project_id=pid)
         stage("scene")
         self._rebuild(pid)
         return self.get_project(pid)
 
-    def _new_project(self, pid: str, name: str | None, scan: dict, user: dict | None, request_id: str | None = None) -> dict:
+    def _new_project(self, pid: str, name: str | None, scan: dict, user: dict | None,
+                     request_id: str | None = None, req: dict | None = None) -> dict:
+        owner_id = user["user_id"] if user and user["role"] == "customer" else (req.get("customer_user_id") if req else None)
         return {
             "project_id": pid, "name": name, "request_id": request_id, "created_at": now(), "status": "scanned",
             "scan": scan,
@@ -302,8 +332,8 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             "scene_state": {"materials": {}, "finish": None, "placements": [], "home": new_home()},
             "style": {"prompt": None, "reference_image": None, "palette": [], "materials": []},
             "share_token": secrets.token_urlsafe(16), "version": 0,
-            # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다
-            "owner_id": user["user_id"] if user and user["role"] == "customer" else None,
+            # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다 (방문 신청 고객 계정도 이어받는다)
+            "owner_id": owner_id,
             "technician_id": user["user_id"] if is_approved_tech(user) and user["role"] == "technician" else None,
         }
 
