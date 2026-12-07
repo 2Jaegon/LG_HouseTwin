@@ -8,6 +8,8 @@ const MAX_STOPS = 8;
 const BODY = RADIUS + 0.1;        // 서는 자리 둘레에 두는 빈 거리 (m)
 const DOOR_IN = 0.9;              // 문에서 안으로 들어와 서는 거리
 const ENTRY_NEAR = 3.0;           // 도면 '현관' 글자에서 이 안에 있는 바깥 문이 현관문
+const ENTRY_VIEW = 2.5;           // 현관에서 똑바로 본 쪽이 이만큼 트여 있지 않으면 중문이나 집 가운데 쪽을 본다
+const ENTRY_FAR = 6.0;            // 중문 너머로 얼마나 깊이 보이는지 재는 거리
 const WINDOW_INS = [1.8, 1.2]; // 창에서 떨어져 서는 거리 (창틀이 다 보이게 넉넉한 곳부터)
 const VIEW_GAPS = [2.2, 1.6, 1.2, 0.9, 0.6]; // 가구·가전을 볼 때 떨어져 서는 거리: 넉넉한 곳부터
 const APART = 0.8;                // 들를 곳끼리 이보다 가까우면 하나만 남긴다
@@ -62,6 +64,33 @@ function openingPose(op, room, world) {
   return inward ? { c, n: [n[0] * inward, n[1] * inward], outer: free[0] !== free[1] } : null;
 }
 
+/** a에서 dir 쪽으로 벽·키 큰 가구에 막히기 전까지 트인 거리 (10 cm 간격, max까지만 본다) */
+function reach(a, dir, world, max) {
+  for (let d = 0.1; d <= max + 1e-9; d += 0.1)
+    if (isBlocked([a[0] + dir[0] * d, a[1] + dir[1] * d], world, 0.05, SIGHT_H)) return d - 0.1;
+  return max;
+}
+
+/** 현관(pos)에 서서 볼 쪽. 똑바로 본 쪽이 트여 있으면 그대로 본다. 얕은 현관이라 맞은편 벽이 가까우면
+ *  가장 가까운 안쪽 문·트인 곳(중문) 너머로 가장 멀리 보이는 쪽, 그런 문이 없으면 집 가운데 */
+function entryYaw(pos, door, room, world, mid) {
+  if (reach(pos, door.n, world, ENTRY_VIEW) >= ENTRY_VIEW) return lookYaw([0, 0], door.n);
+  const inner = (room.openings || []).filter((o) => o.type === "door" || o.type === "opening")
+    .map((o) => ({ half: (o.width_m || 0) / 2, ...openingPose(o, room, world) }))
+    .filter((d) => d.c && !d.outer && dist(d.c, door.c) > 0.1).sort((a, b) => dist(a.c, pos) - dist(b.c, pos));
+  for (const d of inner) {
+    let best = [], far = 0; // 문 너비를 5 cm씩 훑어 문 너머가 가장 깊이 보이는 곳들
+    for (let t = -d.half + 0.1; t <= d.half - 0.1 + 1e-9; t += 0.05) {
+      const q = [d.c[0] - d.n[1] * t, d.c[1] + d.n[0] * t], gap = dist(pos, q);
+      const r = reach(pos, [(q[0] - pos[0]) / gap, (q[1] - pos[1]) / gap], world, ENTRY_FAR);
+      if (r <= gap) continue; // 이 문은 여기서 안 보인다
+      if (r > far + 1e-9) { far = r; best = [q]; } else if (r > far - 1e-9) best.push(q);
+    }
+    if (best.length) return lookYaw(pos, best[best.length >> 1]);
+  }
+  return lookYaw(pos, mid);
+}
+
 /** 상자(가운데 c, 반지름쯤 half)를 보기 좋은 자리. 넉넉히 떨어진 곳부터 찾고, front가 있으면 정면에 가까운 쪽,
  *  없으면 방 가운데에 가까운 쪽. 이미 정한 곳(taken)과 겹치지 않게 한다 */
 function viewSpot(c, half, world, mid, front, taken) {
@@ -105,7 +134,10 @@ export function tourStops(room, placements, hidden, world, names = {}) {
   const outer = entryAt ? ops.filter((o) => o.type === "door").map((o) => openingPose(o, room, world))
     .filter((d) => d?.outer && dist(d.c, entryAt) <= ENTRY_NEAR).sort((a, b) => dist(a.c, entryAt) - dist(b.c, entryAt))[0] : null;
   const door = outer || (widest("door") && openingPose(widest("door"), room, world));
-  if (door) add("door", "현관", nearFree([door.c[0] + door.n[0] * DOOR_IN, door.c[1] + door.n[1] * DOOR_IN], world), lookYaw([0, 0], door.n));
+  if (door) {
+    const pos = nearFree([door.c[0] + door.n[0] * DOOR_IN, door.c[1] + door.n[1] * DOOR_IN], world);
+    add("door", "현관", pos, pos ? entryYaw(pos, door, room, world, mid) : 0);
+  }
   for (const p of placements || []) {
     const name = names.placement?.(p);
     if (!name || !p.center_xz || !p.size_m) continue;
