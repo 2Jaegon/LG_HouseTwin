@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tests": [
+    "Three.js instance clone isolation",
+    "lower movement independent",
+    "JSON pose restoration",
+    "visibility isolated from pose",
+    "dual outlet independent instance",
+    "desktop 60mm movement"
+  ],
+  "browser_verified": false
+}

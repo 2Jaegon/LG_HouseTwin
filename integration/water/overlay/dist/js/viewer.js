@@ -1,0 +1,745 @@
+// 3D 뷰어 (three.js, glb) + 3D 안에서 바로 배치하기
+// 평면 좌표 (x, y) = 3D (x, z), Y-up. 제품 yaw = 정면 방향, 상자 회전 = -(yaw - 90°) (glb.py와 같은 규칙)
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
+import { EYE_H, RUN, WALK, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { toast } from "./core.js";
+ import {updateWaterUtilities} from "./water-utilities.js";
+import { applyDishwasherPose, dishwasherDiagnostics } from "./dishwasher-controls.js";
+import { applyWaterPose, waterDiagnostics } from "./water-controls.js";
+import { dressRoom, furnish, shadowShell } from "./room3d.js";
+
+const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0xc98a00, no_fit: 0xb3261e, unknown: 0x5b6370 };
+const SELECT_HEX = 0xa50034;
+const CLICK_PX = 6; // 이 이하로 움직이면 클릭으로 본다
+// 바닥 텍스처용 SVG에는 페이지 CSS가 안 먹으므로 오버레이 스타일을 같이 넣는다 (style.css의 .plan 오버레이와 같은 색)
+const OVERLAY_CSS = `.sunpatch{fill:#ffd54a;fill-opacity:.55;stroke:#e0a800}.route{fill:none;stroke:#4b45b0;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.9}
+.narrow{fill:#b3261e;fill-opacity:.85}.router circle,.mark circle{fill:#fff;stroke:#1c2024}.router circle{stroke:#2a6fb0}text{font-family:sans-serif}`;
+
+// 제품 모델: 한 번 받아 두고 배치마다 복제한다 (화면을 바꿔도 다시 받지 않는다)
+const MODEL_DIR = "models/products/";
+const templates = new Map();
+const pending = new Map();
+let modelIndex = null;
+const gltf = new GLTFLoader();
+function loadModel(sku) {
+  if (templates.has(sku)) return Promise.resolve(true);
+  if (pending.has(sku)) return pending.get(sku);
+  modelIndex ??= fetch(MODEL_DIR + "index.json").then((r) => (r.ok ? r.json() : { models: {} })).catch(() => ({ models: {} }));
+  const job = modelIndex.then((idx) => {
+    const entry = idx.models?.[sku];
+    if (!entry) return false; // 모델이 없으면 치수 상자로 둔다
+    return gltf.loadAsync(MODEL_DIR + entry.file).then((g) => { g.scene.userData.dishwasherMotion=entry.dishwasher_motion; templates.set(sku, g.scene); return true; }, () => false);
+  });
+  pending.set(sku, job);
+  return job;
+}
+
+export function makeViewer(el, handlers = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; // OutputPass가 마지막에 한 번 적용
+  renderer.toneMappingExposure = 0.95;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  el.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#f3f5f1"); // OutputPass 톤 매핑 뒤 예전 #e4e6e2 정도로 보인다
+  // 실내 반사(유리·메탈 앞판이 살아 보이게) + 부드러운 하늘빛 + 그림자 내는 해
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  scene.environment = envTex;
+  const hemi = new THREE.HemisphereLight(0xf4f6ff, 0x9c9184, 0.45);
+  scene.add(hemi);
+  // 기본 해는 중립 흰빛. 채광을 켜면 setSun()으로 실제 해(날짜·시각·위치·북쪽) 방향·색·세기로 바뀐다
+  const STUDIO = { color: 0xfffbf6, intensity: 2.2, hemi: 0.45 };
+  const sun = new THREE.DirectionalLight(STUDIO.color, STUDIO.intensity);
+  sun.position.set(-4, 8, 6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0003;
+  sun.shadow.normalBias = 0.015;
+  scene.add(sun, sun.target);
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
+
+  // 후처리: 장면(MSAA) → GTAO(가구 다리·벽 모서리 접촉 그림자) → 톤 매핑·sRGB
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+  composer.addPass(new RenderPass(scene, cam));
+  const gtao = new GTAOPass(scene, cam, 1, 1);
+  gtao.blendIntensity = 1.0;
+  gtao.updateGtaoMaterial({ radius: 1.0, distanceExponent: 1.0, thickness: 3.0, scale: 2.5, samples: 12 });
+  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+  // 고르기용 투명 상자, 반투명(컷어웨이 벽·유리·미리 보기), 바닥 오버레이는 AO에서 뺀다
+  const baseHide = gtao.overrideVisibility.bind(gtao);
+  gtao.overrideVisibility = () => {
+    baseHide();
+    scene.traverse((o) => {
+      if (!o.isMesh || !o.visible) return;
+      const m = o.material;
+      if (!m || m.visible === false || m.colorWrite === false || (m.transparent && (m.opacity < 0.6 || m.depthWrite === false))) o.visible = false;
+    });
+  };
+  composer.addPass(gtao);
+  composer.addPass(new OutputPass());
+  const ctl = new OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true;
+  ctl.maxPolarAngle = Math.PI * 0.49; // 바닥 아래로는 못 내려가게
+  let grid = null, held = null; // 집어 든 물건 (건축 모드)
+  let objectCats = {};           // 스캔 가구 id → 종류 (room.json)
+  let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), toCam = new THREE.Vector3();
+
+  // 화면에서 그리는 층: 바닥 오버레이 → 놓은 제품 → 미리 보기
+  const overlay = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+  overlay.rotation.x = -Math.PI / 2;
+  overlay.position.y = 0.004;
+  overlay.visible = false;
+  overlay.renderOrder = 1;
+  scene.add(overlay);
+  const cabinetGuide=new THREE.Group();scene.add(cabinetGuide);
+  let cabinetGuideKey=null;
+  const waterUtilities=new THREE.Group();scene.add(waterUtilities);
+ const products = new THREE.Group();
+  scene.add(products);
+  const ghost = new THREE.Group();
+  scene.add(ghost);
+
+  // 카메라 쪽 벽은 반투명으로 (돌하우스 컷어웨이)
+  const cutaway = () => {
+    toCam.copy(cam.position).sub(center).setY(0).normalize();
+    for (const w of walls) {
+      w.getWorldPosition(tmp);
+      const front = tmp.sub(center).setY(0).normalize().dot(toCam) > 0.35;
+      const base = w.userData.baseOpacity ?? 1;
+      w.material.opacity = front ? 0.12 * base : base;
+      w.material.transparent = front || base < 1;
+      w.material.depthWrite = !front && base === 1;
+    }
+  };
+  const resize = () => {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    composer.setSize(w, h);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(resize);
+  ro.observe(el);
+  resize();
+  // ---------- 1인칭 둘러보기 ----------
+  // 눈높이 1.6 m에서 WASD로 걷고, 화면을 누르면 마우스로 둘러본다(Esc로 풀림). 벽·가구·제품은 못 지나간다.
+  const plc = new PointerLockControls(cam, renderer.domElement);
+  plc.pointerSpeed = 0.8;
+  let walk = null, lastT = performance.now();
+  const euler = new THREE.Euler(0, 0, 0, "YXZ");
+  const KEYS = { KeyW: "f", ArrowUp: "f", KeyS: "b", ArrowDown: "b", KeyA: "l", ArrowLeft: "l", KeyD: "r", ArrowRight: "r" };
+  const onWalkKey = (e) => {
+    if (!walk || ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const k = KEYS[e.code];
+    if (e.key === "Shift") walk.keys.run = e.type === "keydown";
+    if (!k) return;
+    walk.keys[k] = e.type === "keydown";
+    walkHud.hidden = true; // 걷기 시작하면 안내는 접는다
+    e.preventDefault();
+    e.stopImmediatePropagation(); // 건축 모드 키(WASD 카메라·R 돌리기)와 겹치지 않게
+  };
+  document.addEventListener("keydown", onWalkKey, true);
+  document.addEventListener("keyup", onWalkKey, true);
+  const walkHud = document.createElement("div");
+  walkHud.className = "walk-hud";
+  walkHud.hidden = true;
+  Object.assign(walkHud.style, { position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)",
+    background: "rgba(20,22,26,.72)", color: "#fff", padding: "10px 14px", borderRadius: "10px", font: "13px/1.5 sans-serif",
+    pointerEvents: "none", textAlign: "center", zIndex: 3 });
+  walkHud.innerHTML = "화면을 누르면 마우스로 둘러봐요<br><b>W A S D</b> 걷기 · <b>Shift</b> 빠르게 · <b>Esc</b> 마우스 풀기";
+  const cross = document.createElement("div");
+  cross.hidden = true;
+  Object.assign(cross.style, { position: "absolute", left: "50%", top: "50%", width: "6px", height: "6px", margin: "-3px 0 0 -3px",
+    borderRadius: "50%", background: "rgba(255,255,255,.85)", boxShadow: "0 0 0 1px rgba(0,0,0,.35)", pointerEvents: "none", zIndex: 3 });
+  if (getComputedStyle(el).position === "static") el.style.position = "relative";
+  el.append(walkHud, cross);
+  plc.addEventListener("lock", () => { walkHud.hidden = true; cross.hidden = false; });
+  plc.addEventListener("unlock", () => { if (walk) { walkHud.hidden = false; cross.hidden = true; } walk && (walk.keys = {}); });
+  const walkTick = (dt) => {
+    euler.setFromQuaternion(cam.quaternion);
+    const d = moveVector(euler.y, walk.keys, walk.keys.run ? RUN : WALK, dt);
+    if (d[0] || d[1]) {
+      const p = step([cam.position.x, cam.position.z], d, walk.world);
+      cam.position.set(p[0], EYE_H, p[1]);
+    }
+  };
+  const ceilingMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xf6f6f3, roughness: 0.95 }));
+  ceilingMesh.rotation.x = Math.PI / 2; // 아래를 본다
+  ceilingMesh.receiveShadow = true;
+  ceilingMesh.visible = false;
+  scene.add(ceilingMesh);
+  const solidWalls = () => {
+    for (const w of walls) {
+      const base = w.userData.baseOpacity ?? 1;
+      w.material.opacity = base;
+      w.material.transparent = base < 1;
+      w.material.depthWrite = base === 1;
+    }
+  };
+
+  (function loop() {
+    if (!alive) return;
+    // 느린 PC에서도 걷는 빠르기가 같게 (한 번에 길게 가도 walk.step이 잘게 나눠 벽을 안 뚫는다)
+    const now = performance.now(), dt = Math.min(0.25, (now - lastT) / 1000);
+    lastT = now;
+    if (walk) walkTick(dt);
+    else {
+      ctl.update();
+      cutaway();
+    }
+    animateHeld();
+    composer.render();
+    requestAnimationFrame(loop);
+  })();
+  // ---------- 해 ----------
+  // realSun: null이면 보기 좋은 기본 해(카메라 왼쪽 위). 있으면 {direction:[x,y,z](해 쪽), color, intensity(0~1), up}
+  let realSun = null, shell = null, roomR = 8;
+  const roomC = new THREE.Vector3();
+  const placeSun = () => {
+    const d = realSun ? new THREE.Vector3(...realSun.direction).normalize() : new THREE.Vector3(-0.6, 1.6, 0.8).normalize();
+    sun.position.copy(roomC).addScaledVector(d, roomR * 2);
+    sun.target.position.copy(roomC);
+    sun.target.updateMatrixWorld();
+  };
+  const applySun = () => {
+    if (shell) shell.visible = !!realSun; // 벽·천장 그림자: 실제 해일 때만 (창으로만 볕이 든다)
+    if (!realSun) {
+      sun.color.set(STUDIO.color);
+      sun.intensity = STUDIO.intensity;
+      hemi.intensity = STUDIO.hemi;
+    } else {
+      sun.color.set(realSun.color);
+      // 직사광은 실내 간접광보다 몇 배 밝다: 창으로 든 볕이 바닥에 또렷하게
+      sun.intensity = realSun.up ? 6.0 * realSun.intensity : 0;
+      // 하늘빛: 낮에는 밝고, 해가 낮으면 줄고, 밤에는 아주 어둡게
+      hemi.intensity = realSun.up ? 0.22 + 0.2 * Math.min(1, realSun.intensity * 1.4) : 0.1;
+    }
+    sun.castShadow = sun.intensity > 0;
+    placeSun();
+  };
+
+  // 방 전체가 보이게 카메라를 잡는다 (화면 비율이 세로로 길면 더 멀리)
+  // keep = true면 카메라는 그대로 두고 그림자 범위·격자만 방에 맞춘다 (저장해 둔 시점으로 돌아왔을 때)
+  const frame = (keep = false) => {
+    if (!model) return;
+    const box = new THREE.Box3().setFromObject(model);
+    const c = box.getCenter(new THREE.Vector3());
+    const s = box.getSize(new THREE.Vector3()).length() * Math.max(1, 1.2 / cam.aspect);
+    if (!keep) {
+      cam.position.set(c.x - s * 0.35, c.y + s * 1.05, c.z + s * 0.55);
+      ctl.target.copy(c);
+    }
+    // 그림자 범위를 방에 맞춘다
+    const r = box.getSize(new THREE.Vector3()).length() / 2;
+    roomC.copy(c);
+    roomR = r;
+    placeSun();
+    Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.1, far: r * 4 });
+    sun.shadow.camera.updateProjectionMatrix();
+    // 집어 들었을 때만 보이는 바닥 격자 (0.5 m 칸)
+    const size = box.getSize(new THREE.Vector3());
+    const n = Math.ceil(Math.max(size.x, size.z) / 0.5) + 2;
+    if (grid) scene.remove(grid);
+    grid = new THREE.GridHelper(n * 0.5, n, 0x1c2024, 0x1c2024);
+    grid.material.transparent = true;
+    grid.material.opacity = 0.14;
+    grid.material.depthWrite = false;
+    grid.position.set(Math.round(c.x * 2) / 2, 0.003, Math.round(c.z * 2) / 2);
+    grid.visible = !!held;
+    scene.add(grid);
+  };
+
+  // ---------- 집어 들기 (건축 모드) ----------
+  // 고른 제품·스캔 가구를 살짝 띄워 커서를 따라오게 하고, 다시 누르면 내려놓는다.
+  const LIFT = 0.12;
+  const heldNodes = (item) => {
+    if (item.kind === "placement") return products.children.filter((c) => c.userData.placementId === item.id);
+    const out = [];
+    model?.traverse((o) => {
+      if (o.userData.objectId === item.id) out.push(o);                                    // Blender 가구 모델
+      else if (o.isMesh && o.userData.kind === "object" && o.name === item.id && !o.userData.shared) out.push(o); // 고르기용 상자
+    });
+    return out;
+  };
+  // 평면 yaw → 3D 회전: 제품은 -(yaw - 90°), 스캔 가구는 -yaw (glb.py와 같은 규칙)
+  const rotY = (kind, yaw) => (kind === "placement" ? -(yaw - Math.PI / 2) : -yaw);
+  const placeHeld = () => {
+    if (!held) return;
+    for (const { node, baseY } of held.nodes) {
+      node.position.set(held.xz[0], baseY + held.lift, held.xz[1]);
+      node.rotation.set(0, rotY(held.kind, held.yaw), 0);
+    }
+  };
+  function animateHeld() {
+    if (!held) return;
+    const target = held.dropping ? 0 : LIFT;
+    held.lift += (target - held.lift) * 0.3;
+    placeHeld();
+  }
+
+  const dishwasherStates = new Map();
+ const waterStates=new Map();
+  const productBox = (p, { selected = false, preview = false } = {}) => {
+    const [w, h, d] = p.size_m;
+    const g = new THREE.Group();
+    const vhex = selected ? SELECT_HEX : VERDICT_HEX[p.verdict] ?? VERDICT_HEX.unknown;
+    const tmpl = p.sku && templates.get(p.sku);
+    if (tmpl) {
+      // Blender로 만든 제품 모델 (models/products/<sku>.glb, 바닥 가운데 원점, 정면 +Z)
+      const m = tmpl.clone(true);
+      m.userData.catalogAsset = p.sku;
+      m.traverse((o) => {
+        if (!o.isMesh) return;
+        o.userData.shared = true;
+        o.castShadow = !preview;
+        o.receiveShadow = true;
+        o.userData.placementId = p.placement_id;
+        const isFinish = o.material.name === "finish";
+        if (preview || (isFinish && p.hex)) {
+          o.material = o.material.clone();
+          o.userData.ownMaterial = true;
+          if (isFinish && p.hex) o.material.color.set(p.hex);
+          if (preview) Object.assign(o.material, { transparent: true, opacity: 0.5, depthWrite: false });
+        }
+      });
+      applyDishwasherPose(m,dishwasherStates.get(p.placement_id)||p.dishwasher_state||{});
+ applyWaterPose(m,waterStates.get(p.placement_id)||p.water_state||{});
+      g.add(m);
+    } else {
+      if (p.sku) requestModel(p.sku);
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(p.hex || "#f2f2f0"), roughness: 0.55, metalness: 0.05,
+          transparent: preview, opacity: preview ? 0.55 : 1 }),
+      );
+      body.position.y = h / 2;
+      body.castShadow = !preview;
+      body.userData = { placementId: p.placement_id };
+      // 정면 표시: 앞쪽 아래 굵은 띠
+      const front = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9, 0.025, 0.012), new THREE.MeshBasicMaterial({ color: 0x1c2024 }));
+      front.position.set(0, 0.05, d / 2 + 0.007);
+      g.add(body, front);
+    }
+    // 판정 색 테두리: 상자 모양일 때와 고른 제품·미리 보기일 때만 (모델 위에 늘 그리면 지저분하다)
+    if (!tmpl || selected || preview) {
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.01, h + 0.01, d + 0.01)),
+        new THREE.LineBasicMaterial({ color: vhex }));
+      edges.position.y = h / 2;
+      g.add(edges);
+    }
+    // 바닥 판: 판정 색
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.08, d + 0.08),
+      new THREE.MeshBasicMaterial({ color: vhex, transparent: true, opacity: selected ? 0.55 : 0.35, depthWrite: false }));
+    plate.rotation.x = -Math.PI / 2;
+    plate.position.y = 0.006;
+    plate.userData.verdictPlate = true;
+    g.add(plate);
+    g.position.set(p.center_xz[0], ["WD522MC","WU523ACB","WU923ACB"].includes(p.sku)?(p.water_state?.elevation_mm??850)/1000:0, p.center_xz[1]);
+    g.rotation.y = -((p.yaw_rad ?? Math.PI / 2) - Math.PI / 2);
+    g.userData = { placementId: p.placement_id };
+    return g;
+  };
+  const clear = (grp) => {
+    for (const c of [...grp.children]) {
+      grp.remove(c);
+      c.traverse((o) => {
+        if (!o.userData.shared) o.geometry?.dispose();
+        if (!o.userData.shared || o.userData.ownMaterial) o.material?.dispose?.();
+      });
+    }
+  };
+  // 모델이 늦게 도착하면 마지막 상태로 다시 그린다
+  let last = { list: [], selectedId: null, ghost: null };
+  const requestModel = (sku) => loadModel(sku).then((ok) => {
+    if (!ok || !alive || dragging) return;
+    api.setPlacements(last.list, last.selectedId);
+    api.setGhost(last.ghost);
+  });
+
+  // ---------- 포인터 ----------
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const setNdc = (e) => {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+  };
+  const floorPoint = (e, step = 0.05) => {
+    setNdc(e);
+    const hit = ray.ray.intersectPlane(floor, new THREE.Vector3());
+    if (!hit) return null;
+    const snap = (v) => Math.round(v / step) * step;
+    return [snap(hit.x), snap(hit.z)];
+  };
+  const pick = (e) => {
+    setNdc(e);
+    const targets = [...products.children];
+    if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
+    const hit = ray.intersectObjects(targets, true).find((h) => h.object.visible);
+    if (!hit) return null;
+    let o = hit.object;
+    while (o && !o.userData?.placementId && o.userData?.kind !== "object") o = o.parent;
+    if (!o) return null;
+    if (o.userData.placementId) return { type: "placement", id: o.userData.placementId };
+    return { type: "object", id: o.name };
+  };
+  let down = null, dragging = null;
+  let look = null; // 둘러보기에서 마우스를 못 잠글 때(터치 등) 끌어서 둘러보기
+  const onDown = (e) => {
+    if (walk) {
+      e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
+      walkHud.hidden = true;
+      if (e.pointerType === "mouse" && !plc.isLocked) plc.lock();
+      else if (!plc.isLocked) look = { x: e.clientX, y: e.clientY };
+      return;
+    }
+    if (e.button !== undefined && e.button !== 0) return;
+    if (held) { down = { x: e.clientX, y: e.clientY, hit: null, p: null, held: true }; return; }
+    const hit = pick(e);
+    down = { x: e.clientX, y: e.clientY, hit, p: floorPoint(e) };
+    if (hit?.type === "placement" && handlers.canDrag?.()) {
+      // 제품 위에서 누르면 카메라 회전을 멈추고 끌기
+      ctl.enabled = false;
+      const g = products.children.find((c) => c.userData.placementId === hit.id);
+      dragging = { id: hit.id, start: down.p, orig: g ? [g.position.x, g.position.z] : down.p, group: g, moved: false };
+      renderer.domElement.setPointerCapture?.(e.pointerId);
+    }
+  };
+  const onMove = (e) => {
+    if (walk) {
+      if (look) {
+        euler.setFromQuaternion(cam.quaternion);
+        euler.y -= (e.clientX - look.x) * 0.005;
+        euler.x = Math.max(-1.4, Math.min(1.4, euler.x - (e.clientY - look.y) * 0.005));
+        cam.quaternion.setFromEuler(euler);
+        look = { x: e.clientX, y: e.clientY };
+      }
+      return;
+    }
+    if (held && !held.dropping) {
+      // 들고 있으면 커서를 따라온다: 10 cm 격자, Alt는 1 cm
+      const q = floorPoint(e, e.altKey ? 0.01 : 0.1);
+      if (q) { held.xz = [q[0] + held.grab[0], q[1] + held.grab[1]]; handlers.onHoldMove?.(held, held.xz); }
+      return;
+    }
+    const p = floorPoint(e);
+    if (!p) return;
+    if (dragging && dragging.start) {
+      const c = [dragging.orig[0] + p[0] - dragging.start[0], dragging.orig[1] + p[1] - dragging.start[1]];
+      if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) dragging.moved = true;
+      if (dragging.moved) {
+        dragging.group?.position.set(c[0], 0, c[1]);
+        handlers.onDragMove?.(dragging.id, c);
+      }
+      return;
+    }
+    handlers.onHover?.(p);
+  };
+  const onUp = (e) => {
+    if (walk) { look = null; return; }
+    const d = down;
+    down = null;
+    ctl.enabled = true;
+    if (dragging) {
+      const g = dragging;
+      dragging = null;
+      if (g.moved) { handlers.onDragEnd?.(g.id, [g.group?.position.x ?? 0, g.group?.position.z ?? 0]); return; }
+    }
+    if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > CLICK_PX) return; // 카메라를 돌린 것
+    if (d.held) { handlers.onHoldClick?.(held); return; }
+    handlers.onClick?.({ hit: d.hit, point: floorPoint(e), event: e });
+  };
+  const dom = renderer.domElement;
+  dom.style.touchAction = "none";
+  el.addEventListener("pointerdown", onDown, { capture: true }); // OrbitControls보다 먼저
+  dom.addEventListener("pointermove", onMove);
+  dom.addEventListener("pointerup", onUp);
+  dom.addEventListener("pointerleave", () => handlers.onLeave?.());
+  dom.addEventListener("dragover", (e) => { e.preventDefault(); const p = floorPoint(e); if (p) handlers.onHover?.(p); });
+  dom.addEventListener("drop", (e) => {
+    e.preventDefault();
+    const sku = e.dataTransfer.getData("text/sku");
+    const p = floorPoint(e);
+    if (sku && p) handlers.onDropSku?.(sku, p);
+  });
+
+  const loader = new GLTFLoader();
+  const api = {
+    load(url) {
+      loader.load(url + (url.includes("?") ? "&" : "?") + "v=" + Date.now(), (g) => {
+        if (model) scene.remove(model);
+        if (held?.kind === "object") { held = null; if (grid) grid.visible = false; } // 들고 있던 가구는 새 방으로 바뀜
+        model = g.scene;
+        walls = [];
+        model.traverse((o) => {
+          if (o.isMesh) o.material = o.material.clone();
+          const kind = o.userData?.kind ?? o.parent?.userData?.kind;
+          if (o.isMesh) {
+            o.receiveShadow = true;
+            o.castShadow = kind === "object";
+            o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
+          }
+          if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window")) walls.push(o);
+          if (kind === "product") o.visible = false; // 제품은 화면에서 직접 그린다
+        });
+        shell = shadowShell(model); // dressRoom이 창 크기를 바꾸기 전에 구멍 자리를 잡는다
+        model.add(shell);
+        walls.push(...dressRoom(model));
+        const mine = model;
+        furnish(model, () => alive && model === mine, (id) => objectCats[id]);
+        scene.add(model);
+        new THREE.Box3().setFromObject(model).getCenter(center);
+        if (!framed) { frame(keepCam); framed = true; }
+        applySun();
+      }, undefined, () => toast("3D 파일을 불러오지 못했습니다", true));
+    },
+    /** 놓은 제품을 다시 그린다. 끌고 있는 중이면 건너뛴다. */
+    setCabinetOpening(opening) {
+      const key=JSON.stringify(opening);if(key===cabinetGuideKey)return;cabinetGuideKey=key;clear(cabinetGuide);
+      if(!opening?.width_mm||!opening?.height_mm||!opening?.depth_mm)return;
+      const w=opening.width_mm/1000,h=opening.height_mm/1000,d=opening.depth_mm/1000,a=opening.yaw_rad;
+      const lines=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),new THREE.LineBasicMaterial({color:0x367488,transparent:true,opacity:.7}));
+      lines.position.set(opening.front_center_xz[0]-Math.cos(a)*d/2,h/2,opening.front_center_xz[1]-Math.sin(a)*d/2);lines.rotation.y=Math.PI/2-a;lines.raycast=()=>{};cabinetGuide.add(lines);
+    },
+    setWaterState(id,state) {
+ waterStates.set(id,structuredClone(state));const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.water_state=structuredClone(state);const root=products.children.find(o=>o.userData.placementId===id);if(root)root.position.y=state.elevation_mm/1000;return root?applyWaterPose(root,state):false;
+ },
+ waterDiagnostics(id){const root=products.children.find(o=>o.userData.placementId===id);return root?waterDiagnostics(root):null;},
+ setDishwasherState(id,state) {
+      dishwasherStates.set(id,structuredClone(state));
+      const saved=last.list.find(p=>p.placement_id===id);if(saved)saved.dishwasher_state=structuredClone(state);
+      const root=products.children.find(o=>o.userData.placementId===id);
+      return root?applyDishwasherPose(root,state):false;
+    },
+    dishwasherDiagnostics(id) {
+      const root=products.children.find(o=>o.userData.placementId===id);
+      return root?dishwasherDiagnostics(root):null;
+    },
+    setPlacements(list, selectedId) {
+ for(const p of list)if(p.water_state)waterStates.set(p.placement_id,structuredClone(p.water_state));
+      for(const p of list)if(p.dishwasher_state)dishwasherStates.set(p.placement_id,structuredClone(p.dishwasher_state));
+      last = { ...last, list, selectedId };
+      if (dragging || (held?.kind === "placement" && !held.dropping)) return;
+      clear(products);
+      for (const p of list) if (p.size_m) products.add(productBox(p, { selected: p.placement_id === selectedId }));
+    },
+    /** 미리 보기 상자 (pose-check 결과). null이면 지운다. */
+    setGhost(res) {
+      last = { ...last, ghost: res };
+      clear(ghost);
+      if (res?.size_m) ghost.add(productBox({ center_xz: res.pose.center_xz, yaw_rad: res.pose.yaw_rad, size_m: res.size_m, verdict: res.verdict, hex: res.hex, sku: res.sku }, { preview: true }));
+    },
+    /** 끄는 동안 판정 색만 바꾼다 */
+    setDragVerdict(id, verdict) {
+      const g = products.children.find((c) => c.userData.placementId === id);
+      if (!g) return;
+      const hex = VERDICT_HEX[verdict] ?? VERDICT_HEX.unknown;
+      g.children.forEach((c) => { if (c.isLineSegments || c.userData.verdictPlate) c.material.color.setHex(hex); });
+    },
+    /** 평면 오버레이(SVG, 단위 m)를 바닥 텍스처로 깐다. svg가 비면 끈다. */
+    setOverlay(inner, box) {
+      if (!inner || !box) { overlay.visible = false; return; }
+      const [x0, y0, w, h] = box;
+      const px = 1024, k = px / Math.max(w, h);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(w * k)}" height="${Math.round(h * k)}" viewBox="${x0} ${y0} ${w} ${h}"><style>${OVERLAY_CSS}</style>${inner}</svg>`;
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement("canvas");
+        cv.width = img.width; cv.height = img.height;
+        cv.getContext("2d").drawImage(img, 0, 0);
+        overlay.material.map?.dispose();
+        overlay.material.map = new THREE.CanvasTexture(cv);
+        overlay.material.map.colorSpace = THREE.SRGBColorSpace;
+        overlay.material.needsUpdate = true;
+        overlay.scale.set(w, h, 1);
+        overlay.position.set(x0 + w / 2, 0.004, y0 + h / 2);
+        overlay.visible = true;
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    },
+    /** 바닥 점 [x, z]의 화면 좌표 (E2E 확인용) */
+    toScreen([x, z], y = 0) {
+      const v = new THREE.Vector3(x, y, z).project(cam), r = dom.getBoundingClientRect();
+      return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
+    },
+    /** 집어 들기. item = {kind: "placement"|"object", id, xz, yaw}. grab = 누른 점과 물건 중심의 차이 */
+    hold(item, grabPoint) {
+      api.cancelHold();
+      const nodes = heldNodes(item);
+      if (!nodes.length) return false;
+      held = { ...item, nodes: nodes.map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y })),
+        lift: 0, dropping: false, grab: grabPoint ? [item.xz[0] - grabPoint[0], item.xz[1] - grabPoint[1]] : [0, 0] };
+      if (grid) grid.visible = true;
+      return true;
+    },
+    held: () => held && { kind: held.kind, id: held.id, xz: [...held.xz], yaw: held.yaw },
+    moveHeld(dx, dz) { if (held) { held.xz = [held.xz[0] + dx, held.xz[1] + dz]; handlers.onHoldMove?.(held, held.xz); } },
+    rotateHeld(dyaw) { if (held) { held.yaw += dyaw; handlers.onHoldMove?.(held, held.xz); } },
+    /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
+    dropHold() {
+      if (!held) return null;
+      const out = { kind: held.kind, id: held.id, xz: [...held.xz], yaw: held.yaw };
+      held.dropping = true;
+      const h = held;
+      setTimeout(() => {
+        if (held !== h) return;
+        held = null;
+        if (grid) grid.visible = false;
+        if (h.kind === "placement") api.setPlacements(last.list, last.selectedId); // 내려놓는 동안 미뤄 둔 다시 그리기
+      }, 180);
+      return out;
+    },
+    /** 취소: 원래 자리로 */
+    cancelHold() {
+      if (!held) return;
+      for (const { node, orig, rot } of held.nodes) { node.position.copy(orig); node.rotation.set(0, rot, 0); }
+      held = null;
+      if (grid) grid.visible = false;
+    },
+    /** 들고 있는 물건 바닥 판 색 (판정) */
+    holdVerdict(verdict) {
+      if (held?.kind === "placement") api.setDragVerdict(held.id, verdict);
+    },
+    /** 키보드 카메라: 화면 기준 앞뒤·좌우로 이동, 대상 둘레로 돌기 */
+    panCamera(right, fwd) {
+      const f = new THREE.Vector3().subVectors(ctl.target, cam.position).setY(0).normalize();
+      const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0));
+      const d = r.multiplyScalar(right).add(f.multiplyScalar(fwd));
+      cam.position.add(d);
+      ctl.target.add(d);
+    },
+    orbitCamera(deg) {
+      const v = new THREE.Vector3().subVectors(cam.position, ctl.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), (deg * Math.PI) / 180);
+      cam.position.copy(ctl.target).add(v);
+    },
+    /** 카메라가 보는 방향 기준 바닥 단위 벡터 (방향키로 옮길 때) */
+    screenAxes() {
+      const f = new THREE.Vector3().subVectors(ctl.target, cam.position).setY(0).normalize();
+      return { fwd: [f.x, f.z], right: [-f.z, f.x] };
+    },
+    /** 스캔 가구 종류 (3D 파일에 종류가 없을 때 씀). load 전에 부른다 */
+    setWaterUtilities(site,visible){updateWaterUtilities(waterUtilities,site,visible);},
+ setObjects(objects) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); },
+    /** 화면에 그린 것 세기 (E2E 확인용) */
+    stats() {
+      let furniture = 0;
+      model?.traverse((o) => { if (o.isMesh && o.userData.shared && o.userData.kind === "object") furniture++; });
+      return { furniture, products: products.children.length, roomLoaded: !!model };
+    },
+    /** Actual asset measurements, excluding placement plates and selection helpers. */
+    assetDiagnostics(sku) {
+      const template = templates.get(sku);
+      if (!template) return { loaded: false, sku };
+      const box = new THREE.Box3().setFromObject(template);
+      const size = box.getSize(new THREE.Vector3());
+      let meshes = 0, triangles = 0, normalMappedMeshes = 0;
+      const materials = new Set();
+      template.traverse(o => { if (o.isMesh) { meshes++; triangles += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; for (const m of Array.isArray(o.material) ? o.material : [o.material]) { materials.add(m?.name ?? 'MISSING'); if (m?.normalMap) normalMappedMeshes++; } } });
+      const placements = products.children.flatMap(g => {
+        const asset = g.children.find(c => c.userData.catalogAsset === sku);
+        if (!asset) return [];
+        g.updateMatrixWorld(true);
+        const world = new THREE.Box3().setFromObject(asset);
+        return [{ placement_id: g.userData.placementId, position_m: g.position.toArray(), scale: g.scale.toArray(), front: new THREE.Vector3(0,0,1).applyQuaternion(g.quaternion).toArray(), world_size_m: world.getSize(new THREE.Vector3()).toArray() }];
+      });
+      return { loaded: true, sku, size_m: size.toArray(), min_m: box.min.toArray(), max_m: box.max.toArray(), meshes, triangles, materials: [...materials], normalMappedMeshes, placements };
+    },
+    setRoomVisible(visible) { if (model) model.visible = visible; },
+    reframe(keep = false) { if (!keep) keepCam = false; setTimeout(() => { resize(); if (!walk) frame(keep && keepCam); }, 280); },
+    /** 지금 카메라 자리 (다시 왔을 때 같은 눈높이로 보이게 저장용) */
+    camera() { const c = walk ? walk.saved : { pos: cam.position, target: ctl.target };
+      return { pos: c.pos.toArray().map((v) => +v.toFixed(3)), target: c.target.toArray().map((v) => +v.toFixed(3)) }; },
+    /** 저장해 둔 카메라 자리로. 방을 처음 불러와도 방 전체 보기로 덮지 않는다 */
+    setCamera(c) {
+      const ok = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+      if (!c || !ok(c.pos) || !ok(c.target)) return false;
+      cam.position.fromArray(c.pos); ctl.target.fromArray(c.target); ctl.update();
+      keepCam = true;
+      return true;
+    },
+    /** 1인칭 둘러보기 켜기/끄기. world = walk.buildWorld(room, placements, hidden), null이면 끄기 */
+    setWalk(world) {
+      if (world && !walk) {
+        if (held) api.cancelHold();
+        walk = { world, keys: {}, saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
+        ctl.enabled = false;
+        if (grid) grid.visible = false;
+        solidWalls();
+        const c = shell?.userData.ceiling;
+        if (c) { ceilingMesh.scale.set(c.w, c.d, 1); ceilingMesh.position.set(c.x, c.y, c.z); ceilingMesh.visible = true; }
+        const s = spawnPoint(world);
+        // 가장 멀리 트인 쪽을 보고 선다
+        let bestYaw = 0, best = -1;
+        for (let i = 0; i < 16; i++) {
+          const yaw = (i / 16) * Math.PI * 2;
+          const p = step(s, [-Math.sin(yaw) * 20, -Math.cos(yaw) * 20], world);
+          const dist = Math.hypot(p[0] - s[0], p[1] - s[1]);
+          if (dist > best) { best = dist; bestYaw = yaw; }
+        }
+        cam.fov = 70;
+        cam.updateProjectionMatrix();
+        cam.position.set(s[0], EYE_H, s[1]);
+        cam.quaternion.setFromEuler(new THREE.Euler(-0.08, bestYaw, 0, "YXZ"));
+        walkHud.hidden = false;
+      } else if (world && walk) {
+        walk.world = world; // 제품을 옮기거나 가구를 치웠을 때
+        if (isBlocked([cam.position.x, cam.position.z], world)) {
+          const s = spawnPoint(world);
+          cam.position.set(s[0], EYE_H, s[1]);
+        }
+      } else if (!world && walk) {
+        const sv = walk.saved;
+        walk = null;
+        look = null;
+        if (plc.isLocked) plc.unlock();
+        walkHud.hidden = cross.hidden = true;
+        ceilingMesh.visible = false;
+        cam.fov = sv.fov;
+        cam.updateProjectionMatrix();
+        cam.position.copy(sv.pos);
+        ctl.target.copy(sv.target);
+        cam.lookAt(sv.target);
+        ctl.enabled = true;
+      }
+      return !!walk;
+    },
+    walking() { return !!walk; },
+    /** 지금 선 자리 (E2E 확인용) */
+    walkInfo() {
+      if (!walk) return null;
+      euler.setFromQuaternion(cam.quaternion);
+      return { pos: cam.position.toArray().map((v) => +v.toFixed(3)), yaw: +euler.y.toFixed(3), locked: plc.isLocked,
+        blocked: isBlocked([cam.position.x, cam.position.z], walk.world) };
+    },
+    /** 실제 해로 비춘다 (채광 API의 sun). null이면 기본 해. */
+    setSun(s) { realSun = s && s.direction ? s : null; applySun(); },
+    /** 지금 해 (E2E 확인용) */
+    sunInfo() {
+      return { real: !!realSun, color: "#" + sun.color.getHexString(), intensity: sun.intensity, shell: !!shell?.visible,
+        position: sun.position.toArray().map((v) => +v.toFixed(3)), target: sun.target.position.toArray().map((v) => +v.toFixed(3)) };
+    },
+    /** 접촉 그림자(GTAO) 켜고 끄기. 느린 PC용. mode: true | false | "debug"(AO 버퍼만 보기) */
+    setAO(mode) {
+      gtao.enabled = mode !== false;
+      gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
+      return gtao.enabled;
+    },
+    dispose() { alive = false; ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+  };
+  el.viewer = api;
+  return api;
+}

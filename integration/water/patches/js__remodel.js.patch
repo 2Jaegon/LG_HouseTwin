@@ -1,0 +1,28 @@
+--- a/js/remodel.js
++++ b/js/remodel.js
+@@ -6,6 +6,7 @@
+ import { planView, placedSvg } from "./plan.js";
+ import { cabinetPlan, mountCabinetControls } from "./cabinet-controls.js";
+ import { DISHWASHER_SKUS, mountDishwasherControls } from "./dishwasher-controls.js";
++import { WATER_SKUS, mountWaterControls } from "./water-controls.js";
+ import { wallTable, WALL_HEAD, floorplanBox } from "./pages.js";
+ 
+ export async function customer(pid) {
+@@ -491,7 +492,8 @@
+       box.querySelector("#snap").onclick = () => patch(x.placement_id, { center_xz: x.center_xz, yaw_rad: x.yaw_rad, snap: true });
+       box.querySelector("#del").onclick = guard(async () => { await api(`/api/projects/${pid}/placements/${x.placement_id}`, { method: "DELETE" }); selPl = null; await refresh(true); });
+       box.querySelectorAll("[data-variant]").forEach((b) => (b.onclick = () => { if (b.dataset.variant !== x.sku) patch(x.placement_id, { sku: b.dataset.variant }); }));
+-      if(localMode && DISHWASHER_SKUS.has(x.sku)) {
++      if(localMode && WATER_SKUS.has(x.sku)) inspectorCleanup=mountWaterControls({box,placement:x,pid,viewer,api,put});
++ if(localMode && DISHWASHER_SKUS.has(x.sku)) {
+         const cabinetCleanup=mountCabinetControls({box,project,placement:x,pid,viewer,api,post,put,refresh});
+         const dishwasherCleanup=mountDishwasherControls({box,placement:x,pid,viewer,api,put});
+         inspectorCleanup=()=>{cabinetCleanup();dishwasherCleanup();};
+@@ -800,6 +802,7 @@
+   const refresh = (force = false) => (chain = chain.catch(() => {}).then(() => load(force)));
+   const load = async (force) => {
+     if (drag || drag3d) return;
++ if(!force && document.querySelector(".water-controls[data-busy=\"1\"],.water-controls:focus-within"))return;
+     if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
+     if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
+     const seen = editSeq;

@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "sku": "WU923ACB",
+  "name": "LG 정수기 WU923ACB",
+  "placement": "under_sink",
+  "dual": true,
+  "geometry_group": "WU923ACB",
+  "sales": {
+    "channel": "consumer_purchase",
+    "status": "purchase_ui_and_delivery_dates_observed",
+    "checked_at": "2026-12-04",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+    "order_submitted": false,
+    "subscription_separate": true
+  },
+  "supply": "mains",
+  "storage": "direct_flow",
+  "drainage": "unknown",
+  "manual_verified": false,
+  "dimensions": {
+    "value": [
+      170,
+      420,
+      410
+    ],
+    "unit": "mm",
+    "sku": "WU923ACB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+    "page": null,
+    "section": "스펙 / 제품 크기 WxHxD",
+    "datum": "제품 외형; WD 돌출 포함 범위 미확인",
+    "status": "verified",
+    "checked_at": "2026-12-04"
+  },
+  "faucet": {
+    "value": [
+      48,
+      264,
+      188
+    ],
+    "unit": "mm",
+    "sku": "WU923ACB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+    "page": null,
+    "section": "스펙 / 파우셋 Ø×H×D",
+    "datum": "상판 위 출수부 외형",
+    "status": "verified",
+    "checked_at": "2026-12-04"
+  },
+  "rotation": {
+    "value": 180,
+    "unit": "degree",
+    "sku": "WU923ACB",
+    "installation": "under_sink",
+    "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_25",
+    "page": null,
+    "section": "topic_25",
+    "datum": "maximum total rotation; left/right datum not specified",
+    "status": "verified",
+    "checked_at": "2026-12-04"
+  },
+  "power": {
+    "value": 2820,
+    "unit": "W",
+    "sku": "WU923ACB",
+    "installation": "under_sink",
+    "source_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+    "page": null,
+    "section": "스펙 / 정격입력",
+    "datum": "정격입력",
+    "status": "verified",
+    "checked_at": "2026-12-04"
+  },
+  "finish": {
+    "name": "솔리드 베이지",
+    "hex_approx": "#c8c0ad",
+    "colorimetry_verified": false
+  },
+  "external_components": {
+    "inventory_complete": false,
+    "items": [
+      {
+        "id": "outlet_support",
+        "name": "출수구 지지대",
+        "required": "installation_specific_confirmation",
+        "dimensions_mm": null,
+        "source": {
+          "value": "listed",
+          "unit": "enum",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_20",
+          "page": null,
+          "section": "topic_20",
+          "datum": "accessory item 3",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "geometry_status": "unknown"
+      },
+      {
+        "id": "holder_screw",
+        "name": "홀더·나사",
+        "required": "installation_specific_confirmation",
+        "dimensions_mm": null,
+        "source": {
+          "value": "listed",
+          "unit": "enum",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_20",
+          "page": null,
+          "section": "topic_20",
+          "datum": "accessory item 5",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "geometry_status": "unknown"
+      },
+      {
+        "id": "rubber_packing",
+        "name": "고무패킹",
+        "required": "installation_specific_confirmation",
+        "dimensions_mm": null,
+        "source": {
+          "value": "listed",
+          "unit": "enum",
+          "sku": "WU923ACB",
+          "installation": "under_sink",
+          "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_20",
+          "page": null,
+          "section": "topic_20",
+          "datum": "accessory item 6",
+          "status": "verified",
+          "checked_at": "2026-12-04"
+        },
+        "geometry_status": "unknown"
+      }
+    ],
+    "note": "외장 통을 추정 생성하지 않음; 브라켓/펌프의 정확 SKU 적용·외형 미확인"
+  },
+  "connections": [],
+  "clearances": {},
+  "support_footprint": null,
+  "service_envelope": null,
+  "motion": {
+    "node": "WaterHeadPivot",
+    "axis_web": [
+      0,
+      1,
+      0
+    ],
+    "official_pivot_mm": null,
+    "official_limits_deg": null,
+    "preview_only": true,
+    "preview_range_deg": [
+      0,
+      180
+    ],
+    "preview_zero": "illustrative front; not manufacturer datum",
+    "secondary_node": "WashHeadPivot",
+    "secondary_preview_range_deg": [
+      0,
+      180
+    ],
+    "secondary_evidence": {
+      "value": "manual left/right movement; do not exceed 180 degrees",
+      "unit": "text",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_25",
+      "page": null,
+      "section": "topic_25",
+      "datum": "washing outlet; pivot and dimensions estimated",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    }
+  },
+  "asset": {
+    "file": "water-purifiers/WU923ACB.glb",
+    "units": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "faucet mounting center",
+    "lower_node": "LowerAssembly"
+  },
+  "unknowns": [
+    "배수 요구와 연결점",
+    "급수 경로 길이/수압",
+    "전원선 길이/플러그 공간",
+    "정비 여유",
+    "측후상부 이격",
+    "외장품 구성/치수",
+    "출수구 피벗/끝각/궤적",
+    "상판 재질별 타공 충돌",
+    "설명서 세부 설치도·연결 포트·옵션 치수 미확인"
+  ],
+  "appearance": {
+    "score": null,
+    "status": "unverified",
+    "reason": "사진 다각도 대조 미완료. 90점 초과 미주장"
+  },
+  "manual": {
+    "id": "MFL71729103",
+    "version": "06",
+    "support_url": "https://www.lge.co.kr/support/product-WU923ACB",
+    "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html",
+    "applicability": "WU923A** / WU823AS / WU523A** / WU524A**",
+    "sections_reviewed": [
+      "topic_19",
+      "topic_20",
+      "topic_25",
+      "topic_30",
+      "topic_31",
+      "topic_32"
+    ],
+    "review_complete": false
+  },
+  "installation_facts": {
+    "water_pressure_kpa": {
+      "value": [
+        147,
+        780
+      ],
+      "unit": "kPa",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_31",
+      "page": null,
+      "section": "topic_31",
+      "datum": "cold potable inlet pressure",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    },
+    "supply_type": {
+      "value": "cold_potable_mains",
+      "unit": "enum",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_31",
+      "page": null,
+      "section": "topic_31",
+      "datum": "supply connection; hot line prohibited",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    },
+    "ambient_c": {
+      "value": [
+        5,
+        35
+      ],
+      "unit": "C",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+      "page": null,
+      "section": "topic_30",
+      "datum": "ambient at installed product",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    },
+    "wall_gap_mm": {
+      "value": 10,
+      "unit": "mm",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+      "page": null,
+      "section": "topic_30",
+      "datum": "product surface to wall",
+      "status": "conflicting_datum",
+      "checked_at": "2026-12-04"
+    },
+    "relief_discharge": {
+      "value": "open_to_atmosphere_downward_frostfree",
+      "unit": "enum",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_31",
+      "page": null,
+      "section": "topic_31",
+      "datum": "hot-water safety-valve pipe; sink endpoint not specified",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    },
+    "side_rear_gap_mm": {
+      "value": 100,
+      "unit": "mm",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+      "page": null,
+      "section": "topic_30",
+      "datum": "side/rear surface to obstruction",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    },
+    "power_supply": {
+      "value": {
+        "volts": 220,
+        "dedicated": true,
+        "grounded": true
+      },
+      "unit": "electrical",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_32",
+      "page": null,
+      "section": "topic_32",
+      "datum": "outlet",
+      "status": "verified",
+      "checked_at": "2026-12-04"
+    },
+    "clearance_conflict": {
+      "value": [
+        "wall 10 mm",
+        "side/rear 100 mm"
+      ],
+      "unit": "text",
+      "sku": "WU923ACB",
+      "installation": "under_sink",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html#topic_30",
+      "page": null,
+      "section": "topic_30",
+      "datum": "wall direction unspecified; confirmation needed",
+      "status": "conflict",
+      "checked_at": "2026-12-04"
+    }
+  },
+  "internal_components": [
+    {
+      "id": "filters",
+      "external": false,
+      "note": "Manual accessory figure shows two replacement filters; not modeled as external tanks"
+    }
+  ]
+}

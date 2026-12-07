@@ -1,0 +1,19 @@
+{
+  "models": {
+    "WD522MC": {
+      "file": "water-purifiers/WD522MC.glb",
+      "source": "Fusion -> Blender",
+      "appearance_verified": false
+    },
+    "WU523ACB": {
+      "file": "water-purifiers/WU523ACB.glb",
+      "source": "Fusion -> Blender",
+      "appearance_verified": false
+    },
+    "WU923ACB": {
+      "file": "water-purifiers/WU923ACB.glb",
+      "source": "Fusion -> Blender",
+      "appearance_verified": false
+    }
+  }
+}

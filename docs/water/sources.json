@@ -1,0 +1,116 @@
+[
+  {
+    "sku": "WD522MC",
+    "url": "https://www.lge.co.kr/product/water-purifiers/wd522mc",
+    "checked_at": "2026-12-04",
+    "sections": [
+      "스펙",
+      "구매",
+      "배송"
+    ],
+    "support_url": "https://www.lge.co.kr/support/product-WD522MC",
+    "manual_body_reviewed": "partial",
+    "manual_sections_reviewed": {
+      "id": "MFL05897501",
+      "version": "00",
+      "support_url": "https://www.lge.co.kr/support/product-WD522MC",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL05897501/ko-kr/main.html",
+      "applicability": "WD522M*",
+      "sections_reviewed": [
+        "topic_30",
+        "topic_31"
+      ],
+      "review_complete": false
+    }
+  },
+  {
+    "sku": "WU523ACB",
+    "url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
+    "checked_at": "2026-12-04",
+    "sections": [
+      "스펙",
+      "구매",
+      "배송"
+    ],
+    "support_url": "https://www.lge.co.kr/support/product-WU523ACB",
+    "manual_body_reviewed": "partial",
+    "manual_sections_reviewed": {
+      "id": "MFL71729103",
+      "version": "06",
+      "support_url": "https://www.lge.co.kr/support/product-WU523ACB",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html",
+      "applicability": "WU923A** / WU823AS / WU523A** / WU524A**",
+      "sections_reviewed": [
+        "topic_19",
+        "topic_20",
+        "topic_25",
+        "topic_30",
+        "topic_31",
+        "topic_32"
+      ],
+      "review_complete": false
+    }
+  },
+  {
+    "sku": "WU923ACB",
+    "url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+    "checked_at": "2026-12-04",
+    "sections": [
+      "스펙",
+      "구매",
+      "배송"
+    ],
+    "support_url": "https://www.lge.co.kr/support/product-WU923ACB",
+    "manual_body_reviewed": "partial",
+    "manual_sections_reviewed": {
+      "id": "MFL71729103",
+      "version": "06",
+      "support_url": "https://www.lge.co.kr/support/product-WU923ACB",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html",
+      "applicability": "WU923A** / WU823AS / WU523A** / WU524A**",
+      "sections_reviewed": [
+        "topic_19",
+        "topic_20",
+        "topic_25",
+        "topic_30",
+        "topic_31",
+        "topic_32"
+      ],
+      "review_complete": false
+    }
+  },
+  {
+    "sku": "WU523ACB",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=hjZTkCty6kmRULKanW9nA",
+    "support_date": "2024-07-12",
+    "status": "link_observed_download_timed_out",
+    "manual_sections_reviewed": {
+      "id": "MFL71729103",
+      "version": "06",
+      "support_url": "https://www.lge.co.kr/support/product-WU523ACB",
+      "source_url": "https://gscs-manual.lge.com/CWZ/MFL71729103/ko-kr/main.html",
+      "applicability": "WU923A** / WU823AS / WU523A** / WU524A**",
+      "sections_reviewed": [
+        "topic_19",
+        "topic_20",
+        "topic_25",
+        "topic_30",
+        "topic_31",
+        "topic_32"
+      ],
+      "review_complete": false
+    },
+    "manual_body_reviewed": "partial"
+  },
+  {
+    "sku": "WU923AS",
+    "url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+    "sections": [
+      "빌트인 순서 1~4",
+      "가이드 영상",
+      "설치 비용표"
+    ],
+    "scope": "reference_only",
+    "conflict": "ceramic video prohibition vs table pricing"
+  }
+]

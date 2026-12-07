@@ -1,0 +1,14 @@
+{
+  "rule_tests": 14,
+  "geometry_tests": 6,
+  "installation_review_tests": 12,
+  "service_tests": 17,
+  "threejs_motion_tests": 6,
+  "total": 55,
+  "passed": true,
+  "browser_ui_verified": false,
+  "http_verified": false,
+  "physical_verified": false,
+  "appearance_over_90": false,
+  "production_deployed": false
+}

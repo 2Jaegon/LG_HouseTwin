@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04",
+  "rules_cases_passed": 14,
+  "measured_geometry_cases_passed": 6,
+  "service_cases_passed": 17,
+  "three_motion_cases_passed": 6,
+  "browser_ui_verified": false,
+  "browser_attempts": [
+    "IAB: ERR_CONNECTION_TIMED_OUT",
+    "Microsoft Edge: ERR_CONNECTION_TIMED_OUT"
+  ],
+  "appearance_over_90": false,
+  "physical_installation_verified": false,
+  "production_deployed": false
+}

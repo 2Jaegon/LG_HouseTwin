@@ -1,0 +1,89 @@
+[
+  {
+    "sku": "WD522MC",
+    "blend_reopened": true,
+    "glb_valid": true,
+    "body_cad_xyz_mm": [
+      131.99999928474426,
+      359.000027179718,
+      363.0000054836273
+    ],
+    "appearance_score": null,
+    "files": {
+      "WD522MC.blend": {
+        "bytes": 138107,
+        "sha256": "b8a57e4c940a75713587bb29c599f0db30453e975bfa1b493504074bd38da769"
+      },
+      "WD522MC.f3d": {
+        "bytes": 380817,
+        "sha256": "292229ef26d273618b8f4929464fe707e005d3296d9c56af47b0cdcb790a8d44"
+      },
+      "WD522MC.step": {
+        "bytes": 342479,
+        "sha256": "26cdc9d3943d32d53a38ec0b22b979b57034aef2a408aec7d9f756db0af5331c"
+      },
+      "WD522MC.glb": {
+        "bytes": 91288,
+        "sha256": "2f94d7c98c52b92a7987a69f7b3d3aacd8e4084bf6248f08db4328d2bd4352df"
+      }
+    }
+  },
+  {
+    "sku": "WU523ACB",
+    "blend_reopened": true,
+    "glb_valid": true,
+    "body_cad_xyz_mm": [
+      170.00000178813934,
+      410.0000113248825,
+      420.0000464916229
+    ],
+    "appearance_score": null,
+    "files": {
+      "WU523ACB.blend": {
+        "bytes": 160431,
+        "sha256": "5ae2ab4f1901c6cb47fb5771295a5b86e56bb41ec41243891cbf9f92dadb62f0"
+      },
+      "WU523ACB.f3d": {
+        "bytes": 100382,
+        "sha256": "86b74814c1964b22ddcf52790aa23e5fdc80b93e6f90ed1f46399a711f00f074"
+      },
+      "WU523ACB.step": {
+        "bytes": 31893,
+        "sha256": "17f336869d348944cd60777f84a6bcc768838b0776eac0c57dec66ff84937b5e"
+      },
+      "WU523ACB.glb": {
+        "bytes": 95892,
+        "sha256": "47806499ed0f69e9317a083880f00ba69b5d72b79d712a358da5d624c70bd4cc"
+      }
+    }
+  },
+  {
+    "sku": "WU923ACB",
+    "blend_reopened": true,
+    "glb_valid": true,
+    "body_cad_xyz_mm": [
+      170.00000178813934,
+      410.0000113248825,
+      420.0000464916229
+    ],
+    "appearance_score": null,
+    "files": {
+      "WU923ACB.blend": {
+        "bytes": 179475,
+        "sha256": "2e971a57abe4edba8836ee0ce73c7f6cbb61f11f4f657e9627924981cfa5414a"
+      },
+      "WU923ACB.f3d": {
+        "bytes": 121045,
+        "sha256": "8c1951dd938d92f233b82947bcdd61b3826a1e379ffd3d3dc9f76bc7e26dce9c"
+      },
+      "WU923ACB.step": {
+        "bytes": 48841,
+        "sha256": "69dc272a095ad7818577edca17115bd803520bcb772897fccab381b68084974b"
+      },
+      "WU923ACB.glb": {
+        "bytes": 135484,
+        "sha256": "5fa971366abfd5d37831e416d40659c18d2cc8cd8ac9ac5e5ff6dd52368db6d0"
+      }
+    }
+  }
+]
