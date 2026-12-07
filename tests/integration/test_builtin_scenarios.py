@@ -73,6 +73,7 @@ def test_B_l_shape_ceiling_pantry_to_glass_colour_keeps_counter_and_corner(env):
     lspec = next(x["spec"] for x in r["candidates"] if x["layout"] == "l")
     res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": {**lspec, "pantry": True}})
     assert res.status_code == 200, res.text
+    assert res.json().get("assembly_result", res.json())["ok"], res.text
     # 편집기에서 '천장 2,400 mm가 맞아요'를 누르고 저장 (고객 순서 그대로): 설계안 상부장이 천장까지 다시 맞춰진다
     a0 = asm(c, pid)
     run0 = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["cab_runs"] if x["run_id"] == a0["runs"][0]["run_id"])
