@@ -33,6 +33,12 @@ def test_island_width_tracks_actual_module_sizes():
     assert large["w"]-small["w"] == 300
 
 
+def test_seating_count_expands_storage_modules_instead_of_appliance_sizes():
+    got=engine().island_program("storage",{},seating=6)
+    assert got["w"]>=3600
+    assert all(m["w"]<=900 for m in got["modules"])
+
+
 def test_installation_then_movement_then_aesthetics_is_lexicographic():
     k=engine()
     def rank(status,bad,path,pretty):
