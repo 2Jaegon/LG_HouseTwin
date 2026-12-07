@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "payload_commit": "e1ad8f501849714909ab042bc699fd17b2ea1312",
+  "branch": "jiyeonson",
+  "fresh_independent_repository": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\tmp\\laundry-r6-remote-download-20261207",
+  "empty_lfs_cache_before_pull": true,
+  "payload_files_verified": 137,
+  "git_line_end_normalized_files": [],
+  "new_glbs_verified": 12,
+  "new_skus": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "native_sources_and_qa_hashes_matched": true,
+  "other_appliance_changes": 0,
+  "field_installation_approval": false,
+  "merged": false,
+  "production_deployed": false
+}

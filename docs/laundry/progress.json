@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "revision": "r6-batch01",
   "branch": "laundry/phase1-20261203",
-  "status": "r6_batch01_ready_remote_upload_pending",
+  "status": "r6_batch01_uploaded_verified_remaining_candidates_in_progress",
   "unit_visualization_skus": 5,
   "unique_geometry_groups": 4,
   "r2_appearance_approved_skus": [
@@ -55,7 +55,7 @@
   "base_r2_commit": "1839311",
   "production_deployed": false,
   "merged": false,
-  "pushed": false,
+  "pushed": true,
   "actual_purchase_performed": false,
   "original_app_changed": false,
   "unverified": [
@@ -100,9 +100,9 @@
   "r5_delta_package_receipt": "docs/laundry/stacking-r5/packages.json",
   "unconfirmed_new_stacking_blocked": true,
   "remote_branch": "jiyeonson",
-  "remote_payload_commit": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
-  "remote_download_verified": false,
-  "remote_upload_receipt": "docs/laundry/remote-upload/verification.json",
+  "remote_payload_commit": "e1ad8f501849714909ab042bc699fd17b2ea1312",
+  "remote_download_verified": true,
+  "remote_upload_receipt": "docs/laundry/expansion-60/batch-01/remote-verification.json",
   "expansion_target_max": {
     "washer": 20,
     "dryer": 20,
@@ -157,6 +157,8 @@
   ],
   "r6_progress": "docs/laundry/expansion-60/batch-01/progress.json",
   "r5_remote_payload_commit": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
-  "r6_remote_payload_commit": null,
-  "remote_r6_download_verified": false
+  "r6_remote_payload_commit": "e1ad8f501849714909ab042bc699fd17b2ea1312",
+  "remote_r6_download_verified": true,
+  "remote_verification": "docs/laundry/expansion-60/batch-01/remote-verification.json",
+  "r5_remote_upload_receipt": "docs/laundry/remote-upload/verification.json"
 }

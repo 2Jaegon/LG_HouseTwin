@@ -48,6 +48,11 @@
   "new_physical_installation_approval": false,
   "production_deployed": false,
   "merged": false,
-  "pushed": false,
-  "next": "RD25 family official references and lower-right hatch native draft; remaining SKU appearance/editor gates remain required."
+  "pushed": true,
+  "next": "RD25 family official references and lower-right hatch native draft; remaining SKU appearance/editor gates remain required.",
+  "r6_remote_payload_commit": "e1ad8f501849714909ab042bc699fd17b2ea1312",
+  "remote_r6_download_verified": true,
+  "remote_download_verified": true,
+  "remote_verification": "docs/laundry/expansion-60/batch-01/remote-verification.json",
+  "status": "r6_batch01_uploaded_verified_remaining_candidates_in_progress"
 }
