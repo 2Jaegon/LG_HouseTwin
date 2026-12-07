@@ -78,3 +78,52 @@ def test_below_geometry_accounts_for_raised_dishwasher_and_body_bottom(svc):
     g = svc._cook_geom(room(), p, c)
     assert g["below"]["kind"] == "dishwasher"
     assert g["below"]["gap_mm"] == pytest.approx(-5.0)
+
+
+def test_wall_sink_cabinet_without_planning_role_keeps_drain_failure(svc):
+    p = project()
+    sink = {"placement_id": "wall_sink", "sku": "decor:cab_sink", "cab": {"kind": "sink"},
+            "size_m": [.8, .91, .625], "center_xz": [2, 1], "yaw_rad": 0, "base_m": 0, "wall_id": "w1"}
+    p["scene_state"]["kitchen"]["planning_site"] = {"site_checks": {"sink_drain": {"state": "bad", "origin": "reported"}}}
+    r = svc._kitchen_install_review(room(), p, {}, placements=[sink])
+    assert r["status"] == "blocked"
+    assert any(x["code"] == "sink_drain" and x["status"] == "blocked" for x in r["checks"])
+    assert any(x["code"] == "water_loc" for x in r["checks"])
+
+
+def test_confirmed_kitchen_ceiling_is_shared_with_hood_review_and_geometry(svc):
+    p, c = project(), cook()
+    p["scene_state"]["kitchen"]["ceiling_mm"] = 2800
+    r = svc._kitchen_install_review(room(measured=True), p, {}, placements=[c])
+    height = next(x for x in r["checks"] if x["code"] == "ceiling_height")
+    assert height["used_mm"] == 2800 and height["origin"] == "reported"
+    h = svc._hood_candidate(room(measured=True), p, c)
+    assert h["base_m"] + h["size_m"][1] == pytest.approx(2.8)
+
+
+def test_confirmed_input_can_supply_ceiling_without_scan_and_null_still_records_scan(svc):
+    p = project(); p["scene_state"]["kitchen"]["ceiling_mm"] = 2800
+    assert svc._ceiling_at(Room(walls=[]), (2, 2), p) == 2.8
+    p["scene_state"]["kitchen"]["ceiling_mm"] = None
+    info = svc._ceiling_info(room(), (2, 2), p)
+    assert info["height_m"] == 2.4 and info["origin"] == "scan"
+
+
+def test_appliance_host_does_not_create_a_second_unknown_cooktop(svc):
+    p, c = project(), cook()
+    host = {"placement_id": "is1", "sku": "decor:cab_cooktop_base", "cab": {"kind": "cooktop_base"},
+            "planning_role": "cooktop", "size_m": [.8, .91, .625], "center_xz": [2, 2], "yaw_rad": 0,
+            "island": True, "base_m": 0}
+    r = svc._kitchen_install_review(room(), p, {}, placements=[host, c])
+    assert not any(x["code"] == "no_rules" and x["sku"].startswith("decor:") for x in r["checks"])
+    assert {x["placement_id"] for x in r["checks"] if x["code"] == "cooktop_power"} == {"c1"}
+
+
+def test_relinked_wall_cooktop_does_not_inherit_old_island_hood_failure(svc):
+    p, c = project(), cook(in_cab="wall_cab", island=True)
+    host = {"placement_id": "wall_cab", "sku": "decor:cab_cooktop_base", "cab": {"kind": "cooktop_base"},
+            "size_m": [.8, .91, .625], "center_xz": [2, 2], "yaw_rad": 0, "wall_id": "w1", "base_m": 0}
+    p["scene_state"]["kitchen"]["planning_site"] = {"site_checks": {"hood_support": {"state": "bad", "origin": "reported"}}}
+    r = svc._kitchen_install_review(room(), p, {}, placements=[host, c])
+    assert not any(x["code"] == "hood_model" for x in r["checks"])
+    assert r["status"] != "blocked"
