@@ -147,8 +147,12 @@ def test_area_on_second_wall_segment_stays_inside_after_refit(env, monkeypatch):
     if kept:
         assert all(item["reason"] and item.get("issues") for item in kept)
         old_ids = {p["placement_id"] for p in before["placements"] if ((p.get("cab") or {}).get("run") or {}).get("id") == kept[0]["run_id"]}
-        assert [p for p in refit["scene_state"]["placements"] if p["placement_id"] in old_ids or p.get("in_cab") in old_ids] == [
-            p for p in before["placements"] if p["placement_id"] in old_ids or p.get("in_cab") in old_ids]
+        def geometry(p):
+            # 다른 벽을 다시 놓으면 동적 설치 판정은 갱신된다. 유지한 벽의 모델·몸체·위치·마감은 그대로다.
+            return {**{k:p.get(k) for k in ("placement_id","sku","center_xz","yaw_rad","size_m","base_m","in_cab")},
+                    "cab":{k:(p.get("cab") or {}).get(k) for k in ("kind","mode","outer_mm","parts","finish","base_mm","preset")}}
+        assert [geometry(p) for p in refit["scene_state"]["placements"] if p["placement_id"] in old_ids or p.get("in_cab") in old_ids] == [
+            geometry(p) for p in before["placements"] if p["placement_id"] in old_ids or p.get("in_cab") in old_ids]
     else:
         for placement in refit["scene_state"]["placements"]:
             if designed(placement):
@@ -251,6 +255,11 @@ def test_refit_updates_only_selected_zone_ceiling_polygon_and_keeps_other_furnit
     assert out["scene_state"]["kitchen_assembly"]["zone_polygon_m"] == latest
     assert [p for p in out["scene_state"]["placements"] if p["placement_id"] in {x["placement_id"] for x in other}] == other
     assert svc.get_project(pid)["scene_state"] == before
+    saved = c.post(f"/api/projects/{pid}/assembly/refit/apply")
+    assert saved.status_code == 200,saved.text
+    assert saved.json()["scene_state"]["kitchen_assembly"]["zone_polygon_m"] == latest
+    assert svc.get_project(pid)["scene_state"]["kitchen_assembly"]["zone_polygon_m"] == latest
+    assert Counter(p["sku"] for p in saved.json()["scene_state"]["placements"] if not p.get("cab") and p["sku"] in (FRIDGE,DW,COOK)) == Counter([FRIDGE,DW,COOK])
 
 
 def test_refit_revalidates_current_installation_conditions_without_changing_selected_models(env,monkeypatch):

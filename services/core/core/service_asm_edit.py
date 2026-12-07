@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import copy
+from collections import Counter
 
 from recommender.assembly import doors_for, rule
 from recommender.cabinet import KINDS
@@ -62,21 +63,35 @@ class AsmEditMixin:
         asm = self._asm(p)
         if not asm or not asm.get("runs"):
             raise self._invalid("저장된 설계안이 없어요")
+        zone_id = asm.get("zone_id") or next(((r.get("fill_spec") or {}).get("zone_id") for r in asm["runs"]
+                                              if (r.get("fill_spec") or {}).get("zone_id")), None)
+        selected = self._selected_kitchen_zone(p, zone_id) if zone_id else None
+        if selected and any((r.get("fill_spec") or {}).get("zone_id") not in (None,zone_id) for r in asm["runs"]):
+            raise self._invalid("설계안의 주방 영역이 서로 달라요. 사용할 한 영역으로 배치안을 다시 생성해 주세요")
         changed, kept = [], []
         for old in copy.deepcopy(asm["runs"]):
             keep = {"wall_id": old["wall_id"], "run_id": old["run_id"]}
             if any(c.get("locked") for c in old["cabinets"]):
                 kept.append({**keep, "reason": "고정한 장이 있어 그대로 뒀어요"})
                 continue
-            out = self._asm_fill(room, p, old["wall_id"], old.get("apps"), old.get("tall_side"), commit, old.get("fill_spec"))
+            trial = copy.deepcopy(p)
+            out = self._asm_fill(room, trial, old["wall_id"], old.get("apps"), old.get("tall_side"), commit, old.get("fill_spec"))
             if not out["ok"]:
-                why = [i["label"] for i in out["plan"].get("issues", []) if i.get("label")]
-                kept.append({**keep, "reason": ", ".join(why) or "지금 규칙으로 다시 채울 수 없어요"})
+                issues = out["plan"].get("issues", [])
+            else:
+                issues = self._refit_issues(room,p,trial,old,selected,out)
+            if not out["ok"] or issues:
+                why = [i["label"] for i in issues if i.get("label")]
+                kept.append({**keep, "reason": ", ".join(why) or "지금 규칙으로 다시 채울 수 없어요", "issues":copy.deepcopy(issues)})
                 continue
+            p = trial  # 검증을 통과한 사본만 다음 벽과 저장 결과에 반영한다.
             new = next(r for r in self._asm(p)["runs"] if r["wall_id"] == old["wall_id"])
             what = self._refit_notes(old, new)
             if what:
                 changed.append({"wall_id": old["wall_id"], "what": what})
+        if selected:
+            self._asm(p)["zone_id"] = selected["zone_id"]
+            self._asm(p)["zone_polygon_m"] = copy.deepcopy(selected["polygon_m"])
         res = {"ok": True, "preview": not commit, "changed": changed, "kept": kept}
         if not commit:
             return {**res, "scene_state": p["scene_state"]}
@@ -84,6 +99,30 @@ class AsmEditMixin:
         p0["scene_state"] = p["scene_state"]
         self._save_project(p0)
         return {**self._rebuild(pid), **res}
+
+    def _refit_issues(self, room, before: dict, after: dict, old: dict, selected: dict | None, out: dict) -> list[dict]:
+        """다시 채운 벽과 그 설계의 아일랜드만 현재 영역·설비로 판정한다. 다른 영역의 가구는 소유 대상이 아니다."""
+        spec = {"zone_id":selected["zone_id"] if selected else None,"walls":[{"wall_id":old["wall_id"]}]}
+        def owned_in(project):
+            island = (self._asm(project) or {}).get("island") or {}
+            ids = {i for i in island.get("placement_ids") or [island.get("placement_id")] if i}
+            ids.update(x["placement_id"] for x in project["scene_state"]["placements"]
+                       if ((x.get("cab") or {}).get("run") or {}).get("id") == old["run_id"])
+            return [x for x in project["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
+        owned = owned_in(after)
+        issues = [i for i in out.get("run",{}).get("issues",[]) if i.get("level") == "no"]
+        if selected:
+            from .kitchen_area import foot_inside
+            if any(not foot_inside(x,[selected["polygon_m"]],required_front_m=(.6 if (x.get("base_m") or 0)<1.4 and not x.get("in_cab") else 0))
+                   for x in owned if x.get("size_m") and x.get("center_xz")):
+                issues.append({"code":"out_of_area","level":"no","label":"지금 주방 영역 안에 장·가전 본체와 필수 앞 사용 공간을 모두 확보할 수 없어요"})
+        was = Counter(x["sku"] for x in owned_in(before) if not x.get("cab"))
+        now = Counter(x["sku"] for x in owned if not x.get("cab"))
+        if was != now:
+            issues.append({"code":"selection_mismatch","level":"no","label":"선택한 가전 모델과 수량을 유지할 수 없어 기존 배치를 그대로 뒀어요"})
+        review = self._kitchen_install_review(room,after,spec,placements=owned)
+        issues += [{"code":"installation_blocked","level":"no","label":reason} for reason in review["blocked_reasons"]]
+        return issues
 
     @staticmethod
     def _refit_notes(old: dict, new: dict) -> list[str]:
