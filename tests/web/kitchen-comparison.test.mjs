@@ -33,7 +33,7 @@ test('식기세척기 문을 연 경로는 서버의 통행 가능·확인 필�
     const html=render({assessment:{installation:{status:'check',checks:[]},movement:{entrance_status:'known',operating_status:state,operation_routes:state==='not_applicable'?[]:[route],entry_routes:[],work_routes:[],checks:state==='check'?['문 열림 치수 확인 필요']:[],assumptions:['문 열림 공간과 통행 공간은 별도 계산']}}});
     assert.ok(html.includes(`문 열림 상태: ${label}`),state);
     if(state!=='not_applicable'){
-      assert.match(html,/식기세척기 문을 연 상태의 경로/);assert.match(html,/싱크 → 식기세척기/);assert.match(html,/LG 식기세척기 설치 자료/);assert.doesNotMatch(html,/sink|dishwasher/);
+      assert.match(html,/식기세척기 문을 연 상태의 경로/);assert.match(html,/싱크 → 식기세척기/);assert.match(html,/LG 식기세척기 설치 자료/);assert.doesNotMatch(html.replace(/<[^>]*>/g,''),/sink|dishwasher/);
     }
     if(state==='pass'){assert.match(html,/1.8 m/);assert.match(html,/950 mm/);}
     if(state==='check'){assert.match(html,/문 열림 치수 확인 필요/);assert.doesNotMatch(html,/문 열림 상태: 통행 가능/);}

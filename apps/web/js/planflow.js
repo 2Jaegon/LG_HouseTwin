@@ -115,7 +115,31 @@ function hasAllSelected(fs, c) {
 const checkText = x => typeof x === "string" ? x : [...new Set([x?.label, x?.reason || x?.why || x?.message].filter(Boolean))].join(": ") || "확인 필요";
 const metric = (value, unit = "") => Number.isFinite(value) ? `${value.toLocaleString("ko-KR", {maximumFractionDigits:2})}${unit}` : "확인 필요";
 const alignment = value => value === true ? "정렬됨" : value === false ? "어긋남" : "미확인";
-const routeName = value => String(value ?? "작업 지점").replace(/\b(fridge|sink|prep|cooktop)\b/g, k=>({fridge:"냉장고",sink:"싱크",prep:"손질대",cooktop:"인덕션"}[k]));
+const routeName = value => String(value ?? "작업 지점").replace(/\b(fridge|sink|prep|cooktop|dishwasher)\b/g, k=>({fridge:"냉장고",sink:"싱크",prep:"손질대",cooktop:"인덕션",dishwasher:"식기세척기"}[k]));
+const asList = value => Array.isArray(value) ? value : [];
+function sourceLink(source) {
+  const raw = typeof source === "string" ? source : source?.url || source?.source_url;
+  const label = typeof source === "string" ? source : source?.label || source?.title || raw || "출처 확인 필요";
+  try {
+    const url = new URL(raw);
+    if (["https:","http:"].includes(url.protocol)) return `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+  } catch { /* 주소가 없는 출처도 이름은 보존한다. */ }
+  return esc(label);
+}
+function furnitureHtml(furniture) {
+  if (!asList(furniture).length) return "";
+  return `<div class="pfl-furniture"><p><b>실제 가구 구성</b></p><ul class="pfl-apps">${furniture.map(item=>`<li>${esc(item.label || "가구")} ${Number.isInteger(item.count) && item.count >= 0 ? `${item.count.toLocaleString("ko-KR")}개` : "수량 확인 필요"}</li>`).join("")}</ul></div>`;
+}
+function compositionHtml(composition) {
+  const reports = asList(composition);
+  if (!reports.length) return "";
+  const choices = {lower:{mixed:"서랍·여닫이 혼합",drawers:"서랍 중심 하부장",doors:"여닫이 하부장"},upper:{closed:"닫힌 상부장",glass_mixed:"유리·닫힌 상부장 혼합",open:"오픈 선반",none:"상부장 없음"},pantry:{prefer:"여유가 있으면 인출식 팬트리",off:"팬트리 추가 없음"}};
+  const requested = [...new Set(reports.flatMap(r=>Object.entries(choices).map(([key,labels])=>labels[r.requested?.[key]]).filter(Boolean)))];
+  const reasons = key => [...new Set(reports.flatMap(r=>asList(r[key]).map(checkText)))];
+  const group = (label,items) => !items.length ? "" : `<p><b>${label}</b></p><ul class="pfl-checks">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const sources = [...new Map(reports.flatMap(r=>asList(r.sources)).map(s=>[typeof s === "string" ? s : s?.url || s?.label || JSON.stringify(s),s])).values()];
+  return `<details class="pfl-assessment pfl-composition"><summary>가구 구성 반영·디자인 참고</summary>${group("요청한 가구 구성",requested)}${group("반영한 구성",reasons("applied"))}${group("생략한 구성과 이유",reasons("skipped"))}${sources.length ? `<p><b>디자인 참고 자료</b></p><p class="hint-sm">가구 구성의 참고 자료예요. 제조사 설치 기준과 별도로 봐 주세요.</p><ul class="pfl-checks">${sources.map(s=>`<li>${sourceLink(s)}</li>`).join("")}</ul>` : ""}</details>`;
+}
 function installationHtml(install) {
   if (!install) return "";
   const blocked = install.status === "blocked", checks = install.checks || [];
@@ -131,8 +155,10 @@ function assessmentHtml(assessment) {
   if (!assessment) return "";
   const movement = assessment.movement, aesthetics = assessment.aesthetics;
   const checks = items => (items || []).length ? `<ul class="pfl-checks">${items.map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : "";
-  const routes = (items, title) => !items?.length ? "" : `<p><b>${title}</b></p><ul class="pfl-routes">${items.map(r=>`<li><b>${esc(routeName(r.label))}</b><span${r.reachable === false ? ' class="pfl-un"' : ""}>${r.reachable === true ? "연결됨" : r.reachable === false ? "연결되지 않음" : "경로 확인 필요"} · ${Number.isFinite(r.length_m) ? metric(r.length_m," m") : "거리 확인 필요"} · ${Number.isFinite(r.min_width_m) ? `최소 통로 폭 ${metric(Math.round(r.min_width_m*1000)," mm")}` : "통로 폭 확인 필요"}</span></li>`).join("")}</ul>`;
-  const moveHtml = !movement ? "" : `<details class="pfl-assessment"><summary>동선·사용 편의</summary><p>${movement.entrance_status === "known" ? "출입구 위치 확인" : "출입구 확인 필요"}${Number.isFinite(movement.unreachable) ? ` · 연결되지 않은 경로 ${movement.unreachable}개` : ""}${Number.isFinite(movement.narrow_count) ? ` · 좁은 경로 ${movement.narrow_count}개` : ""}</p>${Number.isFinite(movement.length_m) ? `<p>계산한 경로 길이 합계 ${metric(movement.length_m," m")}</p>` : ""}${routes(movement.entry_routes,"출입구에서 작업 지점까지")}${routes(movement.work_routes,"세척·손질·조리 작업 경로")}${checks(movement.checks)}</details>`;
+  const routes = (items, title) => !items?.length ? "" : `<p><b>${title}</b></p><ul class="pfl-routes">${items.map(r=>`<li><b>${esc(routeName(r.label))}</b><span${r.reachable === false ? ' class="pfl-un"' : ""}>${r.reachable === true ? "연결됨" : r.reachable === false ? "연결되지 않음" : "경로 확인 필요"} · ${Number.isFinite(r.length_m) ? metric(r.length_m," m") : "거리 확인 필요"} · ${Number.isFinite(r.min_width_m) ? `최소 통로 폭 ${metric(Math.round(r.min_width_m*1000)," mm")}` : "통로 폭 확인 필요"}</span>${r.mode === "door_open" && r.source ? `<small>문 열림 치수 출처: ${sourceLink(r.source)}</small>` : ""}</li>`).join("")}</ul>`;
+  const operationLabels = {pass:"통행 가능",check:"확인 필요",blocked:"통행 불가",not_applicable:"해당 없음"};
+  const operation = !movement?.operating_status && !movement?.operation_routes?.length ? "" : `<p><span class="kit-tag ${movement.operating_status === "pass" ? "ok" : movement.operating_status === "blocked" ? "no" : "check"}">문 열림 상태: ${operationLabels[movement.operating_status] || "확인 필요"}</span></p>${routes(movement.operation_routes,"식기세척기 문을 연 상태의 경로")}`;
+  const moveHtml = !movement ? "" : `<details class="pfl-assessment"><summary>동선·사용 편의</summary><p>${movement.entrance_status === "known" ? "출입구 위치 확인" : "출입구 확인 필요"}${Number.isFinite(movement.unreachable) ? ` · 연결되지 않은 경로 ${movement.unreachable}개` : ""}${Number.isFinite(movement.narrow_count) ? ` · 좁은 경로 ${movement.narrow_count}개` : ""}</p>${Number.isFinite(movement.length_m) ? `<p>계산한 경로 길이 합계 ${metric(movement.length_m," m")}</p>` : ""}${routes(movement.entry_routes,"출입구에서 작업 지점까지")}${routes(movement.work_routes,"세척·손질·조리 작업 경로")}${operation}${checks(movement.checks)}${movement.assumptions?.length ? `<p><b>동선 계산 기준</b></p>${checks(movement.assumptions)}` : ""}</details>`;
   const aestheticHtml = !aesthetics ? "" : `<details class="pfl-assessment"><summary>미관 비교</summary><p>미관 점수 ${metric(aesthetics.score)} · 장 앞선: ${alignment(aesthetics.front_alignment)} · 장 높이: ${alignment(aesthetics.height_alignment)}</p><p>${aesthetics.materials_known === true ? "재질·마감 정보 확인됨" : "재질·마감 확인 필요"}</p><p class="hint-sm">수치는 비교용이에요. 설치·동선 조건이 같은 안끼리 미관을 비교해요.</p>${checks(aesthetics.checks)}</details>`;
   return moveHtml + aestheticHtml;
 }
@@ -147,9 +173,11 @@ function cardHtml(c, fs, h, partial) {
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
   return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header><b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
+    ${furnitureHtml(c.furniture)}
     ${installationHtml(install)}
     ${c.assessment?.construction_review?.length ? `<p class="pfl-note">공사 검토: ${esc(c.assessment.construction_review.map(checkText).join(" · "))}</p>` : c.assessment?.construction_review === true ? '<p class="pfl-note">공사 검토가 필요해요</p>' : ""}
     ${assessmentHtml(c.assessment)}
+    ${compositionHtml(c.composition)}
     <ul class="pfl-apps">${appsList(c.apps).map((s) => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ul>
     ${c.unplaced.length ? `<ul class="pfl-un">${c.unplaced.map((u) => `<li><b>${esc(h.nameOf(u.sku))}</b> 빠짐 <small>${esc(u.why)}</small></li>`).join("")}</ul>` : ""}
     ${c.replaces.map((r) => `<p class="pfl-rep">${esc(r.label)}</p>`).join("")}
