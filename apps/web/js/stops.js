@@ -7,6 +7,7 @@ import { smoothPath } from "./walker.js";
 const MAX_STOPS = 8;
 const BODY = RADIUS + 0.1;        // 서는 자리 둘레에 두는 빈 거리 (m)
 const DOOR_IN = 0.9;              // 문에서 안으로 들어와 서는 거리
+const ENTRY_NEAR = 3.0;           // 도면 '현관' 글자에서 이 안에 있는 바깥 문이 현관문
 const WINDOW_INS = [1.8, 1.2]; // 창에서 떨어져 서는 거리 (창틀이 다 보이게 넉넉한 곳부터)
 const VIEW_GAPS = [2.2, 1.6, 1.2, 0.9, 0.6]; // 가구·가전을 볼 때 떨어져 서는 거리: 넉넉한 곳부터
 const APART = 0.8;                // 들를 곳끼리 이보다 가까우면 하나만 남긴다
@@ -55,8 +56,10 @@ function openingPose(op, room, world) {
   const u = [dx / L, dy / L], at = (op.offset_m || 0) + (op.width_m || 0) / 2;
   const c = [w.start[0] + u[0] * at, w.start[1] + u[1] * at];
   const n = [-u[1], u[0]], probe = (s) => [c[0] + n[0] * s, c[1] + n[1] * s];
-  const inward = !isBlocked(probe(0.5), world, 0.05) ? 1 : !isBlocked(probe(-0.5), world, 0.05) ? -1 : 0;
-  return inward ? { c, n: [n[0] * inward, n[1] * inward] } : null;
+  const free = [0.5, -0.5].map((s) => !isBlocked(probe(s), world, 0.05));
+  const inward = free[0] ? 1 : free[1] ? -1 : 0;
+  // outer: 한쪽만 설 수 있다 = 반대쪽은 집 밖 (현관문·바깥 창). 양쪽 다 설 수 있으면 방과 방 사이
+  return inward ? { c, n: [n[0] * inward, n[1] * inward], outer: free[0] !== free[1] } : null;
 }
 
 /** 상자(가운데 c, 반지름쯤 half)를 보기 좋은 자리. 넉넉히 떨어진 곳부터 찾고, front가 있으면 정면에 가까운 쪽,
@@ -96,7 +99,12 @@ export function tourStops(room, placements, hidden, world, names = {}) {
   // 중요한 것부터: 현관, 놓은 가전, 창, 큰 가구. 여덟 곳이 차면 그만 넣는다
   const ops = room.openings || [];
   const widest = (type) => ops.filter((o) => o.type === type).sort((a, b) => (b.width_m || 0) - (a.width_m || 0))[0];
-  const door = widest("door") && openingPose(widest("door"), room, world);
+  // 현관: 도면에 '현관'이 적혀 있으면 그 글자에서 가장 가까운 집 밖으로 난 문 (방 사이 양개문이 더 넓어도 현관이 아니다).
+  // 이름이 없는 스캔은 어느 문이 현관인지 몰라 가장 넓은 문
+  const entryAt = (room.labels || []).find((l) => (l.text || "").includes("현관"))?.at;
+  const outer = entryAt ? ops.filter((o) => o.type === "door").map((o) => openingPose(o, room, world))
+    .filter((d) => d?.outer && dist(d.c, entryAt) <= ENTRY_NEAR).sort((a, b) => dist(a.c, entryAt) - dist(b.c, entryAt))[0] : null;
+  const door = outer || (widest("door") && openingPose(widest("door"), room, world));
   if (door) add("door", "현관", nearFree([door.c[0] + door.n[0] * DOOR_IN, door.c[1] + door.n[1] * DOOR_IN], world), lookYaw([0, 0], door.n));
   for (const p of placements || []) {
     const name = names.placement?.(p);

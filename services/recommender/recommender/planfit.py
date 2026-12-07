@@ -252,7 +252,7 @@ def fit_openings(walls, openings, plan_walls, plan_openings, place, add_missing:
 LOW_WALL_GAP_M = 0.3  # 도면 천장보다 이만큼 넘게 낮은 벽은 난간·허리벽 (walk.js ceilingHeight와 같은 기준)
 HOST_M = 0.3   # 스캔 벽·문·창이 도면 벽 면에서 이 안이면 그 도면 벽 위의 것
 FAR_HOST_M = 2.5   # 실제 방이 도면보다 짧을 때, 스캔 창을 이 안쪽의 도면 바깥벽으로 옮겨 단다
-SILL_OPEN_M = 0.15  # 창턱이 이보다 높으면 드나들 수 없는 창
+SILL_OPEN_M = 0.15  # 창턱이 이보다 높으면 드나들 수 없는 창 (그 밑은 바닥까지 내려오는 유리문)
 DOOR_ON_WINDOW = 0.5  # 스캔 문이 도면 창과 좁은 쪽 폭의 이만큼 겹치면 같은 자리
 
 
@@ -329,7 +329,7 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·허리벽으로 본 낮은 벽은 그 높이 그대로.
     - 문·창: 도면 것. 같은 자리에 같은 종류 스캔 문·창이 있으면 그 id와 높이·창턱을 이어받는다(숨긴 문·창 기억이 이어진다).
       문 열림(경첩·열리는 쪽)은 도면 것을 쓴다. 도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
-      스캔 문이 도면의 창턱 있는 창과 같은 자리면 그 창은 스캔 문이 된다. 가까운 도면 벽이 없는 스캔 창은 방 바깥쪽 도면 벽에 단다.
+      스캔 문이 도면 창과 같은 자리면 가장 많이 겹친 창 하나가 스캔 문이 된다 (창턱 있는 창은 도면 자리·폭, 바닥까지 내려오는 유리문은 스캔 자리·폭). 가까운 도면 벽이 없는 스캔 창은 방 바깥쪽 도면 벽에 단다.
       도면에 없는 스캔 창은 집 밖을 보는 도면 벽(outside_walls: 바깥벽·발코니에 닿은 벽의 도면 id)에만 단다. 그런 벽이 없으면 달지 않는다.
       스캔 문·트인 곳은 안쪽 벽도 연다. outside_walls를 안 주면 가리지 않는다.
     - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
@@ -422,13 +422,16 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         width = min(so.width_m, L)
         offset = round(min(max(t - width / 2, 0.0), L - width), 4)
         mid_s = offset + width / 2
-        # 스캔에서는 드나드는 문인데 도면은 창턱 있는 창으로 본 자리: 자리·폭은 도면, 문·높이는 스캔 (뚫린 곳은 막지 않는다)
+        # 스캔에서는 드나드는 문인데 도면은 창으로 본 자리: 가장 많이 겹친 도면 창 하나를 스캔 문이 대신한다 (뚫린 곳은 막지 않는다)
         if so.type == "door":
-            sill = [o for o in openings if o.wall_id == host.wall_id and o.type == "window" and o.sill_m > SILL_OPEN_M
-                    and min(o.offset_m + o.width_m, offset + width) - max(o.offset_m, offset) >= DOOR_ON_WINDOW * min(o.width_m, width)]
-            if sill:
-                pw = min(sill, key=lambda o: abs(o.offset_m + o.width_m / 2 - mid_s))
-                openings[openings.index(pw)] = so.model_copy(update={"wall_id": host.wall_id, "offset_m": pw.offset_m, "width_m": pw.width_m})
+            lap = lambda o: min(o.offset_m + o.width_m, offset + width) - max(o.offset_m, offset)
+            over = [o for o in openings if o.wall_id == host.wall_id and o.type == "window" and o.opening_id in added
+                    and lap(o) >= DOOR_ON_WINDOW * min(o.width_m, width)]
+            if over:
+                pw = max(over, key=lap)
+                # 창턱 있는 창: 자리·폭은 도면, 문·높이는 스캔. 바닥까지 내려오는 큰 창(유리문): 스캔 문이 제 자리·제 폭으로
+                at = {"offset_m": pw.offset_m, "width_m": pw.width_m} if pw.sill_m > SILL_OPEN_M else                      {"offset_m": offset, "width_m": round(width, 4)}
+                openings[openings.index(pw)] = so.model_copy(update={"wall_id": host.wall_id, **at})
                 added = [oid for oid in added if oid != pw.opening_id]
                 kept.append(so.opening_id)
                 continue

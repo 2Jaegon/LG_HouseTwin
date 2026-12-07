@@ -7,6 +7,7 @@
 
 주방 상판도 찾는다: 벽에 붙은 깊이 0.4~0.8 m, 길이 1.2 m 넘는 띠를 중간 밝기 색으로 고르게 칠하고 방 쪽에 테두리 선을 그은 것.
 그 안의 테두리·가스레인지·개수대 선은 벽이 아니다 (drop_counter_lines).
+상판 안의 흰 네모는 개수대, 화구 동그라미가 든 칸은 가스레인지다 (counter_parts). 3D에서 싱크대·쿡탑으로 놓는다.
 상판 끝에서 뻗어 나가 바닥 한가운데서 끝나는 막대는 아일랜드 상판이다 (counter_runs, 3D에서 허리 높이).
 좌표는 그림 픽셀. mm로 바꾸는 일은 worker/plan_vector.py가 한다.
 """
@@ -35,11 +36,13 @@ COUNTER_BACK = 0.8            # 상판 긴 변의 이만큼 넘게 벽에 붙어
 NEAR_PX = 3                   # 상판 뒤 벽 면·테두리 선까지 이만큼 떨어져도 붙은 것
 EDGE_LUM = 100                # 테두리 선은 이보다 어둡다
 FRONT_COVER = 0.6             # 방 쪽 긴 변의 이만큼 넘게 테두리 선이 있어야 상판 (벽 밑 그늘진 바닥은 없다)
+PART_MM = (250, 1000)         # 상판 안 기호(가스레인지·개수대) 한 변
+SINK_LIGHT = 0.8              # 흰 칸 안이 이만큼 넘게 희면 개수대. 화구 선이 섞여 덜 희면 가스레인지
 
 
 @dataclass
 class PxSymbol:
-    kind: str                 # "bathtub" | "bowl" | "counter"
+    kind: str                 # "bathtub" | "bowl" | "counter" | "stove" | "sink"
     x0: float
     y0: float
     x1: float                 # 끝 (포함 안 함)
@@ -201,6 +204,31 @@ def find_counters(img: Image.Image, walls: list[PxWall], mm_per_px: float) -> li
         if mid[r0:r1, c0:c1].mean() < COUNTER_FILL or back is None or not _front_line(lum, box, back):
             continue
         out.append(PxSymbol("counter", float(c0), float(r0), float(c1), float(r1)))
+    return out
+
+
+def counter_parts(img: Image.Image, counters: list[PxSymbol], mm_per_px: float) -> list[PxSymbol]:
+    """상판 안에 그린 가스레인지(stove)·개수대(sink). 상판 칠이 아닌 픽셀 덩어리 가운데 한 변이 0.25 ~ 1 m인 것.
+    물받이 줄 같은 가는 선, 상자 끝에 걸친 벽·테두리는 그보다 얇거나 길어서 빠진다"""
+    if not counters:
+        return []
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    out: list[PxSymbol] = []
+    for c in counters:
+        x0, y0, x1, y1 = int(c.x0), int(c.y0), int(c.x1), int(c.y1)
+        sub = lum[y0:y1, x0:x1]
+        for _, c0, r0, c1, r1 in _groups((sub < COUNTER_LUM[0]) | (sub >= COUNTER_LUM[1])):
+            lo, hi = sorted(((c1 - c0) * mm_per_px, (r1 - r0) * mm_per_px))
+            if not (PART_MM[0] <= lo and hi <= PART_MM[1]):
+                continue
+            light = sub[r0:r1, c0:c1] >= LIGHT_LUM
+            rows, cols = np.flatnonzero(light.any(axis=1)), np.flatnonzero(light.any(axis=0))
+            if not len(rows):
+                continue
+            solid = light[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1].mean()  # 테두리 선을 뺀 흰 칸 안이 얼마나 고르게 흰지
+            kind = "sink" if solid >= SINK_LIGHT else "stove"
+            out.append(PxSymbol(kind, float(x0 + c0), float(y0 + r0), float(x0 + c1), float(y0 + r1)))
     return out
 
 

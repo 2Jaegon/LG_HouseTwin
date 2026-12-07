@@ -21,7 +21,7 @@ from PIL import Image
 from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
-from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters, find_symbols
+from worker.plan_symbols import counter_parts, counter_runs, drop_counter_lines, find_counters, find_symbols
 from worker.plan_ticks import PxChain, find_chains, house_box
 
 FIT_TOL = 0.03       # 예상 눈금 자리에서 줄 길이의 이만큼 안에 있는 후보만 고른다
@@ -402,6 +402,6 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
     out = _jogs(out)
     # 욕조·변기·세면대 기호 (욕실 칸에 놓는 일은 worker/plan_fixtures.py)
     symbols = [PlanSymbol(kind=s.kind, x1=ax.free(s.x0), y1=ay.free(s.y0), x2=ax.free(s.x1), y2=ay.free(s.y1))
-               for s in find_symbols(img, walls, mmpx)] + closets
+               for s in find_symbols(img, walls, mmpx) + counters + counter_parts(img, counters, mmpx)] + closets  # 주방 상판과 그 안 가스레인지·개수대도
     plan = PlanRead(readable=True, scale_from="dimensions", walls=out, openings=openings, exact=True, symbols=symbols)
     return Vectorized(plan, warn, {"x": kx, "y": ky})

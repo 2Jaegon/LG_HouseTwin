@@ -272,19 +272,47 @@ def _box_walls(prefix, x0, y0, x1, y1, h=2.4):
 
 def test_scan_door_opens_a_plan_window_that_has_a_sill():
     """도면은 창턱 있는 창으로 봤는데 스캔에서는 드나드는 문인 자리: 스캔에서 뚫린 곳은 막지 않는다 (지예 2026-12-07).
-    자리·폭은 도면 창 그대로 두고, 문 종류·높이·창턱 0은 스캔 문에서 가져온다. 바닥부터 뚫린 도면 창(베란다 유리문)은 그대로 둔다"""
+    자리·폭은 도면 창 그대로 두고, 문 종류·높이·창턱 0은 스캔 문에서 가져온다"""
+    from recommender.planfit import plan_structure
+
+    scan, plan = _box_walls("w", 0, 0, 6, 4), _box_walls("", 0, 0, 6, 4)
+    plan_ops = [op("win2", "window", "1", 3.7, 1.0, h=1.2, sill=0.9)]
+    scan_ops = [op("d1", "door", "w1", 3.8, 0.9, h=2.2)]
+    _, openings, added, kept, *_ = plan_structure(scan, scan_ops, plan, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    [d1] = openings
+    assert (d1.opening_id, d1.type, d1.wall_id, d1.offset_m, d1.width_m, d1.sill_m, d1.height_m) == ("d1", "door", "f1", 3.7, 1.0, 0.0, 2.2)
+    assert "d1" in kept and "fwin2" not in added
+
+
+def test_scan_door_replaces_the_plan_glass_door_it_overlaps_at_its_own_place():
+    """도면은 바닥까지 내려오는 큰 창(유리문) 2.0 m인데 스캔은 그 자리에 양개문 1.35 m를 본 벽 (우리 집 주방·발코니 사이).
+    스캔 문이 제 자리·제 폭으로 그 창을 대신한다. 옆의 창턱 있는 작은 창은 스캔 문이 겹칠 때만 문이 된다"""
     from recommender.planfit import plan_structure
 
     scan, plan = _box_walls("w", 0, 0, 6, 4), _box_walls("", 0, 0, 6, 4)
     plan_ops = [op("win1", "window", "1", 0.5, 2.0, h=2.1, sill=0.0), op("win2", "window", "1", 3.7, 1.0, h=1.2, sill=0.9)]
-    scan_ops = [op("d2", "door", "w1", 1.0, 1.35, h=2.2), op("d1", "door", "w1", 3.8, 0.9, h=2.2)]
-    _, openings, added, kept, *_ = plan_structure(scan, scan_ops, plan, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    d2 = op("d2", "door", "w1", 1.0, 1.35, h=2.2).model_copy(update={"hinge": "both"})
+    run = lambda ops: plan_structure(scan, ops, plan, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    _, openings, added, kept, *_ = run([d2, op("d1", "door", "w1", 3.8, 0.9, h=2.2)])
     by = {o.opening_id: o for o in openings}
-    assert set(by) == {"fwin1", "d1"}
-    d1 = by["d1"]
-    assert (d1.type, d1.wall_id, d1.offset_m, d1.width_m, d1.sill_m, d1.height_m) == ("door", "f1", 3.7, 1.0, 0.0, 2.2)
-    assert by["fwin1"].type == "window" and by["fwin1"].sill_m == 0.0
-    assert "d1" in kept and "fwin2" not in added
+    assert set(by) == {"d2", "d1"}
+    assert (by["d2"].type, by["d2"].wall_id, by["d2"].offset_m, by["d2"].width_m, by["d2"].hinge) == ("door", "f1", 1.0, 1.35, "both")
+    assert (by["d1"].type, by["d1"].offset_m, by["d1"].width_m) == ("door", 3.7, 1.0)
+    assert {"d1", "d2"} <= set(kept) and not {"fwin1", "fwin2"} & set(added)
+    # 작은 창 자리에 스캔 문이 없으면 그 창은 창으로 남는다
+    _, openings, *_ = run([d2])
+    assert {o.opening_id: o.type for o in openings} == {"d2": "door", "fwin2": "window"}
+
+
+def test_scan_door_takes_the_plan_window_it_overlaps_most_not_the_first_one():
+    """스캔 문이 도면 창 둘에 걸치면 더 많이 겹친 창 하나만 문이 된다 (먼저 나온 창이 아니다)"""
+    from recommender.planfit import plan_structure
+
+    scan, plan = _box_walls("w", 0, 0, 6, 4), _box_walls("", 0, 0, 6, 4)
+    plan_ops = [op("win1", "window", "1", 0.5, 1.0, h=1.2, sill=0.9), op("win2", "window", "1", 1.6, 1.0, h=1.2, sill=0.9)]
+    scan_ops = [op("d1", "door", "w1", 1.0, 1.4, h=2.2)]   # win1과 0.5 m, win2와 0.8 m 겹친다
+    _, openings, *_ = plan_structure(scan, scan_ops, plan, plan_ops, (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4)
+    assert {o.opening_id: (o.type, o.offset_m) for o in openings} == {"fwin1": ("window", 0.5), "d1": ("door", 1.6)}
 
 
 def test_scan_only_window_is_hung_only_on_a_plan_wall_that_faces_outside():

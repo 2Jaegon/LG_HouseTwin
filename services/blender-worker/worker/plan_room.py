@@ -79,8 +79,9 @@ class PlanSpace(BaseModel):
 
 class PlanSymbol(BaseModel):
     """그림에서 찾은 기호 상자 (벽과 같은 mm 좌표). bowl = 변기나 세면대 안쪽 (worker/plan_symbols.py),
-    closet = 붙박이장 문 뒤 수납 칸 (worker/plan_doors.py closet_back)"""
-    kind: Literal["bathtub", "bowl", "closet"]
+    closet = 붙박이장 문 뒤 수납 칸 (worker/plan_doors.py closet_back),
+    counter = 주방 상판 띠, stove·sink = 그 안에 그린 가스레인지·개수대 (worker/plan_symbols.py counter_parts)"""
+    kind: Literal["bathtub", "bowl", "closet", "counter", "stove", "sink"]
     x1: float
     y1: float
     x2: float
@@ -247,7 +248,7 @@ def room_from_plan(plan: PlanRead) -> Room:
         openings.append(Opening(opening_id=oid, type=kind, wall_id=wall_id,
                                 offset_m=round(offset, 3), width_m=round(width, 3), **dims, **swing))
     boxes = {k: [(m(min(s.x1, s.x2), x0), m(min(s.y1, s.y2), y0), m(max(s.x1, s.x2), x0), m(max(s.y1, s.y2), y0))
-                 for s in plan.symbols if s.kind == k] for k in ("bathtub", "bowl", "closet")}
+                 for s in plan.symbols if s.kind == k] for k in ("bathtub", "bowl", "closet", "counter", "stove", "sink")}
     fronts = [out[[w.wall_id for w in out].index(o.wall_id)] for o in openings if o.type == "opening"]
     room = Room(source="floorplan_image", walls=out, openings=openings, objects=_closets(boxes["closet"], fronts))
     room = apply_spaces(room, plan.spaces, x0, y0)
@@ -278,6 +279,8 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = open_sealed_rooms(room, two_leaf=two_leaf)
     # 붙박이장 수납장은 문 두 짝마다 한 칸 (수납장 모델이 문 두 짝이라 한 덩이면 3.4 m에 문 두 짝이 된다)
     room = _closet_units(room, leaves)
+    # 주방: 도면에 그린 상판은 하부장 줄로, 그 안 가스레인지·개수대는 쿡탑·싱크대로
+    room = room.model_copy(update={"objects": room.objects + _kitchen(boxes["counter"], boxes["stove"], boxes["sink"], room.walls)})
     # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
     return bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
 
@@ -327,6 +330,51 @@ def _closet_pairs(w: Wall, o: Opening, n: int, objects: list[RoomObject]) -> lis
         k += 1
     at = objects.index(unit)
     return objects[:at] + parts + objects[at + 1:]
+
+
+KITCHEN_UNIT_M = 0.9   # 하부장 한 칸 폭: 상판 길이를 이 밑으로 고르게 나눈다 (한 덩이면 긴 장에 문 두 짝이 된다)
+COOKTOP_H_M = 0.05     # 상판에 얹힌 쿡탑 판 (스캔의 얇은 레인지와 같은 모양)
+SINK_H_M = 0.25        # 개수대 깊이. 위가 상판 높이 (스캔 싱크와 같은 모양)
+
+
+def _kitchen(counters, stoves, sinks, walls: list[Wall]) -> list[RoomObject]:
+    """도면 상판 띠마다 하부장 줄(상판 높이), 그 안 가스레인지·개수대 기호 자리에 쿡탑·싱크대. 등은 상판이 붙은 벽 쪽.
+    상판 밖에 있는 기호는 주방 것이 아니라 놓지 않는다"""
+    out = []
+    for n, (x0, y0, x1, y1) in enumerate(counters, 1):
+        tall = (y1 - y0) > (x1 - x0)                       # 상판이 세로로 길다
+        lo, hi = (y0, y1) if tall else (x0, x1)
+        a = 0 if tall else 1                               # 상판을 가로지르는 축 (0 = x, 1 = y)
+
+        def gap(v: float) -> float:
+            """긴 변 v에서 그 변과 나란히 겹치는 가장 가까운 벽까지"""
+            near = [abs(w.start[a] - v) for w in walls if abs(w.start[a] - w.end[a]) < 1e-6
+                    and min(max(w.start[1 - a], w.end[1 - a]), hi) > max(min(w.start[1 - a], w.end[1 - a]), lo)]
+            return min(near, default=math.inf)
+
+        sides = (x0, x1) if tall else (y0, y1)
+        sign = 1 if gap(sides[1]) <= gap(sides[0]) else -1
+        yaw = round(yaw_with_back((sign, 0) if tall else (0, sign)), 4)
+        mid, depth = (sides[0] + sides[1]) / 2, sides[1] - sides[0]
+
+        def put(oid: str, cat: str, t0: float, t1: float, c: float, d: float, h: float, y: float) -> None:
+            """벽을 따라 t0 ~ t1, 가로질러 가운데 c·깊이 d인 상자"""
+            t = (t0 + t1) / 2
+            out.append(RoomObject(object_id=oid, category=cat, bbox_m=BBox(w=round(t1 - t0, 3), h=h, d=round(d, 3)),
+                                  position=(round(c if tall else t, 3), round(y, 3), round(t if tall else c, 3)), yaw_rad=yaw))
+
+        k = max(1, math.ceil((hi - lo) / KITCHEN_UNIT_M - 1e-6))
+        step = (hi - lo) / k
+        for i in range(k):
+            put(f"kc{n}{chr(ord('a') + i)}", "storage", lo + i * step, lo + (i + 1) * step, mid, depth, COUNTER_H_M, COUNTER_H_M / 2)
+        for cat, tag, boxes, h, y in (("stove", "kt", stoves, COOKTOP_H_M, COUNTER_H_M + COOKTOP_H_M / 2),
+                                      ("sink", "ks", sinks, SINK_H_M, COUNTER_H_M - SINK_H_M / 2)):
+            for m, (bx0, by0, bx1, by1) in enumerate(boxes, 1):
+                if not (x0 <= (bx0 + bx1) / 2 <= x1 and y0 <= (by0 + by1) / 2 <= y1):
+                    continue
+                (t0, t1), (c0, c1) = ((by0, by1), (bx0, bx1)) if tall else ((bx0, bx1), (by0, by1))
+                put(f"{tag}{n}{chr(ord('a') + m - 1)}", cat, t0, t1, (c0 + c1) / 2, c1 - c0, h, y)
+    return out
 
 
 def _closets(boxes, fronts: list[Wall]) -> list[RoomObject]:
