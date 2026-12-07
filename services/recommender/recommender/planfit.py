@@ -323,13 +323,15 @@ def _in_poly(p, poly) -> bool:
 
 
 def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float,
-                   plan_labels=(), plan_objects=(), scan_floors=()):
+                   plan_labels=(), plan_objects=(), scan_floors=(), outside_walls=None):
     """도면 집 전체를 스캔 좌표의 벽·문·창으로 만든다. 순수 계산.
 
     - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·허리벽으로 본 낮은 벽은 그 높이 그대로.
     - 문·창: 도면 것. 같은 자리에 같은 종류 스캔 문·창이 있으면 그 id와 높이·창턱을 이어받는다(숨긴 문·창 기억이 이어진다).
       문 열림(경첩·열리는 쪽)은 도면 것을 쓴다. 도면에 없는 스캔 문·창은 가까운 도면 벽으로 옮겨 단다.
       스캔 문이 도면의 창턱 있는 창과 같은 자리면 그 창은 스캔 문이 된다. 가까운 도면 벽이 없는 스캔 창은 방 바깥쪽 도면 벽에 단다.
+      도면에 없는 스캔 창은 집 밖을 보는 도면 벽(outside_walls: 바깥벽·발코니에 닿은 벽의 도면 id)에만 단다. 그런 벽이 없으면 달지 않는다.
+      스캔 문·트인 곳은 안쪽 벽도 연다. outside_walls를 안 주면 가리지 않는다.
     - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
     - 도면 물건(plan_objects: 욕실 설비·붙박이장): 스캔이 안 본 곳(scan_floors 밖)의 것만 같은 식으로 옮겨 놓는다 (id 'f' + 도면 id).
     돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자, 도면 물건)
@@ -359,6 +361,8 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
                                     "yaw_rad": round(o.yaw_rad - math.radians(place[0]), 4)})
                for o, (x, y) in zip(plan_objects, spots) if not any(_in_poly((x, y), fl) for fl in scan_floors)]
     by_id = {w.wall_id: w for w in walls}
+    # 도면에 없는 스캔 창을 달 수 있는 벽: 방과 방 사이 벽에 창이 생기지 않게 집 밖을 보는 벽만 (도면 먼저, 지예 2026-12-07)
+    window_walls = walls if outside_walls is None else [w for w in walls if w.wall_id[1:] in outside_walls]
 
     def center(o, ws):
         w = ws.get(o.wall_id)
@@ -408,9 +412,10 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
         sc, sd = center(so, scan_by_wall)
         if sc is None:
             continue
-        host, t = _host(walls, sc, sd)
+        near = window_walls if so.type == "window" else walls
+        host, t = _host(near, sc, sd)
         if host is None and so.type == "window":  # 실제 방이 도면보다 짧은 곳: 창은 그쪽 도면 바깥벽에 단다
-            host, t = _far_host(walls, sc, sd, scan_floors, so.width_m)
+            host, t = _far_host(near, sc, sd, scan_floors, so.width_m)
         if host is None:
             continue
         L = math.dist(host.start, host.end)

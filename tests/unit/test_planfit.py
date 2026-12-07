@@ -287,6 +287,22 @@ def test_scan_door_opens_a_plan_window_that_has_a_sill():
     assert "d1" in kept and "fwin2" not in added
 
 
+def test_scan_only_window_is_hung_only_on_a_plan_wall_that_faces_outside():
+    """도면에 없는 스캔 창은 집 밖(바깥·발코니)을 보는 도면 벽에만 단다. 그런 벽이 닿는 곳에 없으면 달지 않는다 (도면 먼저, 지예 2026-12-07).
+    방과 방 사이 벽에 창이 생기지 않는다. 스캔 문·트인 곳은 그대로 안쪽 벽을 연다 (스캔에서 뚫린 곳은 막지 않는다)"""
+    from recommender.planfit import plan_structure
+
+    scan = _box_walls("w", 0, 0, 3, 4)                                      # w2: (3,0)→(3,4), w4: (0,4)→(0,0)
+    plan = _box_walls("", 0, 0, 6, 4) + [wall("5", (3, 0), (3, 4))]          # 5: 거실과 침실 사이 벽
+    outside = {"1", "2", "3", "4"}
+    run = lambda ops, **kw: plan_structure(scan, ops, plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4, **kw)[1]
+    ops = [op("win2", "window", "w2", 1.0, 1.85, h=1.3, sill=0.77), op("win1", "window", "w4", 1.0, 1.5, h=1.2, sill=0.9)]
+    assert [(o.opening_id, o.wall_id) for o in run(ops, outside_walls=outside)] == [("win1", "f4")]
+    inner = [op("d1", "door", "w2", 0.5, 0.9), op("op1", "opening", "w2", 2.0, 1.5)]
+    assert [(o.opening_id, o.wall_id) for o in run(inner, outside_walls=outside)] == [("d1", "f5"), ("op1", "f5")]
+    assert [o.opening_id for o in run(ops)] == ["win2", "win1"]              # 집 밖을 보는 벽을 모르면 예전대로
+
+
 def test_scan_window_on_a_wall_the_plan_draws_further_out_moves_to_that_plan_wall():
     """실제 방이 도면보다 짧아 스캔 벽이 도면 바깥벽보다 안쪽에 있을 때: 벽은 도면 자리 그대로, 스캔 창은 그쪽 도면 바깥벽에 단다.
     스캔에서 뚫려 있던 창이 막힌 벽이 되지 않는다. 문은 멀리 옮기지 않는다"""

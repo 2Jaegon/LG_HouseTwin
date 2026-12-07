@@ -130,6 +130,33 @@ def _seen(sides: dict, wid: str) -> tuple[set[str], set[str]]:
     return {r for *_, r in s.get("left", [])}, {r for *_, r in s.get("right", [])}
 
 
+def _outward(w, sides: dict, house, cells: set[str] | None = None) -> bool:
+    """한쪽은 칸(cells를 주면 그 칸들만), 반대쪽은 집 밖. 방으로 안 잡히는 작은 칸(덕트)이라도 집 테두리 안이면 집 밖이 아니다"""
+    l, r = _seen(sides, w.wall_id)
+    if cells is None:
+        if bool(l) == bool(r):
+            return False
+    elif not ((l and l <= cells and not r) or (r and r <= cells and not l)):
+        return False
+    if house is None:
+        return True
+    L = math.dist(w.start, w.end) or 1
+    ux, uy = (w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L
+    k = -1 if l else 1  # 빈 쪽 법선: 왼쪽 법선 (-uy, ux)의 반대 또는 그대로
+    mx, my = (w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2
+    return not _inside((mx - k * uy * OUT_PROBE_M, my + k * ux * OUT_PROBE_M), house)
+
+
+def outside_walls(room: Room) -> set[str]:
+    """집 밖을 보는 벽 id: 바깥벽(한쪽은 방, 반대쪽은 집 밖)과 발코니에 닿은 벽.
+    스캔에만 있는 창은 이 벽에만 단다 (recommender.planfit.plan_structure). 방과 방 사이 벽은 들지 않는다"""
+    rooms, sides = find_rooms(room.walls)
+    balc = _balconies(_names_by_cell(room, rooms))
+    house = floor_outline(room.walls)
+    return {w.wall_id for w in room.walls
+            if _outward(w, sides, house) or (set().union(*_seen(sides, w.wall_id)) & balc)}
+
+
 def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     """발코니 바깥쪽. 벽은 split_at_joints로 나눈 다음에 부른다.
     building: 공용부(계단·엘리베이터)를 빼기 전 벽. 뺀 공용부 자리도 건물 안이라 그쪽을 보는 벽은 집 밖이 아니다.
@@ -170,17 +197,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     house = floor_outline(building if building is not None else room.walls)
 
     def outward(w, cells) -> bool:
-        """한쪽은 cells, 반대쪽은 집 밖. 방으로 안 잡히는 작은 칸(덕트)이라도 집 테두리 안이면 집 밖이 아니다"""
-        l, r = _seen(sides, w.wall_id)
-        if not ((l and l <= cells and not r) or (r and r <= cells and not l)):
-            return False
-        if house is None:
-            return True
-        L = math.dist(w.start, w.end) or 1
-        ux, uy = (w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L
-        k = -1 if l else 1  # 빈 쪽 법선: 왼쪽 법선 (-uy, ux)의 반대 또는 그대로
-        mx, my = (w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2
-        return not _inside((mx - k * uy * OUT_PROBE_M, my + k * ux * OUT_PROBE_M), house)
+        return _outward(w, sides, house, cells)
 
     glazed = {o.wall_id for o in room.openings if o.type == "window"}
     def to_ledge(w, rid) -> bool:
