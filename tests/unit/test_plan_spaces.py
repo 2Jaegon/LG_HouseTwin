@@ -104,3 +104,53 @@ def test_walls_between_a_balcony_and_a_small_shaft_inside_the_house_stay_full_he
                                    spaces=[PlanSpace(names=["발코니"], x_mm=1500, y_mm=700)]))
     assert _height_at(room, (3.4, 0.4)) == 2.4 and _height_at(room, (3.7, 0.8)) == 2.4
     assert _height_at(room, (1.5, 0.0)) == PARAPET_M
+
+
+# 6 m × 6 m 집. 왼쪽은 거실, 오른쪽 위(2.5 m × 2 m)는 이름 없는 전실, 오른쪽 아래는 침실. 현관문은 거실 왼쪽 바깥벽
+HALL = [PlanWall(x1=0, y1=0, x2=6000, y2=0), PlanWall(x1=6000, y1=0, x2=6000, y2=6000),
+        PlanWall(x1=6000, y1=6000, x2=0, y2=6000), PlanWall(x1=0, y1=6000, x2=0, y2=0),
+        PlanWall(x1=3500, y1=0, x2=3500, y2=6000, exterior=False), PlanWall(x1=3500, y1=2000, x2=6000, y2=2000, exterior=False)]
+ENTRY = PlanOpening(type="door", wall=3, offset_mm=2500, width_mm=900)
+INTO_BEDROOM = PlanOpening(type="door", wall=5, offset_mm=800, width_mm=900)
+LEAVES = PlanOpening(type="window", wall=4, offset_mm=500, width_mm=1000)  # 문 두 짝을 흰 네모 둘로 그려 창처럼 보인다
+ROOMS = [PlanSpace(names=["거실"], x_mm=1500, y_mm=3000), PlanSpace(names=["침실"], x_mm=4700, y_mm=4000)]
+
+
+def _hall(openings, walls=HALL, spaces=ROOMS):
+    return room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True, openings=openings, spaces=spaces))
+
+
+def _on_line(room, x):
+    by_id = {w.wall_id: w for w in room.walls}
+    return [o for o in room.openings if abs(by_id[o.wall_id].start[0] - x) < 1e-6 and abs(by_id[o.wall_id].end[0] - x) < 1e-6]
+
+
+def test_window_that_is_the_only_way_into_a_room_is_a_door():
+    # 집도면: 복도에서 침실 둘로 가는 전실 입구(문 두 짝)를 창으로 읽어 3D에서 벽으로 막혔다 (지예, 2026-12-07).
+    # 현관에서 문으로 못 가는 방이 있고 그 앞 안쪽 벽에 '창'이 있으면 그 창이 문이다
+    room = _hall([ENTRY, INTO_BEDROOM, LEAVES])
+    (way_in,) = _on_line(room, 3.5)
+    assert (way_in.type, way_in.sill_m, way_in.height_m, round(way_in.width_m, 2)) == ("door", 0.0, 2.1, 1.0)
+    assert len({o.opening_id for o in room.openings}) == len(room.openings) == 3
+
+
+def test_inner_window_stays_a_window_when_the_room_has_its_own_door():
+    # 주방과 다용도실 사이 창처럼 안쪽 벽에도 진짜 창이 있다: 문으로 갈 수 있는 방 앞의 창은 그대로 둔다
+    own_door = PlanOpening(type="door", wall=4, offset_mm=3000, width_mm=900)  # 거실 → 침실
+    room = _hall([ENTRY, INTO_BEDROOM, own_door, LEAVES])
+    assert sorted(o.type for o in _on_line(room, 3.5)) == ["door", "window"]
+
+
+def test_balcony_reached_through_its_window_keeps_the_window():
+    # 발코니는 큰 유리문(창)으로 드나든다. 문이 없다고 그 창을 문으로 바꾸지 않는다
+    spaces = [PlanSpace(names=["거실"], x_mm=1500, y_mm=3000), PlanSpace(names=["발코니"], x_mm=4700, y_mm=1000),
+              PlanSpace(names=["침실"], x_mm=4700, y_mm=4000)]
+    glass = PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=1500)
+    room = _hall([ENTRY, PlanOpening(type="door", wall=4, offset_mm=3000, width_mm=900), glass], spaces=spaces)
+    assert sorted((o.type, round(o.width_m, 1)) for o in _on_line(room, 3.5)) == [("door", 0.9), ("window", 1.5)]
+
+
+def test_house_with_no_front_door_drawn_is_left_as_read():
+    # 현관문을 못 읽은 도면은 어디서 출발할지 모른다: 지어내지 않고 읽은 대로 둔다
+    room = _hall([INTO_BEDROOM, LEAVES])
+    assert [o.type for o in _on_line(room, 3.5)] == ["window"]
