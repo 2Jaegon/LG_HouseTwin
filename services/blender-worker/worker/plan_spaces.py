@@ -107,6 +107,7 @@ def drop_shared(room: Room) -> Room:
                                    "labels": keep_label})
 
 
+LEDGE_M = 0.3     # 발코니 창 밖 띠(턱)의 바깥 선 높이. 난간 높이로 세우면 창 앞을 막는 반쪽 벽이 된다 (지예, 2026-12-07)
 PARAPET_M = 1.2   # 발코니 바깥 난간벽 높이 (난간 기준 높이 1.2 m). 천장까지 서 있으면 테라스 쪽 벽이 너무 높다 (지예, 2026-12-04)
 STRIP_M = 0.8     # 발코니 바깥 창을 두 줄로 그려 생긴 띠 칸은 이보다 얇다
 
@@ -134,7 +135,7 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     building: 공용부(계단·엘리베이터)를 빼기 전 벽. 뺀 공용부 자리도 건물 안이라 그쪽을 보는 벽은 집 밖이 아니다.
     - 도면에 바깥 창이 그려진 발코니는 그대로 둔다 (방 창 + 바깥 창 2중, 지예 2026-12-04).
     - 창 없이 벽만 그린 발코니는 집 밖을 보는 긴 앞쪽 벽을 난간 높이로 낮춘다(창틀 없이). 짧은 옆벽은 그대로 둔다.
-    - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 난간 자리(띠 바깥 벽만 난간),
+    - 발코니 밖 얇은 띠 칸: 발코니와 사이 벽에 창이 그려져 있으면 창 밖 턱(띠 바깥 벽만 낮은 턱 LEDGE_M),
       창 없이 줄만 그은 띠는 발코니에 합친다."""
     rooms, sides = find_rooms(room.walls)
     names = _names_by_cell(room, rooms)
@@ -205,8 +206,9 @@ def balcony_edges(room: Room, building: list[Wall] | None = None) -> Room:
     low = {w.wall_id for w in room.walls if outward(w, open_) and not end_wall(w)}
     if not low:
         return room
-    walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": PARAPET_M})}) if w.wall_id in low else w
-             for w in room.walls]
+    curb = {w.wall_id for w in room.walls if w.wall_id in low and outward(w, ledges)}  # 창 밖 띠의 바깥 선
+    walls = [w.model_copy(update={"scanned": w.scanned.model_copy(update={"height_m": LEDGE_M if w.wall_id in curb else PARAPET_M})})
+             if w.wall_id in low else w for w in room.walls]
     return room.model_copy(update={"walls": walls, "openings": [o for o in room.openings if o.wall_id not in low]})
 
 
