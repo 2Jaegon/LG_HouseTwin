@@ -30,7 +30,7 @@ import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
-import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesQuery, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
+import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
 import { bodiesFrom, body as colBody, sweep } from "./collide.js";
@@ -1311,8 +1311,7 @@ export async function customer(pid) {
     const fW = fWEl.value, fH = fHEl.value;
     const scope = shop.filter((f) => inScope(f.category));
     const all = scope.flatMap((f) => f.variants.map((v) => ({ ...v, fam: f.family_id }))); // 칩의 숫자를 모델 수로 세려고 모델을 달아 둔다
-    const found = (f) => matchesQuery(q, { words: [CATEGORY[f.category], f.name, ...f.variants.flatMap((v) => [v.sku, v.color, v.options?.kind, v.options?.door_type])],
-      liters: f.variants.map((v) => v.options?.capacity_l).filter(Boolean) });
+    const found = (f) => matchesProductQuery(q, f, CATEGORY[f.category]);
     // 종류를 아직 안 골랐으면 설치 방식(빌트인/일반)만, 골랐으면 그 종류의 옵션을 차례로
     const narrowed = optionSteps(all, sel, cat ? null : ["install"]);
     sel = narrowed.sel;

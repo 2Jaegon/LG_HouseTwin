@@ -137,7 +137,8 @@ class Catalog:
             out = [p for p in out if p.install_type == install_type]
         if query:
             q = query.lower()
-            out = [p for p in out if q in p.name.lower() or q in p.sku.lower() or q in p.category]
+            out = [p for p in out if any(q in str(value or "").lower() for value in
+                   (p.name,p.sku,p.category,p.options.get("sales_code"),p.options.get("model_code")))]
         return out
 
     def families(self) -> list[dict]:

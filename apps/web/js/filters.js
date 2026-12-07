@@ -73,6 +73,13 @@ export function matchesQuery(query, item) {
   });
 }
 
+/** 본체 ID를 유지한 제품도 제조사 판매 코드·모델명으로 같은 목록에서 찾는다. */
+export function matchesProductQuery(query, family, categoryLabel = "") {
+  return matchesQuery(query, {words:[categoryLabel, family.name, ...family.variants.flatMap(v=>
+    [v.sku, v.color, v.options?.kind, v.options?.door_type, v.options?.sales_code, v.options?.model_code])],
+    liters:family.variants.map(v=>v.options?.capacity_l).filter(Boolean)});
+}
+
 /** 품목이 속한 대분류 키. groups = [[키, 이름, [품목…]], …] (core.js CATEGORY_GROUP) */
 export const groupOf = (cat, groups) => groups.find(([, , cs]) => cs.includes(cat))?.[0] || "";
 
