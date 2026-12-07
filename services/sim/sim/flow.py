@@ -149,6 +149,8 @@ def _astar(g: _Grid, start: tuple[int, int], goal: tuple[int, int], cfg: FlowCon
                 n = (cur[0] + di, cur[1] + dj)
                 if not ok(n):
                     continue
+                if di and dj and (not ok((cur[0]+di,cur[1])) or not ok((cur[0],cur[1]+dj))):
+                    continue
                 step = SQ2 if di and dj else 1.0
                 if g.clear[n[1]][n[0]] < half_min:
                     step *= 1 + cfg.narrow_penalty
@@ -211,7 +213,7 @@ def plan_routes(room: Room, targets: dict[str, Pt], cfg: FlowConfig | None = Non
         narrow = [[round(v, 2) for v in g.center(*path[k])] for k in range(trim, len(path) - trim)
                   if widths[k] < cfg.min_width_m][:: max(1, int(0.2 / g.c))]
         out["routes"][name] = {"reachable": True, "length_m": round(length, 2), "min_width_m": round(min(core), 2),
-                               "narrow": narrow, "path": [[round(v, 3) for v in g.center(*c)] for c in path[:: max(1, int(0.1 / g.c))] + [path[-1]]]}
+                               "narrow": narrow, "path": [[round(v, 3) for v in g.center(*c)] for c in path[:: max(1, int(0.1 / g.c))] + [[round(v,3) for v in g.center(*path[-1])]]]}
     if triangle and all(k in targets for k in triangle):
         a, b, c = (targets[k] for k in triangle)
         legs = [math.dist(a, b), math.dist(b, c), math.dist(c, a)]

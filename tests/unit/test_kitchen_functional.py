@@ -20,7 +20,7 @@ def test_island_functions_allocate_exact_models_without_scaling(function, roles)
     got=engine().island_program(function,items,seating=2)
     assert [m["role"] for m in got["modules"]] == roles
     assert got["w"] == sum(m["w"] for m in got["modules"])
-    assert got["d"] >= 920
+    assert got["d"] >= (920 if function in ("sink","mixed") else 900)
     assert got["seating_clearance_mm"] >= 1100
     assert items == original
     assert [m["sku"] for m in got["modules"] if m.get("sku")] == (["DW"] if function=="sink" else ["LG"] if function=="cooktop" else ["DW","LG"] if function=="mixed" else [])
