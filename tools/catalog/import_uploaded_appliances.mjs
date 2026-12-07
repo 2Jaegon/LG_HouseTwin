@@ -41,6 +41,7 @@ function officialDims(model,catalog){
 export async function importPlan({plan,inputsDir,repo,deps,stage,apply=false}){
   validatePlan(plan);repo=fs.realpathSync(repo);fs.mkdirSync(stage,{recursive:true});
   const modelRel='apps/web/models/products',imgRel='apps/web/img/products',modelDir=safeJoin(repo,modelRel);
+  const previousActiveBytes=fs.readdirSync(modelDir).filter(f=>f.endsWith('.glb')).reduce((n,f)=>n+fs.statSync(safeJoin(modelDir,f)).size,0);
   const index=readJson(path.join(modelDir,'index.json')),handoff=readJson(path.join(modelDir,'handoff.json')),companions=readJson(path.join(modelDir,'companions.json'));
   const catalogData=readJson(path.join(repo,'data/catalog/products.json'));
   const catalog=Object.fromEntries((Array.isArray(catalogData)?catalogData:catalogData.products).map(p=>[p.sku,p]));
@@ -102,6 +103,10 @@ export async function importPlan({plan,inputsDir,repo,deps,stage,apply=false}){
     for(const model of plan.models)fs.copyFileSync(path.join(stage,`${model.sku}.webp`),safeJoin(repo,`${imgRel}/${model.sku}.webp`));
     const used=new Set([...Object.values(index.models),...Object.values(companions.models)].map(e=>e.file));
     manifest.archived_models=archiveUnusedModels(repo,modelRel,'archive/superseded-models-2026-12-07',used);
+    const activeBytes=[...used].reduce((n,f)=>n+fs.statSync(safeJoin(modelDir,f)).size,0),newBytes=[...packed.values()].reduce((n,d)=>n+d.bytes.length,0);
+    manifest.budget={previous_active_bytes:previousActiveBytes,new_files_bytes:newBytes,
+      archived_bytes:manifest.archived_models.reduce((n,x)=>n+fs.statSync(safeJoin(repo,x.archive_file)).size,0),
+      retained_bytes:activeBytes-newBytes,active_bytes:activeBytes};
     for(const [file,data] of [['index.json',index],['handoff.json',handoff],['companions.json',companions]])saveJson(path.join(modelDir,file),data);
     saveJson(safeJoin(repo,'data/models/uploaded-appliances-2026-12-07.json'),manifest);
   }

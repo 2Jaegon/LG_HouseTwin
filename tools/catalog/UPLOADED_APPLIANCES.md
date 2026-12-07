@@ -34,3 +34,7 @@ python -m pytest tests/unit/test_uploaded_appliance_extract.py -n0 --cov=applian
 ```
 
 실제 4 ZIP SHA 검증 후 50 GLB와 508 raster 이미지만 읽어 80 SKU/80 썸네일을 stage에 구성했다. source/output SHA는 `data/models/uploaded-appliances-2026-12-07.json`에 보관한다. 정규 SKU/카탈로그·판매 상태·설치 판정·전체 모델 회귀는 ROOT 통합 검증에서 확인한다.
+
+실제 적용: 80 SKU·50 GLB·80 썸네일, 미사용 원본 25 GLB 보관. 기존 활성 GLB **209,049,320B**, 보관으로 이동 **5,382,928B**, 그대로 유지 **203,666,392B**, 새 50개 **9,540,552B**, 최종 활성 **213,206,944B**다. 210MB는 기존 전체에 대한 예산이므로 새 자산 추가분을 분리해 ROOT에서 예산을 검토한다. Accessor/Texture dedup만으로는 77,348B 절감되었고, 내장 이미지가 총 1,496,201B여서 모두 없애더라도 기존 상한을 만족할 수 없다. 이미지 손실·단위 변경·새 양자화·기존 공유 파일 재압축으로 예산을 맞추지 않았다. 최종 자산은 검사한 FILTER 전용 출력 그대로다.
+
+기존 웹에 포함된 MeshoptDecoder로 신규 50파일의 **1,325개 압축 bufferView**를 실제 해독했다. source/output SHA·노드명 Counter·primitive 개수·모든 variant·80개 썸네일 hash와 25개 원본 archive hash를 확인했다. 루트 GLB 295개는 index/companions의 used-set과 정확히 일치하며 WU923AWB 본체·파우셋은 원래 파일을 유지한다.
