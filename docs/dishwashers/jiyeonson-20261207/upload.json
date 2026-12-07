@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "pushed": true,
+  "remote": "https://github.com/2Jaegon/LG_HouseTwin.git",
+  "branch": "jiyeonson",
+  "asset_commit": "5f7bc6889488888b2f7674bcf26bed9398132c65",
+  "source_snapshot": "73d6988",
+  "registered_skus": 21,
+  "GLBs": 63,
+  "editable_F3D_STEP_BLEND": 42,
+  "assembly_groups": 14,
+  "transfer_source_files": 1029,
+  "unit_boundary_cases_passed": 169,
+  "concurrent_save_move_pairs_passed": 12,
+  "fresh_remote_download_verified": true,
+  "other_appliance_snapshots_preserved": [
+    {
+      "baseline": "c6f841abf1ff2a45c045295e1d870a239e0b2c69",
+      "non_dishwasher_files_unchanged": 5244
+    },
+    {
+      "baseline": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
+      "non_dishwasher_files_unchanged": 5640
+    }
+  ],
+  "merge_conflicts": 0,
+  "forced_push": false,
+  "production_deployed": false,
+  "production_website_issues_remain_documented": "docs/dishwashers/web-qa/deployed-20261204/results.json"
+}
