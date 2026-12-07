@@ -296,7 +296,7 @@ test('오른쪽 숫자 편집과 취소가 저장 요청 없이 왼쪽 3D에 즉
   await mount.fire('[data-pf-scope="kitchen"]'); await tick();
   await mount.fire('[data-pf-zone="one"]'); await tick();
   await mount.fire('[data-ka-open]');
-  input.change(); assert.deepEqual(marks.at(-1),[[0,0],[2,0],[2,3],[0,3]]);
+  input.input(); assert.deepEqual(marks.at(-1),[[0,0],[2,0],[2,3],[0,3]]);
   controls.get('[data-ka-cancel]').click();
   assert.deepEqual(marks.at(-1),zones[0].polygon_m);
   assert.equal(requests.some(r=>r.body?.polygon_m),false);
