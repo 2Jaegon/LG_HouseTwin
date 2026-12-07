@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "revision": "r6-batch08",
+  "verified_payload_commit": "481a6dbdca128e67263000814640d7ef5573a6b9",
+  "repository": "https://github.com/2Jaegon/LG_HouseTwin",
+  "branch": "jiyeonson",
+  "checked_at_korea": "2026-12-08",
+  "independent_network_git_fetch": true,
+  "fresh_lfs_storage_used": true,
+  "payload_files_byte_identical": 109,
+  "manifest_self_sha256": "dfaf160989e251f7556e2ecea515cccad51c0ec6334d07924d7644d4bd04d5e4",
+  "lfs_pointer_paths_verified": 42,
+  "unique_expected_lfs_objects": 42,
+  "unique_lfs_objects_downloaded_and_hashed": 42,
+  "lfs_bytes_downloaded": 60455209,
+  "new_glbs_verified": {
+    "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-closed.glb": "89c8a6e3698a2e09dd02deb7625a22917d3e22ac0d736cbb1a5cd1c30726f6f9",
+    "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-interactive.glb": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+    "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-open.glb": "9d144d3037c47570c2fc200031a8857956850b6f03689ca4c760dfe9e7906c22"
+  },
+  "new_skus": [
+    "W2421EEAMR"
+  ],
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 1,
+  "prior_model_binaries_preserved": 154,
+  "other_appliance_paths_changed": [],
+  "code_tests_passed": 129,
+  "actual_editor_new_skus_verified": 1,
+  "existing_skus_additional_editor_verification": 0,
+  "legacy_editor_regression_checks_passed": 16,
+  "zip_apply_and_rollback_verified": true,
+  "production_deployed": false,
+  "merged": false,
+  "real_purchase_performed": false,
+  "field_installation_approved": false,
+  "all_56_completed": false
+}
