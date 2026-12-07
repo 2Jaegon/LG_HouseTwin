@@ -1,0 +1,71 @@
+{
+ "checked_at": "2026-12-07",
+ "browser_check": {
+  "result": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시",
+  "basis": "docs/modeling/air-purifier/NEXT.md 규칙: 브라우저 검수는 새 설치 방식 첫 그룹만(바닥형 1 PLUS-2T, 스탠드형 10 WALLFIT-S). 같은 파이프라인·같은 variant 방식이라 GLB 구조 검사로 대신",
+  "reference_loader_check": "models/lg/air-purifier/PLUS-2T/qa/web-check.json",
+  "glb_checks": [
+   {
+    "output": "AERO-CATTOWER-floor",
+    "glb": "web/AERO-CATTOWER-floor.glb",
+    "bytes": 3053732,
+    "checks": {
+     "size_vs_bbox_mm": {
+      "glb": [
+       422.0,
+       799.99,
+       710.0
+      ],
+      "bbox": [
+       422.0,
+       800.0,
+       710.0
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.0,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "AS065CWHA.AKOR"
+      ],
+      "pass": true
+     },
+     "no_surface_js_pattern_in_materials": {
+      "materials": [
+       "AS065CWHA.AKOR__body",
+       "AS065CWHA.AKOR__body_slat",
+       "AS065CWHA.AKOR__cushion",
+       "AS065CWHA.AKOR__felt",
+       "AS065CWHA.AKOR__grille",
+       "AS065CWHA.AKOR__pole",
+       "ap_print_base_top",
+       "ap_print_dome_icons",
+       "ap_print_dome_leds",
+       "ap_print_lg_logo"
+      ],
+      "pass": true
+     },
+     "no_external_uri_camera_light": {
+      "pass": true
+     }
+    }
+   }
+  ],
+  "all_pass": true,
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 추가 설치(다운로드)가 필요해 하지 않음"
+  },
+  "not_verified": [
+   "앱 편집기 배치·새로고침 유지",
+   "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

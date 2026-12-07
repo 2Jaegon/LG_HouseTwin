@@ -1,0 +1,543 @@
+{
+ "AERO-CATTOWER-floor": {
+  "file": "AERO-CATTOWER-floor.glb",
+  "bytes": 3053732,
+  "sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS065CWHA.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "AS065CWHA.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8879231214523315,
+     0.8879231214523315,
+     0.8796223998069763,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_base_top",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS065CWHA.AKOR__body_slat",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8879231214523315,
+     0.8879231214523315,
+     0.8796223998069763,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS065CWHA.AKOR__cushion",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8227857351303101,
+     0.7758222222328186,
+     0.7304607629776001,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS065CWHA.AKOR__felt",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.715693473815918,
+     0.6514056324958801,
+     0.6038273572921753,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS065CWHA.AKOR__grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8879231214523315,
+     0.8879231214523315,
+     0.8796223998069763,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "ap_print_dome_icons",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_dome_leds",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS065CWHA.AKOR__pole",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8713670969009399,
+     0.8713670969009399,
+     0.8713670969009399,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Base",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__body",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -163.0,
+      0,
+      -319.0
+     ],
+     "max": [
+      163.0,
+      25.0,
+      340.0
+     ]
+    }
+   },
+   {
+    "name": "BaseRing",
+    "primitives": [
+     {
+      "material": "ap_print_base_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -85.0,
+      25.05,
+      132.2
+     ],
+     "max": [
+      85.0,
+      25.05,
+      302.2
+     ]
+    }
+   },
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__body_slat",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__body_slat",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -127.12,
+      30.0,
+      -279.1
+     ],
+     "max": [
+      127.12,
+      392.0,
+      -24.9
+     ]
+    }
+   },
+   {
+    "name": "Cushion",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__cushion",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__cushion",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -147.86,
+      562.0,
+      -291.86
+     ],
+     "max": [
+      147.86,
+      574.3,
+      3.86
+     ]
+    }
+   },
+   {
+    "name": "Dome",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__body",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -211.0,
+      538.0,
+      -355.0
+     ],
+     "max": [
+      211.0,
+      799.99,
+      49.56
+     ]
+    }
+   },
+   {
+    "name": "Felt",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__felt",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__felt",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -200.79,
+      574.0,
+      -344.78
+     ],
+     "max": [
+      200.79,
+      794.65,
+      39.97
+     ]
+    }
+   },
+   {
+    "name": "Grille",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__grille",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__grille",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -100.0,
+      500.0,
+      -251.98
+     ],
+     "max": [
+      100.0,
+      539.0,
+      -52.02
+     ]
+    }
+   },
+   {
+    "name": "Icons",
+    "primitives": [
+     {
+      "material": "ap_print_dome_icons",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -44.51,
+      579.5,
+      25.67
+     ],
+     "max": [
+      44.51,
+      582.5,
+      31.41
+     ]
+    }
+   },
+   {
+    "name": "Leds",
+    "primitives": [
+     {
+      "material": "ap_print_dome_leds",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -27.89,
+      587.2,
+      33.29
+     ],
+     "max": [
+      27.89,
+      588.8,
+      35.47
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -10.98,
+      444.25,
+      -46.75
+     ],
+     "max": [
+      10.98,
+      451.75,
+      -46.18
+     ]
+    }
+   },
+   {
+    "name": "SeatRing",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__body",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -131.98,
+      24.0,
+      -284.0
+     ],
+     "max": [
+      132.0,
+      31.0,
+      -20.0
+     ]
+    }
+   },
+   {
+    "name": "StoolPole",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__pole",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__pole",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -62.0,
+      24.0,
+      155.2
+     ],
+     "max": [
+      62.0,
+      319.0,
+      279.2
+     ]
+    }
+   },
+   {
+    "name": "StoolTop",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__felt",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__felt",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -137.78,
+      318.0,
+      79.4
+     ],
+     "max": [
+      137.8,
+      342.0,
+      355.0
+     ]
+    }
+   },
+   {
+    "name": "Upper",
+    "primitives": [
+     {
+      "material": "AS065CWHA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS065CWHA.AKOR__body",
+        "variants": [
+         "AS065CWHA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -108.3,
+      392.0,
+      -260.3
+     ],
+     "max": [
+      108.3,
+      503.0,
+      -43.7
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.211,
+    0,
+    -0.355
+   ],
+   "max": [
+    0.211,
+    0.79999,
+    0.355
+   ]
+  },
+  "size_mm": {
+   "x_w": 421.99,
+   "y_h": 799.99,
+   "z_d": 710.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS065CWHA.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS065CWHA.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS065CWHA.AKOR": [
+     "AS065CWHA.AKOR__body",
+     "AS065CWHA.AKOR__body_slat",
+     "AS065CWHA.AKOR__cushion",
+     "AS065CWHA.AKOR__felt",
+     "AS065CWHA.AKOR__grille",
+     "AS065CWHA.AKOR__pole"
+    ]
+   }
+  }
+ }
+}

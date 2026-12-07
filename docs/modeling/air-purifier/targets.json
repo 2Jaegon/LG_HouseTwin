@@ -3170,7 +3170,7 @@
    "order": 13,
    "family_id": "AERO-CATTOWER",
    "candidate_group": "G10",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "공기청정기 몸체 + 캣타워 구조(에어로캣타워, 펫 가구 겸용)",
    "size_wxhxd_mm": "710 x 800 x 422",

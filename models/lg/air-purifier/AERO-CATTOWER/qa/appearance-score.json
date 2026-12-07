@@ -1,0 +1,68 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS065CWHA": {
+   "photos": {
+    "front": "AS065CWHA_large-m01.jpg",
+    "side": "AS065CWHA_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/AS065CWHA-front.png",
+    "qa/renders/AS065CWHA-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS065CWHA-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS065CWHA-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 5.5,
+    "side": 10.7
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 5.5 %·옆 10.7 %. 옆 XOR 중 약 7.5 %p 는 캣 돔 테두리 위 흰 면(사진 밝기 250 이상)이 사진 실루엣에서 빠진 것이고 이를 빼면 3.2 %. 베이스·몸체·목·캣 돔(기울어진 테두리)·스툴 비례 맞음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "디딤판 베이스·몸체 자리·세로 살 몸체·흰 윗부분·방사형 배출구·캣 돔(펠트 안감·방석·이음선)·스툴 있음. 캣 돔 아랫면 회색 판·조작 버튼 3 개, 베이스 잠금 표시는 없음, 몸체 윗 끝 안쪽으로 들어간 그릴 모양은 원뿔로 단순화"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체·베이스·펠트·스툴 방석 밝기 사진과 차이 1~10, 살 몸체 평균 맞춤. 펠트 결(털) 무늬와 캣 돔 안 그늘이 사진보다 약함"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "세로 살(둘레 110 개)·방사형 살(48 개), LG 로고, 상태표시 점·파란 막대·빨간 점, 아이콘·ThinQ(단순화), 스툴 발 둘레 선"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "캣 돔 테두리 면·바깥 이음선·아랫면 둥근 목, 베이스 위·아래 둥근 모서리, 스툴 기둥 아래·위 퍼짐 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 캣 돔 안쪽 그늘은 사진보다 평평"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

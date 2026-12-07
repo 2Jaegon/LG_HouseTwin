@@ -25,7 +25,7 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "AERO-CATTOWER",
+  "next": null,
   "done_groups": [
    "PLUS-2T",
    "PLUS-1T",
@@ -38,7 +38,8 @@
    "AERO-TOWER",
    "WALLFIT-S",
    "WALLFIT-L",
-   "AERO-FURNITURE"
+   "AERO-FURNITURE",
+   "AERO-CATTOWER"
   ]
  },
  "downloads": {
@@ -387,6 +388,32 @@
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-AERO-FURNITURE-source-v01.zip"
+   ]
+  },
+  "AERO-CATTOWER": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-CATTOWER-floor.glb": {
+     "size_mm": [
+      421.99,
+      799.99,
+      710.0
+     ],
+     "skus": [
+      "AS065CWHA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.01,
+   "appearance": {
+    "AS065CWHA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 로더 검사 통과(web_check_glb.py, 기준 PLUS-2T 브라우저 검사)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-CATTOWER-source-v01.zip"
    ]
   }
  }

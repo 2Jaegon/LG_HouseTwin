@@ -1,0 +1,135 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "AERO-CATTOWER",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS065CWHA.AKOR"
+ ],
+ "outputs": {
+  "AERO-CATTOWER-floor": [
+   "AS065CWHA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS065CWHA": 90
+  },
+  "dimension_max_dev_mm": 0.01,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/AERO-CATTOWER-floor.glb",
+   "bytes": 3053732,
+   "sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2303,
+   "sha256": "9b79bf02da0817eedbc8c52db682079f2df878403a638855b89656af7aee05ce"
+  },
+  {
+   "path": "metadata/AS065CWHA.json",
+   "bytes": 1390,
+   "sha256": "c58add865ecb3b0c219ad5f7be9eb584086be56b78346acc9b00dfa133394aa3"
+  },
+  {
+   "path": "metadata/installation/AS065CWHA.json",
+   "bytes": 2445,
+   "sha256": "dd195c6cdc2fb1a11d776a75c30f6b8eb6ce82c856dbbb7e9dcc61677e393674"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3996,
+   "sha256": "4e32d63a6494a7d1e875e346e4f38212cf5e98689f5b765c6f0dd06a55076498"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 734,
+   "sha256": "77b09f25d7bda1352cd833eb11c9ab8bdc8b37fc0bafe37ef8ff2d73fdf63b3e"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 970,
+   "sha256": "7064b724a3dead6ac27c021ab72ad520691a4524af369b4d7c94f308df044d11"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4652,
+   "sha256": "e687aaca559611db767f8b3a16fd23e51e05d4034b9ed5a2c5a533e25009f72d"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2740,
+   "sha256": "1b24beeaa64bdb0f3c7b687767f34bf16f87f8ec871d566335d94a1c8747dcbf"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1246,
+   "sha256": "e74abfadaebe048b75da414d942f07b8f5596916b82b997e36facb7240af37b7"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4466,
+   "sha256": "e4ec3da3417ac493194282e4834222e224e913d52063b85064dd971773a5ffaf"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 9069,
+   "sha256": "6a6160dec9ca844e5f413874a3c4e0138304963a2abd24de842d550428756ffe"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2173,
+   "sha256": "181771c53ec3a05ca045ae10a1c318e77a09a56b04a333e847ce123b53c78e13"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2826,
+   "sha256": "5349dbd48340931a984333ee32796ddf43a12e4a3e5866241777ebd2ce41475e"
+  },
+  {
+   "path": "qa/renders/AS065CWHA-front.png",
+   "bytes": 331091,
+   "sha256": "78fa2b9b4432fa87c16bbe73e8a063ee605808bb38f2e92807d9efa7b95e5791"
+  },
+  {
+   "path": "qa/renders/AS065CWHA-side.png",
+   "bytes": 344412,
+   "sha256": "b392ca82962c9821d2bf33c12b911ed6ec8d77adcb675c1877be3cb1b0c8e523"
+  },
+  {
+   "path": "qa/compare/AS065CWHA-front-compare.jpg",
+   "bytes": 42909,
+   "sha256": "4dbea95656da72af78a5d9943948fcc2d36bcb9d72d1967b213beb92b1432499",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS065CWHA-side-compare.jpg",
+   "bytes": 51213,
+   "sha256": "5fa318b8100be082c34e3b16896cb95871d7fceb9c39d503a4c88602640aad2b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-AERO-CATTOWER-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}
