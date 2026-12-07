@@ -112,6 +112,11 @@ def movement_review(room, placements, points, hidden=(), door_spaces=(), work_op
     if doors:
         opened=grid_for([d["polygon"] for d in doors])
         operation=[route(points[a],points[b],a+" → "+b,opened) for a,b in zip(sequence,sequence[1:])]
+        if entrance:
+            operation += [route(entrance["point"],p,"entry → "+k,opened) for k,p in points.items() if k!="dishwasher"]
+            for door in doors:
+                approaches=[route(entrance["point"],target,"entry → dishwasher",opened) for target in door["targets"]]
+                operation.append(min(approaches,key=lambda r:(not r["reachable"],r["length_m"] if r["length_m"] is not None else math.inf)))
         for door in doors if "sink" in points else []:
             load=[route(points.get("sink"),target,"sink → dishwasher",opened) for target in door["targets"]]
             chosen=min(load,key=lambda r:(not r["reachable"],r["length_m"] if r["length_m"] is not None else math.inf))

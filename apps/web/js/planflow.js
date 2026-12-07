@@ -115,7 +115,7 @@ function hasAllSelected(fs, c) {
 const checkText = x => typeof x === "string" ? x : [...new Set([x?.label, x?.reason || x?.why || x?.message].filter(Boolean))].join(": ") || "확인 필요";
 const metric = (value, unit = "") => Number.isFinite(value) ? `${value.toLocaleString("ko-KR", {maximumFractionDigits:2})}${unit}` : "확인 필요";
 const alignment = value => value === true ? "정렬됨" : value === false ? "어긋남" : "미확인";
-const routeName = value => String(value ?? "작업 지점").replace(/\b(fridge|sink|prep|cooktop|dishwasher)\b/g, k=>({fridge:"냉장고",sink:"싱크",prep:"손질대",cooktop:"인덕션",dishwasher:"식기세척기"}[k]));
+const routeName = value => String(value ?? "작업 지점").replace(/\b(entry|fridge|sink|prep|cooktop|dishwasher)\b/g, k=>({entry:"출입구",fridge:"냉장고",sink:"싱크",prep:"손질대",cooktop:"인덕션",dishwasher:"식기세척기"}[k]));
 const asList = value => Array.isArray(value) ? value : [];
 function sourceLink(source) {
   const raw = typeof source === "string" ? source : source?.url || source?.source_url;
