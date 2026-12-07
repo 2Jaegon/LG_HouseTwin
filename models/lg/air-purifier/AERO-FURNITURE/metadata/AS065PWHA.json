@@ -1,0 +1,49 @@
+{
+ "sku": "AS065PWHA",
+ "full_code": "AS065PWHA.AKOR",
+ "name": "LG 퓨리케어 AI 오브제컬렉션 에어로퍼니처",
+ "color": "에센스 화이트",
+ "category_sub": "에어로시리즈",
+ "family_id": "AERO-FURNITURE",
+ "install": "floor",
+ "output": "AERO-FURNITURE-floor",
+ "glb": "web/AERO-FURNITURE-floor.glb",
+ "variant_name": "AS065PWHA.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as065pwha",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 410.0,
+   "h": 561.0,
+   "d": 410.0
+  },
+  "weight_kg": 7.5,
+  "features": {
+   "청정 사용 면적 (㎡)": "19.8",
+   "색상": "에센스 화이트",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "에어로 퓨리청정 V 필터 × 1개"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 410.0,
+  "h": 561.0,
+  "d": 410.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS065PWHA.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "갤러리 사진 일부/전부가 다른 모델 폴더(md10326860, md10570829)에 있음. 제품 페이지가 그렇게 연결함"
+ ]
+}

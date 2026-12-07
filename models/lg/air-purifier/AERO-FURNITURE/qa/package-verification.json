@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip": {
+  "files": 18,
+  "bytes": 818073,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-AERO-FURNITURE-source-v01.zip": {
+  "files": 27,
+  "bytes": 1090007,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "AERO-FURNITURE-floor": {
+    "external_uris": [],
+    "variants": [
+     "AS065PWHA.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

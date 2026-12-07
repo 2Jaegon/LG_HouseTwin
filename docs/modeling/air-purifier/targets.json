@@ -2995,7 +2995,7 @@
    "order": 12,
    "family_id": "AERO-FURNITURE",
    "candidate_group": "G9",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "원통 몸체 + 원형 상판(에어로퍼니처, 테이블 겸용)",
    "size_wxhxd_mm": "410 x 561 x 410",

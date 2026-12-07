@@ -1,0 +1,407 @@
+{
+ "family_id": "AERO-FURNITURE",
+ "note": "공기청정기 공용 스크립트가 읽는 설정. 생성: tools/modeling/air-purifier/families/aero_furniture.py",
+ "outputs": [
+  {
+   "id": "AERO-FURNITURE-floor",
+   "install": "floor",
+   "skus": [
+    "AS065PWHA"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "AS065PWHA",
+   "full": "AS065PWHA.AKOR",
+   "color": "에센스 화이트",
+   "photo_model": "AS065PWHA",
+   "photo_views": {
+    "front": "m01"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as065pwha"
+  }
+ ],
+ "materials": {
+  "base": {},
+  "roles": {
+   "body": {
+    "AS065PWHA": {
+     "rgb": [
+      233,
+      233,
+      232
+     ],
+     "rough": 0.42
+    }
+   },
+   "body_slat": {
+    "AS065PWHA": {
+     "rgb": [
+      233,
+      233,
+      232
+     ],
+     "rough": 0.42,
+     "tex": "slats"
+    }
+   },
+   "grille": {
+    "AS065PWHA": {
+     "rgb": [
+      233,
+      233,
+      232
+     ],
+     "rough": 0.42,
+     "tex": "grille"
+    }
+   },
+   "table": {
+    "AS065PWHA": {
+     "rgb": [
+      214,
+      214,
+      213
+     ],
+     "rough": 0.65
+    }
+   }
+  },
+  "parts": {
+   "Base": "@body",
+   "Body": "@body_slat",
+   "Upper": "@body",
+   "Grille": "@grille",
+   "Table": "@table"
+  },
+  "uv": {
+   "Body": {
+    "map": "cyl",
+    "tile_mm": [
+     27.2119,
+     20
+    ],
+    "r": 119.1,
+    "y0": 0.0
+   },
+   "Grille": {
+    "map": "cyl",
+    "tile_mm": [
+     42.5424,
+     30
+    ],
+    "r": 81.25,
+    "y0": 0.0
+   }
+  },
+  "color_basis": "사양표 색상 '에센스 화이트'. 사진 흰 몸체·상판 밝기 약 235~237, 살 밝은 부분 228·몸체 평균 140, 그릴 평균 180 에 렌더 밝기를 맞춘 값이며 공식 색상값이 아님"
+ },
+ "decal_kinds": {
+  "slats": {
+   "size_mm": [
+    27.2119,
+    20
+   ],
+   "px_per_mm": 20,
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "basis": "m01 세로 살: 둘레 110 개, 어두운 틈 60 %(렌더 평균 밝기를 사진 143 에 맞춤, 사진 틈 비율 0.43~0.45)",
+   "elements": [
+    {
+     "t": "stripes",
+     "x0": 0,
+     "y0": 0,
+     "x1": 27.2119,
+     "y1": 20,
+     "pitch": 6.802975,
+     "w": 4.081785,
+     "dir": "v",
+     "rgb": [
+      30,
+      30,
+      32
+     ]
+    }
+   ]
+  },
+  "grille": {
+   "size_mm": [
+    42.5424,
+    30
+   ],
+   "px_per_mm": 20,
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "basis": "m01 배출구 방사형 흰 살 48 개, 살 사이 그늘(사진 평균 180)",
+   "elements": [
+    {
+     "t": "stripes",
+     "x0": 0,
+     "y0": 0,
+     "x1": 42.5424,
+     "y1": 30,
+     "pitch": 10.6356,
+     "w": 2.6589,
+     "dir": "v",
+     "rgb": [
+      115,
+      115,
+      118
+     ]
+    }
+   ]
+  },
+  "lg_logo": {
+   "size_mm": [
+    26,
+    9
+   ],
+   "px_per_mm": 20,
+   "elements": [
+    {
+     "t": "lg",
+     "x": 13,
+     "y": 4.5,
+     "h": 7.5,
+     "rgb": [
+      150,
+      150,
+      152
+     ]
+    }
+   ]
+  },
+  "table_top": {
+   "size_mm": [
+    300,
+    300
+   ],
+   "px_per_mm": 4,
+   "basis": "m05 위 사진: 오른쪽 무선 충전부 원(가는 회색 테), 왼쪽 뒤 상태표시 점 5 개. 상판 테라조 반점은 생략",
+   "elements": [
+    {
+     "t": "ellipse",
+     "x0": 220.7,
+     "y0": 72.7,
+     "x1": 317.3,
+     "y1": 169.3,
+     "rgb": [
+      150,
+      150,
+      152
+     ],
+     "width": 0.9
+    },
+    {
+     "t": "text",
+     "text": "• • ▬ • •",
+     "x": 22,
+     "y": 22,
+     "h": 3.5,
+     "rgb": [
+      120,
+      120,
+      124
+     ]
+    }
+   ]
+  }
+ },
+ "decals": [
+  {
+   "name": "Logo",
+   "kind": "lg_logo",
+   "facing": "cyl",
+   "c": [
+    0,
+    0
+   ],
+   "r": 106.714,
+   "center": [
+    0,
+    420.0,
+    106.714
+   ],
+   "size": [
+    26,
+    9
+   ]
+  },
+  {
+   "name": "TablePrint",
+   "kind": "table_top",
+   "facing": "+y",
+   "center": [
+    0,
+    560.9499999999999,
+    0
+   ],
+   "size": [
+    300,
+    300
+   ]
+  }
+ ],
+ "photos": {
+  "init": {
+   "front": [
+    0,
+    6
+   ]
+  },
+  "el_range": {
+   "front": [
+    2,
+    14
+   ]
+  },
+  "az_range": {
+   "front": [
+    -0.5,
+    0.5
+   ]
+  },
+  "mask_threshold": 246,
+  "note": "정면 m01 한 장(다른 사진은 위·아래·확대). 상판 윗면이 보여 고도 2° 이상, 좌우 대칭이라 방위 0 으로 묶음"
+ },
+ "render": {
+  "world": 0.86,
+  "key": 22,
+  "fill": 15,
+  "back": 12,
+  "basis": "정수기 DESK-168 값에서 시작(흰 배경 촬영 사진 밝기에 맞춤)"
+ },
+ "qa": {
+  "dims": [
+   {
+    "output": "AERO-FURNITURE-floor",
+    "item": "상판 지름 W",
+    "official": 410,
+    "parts": [
+     "Table"
+    ],
+    "axis": "x",
+    "source": "사양표 410 x 561 x 410"
+   },
+   {
+    "output": "AERO-FURNITURE-floor",
+    "item": "높이 H",
+    "official": 561,
+    "parts": "all",
+    "axis": "y",
+    "source": "사양표·설명서 제품 규격"
+   },
+   {
+    "output": "AERO-FURNITURE-floor",
+    "item": "상판 지름 D",
+    "official": 410,
+    "parts": [
+     "Table"
+    ],
+    "axis": "z",
+    "source": "사양표 410 x 561 x 410"
+   },
+   {
+    "output": "AERO-FURNITURE-floor",
+    "item": "바닥 받침 지름",
+    "official": 265,
+    "parts": [
+     "Base"
+    ],
+    "axis": "x",
+    "source": "설명서 p36 규격 a·b"
+   }
+  ],
+  "floor_parts": [
+   "Base"
+  ]
+ },
+ "installation": {
+  "test_base": {
+   "floor": {
+    "space_w": 1000,
+    "space_d": 1000,
+    "wall_gap": 1200,
+    "top_height": 2300
+   },
+   "stand": {
+    "on_floor": true,
+    "space_w": 1500,
+    "space_d": 500,
+    "side_gap": 1200,
+    "top_height": 2300,
+    "back_gap": 100
+   },
+   "note": "시험용으로 만든 값 (공식값·실측값 아님)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "silhouette": 25,
+   "parts": 20,
+   "color": 20,
+   "print": 15,
+   "details": 10,
+   "shading": 10
+  },
+  "rubric_meaning": {
+   "silhouette": "같은 카메라 실루엣·비율 (XOR)",
+   "parts": "주요 부품(몸체·흡입부·토출부·조작부·받침) 형상과 위치",
+   "color": "SKU 색·재질",
+   "print": "조작부·로고 인쇄, 흡입 그릴 무늬",
+   "details": "이음선·링·받침 모서리",
+   "shading": "흰 배경 촬영과 같은 조명·음영"
+  },
+  "common": {
+   "silhouette": [
+    23,
+    "XOR 정면 2.6 %. 받침·원뿔대 살 몸체·흰 위 몸체·배출구 원뿔·상판(아랫면 원뿔) 비례 맞음. 정면 사진 한 장만 비교"
+   ],
+   "parts": [
+    18,
+    "받침·세로 살 몸체·흰 위 몸체·방사형 배출구·상판 있음. 상판 아랫면 무드조명 링·조작부 버튼은 없음(정면에서 안 보임)"
+   ],
+   "color": [
+    18,
+    "흰 몸체·상판 밝기 사진과 차이 1~3, 살 몸체 평균 사진에 맞춤. 상판 테라조 반점 없음"
+   ],
+   "print": [
+    13,
+    "세로 살(둘레 110 개)·방사형 살(48 개), LG 로고, 상판 무선 충전부 원·상태표시 점(단순화)"
+   ],
+   "details": [
+    9,
+    "받침 위 그늘 홈·상판 가장자리 둥근 테·살 몸체 아래 말림 있음"
+   ],
+   "shading": [
+    9,
+    "흰 배경 스튜디오 조명과 비슷"
+   ]
+  },
+  "by_sku": {},
+  "per_sku_note": {}
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-07"
+ },
+ "index_entry": {},
+ "texts": {
+  "shared_geometry": "바닥 받침(265) 위 세로 살 원뿔대 몸체, 흰 위 몸체(LG 로고), 방사형 살 배출구 원뿔, 그 위 지름 410 상판(아랫면 원뿔, 윗면 평평, 무선 충전부 원). 살 무늬는 텍스처",
+  "grouping_evidence": "SKU 1개 그룹. 사양표 410 x 561 x 410·7.5 kg",
+  "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 밑면 y=0)",
+  "coord_note_md": "- GLB 는 테이블(상판)을 조립한 모습입니다(기본 구성). 폭·깊이 410 은 상판, 바닥에 닿는 받침은 지름 265 입니다.\n- 무선 충전부는 상판 오른쪽(+X), 상태표시부는 왼쪽(-X)입니다(설명서 p16).\n",
+  "color_note": "variant 재질 `AS065PWHA.AKOR__body`(받침·흰 위 몸체), `__body_slat`(세로 살), `__grille`(배출구), `__table`(상판)",
+  "install_note": "바닥형: 벽면에서 1 m 이상(설명서 p18, 미만이면 '확인 필요'). 놓을 자리 410 × 410(상판 기준, 바닥 접지는 받침 265), 위 공간 561(미만 부적합). 상판 권장 하중 2 kg 이하(p9)",
+  "decide_md": "- 지금 웹에 이 SKU 키가 없습니다(새 키).\n- 놓을 자리를 상판 410 으로 볼지, 바닥 받침 265 로 볼지(상판 아래 공간에 다른 물건이 들어갈 수 있음).\n- 벽 1 m 간격을 배치 경고로 쓸지(설명서 문구는 성능 권장).\n",
+  "test_md": "1. 샘플 집 바닥에 AS065PWHA 를 놓고 크기 0.410×0.561×0.410 m, 받침만 바닥에 닿는지, LG 로고가 방 쪽(+Z)·무선 충전부가 오른쪽(+X)인지 봅니다.\n2. 벽에서 1 m 안쪽으로 옮겨 경고(확인 필요)가 나오는지 봅니다(앱이 규칙을 쓰는 경우).\n",
+  "not_verified_md": "- 앱 편집기 배치·새로고침 유지 (편집기 배치는 추가 설치가 필요해 하지 않음)\n- 웹 조명에서의 흰색 밝기 (Blender 렌더로만 비교)\n- 상판 아랫면 무드조명 링·조작부 버튼·ThinQ 인쇄, 상판 테라조 반점, 뒷면\n"
+ }
+}

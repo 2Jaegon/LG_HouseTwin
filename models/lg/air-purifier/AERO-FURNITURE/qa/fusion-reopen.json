@@ -1,0 +1,108 @@
+{
+ "AERO-FURNITURE-floor": {
+  "f3d": {
+   "bodies": {
+    "Base/Base": [
+     -132.5,
+     0.0,
+     -132.5,
+     132.5,
+     24.0,
+     132.5
+    ],
+    "Body/Body": [
+     -127.859,
+     24.0,
+     -127.859,
+     127.859,
+     351.0,
+     127.859
+    ],
+    "Upper/Upper": [
+     -110.2,
+     351.0,
+     -110.2,
+     110.2,
+     486.0,
+     110.2
+    ],
+    "Grille/Grille": [
+     -101.0,
+     485.0,
+     -101.0,
+     101.0,
+     515.0,
+     101.0
+    ],
+    "Table/Table": [
+     -205.0,
+     514.0,
+     -205.0,
+     205.0,
+     561.0,
+     205.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 15,
+   "user_parameters": 3,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "AERO-FURNITURE",
+    "output": "AERO-FURNITURE-floor",
+    "install": "floor",
+    "skus": "AS065PWHA.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Base/본체1": [
+     -132.5,
+     0.0,
+     -132.5,
+     132.5,
+     24.0,
+     132.5
+    ],
+    "Body/본체1": [
+     -127.859,
+     24.0,
+     -127.859,
+     127.859,
+     351.0,
+     127.859
+    ],
+    "Upper/본체1": [
+     -110.2,
+     351.0,
+     -110.2,
+     110.2,
+     486.0,
+     110.2
+    ],
+    "Grille/본체1": [
+     -101.0,
+     485.0,
+     -101.0,
+     101.0,
+     515.0,
+     101.0
+    ],
+    "Table/본체1": [
+     -205.0,
+     514.0,
+     -205.0,
+     205.0,
+     561.0,
+     205.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 10,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ }
+}
