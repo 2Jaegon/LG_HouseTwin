@@ -127,3 +127,15 @@ def test_relinked_wall_cooktop_does_not_inherit_old_island_hood_failure(svc):
     r = svc._kitchen_install_review(room(), p, {}, placements=[host, c])
     assert not any(x["code"] == "hood_model" for x in r["checks"])
     assert r["status"] != "blocked"
+
+
+def test_latest_required_wall_hood_conditions_are_rechecked_without_using_island_support(svc):
+    p, c = project(), cook(island=False, in_cab=None, on="wall_counter", install={"hood_need": "required"})
+    p["scene_state"]["kitchen"]["planning_site"] = {"hood_mount": "ceiling", "site_checks": {"hood_support": {"state": "bad", "origin": "reported"}}}
+    first = svc._kitchen_install_review(room(), p, {}, placements=[c])
+    assert first["status"] == "check"
+    assert any(x["code"] == "hood_support" and x["status"] == "check" for x in first["checks"])
+    p["scene_state"]["kitchen"]["planning_site"]["hood_mount"] = "wall"
+    latest = svc._kitchen_install_review(room(), p, {}, placements=[c])
+    assert latest["status"] == "blocked"
+    assert any(x["code"] == "hood_support" and x["status"] == "blocked" for x in latest["checks"])

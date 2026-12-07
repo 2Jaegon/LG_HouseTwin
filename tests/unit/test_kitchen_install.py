@@ -188,3 +188,52 @@ def test_legacy_hood_space_is_unknown_without_any_ceiling_height():
     r = ci.review("BEI3HRBLE", None, {"hood_plan": "new"}, {}, h)
     row = next(x for s in r["sections"] for x in s["items"] if x["code"] == "space")
     assert row["verdict"] == "check"
+
+
+def test_explicit_required_wall_hood_is_checked_and_known_bad_is_blocked():
+    c = appliance(island=False, install={"hood_need": "required", "hood_plan": "none"})
+    s = site(hood_mount="wall"); s["site_checks"]["hood_support"] = site_answer("bad", "reported")
+    r = evaluate([c], s)
+    assert r["status"] == "blocked"
+    assert by_code(r, "hood_support")["status"] == "blocked"
+
+
+def test_required_wall_hood_missing_model_stays_check_instead_of_impossible():
+    r = evaluate([appliance(island=False, install={"hood_need": "required"})], {})
+    assert r["status"] == "check" and not r["blocked_reasons"]
+    assert by_code(r, "hood_model")["status"] == "check"
+
+
+def test_confirmed_ceiling_hood_failure_is_not_reused_for_independent_required_wall_hood():
+    s = site(hood_mount="ceiling"); s["site_checks"]["hood_support"] = site_answer("bad", "reported")
+    c = appliance(island=False, install={"hood_need": "required"})
+    r = evaluate([c], s, hood_rules=hood_rules())
+    assert r["status"] == "check" and not r["blocked_reasons"]
+    assert by_code(r, "hood_support")["status"] == "check"
+    assert by_code(r, "hood_model")["status"] == "check"
+    island = evaluate([appliance()], s, hood_rules=hood_rules())
+    assert by_code(island, "hood_support")["status"] == "blocked"
+
+
+def test_verified_wall_hood_rules_are_independent_from_ceiling_duct_cover_length():
+    c = appliance(island=False, install={"hood_need": "required"})
+    r = evaluate([c], site(hood_mount="wall"), hood_rules=hood_rules(mounts=["wall"],
+                 size_mm={"width": 900, "depth": 600, "height_min": 400, "height_max": 800}),
+                 ceiling={"height_m": 2.8, "origin": "measured"})
+    assert r["status"] == "pass"
+    assert by_code(r, "hood_space")["status"] == "pass"
+
+
+def test_only_exact_sourced_official_requirement_makes_wall_hood_required(monkeypatch):
+    original = ci.rules_for("BEI3HRBLE")
+    rules = deepcopy(original)
+    rules["hood_required"] = {"value": True, "status": "공식", "source": "M2"}
+    monkeypatch.setattr(ci, "rules_for", lambda sku: rules if sku == "BEI3HRBLE" else None)
+    s = site(hood_mount="wall"); s["site_checks"]["hood_support"] = site_answer("bad")
+    assert evaluate([appliance(island=False)], s)["status"] == "blocked"
+    rules["hood_required"]["status"] = "확인 필요"
+    r = evaluate([appliance(island=False)], s)
+    assert not any(x["code"] == "hood_model" for x in r["checks"])
+    assert r["status"] != "blocked"
+    rules["hood_required"] = True
+    assert not any(x["code"] == "hood_model" for x in evaluate([appliance(island=False)], s)["checks"])
