@@ -18,7 +18,7 @@ from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims,
 from worker.plan_dims import DimChain, fit_axis, plan_knots
 from worker.joints import rejoin, split_at_joints
 from worker.plan_fixtures import bath_fixtures, yaw_with_back
-from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label
+from worker.plan_spaces import apply_spaces, balcony_edges, cell_at, drop_shared, entry_label, open_sealed_rooms
 from worker.rooms import find_rooms
 from worker.tidy import tidy_openings
 
@@ -270,6 +270,8 @@ def room_from_plan(plan: PlanRead) -> Room:
     # 뺀 벽 자리에서 끊긴 채 남은 한 줄 조각은 다시 한 장으로
     left = {w.wall_id for w in room.walls}
     room = rejoin(room, [p for w in split.walls if w.wall_id not in left for p in (w.start, w.end)])
+    # 문으로 갈 길이 없는 방 앞의 '창'은 문 (문 두 짝을 창 기호처럼 그린 도면)
+    room = open_sealed_rooms(room)
     # 붙박이장 수납장은 문 두 짝마다 한 칸 (수납장 모델이 문 두 짝이라 한 덩이면 3.4 m에 문 두 짝이 된다)
     room = _closet_units(room, leaves)
     # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
