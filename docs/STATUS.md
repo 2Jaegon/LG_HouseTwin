@@ -23,6 +23,9 @@
   - 채광: 켜면 집 전체가 그늘이라 바닥이 평소의 60 %까지 어두워져 까맣게 보이던 것을 92 %로(거실 마루 125,108,90 → 191,176,155). 창으로 든 볕 자리는 그대로 보임.
 - 네 명 작업 방식: 브랜치 `taeboshim`·`yumin`·`jiyeonson-app`·`claude/<기능>` → PR → `jaegon`. PC마다 `bash scripts/setup-pc.sh <내 브랜치>` 한 번(jaegon 직접 push를 막는 훅, 설치). 직접 옮길 파일, 서버 반영 방법까지 [team.md](team.md) (예전 `two-pc.md`).
 - 머지하면 API 서버도 자동 배포 (GitHub Actions `deploy-api.yml`, 서버 코드가 바뀐 머지만). 저장소 기본 브랜치를 `main`에서 `jaegon`으로 바꿈. 그래서 PR을 `jaegon`에 머지하기만 하면 웹·API가 다 나간다 ([team.md](team.md) 6장).
+- 첫 화면 정리 (PR #31, 웹 `lgb-shell-v185`): 소개 글을 한 문장에 한 줄, 제목을 "우리 집에 LG 빌트인을 먼저 놓아 보세요"로, "LiDAR 셀프 스캔…" 배지(3D 만드는 중 화면의 같은 꼬리표도)·반투명 유리 상자·버튼 번짐 그림자 제거, 휴대폰에서 올리기 상자가 사진을 덮지 않게. 로그인 창과 가입 설문은 이어서 ([handoff/2026-12-07-home-login-survey.md](handoff/2026-12-07-home-login-survey.md)).
+- 로그인 창 (웹 `lgb-shell-v186`): 로그인에서 고객·기사 고르기를 없앰(서버가 계정으로 앎). 왼쪽 사진 + 오른쪽 입력, 가입은 고객이 기본이고 기사 가입은 아래 링크, 배경 흐림 제거, 보내는 동안 "확인 중…". 화면 내용은 `apps/web/js/authview.js`.
+- 가입 설문 (웹 `lgb-shell-v187`, API 배포 포함): 새 고객에게 목적과 관심 가전을 묻고, 첫 화면 순서·편집기 제품 순서·집 설문의 "살 가전"에 쓴다 ([specs/accounts.md](specs/accounts.md) '가입 설문'). 전에 가입한 계정에는 묻지 않고 계정 메뉴 "내 관심 설정"에서 연다.
 
 ### 2026-12-06
 - 팀 저장소 이전: jiye-1111/lg-ax-builtin → 2Jaegon/LG_HouseTwin (PR #10). 개발 PC는 GitHub 2Jaegon 계정 하나로 push·PR·머지.
@@ -85,4 +88,4 @@
 
 ### 정리
 - `apps/web/sw.js` 버전 충돌은 PR마다 큰 숫자 + 1로 맞춘다.
-- 테스트 중 가끔 흔들리는 것: `test_ai_style`(환경 변수에 AI 키가 있으면 엔진이 바뀜), `tests/web/wifi.test.mjs` 시간 기준(PC 부하). `tests/unit/test_plan_read.py::test_failures_become_a_plain_message`도 병렬 전체 실행에서 한 번 실패했다(단독으로는 통과, 2026-12-07).
+- 테스트 중 가끔 흔들리는 것: `test_ai_style`(환경 변수에 AI 키가 있으면 엔진이 바뀜), `tests/web/wifi.test.mjs` 시간 기준(PC 부하). 새 PC처럼 DB가 없는 상태에서 첫 화면을 열면 동시에 온 첫 요청들이 `database is locked`로 500을 낼 수 있다(새로 고치면 됨. `api.main.get_service`가 동시에 두 번 만들 수 있음, 2026-12-07). `tests/unit/test_plan_read.py::test_failures_become_a_plain_message`도 병렬 전체 실행에서 한 번 실패했다(단독으로는 통과, 2026-12-07).

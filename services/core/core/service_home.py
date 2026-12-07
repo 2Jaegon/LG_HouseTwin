@@ -128,6 +128,13 @@ class HomeMixin:
     def _cats(self) -> set[str]:
         return {x.category for x in self.catalog.products} | set(U._table()["categories"])
 
+    def set_prefs(self, uid: str, purpose: str | None, interests: list[str]) -> dict:
+        """가입 설문 답. 관심 가전은 집 설문과 같은 종류 목록(카탈로그 + 설비 표)이어야 한다."""
+        known = self._cats() | set(CAT_KO)
+        if any(c not in known for c in interests):
+            raise ValueError("알 수 없는 가전 종류예요")
+        return self.accounts.set_prefs(uid, purpose, interests)
+
     def _check_list(self, rows, what: str) -> list[dict]:
         if rows is None:
             return []
