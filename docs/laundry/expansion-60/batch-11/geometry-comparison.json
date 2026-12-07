@@ -1,0 +1,520 @@
+{
+  "used_geometry_groups": 3,
+  "new_unique_geometry_groups": 3,
+  "new_native_CAD_files": 0,
+  "new_from_scratch_exterior_families": 0,
+  "earlier_native_families_reused": 1,
+  "color_CAD_clones": 0,
+  "rows": [
+    {
+      "sku": "WL2521WDUR",
+      "full_sales_code": "WL2521WDUR.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 8,
+        "side": 9,
+        "control": 12
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/01.jpg",
+          "sha256": "9cf8be363a751998f4f9f1a4199195b32645f19f6a02dd795a851ef760f9766a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/03.jpg",
+          "sha256": "1a7532dc43bf3827723f32fd7c1b9dd7bbac72f35ec69a72b8ecc77758d98d23"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+          "sha256": "9b47dd67082abbe77fa4c3fa980d96e366c210d4d712dce01acf0803974395c6"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/09.jpg",
+          "sha256": "1cf32e8fb651ceed83c53bc770c4d9ab8324e027b6bad9385f3263b93f03f393"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/12.jpg",
+          "sha256": "5dab193ffc190b5d53166e280882e97487ae759853e5015594f93ee7ff62904a"
+        }
+      ]
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "full_sales_code": "WL2521EGZUR.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 8,
+        "side": 9,
+        "control": 12
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/01.jpg",
+          "sha256": "4470d980e15ab50c7e0efd296528157927e60aa33633bd49326cc09842a7ec06"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/03.jpg",
+          "sha256": "21ac11ba09b42a9be4dc0f0234046dc860765eb328b6b5b33ab75d535fef4fb5"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/08.jpg",
+          "sha256": "a4c3bd0c07be7dbb2ef837f341886ab84c0e84b40d071d11774f5b4a4142a903"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/09.jpg",
+          "sha256": "ffb54085f10390e51ebcc5525e8249705675ad0e684849cfebe55a7bc7822838"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/12.jpg",
+          "sha256": "22ef5d2a50f5f2996e3737a66027ff061b1b9bcba1c983e1adb075df460f443d"
+        }
+      ]
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "full_sales_code": "WL2522EGZUR.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 8,
+        "side": 9,
+        "control": 12
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/01.jpg",
+          "sha256": "88a0a7e61466a8b5031d113ff0d752629625da5d3e0db8971f8b07efb9b57c16"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/03.jpg",
+          "sha256": "9f48ba8099a893f1b587fa2e2b616726eec00b2b217d4e88ec261ca30ca4381a"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/08.jpg",
+          "sha256": "eeeae87409cebe26947260a82eea4dd677ca538a589d54cea29ad1f07bac98e1"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/09.jpg",
+          "sha256": "05dfc96d3f8f5f6fdd3a56663a8c0ba1ab3e9e0159826089b35bfc3ec4c4cecd"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/12.jpg",
+          "sha256": "162daf50de45e0c7c43406a790bfaee7bbae7eacab935f67924c706ddac53a2e"
+        }
+      ]
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "full_sales_code": "WA2323EGZNR.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WA-LCD-Recessed-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 3,
+        "open": 8,
+        "side": 9,
+        "control": 11
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/01.jpg",
+          "sha256": "0602df11107e1abac8b1f7cd1e69b1bf818b4637a4fbc17b7f755801a251a6ef"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/03.jpg",
+          "sha256": "460196db39c5a265ad124beb8f48d74b857d90a2221d5a22e4ac3fb76532dd4b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+          "sha256": "0b0d6f7b9e3c2198d3f8c6b095ca5e5ed33c3a5667f42df31475743835542336"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/09.jpg",
+          "sha256": "e74618e49ac49bdccc163e54abe311216c301c1083e50f8bf8f5e1e02d79a997"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/11.jpg",
+          "sha256": "8c76ade92b253601ab123ef61bc53831d33b09c744005593e228bc6aa00036f0"
+        }
+      ]
+    },
+    {
+      "sku": "WL2521EGNR",
+      "full_sales_code": "WL2521EGNR.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": false,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 2,
+        "open": 7,
+        "side": 8,
+        "control": 12
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/01.jpg",
+          "sha256": "5b581151e8f137fa10cfd8344574feb046951f4db976062f70009e7d4c298feb"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/02.jpg",
+          "sha256": "2c9c1e9d4722b02020f365c91e3e219fee88ba1f07a51e83fdd73d4b48256991"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/07.jpg",
+          "sha256": "f674ed9b74bbdc05cabe7a0158668a9d320690a24c9c3e0bc24abc03a435a987"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/08.jpg",
+          "sha256": "c37c1e6d8b20cfe9388919c380c34a8e92c1966016d3948eda9ac15daa6571a9"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/12.jpg",
+          "sha256": "0247b168b3724147641e791c00eff5bf3967355afaf1bd367048958582c877fa"
+        }
+      ]
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "full_sales_code": "WA2525YMP6R.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 8,
+        "open": 6,
+        "side": 14,
+        "control": 4
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/01.jpg",
+          "sha256": "4ba98920fc9c944b7a2888dd5461747d05796262d9620b84ea8aca881b0393b5"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/08.jpg",
+          "sha256": "525484772e09195e23db7a0aaebb5bdfba07f9fb2fed294bf14f6368f5ed0779"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/06.jpg",
+          "sha256": "0b32df3b5d3fdcacc5a0f0c5a010b92b13e9193ae424757d3f66927150081d22"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/14.jpg",
+          "sha256": "56ac0cbd865a081944c4067dc3ad9a6af2e82e54ef6c34b0358651e22e83c8af"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/04.jpg",
+          "sha256": "bd85da6abd8f0dfad4cc747e3e17cb313930a19d848e989a4aa9692dfe3cfd5a"
+        }
+      ]
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "full_sales_code": "WA2525TTP6R.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 8,
+        "open": 6,
+        "side": 13,
+        "control": 4
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/01.jpg",
+          "sha256": "6fa5104784578ece0b599d515f7258c350ecf12a4b488e9809aae499798b7b9c"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/08.jpg",
+          "sha256": "300acb0b046ff3e00c1ec4928724f8191a5e04b768c1983f5faf0e537ae1da0b"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/06.jpg",
+          "sha256": "f59bd2f37f8b5d7c62dc4b114adee1d1d0753b11ec47291a4b8c2e4f4a20687d"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/13.jpg",
+          "sha256": "b00bd8aa0c3d1da17b8c4af02bfca1117af8b2c17be89474e27f9701bc1cdc4f"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/04.jpg",
+          "sha256": "b57f710fde394d6716e6e08bfb8e85185414a7611b4eeae26bbe49e6266ebf19"
+        }
+      ]
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "full_sales_code": "WA2525UUP6R.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 8,
+        "open": 6,
+        "side": 12,
+        "control": 4
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/01.jpg",
+          "sha256": "b9bd3b3d353291f558aa73ad1d049f30268aa554593010af6c9b5bb4f549ee03"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/08.jpg",
+          "sha256": "7f09162797083a4ba94b3ecafba845888eca41dbbe67a9e8bb15afaafab7ce90"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/06.jpg",
+          "sha256": "7d197bf6ab170c66d54df707bdfb04712413781d4263703289dc374a1294fec4"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/12.jpg",
+          "sha256": "fc95affa2e236070f98f0cae59ce8600c925add3657972bc450745fb5c060b15"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/04.jpg",
+          "sha256": "02abe5034d825704aabbf040700661832295eb52bd394254b4aa25311a637027"
+        }
+      ]
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "full_sales_code": "WA2525TAP6R.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 8,
+        "open": 6,
+        "side": 13,
+        "control": 4
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/01.jpg",
+          "sha256": "65aaf673db70c24b1c55cb35ab3fcf6b793859f824c5592dd3821e27bd2682fc"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/08.jpg",
+          "sha256": "38bfd36fd48cee942a7769a33507c2dd9bf11941d351ccbc320339e945d4af1e"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/06.jpg",
+          "sha256": "eec3f6b65fe617b1cf267a4e7aa106f2110e4c5900f444212fb80e5551eaa618"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/13.jpg",
+          "sha256": "098ff5b8780c4f3017e2cd765ef727ea1db30acd21dd7964da81b7cc851cdb09"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/04.jpg",
+          "sha256": "78cf9ffc05036ae58cab174646a4c185e429d33bfb241610fb8fb5159c6e1b81"
+        }
+      ]
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "full_sales_code": "WA2525EGP6R.AKOR",
+      "dimensions_mm": {
+        "width": 700,
+        "height": 1890,
+        "depth": 830
+      },
+      "official_open_depth_mm": 1410,
+      "source_discrepancies": [],
+      "geometry_group": "LT-WA-LCD-Flush-830-r6",
+      "native_source_group": "LT-W-Classic-830-r6",
+      "new_local_geometry": "LCD face, WL/WA three-direction rear and recessed/flush drawer; not whole-frame/color CAD clones",
+      "dryer_inner_hex": "#777c7b",
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "cold_branch_required": true,
+      "photo_layout": {
+        "front": 1,
+        "threequarter": 8,
+        "open": 6,
+        "side": 13,
+        "control": 4
+      },
+      "comparison_sources": [
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/01.jpg",
+          "sha256": "e31853952c7fb86276db470569d48df0dddc509921475099fc667e13fa658d42"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/08.jpg",
+          "sha256": "bec054b85aa1e5292d78f5a624737837c75a90d13738f85024bef23fbd3eb706"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/06.jpg",
+          "sha256": "09f96d1b5eccfe8d38430b570b9bb60704b11f5b60a48f10153acc6f95dd6c25"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/13.jpg",
+          "sha256": "0e717aa0fd742471e3601f69415e98d56a0e60d5af9bb329b11ba00096d63c57"
+        },
+        {
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/04.jpg",
+          "sha256": "248a3a1bbfde80d4384fdc57e1828dca45615f85e3d41f5f03c5dd7791c66e8a"
+        }
+      ]
+    }
+  ],
+  "physical_installation_interface_equivalence_approved": false
+}

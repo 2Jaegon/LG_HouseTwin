@@ -1,0 +1,21 @@
+{
+  "native_source_group": "LT-W-Classic-830-r6",
+  "new_native_CAD_files": 0,
+  "new_local_geometry_groups": 3,
+  "immutable_reused_files": [
+    {
+      "file": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.f3d",
+      "sha256": "f87f7e8895f188797f117c91a6f5b1ecbf8ca61c2b3e6dcd9560ab1156e1a66c"
+    },
+    {
+      "file": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.step",
+      "sha256": "5d34e06535359e6508738cc776805cae555c771f3bcb79db71437c14c73145df"
+    },
+    {
+      "file": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.blend",
+      "sha256": "f611cf999f29e61e2ebd599b34a033ecddf16b396bd1e559c84e5a7a193384c0"
+    }
+  ],
+  "prior_native_reopen_evidence": "docs/laundry/expansion-60/batch-08/native-reopen.json",
+  "native_scope": "Frozen50-body Fusion/STEP frame. New Blender LCD/rear/drawer derivatives; no color CAD clones."
+}

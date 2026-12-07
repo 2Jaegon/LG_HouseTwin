@@ -18,8 +18,8 @@
     "FG24EN",
     "RG20GN"
   ],
-  "completed_new_skus": 41,
-  "new_unique_geometry_count": 10,
+  "completed_new_skus": 51,
+  "new_unique_geometry_count": 13,
   "shared_geometry_requires": [
     "nominal envelope",
     "front",
@@ -24854,10 +24854,10 @@
         "category": "towers",
         "official_rank": 10,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
@@ -25428,7 +25428,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WL2521EGZUR",
@@ -25436,10 +25437,10 @@
         "category": "towers",
         "official_rank": 21,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
@@ -26011,7 +26012,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WL2522EGZUR",
@@ -26019,10 +26021,10 @@
         "category": "towers",
         "official_rank": 29,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
@@ -26594,7 +26596,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "W2520WZNM",
@@ -31019,10 +31022,10 @@
         "category": "towers",
         "official_rank": null,
         "rank_scope": null,
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WA-LCD-Recessed-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
@@ -31575,7 +31578,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WL2521EGNR",
@@ -31583,10 +31587,10 @@
         "category": "towers",
         "official_rank": 1,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WL-LCD-Recessed-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
@@ -32126,7 +32130,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WA2525YMP6R",
@@ -32134,10 +32139,10 @@
         "category": "towers",
         "official_rank": 3,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WA-LCD-Flush-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
@@ -32720,7 +32725,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 15,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WA2525TTP6R",
@@ -32728,10 +32734,10 @@
         "category": "towers",
         "official_rank": 5,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WA-LCD-Flush-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
@@ -33304,7 +33310,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WA2525UUP6R",
@@ -33312,10 +33319,10 @@
         "category": "towers",
         "official_rank": 9,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WA-LCD-Flush-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
@@ -33888,7 +33895,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "W2420EGZR",
@@ -34458,10 +34466,10 @@
         "category": "towers",
         "official_rank": 15,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WA-LCD-Flush-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
@@ -35034,7 +35042,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WA2525EGP6R",
@@ -35042,10 +35051,10 @@
         "category": "towers",
         "official_rank": 16,
         "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-WA-LCD-Flush-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
@@ -35618,7 +35627,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 14,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       }
     ]
   },
@@ -35626,5 +35636,5 @@
   "reference_photos_acquired": 698,
   "unconfirmed_models_may_be_removed": true,
   "selection_basis": "Official nominal dimensions and source photos acquired; SKU identity verified for all51 new candidates. Shared shape, exterior90 approval, open-door accuracy and editor QA remain separate checks.",
-  "remaining_new_candidates": 10
+  "remaining_new_candidates": 0
 }

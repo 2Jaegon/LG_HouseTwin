@@ -1,0 +1,1578 @@
+{
+  "revision": "r6-batch11",
+  "scope": "Completed laundry delta only; native/model/official evidence/actual editor/appearance gates; other appliance paths preserved",
+  "files": {
+    "docs/laundry/NEXT.md": {
+      "sha256": "637a5338adfdfcda8e7b6da3aa43f0b68656dfb45aed144239daba86aebea590",
+      "bytes": 1877
+    },
+    "docs/laundry/expansion-60/PLAN-56.json": {
+      "sha256": "9deacf2ed9e849896f14d6493998ad032711b68dcb1761ba5d901314798b170d",
+      "bytes": 1647114
+    },
+    "docs/laundry/expansion-60/batch-11/README-KO.md": {
+      "sha256": "363104c4ccfbee8184947d82454cc742ab08e741d9d08fdbc55091eb9edb9d6d",
+      "bytes": 4182
+    },
+    "docs/laundry/expansion-60/batch-11/WIP-KO.md": {
+      "sha256": "3ea2182b1501ac5a82aab8fecd002b088a793e567b513098c7e890de449a3073",
+      "bytes": 155
+    },
+    "docs/laundry/expansion-60/batch-11/assessments.json": {
+      "sha256": "df978b81358793f36f79ad0865d8d42fc6b2d3d49493ae05c3325bac638bea67",
+      "bytes": 119777
+    },
+    "docs/laundry/expansion-60/batch-11/blend-reopen.json": {
+      "sha256": "42777fe231cdeb89eddfea1cd19b9ad6a8eb89e48ffba002b861e55ef213b3b0",
+      "bytes": 13495
+    },
+    "docs/laundry/expansion-60/batch-11/code-tests.txt": {
+      "sha256": "b737774f9c48bd1cf3f12f78d28450b16c32afb1af7264cd27f329ca076c96af",
+      "bytes": 859
+    },
+    "docs/laundry/expansion-60/batch-11/control-texture-evidence.json": {
+      "sha256": "71add69904a279bbe2547a50b8937cf431472cb60b699c3a9b6b3335ff8a9cd0",
+      "bytes": 10458
+    },
+    "docs/laundry/expansion-60/batch-11/delivered-focused-code-tests.txt": {
+      "sha256": "3227ca608e0822fe917b14c343f78452a34ed9fbfd3ea7fcb76c9aadbbd841f5",
+      "bytes": 125
+    },
+    "docs/laundry/expansion-60/batch-11/editor-legacy/compatible-pair-insufficient-site-height.png": {
+      "sha256": "2fb1e1464bf2d757a6ea54199adc96a7993a2720527916529625890027db91b8",
+      "bytes": 882207
+    },
+    "docs/laundry/expansion-60/batch-11/editor-legacy/confirmed-stack-and-site-pending.png": {
+      "sha256": "30f1e8b607b97e5096012a0cf4ce73ef742bcda91247c2dc295580b1aa7ca64c",
+      "bytes": 842968
+    },
+    "docs/laundry/expansion-60/batch-11/editor-legacy/results.json": {
+      "sha256": "47342c9c4e4097138029e5272037a1358f9bdcf5c4e18de5dc56b9df84580b9f",
+      "bytes": 2545
+    },
+    "docs/laundry/expansion-60/batch-11/editor-legacy/same-dryer-other-washer-kit.png": {
+      "sha256": "25c1c4f14d6c034f613a7934dae13a9d86069b2295b11330a2b5f71774307123",
+      "bytes": 881126
+    },
+    "docs/laundry/expansion-60/batch-11/editor-legacy/unknown-pair-blocked.png": {
+      "sha256": "345ef7b2878220639f7cf42ad7d84cd401ebe657563feb35267a43c3e7a4bda6",
+      "bytes": 844272
+    },
+    "docs/laundry/expansion-60/batch-11/editor-transport-retry.json": {
+      "sha256": "95eebf523e370a5ab391df8ff90ea081bccc552f88e26db73e029ea4be131aa7",
+      "bytes": 699
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/closed.png": {
+      "sha256": "cb7267d7342e38de9b61041b1a19105f48dce6f95619b8fa589ecd174b26c1ac",
+      "bytes": 844679
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/dryer-only-open.png": {
+      "sha256": "f27e4dd7a0a8218ca03f5adc9537f0f9a9f5ab86a2ddd8785c57626996e40fa2",
+      "bytes": 863332
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/installation-height-boundary.png": {
+      "sha256": "5c13907b1cc2cee7911409df9331cce9c2ce4601bb3cc23210f087d0c69df729",
+      "bytes": 874242
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/left-side-case.png": {
+      "sha256": "5c13907b1cc2cee7911409df9331cce9c2ce4601bb3cc23210f087d0c69df729",
+      "bytes": 874242
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/moved-restored-and-revalidation.png": {
+      "sha256": "1ee56c9ce9d0d3e60a51691aed43086c5ab8e4d9492c4fa7f362a2901567dea9",
+      "bytes": 775083
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/rear-case-boundary.png": {
+      "sha256": "5c13907b1cc2cee7911409df9331cce9c2ce4601bb3cc23210f087d0c69df729",
+      "bytes": 874242
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/restored-independent.png": {
+      "sha256": "9dc69342b0bea3dbddfab604874b7bf839384841c9edb1cd9e059810df5357a2",
+      "bytes": 873983
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/results.json": {
+      "sha256": "55f2b54303d7687ff6d42cdce9f50893aafb344c68b93d6f265b05ff74fbea86",
+      "bytes": 4177
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/separate-connections-and-unknowns.png": {
+      "sha256": "5c13907b1cc2cee7911409df9331cce9c2ce4601bb3cc23210f087d0c69df729",
+      "bytes": 874242
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/unverified-right-case.png": {
+      "sha256": "5c13907b1cc2cee7911409df9331cce9c2ce4601bb3cc23210f087d0c69df729",
+      "bytes": 874242
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/washer-only-open.png": {
+      "sha256": "93b43964a2452f2cc0ca8a3a693180fa0781f133a40caab77d545f4dee612c43",
+      "bytes": 877916
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/closed.png": {
+      "sha256": "03601a126f16462c391352ce74a58f038afb9cf37cc862e11111b5b400222931",
+      "bytes": 841386
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/dryer-only-open.png": {
+      "sha256": "08384eb30d88e43543f081899244052c2f65ee834d10f17377642bebfd1acd22",
+      "bytes": 863911
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/installation-height-boundary.png": {
+      "sha256": "3eef128c83c13b84fd380d7b3f941833142e1ee07fe3b49ad29413bd834b889b",
+      "bytes": 871490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/left-side-case.png": {
+      "sha256": "3eef128c83c13b84fd380d7b3f941833142e1ee07fe3b49ad29413bd834b889b",
+      "bytes": 871490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/moved-restored-and-revalidation.png": {
+      "sha256": "a3572b2738caabfac63d1ef51a697d596ddf0434314f9c3e48ad06729d94370d",
+      "bytes": 770934
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/rear-case-boundary.png": {
+      "sha256": "3eef128c83c13b84fd380d7b3f941833142e1ee07fe3b49ad29413bd834b889b",
+      "bytes": 871490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/restored-independent.png": {
+      "sha256": "d47386eb202e667720c68926fcc76fd391f67335e2db53631240dd7999bb9a43",
+      "bytes": 871322
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/results.json": {
+      "sha256": "142e66d8a22f8992aae9950307d2b55518771acb9e3934607c6138a70046fb21",
+      "bytes": 4177
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/separate-connections-and-unknowns.png": {
+      "sha256": "3eef128c83c13b84fd380d7b3f941833142e1ee07fe3b49ad29413bd834b889b",
+      "bytes": 871490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/unverified-right-case.png": {
+      "sha256": "3eef128c83c13b84fd380d7b3f941833142e1ee07fe3b49ad29413bd834b889b",
+      "bytes": 871490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/washer-only-open.png": {
+      "sha256": "c3b3c26dc2e88ecc0f6e506928f890e01a0d1fe5f609e41dd1cd0c24e7fb69a2",
+      "bytes": 882886
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/closed.png": {
+      "sha256": "2b9e7262eb27cc0cc5722e429fd3c5799fd2755d8b2da21013dd76e7871ca4ca",
+      "bytes": 842140
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/dryer-only-open.png": {
+      "sha256": "ea8a705a52660014ebcf96c7e9f62b93db40b48129624091c0351da328423950",
+      "bytes": 871243
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/installation-height-boundary.png": {
+      "sha256": "cb4e73536de239c0dae8b49b8ea8087fa6f5270f30102e03a916f9512cbc1eed",
+      "bytes": 876980
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/left-side-case.png": {
+      "sha256": "cb4e73536de239c0dae8b49b8ea8087fa6f5270f30102e03a916f9512cbc1eed",
+      "bytes": 876980
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/moved-restored-and-revalidation.png": {
+      "sha256": "d01528a6593b3f5e29fedd1d2ce3993fd8029b9cca201b5ceaa6051d89142f8f",
+      "bytes": 770725
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/rear-case-boundary.png": {
+      "sha256": "570e23e5ffd5b087b0a44c867c4a00126a1cccfa2d4bcdafa2cc80a03f86330f",
+      "bytes": 876980
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/restored-independent.png": {
+      "sha256": "a8f1446fc1f96dff5ef7b6942bc59ee3e88c05d592447e959a16039f1281fa2e",
+      "bytes": 877105
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/results.json": {
+      "sha256": "5519f3bf647c58d675e8e5ef5914e18124e20926f96b854ac08d263c4e58a28a",
+      "bytes": 4177
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/separate-connections-and-unknowns.png": {
+      "sha256": "cb4e73536de239c0dae8b49b8ea8087fa6f5270f30102e03a916f9512cbc1eed",
+      "bytes": 876980
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/unverified-right-case.png": {
+      "sha256": "cb4e73536de239c0dae8b49b8ea8087fa6f5270f30102e03a916f9512cbc1eed",
+      "bytes": 876980
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/washer-only-open.png": {
+      "sha256": "3762108c743d4fcf1c885d4703926caea97af09eebbfafeaee70a43e728ec017",
+      "bytes": 885364
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/closed.png": {
+      "sha256": "795c9fe6887a82c8f053634915a48ff04e61037ee59d02d9b4ce703cd898a66e",
+      "bytes": 843981
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/dryer-only-open.png": {
+      "sha256": "7f6172d605851eddf72f88bb1d6b6aa6eac5e30b4e488fe8cd18edb270b9927f",
+      "bytes": 869986
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/installation-height-boundary.png": {
+      "sha256": "446bd80ad4af9da96660503d4fe7da92bef921ec80e9fcc993e69faec76edf34",
+      "bytes": 876536
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/left-side-case.png": {
+      "sha256": "446bd80ad4af9da96660503d4fe7da92bef921ec80e9fcc993e69faec76edf34",
+      "bytes": 876536
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/moved-restored-and-revalidation.png": {
+      "sha256": "ac970d0f4a5b2518238f8697f4c0b4a144a60071a93554df5faaf9ed64499b3a",
+      "bytes": 772353
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/rear-case-boundary.png": {
+      "sha256": "446bd80ad4af9da96660503d4fe7da92bef921ec80e9fcc993e69faec76edf34",
+      "bytes": 876536
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/restored-independent.png": {
+      "sha256": "d7dae96ad2961f574cecfed7b5fb0f0fe5ed104c0db0ca4c45ac14c37e708158",
+      "bytes": 876680
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/results.json": {
+      "sha256": "6f74e96aff0051023e4124150460f22f32defc9cab6b941e06387f0ec15b6153",
+      "bytes": 4154
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/separate-connections-and-unknowns.png": {
+      "sha256": "446bd80ad4af9da96660503d4fe7da92bef921ec80e9fcc993e69faec76edf34",
+      "bytes": 876536
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/unverified-right-case.png": {
+      "sha256": "446bd80ad4af9da96660503d4fe7da92bef921ec80e9fcc993e69faec76edf34",
+      "bytes": 876536
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/washer-only-open.png": {
+      "sha256": "c955b670786071882818169d59221e14ff8b0cc392205c910ebf5618cf564e78",
+      "bytes": 887327
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/closed.png": {
+      "sha256": "3906f9cbef859a6a195d4b8687727eba461c03ebb459f8059cbc9bc9ad5506a2",
+      "bytes": 849470
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/dryer-only-open.png": {
+      "sha256": "29f1e4f7a5572371a7aee506149865afd11826d7b204ec67a8f0fbf22382a5d3",
+      "bytes": 873026
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/installation-height-boundary.png": {
+      "sha256": "f2a0fa2e51d8e1611d2e18ace90bb37d1e7ce1c5b2f56311942b5a08f7d2d1b3",
+      "bytes": 884389
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/left-side-case.png": {
+      "sha256": "f2a0fa2e51d8e1611d2e18ace90bb37d1e7ce1c5b2f56311942b5a08f7d2d1b3",
+      "bytes": 884389
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/moved-restored-and-revalidation.png": {
+      "sha256": "fa1de653ad0119bb9c3f3c94deeb12c89c3461361417435cda04196ac6dd3b90",
+      "bytes": 771352
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/rear-case-boundary.png": {
+      "sha256": "f2a0fa2e51d8e1611d2e18ace90bb37d1e7ce1c5b2f56311942b5a08f7d2d1b3",
+      "bytes": 884389
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/restored-independent.png": {
+      "sha256": "6ba919eef12d71db188f4c25f122f9139a11549b49f8374d9ac4477cfc9018ff",
+      "bytes": 884490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/results.json": {
+      "sha256": "8c433641e34dd4d3cb824df858946fd93671de5032d8584c28d865f483b7fd53",
+      "bytes": 4154
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/separate-connections-and-unknowns.png": {
+      "sha256": "f2a0fa2e51d8e1611d2e18ace90bb37d1e7ce1c5b2f56311942b5a08f7d2d1b3",
+      "bytes": 884389
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/unverified-right-case.png": {
+      "sha256": "f2a0fa2e51d8e1611d2e18ace90bb37d1e7ce1c5b2f56311942b5a08f7d2d1b3",
+      "bytes": 884389
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/washer-only-open.png": {
+      "sha256": "bbd7c778fbf0401fbf208175f16f5f690a15552ab4cfe3ccc8db58371105d297",
+      "bytes": 885821
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/closed.png": {
+      "sha256": "031d056689bbcee8b93130e28b035adb28eb5b9c90d58424ce4d64240ded0cb3",
+      "bytes": 839389
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/dryer-only-open.png": {
+      "sha256": "3e3b2675fe3a8cf6db476415e8dea989a4c9054b78f817ee972f2cd2667da3ab",
+      "bytes": 856764
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/installation-height-boundary.png": {
+      "sha256": "5bf8d17b744c9f03f7c33b7c0ed39eb9b678f9de1bd7fd20e2d0a15ed826dc0b",
+      "bytes": 872082
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/left-side-case.png": {
+      "sha256": "5bf8d17b744c9f03f7c33b7c0ed39eb9b678f9de1bd7fd20e2d0a15ed826dc0b",
+      "bytes": 872082
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/moved-restored-and-revalidation.png": {
+      "sha256": "54cca2011c87ffb7485f98b5861bba9c9838678b73a3612d5d250235b08c3ce4",
+      "bytes": 773091
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/rear-case-boundary.png": {
+      "sha256": "5bf8d17b744c9f03f7c33b7c0ed39eb9b678f9de1bd7fd20e2d0a15ed826dc0b",
+      "bytes": 872082
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/restored-independent.png": {
+      "sha256": "d81fb7b87f88f05424fa43a93cefa636e9fedfb3844342883e2dc20f6fd289d0",
+      "bytes": 872392
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/results.json": {
+      "sha256": "79d50dfcf7464b81c3307c8b7b0169ad5614861eecbe42035ae9e4a77d2f47ff",
+      "bytes": 4177
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/separate-connections-and-unknowns.png": {
+      "sha256": "5bf8d17b744c9f03f7c33b7c0ed39eb9b678f9de1bd7fd20e2d0a15ed826dc0b",
+      "bytes": 872082
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/unverified-right-case.png": {
+      "sha256": "5bf8d17b744c9f03f7c33b7c0ed39eb9b678f9de1bd7fd20e2d0a15ed826dc0b",
+      "bytes": 872082
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/washer-only-open.png": {
+      "sha256": "b66d8638e5b7353435e1a7647ca70073d4b55769f83d2002f6341d0f711b4f4b",
+      "bytes": 872464
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/closed.png": {
+      "sha256": "fb56e34daa47fb22923e8dd75bed71279e4e11feb2b2948106ddcd0c61bc06d0",
+      "bytes": 841022
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/dryer-only-open.png": {
+      "sha256": "c66f5ff319aec4e92567152b193d1e29e4359d1e9f69dc1a74abe330ea8df3c0",
+      "bytes": 855730
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/installation-height-boundary.png": {
+      "sha256": "3c688f9b40e5859a1ec2b22f2e254a77481bcbe8642d49cbd384f3ea4e5abc94",
+      "bytes": 870140
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/left-side-case.png": {
+      "sha256": "3c688f9b40e5859a1ec2b22f2e254a77481bcbe8642d49cbd384f3ea4e5abc94",
+      "bytes": 870140
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/moved-restored-and-revalidation.png": {
+      "sha256": "b947615c022c01e413a02820f5ae16cad3f2e310592306e464ff7f6143aa5ca0",
+      "bytes": 771022
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/rear-case-boundary.png": {
+      "sha256": "3c688f9b40e5859a1ec2b22f2e254a77481bcbe8642d49cbd384f3ea4e5abc94",
+      "bytes": 870140
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/restored-independent.png": {
+      "sha256": "34a6227a96761ab1b0cf8995df51ceecde01a3f1c7b54c997e8b8af43bfdffa2",
+      "bytes": 870073
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/results.json": {
+      "sha256": "15bcc283f4a1b2e07f6be4acb64a626c470a77d23987613168d9d1a16144d2f7",
+      "bytes": 4139
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/separate-connections-and-unknowns.png": {
+      "sha256": "3c688f9b40e5859a1ec2b22f2e254a77481bcbe8642d49cbd384f3ea4e5abc94",
+      "bytes": 870140
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/unverified-right-case.png": {
+      "sha256": "3c688f9b40e5859a1ec2b22f2e254a77481bcbe8642d49cbd384f3ea4e5abc94",
+      "bytes": 870140
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/washer-only-open.png": {
+      "sha256": "13362b511bf2f75eb527095b864a29fea1ff5bf510c2f1ccab81fcae93dddc34",
+      "bytes": 870459
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/closed.png": {
+      "sha256": "fa3327244abbc970e67bb970d9891ca1f76b8bae7c9e92b0b33390d20b0f1976",
+      "bytes": 840127
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/dryer-only-open.png": {
+      "sha256": "bd0a3242f49c7d6f91c6276ba75ce9010b0c26c21a699927b553dfc10e04e49f",
+      "bytes": 862566
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/installation-height-boundary.png": {
+      "sha256": "d07cce4ed9ce8bc9193a52c65cd8211835b729f4e38c9f159a8935798e7508a4",
+      "bytes": 871513
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/left-side-case.png": {
+      "sha256": "d07cce4ed9ce8bc9193a52c65cd8211835b729f4e38c9f159a8935798e7508a4",
+      "bytes": 871513
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/moved-restored-and-revalidation.png": {
+      "sha256": "50492076416823125f3d6915d23e52abcfd5de38514b796c300f408c8dd64033",
+      "bytes": 774182
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/rear-case-boundary.png": {
+      "sha256": "d07cce4ed9ce8bc9193a52c65cd8211835b729f4e38c9f159a8935798e7508a4",
+      "bytes": 871513
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/restored-independent.png": {
+      "sha256": "69d965118dfb980c0a112bf5e7cbc0d48b0c9ba9fdf2633c6d0c5331055d4472",
+      "bytes": 871499
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/results.json": {
+      "sha256": "92b470443f08ad7f942fb5e5e886dff67d82c64985a1a31fcd971970726313b3",
+      "bytes": 4142
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/separate-connections-and-unknowns.png": {
+      "sha256": "d07cce4ed9ce8bc9193a52c65cd8211835b729f4e38c9f159a8935798e7508a4",
+      "bytes": 871513
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/unverified-right-case.png": {
+      "sha256": "d07cce4ed9ce8bc9193a52c65cd8211835b729f4e38c9f159a8935798e7508a4",
+      "bytes": 871513
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/washer-only-open.png": {
+      "sha256": "6d02b23574636293f309e15092cc0948d58bd9a066226cd50110cda41ecd6d4f",
+      "bytes": 877919
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/closed.png": {
+      "sha256": "df4ae1da452744c76d25b8fee30aad0c9a9ca99f0618b089069873a345070e12",
+      "bytes": 832540
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/dryer-only-open.png": {
+      "sha256": "5122c495e16c5b56efb78c9e3e0b7f86959bcaa8e2f7af915c1909defa01f5d3",
+      "bytes": 849803
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/installation-height-boundary.png": {
+      "sha256": "f8c7b5f95abb83db313f26c6ef4619cf6b2a9c50f6b0a72c4ec049f63d4716b6",
+      "bytes": 867490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/left-side-case.png": {
+      "sha256": "f8c7b5f95abb83db313f26c6ef4619cf6b2a9c50f6b0a72c4ec049f63d4716b6",
+      "bytes": 867490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/moved-restored-and-revalidation.png": {
+      "sha256": "438dc19673fe628f55d7ed169a19a6979b1678b755ee58a7164038f9a5391338",
+      "bytes": 771949
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/rear-case-boundary.png": {
+      "sha256": "d118ef37dab4fc00418ed3f89b9b4fc8d3c63b5b047b9a7bd9f47ee0f2e83814",
+      "bytes": 867490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/restored-independent.png": {
+      "sha256": "7125cd3c622712798e006827dea21f71f979c24ea44adcc561800e7c88be9864",
+      "bytes": 867433
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/results.json": {
+      "sha256": "5f92d08e2a71d17e6d0b397ea866181937565817b3be393442d00de8b5c7a9d1",
+      "bytes": 4116
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/separate-connections-and-unknowns.png": {
+      "sha256": "f8c7b5f95abb83db313f26c6ef4619cf6b2a9c50f6b0a72c4ec049f63d4716b6",
+      "bytes": 867490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/unverified-right-case.png": {
+      "sha256": "f8c7b5f95abb83db313f26c6ef4619cf6b2a9c50f6b0a72c4ec049f63d4716b6",
+      "bytes": 867490
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/washer-only-open.png": {
+      "sha256": "4c442ce37ca315bb6d3c4e7b78b745a7ebccceaba124bc52363e41b1367fda0f",
+      "bytes": 861950
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/closed.png": {
+      "sha256": "ffccd45bb875a058329ba333d2d235ae83f8db7b622bcd18bde99a0280673073",
+      "bytes": 840502
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/dryer-only-open.png": {
+      "sha256": "5edf39438df87ed8ac2ada54df49644a8aca93cf6e62d26d206d14dd48157fb2",
+      "bytes": 863453
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/installation-height-boundary.png": {
+      "sha256": "1210b0026412f050537c8ebe53bba50434531d8185d6151db7ca65092b6cfb4c",
+      "bytes": 871076
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/left-side-case.png": {
+      "sha256": "1210b0026412f050537c8ebe53bba50434531d8185d6151db7ca65092b6cfb4c",
+      "bytes": 871076
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/moved-restored-and-revalidation.png": {
+      "sha256": "92a19154fdd1d36dd04ebddaff625096556a18e7876f5e7768aeacd91637907e",
+      "bytes": 772878
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/rear-case-boundary.png": {
+      "sha256": "1210b0026412f050537c8ebe53bba50434531d8185d6151db7ca65092b6cfb4c",
+      "bytes": 871076
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/restored-independent.png": {
+      "sha256": "cba8a6bdf846dab9c3dbc9c87b3fa7f089b8f5907eaf2431468c5b3f7f4e126a",
+      "bytes": 870927
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/results.json": {
+      "sha256": "0606a077adc30d421d19bb41f51815f5b88c57d71aa7d7b4e706a1b1138202ce",
+      "bytes": 4142
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/separate-connections-and-unknowns.png": {
+      "sha256": "1210b0026412f050537c8ebe53bba50434531d8185d6151db7ca65092b6cfb4c",
+      "bytes": 871076
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/unverified-right-case.png": {
+      "sha256": "1210b0026412f050537c8ebe53bba50434531d8185d6151db7ca65092b6cfb4c",
+      "bytes": 871076
+    },
+    "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/washer-only-open.png": {
+      "sha256": "a425ca6a858b8e39552b8d2b2d96cdb93a6ffec6b854a259f797b6a100e17202",
+      "bytes": 878531
+    },
+    "docs/laundry/expansion-60/batch-11/editor/results.json": {
+      "sha256": "0d8e02e2cf8c0fae1a635069d9a0513225a5993292bdb1295f08fe0b680fa5ff",
+      "bytes": 42409
+    },
+    "docs/laundry/expansion-60/batch-11/exports.json": {
+      "sha256": "649603dcc9538926a61d6d5a7b55f6204a712a365bb8eb606121cfe3ad72acab",
+      "bytes": 7623
+    },
+    "docs/laundry/expansion-60/batch-11/geometry-comparison.json": {
+      "sha256": "b13b2372855892a6b3d0cd0feeb974e5d12a53ea9af400344c52de42b91cb4c6",
+      "bytes": 20233
+    },
+    "docs/laundry/expansion-60/batch-11/manual-evidence.json": {
+      "sha256": "4d48542d497aabfdf4cb91213ebcaaedba21003798ae87da98a8cfd398ecf756",
+      "bytes": 31638
+    },
+    "docs/laundry/expansion-60/batch-11/model-rule-evidence.json": {
+      "sha256": "317836dbd9723ba3a73aad7b7d4598ca11cfdfbc965b0b2b118ad18bd0ba87ae",
+      "bytes": 61058
+    },
+    "docs/laundry/expansion-60/batch-11/package-application.json": {
+      "sha256": "94f9996e5477a2d064523485c5fd8be5e680c8f4ab49c100a9b29e712559ea28",
+      "bytes": 838
+    },
+    "docs/laundry/expansion-60/batch-11/packages.json": {
+      "sha256": "58d95f3ea52c346b65b61e4531c59d393cc6467f81780629a7cf7fe680ff29cf",
+      "bytes": 1899
+    },
+    "docs/laundry/expansion-60/batch-11/preservation.json": {
+      "sha256": "17ed8eeac71c3f3ba298d6ceff7ea1253b6c0395c0b591fcf8ee9d1cbb9dbb74",
+      "bytes": 25784
+    },
+    "docs/laundry/expansion-60/batch-11/progress.json": {
+      "sha256": "d63db3f4fe2a40b3c10fa123397957f4d769bb9d93693f2565ffb49f3e5ad9ad",
+      "bytes": 1168
+    },
+    "docs/laundry/expansion-60/batch-11/shared-native-reference.json": {
+      "sha256": "a343f27a1b6c19a08b11cc8fc5ecaa901bd0663fe294f5e830e23172d835962d",
+      "bytes": 925
+    },
+    "docs/laundry/expansion-60/batch-11/visual-review.json": {
+      "sha256": "c7235ca2f675bacfa342762af3189911874c3e23b1b88c3b7b120b4a9433bcfd",
+      "bytes": 193709
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2323EGZNR-all12.jpg": {
+      "sha256": "d2a82fdd409d8d2bc01e759a9ca5b78772d297c79ba6d3cc8c68b509e12a6f86",
+      "bytes": 384968
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2323EGZNR-comparison.jpg": {
+      "sha256": "d3f21ca180266f50570bda9ffdc7843b5c0226440a4042775b5822fc89f9b8fb",
+      "bytes": 210575
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2323EGZNR-details.jpg": {
+      "sha256": "f62d200cc04db48129720033e264b23fbe3a5cb96498a1855cca3f06f665410e",
+      "bytes": 269140
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2323EGZNR-two-interiors.jpg": {
+      "sha256": "6ada0ff11b66f1113cffc9b321594c508179e4858b998a69f21baf896f2af19e",
+      "bytes": 365577
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525EGP6R-all12.jpg": {
+      "sha256": "37aa7a0a7cf93db5563ccbe22e99f8f7851d6df613c6c82a3752b46bbe72d091",
+      "bytes": 385779
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525EGP6R-comparison.jpg": {
+      "sha256": "e1a19667d2c2b09343e68ee75d41e215485434ee56312391d0a21c71824e486c",
+      "bytes": 215993
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525EGP6R-details.jpg": {
+      "sha256": "8a730febf59a2c39e8622499c034fdfb041d9dc482051baae1ff0e7b3ac9e719",
+      "bytes": 268270
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525EGP6R-two-interiors.jpg": {
+      "sha256": "ea564ec1e1d88b4d3e5d4c39ea11095993c4c8a9029b9c3c62d7387591960e72",
+      "bytes": 368321
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TAP6R-all12.jpg": {
+      "sha256": "cbc5aa590a88ebfeb220cc20eec9ba19aa7ed68b08620a7ad100d51b248ffbde",
+      "bytes": 394833
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TAP6R-comparison.jpg": {
+      "sha256": "7db7480c1f8fe046da76c6a7e195777d903c3db39dd0019e56d14d43811d4a23",
+      "bytes": 219310
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TAP6R-details.jpg": {
+      "sha256": "553f034318cae43eee33f54225caa9f5fc0953ed3f811f08c79b576f5dd9b4df",
+      "bytes": 266008
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TAP6R-two-interiors.jpg": {
+      "sha256": "d0c8b024219e91f920f4d0cde94396de01860bb2242557a44d86b00c50248626",
+      "bytes": 363748
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TTP6R-all12.jpg": {
+      "sha256": "1b9343f8d51a0608ba4604514d0ac6573c15506581bd501558c14869523e0fa4",
+      "bytes": 390943
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TTP6R-comparison.jpg": {
+      "sha256": "ad512c6f62bb8096c7e42144de00e88ac80a02adbf011b1912b85a3aa463fe86",
+      "bytes": 217116
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TTP6R-details.jpg": {
+      "sha256": "2e9a7f0a64e0e5521e01e799330be1b010a1872ee92efd1b35f67ec6c2342953",
+      "bytes": 262011
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525TTP6R-two-interiors.jpg": {
+      "sha256": "928e021bced75d238514db134f7a4797178dbfa6038c8475e98bd39ee26d51a8",
+      "bytes": 359658
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525UUP6R-all12.jpg": {
+      "sha256": "136c8ba2b76e51c865f958863559bbcaf402eab404d78a51f25aa086647ba54c",
+      "bytes": 394297
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525UUP6R-comparison.jpg": {
+      "sha256": "53953b9e56d30761cf350420c93e9929f8b66e27272a3a672c45a9a65cabeb54",
+      "bytes": 222769
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525UUP6R-details.jpg": {
+      "sha256": "803b0ff2cc9c49024567d58d47fc729fd7959a3522b3255c982057166a796872",
+      "bytes": 280975
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525UUP6R-two-interiors.jpg": {
+      "sha256": "61fa2385158421a9e57b35d648e544426f0eeee6d1640caa3d929ce2006b540b",
+      "bytes": 377425
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525YMP6R-all12.jpg": {
+      "sha256": "2a55d225d6b6522abd5a4c649a208a8def6c85af2a4060ee83a0c94a21523814",
+      "bytes": 395714
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525YMP6R-comparison.jpg": {
+      "sha256": "f3da4f2dd8deb5e5259355123b39adb9c8fed6ca71068cf6f554050a72a73cf3",
+      "bytes": 215078
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525YMP6R-details.jpg": {
+      "sha256": "0afd7e30499c7eeddaa8d169bb13c177b9767ab8bb39362d9ee95cbc92b9cb29",
+      "bytes": 272065
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WA2525YMP6R-two-interiors.jpg": {
+      "sha256": "590436d7c880f3d1a431d53a56af14898c5c8e19d2b6b153bc1b439f2ccba021",
+      "bytes": 368680
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGNR-all12.jpg": {
+      "sha256": "4e5b39268f9a358cfe39cce36e3ce728c1c160dfbf74ee4a7f0922dbaaaea0dd",
+      "bytes": 377474
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGNR-comparison.jpg": {
+      "sha256": "2dd03aff87dd733bff1311f062808a8d0ac6ffaeb728598268a746ea8203e27c",
+      "bytes": 216253
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGNR-details.jpg": {
+      "sha256": "dc0f7aa0986d3c22d3d3329d4916676321db13a28eaa90edfa7201ec70215fc9",
+      "bytes": 252852
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGNR-two-interiors.jpg": {
+      "sha256": "951de4ef3e6d7103796d4dea23a6675ab564225558cbe47c720787c803b3b56e",
+      "bytes": 354694
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGZUR-all12.jpg": {
+      "sha256": "d9e15eee7de61ab9f5a9f9e09a351d1f8010f706d138b572ee2043e26cbfe15b",
+      "bytes": 378139
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGZUR-comparison.jpg": {
+      "sha256": "3aa7461c61642f056b140f5de4fa6d5f7cd8a04ab1c39cf48de80f8287d03e6c",
+      "bytes": 217062
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGZUR-details.jpg": {
+      "sha256": "c05d6429b1ca8de91c4147e1df0bda081ffd389d211f987b52af2447c5313010",
+      "bytes": 255913
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521EGZUR-two-interiors.jpg": {
+      "sha256": "99a01bfd190fdc830639a744e0ba9dc0c6843cf977bb9d30cdea0c373c400f7c",
+      "bytes": 357662
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521WDUR-all12.jpg": {
+      "sha256": "ef6469255ad31df811ed22d3ad5c5ed679e399bd269ee4c7c98f83ede74472da",
+      "bytes": 355675
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521WDUR-comparison.jpg": {
+      "sha256": "5d49e57af7145967cc4ba2fe11eb1f6c7b6175e45841ef3728d576c4f1742c81",
+      "bytes": 203838
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521WDUR-details.jpg": {
+      "sha256": "8720d9e4b6be9a6bf30b4666c3341d22b53ad7b3ce03d19f2f4c4643e45b8ff9",
+      "bytes": 243428
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2521WDUR-two-interiors.jpg": {
+      "sha256": "0041cc3dbccfa5d676af5b9b8d1de0189ec5e194499093cf8687068e0110c224",
+      "bytes": 338856
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2522EGZUR-all12.jpg": {
+      "sha256": "371c303f427d3090b4516bffb7c4f5f1875d612196b0c6e63add57ee74689359",
+      "bytes": 378248
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2522EGZUR-comparison.jpg": {
+      "sha256": "43e14940cc3ff114d2c777eab3e1fd96b2e78bd071f5a04ba14f470be4e71545",
+      "bytes": 210731
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2522EGZUR-details.jpg": {
+      "sha256": "b371ec2ee1b5a9252936ef215370c0d23684e931e9147fb2428cb7572c5308e0",
+      "bytes": 256236
+    },
+    "docs/laundry/expansion-60/batch-11/visual/WL2522EGZUR-two-interiors.jpg": {
+      "sha256": "a511440a0d255a725fde32e7464e3768d7039c349c802ad849c31ac039dc38d8",
+      "bytes": 356443
+    },
+    "docs/laundry/history/r6/NEXT-after-batch10.md": {
+      "sha256": "f3d8b26e65207f893824e70e845dd0517a9f6812e31fd327952bc334b403e926",
+      "bytes": 3060
+    },
+    "docs/laundry/history/r6/progress-after-batch10.json": {
+      "sha256": "24cfea9354f9df3520826ef5bbd813d467756c0837639b5506688c2083967409",
+      "bytes": 3866
+    },
+    "docs/laundry/progress.json": {
+      "sha256": "86c6919f62c5facaeb2a6a887cb2efe864d285456636e2fb7f2d6c7108c41acd",
+      "bytes": 4659
+    },
+    "integration/laundry/index-delta.json": {
+      "sha256": "deeb8e0a693201a1a3362b6f39a77f7302fb28ef8b57cf0f39ebe1e26e1edbb3",
+      "bytes": 60448
+    },
+    "models/lg/laundry/WA2323EGZNR/metadata/contract.json": {
+      "sha256": "dd592df92242908e9e6ea4b66610ebe916e3a6aace2a412130d5f426ef9d161b",
+      "bytes": 29183
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/appearance-evidence-r6.json": {
+      "sha256": "7d727b401e70f9bf49bbce77f3479a7b890084bc4af4875650b376f77837aa1a",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/closed-front.png": {
+      "sha256": "9cc09743f6906f3405fe7299ee87fc537dd787901cd4b19789dccc9ba6105cf3",
+      "bytes": 1062838
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/closed-side.png": {
+      "sha256": "d6739f176a2d4110e81cba7df5b502022422c9f41c076938225388f82c1bdc58",
+      "bytes": 910350
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/closed-threequarter.png": {
+      "sha256": "c021d9774e8f7e27a475c24f1b8db626aaf8dfcac909f5952f80f17e278dafb1",
+      "bytes": 1165780
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/control-detail.png": {
+      "sha256": "f5e14e198a4e6ad9672509e50149ea98c41c97a088915ef410c64c34ba0425bc",
+      "bytes": 753524
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/drum-detail.png": {
+      "sha256": "f3379803ad280dc8d3e9ca5d18a8e51fff7ed171e4821bedce7c7de2d8bdcd4b",
+      "bytes": 1239626
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/dryer-drum-detail.png": {
+      "sha256": "fb7cf96c37dbc07bf124da1d9891ea46bbac9b388b25f25fabc0113b5d671828",
+      "bytes": 1356331
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/dryer-only-open.png": {
+      "sha256": "99a0918243adcd481fedaebd1379eeadc6e0b2db87ecc6602511ad0641c155c3",
+      "bytes": 1036611
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/glb-r6.json": {
+      "sha256": "a9ed7624791b2ebbb4fb8a665254f3c5147a559199705c0d3ba88d2a469cc6a0",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/mid-threequarter.png": {
+      "sha256": "f5f9b56bdf41cc7f47002d7dbe765ee34776612b5529ffc64d7164c05c2b1e85",
+      "bytes": 1084116
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/open-front.png": {
+      "sha256": "da30936cee29ab7f103c00a114ee814adaafeaed0f993ad768b7c0b8b1ab861b",
+      "bytes": 1075211
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/open-threequarter.png": {
+      "sha256": "6b657b699f8ea15009de5c3c2ad589b0a429606ed9db1510d009c39c59c84fb2",
+      "bytes": 1203831
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/washer-drum-detail.png": {
+      "sha256": "f3379803ad280dc8d3e9ca5d18a8e51fff7ed171e4821bedce7c7de2d8bdcd4b",
+      "bytes": 1239626
+    },
+    "models/lg/laundry/WA2323EGZNR/qa/washer-only-open.png": {
+      "sha256": "107a3435ee10d34c49852b827b426ab72c4c8787d55180626f80e0ec42fb46b8",
+      "bytes": 1022726
+    },
+    "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-closed.glb": {
+      "sha256": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed",
+      "bytes": 2646060
+    },
+    "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-interactive.glb": {
+      "sha256": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+      "bytes": 2647300
+    },
+    "models/lg/laundry/WA2323EGZNR/web/WA2323EGZNR-open.glb": {
+      "sha256": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a",
+      "bytes": 2646140
+    },
+    "models/lg/laundry/WA2525EGP6R/metadata/contract.json": {
+      "sha256": "914dd2d16e63530cc625d73a92fc77b0f0b4bc706d1da9e8b924b2239c22155b",
+      "bytes": 29242
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/appearance-evidence-r6.json": {
+      "sha256": "69c0907e04ac4370ccc1577c5c4789749fdf0774b07e423bee583e5d0309430d",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/closed-front.png": {
+      "sha256": "22d55bad9fa37d61cd7be3ecda824acf60a58a01231cd559c6c76b2622a53d2b",
+      "bytes": 1065978
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/closed-side.png": {
+      "sha256": "cd3221eff206e5a1001c38facd5d511f26a1385c79eb3a514284c06890b3a0f7",
+      "bytes": 910360
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/closed-threequarter.png": {
+      "sha256": "73ef53eb5848f959ec5e3fd87d416404d7011c0ad8503b5bc1a860c569489c80",
+      "bytes": 1167064
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/control-detail.png": {
+      "sha256": "58c986cedb52d9801610f64909677e0adcd6196832443a9ae3911be169957420",
+      "bytes": 761932
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/drum-detail.png": {
+      "sha256": "6bc5f0f0435d57538173fb3f0f6e1783c3808cfc1fb421341413d4a19703c788",
+      "bytes": 1240423
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/dryer-drum-detail.png": {
+      "sha256": "76ea90d973f426669e8818090e161a5fc88d8697c328d47d7cfd3f60f8e29c8c",
+      "bytes": 1356766
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/dryer-only-open.png": {
+      "sha256": "7e0f73f0d61dabb49206842fcf1c862909272602e2e7999765a4f6edb469466f",
+      "bytes": 1037250
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/glb-r6.json": {
+      "sha256": "dda670b14839a87aa8c574c87e27e4d0826a0ed00fbd7bfc62c8ae0042e251af",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/mid-threequarter.png": {
+      "sha256": "4f6f855101e87000bf6ad19bf77141f2141c857f02a325d8a554237d28ab0416",
+      "bytes": 1084626
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/open-front.png": {
+      "sha256": "39f6abf41f3c08cf7a9ce4d6756baac68227b2d0d7a4286779913fb7fab273a7",
+      "bytes": 1076611
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/open-threequarter.png": {
+      "sha256": "711f302db901951c90d7fa8b844fbc42398d47aafce5196fcfb3f1f3aad0435d",
+      "bytes": 1204975
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/washer-drum-detail.png": {
+      "sha256": "6bc5f0f0435d57538173fb3f0f6e1783c3808cfc1fb421341413d4a19703c788",
+      "bytes": 1240423
+    },
+    "models/lg/laundry/WA2525EGP6R/qa/washer-only-open.png": {
+      "sha256": "81489ee86507636383163d2b4f88dbceed869a01bf51fd0dd68e4d4d01baf13a",
+      "bytes": 1024187
+    },
+    "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-closed.glb": {
+      "sha256": "be338a535f119c2b79dba9c1106122818d5933b25771a5540938cf016069a611",
+      "bytes": 2622464
+    },
+    "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-interactive.glb": {
+      "sha256": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+      "bytes": 2623704
+    },
+    "models/lg/laundry/WA2525EGP6R/web/WA2525EGP6R-open.glb": {
+      "sha256": "191f447ccc518a91ed306279da72a41f56e439fd7fa4a268dce377f277f5d660",
+      "bytes": 2622548
+    },
+    "models/lg/laundry/WA2525TAP6R/metadata/contract.json": {
+      "sha256": "71caed84fe9c94ff3ed1345405e8f4c939b0fed111f67a864898dbd61f3fcb6f",
+      "bytes": 29222
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/appearance-evidence-r6.json": {
+      "sha256": "5a28bcef847da36f295a0a4a7676bfb4b0ef5d2f291e2718132277977c7e528f",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/closed-front.png": {
+      "sha256": "0a84fbf9d3f1c803b20c2526b22c5cae4adb78a2566c64515a4a01c89490d8a7",
+      "bytes": 1081774
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/closed-side.png": {
+      "sha256": "080ec39eabfcd1a87104711340b90987bcb0ca8a2c9380ac68541dbf1005e64a",
+      "bytes": 912265
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/closed-threequarter.png": {
+      "sha256": "65807dc68581394c49de2a656c1303c7d75d2e2e2ed7675585304f96ab73c715",
+      "bytes": 1182210
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/control-detail.png": {
+      "sha256": "72303eda59be84aa6b7cb1a4580ab42dcf341f87714e877f971e920f9cb1ee7f",
+      "bytes": 783489
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/drum-detail.png": {
+      "sha256": "ce87298d4a78b8173b15692e7f80d11a4d15279334486f16510d9f8ea646d4d9",
+      "bytes": 1257840
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/dryer-drum-detail.png": {
+      "sha256": "c8e65ddad25f80c407926bc4687f9e7dd67bac57e1166af1d99a6fa4d63d04af",
+      "bytes": 1344737
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/dryer-only-open.png": {
+      "sha256": "c18bebebf216d761008fd8c9bdf278a892cbe475419caf922de1aaf359867ea1",
+      "bytes": 1039042
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/glb-r6.json": {
+      "sha256": "bd11454035a46c631d3daebab10e0b80b5312d6e83613dc82886e9018b2077f3",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/mid-threequarter.png": {
+      "sha256": "09e13b9d3b22278cf9569d45326da2299f6c480ef906c97c81249a589b987c17",
+      "bytes": 1091571
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/open-front.png": {
+      "sha256": "367361b75cef618d0dccb6291667a9bf557ab903f202567160aeee860243eb1a",
+      "bytes": 1078932
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/open-threequarter.png": {
+      "sha256": "0fc10f4e9a18039cc9a2b067beb23a01d375546832c21487e37ebd837ba99f50",
+      "bytes": 1209002
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/washer-drum-detail.png": {
+      "sha256": "ce87298d4a78b8173b15692e7f80d11a4d15279334486f16510d9f8ea646d4d9",
+      "bytes": 1257840
+    },
+    "models/lg/laundry/WA2525TAP6R/qa/washer-only-open.png": {
+      "sha256": "24e430aa486ead3475bce3aaf98ace08784e128636d43e5a4abd5345c7f1eccd",
+      "bytes": 1038255
+    },
+    "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-closed.glb": {
+      "sha256": "c33e270d516e537129f18af98017cb9f9f5bc004aa67734f31c4490400e649de",
+      "bytes": 2621944
+    },
+    "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-interactive.glb": {
+      "sha256": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+      "bytes": 2623184
+    },
+    "models/lg/laundry/WA2525TAP6R/web/WA2525TAP6R-open.glb": {
+      "sha256": "76066ded81bfce4e3625e37bfd09fe1e3e6d95301610f2f3d3125a9fe4e47f69",
+      "bytes": 2622028
+    },
+    "models/lg/laundry/WA2525TTP6R/metadata/contract.json": {
+      "sha256": "dec9fa45ca51a80189181634869053187f162c970f36b981a78e5064e1474b7c",
+      "bytes": 29217
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/appearance-evidence-r6.json": {
+      "sha256": "7ae3107de4b05257049b390ce123d99f1cebd8cc7b3e83440987629a4f04b15c",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/closed-front.png": {
+      "sha256": "66676b02cc5f52da9ff731a9bd66c3f157d631b67715129b083836f7079a9757",
+      "bytes": 1083347
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/closed-side.png": {
+      "sha256": "343573ad83b8e946bb12c5d83b48afd15ee833575d7844c67e91323317dad3dd",
+      "bytes": 912383
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/closed-threequarter.png": {
+      "sha256": "7139800e6a3a4ef0233f55aa0c82376dc0909da28df4a1486dc4fe14e623981e",
+      "bytes": 1183030
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/control-detail.png": {
+      "sha256": "e9bbb0604562545025bffdbe4d4863ab6cfa6ae02d1c614a4349842a9e4c05e5",
+      "bytes": 787389
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/drum-detail.png": {
+      "sha256": "ab7e620f42875a934fda9323f7cc4536b10a0de552db1047fd05da32555feadb",
+      "bytes": 1258078
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/dryer-drum-detail.png": {
+      "sha256": "f339e13181f5d2572830534851f4756badb73d299c40eb00e493530f1ce29621",
+      "bytes": 1339621
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/dryer-only-open.png": {
+      "sha256": "7ca1b301b85b7b79bd921dd912cbe589b6dca377117ecb0e85557ea5d2c1f36a",
+      "bytes": 1041608
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/glb-r6.json": {
+      "sha256": "9dc332aa7056ddc853772299e1505929d4ee4e54a0f3dc878d3facd8324a21fc",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/mid-threequarter.png": {
+      "sha256": "bfb8452ac0b41fff43a5150b822c039cb5d84aaf0f5819321b698b28781f3cdc",
+      "bytes": 1090589
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/open-front.png": {
+      "sha256": "5b27f5fc27fbd21a8b5c4d2d0b4455e01a6d4169ccdff1a4df098da281a33211",
+      "bytes": 1080062
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/open-threequarter.png": {
+      "sha256": "ff826d976866fd7ac8b9b68d78cb2c7f27344f9ffe5d57e4e669eaa8bbad92be",
+      "bytes": 1208636
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/washer-drum-detail.png": {
+      "sha256": "ab7e620f42875a934fda9323f7cc4536b10a0de552db1047fd05da32555feadb",
+      "bytes": 1258078
+    },
+    "models/lg/laundry/WA2525TTP6R/qa/washer-only-open.png": {
+      "sha256": "e5b784c10a80452f741780ebd39b14d7ec232a071f632f8d62f7c87a81d3091a",
+      "bytes": 1040585
+    },
+    "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-closed.glb": {
+      "sha256": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+      "bytes": 2621660
+    },
+    "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-interactive.glb": {
+      "sha256": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+      "bytes": 2622900
+    },
+    "models/lg/laundry/WA2525TTP6R/web/WA2525TTP6R-open.glb": {
+      "sha256": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b",
+      "bytes": 2621744
+    },
+    "models/lg/laundry/WA2525UUP6R/metadata/contract.json": {
+      "sha256": "4e5bc9a44979ba54ef0f65650802fff61ced593255d28ad5d7e2e8bc40d5ab0c",
+      "bytes": 29231
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/appearance-evidence-r6.json": {
+      "sha256": "6bb1c0d39055c9d518e121354f0cb6f1be2938146e6255133d91dfe89eee8b96",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/closed-front.png": {
+      "sha256": "1d4074c838635086d9e30211ce902d8db154d7562082634169ebe2b5746830c2",
+      "bytes": 1071614
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/closed-side.png": {
+      "sha256": "da882e98be1453a3d805f065a0f7ecdb66edbf776293d68e83d3f507113553a8",
+      "bytes": 911357
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/closed-threequarter.png": {
+      "sha256": "fd50f17f463eac4e052ba105af2372e8b0b1ce489991a8fa5035531943378533",
+      "bytes": 1178293
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/control-detail.png": {
+      "sha256": "f5eb8a469c01c5a366f1b2193520319f045df081f5af8904e15c7f08668da199",
+      "bytes": 778253
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/drum-detail.png": {
+      "sha256": "78d330aaa776957e6e858fe25b77347b8372b979030d80ce6b7a8ed78a682c5c",
+      "bytes": 1292091
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/dryer-drum-detail.png": {
+      "sha256": "98dfc3a4e264abb8033ffbecec5cdb89fdb9fe4d919200bb153eaf952376fb29",
+      "bytes": 1373387
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/dryer-only-open.png": {
+      "sha256": "d4e91e4ebc1c344a6bfa89f80091c888b49fe911a222ffbb69978a4b2b794444",
+      "bytes": 1039782
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/glb-r6.json": {
+      "sha256": "ee90a39eaebd3d386c00071812e860e93cfff45e983ff7133f778b424a03444a",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/mid-threequarter.png": {
+      "sha256": "c8e6ff799f4cfb9bd427332391bf67972fbcfeca8439eceb0b8e03b742421795",
+      "bytes": 1095740
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/open-front.png": {
+      "sha256": "2c84e9396c6791337fb9ab0367eb700897b685fd56052e943377e9c125ee2a36",
+      "bytes": 1086188
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/open-threequarter.png": {
+      "sha256": "a52a1ef5a357666665f25f52db5f67bb54e7e75c3123fc9636edf389100d9eff",
+      "bytes": 1214856
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/washer-drum-detail.png": {
+      "sha256": "78d330aaa776957e6e858fe25b77347b8372b979030d80ce6b7a8ed78a682c5c",
+      "bytes": 1292091
+    },
+    "models/lg/laundry/WA2525UUP6R/qa/washer-only-open.png": {
+      "sha256": "cd31ee5ed59d49147f6ab414e43015caccce551437ca0ff1575953de822ae5a4",
+      "bytes": 1041346
+    },
+    "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-closed.glb": {
+      "sha256": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+      "bytes": 2622472
+    },
+    "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-interactive.glb": {
+      "sha256": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+      "bytes": 2623712
+    },
+    "models/lg/laundry/WA2525UUP6R/web/WA2525UUP6R-open.glb": {
+      "sha256": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181",
+      "bytes": 2622556
+    },
+    "models/lg/laundry/WA2525YMP6R/metadata/contract.json": {
+      "sha256": "e5d86e0c2d34458622742c6aa7ca2954f1a73f5e01f189beb3063c74dd14ac1a",
+      "bytes": 29250
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/appearance-evidence-r6.json": {
+      "sha256": "cc955b1c140b0a909b768e8db12747e6a47537d9f08dca41c0955f6ce19e3c25",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/closed-front.png": {
+      "sha256": "630fe1d231052d5a39d486956335fd684334ea247d2c9e469ec1bbac012bcbc1",
+      "bytes": 1070459
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/closed-side.png": {
+      "sha256": "c7d8a2658283ca70700070fc696efde488065caed2ab9f87f35b5046d1efd453",
+      "bytes": 910472
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/closed-threequarter.png": {
+      "sha256": "c7709c1de2c9a7c548c3549f22419192998f06d28ed70d247dbd804115f90838",
+      "bytes": 1171139
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/control-detail.png": {
+      "sha256": "95214ee2950aaade8b67d9d6efb4bada3c02ed73d7ec144af67e335cc092c8a4",
+      "bytes": 791872
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/drum-detail.png": {
+      "sha256": "5edd2bf87359bbc09c5aac2a0bcc1867ab2cca1103f61269125f76ef2199072b",
+      "bytes": 1286495
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/dryer-drum-detail.png": {
+      "sha256": "227466929ae43208e130054f5f4f53ac2419b1c5f6f1b44125bf14ed6b564a9d",
+      "bytes": 1340106
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/dryer-only-open.png": {
+      "sha256": "3794c934acabddc0d676a86d8312e3a35463330cb7f3f3dc1231b0e0bd6f4858",
+      "bytes": 1032829
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/glb-r6.json": {
+      "sha256": "3dbfcc5386c8ea8ba031ee770c8256ef47e7d0c6bb314a3e7885706d7561eb3b",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/mid-threequarter.png": {
+      "sha256": "e0204f65bb44384f59019956bf74f9106966b3fff18307abcad8ae5213ac3df6",
+      "bytes": 1089640
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/open-front.png": {
+      "sha256": "577e4007bb367f797e88263f6e037d0e8a488f40c44c47462c08aaa5b003a198",
+      "bytes": 1084037
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/open-threequarter.png": {
+      "sha256": "0a94b49c9c643674e080fb65b4c379bb401096c116061ada9dc689228261859f",
+      "bytes": 1209638
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/washer-drum-detail.png": {
+      "sha256": "5edd2bf87359bbc09c5aac2a0bcc1867ab2cca1103f61269125f76ef2199072b",
+      "bytes": 1286495
+    },
+    "models/lg/laundry/WA2525YMP6R/qa/washer-only-open.png": {
+      "sha256": "760550c3e98af7e77270f6fc48b22201ba61c876d68088c340fbcf0e3cae99ae",
+      "bytes": 1044348
+    },
+    "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-closed.glb": {
+      "sha256": "f013cb26658dc2ae7c5c760b3aedc70fbbb7b0fdc093de591671d79d70f81035",
+      "bytes": 2623016
+    },
+    "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-interactive.glb": {
+      "sha256": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+      "bytes": 2624256
+    },
+    "models/lg/laundry/WA2525YMP6R/web/WA2525YMP6R-open.glb": {
+      "sha256": "d904662416de2bb7dcb549c82b69eb188149eb990967699074f56fae3872e867",
+      "bytes": 2623096
+    },
+    "models/lg/laundry/WL2521EGNR/metadata/contract.json": {
+      "sha256": "0edd387a98e7fd7121dee7145c9b5415983027d671f86296cef3061aa31d9268",
+      "bytes": 29108
+    },
+    "models/lg/laundry/WL2521EGNR/qa/appearance-evidence-r6.json": {
+      "sha256": "b765faa92d46c6ad9b06f5111ea5ef5b1c7c3720aba7ef14640d7632a2ac2bd9",
+      "bytes": 4788
+    },
+    "models/lg/laundry/WL2521EGNR/qa/closed-front.png": {
+      "sha256": "f08a70d0799b0108ce5e8647fed9471d6377a6a0d4e3fc5587dcda0b7f0d0f9d",
+      "bytes": 1058791
+    },
+    "models/lg/laundry/WL2521EGNR/qa/closed-side.png": {
+      "sha256": "07f8be6025ac46097a4f1de29fefe8938295a969e0215e3dd7eafd092c4f1eb9",
+      "bytes": 910514
+    },
+    "models/lg/laundry/WL2521EGNR/qa/closed-threequarter.png": {
+      "sha256": "5950162670cefdc95d2da8f995b357a0a25ac18f834f50a99cc4a14ab711739b",
+      "bytes": 1164392
+    },
+    "models/lg/laundry/WL2521EGNR/qa/control-detail.png": {
+      "sha256": "cc829daeb7d2b67d42755c007026ba40a56ebd609108a562e7b181ef70e14c66",
+      "bytes": 756965
+    },
+    "models/lg/laundry/WL2521EGNR/qa/drum-detail.png": {
+      "sha256": "ba8477638d67fde7bd48846644b506a9c05b3ecff4e42aabb1bbf061507c532a",
+      "bytes": 1225159
+    },
+    "models/lg/laundry/WL2521EGNR/qa/dryer-drum-detail.png": {
+      "sha256": "c647580abbc9b7c3c8efb587378928b4ab94ba894fc213749e0e3bee4f97ca0e",
+      "bytes": 1356547
+    },
+    "models/lg/laundry/WL2521EGNR/qa/dryer-only-open.png": {
+      "sha256": "3a8105b281965ddd698fc07a359fed9be50bf5849ca60fdda3a53c05eef71be4",
+      "bytes": 1031786
+    },
+    "models/lg/laundry/WL2521EGNR/qa/glb-r6.json": {
+      "sha256": "0f5eef364c8d2222858c0deb7f66d8c315b51c37be12610de0899daea12905b5",
+      "bytes": 3604
+    },
+    "models/lg/laundry/WL2521EGNR/qa/mid-threequarter.png": {
+      "sha256": "48c217a01980f45c12a14813aea137b1a76fe675fea46471eb50c59850549ea1",
+      "bytes": 1082844
+    },
+    "models/lg/laundry/WL2521EGNR/qa/open-front.png": {
+      "sha256": "cfff2f7b57e4409edad9ee0b74ef666a5ab4c449d86cb408d1206e3f66bcf154",
+      "bytes": 1066644
+    },
+    "models/lg/laundry/WL2521EGNR/qa/open-threequarter.png": {
+      "sha256": "875e401019613b2ef1be2024a3d2be562125e67f08e9fe221405b6666f05b310",
+      "bytes": 1199066
+    },
+    "models/lg/laundry/WL2521EGNR/qa/washer-drum-detail.png": {
+      "sha256": "ba8477638d67fde7bd48846644b506a9c05b3ecff4e42aabb1bbf061507c532a",
+      "bytes": 1225159
+    },
+    "models/lg/laundry/WL2521EGNR/qa/washer-only-open.png": {
+      "sha256": "e151016b0af186cd9cea1cd4d3ec7ddecdfce23173786b448e3a9a3a3f8f4af9",
+      "bytes": 1013902
+    },
+    "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-closed.glb": {
+      "sha256": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2",
+      "bytes": 2635320
+    },
+    "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-interactive.glb": {
+      "sha256": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+      "bytes": 2637172
+    },
+    "models/lg/laundry/WL2521EGNR/web/WL2521EGNR-open.glb": {
+      "sha256": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34",
+      "bytes": 2635412
+    },
+    "models/lg/laundry/WL2521EGZUR/metadata/contract.json": {
+      "sha256": "b55336628f0164e3330f0eda1ebd6a61aebe349abe9acd1c27ea9e25e75035bf",
+      "bytes": 29223
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/appearance-evidence-r6.json": {
+      "sha256": "2f3c6cc59187b10183c5a8a9fdc834aaa6278b64883378b80d634028fcad9e60",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/closed-front.png": {
+      "sha256": "6dc80393aae8fb51dcb2a1ca22d65fcc943999c0530d078f600f47457bb6ebb7",
+      "bytes": 1059016
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/closed-side.png": {
+      "sha256": "4549f5638d51cd6268ebc1cc62f95ba5b1f7340cbdfd2e0af001686c9cc3a237",
+      "bytes": 910408
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/closed-threequarter.png": {
+      "sha256": "1ccb76951226405d1a606af5817acfd27cb95484e26ea5604732e43b391cbac8",
+      "bytes": 1164511
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/control-detail.png": {
+      "sha256": "90656438a020912e509ec5833ae94d1bbdf174160e4497345499518c62139511",
+      "bytes": 757150
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/drum-detail.png": {
+      "sha256": "c04debcaa0d453a55fecf0817267920423d4b253e4c1907f672811460a17cb2a",
+      "bytes": 1225677
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/dryer-drum-detail.png": {
+      "sha256": "df05639802f5fa54e0c4a9bd86cd2b20701a9a2b33a16787f3494b3fe7e2ca3e",
+      "bytes": 1356706
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/dryer-only-open.png": {
+      "sha256": "ffb5535010f05111e0d767fc9a1ea74f303606d4841248f3b8a7a9ac00f09314",
+      "bytes": 1031847
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/glb-r6.json": {
+      "sha256": "a38d3c1e75457daba7127ad36eca8864bbd6b20a22c7f359c257ff9558934025",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/mid-threequarter.png": {
+      "sha256": "1ca42cd8c10d209a086ed12578df146aad5431bc6501bcbbd5cce6bb0dbc7a6b",
+      "bytes": 1083010
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/open-front.png": {
+      "sha256": "7b08a386105c3a282a7c8b829b9412c33e20bd4e6b8a1088a1899a73c6047cd3",
+      "bytes": 1066177
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/open-threequarter.png": {
+      "sha256": "87e302b4769f9c1578422c5cac3803da438363a2c3904be1fd1738dff900c9dd",
+      "bytes": 1199497
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/washer-drum-detail.png": {
+      "sha256": "c04debcaa0d453a55fecf0817267920423d4b253e4c1907f672811460a17cb2a",
+      "bytes": 1225677
+    },
+    "models/lg/laundry/WL2521EGZUR/qa/washer-only-open.png": {
+      "sha256": "f49e8c0abb1867c847b29798c82274d58fbf043436341abb808272e46f98dbaa",
+      "bytes": 1013810
+    },
+    "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-closed.glb": {
+      "sha256": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739",
+      "bytes": 2635132
+    },
+    "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-interactive.glb": {
+      "sha256": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+      "bytes": 2636984
+    },
+    "models/lg/laundry/WL2521EGZUR/web/WL2521EGZUR-open.glb": {
+      "sha256": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987",
+      "bytes": 2635228
+    },
+    "models/lg/laundry/WL2521WDUR/metadata/contract.json": {
+      "sha256": "2b02daaaccdb0b11d27d27f02ff909da1ccccc6e8e63b6ea49b195ef2bda8ef5",
+      "bytes": 29112
+    },
+    "models/lg/laundry/WL2521WDUR/qa/appearance-evidence-r6.json": {
+      "sha256": "a9c4b7927449a88630bb25013ddcf833514fcfb8ab3688353de289e404b7aeb3",
+      "bytes": 4788
+    },
+    "models/lg/laundry/WL2521WDUR/qa/closed-front.png": {
+      "sha256": "df0263d970abc1777249be2dae298d17347ac8247c6db3438ca20d07b92942f1",
+      "bytes": 1045538
+    },
+    "models/lg/laundry/WL2521WDUR/qa/closed-side.png": {
+      "sha256": "07f7399ddf7337c739af1faee8c112d863bd0c7132df337262f5ac75c370e02e",
+      "bytes": 872397
+    },
+    "models/lg/laundry/WL2521WDUR/qa/closed-threequarter.png": {
+      "sha256": "c097704cd13b299f69031f3abc26c9c033325c9f4bf941b985a6d022e76e61f2",
+      "bytes": 1135262
+    },
+    "models/lg/laundry/WL2521WDUR/qa/control-detail.png": {
+      "sha256": "fe247a2441bea0ef54a8e806131549d7b0bece6a3a12f62d10235f9c06f9cee0",
+      "bytes": 742953
+    },
+    "models/lg/laundry/WL2521WDUR/qa/drum-detail.png": {
+      "sha256": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef",
+      "bytes": 1226310
+    },
+    "models/lg/laundry/WL2521WDUR/qa/dryer-drum-detail.png": {
+      "sha256": "7436e25f86a3286c9f359d67b160348312885cc6d7d0bb9771a9cb18bba52d0a",
+      "bytes": 1320794
+    },
+    "models/lg/laundry/WL2521WDUR/qa/dryer-only-open.png": {
+      "sha256": "a68815cfad8ccb96214b7d81ab835b4077c05df0ce3a3c582c3db5b7add89a2a",
+      "bytes": 1005750
+    },
+    "models/lg/laundry/WL2521WDUR/qa/glb-r6.json": {
+      "sha256": "f5bdc3c373bf8cd3ece2580ddbd68d85bc1647a5cb695e9859df8fe3bdfe73d6",
+      "bytes": 3604
+    },
+    "models/lg/laundry/WL2521WDUR/qa/mid-threequarter.png": {
+      "sha256": "587837a6c053b2088534a7f2e27f09b5fea29503dffa22bd06159d6dd06ebc0b",
+      "bytes": 1062696
+    },
+    "models/lg/laundry/WL2521WDUR/qa/open-front.png": {
+      "sha256": "c174e3ff40f9844fdc6aa3b7ec075efdbbd3e84365bc14040476184cf95d1798",
+      "bytes": 1046945
+    },
+    "models/lg/laundry/WL2521WDUR/qa/open-threequarter.png": {
+      "sha256": "1f081f4d6842da413eebbce7393b675217a3f719906484ccc22c1e2cfa2f0f50",
+      "bytes": 1159024
+    },
+    "models/lg/laundry/WL2521WDUR/qa/washer-drum-detail.png": {
+      "sha256": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef",
+      "bytes": 1226310
+    },
+    "models/lg/laundry/WL2521WDUR/qa/washer-only-open.png": {
+      "sha256": "ddf9ca4b48484239d4cc9fe8e1791fb51338577e88a0af616fd5702647243647",
+      "bytes": 1000627
+    },
+    "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-closed.glb": {
+      "sha256": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865",
+      "bytes": 2634444
+    },
+    "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-interactive.glb": {
+      "sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+      "bytes": 2636296
+    },
+    "models/lg/laundry/WL2521WDUR/web/WL2521WDUR-open.glb": {
+      "sha256": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58",
+      "bytes": 2634536
+    },
+    "models/lg/laundry/WL2522EGZUR/metadata/contract.json": {
+      "sha256": "0459649170b6f8b666dc9411c4875fdc6866db89c3bd3e43091ebbf4fd87768a",
+      "bytes": 29141
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/appearance-evidence-r6.json": {
+      "sha256": "5015c6668569599e9842ae602b47314e047bd71317acd489f6a0cee8424fdf02",
+      "bytes": 4810
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/closed-front.png": {
+      "sha256": "daffec3f6c96622d31c0f6f655a4f5b2c438357607a3690050393fe9521ecc03",
+      "bytes": 1059228
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/closed-side.png": {
+      "sha256": "324b82797f7ef606061027a9452dd564f2220da6e33876cbda6e6fa96b807611",
+      "bytes": 910610
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/closed-threequarter.png": {
+      "sha256": "dc03545fefed1f029ade142f26b2654d1dc3321d89edf2cbe3f4b8e62b6e7526",
+      "bytes": 1164993
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/control-detail.png": {
+      "sha256": "5a281538851418ca8e17a37af16687cb9bbe42835aae1f1699c442492da798a6",
+      "bytes": 759966
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/drum-detail.png": {
+      "sha256": "484e265a66877537fa5f32fd74b53ef900a8910cc600c99906910ddec3009e52",
+      "bytes": 1225596
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/dryer-drum-detail.png": {
+      "sha256": "4d064f089573dd163ddf44a66428f67def32021f42300a732201714acdfc1526",
+      "bytes": 1356376
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/dryer-only-open.png": {
+      "sha256": "0773f408261789bf6697ea62bcbea21931846e90e44ec1bd6e70c0baa32f6684",
+      "bytes": 1032040
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/glb-r6.json": {
+      "sha256": "e83d709ddf6aaf5fc7cace09fd4161b5ddff375bcce57893d5aab627ced76b60",
+      "bytes": 3605
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/mid-threequarter.png": {
+      "sha256": "5d36eec4c0e46136e53d4d2f6b2d7fd60417aeaa437d4e18191bab2e1eaff168",
+      "bytes": 1083255
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/open-front.png": {
+      "sha256": "28f6e3f7fdbbf834d7f902a6cdda1600d1717872510d84714a54010f3bb3cc81",
+      "bytes": 1066376
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/open-threequarter.png": {
+      "sha256": "f05219aa1cd852bc98d7a180b938aa86387784f24180d763737aa882f4af3384",
+      "bytes": 1200191
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/washer-drum-detail.png": {
+      "sha256": "484e265a66877537fa5f32fd74b53ef900a8910cc600c99906910ddec3009e52",
+      "bytes": 1225596
+    },
+    "models/lg/laundry/WL2522EGZUR/qa/washer-only-open.png": {
+      "sha256": "60e28709ab635a0dd8800b53b6000bdf803b9640eee862a854da715d3db234f6",
+      "bytes": 1014215
+    },
+    "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-closed.glb": {
+      "sha256": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8",
+      "bytes": 2634272
+    },
+    "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-interactive.glb": {
+      "sha256": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+      "bytes": 2636124
+    },
+    "models/lg/laundry/WL2522EGZUR/web/WL2522EGZUR-open.glb": {
+      "sha256": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e",
+      "bytes": 2634368
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6-batch11-variants.blend": {
+      "sha256": "45fe723f6d5c6f710477dcd100ce6e96a80b30d07ecda5133127a86d0b237e8b",
+      "bytes": 8277463
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/LT-WA-LCD-Flush-830-r6.blend": {
+      "sha256": "dec8e047bf353082c8b247fedea286f5313cbc0d11480202b11e4ec49ce567f6",
+      "bytes": 8277451
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525EGP6R.png": {
+      "sha256": "e9f125ebaa1caf356ff09657ed7cbae4754d68eeabea37273edc74c06cdec4f7",
+      "bytes": 31339
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525TAP6R.png": {
+      "sha256": "bc60145bed6da9f66688e001f93778e26371d7354e3477d2ae81bead9d22927b",
+      "bytes": 30893
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525TTP6R.png": {
+      "sha256": "f198221f91aa7bd97c5f6ae4d3a1220c1aedc51e4e8b261659f60ab5ace8c4dd",
+      "bytes": 30610
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525UUP6R.png": {
+      "sha256": "253ba6703962dad86f596dbcb26bb4480a147c11aea2b428f1e70faaf2176760",
+      "bytes": 31427
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525YMP6R.png": {
+      "sha256": "5746a06c9bdcc448753178659d6d076e9416713cb3cf1871655e04556ee294a4",
+      "bytes": 31879
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source/LT-WA-LCD-Recessed-830-r6-batch11-variants.blend": {
+      "sha256": "ca34d1bf79d07e6aafa506dbb02d1e9d9f4e05b3aab7b201f49d6ba84ba93ded",
+      "bytes": 8283497
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source/LT-WA-LCD-Recessed-830-r6.blend": {
+      "sha256": "27d9cb47728b32aab032568f1ca34af20734c8150ae8e19bd660d34cd0be58aa",
+      "bytes": 8284044
+    },
+    "models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source/control-WA2323EGZNR.png": {
+      "sha256": "dbefdfdbc53917c7195f23cc8c2e6eee3fcb5da79744a92e947f93973c0d183c",
+      "bytes": 39456
+    },
+    "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/LT-WL-LCD-Recessed-830-r6-batch11-variants.blend": {
+      "sha256": "e55667e1d63c415cf05002d0bc6c133148686f60de81d66407137011a3684301",
+      "bytes": 8276115
+    },
+    "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/LT-WL-LCD-Recessed-830-r6.blend": {
+      "sha256": "eedc59675485b41c4547485024989ffdb955c4547a7b67d573f80be7e6094705",
+      "bytes": 8278898
+    },
+    "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2521EGNR.png": {
+      "sha256": "355dbb6b036362ccfd8ef5b907fa45a5c3f2a4502bf48f273e6eaee45ef4475c",
+      "bytes": 31546
+    },
+    "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2521EGZUR.png": {
+      "sha256": "8727ff932c6bbd5bf2402b96a0d06d29b2cc54fad92fd9b2f95083db46906f22",
+      "bytes": 31355
+    },
+    "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2521WDUR.png": {
+      "sha256": "3004d02629441c76b0743f3d57111454f213a56eefa14d61efc87354c0415172",
+      "bytes": 30755
+    },
+    "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2522EGZUR.png": {
+      "sha256": "140c15dcb33d738ef861eca3ab55cb401f03b2237f668c96d3fb2c872a9d7b07",
+      "bytes": 30493
+    },
+    "models/lg/laundry/shared/asset-registry-r6.json": {
+      "sha256": "144667ddcac693078d3e9c11c8812717f1b107380c6386bdd202691d9637c543",
+      "bytes": 1129
+    },
+    "models/lg/laundry/shared/commerce.json": {
+      "sha256": "898d5ca94726766f3b01744c42956479ef5b7aed4232ea6ae5535e8ce4ce3017",
+      "bytes": 79486
+    },
+    "models/lg/laundry/shared/site-installation-rules.json": {
+      "sha256": "56bc5a8f006fe82250747c770235ff985a3f29ad7f46396aa0637c4f6a39ad2b",
+      "bytes": 828603
+    },
+    "tools/laundry/blend_verify_batch11.py": {
+      "sha256": "11252a0a4f4bf8b5ab5b3c27fb01714cfe19ad985a07ec870d4272e1fc2fa83a",
+      "bytes": 2784
+    },
+    "tools/laundry/blender_batch11.py": {
+      "sha256": "191895da380bebd89dd1ea960c4af5ebc4252c978c8929965950f33c0184a4ef",
+      "bytes": 9204
+    },
+    "tools/laundry/blender_tower_variants_r6.py": {
+      "sha256": "3e09f9d61318e7f18bdc2db00ed3fd812c8f341269c4050d2802330c4e5f889b",
+      "bytes": 6988
+    },
+    "tools/laundry/browser_batch11.cjs": {
+      "sha256": "c9f44165fb4b50d571ea464e03cad4f6f169915503d0f83d092adbd0317d503d",
+      "bytes": 2229
+    },
+    "tools/laundry/browser_legacy_batch11.cjs": {
+      "sha256": "d42dfb8afd1d4f9150ca65c1792d92d9c8940723a75992b94687980084d7a771",
+      "bytes": 1305
+    },
+    "tools/laundry/browser_tower_LCD.cjs": {
+      "sha256": "c33fffaeb9459dffa02e2fbbc9f4e8485cb90d4e30cf0c19de2ef79060840cea",
+      "bytes": 4390
+    },
+    "tools/laundry/expansion_batch11.py": {
+      "sha256": "21d86fe5148735682771af65bb87d47c4cfeeae6acffdccda902ed6f0de9423e",
+      "bytes": 12711
+    },
+    "tools/laundry/package_batch11.py": {
+      "sha256": "f25be9791a9791b55e192fa0fdfa615707453486744e169f821feb82a59eb0d2",
+      "bytes": 5274
+    },
+    "tools/laundry/prepare_lcd_textures_r6.py": {
+      "sha256": "2d75d67e51a5fc95fc957ee61ad9a85d4747696c61663501fd279efe2290e6e6",
+      "bytes": 1997
+    },
+    "tools/laundry/release_batch11.py": {
+      "sha256": "b5e6743e886a782384263aa3d0f1425861b96d6952eba2260f23490722e8cba9",
+      "bytes": 238
+    },
+    "tools/laundry/test_batch11.py": {
+      "sha256": "19bd6772af2199bc5d51d6e679dcca12e5979486bb6e70b38369e2f83eab1fae",
+      "bytes": 6885
+    },
+    "tools/laundry/verify_delivery_batch11.py": {
+      "sha256": "5fe5890af3b852807c0c7457893d5fdb0855875871961efb0278cfd0f90f2e2a",
+      "bytes": 4238
+    },
+    "tools/laundry/verify_remote_batch11.py": {
+      "sha256": "add93ef52644b353f61d9d9bee6b680dd38c2519577d07615e209b7135c55fa1",
+      "bytes": 4329
+    },
+    "tools/laundry/visual_batch11.py": {
+      "sha256": "e3d6b99a99294757b2f06b0581be3e74ef15c95c9e94da929b9eb0e9794553c3",
+      "bytes": 2268
+    }
+  }
+}

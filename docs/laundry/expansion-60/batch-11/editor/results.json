@@ -1,0 +1,1345 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "WL2521WDUR",
+      "asset_sha256": {
+        "interactive": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+        "closed": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865",
+        "open": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WL2521WDUR",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_103"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WL2521WDUR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 132,
+          "triangles": 128150,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "recess",
+            "Exact-SKU static LCD panel",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_103",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "asset_sha256": {
+        "interactive": "664431ddf6d40eeec160a0c103950e3702e9b64fd327b5162a23f12bc5a3ef7f",
+        "closed": "1fb2d152ba476be1636ed704a526987d66cfd7d749524cf2d8faf46e5495c739",
+        "open": "5b1d6bf1894262bcfcae9f9f3d925be84d43896f814d25b4dc339e41fd91d987"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WL2521EGZUR",
+          "finish_colors": [
+            "#ece8dc",
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_106"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WL2521EGZUR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 132,
+          "triangles": 128150,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "recess",
+            "Exact-SKU static LCD panel",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_106",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "asset_sha256": {
+        "interactive": "c05ee57295a11b2e4f55b8b240931c0098f95630e8115e8343ae981f99731a1b",
+        "closed": "a15e232d5c8798725c72cd26f103c1a04e0c8496ee434882757ca3c8ed5c32a8",
+        "open": "0f22db799c68e61c6f92b22a4e4b48dc3814c91fa474ad24f370a0ce55dc221e"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WL2522EGZUR",
+          "finish_colors": [
+            "#ece8dc",
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_109"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WL2522EGZUR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 132,
+          "triangles": 128150,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "recess",
+            "Exact-SKU static LCD panel",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_109",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "asset_sha256": {
+        "interactive": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+        "closed": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed",
+        "open": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WA2323EGZNR",
+          "finish_colors": [
+            "#ece8dc",
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_112"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WA2323EGZNR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 131,
+          "triangles": 127126,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "recess",
+            "Exact-SKU static LCD panel",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "WA satin centre cap",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_112",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WL2521EGNR",
+      "asset_sha256": {
+        "interactive": "a4fadb8adb934585a81c17b1df7bd04b48c20f50bd4cc5c094e05b2c67b81ea0",
+        "closed": "fa04e8e3071c53eb3b4c4b7ab457f70c828a09bacf3006d44503f6a3531e8ea2",
+        "open": "985ab4607f858358b92c266a76b9e852e2f551b20cdfd6235f0b140aebfdee34"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WL2521EGNR",
+          "finish_colors": [
+            "#ece8dc",
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_115"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WL2521EGNR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 132,
+          "triangles": 128150,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "recess",
+            "Exact-SKU static LCD panel",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_115",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "asset_sha256": {
+        "interactive": "ff23520f1fc55a563032385eb0cde978e06cec4233ca762f9e615b632e07f30f",
+        "closed": "f013cb26658dc2ae7c5c760b3aedc70fbbb7b0fdc093de591671d79d70f81035",
+        "open": "d904662416de2bb7dcb549c82b69eb188149eb990967699074f56fae3872e867"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WA2525YMP6R",
+          "finish_colors": [
+            "#c5c2cc",
+            "#1c2440"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_118"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WA2525YMP6R",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 129,
+          "triangles": 126722,
+          "materials": [
+            "charcoal",
+            "black",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "finish",
+            "Tower brand ink",
+            "Exact-SKU static LCD panel",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "WA satin centre cap",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_118",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "asset_sha256": {
+        "interactive": "5832dda3d9cb8cc935039b8e37f93b3f7016457e3b22967c40027ba0941bdb8b",
+        "closed": "ca3407070afe072788c64c7217f57719cdc1458523e65f2995657f0137ad2b4e",
+        "open": "285a79cdd6325598781b7040e922fe325c0ebc20ecb1853ae094d817608dde9b"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WA2525TTP6R",
+          "finish_colors": [
+            "#c6b8b0"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_121"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WA2525TTP6R",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 129,
+          "triangles": 126722,
+          "materials": [
+            "charcoal",
+            "black",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "finish",
+            "Tower brand ink",
+            "Exact-SKU static LCD panel",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "WA satin centre cap",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_121",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "asset_sha256": {
+        "interactive": "68807ca5770c976d95a3a436c33cabcf97dd0d1d0caa26d6acf1bcbcf5c34e26",
+        "closed": "6dfb21db5ca7c2b4b2ac378c3041615ed4faa6b0f5732ce14d572dfe52a82432",
+        "open": "2cdd76087be14ba314f283c94c8bd4d35c4c5fad373dffb09cfb08f0f9d29181"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WA2525UUP6R",
+          "finish_colors": [
+            "#adaf9f"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_124"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WA2525UUP6R",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 129,
+          "triangles": 126722,
+          "materials": [
+            "charcoal",
+            "black",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "finish",
+            "Tower brand ink",
+            "Exact-SKU static LCD panel",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "WA satin centre cap",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_124",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "asset_sha256": {
+        "interactive": "31b108ea98984a13b5178cc1b647671feb393877af07929d1c667ae614dff587",
+        "closed": "c33e270d516e537129f18af98017cb9f9f5bc004aa67734f31c4490400e649de",
+        "open": "76066ded81bfce4e3625e37bfd09fe1e3e6d95301610f2f3d3125a9fe4e47f69"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WA2525TAP6R",
+          "finish_colors": [
+            "#b89688",
+            "#c6b8b0"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_127"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WA2525TAP6R",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 129,
+          "triangles": 126722,
+          "materials": [
+            "charcoal",
+            "black",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "finish",
+            "Tower brand ink",
+            "Exact-SKU static LCD panel",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "WA satin centre cap",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_127",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "asset_sha256": {
+        "interactive": "f18cf8d30e1c73c95f2442e3e735d1d9de495746a70e70000188976b5a017170",
+        "closed": "be338a535f119c2b79dba9c1106122818d5933b25771a5540938cf016069a611",
+        "open": "191f447ccc518a91ed306279da72a41f56e439fd7fa4a268dce377f277f5d660"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "model_specific_external_water_ui_verified": true,
+      "independent_drain_bundle_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "WA2525EGP6R",
+          "finish_colors": [
+            "#202e29",
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_130"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "WA2525EGP6R",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 129,
+          "triangles": 126722,
+          "materials": [
+            "charcoal",
+            "black",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "finish",
+            "Tower brand ink",
+            "Exact-SKU static LCD panel",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Polished stamped stainless",
+            "Satin stainless",
+            "WA satin centre cap",
+            "Clear viewing glass approximation Dryer outer sheen",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation Washer outer sheen",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_130",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "individual_receipts": [
+    {
+      "sku": "WL2521WDUR",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WL2521WDUR/results.json",
+      "sha256": "5f92d08e2a71d17e6d0b397ea866181937565817b3be393442d00de8b5c7a9d1",
+      "recorded_file_mtime_utc": "2026-12-07T17:40:22.262Z"
+    },
+    {
+      "sku": "WL2521EGZUR",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WL2521EGZUR/results.json",
+      "sha256": "92b470443f08ad7f942fb5e5e886dff67d82c64985a1a31fcd971970726313b3",
+      "recorded_file_mtime_utc": "2026-12-07T17:41:28.857Z"
+    },
+    {
+      "sku": "WL2522EGZUR",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WL2522EGZUR/results.json",
+      "sha256": "0606a077adc30d421d19bb41f51815f5b88c57d71aa7d7b4e706a1b1138202ce",
+      "recorded_file_mtime_utc": "2026-12-07T17:42:35.425Z"
+    },
+    {
+      "sku": "WA2323EGZNR",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WA2323EGZNR/results.json",
+      "sha256": "55f2b54303d7687ff6d42cdce9f50893aafb344c68b93d6f265b05ff74fbea86",
+      "recorded_file_mtime_utc": "2026-12-07T17:43:53.676Z"
+    },
+    {
+      "sku": "WL2521EGNR",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WL2521EGNR/results.json",
+      "sha256": "15bcc283f4a1b2e07f6be4acb64a626c470a77d23987613168d9d1a16144d2f7",
+      "recorded_file_mtime_utc": "2026-12-07T17:44:57.605Z"
+    },
+    {
+      "sku": "WA2525YMP6R",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WA2525YMP6R/results.json",
+      "sha256": "79d50dfcf7464b81c3307c8b7b0169ad5614861eecbe42035ae9e4a77d2f47ff",
+      "recorded_file_mtime_utc": "2026-12-07T17:46:05.132Z"
+    },
+    {
+      "sku": "WA2525TTP6R",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WA2525TTP6R/results.json",
+      "sha256": "6f74e96aff0051023e4124150460f22f32defc9cab6b941e06387f0ec15b6153",
+      "recorded_file_mtime_utc": "2026-12-07T17:47:08.024Z"
+    },
+    {
+      "sku": "WA2525UUP6R",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WA2525UUP6R/results.json",
+      "sha256": "8c433641e34dd4d3cb824df858946fd93671de5032d8584c28d865f483b7fd53",
+      "recorded_file_mtime_utc": "2026-12-07T17:51:43.592Z"
+    },
+    {
+      "sku": "WA2525TAP6R",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WA2525TAP6R/results.json",
+      "sha256": "5519f3bf647c58d675e8e5ef5914e18124e20926f96b854ac08d263c4e58a28a",
+      "recorded_file_mtime_utc": "2026-12-07T17:52:48.816Z"
+    },
+    {
+      "sku": "WA2525EGP6R",
+      "file": "docs/laundry/expansion-60/batch-11/editor/WA2525EGP6R/results.json",
+      "sha256": "142e66d8a22f8992aae9950307d2b55518771acb9e3934607c6138a70046fb21",
+      "recorded_file_mtime_utc": "2026-12-07T17:54:07.028Z"
+    }
+  ],
+  "resumed_existing_asset_matched_passes": [
+    "WL2521WDUR",
+    "WL2521EGZUR",
+    "WL2522EGZUR",
+    "WA2323EGZNR",
+    "WL2521EGNR",
+    "WA2525YMP6R",
+    "WA2525TTP6R"
+  ],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approved": false
+}

@@ -1,0 +1,132 @@
+{
+  "sku": "WL2521WDUR",
+  "source_glb_sha256": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3503899872303009,
+      -0.41499999165534973,
+      0.0
+    ],
+    "max": [
+      0.3503899872303009,
+      0.4150000214576721,
+      1.8900001049041748
+    ],
+    "size": [
+      0.7007799744606018,
+      0.8300000131130219,
+      1.8900001049041748
+    ]
+  },
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "df0263d970abc1777249be2dae298d17347ac8247c6db3438ca20d07b92942f1",
+      "preview_door_angles_deg": {
+        "washer": 0,
+        "dryer": 0
+      }
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "c097704cd13b299f69031f3abc26c9c033325c9f4bf941b985a6d022e76e61f2",
+      "preview_door_angles_deg": {
+        "washer": 0,
+        "dryer": 0
+      }
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "07f7399ddf7337c739af1faee8c112d863bd0c7132df337262f5ac75c370e02e",
+      "preview_door_angles_deg": {
+        "washer": 0,
+        "dryer": 0
+      }
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "587837a6c053b2088534a7f2e27f09b5fea29503dffa22bd06159d6dd06ebc0b",
+      "preview_door_angles_deg": {
+        "washer": 57.5,
+        "dryer": 60.0
+      }
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "c174e3ff40f9844fdc6aa3b7ec075efdbbd3e84365bc14040476184cf95d1798",
+      "preview_door_angles_deg": {
+        "washer": 115,
+        "dryer": 120
+      }
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "1f081f4d6842da413eebbce7393b675217a3f719906484ccc22c1e2cfa2f0f50",
+      "preview_door_angles_deg": {
+        "washer": 115,
+        "dryer": 120
+      }
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "fe247a2441bea0ef54a8e806131549d7b0bece6a3a12f62d10235f9c06f9cee0",
+      "preview_door_angles_deg": {
+        "washer": 0,
+        "dryer": 0
+      }
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef",
+      "preview_door_angles_deg": {
+        "washer": 115,
+        "dryer": 0
+      }
+    },
+    {
+      "file": "washer-only-open.png",
+      "sha256": "ddf9ca4b48484239d4cc9fe8e1791fb51338577e88a0af616fd5702647243647",
+      "preview_door_angles_deg": {
+        "washer": 115,
+        "dryer": 0
+      }
+    },
+    {
+      "file": "dryer-only-open.png",
+      "sha256": "a68815cfad8ccb96214b7d81ab835b4077c05df0ce3a3c582c3db5b7add89a2a",
+      "preview_door_angles_deg": {
+        "washer": 0,
+        "dryer": 120
+      }
+    },
+    {
+      "file": "washer-drum-detail.png",
+      "sha256": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef",
+      "preview_door_angles_deg": {
+        "washer": 115,
+        "dryer": 0
+      },
+      "reused_identical_view": "drum-detail.png"
+    },
+    {
+      "file": "dryer-drum-detail.png",
+      "sha256": "7436e25f86a3286c9f359d67b160348312885cc6d7d0bb9771a9cb18bba52d0a",
+      "preview_door_angles_deg": {
+        "washer": 0,
+        "dryer": 120
+      }
+    }
+  ],
+  "render_calls": 11,
+  "view_alias_policy": "Only identical camera, pose, resolution, source GLB and materials within the same SKU; never cross-SKU reuse.",
+  "one_body": true,
+  "separate_door_nodes": {
+    "washer": "DoorHingeWasher",
+    "dryer": "DoorHingeDryer"
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "Internal file QA, not LG manufacturer tolerance",
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

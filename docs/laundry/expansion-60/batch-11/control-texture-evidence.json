@@ -1,0 +1,322 @@
+[
+  {
+    "sku": "WL2521WDUR",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/12.jpg",
+    "source_sha256": "5dab193ffc190b5d53166e280882e97487ae759853e5015594f93ee7ff62904a",
+    "crop_box_px": [
+      81,
+      407,
+      919,
+      553
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2521WDUR.png",
+    "texture_sha256": "3004d02629441c76b0743f3d57111454f213a56eefa14d61efc87354c0415172",
+    "texture_size_px": [
+      1076,
+      146
+    ],
+    "center_offset_px": 119,
+    "display_plane_m": [
+      0.7,
+      0.095
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.0,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WL2521EGZUR",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/gallery/12.jpg",
+    "source_sha256": "22ef5d2a50f5f2996e3737a66027ff061b1b9bcba1c983e1adb075df460f443d",
+    "crop_box_px": [
+      81,
+      402,
+      919,
+      549
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2521EGZUR.png",
+    "texture_sha256": "8727ff932c6bbd5bf2402b96a0d06d29b2cc54fad92fd9b2f95083db46906f22",
+    "texture_size_px": [
+      1083,
+      147
+    ],
+    "center_offset_px": 122,
+    "display_plane_m": [
+      0.7,
+      0.095
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.0,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WL2522EGZUR",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/gallery/12.jpg",
+    "source_sha256": "162daf50de45e0c7c43406a790bfaee7bbae7eacab935f67924c706ddac53a2e",
+    "crop_box_px": [
+      81,
+      402,
+      919,
+      549
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2522EGZUR.png",
+    "texture_sha256": "140c15dcb33d738ef861eca3ab55cb401f03b2237f668c96d3fb2c872a9d7b07",
+    "texture_size_px": [
+      1083,
+      147
+    ],
+    "center_offset_px": 122,
+    "display_plane_m": [
+      0.7,
+      0.095
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.0,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WA2323EGZNR",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/11.jpg",
+    "source_sha256": "8c76ade92b253601ab123ef61bc53831d33b09c744005593e228bc6aa00036f0",
+    "crop_box_px": [
+      81,
+      397,
+      919,
+      563
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Recessed-830-r6/source/control-WA2323EGZNR.png",
+    "texture_sha256": "dbefdfdbc53917c7195f23cc8c2e6eee3fcb5da79744a92e947f93973c0d183c",
+    "texture_size_px": [
+      1223,
+      166
+    ],
+    "center_offset_px": 192,
+    "display_plane_m": [
+      0.7,
+      0.095
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.25,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WL2521EGNR",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/gallery/12.jpg",
+    "source_sha256": "0247b168b3724147641e791c00eff5bf3967355afaf1bd367048958582c877fa",
+    "crop_box_px": [
+      81,
+      407,
+      919,
+      553
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WL-LCD-Recessed-830-r6/source/control-WL2521EGNR.png",
+    "texture_sha256": "355dbb6b036362ccfd8ef5b907fa45a5c3f2a4502bf48f273e6eaee45ef4475c",
+    "texture_size_px": [
+      1076,
+      146
+    ],
+    "center_offset_px": 119,
+    "display_plane_m": [
+      0.7,
+      0.095
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.0,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WA2525YMP6R",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/04.jpg",
+    "source_sha256": "bd85da6abd8f0dfad4cc747e3e17cb313930a19d848e989a4aa9692dfe3cfd5a",
+    "crop_box_px": [
+      82,
+      430,
+      918,
+      570
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525YMP6R.png",
+    "texture_sha256": "5746a06c9bdcc448753178659d6d076e9416713cb3cf1871655e04556ee294a4",
+    "texture_size_px": [
+      817,
+      140
+    ],
+    "center_offset_px": -10,
+    "display_plane_m": [
+      0.7,
+      0.12
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.25,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WA2525TTP6R",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/gallery/04.jpg",
+    "source_sha256": "b57f710fde394d6716e6e08bfb8e85185414a7611b4eeae26bbe49e6266ebf19",
+    "crop_box_px": [
+      82,
+      430,
+      918,
+      570
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525TTP6R.png",
+    "texture_sha256": "f198221f91aa7bd97c5f6ae4d3a1220c1aedc51e4e8b261659f60ab5ace8c4dd",
+    "texture_size_px": [
+      817,
+      140
+    ],
+    "center_offset_px": -10,
+    "display_plane_m": [
+      0.7,
+      0.12
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.25,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WA2525UUP6R",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/gallery/04.jpg",
+    "source_sha256": "02abe5034d825704aabbf040700661832295eb52bd394254b4aa25311a637027",
+    "crop_box_px": [
+      82,
+      430,
+      918,
+      570
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525UUP6R.png",
+    "texture_sha256": "253ba6703962dad86f596dbcb26bb4480a147c11aea2b428f1e70faaf2176760",
+    "texture_size_px": [
+      817,
+      140
+    ],
+    "center_offset_px": -10,
+    "display_plane_m": [
+      0.7,
+      0.12
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.25,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WA2525TAP6R",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/gallery/04.jpg",
+    "source_sha256": "78cf9ffc05036ae58cab174646a4c185e429d33bfb241610fb8fb5159c6e1b81",
+    "crop_box_px": [
+      82,
+      430,
+      918,
+      570
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525TAP6R.png",
+    "texture_sha256": "bc60145bed6da9f66688e001f93778e26371d7354e3477d2ae81bead9d22927b",
+    "texture_size_px": [
+      817,
+      140
+    ],
+    "center_offset_px": -10,
+    "display_plane_m": [
+      0.7,
+      0.12
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.25,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  },
+  {
+    "sku": "WA2525EGP6R",
+    "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/gallery/04.jpg",
+    "source_sha256": "248a3a1bbfde80d4384fdc57e1828dca45615f85e3d41f5f03c5dd7791c66e8a",
+    "crop_box_px": [
+      82,
+      430,
+      918,
+      570
+    ],
+    "source_size_px": [
+      1000,
+      1000
+    ],
+    "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525EGP6R.png",
+    "texture_sha256": "e9f125ebaa1caf356ff09657ed7cbae4754d68eeabea37273edc74c06cdec4f7",
+    "texture_size_px": [
+      817,
+      140
+    ],
+    "center_offset_px": -10,
+    "display_plane_m": [
+      0.7,
+      0.12
+    ],
+    "aspect_preserved": true,
+    "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+    "display_gamma_correction": 1.25,
+    "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+    "representative_static_display_only": true,
+    "physical_measurement": false
+  }
+]

@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "sku": "WA2525YMP6R",
+  "full_sales_code": "WA2525YMP6R.AKOR",
+  "name": "LG 트롬 AI 오브제컬렉션 워시타워",
+  "category": "wash_tower",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 1890,
+    "depth": 830
+  },
+  "release_month": "2026-10",
+  "official_rank": 3,
+  "commerce": {
+    "sku": "WA2525YMP6R",
+    "full_sales_code": "WA2525YMP6R.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+      "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+      "checked_at": "2026-12-07"
+    },
+    "release_month": "2026-10",
+    "official_rank": 3,
+    "rank_scope": "tower-ranking-correct / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE_CONSULT",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "Y",
+      "consultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917857&sku=WA2525YMP6R.AKOR&categoryId=CT50387000&subCategoryId=CT50210002&gubun=J",
+      "subsConsultReserveFlag": "Y",
+      "subsConsultReserveUrl": "/consultReserve/reg-popup?modelId=MD10917857&sku=WA2525YMP6R.AKOR&categoryId=CT50390000&subCategoryId=CT50224005&gubun=C",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917857",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10917857",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false,
+    "purchase_unit_count": 1,
+    "component_prices_added": false
+  },
+  "finish": {
+    "name": "네이처 네이비 / 네이처 크림 그레이",
+    "hex_approx": "#1c2440",
+    "upper_hex_approx": "#c5c2cc",
+    "cabinet_hex_approx": "#15191b",
+    "measured_color": false,
+    "calibration_note": "Exact main-SKU official photo estimates; lower washer / upper dryer colors separate.",
+    "front_metallic_estimate": 0.02,
+    "roughness_estimate": 0.42
+  },
+  "geometry_group": "LT-WA-LCD-Flush-830-r6",
+  "asset": {
+    "file": "lg-laundry/WA2525YMP6R-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_nodes": {
+      "washer": "DoorHingeWasher",
+      "dryer": "DoorHingeDryer"
+    },
+    "direction": "two_left_hinged_doors_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/06.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "swept_envelope_official": null,
+    "official_open_depth": {
+      "value": 1410,
+      "unit": "mm",
+      "datum": "Official whole one-body product depth reference; no per-door mechanism or mounting path inferred",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+        "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 도어 열림 시 크기",
+      "applies_to": "one_body"
+    },
+    "per_door_official_open_depth": {
+      "washer": null,
+      "dryer": null
+    },
+    "preview": {
+      "type": "one_body_two_independent_doors",
+      "angle_deg": 120,
+      "pivot_m": [
+        -0.282,
+        0.52,
+        0.385
+      ],
+      "rim_radius_m": 0.303,
+      "thickness_m": 0.08,
+      "physical_collision_eligible": false,
+      "doors": [
+        {
+          "key": "washer",
+          "label": "세탁부 문",
+          "node": "DoorHingeWasher",
+          "angle_deg": 120,
+          "pivot_m": [
+            -0.282,
+            0.52,
+            0.385
+          ],
+          "rim_radius_m": 0.303,
+          "thickness_m": 0.08,
+          "physical_collision_eligible": false,
+          "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/06.jpg",
+          "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+        },
+        {
+          "key": "dryer",
+          "label": "건조부 문",
+          "node": "DoorHingeDryer",
+          "angle_deg": 120,
+          "pivot_m": [
+            -0.282,
+            1.478,
+            0.385
+          ],
+          "rim_radius_m": 0.303,
+          "thickness_m": 0.08,
+          "physical_collision_eligible": false,
+          "source": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/06.jpg",
+          "estimate_scope": "Exact-SKU photo06 visual pose estimate. Not manufacturer maximum/measured hinge or physical interference proof."
+        }
+      ]
+    },
+    "source_discrepancies": []
+  },
+  "installation": {
+    "manual_mapping": {
+      "sku": "WA2525YMP6R",
+      "full_sales_code": "WA2525YMP6R.AKOR",
+      "product_kind": "wash_tower_one_body",
+      "component_mapping_source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+        "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+        "checked_at": "2026-12-07"
+      },
+      "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+      "declared_components": {
+        "washer": "FA25YJPBR",
+        "dryer": "RA25MJFBR"
+      },
+      "standalone_substitution_allowed": false,
+      "manuals": {
+        "washer": {
+          "component": "FA25YJPBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "support_sha256": "7c99b921e6b1de26a87aa88882dd18043e9a3ea7dd9cad86622b3cc67e9ffeeb",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25MJFBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+          "support_sha256": "2d7b5a45b53e7d28846908e466902aac0a9e0acfff799d9d38692952d7ecec57",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25MJFBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "exact_main_sku_component_mapping_verified": true
+    },
+    "manual": {
+      "component": "FA25YJPBR",
+      "support_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+      "support_resolved_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+      "support_sha256": "7c99b921e6b1de26a87aa88882dd18043e9a3ea7dd9cad86622b3cc67e9ffeeb",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+      "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+      "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+      "checked_at": "2026-12-07",
+      "exact_component_support_link_verified": true,
+      "manual_content_reviewed": true,
+      "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+      "model_rule_pages": {
+        "location": 73,
+        "electrical_option": 4,
+        "anatomy": 13,
+        "parts": 75,
+        "hose": 77,
+        "water_pressure": 78,
+        "floor": 80
+      },
+      "reviewed_at_korea": "2026-12-08",
+      "page": 73,
+      "pdf_page": 73,
+      "unit": "mm",
+      "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+      "model_rules_reviewed": true,
+      "exact_component_mapping_verified": true
+    },
+    "profiles": {},
+    "required_unverified": [
+      "model_specific_tap_layout_clearances",
+      "official_electrical_connection_configuration_and_circuit",
+      "separate_water_and_drain_paths",
+      "actual_door_sweeps",
+      "floor_support_level_and_adjusted_height",
+      "delivery_and_one_body_assembly_workspace",
+      "hose_total_limits"
+    ],
+    "conditional_tap_clearance_mm": {
+      "rear": {
+        "rear": 200,
+        "left": 300,
+        "right": 50,
+        "top": null
+      },
+      "left_side_as_illustrated": {
+        "rear": 100,
+        "left": 150,
+        "right": 50,
+        "top": null
+      }
+    },
+    "minimum_site_height_mm_by_tap_case": {
+      "rear": 2000,
+      "left_side_as_illustrated": 2000
+    },
+    "connection_channels": [
+      "water",
+      "dryer_water",
+      "drain",
+      "dryer_drain"
+    ],
+    "optional_hot_connection_channel": "water_hot",
+    "cold_branch_assembly_required": true,
+    "access_required": [
+      "washer_door_full_sweep",
+      "dryer_door_full_sweep",
+      "drawer",
+      "dryer_filter",
+      "washer_pump_filter",
+      "service_cover",
+      "service_pullout"
+    ],
+    "dryer_drain_modes_verified": {
+      "one_body": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "checked_at": "2026-12-07",
+        "model": "WA2525YMP6R",
+        "component_mapping": {
+          "washer": "FA25YJPBR",
+          "dryer": "RA25MJFBR"
+        },
+        "page": 77,
+        "pdf_page": 77,
+        "printed_page": 77,
+        "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.77",
+        "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+        "unit": "mm",
+        "mapping_source": {
+          "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+          "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+          "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+          "checked_at": "2026-12-07"
+        },
+        "support_urls": [
+          "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "https://www.lge.co.kr/support/product-RA25MJFBR"
+        ],
+        "installation_modes": [
+          "one_body"
+        ]
+      }
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded": true,
+      "dedicated_outlet": true,
+      "dedicated_circuit_required": null,
+      "circuit_shared_load_approval": null,
+      "official_connection_configuration_verified": false,
+      "required_connection_count": null,
+      "grounded_single_product_multi_outlet_option": {
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "checked_at": "2026-12-07",
+          "model": "WA2525YMP6R",
+          "component_mapping": {
+            "washer": "FA25YJPBR",
+            "dryer": "RA25MJFBR"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+            "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FA25YJPBR",
+            "https://www.lge.co.kr/support/product-RA25MJFBR"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "minimum_rating_a": 16,
+        "minimum_power_rating_w": 3500,
+        "portable_grounded_required": true,
+        "only_this_appliance": true,
+        "automatic_acceptance_enabled": false
+      },
+      "professional_grounding_alternative_review": {
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "checked_at": "2026-12-07",
+          "model": "WA2525YMP6R",
+          "component_mapping": {
+            "washer": "FA25YJPBR",
+            "dryer": "RA25MJFBR"
+          },
+          "page": 74,
+          "pdf_page": 74,
+          "printed_page": 74,
+          "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.74",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+            "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FA25YJPBR",
+            "https://www.lge.co.kr/support/product-RA25MJFBR"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "professional_assessment_required": true,
+        "automatic_acceptance_enabled": false
+      },
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "checked_at": "2026-12-07",
+        "model": "WA2525YMP6R",
+        "component_mapping": {
+          "washer": "FA25YJPBR",
+          "dryer": "RA25MJFBR"
+        },
+        "page": 74,
+        "pdf_page": 74,
+        "printed_page": 74,
+        "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.74",
+        "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+        "unit": "V",
+        "mapping_source": {
+          "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+          "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+          "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+          "checked_at": "2026-12-07"
+        },
+        "support_urls": [
+          "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "https://www.lge.co.kr/support/product-RA25MJFBR"
+        ],
+        "installation_modes": [
+          "one_body"
+        ]
+      }
+    },
+    "drain_rear_retainer_requirement": {
+      "required": true,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+        "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+        "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+        "checked_at": "2026-12-07",
+        "model": "WA2525YMP6R",
+        "component_mapping": {
+          "washer": "FA25YJPBR",
+          "dryer": "RA25MJFBR"
+        },
+        "page": 77,
+        "pdf_page": 77,
+        "printed_page": 77,
+        "locator": "정확 구성 모델 지원 설명서 / 실제PDF p.77",
+        "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+        "unit": "mm",
+        "mapping_source": {
+          "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+          "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+          "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+          "checked_at": "2026-12-07"
+        },
+        "support_urls": [
+          "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "https://www.lge.co.kr/support/product-RA25MJFBR"
+        ],
+        "installation_modes": [
+          "one_body"
+        ]
+      }
+    },
+    "water_pressure_kpa": [
+      50,
+      1000
+    ],
+    "nominal_hose_parts_scope": "Individual replacement parts only; not original supplied usable length, allowed assembly maximum or a summed reach approval.",
+    "water_connection_assembly_required": false,
+    "drain_bundle_required": true,
+    "dryer_external_water_required": true,
+    "manual_document_variation_note": null
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+      "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+      "checked_at": "2026-12-07"
+    },
+    "component_manual_mapping": {
+      "sku": "WA2525YMP6R",
+      "full_sales_code": "WA2525YMP6R.AKOR",
+      "product_kind": "wash_tower_one_body",
+      "component_mapping_source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+        "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+        "checked_at": "2026-12-07"
+      },
+      "component_mapping_locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+      "declared_components": {
+        "washer": "FA25YJPBR",
+        "dryer": "RA25MJFBR"
+      },
+      "standalone_substitution_allowed": false,
+      "manuals": {
+        "washer": {
+          "component": "FA25YJPBR",
+          "support_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-FA25YJPBR",
+          "support_sha256": "7c99b921e6b1de26a87aa88882dd18043e9a3ea7dd9cad86622b3cc67e9ffeeb",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=IfJWi5wddQbHqq04qvHZtg",
+          "sha256": "925d85407c939644fb3140faef3962fb2448271aaab4c17f0dc000ff95c85b8a",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FA25YJPBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        },
+        "dryer": {
+          "component": "RA25MJFBR",
+          "support_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+          "support_resolved_url": "https://www.lge.co.kr/support/product-RA25MJFBR",
+          "support_sha256": "2d7b5a45b53e7d28846908e466902aac0a9e0acfff799d9d38692952d7ecec57",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=BrIMlZl9ueQb9jNt8xpShQ",
+          "sha256": "7bfe7b020f53dae09b84817024ae356866425643984b5f134d7d3d4f8b7b1816",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/RA25MJFBR.pdf",
+          "checked_at": "2026-12-07",
+          "exact_component_support_link_verified": true,
+          "manual_content_reviewed": true,
+          "manual_review_scope": "Actual page-index/font-aware official text plus source diagrams; no whole-manual exhaustive approval.",
+          "model_rule_pages": {
+            "location": 73,
+            "electrical_option": 4,
+            "anatomy": 13,
+            "parts": 75,
+            "hose": 77,
+            "water_pressure": 78,
+            "floor": 80
+          },
+          "reviewed_at_korea": "2026-12-08"
+        }
+      },
+      "exact_main_sku_component_mapping_verified": true
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6-batch11",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-11/visual-review.json"
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "prior_native_family": "WL21",
+    "derived_group": "LT-WA-LCD-Flush-830-r6",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
+    "reuse_source_sku": "W2421EEAMR",
+    "native_source_group": "LT-W-Classic-830-r6"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개.",
+  "product_kind": "one_body_wash_tower",
+  "components": {
+    "declared": {
+      "washer": "FA25YJPBR",
+      "dryer": "RA25MJFBR"
+    },
+    "mapping_source": {
+      "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+      "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+      "checked_at": "2026-12-07"
+    },
+    "locator": "제품 사양 / 고지정보 / 모델명 (세탁기), 모델명 (건조기)",
+    "single_purchase_item": true,
+    "standalone_substitution_allowed": false,
+    "dedicated_one_body_frame": true,
+    "stacking_kit_not_applicable": true
+  },
+  "appearance_interface": {
+    "control_profile": "one_body_color_lcd",
+    "source": {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/04.jpg",
+      "sha256": "bd85da6abd8f0dfad4cc747e3e17cb313930a19d848e989a4aa9692dfe3cfd5a",
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "checked_at": "2026-12-07"
+    },
+    "native_reference_family": "WL21 one-body, not standalone stacking",
+    "additional_required_render_views": [
+      "washer-only-open.png",
+      "dryer-only-open.png",
+      "washer-drum-detail.png",
+      "dryer-drum-detail.png"
+    ],
+    "control_panel_display_height_m": 0.12,
+    "control_panel_measurement_scope": "Photo-estimated display face; closeup is a crop, not the full700mm width or an engineering measurement.",
+    "control_texture_crop_px": [
+      82,
+      430,
+      918,
+      570
+    ],
+    "drawer_profile": "flush",
+    "washer_rear_profile": "three-direction sculpted arms and flatter central cap",
+    "dryer_rear_profile": "concentric pressed dish with perforated outer sectors",
+    "dryer_inner_hex": "#777c7b",
+    "right_brand": "",
+    "warranty_10_badge": false,
+    "dryer_steam_controls": true,
+    "glass_display_optics": {
+      "outer_surface_ior": 1.08,
+      "inner_bowl_ior": 1.025,
+      "scope": "Display correction for overlapping single-sided cosmetic shells; not a measured LG material property."
+    },
+    "control_texture": {
+      "sku": "WA2525YMP6R",
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/gallery/04.jpg",
+      "source_sha256": "bd85da6abd8f0dfad4cc747e3e17cb313930a19d848e989a4aa9692dfe3cfd5a",
+      "crop_box_px": [
+        82,
+        430,
+        918,
+        570
+      ],
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "texture_file": "models/lg/laundry/groups/LT-WA-LCD-Flush-830-r6/source/control-WA2525YMP6R.png",
+      "texture_sha256": "5746a06c9bdcc448753178659d6d076e9416713cb3cf1871655e04556ee294a4",
+      "texture_size_px": [
+        817,
+        140
+      ],
+      "center_offset_px": -10,
+      "display_plane_m": [
+        0.7,
+        0.12
+      ],
+      "aspect_preserved": true,
+      "padding_or_crop": "Blank margins extended or centre-cropped; no stretching of lettering.",
+      "display_gamma_correction": 1.25,
+      "gamma_scope": "Compensate the baked photo lighting under PBR; not a measured LCD calibration.",
+      "representative_static_display_only": true,
+      "physical_measurement": false
+    }
+  }
+}

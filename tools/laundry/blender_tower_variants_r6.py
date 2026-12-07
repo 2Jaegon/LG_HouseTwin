@@ -1,6 +1,6 @@
 """Export/reimport the actual one-body GLB with separately addressed door channels."""
 from pathlib import Path
-import sys,json,math,os,bpy
+import sys,json,math,os,shutil,bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from expansion_batch08 import ROOT,MODELS,QA,SKUS,GROUPS,PALETTES
 from expansion_r6 import dump,digest
@@ -34,11 +34,17 @@ def render(sku):
   bpy.ops.object.light_add(type='AREA',location=loc);light=bpy.context.object;light.data.energy=power;light.data.shape='DISK';light.data.size=size;aim(light,(0,0,.95))
  full=dict(limits);zero={'washer':0,'dryer':0};mid={k:v/2 for k,v in limits.items()};views=[('closed-front',(0,-4,.945),(0,-.04,.945),2.05,zero),('closed-threequarter',(1.25,-4,1.45),(0,-.04,.945),2.10,zero),('closed-side',(4,0,.945),(0,0,.945),2.10,zero),('mid-threequarter',(1.5,-4,1.45),(-.10,-.04,.945),2.30,mid),('open-front',(-.10,-4,1.25),(-.15,-.04,.945),2.30,full),('open-threequarter',(1.5,-4,1.45),(-.18,-.04,.945),2.35,full),('control-detail',(0,-3,1.08),(0,-.365,1.020),.78,zero),('drum-detail',(0,-3,.75),(0,-.10,.520),.57,{'washer':limits['washer'],'dryer':0}),('washer-only-open',(0,-4,1.25),(-.15,-.04,.945),2.30,{'washer':limits['washer'],'dryer':0}),('dryer-only-open',(0,-4,1.25),(-.15,-.04,.945),2.30,{'washer':0,'dryer':limits['dryer']}),('washer-drum-detail',(0,-3,.75),(0,-.10,.520),.57,{'washer':limits['washer'],'dryer':0}),('dryer-drum-detail',(0,-3,1.70),(0,-.10,1.478),.57,{'washer':0,'dryer':limits['dryer']})]
  if os.environ.get('LAUNDRY_RENDER_DRAFT')=='1':views=[v for v in views if v[0] in ['closed-front','open-front']]
- qa=MODELS/sku/'qa';qa.mkdir(parents=True,exist_ok=True);rows=[]
+ qa=MODELS/sku/'qa';qa.mkdir(parents=True,exist_ok=True);rows=[];view_cache={}
  for name,pos,target,scale,angles in views:
   for key,node in doors.items():node.rotation_euler.z=-math.radians(angles[key])
-  cam.location=pos;cam.data.ortho_scale=scale;aim(cam,target);scene.render.resolution_x,scene.render.resolution_y=(1200,650) if name=='control-detail' else (1000,1000) if 'detail' in name else (880,1400);scene.render.resolution_percentage=100;scene.render.filepath=str(qa/(name+'.png'));bpy.ops.render.render(write_still=True);rows.append({'file':name+'.png','sha256':digest(qa/(name+'.png')),'preview_door_angles_deg':angles});print('TOWER_REIMPORT_RENDER_DONE',sku,name,flush=True)
- dump(qa/'glb-r6.json',{'sku':sku,'source_glb_sha256':digest(p),'export_reimported':True,'bounds_m':bb,'renders':rows,'one_body':True,'separate_door_nodes':{d['key']:d['node'] for d in c['motion']['preview']['doors']},'native_to_glb_tolerance_mm':1,'tolerance_scope':'Internal file QA, not LG manufacturer tolerance','preview_pivot_and_angle_estimated':True,'physical_collision_eligible':False})
+  cam.location=pos;cam.data.ortho_scale=scale;aim(cam,target);scene.render.resolution_x,scene.render.resolution_y=(1200,650) if name=='control-detail' else (1000,1000) if 'detail' in name else (880,1400);scene.render.resolution_percentage=100;scene.render.filepath=str(qa/(name+'.png'))
+  config=(tuple(pos),tuple(target),scale,tuple(sorted(angles.items())),scene.render.resolution_x,scene.render.resolution_y);alias=view_cache.get(config) if globals().get('REUSE_IDENTICAL_RENDER_VIEWS',False) else None
+  if alias:shutil.copyfile(qa/alias,qa/(name+'.png'))
+  else:bpy.ops.render.render(write_still=True);view_cache[config]=name+'.png'
+  row={'file':name+'.png','sha256':digest(qa/(name+'.png')),'preview_door_angles_deg':angles}
+  if alias:row['reused_identical_view']=alias
+  rows.append(row);print('TOWER_REIMPORT_VIEW_ALIAS' if alias else 'TOWER_REIMPORT_RENDER_DONE',sku,name,flush=True)
+ dump(qa/'glb-r6.json',{'sku':sku,'source_glb_sha256':digest(p),'export_reimported':True,'bounds_m':bb,'renders':rows,'render_calls':sum('reused_identical_view' not in r for r in rows),'view_alias_policy':'Only identical camera, pose, resolution, source GLB and materials within the same SKU; never cross-SKU reuse.','one_body':True,'separate_door_nodes':{d['key']:d['node'] for d in c['motion']['preview']['doors']},'native_to_glb_tolerance_mm':1,'tolerance_scope':'Internal file QA, not LG manufacturer tolerance','preview_pivot_and_angle_estimated':True,'physical_collision_eligible':False})
 if __name__=='__main__':
  args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['export']
  if args[0]=='export':export(args[1:] or SKUS)

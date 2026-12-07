@@ -1,0 +1,127 @@
+{
+  "sku": "WA2323EGZNR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/01.jpg",
+      "sha256": "0602df11107e1abac8b1f7cd1e69b1bf818b4637a4fbc17b7f755801a251a6ef"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/closed-front.png",
+      "sha256": "9cc09743f6906f3405fe7299ee87fc537dd787901cd4b19789dccc9ba6105cf3"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/03.jpg",
+      "sha256": "460196db39c5a265ad124beb8f48d74b857d90a2221d5a22e4ac3fb76532dd4b"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/closed-threequarter.png",
+      "sha256": "c021d9774e8f7e27a475c24f1b8db626aaf8dfcac909f5952f80f17e278dafb1"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/09.jpg",
+      "sha256": "e74618e49ac49bdccc163e54abe311216c301c1083e50f8bf8f5e1e02d79a997"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/closed-side.png",
+      "sha256": "d6739f176a2d4110e81cba7df5b502022422c9f41c076938225388f82c1bdc58"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+      "sha256": "0b0d6f7b9e3c2198d3f8c6b095ca5e5ed33c3a5667f42df31475743835542336"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/open-front.png",
+      "sha256": "da30936cee29ab7f103c00a114ee814adaafeaed0f993ad768b7c0b8b1ab861b"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/11.jpg",
+      "sha256": "8c76ade92b253601ab123ef61bc53831d33b09c744005593e228bc6aa00036f0"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/control-detail.png",
+      "sha256": "f5e14e198a4e6ad9672509e50149ea98c41c97a088915ef410c64c34ba0425bc"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+      "sha256": "0b0d6f7b9e3c2198d3f8c6b095ca5e5ed33c3a5667f42df31475743835542336"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/drum-detail.png",
+      "sha256": "f3379803ad280dc8d3e9ca5d18a8e51fff7ed171e4821bedce7c7de2d8bdcd4b"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/washer-drum-detail.png",
+      "sha256": "f3379803ad280dc8d3e9ca5d18a8e51fff7ed171e4821bedce7c7de2d8bdcd4b"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/dryer-drum-detail.png",
+      "sha256": "fb7cf96c37dbc07bf124da1d9891ea46bbac9b388b25f25fabc0113b5d671828"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/washer-only-open.png",
+      "sha256": "107a3435ee10d34c49852b827b426ab72c4c8787d55180626f80e0ec42fb46b8"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/dryer-only-open.png",
+      "sha256": "99a0918243adcd481fedaebd1379eeadc6e0b2db87ecc6602511ad0641c155c3"
+    },
+    {
+      "file": "models/lg/laundry/WA2323EGZNR/qa/mid-threequarter.png",
+      "sha256": "f5f9b56bdf41cc7f47002d7dbe765ee34776612b5529ffc64d7164c05c2b1e85"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-11/visual/WA2323EGZNR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "f0cd216304d3d4faea62fe7aa2639d19b2ed34142805e2e12b691084aaf74aed",
+    "interactive": "3fee4eec241ef25aaeb470356a93d62c3aa08d1f27595640fa90b17872b7f004",
+    "open": "f2be6a1b69c4ceb19e051520e1eef8989e51c28a848d54d3bf4890cef4c2ab6a"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+      "source_sha256": "0b0d6f7b9e3c2198d3f8c6b095ca5e5ed33c3a5667f42df31475743835542336",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        214,
+        90,
+        651,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/gallery/08.jpg",
+      "source_sha256": "0b0d6f7b9e3c2198d3f8c6b095ca5e5ed33c3a5667f42df31475743835542336",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        213,
+        0,
+        651,
+        424
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-11/visual/WA2323EGZNR-two-interiors.jpg"
+}

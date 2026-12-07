@@ -48,7 +48,17 @@
     "W2320WANR",
     "W2520WZNM",
     "W2420WDR",
-    "W2420EGZR"
+    "W2420EGZR",
+    "WL2521WDUR",
+    "WL2521EGZUR",
+    "WL2522EGZUR",
+    "WA2323EGZNR",
+    "WL2521EGNR",
+    "WA2525YMP6R",
+    "WA2525TTP6R",
+    "WA2525UUP6R",
+    "WA2525TAP6R",
+    "WA2525EGP6R"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."

@@ -1304,6 +1304,176 @@
       },
       "price_krw": null,
       "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WL2521WDUR": {
+      "sku": "WL2521WDUR",
+      "full_sales_code": "WL2521WDUR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521wdur?modelId=MD10917865&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/product.html",
+        "sha256": "b8e465f3ff24a4b0db043d4a032c796355ffaf346a10e2ac9dfaba3a1a173d11",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WL2521EGZUR": {
+      "sku": "WL2521EGZUR",
+      "full_sales_code": "WL2521EGZUR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egzur?modelId=MD10917864&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGZUR.AKOR/product.html",
+        "sha256": "168eb2ec96d7f3db0c16651a7ca4f458220ecfbd04117635b301037b89e99990",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WL2522EGZUR": {
+      "sku": "WL2522EGZUR",
+      "full_sales_code": "WL2522EGZUR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2522egzur?modelId=MD10917862&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2522EGZUR.AKOR/product.html",
+        "sha256": "d58f135d2dae3772ecc393fdd7dfe43a163cef101a498aa12bd7d7a3683b9872",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WA2323EGZNR": {
+      "sku": "WA2323EGZNR",
+      "full_sales_code": "WA2323EGZNR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2323egznr?modelId=MD10917859&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2323EGZNR.AKOR/product.html",
+        "sha256": "68e8380415db16aa8a8ddb6d800f590c95de89ea6f83a331bb41db0eea92022e",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WL2521EGNR": {
+      "sku": "WL2521EGNR",
+      "full_sales_code": "WL2521EGNR.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wl2521egnr?modelId=MD10917866&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521EGNR.AKOR/product.html",
+        "sha256": "0c22789b3eef1a579a27e8dd6b0e2a71fdeee6a8a8f13ce255b40c12227dbad7",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WA2525YMP6R": {
+      "sku": "WA2525YMP6R",
+      "full_sales_code": "WA2525YMP6R.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ymp6r?modelId=MD10917857&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525YMP6R.AKOR/product.html",
+        "sha256": "5faaff76b817a68bf1de435b3ca0e5ff2a67a939648dd8680aaa12754d1b9666",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WA2525TTP6R": {
+      "sku": "WA2525TTP6R",
+      "full_sales_code": "WA2525TTP6R.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525ttp6r?modelId=MD10917854&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TTP6R.AKOR/product.html",
+        "sha256": "3a0416308fce41854c41d7ad409565792250cdccbf2a0ca0e95b8af20fbdbd3e",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WA2525UUP6R": {
+      "sku": "WA2525UUP6R",
+      "full_sales_code": "WA2525UUP6R.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525uup6r?modelId=MD10917852&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525UUP6R.AKOR/product.html",
+        "sha256": "8e00e968854dd91565ba3ac870c3bd9319828b06037342ec25e16fc1ca0fe681",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WA2525TAP6R": {
+      "sku": "WA2525TAP6R",
+      "full_sales_code": "WA2525TAP6R.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525tap6r?modelId=MD10917853&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525TAP6R.AKOR/product.html",
+        "sha256": "b1b8e737438b7f346e71d8b29545df0e0f5ab373a0560950cab3936556c6cfeb",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
+    },
+    "WA2525EGP6R": {
+      "sku": "WA2525EGP6R",
+      "full_sales_code": "WA2525EGP6R.AKOR",
+      "state": "orderable",
+      "orderable": true,
+      "official_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+      "checked_at": "2026-12-07",
+      "source": {
+        "url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/wa2525egp6r?modelId=MD10917855&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WA2525EGP6R.AKOR/product.html",
+        "sha256": "2dbc7420078aacd4faa59bbd75b79c7f61647e3ee5a792a32bc6a38411e8aad5",
+        "checked_at": "2026-12-07"
+      },
+      "price_krw": null,
+      "purchase_source": "exact standalone SKU official PDP; no set availability inference"
     }
   },
   "offers": {

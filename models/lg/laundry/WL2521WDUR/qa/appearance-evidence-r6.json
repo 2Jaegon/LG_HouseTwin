@@ -1,0 +1,127 @@
+{
+  "sku": "WL2521WDUR",
+  "image_sources": [
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/01.jpg",
+      "sha256": "9cf8be363a751998f4f9f1a4199195b32645f19f6a02dd795a851ef760f9766a"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/closed-front.png",
+      "sha256": "df0263d970abc1777249be2dae298d17347ac8247c6db3438ca20d07b92942f1"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/03.jpg",
+      "sha256": "1a7532dc43bf3827723f32fd7c1b9dd7bbac72f35ec69a72b8ecc77758d98d23"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/closed-threequarter.png",
+      "sha256": "c097704cd13b299f69031f3abc26c9c033325c9f4bf941b985a6d022e76e61f2"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/09.jpg",
+      "sha256": "1cf32e8fb651ceed83c53bc770c4d9ab8324e027b6bad9385f3263b93f03f393"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/closed-side.png",
+      "sha256": "07f7399ddf7337c739af1faee8c112d863bd0c7132df337262f5ac75c370e02e"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+      "sha256": "9b47dd67082abbe77fa4c3fa980d96e366c210d4d712dce01acf0803974395c6"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/open-front.png",
+      "sha256": "c174e3ff40f9844fdc6aa3b7ec075efdbbd3e84365bc14040476184cf95d1798"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/12.jpg",
+      "sha256": "5dab193ffc190b5d53166e280882e97487ae759853e5015594f93ee7ff62904a"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/control-detail.png",
+      "sha256": "fe247a2441bea0ef54a8e806131549d7b0bece6a3a12f62d10235f9c06f9cee0"
+    },
+    {
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+      "sha256": "9b47dd67082abbe77fa4c3fa980d96e366c210d4d712dce01acf0803974395c6"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/drum-detail.png",
+      "sha256": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/washer-drum-detail.png",
+      "sha256": "d001b3d16d700f4705078915b05ac297b66c75634736c6f54d2d8ffd86eff5ef"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/dryer-drum-detail.png",
+      "sha256": "7436e25f86a3286c9f359d67b160348312885cc6d7d0bb9771a9cb18bba52d0a"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/washer-only-open.png",
+      "sha256": "ddf9ca4b48484239d4cc9fe8e1791fb51338577e88a0af616fd5702647243647"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/dryer-only-open.png",
+      "sha256": "a68815cfad8ccb96214b7d81ab835b4077c05df0ce3a3c582c3db5b7add89a2a"
+    },
+    {
+      "file": "models/lg/laundry/WL2521WDUR/qa/mid-threequarter.png",
+      "sha256": "587837a6c053b2088534a7f2e27f09b5fea29503dffa22bd06159d6dd06ebc0b"
+    }
+  ],
+  "comparison": "docs/laundry/expansion-60/batch-11/visual/WL2521WDUR-comparison.jpg",
+  "asset_sha256": {
+    "closed": "45c0a58790c4b7bc43f6b39119df687e61fb8ece5cbae0e6147ec76102bd0865",
+    "interactive": "99b8240699157bf6c3f367c5319d4271fe3f03a62c0ce43f096f1472f5d57b17",
+    "open": "9aa9965f160f052d85c6a80ee159453b4d59adc7ebd92bbca5ce2b2258eb8c58"
+  },
+  "scored": false,
+  "two_interior_crop_provenance": [
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+      "source_sha256": "9b47dd67082abbe77fa4c3fa980d96e366c210d4d712dce01acf0803974395c6",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1000,
+        510
+      ],
+      "content_bbox_within_crop_px": [
+        212,
+        92,
+        651,
+        510
+      ],
+      "door_channel": "dryer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    },
+    {
+      "source_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/WL2521WDUR.AKOR/gallery/08.jpg",
+      "source_sha256": "9b47dd67082abbe77fa4c3fa980d96e366c210d4d712dce01acf0803974395c6",
+      "source_size_px": [
+        1000,
+        1000
+      ],
+      "crop_box_px": [
+        0,
+        490,
+        1000,
+        1000
+      ],
+      "content_bbox_within_crop_px": [
+        196,
+        0,
+        651,
+        425
+      ],
+      "door_channel": "washer",
+      "purpose": "Visual comparison only; not dimensional measurement"
+    }
+  ],
+  "two_interiors_comparison": "docs/laundry/expansion-60/batch-11/visual/WL2521WDUR-two-interiors.jpg"
+}
