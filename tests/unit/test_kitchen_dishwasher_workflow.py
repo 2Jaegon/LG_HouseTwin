@@ -82,3 +82,17 @@ def test_prep_station_is_chosen_by_accessible_routes_not_first_or_straight_dista
     result=movement_review(room,placements,{**points,"prep":blocked},work_options={"prep":[blocked,reachable]})
     assert result["work_points"]["prep"]==reachable
     assert all(r["reachable"] for r in result["work_routes"])
+
+
+def test_open_door_cannot_report_usable_when_it_disconnects_the_entrance():
+    floor=[[0,0],[1.6,0],[1.6,5],[0,5]]
+    room=Room.model_validate({"floor":floor,"walls":[{"wall_id":f"w{i}","start":a,"end":b,
+        "scanned":{"length_m":math.dist(a,b),"height_m":2.7}} for i,(a,b) in enumerate(zip(floor,floor[1:]+floor[:1]))],
+        "openings":[{"opening_id":"entry","type":"door","wall_id":"w0","offset_m":.35,"width_m":.9,"height_m":2.1}]})
+    host={"placement_id":"host","center_xz":[.3,2.5],"size_m":[.6,.91,.6],"yaw_rad":0}
+    dw={**host,"placement_id":"DW","size_m":[.6,.815,.6],"in_cab":"host"}
+    result=movement_review(room,[host,dw],{"sink":[1.1,4],"cooktop":[1.1,4.5],"dishwasher":[1.05,2.5]},
+        door_spaces=[{"placement":dw,"projection_m":.59,"confirmed":True}])
+    assert result["unreachable"]==0
+    assert result["operating_status"]=="blocked"
+    assert any(r["label"].startswith("entry → ") and not r["reachable"] for r in result["operation_routes"])
