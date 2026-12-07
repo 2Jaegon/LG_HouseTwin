@@ -1,0 +1,472 @@
+{
+ "family_id": "OBJET-M-2T",
+ "note": "공기청정기 공용 스크립트가 읽는 설정. 생성: tools/modeling/air-purifier/families/plus_2t.py",
+ "outputs": [
+  {
+   "id": "OBJET-M-2T-floor",
+   "install": "floor",
+   "skus": [
+    "AS356NSMA",
+    "AS356NSLL"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "AS356NSMA",
+   "full": "AS356NSMA.AKOR",
+   "color": "카밍 베이지",
+   "photo_model": "AS356NSMA",
+   "photo_views": {
+    "front": "m02",
+    "top": "m06"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as356nsma"
+  },
+  {
+   "sku": "AS356NSLL",
+   "full": "AS356NSLL.AKOR",
+   "color": "카밍 베이지",
+   "photo_model": "AS356NSLL",
+   "photo_views": {
+    "front": "m03",
+    "top": "m07"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as356nsll"
+  }
+ ],
+ "materials": {
+  "base": {
+   "ap_black": {
+    "rgb": [
+     20,
+     21,
+     24
+    ],
+    "rough": 0.35
+   },
+   "ap_base": {
+    "rgb": [
+     44,
+     41,
+     41
+    ],
+    "rough": 0.55
+   },
+   "ap_grille_top": {
+    "rgb": [
+     20,
+     20,
+     22
+    ],
+    "rough": 0.6
+   },
+   "ap_display_dark": {
+    "rgb": [
+     30,
+     32,
+     38
+    ],
+    "rough": 0.32
+   }
+  },
+  "roles": {
+   "booster": {
+    "AS356NSMA": {
+     "rgb": [
+      226,
+      222,
+      214
+     ],
+     "rough": 0.45
+    },
+    "AS356NSLL": {
+     "rgb": [
+      226,
+      222,
+      214
+     ],
+     "rough": 0.45
+    }
+   },
+   "body_slat": {
+    "AS356NSMA": {
+     "rgb": [
+      144,
+      137,
+      128
+     ],
+     "rough": 0.6,
+     "tex": "slats"
+    },
+    "AS356NSLL": {
+     "rgb": [
+      144,
+      137,
+      128
+     ],
+     "rough": 0.6,
+     "tex": "slats"
+    }
+   }
+  },
+  "parts": {
+   "Base": "ap_base",
+   "LowerBody": "@body_slat",
+   "Band": "ap_black",
+   "UpperBody": "@body_slat",
+   "Seam": "ap_black",
+   "Booster": "@booster",
+   "BoosterGrille": "ap_grille_top",
+   "Display": "ap_display_dark"
+  },
+  "uv": {
+   "LowerBody": {
+    "map": "cyl",
+    "tile_mm": [
+     29.099,
+     20
+    ],
+    "r": 185.25,
+    "y0": 20.0
+   },
+   "UpperBody": {
+    "map": "cyl",
+    "tile_mm": [
+     28.605,
+     20
+    ],
+    "r": 173.0,
+    "y0": 519.0
+   }
+  },
+  "color_basis": "두 SKU 모두 사양표 색상 '카밍 베이지'. 몸체 세로 살 = 밝은 살 색(사진 약 155) × 살 텍스처(틈 0.4), 부스터 크림 = 사진 230/226/221 에 렌더 밝기를 맞춘 값. 공식 색상값이 아님"
+ },
+ "decal_kinds": {
+  "slats": {
+   "size_mm": [
+    28.8,
+    20
+   ],
+   "px_per_mm": 20,
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "basis": "m02 정면 세로 살: 밝은 살 약 155, 틈 약 65 (틈/살 약 0.4, 렌더 평균 밝기를 사진 112 에 맞춰 틈 0.27·폭 3.0), 간격 7.2 mm. 실제 간격은 UV 가로 반복 길이(둘레에 살 정수 개)로 조금 달라짐",
+   "elements": [
+    {
+     "t": "stripes",
+     "x0": 0,
+     "y0": 0,
+     "x1": 28.8,
+     "y1": 20,
+     "pitch": 7.2,
+     "w": 3.0,
+     "dir": "v",
+     "rgb": [
+      70,
+      70,
+      70
+     ]
+    }
+   ]
+  },
+  "led": {
+   "size_mm": [
+    7,
+    3
+   ],
+   "px_per_mm": 20,
+   "basis": "m02 정면 두 단 사이 검은 링 가운데 파란 점(표시등)",
+   "elements": [
+    {
+     "t": "ellipse",
+     "x0": 0.5,
+     "y0": 0.3,
+     "x1": 6.5,
+     "y1": 2.7,
+     "rgb": [
+      40,
+      110,
+      230
+     ]
+    }
+   ]
+  },
+  "display": {
+   "size_mm": [
+    240,
+    240
+   ],
+   "px_per_mm": 5,
+   "basis": "m06 위 사진 검은 유리 표시부: 위 LG 로고, 가운데 작은 글자·숫자 줄, 아래 버튼 동그라미(단순화)",
+   "elements": [
+    {
+     "t": "ellipse",
+     "x0": 6,
+     "y0": 6,
+     "x1": 234,
+     "y1": 234,
+     "rgb": [
+      60,
+      120,
+      190
+     ],
+     "width": 1.0
+    },
+    {
+     "t": "lg",
+     "x": 120,
+     "y": 46,
+     "h": 12,
+     "rgb": [
+      200,
+      200,
+      205
+     ]
+    },
+    {
+     "t": "text",
+     "text": "PM1.0   PM2.5   PM10   ThinQ",
+     "x": 120,
+     "y": 96,
+     "h": 6,
+     "rgb": [
+      150,
+      200,
+      205
+     ]
+    },
+    {
+     "t": "digits",
+     "text": "08  12  15",
+     "x": 120,
+     "y": 112,
+     "h": 9,
+     "rgb": [
+      140,
+      210,
+      215
+     ]
+    },
+    {
+     "t": "text",
+     "text": "●     ●     ●     ●",
+     "x": 120,
+     "y": 134,
+     "h": 7,
+     "rgb": [
+      170,
+      175,
+      180
+     ]
+    },
+    {
+     "t": "ellipse",
+     "x0": 116,
+     "y0": 166,
+     "x1": 124,
+     "y1": 174,
+     "rgb": [
+      150,
+      150,
+      155
+     ],
+     "width": 0.8
+    }
+   ]
+  }
+ },
+ "decals": [
+  {
+   "name": "BandLed",
+   "kind": "led",
+   "facing": "cyl",
+   "c": [
+    0,
+    0
+   ],
+   "r": 181.15,
+   "center": [
+    0,
+    497.0,
+    181.15
+   ],
+   "size": [
+    7,
+    3
+   ]
+  },
+  {
+   "name": "DisplayPrint",
+   "kind": "display",
+   "facing": "+y",
+   "center": [
+    0,
+    1099.95,
+    0
+   ],
+   "size": [
+    238.0,
+    238.0
+   ]
+  }
+ ],
+ "photos": {
+  "init": {
+   "front": [
+    0,
+    8
+   ],
+   "top": [
+    0,
+    88
+   ]
+  },
+  "el_range": {
+   "top": [
+    70,
+    89.5
+   ],
+   "front": [
+    5,
+    14
+   ]
+  },
+  "az_range": {
+   "front": [
+    -15,
+    15
+   ]
+  },
+  "mask_threshold": 240,
+  "note": "정면 MA m02·LL m03(부스터 닫힘), 위 MA m06·LL m07. LL m02 는 치수선 그림, 나머지는 클린부스터가 올라온 자세라 맞추기에 쓰지 않음"
+ },
+ "render": {
+  "world": 0.86,
+  "key": 22,
+  "fill": 15,
+  "back": 12,
+  "basis": "정수기 DESK-168 값에서 시작(흰 배경 촬영 사진 밝기에 맞춤)"
+ },
+ "qa": {
+  "dims": [
+   {
+    "output": "OBJET-M-2T-floor",
+    "item": "폭 W",
+    "official": 377,
+    "parts": "all",
+    "axis": "x",
+    "source": "사양표 377 x 1,100 x 377"
+   },
+   {
+    "output": "OBJET-M-2T-floor",
+    "item": "높이 H (부스터 정지)",
+    "official": 1100,
+    "parts": "all",
+    "axis": "y",
+    "source": "사양표·설명서 제품 규격(정지 시)"
+   },
+   {
+    "output": "OBJET-M-2T-floor",
+    "item": "깊이 D",
+    "official": 377,
+    "parts": "all",
+    "axis": "z",
+    "source": "사양표 377 x 1,100 x 377"
+   }
+  ],
+  "floor_parts": [
+   "Base"
+  ]
+ },
+ "installation": {
+  "test_base": {
+   "floor": {
+    "space_w": 1000,
+    "space_d": 1000,
+    "wall_gap": 1200,
+    "top_height": 2300
+   },
+   "stand": {
+    "on_floor": true,
+    "space_w": 1500,
+    "space_d": 500,
+    "side_gap": 1200,
+    "top_height": 2300,
+    "back_gap": 100
+   },
+   "note": "시험용으로 만든 값 (공식값·실측값 아님)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "silhouette": 25,
+   "parts": 20,
+   "color": 20,
+   "print": 15,
+   "details": 10,
+   "shading": 10
+  },
+  "rubric_meaning": {
+   "silhouette": "같은 카메라 실루엣·비율 (XOR)",
+   "parts": "주요 부품(몸체·흡입부·토출부·조작부·받침) 형상과 위치",
+   "color": "SKU 색·재질",
+   "print": "조작부·로고 인쇄, 흡입 그릴 무늬",
+   "details": "이음선·링·받침 모서리",
+   "shading": "흰 배경 촬영과 같은 조명·음영"
+  },
+  "common": {
+   "silhouette": [
+    24,
+    "XOR 정면 1.3~1.7 %·위 1.2~1.3 %. 위가 좁은 두 단·검은 링·부스터 비례가 사진과 맞음"
+   ],
+   "parts": [
+    18,
+    "받침·아래 단·검은 링·위 단(아래 끝 말림)·이음·크림 부스터·윗면 그릴·검은 유리 표시부 있음. 세로 살은 텍스처라 옆 윤곽에 살 요철이 없음"
+   ],
+   "color": [
+    18,
+    "몸체 평균 밝기 사진 112 에 맞춤, 살 대비는 사진보다 조금 약함. 크림 부스터·검은 링 맞음"
+   ],
+   "print": [
+    13,
+    "세로 살 무늬, 윗면 표시부(LG 로고·글자 줄·버튼 단순화), 링 가운데 파란 표시등. 윗면 토출 그릴 방사형 살은 없음"
+   ],
+   "details": [
+    9,
+    "이음선·위 단 아래 말림·받침 모서리 있음"
+   ],
+   "shading": [
+    9,
+    "흰 배경 스튜디오 조명과 비슷. 위 단 옆 밝기 변화가 사진보다 적음"
+   ]
+  },
+  "by_sku": {},
+  "per_sku_note": {
+   "AS356NSLL": "정면 사진 m03(m02 는 치수선 그림), 위 m07"
+  }
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-07"
+ },
+ "index_entry": {
+  "keep_existing": {
+   "AS356NGMA": "이번 범위 밖 SKU 가 기존 AS356NSMA-reuse-r1-ef1795.glb 를 같이 씀 → 그 파일과 키는 지우지 말 것(이 GLB 의 variant 에 없음)"
+  }
+ },
+ "texts": {
+  "shared_geometry": "두 SKU 같은 원통 2단 몸체(받침·아래 단·검은 링·위 단·이음·크림색 클린부스터 닫힌 자세·윗면 토출 그릴·검은 유리 표시부). 세로 살 무늬는 회색조 텍스처 × 살 색",
+  "grouping_evidence": "사양표 377 x 1,100 x 377·무게 20.6 kg 두 SKU 같음, 색상 둘 다 '카밍 베이지'. 갤러리 정면(MA m02·LL m03)·위(m06)·사선 사진 외형이 같음(M7/M5 차이는 필터·UV 살균 등 안쪽)",
+  "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 밑면 y=0)",
+  "coord_note_md": "- 클린부스터는 **닫힌(정지) 자세**입니다. 작동 시 부스터가 올라와 높이 1,391 mm(설명서)가 됩니다. 설치 규칙 `clearances.top_operating` 에 넣었습니다.\n",
+  "color_note": "두 SKU 모두 '카밍 베이지'라 variant 재질 색이 같습니다(`<전체 SKU>__booster`, `__body_slat`). 공통: ap_black(링·이음), ap_base(받침), ap_grille_top(부스터 윗면 그릴), ap_display_dark(검은 유리 표시부)",
+  "install_note": "바닥형: 벽면에서 1 m 이상(설명서, 미만이면 '확인 필요' — 청정 능력 저하 가능 문구), 놓을 자리 377 × 377, 위 공간 1100(미만 부적합)·부스터 작동 1391(미만 확인 필요)",
+  "decide_md": "- 클린부스터 작동 높이 1,391 mm 를 배치 높이로 쓸지(GLB 는 정지 1,100).\n- AS356NGMA(범위 밖, 기존 AS356NSMA 파일을 같이 씀)를 이 GLB 로 바꿀지 — 지금은 기존 파일 유지.\n- 벽 1 m 간격을 배치 경고로 쓸지(설명서 문구는 성능 권장).\n",
+  "test_md": "1. 샘플 집 바닥에 AS356NSMA 를 놓고 크기 0.377×1.100×0.377 m, 받침만 바닥에 닿는지 봅니다.\n2. SKU 를 AS356NSLL 로 바꿔 variant 가 바뀌는지(같은 색) 확인합니다.\n3. 벽에서 1 m 안쪽으로 옮겨 경고(확인 필요)가 나오는지 봅니다(앱이 규칙을 쓰는 경우).\n",
+  "not_verified_md": "- 앱 편집기 배치·새로고침 유지 (편집기 배치는 추가 설치가 필요해 하지 않음)\n- 웹 조명에서의 살 무늬·크림색 밝기 (Blender 렌더로만 비교)\n- 클린부스터 작동 자세·부스터 회전(만들지 않음)\n- 세로 살의 실제 깊이(텍스처로만), 뒷면 라벨·전원선\n"
+ }
+}

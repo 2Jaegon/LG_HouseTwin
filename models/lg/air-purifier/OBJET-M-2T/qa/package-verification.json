@@ -1,0 +1,26 @@
+{
+ "HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip": {
+  "files": 26,
+  "bytes": 1914527,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-OBJET-M-2T-source-v01.zip": {
+  "files": 26,
+  "bytes": 1179883,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "OBJET-M-2T-floor": {
+    "external_uris": [],
+    "variants": [
+     "AS356NSMA.AKOR",
+     "AS356NSLL.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

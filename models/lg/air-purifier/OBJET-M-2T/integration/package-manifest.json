@@ -1,0 +1,170 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "OBJET-M-2T",
+ "sku_count": 2,
+ "glb_count": 1,
+ "skus": [
+  "AS356NSMA.AKOR",
+  "AS356NSLL.AKOR"
+ ],
+ "outputs": {
+  "OBJET-M-2T-floor": [
+   "AS356NSMA.AKOR",
+   "AS356NSLL.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS356NSMA": 91,
+   "AS356NSLL": 91
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/OBJET-M-2T-floor.glb",
+   "bytes": 1100596,
+   "sha256": "d2ac72d26d714b76d252a09eb6d5919968903cb17314cadf2850cc7ea2bd484b"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2200,
+   "sha256": "eda9ec3585c2f610d70e4c6b1f592eae45fd49eb556222be6fd8b1b4561b4a74"
+  },
+  {
+   "path": "metadata/AS356NSMA.json",
+   "bytes": 1434,
+   "sha256": "0520525ac73a7dd7e7473966086c3afb1f561cb6d331f067fededb5837d3a565"
+  },
+  {
+   "path": "metadata/AS356NSLL.json",
+   "bytes": 1495,
+   "sha256": "78424eda42c06aec789aaeb9ac39956084a487f7b82ac5de94511e48646e4ef5"
+  },
+  {
+   "path": "metadata/installation/AS356NSMA.json",
+   "bytes": 2865,
+   "sha256": "ef3c6e65c94871bd94de6c69df366dac8a74b68c39aac6bd11a56ee1ca5efb9c"
+  },
+  {
+   "path": "metadata/installation/AS356NSLL.json",
+   "bytes": 2865,
+   "sha256": "8de2ffaeffc5cf18066d03d1b03e07574d4e91a26a6e199027c6dca085726395"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 5690,
+   "sha256": "bfb07066365a7549253d83ab67f9bfd614416a5aee84ac1b1cfabd24d6d502c4"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1647,
+   "sha256": "ecf7d970b580fbfb1af10e10a567552c2f61f0df16ac1b5b2e0ebc5797c495a2"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 941,
+   "sha256": "9ecff4dbce6cccb6fcb547a4b322b40595acf4bfd76aa7a65caa16bb91f97d53"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5035,
+   "sha256": "e18df45ecbb9031bfa088b929a59636e96abae4c27ba59d879e546d77b5e6272"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 4179,
+   "sha256": "a6e0c728bc48ee0f6f38ff8672de52fe165b47835c770f8fde1ba536a70d3d27"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1135,
+   "sha256": "874c244a84c70531289088347450d3bc1db9ba3253b5f593074c72d25acc0134"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 9204,
+   "sha256": "14a5ec92a025356576407102242a1c252169e71643cf045446d5be53b4009efb"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 7242,
+   "sha256": "d38611dd4fdb9464f10b07eadccf367b3e0b76733f4bef2defcf4c18f25962f4"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2161,
+   "sha256": "c97459abccaa9e17e169e6fd199090d7bb143dd325cdbf32c6df809c8463d959"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2390,
+   "sha256": "68cd791abe8ad6589be7f659958735e94fd36e46a68098c3fcef4e18a1c1ea3d"
+  },
+  {
+   "path": "qa/renders/AS356NSMA-front.png",
+   "bytes": 297802,
+   "sha256": "162c778158f7fb636564668ab76d042e04b554898150228a247f0f4665402874"
+  },
+  {
+   "path": "qa/renders/AS356NSMA-top.png",
+   "bytes": 368508,
+   "sha256": "8bbaeae5c697828af3aebef048cca24defd525a35e82308143750e83d5840631"
+  },
+  {
+   "path": "qa/renders/AS356NSLL-front.png",
+   "bytes": 294791,
+   "sha256": "1eca29f83b5437d6441e9986133b86584164a06e3e39174923f9ec24a2dc0247"
+  },
+  {
+   "path": "qa/renders/AS356NSLL-top.png",
+   "bytes": 369112,
+   "sha256": "d9a2dc0ac01a57a94614d147174a59ba960c2c5ee1954a3a9c13b7c70c85dbf1"
+  },
+  {
+   "path": "qa/compare/AS356NSLL-front-compare.jpg",
+   "bytes": 36369,
+   "sha256": "6d96109f01c0050fa7082de2ad49244ea3ef8897eda9f3086028c4e0994307ea",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS356NSLL-top-compare.jpg",
+   "bytes": 55034,
+   "sha256": "3b63f69c9e3b9e01edfd36177325c12c42df5f4bdb759d984135696283515d13",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS356NSMA-front-compare.jpg",
+   "bytes": 37084,
+   "sha256": "ca863ad91dd2261440625f7d1556f14b0d59c796b31d6aad8bf38ad0e64a24bf",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS356NSMA-top-compare.jpg",
+   "bytes": 56215,
+   "sha256": "2d203049346fa98e55f48e96db73dac636c998d5e1d1b342d77bd64064e5fd0c",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-OBJET-M-2T-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

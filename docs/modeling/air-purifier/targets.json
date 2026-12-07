@@ -796,7 +796,7 @@
    "order": 3,
    "family_id": "OBJET-M-2T",
    "candidate_group": "G3",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "원통 2단(AI 오브제컬렉션 360˚ M7/M5): 2단 흡입부 + 윗면 토출 + 오브제 패브릭/패널 마감",
    "size_wxhxd_mm": "377 x 1100 x 377",
