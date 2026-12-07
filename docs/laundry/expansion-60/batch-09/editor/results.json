@@ -1,0 +1,655 @@
+{
+  "passed": true,
+  "actual_development_editor": true,
+  "isolated_copy": true,
+  "synthetic_projects": true,
+  "rows": [
+    {
+      "sku": "W2321EEAM",
+      "asset_sha256": {
+        "interactive": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+        "closed": "8f49af9f463d3ce9ef3bc975d1d94070d70f3262e78c8fbc1e5a3265606971a1",
+        "open": "c57c6fa3d313c42b942233051a6f1272548dfa573fcc47448e4ad9bcf60301eb"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2321EEAM",
+          "finish_colors": [
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_076"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2321EEAM",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 229,
+          "triangles": 151135,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_076",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421EGAMR",
+      "asset_sha256": {
+        "interactive": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec",
+        "closed": "b8ddcc1dc3f86c04ad31c79739a561b450a5eb0d10c474bf725d1e400b6770fc",
+        "open": "b0a6dfac00714b7ffb8b2cea80db2d15b6a604328c062e7af3578e9e5cfb6310"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2421EGAMR",
+          "finish_colors": [
+            "#ece8dc",
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_079"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2421EGAMR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 229,
+          "triangles": 151135,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_079",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421GEAMR",
+      "asset_sha256": {
+        "interactive": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6",
+        "closed": "b5c86584c27331e9a53dda64a8cef2b6df8901a9fb711e675c028f90916892e7",
+        "open": "bfa51e28d1c42ef32ddeb33d2e785360d0fd31ea5022aa2092160b7fad465531"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2421GEAMR",
+          "finish_colors": [
+            "#202e29",
+            "#ece8dc"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_082"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2421GEAMR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 229,
+          "triangles": 151135,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_082",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421GGAMR",
+      "asset_sha256": {
+        "interactive": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+        "closed": "1a6f43c2991cd3fdecbcd45b9fcaf9a216821397d513813b3bc10bbbeb75ab68",
+        "open": "8b3d9db4177da76498d7cf7831d90bbab667d0de10cdbf35f9a1e7e05f4a1670"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2421GGAMR",
+          "finish_colors": [
+            "#202e29"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_085"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2421GGAMR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 229,
+          "triangles": 151135,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_085",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    },
+    {
+      "sku": "W2421WAMR",
+      "asset_sha256": {
+        "interactive": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847",
+        "closed": "640437e0f4a18eae87af459a2f30b25c2cc180bbb0c0820a7e432236848d2c31",
+        "open": "0476d87958e7d63797d506b5ca088be892239f7a49864f4a0a871af9fb45c473"
+      },
+      "one_body": true,
+      "independent_door_channels": true,
+      "one_sku_preserved": true,
+      "saved_reload_one_sku_and_two_angles": true,
+      "one_body_not_unit_pair": true,
+      "invalid_states_and_pairing_rejected": true,
+      "tap_case_boundary_and_unknown_ui_verified": true,
+      "official_space_height_boundary_verified": true,
+      "separate_plumbing_inputs_verified": true,
+      "field_inputs_save_reload_and_move_recheck": true,
+      "open_field_form_survives_background_refresh": true,
+      "field_panels_stay_open_after_save": true,
+      "sku_finish_colors_verified": true,
+      "one_purchase_item": true,
+      "closed": {
+        "motion": {
+          "sku": "W2421WAMR",
+          "finish_colors": [
+            "#efefed"
+          ],
+          "preview_only": true,
+          "one_body": true,
+          "door_angles": {
+            "washer": 0,
+            "dryer": 0
+          },
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "group": "laundry-pl_088"
+        },
+        "asset": {
+          "loaded": true,
+          "sku": "W2421WAMR",
+          "size_m": [
+            0.7007799744606018,
+            1.8900001049041748,
+            0.8300000131130219
+          ],
+          "min_m": [
+            -0.3503899872303009,
+            0,
+            -0.4150000214576721
+          ],
+          "max_m": [
+            0.3503899872303009,
+            1.8900001049041748,
+            0.41499999165534973
+          ],
+          "meshes": 229,
+          "triangles": 151135,
+          "materials": [
+            "charcoal",
+            "black",
+            "finish",
+            "filter",
+            "Low glare control glass.001",
+            "Edge nickel.001",
+            "Deep black door shell.001",
+            "Stamped steel perforation.001",
+            "Inner door graphite moulding.001",
+            "Moulded matte door gasket.001",
+            "steel",
+            "upper_finish",
+            "Satin stainless.001",
+            "Polished stamped stainless.001",
+            "Tower brand ink",
+            "Tower soft printed control ink",
+            "recess",
+            "Tower side press contour",
+            "Low glare control glass",
+            "Edge nickel",
+            "Deep black door shell",
+            "Stamped steel perforation",
+            "Moulded matte door gasket",
+            "Satin stainless",
+            "Polished stamped stainless",
+            "Clear viewing glass approximation.001",
+            "Clear viewing glass approximation",
+            "Inner door graphite moulding"
+          ],
+          "normalMappedMeshes": 9,
+          "placements": [
+            {
+              "placement_id": "pl_088",
+              "position_m": [
+                0,
+                0,
+                0
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ],
+              "front": [
+                1,
+                0,
+                2.220446049250313e-16
+              ],
+              "world_size_m": [
+                0.830000013113022,
+                1.8900001049041748,
+                0.7007799744606019
+              ]
+            }
+          ]
+        }
+      },
+      "site_status": "unknown",
+      "physical_installation_approved": false
+    }
+  ],
+  "errors": [],
+  "individual_receipts": [
+    {
+      "sku": "W2321EEAM",
+      "file": "docs/laundry/expansion-60/batch-09/editor/W2321EEAM/results.json",
+      "sha256": "b693a938d9ef95e846362bef62eb95c4959d69da03a65ae12ed36f48279f56c5",
+      "recorded_file_mtime_utc": "2026-12-07T15:54:26.997Z"
+    },
+    {
+      "sku": "W2421EGAMR",
+      "file": "docs/laundry/expansion-60/batch-09/editor/W2421EGAMR/results.json",
+      "sha256": "007d1d0bc12cc7e3bd520c89eca5aff4886664ec1556679f9686fc3f97d3c223",
+      "recorded_file_mtime_utc": "2026-12-07T15:55:25.470Z"
+    },
+    {
+      "sku": "W2421GEAMR",
+      "file": "docs/laundry/expansion-60/batch-09/editor/W2421GEAMR/results.json",
+      "sha256": "e6df12800bf92e8adeae5aed8eb7c2d62aaec1522ff01d340412b30adb92e348",
+      "recorded_file_mtime_utc": "2026-12-07T15:56:18.624Z"
+    },
+    {
+      "sku": "W2421GGAMR",
+      "file": "docs/laundry/expansion-60/batch-09/editor/W2421GGAMR/results.json",
+      "sha256": "275a706caf4137ffe31e61a5ab185c24a36d6a0d3712737a5c16def3d3af7ac2",
+      "recorded_file_mtime_utc": "2026-12-07T16:00:16.586Z"
+    },
+    {
+      "sku": "W2421WAMR",
+      "file": "docs/laundry/expansion-60/batch-09/editor/W2421WAMR/results.json",
+      "sha256": "55f2c4cc6e02e832ef0c8bba07328521b392da7a5a173e3a64d64c5c2ee6f63f",
+      "recorded_file_mtime_utc": "2026-12-07T16:00:56.020Z"
+    }
+  ],
+  "resumed_existing_asset_matched_passes": [
+    "W2321EEAM",
+    "W2421EGAMR",
+    "W2421GEAMR"
+  ],
+  "appearance_scoring_is_separate": true,
+  "field_installation_approved": false
+}

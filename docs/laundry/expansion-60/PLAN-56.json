@@ -18,7 +18,7 @@
     "FG24EN",
     "RG20GN"
   ],
-  "completed_new_skus": 32,
+  "completed_new_skus": 37,
   "new_unique_geometry_count": 9,
   "shared_geometry_requires": [
     "nominal envelope",
@@ -27142,10 +27142,10 @@
         "category": "towers",
         "official_rank": null,
         "rank_scope": null,
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-W-Classic-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
@@ -27688,7 +27688,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "W2420WDR",
@@ -28795,10 +28796,10 @@
         "category": "towers",
         "official_rank": null,
         "rank_scope": null,
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-W-Classic-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
@@ -29341,7 +29342,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "W2421GEAMR",
@@ -29349,10 +29351,10 @@
         "category": "towers",
         "official_rank": null,
         "rank_scope": null,
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-W-Classic-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
@@ -29895,7 +29897,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "W2421GGAMR",
@@ -29903,10 +29906,10 @@
         "category": "towers",
         "official_rank": null,
         "rank_scope": null,
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-W-Classic-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
@@ -30449,7 +30452,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "W2421WAMR",
@@ -30457,10 +30461,10 @@
         "category": "towers",
         "official_rank": null,
         "rank_scope": null,
-        "asset_exists": false,
-        "appearance_approved": false,
-        "geometry_group": null,
-        "modeling_status": "not_built",
+        "asset_exists": true,
+        "appearance_approved": true,
+        "geometry_group": "LT-W-Classic-830-r6",
+        "modeling_status": "r6_appearance_editor_pass_installation_pending",
         "physical_installation_approved": false,
         "source": {
           "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
@@ -31003,7 +31007,8 @@
         "nominal_dimensions_text": "700 x 1,890 x 830",
         "official_photo_count": 13,
         "modeling_feasibility": "nominal envelope and gallery available; detailed geometry/reuse and appearance QA pending",
-        "installation_approved": false
+        "installation_approved": false,
+        "built_in_r6": true
       },
       {
         "sku": "WA2323EGZNR",
@@ -35617,5 +35622,5 @@
   "reference_photos_acquired": 698,
   "unconfirmed_models_may_be_removed": true,
   "selection_basis": "Official nominal dimensions and source photos acquired; SKU identity verified for all51 new candidates. Shared shape, exterior90 approval, open-door accuracy and editor QA remain separate checks.",
-  "remaining_new_candidates": 19
+  "remaining_new_candidates": 14
 }

@@ -8471,6 +8471,2856 @@
         "service_pullout_minimum",
         "assembly_working_space"
       ]
+    },
+    "W2321EEAM": {
+      "sku": "W2321EEAM",
+      "kind": "wash_tower",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 51,
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical_option": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 57,
+          "pdf_page": 57,
+          "printed_page": 57,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.57",
+          "datum": "원바디 네 다리의 마감 바닥 접촉·수평·조임너트와 미끄럼 방지",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 54,
+          "pdf_page": 54,
+          "printed_page": 54,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.54",
+          "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "세탁부 냉수·건조부 급수·수도 연결 호스의 분기/패킹과 연결 순서",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 급수 호스 한 개의 명목 길이; 총 연결/현장 사용 가능 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 건조기 배수호스/연장품 한 개의 명목 길이; 최대 총 연장/동봉 실측 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 14,
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.14",
+          "datum": "세탁부/건조부 문·드럼·세제함·건조 필터·펌프 마개·서비스 커버",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "assembly": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "일체형 설치/이동 작업 공간·통로; 도면 이격과 구분",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_pressure": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2321EEAM",
+          "component_mapping": {
+            "washer": "FX23EJAD",
+            "dryer": "RD21EJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "해당 원바디의 실제 공급 수압",
+          "unit": "kPa",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+            "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX23EJAD",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": null,
+        "one_body": null
+      },
+      "conditional_tap_clearance_mm": {
+        "rear": {
+          "rear": 200,
+          "left": 300,
+          "right": 50,
+          "top": null
+        },
+        "left_side_as_illustrated": {
+          "rear": 100,
+          "left": 150,
+          "right": 50,
+          "top": null
+        }
+      },
+      "conditional_tap_scope": "Actual model front-view left-side diagram only. Right-side mirroring is unverified. No default case when tap layout is unknown.",
+      "minimum_site_height_mm_by_tap_case": {
+        "rear": 2000,
+        "left_side_as_illustrated": 2000
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "official_connection_configuration_verified": false,
+        "required_connection_count": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2321EEAM",
+            "component_mapping": {
+              "washer": "FX23EJAD",
+              "dryer": "RD21EJAD"
+            },
+            "page": 4,
+            "pdf_page": 4,
+            "printed_page": 4,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+            "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+            "unit": null,
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+              "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX23EJAD",
+              "https://www.lge.co.kr/support/product-RD21EJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "minimum_power_rating_w": 3500,
+          "portable_grounded_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        },
+        "professional_grounding_alternative_review": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2321EEAM",
+            "component_mapping": {
+              "washer": "FX23EJAD",
+              "dryer": "RD21EJAD"
+            },
+            "page": 51,
+            "pdf_page": 51,
+            "printed_page": 51,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+            "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+            "unit": "V",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+              "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX23EJAD",
+              "https://www.lge.co.kr/support/product-RD21EJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "professional_assessment_required": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "step_correction_max_mm": null,
+        "available_leveling_accessories": {
+          "nominal_heights_mm": [
+            10,
+            50
+          ],
+          "combined_nominal_heights_mm": [
+            20,
+            30,
+            40
+          ],
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX23EJAD.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2321EEAM",
+            "component_mapping": {
+              "washer": "FX23EJAD",
+              "dryer": "RD21EJAD"
+            },
+            "page": 52,
+            "pdf_page": 52,
+            "printed_page": 52,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+            "datum": "별매 높이 조정판의 부품 명목 높이·조립 조건; 현장 지지/최대 조정량 아님",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2321eeam-akor1?modelId=MD10905832&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2321EEAM.AKOR1/product.html",
+              "sha256": "b6df235fb9ac77fb6fb624019a915857caae5b4bcedd093da867e42a3aa33ec3",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX23EJAD",
+              "https://www.lge.co.kr/support/product-RD21EJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "washer_cold": 500,
+          "washer_hot": 1250,
+          "dryer_water": 380,
+          "tap_to_cold_branch": 1250
+        },
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "dryer_drain": 2100
+        },
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "rear_retainer_must_stay": true,
+        "unsubmerged_unpinched_required": true
+      },
+      "dryer_modes": {
+        "one_body": [
+          "external_hose"
+        ]
+      },
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "optional_hot_connection_channel": "water_hot",
+      "cold_branch_assembly_required": true,
+      "access_required": [
+        "washer_door_full_sweep",
+        "dryer_door_full_sweep",
+        "drawer",
+        "dryer_filter",
+        "washer_pump_filter",
+        "service_cover",
+        "service_pullout"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_pivots_max_angles_handles_swept_paths",
+        "hose_total_limits",
+        "floor_load_capacity",
+        "exact_power_connection_configuration",
+        "service_pullout_minimum",
+        "assembly_working_space"
+      ]
+    },
+    "W2421EGAMR": {
+      "sku": "W2421EGAMR",
+      "kind": "wash_tower",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 51,
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical_option": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 57,
+          "pdf_page": 57,
+          "printed_page": 57,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.57",
+          "datum": "원바디 네 다리의 마감 바닥 접촉·수평·조임너트와 미끄럼 방지",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 54,
+          "pdf_page": 54,
+          "printed_page": 54,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.54",
+          "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "세탁부 냉수·건조부 급수·수도 연결 호스의 분기/패킹과 연결 순서",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 급수 호스 한 개의 명목 길이; 총 연결/현장 사용 가능 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 건조기 배수호스/연장품 한 개의 명목 길이; 최대 총 연장/동봉 실측 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 14,
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.14",
+          "datum": "세탁부/건조부 문·드럼·세제함·건조 필터·펌프 마개·서비스 커버",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "assembly": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "일체형 설치/이동 작업 공간·통로; 도면 이격과 구분",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_pressure": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421EGAMR",
+          "component_mapping": {
+            "washer": "FX24EJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "해당 원바디의 실제 공급 수압",
+          "unit": "kPa",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+            "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24EJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": null,
+        "one_body": null
+      },
+      "conditional_tap_clearance_mm": {
+        "rear": {
+          "rear": 200,
+          "left": 300,
+          "right": 50,
+          "top": null
+        },
+        "left_side_as_illustrated": {
+          "rear": 100,
+          "left": 150,
+          "right": 50,
+          "top": null
+        }
+      },
+      "conditional_tap_scope": "Actual model front-view left-side diagram only. Right-side mirroring is unverified. No default case when tap layout is unknown.",
+      "minimum_site_height_mm_by_tap_case": {
+        "rear": 2000,
+        "left_side_as_illustrated": 2000
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "official_connection_configuration_verified": false,
+        "required_connection_count": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421EGAMR",
+            "component_mapping": {
+              "washer": "FX24EJADR",
+              "dryer": "RD21GJAD"
+            },
+            "page": 4,
+            "pdf_page": 4,
+            "printed_page": 4,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+            "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+            "unit": null,
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+              "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24EJADR",
+              "https://www.lge.co.kr/support/product-RD21GJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "minimum_power_rating_w": 3500,
+          "portable_grounded_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        },
+        "professional_grounding_alternative_review": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421EGAMR",
+            "component_mapping": {
+              "washer": "FX24EJADR",
+              "dryer": "RD21GJAD"
+            },
+            "page": 51,
+            "pdf_page": 51,
+            "printed_page": 51,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+            "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+            "unit": "V",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+              "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24EJADR",
+              "https://www.lge.co.kr/support/product-RD21GJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "professional_assessment_required": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "step_correction_max_mm": null,
+        "available_leveling_accessories": {
+          "nominal_heights_mm": [
+            10,
+            50
+          ],
+          "combined_nominal_heights_mm": [
+            20,
+            30,
+            40
+          ],
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24EJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421EGAMR",
+            "component_mapping": {
+              "washer": "FX24EJADR",
+              "dryer": "RD21GJAD"
+            },
+            "page": 52,
+            "pdf_page": 52,
+            "printed_page": 52,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+            "datum": "별매 높이 조정판의 부품 명목 높이·조립 조건; 현장 지지/최대 조정량 아님",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421egamr-akor1?modelId=MD10888838&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421EGAMR.AKOR1/product.html",
+              "sha256": "a13d94285344dd77b54e20b445a3acc183acf061bdf4a84dacd03316a56b2cd3",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24EJADR",
+              "https://www.lge.co.kr/support/product-RD21GJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "washer_cold": 500,
+          "washer_hot": 1250,
+          "dryer_water": 380,
+          "tap_to_cold_branch": 1250
+        },
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "dryer_drain": 2100
+        },
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "rear_retainer_must_stay": true,
+        "unsubmerged_unpinched_required": true
+      },
+      "dryer_modes": {
+        "one_body": [
+          "external_hose"
+        ]
+      },
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "optional_hot_connection_channel": "water_hot",
+      "cold_branch_assembly_required": true,
+      "access_required": [
+        "washer_door_full_sweep",
+        "dryer_door_full_sweep",
+        "drawer",
+        "dryer_filter",
+        "washer_pump_filter",
+        "service_cover",
+        "service_pullout"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_pivots_max_angles_handles_swept_paths",
+        "hose_total_limits",
+        "floor_load_capacity",
+        "exact_power_connection_configuration",
+        "service_pullout_minimum",
+        "assembly_working_space"
+      ]
+    },
+    "W2421GEAMR": {
+      "sku": "W2421GEAMR",
+      "kind": "wash_tower",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 51,
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical_option": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 57,
+          "pdf_page": 57,
+          "printed_page": 57,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.57",
+          "datum": "원바디 네 다리의 마감 바닥 접촉·수평·조임너트와 미끄럼 방지",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 54,
+          "pdf_page": 54,
+          "printed_page": 54,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.54",
+          "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "세탁부 냉수·건조부 급수·수도 연결 호스의 분기/패킹과 연결 순서",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 급수 호스 한 개의 명목 길이; 총 연결/현장 사용 가능 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 건조기 배수호스/연장품 한 개의 명목 길이; 최대 총 연장/동봉 실측 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 14,
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.14",
+          "datum": "세탁부/건조부 문·드럼·세제함·건조 필터·펌프 마개·서비스 커버",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "assembly": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "일체형 설치/이동 작업 공간·통로; 도면 이격과 구분",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_pressure": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GEAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21EJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "해당 원바디의 실제 공급 수압",
+          "unit": "kPa",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+            "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21EJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": null,
+        "one_body": null
+      },
+      "conditional_tap_clearance_mm": {
+        "rear": {
+          "rear": 200,
+          "left": 300,
+          "right": 50,
+          "top": null
+        },
+        "left_side_as_illustrated": {
+          "rear": 100,
+          "left": 150,
+          "right": 50,
+          "top": null
+        }
+      },
+      "conditional_tap_scope": "Actual model front-view left-side diagram only. Right-side mirroring is unverified. No default case when tap layout is unknown.",
+      "minimum_site_height_mm_by_tap_case": {
+        "rear": 2000,
+        "left_side_as_illustrated": 2000
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "official_connection_configuration_verified": false,
+        "required_connection_count": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421GEAMR",
+            "component_mapping": {
+              "washer": "FX24GJADR",
+              "dryer": "RD21EJAD"
+            },
+            "page": 4,
+            "pdf_page": 4,
+            "printed_page": 4,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+            "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+            "unit": null,
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+              "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24GJADR",
+              "https://www.lge.co.kr/support/product-RD21EJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "minimum_power_rating_w": 3500,
+          "portable_grounded_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        },
+        "professional_grounding_alternative_review": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421GEAMR",
+            "component_mapping": {
+              "washer": "FX24GJADR",
+              "dryer": "RD21EJAD"
+            },
+            "page": 51,
+            "pdf_page": 51,
+            "printed_page": 51,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+            "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+            "unit": "V",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+              "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24GJADR",
+              "https://www.lge.co.kr/support/product-RD21EJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "professional_assessment_required": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "step_correction_max_mm": null,
+        "available_leveling_accessories": {
+          "nominal_heights_mm": [
+            10,
+            50
+          ],
+          "combined_nominal_heights_mm": [
+            20,
+            30,
+            40
+          ],
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421GEAMR",
+            "component_mapping": {
+              "washer": "FX24GJADR",
+              "dryer": "RD21EJAD"
+            },
+            "page": 52,
+            "pdf_page": 52,
+            "printed_page": 52,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+            "datum": "별매 높이 조정판의 부품 명목 높이·조립 조건; 현장 지지/최대 조정량 아님",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421geamr-akor1?modelId=MD10905830&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GEAMR.AKOR1/product.html",
+              "sha256": "2f851c196d34f9e2a9f7a59b8f3db4932ed5f8732754b14420f90cc3b6195965",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24GJADR",
+              "https://www.lge.co.kr/support/product-RD21EJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "washer_cold": 500,
+          "washer_hot": 1250,
+          "dryer_water": 380,
+          "tap_to_cold_branch": 1250
+        },
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "dryer_drain": 2100
+        },
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "rear_retainer_must_stay": true,
+        "unsubmerged_unpinched_required": true
+      },
+      "dryer_modes": {
+        "one_body": [
+          "external_hose"
+        ]
+      },
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "optional_hot_connection_channel": "water_hot",
+      "cold_branch_assembly_required": true,
+      "access_required": [
+        "washer_door_full_sweep",
+        "dryer_door_full_sweep",
+        "drawer",
+        "dryer_filter",
+        "washer_pump_filter",
+        "service_cover",
+        "service_pullout"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_pivots_max_angles_handles_swept_paths",
+        "hose_total_limits",
+        "floor_load_capacity",
+        "exact_power_connection_configuration",
+        "service_pullout_minimum",
+        "assembly_working_space"
+      ]
+    },
+    "W2421GGAMR": {
+      "sku": "W2421GGAMR",
+      "kind": "wash_tower",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 51,
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical_option": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 57,
+          "pdf_page": 57,
+          "printed_page": 57,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.57",
+          "datum": "원바디 네 다리의 마감 바닥 접촉·수평·조임너트와 미끄럼 방지",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 54,
+          "pdf_page": 54,
+          "printed_page": 54,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.54",
+          "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "세탁부 냉수·건조부 급수·수도 연결 호스의 분기/패킹과 연결 순서",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 급수 호스 한 개의 명목 길이; 총 연결/현장 사용 가능 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 건조기 배수호스/연장품 한 개의 명목 길이; 최대 총 연장/동봉 실측 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 14,
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.14",
+          "datum": "세탁부/건조부 문·드럼·세제함·건조 필터·펌프 마개·서비스 커버",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "assembly": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "일체형 설치/이동 작업 공간·통로; 도면 이격과 구분",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_pressure": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421GGAMR",
+          "component_mapping": {
+            "washer": "FX24GJADR",
+            "dryer": "RD21GJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "해당 원바디의 실제 공급 수압",
+          "unit": "kPa",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+            "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24GJADR",
+            "https://www.lge.co.kr/support/product-RD21GJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": null,
+        "one_body": null
+      },
+      "conditional_tap_clearance_mm": {
+        "rear": {
+          "rear": 200,
+          "left": 300,
+          "right": 50,
+          "top": null
+        },
+        "left_side_as_illustrated": {
+          "rear": 100,
+          "left": 150,
+          "right": 50,
+          "top": null
+        }
+      },
+      "conditional_tap_scope": "Actual model front-view left-side diagram only. Right-side mirroring is unverified. No default case when tap layout is unknown.",
+      "minimum_site_height_mm_by_tap_case": {
+        "rear": 2000,
+        "left_side_as_illustrated": 2000
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "official_connection_configuration_verified": false,
+        "required_connection_count": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421GGAMR",
+            "component_mapping": {
+              "washer": "FX24GJADR",
+              "dryer": "RD21GJAD"
+            },
+            "page": 4,
+            "pdf_page": 4,
+            "printed_page": 4,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+            "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+            "unit": null,
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+              "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24GJADR",
+              "https://www.lge.co.kr/support/product-RD21GJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "minimum_power_rating_w": 3500,
+          "portable_grounded_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        },
+        "professional_grounding_alternative_review": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421GGAMR",
+            "component_mapping": {
+              "washer": "FX24GJADR",
+              "dryer": "RD21GJAD"
+            },
+            "page": 51,
+            "pdf_page": 51,
+            "printed_page": 51,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+            "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+            "unit": "V",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+              "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24GJADR",
+              "https://www.lge.co.kr/support/product-RD21GJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "professional_assessment_required": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "step_correction_max_mm": null,
+        "available_leveling_accessories": {
+          "nominal_heights_mm": [
+            10,
+            50
+          ],
+          "combined_nominal_heights_mm": [
+            20,
+            30,
+            40
+          ],
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24GJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421GGAMR",
+            "component_mapping": {
+              "washer": "FX24GJADR",
+              "dryer": "RD21GJAD"
+            },
+            "page": 52,
+            "pdf_page": 52,
+            "printed_page": 52,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+            "datum": "별매 높이 조정판의 부품 명목 높이·조립 조건; 현장 지지/최대 조정량 아님",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421ggamr-akor1?modelId=MD10905834&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421GGAMR.AKOR1/product.html",
+              "sha256": "38bce3b91593c67eafa7016407f407687bd1c23d63e7b92a67eb5594b44bc1bf",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24GJADR",
+              "https://www.lge.co.kr/support/product-RD21GJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "washer_cold": 500,
+          "washer_hot": 1250,
+          "dryer_water": 380,
+          "tap_to_cold_branch": 1250
+        },
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "dryer_drain": 2100
+        },
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "rear_retainer_must_stay": true,
+        "unsubmerged_unpinched_required": true
+      },
+      "dryer_modes": {
+        "one_body": [
+          "external_hose"
+        ]
+      },
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "optional_hot_connection_channel": "water_hot",
+      "cold_branch_assembly_required": true,
+      "access_required": [
+        "washer_door_full_sweep",
+        "dryer_door_full_sweep",
+        "drawer",
+        "dryer_filter",
+        "washer_pump_filter",
+        "service_cover",
+        "service_pullout"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_pivots_max_angles_handles_swept_paths",
+        "hose_total_limits",
+        "floor_load_capacity",
+        "exact_power_connection_configuration",
+        "service_pullout_minimum",
+        "assembly_working_space"
+      ]
+    },
+    "W2421WAMR": {
+      "sku": "W2421WAMR",
+      "kind": "wash_tower",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "정면에서 본 왼쪽B/오른쪽C, 후면A 및 마감 바닥부터 설치 공간 H'; 수도 위치별 도면",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 51,
+          "pdf_page": 51,
+          "printed_page": 51,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+          "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+          "unit": "V",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "electrical_option": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 4,
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+          "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 57,
+          "pdf_page": 57,
+          "printed_page": 57,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.57",
+          "datum": "원바디 네 다리의 마감 바닥 접촉·수평·조임너트와 미끄럼 방지",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 54,
+          "pdf_page": 54,
+          "printed_page": 54,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.54",
+          "datum": "세탁부/건조부 각 배수 경로·끝의 바닥 접촉/500mm 이하·고정부 보존",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "세탁부 냉수·건조부 급수·수도 연결 호스의 분기/패킹과 연결 순서",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 급수 호스 한 개의 명목 길이; 총 연결/현장 사용 가능 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "hose_parts": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 52,
+          "pdf_page": 52,
+          "printed_page": 52,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+          "datum": "별매 건조기 배수호스/연장품 한 개의 명목 길이; 최대 총 연장/동봉 실측 길이 아님",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "access": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 14,
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.14",
+          "datum": "세탁부/건조부 문·드럼·세제함·건조 필터·펌프 마개·서비스 커버",
+          "unit": null,
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "assembly": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 50,
+          "pdf_page": 50,
+          "printed_page": 50,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.50",
+          "datum": "일체형 설치/이동 작업 공간·통로; 도면 이격과 구분",
+          "unit": "mm",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        },
+        "water_pressure": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+          "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+          "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+          "checked_at": "2026-12-07",
+          "model": "W2421WAMR",
+          "component_mapping": {
+            "washer": "FX24WJADR",
+            "dryer": "RD21WJAD"
+          },
+          "page": 55,
+          "pdf_page": 55,
+          "printed_page": 55,
+          "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.55",
+          "datum": "해당 원바디의 실제 공급 수압",
+          "unit": "kPa",
+          "mapping_source": {
+            "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+            "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+            "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+            "checked_at": "2026-12-07"
+          },
+          "support_urls": [
+            "https://www.lge.co.kr/support/product-FX24WJADR",
+            "https://www.lge.co.kr/support/product-RD21WJAD"
+          ],
+          "installation_modes": [
+            "one_body"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": null,
+        "one_body": null
+      },
+      "conditional_tap_clearance_mm": {
+        "rear": {
+          "rear": 200,
+          "left": 300,
+          "right": 50,
+          "top": null
+        },
+        "left_side_as_illustrated": {
+          "rear": 100,
+          "left": 150,
+          "right": 50,
+          "top": null
+        }
+      },
+      "conditional_tap_scope": "Actual model front-view left-side diagram only. Right-side mirroring is unverified. No default case when tap layout is unknown.",
+      "minimum_site_height_mm_by_tap_case": {
+        "rear": 2000,
+        "left_side_as_illustrated": 2000
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null,
+        "official_connection_configuration_verified": false,
+        "required_connection_count": null,
+        "grounded_single_product_multi_outlet_option": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421WAMR",
+            "component_mapping": {
+              "washer": "FX24WJADR",
+              "dryer": "RD21WJAD"
+            },
+            "page": 4,
+            "pdf_page": 4,
+            "printed_page": 4,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.4",
+            "datum": "접지형 이동식16A·3500W 이상 멀티 콘센트에 이 제품만 연결하는 조건",
+            "unit": null,
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+              "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24WJADR",
+              "https://www.lge.co.kr/support/product-RD21WJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "minimum_rating_a": 16,
+          "minimum_power_rating_w": 3500,
+          "portable_grounded_required": true,
+          "only_this_appliance": true,
+          "automatic_acceptance_enabled": false
+        },
+        "professional_grounding_alternative_review": {
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421WAMR",
+            "component_mapping": {
+              "washer": "FX24WJADR",
+              "dryer": "RD21WJAD"
+            },
+            "page": 51,
+            "pdf_page": 51,
+            "printed_page": 51,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.51",
+            "datum": "실제220V 연결·접지와 내부 전기 조건; 플러그 수/연결 구성은 별도 확인",
+            "unit": "V",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+              "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24WJADR",
+              "https://www.lge.co.kr/support/product-RD21WJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "professional_assessment_required": true,
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "step_correction_max_mm": null,
+        "available_leveling_accessories": {
+          "nominal_heights_mm": [
+            10,
+            50
+          ],
+          "combined_nominal_heights_mm": [
+            20,
+            30,
+            40
+          ],
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=aLkxr5DDeI2DEh115pXZ1A",
+            "file": "docs/laundry/expansion-60/remaining-review/cache/FX24WJADR.pdf",
+            "sha256": "19a904c5699a8fb1d5987c1a1cf3f693276201814adee5b910768fe791a1caee",
+            "checked_at": "2026-12-07",
+            "model": "W2421WAMR",
+            "component_mapping": {
+              "washer": "FX24WJADR",
+              "dryer": "RD21WJAD"
+            },
+            "page": 52,
+            "pdf_page": 52,
+            "printed_page": 52,
+            "locator": "정확 구성 모델이 함께 연결한 일체형 설명서 / 실제 PDF p.52",
+            "datum": "별매 높이 조정판의 부품 명목 높이·조립 조건; 현장 지지/최대 조정량 아님",
+            "unit": "mm",
+            "mapping_source": {
+              "url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+              "resolved_url": "https://www.lge.co.kr/product/all-in-one-laundry/w2421wamr-akor1?modelId=MD10888839&pdpType=PURCHASE",
+              "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/W2421WAMR.AKOR1/product.html",
+              "sha256": "7cbde9d18cde2cd4e411738c6281bf35c640b4d5196aa3af2a8e0d842bd7e984",
+              "checked_at": "2026-12-07"
+            },
+            "support_urls": [
+              "https://www.lge.co.kr/support/product-FX24WJADR",
+              "https://www.lge.co.kr/support/product-RD21WJAD"
+            ],
+            "installation_modes": [
+              "one_body"
+            ]
+          },
+          "automatic_acceptance_enabled": false
+        }
+      },
+      "inlet": {
+        "required": true,
+        "cold_only_allowed": true,
+        "hot_cold_separate": true,
+        "pressure_kpa": [
+          50,
+          1000
+        ],
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "washer_cold": 500,
+          "washer_hot": 1250,
+          "dryer_water": 380,
+          "tap_to_cold_branch": 1250
+        },
+        "extension_piece_lengths_mm": [
+          1000,
+          2000,
+          5000
+        ]
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "nominal_replacement_parts_mm": {
+          "dryer_drain": 2100
+        },
+        "extension_piece_lengths_mm": [
+          500,
+          1000,
+          1600
+        ],
+        "max_end_height_mm": 500,
+        "height_datum": "finished_floor",
+        "end_on_floor_required": true,
+        "rear_retainer_must_stay": true,
+        "unsubmerged_unpinched_required": true
+      },
+      "dryer_modes": {
+        "one_body": [
+          "external_hose"
+        ]
+      },
+      "connection_channels": [
+        "water",
+        "dryer_water",
+        "drain",
+        "dryer_drain"
+      ],
+      "optional_hot_connection_channel": "water_hot",
+      "cold_branch_assembly_required": true,
+      "access_required": [
+        "washer_door_full_sweep",
+        "dryer_door_full_sweep",
+        "drawer",
+        "dryer_filter",
+        "washer_pump_filter",
+        "service_cover",
+        "service_pullout"
+      ],
+      "unknown_numeric_requirements": [
+        "actual_pivots_max_angles_handles_swept_paths",
+        "hose_total_limits",
+        "floor_load_capacity",
+        "exact_power_connection_configuration",
+        "service_pullout_minimum",
+        "assembly_working_space"
+      ]
     }
   },
   "product_types": {

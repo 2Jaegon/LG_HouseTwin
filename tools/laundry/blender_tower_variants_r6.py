@@ -12,6 +12,8 @@ def export(skus=None):
  for sku in skus or SKUS:
   c=json.loads((MODELS/sku/'metadata/contract.json').read_text(encoding='utf-8'));gid=GROUPS[sku];p=MODELS/'groups'/gid/'source'/(gid+'.blend');before=digest(p);bpy.ops.wm.open_mainfile(filepath=str(p));color(bpy.data.materials['finish'],c['finish']['hex_approx']);color(bpy.data.materials['upper_finish'],c['finish']['upper_hex_approx']);color(bpy.data.materials['charcoal'],c['finish']['cabinet_hex_approx']);doors=c['motion']['preview']['doors'];bpy.context.scene['sku']=sku;bpy.context.scene['physical_motion_verified']=False
   for d in doors:bpy.data.objects[d['node']].rotation_euler.z=0
+  hook=globals().get('VARIANT_DETAIL_HOOK')
+  if hook:hook(sku,c)
   bpy.context.scene['sku_material_presets']=json.dumps(PALETTES);bpy.ops.file.pack_all();dest=MODELS/'groups'/gid/'source'/(gid+'-'+VARIANT_TAG+'-variants.blend');
   if gid not in saved:bpy.ops.wm.save_as_mainfile(filepath=str(dest));saved.add(gid)
   web=MODELS/sku/'web';web.mkdir(parents=True,exist_ok=True)

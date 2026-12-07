@@ -1,0 +1,168 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "sku": "W2321EEAM",
+      "group": "LT-W-Classic-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6-batch09-variants.blend",
+      "blend_sha256": "6fbd461dab8b06d5d189a81ea0ad15418d61f47abf5b41131a5dbf7c3d1ed5be",
+      "interactive_glb_sha256": "bd5e65969cad16b347f6c7180e289000ad8013ac2e1ce99b9fddac6ed0d02ae5",
+      "reopened": true,
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2421EGAMR",
+      "group": "LT-W-Classic-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6-batch09-variants.blend",
+      "blend_sha256": "6fbd461dab8b06d5d189a81ea0ad15418d61f47abf5b41131a5dbf7c3d1ed5be",
+      "interactive_glb_sha256": "bf210fd09df8750c862c7ed3b98e7dbcc020131537bb18dd71c98d53c266b6ec",
+      "reopened": true,
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2421GEAMR",
+      "group": "LT-W-Classic-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6-batch09-variants.blend",
+      "blend_sha256": "6fbd461dab8b06d5d189a81ea0ad15418d61f47abf5b41131a5dbf7c3d1ed5be",
+      "interactive_glb_sha256": "94a1fa1145108e0243b646a8cf0cf42cf0ba5ed3ac5e1a9e8137b311e3ca12b6",
+      "reopened": true,
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2421GGAMR",
+      "group": "LT-W-Classic-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6-batch09-variants.blend",
+      "blend_sha256": "6fbd461dab8b06d5d189a81ea0ad15418d61f47abf5b41131a5dbf7c3d1ed5be",
+      "interactive_glb_sha256": "70d481276aa62a7dd1d0bed9425e59ba8044c1cbc4f4fb7eb3189fbb51f99cb0",
+      "reopened": true,
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    },
+    {
+      "sku": "W2421WAMR",
+      "group": "LT-W-Classic-830-r6",
+      "blend": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6-batch09-variants.blend",
+      "blend_sha256": "6fbd461dab8b06d5d189a81ea0ad15418d61f47abf5b41131a5dbf7c3d1ed5be",
+      "interactive_glb_sha256": "5cd093b935a2ad6e7223c5121c98c106e7580713980bbf95c9d6ca5106c12847",
+      "reopened": true,
+      "door_channels": [
+        {
+          "channel": "washer",
+          "node": "DoorHingeWasher",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        },
+        {
+          "channel": "dryer",
+          "node": "DoorHingeDryer",
+          "child_meshes": 13,
+          "moving_glass_and_latch": true
+        }
+      ],
+      "glb_animations": {
+        "DryerDoorOpen": [
+          "DoorHingeDryer"
+        ],
+        "WasherDoorOpen": [
+          "DoorHingeWasher"
+        ]
+      },
+      "packed_images": true,
+      "one_body_not_standalone_pair": true
+    }
+  ],
+  "appearance_approved": false,
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

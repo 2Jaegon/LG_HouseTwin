@@ -101,6 +101,7 @@ def laundry_update(pid:str,plid:str,body:LaundryUpdate,s:LocalService=S):return 
     s=s.replace("${LABEL[x.verdict]}</span></li>","${x.laundry_result?x.laundry_result.site.label:LABEL[x.verdict]}</span></li>")
     s=s.replace('.laundry-controls form[data-dirty="true"]\'', '.laundry-controls form[data-dirty="true"],.laundry-controls input[type="range"]:focus\'')
     if 'data-stacking-dirty' not in s:s=s.replace('.laundry-controls input[type="range"]:focus', '.laundry-controls[data-stacking-dirty="true"],.laundry-controls input[type="range"]:focus')
+    if '.laundry-controls [data-field-survey] > details[open]' not in s:s=s.replace('.laundry-controls form[data-dirty="true"]', '.laundry-controls form[data-dirty="true"],.laundry-controls [data-field-survey] > details[open]')
     s=s.replace("${localMode?(x.verdict==='no_fit'?", "${x.laundry_result?x.laundry_result.site.label:localMode?(x.verdict==='no_fit'?")
     if 'data-laundry-sku-label' not in s:
         s=s.replace('${esc(finishLabel(v))}</button>', '${esc(finishLabel(v))}${LAUNDRY_SKUS.has(v.sku)?`<small data-laundry-sku-label>${esc(v.sku)}</small>`:""}</button>')

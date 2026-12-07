@@ -65,7 +65,7 @@
      if (drag || drag3d) return;
      if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
 -    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
-+    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"],.laundry-controls[data-motion-busy="true"],.laundry-controls form[data-dirty="true"],.laundry-controls[data-stacking-dirty="true"],.laundry-controls input[type="range"]:focus'))return;
++    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"],.laundry-controls[data-motion-busy="true"],.laundry-controls form[data-dirty="true"],.laundry-controls [data-field-survey] > details[open],.laundry-controls[data-stacking-dirty="true"],.laundry-controls input[type="range"]:focus'))return;
      const seen = editSeq;
      const v = (await api(`/api/projects/${pid}/version`)).version;
      if (!force && v === version) return;
@@ -73,7 +73,7 @@
      if (seen !== editSeq) return; // 저장이 끝나면 다시 읽는다
      if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
 -    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
-+    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"],.laundry-controls[data-motion-busy="true"],.laundry-controls form[data-dirty="true"],.laundry-controls[data-stacking-dirty="true"],.laundry-controls input[type="range"]:focus'))return;
++    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"],.laundry-controls[data-motion-busy="true"],.laundry-controls form[data-dirty="true"],.laundry-controls [data-field-survey] > details[open],.laundry-controls[data-stacking-dirty="true"],.laundry-controls input[type="range"]:focus'))return;
      version = v;
      [project, room, zones] = got;
      if (selPl && !project.scene_state.placements.some((q) => q.placement_id === selPl)) selPl = null;
