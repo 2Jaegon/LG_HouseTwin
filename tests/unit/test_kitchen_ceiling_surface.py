@@ -50,6 +50,9 @@ def test_surface_keeps_scan_source_and_never_invents_unknown_or_legacy_boundary(
     assert got["height_m"] == 2.6 and got["origin"] == "scan" and got["confirmed"] is False
     s["placements"] = []
     assert surface(s) is None
+    assert surface({"kitchen": {"ceiling_mm": 2800}}) is None
+    del s["kitchen_assembly"]["zone_polygon_m"]
+    assert surface(s) is None
 
 
 def test_partial_unknown_wall_heights_do_not_become_a_confirmed_area_ceiling():
@@ -58,9 +61,6 @@ def test_partial_unknown_wall_heights_do_not_become_a_confirmed_area_ceiling():
     s["placements"] = [{"cab":{"run":{"id":"r"},"ceiling_finish":{"ceiling":c}}} for c in
                        [{"mm":2600,"ok":True,"origin":"measured","confirmed":True},
                         {"mm":None,"ok":False,"origin":"unknown","confirmed":False}]]
-    assert surface(s) is None
-    assert surface({"kitchen": {"ceiling_mm": 2800}}) is None
-    del s["kitchen_assembly"]["zone_polygon_m"]
     assert surface(s) is None
 
 

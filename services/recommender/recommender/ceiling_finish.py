@@ -105,3 +105,61 @@ def plan_finish(cab: dict, ceiling: dict, *, enabled: bool = True, blocked_openi
     out["ventilation"] = {"state": "unknown" if vented else "not_applicable",
                           "open_face_ratio": round(max(0, 1 - face_area / (w * gap)), 4)}
     return out
+
+
+def _triangulate(poly: list) -> list[list[int]]:
+    """유효 영역의 오목한 부분을 가로지르지 않는 ear clipping (좌표 m)."""
+    def cross(a, b, c):
+        return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+    area2 = sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(poly, poly[1:]+poly[:1]))
+    if abs(area2) < 1e-10:
+        return []
+    todo = list(range(len(poly)))
+    if area2 < 0:
+        todo.reverse()
+    triangles = []
+    while len(todo) > 3:
+        for i, b in enumerate(todo):
+            a, c = todo[i-1], todo[(i+1) % len(todo)]
+            if cross(poly[a], poly[b], poly[c]) <= 1e-10:
+                continue
+            if any(all(cross(poly[u], poly[v], poly[p]) >= -1e-10 for u, v in ((a,b),(b,c),(c,a)))
+                   for p in todo if p not in (a,b,c)):
+                continue
+            triangles.append([a,b,c])
+            todo.pop(i)
+            break
+        else:
+            return []
+    triangles.append(todo)
+    return triangles
+
+
+def surface_for_state(state: dict) -> dict | None:
+    """선택된 한 영역의 천장 면. 영역·높이가 없으면 전집 임의 기본값으로 확장하지 않는다."""
+    asm = state.get("kitchen_assembly") or {}
+    poly = asm.get("zone_polygon_m")
+    if (not asm.get("zone_id") or not isinstance(poly, list) or len(poly) < 3
+            or any(not isinstance(p, (list, tuple)) or len(p) != 2
+                   or any(not isinstance(v, (int,float)) or not math.isfinite(v) for v in p) for p in poly)):
+        return None
+    triangles = _triangulate(poly)
+    if not triangles:
+        return None
+    mm = (state.get("kitchen") or {}).get("ceiling_mm")
+    ceiling = {"mm": mm, "origin": "reported", "confirmed": True}
+    if mm is None:
+        runs = {r.get("run_id") for r in asm.get("runs") or []}
+        ceilings = [((p.get("cab") or {}).get("ceiling_finish") or {}).get("ceiling") or {}
+                    for p in state.get("placements") or [] if ((p.get("cab") or {}).get("run") or {}).get("id") in runs]
+        if not ceilings or any(not c.get("ok") or not c.get("mm") for c in ceilings):
+            return None
+        ceiling = dict(min(ceilings, key=lambda c: c["mm"]))
+        ceiling["confirmed"] = all(c.get("confirmed") for c in ceilings)
+        if any(c.get("origin") == "scan" for c in ceilings):
+            ceiling["origin"] = "scan"
+        mm = ceiling["mm"]
+    if isinstance(mm, bool) or not isinstance(mm, (int,float)) or not math.isfinite(mm) or mm <= 0:
+        return None
+    return {"zone_id": asm["zone_id"], "polygon_m": copy.deepcopy(poly), "triangles": triangles, "height_m": mm / 1000,
+            "origin": ceiling.get("origin", "unknown"), "confirmed": bool(ceiling.get("confirmed"))}

@@ -434,6 +434,33 @@ def build(job):
                    paint("#F4F3EF") if inside else None, coll)
         if not inside:
             ceil.visible_camera = ceil.visible_glossy = ceil.visible_transmission = False
+        sf = next((b.get("extras", {}).get("ceiling_surface") for b in boxes if b["kind"] == "ceiling"), None)
+        if sf:
+            # 전체 천장에서 선택 영역만 뺀 뒤 해당 영역의 확인/스캔 높이에 같은 삼각형 면을 둔다.
+            ring = sf["polygon_m"]
+            n = len(ring)
+            vertices = [(x,-z,ceiling_h-.2) for x,z in ring] + [(x,-z,ceiling_h+.3) for x,z in ring]
+            order = list(range(n))
+            if sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(ring,ring[1:]+ring[:1])) > 0:
+                order.reverse()  # Blender xy 평면에서 위를 보는 순서
+            sides = [[a,b,b+n,a+n] for a,b in zip(order,order[1:]+order[:1])]
+            mesh = bpy.data.meshes.new("kitchen_ceiling_cut")
+            mesh.from_pydata(vertices, [], [list(reversed(order)), [i+n for i in order]]+sides)
+            mesh.update()
+            cutter = bpy.data.objects.new("kitchen_ceiling_cut",mesh)
+            coll.objects.link(cutter)
+            cutter.hide_render = True
+            cutter.display_type = "WIRE"
+            mod = ceil.modifiers.new("selected_kitchen_ceiling", "BOOLEAN")
+            mod.operation, mod.object, mod.solver = "DIFFERENCE", cutter, "EXACT"
+            local = bpy.data.meshes.new("kitchen_ceiling")
+            local.from_pydata([(x,-z,sf["height_m"]) for x,z in ring], [], sf["triangles"])
+            local.update()
+            patch = bpy.data.objects.new("kitchen_ceiling",local)
+            coll.objects.link(patch)
+            patch.data.materials.append(paint("#F6F6F3"))
+            if not inside:
+                patch.visible_camera = patch.visible_glossy = patch.visible_transmission = False
 
     return center, floor, ceiling_h, inside
 

@@ -13,6 +13,8 @@ from typing import Iterable
 
 from core.models import Room
 from core.store import atomic_write_bytes
+from recommender.ceiling_finish import surface_for_state
+from recommender.cabinet import palette
 
 from .outline import floor_outline
 
@@ -111,6 +113,13 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"]})
         boxes.extend(cover_boxes(pl))
         boxes.extend(ceiling_finish_boxes(pl))
+    surface = surface_for_state(state)
+    if surface:
+        xs, zs = zip(*surface["polygon_m"])
+        boxes.append({"name": f"kitchen_ceiling:{surface['zone_id']}", "kind": "ceiling", "skip": True,
+                      "center": [(min(xs)+max(xs))/2, surface["height_m"], (min(zs)+max(zs))/2],
+                      "size": [max(xs)-min(xs), .001, max(zs)-min(zs)], "yaw": 0, "color": "#F6F6F3",
+                      "extras": {"ceiling_surface": surface}})
     return boxes
 
 
@@ -131,6 +140,9 @@ def ceiling_finish_boxes(pl: dict) -> list[dict]:
     else:
         return []
     q = pl["yaw_rad"] - math.pi / 2
+    panels = palette()["panel"]
+    selected = (cab.get("finish") or {}).get("front")
+    color = next((p["hex"] for p in panels if p["id"] == selected), panels[0]["hex"])
     out = []
     for p in parts:
         b = p["box"]
@@ -138,7 +150,7 @@ def ceiling_finish_boxes(pl: dict) -> list[dict]:
         out.append({"name": f"ceiling:{pl.get('placement_id', pl['sku'])}:{p['name']}", "kind": "product", "part": "ceiling_finish",
                     "center": [pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z, (pl.get("base_m") or 0)+y,
                                pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
-                    "size": [(b[i+3]-b[i])/1000 for i in range(3)], "yaw": q, "color": pl.get("hex") or CABINET_HEX,
+                    "size": [(b[i+3]-b[i])/1000 for i in range(3)], "yaw": q, "color": color,
                     "extras": {"ceiling_finish": True, "placement_id": pl.get("placement_id"),
                                "ceiling": (finish or {}).get("ceiling"), "installation_verified": False}})
     return out
@@ -181,7 +193,25 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
     for _ in _FACES:
         idx += struct.pack("<6H", base, base + 1, base + 2, base, base + 2, base + 3)
         base += 4
-    bin_ = bytes(pos + nrm + idx)
+    bin_ = bytearray(pos + nrm + idx)
+    views = [{"buffer": 0, "byteOffset": 0, "byteLength": len(pos), "target": 34962},
+             {"buffer": 0, "byteOffset": len(pos), "byteLength": len(nrm), "target": 34962},
+             {"buffer": 0, "byteOffset": len(pos)+len(nrm), "byteLength": len(idx), "target": 34963}]
+    accessors = [{"bufferView": 0, "componentType": 5126, "count": 24, "type": "VEC3", "min": [-.5,-.5,-.5], "max": [.5,.5,.5]},
+                 {"bufferView": 1, "componentType": 5126, "count": 24, "type": "VEC3"},
+                 {"bufferView": 2, "componentType": 5123, "count": 36, "type": "SCALAR"}]
+
+    def add_accessor(values, vec=False):
+        bin_.extend(b"\0" * (-len(bin_) % 4))
+        payload = b"".join(struct.pack("<3f", *v) if vec else struct.pack("<I", v) for v in values)
+        views.append({"buffer": 0, "byteOffset": len(bin_), "byteLength": len(payload), "target": 34962 if vec else 34963})
+        bin_.extend(payload)
+        a = {"bufferView": len(views)-1, "componentType": 5126 if vec else 5125,
+             "count": len(values), "type": "VEC3" if vec else "SCALAR"}
+        if vec:
+            a.update(min=[min(v[i] for v in values) for i in range(3)], max=[max(v[i] for v in values) for i in range(3)])
+        accessors.append(a)
+        return len(accessors)-1
     materials, mat_index, meshes, nodes = [], {}, [], []
     for b in boxes:
         key = b["color"].upper()
@@ -193,27 +223,27 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
             if alpha < 1:
                 m["alphaMode"] = "BLEND"
             materials.append(m)
-        meshes.append({"name": b["name"], "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2,
-                                                          "material": mat_index[key]}]})
+        sf = b.get("extras", {}).get("ceiling_surface")
+        if sf:
+            vertices = [[x,sf["height_m"],z] for x,z in sf["polygon_m"]]
+            attrs = {"POSITION": add_accessor(vertices, True), "NORMAL": add_accessor([[0,-1,0]]*len(vertices), True)}
+            indices = add_accessor([i for tri in sf["triangles"] for i in tri])
+            materials[mat_index[key]]["doubleSided"] = True
+        else:
+            attrs, indices = {"POSITION": 0, "NORMAL": 1}, 2
+        meshes.append({"name": b["name"], "primitives": [{"attributes": attrs, "indices": indices, "material": mat_index[key]}]})
         nodes.append({"name": b["name"], "mesh": len(meshes) - 1, "translation": [float(c) for c in b["center"]],
                       "rotation": _quat_y(b["yaw"]), "scale": [max(float(s), 1e-4) for s in b["size"]],
                       "extras": {"kind": b["kind"], **({"category": b["category"]} if b.get("category") else {}),
                                  **{k: b[k] for k in ("outline", "outlines") if b.get(k)}, **b.get("extras", {})}})
+        if sf:
+            nodes[-1].update(translation=[0,0,0], rotation=[0,0,0,1], scale=[1,1,1])
     gltf = {
         "asset": {"version": "2.0", "generator": "lg-ax-builtin glb fallback"},
         "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
         "materials": materials,
         "buffers": [{"byteLength": len(bin_)}],
-        "bufferViews": [
-            {"buffer": 0, "byteOffset": 0, "byteLength": len(pos), "target": 34962},
-            {"buffer": 0, "byteOffset": len(pos), "byteLength": len(nrm), "target": 34962},
-            {"buffer": 0, "byteOffset": len(pos) + len(nrm), "byteLength": len(idx), "target": 34963},
-        ],
-        "accessors": [
-            {"bufferView": 0, "componentType": 5126, "count": 24, "type": "VEC3", "min": [-.5, -.5, -.5], "max": [.5, .5, .5]},
-            {"bufferView": 1, "componentType": 5126, "count": 24, "type": "VEC3"},
-            {"bufferView": 2, "componentType": 5123, "count": 36, "type": "SCALAR"},
-        ],
+        "bufferViews": views, "accessors": accessors,
     }
     js = json.dumps(gltf, separators=(",", ":")).encode()
     js += b" " * (-len(js) % 4)

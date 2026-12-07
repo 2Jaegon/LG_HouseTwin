@@ -27,6 +27,7 @@ import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { counterHoles } from "./cabinet.js";
+import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { sunLevels } from "./sunlight.js";
@@ -564,6 +565,43 @@ export function makeViewer(el, handlers = {}) {
   ceilingMesh.receiveShadow = true;
   ceilingMesh.visible = false;
   scene.add(ceilingMesh);
+  const kitchenCeiling = new THREE.Mesh(new THREE.BufferGeometry(), ceilingMesh.material);
+  kitchenCeiling.receiveShadow = true;
+  kitchenCeiling.visible = false;
+  scene.add(kitchenCeiling);
+  let kitchenCeilingSurface = null;
+  const refreshCeilings = () => {
+    const c = shell?.userData.ceiling;
+    if (!c) return;
+    const rings = ceilingRings(c, kitchenCeilingSurface);
+    ceilingMesh.geometry.dispose();
+    ceilingMesh.geometry = ceilingGeometry(THREE, rings.outer, rings.holes);
+    ceilingMesh.rotation.set(0,0,0);
+    ceilingMesh.scale.set(1,1,1);
+    ceilingMesh.position.set(0,c.y,0);
+    ceilingMesh.material.side = THREE.DoubleSide;
+    kitchenCeiling.geometry.dispose();
+    kitchenCeiling.geometry = kitchenCeilingSurface ? ceilingGeometry(THREE,kitchenCeilingSurface.polygon_m) : new THREE.BufferGeometry();
+    kitchenCeiling.position.y = kitchenCeilingSurface?.height_m || 0;
+    kitchenCeiling.visible = !!walk && !!kitchenCeilingSurface;
+    // shadowShell의 전집 천장도 같은 구멍을 둔다. 영역 밖 벽과 천장 높이는 그대로다.
+    const roof = shell.children.find(o=>o.isMesh && (o.userData.ceilingRoof || Math.abs(o.position.y-c.y-.03)<.005));
+    if (roof) {
+      roof.geometry.dispose();
+      roof.geometry = ceilingGeometry(THREE,rings.outer,rings.holes);
+      roof.position.set(0,c.y,0); roof.userData.ceilingRoof = true;
+      roof.material.side = THREE.DoubleSide;
+      const old = shell.children.find(o=>o.userData.kitchenCeilingRoof);
+      if (old) { shell.remove(old); old.geometry.dispose(); }
+      if (kitchenCeilingSurface) {
+        const patch = new THREE.Mesh(ceilingGeometry(THREE,kitchenCeilingSurface.polygon_m),roof.material);
+        patch.position.y = kitchenCeilingSurface.height_m;
+        patch.castShadow = true; patch.raycast = ()=>{};
+        patch.userData.kitchenCeilingRoof = true;
+        shell.add(patch);
+      }
+    }
+  };
   const solidWalls = () => {
     for (const w of walls) {
       setFade(w, 1);
@@ -689,6 +727,7 @@ export function makeViewer(el, handlers = {}) {
     shell = shadowShell(model, spots.filter((s) => !s.door));
     shell.visible = !!realSun;
     model.add(shell);
+    refreshCeilings();
     renderer.shadowMap.needsUpdate = true;
   };
   const roomC = new THREE.Vector3();
@@ -1551,7 +1590,7 @@ export function makeViewer(el, handlers = {}) {
             o.material.envMapIntensity = 0.25; // 방은 반사를 약하게: 해 그림자가 보이게
           }
           if (o.isMesh && (kind === "wall" || kind === "door" || kind === "window")) walls.push(o);
-          if (kind === "product") o.visible = false; // 제품은 화면에서 직접 그린다
+          if (kind === "product" || kind === "ceiling") o.visible = false; // 제품·영역 천장은 화면에서 직접 그린다
         });
         shell = null;
         openWalls(last.list, true); // 창 자리 벽을 뚫고 그림자용 벽을 만든다 (dressRoom이 창 두께를 바꾸기 전에)
@@ -1602,6 +1641,8 @@ export function makeViewer(el, handlers = {}) {
     /** 빌트인 설계안(kitchen_assembly)의 연속 상판·걸레받이를 그린다. 장마다 따로 있던 상판·걸레받이는 cabinet.js가 숨긴다.
      *  마감 색은 그 구간 첫 장의 상판·몸통 마감을 따른다. asm이 없으면 지운다. */
     setAssembly(asm, list = []) {
+      kitchenCeilingSurface = ceilingSurface(asm,list);
+      refreshCeilings();
       const runs = asm?.runs || [];
       const byId = new Map(list.map((p) => [p.placement_id, p]));
       const items = [];
@@ -2312,7 +2353,7 @@ export function makeViewer(el, handlers = {}) {
         if (grid) grid.visible = false;
         solidWalls();
         const c = shell?.userData.ceiling;
-        if (c) { ceilingMesh.scale.set(c.w, c.d, 1); ceilingMesh.position.set(c.x, c.y, c.z); ceilingMesh.visible = true; }
+        if (c) { refreshCeilings(); ceilingMesh.visible = true; kitchenCeiling.visible = !!kitchenCeilingSurface; }
         const s = spawnPoint(world);
         // 가장 멀리 트인 쪽을 보고 선다
         let bestYaw = 0, best = -1;
@@ -2344,6 +2385,7 @@ export function makeViewer(el, handlers = {}) {
         if (plc.isLocked) plc.unlock();
         walkHud.hidden = cross.hidden = true;
         ceilingMesh.visible = false;
+        kitchenCeiling.visible = false;
         cam.fov = sv.fov;
         cam.updateProjectionMatrix();
         cam.position.copy(sv.pos);
