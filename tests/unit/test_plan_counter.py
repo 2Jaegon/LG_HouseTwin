@@ -122,3 +122,41 @@ def test_island_wall_is_waist_high_in_3d():
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True))
     low = [w for w in room.walls if w.scanned.height_m < 2]
     assert len(low) == 1 and abs(low[0].scanned.height_m - COUNTER_H_M) < 1e-9 and 0.8 <= COUNTER_H_M <= 0.95
+
+
+def _kitchen_with_symbols():
+    """_kitchen 상판에 집도면처럼 가스레인지(테두리 안에 화구 동그라미 둘)와 개수대(흰 네모)를 그린다"""
+    img = _kitchen()
+    d = ImageDraw.Draw(img)
+    d.rectangle([182, 62, 196, 198], fill=COUNTER)          # _kitchen의 흰 칸을 지운다
+    d.rectangle([184, 80, 194, 104], fill="white", outline=EDGE)
+    d.ellipse([185, 82, 193, 90], outline=EDGE)
+    d.ellipse([186, 84, 192, 88], fill=EDGE)
+    d.ellipse([185, 94, 193, 102], outline=EDGE)
+    d.ellipse([186, 96, 192, 100], fill=EDGE)
+    d.line([184, 92, 194, 92], fill=EDGE)
+    d.rectangle([184, 150, 194, 162], fill="white")
+    for x in (185, 188, 191):                                # 개수대 옆 물받이 줄
+        d.line([x, 168, x, 176], fill=EDGE)
+    return img
+
+
+def test_cooktop_and_sink_drawn_on_the_counter_are_found():
+    """지예(2026-12-07): 도면만 올린 집 주방에 싱크대·쿡탑이 없다. 상판 안의 흰 네모는 개수대, 화구 동그라미가 든 칸은 가스레인지다.
+    물받이 줄처럼 가는 선과 상판 뒤 벽은 기호가 아니다"""
+    from worker.plan_symbols import counter_parts
+
+    img = _kitchen_with_symbols()
+    parts = counter_parts(img, find_counters(img, find_walls(img), MMPX), MMPX)
+    assert sorted(p.kind for p in parts) == ["sink", "stove"]
+    stove, sink = (next(p for p in parts if p.kind == k) for k in ("stove", "sink"))
+    assert 183 <= stove.x0 <= 185 and 194 <= stove.x1 <= 196 and 79 <= stove.y0 <= 81 and 104 <= stove.y1 <= 106
+    assert 183 <= sink.x0 <= 185 and 194 <= sink.x1 <= 196 and 149 <= sink.y0 <= 151 and 162 <= sink.y1 <= 164
+
+
+def test_plain_counter_has_no_symbols():
+    from worker.plan_symbols import counter_parts
+
+    img = _kitchen()
+    ImageDraw.Draw(img).rectangle([182, 62, 196, 198], fill=COUNTER)
+    assert counter_parts(img, find_counters(img, find_walls(img), MMPX), MMPX) == []
