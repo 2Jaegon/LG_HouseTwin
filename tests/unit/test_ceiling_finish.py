@@ -194,6 +194,7 @@ def test_canonical_geometry_agrees_between_web_worker_glb_and_keeps_body_size(tm
         parts = [b for b in boxes if b.get("part") == "ceiling_finish"]
         assert len(parts) == len(js)
         for local, world in zip(js, parts):
+            assert world["color"] == "#F3EFE7"  # 웹 front 마감 팔레트와 같은 색
             b, q = local["box"], yaw - math.pi / 2
             x, y, z = [(b[i] + b[i + 3]) / 2000 for i in range(3)]
             assert world["center"] == pytest.approx([2 + math.cos(q)*x - math.sin(q)*z, 1.6+y,
