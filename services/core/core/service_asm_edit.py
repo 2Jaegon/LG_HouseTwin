@@ -111,6 +111,9 @@ class AsmEditMixin:
             return [x for x in project["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
         owned = owned_in(after)
         issues = [i for i in out.get("run",{}).get("issues",[]) if i.get("level") == "no"]
+        issues += [{"code":"cabinet_fit","level":"no","id":f.get("id"),"rule_id":f.get("rule_id"),
+                    "label":f"{f['label']}: {f['summary']}"}
+                   for f in out.get("run",{}).get("fit",[]) if f.get("verdict") == "no_fit"]
         if selected:
             from .kitchen_area import foot_inside
             if any(not foot_inside(x,[selected["polygon_m"]],required_front_m=(.6 if (x.get("base_m") or 0)<1.4 and not x.get("in_cab") else 0))
