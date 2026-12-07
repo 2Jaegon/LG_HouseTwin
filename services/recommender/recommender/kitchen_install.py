@@ -22,6 +22,7 @@ SITE_LABELS = {
     "hood_compatibility": "모델별 인덕션·후드 호환성", "hood_cover": "후드 포집 범위",
     "hood_height": "인덕션 유리 윗면~후드 밑면", "ceiling_height": "천장 높이와 확인 출처",
     "hood_space": "후드 본체·덕트 커버 설치 공간", "utility_official_rules": "모델별 공식 설비 연결 조건",
+    "hood_context": "벽부형 후드의 독립 설치 확인",
 }
 CONFIRMED = {"measured", "reported"}
 
@@ -91,7 +92,12 @@ def _utility_checks(placement, review):
 
 
 def _hood_checks(placement, site, rules, ceiling):
-    out = [_site(key, site, placement) for key in (
+    out = []
+    if not placement.get("island") and site.get("hood_mount") == "ceiling":
+        # 천장 후드 불가로 검토하는 벽 대안이다. 다른 장착면의 답을 통과/실패 근거로 옮기지 않는다.
+        out.append(_check("hood_context", "check", "천장형 후드의 확인값과 별도로 벽부형 후드 설치 조건을 확인해야 해요", placement))
+        site = {}
+    out += [_site(key, site, placement) for key in (
         "hood_support", "beam_clearance", "exhaust_route", "exhaust_exit", "hood_power", "compatibility")]
     model = site.get("hood_model")
     verified = ci.valid_hood_rules(rules) and rules["model"] == model
@@ -141,7 +147,9 @@ def _hood_checks(placement, site, rules, ceiling):
         if _number(glass):
             available = height * 1000 - glass * 1000 - gap
             size = rules["size_mm"]
-            space = "pass" if size["height_min"] <= available <= size["height_max"] else "blocked"
+            # 벽부형 후드는 덕트가 벽으로 나갈 수 있다. 천장까지 덕트 커버를 늘리는 것으로 가정하지 않는다.
+            fits = available >= size["height_min"] and (site.get("hood_mount") == "wall" or available <= size["height_max"])
+            space = "pass" if fits else "blocked"
     out.append(_check("hood_space", space, "후드 본체·덕트 커버의 실제 설치 공간과 천장 간섭을 확인해요", placement))
     return out
 
@@ -157,7 +165,10 @@ def review(placements: list[dict], site: dict, *, cooktop_reviews: dict | None =
         if category == "cooktop":
             checks += _cooktop_checks(placement, (cooktop_reviews or {}).get(pid))
             checks.append(_site("cooktop_power", site, placement))
-            if placement.get("island"):
+            official_need = (ci.rules_for(placement.get("sku")) or {}).get("hood_required")
+            official_required = (isinstance(official_need, dict) and official_need.get("value") is True
+                                 and official_need.get("status") == "공식" and bool(official_need.get("source")))
+            if placement.get("island") or (placement.get("install") or {}).get("hood_need") == "required" or official_required:
                 checks += _hood_checks(placement, site, hood_rules, ceiling)
         elif category == "sink":
             checks += [_site(key, site, placement) for key in ("sink_supply", "sink_drain")]
