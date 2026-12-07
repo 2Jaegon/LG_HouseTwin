@@ -269,6 +269,22 @@ def test_plan_fixture_overlapped_by_a_scan_object_of_the_same_kind_gives_way_to_
     assert [o.object_id for o in objects] == ["ffx2", "ffx3"]
 
 
+def test_plan_kitchen_run_inside_the_scanned_floor_is_left_to_the_scan():
+    """도면 주방 줄(하부장·쿡탑·개수대)은 스캔이 본 곳(스캔 바닥 안)이면 놓지 않는다. 스캔한 주방은 섬 식탁으로 옮긴 쿡탑처럼
+    도면과 자리가 달라 겹치지 않아도 스캔 것이 맞다. 스캔이 안 본 곳의 주방 줄은 그대로 놓는다"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import plan_structure
+
+    scan, plan, _ = _plan_objects_case()
+    obj = lambda oid, cat, x, y: RoomObject(object_id=oid, category=cat, bbox_m=BBox(w=0.8, h=0.9, d=0.6), position=(x, 0.45, y), yaw_rad=0.0)
+    plan_objs = [obj("kc1a", "storage", 0.5, 0.4), obj("kt1a", "stove", 0.5, 0.4), obj("ks1a", "sink", 1.3, 0.4),
+                 obj("kc2a", "storage", 3.5, 0.4)]
+    island_stove = obj("o1", "stove", 1.0, 2.0)
+    *_, objects = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
+                                 plan_objects=plan_objs, scan_floors=[[(0, 0), (2, 0), (2, 3), (0, 3)]], scan_objects=[island_stove])
+    assert [o.object_id for o in objects] == ["fkc2a"]
+
+
 def test_wide_scan_opening_replaces_narrower_plan_door_on_same_wall():
     """도면에는 0.9m 방문이지만 실제 스캔 벽에는 2.4m 트인 통로(아치·가벽 철거 구간)가 뚫려 있으면 막지 않고 2.4m 트인 곳으로 둔다"""
     from core.models import Opening, ScannedDims, Wall
