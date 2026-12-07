@@ -102,6 +102,19 @@ def test_reviewed_zone_keeps_the_whole_visual_polygon_inside_even_if_measured_de
     assert any("모델" in note and "영역" in note for note in result.notes)
 
 
+@pytest.mark.parametrize("angle",[0,.17,.777,1.2,2.6])
+def test_rotated_review_zone_does_not_mistake_dto_rounding_for_boundary_escape(review,product,room,service,angle):
+    def rotate(q):
+        return (2+q[0]*math.cos(angle)-q[1]*math.sin(angle),2+q[0]*math.sin(angle)+q[1]*math.cos(angle))
+    turned=room.model_copy(update={"floor":[rotate(q) for q in room.floor],
+        "walls":[w.model_copy(update={"start":rotate(w.start),"end":rotate(w.end)}) for w in room.walls]})
+    z=zone(.3)
+    z=z.model_copy(update={"polygon_m":[rotate(q) for q in z.polygon_m]})
+    result=service._model_fit(turned,z,product)
+    assert result.verdict==Verdict.CONDITIONAL and result.placement
+    assert result.placement["size_m"]==[.24,.997,.24]
+
+
 def test_free_pose_includes_own_front_and_retains_nominal_pose_and_size(review, product, room, service):
     obstacle=RoomObject(object_id="obstacle",category="cabinet",bbox_m=BBox(w=.24,h=.997,d=.24),position=(1.25,.4985,1),yaw_rad=0)
     blocked=room.model_copy(update={"objects":[obstacle]})
