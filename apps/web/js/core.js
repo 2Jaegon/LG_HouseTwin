@@ -87,7 +87,7 @@ export async function api(path, opt = {}) {
   if (!r.ok) {
     // 까닭 없는 서버 오류(프록시의 502 등)는 HTTP/2에서 statusText도 비어 있다: 빈 알림 대신 안내와 코드
     // 형식 검사 오류(422)는 목록이라 사람이 못 읽고, 넣은 값(비밀번호 포함)까지 들어 있다: 그대로 보이지 않는다
-    const why = typeof data.detail === "string" ? data.detail : data.detail && "입력한 값을 다시 확인해 주세요";
+    const why = typeof data.detail === "string" ? data.detail : r.status === 422 && data.detail && "입력한 값을 다시 확인해 주세요";
     const err = new Error(why || (r.status >= 500 ? `${NO_SERVER} (오류 ${r.status})` : r.statusText));
     err.status = r.status;
     throw err;
