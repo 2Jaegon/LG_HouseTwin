@@ -43,20 +43,29 @@ class ReferenceMixin:
                      and p.product_dims_mm.w and p.product_dims_mm.h and p.product_dims_mm.d), key=lambda p: p.sku)
         return {"sku": ps[0].sku, "recommended": True} if ps else None
 
-    def assembly_reference(self, pid: str, ref_id: str | None = None, analysis: dict | None = None, commit: bool = False) -> dict:
+    def assembly_reference(self, pid: str, ref_id: str | None = None, analysis: dict | None = None, commit: bool = False,
+                           zone_id=None,conditions_revision=None) -> dict:
         ref = self._ref(ref_id, analysis)
         room, p0 = self.get_room(pid), self.get_project(pid)
+        zones=[z for z in self.list_zones(pid) if z.get("purpose")=="kitchen"]
+        if not zone_id and len(zones)>1:
+            return {"ok":False,"requires_zone_selection":True,"issues":["설계할 주방 영역 한 개를 먼저 선택해 주세요"]}
+        selected=self._selected_kitchen_zone(p0,zone_id)
+        zone_id=selected["zone_id"] if selected else None
         apps = self._asm_default_apps()
         oven = self._ref_oven() if ({"oven", "microwave"} & set(ref.tallUnitPreferences.contents)) else None
         if oven:
             apps["oven"] = oven
-        cands, why, specs = self._all_candidates(room, p0, apps)
+        revision=self._planning_revision(room,p0,zone_id,[s for _,s in self._app_skus(apps)])
+        if conditions_revision and conditions_revision!=revision:
+            return {"ok":False,"issues":[{"code":"planning_stale","level":"no","label":"영역·가구·설비 조건이 바뀌었어요. 레퍼런스 미리보기를 다시 생성해 주세요"}]}
+        cands, why, specs = self._all_candidates(room, p0, apps,zone_id=zone_id)
         valid = [c for c in cands if not c["blocking"]]
         oven_dropped = False
         if oven and not valid:  # 오븐장까지 넣으면 어디에도 안 들어가는 집: 오븐장을 빼고 다시 (까닭을 적는다)
             apps.pop("oven", None)
             oven, oven_dropped = None, True
-            cands, why, specs = self._all_candidates(room, p0, apps)
+            cands, why, specs = self._all_candidates(room, p0, apps,zone_id=zone_id)
             valid = [c for c in cands if not c["blocking"]]
         chosen, fit = style_ref.match(ref, valid)
         summary = self._cands_out(cands, why, specs, apps, [])
@@ -77,12 +86,17 @@ class ReferenceMixin:
             return {"ok": False, "reference": ref.model_dump(), "issues": [x.get("label", x) if isinstance(x, dict) else x for x in (res.get("issues") or res.get("blocking") or [])]}
         if fin:
             self._asm_set_finish(q, {k: v["id"] for k, v in fin.items()})
+        self._rejudge_all(room,q)
+        install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
+        if install["status"]=="blocked":
+            return {"ok":False,"issues":install["blocked_reasons"]}
         asm = q["scene_state"]["kitchen_assembly"]
         asm["reference"] = {"id": ref.referenceId, "title": ref.title, "fit": fit, "report": report,
                             "source": ref.analyzed_by.get("source"), "photo_checked": bool(ref.analyzed_by.get("photo_checked"))}
         out = {"ok": True, "reference": {"id": ref.referenceId, "title": ref.title}, "layout": chosen["layout"],
                "layout_ko": style_ref.LAYOUT_KO[chosen["layout"]], "fit": fit, "report": report, "spec": spec, "apps": apps,
-               "finish": {k: v["id"] for k, v in fin.items()}, "score": chosen["score"]}
+               "finish": {k: v["id"] for k, v in fin.items()}, "score": chosen["score"],"assessment":chosen.get("assessment"),
+               "conditions_revision":revision,"zone_id":zone_id}
         if not commit:
             return {**out, "preview": True, "scene_state": q["scene_state"]}
         self._renumber(q)

@@ -83,6 +83,8 @@ def build(service, room, project, spec, apps, wall_plan):
         # 호스트의 폭·깊이는 공식 치수. 가변 수납장만 계산한 폭에 맞춘다.
         if not sku:
             cfg=service._cab_cfg({**cfg,"outer_mm":{**cfg["outer_mm"],"w":m["w"]}})
+        elif m.get("h") is not None:
+            cfg=service._cab_cfg({**cfg,"outer_mm":{**cfg["outer_mm"],"h":m["h"]}})
         cfg["parts"]["island"]=True
         cfg.pop("ceiling_finish",None)
         cfg.pop("top_fill_mm",None)

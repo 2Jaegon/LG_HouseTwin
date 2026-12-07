@@ -184,7 +184,16 @@ def match(ref: ReferenceAnalysis, cands: list[dict]) -> tuple[dict | None, float
         if c["spec"].get("dropped"):
             s -= 0.2
         return s
-    best = max(cands, key=lambda c: (fit(c), c["score"]["total"] or 0, c["id"]))
+    if any(c.get("assessment") for c in cands):
+        cands=[c for c in cands if (c.get("assessment") or {}).get("installation",{}).get("status")!="blocked"]
+        if not cands:
+            return None,0.
+        def priority(c):
+            rank=tuple((c.get("assessment") or {}).get("rank_key") or [1,9999,9999,9999,9999,0])
+            return (*rank[:-1],-fit(c),rank[-1],c["id"])
+        best=min(cands,key=priority)
+    else:
+        best = max(cands, key=lambda c: (fit(c), c["score"]["total"] or 0, c["id"]))
     return best, round(max(0.0, min(1.0, fit(best))), 2)
 
 

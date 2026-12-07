@@ -320,15 +320,24 @@ class LayoutMixin:
                                "'가구 치우기'로 스캔 가구를 숨기거나 놓아 둔 것을 옮기면 다시 만들어요")
         return out
 
-    def _all_candidates(self, room, p0: dict, apps: dict) -> tuple[list[dict], dict, list[dict]]:
+    def _all_candidates(self, room, p0: dict, apps: dict, zone_id=None) -> tuple[list[dict], dict, list[dict]]:
         """이 집에서 되는 후보 전부 (점수 포함)와, 안 되는 레이아웃의 까닭. 지금 설계안은 바뀔 것이니 빼고 본다."""
         p0 = copy.deepcopy(p0)
-        self._asm_clear(p0)
-        specs = self._layout_specs(room, p0)
+        selected=self._selected_kitchen_zone(p0,zone_id)
+        if selected:
+            walls,_=self._kitchen_walls(room,p0,None,selected["zone_id"])
+            specs=self._plan_specs(room,p0,"kitchen",None,apps,walls)
+            specs=self._functional_specs(room,p0,specs,walls,apps,["storage","sink","cooktop","mixed"],0)
+            revision=self._planning_revision(room,p0,selected["zone_id"],[s for _,s in self._app_skus(apps)])
+            for spec in specs:
+                spec.update(zone_id=selected["zone_id"],area=[selected["polygon_m"]],requested_skus=[s for _,s in self._app_skus(apps)],conditions_revision=revision)
+        else:
+            self._asm_clear(p0)
+            specs = self._layout_specs(room, p0)
         cands, why = [], {}
         for spec in specs:
             res, q = self._try_spec(room, p0, spec, apps)
-            if not res["ok"] and any(i["code"] == "no_room" for i in res["issues"]) and any("dishwasher" in w["roles"] for w in spec["walls"]):
+            if not selected and not res["ok"] and any(i["code"] == "no_room" for i in res["issues"]) and any("dishwasher" in w["roles"] for w in spec["walls"]):
                 # 좁은 벽: 식기세척기를 빼면 들어가는지 (뺀 것은 카드에 까닭과 같이 보여 준다). 싱크·냉장고·조리기기는 빼지 않는다
                 spec = {**copy.deepcopy(spec), "dropped": ["dishwasher"]}
                 for w in spec["walls"]:

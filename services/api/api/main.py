@@ -1269,6 +1269,8 @@ class RefApplyIn(BaseModel):
     model_config = {"extra": "forbid"}
     reference_id: Optional[str] = Field(None, max_length=40)
     analysis: Optional[dict] = None
+    zone_id: Optional[str] = Field(None,max_length=40)
+    conditions_revision: Optional[str] = Field(None,max_length=64)
 
 
 @app.get("/api/references")
@@ -1287,12 +1289,12 @@ async def analyze_reference(file: UploadFile = File(...), s: Service = S):
 
 @app.post("/api/projects/{pid}/assembly/reference/preview")
 def preview_reference(pid: str, body: RefApplyIn, s: Service = S):
-    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False)
+    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=False,zone_id=body.zone_id)
 
 
 @app.post("/api/projects/{pid}/assembly/reference")
 def apply_reference(pid: str, body: RefApplyIn, s: Service = S):
-    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True)
+    return s.assembly_reference(pid, body.reference_id, body.analysis, commit=True,zone_id=body.zone_id,conditions_revision=body.conditions_revision)
 
 
 @app.post("/api/projects/{pid}/assembly/module/preview")
