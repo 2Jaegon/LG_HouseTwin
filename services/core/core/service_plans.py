@@ -292,7 +292,7 @@ class PlanMixin:
             for side in ("l","r"):
                 out.append({"layout":"peninsula","scope":"kitchen","island_function":"storage","island_seating":seating,
                             "peninsula":{"side":side,"len":1500},"walls":[{"wall_id":wid,"roles":self._roles(apps,True),
-                                "tall_side":"r" if side=="l" else "l","reserve":{side:600}}]})
+                                "tall_side":"r" if side=="l" else "l","reserve":{side:1600}}]})
         return out
 
     def _plan_partial(self, room, p0: dict, spec: dict, apps: dict, err: str | None, try_plan=None) -> list[tuple[dict, dict, list[dict]]]:
@@ -405,6 +405,9 @@ class PlanMixin:
         top = max((c["_m"]["storage_l"] for c in full + partial + work + cleared), default=0)
         for c in full + partial + work + cleared:
             c["score"] = score(c["_m"], {"storage_l": top})
+            if c.get("assessment"):
+                c["score"]["total"]=None
+                c["score"]["ranking"]="installation_movement_aesthetics"
         if not_placed:
             full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
         chosen = self._plan_pick(full)
@@ -516,7 +519,9 @@ class PlanMixin:
         res = c["_res"]
         checks = sorted({i["label"] for r in res["reports"] for i in r["issues"] if i["level"] == "check"}
                         | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
-        return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": LAYOUT_KO[c["layout"]],
+        function=(c["spec"].get("island_function"))
+        name=LAYOUT_KO[c["layout"]]+(" · "+{"storage":"작업·수납형","sink":"싱크·식기세척기형","cooktop":"인덕션형","mixed":"싱크·인덕션 복합형"}[function] if function else "")
+        return {"id": c["id"], "type": c.get("type"), "type_ko": c.get("type_ko"), "layout": c["layout"], "layout_ko": name,
                 "spec": c["spec"], "apps": c["apps"], "score": c["score"], "checks": checks, "island": c["island"],
                 "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"], "clears": c.get("clears", []),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),

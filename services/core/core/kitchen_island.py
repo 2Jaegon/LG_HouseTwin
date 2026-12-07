@@ -24,8 +24,11 @@ def build(service, room, project, spec, apps, wall_plan):
     existing=project["scene_state"]["placements"]
     hidden=set(project["scene_state"].get("hidden_objects") or [])
     obstacles=[foot(x) for x in existing if (x.get("base_m") or 0)<1.4 and x.get("size_m") and not x.get("in_cab")]
-    obstacles += [rect((o.position[0],o.position[2]),o.yaw_rad,o.bbox_m.w,o.bbox_m.d)
-                  for o in room.objects if o.object_id not in hidden]
+    detached_obstacles=[foot(x) for x in existing if (x.get("base_m") or 0)<1.4 and x.get("size_m") and not x.get("in_cab")
+                        and not (x.get("wall_id")==wid and x.get("cab"))]
+    scans=[rect((o.position[0],o.position[2]),o.yaw_rad,o.bbox_m.w,o.bbox_m.d) for o in room.objects if o.object_id not in hidden]
+    obstacles+=scans
+    detached_obstacles+=scans
     # 문짝이 열리는 위치도 통로 예약 공간에서 제외한다.
     for o in room.openings:
         if o.type not in ("door","opening") or not o.wall_id:
@@ -33,6 +36,7 @@ def build(service, room, project, spec, apps, wall_plan):
         ofr=frame(service._wall_info(room,o.wall_id,project))
         c=from_s(ofr,(o.offset_m+o.width_m/2)*1000,min(o.width_m,.9)*500)
         obstacles.append(foot({"center_xz":c,"yaw_rad":ofr["yaw"],"size_m":[o.width_m,2,min(o.width_m,.9)]}))
+        detached_obstacles.append(obstacles[-1])
     cts=plan["finishes"]["countertops"]
     center=(max(cts,key=lambda c:c["s1"]-c["s0"])["s0"]+max(cts,key=lambda c:c["s1"]-c["s0"])["s1"])/2 if cts else fr["L"]*500
     maxwall=max((x["size_m"][2]*1000 for x in existing if x.get("wall_id")==wid and x.get("cab")),default=625)
@@ -41,7 +45,7 @@ def build(service, room, project, spec, apps, wall_plan):
     if pen:
         side=pen["side"]
         yaw=fr["yaw"]+(-math.pi/2 if side=="l" else math.pi/2)
-        s=depth/2 if side=="l" else fr["L"]*1000-depth/2
+        s=1000+depth/2 if side=="l" else fr["L"]*1000-depth/2-1000
         candidates=[(from_s(fr,s,50+width/2),yaw)]
     else:
         # 같은 면적도 종횡비·실제 벽·오목부에 따라 가능한 위치가 달라진다.
@@ -61,7 +65,9 @@ def build(service, room, project, spec, apps, wall_plan):
                        "size_m":[(width+1000)/1000,.91,(depth+2000)/1000]}
         if areas and not foot_inside(clearance,areas):
             continue
-        if any(overlaps(foot(clearance),poly) for poly in obstacles):
+        if pen and any(overlaps(foot(body),poly) for poly in obstacles):
+            continue
+        if any(overlaps(foot(clearance),poly) for poly in (detached_obstacles if pen else obstacles)):
             continue
         chosen=body
         break

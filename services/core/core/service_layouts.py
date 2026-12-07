@@ -302,6 +302,13 @@ class LayoutMixin:
         """이 집에 맞는 기본 조합(최대 4개). 하우니·LLM 없이 규칙으로. 저장하지 않는다."""
         room, p0 = self.get_room(pid), self.get_project(pid)
         apps = apps or self._asm_default_apps()
+        kitchen_zones=[z for z in self.list_zones(pid) if z.get("purpose")=="kitchen"]
+        if kitchen_zones:
+            if len(kitchen_zones)>1:
+                return {"candidates":[],"tried":0,"valid":0,"valid_layouts":[],"excluded":[],"requires_zone_selection":True,
+                        "note":"여러 주방 영역 중 설계할 한 영역을 먼저 선택해 주세요"}
+            out=self.assembly_plans(pid,"kitchen",None,[s for _,s in self._app_skus(apps)],zone_id=kitchen_zones[0]["zone_id"])
+            return {**out,"candidates":out["candidates"][:4],"valid":len(out["candidates"]),"valid_layouts":sorted({x["layout"] for x in out["candidates"]})}
         cands, why, specs = self._all_candidates(room, p0, apps)
         out = self._cands_out(cands, why, specs, apps, pick(cands))
         if not out["candidates"]:  # 안 되는 까닭이 벽 앞 물건이면 그렇게 알려 준다 (실제 집에서 0개일 때 다음에 할 일)
@@ -330,11 +337,13 @@ class LayoutMixin:
             if not res["ok"]:
                 why.setdefault(spec["layout"], (res.get("issues") or [{}])[0].get("label"))
                 continue
+            res["assessment"]=self._candidate_assessment(room,q,spec,res)
+            res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]
             sid = hashlib.sha1(json.dumps(spec, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
             cands.append({"id": f"cand_{sid}", "spec": spec, "layout": spec["layout"], "walls": spec["walls"], "island": res["island"],
                           "pantry": bool(spec.get("pantry")),
                           "blocking": res["blocking"], "modules": sum(len(pl["modules"]) for _, pl in res["plans"]),
-                          "_m": self._metrics(room, q, res), "_res": res})
+                          "_m": self._metrics(room, q, res), "_res": res,"assessment":res["assessment"]})
         for c in cands:  # 막힌 후보도 제외 까닭으로 남긴다
             if c["blocking"]:
                 why.setdefault(c["layout"], c["blocking"][0])
@@ -343,6 +352,8 @@ class LayoutMixin:
         top = max((c["_m"]["storage_l"] for c in cands), default=0)
         for c in cands:
             c["score"] = score(c["_m"], {"storage_l": top})
+            c["score"]["total"]=None
+            c["score"]["ranking"]="installation_movement_aesthetics"
         return cands, why, specs
 
     def _cands_out(self, cands: list[dict], why: dict, specs: list[dict], apps: dict, chosen: list[dict]) -> dict:
@@ -353,6 +364,7 @@ class LayoutMixin:
                             | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
             out.append({"id": c["id"], "type": c["type"], "type_ko": c["type_ko"], "layout": c["layout"], "layout_ko": LAYOUT_KO[c["layout"]],
                         "spec": c["spec"], "score": c["score"], "checks": checks, "island": c["island"],
+                        "assessment":c.get("assessment"),
                         # 뺀 가전은 목록·금액에서도 뺀다 (카드에 없는 가전 값을 더하지 않게)
                         "apps": {**apps, **{k: None for k in c["spec"].get("dropped", [])}},
                         "notes": (["벽이 짧아 식기세척기 자리는 뺐어요"] if c["spec"].get("dropped") else [])

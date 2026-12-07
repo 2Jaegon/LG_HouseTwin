@@ -44,9 +44,11 @@ def test_candidates_without_ai_are_distinct_and_valid(c, pid, cands):
     assert len({signature(x["spec"]) for x in got}) == len(got)  # 같은 구조 중복 없음
     for x in got:
         assert x["score"]["parts"]["keep"] is None  # 설비를 모르면 구조 유지 점수 없음
-        assert x["score"]["total"] is not None and 0 <= x["score"]["total"] <= 100
+        assert x["score"]["total"] is None
+        assert x["assessment"]["installation"]["status"] in ("pass","check")
         assert x["type_ko"] and x["layout_ko"]
-    assert {x["type"] for x in got} <= {"balanced", "storage", "counter", "open"}
+    assert {x["type"] for x in got} == {"priority"}
+    assert [x["assessment"]["rank_key"] for x in got] == sorted(x["assessment"]["rank_key"] for x in got)
     again = c.post(f"/api/projects/{pid}/assembly/candidates", json={}).json()
     assert [x["id"] for x in again["candidates"]] == [x["id"] for x in got]  # 같은 집이면 같은 결과
 
