@@ -156,10 +156,10 @@ export function wireEditor(root, ed, room, { changed } = {}) {
   const svg = root.querySelector("[data-ka-svg]"), g = root.querySelector("[data-ka-g]");
   if (!svg || !g) return;
   const box = roomBox(room);
-  const show = () => {
+  const show = (typing = false) => {
     g.innerHTML = ed.polygon ? polygonSvg(ed,box) : rectSvg(ed.rect, box);
-    root.querySelectorAll("[data-ka-dim]").forEach((i) => { if (i !== document.activeElement) i.value = dimMm(ed.rect, box, i.dataset.kaDim); });
-    root.querySelectorAll("[data-ka-point]").forEach(i=>{if(i !== document.activeElement){const [n,a]=i.dataset.kaPoint.split(",").map(Number);i.value=Math.round(ed.polygon[n][a]*1000);}});
+    root.querySelectorAll("[data-ka-dim]").forEach((i) => { if (!typing || i !== document.activeElement) i.value = dimMm(ed.rect, box, i.dataset.kaDim); });
+    root.querySelectorAll("[data-ka-point]").forEach(i=>{if(!typing || i !== document.activeElement){const [n,a]=i.dataset.kaPoint.split(",").map(Number);i.value=Math.round(ed.polygon[n][a]*1000);}});
     changed?.();
   };
   const at = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x / U, p.y / U]; };
@@ -206,14 +206,14 @@ export function wireEditor(root, ed, room, { changed } = {}) {
       if (!next) { if (commit) i.value = dimMm(ed.rect, box, i.dataset.kaDim); return; }
       ed.rect = next; ed.error = null;
       if (commit) i.value = dimMm(ed.rect, box, i.dataset.kaDim);
-      show();
+      show(!commit);
     };
     i.addEventListener("input", () => update(false));
     i.addEventListener("change", () => update(true));
   });
   root.querySelectorAll("[data-ka-point]").forEach(i=>{
-    const update=()=>{if(ed.saving)return;const [n,a]=i.dataset.kaPoint.split(",").map(Number);if(setVertex(ed,n,a,i.value,box))show();};
-    i.addEventListener("input",update);i.addEventListener("change",update);
+    const update=commit=>{if(ed.saving)return;const [n,a]=i.dataset.kaPoint.split(",").map(Number);if(setVertex(ed,n,a,i.value,box))show(!commit);};
+    i.addEventListener("input",()=>update(false));i.addEventListener("change",()=>update(true));
   });
   root.querySelector("[data-ka-reset]")?.addEventListener("click", () => { ed.rect = defaultRect(room, ed.wall_id); ed.error = null; show(); });
 }
