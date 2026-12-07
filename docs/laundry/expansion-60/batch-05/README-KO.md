@@ -19,3 +19,5 @@ F24WDLPR은 샴페인 다이얼/문 테두리, 나머지는 은색 테두리이�
 코드 검사/실제 편집기는 code-tests.txt / editor/results.json / editor-legacy/results.json, 원본107개 보존은 preservation.json, 원격과 ZIP 적용/롤백은 remote-verification.json / package-application.json을 확인한다. 파일 생성·코드 검사·외관·웹 검수·전달/업로드·실제 현장 승인을 각각 구분한다.
 
 웹 ZIP은 R5→R6 batch01→02→03→04 이후 적용하는 변경분이며 이전 카탈로그와81개 GLB를 보존한다. 적용 후 개발 서버를 다시 시작한다. 편집 원본 ZIP은 세 계열 F3D/STEP/OBJ와 기본·최종 재질 BLEND, 재료/내보내기 스크립트를 제공한다. Git에 자산·소스·검수/근거를 올리고 ZIP 자체는 로컬 전달본으로 제공한다. 운영 배포·병합·실제 주문·현장 승인은 하지 않는다.
+
+검증된 자산 커밋: `24757212348b8749c1af28661a007fa1b21403a3`. 빈 독립 LFS 저장소로 네트워크 재다운로드하여201개 파일·119개 실제 LFS 객체(160945711 bytes)·신규15개 GLB를 확인했다. 전체56 SKU 완료는 아니다.
