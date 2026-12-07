@@ -67,6 +67,8 @@ MATERIAL_TARGETS = ("wall", "floor", "door", "window", "object")
 
 
 HOME_NAME_MAX = 40
+SCAN_NO_WALLS = ("이 스캔 파일에는 벽이 없어요. 사진처럼 찍은 3D 메시로 내보낸 파일로 보여요. "
+                 "스캔 앱에서 방 구조(RoomPlan)로 내보낸 USDZ를 올려 주세요")
 
 
 class NotFound(KeyError):
@@ -277,10 +279,15 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         try:
             if ext == ".usdz":
                 _validate_usdz_zip(usdz)
-            process_scan(usdz, d / "scan")
+            room = process_scan(usdz, d / "scan")
         except Exception as e:
             shutil.rmtree(d, ignore_errors=True)
             raise Invalid("스캔 변환 실패: 올바른 USDZ 파일인지 확인해 주세요") from e
+        if not room.walls:
+            # 사진처럼 찍은 3D 메시(텍스처 메시) 내보내기는 벽·문·창 없이 메시 조각만 들어 있다.
+            # 그대로 만들면 조각마다 집 크기의 상자가 되어 회색 상자 하나만 보인다
+            shutil.rmtree(d, ignore_errors=True)
+            raise Invalid(SCAN_NO_WALLS)
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id))
