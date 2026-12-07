@@ -120,37 +120,49 @@ def _hood_checks(placement, site, rules, ceiling):
                           "외형 치수만으로 포집 가능·불가를 단정할 수 없어 모델별 포집 범위를 확인해야 해요", placement))
     induction_rules = ci.rules_for(placement.get("sku"))
     induction_min = ((induction_rules or {}).get("clearances") or {}).get("hood_above_min") or {}
+    minimum = induction_min.get("value") if ci._usable(induction_min) and induction_min.get("source") else None
+    minimum = minimum if _number(minimum) and minimum > 0 else None
+    minimum_source = ci._src(induction_min, placement.get("sku")) if minimum is not None else None
     gap, origin = site.get("hood_height_mm"), site.get("hood_height_origin")
-    height_status, low, high = "check", None, None
+    height_status, low, high = "check", minimum, None
+    height_reason = "인덕션과 후드 양쪽 모델의 설치 높이 범위를 함께 비교해야 해요"
+    # 후드 설명서 부재가 이미 확인된 LG 최소 간격 위반을 가리지 않는다.
+    if minimum is not None and origin in CONFIRMED and _number(gap) and gap + 1e-6 < minimum:
+        height_status = "blocked"
+        height_reason = f"확인한 간격 {gap:g} mm가 선택 LG 인덕션의 공식 최소 {minimum:g} mm보다 작아요"
     if verified:
         hr = rules["height_above_cooktop"]
         shift = ci.glass_above_mm(induction_rules) if hr["from"] == "countertop" else 0
-        if shift is not None and induction_min.get("value") is not None:
-            low, high = max(hr["min"] - shift, induction_min["value"]), hr["max"] - shift
+        if shift is not None and minimum is not None:
+            low, high = max(hr["min"] - shift, minimum), hr["max"] - shift
             if origin in CONFIRMED and _number(gap):
                 height_status = "pass" if low <= gap <= high else "blocked"
             if low > high:
                 height_status = "blocked"
-    out.append(_check("hood_height", height_status, "인덕션과 후드 양쪽 모델의 설치 높이 범위를 함께 비교해요", placement,
-                      used_mm=gap, origin=origin, min_mm=low, max_mm=high))
+    out.append(_check("hood_height", height_status, height_reason, placement,
+                      used_mm=gap, origin=origin, min_mm=low, max_mm=high, source=minimum_source))
     height = (ceiling or {}).get("height_m")
     ceiling_known = _number(height) and height > 0 and (ceiling or {}).get("origin") in CONFIRMED
     out.append(_check("ceiling_height", "pass" if ceiling_known else "check",
                       "천장 높이는 실측·확인값을 우선하고 스캔값은 현장 확인이 필요해요", placement,
                       used_mm=height * 1000 if _number(height) else None, origin=(ceiling or {}).get("origin")))
     space = "check"
+    glass = placement.get("glass_top_m")
+    if not _number(glass):
+        above, base = ci.glass_above_mm(induction_rules), placement.get("base_m")
+        glass = base + above / 1000 if _number(above) and _number(base) else None
     if verified and ceiling_known and _number(gap) and origin in CONFIRMED:
-        glass = placement.get("glass_top_m")
-        if not _number(glass):
-            above = ci.glass_above_mm(induction_rules)
-            glass = (placement.get("base_m", 0) + above / 1000) if above is not None else None
         if _number(glass):
             available = height * 1000 - glass * 1000 - gap
             size = rules["size_mm"]
             # 벽부형 후드는 덕트가 벽으로 나갈 수 있다. 천장까지 덕트 커버를 늘리는 것으로 가정하지 않는다.
             fits = available >= size["height_min"] and (site.get("hood_mount") == "wall" or available <= size["height_max"])
             space = "pass" if fits else "blocked"
-    out.append(_check("hood_space", space, "후드 본체·덕트 커버의 실제 설치 공간과 천장 간섭을 확인해요", placement))
+    space_reason = "후드 본체·덕트 커버의 실제 설치 공간과 천장 간섭을 확인해요"
+    if ceiling_known and _number(glass) and minimum is not None and (height - glass) * 1000 + 1e-6 < minimum:
+        space = "blocked"
+        space_reason = f"확인한 천장 아래에 LG 인덕션의 공식 최소 후드 간격 {minimum:g} mm조차 확보할 수 없어요"
+    out.append(_check("hood_space", space, space_reason, placement, source=minimum_source))
     return out
 
 
