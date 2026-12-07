@@ -81,10 +81,10 @@ start.bat                   # 서버를 켜고 브라우저를 연다
 
 ## 6. 브랜치와 PR
 
-전체 규칙은 AGENTS.md "두 PC 작업"과 [docs/two-pc.md](docs/two-pc.md). 핵심만:
+전체 규칙은 AGENTS.md "네 명 작업"과 [docs/team.md](docs/team.md)(PC 처음 준비, 직접 옮길 파일, 작업 순서, 서버 반영). 핵심만:
 
 - 저장소는 팀 저장소 `2Jaegon/LG_HouseTwin` 하나, 기준·배포 브랜치는 `jaegon`. `jiye` 브랜치와 옛 `jiye-1111/lg-ax-builtin`은 더 쓰지 않는다. 팀 `main`은 팀원 문서용이다.
-- 개발 PC는 GitHub `2Jaegon` 계정, `claude/<기능>` 브랜치. Codex PC는 `sjijiy00`, `jiyeonson-app` 브랜치.
+- 사람마다 브랜치 하나: `taeboshim`, `yumin`, `jiyeonson-app`(sjijiy00). `jaegon` 담당(2Jaegon)은 `claude/<기능>`. PC마다 처음 한 번 `bash scripts/setup-pc.sh <내 브랜치>`.
 - 시작 전에 `gh pr list --base jaegon`으로 겹치는 파일을 피하고, 초안 PR(`--base jaegon`)부터 올린다.
 - 머지 전에 `git merge origin/jaegon`, `uv run pytest --all` 통과 후 직접 머지. `jaegon`에 직접 push·force push는 하지 않는다.
 - 웹 JS·CSS를 바꾸면 `apps/web/sw.js`의 `VERSION`을 올린다.
