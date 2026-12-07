@@ -20,5 +20,9 @@
   "code_tests_passed": 160,
   "physical_installation_approved": false,
   "packages_verified": true,
-  "pushed_and_independently_downloaded": false
+  "pushed_and_independently_downloaded": true,
+  "verified_payload_commit": "844b462799e2816df60a6fc9384bae7ed72a7fde",
+  "remote_payload_files_verified": 281,
+  "remote_core_inventory_files_verified": 463,
+  "remote_unique_lfs_objects_verified": 304
 }

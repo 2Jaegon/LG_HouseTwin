@@ -30,3 +30,5 @@ python tools/laundry/apply_local.py --web-root "<HouseTwin 개발 복사본 경�
 Fusion/STEP/BLEND는 sources ZIP, 공식사진 비교·기준별평가·실제편집기 캡처는 QA ZIP에 있다. BLEND는 계열 대표 장면과 SKU 재질 프리셋이며 정확SKU의 내장제어사진·색·클립은 해당 batch 내보내기 스크립트와 메타데이터로 재생성한다. 단품은 DoorHinge/DoorOpen, 원바디는 DoorHingeWasher·DoorHingeDryer/WasherDoorOpen·DryerDoorOpen을 보존한다. 새 원본을 만들기 전에 기존 계열을 재사용한다. 원문 PDF는 URL·페이지·해시로 추적하며 연구캐시 PDF 경로는 웹 실행 필수파일이 아니다.
 
 전체 코드160개, 실제 편집기56종/168개 해시, 직렬16개 회귀와 구매3경우 검수는 파일생성·배포·현장검증과 별도다. 실제 통합 ZIP 적용/롤백은 package-application.json, jiyeonson 정상푸시와 빈 Git/LFS 독립다운로드는 remote-verification.json을 참조한다. ZIP 자체에 추후 검증을 미리 승인하는 표시를 넣지 않는다. 운영배포·병합·실제구매·현장승인은 하지 않는다.
+
+검증된 최종 자산 커밋: `844b462799e2816df60a6fc9384bae7ed72a7fde`. 빈 Git/LFS 저장소에 네트워크로 새로 내려받아56 메타데이터·168GLB·13 Fusion/STEP계열 및 전체 핵심 463개 파일과 이번전달 281개 파일을 대조했다. 실제 LFS 객체 304개(773074690 bytes)를 해시검사했다. 운영배포·병합·실제구매·현장승인 없음.

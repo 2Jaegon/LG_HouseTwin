@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "revision": "r6-final56",
-  "status": "all56_models_and_web_delivery_verified_remote_upload_pending",
+  "status": "all56_models_and_web_delivery_verified_field_values_pending",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
@@ -113,7 +113,11 @@
     "delivery_verification": "expansion-60/final/package-application.json",
     "remote_verification": "expansion-60/final/remote-verification.json",
     "packages_verified": true,
-    "pushed_and_independently_downloaded": false
+    "pushed_and_independently_downloaded": true,
+    "verified_payload_commit": "844b462799e2816df60a6fc9384bae7ed72a7fde",
+    "remote_payload_files_verified": 281,
+    "remote_core_inventory_files_verified": 463,
+    "remote_unique_lfs_objects_verified": 304
   },
   "physical_installation_approved": false,
   "installation_unknowns": [
@@ -125,8 +129,9 @@
     "actual_service_delivery_assembly_workspace"
   ],
   "next_actions": [
-    "Verify consolidated ZIP application and rollback.",
-    "Push final handoff and independently fetch all56 assets/native sources and payload bytes."
+    "No unfinished modeling SKU remains in the accepted56.",
+    "Recheck exact current official sales before a later demo.",
+    "Keep unverified physical installation/mechanical values pending; external main-chat integration is outside the verified editor help scope."
   ],
   "history": "history/r6/progress-after-batch12.json"
 }
