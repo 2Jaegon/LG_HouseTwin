@@ -2,7 +2,7 @@
  "HIT-360-floor": {
   "file": "HIT-360-floor.glb",
   "bytes": 694560,
-  "sha256": "55bd3de5df8e1e81cf43c67393f9c4523f522567b4374b1ce6dd253a5b72a686",
+  "sha256": "9c11614b4c4f342b575ead65914facb811a9a8ac0b85b8fa32260ae1f0624219",
   "extensionsUsed": [
    "KHR_materials_variants"
   ],
@@ -241,7 +241,7 @@
      ],
      "max": [
       108.7,
-      511.0,
+      510.9,
       108.7
      ]
     }
@@ -385,13 +385,13 @@
    ],
    "max": [
     0.1575,
-    0.511,
+    0.51095,
     0.15754
    ]
   },
   "size_mm": {
    "x_w": 315.0,
-   "y_h": 511.0,
+   "y_h": 510.95,
    "z_d": 315.02
   },
   "cameras": 0,

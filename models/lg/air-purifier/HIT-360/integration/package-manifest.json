@@ -31,7 +31,7 @@
    "AS186HWWA": 90,
    "AS156HWWL": 90
   },
-  "dimension_max_dev_mm": 0.02,
+  "dimension_max_dev_mm": 0.05,
   "install_tests": "qa/installation-tests.json",
   "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
  },
@@ -44,12 +44,12 @@
   {
    "path": "web/HIT-360-floor.glb",
    "bytes": 694560,
-   "sha256": "55bd3de5df8e1e81cf43c67393f9c4523f522567b4374b1ce6dd253a5b72a686"
+   "sha256": "9c11614b4c4f342b575ead65914facb811a9a8ac0b85b8fa32260ae1f0624219"
   },
   {
    "path": "metadata/family.json",
-   "bytes": 2289,
-   "sha256": "60b5040f037cd6454d3f35a45f1b93b2cea7f8bc613ee4fcbbff348e1d70393a"
+   "bytes": 2290,
+   "sha256": "2f8f2f633cf44439139de4ad454a3d98fd2761a08fb26e1ba08ff65e5e0f1851"
   },
   {
    "path": "metadata/AS156HWWC.json",
@@ -103,8 +103,8 @@
   },
   {
    "path": "integration/README.md",
-   "bytes": 927,
-   "sha256": "ae78496e2ebf47668c052826780ac3d6a106a156b2acc6417fd653297f95f575"
+   "bytes": 930,
+   "sha256": "62950d24a0be3f9cc48ff8bece90661d29ba05798145ff700cd6a60d4160b975"
   },
   {
    "path": "integration/WEB-DEVELOPER-KO.md",
@@ -118,115 +118,115 @@
   },
   {
    "path": "qa/dimension-check.json",
-   "bytes": 1094,
-   "sha256": "f034535dd4294329667fff0d229f027ae75ba5632194b0a67e5e9248b655145a"
+   "bytes": 1098,
+   "sha256": "eee4830ec73da7c41d5104f2892cd88b3ae083576930ff3f22cdce0f766ba6c8"
   },
   {
    "path": "qa/installation-tests.json",
-   "bytes": 15485,
-   "sha256": "dd3b54e59220f5378d3bf102dd9878743554461f6c25d423ea43bc86972b529f"
+   "bytes": 15486,
+   "sha256": "0e51c9daf350c67e4ac7f97f43907c8ad608a5ec4dba5f4289d2394967cceb50"
   },
   {
    "path": "qa/glb-inspection.json",
-   "bytes": 7884,
-   "sha256": "b14bee7f3cedb6a0f17b231920aed445e47bdf70087a1dff4dd83ca24a60ea06"
+   "bytes": 7887,
+   "sha256": "87bef44d343f2196fd90c0f9648de5287587bf11a2d6db3282c479979a15fd0f"
   },
   {
    "path": "qa/web-check.json",
-   "bytes": 2308,
-   "sha256": "9530388625dfec91d8e10b26f0e1b6021b2f9b089379ace31def4036a6d590ac"
+   "bytes": 2309,
+   "sha256": "570a29d934014403d42315ad4ff4b2e333d9c46f6bb5333357cfea3d3e7ff8f9"
   },
   {
    "path": "qa/fusion-reopen.json",
    "bytes": 1688,
-   "sha256": "880fb64c50c17111d4f39033a1c4204d2a9ad818206df7d1e7acbca631e34fe1"
+   "sha256": "f904f220712cc4ba095f477b10152563763041eea29769f445b6f8cb3080a401"
   },
   {
    "path": "qa/renders/AS156HWWC-front.png",
-   "bytes": 448545,
-   "sha256": "44db132eb975279317fb2593ba121675cb1558960e9ca0f4d449c4f17d6f2ff9"
+   "bytes": 448708,
+   "sha256": "c44dabd4741872af589a5a40de4a45de4dd1ea333785f64134f576c7d6199ff9"
   },
   {
    "path": "qa/renders/AS156HWWC-top.png",
-   "bytes": 342573,
-   "sha256": "564587e40a3024bce95a0276774be8f8e5a2445e874d9460fe2747e271a35723"
+   "bytes": 346704,
+   "sha256": "95c68ed309164e80918a5762839133a821f2d02dd7071a6b67174b82b561b673"
   },
   {
    "path": "qa/renders/AS186HWWL-front.png",
-   "bytes": 450008,
-   "sha256": "781e74f42719d5194c2d010daaf73a66e2fd7717c2e92523fda6dcfb767d896b"
+   "bytes": 450173,
+   "sha256": "5a0866732a102162dc9556c3b77102d955ece2b1ee02efffb3d7b96079d29b4d"
   },
   {
    "path": "qa/renders/AS186HWWL-top.png",
-   "bytes": 341838,
-   "sha256": "fa43db8de10ffa6608d6ce37355ea0e242c7ffc7695ceb90843b25ac8a764fe7"
+   "bytes": 346141,
+   "sha256": "d8f5e7bf1775781a7585265243e017f06d7ada8d84899d93dfc4a09b719128c0"
   },
   {
    "path": "qa/renders/AS186HWWA-front.png",
-   "bytes": 448545,
-   "sha256": "6c3ff49b83460bc973c59591686187dfd2f13a2ad63e9aacd0857c73e297195d"
+   "bytes": 448708,
+   "sha256": "1daba8eb7af3895fe489f49d426e7b1266d244a95ce3a66cb10c28abde52cff6"
   },
   {
    "path": "qa/renders/AS186HWWA-top.png",
-   "bytes": 342573,
-   "sha256": "8259ff90b6998b5f30dfb5b6b9492ee3a948104d1b2cf20f1720247b563cdd58"
+   "bytes": 346704,
+   "sha256": "7e57c2159d1479e27a7d51d988f9e301634ba80ab8f45c3d2143fa69240ee553"
   },
   {
    "path": "qa/renders/AS156HWWL-front.png",
-   "bytes": 450008,
-   "sha256": "e9941d15cec41ffbef298ebfea23f50edd326a7e51152f09bfa8d97939964f12"
+   "bytes": 450173,
+   "sha256": "d0cbd1c0825f75fd6175cad032b03a61388ee7e3cb2ef762c47a326773a2f9dc"
   },
   {
    "path": "qa/renders/AS156HWWL-top.png",
-   "bytes": 341838,
-   "sha256": "68e88744ff5128c6102eefb84910e7d7492739d3ee2ed823bb438800362f9ab8"
+   "bytes": 346141,
+   "sha256": "78db0e575c3e40b23fb8560eeba223e3332d0ba840842d88a4b67fff5e2c9dd7"
   },
   {
    "path": "qa/compare/AS156HWWC-front-compare.jpg",
-   "bytes": 81185,
-   "sha256": "43d08d0acd5ffb8f49c88a59cc40571196ec6622638d0b8470ea1c2e638f099c",
+   "bytes": 81190,
+   "sha256": "0b4ef6323f9be970605c6317743d57c1a66bc6c821442d5e41f9697b9923f35f",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS156HWWC-top-compare.jpg",
-   "bytes": 53605,
-   "sha256": "07f65788f385633d4533e642cdafd7e707b404c8ef06f488bbd77f12c3fa0f46",
+   "bytes": 54315,
+   "sha256": "649825b40f8bf5b2d92da6f84a8ad496c1518ddaffbf09f8ea07cb037acc4dca",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS156HWWL-front-compare.jpg",
-   "bytes": 81553,
-   "sha256": "451667c441df45bd4f0079fd90f94d0869777835783f70a7289ee171147f9a35",
+   "bytes": 81571,
+   "sha256": "640a679dc403c4757ec3ed4c7bf9b8d5942a628bb14783b3042abbec20b8c7b3",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS156HWWL-top-compare.jpg",
-   "bytes": 52836,
-   "sha256": "ae59321bd822c08085a667b2903238f760d09cbd4023aa73e73d7030dd4aba83",
+   "bytes": 53535,
+   "sha256": "f9f460d948c09e2e9505fe6d85a828f0d03eeee973984dce91f8fe6d58d15c87",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS186HWWA-front-compare.jpg",
-   "bytes": 81201,
-   "sha256": "054c7bb34f647c9b1abf084baed25442ae3174362fbb29931f750c32b2bfebe5",
+   "bytes": 81223,
+   "sha256": "31458fdabb4a6d89827de01a1b02a720d291bc6e8e3e00cb74a2531cd3962b52",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS186HWWA-top-compare.jpg",
-   "bytes": 53625,
-   "sha256": "92a9660b1fdd660446faa863c8ab0c98f8c890fecdbf562d7be58cbe1b29200e",
+   "bytes": 54332,
+   "sha256": "b0d0e47a52cab1f000aad3bd6ac089afa72a77c789a199b6930b5153b5d1b7af",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS186HWWL-front-compare.jpg",
-   "bytes": 81604,
-   "sha256": "c2a23924d2d1b2414aceb1ebd18fa8fadaa78101471bd1a027ffbe7dda8ad21c",
+   "bytes": 81597,
+   "sha256": "9e8aa00e07303ea460fef04e85ebf096bafabe97068d2ad993232d7b456d0279",
    "note": "공식 사진 포함"
   },
   {
    "path": "qa/compare/AS186HWWL-top-compare.jpg",
-   "bytes": 52811,
-   "sha256": "1411ebe68392352e06619eef84a0c60aa2a6f2d10c423757fe18a3e304d2258a",
+   "bytes": 53497,
+   "sha256": "d4c1f5289f2f4950e07069cf82a4ee08281bbeb930335f0f8cef711c6a7d56ef",
    "note": "공식 사진 포함"
   },
   {

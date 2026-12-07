@@ -29,7 +29,7 @@ parts = [
     rev("Neck", [(0, NECK[0]), (NECK_R[0], NECK[0]), (NECK_R[1], NECK[1]), (0, NECK[1])]),
     rev("Body", [(0, BODY_Y0), (NECK_R[1] - 1, BODY_Y0, 4), (R, 56.0, 0), (R, BODY_TOP, 3), (RIM_IN, BODY_TOP), (RIM_IN, GRILLE_Y), (0, GRILLE_Y)]),
     rev("TopGrille", [(0, GRILLE_Y), (RIM_IN, GRILLE_Y), (RIM_IN, GRILLE_Y + 3), (0, GRILLE_Y + 3)]),
-    rev("Display", [(0, GRILLE_Y), (DISPLAY_R, GRILLE_Y), (DISPLAY_R, H, 3), (0, H)]),
+    rev("Display", [(0, GRILLE_Y), (DISPLAY_R, GRILLE_Y), (DISPLAY_R, H - 0.1, 3), (0, H - 0.1)]),  # 윗면 인쇄 데칼(H-0.05)이 보이게 0.1 낮춤
 ]
 MANUAL_URL = [m["url"] for m in tg(FAM)["skus"][0]["manuals"] if m["code"] == "OWM"][0]
 LOGO_Y = 451.0
