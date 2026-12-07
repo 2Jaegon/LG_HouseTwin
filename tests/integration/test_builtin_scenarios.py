@@ -69,9 +69,14 @@ def test_A_narrow_straight_pick_and_swap_fridge(env):
 def test_B_l_shape_ceiling_pantry_to_glass_colour_keeps_counter_and_corner(env):
     c, home = env
     pid = home("mid")
-    r = c.post(f"/api/projects/{pid}/assembly/candidates", json={}).json()
-    lspec = next(x["spec"] for x in r["candidates"] if x["layout"] == "l")
-    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": {**lspec, "pantry": True}})
+    svc = main.app.dependency_overrides[main.get_service]()
+    candidates, _, _ = svc._all_candidates(svc.get_room(pid), svc.get_project(pid), svc._asm_default_apps())
+    # 가구 편집 시나리오는 순위와 별개로, 실제 생성·판정된 팬트리 L형을 고른다.
+    # 첫 L형에 pantry=True를 덧붙이면 짧은 벽에 464mm가 부족한 다른 설계가 된다.
+    options = [x for x in candidates if x["layout"] == "l" and x["spec"].get("pantry") and not x["blocking"]]
+    assert options, [{"spec": x["spec"], "blocking": x["blocking"]} for x in candidates if x["layout"] == "l"]
+    lspec = options[0]["spec"]
+    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": lspec})
     assert res.status_code == 200, res.text
     assert res.json().get("assembly_result", res.json())["ok"], res.text
     # 편집기에서 '천장 2,400 mm가 맞아요'를 누르고 저장 (고객 순서 그대로): 설계안 상부장이 천장까지 다시 맞춰진다
@@ -113,6 +118,22 @@ def test_B_l_shape_ceiling_pantry_to_glass_colour_keeps_counter_and_corner(env):
         assert ct[0]["s0"] == pytest.approx(res_mm, abs=1)  # 코너: 옆 벽 상판 끝에서 바로 이어진다
     fridge_run = next(r_ for r_ in a2["runs"] if r_ is not cook)
     assert fridge_run["fill_spec"]["corner"]  # 냉장고 벽 줄은 코너까지 (틈막이판·측면 마감 없이)
+
+
+def test_B_short_l_pantry_is_rejected_without_saving(env):
+    c, home = env
+    pid = home("mid")
+    svc = main.app.dependency_overrides[main.get_service]()
+    specs = svc._layout_specs(svc.get_room(pid), svc.get_project(pid))
+    short = next(s for s in specs if s["layout"] == "l" and s.get("pantry")
+                 and s["walls"][0]["wall_id"] == "w3" and s["walls"][1]["wall_id"] == "w2")
+    before = c.get(f"/api/projects/{pid}").json()["scene_state"]
+    response = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": short})
+    assert response.status_code == 200
+    out = response.json()
+    assert out["ok"] is False
+    assert any(i["code"] == "no_room" and "mm" in i["label"] for i in out["issues"])
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
 
 
 def test_C_island_reference_on_narrow_home(env):
