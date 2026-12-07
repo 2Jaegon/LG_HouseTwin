@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as flow from '../../apps/web/js/planflow.js';
 import * as area from '../../apps/web/js/kitchenarea.js';
 import { requestPlans } from '../../apps/web/js/planclient.js';
+import { normalizeSite, siteAnswer, siteHtml } from '../../apps/web/js/kitchensite.js';
 
 const room = { walls: [{ wall_id: 'w1', start: [0, 0], end: [6, 0] }, { wall_id: 'w2', start: [6, 0], end: [6, 5] }], floor: [[0,0],[6,0],[6,5],[0,5]] };
 const zones = [
@@ -136,6 +137,85 @@ test('전체 주방 적용은 null 벽의 수동편집기를 열지 않고 실�
   assert.equal(calls.find(c=>c.path.endsWith('/plans')&&c.body.skus.length)?.body.zone_id,'two');
   editor.cancel();
 });
+
+test('설비 답은 미상·출처를 보존하고 사용자 변경은 보고값이며 공식 증거로 바뀌지 않는다', () => {
+  const s=normalizeSite({wall_options:['extra'],hood_mount:'invalid',hood_model:'<후드>',hood_height_mm:700,hood_height_origin:'scan',site_checks:{hood_support:{state:'ok',origin:'measured',source:'실측'},sink_drain:{state:'bad',origin:'scan'},hood_power:{state:'invalid',origin:'invalid'}}});
+  assert.equal(s.wall_options,undefined); assert.equal(s.hood_mount,'unknown');
+  assert.deepEqual(s.site_checks.hood_support,{state:'ok',origin:'measured',source:'실측'});
+  assert.equal(s.site_checks.sink_drain.state,'bad');assert.equal(s.site_checks.hood_power.state,'unknown');
+  const changed=siteAnswer(s,'hood_support','unknown');
+  assert.deepEqual(changed.site_checks.hood_support,{state:'unknown',origin:'reported'});
+  assert.equal(siteAnswer(s,'not-a-condition','ok'),s);assert.equal(siteAnswer(s,'hood_support','yes'),s);
+  const html=siteHtml({site:s,siteDirty:true,siteSaving:true,siteError:'저장 실패'});
+  assert.match(html,/&lt;후드&gt;/);assert.match(html,/실측·확인 정보/);assert.match(html,/스캔에서 얻은 정보/);
+  assert.match(html,/저장 실패/);assert.match(html,/인덕션 유리 윗면~후드 밑면 높이/);
+  assert.match(siteHtml({site:undefined,siteError:'연결 실패'}),/data-pf-site-retry/);
+});
+
+test('선택 두 대 중 한 대만 있는 후보는 unplaced 표시를 빠뜨려도 적용하지 않는다',()=>{
+  const fs=flow.newFlow({skus:['F','F']});flow.setScope(fs,'wall');flow.setWall(fs,'w1');flow.setWallRange(fs,[0,6000]);
+  fs.plans={...response([card('missing')]),scope:'wall'};fs.previewId='missing';
+  assert.equal(flow.findPlan(fs,'missing').can_apply,false);
+  assert.doesNotMatch(flow.flowHtml(fs,h),/data-pf-apply/);
+});
+
+test('닫은 뒤 도착한 영역 응답은 편집기를 다시 열지 않는다', async()=>{
+  const {mount,editor,ready}=await setupPlanner({zonesPending:true});
+  await mount.fire('[data-pf-scope="kitchen"]');
+  editor.cancel(); ready.zones(zones); await tick();
+  assert.equal(mount.hidden,true); assert.equal(mount.innerHTML,'');
+});
+
+test('배치안 흐름의 닫기 버튼도 실제 편집기를 닫는다',async()=>{
+  const {mount}=await setupPlanner();
+  await mount.fire('#reCancel'); assert.equal(mount.hidden,true);
+});
+
+test('이전 미리보기 응답은 새 영역 선택 뒤 무시하고 stale 적용은 저장하지 않는다',async()=>{
+  const {mount,requests,saves,previews,ready}=await setupPlanner({previewPending:true,applyStale:true});
+  await mount.fire('[data-pf-scope="kitchen"]');await tick();
+  await mount.fire('[data-pf-zone="two"]');await tick();
+  await mount.fire('[data-pf-run]');await tick();
+  const pending=mount.fire('[data-pf-card="good"]');
+  await mount.fire('[data-pf-zone="one"]');await tick();
+  ready.preview({ok:true,scene_state:{placements:[{sku:'F'}]}});await pending;await tick();
+  assert.equal(previews.length,0);assert.doesNotMatch(mount.innerHTML,/data-pf-apply/);
+  await mount.fire('[data-pf-run]');await tick();
+  const next=mount.fire('[data-pf-card="good"]');ready.preview({ok:true,scene_state:{placements:[{sku:'F'}]}});await next;await tick();
+  await mount.fire('[data-pf-apply="good"]');await tick();
+  assert.equal(saves.length,0);assert.match(mount.innerHTML,/최신 조건/);assert.doesNotMatch(mount.innerHTML,/data-pf-apply/);
+  assert.equal(requests.filter(r=>r.path.endsWith('/apply')).length,1);
+});
+
+test('천장 정면도는 공통 부재의 분리된 통풍 공간을 통판으로 덮지 않는다',async()=>{
+  const view=await import('../../apps/web/js/wallrun.js');
+  assert.equal(typeof view.ceilingFinishSvg,'function');
+  const mod={s0:100,s1:900,y0:0,top_fill_mm:300,ceiling_finish:{ceiling:{confirmed:true},parts:[{box:[-400,2200,-300,-250,2500,300]},{box:[250,2200,-300,400,2500,300]}]}};
+  const svg=view.ceilingFinishSvg(mod,'#eee',2400,2500);
+  assert.equal((svg.match(/class="el-fill"/g)||[]).length,2);
+  assert.match(svg,/x="100" y="-2500" width="150" height="300"/);
+  assert.match(svg,/x="750" y="-2500" width="150" height="300"/);
+  assert.doesNotMatch(svg,/width="800"/);
+  assert.equal(view.ceilingFinishSvg({...mod,ceiling_finish:{parts:[]}},'#eee',2400,2500),'');
+});
+
+async function setupPlanner({zonesPending=false,previewPending=false,applyStale=false}={}) {
+  globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
+  const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
+  const mount=new FlowMount(),requests=[],saves=[],previews=[],ready={};
+  const c=card('good','pass',{spec:{zone_id:'two',requested_skus:['F'],conditions_revision:'server-hash'}});
+  const scene={placements:[{sku:'F',placement_id:'p1'}]};
+  const ctx={pid:'p',room,presets:{presets:[],sources:{}},kinds:{},finishes:{panel:[]},placed:()=>[],runs:()=>[],doors:()=>[],planned:()=>({skus:['F']}),category:()=> 'refrigerator',planProducts:()=>[{sku:'F',name:'냉장고'}],nameOf:s=>s,wallPick(){},restore(){},preview:r=>previews.push(r),toast(){},saved:r=>saves.push(r),confirmed(){},api:async(path,opts)=>{
+    const body=opts?.body&&JSON.parse(opts.body);requests.push({path,body});
+    if(path.endsWith('/zones'))return zonesPending?new Promise(resolve=>{ready.zones=resolve;}):zones;
+    if(path.endsWith('/context'))return {site_checks:{},hood_mount:'unknown',wall_options:[{wall_id:'w1',length_mm:6000,ranges_mm:[[0,6000]]}]};
+    if(path.endsWith('/plans'))return response(body.skus.length?[c]:[]);
+    if(path.endsWith('/preview'))return previewPending?new Promise(resolve=>{ready.preview=resolve;}):{ok:true,scene_state:scene};
+    if(path.endsWith('/apply'))return applyStale?{ok:false,issues:[{code:'planning_stale',label:'최신 조건으로 다시 만들어 주세요'}]}:{ok:true,scene_state:scene};
+    throw Error('unexpected '+path);
+  }};
+  const editor=openRunEditor(mount,ctx);return {mount,editor,requests,saves,previews,ready};
+}
 
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 class FlowMount {
