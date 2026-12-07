@@ -32,12 +32,12 @@ def island_program(function, items, seating=0):
 def rank_key(installation, movement, aesthetics):
     """작은 값부터. 뒤의 기준은 앞의 기준을 상쇄할 수 없다."""
     return ( {"pass":0,"check":1,"blocked":2}[installation["status"]],
-        movement.get("unreachable",0),
-        movement.get("narrow_count",0),movement.get("sequence_penalty",0),
-        round(movement.get("length_m") or 0,2),-(aesthetics.get("score") or 0))
+        movement.get("unreachable",0)+movement.get("operation_unreachable",0),
+        movement.get("narrow_count",0)+movement.get("operation_narrow_count",0),movement.get("sequence_penalty",0),
+        round((movement.get("length_m") or 0)+(movement.get("operation_length_m") or 0),2),-(aesthetics.get("score") or 0))
 
 
-def movement_review(room, placements, points, hidden=()):
+def movement_review(room, placements, points, hidden=(), door_spaces=()):
     """같은 점유 격자를 출입구·세척→손질→조리에 재사용한다. 집 밖과 대각선 틈은 통과하지 않는다."""
     from recommender.pose import rect
     from sim.flow import FlowConfig, _Grid, _astar, _entrance
@@ -47,42 +47,77 @@ def movement_review(room, placements, points, hidden=()):
            for o in room.objects if o.object_id not in hidden]
     polys += [foot(p) for p in placements if p.get("center_xz") and p.get("size_m")
               and (p.get("base_m") or 0)<1.4 and not p.get("in_cab") and not p.get("on")]
-    g=_Grid(room,cfg,polys)
     outlines=room_outlines(room)
-    for j in range(g.ny):
-        for i in range(g.nx):
-            if outlines and not any(near_or_in(g.center(i,j),a,0.) for a in outlines):
-                g.block[j][i]=True
-    g.clear=g._distance()
-    def ok(n):
+    def grid_for(extra=()):
+        grid=_Grid(room,cfg,polys+list(extra))
+        for j in range(grid.ny):
+            for i in range(grid.nx):
+                if outlines and not any(near_or_in(grid.center(i,j),a,0.) for a in outlines):
+                    grid.block[j][i]=True
+        grid.clear=grid._distance()
+        return grid
+    g=grid_for()
+    def ok(n,grid):
         i,j=n
-        return 0<=i<g.nx and 0<=j<g.ny and not g.block[j][i] and g.clear[j][i]>=cfg.body_width_m/2
-    def locate(p):
+        return 0<=i<grid.nx and 0<=j<grid.ny and not grid.block[j][i] and grid.clear[j][i]>=cfg.body_width_m/2
+    def locate(p,grid):
         if p is None:
             return None
-        c=g.cell(p)
-        if ok(c):
+        c=grid.cell(p)
+        if ok(c,grid):
             return c
         # 통로 건너편으로 이동시키지 않고 격자 반올림 오차만 허용한다.
-        nearby=[(i,j) for j in range(c[1]-2,c[1]+3) for i in range(c[0]-2,c[0]+3) if ok((i,j))]
-        return min(nearby,key=lambda n:math.dist(p,g.center(*n))) if nearby else None
-    def route(a,b,label):
-        start,goal=locate(a),locate(b)
-        path=_astar(g,start,goal,cfg,ok) if start and goal else None
+        nearby=[(i,j) for j in range(c[1]-2,c[1]+3) for i in range(c[0]-2,c[0]+3) if ok((i,j),grid)]
+        return min(nearby,key=lambda n:math.dist(p,grid.center(*n))) if nearby else None
+    def route(a,b,label,grid=None):
+        grid=grid or g
+        start,goal=locate(a,grid),locate(b,grid)
+        path=_astar(grid,start,goal,cfg,lambda n:ok(n,grid)) if start and goal else None
         if not path:
             return {"label":label,"reachable":False,"length_m":None,"min_width_m":None,"path":[]}
-        world=[g.center(*p) for p in path]
+        world=[grid.center(*p) for p in path]
         return {"label":label,"reachable":True,"length_m":round(sum(math.dist(a,b) for a,b in zip(world,world[1:])),2),
-                "min_width_m":round(min(2*g.clear[j][i] for i,j in path[3:-3] or path),2),
+                "min_width_m":round(min(2*grid.clear[j][i] for i,j in path[3:-3] or path),2),
                 "path":[[round(x,3),round(y,3)] for x,y in world]}
     entrance=_entrance(room)
     entries=[route(entrance["point"],p,k) for k,p in points.items()] if entrance else []
     sequence=[k for k in ("fridge","sink","prep","cooktop") if k in points]
     work=[route(points[a],points[b],a+" → "+b) for a,b in zip(sequence,sequence[1:])]
+    if "sink" in points and "dishwasher" in points:
+        work.append(route(points["sink"],points["dishwasher"],"sink → dishwasher"))
     routes=entries+work
+    checks=[] if entrance else ["실제 출입구 위치와 연결 경로 확인 필요"]
+    doors=[]
+    for space in door_spaces:
+        distance=space.get("projection_m")
+        if not space.get("confirmed") or not isinstance(distance,(int,float)) or not math.isfinite(distance) or distance<=0:
+            checks.append("식기세척기 문 열림 치수·사용 공간 확인 필요")
+            continue
+        p=space["placement"]
+        x,z=p["center_xz"]; w,_,d=p["size_m"]; yaw=p["yaw_rad"]
+        front=(math.cos(yaw),math.sin(yaw)); side=(math.sin(yaw),-math.cos(yaw))
+        center=[x+front[0]*(d/2+distance/2),z+front[1]*(d/2+distance/2)]
+        polygon=foot({"center_xz":center,"yaw_rad":yaw,"size_m":[w,.1,distance]})
+        stand=cfg.body_width_m/2+.05
+        targets=[[x+front[0]*(d/2+distance+stand),z+front[1]*(d/2+distance+stand)]]
+        targets += [[center[0]+side[0]*sign*(w/2+stand),center[1]+side[1]*sign*(w/2+stand)] for sign in (-1,1)]
+        doors.append({"polygon":polygon,"targets":targets,"source":space.get("source")})
+    operation=[]
+    if doors:
+        opened=grid_for([d["polygon"] for d in doors])
+        operation=[route(points[a],points[b],a+" → "+b,opened) for a,b in zip(sequence,sequence[1:])]
+        for door in doors:
+            load=[route(points.get("sink"),target,"sink → dishwasher",opened) for target in door["targets"]]
+            chosen=min(load,key=lambda r:(not r["reachable"],r["length_m"] if r["length_m"] is not None else math.inf))
+            operation.append({**chosen,"source":door["source"]})
+        operation=[{**r,"mode":"door_open"} for r in operation]
+    operation_bad=sum(not r["reachable"] for r in operation)
+    operating="blocked" if operation_bad else "check" if len(doors)<len(door_spaces) else "pass" if doors else "not_applicable"
     return {"entrance_status":"known" if entrance else "check","entry_routes":entries,"work_routes":work,
             "unreachable":sum(not r["reachable"] for r in routes),
             "narrow_count":sum(r["reachable"] and r["min_width_m"]<.9 for r in routes),
             "length_m":round(sum(r["length_m"] or 0 for r in routes),2),"sequence_penalty":0,
-            "checks":[] if entrance else ["실제 출입구 위치와 연결 경로 확인 필요"],
-            "assumptions":["몸 폭 600 mm, 동선 격자 100 mm", "문·서랍 사용 공간은 별도 설치 검사"]}
+            "checks":checks,"operating_status":operating,"operation_routes":operation,
+            "operation_unreachable":operation_bad,"operation_narrow_count":sum(r["reachable"] and r["min_width_m"]<.9 for r in operation),
+            "operation_length_m":round(sum(r["length_m"] or 0 for r in operation),2),
+            "assumptions":["몸 폭 600 mm, 동선 격자 100 mm", "식세기 공식 문 열림 공간과 사람 통행 공간은 별도 계산", "문 열림 치수 미확인은 확인 필요로 유지"]}
