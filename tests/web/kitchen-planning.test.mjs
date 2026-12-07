@@ -108,10 +108,10 @@ test('후보별 서버 동선·미관 수치와 경로 문제 및 설치 이유�
       entry_routes:[{label:'fridge',reachable:false,length_m:null,min_width_m:null,path:[]}],
       work_routes:[{label:'sink → prep',reachable:true,length_m:2.4,min_width_m:.86,path:[[0,0],[0,1],[1,1]]}],
       checks:['실제 출입구 위치 확인 필요',{label:'사용 공간',reason:'문 열림 확인 필요'}]},
-    aesthetics:{score:81,front_alignment:.75,height_alignment:.9,materials_known:false,checks:['후드 덕트 마감 확인']}
-  }}),card('미관 점수 높은 다음 안','pass',{assessment:{installation:{status:'pass',checks:[]},aesthetics:{score:99,front_alignment:1,height_alignment:1,materials_known:true,checks:[]}}})]),scope:'wall'};
+    aesthetics:{score:81,front_alignment:true,height_alignment:false,materials_known:false,checks:['후드 덕트 마감 확인']}
+  }}),card('미관 점수 높은 다음 안','pass',{assessment:{installation:{status:'pass',checks:[]},aesthetics:{score:99,front_alignment:true,height_alignment:true,materials_known:true,checks:[]}}})]),scope:'wall'};
   const html=flow.flowHtml(fs,h);
-  for(const text of ['아일랜드 후드','모델별 높이 범위 확인 필요','출입구 확인 필요','연결되지 않은 경로 1개','좁은 경로 2개','12.35 m','냉장고','연결되지 않음','싱크 → 손질대','2.4 m','860 mm','문 열림 확인 필요','미관 점수 81','앞선 정렬 0.75','높이 정렬 0.9','재질·마감 확인 필요','후드 덕트 마감 확인']) assert.ok(html.includes(text),text);
+  for(const text of ['아일랜드 후드','모델별 높이 범위 확인 필요','출입구 확인 필요','연결되지 않은 경로 1개','좁은 경로 2개','12.35 m','냉장고','연결되지 않음','싱크 → 손질대','2.4 m','860 mm','문 열림 확인 필요','미관 점수 81','앞선 정렬 정렬됨','높이 정렬 어긋남','재질·마감 확인 필요','후드 덕트 마감 확인']) assert.ok(html.includes(text),text);
   assert.ok(html.indexOf('수납보다 연결 우선')<html.indexOf('미관 점수 높은 다음 안'),'서버 후보 순서를 바꾸지 않는다');
 });
 
@@ -120,9 +120,35 @@ test('알 수 없는 경로 수치와 미관 값은 0점·적합으로 표시하
   fs.plans={...response([card('모름','check',{assessment:{installation:{status:'check',checks:[{reason:'<후드 미상>'}]},movement:{entrance_status:'known',entry_routes:[{label:'<입구>',reachable:true,length_m:null,min_width_m:null}],work_routes:[],checks:[]},aesthetics:{score:null,front_alignment:null,height_alignment:null,materials_known:null,checks:[{message:'<마감 미상>'}]}}})]),scope:'wall'};
   const html=flow.flowHtml(fs,h);
   assert.match(html,/출입구 위치 확인/);assert.match(html,/거리 확인 필요/);assert.match(html,/통로 폭 확인 필요/);
-  assert.match(html,/미관 점수 확인 필요/);assert.match(html,/앞선 정렬 확인 필요/);assert.match(html,/높이 정렬 확인 필요/);
+  assert.match(html,/미관 점수 확인 필요/);assert.match(html,/앞선 정렬 미확인/);assert.match(html,/높이 정렬 미확인/);
   assert.match(html,/&lt;후드 미상&gt;/);assert.match(html,/&lt;입구&gt;/);assert.match(html,/&lt;마감 미상&gt;/);
   assert.doesNotMatch(html,/미관 점수 0|앞선 정렬 0|높이 정렬 0|<입구>|<후드 미상>/);
+});
+
+test('설치 조건 40개는 상태 배지와 접힌 상세로 비교하고 모든 조건을 펼쳐 볼 수 있다',()=>{
+  const fs=flow.newFlow({skus:['F']});flow.setScope(fs,'wall');flow.setWall(fs,'w1');flow.setWallRange(fs,[0,6000]);
+  const checks=Array.from({length:40},(_,i)=>({label:`설치 조건 ${i+1}`,status:i<25?'pass':'check',reason:`상세 근거 ${i+1}`}));
+  fs.plans={...response([card('확인할 안','check',{assessment:{installation:{status:'check',checks}}}),card('통과한 안','pass',{assessment:{installation:{status:'pass',checks:checks.map(c=>({...c,status:'pass'}))}}})]),scope:'wall'};
+  const html=flow.flowHtml(fs,h),articles=[...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  assert.equal(articles.length,2);
+  for(const [i,content] of articles.entries()){
+    const detail=content.match(/<details\b([^>]*)><summary>설치 판정 상세 \(확인 필요 (\d+)개\)<\/summary>([\s\S]*?)<\/details>/);
+    assert.ok(detail,'설치 판정 상세가 접을 수 있어야 한다');assert.doesNotMatch(detail[1],/\bopen\b/);
+    assert.equal(Number(detail[2]),i===0?15:0);
+    for(let n=1;n<=40;n++)assert.ok(detail[3].includes(`상세 근거 ${n}`),`상세 근거 ${n} 보존`);
+    const always=content.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g,'');
+    assert.doesNotMatch(always,/상세 근거/);assert.match(always,i===0?/확인 필요/:/설치 조건 통과/);
+  }
+});
+
+test('설치불가는 막힌 핵심 이유를 항상 표시하고 나머지 확인 조건은 접어 둔다',()=>{
+  const fs=flow.newFlow({skus:['F']});flow.setScope(fs,'wall');flow.setWall(fs,'w1');flow.setWallRange(fs,[0,6000]);
+  fs.plans={...response([card('후드 설치불가','blocked',{assessment:{installation:{status:'blocked',blocked_reasons:['천장 지지 구조 불가'],checks:[{label:'천장',status:'blocked',reason:'천장 지지 구조 불가'},{label:'배기',status:'check',reason:'배기 경로 확인 필요'}]}}})]),scope:'wall'};
+  const html=flow.flowHtml(fs,h),content=html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+  const always=content.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g,'');
+  assert.match(always,/설치불가/);assert.match(always,/천장 지지 구조 불가/);assert.doesNotMatch(always,/배기 경로 확인 필요/);
+  assert.match(content,/<details[^>]*><summary>설치 판정 상세 \(확인 필요 1개\)<\/summary>[\s\S]*배기 경로 확인 필요/);
+  assert.doesNotMatch(content,/data-pf-card|data-pf-apply/);
 });
 
 test('명시 영역·벽 구간은 구형 서버 대체계산에서 조용히 무시하지 않는다', async () => {
