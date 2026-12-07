@@ -269,3 +269,9 @@ def test_one_wall_edit_preserves_the_existing_functional_island(kitchen):
     preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
     assert preview["ok"],preview
     assert {p["placement_id"]:p for p in preview["scene_state"]["placements"] if p.get("island")}==before
+
+
+def test_candidate_ownership_excludes_unlinked_furniture_in_other_regions(kitchen):
+    _c,service,_pid=kitchen
+    q={"scene_state":{"placements":[{"placement_id":"kept-other-region","sku":"decor:cab_base","cab":{"kind":"base"}}],"cab_runs":[]}}
+    assert service._candidate_placements(q,{"walls":[{"wall_id":"w1"}]})==[]
