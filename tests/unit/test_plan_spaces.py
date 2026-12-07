@@ -156,3 +156,16 @@ def test_house_with_no_front_door_drawn_is_left_as_read():
     # 현관문을 못 읽은 도면은 어디서 출발할지 모른다: 지어내지 않고 읽은 대로 둔다
     room = _hall([INTO_BEDROOM, LEAVES])
     assert [o.type for o in _on_line(room, 3.5)] == ["window"]
+
+
+def test_outside_walls_are_the_outer_walls_and_the_walls_around_a_balcony():
+    # 스캔에만 있는 창을 달 수 있는 벽: 집 밖을 보는 바깥벽과 발코니에 닿은 벽. 방과 방 사이 벽은 아니다
+    from worker.plan_spaces import outside_walls
+
+    room = room_from_plan(plan([PlanSpace(names=["발코니"], x_mm=2000, y_mm=700), PlanSpace(names=["거실"], x_mm=1000, y_mm=4000),
+                                PlanSpace(names=["침실"], x_mm=3000, y_mm=4000)]))
+    out = outside_walls(room)
+    mid = lambda w: ((w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2)
+    inner = {w.wall_id for w in room.walls if mid(w)[0] == 2.0 and 1.5 < mid(w)[1] < 6.0}   # 거실과 침실 사이
+    assert inner and not inner & out
+    assert out == {w.wall_id for w in room.walls} - inner                    # 바깥벽 전부 + 방과 발코니 사이 벽
