@@ -51,7 +51,7 @@
 
 ## 집 주인
 
-- 로그인한 채로 스캔을 올리면 고객은 `owner_id`, 승인된 기사는 `technician_id`가 된다.
+- 로그인한 채로 스캔을 올리면 고객은 `owner_id`, 승인된 기사는 `technician_id`가 된다. 로그인한 고객이 방문 스캔을 신청(`POST /api/requests`)한 뒤 기사가 그 요청으로 스캔을 등록하면 고객의 `owner_id`가 이어지고, 고객은 `GET /api/me/requests`와 `#/r`에서 상태(`requested`/`scanned`)·3D 집 링크를 바로 볼 수 있다.
 - 로그인 전에 꾸미던 집은 리모델링 화면에서 로그인하면 고객 링크의 토큰(`share_token`)으로 내 계정에 가져온다(`POST /api/projects/{pid}/claim`). 이미 주인이 있는 집은 못 가져온다.
 
 ## 저장
