@@ -24,6 +24,9 @@
   "new_stacking_pairs": 0,
   "physical_installation_approved": false,
   "packages_verified": true,
-  "pushed_and_independently_downloaded": false,
-  "incomplete_new_candidates_remaining": 29
+  "pushed_and_independently_downloaded": true,
+  "incomplete_new_candidates_remaining": 29,
+  "verified_payload_commit": "5b63ac9b790ed90fbe1475231038a774fe8a40e9",
+  "remote_payload_files_verified": 178,
+  "remote_unique_lfs_objects_verified": 104
 }

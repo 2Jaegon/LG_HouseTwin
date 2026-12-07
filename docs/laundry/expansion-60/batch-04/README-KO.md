@@ -15,3 +15,5 @@ FG19VNR은 공식 열린 정면 사진을 제공하지 않는다. 정확 SKU의 
 코드 검사와 실제 편집기 검수는 code-tests.txt / editor/results.json / editor-legacy/results.json, 이전88개 모델 원본/GLB 보존은 preservation.json, ZIP 적용·롤백과 독립 원격 다운로드는 package-application.json / remote-verification.json에서 확인한다. 파일 생성만으로 이 단계들을 완료 처리하지 않는다. 내부 CAD/내보내기1mm 기준은 LG 제조 허용오차가 아니다.
 
 웹 ZIP은 R5→R6 batch01→batch02→batch03 이후 적용하는5 SKU 변경분이며 이전 카탈로그와 GLB66개를 보존해야 한다. 적용 후 개발 서버를 다시 시작한다. 편집 원본 ZIP은 F3D/STEP/OBJ 및 기본·최종 재질 BLEND를 분리 제공한다. Git에는 자산·소스·근거·도구를 업로드하고 ZIP 파일 자체는 로컬 전달본이다. 운영 배포·병합·실제 구매·현장 승인은 하지 않는다.
+
+검증된 자산 커밋: `5b63ac9b790ed90fbe1475231038a774fe8a40e9`. 빈 독립 LFS 저장소로 네트워크 재다운로드하여178개 파일·104개 실제 LFS 객체·신규15개 GLB의 바이트/해시를 확인했다.
