@@ -68,7 +68,7 @@
   "actual_editor_verified": true,
   "existing_binary_files_preserved": 43,
   "packages_verified": true,
-  "pushed_and_independently_downloaded": false,
+  "pushed_and_independently_downloaded": true,
   "cumulative_asset_skus": 20,
   "cumulative_geometry_groups": 6,
   "cumulative_appearance_approved_skus": 18,
@@ -86,5 +86,7 @@
     "service_delivery_assembly_actual_clearances"
   ],
   "legacy_editor_regression_checks_passed": 16,
-  "delivery_verification": "package-application.json"
+  "delivery_verification": "package-application.json",
+  "verified_payload_commit": "5a986006745315b4a1fee2f59514b9f919bdf444",
+  "remote_verification": "remote-verification.json"
 }
