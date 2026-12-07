@@ -67,7 +67,7 @@ def test_no_sibling_or_prefix_inheritance(sku):
     assert requirement["mm"] is None and not requirement["confirmed"]
 
 
-@pytest.mark.parametrize("missing", ["source", "url", "checked_at", "confirmed"])
+@pytest.mark.parametrize("missing", ["source", "url", "checked_at", "confirmed", "kind"])
 def test_unverified_source_never_provides_a_confirmed_projection(missing):
     r = deepcopy(cf.load_rules().get("DUE5BGL2E"))
     if missing in ("source", "confirmed"):
@@ -129,7 +129,7 @@ def test_behind_side_high_self_and_host_do_not_block_front():
 def test_rotated_polygon_is_clipped_not_replaced_with_its_bounding_box():
     p = placement()
     # local u=x, f=z. 삼각형 AABB는 전면 strip에 닿지만 실제 삼각형은 옆에 있다.
-    triangle = {"id": "triangle", "label": "옆 사선", "poly": [[2.1, 1.4], [2.8, 1.4], [2.8, 1.8]], "y0": 0, "y1": 1}
+    triangle = {"id": "triangle", "label": "옆 사선", "poly": [[2.1, 1.4], [2.8, 1.4], [2.1, 1.8]], "y0": 0, "y1": 1}
     assert helpers().door_front_context(p, [triangle])["front"] == []
     hit = {"id": "slant", "poly": [[2.4, 1.6], [2.8, 1.8], [2.8, 2.2], [2.4, 2.0]], "y0": 0, "y1": 1}
     assert helpers().door_front_context(p, [hit])["front"][0]["dist_mm"] > 0
@@ -144,3 +144,15 @@ def test_width_only_test_retains_its_axis_result_but_requires_front_context():
     r = cf.judge(product(), cabinet(), cf.load_rules().get("DUE5BGL2E"))
     assert next(x for x in r["axes"] if x["axis"] == "w")["verdict"] == "fit"
     assert r["verdict"] == "conditional"
+
+
+@pytest.mark.parametrize("descriptor", ["590", [590], {"mm": 590, "confirmed": True, "source": "official"}])
+def test_malformed_rule_cannot_crash_or_confirm_a_projection(descriptor):
+    r = deepcopy(cf.load_rules().get("DUE5BGL2E")); r["door_front"] = descriptor
+    got = helpers().door_front_requirement(product(), r)
+    assert got["mm"] is None and not got["confirmed"]
+
+
+def test_invalid_polygon_or_unknown_height_keeps_scene_unconfirmed():
+    for ob in ({"id": "bad", "poly": [[0, 0]]}, {"id": "height", "poly": [[2.4, 1.8], [2.6, 1.8], [2.6, 2.2]], "y0": None, "y1": 1}):
+        assert not helpers().door_front_context(placement(), [ob])["front_checked"]
