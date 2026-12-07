@@ -2,9 +2,28 @@
 from types import SimpleNamespace
 
 from core.kitchen_area import check_zone
+from core.kitchen_area import foot, foot_inside
+import math
+import pytest
 
 # ㄱ자 방: 4 × 4 m에서 오른쪽 위 2 × 2 m가 빠졌다 (빠진 곳은 방 밖)
 L_ROOM = SimpleNamespace(floors=[[(0, 0), (4, 0), (4, 2), (2, 2), (2, 4), (0, 4)]], floor=None, walls=[])
+
+
+@pytest.mark.parametrize("yaw",[0, math.pi/2, .6])
+def test_island_footprint_includes_real_rear_parts_and_front_space(yaw):
+    p={"center_xz":[2,2],"size_m":[1,.91,.6],"yaw_rad":yaw,"cab":{
+       "rear_finish":{"parts":[{"box":[-500,80,-368,500,910,-350]}]},
+       "worktop_extension_parts":[{"box":[-500,880,-600,500,910,-300]}]}}
+    f=(math.cos(yaw),math.sin(yaw))
+    depths=[(x-2)*f[0]+(z-2)*f[1] for x,z in foot(p)]
+    assert min(depths)==pytest.approx(-.6)
+    assert max(depths)==pytest.approx(.3)
+    # The appliance body remains 600mm; extension geometry must not silently escape the selected area.
+    assert p["size_m"][2]==.6
+    u=(-f[1],f[0])
+    region=[(2+a*.6*u[0]+b*f[0],2+a*.6*u[1]+b*f[1]) for a,b in [(-1,-.4),(1,-.4),(1,1),(-1,1)]]
+    assert not foot_inside(p,[region],required_front_m=.6)
 
 
 def test_rect_inside_the_l_room_is_fine():
