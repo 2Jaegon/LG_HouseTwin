@@ -60,16 +60,16 @@ test("보내기 전에 빠진 칸을 칸 순서대로 알려 준다 (조사는 �
   assert.equal(checkAuth({ email: " a@b.co ", password: "12345678", name: "지" }, true), null);
 });
 
-test("이메일 모양과 가입 비밀번호 길이는 보내기 전에 본다. 로그인에서는 길이를 따지지 않는다", () => {
-  assert.deepEqual(checkAuth({ email: "bad", password: "12345678" }, false), { field: "email", msg: "이메일 주소를 확인해 주세요" });
+test("이메일 모양과 비밀번호 길이는 가입에서만 본다 (서버가 모양을 안 보는 관리자 계정의 로그인을 막지 않게)", () => {
+  assert.deepEqual(checkAuth({ email: "bad", password: "12345678", name: "지" }, true), { field: "email", msg: "이메일 주소를 확인해 주세요" });
   assert.deepEqual(checkAuth({ email: "a@b.co", password: "123", name: "지" }, true), { field: "password", msg: "비밀번호는 8자 이상이어야 해요" });
-  assert.equal(checkAuth({ email: "a@b.co", password: "123" }, false), null);
+  assert.equal(checkAuth({ email: "admin@local", password: "123" }, false), null);
 });
 
 test("비밀번호는 눌러서 볼 수 있고, 오류 글은 칸에 이을 수 있게 이름표가 있다", () => {
   for (const mode of ["login", "signup"]) {
     const h = html({ mode });
-    assert.match(h, /<button type="button" class="pw-see" aria-pressed="false" aria-controls="aPw">보기<\/button>/);
+    assert.match(h, /<button type="button" class="pw-see" aria-controls="aPw">보기<\/button>/);
     assert.match(h, /<p class="auth-err" id="authErr" role="alert" hidden><\/p>/);
   }
 });

@@ -331,7 +331,7 @@ button.sw.on { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink); }
 .hero h1 { font-size: var(--t-hero); line-height: 1.2; letter-spacing: -.035em; font-weight: 750; margin: 0 0 20px; word-break: keep-all; }
 /* 한 문장에 한 줄. 좁은 화면에서도 한글 단어 중간에서 끊지 않는다 */
 .lede { font-size: 18px; color: #4f4a43; margin: 0 0 32px; line-height: 1.75; word-break: keep-all; }
-.lede span { display: block; }
+.lede span { display: block; text-wrap: balance; }
 .recent { max-width: 1360px; margin: 0 auto; padding: 40px 56px 64px; }
 .recent h2 { font-size: var(--t-xl); margin-bottom: 14px; }
 .recent .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
@@ -574,11 +574,17 @@ dialog[open] { animation: dlg-in .18s var(--ease); }
 .auth-form, .saves-in { position: relative; padding: 28px 28px 24px; }
 .auth-form { padding: 36px 40px 28px; word-break: keep-all; }
 .auth-form h2, .saves-in h2 { font-size: 22px; margin: 0 0 4px; }
-.auth-x { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; padding: 0; border-radius: 8px; background: transparent; color: var(--graphite); border: 0; font-size: 22px; font-weight: 400; }
+.auth-x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; padding: 0; border-radius: 8px; background: transparent; color: var(--graphite); border: 0; font-size: 22px; font-weight: 400; }
 .auth-x:hover { background: var(--drafting); color: var(--ink); }
 .auth-reason { margin: 0 0 4px; color: var(--graphite); font-size: var(--t-sm); }
 .auth-form label em { font-style: normal; color: var(--graphite); opacity: .8; margin-left: 4px; }
 .auth-form input { border-radius: 8px; min-height: 44px; }
+.auth-form input[aria-invalid="true"] { border-color: var(--nofit); }
+.pw-row { position: relative; }
+.pw-row input { padding-right: 68px; }
+.pw-see { position: absolute; right: 0; top: 0; height: 100%; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--graphite); font-size: var(--t-xs); }
+.pw-see:hover { background: none; color: var(--ink); }
+.auth-form .pw-row + .auth-err, .auth-form input + .auth-err { margin-top: 6px; }
 .auth-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
 .auth-note { margin: 12px 0 0; color: var(--graphite); font-size: var(--t-xs); }
 .g-wrap { margin: 20px 0 2px; }
@@ -607,6 +613,7 @@ dialog.survey { width: min(560px, calc(100vw - 24px)); }
 .survey-foot .link { background: none; border: 0; padding: 8px 0; color: var(--graphite); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .survey-foot .primary { padding: 11px 28px; }
 @media (max-width: 720px) { .survey-in { padding: 26px 18px 0; } }
+@media (pointer: coarse) { .survey .onb-chip { min-height: 44px; } }
 
 /* ---------- 리모델링 저장 막대 ---------- */
 .savebar { display: flex; align-items: center; gap: 6px; margin-left: auto; }

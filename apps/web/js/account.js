@@ -1,8 +1,8 @@
 // 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 기사 관리(관리자), 리모델링 저장 막대(자동·수동 저장)
 import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
 import { josa } from "./josa.js";
-import { authHtml, authShell } from "./authview.js";
-import { needsSurvey, surveyHtml } from "./prefs.js";
+import { authHtml, authShell, checkAuth } from "./authview.js";
+import { needsSurvey, surveyHtml, pickAnswer, paintChips } from "./prefs.js";
 
 const ROLE = { customer: "고객", technician: "기사", admin: "관리자" };
 const TECH_STATUS = { pending: "승인 대기", approved: "승인됨", suspended: "이용 중지", rejected: "거절됨" };
@@ -56,7 +56,26 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
     done(u);
     if (fresh && needsSurvey(u)) openSurvey();
   };
-  const showErr = (msg) => { const err = dlg.querySelector(".auth-err"); if (err) { err.hidden = false; err.textContent = msg; } };
+  // 칸이 있으면 그 칸 바로 아래에 적고 이어 준다(읽어 주는 도구가 어느 칸인지 안다). 없으면 보내기 단추 위
+  const showErr = (msg, input) => {
+    const err = dlg.querySelector(".auth-err");
+    if (!err) return;
+    const unmark = (i) => { i.removeAttribute("aria-invalid"); i.removeAttribute("aria-describedby"); };
+    dlg.querySelectorAll("[aria-invalid]").forEach(unmark);
+    err.hidden = false;
+    err.textContent = msg;
+    if (!input) { dlg.querySelector(".auth-go").before(err); return; }
+    (input.closest(".pw-row") || input).after(err);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "authErr");
+    input.focus();
+    input.addEventListener("input", () => { err.hidden = true; unmark(input); }, { once: true });
+  };
+  // showModal은 첫 단추(×)에 초점을 둔다: 마우스 쓰는 화면에서는 첫 칸으로. 폰은 자판이 구글 단추를 가려 두지 않는다
+  const focusFirst = () => {
+    const el = dlg.querySelector("form")?.elements;
+    (el?.email?.value ? el.password : el?.email)?.focus();
+  };
   // 구글에서 돌아오면: 있는 계정이면 바로 로그인, 처음인 기사면 소속 정보를 더 받는다
   const google = async ({ credential }) => {
     try {
@@ -92,7 +111,7 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
       </div>
       <label for="aPhone">연락처</label><input id="aPhone" name="phone" type="tel" required maxlength="30" autocomplete="tel">
       <p class="auth-note">관리자가 확인하고 승인하면 상담 요청과 스캔 등록을 쓸 수 있어요.</p>
-      <p class="auth-err" role="alert" hidden></p>
+      <p class="auth-err" id="authErr" role="alert" hidden></p>
       <button class="primary auth-go">가입하기</button>
       <p class="auth-switch"><a href="#" data-back>다른 방법으로 가입</a></p>`);
     dlg.querySelector(".auth-x").onclick = () => dlg.close();
@@ -102,8 +121,8 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
     form.onsubmit = async (e) => {
       e.preventDefault();
       const go = dlg.querySelector(".auth-go");
-      const miss = [...form.elements].find((i) => i.required && !i.value.trim());
-      if (miss) { showErr(`${dlg.querySelector(`label[for="${miss.id}"]`)?.textContent.trim()}을(를) 넣어 주세요`); miss.focus(); return; }
+      const bad = checkAuth(Object.fromEntries(new FormData(form)), true);
+      if (bad) { showErr(bad.msg, form.elements[bad.field]); return; }
       go.disabled = true;
       try {
         const out = await post("/api/auth/google", { credential: state.gcred, role: "technician", ...Object.fromEntries(new FormData(form)) });
@@ -113,7 +132,10 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
         // 구글 확인은 1시간짜리라 오래 두면 다시 눌러야 한다
         if (ex.status === 401) { state.gcred = null; render(); showErr("구글 확인 시간이 지났어요. 구글 버튼을 다시 눌러 주세요"); return; }
         showErr(ex.message);
-      } finally { go.disabled = false; }
+      } finally {
+        go.disabled = false;
+        if (dlg.open && !dlg.contains(document.activeElement)) go.focus();
+      }
     };
     form.elements.center.focus();
   };
@@ -130,12 +152,18 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
     }));
     const form = dlg.querySelector("form");
     for (const [k, v] of Object.entries(state.values || {})) if (form.elements[k]) form.elements[k].value = v;
+    const see = dlg.querySelector(".pw-see");
+    see.onclick = () => {
+      const pw = form.elements.password, show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      see.textContent = show ? "숨기기" : "보기";
+    };
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const err = dlg.querySelector(".auth-err"), go = dlg.querySelector(".auth-go");
+      const go = dlg.querySelector(".auth-go");
       const f = Object.fromEntries(new FormData(form));
-      const miss = [...form.elements].find((i) => i.required && !i.value.trim());
-      if (miss) { err.hidden = false; err.textContent = `${dlg.querySelector(`label[for="${miss.id}"]`)?.firstChild.textContent.trim() || "빈 칸"}을(를) 넣어 주세요`; miss.focus(); return; }
+      const bad = checkAuth(f, signup);
+      if (bad) { showErr(bad.msg, form.elements[bad.field]); return; }
       go.disabled = true;
       const label = go.textContent;
       go.textContent = "확인 중…";
@@ -144,11 +172,14 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
         setAuth(out.token, out.user);
         finish(out.user, signup);
       } catch (ex) {
-        err.hidden = false;
-        err.textContent = ex.status === 422 && !signup ? "이메일과 비밀번호를 확인해 주세요" : ex.message;
-      } finally { go.disabled = false; go.textContent = label; }
+        showErr(ex.status === 422 && !signup ? "이메일과 비밀번호를 확인해 주세요" : ex.message);
+      } finally {
+        go.disabled = false;
+        go.textContent = label;
+        if (dlg.open && !dlg.contains(document.activeElement)) go.focus(); // 꺼진 단추에서 빠져나간 초점을 되돌린다
+      }
     };
-    (form.elements.email.value ? form.elements.password : form.elements.email).focus();
+    focusFirst();
     drawGoogle();
   };
   const keep = () => { const form = dlg.querySelector("form"); if (form) state.values = Object.fromEntries([...new FormData(form)].filter(([k]) => k !== "password")); };
@@ -156,6 +187,7 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // 바깥 누르면 닫기
   render();
   dlg.showModal();
+  if (matchMedia("(pointer: fine)").matches) focusFirst();
   return result;
 }
 
@@ -168,7 +200,7 @@ export function openSurvey() {
   dlg.className = "auth survey";
   dlg.setAttribute("aria-labelledby", "surveyH");
   document.body.append(dlg);
-  const state = { purpose: u.prefs?.purpose || null, interests: [...(u.prefs?.interests || [])] };
+  let state = { purpose: u.prefs?.purpose || null, interests: [...(u.prefs?.interests || [])] };
   const save = async (answers) => {
     try {
       const user = await api("/api/me/prefs", { method: "PUT", body: JSON.stringify(answers) });
@@ -180,22 +212,13 @@ export function openSurvey() {
       err.textContent = ex.message;
     }
   };
-  const render = () => {
-    const at = dlg.scrollTop;
-    dlg.innerHTML = surveyHtml(state, CATEGORY_GROUP, (c) => CATEGORY[c] || c);
-    dlg.scrollTop = at;
-    dlg.querySelectorAll("[data-purpose]").forEach((b) => (b.onclick = () => { state.purpose = state.purpose === b.dataset.purpose ? null : b.dataset.purpose; render(); }));
-    dlg.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => {
-      const c = b.dataset.cat;
-      state.interests = state.interests.includes(c) ? state.interests.filter((x) => x !== c) : [...state.interests, c];
-      render();
-    }));
-    dlg.querySelector("[data-save]").onclick = () => save(state);
-    // '나중에': 처음 묻는 것이면 건너뛴 것을 적고, 다시 연 것이면 그대로 닫는다
-    dlg.querySelector("[data-skip]").onclick = () => (u.prefs ? dlg.close() : save({ purpose: null, interests: [] }));
-  };
+  dlg.innerHTML = surveyHtml(state, CATEGORY_GROUP, (c) => CATEGORY[c] || c);
+  const chips = dlg.querySelectorAll(".onb-chip");
+  chips.forEach((b) => (b.onclick = () => { state = pickAnswer(state, b.dataset); paintChips(chips, state); }));
+  dlg.querySelector("[data-save]").onclick = () => save(state);
+  // '나중에': 처음 묻는 것이면 건너뛴 것을 적고, 다시 연 것이면 그대로 닫는다
+  dlg.querySelector("[data-skip]").onclick = () => (u.prefs ? dlg.close() : save({ purpose: null, interests: [] }));
   dlg.addEventListener("close", () => dlg.remove());
-  render();
   dlg.showModal();
 }
 
