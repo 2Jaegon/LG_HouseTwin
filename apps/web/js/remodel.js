@@ -30,7 +30,7 @@ import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
 import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
-import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
+import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
 import { bodiesFrom, body as colBody, sweep } from "./collide.js";
@@ -1330,13 +1330,9 @@ export async function customer(pid) {
       const cur = f.variants.find((v) => v.sku === pick[f.family_id]) || f.variants[0];
       if (!ok(cur)) { const v = f.variants.find((x) => left.has(x.sku) && ok(x)); if (v) pick[f.family_id] = v.sku; }
     });
-    const qUp = (document.getElementById("q").value || "").trim().toUpperCase();
-    if (qUp.length >= 4) items.forEach((f) => { // 모델 코드로 검색했을 때 일치하는 색상·파생 모델을 바로 보여 준다
-      const cur = pick[f.family_id] || f.variants[0].sku;
-      if (!cur.toUpperCase().includes(qUp)) {
-        const hit = f.variants.find((x) => left.has(x.sku) && x.sku.toUpperCase().includes(qUp));
-        if (hit) pick[f.family_id] = hit.sku;
-      }
+    items.forEach((f) => { // 판매 코드도 실제 선택·배치할 SKU까지 연결한다
+      const hit = matchingProductSku(q, f.variants.filter(v=>left.has(v.sku)), pick[f.family_id] || f.variants[0].sku);
+      if (hit) pick[f.family_id] = hit;
     });
     suggPool = items.filter((f) => !f.demo_only && f.product_dims_mm?.w && f.product_dims_mm?.h && f.product_dims_mm?.d)
       .slice(0, SUGG_POOL).map((f) => pick[f.family_id] || f.variants[0].sku);

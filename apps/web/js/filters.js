@@ -80,6 +80,18 @@ export function matchesProductQuery(query, family, categoryLabel = "") {
     liters:family.variants.map(v=>v.options?.capacity_l).filter(Boolean)});
 }
 
+/** 검색에 맞는 대표 SKU를 고른다. 정확한 판매 코드가 부분 일치보다 우선한다. */
+export function matchingProductSku(query, variants, currentSku) {
+  const q = String(query ?? "").trim().toUpperCase();
+  if (q.length < 4) return null;
+  const codes = (v) => [v.sku, v.options?.sales_code, v.options?.model_code].filter(Boolean).map(x=>String(x).toUpperCase());
+  const exact = variants.find(v=>codes(v).includes(q));
+  if (exact) return exact.sku;
+  const current = variants.find(v=>v.sku===currentSku);
+  if (current && codes(current).some(c=>c.includes(q))) return current.sku;
+  return variants.find(v=>codes(v).some(c=>c.includes(q)))?.sku || null;
+}
+
 /** 품목이 속한 대분류 키. groups = [[키, 이름, [품목…]], …] (core.js CATEGORY_GROUP) */
 export const groupOf = (cat, groups) => groups.find(([, , cs]) => cs.includes(cat))?.[0] || "";
 
