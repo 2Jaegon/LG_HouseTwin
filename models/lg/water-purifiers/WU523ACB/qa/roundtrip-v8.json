@@ -1,0 +1,19 @@
+{
+  "sku": "WU523ACB",
+  "material_only": true,
+  "cad_unchanged": true,
+  "transforms_preserved": true,
+  "bounds_xyz_mm": [
+    170.00000178813934,
+    468.9886271953583,
+    954.0000557899475
+  ],
+  "reopened_blend": true,
+  "reimported_final_glb": true,
+  "embedded_control_texture": true,
+  "glb_sha256": "70f1ab472d0fa288f97375de1e4e23b029fb88b61ca7cb883788760d28979332",
+  "appearance_score": null,
+  "browser_verified": false,
+  "active_control_uv_verified": true,
+  "mesh_count": 5
+}
