@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "date": "2026-12-07",
+  "integrated_commit": "5f7bc6889488888b2f7674bcf26bed9398132c65",
+  "preserved_snapshots": [
+    {
+      "baseline": "c6f841abf1ff2a45c045295e1d870a239e0b2c69",
+      "non_dishwasher_files_unchanged": 5244
+    },
+    {
+      "baseline": "5309db3dfa2f1a01bf9d56b7a3505508b0914ced",
+      "non_dishwasher_files_unchanged": 5640
+    }
+  ],
+  "merge_conflicts": 0,
+  "forced_push": false,
+  "production_deployed": false
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "date": "2026-12-07",
+  "published_artifact_commit": "5f7bc6889488888b2f7674bcf26bed9398132c65",
+  "integration_commit": "5f7bc6889488888b2f7674bcf26bed9398132c65",
+  "fresh_independent_clone": true,
+  "source_git_blobs_verified": 1029,
+  "GLBs_downloaded_and_sha_verified": 63,
+  "native_files_downloaded_and_sha_verified": 42,
+  "OBJ_files_downloaded_and_sha_verified": 14,
+  "editable_archive_downloaded_sha256": "67ee06b0fb61e66a82f0000cd3f98d95cfa18ca79cd632c98ee8496b858c6c29",
+  "editable_archive_manifest_entries_verified": 203,
+  "fresh_clone_installation_cases_passed": 169,
+  "production_deployed": false
+}
