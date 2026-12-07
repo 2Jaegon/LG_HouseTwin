@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from family import GAL, Family, part_bbox, photo_file  # noqa: E402
 
 N = 24
+COLS_BOTTOM_ONLY = False  # photos.cols_bottom_only: 세로줄은 아래 끝만 맞춤(앞뒤로 뚫린 홈처럼 맞추기 상자에 없는 빈 곳이 위에 있을 때)
 
 
 def hull(pts):
@@ -192,6 +193,8 @@ def residuals(boxes, mask, tgt):
             lo, hi = span(ps, val, 1 if kind == "r" else 0)
             if lo is None:
                 out += [W * 0.05, W * 0.05]
+            elif kind == "c" and COLS_BOTTOM_ONLY:
+                out += [0.0, hi - b]
             else:
                 out += [lo - a, hi - b]
         return np.array(out)
@@ -228,6 +231,8 @@ def main():
     out_p = F.dir / "metadata" / "photo-cameras.json"
     res = json.loads(out_p.read_text(encoding="utf-8")) if out_p.exists() else {}
     PH = F.cfg["photos"]
+    global COLS_BOTTOM_ONLY
+    COLS_BOTTOM_ONLY = bool(PH.get("cols_bottom_only"))
     lines, new = [], {}
     for O in F.outputs:
         if only and O["id"] != only:

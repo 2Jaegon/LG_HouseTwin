@@ -25,7 +25,7 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "AERO-TOWER",
+  "next": "WALLFIT-S",
   "done_groups": [
    "PLUS-2T",
    "PLUS-1T",
@@ -34,7 +34,8 @@
    "HIT-360",
    "AERO-HIT",
    "AERO-BOOSTER",
-   "AERO-MINI"
+   "AERO-MINI",
+   "AERO-TOWER"
   ]
  },
  "downloads": {
@@ -268,6 +269,32 @@
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-AERO-MINI-source-v01.zip"
+   ]
+  },
+  "AERO-TOWER": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-TOWER-floor.glb": {
+     "size_mm": [
+      353.98,
+      1140.0,
+      353.99
+     ],
+     "skus": [
+      "FS065PSKA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "FS065PSKA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-TOWER-source-v01.zip"
    ]
   }
  }

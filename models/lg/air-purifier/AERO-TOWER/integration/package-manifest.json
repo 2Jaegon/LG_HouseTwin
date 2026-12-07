@@ -1,0 +1,124 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "AERO-TOWER",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "FS065PSKA.AKOR"
+ ],
+ "outputs": {
+  "AERO-TOWER-floor": [
+   "FS065PSKA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "FS065PSKA": 90
+  },
+  "dimension_max_dev_mm": 0.02,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/AERO-TOWER-floor.glb",
+   "bytes": 768608,
+   "sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1878,
+   "sha256": "5702aaf2176ba90850bbb5d4f99d528a5e0f04f76bd878f5cb743ed6adc37071"
+  },
+  {
+   "path": "metadata/FS065PSKA.json",
+   "bytes": 1583,
+   "sha256": "7ec01f1b28ca4f953dee4b490a97fe2fe3c866a0d77f3ede6951d0dae224a01f"
+  },
+  {
+   "path": "metadata/installation/FS065PSKA.json",
+   "bytes": 2452,
+   "sha256": "a40b46b742a12bf1f54c3c26acd086a0a3725fda00df3200ce1512e5411a27ae"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 4061,
+   "sha256": "78873f03d030bcfeba398648d4490004df2ce35b0ab8fe7adb7610549c95418d"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 729,
+   "sha256": "65691215bae552bdd1853fc4e51c437e7068af15b58a148f7907843ad9b4343d"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 968,
+   "sha256": "1576d77fb6f2ceeb02f1a145c64abdf41ebb03599cb3870146bca6496db5a791"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4450,
+   "sha256": "bbc651213ecc795bc0efdbd32b0b92efe8f6d2fc25c270e4cb85023bbcc3f7c1"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2176,
+   "sha256": "ea641caa4ca2200a6f5de16454bfb7db53ee00f727e898d124b47072dc70f8f8"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1153,
+   "sha256": "bbe9890f730ad26e87e43ac415ef029793941a24a76d3f8a76ad52244f6063b5"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4472,
+   "sha256": "95f645f41ef133a154ff35da990ce994b37d30cd8e7776f4781e681642d1418c"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 4489,
+   "sha256": "ac145607d31b92a6b0333cc5d0f4cfd07d31a86446eed68c1a081cd119c6562f"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2007,
+   "sha256": "373bc5e5a22bdcf4c7988a7f5ecdd7c3293979656ed2d41d9b1dae3fd28ce803"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2139,
+   "sha256": "2ecef16f2da028afe8900d56462a9222c27cf847e3aefbf7004f98272389f659"
+  },
+  {
+   "path": "qa/renders/FS065PSKA-front.png",
+   "bytes": 298900,
+   "sha256": "2de250615d92dfc0eb0f2970c43eaa8a73da3f873ac98650c2a1a97a57cf6048"
+  },
+  {
+   "path": "qa/compare/FS065PSKA-front-compare.jpg",
+   "bytes": 37933,
+   "sha256": "fcb9f2235cbb401bb7e1fbaef9598b23929b8d92e9a5486843647678cad7b628",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-AERO-TOWER-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

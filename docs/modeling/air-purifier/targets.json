@@ -2302,7 +2302,7 @@
    "order": 9,
    "family_id": "AERO-TOWER",
    "candidate_group": "G8",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "원통 타워(오브제컬렉션 에어로타워 Hit, 공기청정 + 온풍 겸용)",
    "size_wxhxd_mm": "265 x 1120 x 265",

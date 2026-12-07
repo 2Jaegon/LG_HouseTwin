@@ -1,0 +1,50 @@
+{
+ "sku": "FS065PSKA",
+ "full_code": "FS065PSKA.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 에어로타워 Hit (온풍 겸용)",
+ "color": "카밍 베이지",
+ "category_sub": "에어로시리즈",
+ "family_id": "AERO-TOWER",
+ "install": "floor",
+ "output": "AERO-TOWER-floor",
+ "glb": "web/AERO-TOWER-floor.glb",
+ "variant_name": "FS065PSKA.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 265.0,
+   "h": 1120.0,
+   "d": 265.0
+  },
+  "weight_kg": 11.1,
+  "features": {
+   "청정 사용 면적 (㎡)": "18.4",
+   "색상": "카밍 베이지",
+   "소음 (터보 / 10단계 / 취침모드) (dB)": "52 / 44 / 23",
+   "소음(선풍, 터보/10단계/1단계) (dB)": "52 / 44 / 25",
+   "소음 (온풍, 10단계/1단계) (dB)": "44 / 26",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "에어로 퓨리청정 V 필터 × 1개"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 354.0,
+  "h": 1140.0,
+  "d": 354.0
+ },
+ "installation": {
+  "file": "metadata/installation/FS065PSKA.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}
