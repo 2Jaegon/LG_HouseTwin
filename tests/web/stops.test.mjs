@@ -1,6 +1,7 @@
 // 둘러보기에서 들를 곳과 그 사이 길 (apps/web/js/stops.js). 실행: node --test tests/web/*.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { buildWorld, isBlocked } from "../../apps/web/js/walk.js";
 import { tourStops, findPath, lookYaw, nearestStop } from "../../apps/web/js/stops.js";
 
@@ -132,4 +133,30 @@ test("가구·가전을 볼 때도 사이에 다른 가구가 끼지 않는 자�
     const p = [fr.pos[0] + ((to[0] - fr.pos[0]) * i) / n, fr.pos[1] + ((to[1] - fr.pos[1]) * i) / n];
     assert.ok(!isBlocked(p, world, 0.05, 1.2), `사이에 키 큰 가구가 있다: ${p}`);
   }
+});
+
+// 2026-12-07 운영: 도면으로 만든 집(벽 89장)에서 현관에 서서 작은 도면의 먼 발코니를 누르면 탭이 3분 넘게 멈췄다.
+// 길 값(cost)을 32비트로 적어 두고 64비트로 견줘서, 같은 길이의 길이 나올 때마다 "더 짧다"고 보고 같은 칸을 끝없이 다시 넣었다.
+const HOUSE = JSON.parse(fs.readFileSync(new URL("./fixtures/house-plan.json", import.meta.url)));
+
+test("큰 집에서 먼 발코니까지 가는 길도 0.2초 안에 찾는다", () => {
+  const world = buildWorld(HOUSE, [], []);
+  const from = tourStops(HOUSE, [], [], world, { objects: {} })[0].pos; // 현관
+  for (const far of [[14.07, 13.89], [17, 14.6], [17.83, 14.84]]) {
+    const t0 = performance.now();
+    const path = findPath(from, far, world);
+    const ms = performance.now() - t0;
+    assert.ok(path && path.length > 2, `${far}까지 길이 없다`);
+    assert.ok(ms < 200, `${far}까지 ${ms.toFixed(0)} ms`);
+    for (const p of path.slice(1, -1)) assert.ok(!isBlocked(p, world, 0.2), `길이 벽을 지난다: ${p}`);
+  }
+});
+
+test("갈 수 없는 곳은 집 전체를 한 번만 훑고 길이 없다고 답한다", () => {
+  const world = buildWorld(HOUSE, [], []);
+  world.walls.push({ a: [13, 0], b: [13, 16], t: 0.2 }); // 집을 둘로 막는 벽
+  const from = tourStops(HOUSE, [], [], world, { objects: {} })[0].pos;
+  const t0 = performance.now();
+  assert.equal(findPath(from, [17, 14.6], world), null);
+  assert.ok(performance.now() - t0 < 200);
 });
