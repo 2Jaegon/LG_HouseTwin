@@ -10,6 +10,21 @@ import pytest
 L_ROOM = SimpleNamespace(floors=[[(0, 0), (4, 0), (4, 2), (2, 2), (2, 4), (0, 4)]], floor=None, walls=[])
 
 
+@pytest.mark.parametrize("yaw",[0,math.pi/2,.6])
+def test_actual_model_envelope_cannot_escape_a_zone_that_only_fits_the_official_body(yaw):
+    p={"center_xz":[2,2],"size_m":[.24,.997,.24],"yaw_rad":yaw,
+       "env_m":{"left":.013,"right":.013,"front":.026}}
+    f=(math.cos(yaw),math.sin(yaw));u=(f[1],-f[0])
+    polygon=[(2+a*u[0]+b*f[0],2+a*u[1]+b*f[1]) for a,b in [(-.125,-.15),(.125,-.15),(.125,.9),(-.125,.9)]]
+    assert not foot_inside(p,[polygon]),"첨부 모델의 266mm 외형을 250mm 영역 안으로 축소하지 않는다"
+    points=foot(p)
+    widths=[(x-2)*u[0]+(z-2)*u[1] for x,z in points]
+    fronts=[(x-2)*f[0]+(z-2)*f[1] for x,z in points]
+    assert min(widths)==pytest.approx(-.133) and max(widths)==pytest.approx(.133)
+    assert min(fronts)==pytest.approx(-.12) and max(fronts)==pytest.approx(.146)
+    assert p["size_m"]==[.24,.997,.24]
+
+
 @pytest.mark.parametrize("yaw",[0, math.pi/2, .6])
 def test_island_footprint_includes_real_rear_parts_and_front_space(yaw):
     p={"center_xz":[2,2],"size_m":[1,.91,.6],"yaw_rad":yaw,"cab":{

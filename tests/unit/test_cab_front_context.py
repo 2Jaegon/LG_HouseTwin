@@ -33,6 +33,16 @@ def test_wall_solid_blocks_but_real_door_opening_does_not(svc):
     assert hole["front_checked"] and hole["front"] == []
 
 
+def test_model_envelope_in_front_of_dishwasher_is_checked_before_the_nominal_body(svc):
+    p,host,app=setup()
+    # Body begins 816.5mm away, but its real reverse-facing front projects 300mm into that space.
+    p["scene_state"]["placements"].append({"placement_id":"oversize","sku":"decor:basecab",
+        "center_xz":[3.2,2],"yaw_rad":3.141592653589793,"size_m":[.6,1,.2],"env_m":{"front":.3}})
+    got=svc._cab_front_context(p,host,app,Room(walls=[]))
+    assert got["front_checked"]
+    assert next(x for x in got["front"] if x["id"]=="oversize")["dist_mm"]==pytest.approx(516.5)
+
+
 def test_partial_opening_leaves_real_side_wall_in_front_strip(svc):
     p, host, app = setup()
     got = svc._cab_front_context(p, host, app, room(opening(offset=.5, width=.5)))
