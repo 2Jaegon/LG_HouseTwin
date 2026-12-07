@@ -284,7 +284,9 @@ class AssemblyMixin:
         영역을 지웠으면 구간 제한을 뺀다. 벽이 지금 영역에 안 닿으면 False."""
         if not spec or not spec.get("limit"):
             return spec
-        areas = self._kitchen_area(p)
+        if spec.get("range_source") == "wall":
+            return spec
+        areas = self._kitchen_area(p,spec.get("zone_id"))
         if not areas:
             return {k: v for k, v in spec.items() if k != "limit"}
         lim = self._area_limit(room, p, wall_id, areas)

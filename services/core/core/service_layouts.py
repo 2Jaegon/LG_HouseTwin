@@ -163,12 +163,18 @@ class LayoutMixin:
         before = {x.get("placement_id") for x in q["scene_state"]["placements"]}
         for w in spec["walls"]:
             fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve") if w.get(k) is not None}
+            if spec.get("wall_range_mm") is not None:
+                fs["limit"] = spec["wall_range_mm"]
+                fs["range_source"] = "wall"
             if areas:
                 lim = self._area_limit(room, q, w["wall_id"], areas)
                 if lim is None:
                     return {"ok": False, "issues": [{"code": "out_of_area", "level": "no",
                                                      "label": f"벽 {[x.wall_id for x in room.walls].index(w['wall_id']) + 1}이 주방 영역에 닿지 않아요"}]}, None
+                if fs.get("limit"):
+                    lim=[max(lim[0],fs["limit"][0]),min(lim[1],fs["limit"][1])]
                 fs["limit"] = lim
+                fs["zone_id"] = spec.get("zone_id")
             out = self._asm_fill(room, q, w["wall_id"], {**apps, "pantry": bool(spec.get("pantry"))}, w.get("tall_side"), False, fs)
             if not out["ok"]:
                 issues = out["plan"]["issues"]
@@ -348,9 +354,20 @@ class LayoutMixin:
         room, p0 = self.get_room(pid), self.get_project(pid)
         apps = apps or self._asm_default_apps()
         spec = copy.deepcopy(spec)
+        if spec.get("conditions_revision"):
+            from collections import Counter
+            from .service import Invalid
+            try:
+                current = self._planning_revision(room,p0,spec.get("zone_id"),spec.get("requested_skus") or [])
+            except Invalid:
+                current = None
+            if current != spec["conditions_revision"]:
+                return {"ok":False,"issues":[{"code":"planning_stale","level":"no","label":"영역·가구·설비 조건이 바뀌었어요. 배치안을 다시 생성해 주세요"}]}
+            if Counter(s for _,s in self._app_skus(apps)) != Counter(spec.get("requested_skus") or []):
+                return {"ok":False,"issues":[{"code":"selection_mismatch","level":"no","label":"선택한 모델과 수량을 모두 유지해야 해요"}]}
         spec.pop("area", None)
         if spec.get("scope") == "kitchen":  # 주방 영역은 화면이 보낸 값이 아니라 저장된 영역으로 (service_plans._kitchen_area)
-            area = self._kitchen_area(p0)
+            area = self._kitchen_area(p0,spec.get("zone_id"))
             if area:
                 spec["area"] = area
         res, q = self._try_spec(room, p0, spec, apps)

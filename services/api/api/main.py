@@ -1028,7 +1028,7 @@ class RunKitchen(BaseModel):
     model_config = {"extra": "forbid"}
     scope: Optional[Literal["full", "edit", "fridge"]] = Field(None, description="설계 범위: 주방 전체 / 기존 주방 수정 / 냉장고장만")
     keep_sink: Optional[bool] = Field(None, description="기존 주방 수정: 다른 곳 싱크대를 그대로 둠")
-    ceiling_mm: Optional[float] = Field(None, ge=1800, le=4000, description="확인한 천장 높이")
+    ceiling_mm: Optional[float] = Field(None, gt=0, le=10000, description="확인한 천장 높이; null은 미확인으로 해제")
 
 
 class RunMove(BaseModel):
@@ -1054,6 +1054,8 @@ class RunIn(BaseModel):
 
 def _run_spec(body: RunIn) -> dict:
     d = body.model_dump(exclude_none=True)
+    if body.kitchen and "ceiling_mm" in body.kitchen.model_fields_set:
+        d.setdefault("kitchen", {})["ceiling_mm"] = body.kitchen.ceiling_mm
     for t in ("base", "wall"):  # app을 빼는 요청(null)은 그대로 넘긴다
         for m, src in zip(d["rows"][t], getattr(body.rows, t)):
             if "app" in src.model_fields_set and src.app is None:
@@ -1095,7 +1097,7 @@ class AsmAppIn(BaseModel):
 
 class AsmAppsIn(BaseModel):
     model_config = {"extra": "forbid"}
-    fridges: list[AsmAppIn] = Field(default_factory=list, max_length=3)
+    fridges: list[AsmAppIn] = Field(default_factory=list, max_length=12)
     dishwasher: Optional[AsmAppIn] = None
     cooktop: Optional[AsmAppIn] = None
 
@@ -1159,6 +1161,12 @@ class CandSpecIn(BaseModel):
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
+    zone_id: Optional[str] = Field(None, max_length=40)
+    requested_skus: list[str] = Field(default_factory=list, max_length=12)
+    conditions_revision: Optional[str] = Field(None, max_length=64)
+    wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
+    island_function: Optional[Literal["storage", "sink", "cooktop", "mixed"]] = None
+    island_seating: int = Field(0, ge=0, le=6)
 
 
 class CandApplyIn(BaseModel):
@@ -1180,7 +1188,11 @@ def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
 class PlansIn(BaseModel):
     model_config = {"extra": "forbid"}
     scope: Literal["kitchen", "wall"]
-    wall_id: str = Field(max_length=40)
+    wall_id: Optional[str] = Field(None, max_length=40)
+    zone_id: Optional[str] = Field(None, max_length=40)
+    wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
+    island_functions: list[Literal["storage", "sink", "cooktop", "mixed"]] = Field(default_factory=lambda: ["storage", "sink", "cooktop", "mixed"], max_length=4)
+    island_seating: int = Field(0, ge=0, le=6)
     skus: list[str] = Field(default_factory=list, max_length=12)
     walls: Optional[list[str]] = Field(None, max_length=40)  # 주방 전체에서 쓸 벽 (없으면 자동)
     clear: list[str] = Field(default_factory=list, max_length=100)  # 치우고 계산할 스캔 가구
@@ -1190,11 +1202,39 @@ class PlansIn(BaseModel):
 def assembly_plans(pid: str, body: PlansIn, s: Service = S):
     """범위·벽·고른 가전으로 배치안 (저장 안 함). 미리보기·적용은 candidates/preview·apply에 카드의 spec·apps를 그대로."""
     try:
-        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear)
+        return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear,
+                                zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
+                                island_functions=body.island_functions, island_seating=body.island_seating)
     except NotFound:
         raise
     except KeyError:
         raise HTTPException(404, f"벽 없음: {body.wall_id}")
+
+
+class SiteCheckIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    state: Literal["ok", "bad", "unknown"] = "unknown"
+    origin: Literal["measured", "reported", "scan"] = "reported"
+    source: Optional[str] = Field(None, max_length=500)
+
+
+class KitchenSiteIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    site_checks: dict[Literal["hood_support", "beam_clearance", "exhaust_route", "exhaust_exit", "hood_power", "cooktop_power", "compatibility", "sink_supply", "sink_drain", "dishwasher_connections"], SiteCheckIn] = Field(default_factory=dict)
+    hood_model: Optional[str] = Field(None, max_length=80)
+    hood_mount: Literal["ceiling", "wall", "unknown"] = "unknown"
+    hood_height_mm: Optional[float] = Field(None, gt=0, le=10000)
+    hood_height_origin: Literal["measured", "reported", "scan"] = "reported"
+
+
+@app.get("/api/projects/{pid}/assembly/context")
+def kitchen_context(pid: str, s: Service = S):
+    return s.kitchen_planning_context(pid)
+
+
+@app.patch("/api/projects/{pid}/assembly/context")
+def kitchen_context_update(pid: str, body: KitchenSiteIn, s: Service = S):
+    return s.update_kitchen_planning_context(pid, body.model_dump(exclude_unset=True))
 
 
 @app.post("/api/projects/{pid}/assembly/candidates/preview")
