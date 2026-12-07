@@ -132,6 +132,7 @@ export function editorHtml(ed, room) {
   return `<div class="ka" role="group" aria-label="주방 영역 편집">
     <p class="pfl-sub"><b>주방 영역</b> <small>${ed.polygon ? "기존 경계를 그대로 편집해요. 꼭짓점을 옮겨 실제 모양에 맞춰 주세요" : "사각형을 끌어 옮기고 모서리를 끌어 크기를 바꿔요. 통로까지 넉넉히 잡아 주세요"}</small></p>
     <svg class="ka-plan" data-ka-svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="touch-action: none">${floors}${walls}<g data-ka-g>${ed.polygon ? polygonSvg(ed,box) : rectSvg(ed.rect, box)}</g></svg>
+    <p class="hint-sm">3D 바닥의 분홍색 면과 테두리가 지금 지정한 범위예요. 이동·크기 변경이 바로 반영돼요.</p>
     ${ed.polygon ? `<p>선택 범위 가로 ${mm(ed.rect.w)} × 세로 ${mm(ed.rect.d)} mm</p><div class="ka-dims">${ed.polygon.map((p,i)=>p.map((n,j)=>`<label><span>점 ${i+1} ${j===0 ? "가로" : "세로"} 위치</span><input type="number" step="10" data-ka-point="${i},${j}" value="${Math.round(n*1000)}"${off}><small>mm</small></label>`).join("")).join("")}</div>` : `<div class="ka-dims">${DIMS.map(([k, t]) => `<label><span>${t}</span><input type="number" inputmode="numeric" step="10" data-ka-dim="${k}" value="${dimMm(ed.rect, box, k)}"${off}><small>mm</small></label>`).join("")}</div>`}
     <p class="hint-sm">영역에 닿은 실제 벽에만 장을 놓고, 장·가전 바닥 전체가 영역 안에 있어야 해요. 영역을 모두 장으로 채우지는 않아요.</p>
     ${ed.error ? `<p class="pfl-err" role="alert">${esc(ed.error)}</p>` : ""}
@@ -198,13 +199,21 @@ export function wireEditor(root, ed, room, { changed } = {}) {
     show();
     svg.querySelector("[data-ka-move]")?.focus();
   });
-  root.querySelectorAll("[data-ka-dim]").forEach((i) => i.addEventListener("change", () => {
-    const next = setDim(ed.rect, i.dataset.kaDim, i.value, box);
-    if (!next) { i.value = dimMm(ed.rect, box, i.dataset.kaDim); return; }
-    ed.rect = next; ed.error = null;
-    i.value = dimMm(ed.rect, box, i.dataset.kaDim); // 방 밖이면 줄어든 값으로 바로 보여 준다
-    show();
-  }));
-  root.querySelectorAll("[data-ka-point]").forEach(i=>i.addEventListener("change",()=>{if(ed.saving)return;const [n,a]=i.dataset.kaPoint.split(",").map(Number);setVertex(ed,n,a,i.value,box);show();}));
+  root.querySelectorAll("[data-ka-dim]").forEach((i) => {
+    const update = commit => {
+      if (ed.saving) return;
+      const next = setDim(ed.rect, i.dataset.kaDim, i.value, box);
+      if (!next) { if (commit) i.value = dimMm(ed.rect, box, i.dataset.kaDim); return; }
+      ed.rect = next; ed.error = null;
+      if (commit) i.value = dimMm(ed.rect, box, i.dataset.kaDim);
+      show();
+    };
+    i.addEventListener("input", () => update(false));
+    i.addEventListener("change", () => update(true));
+  });
+  root.querySelectorAll("[data-ka-point]").forEach(i=>{
+    const update=()=>{if(ed.saving)return;const [n,a]=i.dataset.kaPoint.split(",").map(Number);if(setVertex(ed,n,a,i.value,box))show();};
+    i.addEventListener("input",update);i.addEventListener("change",update);
+  });
   root.querySelector("[data-ka-reset]")?.addEventListener("click", () => { ed.rect = defaultRect(room, ed.wall_id); ed.error = null; show(); });
 }

@@ -521,6 +521,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     }).filter(Boolean),
   };
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId) { st.flow.previewId = null; ctx.restore(); } };
+  const markArea = () => ctx.markKitchenArea?.(st.flow?.scope === "kitchen"
+    ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null);
   const flowRun = async () => {
     const fs = st.flow;
     if (!fs || !planReady(fs) || fs.busy) return;
@@ -692,7 +694,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelector("[data-pf-seating]")?.addEventListener("change",e=>{flowOff();setIsland(fs,fs.island_functions,e.target.value);render();});
     const ka = mount.querySelector(".ka");
     if (ka && fs.ka) {
-      wireEditor(ka, fs.ka, ctx.room);
+      wireEditor(ka, fs.ka, ctx.room, { changed: markArea });
       ka.querySelector("[data-ka-cancel]")?.addEventListener("click", () => { fs.ka = null; render(); });
       ka.querySelector("[data-ka-ok]")?.addEventListener("click", () => zoneSave(fs));
     }
@@ -886,6 +888,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const FOLD_IC = (open) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${open ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`;
   const render = () => {
     if (closed) return;
+    markArea();
     const rep = st.rep;
     mount.hidden = false;
     mount.classList.toggle("compact", !st.wall_id && !st.flow);
@@ -1186,6 +1189,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (closed) return;
     closed = true;
     if (st.flow) { invalidateFlow(st.flow); st.flow = null; }
+    ctx.markKitchenArea?.(null);
     clearTimeout(timer);
     st.seq++;
     ctx.wallPick(false);

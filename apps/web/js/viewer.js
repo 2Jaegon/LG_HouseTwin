@@ -28,6 +28,7 @@ import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { counterHoles } from "./cabinet.js";
 import { ceilingSurface, ceilingRings, ceilingGeometry } from "./ceiling.js";
+import { makeKitchenAreaLayer } from "./kitchenarea3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
 import { sunLevels } from "./sunlight.js";
@@ -251,6 +252,8 @@ export function makeViewer(el, handlers = {}) {
   let overlayTurn = 0;
   overlay.renderOrder = 1;
   scene.add(overlay);
+  const kitchenAreaLayer = makeKitchenAreaLayer(THREE);
+  scene.add(kitchenAreaLayer.group);
   const wifiLayer = makeWifiLayer(scene); // 와이파이: 연속 히트맵 + 등고선 + 탐침 (wifi/heat3d.js)
   const products = new THREE.Group();
   // 빌트인 설계안의 연속 상판·걸레받이 (고르기 대상이 아니라 products와 따로 둔다)
@@ -2097,7 +2100,7 @@ export function makeViewer(el, handlers = {}) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
       const hide = (o) => { if (o?.visible) { o.visible = false; hidden.push(o); } };
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
+      [overlay, kitchenAreaLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
       products.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) hide(o); });
       // 화면에 보이는 그대로(같은 비율·같은 구도)를 찍고, 이미지 AI가 받는 3:2 판 가운데에 둔다. 남는 위아래(또는 양옆)는
       // 바탕색으로 채우고, 서버가 결과를 이 자리(frame)만 잘라 돌려준다
@@ -2157,7 +2160,7 @@ export function makeViewer(el, handlers = {}) {
     thumb(W = 480, H = 320) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       const hidden = [];
-      [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
+      [overlay, kitchenAreaLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
       renderer.setPixelRatio(1); composer.setPixelRatio(1);
       renderer.setSize(W, H, false); composer.setSize(W, H);
       cam.aspect = W / H; cam.updateProjectionMatrix();
@@ -2190,7 +2193,7 @@ export function makeViewer(el, handlers = {}) {
           g.traverse((o) => { if (o.userData.verdictPlate || o.isLineSegments) o.visible = false; });
           products.add(g); temp.push(g);
         }
-        [overlay, wifiLayer.group, ghost, need, walkersG, starter, grid, routerG, rotRing, stretchG, carveG].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
+        [overlay, kitchenAreaLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, routerG, rotRing, stretchG, carveG].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
         model.traverse((o) => {
           const tone = o.isMesh && tones[o.userData?.kind];
           if (!tone || !o.material?.color) return;
@@ -2302,6 +2305,7 @@ export function makeViewer(el, handlers = {}) {
       flagG.rotation.y = -Math.atan2(bz - az, bx - ax);
     },
     /** 방 테두리 표시. poly = [[x, z], ...] (평면 좌표), 없으면 지운다 */
+    markKitchenArea(poly) { if (kitchenAreaLayer.set(poly)) wakeAt = performance.now() + 200; },
     markRoom(poly) {
       roomMark.children.forEach((c) => c.geometry.dispose());
       roomMark.clear();
@@ -2466,7 +2470,7 @@ export function makeViewer(el, handlers = {}) {
       gtao.output = mode === "debug" ? GTAOPass.OUTPUT.Denoise : GTAOPass.OUTPUT.Default;
       return gtao.enabled;
     },
-    dispose() { alive = false; clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
+    dispose() { alive = false; kitchenAreaLayer.dispose(); clearWalkers(); ro.disconnect(); plc.dispose(); document.removeEventListener("keydown", onWalkKey, true); document.removeEventListener("keyup", onWalkKey, true); removeEventListener("blur", dropWalkKeys); el.removeEventListener("pointerdown", onDown, { capture: true }); envTex.dispose(); roomEnv?.dispose(); roomCube?.renderTarget.dispose(); myGloss.forEach((m) => m.dispose()); pmrem.dispose(); gtao.dispose(); composer.dispose(); renderer.dispose(); el.innerHTML = ""; },
   };
   api.scene = scene; // 점검 스크립트가 부재·재질을 본다
   el.viewer = api;
