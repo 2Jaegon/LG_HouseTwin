@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 
 from .cabinet import normalize
+from .assembly import finishes
 from .runs import preset_cfg
 
 COMPOSITION_PROFILES = {
@@ -29,7 +30,7 @@ def normalize_composition(value: dict | None) -> dict | None:
     """None은 legacy 유지. 명시한 구성만 적용하고 모르는 기능을 추측하지 않는다."""
     if value is None:
         return None
-    choices = {"lower":{"mixed","drawers","doors"},"upper":{"closed","glass_mixed","open"},"pantry":{"off","prefer"}}
+    choices = {"lower":{"mixed","drawers","doors"},"upper":{"closed","glass_mixed","open","none"},"pantry":{"off","prefer"}}
     if not isinstance(value,dict) or set(value)-set(choices)-{"reference_id"}:
         raise ValueError("지원하지 않는 주방 가구 구성 필드예요")
     out = copy.deepcopy(COMPOSITION_PROFILES["balanced"])
@@ -55,9 +56,20 @@ def from_reference(ref) -> dict:
     out = copy.deepcopy(COMPOSITION_PROFILES["balanced"])
     if rules.get("lower") in ("mixed","drawers","doors"):
         out["lower"] = rules["lower"]
-    if rules.get("upper") == "open_shelf":
+    materials = ref.get("materialPreferences") or {}
+    description = " ".join([ref.get("title") or "",*((ref.get("finishPreferences") or {}).get("notes") or [])]).replace(" ","")
+    glass_description = any(term in description for term in ("유리상부","유리도어","유리진열장","유리장"))
+    if rules.get("upper") == "none":
+        out["upper"] = "none"
+    elif rules.get("upper") == "open_shelf":
         out["upper"] = "open"
-    elif rules.get("upper") == "none" or rules.get("door_style") in ("flat","shaker"):
+    elif materials.get("upper_kind") == "glass" or rules.get("door_style") == "glass":
+        out["upper"] = "glass_mixed"
+    elif materials.get("upper_kind") == "mirror":
+        out["upper"] = "closed"  # 미러는 투명 유리 수납으로 치환하지 않는다.
+    elif glass_description or rules.get("door_style") == "mixed":
+        out["upper"] = "glass_mixed"
+    elif materials.get("upper_kind") in ("wood","matte","gloss","stone"):
         out["upper"] = "closed"
     out["pantry"] = "prefer" if "pantry" in (ref.get("tallUnitPreferences") or {}).get("contents",[]) else "off"
     if ref.get("referenceId"):
@@ -111,6 +123,19 @@ def compose(plan: dict, context: dict, *, pantry_reason: str | None = None) -> d
             return
         m["preset"],m["kind"] = preset,preset_cfg(preset)["kind"]
         applied.append({"feature":feature,"key":m["key"],"preset":preset,"reason":reason})
+    if profile["upper"] == "none":
+        removed = [m for m in mods if m["role"]=="upper" and m["kind"] in ("wall","glass_wall") and available(m)]
+        remove_keys = {m["key"] for m in removed}
+        mods = [m for m in mods if m["key"] not in remove_keys]
+        out["modules"],out["finishes"] = mods,finishes(mods)
+        if out.get("fill_rate") and out.get("span"):
+            a,b = out["span"]
+            wall = sum(max(0,min(b,m["s0"]+m["w"])-max(a,m["s0"])) for m in mods if m["tier"]=="wall")
+            out["fill_rate"]["wall"] = round(min(1,wall/(b-a)),4) if b>a else 0.
+        applied += [{"feature":"upper_none","key":m["key"],"preset":m["preset"],"action":"removed",
+                     "reason":"레퍼런스의 상부장 없음에 맞춰 빈 자동 상부장만 생략했어요"} for m in removed]
+        if any(m["role"]=="upper" for m in mods):
+            skipped.append({"feature":"upper_none","reason":"기존·잠긴 상부장과 선택한 필수 모듈은 레퍼런스와 달라도 유지했어요"})
     lower = [m for m in mods if m["role"]=="storage" and m["kind"]=="base" and available(m)
              and m.get("preset") in ("base_door","base_drawer2","base_drawer3")]
     wide = [m for m in lower if m["w"] >= MIN_FEATURE_W_MM]
