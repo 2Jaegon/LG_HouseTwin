@@ -18,6 +18,9 @@ MIN_SCALE, MAX_SCALE = 0.7, 1.3
 SNAP_M = 0.15        # 스캔 벽에서 이 안쪽에 나란한 도면 벽 면이 있으면 그 면에 붙인다
 SNAP_SIN = 0.05      # 이보다 나란해야 같은 벽 (약 3°)
 SNAP_OVERLAP = 0.5   # 스캔 벽 길이의 이만큼은 도면 면과 겹쳐야 같은 벽
+OBJECT_OVERLAP = 0.3  # 같은 종류 스캔 물건이 작은 쪽 바닥 넓이의 이만큼 넘게 겹치면 도면 물건을 놓지 않는다
+SAME_OBJECT = {"cabinet": "storage"}  # 스캔 장(cabinet)과 수납장·붙박이장(storage)은 같은 종류
+KITCHEN_RUN_IDS = ("kc", "kt", "ks")  # 도면 주방 줄(하부장·쿡탑·개수대, plan_room._kitchen이 붙이는 id). 스캔이 본 주방은 스캔 것을 쓴다
 DEFAULT_THICK_M = 0.1  # 도면 치수로 정한 배율이 이 밖이면 벽을 잘못 골랐거나 치수를 잘못 넣은 것
 
 
@@ -322,8 +325,29 @@ def _in_poly(p, poly) -> bool:
     return hit
 
 
+def _covered(o, at, scan_objects) -> bool:
+    """도면 물건 o(스캔 좌표 at에 놓임)를 같은 종류 스캔 물건이 바닥에서 OBJECT_OVERLAP 넘게 덮는가"""
+    from .gaps import _clip
+    from .pose import rect
+
+    kind = SAME_OBJECT.get(o.category, o.category)
+    w, d = o.bbox_m.w, o.bbox_m.d
+    ux, uy = math.cos(o.yaw_rad), math.sin(o.yaw_rad)
+    for so in scan_objects:
+        if SAME_OBJECT.get(so.category, so.category) != kind:
+            continue
+        # 스캔 물건 바닥 사각형을 도면 물건 기준 좌표(폭 u, 앞 v)로 옮겨 도면 물건 사각형으로 자른다
+        local = [((x - at[0]) * ux + (y - at[1]) * uy, -(x - at[0]) * uy + (y - at[1]) * ux)
+                 for x, y in rect((so.position[0], so.position[2]), so.yaw_rad, so.bbox_m.w, so.bbox_m.d)]
+        cut = _clip(_clip(local, 0, -w / 2, w / 2), 1, -d / 2, d / 2)
+        area = abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(cut, cut[1:] + cut[:1]))) / 2
+        if area > OBJECT_OVERLAP * min(w * d, so.bbox_m.w * so.bbox_m.d):
+            return True
+    return False
+
+
 def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float,
-                   plan_labels=(), plan_objects=(), scan_floors=(), outside_walls=None):
+                   plan_labels=(), plan_objects=(), scan_floors=(), outside_walls=None, scan_objects=()):
     """도면 집 전체를 스캔 좌표의 벽·문·창으로 만든다. 순수 계산.
 
     - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·허리벽으로 본 낮은 벽은 그 높이 그대로.
@@ -333,7 +357,9 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
       도면에 없는 스캔 창은 집 밖을 보는 도면 벽(outside_walls: 바깥벽·발코니에 닿은 벽의 도면 id)에만 단다. 그런 벽이 없으면 달지 않는다.
       스캔 문·트인 곳은 안쪽 벽도 연다. outside_walls를 안 주면 가리지 않는다.
     - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
-    - 도면 물건(plan_objects: 욕실 설비·붙박이장): 스캔이 안 본 곳(scan_floors 밖)의 것만 같은 식으로 옮겨 놓는다 (id 'f' + 도면 id).
+    - 도면 물건(plan_objects: 욕실 설비·붙박이장): 전부 같은 식으로 옮겨 놓는다 (id 'f' + 도면 id). 스캔 바닥 안이어도 놓는다.
+      같은 종류 스캔 물건(scan_objects)이 바닥에서 겹치는 것만 빼고 스캔 것을 쓴다 (도면 먼저, 지예 2026-12-08).
+      도면 주방 줄(하부장·쿡탑·개수대)만은 전처럼 스캔이 안 본 곳(scan_floors 밖)의 것만 놓는다.
     돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자, 도면 물건)
     """
     from core.models import Opening, ScannedDims, Wall
@@ -359,7 +385,10 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     # 정면은 평면 (−sin yaw, cos yaw): 도면 → 스캔은 −rot만큼 도는 것이라 yaw도 그만큼 뺀다
     objects = [o.model_copy(update={"object_id": "f" + o.object_id, "position": (round(x, 3), o.position[1], round(y, 3)),
                                     "yaw_rad": round(o.yaw_rad - math.radians(place[0]), 4)})
-               for o, (x, y) in zip(plan_objects, spots) if not any(_in_poly((x, y), fl) for fl in scan_floors)]
+               for o, (x, y) in zip(plan_objects, spots)]
+    seen = lambda o: any(_in_poly((o.position[0], o.position[2]), fl) for fl in scan_floors)
+    objects = [o for o in objects
+               if not (seen(o) if o.object_id[1:3] in KITCHEN_RUN_IDS else _covered(o, (o.position[0], o.position[2]), scan_objects))]
     by_id = {w.wall_id: w for w in walls}
     # 도면에 없는 스캔 창을 달 수 있는 벽: 방과 방 사이 벽에 창이 생기지 않게 집 밖을 보는 벽만 (도면 먼저, 지예 2026-12-07)
     window_walls = walls if outside_walls is None else [w for w in walls if w.wall_id[1:] in outside_walls]

@@ -200,9 +200,9 @@ def test_plan_structure_keeps_low_plan_walls_low_and_gives_the_rest_the_scanned_
     assert {w.wall_id: w.scanned.height_m for w in walls} == {"f1": 2.3, "f2": 2.3, "f3": 1.2, "f4": 2.3, "f5": 0.9}
 
 
-def test_plan_structure_brings_plan_fixtures_outside_the_scanned_floor_with_their_backs_still_on_the_wall():
-    """도면에서 읽은 욕실 설비·붙박이장은 스캔이 안 본 곳에 그대로 놓는다. 도면이 돌아가 있어도 등은 같은 벽을 본다.
-    스캔이 본 곳(스캔 바닥 안)은 스캔 물건이 맡으니 도면 물건을 놓지 않는다"""
+def test_plan_structure_brings_plan_fixtures_with_their_backs_still_on_the_wall():
+    """도면에서 읽은 욕실 설비·붙박이장은 도면 자리 그대로 놓는다. 도면이 돌아가 있어도 등은 같은 벽을 본다.
+    스캔 바닥 안이어도 같은 종류 스캔 물건이 겹치지 않으면 놓는다 (도면 먼저, 지예 2026-12-08)"""
     from core.models import BBox, RoomObject, ScannedDims, Wall
     from recommender.planfit import plan_structure
 
@@ -216,11 +216,73 @@ def test_plan_structure_brings_plan_fixtures_outside_the_scanned_floor_with_thei
     sink = RoomObject(object_id="fx2", category="sink", bbox_m=box, position=(-0.5, 0.39, 0.5), yaw_rad=0.0)
     *_, objects = plan_structure(scan, [], plan, [], (90.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
                                  plan_objects=[toilet, sink], scan_floors=[[(0, 0), (1, 0), (1, 3), (0, 3)]])
-    [t] = objects                                        # 세면대 자리(스캔 0.5, 0.5)는 스캔 바닥 안이라 뺀다
+    t, s = objects                                       # 세면대 자리(스캔 0.5, 0.5)는 스캔 바닥 안이지만 스캔 세면대가 없어 남는다
+    assert s.object_id == "ffx2" and (s.position[0], s.position[2]) == pytest.approx((0.5, 0.5), abs=1e-3)
     assert t.object_id == "ffx1" and t.category == "toilet" and t.bbox_m == box
     assert (t.position[0], t.position[2]) == pytest.approx((2.0, 2.6), abs=1e-3) and t.position[1] == 0.39
     back = (math.sin(t.yaw_rad), -math.cos(t.yaw_rad))  # 정면 (-sin yaw, cos yaw)의 반대
     assert back == pytest.approx((0.0, 1.0), abs=1e-3)   # 스캔 좌표에서 3번 벽(y = 3) 쪽
+
+
+def _plan_objects_case():
+    from core.models import ScannedDims, Wall
+
+    def wall(wid, a, b):
+        return Wall(wall_id=wid, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.4))
+    scan = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0))]
+    plan = [wall(w.wall_id[1:], w.start, w.end) for w in scan]
+    return scan, plan, [[(0, 0), (4, 0), (4, 3), (0, 3)]]
+
+
+def test_plan_closet_just_inside_the_scanned_floor_stays_when_no_scan_object_overlaps_it():
+    """스캔 바닥 가장자리가 붙박이장 위를 지나가도(가운데가 바닥 안) 겹치는 스캔 수납장이 없으면 도면 붙박이장은 남는다.
+    스캔 자리 맞추기가 조금 달라져도 빠지지 않는다 (도면 먼저, 지예 2026-12-08)"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import plan_structure
+
+    scan, plan, floors = _plan_objects_case()
+    closet = RoomObject(object_id="cl1", category="storage", bbox_m=BBox(w=1.6, h=2.3, d=0.76), position=(3.9, 1.15, 1.5), yaw_rad=math.pi / 2)
+    island = RoomObject(object_id="o1", category="storage", bbox_m=BBox(w=1.8, h=0.9, d=0.9), position=(1.0, 0.45, 1.5), yaw_rad=0.0)
+    table = RoomObject(object_id="o2", category="table", bbox_m=BBox(w=1.0, h=0.7, d=1.0), position=(3.6, 0.35, 1.5), yaw_rad=0.0)
+    *_, objects = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
+                                 plan_objects=[closet], scan_floors=floors, scan_objects=[island, table])
+    assert [o.object_id for o in objects] == ["fcl1"]   # 멀리 있는 스캔 수납장, 겹쳐도 종류가 다른 스캔 물건으로는 빠지지 않는다
+
+
+def test_plan_fixture_overlapped_by_a_scan_object_of_the_same_kind_gives_way_to_the_scan_one():
+    """스캔이 실제로 본 변기·수납장이 도면 것과 겹치면(작은 쪽 바닥 넓이의 30% 넘게) 스캔 것을 쓰고 도면 것은 놓지 않는다.
+    살짝 걸친 것, 종류가 다른 것(스캔 세면대와 도면 변기)은 겹친 것으로 보지 않는다"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import plan_structure
+
+    scan, plan, floors = _plan_objects_case()
+    box = BBox(w=0.4, h=0.78, d=0.7)
+    obj = lambda oid, cat, x, y, b=box: RoomObject(object_id=oid, category=cat, bbox_m=b, position=(x, 0.39, y), yaw_rad=0.0)
+    plan_objs = [obj("fx1", "toilet", 1.0, 0.45), obj("fx2", "toilet", 3.0, 0.45), obj("fx3", "sink", 2.0, 2.5),
+                 obj("cl1", "storage", 0.5, 2.6, BBox(w=1.0, h=2.3, d=0.6))]
+    scan_objs = [obj("o1", "toilet", 1.1, 0.5),                      # fx1과 거의 같은 자리
+                 obj("o2", "toilet", 3.35, 0.45),                    # fx2에 5 cm만 걸친다 (12%)
+                 obj("o3", "toilet", 2.0, 2.5),                      # fx3(세면대)과 같은 자리지만 종류가 다르다
+                 obj("o4", "cabinet", 0.6, 2.6, BBox(w=0.9, h=2.0, d=0.6))]  # cl1과 겹치는 스캔 장
+    *_, objects = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
+                                 plan_objects=plan_objs, scan_floors=floors, scan_objects=scan_objs)
+    assert [o.object_id for o in objects] == ["ffx2", "ffx3"]
+
+
+def test_plan_kitchen_run_inside_the_scanned_floor_is_left_to_the_scan():
+    """도면 주방 줄(하부장·쿡탑·개수대)은 스캔이 본 곳(스캔 바닥 안)이면 놓지 않는다. 스캔한 주방은 섬 식탁으로 옮긴 쿡탑처럼
+    도면과 자리가 달라 겹치지 않아도 스캔 것이 맞다. 스캔이 안 본 곳의 주방 줄은 그대로 놓는다"""
+    from core.models import BBox, RoomObject
+    from recommender.planfit import plan_structure
+
+    scan, plan, _ = _plan_objects_case()
+    obj = lambda oid, cat, x, y: RoomObject(object_id=oid, category=cat, bbox_m=BBox(w=0.8, h=0.9, d=0.6), position=(x, 0.45, y), yaw_rad=0.0)
+    plan_objs = [obj("kc1a", "storage", 0.5, 0.4), obj("kt1a", "stove", 0.5, 0.4), obj("ks1a", "sink", 1.3, 0.4),
+                 obj("kc2a", "storage", 3.5, 0.4)]
+    island_stove = obj("o1", "stove", 1.0, 2.0)
+    *_, objects = plan_structure(scan, [], plan, [], (0.0, 1.0, 0.0, 0.0), keep_size=True, height_m=2.4,
+                                 plan_objects=plan_objs, scan_floors=[[(0, 0), (2, 0), (2, 3), (0, 3)]], scan_objects=[island_stove])
+    assert [o.object_id for o in objects] == ["fkc2a"]
 
 
 def test_wide_scan_opening_replaces_narrower_plan_door_on_same_wall():
