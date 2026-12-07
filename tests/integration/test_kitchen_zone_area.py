@@ -293,6 +293,29 @@ def test_refit_rejects_body_fitting_area_when_required_front_space_leaves_it(env
     assert svc.get_project(pid)["scene_state"] == before
 
 
+def test_refit_rejects_authoritative_cabinet_no_fit_even_without_layout_issue(env,monkeypatch):
+    """공식 매입/문 여유 판정이 report.fit에만 있어도 refit의 승인 경로가 될 수 없다."""
+    c,home = env
+    pid,zid,svc = _wall_area_design(c,home,monkeypatch)
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    original_fill = svc._asm_fill
+    def fill_with_authoritative_failure(*args,**kwargs):
+        out = original_fill(*args,**kwargs)
+        assert out["ok"] and not any(i.get("level") == "no" for i in out["run"]["issues"])
+        # 계약시험용 권위 판정: 실제 치수/제품 카탈로그를 위조하지 않고 report 경계를 검증한다.
+        out["run"]["fit"] = [{"id":"official_fit_test","label":"선택 가전장","verdict":"no_fit",
+                              "summary":"공식 설치 자료의 매입부·문 여유 조건 미충족 (계약시험)","rule_id":"contract_fixture"}]
+        return out
+    monkeypatch.setattr(svc,"_asm_fill",fill_with_authoritative_failure)
+    response = c.post(f"/api/projects/{pid}/assembly/refit/preview")
+    assert response.status_code == 200,response.text
+    out = response.json()
+    assert out["kept"] and not out["changed"],out
+    assert any(any(i["code"] == "cabinet_fit" and i["level"] == "no" for i in item["issues"]) for item in out["kept"])
+    assert out["scene_state"]["placements"] == before["placements"]
+    assert svc.get_project(pid)["scene_state"] == before
+
+
 def test_renaming_a_kitchen_zone_does_not_recheck_its_shape(env):
     """이름만 바꾸는 요청은 모양을 다시 검사하지 않는다 (예전에 저장한 영역도 이름은 바꿀 수 있다)."""
     c, home = env
