@@ -13,6 +13,7 @@ from core.models import Product, Room
 
 from . import geometry as g
 from .fit import FitConfig
+from .collide import span
 from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
@@ -49,8 +50,8 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
             out.append(("object", o.object_id, rect((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d), 0.0))
     for o in others:
         sw, sh, sd = o["size_m"]
-        lo = float(o.get("base_m") or 0.0)
-        if lo + sh > base + EPS and lo < top - EPS:
+        lo, hi = span(o)  # 상판에 묻힌 인덕션은 몸통이 상판 아래로 들어간다
+        if hi > base + EPS and lo < top - EPS:
             out.append(("placement", o.get("placement_id") or o.get("sku"),
                         rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2, sw, sd), float(o.get("side_mm") or 0.0)))
     return out

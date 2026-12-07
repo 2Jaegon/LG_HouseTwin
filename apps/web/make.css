@@ -1,0 +1,76 @@
+/* 3D로 만드는 동안 보여 주는 화면 (js/makeflow.js, js/makescene.js)
+   작업대 그림은 Anatomy 키트의 선·면 색 변수를 LG Warm Grey 톤으로 덮고, 스캐너 빛 하나만 Heritage Red로 칠한다. */
+.mk.iso[data-theme="light"] {
+  --anatomy-page: var(--warm-grey);
+  --anatomy-card: #fbfaf8;
+  --anatomy-paper: #fbfaf8;
+  --anatomy-face: #ffffff;
+  --anatomy-top: #ffffff;
+  --anatomy-shade-0: #ddd7cd;
+  --anatomy-shade-1: #e6e1d8;
+  --anatomy-shade-2: #eeeae3;
+  --anatomy-shade-3: #f5f2ed;
+  --anatomy-lit-top: #ffffff;
+  --anatomy-lit-shade: #efe9e1;
+  --anatomy-hi: #2b2825;
+  --anatomy-mid: #8c857b;
+  --anatomy-lo: #bbb4a9;
+  --anatomy-faint: #d9d3c9;
+  --anatomy-lit: var(--lg);
+  --anatomy-halo: #8a8273;
+  --anatomy-halo-opacity: .28;
+  --anatomy-dot: #4a4540;
+}
+.mk {
+  position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; padding: 20px;
+  background: var(--warm-grey); color: var(--ink); font-family: var(--font);
+  animation: mk-in .35s ease both;
+}
+@keyframes mk-in { from { opacity: 0; } }
+.mk-card {
+  width: min(720px, 100%); display: flex; flex-direction: column; align-items: stretch;
+  padding: 26px 28px 22px; border-radius: 20px; background: var(--sheet);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 24px 60px -24px rgba(60, 48, 30, .28), 0 0 0 1px rgba(29, 28, 26, .05);
+}
+.mk-title { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.mk-stage { margin: 6px -8px 0; aspect-ratio: 640 / 420; }
+.mk-stage .iso-svg { width: 100%; height: 100%; }
+.mk-stage .iso-face-text { font-family: var(--font); font-weight: 700; letter-spacing: .08em; fill: var(--anatomy-mid); }
+.mk-glass { fill: #dfe7ea; stroke: none; opacity: .9; }
+
+/* 스캐너 빛(그라데이션 원뿔): 훑는 동안만 켜고, 숨 쉬듯 밝아졌다 어두워진다 */
+.mk-laser { opacity: 0; transition: opacity .4s ease; }
+.mk-fig.mk-scanning .mk-laser { opacity: 1; animation: mk-glow 1.8s ease-in-out infinite; }
+.mk-fig.mk-done .mk-lens .iso-top, .mk-fig.mk-done .mk-lens .iso-shade { fill: var(--anatomy-face); }
+@keyframes mk-glow { 50% { opacity: .62; } }
+
+.mk-gauge { margin-top: 4px; }
+.mk-gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--graphite); }
+.mk-gauge-top b { font-size: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.mk-bar { position: relative; height: 8px; margin-top: 8px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+.mk-bar i { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); border-radius: inherit; background: var(--lg); }
+.mk-steps { display: flex; justify-content: space-between; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--graphite); }
+.mk-steps li { display: flex; align-items: center; gap: 6px; }
+.mk-steps li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--sheet); transition: background .3s, border-color .3s; }
+.mk-steps li.on { color: var(--ink); }
+.mk-steps li.on::before { border-color: var(--lg); background: var(--lg); }
+.mk-steps li.now { color: var(--ink); font-weight: 600; }
+.mk-steps li.now::before { border-color: var(--lg); animation: mk-dot 1.2s ease-in-out infinite; }
+@keyframes mk-dot { 50% { box-shadow: 0 0 0 4px var(--lg-soft); } }
+.mk-finish .mk-gauge-top b { color: var(--lg); }
+
+/* 설문을 먼저 묻는 동안: 뒤 그림은 흐리게 멈춰 두고, 설문을 마치면 0 %부터 돈다 */
+.mk.mk-asking .mk-card { filter: blur(2px); opacity: .55; transform: scale(.985); }
+.mk .mk-card { transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
+body:has(.mk) .onb { background: rgba(29, 28, 26, .18); }
+
+@media (max-width: 560px) {
+  .mk { padding: 10px; }
+  .mk-card { padding: 18px 16px 16px; border-radius: 16px; }
+  .mk-title { font-size: 20px; }
+  .mk-steps { font-size: 11px; }
+  .mk-steps li::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk, .mk-steps li.now::before, .mk-fig.mk-scanning .mk-laser { animation: none; }
+}

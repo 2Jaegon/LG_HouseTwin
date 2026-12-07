@@ -104,7 +104,7 @@ def test_real_ugscan_upload_builds_scene(client):
     assert r.status_code == 201, r.text
     pid = r.json()["project_id"]
     room = client.get(f"/api/projects/{pid}/room").json()
-    assert len(room["walls"]) == 8 and len(room["openings"]) == 5
+    assert len(room["walls"]) == 8 and len(room["openings"]) == 7  # 문 1·창 4 + 벽 메시 구멍(트인 곳) 2
     assert client.get(f"/api/projects/{pid}/files/scene.glb").status_code == 200
 
 
@@ -146,3 +146,222 @@ def test_real_scan_sample_is_downloadable(client):
     r = client.get("/api/samples/ugscan_2026-11-18.usdz")
     assert r.status_code == 200 and len(r.content) > 100_000
     assert client.get("/api/samples/../../.env").status_code == 404
+
+
+# ---------- 도면으로 집 만들기 · 스캔 보정 ----------
+def _plan(w=5200, d=3600, **kw):
+    from worker.plan_room import PlanOpening, PlanRead, PlanWall
+    walls = [PlanWall(x1=0, y1=0, x2=w, y2=0), PlanWall(x1=w, y1=0, x2=w, y2=d),
+             PlanWall(x1=w, y1=d, x2=0, y2=d), PlanWall(x1=0, y1=d, x2=0, y2=0)]
+    return PlanRead(readable=True, scale_from="dimensions", walls=walls,
+                    openings=[PlanOpening(type="door", wall=2, offset_mm=600, width_mm=900)], **kw)
+
+
+def _reader(client, plan):
+    svc = main.app.dependency_overrides[main.get_service]()
+    svc.plan_reader = (lambda data, content_type, name: plan) if not isinstance(plan, Exception) else _raise(plan)
+
+
+def _raise(e):
+    def f(*a):
+        raise e
+    return f
+
+
+def test_plan_alone_makes_a_home(client):
+    _reader(client, _plan())
+    r = client.post("/api/projects/from-plan", files={"file": ("우리집.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201, r.text
+    p = r.json()
+    assert p["name"] == "우리집" and p["scan"]["source"] == "floorplan_image" and p["scan"]["usdz"] is None
+    assert p["scan"]["scale_from"] == "dimensions"
+    assert p["floorplan"]["name"] == "우리집.png" and p["scene"]["glb"]
+    room = client.get(f"/api/projects/{p['project_id']}/room").json()
+    assert [w["scanned"]["length_m"] for w in room["walls"]] == [5.2, 3.6, 5.2, 3.6]
+    assert room["openings"][0]["type"] == "door" and room["objects"] == []
+    # 만든 집에 제품을 놓을 수 있다
+    sku = client.get("/api/catalog").json()["products"][0]["sku"] if isinstance(client.get("/api/catalog").json(), dict) else client.get("/api/catalog").json()[0]["sku"]
+    assert client.post(f"/api/projects/{p['project_id']}/placements", json={"sku": sku, "center_xz": [2.6, 1.8], "yaw_rad": 1.57, "snap": False}).status_code == 200
+
+
+def test_unreadable_plan_says_why_and_makes_nothing(client):
+    from core.plan_read import PlanReadError
+    before = len(client.get("/api/projects").json())
+    _reader(client, PlanReadError("도면을 읽지 못했어요. 벽이 또렷하게 보이는 도면을 올려 주세요"))
+    r = client.post("/api/projects/from-plan", files={"file": ("a.png", PNG_1PX, "image/png")})
+    assert r.status_code == 422 and "또렷" in r.text
+    _reader(client, _plan(w=90000))
+    assert "크기" in client.post("/api/projects/from-plan", files={"file": ("a.png", PNG_1PX, "image/png")}).text
+    assert client.post("/api/projects/from-plan", files={"file": ("a.exe", b"MZ")}).status_code == 422
+    assert len(client.get("/api/projects").json()) == before
+
+
+def test_plan_with_scan_keeps_the_scanned_lengths(client):
+    # 스캔한 곳의 길이는 스캔을 믿는다 (지예, 2026-12-03): 도면이 3 cm 길어도 스캔 길이 그대로
+    pid = _project(client)
+    walls = client.get(f"/api/projects/{pid}/room").json()["walls"]
+    long = max(walls, key=lambda w: w["scanned"]["length_m"])
+    target = round(long["scanned"]["length_m"] + 0.03, 3)
+    _reader(client, _plan(w=target * 1000, d=target * 1000 + 900))
+    r = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201, r.text
+    assert r.json()["floorplan"]["applied"]["walls"] == []
+    assert not any((w["measured"] or {}).get("by") == "floorplan" for w in client.get(f"/api/projects/{pid}/room").json()["walls"])
+    # 도면을 빼면 보정도 되돌아간다
+    client.delete(f"/api/projects/{pid}/floorplan")
+    assert all(w["measured"] is None for w in client.get(f"/api/projects/{pid}/room").json()["walls"])
+
+
+def _whole_plan(room_w=5.18, openings=()):
+    """스캔한 방이 왼쪽 방인 집 전체 도면. 스캔 벽은 가운데 줄 0 ~ 5.2 × 0 ~ 3.6, 두께 0.1이라 스캔이 잰 안쪽 면은
+    0.05 ~ 5.15 × 0.05 ~ 3.55다. 도면 왼쪽 방은 안쪽 면 0.05 ~ room_w (바깥벽 0.2, 칸막이 0.1), 오른쪽 방(3.9 m)이 붙어 있다.
+    그림 기준으로 90° 돌아가 있다 (도면 (x, y) = (10 − y, x))."""
+    from worker.plan_room import PlanRead, PlanWall
+    f = lambda x, y: (round((10 - y) * 1000), round(x * 1000))
+    mid = room_w + 0.05
+    lo, top = -0.05, 3.65
+    lines = [((lo, lo), (mid + 3.95, lo), True), ((mid + 3.95, lo), (mid + 3.95, top), True),
+             ((mid + 3.95, top), (lo, top), True), ((lo, top), (lo, lo), True), ((mid, lo), (mid, top), False)]
+    walls = [PlanWall(x1=f(*a)[0], y1=f(*a)[1], x2=f(*b)[0], y2=f(*b)[1], exterior=e) for a, b, e in lines]
+    return PlanRead(readable=True, scale_from="dimensions", walls=walls, openings=list(openings))
+
+
+def test_plan_finds_where_the_scan_is_and_fixes_that_part(client):
+    pid = _project(client)  # 5.2 × 3.6 방 하나
+    _reader(client, _whole_plan())
+    r = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201, r.text
+    fp = r.json()["floorplan"]
+    assert fp["place"]["found"] and fp["place"]["auto"] and fp["applied"]["by"] == "plan"
+    assert fp["place"]["fit"] > 0.9
+    walls = client.get(f"/api/projects/{pid}/room").json()["walls"]
+    # 3D 구조는 도면 집 전체 (도면 치수 그대로). 가운데 벽이 닿는 위·아래 바깥 벽은 거기서 나뉘어 7장.
+    # 자세한 건 test_plan_structure.py
+    assert len(walls) == 7
+    # 화면에 그릴 것
+    view = client.get(f"/api/projects/{pid}/floorplan/place").json()
+    assert len(view["scan"]) == 4 and len(view["plan"]["walls"]) == 7 and view["place"]["found"]
+
+
+def test_person_can_move_the_scan_on_the_plan(client):
+    pid = _project(client)
+    _reader(client, _whole_plan())
+    client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    auto = client.get(f"/api/projects/{pid}/floorplan/place").json()["place"]
+    # 오른쪽 방 자리로 옮겨 놓았다 → 사람이 놓은 자리로 다시 맞춘다
+    moved = {**{k: auto[k] for k in ("rot_deg", "scale", "tx", "ty")}, "ty": auto["ty"] + 5.28}
+    r = client.put(f"/api/projects/{pid}/floorplan/place", json=moved)
+    assert r.status_code == 200, r.text
+    pl = r.json()["floorplan"]["place"]
+    assert pl["auto"] is False and pl["ty"] == pytest.approx(moved["ty"])
+    # 다시 자동으로
+    back = client.put(f"/api/projects/{pid}/floorplan/place", json={"auto": True}).json()["floorplan"]["place"]
+    assert back["auto"] and back["ty"] == pytest.approx(auto["ty"], abs=0.02)
+    assert client.put(f"/api/projects/{pid}/floorplan/place", json={"rot_deg": 0}).status_code == 422
+
+
+def test_replacing_with_an_unreadable_plan_goes_back_to_the_scan(client):
+    # 맞춘 도면을 못 읽는 도면으로 바꾸면 예전 도면의 벽선·문·창이 3D에 남아 있으면 안 된다
+    from core.plan_read import PlanReadError
+    from worker.plan_room import PlanOpening
+    pid = _project(client)
+    before = client.get(f"/api/projects/{pid}/room").json()
+    _reader(client, _whole_plan(openings=[PlanOpening(type="window", wall=0, offset_mm=1100, width_mm=1500)]))
+    fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
+    assert fp["applied"]["added"]
+    _reader(client, PlanReadError("도면을 읽지 못했어요"))
+    r = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("다른 도면.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201 and r.json()["floorplan"]["applied"] is None
+    after = client.get(f"/api/projects/{pid}/room").json()
+    assert after["openings"] == before["openings"]
+    assert [(w["start"], w["end"]) for w in after["walls"]] == [(w["start"], w["end"]) for w in before["walls"]]
+    assert all(not w["measured"] or w["measured"].get("by") != "floorplan" for w in after["walls"])
+
+
+def test_place_needs_a_plan(client):
+    pid = _project(client)
+    assert client.get(f"/api/projects/{pid}/floorplan/place").status_code == 404
+
+
+def test_plan_that_cannot_be_read_is_still_attached(client):
+    from core.plan_read import PlanReadError
+    pid = _project(client)
+    _reader(client, PlanReadError("도면을 읽지 못했어요"))
+    r = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201 and r.json()["floorplan"]["applied"] is None and "읽지" in r.json()["floorplan"]["note"]
+
+
+def _walls(client, pid):
+    return {w["wall_id"]: w for w in client.get(f"/api/projects/{pid}/room").json()["walls"]}
+
+
+def test_one_measured_wall_corrects_the_other_walls(client):
+    pid = _project(client)
+    before = _walls(client, pid)
+    long = max(before.values(), key=lambda w: w["scanned"]["length_m"])
+    scan = long["scanned"]["length_m"]
+    target = round(scan * 1.01, 3)
+    r = client.put(f"/api/projects/{pid}/walls/{long['wall_id']}/measured", json={"length_m": target, "by": "customer"})
+    assert r.status_code == 200, r.text
+    after = _walls(client, pid)
+    assert after[long["wall_id"]]["measured"]["by"] == "customer"
+    others = [w for k, w in after.items() if k != long["wall_id"]]
+    assert all(w["measured"]["by"] == "reference" for w in others)
+    for w in others:
+        s = w["scanned"]["length_m"]
+        assert s < w["measured"]["length_m"] <= round(s * 1.01, 3) + 1e-9
+    # 길이가 같은 맞은편 벽은 잰 값과 똑같아진다
+    twin = next(w for w in others if abs(w["scanned"]["length_m"] - scan) < 0.01)
+    assert twin["measured"]["length_m"] == target
+    # 잰 값을 지우면 바로잡은 값도 같이 사라진다
+    assert client.delete(f"/api/projects/{pid}/walls/{long['wall_id']}/measured").status_code == 200
+    assert all(w["measured"] is None for w in _walls(client, pid).values())
+
+
+def test_height_only_measurement_does_not_touch_other_walls(client):
+    pid = _project(client)
+    client.put(f"/api/projects/{pid}/walls/w1/measured", json={"height_m": 2.35, "by": "customer"})
+    after = _walls(client, pid)
+    assert after["w1"]["measured"]["height_m"] == 2.35
+    assert all(w["measured"] is None for k, w in after.items() if k != "w1")
+
+
+def test_reference_keeps_other_measured_values_of_a_wall(client):
+    pid = _project(client)
+    client.put(f"/api/projects/{pid}/walls/w2/measured", json={"height_m": 2.35, "by": "technician"})
+    walls = _walls(client, pid)
+    scan = walls["w1"]["scanned"]["length_m"]
+    client.put(f"/api/projects/{pid}/walls/w1/measured", json={"length_m": round(scan * 1.01, 3), "by": "customer"})
+    w2 = _walls(client, pid)["w2"]["measured"]
+    assert w2["height_m"] == 2.35 and w2["by"] == "reference" and w2["length_m"] > _walls(client, pid)["w2"]["scanned"]["length_m"]
+    client.delete(f"/api/projects/{pid}/walls/w1/measured")
+    w2 = _walls(client, pid)["w2"]["measured"]
+    assert w2["height_m"] == 2.35 and w2["length_m"] is None
+
+
+def test_measurement_far_from_the_scan_asks_first_and_3x_is_refused(client):
+    # 30% 넘게 다르면 벽을 제대로 골랐는지 한 번 묻고(409), 세 배 넘게 다르면 받지 않는다
+    pid = _project(client)
+    scan = _walls(client, pid)["w1"]["scanned"]["length_m"]
+    r = client.put(f"/api/projects/{pid}/walls/w1/measured", json={"length_m": round(scan * 1.5, 3), "by": "customer"})
+    assert r.status_code == 409 and "50%" in r.json()["detail"]
+    r = client.put(f"/api/projects/{pid}/walls/w1/measured", json={"length_m": round(scan * 3.5, 3), "by": "customer", "confirm": True})
+    assert r.status_code == 422 and "다시" in r.json()["detail"]
+
+
+def test_plan_home_is_corrected_from_one_measured_wall(client):
+    # 치수 없는 도면을 방문 폭으로 어림해 5.2 m로 읽은 벽이 실제로는 5.8 m (12% 길다)
+    _reader(client, _plan().model_copy(update={"scale_from": "door_width"}))
+    pid = client.post("/api/projects/from-plan", files={"file": ("우리집.png", PNG_1PX, "image/png")}).json()["project_id"]
+    walls = _walls(client, pid)
+    long = max(walls.values(), key=lambda w: w["scanned"]["length_m"])
+    target = round(long["scanned"]["length_m"] * 1.12, 3)
+    r = client.put(f"/api/projects/{pid}/walls/{long['wall_id']}/measured", json={"length_m": target, "by": "customer"})
+    assert r.status_code == 200, r.text
+    after = _walls(client, pid)
+    short = min(after.values(), key=lambda w: w["scanned"]["length_m"])
+    assert short["measured"]["by"] == "reference"
+    assert short["measured"]["length_m"] == pytest.approx(short["scanned"]["length_m"] * 1.12, rel=0.01)
+    # 도면 집도 말이 안 되게 다른 값은 받지 않는다
+    assert client.put(f"/api/projects/{pid}/walls/{long['wall_id']}/measured",
+                      json={"length_m": round(long["scanned"]["length_m"] * 3.5, 3), "by": "customer", "confirm": True}).status_code == 422

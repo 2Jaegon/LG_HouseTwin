@@ -184,6 +184,126 @@
     "h": 2.1,
     "d": 0.14
    }
+  },
+  "islandtable": {
+   "file": "islandtable.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 0.89,
+    "d": 0.75
+   }
+  },
+  "hood": {
+   "file": "hood.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 0.62,
+    "d": 0.471
+   }
+  },
+  "islandhood": {
+   "file": "islandhood.glb",
+   "ref_m": {
+    "w": 0.9,
+    "h": 0.8,
+    "d": 0.6
+   }
+  },
+  "glassdoor4": {
+   "file": "glassdoor4.glb",
+   "ref_m": {
+    "w": 3.6,
+    "h": 2.2,
+    "d": 0.14
+   }
+  },
+  "window4": {
+   "file": "window4.glb",
+   "ref_m": {
+    "w": 2.8,
+    "h": 1.3,
+    "d": 0.14
+   }
+  },
+  "refrigerator": {
+   "file": "refrigerator.glb",
+   "ref_m": {
+    "w": 0.91,
+    "h": 1.8,
+    "d": 0.74
+   }
+  },
+  "stove": {
+   "file": "stove.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 0.9,
+    "d": 0.6
+   }
+  },
+  "oven": {
+   "file": "oven.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 0.6,
+    "d": 0.56
+   }
+  },
+  "dishwasher": {
+   "file": "dishwasher.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 0.85,
+    "d": 0.6
+   }
+  },
+  "washer_dryer": {
+   "file": "washer_dryer.glb",
+   "ref_m": {
+    "w": 0.6,
+    "h": 0.85,
+    "d": 0.65
+   }
+  },
+  "television": {
+   "file": "television.glb",
+   "ref_m": {
+    "w": 1.45,
+    "h": 0.84,
+    "d": 0.06
+   }
+  },
+  "toilet": {
+   "file": "toilet.glb",
+   "ref_m": {
+    "w": 0.4,
+    "h": 0.78,
+    "d": 0.7
+   }
+  },
+  "bathtub": {
+   "file": "bathtub.glb",
+   "ref_m": {
+    "w": 1.6,
+    "h": 0.55,
+    "d": 0.75
+   }
+  },
+  "fireplace": {
+   "file": "fireplace.glb",
+   "ref_m": {
+    "w": 1.2,
+    "h": 1.1,
+    "d": 0.4
+   }
+  },
+  "stairs": {
+   "file": "stairs.glb",
+   "ref_m": {
+    "w": 1.0,
+    "h": 2.6,
+    "d": 3.4
+   }
   }
  }
 }

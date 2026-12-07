@@ -42,6 +42,19 @@ def test_service_worker_shell_files_exist_and_api_not_cached():
     assert 'startsWith("/api/")' in sw
 
 
+def test_service_worker_shell_has_every_imported_module():
+    """설치한 앱(PWA)이 오프라인에서도 화면을 열려면 js가 가져오는 모듈이 모두 캐시 목록에 있어야 한다."""
+    WEB = main.config.ROOT / "apps" / "web"
+    shell = set(re.findall(r'"\./([^"]*)"', re.search(r"const SHELL = \[(.*?)\];", (WEB / "sw.js").read_text(encoding="utf-8"), re.S).group(1)))
+    missing = set()
+    for f in [WEB / "app.js", *(WEB / "js").glob("*.js")]:
+        for m in re.findall(r'from "\./([\w/.-]+\.m?js)"', f.read_text(encoding="utf-8")):
+            path = (f.parent / m).resolve().relative_to(WEB.resolve()).as_posix()
+            if path not in shell:
+                missing.add(path)
+    assert not missing, sorted(missing)
+
+
 def test_remodel_has_undo_and_install_check():
     WEB = main.config.ROOT / "apps" / "web"
     remodel = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")

@@ -1,9 +1,15 @@
 // 공통: API 호출, 라벨, 알림
+import { NO_SERVER } from "./loadfail.js";
 export const $app = document.getElementById("app");
 export const cleanup = [];
 // 화면에는 놓을 수 없는 것만 알린다: 조건부(옆·뒤 여유 모름 등)는 적합으로 보인다 (판정 자체는 서버 값 그대로)
-export const shownVerdict = (v) => (v === "conditional" ? "fit" : v);
-export const LABEL = { fit: "적합", conditional: "적합", no_fit: "불가", unknown: "판정 불가" };
+export const SOFT_FIT_NOTES = new Set(["clearance_unknown", "scan_based", "front_space_assumed"]);
+export const shownVerdict = (v, reasons = null) => {
+  if (v !== "conditional") return v;
+  if (!Array.isArray(reasons)) return "fit";
+  return reasons.some((r) => r && r.verdict === "conditional" && !SOFT_FIT_NOTES.has(r.code)) ? "conditional" : "fit";
+};
+export const LABEL = { fit: "적합", conditional: "현장 점검", no_fit: "부적합", unknown: "판정 불가" };
 export const PURPOSE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "다용도실", other: "기타" };
 export const CATEGORY = {
   refrigerator: "냉장고", freezer: "냉동고", kimchi_refrigerator: "김치냉장고", wine_cellar: "와인셀러", dishwasher: "식기세척기",
@@ -25,11 +31,26 @@ export const DIM = { width: "폭", height: "높이", depth: "깊이", front: "�
 export const OBJ = { chair: "의자", table: "테이블", storage: "수납장", sofa: "소파", bed: "침대", refrigerator: "냉장고", stove: "레인지",
   sink: "싱크", washer_dryer: "세탁기", oven: "오븐", dishwasher: "식기세척기", television: "TV", toilet: "변기", bathtub: "욕조", fireplace: "벽난로", stairs: "계단",
   tvstand: "거실장", plant: "화분", lamp: "조명" };
-export const VCOLOR = { fit: "var(--fit)", conditional: "var(--fit)", no_fit: "var(--nofit)", unknown: "var(--unk)" };
+export const VCOLOR = { fit: "var(--fit)", conditional: "var(--cond)", no_fit: "var(--nofit)", unknown: "var(--unk)" };
 export const NOTE = { clearance_unknown: "이격 정보 없음", scan_based: "스캔값 사용(실측 필요)", no_wall_in_zone: "영역에 벽 없음", front_space_assumed: "문 열림 공간 정보 없음(기본값으로 가정)" };
 
 // ---------- 공통 ----------
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const safeHex = (v, fallback = "#fff") => {
+  const s = String(v ?? "").trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fallback;
+};
+export const safeHref = (url) => {
+  if (typeof url !== "string") return "";
+  const s = url.trim();
+  if (!/^https?:\/\//i.test(s)) return "";
+  try {
+    const u = new URL(s);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+  } catch {
+    return "";
+  }
+};
 export const mm = (v) => (v == null ? "–" : `${Math.round(v).toLocaleString()}`);
 // API 서버 주소. config.js에서 정한다 (비우면 웹과 같은 서버)
 export const API_BASE = String(window.LGB_API || "").replace(/\/+$/, "");
@@ -42,9 +63,11 @@ let authState = (() => { try { const a = JSON.parse(localStorage.getItem(AUTH_KE
 export const currentUser = () => authState?.user || null;
 export const authToken = () => authState?.token || null;
 export function setAuth(token, user) {
+  // 로그아웃하면 이 브라우저에 남은 '최근에 만든 집'·마지막 집 기억도 지운다 (같은 PC를 여럿이 쓴다)
+  if (!token && authState) { try { localHomes().forEach((h) => localStorage.removeItem(THUMB_KEY(h.pid))); } catch { /* 괜찮다 */ } writeStore(HOMES_KEY, null); writeStore(HOME_KEY, null); }
   authState = token ? { token, user } : null;
   try { authState ? localStorage.setItem(AUTH_KEY, JSON.stringify(authState)) : localStorage.removeItem(AUTH_KEY); } catch { /* 저장 못 해도 이번 창에선 로그인 유지 */ }
-  authListeners.forEach((f) => f(currentUser()));
+  [...authListeners].forEach((f) => f(currentUser())); // 사본으로: 듣는 쪽이 새로 그리며 다시 등록해도 끝없이 돌지 않게
 }
 export const onAuth = (f) => { authListeners.add(f); return () => authListeners.delete(f); };
 
@@ -52,13 +75,20 @@ export async function api(path, opt = {}) {
   const headers = { ...(opt.body && !(opt.body instanceof FormData) ? { "content-type": "application/json" } : {}), ...(opt.headers || {}) };
   const tok = authToken();
   if (tok && path.startsWith("/api/")) headers.authorization = `Bearer ${tok}`;
-  const r = await fetch(apiUrl(path), { ...opt, headers });
+  // 집을 바꾸는 요청은 그 집 링크를 가진 사람만 (서버 api/gate.py): 아는 링크 토큰을 같이 보낸다
+  const share = path.match(/^\/api\/projects\/([^/?]+)\//);
+  if (share && !headers["x-share-token"]) { const t = shareTokenFor(share[1]); if (t) headers["x-share-token"] = t; }
+  // 서버에 닿지 못하면(꺼짐·다시 켜는 중·응답에 허용 헤더 없음) 브라우저는 "Failed to fetch"만 준다: 우리말 안내로 바꾼다
+  const r = await fetch(apiUrl(path), { ...opt, headers }).catch((e) => { throw e?.name === "AbortError" ? e : new Error(NO_SERVER); });
   // 토큰이 만료됐거나 계정이 정지되면 로그아웃 상태로 돌린다
   if (r.status === 401 && tok && authToken() === tok) setAuth(null);
   if (r.status === 204) return null;
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const err = new Error(data.detail ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)) : r.statusText);
+    // 까닭 없는 서버 오류(프록시의 502 등)는 HTTP/2에서 statusText도 비어 있다: 빈 알림 대신 안내와 코드
+    // 형식 검사 오류(422)는 목록이라 사람이 못 읽고, 넣은 값(비밀번호 포함)까지 들어 있다: 그대로 보이지 않는다
+    const why = typeof data.detail === "string" ? data.detail : r.status === 422 && data.detail && "입력한 값을 다시 확인해 주세요";
+    const err = new Error(why || (r.status >= 500 ? `${NO_SERVER} (오류 ${r.status})` : r.statusText));
     err.status = r.status;
     throw err;
   }
@@ -95,6 +125,13 @@ export const rememberHome = (pid, token) => {
   all.slice(HOMES_MAX).forEach((h) => { try { localStorage.removeItem(`lgb.thumb.${h.pid}`); } catch { /* 괜찮다 */ } });
   writeStore(HOMES_KEY, all.slice(0, HOMES_MAX));
 };
+/** 이 집의 고객 링크 토큰: 지금 주소의 ?t=, 아니면 이 브라우저가 기억하는 집 */
+export function shareTokenFor(pid) {
+  const [hp, q] = location.hash.slice(1).split("?");
+  if (hp.split("/").filter(Boolean)[1] === pid) { const t = new URLSearchParams(q || "").get("t"); if (t) return t; }
+  const last = lastHome();
+  return (last?.pid === pid && last.token) || localHomes().find((h) => h.pid === pid)?.token || "";
+}
 export const forgetHome = (pid) => {
   if (!pid || lastHome()?.pid === pid) writeStore(HOME_KEY, null);
   if (pid) writeStore(HOMES_KEY, localHomes().filter((h) => h.pid !== pid));
@@ -102,7 +139,7 @@ export const forgetHome = (pid) => {
 };
 // 집 미리보기 사진 (이 브라우저에만 둔다). 자리가 모자라면 그냥 넘어간다
 const THUMB_KEY = (pid) => `lgb.thumb.${pid}`;
-export const homeThumb = (pid) => { try { const v = localStorage.getItem(THUMB_KEY(pid)); return v && v.startsWith("data:image/jpeg") ? v : null; } catch { return null; } };
+export const homeThumb = (pid) => { try { const v = localStorage.getItem(THUMB_KEY(pid)); return v && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null; } catch { return null; } };
 export const saveHomeThumb = (pid, url) => { try { localStorage.setItem(THUMB_KEY(pid), url); } catch { /* 저장 못 해도 괜찮다 */ } };
 // 샘플 집은 한 번 만들면 같은 집을 다시 연다 (누를 때마다 새 집이 생기지 않게)
 const SAMPLES_KEY = "lgb.samples";

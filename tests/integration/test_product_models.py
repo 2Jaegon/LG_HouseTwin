@@ -1,7 +1,7 @@
 """제품 3D 모델(apps/web/models/products/*.glb)이 카탈로그 치수와 맞는지 확인한다.
 
-모델은 services/blender-worker/worker/bpy_scripts/build_products.py로 Blender에서 만든다.
-치수는 카탈로그(LGE.COM) 값이고, 문 나눔·손잡이 같은 모양은 화면용 표현이다.
+지금 화면은 전달받은 모델 묶음(LG-WEB-DEVELOPER-01, 485 SKU)만 쓴다. tools/catalog/import_lg_handoff.mjs가 제품군별 파일로 줄여 담는다.
+치수는 카탈로그(LGE.COM) 값이고, 세부 모양과 색은 사진을 보고 맞춘 화면용 표현이다.
 """
 import json
 import struct
@@ -24,20 +24,54 @@ def read_glb(path: Path) -> dict:
     return json.loads(data[20:20 + chunk_len])
 
 
+def _mat(node: dict) -> list[list[float]]:
+    """노드 변형(TRS 또는 matrix) → 4x4 행렬"""
+    if "matrix" in node:
+        m = node["matrix"]
+        return [[m[c * 4 + r] for c in range(4)] for r in range(4)]
+    x, y, z, w = node.get("rotation", [0, 0, 0, 1])
+    sx, sy, sz = node.get("scale", [1, 1, 1])
+    tx, ty, tz = node.get("translation", [0, 0, 0])
+    r = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+         [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+    return [[r[0][0] * sx, r[0][1] * sy, r[0][2] * sz, tx], [r[1][0] * sx, r[1][1] * sy, r[1][2] * sz, ty],
+            [r[2][0] * sx, r[2][1] * sy, r[2][2] * sz, tz], [0, 0, 0, 1]]
+
+
+def _mul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
 def bbox_mm(gltf: dict) -> dict:
+    """닫힌 모습(문이 열리는 모델은 경첩 0°) 그대로의 외형. 부모 노드 변형까지 곱한다"""
     lo, hi = [1e9] * 3, [-1e9] * 3
-    for node in gltf["nodes"]:
+    eye = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    roots = gltf["scenes"][gltf.get("scene", 0)]["nodes"]
+    stack = [(i, eye) for i in roots]
+    while stack:
+        i, parent = stack.pop()
+        node = gltf["nodes"][i]
+        m = _mul(parent, _mat(node))
+        stack += [(c, m) for c in node.get("children", [])]
         if "mesh" not in node:
             continue
-        assert not any(k in node for k in ("rotation", "scale", "matrix")), "변형은 메시에 적용돼 있어야 한다"
-        t = node.get("translation", [0, 0, 0])
         for prim in gltf["meshes"][node["mesh"]]["primitives"]:
             acc = gltf["accessors"][prim["attributes"]["POSITION"]]
-            lo = [min(a, b + c) for a, b, c in zip(lo, acc["min"], t)]
-            hi = [max(a, b + c) for a, b, c in zip(hi, acc["max"], t)]
+            for cx in (acc["min"][0], acc["max"][0]):
+                for cy in (acc["min"][1], acc["max"][1]):
+                    for cz in (acc["min"][2], acc["max"][2]):
+                        v = [sum(m[r][k] * q for k, q in enumerate((cx, cy, cz, 1))) for r in range(3)]
+                        lo = [min(a, b) for a, b in zip(lo, v)]
+                        hi = [max(a, b) for a, b in zip(hi, v)]
     # glTF Y-up: x = 폭, y = 높이, z = 깊이
     return {"w": (hi[0] - lo[0]) * 1000, "h": (hi[1] - lo[1]) * 1000, "d": (hi[2] - lo[2]) * 1000,
             "y0": lo[1] * 1000, "cx": (hi[0] + lo[0]) * 500, "cz": (hi[2] + lo[2]) * 500}
+
+
+LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
+SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
+MAX_TOTAL_MB = 210  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)·김치냉장고 20개(약 33 MB)·광파오븐 14개(약 27 MB)는 부품을 합치지 않아 크다
 
 
 @pytest.fixture(scope="module")
@@ -45,55 +79,116 @@ def index():
     return json.loads((MODELS / "index.json").read_text(encoding="utf-8"))
 
 
-def test_index_lists_every_catalog_product(index):
-    assert {p["sku"] for p in CATALOG} <= set(index["models"])
-
-
-@pytest.mark.parametrize("prod", CATALOG, ids=[p["sku"] for p in CATALOG])
-def test_model_matches_catalog_dims(prod, index):
-    entry = index["models"][prod["sku"]]
-    gltf = read_glb(MODELS / entry["file"])
-    b = bbox_mm(gltf)
-    dims = prod["product_dims_mm"]
-    for k in ("w", "h", "d"):
-        assert abs(b[k] - dims[k]) <= TOL_MM, f"{prod['sku']} {k}: 모델 {b[k]:.1f} / 카탈로그 {dims[k]}"
-    # 바닥 가운데가 원점: 화면에서 center_xz에 그대로 놓는다
-    assert abs(b["y0"]) <= 1 and abs(b["cx"]) <= TOL_MM and abs(b["cz"]) <= TOL_MM
+def handoff() -> dict:
+    """전달받은 모델 묶음에서 가져온 제품. 색이 모델에 들어 있고 원점은 전달본 기준이다."""
+    return json.loads((MODELS / "handoff.json").read_text(encoding="utf-8"))["models"]
 
 
 def companions() -> dict:
-    p = MODELS / "companions.json"
-    return json.loads(p.read_text(encoding="utf-8"))["models"] if p.exists() else {}
+    return json.loads((MODELS / "companions.json").read_text(encoding="utf-8"))["models"]
 
 
-@pytest.mark.parametrize("prod", CATALOG, ids=[p["sku"] for p in CATALOG])
-def test_model_has_recolorable_finish(prod, index):
-    """색 동그라미로 바꿀 finish 재질이 본체나 같이 놓이는 부품(companions.json) 중 하나에 있어야 한다."""
-    files = [index["models"][prod["sku"]]["file"]]
-    if prod["sku"] in companions():
-        files.append(companions()[prod["sku"]]["file"])
-    names = {m["name"] for f in files for m in read_glb(MODELS / f)["materials"]}
-    assert "finish" in names
+def test_index_lists_exactly_the_lineup(index):
+    assert set(index["models"]) == set(LINEUP) == {p["sku"] for p in SHOWN}
+    used = {e["file"] for e in index["models"].values()} | {c["file"] for c in companions().values()}
+    assert {f.name for f in MODELS.glob("*.glb")} == used
+    assert all(e["layout"] == "handoff" for e in index["models"].values())
+    assert sum(f.stat().st_size for f in MODELS.glob("*.glb")) < MAX_TOTAL_MB * 1e6
 
 
-def test_water_purifier_faucet_is_placed_with_body():
-    """정수기 색 옵션은 파우셋 색이다: 본체는 회색 고정, 파우셋(Ø48·높이 264·돌출 188 mm)이 finish를 가진다."""
+def test_lineup_is_only_what_lge_sells_now():
+    """LGE.COM에서 지금 팔지 않는 모델(단종·비매품·출시 전)은 내놓지 않는다."""
+    assert len(SHOWN) >= 400
+    for p in SHOWN:
+        assert p["sale_status"] in ("ACTIVE", "SOLD_OUT"), p["sku"]
+        assert p["source_url"] and p["sale_checked_at"], p["sku"]
+
+
+def test_colours_of_one_model_share_a_file(index):
+    """색만 다른 모델은 파일 하나를 같이 쓰고, 파일 안의 색 이름(묶음 SKU)으로 고른다."""
+    by_file = {}
+    for sku, e in index["models"].items():
+        by_file.setdefault(e["file"], []).append(sku)
+    assert len(by_file) < len(index["models"]) / 1.5
+    for file, skus in by_file.items():
+        gltf = read_glb(MODELS / file)
+        names = [v["name"] for v in gltf.get("extensions", {}).get("KHR_materials_variants", {}).get("variants", [])]
+        for sku in skus:
+            variant = index["models"][sku].get("variant")
+            if variant:
+                assert variant == LINEUP[sku]["handoff_sku"] and variant in names, sku
+        # 새 전달본으로 옮겨 간 모델의 색은 옛 파일에 남아 있어도 된다 (그 모델은 새 파일을 쓴다)
+        moved = {LINEUP[s]["handoff_sku"] for s, e in index["models"].items() if e["file"] != file}
+        assert set(names) <= {LINEUP[s]["handoff_sku"] for s in skus} | moved, f"{file}: 내놓지 않는 색이 남아 있다"
+        if len({index["models"][s].get("variant") for s in skus}) == 1:
+            assert len(skus) == 1 or not names, f"{file}: 색 구분이 없다"
+
+
+@pytest.mark.parametrize("prod", SHOWN, ids=[p["sku"] for p in SHOWN])
+def test_model_matches_catalog_dims(prod, index):
+    entry = index["models"][prod["sku"]]
+    gltf = read_glb(MODELS / entry["file"])
+    assert "EXT_meshopt_compression" in gltf.get("extensionsUsed", []), "눌러 담지 않은 모델"
+    b = bbox_mm(gltf)
+    info = handoff()[prod["sku"]]
+    for k in ("w", "h", "d"):
+        assert abs(b[k] - entry["bbox_mm"][k]) <= 1
+    if "size_note" not in info:  # 묶음이 손잡이·받침까지 넣어 스펙 표보다 크게 만든 모델은 적어 두고 그대로 쓴다
+        dims = prod["product_dims_mm"]
+        for k in ("w", "h", "d"):
+            assert abs(b[k] - dims[k]) <= TOL_MM, f"{prod['sku']} {k}: 모델 {b[k]:.1f} / 카탈로그 {dims[k]}"
+    # 가운데가 원점: 화면에서 center_xz에 그대로 놓는다. 높이 기준은 전달본 그대로 (handoff.json y0_mm)
+    assert abs(b["y0"] - info["y0_mm"]) <= 1 and abs(b["cx"]) <= TOL_MM and abs(b["cz"]) <= TOL_MM
+
+
+def test_handoff_models_keep_their_datum_and_colour():
+    """전달본 모델: 빌트인 인덕션은 상판에 닿는 면이 0이라 몸통이 상판 아래로 들어간다. 나머지는 바닥(놓는 면)이 0이다."""
+    models = handoff()
+    assert set(models) == set(LINEUP)
+    by_sku = {p["sku"]: p for p in CATALOG}
+    noted = [s for s, info in models.items() if "size_note" in info]
+    assert len(noted) <= 10, noted
+    for sku, info in models.items():
+        names = {m["name"] for m in read_glb(MODELS / json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"][sku]["file"])["materials"]}
+        assert not names & {"finish", "glass"}, f"{sku}: 화면이 덧칠하는 재질 이름과 겹친다"
+        if "counter" in (info["datum"] or ""):
+            assert -60 <= info["y0_mm"] <= -50 and by_sku[sku]["category"] == "cooktop", sku
+        else:
+            assert info["y0_mm"] == 0, sku
+        assert (ROOT / "apps/web/img/products" / f"{sku}.webp").exists()
+
+
+def test_water_purifier_tap_comes_with_the_body(index):
+    """빌트인 정수기는 하부장 본체와 상판 출수구가 같이 놓인다."""
     comps = companions()
-    for sku in ("WU523AWB", "WU523ACB"):
-        c = comps[sku]
-        faucet = read_glb(MODELS / c["file"])
-        assert "finish" in {m["name"] for m in faucet["materials"]}
-        b = bbox_mm(faucet)
-        assert abs(b["h"] - 264) <= TOL_MM and abs(b["y0"]) <= 1
-        assert len(c["offset_m"]) == 3 and c["offset_m"][1] > 0.5  # 조리대 위
-        body = read_glb(MODELS / f"{sku}.glb")
-        assert "finish" not in {m["name"] for m in body["materials"]}
+    assert comps and all(by["category"] == "water_purifier" for by in CATALOG if by["sku"] in comps)
+    for sku, c in comps.items():
+        assert sku in index["models"] and (MODELS / c["file"]).exists() and len(c["offset_m"]) == 3
 
 
-def test_products_with_figma_drawing_use_it():
-    """data/drawings에 도면이 있는 제품은 도면대로 만든 모델이어야 한다."""
-    index = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"]
-    drawn = [p.stem for p in (ROOT / "data/drawings").glob("*.json")]
-    assert drawn, "도면이 하나는 있어야 한다"
-    for sku in drawn:
-        assert index[sku]["layout"] == "drawing", sku
+def test_own_models_are_kept_aside_not_deleted():
+    """직접 만든 모델과 사진은 지우지 않고 따로 둔다. 되돌리는 방법은 그 폴더의 README."""
+    kept = ROOT / "archive/own-models-2026-11-24"
+    assert (kept / "README.md").exists()
+    assert len(list((kept / "models/products").glob("*.glb"))) == 294
+    assert len(list((kept / "img/products").glob("*.webp"))) == 1119
+    old = json.loads((kept / "models/products/index.json").read_text(encoding="utf-8"))["models"]
+    assert len(old) == 1150
+
+
+def test_rigged_models_keep_their_moving_parts(index):
+    """문이 열리는 모델(index.json의 rig): 경첩·서랍·노크온 부품 이름이 GLB에 그대로 있고, 닫힌 모습이 카탈로그 치수다.
+    문 각도 상한은 전달본 값 그대로다 (공식 110°·135°, 공식 값이 없는 문은 임시 상한). 자세한 확인은 test_fridge_induction_handoff.py"""
+    rigged = {sku: e for sku, e in index["models"].items() if e.get("rig")}
+    assert "G646GBB341" in rigged and "DUE6BGE" in rigged and "FX25GAR" in rigged and len(rigged) == 86  # 냉장고 27 + 식기세척기 21 + 김치냉장고 20 + 광파오븐 14 + 세탁기·건조기 4
+    for sku, e in rigged.items():
+        spec = json.loads((MODELS / e["rig"]).read_text(encoding="utf-8"))
+        names = {n.get("name") for n in read_glb(MODELS / e["file"])["nodes"]}
+        need = [*spec["hinges"], *spec.get("drawers", {})]
+        if "knockon" in spec and "pane" in spec["knockon"]:
+            need += [spec["knockon"]["pane"], spec["knockon"]["light_mesh"]]
+        if "node" in spec.get("mullion", {}):
+            need.append(spec["mullion"]["node"])
+        assert not [n for n in need if n not in names], sku
+        for h in spec["hinges"].values():
+            assert h.get("min_deg", 0) == 0 < h["max_deg"] <= 160, sku

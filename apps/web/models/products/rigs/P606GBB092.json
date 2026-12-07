@@ -1,0 +1,8552 @@
+{
+ "sku": "P606GBB092.CKOR",
+ "stage": "full_photo_reconstruction",
+ "nominal_whd_mm": [
+  914,
+  1863,
+  709
+ ],
+ "without_rear_handle_whd_mm": [
+  914,
+  1863,
+  698
+ ],
+ "coordinate_system": "m Y-up +Zfront floor-center scale1",
+ "hinges": {
+  "door_upper_left": {
+   "pivot_mm": [
+    -432,
+    -328,
+    858
+   ],
+   "sign": -1,
+   "max_deg": 110,
+   "official_max_deg": 110,
+   "baseline": [
+    "UpperDoor_-1",
+    "DispenserInset",
+    "DispenserWell",
+    "DispenserLip",
+    "DispenserNozzle"
+   ],
+   "inboard_peak_mm": 13,
+   "inboard_endpoint_mm": 26,
+   "forward_peak_mm": 6,
+   "translation_law": "inboard=13*sin(pi*f)+26*f; forward=6*sin(pi*f), f=degrees/110; reconstructed to match manual32 I1155 open-width footprint, not manufacturer linkage",
+   "range_status": "official refrigerator maximum and manual open width; pivot and path estimated",
+   "closed_position_glb_m": [
+    -0.432,
+    0.858,
+    0.328
+   ]
+  },
+  "door_upper_right": {
+   "pivot_mm": [
+    432,
+    -328,
+    858
+   ],
+   "sign": 1,
+   "max_deg": 110,
+   "official_max_deg": 110,
+   "baseline": [
+    "UpperDoor_1"
+   ],
+   "inboard_peak_mm": 13,
+   "inboard_endpoint_mm": 26,
+   "forward_peak_mm": 6,
+   "translation_law": "inboard=13*sin(pi*f)+26*f; forward=6*sin(pi*f), f=degrees/110; reconstructed to match manual32 I1155 open-width footprint, not manufacturer linkage",
+   "range_status": "official refrigerator maximum and manual open width; pivot and path estimated",
+   "closed_position_glb_m": [
+    0.432,
+    0.858,
+    0.328
+   ]
+  }
+ },
+ "drawers": {
+  "drawer_convertible": {
+   "travel_mm": 360,
+   "official_travel_mm": null,
+   "pose_fraction": 0.55,
+   "baseline": [
+    "Drawer_1",
+    "CenterGrip"
+   ],
+   "scope": "external",
+   "status": "temporary photo-derived viewing cap;55percent is estimated comparison pose"
+  },
+  "drawer_freezer": {
+   "travel_mm": 398,
+   "official_travel_mm": null,
+   "pose_fraction": 1,
+   "baseline": [
+    "Drawer_0",
+    "LowerDrawerGrip"
+   ],
+   "scope": "external",
+   "status": "temporary viewing cap; open envelope reference is not certified rail stroke"
+  },
+  "drawer_upper_left_produce": {
+   "travel_mm": 240,
+   "official_travel_mm": null,
+   "parent_door": "door_upper_left",
+   "minimum_door_open_deg": 90,
+   "scope": "internal",
+   "status": "temporary photo-derived travel and clearance threshold"
+  },
+  "drawer_upper_left_fresh": {
+   "travel_mm": 240,
+   "official_travel_mm": null,
+   "parent_door": "door_upper_left",
+   "minimum_door_open_deg": 90,
+   "scope": "internal",
+   "status": "temporary photo-derived travel and clearance threshold"
+  },
+  "drawer_upper_right_produce": {
+   "travel_mm": 240,
+   "official_travel_mm": null,
+   "parent_door": "door_upper_right",
+   "minimum_door_open_deg": 90,
+   "scope": "internal",
+   "status": "temporary photo-derived travel and clearance threshold"
+  },
+  "drawer_upper_right_fresh": {
+   "travel_mm": 240,
+   "official_travel_mm": null,
+   "parent_door": "door_upper_right",
+   "minimum_door_open_deg": 90,
+   "scope": "internal",
+   "status": "temporary photo-derived travel and clearance threshold"
+  }
+ },
+ "tray": {
+  "node": "tray_freezer_upper",
+  "parent": "drawer_freezer",
+  "parent_compensation_mm": 208,
+  "additional_travel_mm": 170,
+  "official_travel_mm": null,
+  "status": "reconstructed coordinated upper tray; not certified rail/linkage measurements"
+ },
+ "parts": [
+  {
+   "id": "upper_left_glass_face",
+   "lo": [
+    -453.5,
+    -354.5,
+    860
+   ],
+   "hi": [
+    -3.5,
+    -352.5,
+    1861
+   ],
+   "material": "beige",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.6,
+   "scope": "exterior",
+   "cut": [
+    [
+     -352,
+     -400,
+     963
+    ],
+    [
+     -87,
+     -284,
+     1296
+    ]
+   ]
+  },
+  {
+   "id": "upper_right_glass_face",
+   "lo": [
+    3.5,
+    -354.5,
+    860
+   ],
+   "hi": [
+    453.5,
+    -352.5,
+    1861
+   ],
+   "material": "beige",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.6,
+   "scope": "exterior"
+  },
+  {
+   "id": "drawer_convertible_glass_face",
+   "lo": [
+    -453.5,
+    -354.5,
+    582
+   ],
+   "hi": [
+    453.5,
+    -352.5,
+    813
+   ],
+   "material": "beige",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.6,
+   "scope": "exterior"
+  },
+  {
+   "id": "drawer_freezer_glass_face",
+   "lo": [
+    -453.5,
+    -354.5,
+    22
+   ],
+   "hi": [
+    453.5,
+    -352.5,
+    542
+   ],
+   "material": "beige",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.6,
+   "scope": "exterior"
+  },
+  {
+   "id": "drawer_convertible_grip_front_lip",
+   "lo": [
+    -452,
+    -354.5,
+    815
+   ],
+   "hi": [
+    452,
+    -345,
+    821
+   ],
+   "material": "handle",
+   "parent": "drawer_convertible",
+   "bevel_mm": 2,
+   "scope": "exterior"
+  },
+  {
+   "id": "drawer_convertible_grip_recess_floor",
+   "lo": [
+    -451,
+    -345,
+    815
+   ],
+   "hi": [
+    451,
+    -287,
+    819
+   ],
+   "material": "handle",
+   "parent": "drawer_convertible",
+   "bevel_mm": 2,
+   "scope": "exterior"
+  },
+  {
+   "id": "drawer_freezer_grip_front_lip",
+   "lo": [
+    -452,
+    -354.5,
+    544
+   ],
+   "hi": [
+    452,
+    -345,
+    550
+   ],
+   "material": "handle",
+   "parent": "drawer_freezer",
+   "bevel_mm": 2,
+   "scope": "exterior"
+  },
+  {
+   "id": "drawer_freezer_grip_recess_floor",
+   "lo": [
+    -451,
+    -345,
+    544
+   ],
+   "hi": [
+    451,
+    -287,
+    548
+   ],
+   "material": "handle",
+   "parent": "drawer_freezer",
+   "bevel_mm": 2,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_rim_left",
+   "lo": [
+    -352,
+    -354.5,
+    963
+   ],
+   "hi": [
+    -349,
+    -349.5,
+    1296
+   ],
+   "material": "frame",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_rim_right",
+   "lo": [
+    -90,
+    -354.5,
+    963
+   ],
+   "hi": [
+    -87,
+    -349.5,
+    1296
+   ],
+   "material": "frame",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_rim_top",
+   "lo": [
+    -352,
+    -354.5,
+    1293
+   ],
+   "hi": [
+    -87,
+    -349.5,
+    1296
+   ],
+   "material": "frame",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_rim_bottom",
+   "lo": [
+    -352,
+    -354.5,
+    963
+   ],
+   "hi": [
+    -87,
+    -349.5,
+    966
+   ],
+   "material": "frame",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_control_screen",
+   "lo": [
+    -350,
+    -354.3,
+    1199
+   ],
+   "hi": [
+    -89,
+    -350.5,
+    1294
+   ],
+   "material": "screen",
+   "parent": "door_upper_left",
+   "bevel_mm": 1,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_well_return_left",
+   "lo": [
+    -351,
+    -350,
+    971
+   ],
+   "hi": [
+    -347,
+    -287,
+    1199
+   ],
+   "material": "well",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.6,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_well_return_right",
+   "lo": [
+    -92,
+    -350,
+    971
+   ],
+   "hi": [
+    -88,
+    -287,
+    1199
+   ],
+   "material": "well",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.6,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_ceiling",
+   "lo": [
+    -347,
+    -350,
+    1195
+   ],
+   "hi": [
+    -92,
+    -287,
+    1200
+   ],
+   "material": "well",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.6,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_tray_slot_0",
+   "lo": [
+    -337,
+    -344,
+    971
+   ],
+   "hi": [
+    -102,
+    -342,
+    972
+   ],
+   "material": "metal",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_tray_slot_1",
+   "lo": [
+    -337,
+    -337,
+    971
+   ],
+   "hi": [
+    -102,
+    -335,
+    972
+   ],
+   "material": "metal",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_tray_slot_2",
+   "lo": [
+    -337,
+    -330,
+    971
+   ],
+   "hi": [
+    -102,
+    -328,
+    972
+   ],
+   "material": "metal",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_tray_slot_3",
+   "lo": [
+    -337,
+    -323,
+    971
+   ],
+   "hi": [
+    -102,
+    -321,
+    972
+   ],
+   "material": "metal",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_tray_slot_4",
+   "lo": [
+    -337,
+    -316,
+    971
+   ],
+   "hi": [
+    -102,
+    -314,
+    972
+   ],
+   "material": "metal",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_tray_slot_5",
+   "lo": [
+    -337,
+    -309,
+    971
+   ],
+   "hi": [
+    -102,
+    -307,
+    972
+   ],
+   "material": "metal",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_indicator_0",
+   "lo": [
+    -317,
+    -354.5,
+    1242
+   ],
+   "hi": [
+    -314,
+    -354.1,
+    1244
+   ],
+   "material": "light",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_indicator_1",
+   "lo": [
+    -291,
+    -354.5,
+    1242
+   ],
+   "hi": [
+    -288,
+    -354.1,
+    1244
+   ],
+   "material": "light",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_indicator_2",
+   "lo": [
+    -154,
+    -354.5,
+    1242
+   ],
+   "hi": [
+    -151,
+    -354.1,
+    1244
+   ],
+   "material": "light",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "dispenser_indicator_3",
+   "lo": [
+    -128,
+    -354.5,
+    1242
+   ],
+   "hi": [
+    -125,
+    -354.1,
+    1244
+   ],
+   "material": "light",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "rear_handle_left",
+   "lo": [
+    -445,
+    343.5,
+    1730
+   ],
+   "hi": [
+    -414,
+    354.5,
+    1790
+   ],
+   "material": "case",
+   "parent": null,
+   "bevel_mm": 2,
+   "scope": "exterior"
+  },
+  {
+   "id": "upper_hinge_cover_left",
+   "lo": [
+    -445,
+    -291,
+    1841
+   ],
+   "hi": [
+    -414,
+    -245,
+    1863
+   ],
+   "material": "frame",
+   "parent": null,
+   "bevel_mm": 3,
+   "scope": "exterior"
+  },
+  {
+   "id": "rear_handle_right",
+   "lo": [
+    414,
+    343.5,
+    1730
+   ],
+   "hi": [
+    445,
+    354.5,
+    1790
+   ],
+   "material": "case",
+   "parent": null,
+   "bevel_mm": 2,
+   "scope": "exterior"
+  },
+  {
+   "id": "upper_hinge_cover_right",
+   "lo": [
+    414,
+    -291,
+    1841
+   ],
+   "hi": [
+    445,
+    -245,
+    1863
+   ],
+   "material": "frame",
+   "parent": null,
+   "bevel_mm": 3,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_0",
+   "lo": [
+    -457,
+    195,
+    85
+   ],
+   "hi": [
+    -456.6,
+    198,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_1",
+   "lo": [
+    -457,
+    201,
+    85
+   ],
+   "hi": [
+    -456.6,
+    204,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_2",
+   "lo": [
+    -457,
+    207,
+    85
+   ],
+   "hi": [
+    -456.6,
+    210,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_3",
+   "lo": [
+    -457,
+    213,
+    85
+   ],
+   "hi": [
+    -456.6,
+    216,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_4",
+   "lo": [
+    -457,
+    219,
+    85
+   ],
+   "hi": [
+    -456.6,
+    222,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_5",
+   "lo": [
+    -457,
+    225,
+    85
+   ],
+   "hi": [
+    -456.6,
+    228,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_6",
+   "lo": [
+    -457,
+    231,
+    85
+   ],
+   "hi": [
+    -456.6,
+    234,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_7",
+   "lo": [
+    -457,
+    237,
+    85
+   ],
+   "hi": [
+    -456.6,
+    240,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_8",
+   "lo": [
+    -457,
+    243,
+    85
+   ],
+   "hi": [
+    -456.6,
+    246,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "case_left_vent_9",
+   "lo": [
+    -457,
+    249,
+    85
+   ],
+   "hi": [
+    -456.6,
+    252,
+    145
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "exterior"
+  },
+  {
+   "id": "upper_back",
+   "lo": [
+    -414,
+    296,
+    874
+   ],
+   "hi": [
+    414,
+    305,
+    1809
+   ],
+   "material": "metal_back",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_floor",
+   "lo": [
+    -415,
+    -279,
+    858
+   ],
+   "hi": [
+    415,
+    305,
+    872
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_ceiling",
+   "lo": [
+    -415,
+    -279,
+    1808
+   ],
+   "hi": [
+    415,
+    305,
+    1820
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_light",
+   "lo": [
+    -350,
+    -250,
+    1805
+   ],
+   "hi": [
+    350,
+    -205,
+    1810
+   ],
+   "material": "light",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_filter_cover",
+   "lo": [
+    -390,
+    -120,
+    1760
+   ],
+   "hi": [
+    390,
+    -60,
+    1802
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_left_wall",
+   "lo": [
+    -422,
+    -279,
+    865
+   ],
+   "hi": [
+    -415,
+    305,
+    1815
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_left_LED",
+   "lo": [
+    -420,
+    -265,
+    910
+   ],
+   "hi": [
+    -417,
+    -255,
+    1785
+   ],
+   "material": "light",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_right_wall",
+   "lo": [
+    415,
+    -279,
+    865
+   ],
+   "hi": [
+    422,
+    305,
+    1815
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_right_LED",
+   "lo": [
+    417,
+    -265,
+    910
+   ],
+   "hi": [
+    420,
+    -255,
+    1785
+   ],
+   "material": "light",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_case_back",
+   "lo": [
+    -419,
+    297,
+    568
+   ],
+   "hi": [
+    419,
+    305,
+    831
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_case_floor",
+   "lo": [
+    -420,
+    -279,
+    562
+   ],
+   "hi": [
+    420,
+    305,
+    572
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_case_side_-426",
+   "lo": [
+    -426,
+    -279,
+    568
+   ],
+   "hi": [
+    -420,
+    305,
+    831
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_case_side_420",
+   "lo": [
+    420,
+    -279,
+    568
+   ],
+   "hi": [
+    426,
+    305,
+    831
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_case_ceiling",
+   "lo": [
+    -420,
+    -279,
+    831
+   ],
+   "hi": [
+    420,
+    305,
+    839
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_LED",
+   "lo": [
+    -300,
+    -235,
+    826
+   ],
+   "hi": [
+    300,
+    -195,
+    831
+   ],
+   "material": "light",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_case_back",
+   "lo": [
+    -419,
+    297,
+    42
+   ],
+   "hi": [
+    419,
+    305,
+    553
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_case_floor",
+   "lo": [
+    -420,
+    -279,
+    36
+   ],
+   "hi": [
+    420,
+    305,
+    46
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_case_side_-426",
+   "lo": [
+    -426,
+    -279,
+    42
+   ],
+   "hi": [
+    -420,
+    305,
+    553
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_case_side_420",
+   "lo": [
+    420,
+    -279,
+    42
+   ],
+   "hi": [
+    426,
+    305,
+    553
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_case_ceiling",
+   "lo": [
+    -420,
+    -279,
+    553
+   ],
+   "hi": [
+    420,
+    305,
+    561
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_LED",
+   "lo": [
+    -300,
+    -235,
+    548
+   ],
+   "hi": [
+    300,
+    -195,
+    553
+   ],
+   "material": "light",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_0_back_glass",
+   "lo": [
+    -399,
+    54,
+    1410
+   ],
+   "hi": [
+    399,
+    296,
+    1416
+   ],
+   "material": "glass",
+   "parent": null,
+   "bevel_mm": 0.3,
+   "scope": "interior",
+   "shape": "profile_xy",
+   "profile_mm": [
+    [
+     399,
+     293
+    ],
+    [
+     398.77163859753387,
+     294.14805029709527
+    ],
+    [
+     398.12132034355966,
+     295.12132034355966
+    ],
+    [
+     397.14805029709527,
+     295.77163859753387
+    ],
+    [
+     396,
+     296
+    ],
+    [
+     -396,
+     296
+    ],
+    [
+     -397.14805029709527,
+     295.77163859753387
+    ],
+    [
+     -398.12132034355966,
+     295.12132034355966
+    ],
+    [
+     -398.77163859753387,
+     294.14805029709527
+    ],
+    [
+     -399,
+     293
+    ],
+    [
+     -399,
+     57
+    ],
+    [
+     -398.77163859753387,
+     55.85194970290473
+    ],
+    [
+     -398.12132034355966,
+     54.878679656440355
+    ],
+    [
+     -397.14805029709527,
+     54.22836140246614
+    ],
+    [
+     -396,
+     54
+    ],
+    [
+     396,
+     54
+    ],
+    [
+     397.14805029709527,
+     54.22836140246614
+    ],
+    [
+     398.12132034355966,
+     54.878679656440355
+    ],
+    [
+     398.77163859753387,
+     55.851949702904726
+    ],
+    [
+     399,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "shelf_0_back_rim",
+   "lo": [
+    -399,
+    49,
+    1407
+   ],
+   "hi": [
+    399,
+    56,
+    1417
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_0_front_glass",
+   "lo": [
+    -399,
+    -145,
+    1410
+   ],
+   "hi": [
+    399,
+    50,
+    1416
+   ],
+   "material": "glass",
+   "parent": "folding_shelf",
+   "bevel_mm": 0.3,
+   "scope": "interior",
+   "shape": "profile_xy",
+   "profile_mm": [
+    [
+     399,
+     47
+    ],
+    [
+     398.77163859753387,
+     48.14805029709527
+    ],
+    [
+     398.12132034355966,
+     49.121320343559645
+    ],
+    [
+     397.14805029709527,
+     49.77163859753386
+    ],
+    [
+     396,
+     50
+    ],
+    [
+     -396,
+     50
+    ],
+    [
+     -397.14805029709527,
+     49.77163859753386
+    ],
+    [
+     -398.12132034355966,
+     49.121320343559645
+    ],
+    [
+     -398.77163859753387,
+     48.14805029709527
+    ],
+    [
+     -399,
+     47
+    ],
+    [
+     -399,
+     -142
+    ],
+    [
+     -398.77163859753387,
+     -143.14805029709527
+    ],
+    [
+     -398.12132034355966,
+     -144.12132034355963
+    ],
+    [
+     -397.14805029709527,
+     -144.77163859753387
+    ],
+    [
+     -396,
+     -145
+    ],
+    [
+     396,
+     -145
+    ],
+    [
+     397.14805029709527,
+     -144.77163859753387
+    ],
+    [
+     398.12132034355966,
+     -144.12132034355963
+    ],
+    [
+     398.77163859753387,
+     -143.14805029709527
+    ],
+    [
+     399,
+     -142
+    ]
+   ]
+  },
+  {
+   "id": "shelf_0_front_rim",
+   "lo": [
+    -399,
+    -150,
+    1407
+   ],
+   "hi": [
+    399,
+    -143,
+    1417
+   ],
+   "material": "metal",
+   "parent": "folding_shelf",
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_0_rail_-400",
+   "lo": [
+    -400,
+    -145,
+    1400
+   ],
+   "hi": [
+    -394,
+    296,
+    1410
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_0_rail_394",
+   "lo": [
+    394,
+    -145,
+    1400
+   ],
+   "hi": [
+    400,
+    296,
+    1410
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_0_rear_mount",
+   "lo": [
+    -25,
+    267,
+    1387
+   ],
+   "hi": [
+    25,
+    296,
+    1415
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_1_full_glass",
+   "lo": [
+    -399,
+    -145,
+    1590
+   ],
+   "hi": [
+    399,
+    296,
+    1596
+   ],
+   "material": "glass",
+   "parent": null,
+   "bevel_mm": 0.3,
+   "scope": "interior",
+   "shape": "profile_xy",
+   "profile_mm": [
+    [
+     399,
+     293
+    ],
+    [
+     398.77163859753387,
+     294.14805029709527
+    ],
+    [
+     398.12132034355966,
+     295.12132034355966
+    ],
+    [
+     397.14805029709527,
+     295.77163859753387
+    ],
+    [
+     396,
+     296
+    ],
+    [
+     -396,
+     296
+    ],
+    [
+     -397.14805029709527,
+     295.77163859753387
+    ],
+    [
+     -398.12132034355966,
+     295.12132034355966
+    ],
+    [
+     -398.77163859753387,
+     294.14805029709527
+    ],
+    [
+     -399,
+     293
+    ],
+    [
+     -399,
+     -142
+    ],
+    [
+     -398.77163859753387,
+     -143.14805029709527
+    ],
+    [
+     -398.12132034355966,
+     -144.12132034355963
+    ],
+    [
+     -397.14805029709527,
+     -144.77163859753387
+    ],
+    [
+     -396,
+     -145
+    ],
+    [
+     396,
+     -145
+    ],
+    [
+     397.14805029709527,
+     -144.77163859753387
+    ],
+    [
+     398.12132034355966,
+     -144.12132034355963
+    ],
+    [
+     398.77163859753387,
+     -143.14805029709527
+    ],
+    [
+     399,
+     -142
+    ]
+   ]
+  },
+  {
+   "id": "shelf_1_full_rim",
+   "lo": [
+    -399,
+    -150,
+    1587
+   ],
+   "hi": [
+    399,
+    -143,
+    1597
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_1_rail_-400",
+   "lo": [
+    -400,
+    -145,
+    1580
+   ],
+   "hi": [
+    -394,
+    296,
+    1590
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_1_rail_394",
+   "lo": [
+    394,
+    -145,
+    1580
+   ],
+   "hi": [
+    400,
+    296,
+    1590
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "shelf_1_rear_mount",
+   "lo": [
+    -25,
+    267,
+    1567
+   ],
+   "hi": [
+    25,
+    296,
+    1595
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_produce_floor",
+   "lo": [
+    -399,
+    -145,
+    1045
+   ],
+   "hi": [
+    -5,
+    293,
+    1048
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_produce_front",
+   "lo": [
+    -399,
+    -145,
+    1045
+   ],
+   "hi": [
+    -5,
+    -142,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -5,
+     1221
+    ],
+    [
+     -5.45672280493228,
+     1223.2961005941906
+    ],
+    [
+     -6.757359312880714,
+     1225.2426406871193
+    ],
+    [
+     -8.70389940580946,
+     1226.5432771950677
+    ],
+    [
+     -11,
+     1227
+    ],
+    [
+     -393,
+     1227
+    ],
+    [
+     -395.29610059419053,
+     1226.5432771950677
+    ],
+    [
+     -397.24264068711926,
+     1225.2426406871193
+    ],
+    [
+     -398.54327719506773,
+     1223.2961005941906
+    ],
+    [
+     -399,
+     1221
+    ],
+    [
+     -399,
+     1051
+    ],
+    [
+     -398.54327719506773,
+     1048.7038994058094
+    ],
+    [
+     -397.24264068711926,
+     1046.7573593128807
+    ],
+    [
+     -395.29610059419053,
+     1045.4567228049323
+    ],
+    [
+     -393,
+     1045
+    ],
+    [
+     -11.000000000000002,
+     1045
+    ],
+    [
+     -8.70389940580946,
+     1045.4567228049323
+    ],
+    [
+     -6.757359312880716,
+     1046.7573593128807
+    ],
+    [
+     -5.456722804932281,
+     1048.7038994058094
+    ],
+    [
+     -5,
+     1051
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_produce_back",
+   "lo": [
+    -399,
+    290,
+    1045
+   ],
+   "hi": [
+    -5,
+    293,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -5,
+     1221
+    ],
+    [
+     -5.45672280493228,
+     1223.2961005941906
+    ],
+    [
+     -6.757359312880714,
+     1225.2426406871193
+    ],
+    [
+     -8.70389940580946,
+     1226.5432771950677
+    ],
+    [
+     -11,
+     1227
+    ],
+    [
+     -393,
+     1227
+    ],
+    [
+     -395.29610059419053,
+     1226.5432771950677
+    ],
+    [
+     -397.24264068711926,
+     1225.2426406871193
+    ],
+    [
+     -398.54327719506773,
+     1223.2961005941906
+    ],
+    [
+     -399,
+     1221
+    ],
+    [
+     -399,
+     1051
+    ],
+    [
+     -398.54327719506773,
+     1048.7038994058094
+    ],
+    [
+     -397.24264068711926,
+     1046.7573593128807
+    ],
+    [
+     -395.29610059419053,
+     1045.4567228049323
+    ],
+    [
+     -393,
+     1045
+    ],
+    [
+     -11.000000000000002,
+     1045
+    ],
+    [
+     -8.70389940580946,
+     1045.4567228049323
+    ],
+    [
+     -6.757359312880716,
+     1046.7573593128807
+    ],
+    [
+     -5.456722804932281,
+     1048.7038994058094
+    ],
+    [
+     -5,
+     1051
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_produce_left",
+   "lo": [
+    -399,
+    -145,
+    1045
+   ],
+   "hi": [
+    -396,
+    293,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     1054
+    ],
+    [
+     -133,
+     1045
+    ],
+    [
+     285,
+     1045
+    ],
+    [
+     293,
+     1053
+    ],
+    [
+     293,
+     1222
+    ],
+    [
+     288,
+     1227
+    ],
+    [
+     -139,
+     1227
+    ],
+    [
+     -145,
+     1222
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_produce_right",
+   "lo": [
+    -8,
+    -145,
+    1045
+   ],
+   "hi": [
+    -5,
+    293,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     1054
+    ],
+    [
+     -133,
+     1045
+    ],
+    [
+     285,
+     1045
+    ],
+    [
+     293,
+     1053
+    ],
+    [
+     293,
+     1222
+    ],
+    [
+     288,
+     1227
+    ],
+    [
+     -139,
+     1227
+    ],
+    [
+     -145,
+     1222
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_produce_rim",
+   "lo": [
+    -399,
+    -146,
+    1223
+   ],
+   "hi": [
+    -5,
+    -141,
+    1228
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_produce_corner_0",
+   "lo": [
+    -394,
+    -146,
+    1052
+   ],
+   "hi": [
+    -391,
+    -141,
+    1221
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_produce_corner_1",
+   "lo": [
+    -13,
+    -146,
+    1052
+   ],
+   "hi": [
+    -10,
+    -141,
+    1221
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_produce_grip",
+   "lo": [
+    -381,
+    -155,
+    1205
+   ],
+   "hi": [
+    -23,
+    -144,
+    1219
+   ],
+   "material": "metal",
+   "parent": "drawer_upper_left_produce",
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -23,
+     1216
+    ],
+    [
+     -23.228361402466142,
+     1217.1480502970953
+    ],
+    [
+     -23.878679656440358,
+     1218.1213203435595
+    ],
+    [
+     -24.85194970290473,
+     1218.7716385975339
+    ],
+    [
+     -26,
+     1219
+    ],
+    [
+     -378,
+     1219
+    ],
+    [
+     -379.14805029709527,
+     1218.7716385975339
+    ],
+    [
+     -380.12132034355966,
+     1218.1213203435595
+    ],
+    [
+     -380.77163859753387,
+     1217.1480502970953
+    ],
+    [
+     -381,
+     1216
+    ],
+    [
+     -381,
+     1208
+    ],
+    [
+     -380.77163859753387,
+     1206.8519497029047
+    ],
+    [
+     -380.12132034355966,
+     1205.8786796564405
+    ],
+    [
+     -379.14805029709527,
+     1205.2283614024661
+    ],
+    [
+     -378,
+     1205
+    ],
+    [
+     -26,
+     1205
+    ],
+    [
+     -24.85194970290473,
+     1205.2283614024661
+    ],
+    [
+     -23.878679656440358,
+     1205.8786796564405
+    ],
+    [
+     -23.228361402466142,
+     1206.8519497029047
+    ],
+    [
+     -23,
+     1208
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_produce_lid",
+   "lo": [
+    -399,
+    -149,
+    1231
+   ],
+   "hi": [
+    -5,
+    296,
+    1237
+   ],
+   "material": "glass",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_fresh_floor",
+   "lo": [
+    -399,
+    -145,
+    898
+   ],
+   "hi": [
+    -5,
+    293,
+    901
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_fresh_front",
+   "lo": [
+    -399,
+    -145,
+    898
+   ],
+   "hi": [
+    -5,
+    -142,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -5,
+     1000
+    ],
+    [
+     -5.45672280493228,
+     1002.2961005941905
+    ],
+    [
+     -6.757359312880714,
+     1004.2426406871193
+    ],
+    [
+     -8.70389940580946,
+     1005.5432771950677
+    ],
+    [
+     -11,
+     1006
+    ],
+    [
+     -393,
+     1006
+    ],
+    [
+     -395.29610059419053,
+     1005.5432771950677
+    ],
+    [
+     -397.24264068711926,
+     1004.2426406871193
+    ],
+    [
+     -398.54327719506773,
+     1002.2961005941905
+    ],
+    [
+     -399,
+     1000
+    ],
+    [
+     -399,
+     904
+    ],
+    [
+     -398.54327719506773,
+     901.7038994058095
+    ],
+    [
+     -397.24264068711926,
+     899.7573593128807
+    ],
+    [
+     -395.29610059419053,
+     898.4567228049323
+    ],
+    [
+     -393,
+     898
+    ],
+    [
+     -11.000000000000002,
+     898
+    ],
+    [
+     -8.70389940580946,
+     898.4567228049323
+    ],
+    [
+     -6.757359312880716,
+     899.7573593128807
+    ],
+    [
+     -5.456722804932281,
+     901.7038994058095
+    ],
+    [
+     -5,
+     904
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_fresh_back",
+   "lo": [
+    -399,
+    290,
+    898
+   ],
+   "hi": [
+    -5,
+    293,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -5,
+     1000
+    ],
+    [
+     -5.45672280493228,
+     1002.2961005941905
+    ],
+    [
+     -6.757359312880714,
+     1004.2426406871193
+    ],
+    [
+     -8.70389940580946,
+     1005.5432771950677
+    ],
+    [
+     -11,
+     1006
+    ],
+    [
+     -393,
+     1006
+    ],
+    [
+     -395.29610059419053,
+     1005.5432771950677
+    ],
+    [
+     -397.24264068711926,
+     1004.2426406871193
+    ],
+    [
+     -398.54327719506773,
+     1002.2961005941905
+    ],
+    [
+     -399,
+     1000
+    ],
+    [
+     -399,
+     904
+    ],
+    [
+     -398.54327719506773,
+     901.7038994058095
+    ],
+    [
+     -397.24264068711926,
+     899.7573593128807
+    ],
+    [
+     -395.29610059419053,
+     898.4567228049323
+    ],
+    [
+     -393,
+     898
+    ],
+    [
+     -11.000000000000002,
+     898
+    ],
+    [
+     -8.70389940580946,
+     898.4567228049323
+    ],
+    [
+     -6.757359312880716,
+     899.7573593128807
+    ],
+    [
+     -5.456722804932281,
+     901.7038994058095
+    ],
+    [
+     -5,
+     904
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_fresh_left",
+   "lo": [
+    -399,
+    -145,
+    898
+   ],
+   "hi": [
+    -396,
+    293,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     907
+    ],
+    [
+     -133,
+     898
+    ],
+    [
+     285,
+     898
+    ],
+    [
+     293,
+     906
+    ],
+    [
+     293,
+     1001
+    ],
+    [
+     288,
+     1006
+    ],
+    [
+     -139,
+     1006
+    ],
+    [
+     -145,
+     1001
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_fresh_right",
+   "lo": [
+    -8,
+    -145,
+    898
+   ],
+   "hi": [
+    -5,
+    293,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     907
+    ],
+    [
+     -133,
+     898
+    ],
+    [
+     285,
+     898
+    ],
+    [
+     293,
+     906
+    ],
+    [
+     293,
+     1001
+    ],
+    [
+     288,
+     1006
+    ],
+    [
+     -139,
+     1006
+    ],
+    [
+     -145,
+     1001
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_fresh_rim",
+   "lo": [
+    -399,
+    -146,
+    1002
+   ],
+   "hi": [
+    -5,
+    -141,
+    1007
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_fresh_corner_0",
+   "lo": [
+    -394,
+    -146,
+    905
+   ],
+   "hi": [
+    -391,
+    -141,
+    1000
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_fresh_corner_1",
+   "lo": [
+    -13,
+    -146,
+    905
+   ],
+   "hi": [
+    -10,
+    -141,
+    1000
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_left_fresh_grip",
+   "lo": [
+    -381,
+    -155,
+    984
+   ],
+   "hi": [
+    -23,
+    -144,
+    998
+   ],
+   "material": "metal",
+   "parent": "drawer_upper_left_fresh",
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -23,
+     995
+    ],
+    [
+     -23.228361402466142,
+     996.1480502970953
+    ],
+    [
+     -23.878679656440358,
+     997.1213203435597
+    ],
+    [
+     -24.85194970290473,
+     997.7716385975339
+    ],
+    [
+     -26,
+     998
+    ],
+    [
+     -378,
+     998
+    ],
+    [
+     -379.14805029709527,
+     997.7716385975339
+    ],
+    [
+     -380.12132034355966,
+     997.1213203435597
+    ],
+    [
+     -380.77163859753387,
+     996.1480502970953
+    ],
+    [
+     -381,
+     995
+    ],
+    [
+     -381,
+     987
+    ],
+    [
+     -380.77163859753387,
+     985.8519497029047
+    ],
+    [
+     -380.12132034355966,
+     984.8786796564403
+    ],
+    [
+     -379.14805029709527,
+     984.2283614024661
+    ],
+    [
+     -378,
+     984
+    ],
+    [
+     -26,
+     984
+    ],
+    [
+     -24.85194970290473,
+     984.2283614024661
+    ],
+    [
+     -23.878679656440358,
+     984.8786796564403
+    ],
+    [
+     -23.228361402466142,
+     985.8519497029047
+    ],
+    [
+     -23,
+     987
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_left_fresh_lid",
+   "lo": [
+    -399,
+    -149,
+    1010
+   ],
+   "hi": [
+    -5,
+    296,
+    1016
+   ],
+   "material": "glass",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_produce_floor",
+   "lo": [
+    5,
+    -145,
+    1045
+   ],
+   "hi": [
+    399,
+    293,
+    1048
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_produce_front",
+   "lo": [
+    5,
+    -145,
+    1045
+   ],
+   "hi": [
+    399,
+    -142,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     399,
+     1221
+    ],
+    [
+     398.54327719506773,
+     1223.2961005941906
+    ],
+    [
+     397.24264068711926,
+     1225.2426406871193
+    ],
+    [
+     395.29610059419053,
+     1226.5432771950677
+    ],
+    [
+     393,
+     1227
+    ],
+    [
+     11,
+     1227
+    ],
+    [
+     8.703899405809462,
+     1226.5432771950677
+    ],
+    [
+     6.757359312880715,
+     1225.2426406871193
+    ],
+    [
+     5.45672280493228,
+     1223.2961005941906
+    ],
+    [
+     5,
+     1221
+    ],
+    [
+     5,
+     1051
+    ],
+    [
+     5.456722804932279,
+     1048.7038994058094
+    ],
+    [
+     6.757359312880714,
+     1046.7573593128807
+    ],
+    [
+     8.703899405809459,
+     1045.4567228049323
+    ],
+    [
+     10.999999999999998,
+     1045
+    ],
+    [
+     393,
+     1045
+    ],
+    [
+     395.29610059419053,
+     1045.4567228049323
+    ],
+    [
+     397.24264068711926,
+     1046.7573593128807
+    ],
+    [
+     398.54327719506773,
+     1048.7038994058094
+    ],
+    [
+     399,
+     1051
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_produce_back",
+   "lo": [
+    5,
+    290,
+    1045
+   ],
+   "hi": [
+    399,
+    293,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     399,
+     1221
+    ],
+    [
+     398.54327719506773,
+     1223.2961005941906
+    ],
+    [
+     397.24264068711926,
+     1225.2426406871193
+    ],
+    [
+     395.29610059419053,
+     1226.5432771950677
+    ],
+    [
+     393,
+     1227
+    ],
+    [
+     11,
+     1227
+    ],
+    [
+     8.703899405809462,
+     1226.5432771950677
+    ],
+    [
+     6.757359312880715,
+     1225.2426406871193
+    ],
+    [
+     5.45672280493228,
+     1223.2961005941906
+    ],
+    [
+     5,
+     1221
+    ],
+    [
+     5,
+     1051
+    ],
+    [
+     5.456722804932279,
+     1048.7038994058094
+    ],
+    [
+     6.757359312880714,
+     1046.7573593128807
+    ],
+    [
+     8.703899405809459,
+     1045.4567228049323
+    ],
+    [
+     10.999999999999998,
+     1045
+    ],
+    [
+     393,
+     1045
+    ],
+    [
+     395.29610059419053,
+     1045.4567228049323
+    ],
+    [
+     397.24264068711926,
+     1046.7573593128807
+    ],
+    [
+     398.54327719506773,
+     1048.7038994058094
+    ],
+    [
+     399,
+     1051
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_produce_left",
+   "lo": [
+    5,
+    -145,
+    1045
+   ],
+   "hi": [
+    8,
+    293,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     1054
+    ],
+    [
+     -133,
+     1045
+    ],
+    [
+     285,
+     1045
+    ],
+    [
+     293,
+     1053
+    ],
+    [
+     293,
+     1222
+    ],
+    [
+     288,
+     1227
+    ],
+    [
+     -139,
+     1227
+    ],
+    [
+     -145,
+     1222
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_produce_right",
+   "lo": [
+    396,
+    -145,
+    1045
+   ],
+   "hi": [
+    399,
+    293,
+    1227
+   ],
+   "material": "smoke",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     1054
+    ],
+    [
+     -133,
+     1045
+    ],
+    [
+     285,
+     1045
+    ],
+    [
+     293,
+     1053
+    ],
+    [
+     293,
+     1222
+    ],
+    [
+     288,
+     1227
+    ],
+    [
+     -139,
+     1227
+    ],
+    [
+     -145,
+     1222
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_produce_rim",
+   "lo": [
+    5,
+    -146,
+    1223
+   ],
+   "hi": [
+    399,
+    -141,
+    1228
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_produce_corner_0",
+   "lo": [
+    10,
+    -146,
+    1052
+   ],
+   "hi": [
+    13,
+    -141,
+    1221
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_produce_corner_1",
+   "lo": [
+    391,
+    -146,
+    1052
+   ],
+   "hi": [
+    394,
+    -141,
+    1221
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_produce_grip",
+   "lo": [
+    23,
+    -155,
+    1205
+   ],
+   "hi": [
+    381,
+    -144,
+    1219
+   ],
+   "material": "metal",
+   "parent": "drawer_upper_right_produce",
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     381,
+     1216
+    ],
+    [
+     380.77163859753387,
+     1217.1480502970953
+    ],
+    [
+     380.12132034355966,
+     1218.1213203435595
+    ],
+    [
+     379.14805029709527,
+     1218.7716385975339
+    ],
+    [
+     378,
+     1219
+    ],
+    [
+     26,
+     1219
+    ],
+    [
+     24.85194970290473,
+     1218.7716385975339
+    ],
+    [
+     23.878679656440358,
+     1218.1213203435595
+    ],
+    [
+     23.228361402466142,
+     1217.1480502970953
+    ],
+    [
+     23,
+     1216
+    ],
+    [
+     23,
+     1208
+    ],
+    [
+     23.22836140246614,
+     1206.8519497029047
+    ],
+    [
+     23.878679656440358,
+     1205.8786796564405
+    ],
+    [
+     24.85194970290473,
+     1205.2283614024661
+    ],
+    [
+     26,
+     1205
+    ],
+    [
+     378,
+     1205
+    ],
+    [
+     379.14805029709527,
+     1205.2283614024661
+    ],
+    [
+     380.12132034355966,
+     1205.8786796564405
+    ],
+    [
+     380.77163859753387,
+     1206.8519497029047
+    ],
+    [
+     381,
+     1208
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_produce_lid",
+   "lo": [
+    5,
+    -149,
+    1231
+   ],
+   "hi": [
+    399,
+    296,
+    1237
+   ],
+   "material": "glass",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_fresh_floor",
+   "lo": [
+    5,
+    -145,
+    898
+   ],
+   "hi": [
+    399,
+    293,
+    901
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_fresh_front",
+   "lo": [
+    5,
+    -145,
+    898
+   ],
+   "hi": [
+    399,
+    -142,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     399,
+     1000
+    ],
+    [
+     398.54327719506773,
+     1002.2961005941905
+    ],
+    [
+     397.24264068711926,
+     1004.2426406871193
+    ],
+    [
+     395.29610059419053,
+     1005.5432771950677
+    ],
+    [
+     393,
+     1006
+    ],
+    [
+     11,
+     1006
+    ],
+    [
+     8.703899405809462,
+     1005.5432771950677
+    ],
+    [
+     6.757359312880715,
+     1004.2426406871193
+    ],
+    [
+     5.45672280493228,
+     1002.2961005941905
+    ],
+    [
+     5,
+     1000
+    ],
+    [
+     5,
+     904
+    ],
+    [
+     5.456722804932279,
+     901.7038994058095
+    ],
+    [
+     6.757359312880714,
+     899.7573593128807
+    ],
+    [
+     8.703899405809459,
+     898.4567228049323
+    ],
+    [
+     10.999999999999998,
+     898
+    ],
+    [
+     393,
+     898
+    ],
+    [
+     395.29610059419053,
+     898.4567228049323
+    ],
+    [
+     397.24264068711926,
+     899.7573593128807
+    ],
+    [
+     398.54327719506773,
+     901.7038994058095
+    ],
+    [
+     399,
+     904
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_fresh_back",
+   "lo": [
+    5,
+    290,
+    898
+   ],
+   "hi": [
+    399,
+    293,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     399,
+     1000
+    ],
+    [
+     398.54327719506773,
+     1002.2961005941905
+    ],
+    [
+     397.24264068711926,
+     1004.2426406871193
+    ],
+    [
+     395.29610059419053,
+     1005.5432771950677
+    ],
+    [
+     393,
+     1006
+    ],
+    [
+     11,
+     1006
+    ],
+    [
+     8.703899405809462,
+     1005.5432771950677
+    ],
+    [
+     6.757359312880715,
+     1004.2426406871193
+    ],
+    [
+     5.45672280493228,
+     1002.2961005941905
+    ],
+    [
+     5,
+     1000
+    ],
+    [
+     5,
+     904
+    ],
+    [
+     5.456722804932279,
+     901.7038994058095
+    ],
+    [
+     6.757359312880714,
+     899.7573593128807
+    ],
+    [
+     8.703899405809459,
+     898.4567228049323
+    ],
+    [
+     10.999999999999998,
+     898
+    ],
+    [
+     393,
+     898
+    ],
+    [
+     395.29610059419053,
+     898.4567228049323
+    ],
+    [
+     397.24264068711926,
+     899.7573593128807
+    ],
+    [
+     398.54327719506773,
+     901.7038994058095
+    ],
+    [
+     399,
+     904
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_fresh_left",
+   "lo": [
+    5,
+    -145,
+    898
+   ],
+   "hi": [
+    8,
+    293,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     907
+    ],
+    [
+     -133,
+     898
+    ],
+    [
+     285,
+     898
+    ],
+    [
+     293,
+     906
+    ],
+    [
+     293,
+     1001
+    ],
+    [
+     288,
+     1006
+    ],
+    [
+     -139,
+     1006
+    ],
+    [
+     -145,
+     1001
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_fresh_right",
+   "lo": [
+    396,
+    -145,
+    898
+   ],
+   "hi": [
+    399,
+    293,
+    1006
+   ],
+   "material": "fresh_satin",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -145,
+     907
+    ],
+    [
+     -133,
+     898
+    ],
+    [
+     285,
+     898
+    ],
+    [
+     293,
+     906
+    ],
+    [
+     293,
+     1001
+    ],
+    [
+     288,
+     1006
+    ],
+    [
+     -139,
+     1006
+    ],
+    [
+     -145,
+     1001
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_fresh_rim",
+   "lo": [
+    5,
+    -146,
+    1002
+   ],
+   "hi": [
+    399,
+    -141,
+    1007
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_fresh_corner_0",
+   "lo": [
+    10,
+    -146,
+    905
+   ],
+   "hi": [
+    13,
+    -141,
+    1000
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_fresh_corner_1",
+   "lo": [
+    391,
+    -146,
+    905
+   ],
+   "hi": [
+    394,
+    -141,
+    1000
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_upper_right_fresh_grip",
+   "lo": [
+    23,
+    -155,
+    984
+   ],
+   "hi": [
+    381,
+    -144,
+    998
+   ],
+   "material": "metal",
+   "parent": "drawer_upper_right_fresh",
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     381,
+     995
+    ],
+    [
+     380.77163859753387,
+     996.1480502970953
+    ],
+    [
+     380.12132034355966,
+     997.1213203435597
+    ],
+    [
+     379.14805029709527,
+     997.7716385975339
+    ],
+    [
+     378,
+     998
+    ],
+    [
+     26,
+     998
+    ],
+    [
+     24.85194970290473,
+     997.7716385975339
+    ],
+    [
+     23.878679656440358,
+     997.1213203435597
+    ],
+    [
+     23.228361402466142,
+     996.1480502970953
+    ],
+    [
+     23,
+     995
+    ],
+    [
+     23,
+     987
+    ],
+    [
+     23.22836140246614,
+     985.8519497029047
+    ],
+    [
+     23.878679656440358,
+     984.8786796564403
+    ],
+    [
+     24.85194970290473,
+     984.2283614024661
+    ],
+    [
+     26,
+     984
+    ],
+    [
+     378,
+     984
+    ],
+    [
+     379.14805029709527,
+     984.2283614024661
+    ],
+    [
+     380.12132034355966,
+     984.8786796564403
+    ],
+    [
+     380.77163859753387,
+     985.8519497029047
+    ],
+    [
+     381,
+     987
+    ]
+   ]
+  },
+  {
+   "id": "drawer_upper_right_fresh_lid",
+   "lo": [
+    5,
+    -149,
+    1010
+   ],
+   "hi": [
+    399,
+    296,
+    1016
+   ],
+   "material": "glass",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_left_liner",
+   "lo": [
+    -441,
+    -283,
+    883
+   ],
+   "hi": [
+    -15,
+    -280,
+    1837
+   ],
+   "material": "liner",
+   "parent": "door_upper_left",
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -15,
+     1824
+    ],
+    [
+     -15.989566077353272,
+     1828.9748846207463
+    ],
+    [
+     -18.80761184457488,
+     1833.192388155425
+    ],
+    [
+     -23.025115379253833,
+     1836.0104339226468
+    ],
+    [
+     -28,
+     1837
+    ],
+    [
+     -428,
+     1837
+    ],
+    [
+     -432.97488462074614,
+     1836.0104339226468
+    ],
+    [
+     -437.19238815542514,
+     1833.192388155425
+    ],
+    [
+     -440.0104339226467,
+     1828.9748846207463
+    ],
+    [
+     -441,
+     1824
+    ],
+    [
+     -441,
+     896
+    ],
+    [
+     -440.0104339226467,
+     891.0251153792539
+    ],
+    [
+     -437.19238815542514,
+     886.8076118445749
+    ],
+    [
+     -432.9748846207462,
+     883.9895660773533
+    ],
+    [
+     -428,
+     883
+    ],
+    [
+     -28.000000000000004,
+     883
+    ],
+    [
+     -23.02511537925383,
+     883.9895660773533
+    ],
+    [
+     -18.807611844574886,
+     886.8076118445749
+    ],
+    [
+     -15.989566077353276,
+     891.0251153792539
+    ],
+    [
+     -15,
+     896
+    ]
+   ]
+  },
+  {
+   "id": "door_upper_left_gasket_left",
+   "lo": [
+    -446,
+    -289,
+    874
+   ],
+   "hi": [
+    -441,
+    -284,
+    1845
+   ],
+   "material": "gasket",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_left_gasket_right",
+   "lo": [
+    -15,
+    -289,
+    874
+   ],
+   "hi": [
+    -10,
+    -284,
+    1845
+   ],
+   "material": "gasket",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_left_gasket_top",
+   "lo": [
+    -446,
+    -289,
+    1840
+   ],
+   "hi": [
+    -10,
+    -284,
+    1845
+   ],
+   "material": "gasket",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_left_gasket_bottom",
+   "lo": [
+    -446,
+    -289,
+    874
+   ],
+   "hi": [
+    -10,
+    -284,
+    879
+   ],
+   "material": "gasket",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_right_liner",
+   "lo": [
+    15,
+    -283,
+    883
+   ],
+   "hi": [
+    441,
+    -280,
+    1837
+   ],
+   "material": "liner",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     441,
+     1824
+    ],
+    [
+     440.0104339226467,
+     1828.9748846207463
+    ],
+    [
+     437.19238815542514,
+     1833.192388155425
+    ],
+    [
+     432.9748846207462,
+     1836.0104339226468
+    ],
+    [
+     428,
+     1837
+    ],
+    [
+     28,
+     1837
+    ],
+    [
+     23.025115379253833,
+     1836.0104339226468
+    ],
+    [
+     18.807611844574883,
+     1833.192388155425
+    ],
+    [
+     15.989566077353272,
+     1828.9748846207463
+    ],
+    [
+     15,
+     1824
+    ],
+    [
+     15,
+     896
+    ],
+    [
+     15.98956607735327,
+     891.0251153792539
+    ],
+    [
+     18.80761184457488,
+     886.8076118445749
+    ],
+    [
+     23.025115379253826,
+     883.9895660773533
+    ],
+    [
+     27.999999999999996,
+     883
+    ],
+    [
+     428,
+     883
+    ],
+    [
+     432.9748846207462,
+     883.9895660773533
+    ],
+    [
+     437.19238815542514,
+     886.8076118445749
+    ],
+    [
+     440.0104339226467,
+     891.0251153792539
+    ],
+    [
+     441,
+     896
+    ]
+   ]
+  },
+  {
+   "id": "door_upper_right_gasket_left",
+   "lo": [
+    10,
+    -289,
+    874
+   ],
+   "hi": [
+    15,
+    -284,
+    1845
+   ],
+   "material": "gasket",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_right_gasket_right",
+   "lo": [
+    441,
+    -289,
+    874
+   ],
+   "hi": [
+    446,
+    -284,
+    1845
+   ],
+   "material": "gasket",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_right_gasket_top",
+   "lo": [
+    10,
+    -289,
+    1840
+   ],
+   "hi": [
+    446,
+    -284,
+    1845
+   ],
+   "material": "gasket",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "door_upper_right_gasket_bottom",
+   "lo": [
+    10,
+    -289,
+    874
+   ],
+   "hi": [
+    446,
+    -284,
+    879
+   ],
+   "material": "gasket",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "left_ice_housing",
+   "lo": [
+    -405,
+    -274,
+    1010
+   ],
+   "hi": [
+    -39,
+    -155,
+    1785
+   ],
+   "material": "liner",
+   "parent": "door_upper_left",
+   "bevel_mm": 1.5,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -39,
+     1776
+    ],
+    [
+     -39.68508420739842,
+     1779.4441508912857
+    ],
+    [
+     -41.63603896932107,
+     1782.3639610306789
+    ],
+    [
+     -44.55584910871419,
+     1784.3149157926016
+    ],
+    [
+     -48,
+     1785
+    ],
+    [
+     -396,
+     1785
+    ],
+    [
+     -399.4441508912858,
+     1784.3149157926016
+    ],
+    [
+     -402.3639610306789,
+     1782.3639610306789
+    ],
+    [
+     -404.3149157926016,
+     1779.4441508912857
+    ],
+    [
+     -405,
+     1776
+    ],
+    [
+     -405,
+     1019
+    ],
+    [
+     -404.3149157926016,
+     1015.5558491087141
+    ],
+    [
+     -402.3639610306789,
+     1012.636038969321
+    ],
+    [
+     -399.4441508912858,
+     1010.6850842073984
+    ],
+    [
+     -396,
+     1010
+    ],
+    [
+     -48,
+     1010
+    ],
+    [
+     -44.55584910871419,
+     1010.6850842073984
+    ],
+    [
+     -41.63603896932108,
+     1012.636038969321
+    ],
+    [
+     -39.68508420739842,
+     1015.5558491087141
+    ],
+    [
+     -39,
+     1019
+    ]
+   ]
+  },
+  {
+   "id": "left_ice_cover",
+   "lo": [
+    -408,
+    -153,
+    1250
+   ],
+   "hi": [
+    -51,
+    -149,
+    1770
+   ],
+   "material": "liner",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.8,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -51,
+     1764
+    ],
+    [
+     -51.456722804932284,
+     1766.2961005941906
+    ],
+    [
+     -52.757359312880716,
+     1768.2426406871193
+    ],
+    [
+     -54.70389940580946,
+     1769.5432771950677
+    ],
+    [
+     -57,
+     1770
+    ],
+    [
+     -402,
+     1770
+    ],
+    [
+     -404.29610059419053,
+     1769.5432771950677
+    ],
+    [
+     -406.24264068711926,
+     1768.2426406871193
+    ],
+    [
+     -407.54327719506773,
+     1766.2961005941906
+    ],
+    [
+     -408,
+     1764
+    ],
+    [
+     -408,
+     1256
+    ],
+    [
+     -407.54327719506773,
+     1253.7038994058094
+    ],
+    [
+     -406.24264068711926,
+     1251.7573593128807
+    ],
+    [
+     -404.29610059419053,
+     1250.4567228049323
+    ],
+    [
+     -402,
+     1250
+    ],
+    [
+     -57,
+     1250
+    ],
+    [
+     -54.70389940580946,
+     1250.4567228049323
+    ],
+    [
+     -52.757359312880716,
+     1251.7573593128807
+    ],
+    [
+     -51.456722804932284,
+     1253.7038994058094
+    ],
+    [
+     -51,
+     1256
+    ]
+   ]
+  },
+  {
+   "id": "left_ice_cover_seam",
+   "lo": [
+    -408,
+    -155,
+    1246
+   ],
+   "hi": [
+    -51,
+    -149,
+    1249
+   ],
+   "material": "handle",
+   "parent": "door_upper_left",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "left_ice_cover_latch",
+   "lo": [
+    -407,
+    -154,
+    1438
+   ],
+   "hi": [
+    -392,
+    -145,
+    1500
+   ],
+   "material": "liner",
+   "parent": "door_upper_left",
+   "bevel_mm": 2,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_1_floor",
+   "lo": [
+    43,
+    -275,
+    1045
+   ],
+   "hi": [
+    410,
+    -171,
+    1048
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_1_front",
+   "lo": [
+    43,
+    -275,
+    1045
+   ],
+   "hi": [
+    410,
+    -272,
+    1155
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     410,
+     1149
+    ],
+    [
+     409.54327719506773,
+     1151.2961005941906
+    ],
+    [
+     408.24264068711926,
+     1153.2426406871193
+    ],
+    [
+     406.29610059419053,
+     1154.5432771950677
+    ],
+    [
+     404,
+     1155
+    ],
+    [
+     49,
+     1155
+    ],
+    [
+     46.70389940580946,
+     1154.5432771950677
+    ],
+    [
+     44.757359312880716,
+     1153.2426406871193
+    ],
+    [
+     43.456722804932284,
+     1151.2961005941906
+    ],
+    [
+     43,
+     1149
+    ],
+    [
+     43,
+     1051
+    ],
+    [
+     43.45672280493228,
+     1048.7038994058094
+    ],
+    [
+     44.757359312880716,
+     1046.7573593128807
+    ],
+    [
+     46.70389940580946,
+     1045.4567228049323
+    ],
+    [
+     49,
+     1045
+    ],
+    [
+     404,
+     1045
+    ],
+    [
+     406.29610059419053,
+     1045.4567228049323
+    ],
+    [
+     408.24264068711926,
+     1046.7573593128807
+    ],
+    [
+     409.54327719506773,
+     1048.7038994058094
+    ],
+    [
+     410,
+     1051
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_1_back",
+   "lo": [
+    43,
+    -174,
+    1045
+   ],
+   "hi": [
+    410,
+    -171,
+    1155
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     410,
+     1149
+    ],
+    [
+     409.54327719506773,
+     1151.2961005941906
+    ],
+    [
+     408.24264068711926,
+     1153.2426406871193
+    ],
+    [
+     406.29610059419053,
+     1154.5432771950677
+    ],
+    [
+     404,
+     1155
+    ],
+    [
+     49,
+     1155
+    ],
+    [
+     46.70389940580946,
+     1154.5432771950677
+    ],
+    [
+     44.757359312880716,
+     1153.2426406871193
+    ],
+    [
+     43.456722804932284,
+     1151.2961005941906
+    ],
+    [
+     43,
+     1149
+    ],
+    [
+     43,
+     1051
+    ],
+    [
+     43.45672280493228,
+     1048.7038994058094
+    ],
+    [
+     44.757359312880716,
+     1046.7573593128807
+    ],
+    [
+     46.70389940580946,
+     1045.4567228049323
+    ],
+    [
+     49,
+     1045
+    ],
+    [
+     404,
+     1045
+    ],
+    [
+     406.29610059419053,
+     1045.4567228049323
+    ],
+    [
+     408.24264068711926,
+     1046.7573593128807
+    ],
+    [
+     409.54327719506773,
+     1048.7038994058094
+    ],
+    [
+     410,
+     1051
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_1_left",
+   "lo": [
+    43,
+    -275,
+    1045
+   ],
+   "hi": [
+    46,
+    -171,
+    1155
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -275,
+     1054
+    ],
+    [
+     -263,
+     1045
+    ],
+    [
+     -179,
+     1045
+    ],
+    [
+     -171,
+     1053
+    ],
+    [
+     -171,
+     1150
+    ],
+    [
+     -176,
+     1155
+    ],
+    [
+     -269,
+     1155
+    ],
+    [
+     -275,
+     1150
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_1_right",
+   "lo": [
+    407,
+    -275,
+    1045
+   ],
+   "hi": [
+    410,
+    -171,
+    1155
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -275,
+     1054
+    ],
+    [
+     -263,
+     1045
+    ],
+    [
+     -179,
+     1045
+    ],
+    [
+     -171,
+     1053
+    ],
+    [
+     -171,
+     1150
+    ],
+    [
+     -176,
+     1155
+    ],
+    [
+     -269,
+     1155
+    ],
+    [
+     -275,
+     1150
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_1_rim",
+   "lo": [
+    43,
+    -175,
+    1151
+   ],
+   "hi": [
+    410,
+    -170,
+    1156
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_1_corner_0",
+   "lo": [
+    48,
+    -175,
+    1052
+   ],
+   "hi": [
+    51,
+    -170,
+    1149
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_1_corner_1",
+   "lo": [
+    402,
+    -175,
+    1052
+   ],
+   "hi": [
+    405,
+    -170,
+    1149
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_1_divider",
+   "lo": [
+    174,
+    -272,
+    1048
+   ],
+   "hi": [
+    177,
+    -172,
+    1152
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.5,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_2_floor",
+   "lo": [
+    43,
+    -275,
+    1402
+   ],
+   "hi": [
+    410,
+    -171,
+    1405
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_2_front",
+   "lo": [
+    43,
+    -275,
+    1402
+   ],
+   "hi": [
+    410,
+    -272,
+    1512
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     410,
+     1506
+    ],
+    [
+     409.54327719506773,
+     1508.2961005941906
+    ],
+    [
+     408.24264068711926,
+     1510.2426406871193
+    ],
+    [
+     406.29610059419053,
+     1511.5432771950677
+    ],
+    [
+     404,
+     1512
+    ],
+    [
+     49,
+     1512
+    ],
+    [
+     46.70389940580946,
+     1511.5432771950677
+    ],
+    [
+     44.757359312880716,
+     1510.2426406871193
+    ],
+    [
+     43.456722804932284,
+     1508.2961005941906
+    ],
+    [
+     43,
+     1506
+    ],
+    [
+     43,
+     1408
+    ],
+    [
+     43.45672280493228,
+     1405.7038994058094
+    ],
+    [
+     44.757359312880716,
+     1403.7573593128807
+    ],
+    [
+     46.70389940580946,
+     1402.4567228049323
+    ],
+    [
+     49,
+     1402
+    ],
+    [
+     404,
+     1402
+    ],
+    [
+     406.29610059419053,
+     1402.4567228049323
+    ],
+    [
+     408.24264068711926,
+     1403.7573593128807
+    ],
+    [
+     409.54327719506773,
+     1405.7038994058094
+    ],
+    [
+     410,
+     1408
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_2_back",
+   "lo": [
+    43,
+    -174,
+    1402
+   ],
+   "hi": [
+    410,
+    -171,
+    1512
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     410,
+     1506
+    ],
+    [
+     409.54327719506773,
+     1508.2961005941906
+    ],
+    [
+     408.24264068711926,
+     1510.2426406871193
+    ],
+    [
+     406.29610059419053,
+     1511.5432771950677
+    ],
+    [
+     404,
+     1512
+    ],
+    [
+     49,
+     1512
+    ],
+    [
+     46.70389940580946,
+     1511.5432771950677
+    ],
+    [
+     44.757359312880716,
+     1510.2426406871193
+    ],
+    [
+     43.456722804932284,
+     1508.2961005941906
+    ],
+    [
+     43,
+     1506
+    ],
+    [
+     43,
+     1408
+    ],
+    [
+     43.45672280493228,
+     1405.7038994058094
+    ],
+    [
+     44.757359312880716,
+     1403.7573593128807
+    ],
+    [
+     46.70389940580946,
+     1402.4567228049323
+    ],
+    [
+     49,
+     1402
+    ],
+    [
+     404,
+     1402
+    ],
+    [
+     406.29610059419053,
+     1402.4567228049323
+    ],
+    [
+     408.24264068711926,
+     1403.7573593128807
+    ],
+    [
+     409.54327719506773,
+     1405.7038994058094
+    ],
+    [
+     410,
+     1408
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_2_left",
+   "lo": [
+    43,
+    -275,
+    1402
+   ],
+   "hi": [
+    46,
+    -171,
+    1512
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -275,
+     1411
+    ],
+    [
+     -263,
+     1402
+    ],
+    [
+     -179,
+     1402
+    ],
+    [
+     -171,
+     1410
+    ],
+    [
+     -171,
+     1507
+    ],
+    [
+     -176,
+     1512
+    ],
+    [
+     -269,
+     1512
+    ],
+    [
+     -275,
+     1507
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_2_right",
+   "lo": [
+    407,
+    -275,
+    1402
+   ],
+   "hi": [
+    410,
+    -171,
+    1512
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -275,
+     1411
+    ],
+    [
+     -263,
+     1402
+    ],
+    [
+     -179,
+     1402
+    ],
+    [
+     -171,
+     1410
+    ],
+    [
+     -171,
+     1507
+    ],
+    [
+     -176,
+     1512
+    ],
+    [
+     -269,
+     1512
+    ],
+    [
+     -275,
+     1507
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_2_rim",
+   "lo": [
+    43,
+    -175,
+    1508
+   ],
+   "hi": [
+    410,
+    -170,
+    1513
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_2_corner_0",
+   "lo": [
+    48,
+    -175,
+    1409
+   ],
+   "hi": [
+    51,
+    -170,
+    1506
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_2_corner_1",
+   "lo": [
+    402,
+    -175,
+    1409
+   ],
+   "hi": [
+    405,
+    -170,
+    1506
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_2_divider",
+   "lo": [
+    174,
+    -272,
+    1405
+   ],
+   "hi": [
+    177,
+    -172,
+    1509
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.5,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_3_floor",
+   "lo": [
+    43,
+    -275,
+    1660
+   ],
+   "hi": [
+    410,
+    -171,
+    1663
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_3_front",
+   "lo": [
+    43,
+    -275,
+    1660
+   ],
+   "hi": [
+    410,
+    -272,
+    1762
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     410,
+     1756
+    ],
+    [
+     409.54327719506773,
+     1758.2961005941906
+    ],
+    [
+     408.24264068711926,
+     1760.2426406871193
+    ],
+    [
+     406.29610059419053,
+     1761.5432771950677
+    ],
+    [
+     404,
+     1762
+    ],
+    [
+     49,
+     1762
+    ],
+    [
+     46.70389940580946,
+     1761.5432771950677
+    ],
+    [
+     44.757359312880716,
+     1760.2426406871193
+    ],
+    [
+     43.456722804932284,
+     1758.2961005941906
+    ],
+    [
+     43,
+     1756
+    ],
+    [
+     43,
+     1666
+    ],
+    [
+     43.45672280493228,
+     1663.7038994058094
+    ],
+    [
+     44.757359312880716,
+     1661.7573593128807
+    ],
+    [
+     46.70389940580946,
+     1660.4567228049323
+    ],
+    [
+     49,
+     1660
+    ],
+    [
+     404,
+     1660
+    ],
+    [
+     406.29610059419053,
+     1660.4567228049323
+    ],
+    [
+     408.24264068711926,
+     1661.7573593128807
+    ],
+    [
+     409.54327719506773,
+     1663.7038994058094
+    ],
+    [
+     410,
+     1666
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_3_back",
+   "lo": [
+    43,
+    -174,
+    1660
+   ],
+   "hi": [
+    410,
+    -171,
+    1762
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     410,
+     1756
+    ],
+    [
+     409.54327719506773,
+     1758.2961005941906
+    ],
+    [
+     408.24264068711926,
+     1760.2426406871193
+    ],
+    [
+     406.29610059419053,
+     1761.5432771950677
+    ],
+    [
+     404,
+     1762
+    ],
+    [
+     49,
+     1762
+    ],
+    [
+     46.70389940580946,
+     1761.5432771950677
+    ],
+    [
+     44.757359312880716,
+     1760.2426406871193
+    ],
+    [
+     43.456722804932284,
+     1758.2961005941906
+    ],
+    [
+     43,
+     1756
+    ],
+    [
+     43,
+     1666
+    ],
+    [
+     43.45672280493228,
+     1663.7038994058094
+    ],
+    [
+     44.757359312880716,
+     1661.7573593128807
+    ],
+    [
+     46.70389940580946,
+     1660.4567228049323
+    ],
+    [
+     49,
+     1660
+    ],
+    [
+     404,
+     1660
+    ],
+    [
+     406.29610059419053,
+     1660.4567228049323
+    ],
+    [
+     408.24264068711926,
+     1661.7573593128807
+    ],
+    [
+     409.54327719506773,
+     1663.7038994058094
+    ],
+    [
+     410,
+     1666
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_3_left",
+   "lo": [
+    43,
+    -275,
+    1660
+   ],
+   "hi": [
+    46,
+    -171,
+    1762
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -275,
+     1669
+    ],
+    [
+     -263,
+     1660
+    ],
+    [
+     -179,
+     1660
+    ],
+    [
+     -171,
+     1668
+    ],
+    [
+     -171,
+     1757
+    ],
+    [
+     -176,
+     1762
+    ],
+    [
+     -269,
+     1762
+    ],
+    [
+     -275,
+     1757
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_3_right",
+   "lo": [
+    407,
+    -275,
+    1660
+   ],
+   "hi": [
+    410,
+    -171,
+    1762
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -275,
+     1669
+    ],
+    [
+     -263,
+     1660
+    ],
+    [
+     -179,
+     1660
+    ],
+    [
+     -171,
+     1668
+    ],
+    [
+     -171,
+     1757
+    ],
+    [
+     -176,
+     1762
+    ],
+    [
+     -269,
+     1762
+    ],
+    [
+     -275,
+     1757
+    ]
+   ]
+  },
+  {
+   "id": "basket_right_3_rim",
+   "lo": [
+    43,
+    -175,
+    1758
+   ],
+   "hi": [
+    410,
+    -170,
+    1763
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_3_corner_0",
+   "lo": [
+    48,
+    -175,
+    1667
+   ],
+   "hi": [
+    51,
+    -170,
+    1756
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_3_corner_1",
+   "lo": [
+    402,
+    -175,
+    1667
+   ],
+   "hi": [
+    405,
+    -170,
+    1756
+   ],
+   "material": "clear_edge",
+   "parent": "door_upper_right",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "basket_right_3_divider",
+   "lo": [
+    174,
+    -272,
+    1663
+   ],
+   "hi": [
+    177,
+    -172,
+    1759
+   ],
+   "material": "acrylic",
+   "parent": "door_upper_right",
+   "bevel_mm": 0.5,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_bin_floor",
+   "lo": [
+    -411,
+    -279,
+    588
+   ],
+   "hi": [
+    411,
+    291,
+    591
+   ],
+   "material": "liner",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_bin_front",
+   "lo": [
+    -411,
+    -279,
+    588
+   ],
+   "hi": [
+    411,
+    -276,
+    802
+   ],
+   "material": "liner",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     411,
+     796
+    ],
+    [
+     410.54327719506773,
+     798.2961005941905
+    ],
+    [
+     409.24264068711926,
+     800.2426406871193
+    ],
+    [
+     407.29610059419053,
+     801.5432771950677
+    ],
+    [
+     405,
+     802
+    ],
+    [
+     -405,
+     802
+    ],
+    [
+     -407.29610059419053,
+     801.5432771950677
+    ],
+    [
+     -409.24264068711926,
+     800.2426406871193
+    ],
+    [
+     -410.54327719506773,
+     798.2961005941905
+    ],
+    [
+     -411,
+     796
+    ],
+    [
+     -411,
+     594
+    ],
+    [
+     -410.54327719506773,
+     591.7038994058095
+    ],
+    [
+     -409.24264068711926,
+     589.7573593128807
+    ],
+    [
+     -407.29610059419053,
+     588.4567228049323
+    ],
+    [
+     -405,
+     588
+    ],
+    [
+     405,
+     588
+    ],
+    [
+     407.29610059419053,
+     588.4567228049323
+    ],
+    [
+     409.24264068711926,
+     589.7573593128807
+    ],
+    [
+     410.54327719506773,
+     591.7038994058095
+    ],
+    [
+     411,
+     594
+    ]
+   ]
+  },
+  {
+   "id": "convertible_bin_back",
+   "lo": [
+    -411,
+    288,
+    588
+   ],
+   "hi": [
+    411,
+    291,
+    802
+   ],
+   "material": "liner",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     411,
+     796
+    ],
+    [
+     410.54327719506773,
+     798.2961005941905
+    ],
+    [
+     409.24264068711926,
+     800.2426406871193
+    ],
+    [
+     407.29610059419053,
+     801.5432771950677
+    ],
+    [
+     405,
+     802
+    ],
+    [
+     -405,
+     802
+    ],
+    [
+     -407.29610059419053,
+     801.5432771950677
+    ],
+    [
+     -409.24264068711926,
+     800.2426406871193
+    ],
+    [
+     -410.54327719506773,
+     798.2961005941905
+    ],
+    [
+     -411,
+     796
+    ],
+    [
+     -411,
+     594
+    ],
+    [
+     -410.54327719506773,
+     591.7038994058095
+    ],
+    [
+     -409.24264068711926,
+     589.7573593128807
+    ],
+    [
+     -407.29610059419053,
+     588.4567228049323
+    ],
+    [
+     -405,
+     588
+    ],
+    [
+     405,
+     588
+    ],
+    [
+     407.29610059419053,
+     588.4567228049323
+    ],
+    [
+     409.24264068711926,
+     589.7573593128807
+    ],
+    [
+     410.54327719506773,
+     591.7038994058095
+    ],
+    [
+     411,
+     594
+    ]
+   ]
+  },
+  {
+   "id": "convertible_bin_left",
+   "lo": [
+    -411,
+    -279,
+    588
+   ],
+   "hi": [
+    -408,
+    291,
+    802
+   ],
+   "material": "liner",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -279,
+     597
+    ],
+    [
+     -267,
+     588
+    ],
+    [
+     283,
+     588
+    ],
+    [
+     291,
+     596
+    ],
+    [
+     291,
+     797
+    ],
+    [
+     286,
+     802
+    ],
+    [
+     -273,
+     802
+    ],
+    [
+     -279,
+     797
+    ]
+   ]
+  },
+  {
+   "id": "convertible_bin_right",
+   "lo": [
+    408,
+    -279,
+    588
+   ],
+   "hi": [
+    411,
+    291,
+    802
+   ],
+   "material": "liner",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -279,
+     597
+    ],
+    [
+     -267,
+     588
+    ],
+    [
+     283,
+     588
+    ],
+    [
+     291,
+     596
+    ],
+    [
+     291,
+     797
+    ],
+    [
+     286,
+     802
+    ],
+    [
+     -273,
+     802
+    ],
+    [
+     -279,
+     797
+    ]
+   ]
+  },
+  {
+   "id": "convertible_bin_rim",
+   "lo": [
+    -411,
+    -280,
+    798
+   ],
+   "hi": [
+    411,
+    -275,
+    803
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_convertible",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_bin_corner_0",
+   "lo": [
+    -406,
+    -280,
+    595
+   ],
+   "hi": [
+    -403,
+    -275,
+    796
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_convertible",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_bin_corner_1",
+   "lo": [
+    403,
+    -280,
+    595
+   ],
+   "hi": [
+    406,
+    -275,
+    796
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_convertible",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "convertible_divider",
+   "lo": [
+    -205,
+    -273,
+    592
+   ],
+   "hi": [
+    -201,
+    283,
+    795
+   ],
+   "material": "liner",
+   "parent": "drawer_convertible",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_deep_bin_floor",
+   "lo": [
+    -411,
+    -279,
+    65
+   ],
+   "hi": [
+    411,
+    292,
+    68
+   ],
+   "material": "liner",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_deep_bin_front",
+   "lo": [
+    -411,
+    -279,
+    65
+   ],
+   "hi": [
+    411,
+    -276,
+    375
+   ],
+   "material": "liner",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     411,
+     369
+    ],
+    [
+     410.54327719506773,
+     371.29610059419053
+    ],
+    [
+     409.24264068711926,
+     373.24264068711926
+    ],
+    [
+     407.29610059419053,
+     374.54327719506773
+    ],
+    [
+     405,
+     375
+    ],
+    [
+     -405,
+     375
+    ],
+    [
+     -407.29610059419053,
+     374.54327719506773
+    ],
+    [
+     -409.24264068711926,
+     373.24264068711926
+    ],
+    [
+     -410.54327719506773,
+     371.29610059419053
+    ],
+    [
+     -411,
+     369
+    ],
+    [
+     -411,
+     71
+    ],
+    [
+     -410.54327719506773,
+     68.70389940580947
+    ],
+    [
+     -409.24264068711926,
+     66.75735931288071
+    ],
+    [
+     -407.29610059419053,
+     65.45672280493228
+    ],
+    [
+     -405,
+     65
+    ],
+    [
+     405,
+     65
+    ],
+    [
+     407.29610059419053,
+     65.45672280493228
+    ],
+    [
+     409.24264068711926,
+     66.75735931288071
+    ],
+    [
+     410.54327719506773,
+     68.70389940580945
+    ],
+    [
+     411,
+     71
+    ]
+   ]
+  },
+  {
+   "id": "freezer_deep_bin_back",
+   "lo": [
+    -411,
+    289,
+    65
+   ],
+   "hi": [
+    411,
+    292,
+    375
+   ],
+   "material": "liner",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     411,
+     369
+    ],
+    [
+     410.54327719506773,
+     371.29610059419053
+    ],
+    [
+     409.24264068711926,
+     373.24264068711926
+    ],
+    [
+     407.29610059419053,
+     374.54327719506773
+    ],
+    [
+     405,
+     375
+    ],
+    [
+     -405,
+     375
+    ],
+    [
+     -407.29610059419053,
+     374.54327719506773
+    ],
+    [
+     -409.24264068711926,
+     373.24264068711926
+    ],
+    [
+     -410.54327719506773,
+     371.29610059419053
+    ],
+    [
+     -411,
+     369
+    ],
+    [
+     -411,
+     71
+    ],
+    [
+     -410.54327719506773,
+     68.70389940580947
+    ],
+    [
+     -409.24264068711926,
+     66.75735931288071
+    ],
+    [
+     -407.29610059419053,
+     65.45672280493228
+    ],
+    [
+     -405,
+     65
+    ],
+    [
+     405,
+     65
+    ],
+    [
+     407.29610059419053,
+     65.45672280493228
+    ],
+    [
+     409.24264068711926,
+     66.75735931288071
+    ],
+    [
+     410.54327719506773,
+     68.70389940580945
+    ],
+    [
+     411,
+     71
+    ]
+   ]
+  },
+  {
+   "id": "freezer_deep_bin_left",
+   "lo": [
+    -411,
+    -279,
+    65
+   ],
+   "hi": [
+    -408,
+    292,
+    375
+   ],
+   "material": "liner",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -279,
+     74
+    ],
+    [
+     -267,
+     65
+    ],
+    [
+     284,
+     65
+    ],
+    [
+     292,
+     73
+    ],
+    [
+     292,
+     370
+    ],
+    [
+     287,
+     375
+    ],
+    [
+     -273,
+     375
+    ],
+    [
+     -279,
+     370
+    ]
+   ]
+  },
+  {
+   "id": "freezer_deep_bin_right",
+   "lo": [
+    408,
+    -279,
+    65
+   ],
+   "hi": [
+    411,
+    292,
+    375
+   ],
+   "material": "liner",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -279,
+     74
+    ],
+    [
+     -267,
+     65
+    ],
+    [
+     284,
+     65
+    ],
+    [
+     292,
+     73
+    ],
+    [
+     292,
+     370
+    ],
+    [
+     287,
+     375
+    ],
+    [
+     -273,
+     375
+    ],
+    [
+     -279,
+     370
+    ]
+   ]
+  },
+  {
+   "id": "freezer_deep_bin_rim",
+   "lo": [
+    -411,
+    -280,
+    371
+   ],
+   "hi": [
+    411,
+    -275,
+    376
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_deep_bin_corner_0",
+   "lo": [
+    -406,
+    -280,
+    72
+   ],
+   "hi": [
+    -403,
+    -275,
+    369
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_deep_bin_corner_1",
+   "lo": [
+    403,
+    -280,
+    72
+   ],
+   "hi": [
+    406,
+    -275,
+    369
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_deep_center_divider",
+   "lo": [
+    -3,
+    -273,
+    69
+   ],
+   "hi": [
+    3,
+    285,
+    365
+   ],
+   "material": "liner",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1.5,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_left_floor",
+   "lo": [
+    -400,
+    -272,
+    290
+   ],
+   "hi": [
+    -9,
+    -151,
+    293
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_left_front",
+   "lo": [
+    -400,
+    -272,
+    290
+   ],
+   "hi": [
+    -9,
+    -269,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -9,
+     424
+    ],
+    [
+     -9.45672280493228,
+     426.29610059419053
+    ],
+    [
+     -10.757359312880714,
+     428.24264068711926
+    ],
+    [
+     -12.70389940580946,
+     429.54327719506773
+    ],
+    [
+     -15,
+     430
+    ],
+    [
+     -394,
+     430
+    ],
+    [
+     -396.29610059419053,
+     429.54327719506773
+    ],
+    [
+     -398.24264068711926,
+     428.24264068711926
+    ],
+    [
+     -399.54327719506773,
+     426.29610059419053
+    ],
+    [
+     -400,
+     424
+    ],
+    [
+     -400,
+     296
+    ],
+    [
+     -399.54327719506773,
+     293.70389940580947
+    ],
+    [
+     -398.24264068711926,
+     291.75735931288074
+    ],
+    [
+     -396.29610059419053,
+     290.45672280493227
+    ],
+    [
+     -394,
+     290
+    ],
+    [
+     -15.000000000000002,
+     290
+    ],
+    [
+     -12.70389940580946,
+     290.45672280493227
+    ],
+    [
+     -10.757359312880716,
+     291.75735931288074
+    ],
+    [
+     -9.45672280493228,
+     293.70389940580947
+    ],
+    [
+     -9,
+     296
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_left_back",
+   "lo": [
+    -400,
+    -154,
+    290
+   ],
+   "hi": [
+    -9,
+    -151,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     -9,
+     424
+    ],
+    [
+     -9.45672280493228,
+     426.29610059419053
+    ],
+    [
+     -10.757359312880714,
+     428.24264068711926
+    ],
+    [
+     -12.70389940580946,
+     429.54327719506773
+    ],
+    [
+     -15,
+     430
+    ],
+    [
+     -394,
+     430
+    ],
+    [
+     -396.29610059419053,
+     429.54327719506773
+    ],
+    [
+     -398.24264068711926,
+     428.24264068711926
+    ],
+    [
+     -399.54327719506773,
+     426.29610059419053
+    ],
+    [
+     -400,
+     424
+    ],
+    [
+     -400,
+     296
+    ],
+    [
+     -399.54327719506773,
+     293.70389940580947
+    ],
+    [
+     -398.24264068711926,
+     291.75735931288074
+    ],
+    [
+     -396.29610059419053,
+     290.45672280493227
+    ],
+    [
+     -394,
+     290
+    ],
+    [
+     -15.000000000000002,
+     290
+    ],
+    [
+     -12.70389940580946,
+     290.45672280493227
+    ],
+    [
+     -10.757359312880716,
+     291.75735931288074
+    ],
+    [
+     -9.45672280493228,
+     293.70389940580947
+    ],
+    [
+     -9,
+     296
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_left_left",
+   "lo": [
+    -400,
+    -272,
+    290
+   ],
+   "hi": [
+    -397,
+    -151,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -272,
+     299
+    ],
+    [
+     -260,
+     290
+    ],
+    [
+     -159,
+     290
+    ],
+    [
+     -151,
+     298
+    ],
+    [
+     -151,
+     425
+    ],
+    [
+     -156,
+     430
+    ],
+    [
+     -266,
+     430
+    ],
+    [
+     -272,
+     425
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_left_right",
+   "lo": [
+    -12,
+    -272,
+    290
+   ],
+   "hi": [
+    -9,
+    -151,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -272,
+     299
+    ],
+    [
+     -260,
+     290
+    ],
+    [
+     -159,
+     290
+    ],
+    [
+     -151,
+     298
+    ],
+    [
+     -151,
+     425
+    ],
+    [
+     -156,
+     430
+    ],
+    [
+     -266,
+     430
+    ],
+    [
+     -272,
+     425
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_left_rim",
+   "lo": [
+    -400,
+    -273,
+    426
+   ],
+   "hi": [
+    -9,
+    -268,
+    431
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_left_corner_0",
+   "lo": [
+    -395,
+    -273,
+    297
+   ],
+   "hi": [
+    -392,
+    -268,
+    424
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_left_corner_1",
+   "lo": [
+    -17,
+    -273,
+    297
+   ],
+   "hi": [
+    -14,
+    -268,
+    424
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_right_floor",
+   "lo": [
+    9,
+    -272,
+    290
+   ],
+   "hi": [
+    400,
+    -151,
+    293
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_right_front",
+   "lo": [
+    9,
+    -272,
+    290
+   ],
+   "hi": [
+    400,
+    -269,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     400,
+     424
+    ],
+    [
+     399.54327719506773,
+     426.29610059419053
+    ],
+    [
+     398.24264068711926,
+     428.24264068711926
+    ],
+    [
+     396.29610059419053,
+     429.54327719506773
+    ],
+    [
+     394,
+     430
+    ],
+    [
+     15,
+     430
+    ],
+    [
+     12.703899405809462,
+     429.54327719506773
+    ],
+    [
+     10.757359312880716,
+     428.24264068711926
+    ],
+    [
+     9.45672280493228,
+     426.29610059419053
+    ],
+    [
+     9,
+     424
+    ],
+    [
+     9,
+     296
+    ],
+    [
+     9.45672280493228,
+     293.70389940580947
+    ],
+    [
+     10.757359312880714,
+     291.75735931288074
+    ],
+    [
+     12.703899405809459,
+     290.45672280493227
+    ],
+    [
+     14.999999999999998,
+     290
+    ],
+    [
+     394,
+     290
+    ],
+    [
+     396.29610059419053,
+     290.45672280493227
+    ],
+    [
+     398.24264068711926,
+     291.75735931288074
+    ],
+    [
+     399.54327719506773,
+     293.70389940580947
+    ],
+    [
+     400,
+     296
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_right_back",
+   "lo": [
+    9,
+    -154,
+    290
+   ],
+   "hi": [
+    400,
+    -151,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     400,
+     424
+    ],
+    [
+     399.54327719506773,
+     426.29610059419053
+    ],
+    [
+     398.24264068711926,
+     428.24264068711926
+    ],
+    [
+     396.29610059419053,
+     429.54327719506773
+    ],
+    [
+     394,
+     430
+    ],
+    [
+     15,
+     430
+    ],
+    [
+     12.703899405809462,
+     429.54327719506773
+    ],
+    [
+     10.757359312880716,
+     428.24264068711926
+    ],
+    [
+     9.45672280493228,
+     426.29610059419053
+    ],
+    [
+     9,
+     424
+    ],
+    [
+     9,
+     296
+    ],
+    [
+     9.45672280493228,
+     293.70389940580947
+    ],
+    [
+     10.757359312880714,
+     291.75735931288074
+    ],
+    [
+     12.703899405809459,
+     290.45672280493227
+    ],
+    [
+     14.999999999999998,
+     290
+    ],
+    [
+     394,
+     290
+    ],
+    [
+     396.29610059419053,
+     290.45672280493227
+    ],
+    [
+     398.24264068711926,
+     291.75735931288074
+    ],
+    [
+     399.54327719506773,
+     293.70389940580947
+    ],
+    [
+     400,
+     296
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_right_left",
+   "lo": [
+    9,
+    -272,
+    290
+   ],
+   "hi": [
+    12,
+    -151,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -272,
+     299
+    ],
+    [
+     -260,
+     290
+    ],
+    [
+     -159,
+     290
+    ],
+    [
+     -151,
+     298
+    ],
+    [
+     -151,
+     425
+    ],
+    [
+     -156,
+     430
+    ],
+    [
+     -266,
+     430
+    ],
+    [
+     -272,
+     425
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_right_right",
+   "lo": [
+    397,
+    -272,
+    290
+   ],
+   "hi": [
+    400,
+    -151,
+    430
+   ],
+   "material": "acrylic",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -272,
+     299
+    ],
+    [
+     -260,
+     290
+    ],
+    [
+     -159,
+     290
+    ],
+    [
+     -151,
+     298
+    ],
+    [
+     -151,
+     425
+    ],
+    [
+     -156,
+     430
+    ],
+    [
+     -266,
+     430
+    ],
+    [
+     -272,
+     425
+    ]
+   ]
+  },
+  {
+   "id": "freezer_front_quick_right_rim",
+   "lo": [
+    9,
+    -273,
+    426
+   ],
+   "hi": [
+    400,
+    -268,
+    431
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_right_corner_0",
+   "lo": [
+    14,
+    -273,
+    297
+   ],
+   "hi": [
+    17,
+    -268,
+    424
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_front_quick_right_corner_1",
+   "lo": [
+    392,
+    -273,
+    297
+   ],
+   "hi": [
+    395,
+    -268,
+    424
+   ],
+   "material": "clear_edge",
+   "parent": "drawer_freezer",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_upper_tray_floor",
+   "lo": [
+    -409,
+    -120,
+    391
+   ],
+   "hi": [
+    409,
+    291,
+    394
+   ],
+   "material": "acrylic",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 0.4,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_upper_tray_front",
+   "lo": [
+    -409,
+    -120,
+    391
+   ],
+   "hi": [
+    409,
+    -117,
+    532
+   ],
+   "material": "acrylic",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     409,
+     526
+    ],
+    [
+     408.54327719506773,
+     528.2961005941905
+    ],
+    [
+     407.24264068711926,
+     530.2426406871193
+    ],
+    [
+     405.29610059419053,
+     531.5432771950677
+    ],
+    [
+     403,
+     532
+    ],
+    [
+     -403,
+     532
+    ],
+    [
+     -405.29610059419053,
+     531.5432771950677
+    ],
+    [
+     -407.24264068711926,
+     530.2426406871193
+    ],
+    [
+     -408.54327719506773,
+     528.2961005941905
+    ],
+    [
+     -409,
+     526
+    ],
+    [
+     -409,
+     397
+    ],
+    [
+     -408.54327719506773,
+     394.70389940580947
+    ],
+    [
+     -407.24264068711926,
+     392.75735931288074
+    ],
+    [
+     -405.29610059419053,
+     391.45672280493227
+    ],
+    [
+     -403,
+     391
+    ],
+    [
+     403,
+     391
+    ],
+    [
+     405.29610059419053,
+     391.45672280493227
+    ],
+    [
+     407.24264068711926,
+     392.75735931288074
+    ],
+    [
+     408.54327719506773,
+     394.70389940580947
+    ],
+    [
+     409,
+     397
+    ]
+   ]
+  },
+  {
+   "id": "freezer_upper_tray_back",
+   "lo": [
+    -409,
+    288,
+    391
+   ],
+   "hi": [
+    409,
+    291,
+    532
+   ],
+   "material": "acrylic",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     409,
+     526
+    ],
+    [
+     408.54327719506773,
+     528.2961005941905
+    ],
+    [
+     407.24264068711926,
+     530.2426406871193
+    ],
+    [
+     405.29610059419053,
+     531.5432771950677
+    ],
+    [
+     403,
+     532
+    ],
+    [
+     -403,
+     532
+    ],
+    [
+     -405.29610059419053,
+     531.5432771950677
+    ],
+    [
+     -407.24264068711926,
+     530.2426406871193
+    ],
+    [
+     -408.54327719506773,
+     528.2961005941905
+    ],
+    [
+     -409,
+     526
+    ],
+    [
+     -409,
+     397
+    ],
+    [
+     -408.54327719506773,
+     394.70389940580947
+    ],
+    [
+     -407.24264068711926,
+     392.75735931288074
+    ],
+    [
+     -405.29610059419053,
+     391.45672280493227
+    ],
+    [
+     -403,
+     391
+    ],
+    [
+     403,
+     391
+    ],
+    [
+     405.29610059419053,
+     391.45672280493227
+    ],
+    [
+     407.24264068711926,
+     392.75735931288074
+    ],
+    [
+     408.54327719506773,
+     394.70389940580947
+    ],
+    [
+     409,
+     397
+    ]
+   ]
+  },
+  {
+   "id": "freezer_upper_tray_left",
+   "lo": [
+    -409,
+    -120,
+    391
+   ],
+   "hi": [
+    -406,
+    291,
+    532
+   ],
+   "material": "acrylic",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -120,
+     400
+    ],
+    [
+     -108,
+     391
+    ],
+    [
+     283,
+     391
+    ],
+    [
+     291,
+     399
+    ],
+    [
+     291,
+     527
+    ],
+    [
+     286,
+     532
+    ],
+    [
+     -114,
+     532
+    ],
+    [
+     -120,
+     527
+    ]
+   ]
+  },
+  {
+   "id": "freezer_upper_tray_right",
+   "lo": [
+    406,
+    -120,
+    391
+   ],
+   "hi": [
+    409,
+    291,
+    532
+   ],
+   "material": "acrylic",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 0.4,
+   "scope": "interior",
+   "shape": "profile_yz",
+   "profile_mm": [
+    [
+     -120,
+     400
+    ],
+    [
+     -108,
+     391
+    ],
+    [
+     283,
+     391
+    ],
+    [
+     291,
+     399
+    ],
+    [
+     291,
+     527
+    ],
+    [
+     286,
+     532
+    ],
+    [
+     -114,
+     532
+    ],
+    [
+     -120,
+     527
+    ]
+   ]
+  },
+  {
+   "id": "freezer_upper_tray_rim",
+   "lo": [
+    -409,
+    -121,
+    528
+   ],
+   "hi": [
+    409,
+    -116,
+    533
+   ],
+   "material": "clear_edge",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_upper_tray_corner_0",
+   "lo": [
+    -404,
+    -121,
+    398
+   ],
+   "hi": [
+    -401,
+    -116,
+    526
+   ],
+   "material": "clear_edge",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_upper_tray_corner_1",
+   "lo": [
+    401,
+    -121,
+    398
+   ],
+   "hi": [
+    404,
+    -116,
+    526
+   ],
+   "material": "clear_edge",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 1,
+   "scope": "interior"
+  },
+  {
+   "id": "freezer_upper_tray_divider",
+   "lo": [
+    -215,
+    -116,
+    395
+   ],
+   "hi": [
+    -211,
+    286,
+    526
+   ],
+   "material": "acrylic",
+   "parent": "tray_freezer_upper",
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_gasket_left",
+   "lo": [
+    -443,
+    -286,
+    581
+   ],
+   "hi": [
+    -438,
+    -281,
+    816
+   ],
+   "material": "gasket",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_gasket_right",
+   "lo": [
+    438,
+    -286,
+    581
+   ],
+   "hi": [
+    443,
+    -281,
+    816
+   ],
+   "material": "gasket",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_gasket_top",
+   "lo": [
+    -443,
+    -286,
+    811
+   ],
+   "hi": [
+    443,
+    -281,
+    816
+   ],
+   "material": "gasket",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_gasket_bottom",
+   "lo": [
+    -443,
+    -286,
+    581
+   ],
+   "hi": [
+    443,
+    -281,
+    586
+   ],
+   "material": "gasket",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_runner_-417",
+   "lo": [
+    -417,
+    -271,
+    594
+   ],
+   "hi": [
+    -411,
+    292,
+    608
+   ],
+   "material": "metal",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_fixed_runner_-417",
+   "lo": [
+    -417,
+    -269,
+    589
+   ],
+   "hi": [
+    -411,
+    290,
+    593
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_runner_411",
+   "lo": [
+    411,
+    -271,
+    594
+   ],
+   "hi": [
+    417,
+    292,
+    608
+   ],
+   "material": "metal",
+   "parent": "drawer_convertible",
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_convertible_fixed_runner_411",
+   "lo": [
+    411,
+    -269,
+    589
+   ],
+   "hi": [
+    417,
+    290,
+    593
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_gasket_left",
+   "lo": [
+    -443,
+    -286,
+    49
+   ],
+   "hi": [
+    -438,
+    -281,
+    539
+   ],
+   "material": "gasket",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_gasket_right",
+   "lo": [
+    438,
+    -286,
+    49
+   ],
+   "hi": [
+    443,
+    -281,
+    539
+   ],
+   "material": "gasket",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_gasket_top",
+   "lo": [
+    -443,
+    -286,
+    534
+   ],
+   "hi": [
+    443,
+    -281,
+    539
+   ],
+   "material": "gasket",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_gasket_bottom",
+   "lo": [
+    -443,
+    -286,
+    49
+   ],
+   "hi": [
+    443,
+    -281,
+    54
+   ],
+   "material": "gasket",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.8,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_runner_-417",
+   "lo": [
+    -417,
+    -271,
+    62
+   ],
+   "hi": [
+    -411,
+    292,
+    76
+   ],
+   "material": "metal",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_fixed_runner_-417",
+   "lo": [
+    -417,
+    -269,
+    57
+   ],
+   "hi": [
+    -411,
+    290,
+    61
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_runner_411",
+   "lo": [
+    411,
+    -271,
+    62
+   ],
+   "hi": [
+    417,
+    292,
+    76
+   ],
+   "material": "metal",
+   "parent": "drawer_freezer",
+   "bevel_mm": 0.6,
+   "scope": "interior"
+  },
+  {
+   "id": "drawer_freezer_fixed_runner_411",
+   "lo": [
+    411,
+    -269,
+    57
+   ],
+   "hi": [
+    417,
+    290,
+    61
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "mullion_face",
+   "lo": [
+    -10,
+    -290,
+    886
+   ],
+   "hi": [
+    -1,
+    -274,
+    1835
+   ],
+   "material": "liner",
+   "parent": "mullion_fold",
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "mullion_seal",
+   "lo": [
+    -13,
+    -292,
+    886
+   ],
+   "hi": [
+    -10,
+    -272,
+    1835
+   ],
+   "material": "gasket",
+   "parent": "mullion_fold",
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_module",
+   "lo": [
+    -88,
+    286,
+    1474
+   ],
+   "hi": [
+    88,
+    295,
+    1549
+   ],
+   "material": "liner",
+   "parent": null,
+   "bevel_mm": 1,
+   "scope": "interior",
+   "shape": "profile_xz",
+   "profile_mm": [
+    [
+     88,
+     1544
+    ],
+    [
+     87.61939766255644,
+     1545.9134171618255
+    ],
+    [
+     86.53553390593274,
+     1547.5355339059327
+    ],
+    [
+     84.91341716182545,
+     1548.6193976625564
+    ],
+    [
+     83,
+     1549
+    ],
+    [
+     -83,
+     1549
+    ],
+    [
+     -84.91341716182545,
+     1548.6193976625564
+    ],
+    [
+     -86.53553390593274,
+     1547.5355339059327
+    ],
+    [
+     -87.61939766255644,
+     1545.9134171618255
+    ],
+    [
+     -88,
+     1544
+    ],
+    [
+     -88,
+     1479
+    ],
+    [
+     -87.61939766255644,
+     1477.0865828381745
+    ],
+    [
+     -86.53553390593274,
+     1475.4644660940673
+    ],
+    [
+     -84.91341716182545,
+     1474.3806023374436
+    ],
+    [
+     -83,
+     1474
+    ],
+    [
+     83,
+     1474
+    ],
+    [
+     84.91341716182545,
+     1474.3806023374436
+    ],
+    [
+     86.53553390593274,
+     1475.4644660940673
+    ],
+    [
+     87.61939766255644,
+     1477.0865828381745
+    ],
+    [
+     88,
+     1479
+    ]
+   ]
+  },
+  {
+   "id": "uv_slot_0",
+   "lo": [
+    -70,
+    284,
+    1480
+   ],
+   "hi": [
+    -65,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_1",
+   "lo": [
+    -57,
+    284,
+    1480
+   ],
+   "hi": [
+    -52,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_2",
+   "lo": [
+    -44,
+    284,
+    1480
+   ],
+   "hi": [
+    -39,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_3",
+   "lo": [
+    -31,
+    284,
+    1480
+   ],
+   "hi": [
+    -26,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_4",
+   "lo": [
+    -18,
+    284,
+    1480
+   ],
+   "hi": [
+    -13,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_5",
+   "lo": [
+    -5,
+    284,
+    1480
+   ],
+   "hi": [
+    0,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_6",
+   "lo": [
+    8,
+    284,
+    1480
+   ],
+   "hi": [
+    13,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_7",
+   "lo": [
+    21,
+    284,
+    1480
+   ],
+   "hi": [
+    26,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_8",
+   "lo": [
+    34,
+    284,
+    1480
+   ],
+   "hi": [
+    39,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_9",
+   "lo": [
+    47,
+    284,
+    1480
+   ],
+   "hi": [
+    52,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "uv_slot_10",
+   "lo": [
+    60,
+    284,
+    1480
+   ],
+   "hi": [
+    65,
+    287,
+    1484
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor",
+   "lo": [
+    -9,
+    285,
+    1260
+   ],
+   "hi": [
+    9,
+    293,
+    1378
+   ],
+   "material": "metal",
+   "parent": null,
+   "bevel_mm": 0.7,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_0",
+   "lo": [
+    -5,
+    283,
+    1270
+   ],
+   "hi": [
+    5,
+    286,
+    1273
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_1",
+   "lo": [
+    -5,
+    283,
+    1279
+   ],
+   "hi": [
+    5,
+    286,
+    1282
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_2",
+   "lo": [
+    -5,
+    283,
+    1288
+   ],
+   "hi": [
+    5,
+    286,
+    1291
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_3",
+   "lo": [
+    -5,
+    283,
+    1297
+   ],
+   "hi": [
+    5,
+    286,
+    1300
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_4",
+   "lo": [
+    -5,
+    283,
+    1306
+   ],
+   "hi": [
+    5,
+    286,
+    1309
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_5",
+   "lo": [
+    -5,
+    283,
+    1315
+   ],
+   "hi": [
+    5,
+    286,
+    1318
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_6",
+   "lo": [
+    -5,
+    283,
+    1324
+   ],
+   "hi": [
+    5,
+    286,
+    1327
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_7",
+   "lo": [
+    -5,
+    283,
+    1333
+   ],
+   "hi": [
+    5,
+    286,
+    1336
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_8",
+   "lo": [
+    -5,
+    283,
+    1342
+   ],
+   "hi": [
+    5,
+    286,
+    1345
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_9",
+   "lo": [
+    -5,
+    283,
+    1351
+   ],
+   "hi": [
+    5,
+    286,
+    1354
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "back_sensor_slot_10",
+   "lo": [
+    -5,
+    283,
+    1360
+   ],
+   "hi": [
+    5,
+    286,
+    1363
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_0",
+   "lo": [
+    -260,
+    291,
+    1744
+   ],
+   "hi": [
+    -242,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_1",
+   "lo": [
+    -229,
+    291,
+    1744
+   ],
+   "hi": [
+    -211,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_2",
+   "lo": [
+    -198,
+    291,
+    1744
+   ],
+   "hi": [
+    -180,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_3",
+   "lo": [
+    -167,
+    291,
+    1744
+   ],
+   "hi": [
+    -149,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_4",
+   "lo": [
+    -136,
+    291,
+    1744
+   ],
+   "hi": [
+    -118,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_5",
+   "lo": [
+    -105,
+    291,
+    1744
+   ],
+   "hi": [
+    -87,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_6",
+   "lo": [
+    -74,
+    291,
+    1744
+   ],
+   "hi": [
+    -56,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_7",
+   "lo": [
+    -43,
+    291,
+    1744
+   ],
+   "hi": [
+    -25,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_8",
+   "lo": [
+    -12,
+    291,
+    1744
+   ],
+   "hi": [
+    6,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_9",
+   "lo": [
+    19,
+    291,
+    1744
+   ],
+   "hi": [
+    37,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_10",
+   "lo": [
+    50,
+    291,
+    1744
+   ],
+   "hi": [
+    68,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_11",
+   "lo": [
+    81,
+    291,
+    1744
+   ],
+   "hi": [
+    99,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_12",
+   "lo": [
+    112,
+    291,
+    1744
+   ],
+   "hi": [
+    130,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_13",
+   "lo": [
+    143,
+    291,
+    1744
+   ],
+   "hi": [
+    161,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_14",
+   "lo": [
+    174,
+    291,
+    1744
+   ],
+   "hi": [
+    192,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_15",
+   "lo": [
+    205,
+    291,
+    1744
+   ],
+   "hi": [
+    223,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  },
+  {
+   "id": "upper_air_slot_16",
+   "lo": [
+    236,
+    291,
+    1744
+   ],
+   "hi": [
+    254,
+    296,
+    1748
+   ],
+   "material": "vent",
+   "parent": null,
+   "bevel_mm": 0.2,
+   "scope": "interior"
+  }
+ ],
+ "retained_catalogue_parts": {
+  "Body": [
+   [
+    -457,
+    -279.5,
+    17
+   ],
+   [
+    457,
+    343.5,
+    1863
+   ],
+   "case"
+  ],
+  "UpperDoor_-1": [
+   [
+    -455.5,
+    -353.7,
+    858
+   ],
+   [
+    -1.5,
+    -283.5,
+    1863
+   ],
+   "frame"
+  ],
+  "UpperDoor_1": [
+   [
+    1.5,
+    -353.7,
+    858
+   ],
+   [
+    455.5,
+    -283.5,
+    1863
+   ],
+   "frame"
+  ],
+  "Drawer_0": [
+   [
+    -455.5,
+    -353.7,
+    20
+   ],
+   [
+    455.5,
+    -283.5,
+    544
+   ],
+   "frame"
+  ],
+  "Drawer_1": [
+   [
+    -455.5,
+    -353.7,
+    580
+   ],
+   [
+    455.5,
+    -283.5,
+    815
+   ],
+   "frame"
+  ],
+  "CenterGrip": [
+   [
+    -454,
+    -291,
+    815
+   ],
+   [
+    454,
+    -286,
+    858
+   ],
+   "handle"
+  ],
+  "LowerDrawerGrip": [
+   [
+    -454,
+    -291,
+    544
+   ],
+   [
+    454,
+    -286,
+    580
+   ],
+   "handle"
+  ],
+  "DispenserInset": [
+   [
+    -351,
+    -291,
+    964
+   ],
+   [
+    -88,
+    -287,
+    1295
+   ],
+   "well"
+  ],
+  "DispenserWell": [
+   [
+    -263,
+    -304,
+    1058
+   ],
+   [
+    -178,
+    -300,
+    1193
+   ],
+   "well"
+  ],
+  "DispenserLip": [
+   [
+    -350,
+    -354.5,
+    965
+   ],
+   [
+    -89,
+    -291,
+    971
+   ],
+   "well"
+  ],
+  "DispenserNozzle": [
+   [
+    -239,
+    -327,
+    1182
+   ],
+   [
+    -224,
+    -313,
+    1196
+   ],
+   "metal"
+  ],
+  "Foot_-1_-1": [
+   [
+    -360,
+    -275,
+    0
+   ],
+   [
+    -330,
+    -245,
+    17
+   ],
+   "gasket"
+  ],
+  "Foot_-1_1": [
+   [
+    -360,
+    245,
+    0
+   ],
+   [
+    -330,
+    275,
+    17
+   ],
+   "gasket"
+  ],
+  "Foot_1_-1": [
+   [
+    330,
+    -275,
+    0
+   ],
+   [
+    360,
+    -245,
+    17
+   ],
+   "gasket"
+  ],
+  "Foot_1_1": [
+   [
+    330,
+    245,
+    0
+   ],
+   [
+    360,
+    275,
+    17
+   ],
+   "gasket"
+  ]
+ },
+ "graphics": [
+  "dispenser_digits",
+  "dispenser_options",
+  "uv_filter_mark",
+  "ice_housing_mark",
+  "fresh_mark_left",
+  "fresh_mark_right"
+ ],
+ "mullion": {
+  "node": "mullion_fold",
+  "fold_deg": 70,
+  "trigger_deg": 25,
+  "status": "reconstructed"
+ },
+ "folding_shelf": {
+  "node": "folding_shelf",
+  "slide_mm": 195,
+  "lift_mm": 8,
+  "status": "reconstructed travel, manual36 direction"
+ },
+ "clip_count": 10,
+ "source_action_count": 11,
+ "assumptions": [
+  "Hidden Fit&Max pivots/path not factory measurements",
+  "All drawer and shelf travel/clearance values provisional",
+  "Undimensioned radius/depth/color photo estimates",
+  "P6161860 height excluded; exact P606 manual32 gives1863"
+ ],
+ "opening_width_reference_mm": 1155,
+ "opening_width_source": "Exact P606 manual32 / online topic49 I dimension; both upper doors110, reconstructed endpoint calibration. Not factory linkage or site clearance."
+}

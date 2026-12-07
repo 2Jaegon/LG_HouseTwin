@@ -5,7 +5,9 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스 — LG전자 AX 
 기사가 UGScan(RoomPlan)으로 스캔한 USDZ → `room.json`·3D → 고객이 영역 지정 → 규칙 기반 설치 적합 판정 + CMF 추천.
 Claude(Code·앱)와 Codex에서 같은 MCP 서버로 대화하며 디자인합니다.
 
+- **처음 보는 사람·AI 도구는 [PROJECT_GUIDE.md](PROJECT_GUIDE.md)부터** (지금 상황은 [docs/STATUS.md](docs/STATUS.md))
 - 기획: [기획.md](기획.md) · 구현 계획: [plan.md](plan.md) · 스펙: [docs/specs](docs/specs/README.md) · 규칙: [CLAUDE.md](CLAUDE.md)
+- 저장소: 팀 저장소 2Jaegon/LG_HouseTwin의 `jaegon` 브랜치가 앱 코드 기준이다 (2026-12-06에 jiye-1111/lg-ax-builtin에서 옮김). 네 명이 같이 작업하는 방법은 [docs/team.md](docs/team.md)
 
 ## 빠른 시작 (Windows / macOS 공통)
 ```bash
@@ -18,7 +20,7 @@ uv run lgb-api                # http://localhost:8000
 1. `http://localhost:8000` → USDZ 파일을 올리거나 **샘플 집으로 체험하기**
 2. 왼쪽에서 LG 제품을 고르고 평면을 눌러 놓기 → 들어가는지 바로 판정 (끌어서 옮기기, R 키로 돌리기)
 3. 위쪽 **살아 보기**에서 채광·와이파이·동선 확인, 오른쪽 **마감재**에서 벽·바닥 색 바꾸기
-4. 도면이나 줄자로 잰 값이 있으면 오른쪽 **도면·실측** 탭에 넣기 (선택)
+4. 벽 하나를 줄자로 쟀으면 3D 위 **벽 재기**를 누르고 그 벽을 눌러 길이 넣기 (선택). 그 값에 맞춰 나머지 벽 길이도 바로잡는다
 5. Claude Code 또는 Codex를 이 폴더에서 열면 MCP 서버 `lg-builtin`이 자동 등록됩니다 (`.mcp.json`, `.codex/config.toml`).
    예: "주방을 화이트 우드 톤 미니멀로 꾸며 주고, 들어가는 냉장고 추천해 줘" → 웹 화면이 2초 안에 갱신
 

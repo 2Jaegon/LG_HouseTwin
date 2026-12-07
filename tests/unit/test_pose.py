@@ -22,12 +22,17 @@ def room(openings=(), objects=(), h=2.4):
     return Room(walls=walls, openings=list(openings), objects=list(objects))
 
 
-def fridge(w=900, h=1800, d=700, side=5, top=10, back=50, sku="T-RF"):
+def fridge(w=900, h=1800, d=700, side=5, top=10, back=50, sku="T-RF", category="refrigerator", install_type="built_in"):
     return Product(
-        sku=sku, name="테스트 냉장고", category="refrigerator", zone_fit=["kitchen"], install_type="built_in",
+        sku=sku, name="테스트 냉장고", category=category, zone_fit=["kitchen"], install_type=install_type,
         product_dims_mm=Dims(w=w, h=h, d=d), clearance_mm=Clearance(side=side, top=top, back=back),
         source_url=None, source_checked_at=None, demo_only=True,
     )
+
+
+def free(**kw):
+    """방 가운데에도 세울 수 있는 제품 (빌트인은 벽이나 장에 붙여야 해서 따로 본다: test_mount.py)."""
+    return fridge(category="air_purifier", install_type="freestanding", **kw)
 
 
 UP = math.pi / 2
@@ -36,7 +41,7 @@ codes = lambda r: {x["code"] for x in r.reasons}  # noqa: E731
 
 
 def test_open_floor_is_fit():
-    r = check_pose(room(), fridge(), Pose((2.0, 1.5), 0.0), CFG)
+    r = check_pose(room(), free(), Pose((2.0, 1.5), 0.0), CFG)
     assert r.verdict == Verdict.FIT and not r.reasons
 
 
@@ -69,9 +74,9 @@ def test_within_margin_is_conditional():
 
 def test_overlap_scanned_object_unless_hidden():
     chair = RoomObject(object_id="o1", category="chair", bbox_m=BBox(w=0.5, h=0.8, d=0.5), position=(2.0, 0.4, 1.5))
-    r = check_pose(room(objects=[chair]), fridge(), Pose((2.0, 1.5), 0.0), CFG)
+    r = check_pose(room(objects=[chair]), free(), Pose((2.0, 1.5), 0.0), CFG)
     assert r.verdict == Verdict.NO_FIT and "overlaps_object" in codes(r)
-    r = check_pose(room(objects=[chair]), fridge(), Pose((2.0, 1.5), 0.0), CFG, hidden={"o1"})
+    r = check_pose(room(objects=[chair]), free(), Pose((2.0, 1.5), 0.0), CFG, hidden={"o1"})
     assert r.verdict == Verdict.FIT
 
 
@@ -86,11 +91,32 @@ def test_ceiling_too_low():
     assert r.verdict == Verdict.NO_FIT and "ceiling_low" in codes(r)
 
 
-def test_door_swing_one_side_is_conditional_both_sides_no_fit():
+def test_nothing_may_stand_where_a_scanned_door_swings():
     door = Opening(opening_id="d1", type="door", wall_id="w1", offset_m=1.0, width_m=0.9, height_m=2.1)
-    # 문 안쪽(방 쪽) 열림 범위에만 걸침 → 반대쪽으로 열린다고 보고 조건부
-    r = check_pose(room(openings=[door]), fridge(w=600, d=600), Pose((1.45, 0.75), 0.0), CFG)
-    assert r.verdict == Verdict.CONDITIONAL and "door_swing_assumed" in codes(r)
+    # 문 바로 앞(문짝 폭 안)에 본체가 걸치면 문을 못 연다
+    r = check_pose(room(openings=[door]), free(w=600, d=600), Pose((1.45, 0.75), 0.0), CFG)
+    assert r.verdict == Verdict.NO_FIT and "door_blocked" in codes(r)
+    assert next(x for x in r.reasons if x["code"] == "door_blocked")["label"] == "여기 두면 문을 열 수 없어요"
+    # 문짝 폭보다 멀리 떨어지면 된다
+    r = check_pose(room(openings=[door]), free(w=600, d=600), Pose((1.45, 1.4), 0.0), CFG)
+    assert "door_blocked" not in codes(r)
+    # 문틀 바로 옆에 붙여 둔 것은 막은 것이 아니다
+    r = check_pose(room(openings=[door]), free(w=600, d=600), Pose((2.2, 0.36), 0.0), CFG)
+    assert "door_blocked" not in codes(r)
+
+
+def test_wide_door_keeps_only_one_leaf_depth_clear():
+    door = Opening(opening_id="d1", type="door", wall_id="w1", offset_m=1.0, width_m=1.8, height_m=2.1)
+    r = check_pose(room(openings=[door]), free(w=600, d=600), Pose((1.9, 1.3), 0.0), CFG)
+    assert "door_blocked" not in codes(r)
+
+
+def test_nothing_may_stand_in_front_of_a_placed_door_either():
+    door = {"placement_id": "pl9", "sku": "decor:door", "center_xz": [2.0, 1.5], "yaw_rad": math.pi / 2, "size_m": [0.9, 2.1, 0.14]}
+    r = check_pose(room(), free(w=600, d=600), Pose((2.0, 2.0), 0.0), CFG, others=[door])
+    assert r.verdict == Verdict.NO_FIT and "door_blocked" in codes(r)
+    r = check_pose(room(), free(w=600, d=600), Pose((3.2, 2.0), 0.0), CFG, others=[door])
+    assert "door_blocked" not in codes(r)
 
 
 def test_covering_window_is_conditional():
@@ -126,7 +152,7 @@ def test_snap_ignores_far_walls():
 
 
 def test_result_is_serializable():
-    r = check_pose(room(), fridge(), Pose((2.0, 1.5), 0.0), CFG).to_dict()
+    r = check_pose(room(), free(), Pose((2.0, 1.5), 0.0), CFG).to_dict()
     assert r["verdict"] == "fit" and len(r["footprint"]) == 4 and r["pose"]["center_xz"] == [2.0, 1.5]
 
 
@@ -179,7 +205,7 @@ def door(width, oid="d1"):
 
 
 def test_product_wider_than_every_door_needs_entry_check():
-    r = check_pose(room(openings=[door(0.65)]), fridge(), Pose((2.0, 1.2), 0.0), CFG)  # 가장 얇은 쪽 0.7 m
+    r = check_pose(room(openings=[door(0.65)]), free(), Pose((2.0, 1.2), 0.0), CFG)  # 가장 얇은 쪽 0.7 m
     assert r.verdict == Verdict.CONDITIONAL and codes(r) == {"entry_narrow"}
     assert r.reasons[0]["ref"] == "d1"
 
@@ -259,3 +285,30 @@ def test_removed_wall_is_not_an_obstacle():
     pose = Pose((2.0, 0.2), UP)
     assert "hits_wall" in codes(check_pose(room(), fridge(), pose, CFG))
     assert "hits_wall" not in codes(check_pose(room(), fridge(), pose, CFG, hidden=["w1"]))
+
+
+# ---------- 도면에만 있는 벽 (지예, 2026-12-03): 스캔이 못 본 벽 앞은 '확인 필요' ----------
+def seen_room(span):
+    r = room()
+    r.walls[0] = r.walls[0].model_copy(update={"seen_m": span})
+    return r
+
+
+def test_against_a_plan_only_wall_needs_checking():
+    r = check_pose(seen_room((0.0, 0.0)), free(), Pose((2.0, 0.45), UP), CFG)
+    assert "plan_only" in codes(r) and r.verdict == Verdict.CONDITIONAL
+    x = next(x for x in r.reasons if x["code"] == "plan_only")
+    assert x["ref"] == "w1" and x["label"] == "이 벽은 도면 값이라 실제 길이를 확인해야 해요"
+
+
+def test_against_the_scanned_part_of_a_wall_is_sure():
+    assert "plan_only" not in codes(check_pose(seen_room((1.0, 3.0)), free(), Pose((2.0, 0.45), UP), CFG))
+    assert "plan_only" not in codes(check_pose(room(), free(), Pose((2.0, 0.45), UP), CFG))  # 스캔만 한 집
+
+
+def test_sticking_out_of_the_scanned_part_needs_checking():
+    assert "plan_only" in codes(check_pose(seen_room((0.0, 2.2)), free(), Pose((2.0, 0.45), UP), CFG))
+
+
+def test_far_from_a_plan_only_wall_is_not_flagged():
+    assert "plan_only" not in codes(check_pose(seen_room((0.0, 0.0)), free(), Pose((2.0, 1.5), 0.0), CFG))

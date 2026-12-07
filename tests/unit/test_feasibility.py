@@ -43,7 +43,7 @@ def test_every_real_catalog_sku_has_a_safe_profile():
     products = json.loads((root / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
     data = load_conditions()
     assert set(data["sku_profiles"]) == {p["sku"] for p in products}
-    assert len(data["sku_profiles"]) == 1150
+    assert len(data["sku_profiles"]) == len(products)
     assert set(data["sku_profiles"].values()) == set(data["profiles"])
     for checks in data["profiles"].values():
         assert all(c["required"] is None and c["value"] is None and c["source_url"] is None for c in checks)

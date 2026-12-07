@@ -120,7 +120,7 @@ def required_space(p: Product) -> tuple[dict[str, Optional[float]], bool]:
     def pick(req, dim, extra):
         nonlocal clearance_unknown
         if req is not None:
-            return req
+            return max(req, dim) if dim is not None else req
         if dim is None:
             return None
         if extra is None:
@@ -193,11 +193,16 @@ def _check_wall(room: Room, zone: Zone, wall: Wall, p: Product, cfg: FitConfig) 
     fr = g.WallFrame(wall.start, wall.end, c)
     m = wall.measured
 
-    len_measured = m is not None and m.length_m is not None
-    h_measured = m is not None and m.height_m is not None
-    d_measured = m is not None and m.depth_m is not None
-    wall_len = m.length_m if len_measured else wall.scanned.length_m
-    wall_h = m.height_m if h_measured else wall.scanned.height_m
+    has_len = m is not None and m.length_m is not None
+    # 도면 치수(by=floorplan)와 다른 벽을 재서 바로잡은 길이(by=reference)는 이 벽을 줄자로 잰 값이 아니다:
+    # 길이는 쓰되 여유는 스캔과 같게 둔다
+    len_measured = has_len and m.by not in ("floorplan", "reference")
+    has_h = m is not None and m.height_m is not None
+    h_measured = has_h and m.by not in ("floorplan", "reference")
+    has_d = m is not None and m.depth_m is not None
+    d_measured = has_d and m.by not in ("floorplan", "reference")
+    wall_len = m.length_m if has_len else wall.scanned.length_m
+    wall_h = m.height_m if has_h else wall.scanned.height_m
 
     # 1) 폭: 영역이 덮는 벽 구간 − 개구부 − 기존 오브젝트 → 최대 연속 구간
     lo, hi = _zone_clip(wall, zone, c)
@@ -224,8 +229,8 @@ def _check_wall(room: Room, zone: Zone, wall: Wall, p: Product, cfg: FitConfig) 
     # 2) 높이
     avail_h = wall_h * 1000 if wall_h is not None else None
 
-    # 3) 깊이: 실측 깊이, 없으면 구간 중앙에서 영역 경계까지
-    if d_measured:
+    # 3) 깊이: 측정 깊이(도면·참고 포함), 없으면 구간 중앙에서 영역 경계까지
+    if has_d:
         avail_d = m.depth_m * 1000
     elif best is not None:
         mid_u = (best[0] + best[1]) / 2
@@ -260,6 +265,13 @@ def _check_wall(room: Room, zone: Zone, wall: Wall, p: Product, cfg: FitConfig) 
             verdict = Verdict.CONDITIONAL
     if any(d.source == "scanned" for d in dims.values()):
         notes.append("scan_based")
+    # 도면으로 만든 벽에서 스캔이 못 본 구간이면 확인 필요 (지예, 2026-12-03)
+    if wall.seen_m is not None and best is not None:
+        s0, s1 = wall.seen_m
+        if s1 - s0 < 0.01 or best[0] < s0 - 0.05 or min(best[1], best[0] + (req["width"] or 0) / 1000) > s1 + 0.05:
+            notes.append("plan_only")
+            if verdict == Verdict.FIT:
+                verdict = Verdict.CONDITIONAL
 
     placement = None
     if best is not None and req["width"] is not None:

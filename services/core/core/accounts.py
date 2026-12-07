@@ -17,6 +17,7 @@ from .store import Store
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$")
 ROLES = ("customer", "technician")
+PURPOSES = ("move", "remodel", "appliance", "browse")  # 가입 설문: 이사·입주, 리모델링, 가전 바꾸기, 둘러보기
 TECH_STATUSES = ("pending", "approved", "suspended", "rejected")
 SESSION_DAYS = 30
 _SCRYPT = dict(n=2**14, r=8, p=1, dklen=32)
@@ -32,6 +33,10 @@ class Forbidden(Exception):
 
 class Conflict(Exception):
     """409: 이미 있는 이메일"""
+
+
+class NeedInfo(Exception):
+    """428: 구글로 기사 가입할 때 서비스센터·사번·연락처가 더 필요함"""
 
 
 def _now() -> datetime:
@@ -62,7 +67,10 @@ def _token_id(token: str) -> str:
 
 
 def public(u: dict) -> dict:
-    return {k: v for k, v in u.items() if k != "pw"}
+    out = {k: v for k, v in u.items() if k not in ("pw", "google_sub", "sessions_from")}
+    if u.get("google_sub"):
+        out["google"] = True
+    return out
 
 
 class Accounts:
@@ -78,6 +86,7 @@ class Accounts:
         if len(pw) < 10:
             raise ValueError("ADMIN_PASSWORD는 10자 이상이어야 합니다")
         u = self.find_by_email(email)
+        pw_changed = False
         if u is None:
             uid = self.db.next_id("u")
             u = {"user_id": uid, "email": email, "name": "관리자", "role": "admin", "status": "active",
@@ -85,9 +94,14 @@ class Accounts:
             self.db.put("email", email, {"user_id": uid})
         elif u["role"] != "admin":
             raise ValueError("ADMIN_EMAIL이 이미 고객·기사 계정으로 쓰이고 있습니다")
+        else:
+            pw_changed = not verify_password(pw, u.get("pw", ""))
         if not verify_password(pw, u.get("pw", "")):
             u["pw"] = hash_password(pw)
         self.db.put("user", u["user_id"], u)
+        if pw_changed:
+            self.revoke_user_sessions(u["user_id"])
+            self.db.audit("admin_password_rotated", u["user_id"], {})
 
     # ---- 조회 ----
     def find_by_email(self, email: str) -> dict | None:
@@ -114,13 +128,15 @@ class Accounts:
         if self.find_by_email(email):
             raise Conflict("이미 가입된 이메일입니다")
         uid = self.db.next_id("u")
+        if not self.db.put_if_absent("email", email, {"user_id": uid}):
+            raise Conflict("이미 가입된 이메일입니다")
         u = {"user_id": uid, "email": email, "name": name.strip(), "role": role,
              "status": "pending" if role == "technician" else "active",
              "created_at": _now().isoformat(timespec="seconds"), "pw": hash_password(password)}
         if role == "technician":
             u.update(phone=phone.strip(), center=center.strip(), employee_no=employee_no.strip())
-        self.db.put("email", email, {"user_id": uid})
         self.db.put("user", uid, u)
+        self.db.audit("signup", uid, {"role": role})
         return self._issue(u), public(u)
 
     def login(self, email: str, password: str) -> tuple[str, dict]:
@@ -132,11 +148,63 @@ class Accounts:
             raise Forbidden("이용이 중지된 계정입니다. 관리자에게 문의해 주세요")
         return self._issue(u), public(u)
 
+    def google_login(self, g: dict, role: str = "customer", phone: str | None = None,
+                     center: str | None = None, employee_no: str | None = None) -> tuple[str, dict, bool]:
+        """구글이 확인한 계정 g={sub,email,name}으로 로그인. 같은 구글 계정·같은 이메일이 있으면 그 계정에 연결하고,
+        없으면 새로 만든다(고객은 바로, 기사는 정보를 받아 승인 대기)."""
+        ref = self.db.get("gsub", g["sub"])
+        u = self.get(ref["user_id"]) if ref else self.find_by_email(g["email"])
+        created = u is None
+        if created:
+            if role not in ROLES:
+                raise ValueError("가입 유형은 고객 또는 기사만 됩니다")
+            tech = role == "technician"
+            if tech and not all(x and x.strip() for x in (phone, center, employee_no)):
+                raise NeedInfo("기사 가입은 서비스센터·사번·연락처가 필요해요")
+            uid = self.db.next_id("u")
+            u = {"user_id": uid, "email": g["email"], "name": g["name"] or g["email"].split("@")[0], "role": role,
+                 "status": "pending" if tech else "active", "created_at": _now().isoformat(timespec="seconds")}
+            if tech:
+                u.update(phone=phone.strip(), center=center.strip(), employee_no=employee_no.strip())
+            self.db.put("email", g["email"], {"user_id": uid})
+        elif u["role"] == "admin":
+            raise Forbidden("관리자 계정은 구글로 로그인할 수 없어요")
+        if u["status"] in ("suspended", "rejected"):
+            raise Forbidden("이용이 중지된 계정입니다. 관리자에게 문의해 주세요")
+        if u.get("google_sub") and u["google_sub"] != g["sub"]:
+            # 같은 이메일이라도 이미 다른 구글 계정이 연결돼 있으면 바꿔 끼우지 않는다
+            raise AuthError("이 이메일에는 다른 구글 계정이 연결돼 있어요")
+        if not u.get("google_sub"):
+            u["google_sub"] = g["sub"]
+            # 남이 이 이메일로 먼저 비밀번호 가입해 뒀을 수 있다: 구글로 주인이 확인되면 그 비밀번호는 끈다
+            u.pop("pw", None)
+            # 그 사람이 비밀번호로 받아 둔 로그인도 끊는다: 이 시각 전에 낸 토큰은 받지 않는다
+            u["sessions_from"] = _now().isoformat()
+            self.db.put("gsub", g["sub"], {"user_id": u["user_id"]})
+        self.db.put("user", u["user_id"], u)
+        return self._issue(u), public(u), created
+
+    def set_prefs(self, uid: str, purpose: str | None, interests: list[str]) -> dict:
+        """가입 설문 답(또는 '나중에')을 계정에 적는다. prefs가 있으면 다시 묻지 않는다. 가전 종류는 Service.set_prefs가 본다."""
+        if purpose is not None and purpose not in PURPOSES:
+            raise ValueError("알 수 없는 목적이에요")
+        picked = list(dict.fromkeys(interests))
+        u = self.get(uid)
+        u["prefs"] = {"purpose": purpose, "interests": picked}
+        self.db.put("user", uid, u)
+        return public(u)
+
     def _issue(self, u: dict) -> str:
         token = secrets.token_urlsafe(32)
-        exp = (_now() + timedelta(days=SESSION_DAYS)).isoformat()
-        self.db.put("session", _token_id(token), {"user_id": u["user_id"], "expires_at": exp})
+        now_t = _now()
+        exp = (now_t + timedelta(days=SESSION_DAYS)).isoformat()
+        self.db.purge_expired_sessions(now_t.isoformat())
+        self.db.put("session", _token_id(token), {"user_id": u["user_id"], "expires_at": exp,
+                                                   "issued_at": now_t.isoformat()}, parent=u["user_id"])
         return token
+
+    def revoke_user_sessions(self, uid: str) -> int:
+        return self.db.delete_by_parent("session", uid)
 
     def logout(self, token: str) -> None:
         self.db.delete("session", _token_id(token))
@@ -155,6 +223,9 @@ class Accounts:
         u = self.get(s["user_id"])
         if not u or u["status"] in ("suspended", "rejected"):
             return None
+        if u.get("sessions_from") and (s.get("issued_at") or "") < u["sessions_from"]:
+            self.db.delete("session", sid)  # 구글로 주인이 확인되기 전에 낸 로그인
+            return None
         return public(u)
 
     # ---- 기사 관리 (관리자) ----
@@ -170,6 +241,9 @@ class Accounts:
         u["status"] = status
         u["status_at"] = _now().isoformat(timespec="seconds")
         self.db.put("user", uid, u)
+        if status in ("suspended", "rejected"):
+            self.revoke_user_sessions(uid)
+        self.db.audit("tech_status", uid, {"status": status})
         return public(u)
 
 

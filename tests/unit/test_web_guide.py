@@ -24,17 +24,31 @@ def test_no_step_indicator_and_familiar_file_buttons():
     # '로그인 필요' 표시는 없고, 로그인 없이 저장·불러오기를 누르면 그때 안내한다
     assert "로그인 필요" not in account and "로그인 필요" not in REMODEL
     assert "저장하려면 로그인해 주세요." in account and "불러오려면 로그인해 주세요." in account
-    assert "return { save: () => manual(), open: history };" in account
+    assert "return { save, saveAs, open: history };" in account
+
+
+def test_save_overwrites_and_save_as_is_separate():
+    """지예: 저장은 기존 것에 덮어쓰고, 다른 이름으로 저장은 새로. '정말 ~' 같은 확인 문구는 빼기."""
+    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    assert 'id="saveAsBtn"' in head and "다른 이름으로 저장" in head
+    assert head.index('id="saveAsBtn"') < head.index('id="saveBtn"')
+    account = (WEB / "js" / "account.js").read_text(encoding="utf-8")
+    assert "save_id: opened.save_id" in account  # 저장 = 열어 둔 저장본에 덮어쓰기
+    assert "정말" not in account and "한 번 더 누르면" not in account
 
 
 def test_live_panels_ask_for_as_little_as_possible():
-    """지예: 채광은 주소만 넣고 어느 향인지, 와이파이는 공유기 종류 고르고 놓기만, 동선은 '어디서 출발할까요?'."""
+    """지예: 채광은 주소만 넣고 어느 향인지, 동선은 '어디서 출발할까요?'.
+    와이파이는 (2026-11-26 새 요청) 주파수 고르고 공유기를 놓으면 끊김 없는 색 + 등고선, 자세한 원인·설정은 접어 둔다."""
     sims = REMODEL.split("const runDaylight", 1)[1].split("const SIMS", 1)[0]
+    wifi = sims.split("// ---- 살아 보기: 와이파이 ----", 1)[1].split("// ---- 가구 치우기", 1)[0]
+    rest = sims.replace(wifi, "")
     for gone in ('id="north"', 'id="region"', 'id="sdate"', 'id="stime"', 'id="sheat"', "bestRouter", "가장 약한 곳",
                  "mkEnt", "mkSink", "현관 지정", "싱크 위치 지정", "작업 삼각형", "dBm"):
-        assert gone not in sims, gone
+        assert gone not in rest, gone
     assert 'id="addr"' in sims and "집이에요" in sims
-    assert sims.count("data-band=") == 2 and 'id="putRouter"' in sims and "잘 통해요" in sims
+    assert 'data-band="${k}"' in wifi and '["6", "최신"]' in wifi and 'id="putRouter"' in wifi
+    assert "viewer.setWifiHeat" in wifi and "probeWifi" in wifi and '<details class="wifi-more"' in wifi
     assert "어디서 출발할까요?" in sims and "viewer.personFollow" in REMODEL and "/marks/start" in REMODEL
     # 길이 막힌 제품에는 ✕, 누르면 뺀다
     assert 'class="flow-x"' in sims and 'method: "DELETE"' in sims.split("drawFlowX", 1)[1].split("trackFlowX", 1)[0]
@@ -53,7 +67,8 @@ def test_fit_rows_cover_every_reason_code():
 
 
 def test_no_fake_checks_and_clear_cta():
-    assert "전원" in GUIDE and "기사" in GUIDE and "INSTALL_NOTE" in REMODEL  # 전원·배관은 검사한 척하지 않고 신청할 때 기사 확인으로 안내
+    # 전원·급배수는 서버 판정(/utility-check)을 제품마다 보여 준다. "모두 설치할 수 있는 자리예요" 같은 고정 문구는 쓰지 않는다 (2026-12-03)
+    assert "/utility-check" in REMODEL and "utilityOrderHtml" in REMODEL and "모두 설치할 수 있는 자리" not in REMODEL
     assert 'id="orderBtn"' in REMODEL and "구매 및 설치 신청" in REMODEL
     assert 'id="orderSheet"' in REMODEL and "installRequestBox(irBox" in REMODEL  # 놓은 제품 그대로 방문 설치 신청으로 이어진다
     assert "./js/guide.js" in (WEB / "sw.js").read_text(encoding="utf-8")
@@ -71,7 +86,7 @@ def test_selected_product_shows_needed_space_without_size_labels():
 def test_simple_layout_from_corrected_mockup():
     """지예: 탭·토글이 많아 지저분하다 → 오른쪽 탭 없음, 3D 위·아래 조작 버튼, 살아 보기는 버튼 하나."""
     # 탭은 왼쪽 라이브러리(전체/LG 가전/가구/수납/소품/벽지·바닥) 하나뿐, 오른쪽은 탭 없음
-    assert "side-tabs" not in REMODEL and REMODEL.count('data-tab="') == 6
+    assert "side-tabs" not in REMODEL and REMODEL.count('data-tab="') == 7  # 빌트인 주방 탭이 늘었다
     assert 'id="guideBar"' not in REMODEL and 'data-view="split"' not in REMODEL
     for el in ('id="undo"', 'id="redo"', 'id="fullBtn"', 'id="actBar"', 'id="fitBadge"', 'id="liveBtn"',
                'data-tab="finish"', 'id="extraBtn"', 'id="saveBtn"', 'id="sugg"', 'id="moreFilter"', 'id="resetFilter"'):
@@ -80,7 +95,9 @@ def test_simple_layout_from_corrected_mockup():
     for path in ("/auto-align", "/auto-place", "/suggest"):
         assert path in REMODEL, path
     # 지예: 들어가는 건 굳이 표시하지 않고, 안 되는 것만 알린다 ('확인 필요'·'들어가요' 표시 없음)
-    assert 'badge rec' not in REMODEL and "확인 필요" not in REMODEL and "확인 필요" not in GUIDE
+    # 예외(지예, 2026-12-03): 도면에만 있는 벽 앞은 스캔이 못 본 곳이라 '확인 필요'로 보인다 (plan_only 줄에서만)
+    lines = [ln for ln in (REMODEL + GUIDE).splitlines() if "확인 필요" in ln and "현장 확인" not in ln]
+    assert 'badge rec' not in REMODEL and all(("onPlanWall" in ln or "planOnly" in ln or "plan_only" in ln or "도면에만" in ln) for ln in lines), lines
     assert "채광" in GUIDE and "와이파이" in GUIDE and "설치 가능합니다!" in GUIDE
 
 
@@ -132,7 +149,7 @@ def test_three_areas_layout_and_feedback():
 def test_space_library_tabs_decor_and_wall_edit():
     """왼쪽 라이브러리: 전체/LG 가전/가구/수납/소품 + 벽 추가·제거·파티션, 가구는 정보 없이 모양만, 신청은 LG만."""
     js = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
-    for tab in ('data-tab="all"', 'data-tab="lg"', 'data-tab="furniture"', 'data-tab="storage"', 'data-tab="decor"'):
+    for tab in ('data-tab="all"', 'data-tab="lg"', 'data-tab="furniture"', 'data-tab="storage"', 'data-tab="kitchen"', 'data-tab="decor"'):
         assert tab in js
     assert "/api/decor" in js and "벽체 & 구조 변경" in js and 'id="wallRm"' in js
     assert "/walls/${wid}/hidden" in js and "setWallPick" in js
@@ -157,7 +174,7 @@ def test_toolbar_switches_and_one_button_toggles():
     assert "가구 모두 지우기" not in REMODEL and "처음과 비교" not in REMODEL
     assert "#liveBtn, #liveBar, .studio #extraBtn { display: none !important; }" in css
     # 손에 든 물건은 마우스를 따라오고 누르면 놓인다 (가구·가전·가벽·공유기 모두)
-    assert "const follow = (p) =>" in REMODEL and "arm(b.dataset.decor)" in REMODEL and "viewer.routerFollow(p)" in REMODEL
+    assert "follow = (p) =>" in REMODEL and "arm(b.dataset.decor)" in REMODEL and "viewer.routerFollow(p)" in REMODEL
 
 
 def test_combo_panel_and_haeuni_use_server_combos():
@@ -184,7 +201,7 @@ def test_action_bar_drops_its_follow_position_when_holding_something():
 def test_haeuni_takes_a_photo_and_sends_it_small():
     js = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
     assert 'id="botPhoto"' in js and "PHOTO_MAX = 1024" in js and 'toDataURL("image/jpeg"' in js
-    assert "{ prompt, image }" in js and 'd.type === "message"' in js
+    assert "(image ? { image } : {})" in js and 'd.type === "message"' in js
 
 
 def test_photoreal_button_sends_view_and_product_mask():
@@ -206,11 +223,12 @@ def test_haeuni_shows_life_picks_with_guide_link_and_combo_follow_up():
 
 
 def test_left_filter_order_and_wide_3d():
-    """지예: 왼쪽 필터를 카테고리 → 설치 방식 → 품목 → 가격 범위 → 상세 필터 순서로, 3D는 넓게."""
+    """지예: 왼쪽은 카테고리 → 대분류(주방·세탁…) → 품목 → 필터(설치 방식 → 가격 범위 → 상세). 놓을 공간(용도) 질문은 뺐다(2026-12-02) 순서로, 3D는 넓게."""
     css = (WEB / "studio.css").read_text(encoding="utf-8")
-    order = ['id="libTabs"', 'id="installSeg"', 'id="cats"', 'id="budget"', 'id="moreFilter"', 'id="resetFilter"', 'id="applyFilter"', 'id="applied"', 'id="lib"']
+    order = ['id="libTabs"', 'id="grpPick"', 'id="cats"', 'id="filterBox"', 'id="installSeg"', 'id="budget"', 'id="moreFilter"', 'id="resetFilter"', 'id="applyFilter"', 'id="applied"', 'id="lib"']
     at = [REMODEL.index(x) for x in order]
     assert at == sorted(at), order
+    assert 'id="ask"' not in REMODEL  # 대분류와 겹치는 '놓을 공간' 질문은 없다
     # 가격은 최소·최대 금액을 보고 직접 넣을 수 있다. 눈금은 실제 가격에서 나온다
     assert 'id="pLoIn"' in REMODEL and 'id="pHiIn"' in REMODEL and "priceScale(ps)" in REMODEL
     # 적용된 조건은 칩으로 보이고 하나씩 뺄 수 있다
@@ -232,7 +250,8 @@ def test_furniture_x_and_hold_to_compare():
     """지예: 가구마다 ✕가 떠 있으면 징그럽다 → 마우스를 올린 가구·창문에만 ✕. 처음 모습은 누르고 있는 동안만 보인다."""
     assert 'id="furnX"' in REMODEL and 'id="furnAll"' in REMODEL
     assert "wantHoverHit: () => furnPick" in REMODEL and 'class="flow-x soft"' in REMODEL
-    assert "furnShown = HOVERS ? (furnHot ? [furnHot] : []) : all" in REMODEL  # 터치 화면만 전부 띄운다
+    assert "furnShown = HOVERS ? (furnHot ? [all.find((x) => x.id === furnHot.id)] : []) : all" in REMODEL  # 터치 화면만 전부 띄운다
+    assert "project.scene_state.placements.filter(clearablePl)" in REMODEL  # 놓은 가구에도 ✕ (스캔 가구·창문만이 아니라)
     assert "/openings/" in REMODEL  # 창문도 같은 ✕로 없앤다
     assert "beforeBtn.onpointerdown" in REMODEL and '"pointerup"' in REMODEL
 
@@ -253,8 +272,10 @@ def test_live_modes_stack_and_time_bar():
     """지예: 채광·와이파이·동선을 같이 켜고 싶다. 하루 재생 대신 향 아래에 시간 바."""
     assert "const sims = new Set()" in REMODEL and 'class="sim-sec"' not in REMODEL.split("const showSim")[0]
     assert 'id="sunTime"' in REMODEL and "하루 재생" not in REMODEL and 'id="splay"' not in REMODEL
-    # 고른 제품만 끌어서 옮긴다 (실수로 밀리지 않게)
-    assert "id === selPl" in REMODEL
+    # 고르지 않아도 누른 채 끌면 잡힌다. 조금만 움직인 건 누르기로 본다 (실수로 밀리지 않게)
+    viewer = (WEB / "js" / "viewer.js").read_text(encoding="utf-8")
+    assert "canGrab" in REMODEL and "onGrab" in REMODEL and "GRAB_PX" in viewer
+    assert "누른 채 끌기" in REMODEL
 
 
 def test_walk_tour_bar():
@@ -271,8 +292,22 @@ def test_walk_tour_bar():
 def test_walk_plan_is_calm():
     """지예: 걸어 보기 도면이 알록달록하면 안 된다. 문·창·제품 테두리는 베이지 계열, 빨강은 선 곳에만."""
     css = (WEB / "studio.css").read_text(encoding="utf-8")
-    for sel in (".door", ".window", ".zone", ".placed:not(.v-no_fit) rect"):
+    for sel in (".zone", ".placed:not(.v-no_fit) rect"):
         assert f".studio.walking .minimap .plan {sel}" in css, sel
+    # 문·창은 어느 도면에서나 색 없이: 벽을 비운 자리 + 유리 선, 문 열리는 호
+    base = (WEB / "style.css").read_text(encoding="utf-8")
+    assert ".plan .door, .plan .window { stroke: #fdfbf8" in base
+    assert "#c99a6b" not in base and "#86bde3" not in base
+
+
+def test_plan_draws_furniture_as_symbols():
+    """지예: 네모만 있는 도면은 성의 없어 보인다. 가구는 평면도 기호로, 들를 곳 점은 빨간 테두리 없이."""
+    plan = (WEB / "js" / "plan.js").read_text(encoding="utf-8")
+    assert "furnitureSymbol(" in plan and 'class="swing"' in plan and 'class="floor"' in plan
+    css = (WEB / "studio.css").read_text(encoding="utf-8")
+    dot = css.split(".plan .stop-dot {")[1].split("}")[0]
+    assert "#a50034" not in dot
+    assert "radialGradient" in REMODEL and "viewFan" in REMODEL
 
 
 def test_minimap_buttons_match_the_other_buttons():
@@ -280,3 +315,31 @@ def test_minimap_buttons_match_the_other_buttons():
     css = (WEB / "studio.css").read_text(encoding="utf-8")
     rule = css.split("\n.minimap :is(.mini-grow, .pip-swap) {")[1].split("}")[0]
     assert "rgba(255, 255, 255" in rule and "var(--ink" in rule
+
+
+def test_scene_reloads_when_a_window_is_removed_or_furniture_recoloured():
+    """창을 없애거나 스캔 가구 색을 바꾸면 3D를 다시 읽어야 화면에 바로 보인다."""
+    key = REMODEL.split("const sceneKey = ")[1].split("\n")[0]
+    assert "hidden_openings" in key and "object_colors" in key
+
+
+def test_furniture_colour_is_picked_from_the_3d_menu():
+    assert 'actBtn("actColor", "color", "색")' in REMODEL and 'class="cl-dot' in REMODEL
+
+
+def test_installed_lg_appliances_change_colour_only_to_real_colours():
+    """지예: 가전도 설치한 뒤 색을 바꿀 수 있게. 단, 그 모델에 실제로 있는 색(같은 모델군)으로만 바꾼다."""
+    fn = REMODEL.split("const lgColours = ")[1].split("const colourBar")[0]
+    assert "familyOf(x.sku)" in fn and "v.color" in fn and "sellable(v)" in fn
+    bar = REMODEL.split("const colourBar = ")[1].split("// 빈틈에 맞추기")[0]
+    assert 'JSON.stringify({ sku: to.sku })' in bar
+
+
+def test_haeuni_shows_numbered_layouts_with_a_picture_and_speaks_first():
+    js = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
+    combos = (WEB / "js" / "combos.js").read_text(encoding="utf-8")
+    viewer = (WEB / "js" / "viewer.js").read_text(encoding="utf-8")
+    assert "previewShot(" in viewer and "viewer.previewShot(" in js      # 놓아 본 모습을 3D에서 찍는다
+    assert "combo-no" in combos and "번으로 꾸미기" in combos               # 1·2·3번
+    assert "/addons" in js and 'id="botHint"' in js                       # 꾸민 뒤 먼저 권한다
+    assert "./js/hauni.js" in (WEB / "sw.js").read_text(encoding="utf-8")

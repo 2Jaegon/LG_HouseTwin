@@ -1,0 +1,14 @@
+{
+ "sku": "FX25EAR.AKOR2",
+ "package_id": "HouseTwin-LG-laundry-web-20261203",
+ "geometry_group": "LW-FX25",
+ "hinges": {
+  "DoorHinge": {
+   "min_deg": 0,
+   "max_deg": 115
+  }
+ },
+ "axis": "-Y",
+ "direction": "left_hinge_front_view",
+ "evidence": "전달본 laundry_motion: 해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님. 설치 판정에 쓰지 않는다"
+}

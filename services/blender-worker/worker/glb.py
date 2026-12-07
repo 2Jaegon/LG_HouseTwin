@@ -12,6 +12,9 @@ from pathlib import Path
 from typing import Iterable
 
 from core.models import Room
+from core.store import atomic_write_bytes
+
+from .outline import floor_outline
 
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
@@ -41,14 +44,41 @@ def _quat_y(yaw: float) -> list[float]:
     return [0.0, math.sin(-yaw / 2), 0.0, math.cos(-yaw / 2)]
 
 
+SCAN_FLOOR_SHARE = 0.8  # 스캔 바닥 넓이가 벽 모양 바닥의 이만큼은 돼야 스캔 바닥을 쓴다 (방 하나만 잡힌 바닥으로 집이 비지 않게)
+
+
+def _area(r) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, list(r[1:]) + [r[0]]))) / 2
+
+
+def _square_box(r) -> bool:
+    """축에 맞춘 네모: 바닥 상자 그대로 깔아도 되는 모양 (모서리 넷. 기둥 자리처럼 작게 들어간 곳이 있으면 아니다)"""
+    return len(r) == 4 and all(abs(a[0] - b[0]) < 1e-3 or abs(a[1] - b[1]) < 1e-3 for a, b in zip(r, list(r[1:]) + [r[0]]))
+
+
+def floor_rings(room: Room) -> list[list[tuple[float, float]]]:
+    """바닥이 따라갈 모양들. 스캔 바닥이 있으면 그것이 정답이다 (벽 가운데 선을 이으면 벽 끝이 어긋난 곳에서
+    모서리가 비틀어진다). 방마다 바닥이 따로면 모두. 다만 스캔 바닥이 벽이 닫는 집보다 훨씬 작으면 벽 모양을 쓴다."""
+    scan = [[tuple(p) for p in r] for r in (room.floors or ([room.floor] if room.floor else [])) if len(r) >= 3]
+    walls = floor_outline(room.walls)
+    if scan and (walls is None or sum(_area(r) for r in scan) >= SCAN_FLOOR_SHARE * _area(walls)):
+        return scan
+    return [walls] if walls else []
+
+
 def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
     state = state or {}
     colors = {**DEFAULT_COLORS, **(state.get("materials") or {})}
     boxes: list[dict] = []
-    xs = [p[0] for w in room.walls for p in (w.start, w.end)] or [0]
-    zs = [p[1] for w in room.walls for p in (w.start, w.end)] or [0]
+    rings = floor_rings(room)
+    pts = [p for r in rings for p in r] or [p for w in room.walls for p in (w.start, w.end)] or [(0, 0)]
+    xs, zs = [p[0] for p in pts], [p[1] for p in pts]
     boxes.append({"name": "floor", "kind": "floor", "center": [(min(xs) + max(xs)) / 2, -0.01, (min(zs) + max(zs)) / 2],
                   "size": [max(xs) - min(xs), 0.02, max(zs) - min(zs)], "yaw": 0.0, "color": colors["floor"]})
+    if rings and not (len(rings) == 1 and _square_box(rings[0])):  # 상자는 그대로 두고 바닥이 따라갈 선을 같이 준다
+        boxes[0]["outline"] = [[round(x, 3), round(z, 3)] for x, z in rings[0]]
+        if len(rings) > 1:
+            boxes[0]["outlines"] = [[[round(x, 3), round(z, 3)] for x, z in r] for r in rings]
     for w in room.walls:
         dx, dz = w.end[0] - w.start[0], w.end[1] - w.start[1]
         L = math.hypot(dx, dz)
@@ -67,7 +97,8 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
         cx, cz = w.start[0] + dx / L * u, w.start[1] + dz / L * u
         boxes.append({"name": o.opening_id, "kind": o.type, "center": [cx, o.sill_m + o.height_m / 2, cz],
                       "size": [o.width_m, o.height_m, (w.thickness_m or 0.1) + 0.02], "yaw": math.atan2(dz, dx),
-                      "color": colors.get(o.type, colors["opening"])})
+                      "color": colors.get(o.type, colors["opening"]),
+                      **({"extras": {"hinge": o.hinge, "swing": o.swing}} if o.hinge and o.swing else {})})
     for ob in room.objects:
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
@@ -78,7 +109,37 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "center": [pl["center_xz"][0], (pl.get("base_m") or 0.0) + h_ / 2, pl["center_xz"][1]], "size": [w_, h_, d_],
                       # placement yaw는 벽 안쪽 법선 방향 → 제품 정면 축과 맞추기 위해 90° 보정
                       "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"]})
+        boxes.extend(cover_boxes(pl))
     return boxes
+
+
+STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
+
+
+def cover_boxes(pl: dict) -> list[dict]:
+    """장 칸에 끼운 빌트인 위로 이어지는 상판(키큰장 줄이면 가림판)과, 제품 뒤가 비는 깊은 장의 뒤 막음판.
+    웹 3D(viewer.js coverParts)와 같은 모양. 웹은 직접 그리므로 kind는 product (화면에서 숨긴다)."""
+    c = pl.get("slot")
+    if not c:
+        return []
+    w, h, d = pl["size_m"]
+    yaw = pl["yaw_rad"]
+    ux, uz, fx, fz = math.cos(yaw - math.pi / 2), math.sin(yaw - math.pi / 2), math.cos(yaw), math.sin(yaw)
+    wide, tall, lx = w + c["left_m"] + c["right_m"], c["top_m"] - h, (c["right_m"] - c["left_m"]) / 2
+    base = pl.get("base_m") or 0.0
+
+    def at(lz: float, y: float) -> list[float]:
+        return [pl["center_xz"][0] + ux * lx + fx * lz, base + y, pl["center_xz"][1] + uz * lx + fz * lz]
+
+    body = c.get("hex") or CABINET_HEX
+    out = [{"name": f"cover:{pl['sku']}", "kind": "product", "part": "top", "center": at(c["off_m"], h + tall / 2),
+            "size": [wide, tall, c["depth_m"]], "yaw": yaw - math.pi / 2, "color": body if c["look"] == "tallcab" else STONE_HEX}]
+    back = c["off_m"] - c["depth_m"] / 2 + (c.get("back_m") or 0.0)
+    gap = -d / 2 - back
+    if gap > 0.03:
+        out.append({"name": f"cover:{pl['sku']}:back", "kind": "product", "part": "body", "center": at(back + gap / 2, h / 2),
+                    "size": [wide, h, gap], "yaw": yaw - math.pi / 2, "color": body})
+    return out
 
 
 def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
@@ -108,7 +169,8 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
                                                           "material": mat_index[key]}]})
         nodes.append({"name": b["name"], "mesh": len(meshes) - 1, "translation": [float(c) for c in b["center"]],
                       "rotation": _quat_y(b["yaw"]), "scale": [max(float(s), 1e-4) for s in b["size"]],
-                      "extras": {"kind": b["kind"], **({"category": b["category"]} if b.get("category") else {})}})
+                      "extras": {"kind": b["kind"], **({"category": b["category"]} if b.get("category") else {}),
+                                 **{k: b[k] for k in ("outline", "outlines") if b.get(k)}, **b.get("extras", {})}})
     gltf = {
         "asset": {"version": "2.0", "generator": "lg-ax-builtin glb fallback"},
         "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
@@ -130,12 +192,14 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
     bn = bin_ + b"\0" * (-len(bin_) % 4)
     total = 12 + 8 + len(js) + 8 + len(bn)
     out = Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with open(out, "wb") as f:
-        f.write(struct.pack("<4sII", b"glTF", 2, total))
-        f.write(struct.pack("<I4s", len(js), b"JSON") + js)
-        f.write(struct.pack("<I4s", len(bn), b"BIN\0") + bn)
-    return out
+    payload = (
+        struct.pack("<4sII", b"glTF", 2, total)
+        + struct.pack("<I4s", len(js), b"JSON")
+        + js
+        + struct.pack("<I4s", len(bn), b"BIN\0")
+        + bn
+    )
+    return atomic_write_bytes(out, payload)
 
 
 def room_to_glb(room: Room, out: str | Path, state: dict | None = None) -> Path:

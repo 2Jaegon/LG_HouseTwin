@@ -204,3 +204,32 @@ def test_doorless_product_has_no_front_check():
 def test_fit_and_max_is_judged_like_built_in():
     r = check_fit(make_room(), KITCHEN, freestanding(door=None, category="refrigerator", install="built_in_look"), CFG)
     assert "front" not in r.dims
+
+
+def test_floorplan_length_is_used_but_keeps_the_scan_margin():
+    # 도면 치수는 줄자로 잰 값이 아니다: 길이는 도면 값을 쓰되 여유는 스캔과 같은 30 mm를 둔다
+    m = MeasuredDims(length_m=0.925, by="floorplan")  # 제품 900 + 옆 5×2 = 910 → 15 mm 남는다
+    r = check_fit(make_room(measured=m), KITCHEN, product(), CFG)
+    assert r.dims["width"].source == "scanned" and r.dims["width"].available_mm == 925
+    assert r.dims["width"].verdict == Verdict.CONDITIONAL
+    tape = MeasuredDims(length_m=0.925, by="technician")
+    assert check_fit(make_room(measured=tape), KITCHEN, product(), CFG).dims["width"].verdict == Verdict.FIT
+
+
+def test_length_estimated_from_a_reference_wall_keeps_the_scan_margin():
+    # 다른 벽을 재서 바로잡은 길이는 이 벽을 직접 잰 값이 아니다: 길이는 쓰되 여유는 스캔과 같다
+    m = MeasuredDims(length_m=0.925, by="reference")
+    r = check_fit(make_room(measured=m), KITCHEN, product(), CFG)
+    assert r.dims["width"].source == "scanned" and r.dims["width"].available_mm == 925
+    assert r.dims["width"].verdict == Verdict.CONDITIONAL
+
+
+def test_plan_only_wall_needs_checking():
+    # 도면으로 만든 벽 가운데 스캔이 못 본 곳은 들어가도 '확인 필요' (지예, 2026-12-03)
+    r0 = make_room()
+    r0.walls[0] = r0.walls[0].model_copy(update={"seen_m": (0.0, 0.0)})
+    r = check_fit(r0, KITCHEN, product(), CFG)
+    assert r.verdict == Verdict.CONDITIONAL and "plan_only" in r.notes
+    r0.walls[0] = r0.walls[0].model_copy(update={"seen_m": (0.0, 4.0)})
+    r = check_fit(r0, KITCHEN, product(), CFG)
+    assert r.verdict == Verdict.FIT and "plan_only" not in r.notes
