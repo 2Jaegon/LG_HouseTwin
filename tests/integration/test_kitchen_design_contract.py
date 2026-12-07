@@ -109,4 +109,58 @@ def test_preview_and_apply_reject_stale_selected_zone_without_saving(kitchen):
 def test_run_spec_preserves_explicit_unknown_ceiling():
     body = main.RunIn(wall_id="w1", kitchen={"ceiling_mm": None})
     assert "ceiling_mm" in main._run_spec(body)["kitchen"]
+
+
+def test_open_region_generates_all_island_functions_with_exact_appliances(kitchen):
+    c,service,pid=kitchen
+    room=service.get_room(pid)
+    # 넓은 바닥이지만 실제 벽은 뒤 한 면뿐이다. 열린 경계를 벽으로 만들 수 없다.
+    room=room.model_copy(update={"walls":[room.walls[0]]})
+    service._save_room(pid,room)
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    selected=[FRIDGE,DW,COOK]
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=selected)
+    islands=[x for x in result["candidates"] if x["layout"]=="island"]
+    assert {x["spec"]["island_function"] for x in islands}=={"storage","sink","cooktop","mixed"}
+    assert all({w["wall_id"] for w in x["walls"]}=={"w1"} for x in islands)
+    for candidate in islands:
+        out=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+        assert out["ok"],out
+        products=[p for p in out["scene_state"]["placements"] if p.get("sku") in selected]
+        assert Counter(p["sku"] for p in products)==Counter(selected)
+        moved=candidate["spec"]["island_function"]
+        dw=next(p for p in products if p["sku"]==DW)
+        cook=next(p for p in products if p["sku"]==COOK)
+        assert bool(dw.get("island"))==(moved in {"sink","mixed"})
+        assert bool(cook.get("island"))==(moved in {"cooktop","mixed"})
+        assert all(p["size_m"]==[getattr(service.catalog.get(p["sku"]).product_dims_mm,k)/1000 for k in "whd"] for p in products)
+        assert candidate["assessment"]["installation"]["status"]=="check"
+
+
+def test_impossible_hood_excludes_cooking_islands_but_reviews_wall_alternative(kitchen):
+    c,_service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    r=c.patch(f"/api/projects/{pid}/assembly/context",json={"site_checks":{"hood_support":{"state":"bad","origin":"measured"}}})
+    assert r.status_code==200,r.text
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK])
+    assert not any(x["spec"].get("island_function") in {"cooktop","mixed"} for x in result["candidates"])
+    rejected=[x for x in result["rejected"] if x["spec"].get("island_function") in {"cooktop","mixed"}]
+    assert rejected and all(x["assessment"]["installation"]["status"]=="blocked" for x in rejected)
+    assert any(x["spec"].get("island_function") in {None,"storage","sink"} for x in result["candidates"])
+
+
+def test_preview_matches_applied_geometry_and_rechecks_installation(kitchen):
+    c,service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],island_functions=["sink"])
+    candidate=next(x for x in result["candidates"] if x["spec"].get("island_function")=="sink")
+    body={"spec":candidate["spec"],"apps":candidate["apps"]}
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json=body).json()
+    assert preview["ok"],preview
+    def geometry(state):
+        return sorted((p["sku"],tuple(p["center_xz"]),tuple(p["size_m"]),p.get("base_m"),p.get("yaw_rad")) for p in state["placements"])
+    saved=c.post(f"/api/projects/{pid}/assembly/candidates/apply",json=body).json()
+    assert saved["assembly_result"]["ok"],saved
+    assert geometry(preview["scene_state"])==geometry(service.get_project(pid)["scene_state"])
+    assert service.get_project(pid)["scene_state"]["kitchen_assembly"]["zone_id"]==zid
     assert main._run_spec(body)["kitchen"]["ceiling_mm"] is None
