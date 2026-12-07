@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "sku": "RD20VNR",
+  "full_sales_code": "RD20VNR.AKOR",
+  "name": "LG 트롬 오브제컬렉션 건조기",
+  "category": "dryer",
+  "outer_dimensions_mm": {
+    "width": 700,
+    "height": 990,
+    "depth": 824
+  },
+  "release_month": "2026-10",
+  "official_rank": 4,
+  "commerce": {
+    "sku": "RD20VNR",
+    "full_sales_code": "RD20VNR.AKOR",
+    "source": {
+      "url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/product.html",
+      "sha256": "7bafe8950b513c7874659db8e9fadfbb064b4cd08c77aa2db44a28066079aba0",
+      "checked_at": "2026-12-07"
+    },
+    "release_month": "2026-10",
+    "official_rank": 4,
+    "rank_scope": "dryer-ranking / 2026-12-07; official ranking, not actual sales",
+    "sale_status": {
+      "code": "ACTIVE",
+      "name": "판매중",
+      "statusMessage": ""
+    },
+    "button_evidence": {
+      "areaVisibility": {
+        "floatingTabBarVisible": true,
+        "actionSheetVisible": true,
+        "statusMessage": "$undefined"
+      },
+      "areaConditions": {
+        "mixProductFlag": "N",
+        "rentalOnlyFlag": "N",
+        "displaySmartHomeBuybtn": "Y",
+        "kioskMode": false
+      },
+      "obsBtnRule": "enable",
+      "buttonDisplayType": "PURCHASE",
+      "restockDispFlag": "Y",
+      "consultReserveFlag": "N",
+      "consultReserveUrl": "$undefined",
+      "subsConsultReserveFlag": "N",
+      "subsConsultReserveUrl": "$undefined",
+      "subsInstantConsultFlag": "N",
+      "subsInstantConsultOpenType": "A",
+      "wishListFlag": "Y",
+      "priceBuyDisplayYn": "Y",
+      "compareDisplayYn": "Y",
+      "cartDisplayYn": "Y",
+      "installType": "A",
+      "deliveryType": "H",
+      "directPurchaseYn": "Y",
+      "storeFinderUrl": "/bestshop/store-finder",
+      "termsAgreementRequiredYn": "N",
+      "storeConsultation": {
+        "pcUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908834",
+        "mobileUrl": "https://bestshop.lge.co.kr/counsel/reserve?counselEventNo=MC11846006&inflow=lgePDP&modelId=MD10908834",
+        "newWindow": false
+      },
+      "storeVisitReserveYn": "Y"
+    },
+    "new_purchase_eligible": true,
+    "model_ready": true,
+    "purchase_catalog_visible": true,
+    "review_only": false
+  },
+  "finish": {
+    "name": "모던 스테인리스",
+    "hex_approx": "#686b65",
+    "cabinet_hex_approx": "#131718",
+    "front_metallic_estimate": 0.45,
+    "measured_color": false,
+    "calibration_note": "Exact-SKU official front, three-quarter and open photos; photo-estimated PBR, not measured paint."
+  },
+  "geometry_group": "LD-RD20ENER-824",
+  "asset": {
+    "file": "lg-laundry/RD20VNR-interactive.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "floor_center"
+  },
+  "motion": {
+    "door_node": "DoorHinge",
+    "direction": "left_hinge_front_view",
+    "direction_evidence": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/04.jpg",
+    "official_pivot_mm": null,
+    "official_max_angle_deg": null,
+    "official_handle_projection_mm": null,
+    "official_open_depth": {
+      "value": 1380,
+      "unit": "mm",
+      "datum": "공식 규격도 깊이 기준선: 제품 후면 측 기준선부터 열린 문 최전단. 직렬 장착 기준면은 미공개",
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/product.html",
+        "sha256": "7bafe8950b513c7874659db8e9fadfbb064b4cd08c77aa2db44a28066079aba0",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "스펙 / 크기 & 무게 / 도어 열림 시 크기",
+      "applies_to": "standalone"
+    },
+    "swept_envelope_official": null,
+    "preview": {
+      "pivot_m": [
+        -0.282,
+        0.55,
+        0.382
+      ],
+      "angle_deg": 120,
+      "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+      "physical_collision_eligible": false,
+      "rim_radius_m": 0.3
+    }
+  },
+  "installation": {
+    "manual": {
+      "sku": "RD20VNR",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+      "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+      "checked_at": "2026-12-07",
+      "exact_support_link_verified": true,
+      "support_source": {
+        "sku": "RD20VNR",
+        "url": "https://www.lge.co.kr/support/product-RD20VNR",
+        "resolved_url": "https://www.lge.co.kr/support/product-RD20VNR",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/support-current.html",
+        "sha256": "d811263ce16e2520be04e354d6fc6686ba27379afdd2ef265e1bed941169746b",
+        "checked_at": "2026-12-07",
+        "download_snippets": [
+          "https://gscs-b2c.lge.com/downloadFile?fileId=sBZMEvn7SqcwqsgDbu94g",
+          "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ"
+        ]
+      },
+      "model_specific_conditions_reviewed": true,
+      "model": "RD20VNR",
+      "page": 38,
+      "unit": "mm",
+      "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+      "exact_support_current_link_verified": true,
+      "pdf_page": 38
+    },
+    "profiles": {
+      "standalone": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20VNR",
+          "pdf_page": 38,
+          "printed_page": 38,
+          "page": 38,
+          "locator": "설치하기 / PDF p.38",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "stacked": {
+        "wall_clearance_mm": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        },
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20VNR",
+          "pdf_page": 38,
+          "printed_page": 38,
+          "page": 38,
+          "locator": "설치하기 / PDF p.38",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "required_unverified": [
+      "model_specific_clearances",
+      "actual_door_path",
+      "delivery_route",
+      "site_power_water_drain",
+      "floor_level",
+      "kit_mounting_geometry",
+      "drain_mode_and_hose_conditions"
+    ],
+    "power": {
+      "voltage": 220,
+      "frequency_hz": 60,
+      "source": {
+        "url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+        "resolved_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/product.html",
+        "sha256": "7bafe8950b513c7874659db8e9fadfbb064b4cd08c77aa2db44a28066079aba0",
+        "checked_at": "2026-12-07"
+      },
+      "locator": "고지정보 / 정격전압"
+    },
+    "electrical": {
+      "voltage_v": 220,
+      "grounded": true,
+      "dedicated_outlet": true,
+      "dedicated_circuit_required": null,
+      "circuit_shared_load_approval": null,
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "checked_at": "2026-12-07",
+        "model": "RD20VNR",
+        "pdf_page": 39,
+        "printed_page": 39,
+        "page": 39,
+        "locator": "설치하기 / PDF p.39",
+        "datum": "실제 전용 콘센트·접지 내부 배선",
+        "unit": "V",
+        "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    },
+    "dryer_drain_modes_verified": {
+      "standalone": [
+        "tank",
+        "external_hose"
+      ],
+      "parallel": [
+        "tank",
+        "external_hose"
+      ],
+      "stacked": [
+        "external_hose"
+      ],
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+        "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+        "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+        "checked_at": "2026-12-07",
+        "model": "RD20VNR",
+        "pdf_page": 40,
+        "printed_page": 40,
+        "page": 40,
+        "locator": "설치하기 / PDF p.40",
+        "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+        "unit": null,
+        "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+        "mapping": "exact SKU support page current manual link",
+        "installation_modes": [
+          "standalone",
+          "parallel",
+          "stacked"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+      "resolved_url": "https://www.lge.co.kr/product/dryers/rd20vnr?modelId=MD10908834&pdpType=PURCHASE",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/product.html",
+      "sha256": "7bafe8950b513c7874659db8e9fadfbb064b4cd08c77aa2db44a28066079aba0",
+      "checked_at": "2026-12-07"
+    },
+    "support": {
+      "sku": "RD20VNR",
+      "url": "https://www.lge.co.kr/support/product-RD20VNR",
+      "resolved_url": "https://www.lge.co.kr/support/product-RD20VNR",
+      "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/support-current.html",
+      "sha256": "d811263ce16e2520be04e354d6fc6686ba27379afdd2ef265e1bed941169746b",
+      "checked_at": "2026-12-07",
+      "download_snippets": [
+        "https://gscs-b2c.lge.com/downloadFile?fileId=sBZMEvn7SqcwqsgDbu94g",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ"
+      ]
+    }
+  },
+  "qa": {
+    "appearance_closed_score": 90.0,
+    "appearance_open_score": 90.0,
+    "appearance_revision": "r6",
+    "release_gate": "appearance_and_editor_pass_installation_pending",
+    "editor_verified": true,
+    "physical_installation_approved": false,
+    "appearance_review": "docs/laundry/expansion-60/batch-01/visual-review.json"
+  },
+  "geometry_reuse": {
+    "approved": true,
+    "candidate_source_group": "LD-RD20ENER-824",
+    "scope": "Photo-reviewed display geometry only. No exact kit, plumbing-port or mechanical coordinate equivalence is asserted.",
+    "comparison": "docs/laundry/expansion-60/batch-01/geometry-comparison.json"
+  },
+  "outer_dimension_datum_note": "공식 명목 W/H/D. 깊이의 개별 돌출부 포함 관계는 도면만으로 완전히 확정하지 않음. 제조 공차 미공개."
+}

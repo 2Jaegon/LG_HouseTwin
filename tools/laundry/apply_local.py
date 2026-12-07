@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];M=R/'models/lg/laundry'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
 def dump(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n','utf8')
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--web-root',required=True,type=Path);ap.add_argument('--rollback',action='store_true');a=ap.parse_args();web=a.web_root.resolve();key=hashlib.sha256(str(web).encode()).hexdigest()[:12];recpath=R/'docs/laundry/applications'/(key+'.json');backup=R/'tmp/laundry-backup'/key
+    ap=argparse.ArgumentParser();ap.add_argument('--web-root',required=True,type=Path);ap.add_argument('--rollback',action='store_true');ap.add_argument('--include-review-assets',action='store_true');a=ap.parse_args();web=a.web_root.resolve();key=hashlib.sha256(str(web).encode()).hexdigest()[:12];recpath=R/'docs/laundry/applications'/(key+'.json');backup=R/'tmp/laundry-backup'/key
     if a.rollback:
         rec=json.loads(recpath.read_text('utf8'));conflicts=[]
         for row in rec['files']:
@@ -23,6 +23,11 @@ def main():
     if previous and not previous.get('rolled_back'):
         for row in previous['files']:
             if digest(web/row['path'])!=row['after']:raise RuntimeError('외부 변경 충돌: '+row['path'])
+    registry_path=M/'shared/asset-registry-r6.json'
+    registry=json.loads(registry_path.read_text('utf8')) if registry_path.exists() else {'legacy_skus':['FX25GAR','RD20ENER','FX25EAR','FG24EN','RG20GN'],'release_approved':[],'review_skus':[]}
+    if a.include_review_assets and not web.is_relative_to(R/'tmp'):
+        raise RuntimeError('Review assets are restricted to this laundry worktree tmp editor copy.')
+    skus=list(dict.fromkeys(registry['legacy_skus']+registry['release_approved']+(registry['review_skus'] if a.include_review_assets else [])))
     planned={};rows={x['path']:x for x in previous['files']} if previous and not previous.get('rolled_back') else {}
     def write(path,body):planned[path]=body.encode('utf8') if isinstance(body,str) else body
     def patch(path,old,new):
@@ -30,7 +35,11 @@ def main():
         if new in content:return
         if content.count(old)!=1:raise RuntimeError('Integration anchor changed: '+path+' / '+old[:70])
         write(path,content.replace(old,new,1))
-    write('dist/js/laundry-controls.js',(R/'tools/laundry/laundry-controls.js').read_bytes());write('tools/laundry_service.py',(R/'tools/laundry/laundry_service.py').read_bytes());write('tools/laundry_installation.py',(R/'tools/laundry/installation.py').read_bytes())
+    controls=(R/'tools/laundry/laundry-controls.js').read_text('utf8')
+    import re
+    controls,n=re.subn(r'export const LAUNDRY_SKUS=new Set\(\[[^\]]*\]\);','export const LAUNDRY_SKUS=new Set('+json.dumps(skus)+');',controls,count=1)
+    if n!=1:raise RuntimeError('Laundry SKU registry integration anchor changed')
+    write('dist/js/laundry-controls.js',controls);write('tools/laundry_service.py',(R/'tools/laundry/laundry_service.py').read_bytes());write('tools/laundry_installation.py',(R/'tools/laundry/installation.py').read_bytes())
     write('dist/js/laundry-commerce.js',(R/'tools/laundry/laundry-commerce.js').read_bytes());write('tools/laundry_commerce.py',(R/'tools/laundry/commerce.py').read_bytes())
     write('tools/laundry_field_installation.py',(R/'tools/laundry/field_installation.py').read_bytes())
     write('dist/js/laundry-field-survey.js',(R/'tools/laundry/laundry-field-survey.js').read_bytes())
@@ -92,9 +101,17 @@ def laundry_update(pid:str,plid:str,body:LaundryUpdate,s:LocalService=S):return 
     write(p,s)
     patch('dist/js/core.js','washer: "세탁기",','washer: "세탁기", dryer:"건조기",')
     indexpath=web/'dist/models/products/index.json';index=json.loads(indexpath.read_text('utf8'));before=previous['index_before'] if previous and not previous.get('rolled_back') else {};delta={}
-    for sku in ['FX25GAR','RD20ENER','FX25EAR','FG24EN','RG20GN']:
-        if not (M/sku/'web'/f'{sku}-interactive.glb').exists():continue
+    for sku in skus:
+        if not (M/sku/'web'/f'{sku}-interactive.glb').exists():
+            if sku in registry['release_approved']:raise RuntimeError('Released model asset missing: '+sku)
+            continue
+        if sku in registry['release_approved'] and not all((M/sku/'web'/f'{sku}-{kind}.glb').is_file() for kind in ['closed','interactive','open']):
+            raise RuntimeError('Released model states missing: '+sku)
         m=json.loads((M/sku/'metadata/contract.json').read_text('utf8'))
+        if sku in registry['release_approved'] and not (m.get('qa',{}).get('editor_verified') and m.get('qa',{}).get('appearance_closed_score',0)>=90 and m.get('qa',{}).get('appearance_open_score',0)>=90):
+            raise RuntimeError('Unverified model cannot enter released catalog: '+sku)
+        if a.include_review_assets and sku in registry['review_skus']:
+            m['commerce']['purchase_catalog_visible']=True
         for src in (M/sku/'web').glob('*.glb'):write('dist/models/products/lg-laundry/'+src.name,src.read_bytes())
         write('dist/catalog/lg/laundry/'+sku+'.json',json.dumps(m,ensure_ascii=False,indent=2)+'\n')
         if sku not in before:before[sku]=index['models'].get(sku)

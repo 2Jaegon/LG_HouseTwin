@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "web_zip_sha256": "e3268a9f157c9cdfe3269f65441488873cc8fe6c569ce4719bc7e6fdc9ec3226",
+  "delivered_applier_executed": true,
+  "target_baseline": "R5 independently downloaded payload5309db3",
+  "new_skus": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "new_glb_hashes_matched": 12,
+  "all_existing_catalog_keys_preserved": true,
+  "existing_index_keys": 26,
+  "r5_glb_bytes_preserved": 15,
+  "rollback_restored": true,
+  "actual_browser_validation_is_separate": "editor/results.json",
+  "original_app_or_projects_changed": false
+}

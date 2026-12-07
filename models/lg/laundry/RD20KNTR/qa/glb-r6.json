@@ -1,0 +1,68 @@
+{
+  "sku": "RD20KNTR",
+  "source_glb_sha256": "fa925f6c23a1b5a572994a1c5096c5aba9bba13fc3f07b6e1141f7f1978d1959",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.41200003027915955,
+      0.9900000691413879
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8240000307559967,
+      0.9900000691413879
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "4e2470a3c61e9a308f0efaa5cfcf8966464715d3ec4f8e104ba0dfa439820b7e",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "2d95c4d1b4688c21fd6f5d76d4159d16b2d1eb569e833237868f4f618f1b0d26",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "7654e42af0d95334de9af4a164655d670d3d3a627eba7f5e55dd8c985dfcbbeb",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "2d0d0cd7671710a69c8506c541adbd96b9a74a54babf489cacd1b62ddfe7bd54",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "702f72637065bd7b42757ef4414d7567bbae00e5b13a2c48b3a3dfa8d0506bee",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "ae8a3cc6a974eaa0e3637be10c16685efd5e00973f36a5c9e0256456c603793b",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "9175a651fd44ac02bf6f1a2af512d78d162011b4fd88b156a6b674a012b031c3",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "66210ab5dcbffaa7c1ed3fa9be550584941aec737bf1df37b4fff922f64931d9",
+      "preview_angle_deg": 0
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

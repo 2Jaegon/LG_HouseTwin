@@ -1,0 +1,1562 @@
+{
+  "RD20KNTR": {
+    "reviewed_final_images": true,
+    "method": "공식 사진과 최종 GLB 재가져오기 렌더의 정성 검수; 기존 R1/R2 항목·배점·부분점수 규칙 유지. 제조사 승인/실물 정확도 비율 아님.",
+    "remaining_differences": [
+      "스튜디오 조명·화이트밸런스 미정합 및 도장/금속 전면 밝기 차이",
+      "유리 셰이더는 표시용 보정이며 실제 광학 계측값이 아님",
+      "측후면 프레스·후면 덮개·힌지 브라켓·내측 손잡이 몰딩 단순화",
+      "드럼 프레스 세부 형상 차이; 실제 최대각·피벗·장착 좌표는 미확인"
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "공식700×990mm 폭·높이와 바닥 기준 본체 비율을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식824mm 깊이 외곽과 전면 문·후면 돌출의 분리를 유지한다. 국부 몰딩은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "중앙 원형 LCD·오른쪽 터치 표시·왼쪽 물통·전면 원형 문의 배치가 대응한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "해당 모델 사진처럼 정비구 없는 하부 전면을 유지하고 네 다리를 본체와 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "측면 프레스·후면 덮개·상부 절개선은 세부 단면이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "본체·문·유리·손잡이·래치가 별도 파트/계층이며 개폐 중 함께 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "두꺼운 단순 원통 대신 검정 링의 둥근 단면과 내외 경사를 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식 열린 사진의 내측 손잡이 홈과 립을 입체로 구분했다. 세부 몰딩은 열림 항목에서 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "왼쪽 물통의 절개선과 들어간 손잡이를 분리했고 SKU에 맞게 내부 색을 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내측 유리 볼과 외부 창·실링을 분리했다. 광학 정합은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "좌힌지 위치와 문 종속 관계는 맞지만 실제 브라켓·핀 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "다이얼 베젤·검정 LCD의 표준/보조 글자와 표시 글리프를 입체/텍스트로 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "전원·재생 아이콘, 점등열과 다섯 한글 범례를 각각 구분했다. 미세 글꼴·화면 문구 전체는 일치하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "브랜드 표시를 물통 왼쪽 상부에 배치하고 전면 색에 따라 대비를 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "정비구 없는 전면과 개방 후 보이는 곡선 하부 필터를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 0.5,
+          "reason": "정확 SKU 사진을 보고 도장·금속 전면 색을 보정했지만 조명·화이트밸런스가 정합되지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "도장면의 거칠기와 전면 재질을 유리·금속 드럼·고무와 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정 링의 반사와 무광 측판/고무를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "중복된 시각화 셸의 과한 굴절을 줄여 드럼이 보이도록 개선했지만 사진의 반사·굴절을 그대로 복원하지는 못했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "흰색 모델은 흰색 측판/상판, 나머지는 어두운 측판/상판을 적용했다. 색상 구분을 다른 SKU에 임의 복사하지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "문을 열면 원형 본체 개구와 드럼 입구가 분리되어 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정·회색 고무 패킹과 도장 개구를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "깊이가 있는 건조 드럼 외피와 안쪽 곡면을 만들었다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내장 알베도·노멀맵으로 측벽/후면 타공 영역을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 사진의 동심원 후면 프레스는 있지만 세부 곡률과 패턴이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "리프터와 드럼을 분리하고 드럼의 안쪽에 배치했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "열린 사진처럼 하부 곡선 필터와 통풍 패턴을 별도 파트로 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "평면 원판이 아니라 원통 내벽·안쪽 후면과 깊이 곡면이 이어진다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "문 안쪽 링·실링과 본체 고무 접점을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "투명 내측 유리 볼이 문과 함께 회전하며 뒷면 구조가 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "손잡이 홈·립은 있지만 정확한 제조 몰딩 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 쪽 래치/나사와 본체 잠금 수용부가 분리되어 적절한 계층에 속한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "본체 패킹과 문 안쪽 실링 비드를 분리해 닫힘/열림에서 접점 구분을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "정확 모델의 공식 열린 사진04에서 좌측 힌지 방향을 확인했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 열린 사진에 맞춘120도 미리보기다. 실제 최대각·피벗과 손잡이 궤적을 확정하지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "유리·손잡이·래치·문 안쪽 파트가 문 노드를 따라 같이 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "0/60/120도와 실제 편집기의 개별 슬라이더·저장 복원을 확인했다. 실제 기구 간섭 통과를 의미하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "금속 드럼에 금속성 반사와 내장 타공 노멀맵을 적용했다. 정밀 프레스 형상은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "내측 유리는 투과와 곡면이 있지만 실제 유리 광학 계측값은 없어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "스테인리스·검정 폴리머·고무·도장·유리 재질이 각각 구분된다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20KNTR-details.jpg",
+            "models/lg/laundry/RD20KNTR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    }
+  },
+  "RD21ESER": {
+    "reviewed_final_images": true,
+    "method": "공식 사진과 최종 GLB 재가져오기 렌더의 정성 검수; 기존 R1/R2 항목·배점·부분점수 규칙 유지. 제조사 승인/실물 정확도 비율 아님.",
+    "remaining_differences": [
+      "스튜디오 조명·화이트밸런스 미정합 및 도장/금속 전면 밝기 차이",
+      "유리 셰이더는 표시용 보정이며 실제 광학 계측값이 아님",
+      "측후면 프레스·후면 덮개·힌지 브라켓·내측 손잡이 몰딩 단순화",
+      "드럼 프레스 세부 형상 차이; 실제 최대각·피벗·장착 좌표는 미확인"
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "공식700×990mm 폭·높이와 바닥 기준 본체 비율을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식824mm 깊이 외곽과 전면 문·후면 돌출의 분리를 유지한다. 국부 몰딩은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "중앙 원형 LCD·오른쪽 터치 표시·왼쪽 물통·전면 원형 문의 배치가 대응한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "해당 모델 사진처럼 정비구 없는 하부 전면을 유지하고 네 다리를 본체와 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "측면 프레스·후면 덮개·상부 절개선은 세부 단면이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "본체·문·유리·손잡이·래치가 별도 파트/계층이며 개폐 중 함께 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "두꺼운 단순 원통 대신 검정 링의 둥근 단면과 내외 경사를 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식 열린 사진의 내측 손잡이 홈과 립을 입체로 구분했다. 세부 몰딩은 열림 항목에서 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "왼쪽 물통의 절개선과 들어간 손잡이를 분리했고 SKU에 맞게 내부 색을 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내측 유리 볼과 외부 창·실링을 분리했다. 광학 정합은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "좌힌지 위치와 문 종속 관계는 맞지만 실제 브라켓·핀 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "다이얼 베젤·검정 LCD의 표준/보조 글자와 표시 글리프를 입체/텍스트로 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "전원·재생 아이콘, 점등열과 다섯 한글 범례를 각각 구분했다. 미세 글꼴·화면 문구 전체는 일치하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "브랜드 표시를 물통 왼쪽 상부에 배치하고 전면 색에 따라 대비를 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "정비구 없는 전면과 개방 후 보이는 곡선 하부 필터를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 0.5,
+          "reason": "정확 SKU 사진을 보고 도장·금속 전면 색을 보정했지만 조명·화이트밸런스가 정합되지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "도장면의 거칠기와 전면 재질을 유리·금속 드럼·고무와 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정 링의 반사와 무광 측판/고무를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "중복된 시각화 셸의 과한 굴절을 줄여 드럼이 보이도록 개선했지만 사진의 반사·굴절을 그대로 복원하지는 못했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "흰색 모델은 흰색 측판/상판, 나머지는 어두운 측판/상판을 적용했다. 색상 구분을 다른 SKU에 임의 복사하지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "문을 열면 원형 본체 개구와 드럼 입구가 분리되어 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정·회색 고무 패킹과 도장 개구를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "깊이가 있는 건조 드럼 외피와 안쪽 곡면을 만들었다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내장 알베도·노멀맵으로 측벽/후면 타공 영역을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 사진의 동심원 후면 프레스는 있지만 세부 곡률과 패턴이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "리프터와 드럼을 분리하고 드럼의 안쪽에 배치했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "열린 사진처럼 하부 곡선 필터와 통풍 패턴을 별도 파트로 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "평면 원판이 아니라 원통 내벽·안쪽 후면과 깊이 곡면이 이어진다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "문 안쪽 링·실링과 본체 고무 접점을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "투명 내측 유리 볼이 문과 함께 회전하며 뒷면 구조가 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "손잡이 홈·립은 있지만 정확한 제조 몰딩 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 쪽 래치/나사와 본체 잠금 수용부가 분리되어 적절한 계층에 속한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "본체 패킹과 문 안쪽 실링 비드를 분리해 닫힘/열림에서 접점 구분을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "정확 모델의 공식 열린 사진04에서 좌측 힌지 방향을 확인했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 열린 사진에 맞춘120도 미리보기다. 실제 최대각·피벗과 손잡이 궤적을 확정하지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "유리·손잡이·래치·문 안쪽 파트가 문 노드를 따라 같이 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "0/60/120도와 실제 편집기의 개별 슬라이더·저장 복원을 확인했다. 실제 기구 간섭 통과를 의미하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "금속 드럼에 금속성 반사와 내장 타공 노멀맵을 적용했다. 정밀 프레스 형상은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "내측 유리는 투과와 곡면이 있지만 실제 유리 광학 계측값은 없어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "스테인리스·검정 폴리머·고무·도장·유리 재질이 각각 구분된다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD21ESER-details.jpg",
+            "models/lg/laundry/RD21ESER/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    }
+  },
+  "RD20WSQR": {
+    "reviewed_final_images": true,
+    "method": "공식 사진과 최종 GLB 재가져오기 렌더의 정성 검수; 기존 R1/R2 항목·배점·부분점수 규칙 유지. 제조사 승인/실물 정확도 비율 아님.",
+    "remaining_differences": [
+      "스튜디오 조명·화이트밸런스 미정합 및 도장/금속 전면 밝기 차이",
+      "유리 셰이더는 표시용 보정이며 실제 광학 계측값이 아님",
+      "측후면 프레스·후면 덮개·힌지 브라켓·내측 손잡이 몰딩 단순화",
+      "드럼 프레스 세부 형상 차이; 실제 최대각·피벗·장착 좌표는 미확인"
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "공식700×990mm 폭·높이와 바닥 기준 본체 비율을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식824mm 깊이 외곽과 전면 문·후면 돌출의 분리를 유지한다. 국부 몰딩은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "중앙 원형 LCD·오른쪽 터치 표시·왼쪽 물통·전면 원형 문의 배치가 대응한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "해당 모델 사진처럼 정비구 없는 하부 전면을 유지하고 네 다리를 본체와 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "측면 프레스·후면 덮개·상부 절개선은 세부 단면이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "본체·문·유리·손잡이·래치가 별도 파트/계층이며 개폐 중 함께 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "두꺼운 단순 원통 대신 검정 링의 둥근 단면과 내외 경사를 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식 열린 사진의 내측 손잡이 홈과 립을 입체로 구분했다. 세부 몰딩은 열림 항목에서 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "왼쪽 물통의 절개선과 들어간 손잡이를 분리했고 SKU에 맞게 내부 색을 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내측 유리 볼과 외부 창·실링을 분리했다. 광학 정합은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "좌힌지 위치와 문 종속 관계는 맞지만 실제 브라켓·핀 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "다이얼 베젤·검정 LCD의 표준/보조 글자와 표시 글리프를 입체/텍스트로 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "전원·재생 아이콘, 점등열과 다섯 한글 범례를 각각 구분했다. 미세 글꼴·화면 문구 전체는 일치하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "브랜드 표시를 물통 왼쪽 상부에 배치하고 전면 색에 따라 대비를 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "정비구 없는 전면과 개방 후 보이는 곡선 하부 필터를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 0.5,
+          "reason": "정확 SKU 사진을 보고 도장·금속 전면 색을 보정했지만 조명·화이트밸런스가 정합되지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "도장면의 거칠기와 전면 재질을 유리·금속 드럼·고무와 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정 링의 반사와 무광 측판/고무를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "중복된 시각화 셸의 과한 굴절을 줄여 드럼이 보이도록 개선했지만 사진의 반사·굴절을 그대로 복원하지는 못했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "흰색 모델은 흰색 측판/상판, 나머지는 어두운 측판/상판을 적용했다. 색상 구분을 다른 SKU에 임의 복사하지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "문을 열면 원형 본체 개구와 드럼 입구가 분리되어 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정·회색 고무 패킹과 도장 개구를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "깊이가 있는 건조 드럼 외피와 안쪽 곡면을 만들었다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내장 알베도·노멀맵으로 측벽/후면 타공 영역을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 사진의 동심원 후면 프레스는 있지만 세부 곡률과 패턴이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "리프터와 드럼을 분리하고 드럼의 안쪽에 배치했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "열린 사진처럼 하부 곡선 필터와 통풍 패턴을 별도 파트로 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "평면 원판이 아니라 원통 내벽·안쪽 후면과 깊이 곡면이 이어진다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "문 안쪽 링·실링과 본체 고무 접점을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "투명 내측 유리 볼이 문과 함께 회전하며 뒷면 구조가 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "손잡이 홈·립은 있지만 정확한 제조 몰딩 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 쪽 래치/나사와 본체 잠금 수용부가 분리되어 적절한 계층에 속한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "본체 패킹과 문 안쪽 실링 비드를 분리해 닫힘/열림에서 접점 구분을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "정확 모델의 공식 열린 사진04에서 좌측 힌지 방향을 확인했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 열린 사진에 맞춘120도 미리보기다. 실제 최대각·피벗과 손잡이 궤적을 확정하지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "유리·손잡이·래치·문 안쪽 파트가 문 노드를 따라 같이 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "0/60/120도와 실제 편집기의 개별 슬라이더·저장 복원을 확인했다. 실제 기구 간섭 통과를 의미하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "금속 드럼에 금속성 반사와 내장 타공 노멀맵을 적용했다. 정밀 프레스 형상은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "내측 유리는 투과와 곡면이 있지만 실제 유리 광학 계측값은 없어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "스테인리스·검정 폴리머·고무·도장·유리 재질이 각각 구분된다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20WSQR-details.jpg",
+            "models/lg/laundry/RD20WSQR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    }
+  },
+  "RD20VNR": {
+    "reviewed_final_images": true,
+    "method": "공식 사진과 최종 GLB 재가져오기 렌더의 정성 검수; 기존 R1/R2 항목·배점·부분점수 규칙 유지. 제조사 승인/실물 정확도 비율 아님.",
+    "remaining_differences": [
+      "스튜디오 조명·화이트밸런스 미정합 및 도장/금속 전면 밝기 차이",
+      "유리 셰이더는 표시용 보정이며 실제 광학 계측값이 아님",
+      "측후면 프레스·후면 덮개·힌지 브라켓·내측 손잡이 몰딩 단순화",
+      "드럼 프레스 세부 형상 차이; 실제 최대각·피벗·장착 좌표는 미확인"
+    ],
+    "closed": {
+      "silhouette_and_proportion": [
+        {
+          "grade": 1,
+          "reason": "공식700×990mm 폭·높이와 바닥 기준 본체 비율을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식824mm 깊이 외곽과 전면 문·후면 돌출의 분리를 유지한다. 국부 몰딩은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "중앙 원형 LCD·오른쪽 터치 표시·왼쪽 물통·전면 원형 문의 배치가 대응한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "해당 모델 사진처럼 정비구 없는 하부 전면을 유지하고 네 다리를 본체와 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "측면 프레스·후면 덮개·상부 절개선은 세부 단면이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "door_handle_and_parts": [
+        {
+          "grade": 1,
+          "reason": "본체·문·유리·손잡이·래치가 별도 파트/계층이며 개폐 중 함께 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "두꺼운 단순 원통 대신 검정 링의 둥근 단면과 내외 경사를 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "공식 열린 사진의 내측 손잡이 홈과 립을 입체로 구분했다. 세부 몰딩은 열림 항목에서 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "왼쪽 물통의 절개선과 들어간 손잡이를 분리했고 SKU에 맞게 내부 색을 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내측 유리 볼과 외부 창·실링을 분리했다. 광학 정합은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "좌힌지 위치와 문 종속 관계는 맞지만 실제 브라켓·핀 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "glass_controls_and_detail": [
+        {
+          "grade": 1,
+          "reason": "다이얼 베젤·검정 LCD의 표준/보조 글자와 표시 글리프를 입체/텍스트로 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "전원·재생 아이콘, 점등열과 다섯 한글 범례를 각각 구분했다. 미세 글꼴·화면 문구 전체는 일치하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "브랜드 표시를 물통 왼쪽 상부에 배치하고 전면 색에 따라 대비를 조정했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "정비구 없는 전면과 개방 후 보이는 곡선 하부 필터를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "color_and_material": [
+        {
+          "grade": 0.5,
+          "reason": "정확 SKU 사진을 보고 도장·금속 전면 색을 보정했지만 조명·화이트밸런스가 정합되지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "도장면의 거칠기와 전면 재질을 유리·금속 드럼·고무와 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정 링의 반사와 무광 측판/고무를 구분한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "중복된 시각화 셸의 과한 굴절을 줄여 드럼이 보이도록 개선했지만 사진의 반사·굴절을 그대로 복원하지는 못했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "흰색 모델은 흰색 측판/상판, 나머지는 어두운 측판/상판을 적용했다. 색상 구분을 다른 SKU에 임의 복사하지 않았다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    },
+    "open": {
+      "interior_structure": [
+        {
+          "grade": 1,
+          "reason": "문을 열면 원형 본체 개구와 드럼 입구가 분리되어 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "검정·회색 고무 패킹과 도장 개구를 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "깊이가 있는 건조 드럼 외피와 안쪽 곡면을 만들었다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "내장 알베도·노멀맵으로 측벽/후면 타공 영역을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 사진의 동심원 후면 프레스는 있지만 세부 곡률과 패턴이 단순화되어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "리프터와 드럼을 분리하고 드럼의 안쪽에 배치했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "열린 사진처럼 하부 곡선 필터와 통풍 패턴을 별도 파트로 유지했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "평면 원판이 아니라 원통 내벽·안쪽 후면과 깊이 곡면이 이어진다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "inner_door_gasket": [
+        {
+          "grade": 1,
+          "reason": "문 안쪽 링·실링과 본체 고무 접점을 구분했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "투명 내측 유리 볼이 문과 함께 회전하며 뒷면 구조가 보인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "손잡이 홈·립은 있지만 정확한 제조 몰딩 단면은 미확인이라 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "문 쪽 래치/나사와 본체 잠금 수용부가 분리되어 적절한 계층에 속한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "본체 패킹과 문 안쪽 실링 비드를 분리해 닫힘/열림에서 접점 구분을 유지한다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "open_pose_and_relationships": [
+        {
+          "grade": 1,
+          "reason": "정확 모델의 공식 열린 사진04에서 좌측 힌지 방향을 확인했다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "공식 열린 사진에 맞춘120도 미리보기다. 실제 최대각·피벗과 손잡이 궤적을 확정하지 않아 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "유리·손잡이·래치·문 안쪽 파트가 문 노드를 따라 같이 움직인다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "0/60/120도와 실제 편집기의 개별 슬라이더·저장 복원을 확인했다. 실제 기구 간섭 통과를 의미하지 않는다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ],
+      "interior_material": [
+        {
+          "grade": 1,
+          "reason": "금속 드럼에 금속성 반사와 내장 타공 노멀맵을 적용했다. 정밀 프레스 형상은 별도 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 0.5,
+          "reason": "내측 유리는 투과와 곡면이 있지만 실제 유리 광학 계측값은 없어 부분점수다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        },
+        {
+          "grade": 1,
+          "reason": "스테인리스·검정 폴리머·고무·도장·유리 재질이 각각 구분된다.",
+          "evidence": [
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-comparison.jpg",
+            "docs/laundry/expansion-60/batch-01/visual/RD20VNR-details.jpg",
+            "models/lg/laundry/RD20VNR/qa/appearance-evidence-r6.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "legacy_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN"
+  ],
+  "release_approved": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "review_skus": [],
+  "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."
+}

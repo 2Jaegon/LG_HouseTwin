@@ -1014,6 +1014,758 @@
         "assembly_working_space",
         "stack_installed_height"
       ]
+    },
+    "RD20KNTR": {
+      "sku": "RD20KNTR",
+      "kind": "dryer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20KNTR",
+          "pdf_page": 38,
+          "printed_page": 38,
+          "page": 38,
+          "locator": "설치하기 / PDF p.38",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20KNTR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20KNTR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "설치하기 / PDF p.39",
+          "datum": "실제 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-RD20KNTR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20KNTR",
+          "pdf_page": 41,
+          "printed_page": 41,
+          "page": 41,
+          "locator": "설치하기 / PDF p.41",
+          "datum": "실제 네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20KNTR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20KNTR",
+          "pdf_page": 40,
+          "printed_page": 40,
+          "page": 40,
+          "locator": "설치하기 / PDF p.40",
+          "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20KNTR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "stacked": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        }
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": "<",
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": false,
+        "cold_only_allowed": false,
+        "hot_cold_separate": false,
+        "pressure_kpa": null,
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": null,
+        "height_datum": null,
+        "end_on_floor_required": false,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": true,
+        "height_datum_unresolved": true
+      },
+      "dryer_modes": {
+        "standalone": [
+          "tank",
+          "external_hose"
+        ],
+        "parallel": [
+          "tank",
+          "external_hose"
+        ],
+        "stacked": [
+          "external_hose"
+        ]
+      },
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "filter"
+      ],
+      "unknown_numeric_requirements": [
+        "assembly_working_space",
+        "exact_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_leg_adjustment_with_board",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
+    },
+    "RD21ESER": {
+      "sku": "RD21ESER",
+      "kind": "dryer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 43,
+          "printed_page": 43,
+          "page": 43,
+          "locator": "설치하기 / PDF p.43",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 44,
+          "printed_page": 44,
+          "page": 44,
+          "locator": "설치하기 / PDF p.44",
+          "datum": "실제 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 47,
+          "printed_page": 47,
+          "page": 47,
+          "locator": "설치하기 / PDF p.47",
+          "datum": "실제 네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 46,
+          "printed_page": 46,
+          "page": 46,
+          "locator": "설치하기 / PDF p.46",
+          "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 45,
+          "printed_page": 45,
+          "page": 45,
+          "locator": "설치하기 / PDF p.45",
+          "datum": "후면 스팀 급수 접속구에서 수도 연결점까지 실제 급수 경로",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "stacked": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        }
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": "<",
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": false,
+        "cold_only_allowed": false,
+        "hot_cold_separate": false,
+        "pressure_kpa": null,
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": null,
+        "height_datum": null,
+        "end_on_floor_required": false,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": true,
+        "height_datum_unresolved": true
+      },
+      "dryer_modes": {
+        "standalone": [
+          "tank",
+          "external_hose"
+        ],
+        "parallel": [
+          "tank",
+          "external_hose"
+        ],
+        "stacked": [
+          "external_hose"
+        ]
+      },
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "filter",
+        "steam_fill_tank"
+      ],
+      "unknown_numeric_requirements": [
+        "assembly_working_space",
+        "exact_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_leg_adjustment_with_board",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ],
+      "steam_supply": {
+        "modes": [
+          "external_hose",
+          "tank"
+        ],
+        "tank_conversion_requires_confirmation": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=E7AidTAX4OVW1ZxmNd7DA",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/manual-current.pdf",
+          "sha256": "364174702afed41ce72b786b65a5d57a943f25e3c0b1a2ce51ca2f6b4d17e33e",
+          "checked_at": "2026-12-07",
+          "model": "RD21ESER",
+          "pdf_page": 46,
+          "printed_page": 46,
+          "page": 46,
+          "locator": "설치하기 / PDF p.46",
+          "datum": "실제 급수통 전환·내부 연결 상태와 상부 급수통 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD21ESER",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "RD20WSQR": {
+      "sku": "RD20WSQR",
+      "kind": "dryer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 42,
+          "printed_page": 42,
+          "page": 42,
+          "locator": "설치하기 / PDF p.42",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 43,
+          "printed_page": 43,
+          "page": 43,
+          "locator": "설치하기 / PDF p.43",
+          "datum": "실제 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 46,
+          "printed_page": 46,
+          "page": 46,
+          "locator": "설치하기 / PDF p.46",
+          "datum": "실제 네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 45,
+          "printed_page": 45,
+          "page": 45,
+          "locator": "설치하기 / PDF p.45",
+          "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "water": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 44,
+          "printed_page": 44,
+          "page": 44,
+          "locator": "설치하기 / PDF p.44",
+          "datum": "후면 스팀 급수 접속구에서 수도 연결점까지 실제 급수 경로",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "stacked": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        }
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": "<",
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": false,
+        "cold_only_allowed": false,
+        "hot_cold_separate": false,
+        "pressure_kpa": null,
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": null,
+        "height_datum": null,
+        "end_on_floor_required": false,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": true,
+        "height_datum_unresolved": true
+      },
+      "dryer_modes": {
+        "standalone": [
+          "tank",
+          "external_hose"
+        ],
+        "parallel": [
+          "tank",
+          "external_hose"
+        ],
+        "stacked": [
+          "external_hose"
+        ]
+      },
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "filter",
+        "steam_fill_tank"
+      ],
+      "unknown_numeric_requirements": [
+        "assembly_working_space",
+        "exact_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_leg_adjustment_with_board",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ],
+      "steam_supply": {
+        "modes": [
+          "external_hose",
+          "tank"
+        ],
+        "tank_conversion_requires_confirmation": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=HJyDmnQRuLf39Qd7W2bPog",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/manual-current.pdf",
+          "sha256": "36606a977897788a2da21e52aff718a4ece1979f8b97b19655576fb5e0634e47",
+          "checked_at": "2026-12-07",
+          "model": "RD20WSQR",
+          "pdf_page": 45,
+          "printed_page": 45,
+          "page": 45,
+          "locator": "설치하기 / PDF p.45",
+          "datum": "실제 급수통 전환·내부 연결 상태와 상부 급수통 접근",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20WSQR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      }
+    },
+    "RD20VNR": {
+      "sku": "RD20VNR",
+      "kind": "dryer",
+      "manual_verified": true,
+      "sources": {
+        "location": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20VNR",
+          "pdf_page": 38,
+          "printed_page": 38,
+          "page": 38,
+          "locator": "설치하기 / PDF p.38",
+          "datum": "제품 각 면과 벽·상부 경계 사이 순수 여유",
+          "unit": "mm",
+          "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "electrical": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20VNR",
+          "pdf_page": 39,
+          "printed_page": 39,
+          "page": 39,
+          "locator": "설치하기 / PDF p.39",
+          "datum": "실제 전용 콘센트·접지 내부 배선",
+          "unit": "V",
+          "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "floor": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20VNR",
+          "pdf_page": 41,
+          "printed_page": 41,
+          "page": 41,
+          "locator": "설치하기 / PDF p.41",
+          "datum": "실제 네 다리 접촉 바닥면·수평 조정 상태",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        },
+        "hose": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=d4orgzR3JiaW7k57kJWyQ",
+          "file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/manual-current.pdf",
+          "sha256": "986363105e48b5591ca72b07ba2dc24c01e07f4de5ab7434fa1fc62653619125",
+          "checked_at": "2026-12-07",
+          "model": "RD20VNR",
+          "pdf_page": 40,
+          "printed_page": 40,
+          "page": 40,
+          "locator": "설치하기 / PDF p.40",
+          "datum": "실제 배수 접속구에서 설비 연결점까지의 경로",
+          "unit": null,
+          "support_url": "https://www.lge.co.kr/support/product-RD20VNR",
+          "mapping": "exact SKU support page current manual link",
+          "installation_modes": [
+            "standalone",
+            "parallel",
+            "stacked"
+          ]
+        }
+      },
+      "wall_clearance_mm": {
+        "standalone": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": 200
+        },
+        "stacked": {
+          "left": 50,
+          "right": 50,
+          "rear": 100,
+          "top": null
+        }
+      },
+      "electrical": {
+        "voltage_v": 220,
+        "grounded": true,
+        "dedicated_outlet": true,
+        "dedicated_circuit_required": null,
+        "circuit_shared_load_approval": null
+      },
+      "floor": {
+        "four_feet_contact_required": true,
+        "firm_level_support_required": true,
+        "load_capacity_required_kg": null,
+        "maximum_leveling_leg_extension_mm": null,
+        "extension_operator": "<",
+        "step_correction_max_mm": null
+      },
+      "inlet": {
+        "required": false,
+        "cold_only_allowed": false,
+        "hot_cold_separate": false,
+        "pressure_kpa": null,
+        "manufacturer_total_hose_limit_mm": null,
+        "replacement_hose_lengths_mm": null,
+        "extension_piece_lengths_mm": null
+      },
+      "drain": {
+        "manufacturer_total_hose_limit_mm": null,
+        "extension_piece_lengths_mm": null,
+        "max_end_height_mm": null,
+        "height_datum": null,
+        "end_on_floor_required": false,
+        "unsubmerged_unpinched_required": true,
+        "below_product_height_required": true,
+        "height_datum_unresolved": true
+      },
+      "dryer_modes": {
+        "standalone": [
+          "tank",
+          "external_hose"
+        ],
+        "parallel": [
+          "tank",
+          "external_hose"
+        ],
+        "stacked": [
+          "external_hose"
+        ]
+      },
+      "access_required": [
+        "door_full_sweep",
+        "drawer",
+        "service_pullout",
+        "filter"
+      ],
+      "unknown_numeric_requirements": [
+        "assembly_working_space",
+        "exact_mounting_coordinates",
+        "floor_load_capacity",
+        "full_door_mechanics",
+        "hose_total_limit",
+        "model_specific_leg_adjustment_with_board",
+        "service_pullout_minimum",
+        "stack_installed_height"
+      ]
     }
   },
   "product_types": {

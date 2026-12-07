@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "format": "f3d",
+      "reopened": true,
+      "body_count": 57,
+      "bounds_mm": [
+        700.0,
+        824.0,
+        990.1
+      ],
+      "internal_nominal_difference_mm": [
+        0.0,
+        0.0,
+        0.10000000000002274
+      ]
+    },
+    {
+      "format": "step",
+      "reopened": true,
+      "body_count": 57,
+      "bounds_mm": [
+        700.0,
+        824.0,
+        990.1
+      ],
+      "internal_nominal_difference_mm": [
+        0.0,
+        0.0,
+        0.10000000000002274
+      ]
+    }
+  ],
+  "internal_tolerance_mm": 1,
+  "tolerance_scope": "file pipeline only, not LG manufacturing tolerance",
+  "physical_motion_verified": false,
+  "installation_approved": false
+}

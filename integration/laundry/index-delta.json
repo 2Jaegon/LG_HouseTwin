@@ -23,28 +23,6 @@
         "rim_radius_m": 0.303
       }
     },
-    "RD20ENER": {
-      "file": "lg-laundry/RD20ENER-interactive.glb",
-      "size_m": [
-        0.7,
-        0.99,
-        0.824
-      ],
-      "origin": "floor_center",
-      "front": "+Z",
-      "geometry_group": "LD-RD20ENER-824",
-      "laundry_motion": {
-        "pivot_m": [
-          -0.282,
-          0.55,
-          0.382
-        ],
-        "angle_deg": 120,
-        "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
-        "physical_collision_eligible": false,
-        "rim_radius_m": 0.3
-      }
-    },
     "FX25EAR": {
       "file": "lg-laundry/FX25EAR-interactive.glb",
       "size_m": [
@@ -65,6 +43,28 @@
         "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
         "physical_collision_eligible": false,
         "rim_radius_m": 0.303
+      }
+    },
+    "RD20ENER": {
+      "file": "lg-laundry/RD20ENER-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "해당 모델 공식 열린 사진에 맞춘 시각화 추정; 최대각도 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
       }
     },
     "FG24EN": {
@@ -107,6 +107,94 @@
         ],
         "angle_deg": 145,
         "angle_source": "해당 SKU 공식 열린 사진의 펼쳐진 자세 대응용 개별 시각화 추정. 실제 최대각 아님",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20KNTR": {
+      "file": "lg-laundry/RD20KNTR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD21ESER": {
+      "file": "lg-laundry/RD21ESER-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20WSQR": {
+      "file": "lg-laundry/RD20WSQR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
+        "physical_collision_eligible": false,
+        "rim_radius_m": 0.3
+      }
+    },
+    "RD20VNR": {
+      "file": "lg-laundry/RD20VNR-interactive.glb",
+      "size_m": [
+        0.7,
+        0.99,
+        0.824
+      ],
+      "origin": "floor_center",
+      "front": "+Z",
+      "geometry_group": "LD-RD20ENER-824",
+      "laundry_motion": {
+        "pivot_m": [
+          -0.282,
+          0.55,
+          0.382
+        ],
+        "angle_deg": 120,
+        "angle_source": "Exact-SKU open photo04; approximate visualization pose, not maximum angle.",
         "physical_collision_eligible": false,
         "rim_radius_m": 0.3
       }

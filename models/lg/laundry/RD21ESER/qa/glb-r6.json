@@ -1,0 +1,68 @@
+{
+  "sku": "RD21ESER",
+  "source_glb_sha256": "19a5798dbf007ae09090b56331b1bc9c792c836a5dba676f8213669815114f82",
+  "export_reimported": true,
+  "bounds_m": {
+    "min": [
+      -0.3500000238418579,
+      -0.41200000047683716,
+      0.0
+    ],
+    "max": [
+      0.3500000238418579,
+      0.41200003027915955,
+      0.9901000261306763
+    ],
+    "size": [
+      0.7000000476837158,
+      0.8240000307559967,
+      0.9901000261306763
+    ]
+  },
+  "native_to_glb_tolerance_mm": 1,
+  "tolerance_scope": "internal file QA, not manufacturer tolerance",
+  "renders": [
+    {
+      "file": "closed-front.png",
+      "sha256": "347efaef5e8d5ebc585a415f83a43991145ba98a58b17893ee3a604acf5b06db",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-threequarter.png",
+      "sha256": "b8862d8f974c332f4662a235402fdd17df758f17e94af57a9ac7a80037ebcc36",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "closed-side.png",
+      "sha256": "abec3229d979c32fdf15b0378e3a51b7cd5e4c57a2db2929b9a40a4d002b6d9c",
+      "preview_angle_deg": 0
+    },
+    {
+      "file": "mid-threequarter.png",
+      "sha256": "a130a88155d41ae9f91b2fa526d5d0d98c49b51fe3d806b8ff839179415c6482",
+      "preview_angle_deg": 60
+    },
+    {
+      "file": "open-front.png",
+      "sha256": "578d15a735adb1ed89c8908a20ef2e3ed4a3c5e07e3de1d0d9a12229c21ce655",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "open-threequarter.png",
+      "sha256": "9ba8a70dc39d6626c91e41d2d24a1fad77ef6c79e32825874408ff05d433e7aa",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "drum-detail.png",
+      "sha256": "bed8543c39114a92cc16273e32457e049bf09beafee36db19be07176b979de7c",
+      "preview_angle_deg": 120
+    },
+    {
+      "file": "control-detail.png",
+      "sha256": "839546c89864f5840cf2d39b9a567c2f6ec526a352cc6776b4c263745e51e985",
+      "preview_angle_deg": 0
+    }
+  ],
+  "preview_pivot_and_angle_estimated": true,
+  "physical_collision_eligible": false
+}

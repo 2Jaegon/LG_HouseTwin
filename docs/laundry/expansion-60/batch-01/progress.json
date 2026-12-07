@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "revision": "r6-batch01",
+  "new_completed_skus": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "new_sku_count": 4,
+  "new_glbs": 12,
+  "used_shape_groups": [
+    "LD-RD20ENER-824",
+    "LD-RD20-Steam-824-r6"
+  ],
+  "new_unique_geometry_count": 1,
+  "reused_existing_geometry_count": 1,
+  "cumulative_visualization_skus": 9,
+  "cumulative_unique_geometry_count": 5,
+  "cumulative_appearance_approved_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "existing_demo_appearance_pending": [
+    "FG24EN",
+    "RG20GN"
+  ],
+  "remaining_new_candidates": 47,
+  "remaining_new_geometry_count": null,
+  "official_initial_pairs": 5,
+  "official_guide_examples": 1,
+  "new_compatibility_pairs": 0,
+  "current_batch_actual_editor_skus": [
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR"
+  ],
+  "closed_open_appearance_score_per_sku": 90,
+  "appearance_method": "R1/R2 fixed qualitative rubric; not manufacturer approval or physical accuracy percentage",
+  "code_tests_passed": 67,
+  "delivery_apply_rollback_passed": true,
+  "new_physical_installation_approval": false,
+  "production_deployed": false,
+  "merged": false,
+  "pushed": false,
+  "next": "RD25 family official references and lower-right hatch native draft; remaining SKU appearance/editor gates remain required."
+}

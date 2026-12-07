@@ -104,6 +104,13 @@ def evaluate_site(contracts,group,site,rules=None):
             if selected!='tank':channels.append('dryer_drain' if kind=='wash_tower' else 'drain')
             else:
                 tank=obj(p.get('tank_connection'));emit(sku+'.tank_connection','pass' if observed(tank,True) and tank.get('connected') is True else 'unknown','물통 배수 시 외부 배수구를 요구하지 않지만 물통과 내부 연결 상태를 확인합니다.',hose_source,tank,actual=tank.get('connected'),required=True,sku=sku)
+        steam=profile.get('steam_supply')
+        if kind=='dryer' and steam:
+            selection=obj(p.get('steam_water_mode'));selected=selection.get('mode');selected=None if selected in ['', 'unknown'] else selected;allowed=steam.get('modes',[]);water_source=sources.get('water',location)
+            state='pass' if selected=='external_hose' and selected in allowed else 'no_fit' if selected and selected not in allowed else 'unknown'
+            emit(sku+'.steam_water_mode',state,'스팀 급수 방식 선택입니다. 외부 급수는 별도 실제 연결점·경로·호스 조건을 확인합니다. 급수통은 모델별 전환 및 내부 연결 상태가 확인될 때까지 보류합니다.',water_source,selection,actual=selected,required=allowed,sku=sku)
+            if selected=='external_hose':channels.append('water')
+            elif selected=='tank':emit(sku+'.steam_tank_conversion','unknown','정확 모델의 급수통 전환 절차·내부 연결·실제 사용 가능 상태를 확인해야 합니다. 급수통 선택만으로 통과하지 않습니다.',steam.get('source',water_source),selection,sku=sku)
         for channel in channels:
             connection=obj(obj(p.get('connections')).get(channel));facility=obj(obj(site.get('connection_points')).get(connection.get('facility_id')));port=obj(connection.get('product_point'));path=obj(connection.get('path'));points=path.get('points_mm');expected_kind='water' if channel=='water' else 'drain';stale=path.get('pose_signature')!=signatures[sku]
             trusted=observed(path) and observed(port) and observed(facility);good_points=isinstance(points,list) and len(points)>=2 and all(vector(x) for x in points);ports=vector(port.get('position_mm')) and vector(facility.get('position_mm'));frames=[r.get('coordinate_frame') for r in [path,port,facility]];endpoints=bool(all(isinstance(f,str) and f.strip() for f in frames) and len(set(frames))==1 and good_points and ports and points[0]==port['position_mm'] and points[-1]==facility['position_mm'])

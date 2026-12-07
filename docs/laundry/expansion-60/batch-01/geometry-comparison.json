@@ -1,0 +1,176 @@
+{
+  "reviewed_models": [
+    {
+      "sku": "RD20KNTR",
+      "compared_with": "RD20ENER",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "front_and_controls": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/01.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/02.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/10.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/11.jpg"
+        ],
+        "observation": "Round central LCD, two touch symbols and right rectangular touch panel; left water drawer. SKU paint and printed contrast are separate."
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/04.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/08.jpg"
+        ],
+        "observation": "Left hinge, separate glazed ring and inner grip/latch; concentric dryer rear with four perforated regions. Fine hardware and actual pivot are unmeasured."
+      },
+      "side": {
+        "reviewed": true,
+        "photo_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20KNTR.AKOR/gallery/07.jpg",
+        "cabinet_finish": "dark"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_pages_file": "docs/laundry/expansion-60/batch-01/manual-review.json",
+        "steam_water_interface_present": false,
+        "decision": "Reuse non-steam native display shape. No permanent water inlet requirement inferred.",
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "geometry_group": "LD-RD20ENER-824",
+      "reuse_scope": "Cosmetic visualization only; model-specific installation data and motion uncertainty retained."
+    },
+    {
+      "sku": "RD21ESER",
+      "compared_with": "RD20ENER",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "front_and_controls": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/01.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/02.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/10.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/11.jpg"
+        ],
+        "observation": "Round central LCD, two touch symbols and right rectangular touch panel; left water drawer. SKU paint and printed contrast are separate."
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/04.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/08.jpg"
+        ],
+        "observation": "Left hinge, separate glazed ring and inner grip/latch; concentric dryer rear with four perforated regions. Fine hardware and actual pivot are unmeasured."
+      },
+      "side": {
+        "reviewed": true,
+        "photo_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD21ESER.AKOR/gallery/07.jpg",
+        "cabinet_finish": "dark"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_pages_file": "docs/laundry/expansion-60/batch-01/manual-review.json",
+        "steam_water_interface_present": true,
+        "decision": "Separate derived Fusion geometry for top steam tank lid and rear water inlet; exact coordinates remain visual estimates.",
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "reuse_scope": "Cosmetic visualization only; model-specific installation data and motion uncertainty retained."
+    },
+    {
+      "sku": "RD20WSQR",
+      "compared_with": "RD20ENER",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "front_and_controls": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/01.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/02.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/10.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/11.jpg"
+        ],
+        "observation": "Round central LCD, two touch symbols and right rectangular touch panel; left water drawer. SKU paint and printed contrast are separate."
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/04.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/08.jpg"
+        ],
+        "observation": "Left hinge, separate glazed ring and inner grip/latch; concentric dryer rear with four perforated regions. Fine hardware and actual pivot are unmeasured."
+      },
+      "side": {
+        "reviewed": true,
+        "photo_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20WSQR.AKOR/gallery/07.jpg",
+        "cabinet_finish": "white"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_pages_file": "docs/laundry/expansion-60/batch-01/manual-review.json",
+        "steam_water_interface_present": true,
+        "decision": "Separate derived Fusion geometry for top steam tank lid and rear water inlet; exact coordinates remain visual estimates.",
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "geometry_group": "LD-RD20-Steam-824-r6",
+      "reuse_scope": "Cosmetic visualization only; model-specific installation data and motion uncertainty retained."
+    },
+    {
+      "sku": "RD20VNR",
+      "compared_with": "RD20ENER",
+      "nominal_envelope_mm": [
+        700,
+        990,
+        824
+      ],
+      "front_and_controls": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/01.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/02.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/10.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/11.jpg"
+        ],
+        "observation": "Round central LCD, two touch symbols and right rectangular touch panel; left water drawer. SKU paint and printed contrast are separate."
+      },
+      "door_hinge_and_interior": {
+        "reviewed": true,
+        "photo_files": [
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/04.jpg",
+          "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/08.jpg"
+        ],
+        "observation": "Left hinge, separate glazed ring and inner grip/latch; concentric dryer rear with four perforated regions. Fine hardware and actual pivot are unmeasured."
+      },
+      "side": {
+        "reviewed": true,
+        "photo_file": "models/lg/laundry/shared/references/expansion-60-20261207/products/RD20VNR.AKOR/gallery/07.jpg",
+        "cabinet_finish": "dark"
+      },
+      "installation_interface": {
+        "reviewed": true,
+        "manual_pages_file": "docs/laundry/expansion-60/batch-01/manual-review.json",
+        "steam_water_interface_present": false,
+        "decision": "Reuse non-steam native display shape. No permanent water inlet requirement inferred.",
+        "physical_mounting_equivalence_verified": false,
+        "exact_ports_or_kit_coordinates": null
+      },
+      "geometry_group": "LD-RD20ENER-824",
+      "reuse_scope": "Cosmetic visualization only; model-specific installation data and motion uncertainty retained."
+    }
+  ],
+  "new_unique_shapes": 1,
+  "existing_shapes_reused": 1,
+  "color_cad_duplicates": 0,
+  "kit_compatibility_inferred_from_geometry": false
+}
