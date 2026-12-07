@@ -73,3 +73,12 @@ def test_missing_sink_in_one_wall_scope_is_check_not_a_confirmed_blocked_route(s
     assert result["operating_status"]=="check"
     assert result["operation_unreachable"]==0
     assert any("싱크" in c and "확인" in c for c in result["checks"])
+
+
+def test_prep_station_is_chosen_by_accessible_routes_not_first_or_straight_distance(space):
+    room,placements,points,_=space
+    blocked=[3.8,3]
+    reachable=[5.5,2.2]
+    result=movement_review(room,placements,{**points,"prep":blocked},work_options={"prep":[blocked,reachable]})
+    assert result["work_points"]["prep"]==reachable
+    assert all(r["reachable"] for r in result["work_routes"])

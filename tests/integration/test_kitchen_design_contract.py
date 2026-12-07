@@ -278,3 +278,53 @@ def test_candidate_ownership_excludes_unlinked_furniture_in_other_regions(kitche
     _c,service,_pid=kitchen
     q={"scene_state":{"placements":[{"placement_id":"kept-other-region","sku":"decor:cab_base","cab":{"kind":"base"}}],"cab_runs":[]}}
     assert service._candidate_placements(q,{"walls":[{"wall_id":"w1"}]})==[]
+
+
+def test_automatic_plans_use_real_mixed_furniture_and_report_the_composition(kitchen):
+    c,_service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],walls=["w1"],island_functions=[])
+    assert result["candidates"]
+    assert all(x["spec"].get("composition") for x in result["candidates"])
+    assert len({str(x["spec"]["composition"]) for x in result["candidates"]})>=2
+    assert any(any(f["kind"]=="glass_wall" for f in x["furniture"]) for x in result["candidates"])
+
+
+def test_composition_survives_preview_and_apply_as_actual_glass_and_pantry(kitchen):
+    c,_service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],walls=["w1"],island_functions=[])
+    candidate=next(x for x in result["candidates"] if x["layout"]=="straight")
+    spec={**candidate["spec"],"composition":{"lower":"mixed","upper":"glass_mixed","pantry":"prefer"}}
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":spec,"apps":candidate["apps"]})
+    assert preview.status_code==200,preview.text
+    out=preview.json(); assert out["ok"],out
+    placements=out["scene_state"]["placements"]
+    configs=[p["cab"] for p in placements if p.get("cab")]
+    assert any(cfg["kind"]=="glass_wall" and cfg.get("glass") for cfg in configs)
+    assert any(cfg["kind"] in ("tall","pantry") and not cfg.get("app") for cfg in configs)
+    assert Counter(p["sku"] for p in placements if p.get("in_cab"))==Counter([FRIDGE,DW,COOK])
+    saved=c.post(f"/api/projects/{pid}/assembly/candidates/apply",json={"spec":spec,"apps":candidate["apps"]}).json()
+    assert saved["assembly_result"]["ok"],saved
+    def bodies(ps):return sorted((p["sku"],str(p["center_xz"]),str(p["size_m"]),str(p.get("cab",{}).get("parts"))) for p in ps)
+    assert bodies(saved["scene_state"]["placements"])==bodies(placements)
+
+
+def test_sink_island_preserves_work_aisle_facing_and_checks_dishwasher_workflow(kitchen):
+    import math
+    from recommender.runs import frame
+    c,service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],walls=["w1"],island_functions=["sink"])
+    candidate=next(x for x in result["candidates"] if x["spec"].get("island_function")=="sink")
+    out=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+    assert out["ok"],out
+    hosts=[p for p in out["scene_state"]["placements"] if p.get("island") and p.get("cab")]
+    fr=frame(service._wall_info(service.get_room(pid),"w1",service.get_project(pid)))
+    for host in hosts:
+        if host.get("planning_role") in ("sink","dishwasher"):
+            assert math.cos(host["yaw_rad"])*fr["v"][0]+math.sin(host["yaw_rad"])*fr["v"][1]<-.99
+        assert host["cab"].get("rear_finish",{}).get("parts"),"가전 뒤·싱크장 내부를 바깥으로 노출하지 않는다"
+    movement=candidate["assessment"]["movement"]
+    assert any(r["label"]=="sink → dishwasher" for r in movement["work_routes"])
+    assert movement["operating_status"] in ("pass","check")
