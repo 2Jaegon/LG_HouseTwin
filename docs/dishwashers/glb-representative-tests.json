@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "sku_count": 1,
+  "glb_count": 3,
+  "unique_geometry_count": 1,
+  "fingerprint_method": "closed assembly vertex positions in world coordinates at 1 micrometer precision; ignores material, node names and metadata",
+  "engine": "actual Three.js 0.160.0 GLTFLoader",
+  "records": [
+    {
+      "sku": "DUE4BGL1E",
+      "group": "DW-01",
+      "assets": {
+        "closed": {
+          "bytes": 2383016,
+          "sha256": "0bdf314127d7725932ae2ff8ed4aab9565f9a7eb10adca6f2cacfeb5922eb0a5",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": "18be266c6467cdd684d0f4b8ca2094db4b6c05afd2b68b1eb4d53421a8560836"
+        },
+        "interactive": {
+          "bytes": 2387096,
+          "sha256": "57695b3d6227f07d8553508e2c449514b285d0e97fdf6b9b4ba6ae4a77524287",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            0.5670000314712524
+          ],
+          "clips": [
+            "DoorOpen",
+            "AutoDry",
+            "Rack_lower",
+            "Rack_upper"
+          ],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": null
+        },
+        "open": {
+          "bytes": 2383148,
+          "sha256": "1ece99751c18f6d570185a9c79ce55417e1facf6e77117d277536c3c97482ba5",
+          "meshes": 21,
+          "triangles": 63587,
+          "size_m": [
+            0.5980000495910645,
+            0.815000057220459,
+            1.1700001309361703
+          ],
+          "clips": [],
+          "finish_hex": [
+            "#d8d1be"
+          ],
+          "node_count": 25,
+          "geometry_fingerprint": null
+        }
+      },
+      "passed": true
+    }
+  ],
+  "derived_from": "glb-tests.json"
+}

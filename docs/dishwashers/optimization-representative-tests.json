@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "glb_count": 3,
+  "editable_source_modified": false,
+  "geometry_decimated": false,
+  "material_and_assembly_batches_only": true,
+  "records": [
+    {
+      "sku": "DUE4BGL1E",
+      "kind": "closed",
+      "source_sha256": "a525ed4862c7a84040a48e977c590bb93db4427ed447e9f2242098acd3963958",
+      "sha256": "0bdf314127d7725932ae2ff8ed4aab9565f9a7eb10adca6f2cacfeb5922eb0a5",
+      "original_meshes": 722,
+      "web_meshes": 21,
+      "triangles": 63587,
+      "vertices": 61408,
+      "max_world_vertex_error_m": 0,
+      "all_serialized_positions_and_normals_checked": true,
+      "clips": [],
+      "passed": true
+    },
+    {
+      "sku": "DUE4BGL1E",
+      "kind": "interactive",
+      "source_sha256": "badcde79e51370e9710dadc42f2e2a8a900185ba528a80a84e55535806afd77f",
+      "sha256": "57695b3d6227f07d8553508e2c449514b285d0e97fdf6b9b4ba6ae4a77524287",
+      "original_meshes": 722,
+      "web_meshes": 21,
+      "triangles": 63587,
+      "vertices": 61408,
+      "max_world_vertex_error_m": 0,
+      "all_serialized_positions_and_normals_checked": true,
+      "clips": [
+        "DoorOpen",
+        "AutoDry",
+        "Rack_lower",
+        "Rack_upper"
+      ],
+      "passed": true
+    },
+    {
+      "sku": "DUE4BGL1E",
+      "kind": "open",
+      "source_sha256": "734d879204abe115aa95cfb7823fe2181377f545baa046ec52639ee678d5435f",
+      "sha256": "1ece99751c18f6d570185a9c79ce55417e1facf6e77117d277536c3c97482ba5",
+      "original_meshes": 722,
+      "web_meshes": 21,
+      "triangles": 63587,
+      "vertices": 61408,
+      "max_world_vertex_error_m": 0,
+      "all_serialized_positions_and_normals_checked": true,
+      "clips": [],
+      "passed": true
+    }
+  ],
+  "derived_from": "optimization-tests.json",
+  "sku_count": 1
+}

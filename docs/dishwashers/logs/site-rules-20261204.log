@@ -1,0 +1,11 @@
+test_electrical (__main__.SiteRulesTests.test_electrical) ... ok
+test_maintenance_and_racks (__main__.SiteRulesTests.test_maintenance_and_racks) ... ok
+test_null_sections (__main__.SiteRulesTests.test_null_sections) ... ok
+test_routes (__main__.SiteRulesTests.test_routes) ... ok
+test_unknowns_and_trust (__main__.SiteRulesTests.test_unknowns_and_trust) ... ok
+test_wall (__main__.SiteRulesTests.test_wall) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.435s
+
+OK

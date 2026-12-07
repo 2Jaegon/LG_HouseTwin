@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-02",
+  "policy": "공개 사례는 문제 유형 조사에만 사용. 공식 설치 규칙·발생률·개별 SKU 허용 근거로 사용하지 않는다.",
+  "cases": [
+    {
+      "url": "https://soomgo.com/review/detail/6a70433768309e26f5ae49e6",
+      "read_status": "검색 발췌에서 하부장 높이로 LG 설치가 막혔다는 작성자 경험을 확인. 원문 직접 열기 실패. 원문 검토 미완료.",
+      "reported_problem_type": "하부장 유효 높이",
+      "exact_sku": null,
+      "measured_dimensions": null,
+      "possible_action": "상판 아랫면·보강바·바닥 마감부터 높이 재실측. 장 변경 가능 여부 확인.",
+      "responsible": "현장 가구 시공업체와 LG 설치 담당자",
+      "rule_evidence": false
+    },
+    {
+      "url": "https://ohou.se/productions/1863471/used_card?selected_id=9734887",
+      "read_status": "검색에는 인덕션 상부 간섭과 케이스 시공 경험이 노출되지만 직접 열린 페이지는 다른 게시물 목록으로 해석됨. 해당 원문 확인 불충분으로 제외.",
+      "reported_problem_type": "상부 인덕션 열·케이스 구성",
+      "exact_sku_pair": null,
+      "possible_action": "정확한 두 SKU와 지정 케이스·상판·이격·통풍의 공식 근거 확인.",
+      "responsible": "LG 설치 담당자와 인덕션/가구 선시공업체",
+      "rule_evidence": false
+    }
+  ],
+  "verified_dispute_decisions_found": 0,
+  "verified_complete_public_original_cases": 0,
+  "limitation": "원문이 충분히 검증된 분쟁 사례를 확보하지 못했다. 검색 발췌를 사실 확정이나 시공 허용으로 승격하지 않는다."
+}

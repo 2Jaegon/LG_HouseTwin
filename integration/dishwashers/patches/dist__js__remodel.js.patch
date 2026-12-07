@@ -1,0 +1,57 @@
+--- a/dist/js/remodel.js
++++ b/dist/js/remodel.js
+@@ -5,6 +5,7 @@
+ import { buildWorld } from "./walk.js";
+ import { planView, placedSvg } from "./plan.js";
+ import { cabinetPlan, mountCabinetControls } from "./cabinet-controls.js";
++import { DISHWASHER_SKUS, mountDishwasherControls } from "./dishwasher-controls.js";
+ import { wallTable, WALL_HEAD, floorplanBox } from "./pages.js";
+ 
+ export async function customer(pid) {
+@@ -213,7 +214,7 @@
+     const items = families.filter((f) => (!cat || f.category === cat) && (!q || f.name.toLowerCase().includes(q)
+       || f.variants.some((v) => v.sku.toLowerCase().includes(q) || (v.color || "").toLowerCase().includes(q))))
+       .sort((a, b) => a.demo_only - b.demo_only);
+-    document.getElementById("libCount").textContent = `${items.length}개 모델`;
++    document.getElementById("libCount").textContent = localMode?`${items.length}개 미리보기 형상 · ${items.reduce((n,f)=>n+f.variants.length,0)}개 SKU`:`${items.length}개 모델`;
+     document.getElementById("lib").innerHTML = items.map((f) => {
+       const d = f.product_dims_mm || {}, sized = d.w && d.h && d.d;
+       const sku = pick[f.family_id] || f.variants[0].sku, v = f.variants.find((x) => x.sku === sku);
+@@ -477,7 +478,7 @@
+       const p = prodOf(x.sku) || { name: x.sku, cmf_options: [] };
+       const reasons = (x.reasons || []).map((r) => `<li><span class="badge ${r.verdict}">${LABEL[r.verdict]}</span> ${esc(r.label)}${r.ref ? ` <span class="muted">(${esc(r.ref)})</span>` : ""}</li>`).join("");
+       box.innerHTML = `
+-        <div class="verdict-strip v-${x.verdict}"><span>${localMode?(x.verdict==='no_fit'?'외형 간섭 있음':'전체 설치 판정 불가'):LABEL[x.verdict]}</span>${x.wall_id ? `<em>벽 ${esc(x.wall_id)}에 붙임</em>` : ""}</div>
++        <div class="verdict-strip v-${x.verdict}"><span>${localMode?(x.verdict==='no_fit'?'화면 배치: 외형 간섭 있음':'화면 배치: 외형 간섭 미발견'):LABEL[x.verdict]}</span>${x.wall_id ? `<em>벽 ${esc(x.wall_id)}에 붙임</em>` : ""}</div>
+         <h2 class="insp-name">${esc(p.name)}</h2>
+         <p class="insp-meta">${esc(x.sku)}${p.demo_only ? ` <span class="badge demo">가상 데이터 · 실제 제품 아님</span>` : ""}</p>
+         ${reasons ? `<ul class="reasons">${reasons}</ul>` : `<p class="ok-line">걸리는 것 없이 들어가요.</p>`}
+@@ -490,7 +491,11 @@
+       box.querySelector("#snap").onclick = () => patch(x.placement_id, { center_xz: x.center_xz, yaw_rad: x.yaw_rad, snap: true });
+       box.querySelector("#del").onclick = guard(async () => { await api(`/api/projects/${pid}/placements/${x.placement_id}`, { method: "DELETE" }); selPl = null; await refresh(true); });
+       box.querySelectorAll("[data-variant]").forEach((b) => (b.onclick = () => { if (b.dataset.variant !== x.sku) patch(x.placement_id, { sku: b.dataset.variant }); }));
+-      if(localMode && x.sku==='DUE6BGE') inspectorCleanup=mountCabinetControls({box,project,placement:x,pid,viewer,api,post,put,refresh});
++      if(localMode && DISHWASHER_SKUS.has(x.sku)) {
++        const cabinetCleanup=mountCabinetControls({box,project,placement:x,pid,viewer,api,post,put,refresh});
++        const dishwasherCleanup=mountDishwasherControls({box,placement:x,pid,viewer,api,put});
++        inspectorCleanup=()=>{cabinetCleanup();dishwasherCleanup();};
++      }
+       return;
+     }
+     const o = selObj && room.objects.find((q) => q.object_id === selObj);
+@@ -795,11 +800,15 @@
+   const refresh = (force = false) => (chain = chain.catch(() => {}).then(() => load(force)));
+   const load = async (force) => {
+     if (drag || drag3d) return;
++    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
++    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
+     const seen = editSeq;
+     const v = (await api(`/api/projects/${pid}/version`)).version;
+     if (!force && v === version) return;
+     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`)]);
+     if (seen !== editSeq) return; // 저장이 끝나면 다시 읽는다
++    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
++    if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
+     version = v;
+     [project, room, zones] = got;
+     if (selPl && !project.scene_state.placements.some((q) => q.placement_id === selPl)) selPl = null;

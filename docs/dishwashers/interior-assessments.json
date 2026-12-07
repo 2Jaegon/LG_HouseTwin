@@ -1,0 +1,483 @@
+{
+  "reviewed_at": "2026-12-03",
+  "status": "complete",
+  "method": "Fixed qualitative rubric after visual comparison; no image-similarity algorithm or manufacturer approval.",
+  "groups": [
+    {
+      "group": "DW-01",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 24,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Two baskets, right cutlery basket, central grips, formed floors, stamped door and four steam jets compared with official 03/05/06."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-01/qa/open-front.png",
+          "sha256": "2df74f8a3a08591006205a7700d0c2cb3b7f8ed3843cad86248f7cebc6f8e81c"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-01/qa/open-threequarter.png",
+          "sha256": "a75d838e1bc0e847848485182b63a01d20e32a12977d874a33f34ea61e690067"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE4BGL1E/references/gallery/03.jpg",
+          "sha256": "fdbf90ec4dd81c0f2e0c3e0160832d8afa8558b8a65ccd2054e080c721dccf56"
+        }
+      ]
+    },
+    {
+      "group": "DW-02",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Basic two-basket configuration; no cup shelf, third rack or steam jets. Molded basket and central dispenser compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-02/qa/open-front.png",
+          "sha256": "c43b85067689bbd5e321e9d58b0bda0d31df885b1abc34a5c4238b44c01414a5"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-02/qa/open-threequarter.png",
+          "sha256": "62dbd35b9851bee3080c3e91e8ba0615c0136cf41fcd09a7e8886b874cb63503"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE1BGL1E/references/gallery/03.jpg",
+          "sha256": "e0c8f020a4b1c6afa7610f66452858a990049b1fb141a3f533de15b417ba245b"
+        }
+      ]
+    },
+    {
+      "group": "DW-03",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Three racks, broad silver grips, side rack, upper glide and lighting differentiated."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-03/qa/open-front.png",
+          "sha256": "8ed179b1244d109f3e86198fc814052b03f1ec9f4d7b7d3945323c2cb880b078"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-03/qa/open-threequarter.png",
+          "sha256": "74513c2e57463d374a70d488e4ac49744499f16422bf6a59a3f63511bb1b2c8f"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE6BGE/references/gallery/02.jpg",
+          "sha256": "f8a0e93a302433d26f308fadc095910ba34f27d8aec60e0776f9dac75a0290d8"
+        }
+      ]
+    },
+    {
+      "group": "DW-04",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Three Best baskets with broad grips and steam door; no glide, side rack or lights. Formed wire floors and tub panels compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-04/qa/open-front.png",
+          "sha256": "51664676005ebea4fd086e2bcd0aaa3e535dfb4a94dcc2b5ae459c06482a5b6b"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-04/qa/open-threequarter.png",
+          "sha256": "50807a3852ca1ad9b9db0faffec44894e4abc1bf2397cb467627119b6975acdc"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE6BGL2E/references/gallery/02.jpg",
+          "sha256": "6e07f7d6f685e908b9fa5e6b13fc0ab806647fbc03598adaa12f79a558e37daa"
+        }
+      ]
+    },
+    {
+      "group": "DW-05",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "observations": [
+        "Low toe-kick group with three baskets, side rack, glide and lighting. Lower door support proportions and small fitting molds remain estimated."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-05/qa/open-front.png",
+          "sha256": "4b4495c21f4b1bbc84ed6ff2987f4b83a7f70d2f0d960e77f506b5795979f012"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-05/qa/open-threequarter.png",
+          "sha256": "cde0a045928443d73c441d2de92b67bee688ac566f9fe699a17541724737f6d0"
+        },
+        {
+          "file": "models/lg/dishwashers/DEE6BGE/references/gallery/02.jpg",
+          "sha256": "e4931eab1100f5b9ac342f0d0c0b55944fef2d99e88c586a7932dcb294622a95"
+        }
+      ]
+    },
+    {
+      "group": "DW-06",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Three racks and side rack; no lighting or glide. Steam door, formed tub and under-upper-rack rotor compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-06/qa/open-front.png",
+          "sha256": "f51d09c4f65e6984c27d9b34490c8593d5b31c8d2e079e85fbdc0ac4d5d95c3a"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-06/qa/open-threequarter.png",
+          "sha256": "75caa1b40a6fff8831a125ae15df3ce26193d98cfbeb3a5817fec12d1800fb8c"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE6BGL1E/references/gallery/02.jpg",
+          "sha256": "e781e23979ed6519970fa4a2e7bcdfa3527fdaeff349b4220d60769517cff1c8"
+        }
+      ]
+    },
+    {
+      "group": "DW-07",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "observations": [
+        "Three Best baskets and broad grips, no side rack, lighting or air filter. Rotor molds remain approximate."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-07/qa/open-front.png",
+          "sha256": "c25804b87354999311dd8d5e0015032a230ccecef047bbbbaef8f311bc79ffb2"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-07/qa/open-threequarter.png",
+          "sha256": "3f4c6ddd9bdf8e710d2368561e99b4a43041e287971214de892b3ecf3ac5da64"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE5BGL1E/references/gallery/02.jpg",
+          "sha256": "62807466d573ceda237c40a876dc5b1a8c75d61dd7ccc63ea02592eb6eb4d23d"
+        }
+      ]
+    },
+    {
+      "group": "DW-08",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Three Best baskets, broad grips and lower side rack compared. Front control fascia and steam liner retained."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-08/qa/open-front.png",
+          "sha256": "fd07f3a470c38a546ec1cd1109cd05bab2a0a1e97ed026707bd5c5046879650b"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-08/qa/open-threequarter.png",
+          "sha256": "f6f66d018c3d6937e8697754982891c193932aaae5815465d03a5ad6b1e4d226"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE6BGL3E/references/gallery/02.jpg",
+          "sha256": "04eccd5ca8aeab172ad80d860c54b912cc9e47bb20e4b268d51526fbcd11ba3d"
+        }
+      ]
+    },
+    {
+      "group": "DW-09",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Good three-rack layout with central basket pulls, shallow silver-front cutlery tray and steam liner compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-09/qa/open-front.png",
+          "sha256": "6425160bb8ab763b6a3542796731da2a1fb3b4c1fc1d66b8153d128710d519a4"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-09/qa/open-threequarter.png",
+          "sha256": "4ca50a9f9333da8a6b0d2c10ed6cd87d444fde57a632b835a11e8b2115ee907a"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE5BGL2E/references/gallery/02.jpg",
+          "sha256": "ed0ebc278aec74e59ddc2dc6c550c3f4d8f70a85db8dfa2b0a11487059242ff2"
+        }
+      ]
+    },
+    {
+      "group": "DW-10",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 27,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Good two-basket layout with right cutlery basket and molded carry loop. No steam jets, third rack or AutoDry added."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-10/qa/open-front.png",
+          "sha256": "a3bccd7e18a0cd8006fb7e82a4dd2cf0e57f75bc239d87f2cf45a407a9b341e1"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-10/qa/open-threequarter.png",
+          "sha256": "723dc009bdddb85d9839a2cf6d4e55bb91832aeafe03c5fbad1fac972ea5fbe5"
+        },
+        {
+          "file": "models/lg/dishwashers/DUB61TBE/references/gallery/02.jpg",
+          "sha256": "087f09ed98c3a36874b55c9f3138ab9968487957bc73d8077cf3308fb0d0b9a4"
+        }
+      ]
+    },
+    {
+      "group": "DW-11",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "observations": [
+        "Three baskets and upper glide, no side rack or lighting. Under-rack rotor and steam door compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-11/qa/open-front.png",
+          "sha256": "a1b9f0311114cb96fad5b6153322bd3beb3aa68f249dbe20ff05f70c93978c17"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-11/qa/open-threequarter.png",
+          "sha256": "211fb9337d9a59ab4a6eb8faf51228215311d269eb8220955fc0849aa488ce2f"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE5BGHE/references/gallery/02.jpg",
+          "sha256": "12f7109666784a21305f407bfcbee8e18b6de6b0ba574f506fd4790195755a31"
+        }
+      ]
+    },
+    {
+      "group": "DW-12",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 8
+      },
+      "observations": [
+        "Three Best baskets without glide, side rack, light or air filter. Steam liner and tub panels compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-12/qa/open-front.png",
+          "sha256": "5baf4d5ded3104c712582d1672c01ec271d51247dd3152cb2e5d29872701be28"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-12/qa/open-threequarter.png",
+          "sha256": "cf799b5b1e716257932044f47b947f5198e0bb40691d728f6f1548af8f1f6769"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE5BGE/references/gallery/02.jpg",
+          "sha256": "12f7109666784a21305f407bfcbee8e18b6de6b0ba574f506fd4790195755a31"
+        }
+      ]
+    },
+    {
+      "group": "DW-13",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Three Best baskets and filter without side rack, lighting or glide. Front controls and steam liner compared."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-13/qa/open-front.png",
+          "sha256": "011c12c65bbee32939fdac4160f6a78e32c9b19693a1ca440f7cacf5db199f96"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-13/qa/open-threequarter.png",
+          "sha256": "7327190a0e31e5b0d600cbd726ac5a28173f5c5abc704dfbde91d36054e7aee0"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE6BGLE/references/gallery/02.jpg",
+          "sha256": "6377a7bda6bfc2783cad1e6ebd9ce4c6040e754c9103974e0745dd80187765bf"
+        }
+      ]
+    },
+    {
+      "group": "DW-14",
+      "visually_inspected": true,
+      "open_rubric": {
+        "tub_and_inner_frame": 23,
+        "rack_configuration_and_visible_wire_forms": 28,
+        "door_liner_dispenser_and_steam_features": 19,
+        "interior_material_appearance": 12,
+        "secondary_visible_details": 9
+      },
+      "observations": [
+        "Three Best baskets, side rack and lighting; no glide. Steam liner, formed tub, broad grips and solid-green variant retained."
+      ],
+      "deductions": [
+        "내통 프레스 곡률·급수관 몰드와 개별 와이어·폴딩 치수는 사진에 맞춘 근사다.",
+        "금속 반사·코팅 와이어·플라스틱 RGB/PBR은 실물 교정하지 않아 공식 사진과 명암 차이가 남는다.",
+        "세제함 잠금부·스팀 인서트·체결부의 미세 몰드는 단순화했다.",
+        "카메라 보정값이 없어 픽셀 유사도로 취급하지 않는다."
+      ],
+      "inspected_images": [
+        {
+          "file": "models/lg/dishwashers/groups/DW-14/qa/open-front.png",
+          "sha256": "038e89ac1864130e28d13747d6cfb783ce9097775f5c8838502a1b0ed2704b74"
+        },
+        {
+          "file": "models/lg/dishwashers/groups/DW-14/qa/open-threequarter.png",
+          "sha256": "1c73c4eda620b556a90ded1086c5505b7494dba2cd56e24b319d4b0f2fa876a4"
+        },
+        {
+          "file": "models/lg/dishwashers/DUE6GLHE/references/gallery/02.jpg",
+          "sha256": "fb081f9819738474d56f927e52759b5fb544727a8ca326fb4036705dea48cb23"
+        }
+      ]
+    }
+  ]
+}

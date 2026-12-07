@@ -1,0 +1,24 @@
+const {createRequire}=require('node:module');
+const req=createRequire('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright/package.json');
+const {chromium}=req('playwright');const fs=require('node:fs');const path=require('node:path');
+(async()=>{
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
+const page=await browser.newPage({viewport:{width:1540,height:1050}});let errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.goto('http://127.0.0.1:4190/#/c/local-dishwasher-qa');await page.waitForTimeout(2500);
+const out=path.resolve(__dirname,'../../docs/dishwashers/web-qa');fs.mkdirSync(out,{recursive:true});
+await page.screenshot({path:path.join(out,'editor-initial.png')});
+fs.writeFileSync(path.join(out,'initial-body.txt'),await page.locator('body').innerText());
+console.log((await page.locator('body').innerText()).slice(0,2200));console.log('ERRORS',errors);
+const base='http://127.0.0.1:4190/api/projects/local-dishwasher-qa';
+let p=await (await page.request.get(base)).json();
+for(const x of p.scene_state.placements)await page.request.delete(base+'/placements/'+x.placement_id);
+const res=await page.request.post(base+'/placements',{data:{sku:'DUE4BGL1E',center_xz:[0,0],yaw_rad:Math.PI/2,snap:false}});console.log('PLACE',res.status(),(await res.text()).slice(0,100));
+await page.reload();await page.waitForTimeout(1800);
+console.log('CLICKABLE',await page.locator('[data-pl],[data-id],[data-placement],#placed li').evaluateAll(es=>es.map(e=>({tag:e.tagName,attrs:[...e.attributes].map(a=>[a.name,a.value])})).slice(0,15)));
+await page.locator('button[data-tab="list"]').click();await page.locator('#pls [data-sel]').first().click();
+await page.locator('[data-open]').waitFor({state:'visible',timeout:15000});
+console.log('CONTROLS',await page.locator('.dishwasher-controls').innerText());
+await page.locator('#focusProduct').click();await page.locator('[data-open]').click();await page.waitForTimeout(600);
+fs.writeFileSync(path.join(out,'after-place.html'),await page.content());
+await page.screenshot({path:path.join(out,'editor-placed.png')});console.log('ERRORS',errors);await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

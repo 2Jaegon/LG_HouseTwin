@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "date": "2026-12-04",
+  "actual_editor_skus": 21,
+  "toe_web_skus": 3,
+  "toe_web_cases": 24,
+  "site_web_skus": 2,
+  "site_web_cases": 30,
+  "cabinet_datum_web_cases": 2,
+  "installation_cases": 34,
+  "toe_boundary_cases": 58,
+  "site_boundary_unknown_cases": 77,
+  "physical_motion_unknown_skus": 21,
+  "production_deployed": false,
+  "final_served_modules_match": [
+    {
+      "source": "tools/dishwashers/installation.py",
+      "served": "tools/dishwasher_installation.py",
+      "sha256": "e24d2ae97507e7df825eba8d0b632a18d4f2fef79b5a9841797b9ac9777d397f"
+    },
+    {
+      "source": "tools/dishwashers/dishwasher_toe.py",
+      "served": "tools/dishwasher_toe.py",
+      "sha256": "c1b69230d753c58cd7afdb9cd2219701feac5d07a88d65abaf9a1a2e47e901bd"
+    },
+    {
+      "source": "tools/dishwashers/dishwasher_site_rules.py",
+      "served": "tools/dishwasher_site_rules.py",
+      "sha256": "107d8aac83a3151edb91bb4c5c283ddf68e782b90f4bfcea1a2038223d131182"
+    },
+    {
+      "source": "tools/dishwashers/dishwasher_rules.json",
+      "served": "tools/dishwasher_rules.json",
+      "sha256": "90dae0e9480648ddfd6e38819ce40d06d4f89367134369c053e817ff78f51460"
+    },
+    {
+      "source": "tools/dishwashers/dishwasher_service.py",
+      "served": "tools/dishwasher_service.py",
+      "sha256": "8a46d708908712703fec7ead25dca4e0953a659e22ca9df7d61685fc3edc0a94"
+    },
+    {
+      "source": "tools/dishwashers/dishwasher-controls.js",
+      "served": "dist/js/dishwasher-controls.js",
+      "sha256": "629cafc8aaebbba89af2576cd4467a821442b7d7b2d4f9f93eb7c3b0ac877887"
+    },
+    {
+      "source": "tools/dishwashers/dishwasher-site-controls.js",
+      "served": "dist/js/dishwasher-site-controls.js",
+      "sha256": "c88fa072b119ef51a550761d51c9e60fc943581a2e45f15001185490b28cbab8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "docs/dishwashers/web-qa/browser-results.json",
+      "sha256": "68d6c5dcb7f24cd33ccd357ad00dd06fd958d24a893c6c8026788bf1e5937502"
+    },
+    {
+      "file": "docs/dishwashers/web-qa/toe-20261204/results.json",
+      "sha256": "c316a6e92a707af300bc1e6d69bd213114bce161300152fbf5ccb45149e6fb34"
+    },
+    {
+      "file": "docs/dishwashers/web-qa/site-20261204/results.json",
+      "sha256": "35c72307492ab4d2a2ddfdf81daa70e6c9d11aa689dc77b6c2f13d476fbd8224"
+    },
+    {
+      "file": "docs/dishwashers/installation-tests.json",
+      "sha256": "2d2dbee9a38db5050705e9a31da8d9787eb676b9096fde70d14904726b98f7e2"
+    },
+    {
+      "file": "docs/dishwashers/toe-tests.json",
+      "sha256": "4328c8e7ee7918ae885d101cbd960d370a73f15aa0c2d7b3059b84c5905a609b"
+    },
+    {
+      "file": "docs/dishwashers/site-rules-tests.json",
+      "sha256": "1e22e978ee98a5fab6b6f1d823fda9b8b342509b0cf85fb02592381296894690"
+    },
+    {
+      "file": "docs/dishwashers/service-tests.json",
+      "sha256": "936fb809e20ccae66d97c66d38d8d90b8fc187fa8d451c5629974ac4d2938c60"
+    },
+    {
+      "file": "docs/dishwashers/site-fact-audit.json",
+      "sha256": "16b9f946510f3721abb4e82476a6f2562b14345db6a001181ee1fbc5c9e0197e"
+    },
+    {
+      "file": "docs/dishwashers/web-qa/datum-ui-20261204.json",
+      "sha256": "cc9fe139aaa786239e2f154197417d6265226692d9c5d4cf5d522edcb3952cfa"
+    }
+  ],
+  "notes": [
+    "Whole 21-SKU motion/editor regression retained. Final local changes to missing-input handling, socket violation handling and height-card deduplication were covered by final toe/site UI runs and executable boundary tests.",
+    "Visual/native asset verification reused with unchanged-file audit; no appearance points added from installation tests."
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "guide",
+    "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+    "resolved_url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+    "file": "models/lg/dishwashers/shared/references/guide.html",
+    "bytes": 412187,
+    "sha256": "c1db67e296973e83065465a9072c71e96cf0b1147d06e559eca67dfaa2d0b40f",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "id": "faq",
+    "url": "https://www.lge.co.kr/story/useful-tip/dishwashers-faq",
+    "resolved_url": "https://www.lge.co.kr/story/useful-tip/dishwashers-faq",
+    "file": "models/lg/dishwashers/shared/references/faq.html",
+    "bytes": 366524,
+    "sha256": "b22b17f36d0292f0e9925526163b94f496ce3465226cd9427f8a345b3eaf2de7",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "id": "ranking",
+    "url": "https://www.lge.co.kr/best-ranking/todays?categoryId=CT50000086&categoryName=%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0&superCategoryId=CT50000064",
+    "resolved_url": "https://www.lge.co.kr/best-ranking/todays?categoryId=CT50000086&categoryName=%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0&superCategoryId=CT50000064",
+    "file": "models/lg/dishwashers/shared/references/ranking.html",
+    "bytes": 372098,
+    "sha256": "59c2438f085a3af49c60584775bc5398885b2f7ddcb709f9ec5f9cce4ddb55ff",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "id": "manual-due6",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+    "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+    "file": "models/lg/dishwashers/shared/references/manual-due6.pdf",
+    "bytes": 5946269,
+    "sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+    "checked_at": "2026-12-02"
+  }
+]

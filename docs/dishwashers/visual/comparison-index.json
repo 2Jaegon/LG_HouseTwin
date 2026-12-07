@@ -1,0 +1,268 @@
+[
+  {
+    "group": "DW-01",
+    "sku": "DUE4BGL1E",
+    "files": [
+      "models/lg/dishwashers/DUE4BGL1E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-01/qa/closed-front.png",
+      "models/lg/dishwashers/DUE4BGL1E/references/gallery/03.jpg",
+      "models/lg/dishwashers/groups/DW-01/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-01-open.png",
+      "models/lg/dishwashers/groups/DW-01/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-01-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due4bgl1e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-02",
+    "sku": "DUE1BGL1E",
+    "files": [
+      "models/lg/dishwashers/DUE1BGL1E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-02/qa/closed-front.png",
+      "models/lg/dishwashers/DUE1BGL1E/references/gallery/03.jpg",
+      "models/lg/dishwashers/groups/DW-02/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-02-open.png",
+      "models/lg/dishwashers/groups/DW-02/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-02-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due1bgl1e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-03",
+    "sku": "DUE6BGE",
+    "files": [
+      "models/lg/dishwashers/DUE6BGE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-03/qa/closed-front.png",
+      "models/lg/dishwashers/DUE6BGE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-03/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-03-open.png",
+      "models/lg/dishwashers/groups/DW-03/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-03-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due6bge",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-04",
+    "sku": "DUE6BGL2E",
+    "files": [
+      "models/lg/dishwashers/DUE6BGL2E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-04/qa/closed-front.png",
+      "models/lg/dishwashers/DUE6BGL2E/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-04/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-04-open.png",
+      "models/lg/dishwashers/groups/DW-04/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-04-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due6bgl2e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-05",
+    "sku": "DEE6BGE",
+    "files": [
+      "models/lg/dishwashers/DEE6BGE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-05/qa/closed-front.png",
+      "models/lg/dishwashers/DEE6BGE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-05/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-05-open.png",
+      "models/lg/dishwashers/groups/DW-05/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-05-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/dee6bge",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-06",
+    "sku": "DUE6BGL1E",
+    "files": [
+      "models/lg/dishwashers/DUE6BGL1E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-06/qa/closed-front.png",
+      "models/lg/dishwashers/DUE6BGL1E/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-06/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-06-open.png",
+      "models/lg/dishwashers/groups/DW-06/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-06-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due6bgl1e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-07",
+    "sku": "DUE5BGL1E",
+    "files": [
+      "models/lg/dishwashers/DUE5BGL1E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-07/qa/closed-front.png",
+      "models/lg/dishwashers/DUE5BGL1E/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-07/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-07-open.png",
+      "models/lg/dishwashers/groups/DW-07/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-07-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due5bgl1e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-08",
+    "sku": "DUE6BGL3E",
+    "files": [
+      "models/lg/dishwashers/DUE6BGL3E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-08/qa/closed-front.png",
+      "models/lg/dishwashers/DUE6BGL3E/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-08/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-08-open.png",
+      "models/lg/dishwashers/groups/DW-08/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-08-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due6bgl3e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-09",
+    "sku": "DUE5BGL2E",
+    "files": [
+      "models/lg/dishwashers/DUE5BGL2E/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-09/qa/closed-front.png",
+      "models/lg/dishwashers/DUE5BGL2E/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-09/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-09-open.png",
+      "models/lg/dishwashers/groups/DW-09/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-09-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due5bgl2e",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-10",
+    "sku": "DUB61TBE",
+    "files": [
+      "models/lg/dishwashers/DUB61TBE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-10/qa/closed-front.png",
+      "models/lg/dishwashers/DUB61TBE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-10/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-10-open.png",
+      "models/lg/dishwashers/groups/DW-10/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-10-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/dub61tbe",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-11",
+    "sku": "DUE5BGHE",
+    "files": [
+      "models/lg/dishwashers/DUE5BGHE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-11/qa/closed-front.png",
+      "models/lg/dishwashers/DUE5BGHE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-11/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-11-open.png",
+      "models/lg/dishwashers/groups/DW-11/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-11-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due5bghe",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-12",
+    "sku": "DUE5BGE",
+    "files": [
+      "models/lg/dishwashers/DUE5BGE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-12/qa/closed-front.png",
+      "models/lg/dishwashers/DUE5BGE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-12/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-12-open.png",
+      "models/lg/dishwashers/groups/DW-12/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-12-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due5bge",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-13",
+    "sku": "DUE6BGLE",
+    "files": [
+      "models/lg/dishwashers/DUE6BGLE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-13/qa/closed-front.png",
+      "models/lg/dishwashers/DUE6BGLE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-13/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-13-open.png",
+      "models/lg/dishwashers/groups/DW-13/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-13-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due6bgle",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  },
+  {
+    "group": "DW-14",
+    "sku": "DUE6GLHE",
+    "files": [
+      "models/lg/dishwashers/DUE6GLHE/references/gallery/01.jpg",
+      "models/lg/dishwashers/groups/DW-14/qa/closed-front.png",
+      "models/lg/dishwashers/DUE6GLHE/references/gallery/02.jpg",
+      "models/lg/dishwashers/groups/DW-14/qa/open-front.png",
+      "docs/dishwashers/visual/before-interior-v2/DW-14-open.png",
+      "models/lg/dishwashers/groups/DW-14/qa/open-threequarter.png"
+    ],
+    "sheet": "docs/dishwashers/visual/DW-14-comparison.jpg",
+    "official_source_url": "https://www.lge.co.kr/product/dishwashers/due6glhe",
+    "open_pair_same_camera": false,
+    "open_comparison_uses_front_perspective_camera": true,
+    "studio_lighting_same_for_all_current_reconstruction_views": true,
+    "before_after_same_camera_pose": true,
+    "lighting_revision": "Added frontal reflection softbox; same current setup for every group. Prior image uses previous studio."
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "date": "2026-12-07",
+  "runs": [
+    {
+      "script": "test_installation.py",
+      "passed": true,
+      "cases_or_concurrent_pairs": 34
+    },
+    {
+      "script": "test_toe.py",
+      "passed": true,
+      "cases_or_concurrent_pairs": 58
+    },
+    {
+      "script": "test_site_rules.py",
+      "passed": true,
+      "cases_or_concurrent_pairs": 77
+    },
+    {
+      "script": "test_service.py",
+      "passed": true,
+      "cases_or_concurrent_pairs": 12
+    }
+  ]
+}

@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-04",
+  "limits_policy": "Unverified exact-SKU constraints remain null; site LG URLs cannot create trusted rules.",
+  "models": {
+    "DUE4BGL1E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Y17h92wAr7LT7sBV2Mxqwg",
+          "page": 4,
+          "version": [
+            "MFL71959121",
+            "Rev.02_031826"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE4BGL1E",
+          "cover": "모델명 : DUE4**E, DUE4****E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/Y17h92wAr7LT7sBV2Mxqwg.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "d7b659a628c7e699d0f704d25262a8c7054c426ebbc724393249238078600324",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE1BGL1E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LZAq0EEc3md9sgrA2iSmA",
+          "page": 4,
+          "version": [
+            "MFL71959119",
+            "Rev.06_031926"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE1BGL1E",
+          "cover": "모델명 : DUE2**E, DUE1***E, DUE1****E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/LZAq0EEc3md9sgrA2iSmA.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e2ac97d7ed5c961467c5bf65969af5463a91a82b0b7416eaf6b5b852d53f6a6e",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6BGE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGE",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6BGL2E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGL2E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6EWL2E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6EWL2E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DEE6BGE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DEE6BGE",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6BGL1E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGL1E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE5BGL1E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+          "page": 4,
+          "version": [
+            "MFL71959118",
+            "Rev.08_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE5BGL1E",
+          "cover": "모델명 : DUE5**E, DUE5***E, DUE5****E, DFE5**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/PcDVhXACRZY2uBxQHWYECQ.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e16f0b79c414b783f727c72ffd024a8996d83f97f6e7dc13586d45aa1fb44174",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6BGL3E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGL3E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE4BGE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=lujbpAniXj3cr1YwF11Vg",
+          "page": 4,
+          "version": [
+            "MFL71959121",
+            "Rev.00_070725"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE4BGE",
+          "cover": "모델명 : DUE4**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/lujbpAniXj3cr1YwF11Vg.pdf",
+          "specification_page": 48,
+          "electrical_page": 4,
+          "document_sha256": "fea9884f7f66a44db6a70b006ff4874e17ab861fa44b944f05a0499e828deef9",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE1BGLE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LZAq0EEc3md9sgrA2iSmA",
+          "page": 4,
+          "version": [
+            "MFL71959119",
+            "Rev.06_031926"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE1BGLE",
+          "cover": "모델명 : DUE2**E, DUE1***E, DUE1****E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/LZAq0EEc3md9sgrA2iSmA.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e2ac97d7ed5c961467c5bf65969af5463a91a82b0b7416eaf6b5b852d53f6a6e",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE5BGL2E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+          "page": 4,
+          "version": [
+            "MFL71959118",
+            "Rev.08_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE5BGL2E",
+          "cover": "모델명 : DUE5**E, DUE5***E, DUE5****E, DFE5**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/PcDVhXACRZY2uBxQHWYECQ.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e16f0b79c414b783f727c72ffd024a8996d83f97f6e7dc13586d45aa1fb44174",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DEE6EWE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DEE6EWE",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE5MBL2E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+          "page": 4,
+          "version": [
+            "MFL71959118",
+            "Rev.08_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE5MBL2E",
+          "cover": "모델명 : DUE5**E, DUE5***E, DUE5****E, DFE5**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/PcDVhXACRZY2uBxQHWYECQ.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e16f0b79c414b783f727c72ffd024a8996d83f97f6e7dc13586d45aa1fb44174",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUB61TBE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MMJtoL611Ntx1QcNnSFmHQ",
+          "page": 4,
+          "version": [
+            "MFL71959116",
+            "Rev.04_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUB61TBE",
+          "cover": "모델명 : DUB61**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/MMJtoL611Ntx1QcNnSFmHQ.pdf",
+          "specification_page": 39,
+          "electrical_page": 4,
+          "document_sha256": "05770283de05def588147ff4b58e77d08321ba1889e3764e3bf0d791a4838690",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6GLE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6GLE",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE5BGHE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+          "page": 4,
+          "version": [
+            "MFL71959118",
+            "Rev.08_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE5BGHE",
+          "cover": "모델명 : DUE5**E, DUE5***E, DUE5****E, DFE5**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/PcDVhXACRZY2uBxQHWYECQ.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e16f0b79c414b783f727c72ffd024a8996d83f97f6e7dc13586d45aa1fb44174",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE5BGE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+          "page": 4,
+          "version": [
+            "MFL71959118",
+            "Rev.08_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE5BGE",
+          "cover": "모델명 : DUE5**E, DUE5***E, DUE5****E, DFE5**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/PcDVhXACRZY2uBxQHWYECQ.pdf",
+          "specification_page": 50,
+          "electrical_page": 4,
+          "document_sha256": "e16f0b79c414b783f727c72ffd024a8996d83f97f6e7dc13586d45aa1fb44174",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6BGLE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6BGLE",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6GLHE": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6GLHE",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    },
+    "DUE6PFL3E": {
+      "inlet_hose_mm": null,
+      "drain_hose_mm": null,
+      "inlet_extension": null,
+      "drain_extension": null,
+      "inlet_connection_height_mm": null,
+      "drain_connection_height_mm": null,
+      "actual_hinge_curve": null,
+      "electrical": {
+        "reviewed": true,
+        "dedicated_circuit_required": null,
+        "dedicated_socket_required": true,
+        "power_strip_min_a": 16,
+        "power_strip_dishwasher_only": true,
+        "new_grounded_strip_required": true,
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "page": 4,
+          "version": [
+            "MFL71959117",
+            "Rev.07_030626"
+          ],
+          "checked_at": "2026-12-04",
+          "support_url": "https://www.lge.co.kr/support/product-DUE6PFL3E",
+          "cover": "모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E",
+          "render_verified": true,
+          "local_file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+          "specification_page": 57,
+          "electrical_page": 4,
+          "document_sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+          "section": "안전 / 전용 콘센트·접지·멀티 콘센트"
+        },
+        "wired_strip_required": true
+      }
+    }
+  }
+}

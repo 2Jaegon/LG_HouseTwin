@@ -1,0 +1,45 @@
+{
+  "group": "DW-01",
+  "skus": [
+    "DUE4BGL1E",
+    "DUE4BGE"
+  ],
+  "blender_version": "5.3.0",
+  "imported_real_fusion_obj": true,
+  "scale_applied_once": 0.001,
+  "fusion_meshes": 72,
+  "mesh_count": 722,
+  "closed_bounds_blender_m": {
+    "min": [
+      -0.2990000247955322,
+      -0.2835000157356262,
+      0.0
+    ],
+    "max": [
+      0.2990000247955322,
+      0.2835000157356262,
+      0.815000057220459
+    ],
+    "size": [
+      0.5980000495910645,
+      0.5670000314712524,
+      0.815000057220459
+    ]
+  },
+  "saved_and_reopened": true,
+  "negative_scale_objects": [],
+  "preview_motion_only": true,
+  "export_axes": "Blender Z-up/-Y front -> glTF Y-up/+Z front",
+  "rack_nodes": [
+    "lower",
+    "upper"
+  ],
+  "clips": [
+    "DoorOpen",
+    "Rack_lower",
+    "Rack_upper",
+    "AutoDry"
+  ],
+  "mesh_count_scope": "editable Blender parts before web batching",
+  "web_stage": "node tools/dishwashers/optimize_web.mjs; see docs/dishwashers/optimization-tests.json"
+}

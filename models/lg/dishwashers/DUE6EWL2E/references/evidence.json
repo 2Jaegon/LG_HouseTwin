@@ -1,0 +1,1154 @@
+{
+  "sku": "DUE6EWL2E",
+  "source_url": "https://www.lge.co.kr/product/dishwashers/due6ewl2e",
+  "checked_at": "2026-12-02",
+  "official_rank": 3,
+  "rank_source": "user-provided 2026-12-02 snapshot; live ranking separately archived",
+  "exact_identity_verified": true,
+  "page": {
+    "url": "https://www.lge.co.kr/product/dishwashers/due6ewl2e",
+    "resolved_url": "https://www.lge.co.kr/product/dishwashers/due6ewl2e",
+    "file": "models/lg/dishwashers/DUE6EWL2E/references/product.html",
+    "bytes": 963667,
+    "sha256": "dee7b3a39d831d2c6350e7dedc932c1622b871b1d0ca1961f4db7aa4ad3a2886",
+    "checked_at": "2026-12-02"
+  },
+  "identity": {
+    "modelId": "MD10539831",
+    "modelName": "DUE6EWL2E",
+    "modelDisplayName": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)",
+    "salesModelCode": "DUE6EWL2E",
+    "salesSuffixCode": "AKOR",
+    "url": "/dishwashers/due6ewl2e",
+    "modelReleaseDate": null
+  },
+  "full_model_code": "DUE6EWL2E.AKOR",
+  "units": [
+    {
+      "key": "MD10539831",
+      "tabLabel": "DUE6EWL2E",
+      "tabImageUrl": "/kr/images/dishwashers/md10539831/md10539831-280x280.jpg",
+      "summaryImageUrl": "/kr/images/spec/DUE6BGL2.akor_2p.jpg",
+      "keyFeatures": [
+        {
+          "name": "설치타입",
+          "value": "빌트인전용"
+        },
+        {
+          "name": "용량",
+          "value": "3~5인가구용 (14인용)"
+        },
+        {
+          "name": "걸레받이 높이(mm)",
+          "value": "150mm"
+        },
+        {
+          "name": "색상",
+          "value": "네이처 에센스 화이트"
+        }
+      ],
+      "sections": [
+        {
+          "title": "기본 사양",
+          "items": [
+            {
+              "name": "진행상황표시",
+              "value": "LED",
+              "glossary": null
+            },
+            {
+              "name": "설치타입",
+              "value": "빌트인전용",
+              "glossary": null
+            },
+            {
+              "name": "조작버튼",
+              "value": "상부터치버튼",
+              "glossary": null
+            },
+            {
+              "name": "용량",
+              "value": "3~5인가구용 (14인용)",
+              "glossary": null
+            },
+            {
+              "name": "걸레받이 높이(mm)",
+              "value": "150mm",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "디자인",
+          "items": [
+            {
+              "name": "색상",
+              "value": "네이처 에센스 화이트",
+              "glossary": null
+            },
+            {
+              "name": "도어",
+              "value": "Full-Down",
+              "glossary": null
+            },
+            {
+              "name": "세척 노즐 - 색상",
+              "value": "다크그레이",
+              "glossary": null
+            },
+            {
+              "name": "세척 노즐 - 노즐 분사구 색상",
+              "value": "오렌지",
+              "glossary": null
+            },
+            {
+              "name": "세척 노즐 - 스테인리스 커버",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "린스 세제 보충 알림",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "린스 세제 보충 알림",
+                "textContent": "린스통에 린스가 30% 이하로 남아있을 때 린스 보충 아이콘이 깜빡입니다."
+              }
+            },
+            {
+              "name": "소금 보충 알림",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "소금 보충 알림",
+                "textContent": "연수 장치에 들어 있는 소금이 떨어졌다는 알림입니다."
+              }
+            },
+            {
+              "name": "잔여 시간 표시(전면)",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "내부 조명",
+              "value": "X",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "선반 사양",
+          "items": [
+            {
+              "name": "접힘 범위 (하단 바스켓)",
+              "value": "Fully",
+              "glossary": {
+                "type": "TEXT",
+                "title": "접힘 범위 (하단 바스켓)",
+                "textContent": "접고 펼 수 있는 식기 꽂이를 적용하여 큰 냄비와 다양한 접시를 쉽게 수납할 수 있습니다. 접힘 가능 범위에 따라 수납의 활용도가 늘어납니다"
+              }
+            },
+            {
+              "name": "접힘 범위 (상단 바스켓)",
+              "value": "Fully",
+              "glossary": {
+                "type": "TEXT",
+                "title": "접힘 범위 (상단 바스켓)",
+                "textContent": "접시 거치대(식기꽂이)를 아래로 눕히거나 위로 세워 식기를 넣을 수 있는 공간 확보가 가능합니다. 또한 식기의 크기에 따라 접시 거치대(식기꽂이)를 조절할 수 있습니다. 접힘 가능 범위에 따라 수납의 활용도가 늘어납니다"
+              }
+            },
+            {
+              "name": "높낮이 조절",
+              "value": "O (3 Level)",
+              "glossary": {
+                "type": "TEXT",
+                "title": "높낮이 조절",
+                "textContent": "3단까지 높이를 조절하여 높은 용기도 한번에 적재가 가능합니다."
+              }
+            },
+            {
+              "name": "다용도 선반(3rd Rack)",
+              "value": "O (높이조절)",
+              "glossary": null
+            },
+            {
+              "name": "최대높이 (하단 바스켓) (mm)",
+              "value": "300",
+              "glossary": null
+            },
+            {
+              "name": "최대높이 (상단 바스켓) (mm)",
+              "value": "220",
+              "glossary": null
+            },
+            {
+              "name": "핸들/데코 (하단 바스켓)",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "핸들/데코 (하단 바스켓)",
+                "textContent": "바스켓을 밀고 당기는 손잡이 부분을 의미합니다."
+              }
+            },
+            {
+              "name": "핸들/데코 (상단 바스켓)",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "핸들/데코 (상단 바스켓)",
+                "textContent": "바스켓을 밀고 당기는 손잡이 부분을 의미합니다."
+              }
+            },
+            {
+              "name": "바스켓(선반) Grade",
+              "value": "Best",
+              "glossary": {
+                "type": "TEXT",
+                "title": "바스켓(선반) Grade",
+                "textContent": "식기세척기 내부 바스켓의 접힘 범위 및 내구성에 따라 달라집니다. 높은 등급의 바스켓일수록 내부 공간을 효율적으로 활용할 수 있습니다."
+              }
+            },
+            {
+              "name": "프라이팬 선반 (사이드랙)",
+              "value": "X",
+              "glossary": {
+                "type": "TEXT",
+                "title": "프라이팬 선반 (사이드랙)",
+                "textContent": "프라이팬을 바닥에 눕히지 않고 거치대에 두어 조리 도구를 적재할 공간을 늘릴 수 있습니다. * 지름이 약 30cm인 프라이팬을 수납할 때에는 상단 노즐에 닿지 않는지 반드시 확인해 주세요. (일부 모델에 한함)"
+              }
+            },
+            {
+              "name": "글라이드 레일(상단)",
+              "value": "X",
+              "glossary": null
+            },
+            {
+              "name": "칼/가위 거치대",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "태블릿 세제함",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "코스/옵션",
+          "items": [
+            {
+              "name": "세척 코스 수",
+              "value": "7",
+              "glossary": null
+            },
+            {
+              "name": "자동",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "자동",
+                "textContent": "세척 시간과 온도를 자동으로 조절합니다."
+              }
+            },
+            {
+              "name": "강력",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "강력",
+                "textContent": "표준 코스 대비 더 높은 온도로 긴 시간 동안 세척합니다."
+              }
+            },
+            {
+              "name": "다운로드",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "다운로드",
+                "textContent": "LG ThinQ 앱을 통해 제품에 코스를 다운로드 합니다."
+              }
+            },
+            {
+              "name": "부가기능 수",
+              "value": "7",
+              "glossary": null
+            },
+            {
+              "name": "스팀",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스팀",
+                "textContent": "세균, 유해물질, 알레르기 유발물질 등을 고온의 스팀으로 살균 및 제거해 주는 기능입니다."
+              }
+            },
+            {
+              "name": "예약",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "예약",
+                "textContent": "선택한 세척 코스에 대해 예약 시간을 설정합니다."
+              }
+            },
+            {
+              "name": "버튼 잠금",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "버튼 잠금",
+                "textContent": "제어창 버튼 잠금 기능을 켜거나 해제할 수 있습니다."
+              }
+            },
+            {
+              "name": "취소",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "취소",
+                "textContent": "작동 중인 세척 코스를 취소할 수 있습니다"
+              }
+            },
+            {
+              "name": "일반",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "열풍건조",
+              "value": "O",
+              "glossary": {
+                "type": "VIDEO",
+                "title": "열풍건조",
+                "videoUrl": "https://www.lge.co.kr/kr/images/dishwashers/md09195827/usp/usp_hotdry.mp4",
+                "textContent": "자동 문 열림 후 뜨거운 열풍으로 물기를 빠르게 날려 뽀송하게 건조합니다."
+              }
+            },
+            {
+              "name": "건조단독",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "건조단독",
+                "textContent": "건조만 필요할 때에는 건조 단독 코스를 사용하여 세척없이 뽀송한 건조가 가능합니다.\n\n*건조 단독 코스 선택 후, 열풍건조 시간 선택 및 실행\n*건조 단독 코스 시간 : 40/ 60/ 90분"
+              }
+            },
+            {
+              "name": "일시정지",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "일시정지",
+                "textContent": "일시정지 버튼을 누르면 작동이 멈춰 빠뜨린 설거짓거리를 물이 튈 걱정 없이 추가할 수 있습니다."
+              }
+            },
+            {
+              "name": "조용",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "상단급속",
+              "value": "O(다운로드)",
+              "glossary": null
+            },
+            {
+              "name": "살균",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "살균",
+                "textContent": "세척 및 헹굼 시 물의 온도를 최대 80℃까지 높여 세척합니다."
+              }
+            },
+            {
+              "name": "헹굼",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "통살균",
+              "value": "O(다운로드,스팀옵션기본)",
+              "glossary": null
+            },
+            {
+              "name": "원격제어",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "1시간코스",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "스마트 기능",
+          "items": [
+            {
+              "name": "원격진단, 원격모니터링",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "원격진단, 원격모니터링",
+                "textContent": "제품 사용 패턴에 따른 올바른 사용 방법 및 유용한 정보를 제공하고, 진단 결과에 따라 간편하게 해결할 수 있도록 해결 방법을 안내합니다."
+              }
+            },
+            {
+              "name": "스마트진단",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트진단",
+                "textContent": "제품의 고장 원인을 진단할 수 있는 기능입니다. 제품에 스마트 진단 로고가 있는 모델에만 적용되며 진단을 진행하는 동안 진단음이 발생하므로 상담원 연결 시에만 사용하시고 평상시에는 작동하지 마시기 바랍니다."
+              }
+            },
+            {
+              "name": "ThinQ(Wi-Fi)",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "UP 가전",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "UP 가전",
+                "textContent": "사용 중인 제품에 새로운 기능을 업데이트할 수 있는 기능입니다. 변화하는 라이프스타일과 취향에 맞게 제품을 업그레이드 할 수 있어 매일 더 새롭고 좋아진 제품을 경험하실 수 있습니다. 또한 제품 사용 중 불편한 점이나 문제가 있을 때 새로운 기능을 알려주거나 문제를 해결해 주기도 합니다. https://www.lge.co.kr/upappliance"
+              }
+            }
+          ]
+        },
+        {
+          "title": "주요 기능",
+          "items": [
+            {
+              "name": "자동 문열림 건조",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "자동 문열림 건조",
+                "textContent": "식기세척기의 세척이 끝나면 문이 자동으로 열리는 기능입니다. 증기 배출 없이 워터자켓으로 응축 건조 후 안전한 온도가 되면 자동으로 문이 열리고 잔여 수증기를 배출하기 때문에 냄새를 제거해 주고 깔끔한 건조를 도와줍니다."
+              }
+            },
+            {
+              "name": "건조방식",
+              "value": "열풍건조",
+              "glossary": {
+                "type": "TEXT",
+                "title": "건조방식",
+                "textContent": "LG 식기세척기는 총 3단계의 건조 방식을 거칩니다.('열풍건조'는 열풍 모듈 적용 모델에 한함)\n1. 워터자켓의 물을 채워 차가운 벽면으로 습기를 응축시키는 '응축건조'\n2. 응축 건조 후 자동으로 문을 열어 습기를 배출하는 '자동문열림 건조'\n3. 뜨거운 열풍으로 남아있는 물기를 말려주는 '열풍건조'"
+              }
+            },
+            {
+              "name": "인버터 DD모터",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "인버터 DD모터",
+                "textContent": "1998년 세계 최초 개발되어 LG 세탁기에 적용된 기술로 벨트와 풀리 없이 세탁통과 모터를 직접 연결한 구동 방식이 적용된 모터입니다. 기존 벨트 모터 대비 부품 간 마찰이 적어 에너지 손실이 적고 오래 써도 처음 성능을 유지하며 주기적 부품 교체 비용도 들지 않습니다. 특허받은 정밀한 제어기술로 모터 힘과 회전 방향을 자유자재로 조절해 다양하고 섬세한 세탁 모션 구현이 가능해졌습니다."
+              }
+            },
+            {
+              "name": "물 노즐 개수",
+              "value": "54",
+              "glossary": null
+            },
+            {
+              "name": "토네이도 세척 날개",
+              "value": "O",
+              "glossary": {
+                "type": "VIDEO",
+                "title": "토네이도 세척 날개",
+                "videoUrl": "https://www.lge.co.kr/kr/images/dishwashers/md08748356/usp/pc_scene2_01_mv.mp4",
+                "textContent": "54개의 입체 물살을 만들어 빠르고 강력한 세척을 도와줍니다."
+              }
+            },
+            {
+              "name": "3단 누수 방지 시스템",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "3단 누수 방지 시스템",
+                "textContent": "세척기 내부와 급배수 밸브의 누수를 감지하고 완벽하게 급수를 차단하는 다중 보호 시스템입니다. 물이 바깥으로 새어 나가는 것을 방지하는 이중 호스, 추가적인 물의 유입을 차단하는 안전 밸브, 식기세척기의 바닥 부분에 설치되어 물이 샐 경우 작동을 중단시키는 바닥 팬 등의 구성 요소로 이루어져 있습니다."
+              }
+            },
+            {
+              "name": "스마트 선반 시스템",
+              "value": "O (상단선반 전면접이식 / 하단선반 전면접이식)",
+              "glossary": {
+                "type": "TEXT",
+                "title": "스마트 선반 시스템",
+                "textContent": "선반의 높낮이와 공간을 쉽게 조절할 수 있어 작은 식기류부터 큰 냄비까지 다양한 수납이 가능한 LG DIOS 식기세척기의 선반 시스템입니다.\n\n(1) 수저, 국자, 작은 컵 등 다양한 종류의 집기류를 수납할 수 있는 다용도 선반.\n(2) 높은 용기도 한 번에 수납할 수 있는 3단 높이 조절.\n(3) 접어다 폈다 할 수 있어 다양한 식기를 수납할 수 있는 맞춤형 식기 꽂이."
+              }
+            },
+            {
+              "name": "100℃ 트루스팀",
+              "value": "O",
+              "glossary": {
+                "type": "VIDEO",
+                "title": "100℃ 트루스팀",
+                "videoUrl": "https://www.lge.co.kr/kr/images/dishwashers/md08748356/usp/pc_scene3_01_mv.mp4",
+                "textContent": "고온의 미세 스팀이 포함된 세척 코스*로 총 28종의 유해 세균, 바이러스를 99.999%까지 제거해 줍니다. \n\n* 고온의 살균세척과 스팀 분사를 병행하여 진행하는 코스"
+              }
+            },
+            {
+              "name": "높이조절 선반",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "물 분사 노출 위치",
+              "value": "3단(최상단,상단,하단)",
+              "glossary": null
+            },
+            {
+              "name": "보관기능",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "보관기능",
+                "textContent": "세척/헹굼/건조가 끝난 후 자동으로 이어지는 기능으로 식기를 꺼내지 않아도 내부의 습한 공기를 제거하는 데 도움을 줍니다.\n고객 설정에 따라  최소 1시간에서 최대 4시간(초기값) 동안 송풍팬이 작동하여 건조 성능 향상에\n도움을 주며, 식기를 더욱 쾌적한 상태로 꺼낼 수 있습니다."
+              }
+            },
+            {
+              "name": "에어 필터",
+              "value": "O",
+              "glossary": {
+                "type": "TEXT",
+                "title": "에어 필터",
+                "textContent": "생활 먼지 및 2.5~10㎛의 미세먼지를 차단하는 에어필터로 더 깨끗한 열풍건조가 가능합니다. 깨끗한 공기로 건조하기 위해 1년에 한번 에어필터를 교체하는 것을 권장합니다."
+              }
+            },
+            {
+              "name": "연수장치",
+              "value": "O",
+              "glossary": null
+            },
+            {
+              "name": "음성안내",
+              "value": "O",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "제품 사이즈",
+          "items": [
+            {
+              "name": "크기(WxHxD) (mm)",
+              "value": "598 x 815 x 567",
+              "glossary": null
+            },
+            {
+              "name": "무게(Kg)",
+              "value": "45",
+              "glossary": null
+            },
+            {
+              "name": "상판 제거 시, 제품 크기 - 깊이(mm)",
+              "value": "567",
+              "glossary": null
+            },
+            {
+              "name": "상판 제거 시, 제품 크기 - 세로(mm)",
+              "value": "815",
+              "glossary": null
+            },
+            {
+              "name": "상판 제거 시, 제품 크기 - 가로(mm)",
+              "value": "598",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "정격",
+          "items": [
+            {
+              "name": "소비 전력(W)",
+              "value": "1,600",
+              "glossary": null
+            },
+            {
+              "name": "전압(V)",
+              "value": "220",
+              "glossary": null
+            }
+          ]
+        },
+        {
+          "title": "고지정보",
+          "items": [
+            {
+              "name": "KC 인증 필 유무",
+              "value": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+              "glossary": null
+            },
+            {
+              "name": "KC인증조회",
+              "value": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+              "glossary": null
+            },
+            {
+              "name": "전기용품 안전인증(확인신고) 번호",
+              "value": "ZM07006-23002",
+              "glossary": null
+            },
+            {
+              "name": "전자파 적합성 인증(등록) 번호(무선모듈)",
+              "value": "R-C-LGE-LCWB-008",
+              "glossary": null
+            },
+            {
+              "name": "전자파 적합성 인증(등록) 번호(제품명)",
+              "value": "R-R-LGE-DUE6BG23",
+              "glossary": null
+            },
+            {
+              "name": "에너지 소비효율등급",
+              "value": "1등급",
+              "glossary": null
+            },
+            {
+              "name": "정격전압 (V/Hz)",
+              "value": "AC 220 V / 60 Hz",
+              "glossary": null
+            },
+            {
+              "name": "소비전력 (W)",
+              "value": "1,600",
+              "glossary": null
+            },
+            {
+              "name": "품명 및 모델명",
+              "value": "DUE6EWL2E.AKOR",
+              "glossary": null
+            },
+            {
+              "name": "동일모델의 출시년월",
+              "value": "2025-01",
+              "glossary": null
+            },
+            {
+              "name": "제조자 (수입자)",
+              "value": "LG전자(주)",
+              "glossary": null
+            },
+            {
+              "name": "제조국",
+              "value": "한국",
+              "glossary": null
+            },
+            {
+              "name": "제품 크기 (WxHxD, mm)",
+              "value": "598 x 815 x 567",
+              "glossary": null
+            },
+            {
+              "name": "품질보증기준",
+              "value": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+              "glossary": null
+            },
+            {
+              "name": "A/S 책임자와 전화번호",
+              "value": "LG전자서비스센터 / 1544-7777",
+              "glossary": null
+            }
+          ]
+        }
+      ],
+      "kcMarkYn": true
+    }
+  ],
+  "specs": {
+    "진행상황표시": "LED",
+    "설치타입": "빌트인전용",
+    "조작버튼": "상부터치버튼",
+    "용량": "3~5인가구용 (14인용)",
+    "걸레받이 높이(mm)": "150mm",
+    "색상": "네이처 에센스 화이트",
+    "도어": "Full-Down",
+    "세척 노즐 - 색상": "다크그레이",
+    "세척 노즐 - 노즐 분사구 색상": "오렌지",
+    "세척 노즐 - 스테인리스 커버": "O",
+    "린스 세제 보충 알림": "O",
+    "소금 보충 알림": "O",
+    "잔여 시간 표시(전면)": "O",
+    "내부 조명": "X",
+    "접힘 범위 (하단 바스켓)": "Fully",
+    "접힘 범위 (상단 바스켓)": "Fully",
+    "높낮이 조절": "O (3 Level)",
+    "다용도 선반(3rd Rack)": "O (높이조절)",
+    "최대높이 (하단 바스켓) (mm)": "300",
+    "최대높이 (상단 바스켓) (mm)": "220",
+    "핸들/데코 (하단 바스켓)": "O",
+    "핸들/데코 (상단 바스켓)": "O",
+    "바스켓(선반) Grade": "Best",
+    "프라이팬 선반 (사이드랙)": "X",
+    "글라이드 레일(상단)": "X",
+    "칼/가위 거치대": "O",
+    "태블릿 세제함": "O",
+    "세척 코스 수": "7",
+    "자동": "O",
+    "강력": "O",
+    "다운로드": "O",
+    "부가기능 수": "7",
+    "스팀": "O",
+    "예약": "O",
+    "버튼 잠금": "O",
+    "취소": "O",
+    "일반": "O",
+    "열풍건조": "O",
+    "건조단독": "O",
+    "일시정지": "O",
+    "조용": "O",
+    "상단급속": "O(다운로드)",
+    "살균": "O",
+    "헹굼": "O",
+    "통살균": "O(다운로드,스팀옵션기본)",
+    "원격제어": "O",
+    "1시간코스": "O",
+    "원격진단, 원격모니터링": "O",
+    "스마트진단": "O",
+    "ThinQ(Wi-Fi)": "O",
+    "UP 가전": "O",
+    "자동 문열림 건조": "O",
+    "건조방식": "열풍건조",
+    "인버터 DD모터": "O",
+    "물 노즐 개수": "54",
+    "토네이도 세척 날개": "O",
+    "3단 누수 방지 시스템": "O",
+    "스마트 선반 시스템": "O (상단선반 전면접이식 / 하단선반 전면접이식)",
+    "100℃ 트루스팀": "O",
+    "높이조절 선반": "O",
+    "물 분사 노출 위치": "3단(최상단,상단,하단)",
+    "보관기능": "O",
+    "에어 필터": "O",
+    "연수장치": "O",
+    "음성안내": "O",
+    "크기(WxHxD) (mm)": "598 x 815 x 567",
+    "무게(Kg)": "45",
+    "상판 제거 시, 제품 크기 - 깊이(mm)": "567",
+    "상판 제거 시, 제품 크기 - 세로(mm)": "815",
+    "상판 제거 시, 제품 크기 - 가로(mm)": "598",
+    "소비 전력(W)": "1,600",
+    "전압(V)": "220",
+    "KC 인증 필 유무": "<table ><tbody><tr><td class=\"spec_kcc\"><img src=\"/kr/pdp-common/kcclogo.jpg\" width=\"27\" height=\"40\" alt=\"KC 인증\"></td></tr></tbody></table>",
+    "KC인증조회": "<a href=\"https://www.consumer.go.kr/user/ftc/consumer/crtfc/73/selectCrtfcInfoList.do?crtfcCdS=03\" target=\"_blank\" title=\"새창열림\">공정거래위원회(소비자24)제공 인증정보 조회</a>",
+    "전기용품 안전인증(확인신고) 번호": "ZM07006-23002",
+    "전자파 적합성 인증(등록) 번호(무선모듈)": "R-C-LGE-LCWB-008",
+    "전자파 적합성 인증(등록) 번호(제품명)": "R-R-LGE-DUE6BG23",
+    "에너지 소비효율등급": "1등급",
+    "정격전압 (V/Hz)": "AC 220 V / 60 Hz",
+    "소비전력 (W)": "1,600",
+    "품명 및 모델명": "DUE6EWL2E.AKOR",
+    "동일모델의 출시년월": "2025-01",
+    "제조자 (수입자)": "LG전자(주)",
+    "제조국": "한국",
+    "제품 크기 (WxHxD, mm)": "598 x 815 x 567",
+    "품질보증기준": "결함·하자 등에 따른 소비자피해에 대해서는 소비자분쟁해결기준(소비자기본법 제 16조)에 따라 보상 가능",
+    "A/S 책임자와 전화번호": "LG전자서비스센터 / 1544-7777"
+  },
+  "gallery": [
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium-interior01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium-interior01.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/00.jpg",
+      "bytes": 29968,
+      "sha256": "6052c398fd461cf9f0be3aad1cba201e73309e931dd2a9afc20d53e8a12edea3",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium01.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium01.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/01.jpg",
+      "bytes": 9952,
+      "sha256": "ea33d10cadb3987656f646e8ba68d15a56cc6aee95a0a2b8365fda4d64eefdca",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium02.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium02.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/02.jpg",
+      "bytes": 82442,
+      "sha256": "1eafdd5609bf5ccd9e812150dcff64c4d4fbc90629cd9bbd2324de1489a888eb",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium03.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium03.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/03.jpg",
+      "bytes": 68408,
+      "sha256": "451aa903984c5e5727fc7909d229d45d2c0cfb15ad69477f45fd0a7692cbfc4a",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium04.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium04.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/04.jpg",
+      "bytes": 46960,
+      "sha256": "68290f7ec41fef3e26d5769eeb86e1c313c7421cb881c8778a598db49d466c26",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium05.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium05.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/05.jpg",
+      "bytes": 23850,
+      "sha256": "573f6e451c2b39a9a339b15ab5c5538934a76d2e67673d7257d79902696922aa",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium06.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium06.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/06.jpg",
+      "bytes": 30098,
+      "sha256": "bc19a388c9e2f74e1627bb83480f476f288efa12c21ed6b0f8f4b933ed9a1052",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium07.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium07.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/07.jpg",
+      "bytes": 13698,
+      "sha256": "0682b6380d42c117541ce7bad585a924debcab1b5b7d4feb4036a77978db9bb3",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium08.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium08.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/08.jpg",
+      "bytes": 26322,
+      "sha256": "ad9ced9dda48fead4be4bcf90ee73e033267d36d602447d266c7d7e4e7d83a38",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium09.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium09.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/09.jpg",
+      "bytes": 12948,
+      "sha256": "40fcf774e252e2333a6a7e46d48eaabf3af1ba1f8b9d8a2cb7337deb8f83c477",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium10.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium10.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/10.jpg",
+      "bytes": 4800,
+      "sha256": "5e5b7c939cb24a6c647f9a4f0a1ffac9db6b6815549a935560ff4a0024956309",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    },
+    {
+      "url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium11.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/dishwashers/md10539831/gallery/medium11.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/gallery/11.jpg",
+      "bytes": 129582,
+      "sha256": "4d32a55e659cec20b3061eb4e93afef522804226b69d1f273e49afce01d3bd50",
+      "checked_at": "2026-12-02",
+      "alt": "",
+      "reviewed": false
+    }
+  ],
+  "dimension_images": [
+    {
+      "url": "https://static.lge.co.kr/kr/images/spec/DUE6BGL2.akor_2p.jpg",
+      "resolved_url": "https://static.lge.co.kr/kr/images/spec/DUE6BGL2.akor_2p.jpg",
+      "file": "models/lg/dishwashers/DUE6EWL2E/references/dimension.jpg",
+      "bytes": 9484,
+      "sha256": "f498f99ead4cc86d9701abd142a7e04b70273d97915cab77cabc0690c0ed1a34",
+      "checked_at": "2026-12-02"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "110",
+      "question": "LG DIOS 식기세척기 사용 전 애벌 세척이 꼭 필요한가요?",
+      "answer": "<p>LG DIOS 식기세척기는 토네이도 세척날개의 강력한 물살을 통해 애벌 세척 없이도 설거지가 가능합니다.</p><p><br>■ 애벌 세척 권장 사항<br>식기세척기의 세척 기능을 최대로 활용하여 더 깨끗한 결과를 얻으려면 아래와 같이 관리해 주세요.</p><p><span style=\"background-color: rgb(255, 255, 255); color: rgb(23, 43, 77); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, &quot;Fira Sans&quot;, &quot;Droid Sans&quot;, &quot;Helvetica Neue&quot;, sans-serif; font-size: 14px;\">•&nbsp;</span>물로 가볍게 애벌 세척을 진행하여 그릇에 묻은 밥풀이나 고춧가루 등을 제거해 주세요.</p>"
+    },
+    {
+      "id": "110",
+      "question": "식기세척기 사용법이 궁금해요. 사용하다가 선반 등 구성품 교체가 필요한 경우 어떻게 하면 되나요?",
+      "answer": "<p><b>사용할 수 있는 식기 종류를 확인한 후, 식기를 애벌 세척해요.<br>\n그 후 식기세척기에 전용 세제를 넣은 뒤 식기가 서로 포개지지 않게 넣어 세척을 시작하면 돼요.</b><br>상, 하단 선반 1) 이나 수저통 2) 등 구성품 교체가 필요할 경우 LGE.COM 내 케어용품/소모품 카테고리에서 추가 구매가 가능합니다. <br><br>1) 제품별 호환 여부가 궁금하시다면, 구매를 원하시는 소모품 하단에 사용가능모델을 확인해 주세요.<br>2) 2단 모델에는 모두 수저통이 기본 제공됩니다.<br><br><a href=\"https://www.lge.co.kr/category/care-accessories/dishwasher\" style=\"font-style:italic;text-decoration:underline;\">케어용품/소모품 바로가기</a><br><a href=\"https://www.lge.co.kr/support/solutions-20151611740946\" style=\"font-style:italic;text-decoration:underline;\">스스로 해결 바로가기</a></p>"
+    },
+    {
+      "id": "110",
+      "question": "빌트인 모델을 프리스탠딩 형태로도 사용할 수 있나요?",
+      "answer": "<p><b>빌트인 전용 모델은 내부에 무게추가 없어서 좌우 고정 설치가 필수적이에요.</b><br>고정 설치를 하지 않으면 안전사고의 위험이 있어 프리스탠딩 설치가 불가능합니다.<br>또한, 고정되지 않은 조리대 등에도 설치가 어려운 점 참고해 주세요.</p>"
+    },
+    {
+      "id": "110",
+      "question": "사전답사 없이 설치해도 문제없나요?",
+      "answer": "<p>네. 대부분의 경우1) 에는 사전답사 없이 LG 전문설치기사 1회 방문만으로도 설치하는데 문제가 없습니다.&nbsp;</p><p>기존에는 2회(사전답사, 제품설치)였던 방문횟수가 1회(제품설치)로 줄어 사전답사에 소요되는 불필요한 시간을 줄일 수 있습니다.<br><br>1) 프리스탠딩 설치, 규격장 빌트인 설치, 기존 12인용 식기세척기 보유한 고객, 해당 제품 사이즈에 맞춰 리모델링 완료한 고객<br><br>* 비규격장의 경우 시공난이도에 따라 LG전문설치기사(판토스), 특수시공업체 이원 운영됩니다.<br>LG전문설치기사 시공시 1회방문만으로 One-Stop 설치 가능하며, 특수시공업체 시공이 필요한 경우 기존과 동일하게 2회 이상 방문하여 설치합니다.<br>(제품설치 위한 방문 및 점검, 특수시공업체 방문하여 싱크대 공사진행, 제품설치)<br></p>"
+    },
+    {
+      "id": "110",
+      "question": "특수시공업체는 꼭 LG전자 협력업체&#40;닥터매직, 키친앤홈&#41;만 사용해야 하나요?",
+      "answer": "<p>업체는 권장사항입니다.&nbsp;</p><p>* 단, 해당 업체의 장 시공에 따른 A/S는 1년간 무상 제공됩니다. (키친앤홈, 닥터매직)<br>* 해당 업체 외에 고객이 원하실 경우 별도 업체로 장 시공 진행 가능합니다. 대신 장 시공을 진행 하신 후 제품 설치가 가능합니다.<br></p>"
+    },
+    {
+      "id": "110",
+      "question": "베란다에 설치가 가능한가요?",
+      "answer": "<p>베란다에는 기본적으로 설치가 불가능합니다.<br><br>동절기 한파로 인한 일부 부품의 동파가 발생할 수 있으며, 물을 데우기 위한 전기 소모로 과도한 전기료가 발생할 수 있습니다.<br>또한 제품 내/외부 온도차이에 의한 제품 내부 응결 발생으로 제품 성능 및 외관에 문제가 생길 수 있습니다.<br><br>단, 확장공사 등을 통해 베란다와 주방/거실이 연결되어 있는 경우(주방/거실과 베란다를 구분하는 문이 없는 경우)에는 설치가 가능할 수 있습니다.<br></p>"
+    },
+    {
+      "id": "110",
+      "question": "식기세척기는 가정용 외에는 설치가 불가한가요?",
+      "answer": "<p>가정용 외 상업적인 용도로 사용할 경우 설치가 불가하며 아래와 같이 일반 가정과 유사한 환경일 경우 무상 품질 보증 기간을 50% 단축하여 적용합니다.<br>- 설치가 불가한 경우 : 영업, 산업, 연구/실험 용도로 사용하는 경우 (상업용 식기세척기를 사용해야 하는 음식점, 카페, 급식 시설, 연구소, 실험실 등)<br>- 무상 보증 기간을 50% 단축하여 적용하는 경우 : 일반 가정 환경과 유사하나 불특정 다수 인원 또는 공용으로 사용하는 경우 (게스트하우스, 어린이집, 회사 탕비실, 기숙사 공용 공간, 노인정 공용 공간, 공방 등)<br></p>"
+    },
+    {
+      "id": "110",
+      "question": "식기세척기 설치, 걸레받이는 어떻게 해야 하나요?",
+      "answer": "$6c"
+    },
+    {
+      "id": "110",
+      "question": "식기세척기와 전기레인지를 빌트인으로 함께 설치할 수 있나요?",
+      "answer": "<p>빌트인 타입의 식기세척기 상부에는 다른 빌트인 제품 설치가 불가하지만,</p><p>전기레인지와 함께 설치를 원하시는 경우 '빌트인 케이스'를 활용하여 설치가 가능합니다.</p><p><br>빌트인 케이스는 전기레인지 설치 공간 하부에 다른 전자제품이 있어 공간 제약이 있는 주방 환경에서도 설치가 가능합니다.</p><p><br>* 주방 구조 및 설치 환경에 따라 설치 가능 여부는 달라질 수 있으므로, 구매 전 설치 기사 상담을 통해 최종 확인해 주시기 바랍니다.</p><p>* 빌트인 케이스는 전문 설치가 필요한 부품으로 별도 구매 시 1544-7777로 문의해 주세요. <br><br><a href=\"https://www.lge.co.kr/story/user-guide/electric-ranges-install-guide\" style=\"font-style:italic;text-decoration:underline;\"><i>전기레인지 설치가이드 보러가기</i></a></p><p>&nbsp;</p>"
+    },
+    {
+      "id": "110",
+      "question": "식기세척기 세제, 어떤 걸 써야 하나요?",
+      "answer": "<p>식기세척기는 일반 세제가 아닌 식기세척기 전용 세제를 사용해야 해요. 일반적으로 가루, 액체, 타블릿 세 가지 타입이 있어요.<br>세제 종류와 제조 회사에 따라 녹는 속도, 세척 능력이 다를 수 있으니 전용 세제는 제품 정보를 충분히 확인하여 구매하시고, 식기의 양과 더러움 정도에 따라 세제 제조 회사가 표기한 권장량을 사용해 주세요.\n</p><p>&nbsp;</p><p>LG DIOS 식기세척기에 알맞은 세제를 편리하게 구매하고 싶으시다면 아래 버튼을&nbsp;클릭해 보세요.<br></p><p><br><a href=\"https://www.lge.co.kr/category/care-accessories/dishwasher\" style=\"font-style:italic;text-decoration:underline;\">케어용품/소모품 바로가기</a></p><p>&nbsp;</p>"
+    },
+    {
+      "id": "110",
+      "question": "제품을 주문했는데 배송 관련 정보는 어디서 확인할 수 있나요?",
+      "answer": "<p>제품을 구매하셨다면, <b>[마이페이지] - [쇼핑 관리] - [주문/배송/청약 조회] 페이지에서 배송 정보를 확인할 수 있어요.</b><br>단, 배송 조회는 ‘배송 중’ 상태부터 확인 가능하니 참고해 주세요.<br><br>주문/배송/청약 조회 페이지 연결을 원하시면 아래 버튼을 클릭해 보세요.</p><p> <br><a href=\"https://www.lge.co.kr/my-page/order-status\" style=\"font-style:italic;text-decoration:underline;\">주문/배송/청약 바로가기</a></p>"
+    },
+    {
+      "id": "110",
+      "question": "제품을 반품하려면 어떻게 해야 하나요?",
+      "answer": "구매한 제품의 교환 및 취소는 ‘결제 완료’ 단계까지는 마이페이지를 통해 취소 후 재주문이 가능하며, 그 이후는 고객센터로 문의가 필요해요.<br>다만 배송이 진행 중인 경우 취소 및 반품 신청이 불가하니, 이 경우 제품 수령을 완료한 후 반품 신청을 진행해 주세요.<br>단순 변심에 의한 반품은 제품 배송 완료 후 7일 이내에 온라인 접수가 가능하나, 설치 제품의 경우 인수 완료 후에는 반품이 불가한 점도 유의해 주세요.<br>\r\n<b>LG전자 고객센터(1544-7777)로 문의하시면 안내를 도와드릴게요.</b>"
+    },
+    {
+      "id": "110",
+      "question": "식기세척기, 일시불 vs 구독, 어떤 게 좋을까요?",
+      "answer": "<p>이 질문의 답은 개인마다 달라요. 초기 비용을 한 번에 지불하고 소유하고 싶으시다면 일시불 구매가 맞겠죠.<br>하지만 매달 조금씩 비용을 내면서 케어 서비스까지 정기적으로 이용하고 싶으시다면 구독 서비스도 좋은 선택이 될 수 있어요.<br>자신의 생활 패턴과 재정 상태를 잘 고려해서 결정해 보세요.<br><br>구독에 대한 세부적인 내용이 궁금하시다면 아래 버튼을 클릭해 보세요.</p><p> <br><a href=\"https://www.lge.co.kr/care-solutions/rentalService\" style=\"font-style:italic;text-decoration:underline;\">가전 구독 더 알아보기</a></p>"
+    }
+  ],
+  "official_color_relations": [],
+  "manual_candidates": [
+    "https://gscs-b2c.lge.com/downloadFile?fileId=evzRj19dcAC45WcyI17aVA",
+    "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+    "fileId != \"undefined\"}}data-file-id=\"{{fileId}}\"{{/if}}>' +\n                '<p class=\"tit\">{{ty",
+    "fileId}}\" data-cseq=\"{{item.cSeq}}\" data-os=\"{{item.os}}\" title=\"상세내용 보기\">{{#if item.os}}[{{item",
+    "fileId: $this.data('fileId'),\n                            cSeq: $this.data('cseq'),\n            "
+  ],
+  "support": {
+    "url": "https://www.lge.co.kr/support/product-DUE6EWL2E",
+    "resolved_url": "https://www.lge.co.kr/support/product-DUE6EWL2E",
+    "file": "models/lg/dishwashers/DUE6EWL2E/references/support.html",
+    "bytes": 342362,
+    "sha256": "f1e0f05a53f334a21d1347fc0bcba77ce8475ad53cb14a312485c5badd39056f",
+    "checked_at": "2026-12-02",
+    "exact_title_match": true
+  },
+  "status": "official_product_read",
+  "manuals": [
+    {
+      "url": "https://gscs-b2c.lge.com/downloadFile?fileId=evzRj19dcAC45WcyI17aVA",
+      "type": "ZIP",
+      "support_url": "https://www.lge.co.kr/support/product-DUE6EWL2E",
+      "support_title_matched": true,
+      "support_context": "\"evzRj19dcAC45WcyI17aVA\">\n\t\t\t\t\t\t\t\t\t 제품 사용 설명서(바로보기용) \n\t\t\t\t\t\t\t\t     제품의 상세 기능과 사용 방법을 안내하는 설명서입니다.\n 바로보기를 선택하면 지금 홈페이지에서 확인하실 수 있습니다. \n\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t 한글 \n\t\t\t\t\t\t\t\t\t\t 2026.03.09",
+      "resolved_url": "https://gscs-b2c.lge.com/downloadFile?fileId=evzRj19dcAC45WcyI17aVA",
+      "file": "models/lg/dishwashers/shared/references/manuals/evzRj19dcAC45WcyI17aVA.zip",
+      "bytes": 50340538,
+      "sha256": "fb59791e36a327a906c83d044d4a4531903df585255dfb3cf2c95ac84e8b4baf",
+      "checked_at": "2026-12-02",
+      "magic": "504b0304",
+      "format": "ZIP",
+      "entry_count": 419,
+      "html_entries": [
+        "ko-kr/main.html",
+        "ko-kr/topics/appendix_1.html",
+        "ko-kr/topics/chapter_1.html",
+        "ko-kr/topics/chapter_2.html",
+        "ko-kr/topics/chapter_3.html",
+        "ko-kr/topics/chapter_4.html",
+        "ko-kr/topics/chapter_5.html",
+        "ko-kr/topics/chapter_6.html",
+        "ko-kr/topics/preface_1.html",
+        "ko-kr/topics/section_1.html",
+        "ko-kr/topics/section_10.html",
+        "ko-kr/topics/section_11.html",
+        "ko-kr/topics/section_12.html",
+        "ko-kr/topics/section_13.html",
+        "ko-kr/topics/section_14.html",
+        "ko-kr/topics/section_15.html",
+        "ko-kr/topics/section_16.html",
+        "ko-kr/topics/section_17.html",
+        "ko-kr/topics/section_18.html",
+        "ko-kr/topics/section_19.html",
+        "ko-kr/topics/section_2.html",
+        "ko-kr/topics/section_20.html",
+        "ko-kr/topics/section_21.html",
+        "ko-kr/topics/section_22.html",
+        "ko-kr/topics/section_23.html",
+        "ko-kr/topics/section_24.html",
+        "ko-kr/topics/section_25.html",
+        "ko-kr/topics/section_3.html",
+        "ko-kr/topics/section_4.html",
+        "ko-kr/topics/section_5.html",
+        "ko-kr/topics/section_6.html",
+        "ko-kr/topics/section_7.html",
+        "ko-kr/topics/section_8.html",
+        "ko-kr/topics/section_9.html",
+        "ko-kr/topics/top.html",
+        "ko-kr/topics/topic_1.html",
+        "ko-kr/topics/topic_10.html",
+        "ko-kr/topics/topic_11.html",
+        "ko-kr/topics/topic_12.html",
+        "ko-kr/topics/topic_13.html",
+        "ko-kr/topics/topic_14.html",
+        "ko-kr/topics/topic_15.html",
+        "ko-kr/topics/topic_16.html",
+        "ko-kr/topics/topic_17.html",
+        "ko-kr/topics/topic_18.html",
+        "ko-kr/topics/topic_19.html",
+        "ko-kr/topics/topic_2.html",
+        "ko-kr/topics/topic_20.html",
+        "ko-kr/topics/topic_21.html",
+        "ko-kr/topics/topic_22.html",
+        "ko-kr/topics/topic_23.html",
+        "ko-kr/topics/topic_24.html",
+        "ko-kr/topics/topic_25.html",
+        "ko-kr/topics/topic_26.html",
+        "ko-kr/topics/topic_27.html",
+        "ko-kr/topics/topic_28.html",
+        "ko-kr/topics/topic_29.html",
+        "ko-kr/topics/topic_3.html",
+        "ko-kr/topics/topic_30.html",
+        "ko-kr/topics/topic_31.html",
+        "ko-kr/topics/topic_32.html",
+        "ko-kr/topics/topic_33.html",
+        "ko-kr/topics/topic_34.html",
+        "ko-kr/topics/topic_35.html",
+        "ko-kr/topics/topic_36.html",
+        "ko-kr/topics/topic_37.html",
+        "ko-kr/topics/topic_38.html",
+        "ko-kr/topics/topic_39.html",
+        "ko-kr/topics/topic_4.html",
+        "ko-kr/topics/topic_40.html",
+        "ko-kr/topics/topic_41.html",
+        "ko-kr/topics/topic_42.html",
+        "ko-kr/topics/topic_43.html",
+        "ko-kr/topics/topic_44.html",
+        "ko-kr/topics/topic_45.html",
+        "ko-kr/topics/topic_46.html",
+        "ko-kr/topics/topic_47.html",
+        "ko-kr/topics/topic_48.html",
+        "ko-kr/topics/topic_49.html",
+        "ko-kr/topics/topic_5.html",
+        "ko-kr/topics/topic_50.html",
+        "ko-kr/topics/topic_51.html",
+        "ko-kr/topics/topic_52.html",
+        "ko-kr/topics/topic_53.html",
+        "ko-kr/topics/topic_54.html",
+        "ko-kr/topics/topic_55.html",
+        "ko-kr/topics/topic_56.html",
+        "ko-kr/topics/topic_57.html",
+        "ko-kr/topics/topic_58.html",
+        "ko-kr/topics/topic_59.html",
+        "ko-kr/topics/topic_6.html",
+        "ko-kr/topics/topic_60.html",
+        "ko-kr/topics/topic_61.html",
+        "ko-kr/topics/topic_62.html",
+        "ko-kr/topics/topic_63.html",
+        "ko-kr/topics/topic_64.html",
+        "ko-kr/topics/topic_65.html",
+        "ko-kr/topics/topic_66.html",
+        "ko-kr/topics/topic_67.html",
+        "ko-kr/topics/topic_68.html",
+        "ko-kr/topics/topic_69.html",
+        "ko-kr/topics/topic_7.html",
+        "ko-kr/topics/topic_70.html",
+        "ko-kr/topics/topic_71.html",
+        "ko-kr/topics/topic_72.html",
+        "ko-kr/topics/topic_73.html",
+        "ko-kr/topics/topic_74.html",
+        "ko-kr/topics/topic_75.html",
+        "ko-kr/topics/topic_76.html",
+        "ko-kr/topics/topic_8.html",
+        "ko-kr/topics/topic_9.html",
+        "main.html"
+      ]
+    },
+    {
+      "url": "https://gscs-manual.lge.com/CDZ/MFL71959117/ko-kr/main.html",
+      "type": "html",
+      "support_url": "https://www.lge.co.kr/support/product-DUE6EWL2E",
+      "support_title_matched": true,
+      "support_context": ">\n\t\t\t\t\t\t\t\t\t\t 2026.03.09 \n\t\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t\n                                         \n\t\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t 다운로드",
+      "resolved_url": "https://gscs-manual.lge.com/CDZ/MFL71959117/ko-kr/main.html",
+      "file": "models/lg/dishwashers/shared/references/manuals/https___gscs_manual_lge_com_CDZ_MFL71959117_ko_kr_main_html.html",
+      "bytes": 23602,
+      "sha256": "544a551c4740be59f6be9c3ee034a53a5c8176a8661a4f2817a84655ffc113cc",
+      "checked_at": "2026-12-02",
+      "magic": "3c21444f",
+      "format": "HTML"
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+      "type": "PDF",
+      "support_url": "https://www.lge.co.kr/support/product-DUE6EWL2E",
+      "support_title_matched": true,
+      "support_context": "\"2026.03.11\" data-file-id=\"47eEeOZ5yQ3pVzw1uosMxg\">\n\t\t\t\t\t\t\t\t\t 제품 사용 설명서 \n\t\t\t\t\t\t\t\t     제품 설치 및 사용 방법 등을 안내하며, 제품 구입 시 함께 제공되는 설명서입니다. \n\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t \n\t\t\t\t\t\t\t\t\t\t 한글 \n\t\t\t\t\t\t\t\t\t\t 2026.03.11",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+      "file": "models/lg/dishwashers/shared/references/manuals/47eEeOZ5yQ3pVzw1uosMxg.pdf",
+      "bytes": 5946269,
+      "sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+      "checked_at": "2026-12-02",
+      "magic": "25504446",
+      "format": "PDF",
+      "pages": 60,
+      "cover_text": "제품 사용설명서\n식기세척기\n모델명 : DFE6**E, DFE6***E, DUE6**E, DUE6***E, DUE6****E, DEE6**E\n제품을 안전하고 편리하게 사용하기 위해 반드시 제품을 사용하기 전에 사용설명서를 읽어주세요.\n제품 보증서도 함께 들어있으니 잘 보관하세요.\n본 제품은 가정에서만 사용하는 실내용 기기입니다. 상업용, 실험용, 산업용으로 사용하지 마세요.\n권장 안전 사용 기간 : 5년\n권장 안전 사용 기간을 초과해서 사용하면 사용 환경의 변화나 제품의 노후로 인해 안전사고가 발생할 수 있습니다.\n권장 안전 사용 기간 내에 안전 점검을 받으세요. (안전 점검은 유료 서비스입니다.)\nMFL71959117\nRev.07_030626\n",
+      "version_candidates": [
+        "MFL71959117",
+        "Rev.07_030626"
+      ],
+      "installation_pages": [
+        58
+      ],
+      "rendered_pages": [
+        1,
+        58
+      ],
+      "specification_pages": [
+        57
+      ],
+      "electrical_pages": [
+        4
+      ],
+      "pressure_mpa": {
+        "min": 0.05,
+        "max": 1.0
+      }
+    }
+  ]
+}

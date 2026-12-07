@@ -1,0 +1,38 @@
+--- a/tools/serve_housetwin.py
++++ b/tools/serve_housetwin.py
+@@ -2,7 +2,7 @@
+ import os
+ from functools import lru_cache
+ from local_bootstrap import ROOT
+-from local_service import LocalService
++from dishwasher_service import DishwasherService as LocalService
+ from api.main import app, get_service
+ from fastapi import Depends
+ from fastapi.responses import Response
+@@ -33,7 +33,7 @@
+     return Response('window.LGB_API=""; window.LGB_LOCAL=true;',media_type='text/javascript',headers={'Cache-Control':'no-store'})
+ 
+ @app.get('/api/local-info')
+-def info():return {'local_only':True,'catalog_scope':['DUE6BGE'],'upstream_branch':'jiye','upstream_commit':'6032ac76773a9c2dbbce783a326b21f2bdcf007e'}
++def info():return {'local_only':True,'catalog_scope':[p.sku for p in local_service().catalog.products],'upstream_branch':'jiye','upstream_commit':'6032ac76773a9c2dbbce783a326b21f2bdcf007e'}
+ 
+ @app.put('/api/projects/{pid}/cabinet-opening')
+ def set_opening(pid:str,body:CabinetOpening,s:LocalService=S):
+@@ -46,6 +46,17 @@
+ @app.post('/api/projects/{pid}/placements/{plid}/align-cabinet')
+ def align(pid:str,plid:str,s:LocalService=S):return s.align_cabinet(pid,plid)
+ 
++class DishwasherUpdate(BaseModel):
++    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
++    state:dict|None=None
++    site:dict|None=None
++
++@app.get('/api/projects/{pid}/placements/{plid}/dishwasher')
++def dishwasher_data(pid:str,plid:str,s:LocalService=S):return s.dishwasher_data(pid,plid)
++
++@app.put('/api/projects/{pid}/placements/{plid}/dishwasher')
++def dishwasher_update(pid:str,plid:str,body:DishwasherUpdate,s:LocalService=S):return s.set_dishwasher(pid,plid,state=body.state,site=body.site)
++
+ app.mount('/',StaticFiles(directory=ROOT/'dist',html=True),name='redesign')
+ 
+ if __name__=='__main__':

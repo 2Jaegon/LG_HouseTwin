@@ -1,0 +1,56 @@
+[
+  {
+    "file": "models/lg/dishwashers/shared/references/manuals/AqcuRBrYfR6ZgV5R5FXNwg.zip",
+    "sha256": "f541e3d97646abcfdd481446453c28704b13543ef9e7c79995fb2e17f739d3c5",
+    "bytes": 37527990,
+    "in_web_zip": false,
+    "retained_in_repository": true,
+    "download_url": "https://gscs-b2c.lge.com/downloadFile?fileId=AqcuRBrYfR6ZgV5R5FXNwg",
+    "reason": "대용량 동영상/오프라인 설명서. 연결된 실제 PDF 원본은 웹 ZIP에 포함."
+  },
+  {
+    "file": "models/lg/dishwashers/shared/references/manuals/Etl2BkoXQg3RoqUzlDj98A.zip",
+    "sha256": "44cb4a93535b82d3ebd2f7805cb186b8d30451070c7346f6490dc786d77b091d",
+    "bytes": 41088397,
+    "in_web_zip": false,
+    "retained_in_repository": true,
+    "download_url": "https://gscs-b2c.lge.com/downloadFile?fileId=Etl2BkoXQg3RoqUzlDj98A",
+    "reason": "대용량 동영상/오프라인 설명서. 연결된 실제 PDF 원본은 웹 ZIP에 포함."
+  },
+  {
+    "file": "models/lg/dishwashers/shared/references/manuals/evzRj19dcAC45WcyI17aVA.zip",
+    "sha256": "fb59791e36a327a906c83d044d4a4531903df585255dfb3cf2c95ac84e8b4baf",
+    "bytes": 50340538,
+    "in_web_zip": false,
+    "retained_in_repository": true,
+    "download_url": "https://gscs-b2c.lge.com/downloadFile?fileId=evzRj19dcAC45WcyI17aVA",
+    "reason": "대용량 동영상/오프라인 설명서. 연결된 실제 PDF 원본은 웹 ZIP에 포함."
+  },
+  {
+    "file": "models/lg/dishwashers/shared/references/manuals/lHNXxBxJLhRQEEDdXGyug.zip",
+    "sha256": "408a9f0277cfe572f75d7a2c70e2cc13f4a15957c808ee6d03f36cef0437a3a8",
+    "bytes": 40204271,
+    "in_web_zip": false,
+    "retained_in_repository": true,
+    "download_url": "https://gscs-b2c.lge.com/downloadFile?fileId=lHNXxBxJLhRQEEDdXGyug",
+    "reason": "대용량 동영상/오프라인 설명서. 연결된 실제 PDF 원본은 웹 ZIP에 포함."
+  },
+  {
+    "file": "models/lg/dishwashers/shared/references/manuals/sri1WQ7Um4TvojwgH8n82A.zip",
+    "sha256": "843b262495ca976e506b5b3208c0a19a4f79d1527b7739b62b7291ff3ef72bce",
+    "bytes": 40305330,
+    "in_web_zip": false,
+    "retained_in_repository": true,
+    "download_url": "https://gscs-b2c.lge.com/downloadFile?fileId=sri1WQ7Um4TvojwgH8n82A",
+    "reason": "대용량 동영상/오프라인 설명서. 연결된 실제 PDF 원본은 웹 ZIP에 포함."
+  },
+  {
+    "file": "models/lg/dishwashers/shared/references/manuals/WvDhnGuJlJiNqbiJI1EOfg.zip",
+    "sha256": "bf497450579a9371f651251433d66dc1acac972afefbd25ce3571d2296cc2a8d",
+    "bytes": 29367018,
+    "in_web_zip": false,
+    "retained_in_repository": true,
+    "download_url": "https://gscs-b2c.lge.com/downloadFile?fileId=WvDhnGuJlJiNqbiJI1EOfg",
+    "reason": "대용량 동영상/오프라인 설명서. 연결된 실제 PDF 원본은 웹 ZIP에 포함."
+  }
+]

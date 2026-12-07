@@ -1,0 +1,55 @@
+{
+  "packages": [
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-dishwashers-20261204\\LG-dishwashers-21-web-20261204.zip",
+      "bytes": 337389212,
+      "sha256": "244ec9d4f075f1e421e1c42c76e79b9a6c14dd9fa44e7689d78d23830929024b",
+      "entries": 932,
+      "all_payload_hashes_verified": true
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-dishwashers-20261204\\LG-dishwashers-21-editable-20261204.zip",
+      "bytes": 13950991,
+      "sha256": "67ee06b0fb61e66a82f0000cd3f98d95cfa18ca79cd632c98ee8496b858c6c29",
+      "entries": 204,
+      "all_payload_hashes_verified": true
+    }
+  ],
+  "summary": {
+    "date": "2026-12-04",
+    "git_HEAD_at_packaging": "4f6f9a80ab59e65b5a5d155544714d41fb19f743",
+    "branch": "dishwasher/21-skus-20261202",
+    "registered_skus": 21,
+    "asset_modified_skus": 7,
+    "asset_new_skus": 14,
+    "unmodified_skus": 0,
+    "held_product_evidence_skus": 0,
+    "held_physical_motion_or_complete_installation_skus": 21,
+    "source_assembly_groups": 14,
+    "unique_visual_geometry_count": 14,
+    "manufacturer_unique_geometries": null,
+    "door_and_rack_web_qa_skus": 21,
+    "official_rules_linked_skus": 21,
+    "actual_housetwin_editor_qa_skus": 21,
+    "live_hownee_chat_verified_skus": 0,
+    "hownee_shared_result_adapter_tested": true,
+    "visual_target_status": "See visual-review.json; a working preview is not automatic 90-point appearance approval.",
+    "production_deployed": false,
+    "pushed": false,
+    "merged": false,
+    "evidence_snapshot_date": "2026-12-02",
+    "closed_visual_target_met_skus": 19,
+    "open_visual_target_met_skus": 21,
+    "both_visual_target_met_skus": 19,
+    "held_visual_90_point_target_skus": 2,
+    "overall_status": "interactive web preview delivered; open appearance target 21/21; physical installation needs verification",
+    "site_rules_date": "2026-12-04",
+    "site_rule_cases": 77,
+    "toe_web_cases": 24,
+    "site_web_cases": 30,
+    "toe_web_skus": 3,
+    "site_web_skus": 2,
+    "actual_hinge_verified_skus": 0,
+    "cabinet_datum_web_cases": 2
+  }
+}

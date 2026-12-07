@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-02",
+  "branch": "dishwasher/21-skus-20261202",
+  "items": [
+    {
+      "sku": "DUE4BGL1E",
+      "sequence": 1,
+      "rank": 8,
+      "classification": "신규",
+      "geometry_group": "DW-01",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE1BGL1E",
+      "sequence": 2,
+      "rank": 12,
+      "classification": "신규",
+      "geometry_group": "DW-02",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6BGE",
+      "sequence": 3,
+      "rank": 1,
+      "classification": "수정",
+      "geometry_group": "DW-03",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\DUE6BGE\\DUE6BGE.f3d",
+          "bytes": 866654,
+          "sha256": "02cada48178616ba084539ce8eed9fd696781d0f27124736172f0e117f656bf4"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\DUE6BGE\\DUE6BGE.step",
+          "bytes": 789878,
+          "sha256": "9fe62df7ef1b87578ec4895bf229659417d79a309517c13020c715ffe55e1e47"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\DUE6BGE\\DUE6BGE.blend",
+          "bytes": 676374,
+          "sha256": "802889aeb426958e3b3c46baed3620888637b16036b656694759fd8fd1fd829c"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\tmp\\team-lg-zip-review-r2-20261124\\data\\fusion\\DUE6BGE\\DUE6BGE.f3d",
+          "bytes": 202289,
+          "sha256": "22472aa26645f6d2393a1733e9d80fa3aed61015449fb7bdb14430ef869eb384"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6BGL2E",
+      "sequence": 4,
+      "rank": 2,
+      "classification": "신규",
+      "geometry_group": "DW-04",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6EWL2E",
+      "sequence": 5,
+      "rank": 3,
+      "classification": "신규",
+      "geometry_group": "DW-04",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DEE6BGE",
+      "sequence": 6,
+      "rank": 4,
+      "classification": "수정",
+      "geometry_group": "DW-05",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DEE6BGE\\DEE6BGE.f3d",
+          "bytes": 187886,
+          "sha256": "272a011dbe907ac54f66c493b258d64f5e90c6932281b2d226aa2765de2148ed"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DEE6BGE\\DEE6BGE.step",
+          "bytes": 70272,
+          "sha256": "9876865bb02ddc370a0431fd0120bb11436a82c1752078cf02ce17cf39804510"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6BGL1E",
+      "sequence": 7,
+      "rank": 5,
+      "classification": "신규",
+      "geometry_group": "DW-06",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE5BGL1E",
+      "sequence": 8,
+      "rank": 6,
+      "classification": "신규",
+      "geometry_group": "DW-07",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6BGL3E",
+      "sequence": 9,
+      "rank": 7,
+      "classification": "신규",
+      "geometry_group": "DW-08",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE4BGE",
+      "sequence": 10,
+      "rank": 9,
+      "classification": "신규",
+      "geometry_group": "DW-01",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE1BGLE",
+      "sequence": 11,
+      "rank": 11,
+      "classification": "신규",
+      "geometry_group": "DW-02",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE5BGL2E",
+      "sequence": 12,
+      "rank": 13,
+      "classification": "신규",
+      "geometry_group": "DW-09",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DEE6EWE",
+      "sequence": 13,
+      "rank": 14,
+      "classification": "수정",
+      "geometry_group": "DW-05",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DEE6EWE\\DEE6EWE.f3d",
+          "bytes": 185907,
+          "sha256": "d3e5525a687d25c6b175067443a95626d1731d7f1d496472dacd0d6abcb0b3e1"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DEE6EWE\\DEE6EWE.step",
+          "bytes": 70271,
+          "sha256": "5a812c8b608039196b3097eb9f545899db0097708dca737303589ab9ee35718d"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE5MBL2E",
+      "sequence": 14,
+      "rank": 16,
+      "classification": "신규",
+      "geometry_group": "DW-09",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUB61TBE",
+      "sequence": 15,
+      "rank": 17,
+      "classification": "수정",
+      "geometry_group": "DW-10",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUB61TBE\\DUB61TBE.f3d",
+          "bytes": 205112,
+          "sha256": "4c6f281107de1b87592b1b05149fb3b741b0dcdadca938dbd7198a8a0d3b32f2"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUB61TBE\\DUB61TBE.step",
+          "bytes": 78962,
+          "sha256": "ed6bd24efc0f85bbb88e46dc0b098afae40ef6d630d889c6fd12ddbaec86e657"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6GLE",
+      "sequence": 16,
+      "rank": 18,
+      "classification": "수정",
+      "geometry_group": "DW-03",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUE6GLE\\DUE6GLE.f3d",
+          "bytes": 880382,
+          "sha256": "3c645a47ee814b77db3ffc6ef3dbbfd4e285a72e441e82e6b562c9ffbd3436ff"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUE6GLE\\DUE6GLE.step",
+          "bytes": 790108,
+          "sha256": "9ba8b660312c09a38a6698ecfa126d82c4ded5f018e27537548ec4668f08f5b3"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE5BGHE",
+      "sequence": 17,
+      "rank": 20,
+      "classification": "신규",
+      "geometry_group": "DW-11",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE5BGE",
+      "sequence": 18,
+      "rank": 21,
+      "classification": "수정",
+      "geometry_group": "DW-12",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUE5BGE\\DUE5BGE.f3d",
+          "bytes": 191090,
+          "sha256": "95607b0fca820c15d6b11b6fffb19ff79cf6441c7b6d87910f8220cd00860779"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUE5BGE\\DUE5BGE.step",
+          "bytes": 70298,
+          "sha256": "6f72e236636d04c7779310ae584e0f5a8a7e095c6dd6bc24b735476cd54898ee"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6BGLE",
+      "sequence": 19,
+      "rank": 22,
+      "classification": "수정",
+      "geometry_group": "DW-13",
+      "previous_assets": [
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUE6BGLE\\DUE6BGLE.f3d",
+          "bytes": 201509,
+          "sha256": "424a51404624e8c43d5987061278febb9621fc1b2bcecfbe031a6d272145b76c"
+        },
+        {
+          "path": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\housetwin-redesign\\assets-source\\lg\\catalog-library\\DUE6BGLE\\DUE6BGLE.step",
+          "bytes": 78962,
+          "sha256": "cdbbad58223ec7f1c318e36b65cfcf52520c2fd5d412cbe06c18f0bca1996d5c"
+        }
+      ],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6GLHE",
+      "sequence": 20,
+      "rank": 23,
+      "classification": "신규",
+      "geometry_group": "DW-14",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    },
+    {
+      "sku": "DUE6PFL3E",
+      "sequence": 21,
+      "rank": 24,
+      "classification": "신규",
+      "geometry_group": "DW-08",
+      "previous_assets": [],
+      "official_evidence": "제품·정확 모델 고객지원·연결 설명서 확보",
+      "motion_evidence": "미확인 / 뷰어는 시각화 추정으로 작동"
+    }
+  ],
+  "catalog_skus": 21,
+  "visualization_geometry_groups": 14,
+  "manufacturer_unique_geometries": null,
+  "unmodified": 0,
+  "modified": 7,
+  "new": 14,
+  "held_for_product_evidence": 0
+}

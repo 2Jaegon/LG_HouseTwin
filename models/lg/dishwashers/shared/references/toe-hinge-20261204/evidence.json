@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-04",
+  "official_sources": [
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/guide.html",
+      "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+      "resolved_url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+      "sha256": "5a059307ac8b0387d4e3d6b2d7c57e944af96b92febf448122b96f5bede97e01",
+      "bytes": 413437,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/faq.html",
+      "url": "https://www.lge.co.kr/story/useful-tip/dishwashers-faq",
+      "resolved_url": "https://www.lge.co.kr/story/useful-tip/dishwashers-faq",
+      "sha256": "fa2463047a7374b5082126fd7c345bc9ab69d78e9b6612d061fed1d9d662810f",
+      "bytes": 367770,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/door-trouble.html",
+      "url": "https://www.lge.co.kr/support/solutions-20150948936664",
+      "resolved_url": "https://www.lge.co.kr/support/solutions-20150948936664",
+      "sha256": "0ec99c69a5540fc70d6f305717411d8c4dcff01fa583ebce2619385a53f8c4f1",
+      "bytes": 224501,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/b2b-20261112.pdf",
+      "url": "https://www.lge.co.kr/kr/ebook/2026/november/b2b/b2b/catImage/668/20261112_b2b_catalogue.pdf",
+      "resolved_url": "https://www.lge.co.kr/kr/ebook/2026/november/b2b/b2b/catImage/668/20261112_b2b_catalogue.pdf",
+      "sha256": "855990de1d15e278ae66fc4f10544f33820c1ff18566db3c1cce86ba3db3fadf",
+      "bytes": 7439912,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": null,
+      "url": "https://www.lg.com/lt/appliances/tips-and-guides/integrated-dishwashers-vs-freestanding-dishwashers",
+      "sha256": null,
+      "error": "HTTP Error 403: Forbidden",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/recommend-list01-08.png",
+      "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-08.png",
+      "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list01-08.png",
+      "sha256": "3c9c549b944902fb0b708b36685a6e69902306fd9c009c1f18d2d8c2dd1e7a69",
+      "bytes": 9656,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/recommend-list04-08-01.png",
+      "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-01.png",
+      "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-01.png",
+      "sha256": "2ccf05164db5911584eb8e714c91c7a2eb999827d2aa3250f3a23a29765eeb21",
+      "bytes": 9262,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/recommend-list04-08-02.png",
+      "url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-02.png",
+      "resolved_url": "https://static.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-08-02.png",
+      "sha256": "34c1d7af37f0eebc8e2ac6d310b45c72954db002891697611842e61399098688",
+      "bytes": 12276,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/support-DUE4BGL1E.html",
+      "url": "https://www.lge.co.kr/support/product-DUE4BGL1E",
+      "resolved_url": "https://www.lge.co.kr/support/product-DUE4BGL1E",
+      "sha256": "5ff737b699d5fbc7ed3886f46384617c0657599f04f2867e16d5b84a047f692f",
+      "bytes": 333568,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/support-DUE6BGL1E.html",
+      "url": "https://www.lge.co.kr/support/product-DUE6BGL1E",
+      "resolved_url": "https://www.lge.co.kr/support/product-DUE6BGL1E",
+      "sha256": "e47d3136204a0b53ab587e0cd49954f44cf57f4410d6b98bde27b03b865ba1eb",
+      "bytes": 342556,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/support-DEE6BGE.html",
+      "url": "https://www.lge.co.kr/support/product-DEE6BGE",
+      "resolved_url": "https://www.lge.co.kr/support/product-DEE6BGE",
+      "sha256": "19cfff3df1795ea00824bf71924a4ee0975e7a55d5729b73bd27ec92d0fd3735",
+      "bytes": 342494,
+      "checked_at": "2026-12-04"
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/manual-47eEeOZ5yQ3pVzw1uosMxg.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+      "sha256": "ff60f78ab8326c40b9a3446f11b49531b8f0c823a310ba98366716b633ba63f5",
+      "bytes": 5946269,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/manual-lujbpAniXj3cr1YwF11Vg.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=lujbpAniXj3cr1YwF11Vg",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=lujbpAniXj3cr1YwF11Vg",
+      "sha256": "fea9884f7f66a44db6a70b006ff4874e17ab861fa44b944f05a0499e828deef9",
+      "bytes": 5368809,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/manual-LZAq0EEc3md9sgrA2iSmA.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LZAq0EEc3md9sgrA2iSmA",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=LZAq0EEc3md9sgrA2iSmA",
+      "sha256": "e2ac97d7ed5c961467c5bf65969af5463a91a82b0b7416eaf6b5b852d53f6a6e",
+      "bytes": 5481024,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/manual-MMJtoL611Ntx1QcNnSFmHQ.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MMJtoL611Ntx1QcNnSFmHQ",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MMJtoL611Ntx1QcNnSFmHQ",
+      "sha256": "05770283de05def588147ff4b58e77d08321ba1889e3764e3bf0d791a4838690",
+      "bytes": 4333100,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/manual-PcDVhXACRZY2uBxQHWYECQ.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PcDVhXACRZY2uBxQHWYECQ",
+      "sha256": "e16f0b79c414b783f727c72ffd024a8996d83f97f6e7dc13586d45aa1fb44174",
+      "bytes": 5571822,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    },
+    {
+      "file": "models/lg/dishwashers/shared/references/toe-hinge-20261204/manual-Y17h92wAr7LT7sBV2Mxqwg.pdf",
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Y17h92wAr7LT7sBV2Mxqwg",
+      "resolved_url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Y17h92wAr7LT7sBV2Mxqwg",
+      "sha256": "d7b659a628c7e699d0f704d25262a8c7054c426ebbc724393249238078600324",
+      "bytes": 5462518,
+      "checked_at": "2026-12-04",
+      "same_bytes_as_20261202": true
+    }
+  ],
+  "support_rechecks": [
+    {
+      "sku": "DUE4BGL1E",
+      "title": "DUE4BGL1E | 고객지원 | LG전자",
+      "linked_manuals": [
+        "http://gscs-manual.lge.com/CDZ/MFL71959121/ko-kr/main.html",
+        "https://gscs-b2c.lge.com/downloadFile?fileId=lHNXxBxJLhRQEEDdXGyug",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=Y17h92wAr7LT7sBV2Mxqwg"
+      ]
+    },
+    {
+      "sku": "DUE6BGL1E",
+      "title": "DUE6BGL1E | 고객지원 | LG전자",
+      "linked_manuals": [
+        "http://gscs-manual.lge.com/CDZ/MFL71959117/ko-kr/main.html",
+        "https://gscs-b2c.lge.com/downloadFile?fileId=evzRj19dcAC45WcyI17aVA",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg"
+      ]
+    },
+    {
+      "sku": "DEE6BGE",
+      "title": "DEE6BGE | 고객지원 | LG전자",
+      "linked_manuals": [
+        "http://gscs-manual.lge.com/CDZ/MFL71959117/ko-kr/main.html",
+        "https://gscs-b2c.lge.com/downloadFile?fileId=evzRj19dcAC45WcyI17aVA",
+        "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg"
+      ]
+    }
+  ],
+  "bounded_finding": "No exact-SKU numeric hinge axis, axis-translation curve or angle-indexed lower-door sweep found in reviewed Korean support manuals, guide, help article and catalogue dishwasher pages. This does not assert that no internal LG drawing exists.",
+  "hinge_axis_mm": null,
+  "angle_position_curve": null,
+  "actual_maximum_angle_deg": null,
+  "usable_evidence": "DU/DE guide color-cell toe cutting chart; height adjustment note; tilted toe troubleshooting.",
+  "rejected_transfer": [
+    {
+      "file": "overseas-sliding-hinge.html",
+      "reason": "Different market and panel-ready DB273TX example; no exact Korean DUE/DEE linkage. Cannot assign its sliding mechanism or stated angle to these SKUs."
+    }
+  ],
+  "queries": [
+    "site:lge.co.kr 식기세척기 걸레받이 문 열림 힌지 간섭",
+    "site:lge.co.kr 식기세척기 힌지 도면",
+    "site:gscs-b2c.lge.com 식기세척기 걸레받이 힌지",
+    "site:lge.co.kr DUE6BGL1E 힌지",
+    "site:lge.co.kr DEE6BGE 힌지",
+    "site:lg.com dishwasher hinge trajectory plinth installation drawing",
+    "site:lg.com DB sliding hinge dishwasher installation"
+  ],
+  "pdf_visual_review_complete": true,
+  "overseas_page_web_read": true,
+  "overseas_raw_html_status": "HTTP 403; page text was reviewed through web search/open, no local-byte hash asserted",
+  "chart_policy": "Only explicit shaded interiors and user-declared comparison uncertainty. Mixed-color/outer boundaries and out-of-range values remain unknown; no hinge curve fitted."
+}

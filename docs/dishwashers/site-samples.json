@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "examples": [
+    {
+      "name": "verified overload",
+      "site": {
+        "work_scope": "furniture",
+        "opening": {
+          "width": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "height": [
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "depth": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "sampling_complete": true,
+          "level": true,
+          "plumb": true,
+          "obstructions_recorded": true
+        },
+        "fixation": {
+          "left": true,
+          "right": true,
+          "left_panel_sound": true,
+          "right_panel_sound": true,
+          "countertop_fixed": true
+        },
+        "site": {
+          "freezing_risk": false,
+          "use": "household",
+          "sink_or_pipe_occupied": false,
+          "special_work": []
+        },
+        "nearby": {
+          "induction": {
+            "position": "none"
+          },
+          "oven_or_gas": false
+        },
+        "toe": {
+          "leg_raise_mm": 0
+        },
+        "utilities": {
+          "socket_usage": {
+            "source": "measured",
+            "confirmed": true,
+            "evidence": "SYNTHETIC TEST ONLY / onsite record",
+            "kind": "power_strip",
+            "dishwasher_only": false,
+            "new_strip": true,
+            "wired": true,
+            "grounded": true,
+            "rating_a": 20
+          },
+          "circuit": {
+            "source": "measured",
+            "confirmed": true,
+            "evidence": "SYNTHETIC TEST ONLY / onsite record",
+            "verified_by_electrician": true,
+            "dedicated_for_dishwasher": false,
+            "shared_with": [
+              "induction",
+              "oven"
+            ],
+            "simultaneous_devices_confirmed": true,
+            "verified_allowable_load_a": 20,
+            "verified_simultaneous_load_a": 20.01
+          }
+        }
+      },
+      "placement": {
+        "sku": "DUE6BGL1E",
+        "placement_id": "synthetic",
+        "center_xz": [
+          0,
+          0
+        ],
+        "yaw_rad": 1.5707963267948966
+      },
+      "expected": {
+        "utilities.circuit": "no_fit"
+      }
+    },
+    {
+      "name": "maintenance work furniture",
+      "site": {
+        "work_scope": "furniture",
+        "opening": {
+          "width": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "height": [
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "depth": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "sampling_complete": true,
+          "level": true,
+          "plumb": true,
+          "obstructions_recorded": true
+        },
+        "fixation": {
+          "left": true,
+          "right": true,
+          "left_panel_sound": true,
+          "right_panel_sound": true,
+          "countertop_fixed": true
+        },
+        "site": {
+          "freezing_risk": false,
+          "use": "household",
+          "sink_or_pipe_occupied": false,
+          "special_work": []
+        },
+        "nearby": {
+          "induction": {
+            "position": "none"
+          },
+          "oven_or_gas": false
+        },
+        "toe": {
+          "leg_raise_mm": 0
+        },
+        "maintenance": {
+          "source": "measured",
+          "confirmed": true,
+          "evidence": "SYNTHETIC TEST ONLY / onsite record",
+          "available_mm": 700,
+          "required_swept_mm": 700,
+          "reference_source": "same_unit_measured",
+          "whole_path_measured": true,
+          "connections_release_verified": true,
+          "requires_furniture_removal": true,
+          "measurement_pose": {
+            "sku": "DUE6BGL1E",
+            "center_xz": [
+              0,
+              0
+            ],
+            "yaw_rad": 1.5707963267948966
+          },
+          "leg_raise_mm": 0
+        }
+      },
+      "placement": {
+        "sku": "DUE6BGL1E",
+        "placement_id": "synthetic",
+        "center_xz": [
+          0,
+          0
+        ],
+        "yaw_rad": 1.5707963267948966
+      },
+      "expected": {
+        "maintenance.extraction": "conditional"
+      }
+    },
+    {
+      "name": "drain actual polyline",
+      "site": {
+        "work_scope": "furniture",
+        "opening": {
+          "width": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "height": [
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "depth": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "sampling_complete": true,
+          "level": true,
+          "plumb": true,
+          "obstructions_recorded": true
+        },
+        "fixation": {
+          "left": true,
+          "right": true,
+          "left_panel_sound": true,
+          "right_panel_sound": true,
+          "countertop_fixed": true
+        },
+        "site": {
+          "freezing_risk": false,
+          "use": "household",
+          "sink_or_pipe_occupied": false,
+          "special_work": []
+        },
+        "nearby": {
+          "induction": {
+            "position": "none"
+          },
+          "oven_or_gas": false
+        },
+        "toe": {
+          "leg_raise_mm": 0
+        },
+        "utilities": {
+          "drain_branch": {
+            "source": "measured",
+            "confirmed": true,
+            "evidence": "SYNTHETIC TEST ONLY / onsite record",
+            "present": true,
+            "accessible": true,
+            "location_m": [
+              0.5,
+              0.4,
+              0
+            ]
+          },
+          "drain_route": {
+            "source": "measured",
+            "confirmed": true,
+            "evidence": "SYNTHETIC TEST ONLY / onsite record",
+            "points_m": [
+              [
+                0,
+                0.1,
+                0
+              ],
+              [
+                0.5,
+                0.1,
+                0
+              ],
+              [
+                0.5,
+                0.4,
+                0
+              ]
+            ],
+            "whole_path_visible": true,
+            "cabinet_interior_verified": true,
+            "crosses_walkway": false,
+            "crosses_island_gap": false,
+            "kinked": false,
+            "pinched": false,
+            "needs_extension": false
+          }
+        }
+      },
+      "placement": {
+        "sku": "DUE6BGL1E",
+        "placement_id": "synthetic",
+        "center_xz": [
+          0,
+          0
+        ],
+        "yaw_rad": 1.5707963267948966
+      },
+      "expected": {
+        "utilities.drain_route": "pass"
+      }
+    },
+    {
+      "name": "drain crosses_island_gap none",
+      "site": {
+        "work_scope": "none",
+        "opening": {
+          "width": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "height": [
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "depth": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "sampling_complete": true,
+          "level": true,
+          "plumb": true,
+          "obstructions_recorded": true
+        },
+        "fixation": {
+          "left": true,
+          "right": true,
+          "left_panel_sound": true,
+          "right_panel_sound": true,
+          "countertop_fixed": true
+        },
+        "site": {
+          "freezing_risk": false,
+          "use": "household",
+          "sink_or_pipe_occupied": false,
+          "special_work": []
+        },
+        "nearby": {
+          "induction": {
+            "position": "none"
+          },
+          "oven_or_gas": false
+        },
+        "toe": {
+          "leg_raise_mm": 0
+        },
+        "utilities": {
+          "drain_branch": {
+            "source": "measured",
+            "confirmed": true,
+            "evidence": "SYNTHETIC TEST ONLY / onsite record",
+            "present": true,
+            "accessible": true,
+            "location_m": [
+              0.5,
+              0.4,
+              0
+            ]
+          },
+          "drain_route": {
+            "source": "measured",
+            "confirmed": true,
+            "evidence": "SYNTHETIC TEST ONLY / onsite record",
+            "points_m": [
+              [
+                0,
+                0.1,
+                0
+              ],
+              [
+                0.5,
+                0.1,
+                0
+              ],
+              [
+                0.5,
+                0.4,
+                0
+              ]
+            ],
+            "whole_path_visible": true,
+            "cabinet_interior_verified": true,
+            "crosses_walkway": false,
+            "crosses_island_gap": true,
+            "kinked": false,
+            "pinched": false,
+            "needs_extension": false
+          }
+        }
+      },
+      "placement": {
+        "sku": "DUE6BGL1E",
+        "placement_id": "synthetic",
+        "center_xz": [
+          0,
+          0
+        ],
+        "yaw_rad": 1.5707963267948966
+      },
+      "expected": {
+        "utilities.drain_route": "no_fit"
+      }
+    },
+    {
+      "name": "same brand and user URL no approval",
+      "site": {
+        "work_scope": "furniture",
+        "opening": {
+          "width": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "width_inside_start",
+              "to": "width_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "height": [
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 835,
+              "unit": "mm",
+              "source": "measured",
+              "from": "floor_to_under_counter_inside_start",
+              "to": "floor_to_under_counter_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "depth": [
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "front",
+              "confirmed": true
+            },
+            {
+              "value": 600,
+              "unit": "mm",
+              "source": "measured",
+              "from": "front_to_back_inside_start",
+              "to": "front_to_back_inside_end",
+              "position": "back",
+              "confirmed": true
+            }
+          ],
+          "sampling_complete": true,
+          "level": true,
+          "plumb": true,
+          "obstructions_recorded": true
+        },
+        "fixation": {
+          "left": true,
+          "right": true,
+          "left_panel_sound": true,
+          "right_panel_sound": true,
+          "countertop_fixed": true
+        },
+        "site": {
+          "freezing_risk": false,
+          "use": "household",
+          "sink_or_pipe_occupied": false,
+          "special_work": []
+        },
+        "nearby": {
+          "induction": {
+            "position": "above",
+            "brand": "LG",
+            "induction_sku": "LG-test",
+            "case_sku": "LG-test",
+            "clearance_mm": 999,
+            "ventilation": true,
+            "accessories": [],
+            "approval": {
+              "sku": "DUE6BGL1E",
+              "source": {
+                "url": "https://www.lge.co.kr/fake"
+              },
+              "approved": true
+            }
+          },
+          "oven_or_gas": false
+        },
+        "toe": {
+          "leg_raise_mm": 0
+        }
+      },
+      "placement": {
+        "sku": "DUE6BGL1E",
+        "placement_id": "synthetic",
+        "center_xz": [
+          0,
+          0
+        ],
+        "yaw_rad": 1.5707963267948966
+      },
+      "expected": {
+        "nearby.induction": "unknown"
+      }
+    }
+  ]
+}

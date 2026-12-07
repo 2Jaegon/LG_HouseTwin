@@ -1,0 +1,1575 @@
+{
+  "sku": "DUE6BGLE",
+  "group": "DW-13",
+  "nominal_whd_mm": [
+    598,
+    815,
+    567
+  ],
+  "cad_axes": "X right / -Y front / Z up",
+  "cad_unit": "mm",
+  "pivot_mm": [
+    0,
+    -258.5,
+    180
+  ],
+  "panel_bottom_mm": 120,
+  "parts": [
+    {
+      "name": "ChassisLeft",
+      "lo": [
+        -299,
+        -253,
+        70
+      ],
+      "hi": [
+        -289,
+        283.5,
+        815
+      ],
+      "material": "charcoal",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "ChassisRight",
+      "lo": [
+        289,
+        -253,
+        70
+      ],
+      "hi": [
+        299,
+        283.5,
+        815
+      ],
+      "material": "charcoal",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "ChassisBack",
+      "lo": [
+        -289,
+        275,
+        70
+      ],
+      "hi": [
+        289,
+        283.5,
+        810
+      ],
+      "material": "charcoal",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "ChassisTop",
+      "lo": [
+        -289,
+        -253,
+        803
+      ],
+      "hi": [
+        289,
+        275,
+        815
+      ],
+      "material": "charcoal",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "BaseMechanism",
+      "lo": [
+        -279,
+        -125,
+        22
+      ],
+      "hi": [
+        279,
+        269,
+        158
+      ],
+      "material": "charcoal",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "ToeUndercut",
+      "lo": [
+        -277,
+        -235,
+        25
+      ],
+      "hi": [
+        277,
+        250,
+        63
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "LevelFoot_-268_-230",
+      "lo": [
+        -282,
+        -244,
+        0
+      ],
+      "hi": [
+        -254,
+        -216,
+        38
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "LevelFoot_-268_240",
+      "lo": [
+        -282,
+        226,
+        0
+      ],
+      "hi": [
+        -254,
+        254,
+        38
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "LevelFoot_268_-230",
+      "lo": [
+        254,
+        -244,
+        0
+      ],
+      "hi": [
+        282,
+        -216,
+        38
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "LevelFoot_268_240",
+      "lo": [
+        254,
+        226,
+        0
+      ],
+      "hi": [
+        282,
+        254,
+        38
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubLeft",
+      "lo": [
+        -289,
+        -250,
+        170
+      ],
+      "hi": [
+        -275,
+        275,
+        800
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubRight",
+      "lo": [
+        275,
+        -250,
+        170
+      ],
+      "hi": [
+        289,
+        275,
+        800
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubBack",
+      "lo": [
+        -275,
+        264,
+        170
+      ],
+      "hi": [
+        275,
+        275,
+        800
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubCeiling",
+      "lo": [
+        -275,
+        -250,
+        790
+      ],
+      "hi": [
+        275,
+        264,
+        803
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubFloor",
+      "lo": [
+        -275,
+        -250,
+        158
+      ],
+      "hi": [
+        275,
+        264,
+        174
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "RearWaterFeed",
+      "lo": [
+        -24,
+        251,
+        235
+      ],
+      "hi": [
+        24,
+        264,
+        785
+      ],
+      "material": "grey",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubPressedPanel_-155_310",
+      "lo": [
+        -263,
+        259,
+        205
+      ],
+      "hi": [
+        -47,
+        264,
+        415
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubPressedPanel_-155_615",
+      "lo": [
+        -263,
+        259,
+        510
+      ],
+      "hi": [
+        -47,
+        264,
+        720
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubPressedPanel_155_310",
+      "lo": [
+        47,
+        259,
+        205
+      ],
+      "hi": [
+        263,
+        264,
+        415
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubPressedPanel_155_615",
+      "lo": [
+        47,
+        259,
+        510
+      ],
+      "hi": [
+        263,
+        264,
+        720
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubSealSide_-283",
+      "lo": [
+        -283,
+        -258,
+        170
+      ],
+      "hi": [
+        -276,
+        -250,
+        800
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubSealSide_276",
+      "lo": [
+        276,
+        -258,
+        170
+      ],
+      "hi": [
+        283,
+        -250,
+        800
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "TubSealTop",
+      "lo": [
+        -283,
+        -258,
+        793
+      ],
+      "hi": [
+        283,
+        -250,
+        800
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "FrontPanel",
+      "lo": [
+        -298,
+        -283.5,
+        120
+      ],
+      "hi": [
+        298,
+        -263,
+        741
+      ],
+      "material": "finish",
+      "parent": "door",
+      "bevel_mm": 0.9,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "HandleSlope",
+      "lo": [
+        -298,
+        -283.4,
+        741
+      ],
+      "hi": [
+        298,
+        -270,
+        757
+      ],
+      "material": "finish",
+      "parent": "door",
+      "bevel_mm": 1.0,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "HandleShadow",
+      "lo": [
+        -295,
+        -269,
+        740
+      ],
+      "hi": [
+        295,
+        -258,
+        754
+      ],
+      "material": "black",
+      "parent": "door",
+      "bevel_mm": 1,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Fascia",
+      "lo": [
+        -298,
+        -283.4,
+        759
+      ],
+      "hi": [
+        298,
+        -258,
+        808
+      ],
+      "material": "finish",
+      "parent": "door",
+      "bevel_mm": 1,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "DoorLiner",
+      "lo": [
+        -284,
+        -261.5,
+        132
+      ],
+      "hi": [
+        284,
+        -252,
+        798
+      ],
+      "material": "steel",
+      "parent": "door",
+      "bevel_mm": 2,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "DoorSealL",
+      "lo": [
+        -290,
+        -253,
+        135
+      ],
+      "hi": [
+        -281,
+        -248,
+        800
+      ],
+      "material": "black",
+      "parent": "door",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "DoorSealR",
+      "lo": [
+        281,
+        -253,
+        135
+      ],
+      "hi": [
+        290,
+        -248,
+        800
+      ],
+      "material": "black",
+      "parent": "door",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "DetergentDispenser",
+      "lo": [
+        -78,
+        -251,
+        602
+      ],
+      "hi": [
+        78,
+        -237,
+        673
+      ],
+      "material": "dispenser",
+      "parent": "door",
+      "bevel_mm": 3,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "RinseAidCap",
+      "lo": [
+        37,
+        -237,
+        610
+      ],
+      "hi": [
+        69,
+        -234,
+        657
+      ],
+      "material": "dispenser",
+      "parent": "door",
+      "bevel_mm": 5,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "HingePlate_-287",
+      "lo": [
+        -287,
+        -268,
+        156
+      ],
+      "hi": [
+        -279,
+        -226,
+        210
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "HingePlate_279",
+      "lo": [
+        279,
+        -268,
+        156
+      ],
+      "hi": [
+        287,
+        -226,
+        210
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "LowerFrontBrace",
+      "lo": [
+        -238,
+        -251,
+        48
+      ],
+      "hi": [
+        238,
+        -247,
+        85
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "SideMountBracket_-292",
+      "lo": [
+        -292,
+        -267,
+        675
+      ],
+      "hi": [
+        -284,
+        -244,
+        710
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "SideMountBracket_284",
+      "lo": [
+        284,
+        -267,
+        675
+      ],
+      "hi": [
+        292,
+        -244,
+        710
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "InletOutlet",
+      "lo": [
+        -236,
+        275,
+        95
+      ],
+      "hi": [
+        -203,
+        283.5,
+        128
+      ],
+      "material": "blue",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "DrainOutlet",
+      "lo": [
+        -175,
+        275,
+        90
+      ],
+      "hi": [
+        -137,
+        283.5,
+        126
+      ],
+      "material": "grey",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "PowerExit",
+      "lo": [
+        157,
+        277,
+        92
+      ],
+      "hi": [
+        175,
+        283.5,
+        110
+      ],
+      "material": "black",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Side_206_-256.5",
+      "lo": [
+        -256.5,
+        -232,
+        206
+      ],
+      "hi": [
+        -252.5,
+        213,
+        210
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Side_206_252.5",
+      "lo": [
+        252.5,
+        -232,
+        206
+      ],
+      "hi": [
+        256.5,
+        213,
+        210
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Cross_206_-232",
+      "lo": [
+        -256.5,
+        -232,
+        206
+      ],
+      "hi": [
+        256.5,
+        -228,
+        210
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Cross_206_209",
+      "lo": [
+        -256.5,
+        209,
+        206
+      ],
+      "hi": [
+        256.5,
+        213,
+        210
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Side_370_-256.5",
+      "lo": [
+        -256.5,
+        -232,
+        370
+      ],
+      "hi": [
+        -252.5,
+        213,
+        374
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Side_370_252.5",
+      "lo": [
+        252.5,
+        -232,
+        370
+      ],
+      "hi": [
+        256.5,
+        213,
+        374
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Cross_370_-232",
+      "lo": [
+        -256.5,
+        -232,
+        370
+      ],
+      "hi": [
+        256.5,
+        -228,
+        374
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Cross_370_209",
+      "lo": [
+        -256.5,
+        209,
+        370
+      ],
+      "hi": [
+        256.5,
+        213,
+        374
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Upright_-256.5_-232",
+      "lo": [
+        -256.5,
+        -232,
+        206
+      ],
+      "hi": [
+        -252.5,
+        -228,
+        370
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Upright_-256.5_209",
+      "lo": [
+        -256.5,
+        209,
+        206
+      ],
+      "hi": [
+        -252.5,
+        213,
+        370
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Upright_252.5_-232",
+      "lo": [
+        252.5,
+        -232,
+        206
+      ],
+      "hi": [
+        256.5,
+        -228,
+        370
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Upright_252.5_209",
+      "lo": [
+        252.5,
+        209,
+        206
+      ],
+      "hi": [
+        256.5,
+        213,
+        370
+      ],
+      "material": "rack",
+      "parent": "lower",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rail_lower_-267",
+      "lo": [
+        -267,
+        -240,
+        201
+      ],
+      "hi": [
+        -263,
+        230,
+        207
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rail_lower_263",
+      "lo": [
+        263,
+        -240,
+        201
+      ],
+      "hi": [
+        267,
+        230,
+        207
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "FoldingTineBridge_lower_-150",
+      "lo": [
+        -150,
+        -198,
+        208
+      ],
+      "hi": [
+        -141,
+        170,
+        212
+      ],
+      "material": "grey",
+      "parent": "lower",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "FoldingTineBridge_lower_140",
+      "lo": [
+        140,
+        -198,
+        208
+      ],
+      "hi": [
+        149,
+        170,
+        212
+      ],
+      "material": "grey",
+      "parent": "lower",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_lower_Grip",
+      "lo": [
+        -70,
+        -237,
+        364
+      ],
+      "hi": [
+        70,
+        -224,
+        380
+      ],
+      "material": "grey",
+      "parent": "lower",
+      "bevel_mm": 3,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Side_508_-250.5",
+      "lo": [
+        -250.5,
+        -227,
+        508
+      ],
+      "hi": [
+        -246.5,
+        206,
+        512
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Side_508_246.5",
+      "lo": [
+        246.5,
+        -227,
+        508
+      ],
+      "hi": [
+        250.5,
+        206,
+        512
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Cross_508_-227",
+      "lo": [
+        -250.5,
+        -227,
+        508
+      ],
+      "hi": [
+        250.5,
+        -223,
+        512
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Cross_508_202",
+      "lo": [
+        -250.5,
+        202,
+        508
+      ],
+      "hi": [
+        250.5,
+        206,
+        512
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Side_650_-250.5",
+      "lo": [
+        -250.5,
+        -227,
+        650
+      ],
+      "hi": [
+        -246.5,
+        206,
+        654
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Side_650_246.5",
+      "lo": [
+        246.5,
+        -227,
+        650
+      ],
+      "hi": [
+        250.5,
+        206,
+        654
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Cross_650_-227",
+      "lo": [
+        -250.5,
+        -227,
+        650
+      ],
+      "hi": [
+        250.5,
+        -223,
+        654
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Cross_650_202",
+      "lo": [
+        -250.5,
+        202,
+        650
+      ],
+      "hi": [
+        250.5,
+        206,
+        654
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Upright_-250.5_-227",
+      "lo": [
+        -250.5,
+        -227,
+        508
+      ],
+      "hi": [
+        -246.5,
+        -223,
+        650
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Upright_-250.5_202",
+      "lo": [
+        -250.5,
+        202,
+        508
+      ],
+      "hi": [
+        -246.5,
+        206,
+        650
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Upright_246.5_-227",
+      "lo": [
+        246.5,
+        -227,
+        508
+      ],
+      "hi": [
+        250.5,
+        -223,
+        650
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Upright_246.5_202",
+      "lo": [
+        246.5,
+        202,
+        508
+      ],
+      "hi": [
+        250.5,
+        206,
+        650
+      ],
+      "material": "rack",
+      "parent": "upper",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rail_upper_-267",
+      "lo": [
+        -267,
+        -240,
+        503
+      ],
+      "hi": [
+        -263,
+        230,
+        509
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rail_upper_263",
+      "lo": [
+        263,
+        -240,
+        503
+      ],
+      "hi": [
+        267,
+        230,
+        509
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "FoldingTineBridge_upper_-150",
+      "lo": [
+        -150,
+        -198,
+        510
+      ],
+      "hi": [
+        -141,
+        170,
+        514
+      ],
+      "material": "grey",
+      "parent": "upper",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "FoldingTineBridge_upper_140",
+      "lo": [
+        140,
+        -198,
+        510
+      ],
+      "hi": [
+        149,
+        170,
+        514
+      ],
+      "material": "grey",
+      "parent": "upper",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_upper_Grip",
+      "lo": [
+        -70,
+        -232,
+        644
+      ],
+      "hi": [
+        70,
+        -219,
+        660
+      ],
+      "material": "grey",
+      "parent": "upper",
+      "bevel_mm": 3,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Side_723_-250.0",
+      "lo": [
+        -250.0,
+        -224,
+        723
+      ],
+      "hi": [
+        -246.0,
+        198,
+        727
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Side_723_246.0",
+      "lo": [
+        246.0,
+        -224,
+        723
+      ],
+      "hi": [
+        250.0,
+        198,
+        727
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Cross_723_-224",
+      "lo": [
+        -250.0,
+        -224,
+        723
+      ],
+      "hi": [
+        250.0,
+        -220,
+        727
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Cross_723_194",
+      "lo": [
+        -250.0,
+        194,
+        723
+      ],
+      "hi": [
+        250.0,
+        198,
+        727
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Side_758_-250.0",
+      "lo": [
+        -250.0,
+        -224,
+        758
+      ],
+      "hi": [
+        -246.0,
+        198,
+        762
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Side_758_246.0",
+      "lo": [
+        246.0,
+        -224,
+        758
+      ],
+      "hi": [
+        250.0,
+        198,
+        762
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Cross_758_-224",
+      "lo": [
+        -250.0,
+        -224,
+        758
+      ],
+      "hi": [
+        250.0,
+        -220,
+        762
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Cross_758_194",
+      "lo": [
+        -250.0,
+        194,
+        758
+      ],
+      "hi": [
+        250.0,
+        198,
+        762
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Upright_-250.0_-224",
+      "lo": [
+        -250.0,
+        -224,
+        723
+      ],
+      "hi": [
+        -246.0,
+        -220,
+        758
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Upright_-250.0_194",
+      "lo": [
+        -250.0,
+        194,
+        723
+      ],
+      "hi": [
+        -246.0,
+        198,
+        758
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Upright_246.0_-224",
+      "lo": [
+        246.0,
+        -224,
+        723
+      ],
+      "hi": [
+        250.0,
+        -220,
+        758
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Upright_246.0_194",
+      "lo": [
+        246.0,
+        194,
+        723
+      ],
+      "hi": [
+        250.0,
+        198,
+        758
+      ],
+      "material": "rack",
+      "parent": "cutlery",
+      "bevel_mm": 0.8,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rail_cutlery_-267",
+      "lo": [
+        -267,
+        -240,
+        718
+      ],
+      "hi": [
+        -263,
+        230,
+        724
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rail_cutlery_263",
+      "lo": [
+        263,
+        -240,
+        718
+      ],
+      "hi": [
+        267,
+        230,
+        724
+      ],
+      "material": "steel",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "Rack_cutlery_Grip",
+      "lo": [
+        -70,
+        -229,
+        752
+      ],
+      "hi": [
+        70,
+        -216,
+        768
+      ],
+      "material": "grey",
+      "parent": "cutlery",
+      "bevel_mm": 3,
+      "evidence": "시각화 추정"
+    },
+    {
+      "name": "AirFilterHousing",
+      "lo": [
+        230,
+        210,
+        185
+      ],
+      "hi": [
+        270,
+        260,
+        360
+      ],
+      "material": "grey",
+      "parent": "body",
+      "bevel_mm": 0.6,
+      "evidence": "시각화 추정"
+    }
+  ],
+  "racks": {
+    "lower": {
+      "bottom": 206,
+      "top": 370,
+      "width": 513,
+      "depth": 445,
+      "front": -232
+    },
+    "upper": {
+      "bottom": 508,
+      "top": 650,
+      "width": 501,
+      "depth": 433,
+      "front": -227
+    },
+    "cutlery": {
+      "bottom": 723,
+      "top": 758,
+      "width": 500,
+      "depth": 422,
+      "front": -224
+    }
+  },
+  "preview_only": true,
+  "all_non_envelope_parts": "시각화 추정; actual hinge/rack dimensions unknown",
+  "interior_revision": "2026-12-03 photo reconstruction v2; preview support height and formed parts are estimates, not hardware equivalence"
+}
