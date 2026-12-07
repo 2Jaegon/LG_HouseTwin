@@ -1,0 +1,684 @@
+{
+  "id": "OV11",
+  "kind": "builtin_warmer941",
+  "official_mm": [
+    595,
+    596,
+    575
+  ],
+  "parts": [
+    {
+      "name": "Shell_Left",
+      "lo": [
+        -280.0,
+        -257.5,
+        137
+      ],
+      "hi": [
+        -277.0,
+        181.5,
+        585
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Shell_Right",
+      "lo": [
+        277.0,
+        -257.5,
+        137
+      ],
+      "hi": [
+        280.0,
+        181.5,
+        585
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Shell_Top",
+      "lo": [
+        -280.0,
+        -257.5,
+        582
+      ],
+      "hi": [
+        280.0,
+        181.5,
+        585
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Shell_Back",
+      "lo": [
+        -280.0,
+        177.5,
+        137
+      ],
+      "hi": [
+        280.0,
+        181.5,
+        585
+      ],
+      "material": "shell",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Floor_support",
+      "lo": [
+        -280.0,
+        -257.5,
+        137
+      ],
+      "hi": [
+        280.0,
+        181.5,
+        142
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Back",
+      "lo": [
+        -247.5,
+        112.5,
+        161
+      ],
+      "hi": [
+        247.5,
+        115.5,
+        431
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Left",
+      "lo": [
+        -250.5,
+        -253.5,
+        161
+      ],
+      "hi": [
+        -247.5,
+        112.5,
+        431
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Right",
+      "lo": [
+        247.5,
+        -253.5,
+        161
+      ],
+      "hi": [
+        250.5,
+        112.5,
+        431
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Floor",
+      "lo": [
+        -247.5,
+        -253.5,
+        158
+      ],
+      "hi": [
+        247.5,
+        112.5,
+        161
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Cavity_Ceiling",
+      "lo": [
+        -247.5,
+        -253.5,
+        431
+      ],
+      "hi": [
+        247.5,
+        112.5,
+        434
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Left",
+      "lo": [
+        -280.0,
+        -253.5,
+        137
+      ],
+      "hi": [
+        -247.5,
+        -249.5,
+        585
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Right",
+      "lo": [
+        247.5,
+        -253.5,
+        137
+      ],
+      "hi": [
+        280.0,
+        -249.5,
+        585
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Top",
+      "lo": [
+        -247.5,
+        -253.5,
+        431
+      ],
+      "hi": [
+        247.5,
+        -249.5,
+        585
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Mouth_Bottom",
+      "lo": [
+        -247.5,
+        -253.5,
+        137
+      ],
+      "hi": [
+        247.5,
+        -249.5,
+        161
+      ],
+      "material": "steel",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Fixed_Control",
+      "lo": [
+        -297.5,
+        -287.5,
+        520.0
+      ],
+      "hi": [
+        297.5,
+        -267.5,
+        596.0
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Front_Trim_Left",
+      "lo": [
+        -297.5,
+        -287.5,
+        137
+      ],
+      "hi": [
+        -287.5,
+        -267.5,
+        596.0
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Front_Trim_Right",
+      "lo": [
+        287.5,
+        -287.5,
+        137
+      ],
+      "hi": [
+        297.5,
+        -267.5,
+        596.0
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Front_Trim_Bottom",
+      "lo": [
+        -297.5,
+        -287.5,
+        137
+      ],
+      "hi": [
+        297.5,
+        -267.5,
+        143
+      ],
+      "material": "finish",
+      "parent": "Body",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Door_Left",
+      "lo": [
+        -295.5,
+        -287.5,
+        144
+      ],
+      "hi": [
+        -184.45,
+        -253.5,
+        518.0
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Right",
+      "lo": [
+        184.45,
+        -287.5,
+        144
+      ],
+      "hi": [
+        295.5,
+        -253.5,
+        518.0
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Top",
+      "lo": [
+        -184.45,
+        -287.5,
+        435.38
+      ],
+      "hi": [
+        184.45,
+        -253.5,
+        518.0
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Bottom",
+      "lo": [
+        -184.45,
+        -287.5,
+        144
+      ],
+      "hi": [
+        184.45,
+        -253.5,
+        244.98000000000002
+      ],
+      "material": "finish",
+      "parent": "Door",
+      "bevel_mm": 2
+    },
+    {
+      "name": "Door_Glass",
+      "lo": [
+        -184.45,
+        -284.5,
+        244.98000000000002
+      ],
+      "hi": [
+        184.45,
+        -280.5,
+        435.38
+      ],
+      "material": "glass",
+      "parent": "Door",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Door_Inner_Left",
+      "lo": [
+        -287.5,
+        -255.5,
+        153
+      ],
+      "hi": [
+        -180.45,
+        -252.5,
+        509.0
+      ],
+      "material": "charcoal",
+      "parent": "Door",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Door_Inner_Right",
+      "lo": [
+        180.45,
+        -255.5,
+        153
+      ],
+      "hi": [
+        287.5,
+        -252.5,
+        509.0
+      ],
+      "material": "charcoal",
+      "parent": "Door",
+      "bevel_mm": 1
+    },
+    {
+      "name": "Handle_Left",
+      "lo": [
+        -202.3,
+        -315.5,
+        489.0
+      ],
+      "hi": [
+        -184.45,
+        -286.5,
+        507.0
+      ],
+      "material": "handle",
+      "parent": "Door",
+      "bevel_mm": 3
+    },
+    {
+      "name": "Handle_Right",
+      "lo": [
+        184.45,
+        -315.5,
+        489.0
+      ],
+      "hi": [
+        202.3,
+        -286.5,
+        507.0
+      ],
+      "material": "handle",
+      "parent": "Door",
+      "bevel_mm": 3
+    },
+    {
+      "name": "Handle_Grip",
+      "lo": [
+        -202.3,
+        -318.5,
+        491.0
+      ],
+      "hi": [
+        202.3,
+        -307.5,
+        505.0
+      ],
+      "material": "handle",
+      "parent": "Door",
+      "bevel_mm": 5
+    },
+    {
+      "name": "Warmer_case_bottom",
+      "lo": [
+        -278.5,
+        -266.5,
+        0
+      ],
+      "hi": [
+        278.5,
+        287.5,
+        2
+      ],
+      "parent": "WarmerHousing",
+      "material": "shell",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_case_side_-1",
+      "lo": [
+        -278.5,
+        -266.5,
+        2
+      ],
+      "hi": [
+        -276.5,
+        287.5,
+        137
+      ],
+      "parent": "WarmerHousing",
+      "material": "shell",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_case_side_1",
+      "lo": [
+        276.5,
+        -266.5,
+        2
+      ],
+      "hi": [
+        278.5,
+        287.5,
+        137
+      ],
+      "parent": "WarmerHousing",
+      "material": "shell",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_case_rear",
+      "lo": [
+        -278.5,
+        285.5,
+        2
+      ],
+      "hi": [
+        278.5,
+        287.5,
+        137
+      ],
+      "parent": "WarmerHousing",
+      "material": "shell",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_case_top",
+      "lo": [
+        -278.5,
+        -266.5,
+        135
+      ],
+      "hi": [
+        278.5,
+        287.5,
+        137
+      ],
+      "parent": "WarmerHousing",
+      "material": "shell",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_front",
+      "lo": [
+        -297.5,
+        -287.5,
+        0
+      ],
+      "hi": [
+        297.5,
+        -266.5,
+        133
+      ],
+      "parent": "WarmerDrawer",
+      "material": "finish",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_pan_bottom",
+      "lo": [
+        -259,
+        -266.5,
+        13
+      ],
+      "hi": [
+        259,
+        185,
+        15
+      ],
+      "parent": "WarmerDrawer",
+      "material": "steel",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_pan_side_-1",
+      "lo": [
+        -261,
+        -266.5,
+        15
+      ],
+      "hi": [
+        -259,
+        187,
+        90
+      ],
+      "parent": "WarmerDrawer",
+      "material": "steel",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_pan_side_1",
+      "lo": [
+        259,
+        -266.5,
+        15
+      ],
+      "hi": [
+        261,
+        187,
+        90
+      ],
+      "parent": "WarmerDrawer",
+      "material": "steel",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_pan_back",
+      "lo": [
+        -259,
+        185,
+        15
+      ],
+      "hi": [
+        259,
+        187,
+        90
+      ],
+      "parent": "WarmerDrawer",
+      "material": "steel",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_runner_-1",
+      "lo": [
+        -273,
+        -230,
+        25
+      ],
+      "hi": [
+        -267,
+        230,
+        39
+      ],
+      "parent": "WarmerHousing",
+      "material": "steel",
+      "bevel_mm": 0.6
+    },
+    {
+      "name": "Warmer_runner_1",
+      "lo": [
+        267,
+        -230,
+        25
+      ],
+      "hi": [
+        273,
+        230,
+        39
+      ],
+      "parent": "WarmerHousing",
+      "material": "steel",
+      "bevel_mm": 0.6
+    }
+  ],
+  "front_mm": -287.5,
+  "door_bottom_mm": 144,
+  "door_top_mm": 518.0,
+  "pivot_mm": [
+    0,
+    -254.5,
+    146
+  ],
+  "cavity": {
+    "width": 495.0,
+    "bottom": 24,
+    "top": 294,
+    "rear": 165.5,
+    "front": -200.5
+  },
+  "window_mm": [
+    -184.45,
+    184.45,
+    107.98,
+    298.38
+  ],
+  "insertion_visual_mm": [
+    560,
+    448,
+    448.0
+  ],
+  "geometry_evidence": "official outer dimensions; photo-derived reconstruction details; physical mechanism unverified",
+  "front_datum_repaired": true,
+  "datum_repair_mm": -21,
+  "official_envelope_front_mm": -234.5,
+  "base_sku": "MZ941CLCAT",
+  "base_group": "OV05",
+  "reconstruction_note": "Published envelope595x596x575; depth reference conflict retained. Reused oven CAD shifted137up/53forward, novel warming housing/drawer. Detail positions are visual estimates."
+}

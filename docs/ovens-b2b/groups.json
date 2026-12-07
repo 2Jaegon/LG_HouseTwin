@@ -1,0 +1,22 @@
+[
+  {
+    "id": "OV10",
+    "skus": [
+      "MZ385EBTAD"
+    ],
+    "representative": "MZ385EBTAD",
+    "kind": "builtin_warmer385",
+    "base_group_reused": "OV06",
+    "new_combination_geometry": true
+  },
+  {
+    "id": "OV11",
+    "skus": [
+      "MZ941CLCATD"
+    ],
+    "representative": "MZ941CLCATD",
+    "kind": "builtin_warmer941",
+    "base_group_reused": "OV05",
+    "new_combination_geometry": true
+  }
+]

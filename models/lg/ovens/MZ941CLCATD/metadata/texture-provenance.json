@@ -1,0 +1,17 @@
+{
+  "sku": "MZ941CLCATD",
+  "source": "docs\\ovens-b2b\\references\\MZ941CLCATD-front.jpg",
+  "upper_crop": [
+    247,
+    66,
+    853,
+    488
+  ],
+  "warmer_crop": [
+    247,
+    529,
+    853,
+    665
+  ],
+  "pixels_are_not_dimensions": true
+}

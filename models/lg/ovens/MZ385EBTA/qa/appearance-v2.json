@@ -1,0 +1,27 @@
+{
+  "sku": "MZ385EBTA",
+  "revision": 2,
+  "source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+  "glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+  "features": [
+    "rounded pressed cavity",
+    "model-family accessory configuration",
+    "rolled rim and supports",
+    "perforated fan guard",
+    "roof heater grid",
+    "layered inner door/choke/gasket",
+    "latches/pads/fasteners",
+    "registered controls",
+    "corrected photo reflectance",
+    "studio matched comparison"
+  ],
+  "cavity_visual_mm": [
+    430,
+    265,
+    360
+  ],
+  "cavity_detail_position_basis": "photo/manual reconstruction; not installation or mechanism measurements",
+  "official_mechanism_fields_changed": false,
+  "comparison_pose_deg": 48,
+  "comparison_pose_is_official": false
+}

@@ -1,0 +1,208 @@
+{
+  "passed": true,
+  "baseline": "555b87e",
+  "sku_count": 20,
+  "official_mechanism_numeric_verified": 0,
+  "records": [
+    {
+      "sku": "ML39BW",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "official_mechanism": {
+        "official_pivot_mm": null,
+        "official_max_deg": null,
+        "official_axis_translation_mm": null,
+        "official_front_projection_mm": null
+      },
+      "official_installation_and_dimension_facts_unchanged": true
+    }
+  ]
+}

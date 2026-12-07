@@ -1,0 +1,26 @@
+{
+  "sku": "MZ385EBTA",
+  "blend_reopened": true,
+  "native_parts": 416,
+  "web_meshes_before": 416,
+  "web_meshes_after": 18,
+  "native_source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+  "web_glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5950000286102295,
+    0.4690000116825104,
+    0.45900002121925354
+  ],
+  "actual_closed_size_m_cad": [
+    0.5950000286102295,
+    0.5029999762773514,
+    0.45900002121925354
+  ],
+  "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+  "appearance_revision": 2,
+  "animation_name_canonical": true
+}

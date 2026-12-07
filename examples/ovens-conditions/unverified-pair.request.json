@@ -1,0 +1,10 @@
+{
+  "oven_sku":"MZO38EBT",
+  "site":{
+    "installation_profile":"guide:lower:oven","installation_drawing":"guide:lower:oven","location":"base_cabinet","configuration":"oven_only",
+    "combination":{"kind":"under_cooktop","other":{"sku":"UNVERIFIED_INDUCTION","brand":"미확인"},"lower_gap_mm":{"value":30,"source":"synthetic_fixture","datum":"인덕션 최하단부터 오븐 최상단; 합성 예제"}},
+    "construction":{"permissions":{"cabinet_modification":{"allowed":true,"input_source":"user_consent"}}}
+  },
+  "expected_pair_scope":"unknown",
+  "note":"상대 모델과 공식 자료를 확보하지 않은 예제. 이 숫자를 제조사 최소값이나 호환 제품 추천으로 사용하지 않습니다."
+}

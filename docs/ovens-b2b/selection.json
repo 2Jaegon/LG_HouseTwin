@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-04",
+  "official_catalog_xml": {
+    "url": "https://www.lge.co.kr/uploads/kr/business/product/xml/retrieveXmlProductList_CT00020102.xml",
+    "sha256": "772e6f3cc567f80cdbf7f2864c040de5efd7233c9b5263b17d884adef0c57d7f"
+  },
+  "official_catalog_unique_skus": [
+    "MZ385EBT1",
+    "MZ385EBTA",
+    "MZ385EBTAD",
+    "MZ941CLCAT",
+    "MZ941CLCATD",
+    "MZL94HBT",
+    "MZO38EBT"
+  ],
+  "excluded_already_modeled": [
+    "MZ385EBT1",
+    "MZ385EBTA",
+    "MZ941CLCAT",
+    "MZL94HBT",
+    "MZO38EBT"
+  ],
+  "selected": [
+    "MZ385EBTAD",
+    "MZ941CLCATD"
+  ],
+  "selection_reason": "All two remaining exact SKUs in the reviewed official B2B category feed. Warming-drawer combinations; not two new oven-only bodies.",
+  "purchase_order": {
+    "platform": "Gmarket",
+    "seller": "태영가전 / taeyoungg",
+    "source_url": "https://m.gmarket.co.kr/n/minishop/taeyoungg/list?isShopCategory=false&lcode=100000008",
+    "observation": "public search-index snapshot, crawled about 4 days before check; direct live counter unavailable",
+    "current_live_counter_verified": false,
+    "industry_sales_rank_verified": false,
+    "comparable_listing_counters": [
+      {
+        "sku": "MZ385EBTAD",
+        "purchase_count": 10
+      },
+      {
+        "sku": "MZ941CLCATD",
+        "purchase_count": 2
+      }
+    ],
+    "method": "Same storefront listing counters determine work priority only. Do not aggregate listings, equate to national/B2B market sales or imply a measurement period."
+  }
+}

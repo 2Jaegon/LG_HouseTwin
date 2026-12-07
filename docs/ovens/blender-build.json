@@ -1,0 +1,602 @@
+[
+  {
+    "sku": "MLJ39HW",
+    "group": "OV01",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ39KR",
+    "group": "OV01",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "81022c0d5e902b763977f52a3b6eb52ceccb026aa75fb19d1ab239424b55b7bf",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ39PR",
+    "group": "OV01",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ39ER",
+    "group": "OV01",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "9837379aa8eb7907c140589635657ed302ac8adcc2df2b17c49a6a4e57174537",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ32EWSO",
+    "group": "OV02",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ]
+    },
+    "official_outer_mm": [
+      527.0,
+      394.0,
+      480.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 373,
+    "glb_sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+    "nominal_body_size_m_cad_axes": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ32PWSO",
+    "group": "OV02",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ]
+    },
+    "official_outer_mm": [
+      527.0,
+      394.0,
+      480.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 373,
+    "glb_sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+    "nominal_body_size_m_cad_axes": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ32HWS",
+    "group": "OV02",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ]
+    },
+    "official_outer_mm": [
+      527.0,
+      394.0,
+      480.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 373,
+    "glb_sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+    "nominal_body_size_m_cad_axes": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ32ERS",
+    "group": "OV02",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ]
+    },
+    "official_outer_mm": [
+      527.0,
+      394.0,
+      480.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 373,
+    "glb_sha256": "027880ca638060baf9833b9191fa82c26aab54bd2e51a111a5d468f9c01e10a0",
+    "nominal_body_size_m_cad_axes": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ32HRS",
+    "group": "OV02",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ]
+    },
+    "official_outer_mm": [
+      527.0,
+      394.0,
+      480.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 373,
+    "glb_sha256": "c43f15d6237a68626b5272c1d8df7b3f0fbda45cf28243c25c292bdc2124189e",
+    "nominal_body_size_m_cad_axes": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ32MRS",
+    "group": "OV02",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ]
+    },
+    "official_outer_mm": [
+      527.0,
+      394.0,
+      480.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 373,
+    "glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+    "nominal_body_size_m_cad_axes": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ39EWO",
+    "group": "OV03",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "19232c56d96fb841a4e494e2655c4c4b7c8e70c8399cc8d9bed400ef2931c59b",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ39WW",
+    "group": "OV03",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "7308431a4707b273e6848943fe26ce0c8cbb49bbe9aa5b56ddee495e3ec58db3",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MLJ39EW",
+    "group": "OV03",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "f535809d29ef2a0a6a5c5307c9ac437f06b53486f598d9d2c34b9a32204db0e6",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "ML39BW",
+    "group": "OV04",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ]
+    },
+    "official_outer_mm": [
+      540.0,
+      325.0,
+      523.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 369,
+    "glb_sha256": "b645e91bbef367737e6d190f28911c11cf3c22c5e788ad397c0daa27cdffffe5",
+    "nominal_body_size_m_cad_axes": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MZ941CLCAT",
+    "group": "OV05",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ]
+    },
+    "official_outer_mm": [
+      595.0,
+      459.0,
+      469.0
+    ],
+    "handle_extra_is_preview": true,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 416,
+    "glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+    "nominal_body_size_m_cad_axes": [
+      0.5950000286102295,
+      0.4690000116825104,
+      0.45900002121925354
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MZ385EBTA",
+    "group": "OV06",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ]
+    },
+    "official_outer_mm": [
+      595.0,
+      459.0,
+      469.0
+    ],
+    "handle_extra_is_preview": true,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 416,
+    "glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+    "nominal_body_size_m_cad_axes": [
+      0.5950000286102295,
+      0.4690000116825104,
+      0.45900002121925354
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MZ385EBT1",
+    "group": "OV06",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ]
+    },
+    "official_outer_mm": [
+      595.0,
+      459.0,
+      469.0
+    ],
+    "handle_extra_is_preview": true,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 416,
+    "glb_sha256": "da15f6ece821dded1a2a066d7921b85a330a5044e8a801d0d1ff46f7fe2882d7",
+    "nominal_body_size_m_cad_axes": [
+      0.5950000286102295,
+      0.4690000116825104,
+      0.45900002121925354
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MZO38EBT",
+    "group": "OV07",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ]
+    },
+    "official_outer_mm": [
+      595.0,
+      459.0,
+      469.0
+    ],
+    "handle_extra_is_preview": true,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 416,
+    "glb_sha256": "13c6182fb576862e581d13da1700426e84804cbfac6a1097b3f3cf561303db7b",
+    "nominal_body_size_m_cad_axes": [
+      0.5950000286102295,
+      0.4690000116825104,
+      0.45900002121925354
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MZL94HBT",
+    "group": "OV08",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ]
+    },
+    "official_outer_mm": [
+      595.0,
+      459.0,
+      469.0
+    ],
+    "handle_extra_is_preview": true,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 416,
+    "glb_sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+    "nominal_body_size_m_cad_axes": [
+      0.5950000286102295,
+      0.4690000116825104,
+      0.45900002121925354
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  },
+  {
+    "sku": "MZ3217BGS",
+    "group": "OV09",
+    "cad_imported": true,
+    "mm_to_m_conversions": 1,
+    "closed_bounds_m_cad_axes": {
+      "size": [
+        0.5940000414848328,
+        0.4711500108242035,
+        0.46000000834465027
+      ]
+    },
+    "official_outer_mm": [
+      594.0,
+      460.0,
+      471.0
+    ],
+    "handle_extra_is_preview": false,
+    "preview_open_deg": 90,
+    "physical_mechanism_confirmed": false,
+    "meshes": 412,
+    "glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+    "nominal_body_size_m_cad_axes": [
+      0.5940000414848328,
+      0.4710000157356262,
+      0.46000000834465027
+    ],
+    "front_datum_repaired": true,
+    "final_evidence": "qa/finalize.json"
+  }
+]

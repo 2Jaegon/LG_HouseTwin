@@ -1,0 +1,26 @@
+{
+  "sku": "MZL94HBT",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MZL94HBT-manual-figure.jpg",
+    "sha256": "c4306181565e16f3755fb047d0d65a64cb035d8d3811bdda4c82caccb7b2b876",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+    "support_url": "https://www.lge.co.kr/support/product-MZL94HBT",
+    "manual_pdf_sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae",
+    "page": 20,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10848889/gallery/medium03.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10848889/gallery/medium03.jpg",
+    "file": "models/lg/ovens/MZL94HBT/references/gallery/03.jpg",
+    "sha256": "ec978f4fa9520b8826115cbdd671281c34a90907bdde998327604e4aace67131",
+    "bytes": 35300,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MZL94HBT-comparison.jpg",
+  "comparison_sha256": "5c635c8bc0c5d36613571f3b50fad65ee934fcdcab60f188b7d474e9fa3be8e1",
+  "official_hinge_inferred": false
+}

@@ -1,0 +1,331 @@
+{
+  "passed": true,
+  "synthetic_fixture": true,
+  "scope_records": [
+    {
+      "sku": "ML39BW",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "ML39BW",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "scope": "whole_kitchen",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "scope": "wall",
+      "sku_pose_state_persisted": true,
+      "same_result_inspector_alignment_results_hownee": true,
+      "stale_apply_rejected": true,
+      "official_motion_unknown": true
+    }
+  ],
+  "exact_skus": 20,
+  "whole_kitchen_cases": 20,
+  "single_wall_cases": 20,
+  "closed_geometry_no_fit_propagates": true,
+  "live_ui_report": "web-qa/planner-browser-results.json"
+}

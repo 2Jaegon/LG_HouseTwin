@@ -1,0 +1,27 @@
+{
+  "sku": "MZ3217BGS",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MZ3217BGS-manual-figure.jpg",
+    "sha256": "c59d29fcc268e435c3c6ce06ac634de6650a65b767e57ebeedca0cd4b52801e5",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+    "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+    "manual_pdf_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+    "page": 19,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+  "open_reference": {
+    "file": "docs/ovens/visual-v2/MZ3217BGS-manual-figure.jpg",
+    "sha256": "c59d29fcc268e435c3c6ce06ac634de6650a65b767e57ebeedca0cd4b52801e5",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+    "support_url": "https://www.lge.co.kr/support/product-MZ3217BGS",
+    "manual_pdf_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+    "page": 19,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "comparison": "docs/ovens/visual-v2/MZ3217BGS-comparison.jpg",
+  "comparison_sha256": "fde560527d64fee38029c7da2ed1dde89cb03e9d8fa3dc7aeaeafb490470f351",
+  "official_hinge_inferred": false
+}

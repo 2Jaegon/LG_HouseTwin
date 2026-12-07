@@ -1,0 +1,194 @@
+{
+  "actual_editor": true,
+  "synthetic": true,
+  "base": "http://127.0.0.1:4196",
+  "records": [
+    {
+      "sku": "MZ385EBTAD",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        596.0000157356262,
+        608.9999824762344
+      ],
+      "official_mm": [
+        595,
+        596,
+        575
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "53211ba5f863f4c788e8e94bc7e5b63601690427a5c355b2cbd1c65491486106",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        596.0000157356262,
+        608.9999824762344
+      ],
+      "official_mm": [
+        595,
+        596,
+        575
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "1b090b908e13387f5e28cb8aea3e62a6b79fa1994c6463d3624bc6bbdf15ff65",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MLJ39HW",
+      "passed": true,
+      "closed_glb_size_mm": [
+        540.0001362021671,
+        325.00001788139343,
+        523.0000335496468
+      ],
+      "official_mm": [
+        540,
+        325,
+        523
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "passed": true,
+      "closed_glb_size_mm": [
+        595.0000286102295,
+        459.00002121925354,
+        502.9999911785126
+      ],
+      "official_mm": [
+        595,
+        459,
+        469
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": null
+    },
+    {
+      "sku": "MZ3217BGS",
+      "passed": true,
+      "closed_glb_size_mm": [
+        594.0000414848328,
+        460.00000834465027,
+        471.1500108242035
+      ],
+      "official_mm": [
+        594,
+        460,
+        471
+      ],
+      "door_samples_deg": [
+        0,
+        45,
+        90
+      ],
+      "two_instances_independent": true,
+      "persisted_state": {
+        "door_deg": 90,
+        "mode": "manual",
+        "tray_preview": false,
+        "elevation_mm": 0
+      },
+      "persisted_pose": {
+        "center_xz": [
+          0.25,
+          0.2
+        ],
+        "yaw_rad": 0.6457718232379019
+      },
+      "exact_source_glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+      "installation": "no_fit",
+      "alignment_same_result": true,
+      "auto_initial_state": "tested 10-degree preview"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

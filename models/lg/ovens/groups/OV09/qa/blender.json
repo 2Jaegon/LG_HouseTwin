@@ -1,0 +1,35 @@
+{
+  "group": "OV09",
+  "records": [
+    {
+      "sku": "MZ3217BGS",
+      "group": "OV09",
+      "cad_imported": true,
+      "mm_to_m_conversions": 1,
+      "closed_bounds_m_cad_axes": {
+        "size": [
+          0.5940000414848328,
+          0.4711500108242035,
+          0.46000000834465027
+        ]
+      },
+      "official_outer_mm": [
+        594.0,
+        460.0,
+        471.0
+      ],
+      "handle_extra_is_preview": false,
+      "preview_open_deg": 90,
+      "physical_mechanism_confirmed": false,
+      "meshes": 412,
+      "glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+      "nominal_body_size_m_cad_axes": [
+        0.5940000414848328,
+        0.4710000157356262,
+        0.46000000834465027
+      ],
+      "front_datum_repaired": true,
+      "final_evidence": "qa/finalize.json"
+    }
+  ]
+}

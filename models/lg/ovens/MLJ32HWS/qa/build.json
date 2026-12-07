@@ -1,0 +1,30 @@
+{
+  "sku": "MLJ32HWS",
+  "group": "OV02",
+  "cad_imported": true,
+  "mm_to_m_conversions": 1,
+  "closed_bounds_m_cad_axes": {
+    "size": [
+      0.5270000100135803,
+      0.48000001907348633,
+      0.39400002360343933
+    ]
+  },
+  "official_outer_mm": [
+    527.0,
+    394.0,
+    480.0
+  ],
+  "handle_extra_is_preview": false,
+  "preview_open_deg": 90,
+  "physical_mechanism_confirmed": false,
+  "meshes": 373,
+  "glb_sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+  "nominal_body_size_m_cad_axes": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "front_datum_repaired": true,
+  "final_evidence": "qa/finalize.json"
+}

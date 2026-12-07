@@ -1,0 +1,511 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "sku": "ML39BW",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "926ac5b025d2fbfc9857d74594bcf33220385d0afe2fc4ad3452dcdf25508eb9",
+      "web_glb_sha256": "b645e91bbef367737e6d190f28911c11cf3c22c5e788ad397c0daa27cdffffe5",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ32ERS",
+      "blend_reopened": true,
+      "native_parts": 457,
+      "web_meshes_before": 457,
+      "web_meshes_after": 19,
+      "native_source_sha256": "a9e91b659520c0a831ee93b5a54a817734558e43e5eb18cf8d5e4c7fb322301c",
+      "web_glb_sha256": "027880ca638060baf9833b9191fa82c26aab54bd2e51a111a5d468f9c01e10a0",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "actual_closed_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "blend_reopened": true,
+      "native_parts": 457,
+      "web_meshes_before": 457,
+      "web_meshes_after": 19,
+      "native_source_sha256": "98d074f876f2605be524de0e920d78093948ba322c00be40e3f8ff083efc3775",
+      "web_glb_sha256": "e908227b5f5d5a270e788b4fa5bb80069e6ffbafa847f4b5817169e2cd2ec6c3",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "actual_closed_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ32HRS",
+      "blend_reopened": true,
+      "native_parts": 457,
+      "web_meshes_before": 457,
+      "web_meshes_after": 19,
+      "native_source_sha256": "5362c8c6ee893632c1740e022d34242a471d93851fabde1b3d93af50f4b7ff62",
+      "web_glb_sha256": "c43f15d6237a68626b5272c1d8df7b3f0fbda45cf28243c25c292bdc2124189e",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "actual_closed_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ32HWS",
+      "blend_reopened": true,
+      "native_parts": 457,
+      "web_meshes_before": 457,
+      "web_meshes_after": 19,
+      "native_source_sha256": "c680f5b0930f51bd541d999c38dd0abfe3b1e426c10db6fbc0939e0fe45de737",
+      "web_glb_sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "actual_closed_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ32MRS",
+      "blend_reopened": true,
+      "native_parts": 457,
+      "web_meshes_before": 457,
+      "web_meshes_after": 19,
+      "native_source_sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976",
+      "web_glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "actual_closed_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "blend_reopened": true,
+      "native_parts": 457,
+      "web_meshes_before": 457,
+      "web_meshes_after": 19,
+      "native_source_sha256": "7de04f17e6b3af073eeeb37c4921f1465b1cf78656604dedd0e2b00c579a7f5c",
+      "web_glb_sha256": "6720a6f1bb7db5b0f88ca0a816e92346df6b7c3ef5edb92ec1dd441b906e575f",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "actual_closed_size_m_cad": [
+        0.5270000100135803,
+        0.48000001907348633,
+        0.39400002360343933
+      ],
+      "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ39ER",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "f300afc9ac5b4bfffb9bac9260eac7969124a6341c5323dcaffb079572a01f24",
+      "web_glb_sha256": "9837379aa8eb7907c140589635657ed302ac8adcc2df2b17c49a6a4e57174537",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2,
+      "animation_name_canonical": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "0d12ad7218e5b3d5ea60168eedb042894a8a6acb861be4e269de758a1472e126",
+      "web_glb_sha256": "f535809d29ef2a0a6a5c5307c9ac437f06b53486f598d9d2c34b9a32204db0e6",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ39EWO",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "3c002f7da765236f38d42cdf8a2e3e372229af767cc9fdf65c6b22122cb45cf6",
+      "web_glb_sha256": "19232c56d96fb841a4e494e2655c4c4b7c8e70c8399cc8d9bed400ef2931c59b",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MLJ39HW",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "b6db850643b200bba02b4df50e214e3cd941228e0859328bd58b0ce2f815ee0d",
+      "web_glb_sha256": "1becb22d80d03cf94776bc140959c29ccb22bbd23d8f212abac1e4767c2dba99",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2,
+      "animation_name_canonical": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "4c273b083835a53227d656d6337dc8572451e2f52ce46160f7ee814de14f286d",
+      "web_glb_sha256": "81022c0d5e902b763977f52a3b6eb52ceccb026aa75fb19d1ab239424b55b7bf",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2,
+      "animation_name_canonical": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38",
+      "web_glb_sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2,
+      "animation_name_canonical": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "blend_reopened": true,
+      "native_parts": 505,
+      "web_meshes_before": 505,
+      "web_meshes_after": 18,
+      "native_source_sha256": "aa2bb95aa9134caf7f42291338796072b797488a325b4f1505a3036591603374",
+      "web_glb_sha256": "7308431a4707b273e6848943fe26ce0c8cbb49bbe9aa5b56ddee495e3ec58db3",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "actual_closed_size_m_cad": [
+        0.5400000214576721,
+        0.523000031709671,
+        0.32500001788139343
+      ],
+      "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MZ3217BGS",
+      "blend_reopened": true,
+      "native_parts": 416,
+      "web_meshes_before": 416,
+      "web_meshes_after": 17,
+      "native_source_sha256": "ea7736ef2e035c5fb4441df09c53061ccdfed89791f795e24f4f3d30729970aa",
+      "web_glb_sha256": "5e1c5a2c6dcc2d2db8a17fa00b2be313e9648e3a612cd5999c984529ad649e8c",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5940000414848328,
+        0.4710000157356262,
+        0.46000000834465027
+      ],
+      "actual_closed_size_m_cad": [
+        0.5940000414848328,
+        0.4711500108242035,
+        0.46000000834465027
+      ],
+      "nominal_dimension_max_error_mm": 4.1484832791205406e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MZ385EBT1",
+      "blend_reopened": true,
+      "native_parts": 416,
+      "web_meshes_before": 416,
+      "web_meshes_after": 18,
+      "native_source_sha256": "6a717dc2a4af309d7da54475ada8e9d010cf6996b20c87ecb986bb7bef8c31f3",
+      "web_glb_sha256": "da15f6ece821dded1a2a066d7921b85a330a5044e8a801d0d1ff46f7fe2882d7",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "actual_closed_size_m_cad": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ],
+      "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+      "appearance_revision": 2,
+      "animation_name_canonical": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "blend_reopened": true,
+      "native_parts": 416,
+      "web_meshes_before": 416,
+      "web_meshes_after": 18,
+      "native_source_sha256": "3ff30702ae8a2ad8ef85e08c8d4d454a7f115f3fbd2b24ffc329408f2d62d9a2",
+      "web_glb_sha256": "41887a4f6777ab4404a7730bb397a1ad90499393195b661688dddd02546d5b7b",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "actual_closed_size_m_cad": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ],
+      "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+      "appearance_revision": 2,
+      "animation_name_canonical": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "blend_reopened": true,
+      "native_parts": 412,
+      "web_meshes_before": 412,
+      "web_meshes_after": 19,
+      "native_source_sha256": "3c69600e9f9d806a766e3ea35cf23987dd0cf7544fe07fdda48d33451bfaad00",
+      "web_glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "actual_closed_size_m_cad": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ],
+      "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MZL94HBT",
+      "blend_reopened": true,
+      "native_parts": 770,
+      "web_meshes_before": 770,
+      "web_meshes_after": 19,
+      "native_source_sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977",
+      "web_glb_sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "actual_closed_size_m_cad": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ],
+      "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+      "appearance_revision": 2
+    },
+    {
+      "sku": "MZO38EBT",
+      "blend_reopened": true,
+      "native_parts": 780,
+      "web_meshes_before": 780,
+      "web_meshes_after": 18,
+      "native_source_sha256": "7b41f83d46701cd9765c1b8a9157714659b1f58d931277ee0d64b62ed9533b6b",
+      "web_glb_sha256": "13c6182fb576862e581d13da1700426e84804cbfac6a1097b3f3cf561303db7b",
+      "animation_in_edit_source": true,
+      "decimated": false,
+      "removed_visual_only_square_tray": true,
+      "front_datum_repaired": true,
+      "nominal_body_size_m_cad": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "actual_closed_size_m_cad": [
+        0.5950000286102295,
+        0.5029999762773514,
+        0.45900002121925354
+      ],
+      "nominal_dimension_max_error_mm": 2.8610229518832853e-05,
+      "appearance_revision": 2
+    }
+  ]
+}

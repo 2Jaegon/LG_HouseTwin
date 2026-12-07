@@ -1,0 +1,11 @@
+{
+ "checked_at":"2026-12-03",
+ "purpose":"Sources of practical test scenarios only; never manufacturer installation limits or failure rates",
+ "cases":[
+  {"id":"narrow-shelf-door","type":"furniture seller Q&A to a prospective buyer","source":"https://store.ohou.se/goods/3822112?affect_id=85&affect_type=StoreSearchResult","source_date":"2026-09-23","observed":"Seller distinguished size-based storage from inability to confirm door interference for a 540x325x523 appliance.","exact_oven_sku":null,"test":"Envelope fits while door sweep remains unknown","installation_limits_derived":false},
+  {"id":"back-wire-opening","type":"customer furniture review","source":"https://www.feelwell.co.kr/board/board.html?code=feelwell_image1&num1=993508&num2=00000&type=v","observed":"Buyer described the rear finish and a wiring hole.","test":"A wire hole is not proof of a complete ventilation path; plug protrusion is checked separately","actual_heat_or_plug_failure_reported":false,"installation_limits_derived":false},
+  {"id":"custom-lift-door","type":"user home styling post; related model outside 20-SKU scope","source":"https://ohou.se/productions/606588/used_card?selected_id=1000715242","exact_oven_sku":"ML32SW1","observed":"User described a custom enclosure with a lift-up furniture door.","test":"Check adjacent furniture door/handle throughout oven opening; do not infer closed-cabinet suitability from the photo","installation_limits_derived":false}
+ ],
+ "synthetic_additional_tests":["blocked back panel","missing plug protrusion and cord path","heat resistance not recorded","door clear but tray blocked","collision only at middle angle"],
+ "warning":"Synthetic cases are not claimed as observed incidents. Review photos and seller answers are not installation approvals."
+}

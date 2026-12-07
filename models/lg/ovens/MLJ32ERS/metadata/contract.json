@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "sku": "MLJ32ERS",
+  "full_model_code": {
+    "value": "MLJ32ERS.CKOR",
+    "unit": null,
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+    "document_version": "2026-12-03",
+    "page": null,
+    "datum": "LG sales suffix (support exact SKU if B2B)"
+  },
+  "name": "LG 디오스 오브제컬렉션 광파오븐",
+  "sequence": 8,
+  "channel": "LG consumer product page",
+  "current_consumer_purchase_verified": true,
+  "release_month": {
+    "value": "2024-03",
+    "unit": null,
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+    "document_version": "2026-12-03",
+    "page": null,
+    "datum": "same-model release month"
+  },
+  "requested_release_month": "2024-03",
+  "ranking": {
+    "rank": 2,
+    "checked_at": "2026-12-03",
+    "basis": "user-supplied LG today ranking, microwave-inclusive, not sales volume",
+    "independently_verified": false
+  },
+  "geometry_group": "OV02",
+  "visual_kind": "oven32",
+  "outer_mm": {
+    "w": {
+      "value": 527.0,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "official overall w; handle inclusion unverified"
+    },
+    "h": {
+      "value": 394.0,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "official overall h; handle inclusion unverified"
+    },
+    "d": {
+      "value": 480.0,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "official overall d; handle inclusion unverified"
+    }
+  },
+  "weight_kg": {
+    "value": 21.4,
+    "unit": "kg",
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+    "document_version": "2026-12-03",
+    "page": null,
+    "datum": "net product weight"
+  },
+  "finish": {
+    "name": "카밍 베이지",
+    "hex_approx": "#e1ddcc",
+    "shell_hex_approx": "#202122",
+    "evidence": "official color name; screen-estimated RGB"
+  },
+  "power": {
+    "정격전압": {
+      "value": "220V / 60Hz",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "정격전압"
+    },
+    "소비전력 (W)": {
+      "value": "2,800",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "소비전력 (W)"
+    }
+  },
+  "door": {
+    "type": {
+      "value": "상하도어",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "door opening direction"
+    },
+    "official_max_deg": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_pivot_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_axis_translation_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_front_projection_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "auto_open_supported": {
+      "value": false,
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "one-touch automatic initial opening feature"
+    }
+  },
+  "motion": {
+    "preview_only": true,
+    "max_deg": 90,
+    "auto_initial_deg": null,
+    "states": [
+      "closed",
+      "manual",
+      "fully_open"
+    ],
+    "evidence": "photo-based preview; never used for real installation pass",
+    "pivot_web_mm": [
+      0.0,
+      45.00000178813934,
+      206.50000870227814
+    ],
+    "door_boxes_web_mm": [
+      {
+        "name": "Door_Bottom",
+        "min": [
+          -210.80000698566437,
+          45.00000178813934,
+          205.50000667572021
+        ],
+        "max": [
+          131.75000250339508,
+          148.02001416683197,
+          233.50000381469727
+        ]
+      },
+      {
+        "name": "Door_Glass",
+        "min": [
+          -210.80000698566437,
+          148.02001416683197,
+          226.500004529953
+        ],
+        "max": [
+          131.75000250339508,
+          347.6000130176544,
+          230.5000126361847
+        ]
+      },
+      {
+        "name": "Door_Inner_Left",
+        "min": [
+          -253.50001454353333,
+          27.000000700354576,
+          204.5000046491623
+        ],
+        "max": [
+          -206.80001378059387,
+          378.00002098083496,
+          207.50001072883606
+        ]
+      },
+      {
+        "name": "Door_Inner_Right",
+        "min": [
+          127.75000929832458,
+          27.000000700354576,
+          204.5000046491623
+        ],
+        "max": [
+          253.50001454353333,
+          378.00002098083496,
+          207.50001072883606
+        ]
+      },
+      {
+        "name": "Door_Left",
+        "min": [
+          -261.5000009536743,
+          45.00000178813934,
+          205.50000667572021
+        ],
+        "max": [
+          -210.80000698566437,
+          393.0000066757202,
+          233.50000381469727
+        ]
+      },
+      {
+        "name": "Door_Right",
+        "min": [
+          131.75000250339508,
+          45.00000178813934,
+          205.50000667572021
+        ],
+        "max": [
+          261.5000009536743,
+          393.0000066757202,
+          233.50000381469727
+        ]
+      },
+      {
+        "name": "Door_Top",
+        "min": [
+          -210.80000698566437,
+          347.6000130176544,
+          205.50000667572021
+        ],
+        "max": [
+          131.75000250339508,
+          393.0000066757202,
+          233.50000381469727
+        ]
+      },
+      {
+        "name": "SKU_Door_Finish_and_Markings",
+        "min": [
+          -261.5000009536743,
+          45.00000178813934,
+          233.64999890327454
+        ],
+        "max": [
+          261.5000009536743,
+          393.0000066757202,
+          233.64999890327454
+        ]
+      },
+      {
+        "name": "V2_Control_dial",
+        "min": [
+          20.056001842021942,
+          333.27001333236694,
+          233.0000102519989
+        ],
+        "max": [
+          55.25600165128708,
+          368.4700131416321,
+          240.00000953674316
+        ]
+      },
+      {
+        "name": "V2_Dial_bezel",
+        "min": [
+          18.80599930882454,
+          332.02001452445984,
+          239.0500009059906
+        ],
+        "max": [
+          56.50600045919418,
+          369.7199821472168,
+          239.9500012397766
+        ]
+      },
+      {
+        "name": "V2_Door_choke_moulding",
+        "min": [
+          -252.4999976158142,
+          54.00000140070915,
+          203.7999927997589
+        ],
+        "max": [
+          252.4999976158142,
+          384.0000033378601,
+          203.7999927997589
+        ]
+      },
+      {
+        "name": "V2_Door_inner_glazing",
+        "min": [
+          -202.89501547813416,
+          108.0000102519989,
+          204.40000295639038
+        ],
+        "max": [
+          202.89501547813416,
+          321.00000977516174,
+          206.80001378059387
+        ]
+      },
+      {
+        "name": "V2_Door_latch",
+        "min": [
+          -244.00001764297485,
+          87.00000494718552,
+          198.7999975681305
+        ],
+        "max": [
+          -239.00002241134644,
+          102.00000554323196,
+          202.80000567436218
+        ]
+      },
+      {
+        "name": "V2_Door_latch.001",
+        "min": [
+          239.00002241134644,
+          87.00000494718552,
+          198.7999975681305
+        ],
+        "max": [
+          244.00001764297485,
+          102.00000554323196,
+          202.80000567436218
+        ]
+      },
+      {
+        "name": "V2_Door_pad",
+        "min": [
+          -245.00000476837158,
+          65.50000607967377,
+          201.10002160072327
+        ],
+        "max": [
+          -238.00000548362732,
+          72.50000536441803,
+          202.50001549720764
+        ]
+      },
+      {
+        "name": "V2_Door_pad.001",
+        "min": [
+          -245.00000476837158,
+          364.5000159740448,
+          201.10002160072327
+        ],
+        "max": [
+          -238.00000548362732,
+          371.50004506111145,
+          202.50001549720764
+        ]
+      },
+      {
+        "name": "V2_Door_pad.002",
+        "min": [
+          238.00000548362732,
+          65.50000607967377,
+          201.10002160072327
+        ],
+        "max": [
+          245.00000476837158,
+          72.50000536441803,
+          202.50001549720764
+        ]
+      },
+      {
+        "name": "V2_Door_pad.003",
+        "min": [
+          238.00000548362732,
+          364.5000159740448,
+          201.10002160072327
+        ],
+        "max": [
+          245.00000476837158,
+          371.50004506111145,
+          202.50001549720764
+        ]
+      },
+      {
+        "name": "V2_Door_screw",
+        "min": [
+          -237.0000034570694,
+          67.50000268220901,
+          201.50001347064972
+        ],
+        "max": [
+          -234.00001227855682,
+          70.50000876188278,
+          202.1000236272812
+        ]
+      },
+      {
+        "name": "V2_Door_screw.001",
+        "min": [
+          -237.0000034570694,
+          366.50002002716064,
+          201.50001347064972
+        ],
+        "max": [
+          -234.00001227855682,
+          369.5000410079956,
+          202.1000236272812
+        ]
+      },
+      {
+        "name": "V2_Door_screw.002",
+        "min": [
+          246.0000216960907,
+          67.50000268220901,
+          201.50001347064972
+        ],
+        "max": [
+          249.00001287460327,
+          70.50000876188278,
+          202.1000236272812
+        ]
+      },
+      {
+        "name": "V2_Door_screw.003",
+        "min": [
+          246.0000216960907,
+          366.50002002716064,
+          201.50001347064972
+        ],
+        "max": [
+          249.00001287460327,
+          369.5000410079956,
+          202.1000236272812
+        ]
+      },
+      {
+        "name": "V2_Door_seal",
+        "min": [
+          -251.59865617752075,
+          54.901327937841415,
+          201.09999179840088
+        ],
+        "max": [
+          251.59865617752075,
+          383.09866189956665,
+          203.29999923706055
+        ]
+      },
+      {
+        "name": "V2_Door_seal.001",
+        "min": [
+          -246.3989108800888,
+          60.10108441114426,
+          201.2999951839447
+        ],
+        "max": [
+          246.3989108800888,
+          377.8989315032959,
+          203.09999585151672
+        ]
+      },
+      {
+        "name": "V2_Door_seal.002",
+        "min": [
+          -241.0992830991745,
+          65.40071964263916,
+          201.60000026226044
+        ],
+        "max": [
+          241.0992830991745,
+          372.5992739200592,
+          202.799990773201
+        ]
+      },
+      {
+        "name": "V2_Glazing_edge",
+        "min": [
+          -205.89379966259003,
+          105.00120371580124,
+          201.09999179840088
+        ],
+        "max": [
+          205.89379966259003,
+          323.9988088607788,
+          203.09999585151672
+        ]
+      }
+    ],
+    "geometry_basis": "photo/manual appearance reconstruction; preview only; official mechanism unverified"
+  },
+  "installation": {
+    "type": "freestanding",
+    "placement_datum": "bottom_support_plane",
+    "outer_front_is_not_insertion_width": false,
+    "opening": null,
+    "configuration": "oven_only",
+    "combination_exact_sku_required": true,
+    "review_required": [],
+    "clearance_mm": {
+      "top": {
+        "value": 200,
+        "unit": "mm",
+        "evidence": "same_sku_official",
+        "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+        "document_version": "2026-12-03",
+        "page": null,
+        "datum": "product top to overhead surface"
+      },
+      "left": {
+        "value": 100,
+        "unit": "mm",
+        "evidence": "same_sku_official",
+        "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+        "document_version": "2026-12-03",
+        "page": null,
+        "datum": "left outer side to obstacle"
+      },
+      "right": {
+        "value": 100,
+        "unit": "mm",
+        "evidence": "same_sku_official",
+        "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+        "document_version": "2026-12-03",
+        "page": null,
+        "datum": "right outer side to obstacle"
+      },
+      "rear": {
+        "value": 100,
+        "unit": "mm",
+        "evidence": "same_sku_official",
+        "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+        "document_version": "2026-12-03",
+        "page": null,
+        "datum": "rear outer plane to wall"
+      },
+      "height": {
+        "value": 850,
+        "unit": "mm",
+        "evidence": "same_sku_official",
+        "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+        "document_version": "2026-12-03",
+        "page": null,
+        "datum": "floor to support plane"
+      }
+    },
+    "space_profiles": [
+      {
+        "id": "guide:open",
+        "label": "일반형 · 개방 지지대",
+        "location": "open_counter",
+        "locations": [
+          "open_counter"
+        ],
+        "configuration": "oven_only",
+        "kind": "freestanding",
+        "source": {
+          "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+          "version": "2026-12-03",
+          "page": null,
+          "raw_sha256": "1e11b6ce8d2ccaffff6dcfd8df501f0e41f2931eb4706bcb658329074176a412"
+        },
+        "clearances_mm": {
+          "top": 200,
+          "left": 100,
+          "right": 100,
+          "rear": 100,
+          "height": 850
+        },
+        "per_side_official_mm": {
+          "left": 100,
+          "right": 100
+        },
+        "uncertainties": [
+          "지지 발·하중·전원·실물 개폐는 별도 확인"
+        ],
+        "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+      }
+    ],
+    "space_profile_revision": 1
+  },
+  "source": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "resolved_url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "file": "models/lg/ovens/MLJ32ERS/references/product.html",
+      "sha256": "1e11b6ce8d2ccaffff6dcfd8df501f0e41f2931eb4706bcb658329074176a412",
+      "bytes": 1079601,
+      "checked_at": "2026-12-03"
+    },
+    "specs_locator": "exact SKU PDP spec unit or B2B spec li; original HTML retained"
+  },
+  "asset": {
+    "file": "lg-ovens/MLJ32ERS.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "bottom center"
+  },
+  "qa": {
+    "appearance_closed_score": 94,
+    "appearance_open_score": 92,
+    "physical_motion_pass": false,
+    "editor_pass": true,
+    "appearance_target_pass": true,
+    "dimensions_nominal_body_pass": true,
+    "depth_physical_basis_confirmed": true,
+    "door_web_pass": true,
+    "native_source_reopen_pass": true,
+    "installation_rules_connected": true,
+    "installation_complete_pass": false,
+    "appearance_revision": 2,
+    "appearance_review_type": "agent visual self-review against exact-SKU official photo/manual; not third-party or physical certification"
+  },
+  "official_mall_sale_status": {
+    "code": "ACTIVE",
+    "name": "판매중",
+    "statusMessage": ""
+  }
+}

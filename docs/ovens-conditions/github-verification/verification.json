@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "date": "2026-12-07",
+  "remote_base": "4d9674378238b3c756bd0044b2febe7333e5a659",
+  "delivery_files_identical": 874,
+  "geometry66_identical": true,
+  "models": 22,
+  "installation_profiles": 30,
+  "other_base_paths_preserved": 5151,
+  "gitattributes_existing_rules_unchanged": true,
+  "only_oven_paths_and_scoped_attributes_staged": true,
+  "lfs_paths_verified": 466,
+  "fresh_condition_test_groups": 15,
+  "fresh_backend_recommendation_cases": 44,
+  "fresh_space_profiles": 30,
+  "prior_ui_evidence_preserved": true,
+  "actual_site_approvals": 0,
+  "appearance_revalidation": false
+}

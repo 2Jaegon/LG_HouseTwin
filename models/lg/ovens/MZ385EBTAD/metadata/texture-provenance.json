@@ -1,0 +1,17 @@
+{
+  "sku": "MZ385EBTAD",
+  "source": "docs\\ovens-b2b\\references\\MZ385EBTAD-front.jpg",
+  "upper_crop": [
+    269,
+    55,
+    835,
+    504
+  ],
+  "warmer_crop": [
+    269,
+    549,
+    835,
+    689
+  ],
+  "pixels_are_not_dimensions": true
+}

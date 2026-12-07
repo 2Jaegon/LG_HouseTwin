@@ -1,0 +1,377 @@
+{
+  "passed": true,
+  "actual_editor": true,
+  "synthetic_fixture": true,
+  "mobile_viewport": {
+    "width": 390,
+    "height": 844,
+    "dialog_fits": true,
+    "wall_recommendation_applied": true,
+    "sku_preserved": true,
+    "hownee_question_answer_tested": true
+  },
+  "records": [
+    {
+      "sku": "MLJ39HW",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "e33d7f85f7e20e55c58c4c05665360f6ee73963ed4783a589f0c8b5f4eacb129",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "28b21718eb4ac5715fe59199e104d728228a826b356d8c7cfa95d23606406c16",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "90a581feb3c4c1e474b83c72146b5c81ad76b96e82ad0510c040f07ad4459f55",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "6683e83e93cd03767ccee3657a7c3c8b6ada5c7ba18991f84d8dbaf6af598a21",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "2e892558245e7978eef983a40817dfa59449614d5c0e262a7a2770414e5bd8ae",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "78ab480fecbec1de6750339c709c15e0374c594bfc05814cbf57a9e06706e66a",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "37ba24c32348e9e021b7ad6188599c89d3636919a68e39267924dfb80d245f1d",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "d6eb2316dda3020cf496995b310188cc82bb6ceb620dc16755013e9ebad7f653",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "bd4694f59c5b627a0d9483edba0dfd7a04d76547a8562f9af1d1718feece056b",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "60e1bbd8b85fd46cac34ea9f5fcb015d5bf689855499b5766ae4ff96eab6c0c0",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "12561c504b3b66f4099a6d13e1dce688669a291291901eca26d2a940aaa5ab00",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "f47dca8aba49587e2ba739882154a2a29e074b3c483cf56b90b328950b5bfbd1",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "fb2db0e46142f84d0e36caf9e76cb6a969c0a6451795c5759e69198ccbe4113e",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "4a36dc21a49737417026b1e846f83a4e4bb7cd2b6921c1950dd8f76120871204",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "e926253a3f560bf8546801641b7e36ba0afce13cf5c7ac8c2f94bc089425ad05",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "9e99877a4a2972d81c0714ef559b96e48c55ea72a2695d4d59da3314de7386ba",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "9bc20f0c254a4a6d0b42d58e5a5dc38e377b68b2170299b1b30cc54b3e92aa6e",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "e9c038a1748baed23656df012efd8168c26d46c4a08246314f0c8106639ed3fa",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "46def5d62058290e34645b19a2f6bafef0a14d0828dfa78bc0a99aa8e152c768",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "5037cad05e0d20de3f4720398ac0ca2949a59565ba2e4e3f4c7795bef96cd651",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "24306600ce878c3fe39879234f8d7f3dd6519123c10d6abcfcc6149594ad0406",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "91d252c34888db1d26e629368d33522492d71133833266909f9f8fec2650d1ac",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "87e1fa5f6ed61e77e1543a2de0d087a1497b511b6d5a6fa8e46fd2fc6891a591",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "b385cc0c9e7ae1422ae242ab3e613e82128b4dd8b5b8041bf30676bf9f79233c",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "539d09dd859fd2154918b9d0f582486155cc56e7f7053fdef73dd8350797d83d",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "642d35383481daab19e017887b885f92737e8f6163924f8fb168e61970e99bba",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "0a7e0ccc9a5324ae737d7506c528edacd967706f068e0632f007a467128aba0c",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "03b46dffaec06971ac7c2977a26e6aa6b9e2567c2cc25bec9e0612935269e4f2",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "b35b226a23f0b5c85cb483215cf1f22978d5a06ec10457f99cd168ccc29e0f1f",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "a00e772dd8b085e3d52ecacdb901130c56827b8192c1f625b68051b2accbf65b",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "ML39BW",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "8bd56dc616b9892de63a239c9bc798feb39a127fb06279d1164860c1244f0c84",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "ML39BW",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "034c55d0bc2a949bf5605e42fa30257b6a83b6e19680fc22cfcdf31349b38e4d",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "891d0e920698d6cf12709f13fbae5c18e0b260efcad83a2294a138a4b945b7ab",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "8d886f16f6ceba689ee64cd55647c7ccf204f5573717a9c04acf804103a4c314",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "0293f557cacf96a7764955e7d32457ab53285d7c2a9c10752c60950ef065b5ae",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "58399961a04fb0f32c8bbc07d9082a527e30dd6321a9aa92c55901929cdc5f6b",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "5126dc0b36e1b646d50dbea2769fa2775c7e0d15b6310ab6ad7ba63729987beb",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "c4c2a9e4141d125bebeec6b9dd331a91f5f17f45baa1edb066612b4de19c4a55",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "d63a0dba6a2a2dac86502b74ac608a3aa981d89e13d90cbbd1350b64849d22dd",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "726114c56cc1259c1e51c4af176833c308c6a14896f070a2eb0bbf5d5d1f0600",
+      "official_motion_unknown": true
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

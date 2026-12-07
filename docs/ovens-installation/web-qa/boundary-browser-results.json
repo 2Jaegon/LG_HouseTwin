@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "actual_ui": true,
+  "synthetic_fixture": true,
+  "records": [
+    {
+      "case": "rear_99mm",
+      "body": "fit",
+      "installation_space": "no_fit",
+      "verdict": "no_fit",
+      "alignment_and_hownee_agree": true
+    },
+    {
+      "case": "rear_100mm",
+      "body": "fit",
+      "installation_space": "fit",
+      "verdict": "unknown",
+      "alignment_and_hownee_agree": true
+    },
+    {
+      "case": "moved_measurement",
+      "value_preserved": 200,
+      "stale_unknown_then_reconfirmed": true
+    },
+    {
+      "case": "located_opening_562mm",
+      "host": "fit",
+      "body": "fit",
+      "space": "fit",
+      "real_installation": "unknown"
+    },
+    {
+      "case": "opening_width_561",
+      "aperture": "no_fit",
+      "verdict": "no_fit"
+    },
+    {
+      "case": "opening_width_595",
+      "aperture": "no_fit",
+      "verdict": "no_fit"
+    },
+    {
+      "case": "opening_width_562",
+      "aperture": "fit",
+      "verdict": "unknown"
+    },
+    {
+      "case": "face_flange_inside_after_reconfirm",
+      "host": "no_fit",
+      "verdict": "no_fit"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

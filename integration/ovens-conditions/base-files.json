@@ -1,0 +1,12 @@
+[
+  {
+    "file": "dist/js/viewer.js",
+    "base_sha256": "99fd71acd0ac8f704da77b100e7c3bb8f132cad9679f2e9d3143a95e57ae5bc0",
+    "overlay_sha256": "baa0eb81ebe4e16440787c4184a5d52eb9ecf3dd75c864e11a262d9f834a78e5"
+  },
+  {
+    "file": "dist/js/remodel.js",
+    "base_sha256": "d5dd8a5bfa4f6ce918ea0b024804b6ac37b5a15edcc9d027b9b6df9927f5bd2b",
+    "overlay_sha256": "2c8ccd410aa156f6963726b7d409bd5de2be1335038f6bfa9a15ad9002f6a47c"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "sku": "MLJ39WW",
+  "group": "OV03",
+  "cad_imported": true,
+  "mm_to_m_conversions": 1,
+  "closed_bounds_m_cad_axes": {
+    "size": [
+      0.5400000214576721,
+      0.523000031709671,
+      0.32500001788139343
+    ]
+  },
+  "official_outer_mm": [
+    540.0,
+    325.0,
+    523.0
+  ],
+  "handle_extra_is_preview": false,
+  "preview_open_deg": 90,
+  "physical_mechanism_confirmed": false,
+  "meshes": 369,
+  "glb_sha256": "7308431a4707b273e6848943fe26ce0c8cbb49bbe9aa5b56ddee495e3ec58db3",
+  "nominal_body_size_m_cad_axes": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "front_datum_repaired": true,
+  "final_evidence": "qa/finalize.json"
+}

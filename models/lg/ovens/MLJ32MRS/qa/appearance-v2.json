@@ -1,0 +1,27 @@
+{
+  "sku": "MLJ32MRS",
+  "revision": 2,
+  "source_sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976",
+  "glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+  "features": [
+    "rounded pressed cavity",
+    "model-family accessory configuration",
+    "rolled rim and supports",
+    "perforated fan guard",
+    "roof heater grid",
+    "layered inner door/choke/gasket",
+    "latches/pads/fasteners",
+    "registered controls",
+    "corrected photo reflectance",
+    "studio matched comparison"
+  ],
+  "cavity_visual_mm": [
+    440,
+    235,
+    310
+  ],
+  "cavity_detail_position_basis": "photo/manual reconstruction; not installation or mechanism measurements",
+  "official_mechanism_fields_changed": false,
+  "comparison_pose_deg": 48,
+  "comparison_pose_is_official": false
+}

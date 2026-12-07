@@ -1,0 +1,21 @@
+{
+  "sku": "MLJ32ERS",
+  "source": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10200826/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32ERS/references/gallery/07.jpg",
+    "sha256": "e6b7306447ace3f4f1a4131da71c3894492fe33328d3cc7fbb24ef6b348bb822",
+    "bytes": 45962,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "crop_fraction": [
+    0.108,
+    0.229,
+    0.892,
+    0.282
+  ],
+  "derived_file": "models/lg/ovens/MLJ32ERS/source/inner-apron-label.jpg",
+  "sha256": "b896d791d15b44efee35654b2340a64c31f6c9951077f9ff5ea3dd8d39e53b27",
+  "use": "visible exact-SKU inner instruction label; no mechanism measurements inferred"
+}

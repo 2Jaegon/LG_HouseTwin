@@ -1,0 +1,25 @@
+{
+  "sku": "MLJ32MRS",
+  "blend_reopened": true,
+  "native_parts": 457,
+  "web_meshes_before": 457,
+  "web_meshes_after": 19,
+  "native_source_sha256": "654d993271e3866c551c4e06e2137ae5439647f1b09fa6770f99828f361b3976",
+  "web_glb_sha256": "bafb105223fe48e4b25cebff0fdc465147ae41e9e97f6fa53c11359246f27a65",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "actual_closed_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+  "appearance_revision": 2
+}

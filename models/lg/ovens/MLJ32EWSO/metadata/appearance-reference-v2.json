@@ -1,0 +1,26 @@
+{
+  "sku": "MLJ32EWSO",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MLJ32EWSO-manual-figure.jpg",
+    "sha256": "b13b5346b22f90bd38e56c8d02f3ea2a419b50856cea92be8ed62b5f2081b432",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iBWQQ07aR0B9xkdo7RCg",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ32EWSO",
+    "manual_pdf_sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "page": 21,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10560841/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32EWSO/references/gallery/07.jpg",
+    "sha256": "7ea2e503b1439fd6230bf2c7747e5d562f670f543264cf0a69cb6531dfb12ca6",
+    "bytes": 43950,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MLJ32EWSO-comparison.jpg",
+  "comparison_sha256": "f9f79c253dbbca51ab3645ea8856975ac87e26cb7093802b5897dfab29fc2529",
+  "official_hinge_inferred": false
+}

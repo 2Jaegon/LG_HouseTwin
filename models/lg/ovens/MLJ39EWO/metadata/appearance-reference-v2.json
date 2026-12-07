@@ -1,0 +1,26 @@
+{
+  "sku": "MLJ39EWO",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MLJ39EWO-manual-figure.jpg",
+    "sha256": "5ea5f6f64820e58a3e9d475c4147d3c3d71575f6f34af8fad82ef5c3ed545853",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=WINHemfnV8DRTosWcEQlBw",
+    "support_url": "https://www.lge.co.kr/support/product-MLJ39EWO",
+    "manual_pdf_sha256": "49f5bde746f9920c883a01935894cb7d78768855195f4abca27eac757a473d90",
+    "page": 17,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10101827/gallery/medium05.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10101827/gallery/medium05.jpg",
+    "file": "models/lg/ovens/MLJ39EWO/references/gallery/05.jpg",
+    "sha256": "cc3155ac500e690706b2bb1eea41da743627141f5e2bddb2165d0b6059d20c48",
+    "bytes": 19600,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MLJ39EWO-comparison.jpg",
+  "comparison_sha256": "8205f6cd6004c9ce29070ff7af6eb526b313bb1486d156968ef6055b124dc9b7",
+  "official_hinge_inferred": false
+}

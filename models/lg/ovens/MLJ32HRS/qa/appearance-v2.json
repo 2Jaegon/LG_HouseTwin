@@ -1,0 +1,27 @@
+{
+  "sku": "MLJ32HRS",
+  "revision": 2,
+  "source_sha256": "5362c8c6ee893632c1740e022d34242a471d93851fabde1b3d93af50f4b7ff62",
+  "glb_sha256": "c43f15d6237a68626b5272c1d8df7b3f0fbda45cf28243c25c292bdc2124189e",
+  "features": [
+    "rounded pressed cavity",
+    "model-family accessory configuration",
+    "rolled rim and supports",
+    "perforated fan guard",
+    "roof heater grid",
+    "layered inner door/choke/gasket",
+    "latches/pads/fasteners",
+    "registered controls",
+    "corrected photo reflectance",
+    "studio matched comparison"
+  ],
+  "cavity_visual_mm": [
+    440,
+    235,
+    310
+  ],
+  "cavity_detail_position_basis": "photo/manual reconstruction; not installation or mechanism measurements",
+  "official_mechanism_fields_changed": false,
+  "comparison_pose_deg": 48,
+  "comparison_pose_is_official": false
+}

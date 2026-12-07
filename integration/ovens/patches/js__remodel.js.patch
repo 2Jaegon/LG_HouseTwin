@@ -1,0 +1,55 @@
+--- a/dist/js/remodel.js
++++ b/dist/js/remodel.js
+@@ -6,7 +6,10 @@
+ import { planView, placedSvg } from "./plan.js";
+ import { cabinetPlan, mountCabinetControls } from "./cabinet-controls.js";
+ import { DISHWASHER_SKUS, mountDishwasherControls } from "./dishwasher-controls.js";
++import { OVEN_SKUS, mountOvenControls } from "./oven-controls.js";
+ import { wallTable, WALL_HEAD, floorplanBox } from "./pages.js";
++import { mountOvenPlanner } from "./oven-planner.js";
++const ovenInteractionActive=()=>!!(document.querySelector('.oven-controls[data-motion-busy="1"],.oven-controls form[data-dirty="true"],.oven-controls details[open]') || document.activeElement?.closest('.oven-controls'));
+ 
+ export async function customer(pid) {
+   const localMode=!!window.LGB_LOCAL;
+@@ -476,7 +479,7 @@
+     const x = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
+     if (x) {
+       const p = prodOf(x.sku) || { name: x.sku, cmf_options: [] };
+-      const reasons = (x.reasons || []).map((r) => `<li><span class="badge ${r.verdict}">${LABEL[r.verdict]}</span> ${esc(r.label)}${r.ref ? ` <span class="muted">(${esc(r.ref)})</span>` : ""}</li>`).join("");
++      const reasons = (x.reasons || []).map((r) => `<li data-reason-code="${esc(r.code||"")}"><span class="badge ${r.verdict}">${LABEL[r.verdict]}</span> ${esc(r.label)}${r.ref ? ` <span class="muted">(${esc(r.ref)})</span>` : ""}</li>`).join("");
+       box.innerHTML = `
+         <div class="verdict-strip v-${x.verdict}"><span>${localMode?(x.verdict==='no_fit'?'화면 배치: 외형 간섭 있음':'화면 배치: 외형 간섭 미발견'):LABEL[x.verdict]}</span>${x.wall_id ? `<em>벽 ${esc(x.wall_id)}에 붙임</em>` : ""}</div>
+         <h2 class="insp-name">${esc(p.name)}</h2>
+@@ -491,6 +494,7 @@
+       box.querySelector("#snap").onclick = () => patch(x.placement_id, { center_xz: x.center_xz, yaw_rad: x.yaw_rad, snap: true });
+       box.querySelector("#del").onclick = guard(async () => { await api(`/api/projects/${pid}/placements/${x.placement_id}`, { method: "DELETE" }); selPl = null; await refresh(true); });
+       box.querySelectorAll("[data-variant]").forEach((b) => (b.onclick = () => { if (b.dataset.variant !== x.sku) patch(x.placement_id, { sku: b.dataset.variant }); }));
++      if(localMode && OVEN_SKUS.has(x.sku)) inspectorCleanup=mountOvenControls({box,placement:x,pid,viewer,api,put,refresh});
+       if(localMode && DISHWASHER_SKUS.has(x.sku)) {
+         const cabinetCleanup=mountCabinetControls({box,project,placement:x,pid,viewer,api,post,put,refresh});
+         const dishwasherCleanup=mountDishwasherControls({box,placement:x,pid,viewer,api,put});
+@@ -800,13 +804,15 @@
+   const refresh = (force = false) => (chain = chain.catch(() => {}).then(() => load(force)));
+   const load = async (force) => {
+     if (drag || drag3d) return;
++    if(!force && ovenInteractionActive())return;
+     if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
+     if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
+     const seen = editSeq;
+     const v = (await api(`/api/projects/${pid}/version`)).version;
+     if (!force && v === version) return;
+     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`)]);
+-    if (seen !== editSeq) return; // 저장이 끝나면 다시 읽는다
++    if (seen !== editSeq) return;
++    if(!force && ovenInteractionActive())return; // 저장이 끝나면 다시 읽는다
+     if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"]'))return;
+     if(!force && document.querySelector('.cabinet-controls form[data-dirty="true"],.dishwasher-controls form[data-dirty="true"],.dishwasher-controls[data-motion-busy="true"]'))return;
+     version = v;
+@@ -844,6 +850,7 @@
+     }
+     toast(e.message, true);
+   }
++  if (project && localMode) cleanup.push(mountOvenPlanner({pid,api,post,getSelection:()=>project.scene_state.placements.find(x=>x.placement_id===selPl),getProject:()=>project,onApply:async id=>{selPl=id;setTab("sel");await refresh(true);}}));
+   if (project) rememberHome(pid, token || project.share_token);
+   if (!localMode && ["daylight", "wifi", "flow"].includes(saved.sim)) { sim = saved.sim; showSim(); }
+   // 채팅(Claude·Codex) 쪽 변경을 2초마다 확인

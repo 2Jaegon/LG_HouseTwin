@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-04",
+  "reviewer": "Codex agent visual self-review",
+  "target": 90,
+  "closed_target_met": 2,
+  "open_target_met": 2,
+  "held": 0,
+  "closed_max_points": {
+    "silhouette_and_panel_proportions": 40,
+    "fascia_and_recessed_handle": 25,
+    "finish_appearance": 15,
+    "control_layout": 10,
+    "base_feet_and_braces": 10
+  },
+  "open_max_points": {
+    "tub_and_inner_frame": 25,
+    "rack_configuration_and_visible_wire_forms": 30,
+    "door_liner_dispenser_and_steam_features": 20,
+    "interior_material_appearance": 15,
+    "secondary_visible_details": 10
+  },
+  "method": "Inspected both final front/open/drawer/combined renders and exact-SKU photo/manual comparison sheets; no external assessor or same-unit validation",
+  "records": [
+    {
+      "sku": "MZ385EBTAD",
+      "closed_points": [
+        37,
+        23,
+        13,
+        9,
+        9
+      ],
+      "open_points": [
+        22,
+        27,
+        18,
+        14,
+        9
+      ],
+      "closed_score": 91,
+      "open_score": 90,
+      "reviewed_current_images": true,
+      "closed_comparison_sha256": "72f69100e8716807df01cf268bdb10d882dbfdb621be4c39eb0bfd6d3ea6c0cf",
+      "opened_comparison_sha256": "ae7db0121f51341cfe61e3060314c7ba352a007f1761e645d34437452f3b0417",
+      "glb_sha256": "53211ba5f863f4c788e8e94bc7e5b63601690427a5c355b2cbd1c65491486106",
+      "blend_sha256": "b0313489de1c5b8439d7f78e44fbb0fc5e7f31c7991d737bdc01558e3731575a",
+      "closed_deductions": [
+        "Exact photos remapped to published dimensions; photo perspective/relative panel proportions remain approximate",
+        "Handle/knob section, reflectance, vent seams and lower trim are visual reconstructions"
+      ],
+      "open_deductions": [
+        "Primary opened reference is exact-SKU manual diagram, not a same-unit full opened photograph",
+        "Drawer pan/rack/runner/fastener microgeometry simplified; heater and cable hidden routes unverified",
+        "200 mm drawer travel and90 degree door pose are previews, not official mechanism measurements"
+      ]
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "closed_points": [
+        37,
+        23,
+        13,
+        9,
+        9
+      ],
+      "open_points": [
+        22,
+        27,
+        18,
+        14,
+        9
+      ],
+      "closed_score": 91,
+      "open_score": 90,
+      "reviewed_current_images": true,
+      "closed_comparison_sha256": "3f6100a2d6f29cb79cf4c8c12b80c00039278b5f92e8ddc5769f36b00df0e20d",
+      "opened_comparison_sha256": "cf826a008ec1ff93f131622b4fc1fc804ca619ce6f177f2038fa1741f49fc1e4",
+      "glb_sha256": "1b090b908e13387f5e28cb8aea3e62a6b79fa1994c6463d3624bc6bbdf15ff65",
+      "blend_sha256": "e1180a93de7b111ed9871df51a1813d31b1793f03c331ef506430448b8a2a7c3",
+      "closed_deductions": [
+        "Exact photos remapped to published dimensions; photo perspective/relative panel proportions remain approximate",
+        "Handle/knob section, reflectance, vent seams and lower trim are visual reconstructions"
+      ],
+      "open_deductions": [
+        "Primary opened reference is exact-SKU manual diagram, not a same-unit full opened photograph",
+        "Drawer pan/rack/runner/fastener microgeometry simplified; heater and cable hidden routes unverified",
+        "200 mm drawer travel and90 degree door pose are previews, not official mechanism measurements"
+      ]
+    }
+  ]
+}

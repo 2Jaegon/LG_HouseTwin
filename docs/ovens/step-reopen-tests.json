@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "file": "models/lg/ovens/groups/OV01/source/OV01.step",
+      "body_count": 27,
+      "reopened": true,
+      "sha256": "4336222698983b25e2820ea52396bd83be5416c666b6355c71656346436f98c1"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV02/source/OV02.step",
+      "body_count": 27,
+      "reopened": true,
+      "sha256": "355dfc366f19ae7eeeaf5573c0af1b95d4d82a8a2400296001d0d70c94a24e0b"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV03/source/OV03.step",
+      "body_count": 27,
+      "reopened": true,
+      "sha256": "55dba714b84abceeea67eccfd931d6fc016f21cb01ae30d4263c1684dc47fef0"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV04/source/OV04.step",
+      "body_count": 27,
+      "reopened": true,
+      "sha256": "a35ea2b450088abb9db821d9005495f476de3e0d75dafcfff10930529b869b5c"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV05/source/OV05.step",
+      "body_count": 28,
+      "reopened": true,
+      "sha256": "1d3d69ce723ee3a3f0620240fff9e17f94f7344bb93dc23e44405de803a5fe57"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV06/source/OV06.step",
+      "body_count": 28,
+      "reopened": true,
+      "sha256": "558707a09ccaa35258e84c3aa6711ab95572d4b2f7344b9fe248e71b892a2fbf"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV07/source/OV07.step",
+      "body_count": 28,
+      "reopened": true,
+      "sha256": "1e6d21b96fdd7ec84dabfbdddceca38f2a390212ddf7d0775101bbf13348f716"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV08/source/OV08.step",
+      "body_count": 28,
+      "reopened": true,
+      "sha256": "ac19f8a7dbd098312b8248b7e3f0dac6127baaed741ec8946948503a4d9b04f9"
+    },
+    {
+      "file": "models/lg/ovens/groups/OV09/source/OV09.step",
+      "body_count": 25,
+      "reopened": true,
+      "sha256": "0f2f6bbad2e209b4277ee24cc9477bb4eb16242c9ad1473ddfc61f7fbf8b33cb"
+    }
+  ]
+}

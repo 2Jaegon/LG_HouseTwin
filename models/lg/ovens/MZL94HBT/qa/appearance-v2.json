@@ -1,0 +1,27 @@
+{
+  "sku": "MZL94HBT",
+  "revision": 2,
+  "source_sha256": "74af26e93e152f2130ab0258a8aaabb34f7f100b09e33d46b9be446bb3131977",
+  "glb_sha256": "7bea277bf753ecbaada4dfb53d2f0ec95647373fd6b22c40983b25d5c42aae65",
+  "features": [
+    "rounded pressed cavity",
+    "model-family accessory configuration",
+    "rolled rim and supports",
+    "side perforation panels and pressed rear",
+    "roof heater grid",
+    "layered inner door/choke/gasket",
+    "latches/pads/fasteners",
+    "registered controls",
+    "corrected photo reflectance",
+    "studio matched comparison"
+  ],
+  "cavity_visual_mm": [
+    440,
+    204,
+    420
+  ],
+  "cavity_detail_position_basis": "photo/manual reconstruction; not installation or mechanism measurements",
+  "official_mechanism_fields_changed": false,
+  "comparison_pose_deg": 48,
+  "comparison_pose_is_official": false
+}

@@ -1,0 +1,17 @@
+{
+  "sku": "MLJ32HWS",
+  "manual": null,
+  "opened_reference_basis": "공식 열린/부분 열림 사진",
+  "open_reference": {
+    "url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium07.jpg",
+    "resolved_url": "https://static.lge.co.kr/kr/images/microwaves-and-ovens/md10358835/gallery/medium07.jpg",
+    "file": "models/lg/ovens/MLJ32HWS/references/gallery/07.jpg",
+    "sha256": "ed9d7065fc227f7f872bdf6f4c55594a94b81baaea3b8a71be11d657b4a643de",
+    "bytes": 39518,
+    "checked_at": "2026-12-03",
+    "alt": ""
+  },
+  "comparison": "docs/ovens/visual-v2/MLJ32HWS-comparison.jpg",
+  "comparison_sha256": "0a3007e9db10adb7ab4b75d51b2004eb28f2406ca37ffbd956d85d8509bcf952",
+  "official_hinge_inferred": false
+}

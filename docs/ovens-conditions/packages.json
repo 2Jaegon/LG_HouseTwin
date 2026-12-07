@@ -1,0 +1,18 @@
+[
+  {
+    "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-ovens-conditions-20261204\\LG-ovens-22-web-conditions-20261204.zip",
+    "sha256": "66a77455f52684f0295b6d617f2cdb8cbdaff6d3bf4f0fd811c0f0ae6cfeef22",
+    "bytes": 195612628,
+    "manifest_files": 807,
+    "base_archive_sha256": "e2b4a9cdc9b756cf33cb68cb3e0b8cb1acc76ab863fd9893f0cb8fc43b6de5c0",
+    "local_checkpoint": "4c6c901676529dc6deaa48508e0cbfdca5adec78"
+  },
+  {
+    "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-ovens-conditions-20261204\\LG-ovens-22-editable-conditions-20261204.zip",
+    "sha256": "1c39e49781711a816b79dc22952e5417f59eb727d66cc79a658d98c28e569589",
+    "bytes": 58056413,
+    "manifest_files": 487,
+    "base_archive_sha256": "8e09d7ce18f21e7e3b43e5411fdae9416bc949d4c0312e3d0963b813c52dc694",
+    "local_checkpoint": "4c6c901676529dc6deaa48508e0cbfdca5adec78"
+  }
+]

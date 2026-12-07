@@ -1,0 +1,12 @@
+{
+  "branch": "oven/b2b-20261204",
+  "stage": "modeling_ui_and_report_verified",
+  "selected": [
+    "MZ385EBTAD",
+    "MZ941CLCATD"
+  ],
+  "existing_skus_remodeled": 0,
+  "official_mechanism_confirmed": 0,
+  "remaining": "Archive integrity and extracted overlay application receipt is delivered beside ZIPs",
+  "output": "output/lg-ovens-b2b-20261204"
+}

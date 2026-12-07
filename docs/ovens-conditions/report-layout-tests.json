@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "pages": 4,
+  "visual_review_passed": true,
+  "no_clipping_or_overlap_observed": true,
+  "poppler_rendered_pages": 4,
+  "pymupdf_regular_and_bold_cjk_checked": true,
+  "checked_pdf_sha256": "77b5af2c234d18aa9a011625914f1abcc7723d2173ed0e0c2fcfecc243964637",
+  "fonts": [
+    "AAAAAA+MalgunGothicBold",
+    "BAAAAA+MalgunGothic"
+  ]
+}

@@ -1,0 +1,1424 @@
+{
+  "date": "2026-12-04",
+  "exact_skus_reviewed": 22,
+  "freestanding": 14,
+  "builtin": 8,
+  "side_policy": "빌트인에 일반형100 mm를 복사하지 않음. 개구·삽입 본체·전면 플랜지를 구분하고 개별 좌우 최소값은 미확인으로 보존.",
+  "records": [
+    {
+      "sku": "ML39BW",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/ml39bw",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "292f9cd4c0438e7a602d57889d639957eeccb23cf9e7ebb2c19767e154c97c7c"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ32ERS",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "1e11b6ce8d2ccaffff6dcfd8df501f0e41f2931eb4706bcb658329074176a412"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ewso",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "0588d6372d5706765c95f8548b5bff1e55a473865ee8fc8df9bb8d6d66e8f9f1"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ32HRS",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hrs",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "1ee3ec2046c1dd499562d15149ed2d1b925e711c59241adeb5752ca6e05ab123"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ32HWS",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hws",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "cb2b0ac029453ed0b15f4b4338ec7ccdc164ca8d750d18527add5de0f04611c1"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ32MRS",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32mrs",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "af4b136eb899a1a6375f575d50865d7499f70eaa4ba47b9689d356d21520555b"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32pwso",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "c6fc2eb1fa35c95d439070fa245c11f906972efa3711ba0d87faa214d32c297e"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39ER",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39er",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "925e2551b229433b48a94292447b05cf6d540a06ed262f801ec3789df66ffea3"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39EW",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ew",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "9a1cb7e2bcbd84619afedf7a692ca5cb99406a1e2ceb85548667e36d6a9bc762"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39EWO",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ewo",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "5b7452e400d2d6ff159af06171df7ef99d1ce6cab9efff32ef797cea9dfdeb99"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39HW",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39hw",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "c7e4639d8303ffcf66a21fba59e87100c4cdea95643a77a380060504810a62a6"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39KR",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39kr",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "55a57c2bc5b5c96a92fe57c1035c37afdc9e92bd6c2d0464be51460efeb5cb66"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39PR",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39pr",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "341d55c72afc231c34c0cf102fb5dbb24666562bd29614ecff70cce388ea7054"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MLJ39WW",
+      "type": "freestanding",
+      "profiles": [
+        {
+          "id": "guide:open",
+          "label": "일반형 · 개방 지지대",
+          "location": "open_counter",
+          "locations": [
+            "open_counter"
+          ],
+          "configuration": "oven_only",
+          "kind": "freestanding",
+          "source": {
+            "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ww",
+            "version": "2026-12-03",
+            "page": null,
+            "raw_sha256": "168473f7ad195d5b8ccdb21300ee1ed0c9b82a615c71c5d665bee7f85317eaa4"
+          },
+          "clearances_mm": {
+            "top": 200,
+            "left": 100,
+            "right": 100,
+            "rear": 100,
+            "height": 850
+          },
+          "per_side_official_mm": {
+            "left": 100,
+            "right": 100
+          },
+          "uncertainties": [
+            "지지 발·하중·전원·실물 개폐는 별도 확인"
+          ],
+          "datum": "제품 외측과 장애물 사이; 제품 상단부터 상부 장애물"
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZ3217BGS",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:sks:oven_only",
+          "label": "SKS 키큰장 · 오븐 단독",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+            "version": "MFL72013903 / Rev.00_090825",
+            "page": "11-12",
+            "raw_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 560,
+              "max": null
+            },
+            "height": {
+              "min": 458,
+              "max": null
+            },
+            "depth": {
+              "min": 556,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 50,
+          "rear_channel_datum": "가구장 뒷면부터 벽까지 공기 순환 통로",
+          "front_projection_mm": null,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "depth_reference_unresolved": true,
+          "uncertainties": [
+            "제품 깊이471/도면559 기준면 미해결",
+            "측면 개별 최소값은 미공개; 개구 폭으로 검사",
+            "서랍 조합 형상은 별도 LZ8811G 모델 필요"
+          ],
+          "datum": "키큰장 유효 개구와 지지면; 하부장/상부 쿡탑 설치 불가",
+          "insertion_body_mm": {
+            "w": null,
+            "h": null,
+            "d": null
+          }
+        },
+        {
+          "id": "guide:sks:with_LZ8811G",
+          "label": "SKS 키큰장 · LZ8811G 조합",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle"
+          ],
+          "configuration": "with_LZ8811G",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MFlPzNVBwF2IGgXi5SX6ig",
+            "version": "MFL72013903 / Rev.00_090825",
+            "page": "11-12",
+            "raw_sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 560,
+              "max": null
+            },
+            "height": {
+              "min": 595,
+              "max": null
+            },
+            "depth": {
+              "min": 556,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 50,
+          "rear_channel_datum": "가구장 뒷면부터 벽까지 공기 순환 통로",
+          "front_projection_mm": null,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "depth_reference_unresolved": true,
+          "uncertainties": [
+            "제품 깊이471/도면559 기준면 미해결",
+            "측면 개별 최소값은 미공개; 개구 폭으로 검사",
+            "서랍 조합 형상은 별도 LZ8811G 모델 필요"
+          ],
+          "datum": "키큰장 유효 개구와 지지면; 하부장/상부 쿡탑 설치 불가",
+          "insertion_body_mm": {
+            "w": null,
+            "h": null,
+            "d": null
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZ385EBT1",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:oven",
+          "label": "키큰장·상부장 · 오븐 단독",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+            "version": "MFL67233153 / Rev.06_090525",
+            "page": "11-12",
+            "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 452,
+              "max": 454
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        },
+        {
+          "id": "guide:lower:oven",
+          "label": "하부장 · 오븐 단독",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+            "version": "MFL67233153 / Rev.06_090525",
+            "page": "12-14",
+            "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZ385EBTA",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:oven",
+          "label": "키큰장·상부장 · 오븐 단독",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+            "version": "MFL67233153 / Rev.06_090525",
+            "page": "11-12",
+            "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 452,
+              "max": 454
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        },
+        {
+          "id": "guide:lower:oven",
+          "label": "하부장 · 오븐 단독",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+            "version": "MFL67233153 / Rev.06_090525",
+            "page": "12-14",
+            "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZ385EBTAD",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:+warmer",
+          "label": "키큰장·상부장 · 워밍드로어 포함",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_with_warming_drawer",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+            "version": "MFL67233153 Rev.06_090525",
+            "page": "14-15",
+            "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 589,
+              "max": 593
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": true,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인",
+            "조합 깊이575와 상세508+21 기준면 미해결"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": null,
+            "d": null
+          }
+        },
+        {
+          "id": "guide:lower:+warmer",
+          "label": "하부장 · 워밍드로어 포함",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_with_warming_drawer",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+            "version": "MFL67233153 Rev.06_090525",
+            "page": "16-18",
+            "raw_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": true,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인",
+            "조합 깊이575와 상세508+21 기준면 미해결"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": null,
+            "d": null
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:oven",
+          "label": "키큰장·상부장 · 오븐 단독",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+            "version": "MFL67233154 / Rev.08_090426",
+            "page": "11-12",
+            "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 452,
+              "max": 454
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        },
+        {
+          "id": "guide:lower:oven",
+          "label": "하부장 · 오븐 단독",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ntQsx11tsR3J4NFUcjaPJg",
+            "version": "MFL67233154 / Rev.08_090426",
+            "page": "12-14",
+            "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:+warmer",
+          "label": "키큰장·상부장 · 워밍드로어 포함",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_with_warming_drawer",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+            "version": "MFL67233154 Rev.08_090426",
+            "page": "14-15",
+            "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 589,
+              "max": 593
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": true,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인",
+            "조합 깊이575와 상세508+21 기준면 미해결"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": null,
+            "d": null
+          }
+        },
+        {
+          "id": "guide:lower:+warmer",
+          "label": "하부장 · 워밍드로어 포함",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_with_warming_drawer",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+            "version": "MFL67233154 Rev.08_090426",
+            "page": "16-18",
+            "raw_sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": true,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인",
+            "조합 깊이575와 상세508+21 기준면 미해결"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": null,
+            "d": null
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZL94HBT",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:oven",
+          "label": "키큰장·상부장 · 오븐 단독",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+            "version": "MFL67233147 / Rev.01_090426",
+            "page": "11-12",
+            "raw_sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 452,
+              "max": 454
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        },
+        {
+          "id": "guide:lower:oven",
+          "label": "하부장 · 오븐 단독",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=On1Z8NqUejpJE1LhOdjtQ",
+            "version": "MFL67233147 / Rev.01_090426",
+            "page": "12-14",
+            "raw_sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    },
+    {
+      "sku": "MZO38EBT",
+      "type": "builtin",
+      "profiles": [
+        {
+          "id": "guide:upper:oven",
+          "label": "키큰장·상부장 · 오븐 단독",
+          "location": "tall_cabinet_middle",
+          "locations": [
+            "tall_cabinet_middle",
+            "upper_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+            "version": "MFL67233153 / Rev.07_122925",
+            "page": "11-12",
+            "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": {
+              "min": 452,
+              "max": 454
+            },
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 45,
+          "rear_channel_datum": "키큰장 후면 공기 통로",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": 850,
+          "back_hole_alternative_mm": 100,
+          "rear_cutout_alternative_mm": null,
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        },
+        {
+          "id": "guide:lower:oven",
+          "label": "하부장 · 오븐 단독",
+          "location": "base_cabinet",
+          "locations": [
+            "base_cabinet"
+          ],
+          "configuration": "oven_only",
+          "kind": "builtin",
+          "source": {
+            "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+            "version": "MFL67233153 / Rev.07_122925",
+            "page": "12-14",
+            "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+          },
+          "aperture_mm": {
+            "width": {
+              "min": 562,
+              "max": 566
+            },
+            "height": null,
+            "depth": {
+              "min": 550,
+              "max": null
+            }
+          },
+          "rear_channel_mm": 10,
+          "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+          "front_projection_mm": 21,
+          "per_side_official_mm": {
+            "left": null,
+            "right": null
+          },
+          "support_height_min_mm": null,
+          "back_hole_alternative_mm": null,
+          "rear_cutout_alternative_mm": {
+            "depth": 20,
+            "width": 540
+          },
+          "depth_reference_unresolved": false,
+          "uncertainties": [
+            "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+            "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+          ],
+          "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+          "insertion_body_mm": {
+            "w": 560,
+            "h": 448,
+            "d": 448
+          }
+        }
+      ],
+      "official_mechanism_unchanged": true
+    }
+  ]
+}

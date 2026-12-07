@@ -1,0 +1,94 @@
+[
+  {
+    "id": "OV01",
+    "kind": "slim39",
+    "skus": [
+      "MLJ39HW",
+      "MLJ39KR",
+      "MLJ39PR",
+      "MLJ39ER"
+    ],
+    "representative": "MLJ39HW",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV02",
+    "kind": "oven32",
+    "skus": [
+      "MLJ32EWSO",
+      "MLJ32PWSO",
+      "MLJ32HWS",
+      "MLJ32ERS",
+      "MLJ32HRS",
+      "MLJ32MRS"
+    ],
+    "representative": "MLJ32EWSO",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV03",
+    "kind": "old39",
+    "skus": [
+      "MLJ39EWO",
+      "MLJ39WW",
+      "MLJ39EW"
+    ],
+    "representative": "MLJ39EWO",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV04",
+    "kind": "black39",
+    "skus": [
+      "ML39BW"
+    ],
+    "representative": "ML39BW",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV05",
+    "kind": "builtin941",
+    "skus": [
+      "MZ941CLCAT"
+    ],
+    "representative": "MZ941CLCAT",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV06",
+    "kind": "builtin385",
+    "skus": [
+      "MZ385EBTA",
+      "MZ385EBT1"
+    ],
+    "representative": "MZ385EBTA",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV07",
+    "kind": "builtinMZO",
+    "skus": [
+      "MZO38EBT"
+    ],
+    "representative": "MZO38EBT",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV08",
+    "kind": "builtinMZL",
+    "skus": [
+      "MZL94HBT"
+    ],
+    "representative": "MZL94HBT",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  },
+  {
+    "id": "OV09",
+    "kind": "sks",
+    "skus": [
+      "MZ3217BGS"
+    ],
+    "representative": "MZ3217BGS",
+    "reuse_basis": "saved exact-SKU front/oblique/open photos reviewed; visualization family only, not hardware or installation equivalence"
+  }
+]

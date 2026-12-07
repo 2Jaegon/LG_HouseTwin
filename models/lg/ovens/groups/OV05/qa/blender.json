@@ -1,0 +1,35 @@
+{
+  "group": "OV05",
+  "records": [
+    {
+      "sku": "MZ941CLCAT",
+      "group": "OV05",
+      "cad_imported": true,
+      "mm_to_m_conversions": 1,
+      "closed_bounds_m_cad_axes": {
+        "size": [
+          0.5950000286102295,
+          0.5029999762773514,
+          0.45900002121925354
+        ]
+      },
+      "official_outer_mm": [
+        595.0,
+        459.0,
+        469.0
+      ],
+      "handle_extra_is_preview": true,
+      "preview_open_deg": 90,
+      "physical_mechanism_confirmed": false,
+      "meshes": 416,
+      "glb_sha256": "f1d216ba3fd605ed7e4c6884719cc1e87741cdfba0dfdd3a5ca867098148c844",
+      "nominal_body_size_m_cad_axes": [
+        0.5950000286102295,
+        0.4690000116825104,
+        0.45900002121925354
+      ],
+      "front_datum_repaired": true,
+      "final_evidence": "qa/finalize.json"
+    }
+  ]
+}

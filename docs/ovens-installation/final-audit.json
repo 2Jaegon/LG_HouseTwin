@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "date": "2026-12-04",
+  "exact_skus": 22,
+  "guide_profiles": 30,
+  "geometry_files_unchanged": 66,
+  "official_mechanism_fields_verified": 0,
+  "real_installations_certified": 0,
+  "actual_ui_profiles_passed": 30,
+  "actual_ui_boundary_cases": 8,
+  "backend_scope_cases": 44,
+  "records": [
+    {
+      "sku": "ML39BW",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "a98a0c8dd81051082d64b280f79616d0dfa48774ab391e6590a5c9e84e96ceee"
+    },
+    {
+      "sku": "MLJ32ERS",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "3dd391069d20e122dcaeacac15eb2f3a38e0394938e440412f4372de4fad1eae"
+    },
+    {
+      "sku": "MLJ32EWSO",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "73fbb680622f91a45506428dd20be1b929cbfabd8b68803590a25bf58fa776c6"
+    },
+    {
+      "sku": "MLJ32HRS",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "7189ef1544ea1ad981ec6e21df91dcad5681f2034cbf5b9ce9697ee6109d6c2d"
+    },
+    {
+      "sku": "MLJ32HWS",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "c4ca4375a8a153c715e2a2b86368050cc0dc6942c2ce0d75e7fe4adad78d098b"
+    },
+    {
+      "sku": "MLJ32MRS",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "f143485e5c2826e42f969104d99413c8d4cd6b19cc9d6de76148c5a556606bb8"
+    },
+    {
+      "sku": "MLJ32PWSO",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "04b0fdfa5666e855d3991a4699cdc87c0be598e8d7b8a2135a1c3b210cbd01fb"
+    },
+    {
+      "sku": "MLJ39ER",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "a23be3ce59c86498e2ca65b389f3a2265f488e11a6238392d24486c61a79e4de"
+    },
+    {
+      "sku": "MLJ39EW",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "52011ad44f5fb1c87f335bb33f279e8b572e075460b44d8626fd3d6e7cf4789f"
+    },
+    {
+      "sku": "MLJ39EWO",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "861ea9dbe6c458713a4df51b92c540d42d3e3e4e4c4d2d78bda8f008971422d9"
+    },
+    {
+      "sku": "MLJ39HW",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "2eeccf1e01659ebe7e7b76cf9cb4a5a4ae564fe736c22cdbbd187989067cf4a2"
+    },
+    {
+      "sku": "MLJ39KR",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "9d2007d8a6fc99c8a7a9ba13be532424418f4b1be6d1aa973e13c5521989d045"
+    },
+    {
+      "sku": "MLJ39PR",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "5a1b6547542c107dd1cd667b7ca0908474ba9241f7657ffeaa1c8db428619bb2"
+    },
+    {
+      "sku": "MLJ39WW",
+      "profiles": 1,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "190b93257136979c08f8ad32259eb4162d252d4a05c68f81a259e15d12698888"
+    },
+    {
+      "sku": "MZ3217BGS",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "f63fd06dfe6a797bcd09bc1801c878d4b56b0df860d630c4345c6e41e737b574"
+    },
+    {
+      "sku": "MZ385EBT1",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "96d610fee05b712319baf68b1c4da2de572e3e341356d703fcd9f6659b712321"
+    },
+    {
+      "sku": "MZ385EBTA",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "985f2468662897694f0a1f64fe70188ff182c17cf09b1d15fb953dfc310c809c"
+    },
+    {
+      "sku": "MZ385EBTAD",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "f7f75d0508df252899c67ef60cd1e86ca33a6429ff802b288a8632059fea08ad"
+    },
+    {
+      "sku": "MZ941CLCAT",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "ccdb8cea47e0e8a062e619b20333d1626701092648b3eec20b14c3f3e68ca4b7"
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "5d855470360eeff7141600bda8dd3cbcb10a910c29b9f2a42941e52c1f4f2948"
+    },
+    {
+      "sku": "MZL94HBT",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "2db4de343370885347154032500937ae25214e135cfb08ad5b69f0754f443e68"
+    },
+    {
+      "sku": "MZO38EBT",
+      "profiles": 2,
+      "official_mechanism_fields_null": true,
+      "installation_complete": false,
+      "contract_sha256": "44c7ceab681cb0a3f5571e221e481c73955312cebd68dd1de691a01d90eb9f8d"
+    }
+  ],
+  "runtime_file_sha256": {
+    "tools/ovens/installation.py": "6ed438d36fcf27ac8701fcf0f5d25cf9fa092b3ea1c5da9593f43610fd079dd0",
+    "tools/ovens/space.py": "ef65fae02aad0987dc0a096c71369ec610da7bc035e5decf50cc2058aab7e6ec",
+    "tools/ovens/service.py": "ef0849fa0d855c4b4af0699f7cf35c432477909d2febec8939b123a1740e38a2",
+    "tools/ovens/planner.py": "7aaa0c45a7c0b582b71ddd6e6e1cff57390df339446c810671bedd7fcdf23edc",
+    "tools/ovens/serve.py": "79795c29c6a56ee6c6d5ec40a2409b802b6929905c1628256e96ca1e3d743aa3",
+    "tools/ovens/oven-controls.js": "10f3ffe8c145aa3492ba27e92082b2e85b45c19fed4ea74aee5d7a33e4ee15f8",
+    "tools/ovens/oven-planner.js": "10bc5e5cd32cf25758d6fb5d79217b29c905467afe723c81cc025784c2a0ab43"
+  },
+  "test_receipt_sha256": {
+    "web-qa/guide-browser-results.json": "e00a66fafc87ce1def750652fd2a72a20b146c8873ca6034aaa3a2b7b586d4ce",
+    "web-qa/boundary-browser-results.json": "ac8fca3f628b384743823a7d6034d054a67b181b016d031d347629e5ab534147",
+    "space-tests.json": "5948a0e234ab0797abff91df14c7e50529c7de1aa86974d1880d81416adcdab6",
+    "planner-tests.json": "372cc692cc2662248eee102ead9fe6ba7e4b40bd30c6bd84a9376b244c31505c",
+    "service-tests.json": "4fe8c1b5f4403d1aaac13453b22ac4dd6c338e332d3fb534b41d056e36350829"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sku": "MZ385EBTA",
+  "manual": {
+    "file": "docs/ovens/visual-v2/MZ385EBTA-manual-figure.jpg",
+    "sha256": "0d574b361eb50f7d0afba27bfcac7dc5ca4ae60e46dc507ff9baef2d0fc778ff",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+    "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+    "manual_pdf_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+    "page": 22,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+  "open_reference": {
+    "file": "docs/ovens/visual-v2/MZ385EBTA-manual-figure.jpg",
+    "sha256": "0d574b361eb50f7d0afba27bfcac7dc5ca4ae60e46dc507ff9baef2d0fc778ff",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+    "support_url": "https://www.lge.co.kr/support/product-MZ385EBTA",
+    "manual_pdf_sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+    "page": 22,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "comparison": "docs/ovens/visual-v2/MZ385EBTA-comparison.jpg",
+  "comparison_sha256": "aab4dd74b1d19b90c7393447c4bee35ed4eab9e766fe1c6dcf8613ba06d64f70",
+  "official_hinge_inferred": false
+}

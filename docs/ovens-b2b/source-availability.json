@@ -1,0 +1,78 @@
+{
+  "records": [
+    {
+      "url": "https://www.lge.co.kr/uploads/kr/business/product/xml/retrieveXmlProductList_CT00020102.xml",
+      "file": "docs/ovens-b2b/references/catalog-products.xml",
+      "sha256": "772e6f3cc567f80cdbf7f2864c040de5efd7233c9b5263b17d884adef0c57d7f",
+      "bytes": 24818,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ385EBTAD",
+      "file": "docs/ovens-b2b/references/MZ385EBTAD.html",
+      "sha256": "37f291cc48e23f4ac7aa6c0b82e86cacecae68d868104a84c7c3c08d4f6053f3",
+      "bytes": 407063,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://www.lge.co.kr/support/product-MZ385EBTAD",
+      "file": "docs/ovens-b2b/references/MZ385EBTAD-support.html",
+      "sha256": "35d9478839af5dcf9d1e17b17ed66faf86f0eb3dffe5ce2bf59141c95d039e3d",
+      "bytes": 329950,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=u3rCWN8x19EEjk8MqvyRQ",
+      "file": "docs/ovens-b2b/references/MZ385EBTAD-manual-0.pdf",
+      "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+      "bytes": 6027254,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/business/images/builtin/md00064982/gallery/medium02.jpg",
+      "file": "docs/ovens-b2b/references/MZ385EBTAD-front.jpg",
+      "sha256": "6a75d4b1b036e1a8ce28e44060a76cc36c9a0f7924526880ac6ce90d9cfd772b",
+      "bytes": 117917,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/business/product/builtin/cooking-list/lg-MZ941CLCATD",
+      "file": "docs/ovens-b2b/references/MZ941CLCATD.html",
+      "sha256": "b0d3f87b0451da97b07c43662ac3902eaf3ed4626dce01035d9dafb9342534b2",
+      "bytes": 413078,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://www.lge.co.kr/support/product-MZ941CLCATD",
+      "file": "docs/ovens-b2b/references/MZ941CLCATD-support.html",
+      "sha256": "0140dd75ed521b6a17f70bf5a2773c157ea2e4ad81795d792e1bb93d934ab33f",
+      "bytes": 335494,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=TNvcSSBiTz4UVwyVB39hw",
+      "file": "docs/ovens-b2b/references/MZ941CLCATD-manual-0.pdf",
+      "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+      "bytes": 6910741,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    },
+    {
+      "url": "https://www.lge.co.kr/kr/business/images/builtin/md00064985/gallery/medium01.jpg",
+      "file": "docs/ovens-b2b/references/MZ941CLCATD-front.jpg",
+      "sha256": "0b70d2e2fbd8fa279011f56854763564d2b996ef2478f791466c1266bd34042b",
+      "bytes": 185866,
+      "checked_at": "2026-12-04",
+      "raw_in_delivery_zip": false
+    }
+  ],
+  "public_purchase_counter": "Indexed source observation in selection.json; live direct request unavailable, never fabricated from other SKUs",
+  "raw_pdfs_html_local_only": true
+}

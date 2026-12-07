@@ -1,0 +1,38 @@
+[
+  {
+    "id": "builtin-2023-08",
+    "url": "https://www.lge.co.kr/kr/ebook/2023/august/built-In/catImage/266/202308_catalogue_DIOS_Built-In.pdf",
+    "resolved_url": "https://www.lge.co.kr/kr/ebook/2023/august/built-In/catImage/266/202308_catalogue_DIOS_Built-In.pdf",
+    "file": "models/lg/ovens/shared/references/builtin-2023-08.pdf",
+    "sha256": "07b7b6e9f18b74df7b025e57c1434bf25148966a586ab9ed8f97d01e5cd31dbb",
+    "bytes": 1798728,
+    "checked_at": "2026-12-03"
+  },
+  {
+    "id": "b2b-2026-11",
+    "url": "https://www.lge.co.kr/kr/ebook/2026/november/b2b/b2b/catImage/668/20261112_b2b_catalogue.pdf",
+    "resolved_url": "https://www.lge.co.kr/kr/ebook/2026/november/b2b/b2b/catImage/668/20261112_b2b_catalogue.pdf",
+    "file": "models/lg/ovens/shared/references/b2b-2026-11.pdf",
+    "sha256": "855990de1d15e278ae66fc4f10544f33820c1ff18566db3c1cce86ba3db3fadf",
+    "bytes": 7439912,
+    "checked_at": "2026-12-03"
+  },
+  {
+    "id": "sks-2024-07",
+    "url": "https://www.lge.co.kr/kr/ebook/2024/july/Signature/catImage/501/202407_catalogue_Signature_Kitchen_Suite.pdf.pdf",
+    "resolved_url": "https://www.lge.co.kr/kr/ebook/2024/july/Signature/catImage/501/202407_catalogue_Signature_Kitchen_Suite.pdf.pdf",
+    "file": "models/lg/ovens/shared/references/sks-2024-07.pdf",
+    "sha256": "a94e84fd6cbf767b7e48b98efd83c1e812100025765f096734c65ba0bd8ce726",
+    "bytes": 3081187,
+    "checked_at": "2026-12-03"
+  },
+  {
+    "id": "ranking",
+    "url": "https://www.lge.co.kr/best-ranking/todays?categoryId=CT50022010",
+    "resolved_url": "https://www.lge.co.kr/best-ranking/todays?categoryId=CT50022010",
+    "file": "models/lg/ovens/shared/references/ranking.html",
+    "sha256": "8dcf4581bf20672fa9748b455fa9580b6b354bb63118004b57b322b746ae718f",
+    "bytes": 259438,
+    "checked_at": "2026-12-03"
+  }
+]

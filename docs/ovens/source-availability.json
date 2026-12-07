@@ -1,0 +1,765 @@
+[
+  {
+    "file": "models/lg/ovens/ML39BW/references/dimension.jpg",
+    "bytes": 8118,
+    "sha256": "22990c2e1b6309a104d53d9879fee31c5df5a3cbb491c1f39b371b64c7b5d9ef",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/ML39BW/references/evidence.json",
+    "bytes": 18104,
+    "sha256": "68890a2ddc548948aa58a0cff8a8dd4226c413e1dd491550d4717e7d48e60fed",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/ML39BW/references/product.html",
+    "bytes": 672210,
+    "sha256": "292f9cd4c0438e7a602d57889d639957eeccb23cf9e7ebb2c19767e154c97c7c",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/ML39BW/references/support.html",
+    "bytes": 331280,
+    "sha256": "d5466b2d3ade204a825aa8df653c4f333b19e5592ad6497dcc221aed7b82714a",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32ERS/references/dimension.jpg",
+    "bytes": 10710,
+    "sha256": "dc6336f3bfde9fbd8f9fc20196ae07ee138513eaaa45fd0b2545cd233c147b05",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32ERS/references/evidence.json",
+    "bytes": 20675,
+    "sha256": "8e510ca6b5862d1f3ab851a2fe998f111ed73adc9b5a2565064fd1478598cd5c",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32ERS/references/product.html",
+    "bytes": 1079601,
+    "sha256": "1e11b6ce8d2ccaffff6dcfd8df501f0e41f2931eb4706bcb658329074176a412",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32ERS/references/support.html",
+    "bytes": 333677,
+    "sha256": "f82772ff91519f9b9acffd2a13d90ab9874214810b743b2ca481c14d97af107d",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32EWSO/references/dimension.jpg",
+    "bytes": 8844,
+    "sha256": "0d903338976fdec4d453fc25bebc08768518d78912a635002bcd04626b004d97",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32EWSO/references/evidence.json",
+    "bytes": 20714,
+    "sha256": "e29985a9dc1410940e866bceea6cdbef887c94891d45fdfa15265c25ee68d48d",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32EWSO/references/product.html",
+    "bytes": 855429,
+    "sha256": "0588d6372d5706765c95f8548b5bff1e55a473865ee8fc8df9bb8d6d66e8f9f1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32EWSO/references/support.html",
+    "bytes": 332626,
+    "sha256": "d9aae561711b1a43bbd2acc516aa1436f378fbc5f72012e44ef26da07c761759",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HRS/references/dimension.jpg",
+    "bytes": 10562,
+    "sha256": "526f74633ef74cd972d77d22c06f0b1729b8a5f12490cf49b480d981b9f041c5",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HRS/references/evidence.json",
+    "bytes": 20686,
+    "sha256": "a06983d4b11bb843d9f36a405b49270c07728eb78db79ca3ae95615c1a4ea452",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HRS/references/product.html",
+    "bytes": 1039791,
+    "sha256": "1ee3ec2046c1dd499562d15149ed2d1b925e711c59241adeb5752ca6e05ab123",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HRS/references/support.html",
+    "bytes": 333697,
+    "sha256": "8afc758fd98495aa59a2c9a81b9907d1af2c18db68cf27b667866021898c1916",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HWS/references/dimension.jpg",
+    "bytes": 8546,
+    "sha256": "88c9fef52b06f3d75b24b20ae2d54152406448b1e35ae1ccefb32eb19894a355",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HWS/references/evidence.json",
+    "bytes": 19023,
+    "sha256": "9b0377e49847a01b11abd1fad242c0c086c0cd79c5ebb1b2bb5e1af55f282c54",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HWS/references/product.html",
+    "bytes": 1076642,
+    "sha256": "cb2b0ac029453ed0b15f4b4338ec7ccdc164ca8d750d18527add5de0f04611c1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32HWS/references/support.html",
+    "bytes": 332572,
+    "sha256": "f896d0819726f80dd53a6c4a91581f7438da4a634adade75127f955fa2e1d2d3",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32MRS/references/dimension.jpg",
+    "bytes": 10880,
+    "sha256": "e15c98a4828ac1665cdb85934db8d44c90b15d1744e7d6914f04e69431d559a1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32MRS/references/evidence.json",
+    "bytes": 20687,
+    "sha256": "d3be44328b458b2f6fe7ed83f4316f5900c4cd0f69a8145a5d6ce5d0121d86c3",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32MRS/references/product.html",
+    "bytes": 1079835,
+    "sha256": "af4b136eb899a1a6375f575d50865d7499f70eaa4ba47b9689d356d21520555b",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32MRS/references/support.html",
+    "bytes": 333697,
+    "sha256": "a80b5450c5533c3f1c0bcffb46d28858086e46dd70de4e40359b6fac9adbeb94",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32PWSO/references/dimension.jpg",
+    "bytes": 8900,
+    "sha256": "a1a1574928059802ddcb4b00c8653f4eb95962ed70528f82b86c6afe3fcdd8dc",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32PWSO/references/evidence.json",
+    "bytes": 20713,
+    "sha256": "b12439a29f5447300162c3965e3be7569b8b393cd0c15c76fe825304fa7f6ecc",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32PWSO/references/product.html",
+    "bytes": 808742,
+    "sha256": "c6fc2eb1fa35c95d439070fa245c11f906972efa3711ba0d87faa214d32c297e",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ32PWSO/references/support.html",
+    "bytes": 332626,
+    "sha256": "5399b2f78e08ab9bdc1de6ec9e5c2654fb98aaa35dcddd439d6b5797c596ab69",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39ER/references/dimension.jpg",
+    "bytes": 9572,
+    "sha256": "aa6c28d58364065b1afa0edc9e4abd34365a3d402a1953c482111c1c56a27b43",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39ER/references/evidence.json",
+    "bytes": 19946,
+    "sha256": "3ff1220e0fd431b8c50fec8ce3fac3218613f682484ce0c4b31de1e5967871cd",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39ER/references/product.html",
+    "bytes": 772366,
+    "sha256": "925e2551b229433b48a94292447b05cf6d540a06ed262f801ec3789df66ffea3",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39ER/references/support.html",
+    "bytes": 332162,
+    "sha256": "cb3da073d73372ec1597000e94561c8567065f09f6a15e2120b986c4b5552b0a",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EW/references/dimension.jpg",
+    "bytes": 12080,
+    "sha256": "a4b9c9563c06d09805cf4fc84f0a42287b295d0141745c3c0b64359e05085988",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EW/references/evidence.json",
+    "bytes": 19464,
+    "sha256": "2de0ae3dabb6ad41494c0dbbbd04eb4d0ca3c5b368cc537231f3e01146986c3e",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EW/references/product.html",
+    "bytes": 715152,
+    "sha256": "9a1cb7e2bcbd84619afedf7a692ca5cb99406a1e2ceb85548667e36d6a9bc762",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EW/references/support.html",
+    "bytes": 333506,
+    "sha256": "f56b6a0b6b492fb7af7107eb16f575d619a337a3f91ab61990d227f78494f7a1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EWO/references/dimension.jpg",
+    "bytes": 12080,
+    "sha256": "a4b9c9563c06d09805cf4fc84f0a42287b295d0141745c3c0b64359e05085988",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EWO/references/evidence.json",
+    "bytes": 18851,
+    "sha256": "b784a47c43fe7b0f729d803a5620d98c789767262b3c48447f53f69babaa2936",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EWO/references/product.html",
+    "bytes": 705063,
+    "sha256": "5b7452e400d2d6ff159af06171df7ef99d1ce6cab9efff32ef797cea9dfdeb99",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39EWO/references/support.html",
+    "bytes": 332342,
+    "sha256": "9b0615788201eb0560ddece1bbe69446027b1d57b73c091df38db5991668db88",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39HW/references/dimension.jpg",
+    "bytes": 8146,
+    "sha256": "7077ffc745c64dc8435badfcc4a415a262edb64eedebbe09c891ba271e99728c",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39HW/references/evidence.json",
+    "bytes": 19968,
+    "sha256": "4153937778b1c4ecb35c0abc154296c4da30a9764c645b871161c443b329b6a1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39HW/references/product.html",
+    "bytes": 758253,
+    "sha256": "c7e4639d8303ffcf66a21fba59e87100c4cdea95643a77a380060504810a62a6",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39HW/references/support.html",
+    "bytes": 332162,
+    "sha256": "32356e4cd05cab825d314305fcb8142a1764cfa3b4e59222eb5bac08d5ebde74",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39KR/references/dimension.jpg",
+    "bytes": 9232,
+    "sha256": "1e9729f47fa642d510e0cf9f5a0dd3bbb3de77ad69858d76d39e7135cbe47c3a",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39KR/references/evidence.json",
+    "bytes": 19951,
+    "sha256": "87352a30b427320f3677f8f6fc1dc79f326da03c9cdacb2b8ebc9d2b45cde8f2",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39KR/references/product.html",
+    "bytes": 762355,
+    "sha256": "55a57c2bc5b5c96a92fe57c1035c37afdc9e92bd6c2d0464be51460efeb5cb66",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39KR/references/support.html",
+    "bytes": 332162,
+    "sha256": "e2804c33c592f2d4162a5584702d50ce59a81b390c1961e77717f3b9ae468d43",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39PR/references/dimension.jpg",
+    "bytes": 9814,
+    "sha256": "342f666eea352160f2f7e7e83948a1bf00801779a10f79a6a72710023a21f59c",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39PR/references/evidence.json",
+    "bytes": 19944,
+    "sha256": "7beb4769af4907c5ca5a8d6bdb041d198005698e8d9518ee0ad6403c36749c42",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39PR/references/product.html",
+    "bytes": 781358,
+    "sha256": "341d55c72afc231c34c0cf102fb5dbb24666562bd29614ecff70cce388ea7054",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39PR/references/support.html",
+    "bytes": 332162,
+    "sha256": "1a567520807f56b9f235eb7e63f78d59a0117e61ef0c078e429596d7b80b78bb",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39WW/references/dimension.jpg",
+    "bytes": 11686,
+    "sha256": "d68bf0e385753829c4d852fe9ff1d31d4a5d278625a258a87eda18faf4465513",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39WW/references/evidence.json",
+    "bytes": 17739,
+    "sha256": "80c4084a6a139a59f6985836cb29d60e872fb184a5eeece033b2f703c5761250",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39WW/references/product.html",
+    "bytes": 727797,
+    "sha256": "168473f7ad195d5b8ccdb21300ee1ed0c9b82a615c71c5d665bee7f85317eaa4",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MLJ39WW/references/support.html",
+    "bytes": 333508,
+    "sha256": "5356defa3e2b1fde4ed3ace2ffca173bb7d756a32ad23cf461fd0659ecdb30df",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ3217BGS/references/evidence.json",
+    "bytes": 16833,
+    "sha256": "dc1d138b6bf3b294ec0d4e80f87dcba0ce8f656a4bfbbfb3160b73294a4b9b93",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ3217BGS/references/sks.html",
+    "bytes": 38880,
+    "sha256": "0a148e4d6f020daebe232e26c49e82db5c0637784dff20d4242358a70da6df33",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ3217BGS/references/support.html",
+    "bytes": 331072,
+    "sha256": "7125df3f372d1d92af201a10862e6ac46fce10c88bea3d89f7bcda5b8497dda4",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBT1/references/evidence.json",
+    "bytes": 14698,
+    "sha256": "46e5c24d6dbb77f0a9473ed4264e5365c5f9a10dcd9a9cec767e1a0377032982",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBT1/references/product-text.txt",
+    "bytes": 9583,
+    "sha256": "56b559a8aab5058fca313ef4383a621512977f0f77469d9d52218b96e80f3c4d",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBT1/references/product.html",
+    "bytes": 405873,
+    "sha256": "00333fc073992ec0308d9222a93aea0bd99c36bfed7cc59a13682a13d4276a75",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBT1/references/support.html",
+    "bytes": 326496,
+    "sha256": "dca8fcec77b40efced3236a0787da0e06103d50d06825be261330c1b507792fb",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBTA/references/evidence.json",
+    "bytes": 19514,
+    "sha256": "962aeb817e9ee968f3059582d2e3df35c649f8a8893fd97c3c3fcb9ba5f35ee1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBTA/references/product-text.txt",
+    "bytes": 9937,
+    "sha256": "9326d5a1137d4e51a0ca65fc68d68138190a0cabc5c8a11d0ad6bac890e039d6",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBTA/references/product.html",
+    "bytes": 406932,
+    "sha256": "cef1e7029b5bd750f02b31f5652759bfef894d71d2234d2265c8e891012d9c0f",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ385EBTA/references/support.html",
+    "bytes": 328700,
+    "sha256": "9f72c18b1318ae9f6c3e6a948047fed3c27fec66bc7b0cb7cf0060072fc20df9",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ941CLCAT/references/evidence.json",
+    "bytes": 25780,
+    "sha256": "bf60c8670c78ccbc1580902781966e52a30f878828d23619b3e78b2f7186a47f",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ941CLCAT/references/product-text.txt",
+    "bytes": 10583,
+    "sha256": "1190674db576917a960e0eef835abced6bf0c06a7fbfea7c354c0ce87e527ccc",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ941CLCAT/references/product.html",
+    "bytes": 413059,
+    "sha256": "161294d6e9db1070271de8b94636d8765eb25141cfacc0f58820f76fafbffd01",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZ941CLCAT/references/support.html",
+    "bytes": 334244,
+    "sha256": "56261d00c06143125ba3e15e5ef18343e2c028c3f16f8d316d8737afd3ff36e2",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZL94HBT/references/dimension.jpg",
+    "bytes": 11826,
+    "sha256": "e4ff4234def49b06dcbcdfa1c9e56b7cbd5124477638e84dd18ef3bd68442a26",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZL94HBT/references/evidence.json",
+    "bytes": 19601,
+    "sha256": "6b104c152baf8396cad5becdc13f94d5f7b032a9da6d071414288bd07c06a5e8",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZL94HBT/references/product.html",
+    "bytes": 574788,
+    "sha256": "2faab04ab6a8ba7ffd517fe481baec7d139ad011c770106838f87f3997ab09cb",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZL94HBT/references/support.html",
+    "bytes": 330258,
+    "sha256": "864148d51fe4ea3d5946f30409ae99e2c11f855b7d0c2f3f4bf5e4bfd225e558",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZO38EBT/references/dimension.jpg",
+    "bytes": 12756,
+    "sha256": "ffa807aa31b7f1f08789697738ac38aadc612572d3f2186e2d728eee08618024",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZO38EBT/references/evidence.json",
+    "bytes": 19271,
+    "sha256": "5f68fb466e6e337d247f58b3b27ec2107b6296f3e504223f4d6b4c8fd424f1f1",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZO38EBT/references/product.html",
+    "bytes": 553882,
+    "sha256": "067dfb6dc58a39636bea19023747321bbb5dfefedbfe50e46a9241e7b98ef581",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/MZO38EBT/references/support.html",
+    "bytes": 323589,
+    "sha256": "0f2ca4f3c4867d4a3a6f63e585509c6f159abe624be8c8a3d68d3b722778a280",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/shared/references/b2b-2026-11.pdf",
+    "bytes": 7439912,
+    "sha256": "855990de1d15e278ae66fc4f10544f33820c1ff18566db3c1cce86ba3db3fadf",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/shared/references/builtin-2023-08.pdf",
+    "bytes": 1798728,
+    "sha256": "07b7b6e9f18b74df7b025e57c1434bf25148966a586ab9ed8f97d01e5cd31dbb",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/shared/references/ranking.html",
+    "bytes": 259438,
+    "sha256": "8dcf4581bf20672fa9748b455fa9580b6b354bb63118004b57b322b746ae718f",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/shared/references/sks-2024-07.pdf",
+    "bytes": 3081187,
+    "sha256": "a94e84fd6cbf767b7e48b98efd83c1e812100025765f096734c65ba0bd8ce726",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/shared/references/sources.json",
+    "bytes": 1865,
+    "sha256": "2bc806d2c4d4407d253768bd02152a596f31536fee8ae8d1e4aa7a163eeb4907",
+    "retained_in_local_research": true,
+    "included_as_complete_work_in_zip": false
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/NlyPn7HFJzWNOttOok5A.pdf",
+    "bytes": 6397970,
+    "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/CBmmbxEVk8NFPfia6bEPGw.pdf",
+    "bytes": 24884904,
+    "sha256": "0e0c032d00f555583202abd0034fa481dd789dfc14c5d6284712c3db40947169",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/YM729IH0TFsGDWzAreATwQ.pdf",
+    "bytes": 24884904,
+    "sha256": "0e0c032d00f555583202abd0034fa481dd789dfc14c5d6284712c3db40947169",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/bZufgD93vpcLP3FfvTKQ.pdf",
+    "bytes": 6397970,
+    "sha256": "372310e795e083ee3aaaf38c1c50981274946ca9f1f006900ef492389458ef27",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/iBWQQ07aR0B9xkdo7RCg.pdf",
+    "bytes": 5716240,
+    "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/QoGzLOt8dClxQFW0x1YqQ.pdf",
+    "bytes": 5716240,
+    "sha256": "0f9c998a869ebbf314c4d1985d4342e2388691519b8637de515784de38696270",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/agSp5svn4kaJAGGUsZMD2w.pdf",
+    "bytes": 112572219,
+    "sha256": "1ee48d528a1988c897b361eb8140c5ff55d6fc151ae5b1c7c975ffb7a467c17e",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/tiXEQ1AcJYU6jx2fF1Iphg.pdf",
+    "bytes": 108997937,
+    "sha256": "83953af0ba9f3f6ef3a0dcba3f516c9fe5a024f2ae4ccc6658bfc6b868e87dc5",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/i8ZnON4VT4kyoYpK9OBtQ.pdf",
+    "bytes": 5838757,
+    "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/l9bxNkkKzF1SVFycA22GBA.pdf",
+    "bytes": 5838757,
+    "sha256": "984d57358efc125bfa4d31d2666e0f8850a0353630c3a885968c26e104d7e05c",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/vKJZaENL5qTGDFzH1pHjA.pdf",
+    "bytes": 115227254,
+    "sha256": "a94be53ba3b1a8a99a55e9347fb7f95a94d50752e377c90e35a05a8a10856a01",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/WINHemfnV8DRTosWcEQlBw.pdf",
+    "bytes": 5401743,
+    "sha256": "49f5bde746f9920c883a01935894cb7d78768855195f4abca27eac757a473d90",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/h0RmmDe91TJX6J8jBEfUw.pdf",
+    "bytes": 7354310,
+    "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/b5Ky6Iq8YuH3xoMBDSQiQ.pdf",
+    "bytes": 109823596,
+    "sha256": "eb062101fe548309463bf9e5adb99f00e14f833209f606cfb66730b12b418608",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/p1wVzZ85uu1tAebH8Neyw.pdf",
+    "bytes": 7354310,
+    "sha256": "495e04fe88d50f1b679f22036e08947c79f97d09eb56f1a6e9577793a7268aa1",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/KrLfBI7Xu7lKpup6drutg.pdf",
+    "bytes": 5995514,
+    "sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/uQS76zvG9Z8JozohPZxu9w.pdf",
+    "bytes": 5995514,
+    "sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/Ow6uauR87sf1UDGxoSIzw.pdf",
+    "bytes": 5987483,
+    "sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/tE1yNfsIVZ8OscwdGqkOXg.pdf",
+    "bytes": 116685664,
+    "sha256": "39a7fb9b88e13805bea7e6550b7b566472c356081e59d679afad6377a105fa2c",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/ntQsx11tsR3J4NFUcjaPJg.pdf",
+    "bytes": 6910741,
+    "sha256": "68a31338d10c32ba579826ce27442fdf38b2a9221c46dd862bd7d52b65e0613c",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/u3rCWN8x19EEjk8MqvyRQ.pdf",
+    "bytes": 6027254,
+    "sha256": "810d6807b6829fc37bfa9eee450190a744ad839c92167f669dbf27241bfe1993",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/On1Z8NqUejpJE1LhOdjtQ.pdf",
+    "bytes": 4859989,
+    "sha256": "5612f29318a4501242a270b0b9a88e75eeb22bb4c9252fc291754a4e016576ae",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/OL350FAl2VCWJniT9opcA.pdf",
+    "bytes": 22289253,
+    "sha256": "0e775a59eb650cfc2f406c58447349901fd93f185864e60ffb9f040244cbf737",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/MFlPzNVBwF2IGgXi5SX6ig.pdf",
+    "bytes": 7791138,
+    "sha256": "1004fa7dcaf53c768c137f7752708dbf1a640f7c808aa8148ecc9bdc60552d8a",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  },
+  {
+    "file": "models/lg/ovens/shared/references/manuals-v2/b6QrV67CbKq46ELr9bNmgA.pdf",
+    "bytes": 17839200,
+    "sha256": "0d07abdac8e3f4678e127fe1e155f3ced962995f46b0c0156d9b004f6782fdcc",
+    "included_as_complete_work_in_zip": false,
+    "retained_in_local_research": true
+  }
+]

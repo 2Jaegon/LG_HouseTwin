@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "actual_editor": true,
+  "synthetic_fixture": true,
+  "mobile_viewport": {
+    "width": 390,
+    "height": 844,
+    "dialog_fits": true,
+    "wall_recommendation_applied": true,
+    "sku_preserved": true,
+    "hownee_question_answer_tested": true
+  },
+  "records": [
+    {
+      "sku": "MZ385EBTAD",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "73b40e2b80ab1001af47857713ca230db36a1375c9945eec78c933bc76de71ce",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ385EBTAD",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "fa8a17f44afb61174c520db5ee49449ca1e2c4d3e9540f7b39dd606b1177813b",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "scope": "whole_kitchen",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "bcd0fc5995526cf78e3adc5775f2d75a5f5d73cb5f5e1140d0a8a27ed410f5d6",
+      "official_motion_unknown": true
+    },
+    {
+      "sku": "MZ941CLCATD",
+      "scope": "wall",
+      "passed": true,
+      "selection_through_recommend_apply_inspector_reload": true,
+      "hownee_actual_ui": true,
+      "shared_result_fingerprint": "8d591df6e60e517b6c7ed116b613ef20f2a3b8a3386276e1c3a3e1f9c7bd19e3",
+      "official_motion_unknown": true
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

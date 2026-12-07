@@ -1,0 +1,607 @@
+00:05.844  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\source\ML39BW.blend"
+01:29.563  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\source\ML39BW.blend"
+01:36.063  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\qa\front.png'
+01:43.797  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\qa\side.png'
+01:50.391  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\qa\oblique.png'
+01:57.891  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\qa\mid.png'
+02:08.156  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\qa\open.png'
+02:18.906  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\ML39BW\qa\interior.png'
+Info: Saved as "ML39BW.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+14:01:11 | INFO: Starting glTF 2.0 export
+14:01:11 | INFO: Extracting primitive: Foot_-205.2_-206.5
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Shell_Back
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Floor_support
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cylinder.009
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cube.064
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cube.040
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cylinder.698
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Pressed_cavity.001
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Door_Inner_Left
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Door_Bottom
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Door_Glass
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cylinder.697
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cylinder.689
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Cube.065
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Dial_bezel.001
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:01:11 | INFO: Primitives created: 1
+14:01:11 | INFO: Finished glTF 2.0 export in 0.5762863159179688 s
+
+APPEARANCE_V2_REOPENED_EXPORTED ML39BW 3.170967100007971e-05
+02:24.860  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\source\MLJ32ERS.blend"
+03:25.828  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\source\MLJ32ERS.blend"
+03:31.875  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\qa\front.png'
+03:39.985  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\qa\side.png'
+03:46.688  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\qa\oblique.png'
+03:53.719  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\qa\mid.png'
+04:02.141  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\qa\open.png'
+04:11.672  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32ERS\qa\interior.png'
+Info: Saved as "MLJ32ERS.blend"
+14:03:00 | INFO: Starting glTF 2.0 export
+14:03:00 | INFO: Extracting primitive: Foot_-200.26_-185.0
+14:03:00 | INFO: Primitives created: 1
+14:03:00 | INFO: Extracting primitive: Fixed_lower_fascia_photo
+14:03:00 | INFO: Primitives created: 1
+14:03:00 | INFO: Extracting primitive: Shell_Back
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Floor_support
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cube.003
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cube.008
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Exact_inner_label
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cylinder.698
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cube
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Door_Inner_Left
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Door_Bottom
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Door_Glass
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cylinder.697
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cylinder.689
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Cube.009
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Dial_bezel.001
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:03:01 | INFO: Primitives created: 1
+14:03:01 | INFO: Finished glTF 2.0 export in 0.4999659061431885 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ32ERS 2.3603439314179298e-05
+04:14.422  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\source\MLJ32EWSO.blend"
+05:02.641  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\source\MLJ32EWSO.blend"
+05:08.375  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\qa\front.png'
+05:16.406  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\qa\side.png'
+05:22.735  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\qa\oblique.png'
+05:29.594  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\qa\mid.png'
+05:38.016  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\qa\open.png'
+05:48.547  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32EWSO\qa\interior.png'
+Info: Saved as "MLJ32EWSO.blend"
+14:04:37 | INFO: Starting glTF 2.0 export
+14:04:37 | INFO: Extracting primitive: Foot_-200.26_-185.0
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Fixed_lower_fascia_photo
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Shell_Back
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Floor_support
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cube.003
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cube.008
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Exact_inner_label
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cylinder.698
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cube
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Door_Inner_Left
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Door_Bottom
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Door_Glass
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cylinder.697
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cylinder.689
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Cube.009
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Dial_bezel.001
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:04:37 | INFO: Primitives created: 1
+14:04:37 | INFO: Finished glTF 2.0 export in 0.38321661949157715 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ32EWSO 2.3603439314179298e-05
+05:50.813  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\source\MLJ32HRS.blend"
+06:31.250  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\source\MLJ32HRS.blend"
+06:36.985  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\qa\front.png'
+06:44.516  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\qa\side.png'
+06:50.547  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\qa\oblique.png'
+06:57.375  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\qa\mid.png'
+07:06.110  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\qa\open.png'
+07:15.516  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HRS\qa\interior.png'
+Info: Saved as "MLJ32HRS.blend"
+14:06:04 | INFO: Starting glTF 2.0 export
+14:06:04 | INFO: Extracting primitive: Foot_-200.26_-185.0
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Fixed_lower_fascia_photo
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Shell_Back
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Floor_support
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cube.003
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cube.008
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Exact_inner_label
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cylinder.698
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cube
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Door_Inner_Left
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Door_Bottom
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Door_Glass
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cylinder.697
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cylinder.689
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Cube.009
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Dial_bezel.001
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:06:04 | INFO: Primitives created: 1
+14:06:04 | INFO: Finished glTF 2.0 export in 0.35265088081359863 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ32HRS 2.3603439314179298e-05
+07:17.719  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\source\MLJ32HWS.blend"
+08:13.172  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\source\MLJ32HWS.blend"
+08:20.000  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\qa\front.png'
+08:28.797  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\qa\side.png'
+08:35.860  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\qa\oblique.png'
+08:44.094  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\qa\mid.png'
+08:53.313  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\qa\open.png'
+09:02.406  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32HWS\qa\interior.png'
+Info: Saved as "MLJ32HWS.blend"
+14:07:50 | INFO: Starting glTF 2.0 export
+14:07:50 | INFO: Extracting primitive: Foot_-200.26_-185.0
+14:07:50 | INFO: Primitives created: 1
+14:07:50 | INFO: Extracting primitive: Fixed_lower_fascia_photo
+14:07:50 | INFO: Primitives created: 1
+14:07:50 | INFO: Extracting primitive: Shell_Back
+14:07:50 | INFO: Primitives created: 1
+14:07:50 | INFO: Extracting primitive: Floor_support
+14:07:50 | INFO: Primitives created: 1
+14:07:50 | INFO: Extracting primitive: Cube.003
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cube.008
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Exact_inner_label
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cylinder.698
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cube
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Door_Inner_Left
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Door_Bottom
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Door_Glass
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cylinder.697
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cylinder.689
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Cube.009
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Dial_bezel.001
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:07:51 | INFO: Primitives created: 1
+14:07:51 | INFO: Finished glTF 2.0 export in 0.3192596435546875 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ32HWS 2.3603439314179298e-05
+09:04.172  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\source\MLJ32MRS.blend"
+09:55.703  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\source\MLJ32MRS.blend"
+10:03.953  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\qa\front.png'
+10:12.531  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\qa\side.png'
+10:18.797  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\qa\oblique.png'
+10:26.235  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\qa\mid.png'
+10:35.531  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\qa\open.png'
+10:44.703  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32MRS\qa\interior.png'
+Info: Saved as "MLJ32MRS.blend"
+14:09:33 | INFO: Starting glTF 2.0 export
+14:09:33 | INFO: Extracting primitive: Foot_-200.26_-185.0
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Fixed_lower_fascia_photo
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Shell_Back
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Floor_support
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cube.003
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cube.008
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Exact_inner_label
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cylinder.698
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cube
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Door_Inner_Left
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Door_Bottom
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Door_Glass
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cylinder.697
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cylinder.689
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Cube.009
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Dial_bezel.001
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:09:33 | INFO: Primitives created: 1
+14:09:33 | INFO: Finished glTF 2.0 export in 0.41861414909362793 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ32MRS 2.3603439314179298e-05
+10:46.781  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\source\MLJ32PWSO.blend"
+11:28.969  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\source\MLJ32PWSO.blend"
+11:34.281  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\qa\front.png'
+11:41.406  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\qa\side.png'
+11:46.875  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\qa\oblique.png'
+11:53.016  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\qa\mid.png'
+12:00.438  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\qa\open.png'
+12:08.703  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ32PWSO\qa\interior.png'
+Info: Saved as "MLJ32PWSO.blend"
+14:10:57 | INFO: Starting glTF 2.0 export
+14:10:57 | INFO: Extracting primitive: Foot_-200.26_-185.0
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Fixed_lower_fascia_photo
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Shell_Back
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Floor_support
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cube.003
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cube.008
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Exact_inner_label
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cylinder.698
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cube
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Door_Inner_Left
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Door_Bottom
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Door_Glass
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cylinder.697
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cylinder.689
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Cube.009
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Dial_bezel.001
+14:10:57 | INFO: Primitives created: 1
+14:10:57 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:10:57 | INFO: Primitives created: 1
+14:10:58 | INFO: Finished glTF 2.0 export in 0.3656620979309082 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ32PWSO 2.3603439314179298e-05
+12:10.969  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\source\MLJ39EW.blend"
+12:59.266  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\source\MLJ39EW.blend"
+13:04.438  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\qa\front.png'
+13:11.453  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\qa\side.png'
+13:17.172  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\qa\oblique.png'
+13:23.328  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\qa\mid.png'
+13:30.938  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\qa\open.png'
+13:39.375  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EW\qa\interior.png'
+Info: Saved as "MLJ39EW.blend"
+14:12:28 | INFO: Starting glTF 2.0 export
+14:12:28 | INFO: Extracting primitive: Foot_-205.2_-206.5
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Shell_Back
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Floor_support
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cylinder.009
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cube.064
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cube.040
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cylinder.698
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Pressed_cavity.001
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Door_Inner_Left
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Door_Bottom
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Door_Glass
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Door_choke_moulding.001
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cylinder.689
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Cube.065
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Dial_bezel.001
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:12:28 | INFO: Primitives created: 1
+14:12:28 | INFO: Finished glTF 2.0 export in 0.3446691036224365 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ39EW 3.170967100007971e-05
+13:41.516  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\source\MLJ39EWO.blend"
+13:57.750  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\source\MLJ39EWO.blend"
+14:00.938  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\qa\front.png'
+14:05.063  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\qa\side.png'
+14:08.547  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\qa\oblique.png'
+14:12.766  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\qa\mid.png'
+14:18.531  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\qa\open.png'
+14:24.719  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39EWO\qa\interior.png'
+Info: Saved as "MLJ39EWO.blend"
+14:13:12 | INFO: Starting glTF 2.0 export
+14:13:12 | INFO: Extracting primitive: Foot_-205.2_-206.5
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Shell_Back
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Floor_support
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cylinder.009
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cube.064
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cube.040
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cylinder.698
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Pressed_cavity.001
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Door_Inner_Left
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Door_Bottom
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Door_Glass
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Door_choke_moulding.001
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cylinder.689
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Cube.065
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Dial_bezel.001
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:13:12 | INFO: Primitives created: 1
+14:13:12 | INFO: Finished glTF 2.0 export in 0.1473233699798584 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ39EWO 3.170967100007971e-05
+14:25.438  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\source\MLJ39WW.blend"
+14:36.063  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\source\MLJ39WW.blend"
+14:40.203  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\qa\front.png'
+14:45.594  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\qa\side.png'
+14:50.453  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\qa\oblique.png'
+14:56.360  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\qa\mid.png'
+15:03.563  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\qa\open.png'
+15:11.078  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MLJ39WW\qa\interior.png'
+Info: Saved as "MLJ39WW.blend"
+14:13:59 | INFO: Starting glTF 2.0 export
+14:13:59 | INFO: Extracting primitive: Foot_-205.2_-206.5
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Shell_Back
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Floor_support
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cylinder.009
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cube.064
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cube.040
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cylinder.698
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Pressed_cavity.001
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Door_Inner_Left
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Door_Bottom
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Door_Glass
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Door_choke_moulding.001
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cylinder.689
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Cube.065
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Dial_bezel.001
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:13:59 | INFO: Primitives created: 1
+14:13:59 | INFO: Finished glTF 2.0 export in 0.17904376983642578 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MLJ39WW 3.170967100007971e-05
+15:12.078  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\source\MZL94HBT.blend"
+15:40.625  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\source\MZL94HBT.blend"
+15:44.344  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\qa\front.png'
+15:49.563  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\qa\side.png'
+15:54.063  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\qa\oblique.png'
+15:58.891  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\qa\mid.png'
+16:04.375  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\qa\open.png'
+16:10.469  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZL94HBT\qa\interior.png'
+Info: Saved as "MZL94HBT.blend"
+14:14:58 | INFO: Starting glTF 2.0 export
+14:14:58 | INFO: Extracting primitive: Fixed_Control
+14:14:58 | INFO: Primitives created: 1
+14:14:58 | INFO: Extracting primitive: SKU_Fixed_Control_Markings
+14:14:58 | INFO: Primitives created: 1
+14:14:58 | INFO: Extracting primitive: Floor_support
+14:14:58 | INFO: Primitives created: 1
+14:14:58 | INFO: Extracting primitive: Cube.010
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cube.003
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Shell_Back
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cylinder
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cube
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Door_Inner_Left
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Door_Bottom
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Door_Glass
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Door_choke_moulding.001
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cylinder.990
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cube.004
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cylinder.991
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Cube.009
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:14:59 | INFO: Primitives created: 1
+14:14:59 | INFO: Finished glTF 2.0 export in 0.25855159759521484 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MZL94HBT 2.8610229518832853e-05
+16:12.063  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\source\MZO38EBT.blend"
+16:35.031  blend            | Read blend: "C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\source\MZO38EBT.blend"
+16:38.391  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\qa\front.png'
+16:43.047  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\qa\side.png'
+16:46.750  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\qa\oblique.png'
+16:50.766  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\qa\mid.png'
+16:55.547  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\qa\open.png'
+17:00.735  render           | Saved: 'C:\Users\aicam\Documents\ChatGPT\3차 프로젝트\HouseTwin-ovens-20261203\models\lg\ovens\MZO38EBT\qa\interior.png'
+Info: Saved as "MZO38EBT.blend"
+14:15:48 | INFO: Starting glTF 2.0 export
+14:15:48 | INFO: Extracting primitive: Fixed_Control
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: SKU_Fixed_Control_Markings
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Floor_support
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cube.010
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cube.003
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Shell_Back
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cylinder
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cavity_rolled_mouth.001
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cube
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Door_Inner_Left
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Door_Bottom
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Door_Glass
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: SKU_Door_Finish_and_Markings
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Door_choke_moulding.001
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cylinder.1000
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cube.004
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Cylinder.1001
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Extracting primitive: Plate_rolled_rim.003
+14:15:48 | INFO: Primitives created: 1
+14:15:48 | INFO: Finished glTF 2.0 export in 0.22004961967468262 s
+
+APPEARANCE_V2_REOPENED_EXPORTED MZO38EBT 2.8610229518832853e-05
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "id": "clearance.top",
+      "value": 199,
+      "status": "no_fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.top",
+      "value": 200,
+      "status": "fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.left",
+      "value": 99,
+      "status": "no_fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.left",
+      "value": 100,
+      "status": "fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.right",
+      "value": 99,
+      "status": "no_fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.right",
+      "value": 100,
+      "status": "fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.rear",
+      "value": 99,
+      "status": "no_fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "clearance.rear",
+      "value": 100,
+      "status": "fit",
+      "other_checks_not_passed": true
+    },
+    {
+      "id": "opening.width",
+      "value": 561,
+      "status": "no_fit"
+    },
+    {
+      "id": "opening.width",
+      "value": 562,
+      "status": "fit"
+    },
+    {
+      "id": "opening.width",
+      "value": 566,
+      "status": "fit"
+    },
+    {
+      "id": "opening.width",
+      "value": 567,
+      "status": "no_fit"
+    },
+    {
+      "id": "opening.width",
+      "value": 595,
+      "status": "no_fit"
+    },
+    {
+      "id": "opening.height",
+      "value": 451,
+      "status": "no_fit"
+    },
+    {
+      "id": "opening.height",
+      "value": 452,
+      "status": "fit"
+    },
+    {
+      "id": "opening.height",
+      "value": 454,
+      "status": "fit"
+    },
+    {
+      "id": "opening.height",
+      "value": 455,
+      "status": "no_fit"
+    },
+    {
+      "id": "opening.depth",
+      "value": 549,
+      "status": "no_fit"
+    },
+    {
+      "id": "opening.depth",
+      "value": 550,
+      "status": "fit"
+    },
+    {
+      "id": "scan original retained while measured set controls comparison",
+      "status": "fit"
+    },
+    {
+      "id": "SKS composition",
+      "configuration": "oven_only",
+      "height": 458
+    },
+    {
+      "id": "SKS composition",
+      "configuration": "with_LZ8811G",
+      "height": 595
+    },
+    {
+      "id": "middle-only sweep",
+      "angles": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "physical_pass": false
+    },
+    {
+      "id": "tray_blocked_door_independent",
+      "status": "no_fit"
+    }
+  ],
+  "test_scope": "individual boundaries only; no physical installation passes claimed"
+}

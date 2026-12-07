@@ -1,0 +1,25 @@
+{
+  "sku": "MLJ32HWS",
+  "blend_reopened": true,
+  "native_parts": 457,
+  "web_meshes_before": 457,
+  "web_meshes_after": 19,
+  "native_source_sha256": "c680f5b0930f51bd541d999c38dd0abfe3b1e426c10db6fbc0939e0fe45de737",
+  "web_glb_sha256": "66da2f5194e57fde4e9eaedf8ac6f2159364b52090c11a453908c48f6cbec57b",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "actual_closed_size_m_cad": [
+    0.5270000100135803,
+    0.48000001907348633,
+    0.39400002360343933
+  ],
+  "nominal_dimension_max_error_mm": 2.3603439314179298e-05,
+  "appearance_revision": 2
+}

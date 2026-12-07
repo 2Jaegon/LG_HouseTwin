@@ -1,0 +1,27 @@
+{
+  "sku": "ML39BW",
+  "manual": {
+    "file": "docs/ovens/visual-v2/ML39BW-manual-figure.jpg",
+    "sha256": "32722d8f0f4872cf3505c6fe41e69a0ecb7eeb8648bf9e7ffb16b1cfd37d349d",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+    "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+    "manual_pdf_sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+    "page": 17,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "opened_reference_basis": "공식 사용설명서 열린 구조 도해",
+  "open_reference": {
+    "file": "docs/ovens/visual-v2/ML39BW-manual-figure.jpg",
+    "sha256": "32722d8f0f4872cf3505c6fe41e69a0ecb7eeb8648bf9e7ffb16b1cfd37d349d",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KrLfBI7Xu7lKpup6drutg",
+    "support_url": "https://www.lge.co.kr/support/product-ML39BW",
+    "manual_pdf_sha256": "307610c8421b5f032783a19f1917b2dc61b0a63bb71066c4dc09b9a878c249ff",
+    "page": 17,
+    "cover_exact_sku_verified": true,
+    "basis": "same SKU official usage manual; appearance diagram, no numeric hinge inference"
+  },
+  "comparison": "docs/ovens/visual-v2/ML39BW-comparison.jpg",
+  "comparison_sha256": "670e66db797932f61a4082bb78c90b4d7bc4fc7f43a11b9141e25f8a2cc99d5f",
+  "official_hinge_inferred": false
+}

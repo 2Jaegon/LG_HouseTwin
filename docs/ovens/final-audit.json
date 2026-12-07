@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "f3d_native_reopens": 9,
+  "step_native_reopens": 9,
+  "blend_native_reopens": 20,
+  "official_facts_unchanged_by_datum_repair": true,
+  "nominal_geometry_dimension_checks": 20,
+  "maximum_error_mm": 4.1484832791205406e-05,
+  "physical_depth_conflict_retained": [
+    "MZ3217BGS"
+  ],
+  "base_files_preserved": true,
+  "original_housetwin_branch": "dishwasher/21-skus-20261202",
+  "current_editor_qa_completed": 20,
+  "official_facts_unchanged_by_appearance_revision": true,
+  "live_hownee_ui_skus": 20,
+  "recommendation_ui_cases": 40,
+  "appearance_revision": 2
+}

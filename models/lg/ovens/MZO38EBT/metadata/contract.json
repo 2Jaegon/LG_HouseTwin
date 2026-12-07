@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "sku": "MZO38EBT",
+  "full_model_code": {
+    "value": "MZO38EBT.CKOR",
+    "unit": null,
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+    "document_version": "2026-12-03",
+    "page": null,
+    "datum": "LG sales suffix (support exact SKU if B2B)"
+  },
+  "name": "LG 디오스 빌트인 광파오븐",
+  "sequence": 16,
+  "channel": "LG consumer product information only; current official-mall purchase unavailable",
+  "current_consumer_purchase_verified": false,
+  "release_month": {
+    "value": "2025-11",
+    "unit": null,
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+    "document_version": "2026-12-03",
+    "page": null,
+    "datum": "same-model release month"
+  },
+  "requested_release_month": "2025-11",
+  "ranking": {
+    "rank": null,
+    "checked_at": "2026-12-03",
+    "basis": "user-supplied LG today ranking, microwave-inclusive, not sales volume",
+    "independently_verified": false
+  },
+  "geometry_group": "OV07",
+  "visual_kind": "builtinMZO",
+  "outer_mm": {
+    "w": {
+      "value": 595.0,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "official overall w; handle inclusion unverified"
+    },
+    "h": {
+      "value": 459.0,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "official overall h; handle inclusion unverified"
+    },
+    "d": {
+      "value": 469.0,
+      "unit": "mm",
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "official overall d; handle inclusion unverified"
+    }
+  },
+  "weight_kg": {
+    "value": 23.68,
+    "unit": "kg",
+    "evidence": "same_sku_official",
+    "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+    "document_version": "2026-12-03",
+    "page": null,
+    "datum": "net product weight"
+  },
+  "finish": {
+    "name": "미스트 베이지",
+    "hex_approx": "#dcd4bf",
+    "shell_hex_approx": "#a6aaac",
+    "evidence": "official color name; screen-estimated RGB"
+  },
+  "power": {
+    "정격전압": {
+      "value": "220V / 60Hz",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "정격전압"
+    },
+    "소비전력 (W)": {
+      "value": "2,800",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "소비전력 (W)"
+    }
+  },
+  "door": {
+    "type": {
+      "value": "상하도어",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "door opening direction"
+    },
+    "official_max_deg": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_pivot_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_axis_translation_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "official_front_projection_mm": {
+      "value": null,
+      "evidence": "unverified",
+      "reason": "No exact-SKU dimensioned mechanism or same-physical-unit measurement",
+      "next_action": "Measure floor/front datum, hinge path, handle and tray sweep on exact unit"
+    },
+    "auto_open_supported": {
+      "value": false,
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "one-touch automatic initial opening feature"
+    }
+  },
+  "motion": {
+    "preview_only": true,
+    "max_deg": 90,
+    "auto_initial_deg": null,
+    "states": [
+      "closed",
+      "manual",
+      "fully_open"
+    ],
+    "evidence": "photo-based preview; never used for real installation pass",
+    "pivot_web_mm": [
+      0.0,
+      45.00000178813934,
+      201.50001347064972
+    ],
+    "door_boxes_web_mm": [
+      {
+        "name": "Door_Bottom",
+        "min": [
+          -184.45000052452087,
+          45.00000178813934,
+          200.5000114440918
+        ],
+        "max": [
+          184.45000052452087,
+          107.98000544309616,
+          234.5000058412552
+        ]
+      },
+      {
+        "name": "Door_Glass",
+        "min": [
+          -184.45000052452087,
+          107.98000544309616,
+          227.50000655651093
+        ],
+        "max": [
+          184.45000052452087,
+          298.3800172805786,
+          231.50001466274261
+        ]
+      },
+      {
+        "name": "Door_Inner_Left",
+        "min": [
+          -287.5000238418579,
+          16.00000075995922,
+          199.50000941753387
+        ],
+        "max": [
+          -180.45000731945038,
+          372.0000088214874,
+          202.50000059604645
+        ]
+      },
+      {
+        "name": "Door_Inner_Right",
+        "min": [
+          180.45000731945038,
+          16.00000075995922,
+          199.50000941753387
+        ],
+        "max": [
+          287.5000238418579,
+          372.0000088214874,
+          202.50000059604645
+        ]
+      },
+      {
+        "name": "Door_Left",
+        "min": [
+          -295.5000102519989,
+          45.00000178813934,
+          200.5000114440918
+        ],
+        "max": [
+          -184.45000052452087,
+          359.3969941139221,
+          234.5000058412552
+        ]
+      },
+      {
+        "name": "Door_Right",
+        "min": [
+          184.45000052452087,
+          45.00000178813934,
+          200.5000114440918
+        ],
+        "max": [
+          295.5000102519989,
+          359.3969941139221,
+          234.5000058412552
+        ]
+      },
+      {
+        "name": "Door_Top",
+        "min": [
+          -184.45000052452087,
+          298.3800172805786,
+          200.5000114440918
+        ],
+        "max": [
+          184.45000052452087,
+          359.3969941139221,
+          234.5000058412552
+        ]
+      },
+      {
+        "name": "SKU_Door_Finish_and_Markings",
+        "min": [
+          -295.5000102519989,
+          45.00000178813934,
+          234.65000092983246
+        ],
+        "max": [
+          295.5000102519989,
+          359.3969941139221,
+          234.65000092983246
+        ]
+      },
+      {
+        "name": "V2_Door_choke_moulding",
+        "min": [
+          -286.5000069141388,
+          54.00000140070915,
+          198.7999975681305
+        ],
+        "max": [
+          286.5000069141388,
+          350.396990776062,
+          198.7999975681305
+        ]
+      },
+      {
+        "name": "V2_Door_inner_glazing",
+        "min": [
+          -184.45000052452087,
+          107.98001289367676,
+          199.40000772476196
+        ],
+        "max": [
+          184.45000052452087,
+          298.3800172805786,
+          201.80001854896545
+        ]
+      },
+      {
+        "name": "V2_Door_latch",
+        "min": [
+          -277.99999713897705,
+          87.00000494718552,
+          193.80000233650208
+        ],
+        "max": [
+          -273.00000190734863,
+          102.00000554323196,
+          197.80001044273376
+        ]
+      },
+      {
+        "name": "V2_Door_latch.001",
+        "min": [
+          273.00000190734863,
+          87.00000494718552,
+          193.80000233650208
+        ],
+        "max": [
+          277.99999713897705,
+          102.00000554323196,
+          197.80001044273376
+        ]
+      },
+      {
+        "name": "V2_Door_pad",
+        "min": [
+          -279.00001406669617,
+          65.50000607967377,
+          196.10001146793365
+        ],
+        "max": [
+          -271.9999849796295,
+          72.50000536441803,
+          197.50000536441803
+        ]
+      },
+      {
+        "name": "V2_Door_pad.001",
+        "min": [
+          -279.00001406669617,
+          330.8970034122467,
+          196.10001146793365
+        ],
+        "max": [
+          -271.9999849796295,
+          337.89703249931335,
+          197.50000536441803
+        ]
+      },
+      {
+        "name": "V2_Door_pad.002",
+        "min": [
+          271.9999849796295,
+          65.50000607967377,
+          196.10001146793365
+        ],
+        "max": [
+          279.00001406669617,
+          72.50000536441803,
+          197.50000536441803
+        ]
+      },
+      {
+        "name": "V2_Door_pad.003",
+        "min": [
+          271.9999849796295,
+          330.8970034122467,
+          196.10001146793365
+        ],
+        "max": [
+          279.00001406669617,
+          337.89703249931335,
+          197.50000536441803
+        ]
+      },
+      {
+        "name": "V2_Door_screw",
+        "min": [
+          -271.0000276565552,
+          67.50000268220901,
+          196.5000033378601
+        ],
+        "max": [
+          -268.0000066757202,
+          70.50000876188278,
+          197.10001349449158
+        ]
+      },
+      {
+        "name": "V2_Door_screw.001",
+        "min": [
+          -271.0000276565552,
+          332.89700746536255,
+          196.5000033378601
+        ],
+        "max": [
+          -268.0000066757202,
+          335.8970284461975,
+          197.10001349449158
+        ]
+      },
+      {
+        "name": "V2_Door_screw.002",
+        "min": [
+          280.0000011920929,
+          67.50000268220901,
+          196.5000033378601
+        ],
+        "max": [
+          283.00002217292786,
+          70.50000876188278,
+          197.10001349449158
+        ]
+      },
+      {
+        "name": "V2_Door_screw.003",
+        "min": [
+          280.0000011920929,
+          332.89700746536255,
+          196.5000033378601
+        ],
+        "max": [
+          283.00002217292786,
+          335.8970284461975,
+          197.10001349449158
+        ]
+      },
+      {
+        "name": "V2_Door_seal",
+        "min": [
+          -285.59866547584534,
+          54.901327937841415,
+          196.09999656677246
+        ],
+        "max": [
+          285.59866547584534,
+          349.49564933776855,
+          198.30000400543213
+        ]
+      },
+      {
+        "name": "V2_Door_seal.001",
+        "min": [
+          -280.3989350795746,
+          60.10108441114426,
+          196.29999995231628
+        ],
+        "max": [
+          280.3989350795746,
+          344.2959189414978,
+          198.1000006198883
+        ]
+      },
+      {
+        "name": "V2_Door_seal.002",
+        "min": [
+          -275.0992774963379,
+          65.40071964263916,
+          196.60000503063202
+        ],
+        "max": [
+          275.0992774963379,
+          338.9962613582611,
+          197.79999554157257
+        ]
+      },
+      {
+        "name": "V2_Glazing_edge",
+        "min": [
+          -187.44879961013794,
+          104.9812063574791,
+          196.09999656677246
+        ],
+        "max": [
+          187.44879961013794,
+          301.3787865638733,
+          198.1000006198883
+        ]
+      },
+      {
+        "name": "V2_Handle_grip",
+        "min": [
+          -240.975022315979,
+          320.14089822769165,
+          256.5000057220459
+        ],
+        "max": [
+          240.975022315979,
+          342.1408534049988,
+          268.4999704360962
+        ]
+      },
+      {
+        "name": "V2_Handle_standoff",
+        "min": [
+          -240.975022315979,
+          325.1408636569977,
+          233.50000381469727
+        ],
+        "max": [
+          -228.97499799728394,
+          339.1408622264862,
+          259.50002670288086
+        ]
+      },
+      {
+        "name": "V2_Handle_standoff.001",
+        "min": [
+          228.97499799728394,
+          325.1408636569977,
+          233.50000381469727
+        ],
+        "max": [
+          240.975022315979,
+          339.1408622264862,
+          259.50002670288086
+        ]
+      }
+    ],
+    "geometry_basis": "photo/manual appearance reconstruction; preview only; official mechanism unverified"
+  },
+  "installation": {
+    "type": "builtin",
+    "placement_datum": "cabinet_front_and_support_plane",
+    "outer_front_is_not_insertion_width": true,
+    "opening": null,
+    "configuration": "oven_only",
+    "combination_exact_sku_required": true,
+    "review_required": [
+      "exact SKU cabinet drawing applicability and reference planes unresolved"
+    ],
+    "conflicting_pdp_clearance_text": {
+      "value": "제품의 윗면은 20cm 이상 띄움, 측면/뒷면은 벽과 10cm 이상 띄움, 바닥에서 85cm 이상되는 위치에 설치",
+      "unit": null,
+      "evidence": "same_sku_official",
+      "source": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "document_version": "2026-12-03",
+      "page": null,
+      "datum": "PDP text scope unresolved"
+    },
+    "resolved_exact_sku_manual_scope": {
+      "source": {
+        "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+        "version": "MFL67233153 / Rev.07_122925",
+        "page": null,
+        "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+      },
+      "explanation": "정확 SKU가 표지에 있는 설치 설명서의 장 도면을 확인. 일반형20/10cm PDP 문구를 장 안쪽 최소 이격으로 전용하지 않음."
+    },
+    "space_profiles": [
+      {
+        "id": "guide:upper:oven",
+        "label": "키큰장·상부장 · 오븐 단독",
+        "location": "tall_cabinet_middle",
+        "locations": [
+          "tall_cabinet_middle",
+          "upper_cabinet"
+        ],
+        "configuration": "oven_only",
+        "kind": "builtin",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "page": "11-12",
+          "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+        },
+        "aperture_mm": {
+          "width": {
+            "min": 562,
+            "max": 566
+          },
+          "height": {
+            "min": 452,
+            "max": 454
+          },
+          "depth": {
+            "min": 550,
+            "max": null
+          }
+        },
+        "rear_channel_mm": 45,
+        "rear_channel_datum": "키큰장 후면 공기 통로",
+        "front_projection_mm": 21,
+        "per_side_official_mm": {
+          "left": null,
+          "right": null
+        },
+        "support_height_min_mm": 850,
+        "back_hole_alternative_mm": 100,
+        "rear_cutout_alternative_mm": null,
+        "depth_reference_unresolved": false,
+        "uncertainties": [
+          "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+          "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+        ],
+        "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+        "insertion_body_mm": {
+          "w": 560,
+          "h": 448,
+          "d": 448
+        }
+      },
+      {
+        "id": "guide:lower:oven",
+        "label": "하부장 · 오븐 단독",
+        "location": "base_cabinet",
+        "locations": [
+          "base_cabinet"
+        ],
+        "configuration": "oven_only",
+        "kind": "builtin",
+        "source": {
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ow6uauR87sf1UDGxoSIzw",
+          "version": "MFL67233153 / Rev.07_122925",
+          "page": "12-14",
+          "raw_sha256": "6f76249090ff119d73a26c87e3ac106c38faa282e183c1e6824f681372e8c113"
+        },
+        "aperture_mm": {
+          "width": {
+            "min": 562,
+            "max": 566
+          },
+          "height": null,
+          "depth": {
+            "min": 550,
+            "max": null
+          }
+        },
+        "rear_channel_mm": 10,
+        "rear_channel_datum": "오븐장 뒷면부터 벽까지; 제품 뒷면 이격과 다름",
+        "front_projection_mm": 21,
+        "per_side_official_mm": {
+          "left": null,
+          "right": null
+        },
+        "support_height_min_mm": null,
+        "back_hole_alternative_mm": null,
+        "rear_cutout_alternative_mm": {
+          "depth": 20,
+          "width": 540
+        },
+        "depth_reference_unresolved": false,
+        "uncertainties": [
+          "개별 좌우 최소값 미공개: 삽입 본체560 mm와 유효 개구562~566 mm를 구분",
+          "하부장 받침·벤트그릴·판넬 기준은 별도 확인"
+        ],
+        "datum": "앞면 테두리595 mm는 삽입 폭이 아님; 장 유효 개구·후면 공기 통로 분리",
+        "insertion_body_mm": {
+          "w": 560,
+          "h": 448,
+          "d": 448
+        }
+      }
+    ],
+    "space_profile_revision": 1
+  },
+  "source": {
+    "product": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "resolved_url": "https://www.lge.co.kr/product/microwaves-and-ovens/mzo38ebt",
+      "file": "models/lg/ovens/MZO38EBT/references/product.html",
+      "sha256": "067dfb6dc58a39636bea19023747321bbb5dfefedbfe50e46a9241e7b98ef581",
+      "bytes": 553882,
+      "checked_at": "2026-12-03"
+    },
+    "specs_locator": "exact SKU PDP spec unit or B2B spec li; original HTML retained"
+  },
+  "asset": {
+    "file": "lg-ovens/MZO38EBT.glb",
+    "unit": "m",
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "bottom center"
+  },
+  "qa": {
+    "appearance_closed_score": 93,
+    "appearance_open_score": 91,
+    "physical_motion_pass": false,
+    "editor_pass": true,
+    "appearance_target_pass": true,
+    "dimensions_nominal_body_pass": true,
+    "depth_physical_basis_confirmed": true,
+    "door_web_pass": true,
+    "native_source_reopen_pass": true,
+    "installation_rules_connected": true,
+    "installation_complete_pass": false,
+    "appearance_revision": 2,
+    "appearance_review_type": "agent visual self-review against exact-SKU official photo/manual; not third-party or physical certification"
+  },
+  "official_mall_sale_status": {
+    "code": "NOT_FOR_SALE",
+    "name": "비매품",
+    "statusMessage": "LGE.COM에서는 제품정보만 제공하고 있습니다."
+  }
+}

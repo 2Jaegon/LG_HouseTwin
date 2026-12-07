@@ -1,0 +1,26 @@
+{
+  "sku": "MLJ39PR",
+  "blend_reopened": true,
+  "native_parts": 505,
+  "web_meshes_before": 505,
+  "web_meshes_after": 18,
+  "native_source_sha256": "bfac4ef57c43e481dc5ae620c01ce27e02a22e71a701d2c9d2e6347166539d38",
+  "web_glb_sha256": "e241c4bb4467af77e9ab3bebe6334744812fff68c0fb88e520b22f765fcf43d4",
+  "animation_in_edit_source": true,
+  "decimated": false,
+  "removed_visual_only_square_tray": true,
+  "front_datum_repaired": true,
+  "nominal_body_size_m_cad": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "actual_closed_size_m_cad": [
+    0.5400000214576721,
+    0.523000031709671,
+    0.32500001788139343
+  ],
+  "nominal_dimension_max_error_mm": 3.170967100007971e-05,
+  "appearance_revision": 2,
+  "animation_name_canonical": true
+}
