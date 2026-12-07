@@ -72,9 +72,9 @@ start.bat                   # 서버를 켜고 브라우저를 연다
 | | 어디 | 주소 | 반영 |
 |---|---|---|---|
 | 웹 | Cloudflare Pages `lg-housetwin` | https://lg-housetwin.pages.dev | `jaegon`에 머지하면 자동 |
-| API | AWS Lightsail `HouseTwin`(서울) | https://api-housetwin.54-116-67-76.sslip.io | 머지와 별개로 직접 |
+| API | AWS Lightsail `HouseTwin`(서울) | https://api-housetwin.54-116-67-76.sslip.io | 서버 코드가 바뀐 머지면 자동 (GitHub Actions) |
 
-- API 갱신: 개발 PC에서 `ssh housetwin 'bash ~/apps/lg-ax-builtin/deploy/update-server.sh'` (서버 폴더 이름은 옛 이름 그대로). 다른 브랜치를 올려 보려면 `BRANCH=<브랜치>`.
+- API 갱신: `jaegon`에 서버 코드(`services/`, `data/` 등)가 머지되면 GitHub Actions `API 서버 배포`가 알아서 한다. 확인 `gh run list --workflow deploy-api.yml`, 다시 돌리기 `gh workflow run deploy-api.yml`. 손으로 하려면 접속 키가 있는 PC에서 `ssh housetwin 'bash ~/apps/lg-ax-builtin/deploy/update-server.sh'` (서버 폴더 이름은 옛 이름 그대로). 다른 브랜치를 올려 보려면 `BRANCH=<브랜치>`.
 - 확인: `https://api-housetwin.54-116-67-76.sslip.io/api/health`가 `{"ok":true,...}`.
 - 서버 코드도 바뀌는 PR은 웹과 API를 같이 반영한다. 웹만 먼저 나가면 화면이 옛 API를 부른다.
 - Pages 설정(환경변수 등)을 바꾼 뒤에는 `jaegon` 배포에서 "배포 다시 시도"를 눌러야 적용된다.
