@@ -124,14 +124,23 @@ export async function selfScan() {
     let fp = null;
     try {
       // 올리는 동안 설문을 먼저 묻고, 그다음 3D가 만들어지는 과정을 게이지와 함께 보여 준다 (makeflow.js)
-      const p = await makeHome({
-        scan: picked.scan, plan: picked.scan ? null : picked.plan,
-        // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
-        extra: picked.scan && picked.plan ? async (made) => {
-          fp = (await uploadFloorplan(made.project_id, picked.plan, made.share_token).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;
-        } : null,
-      });
-      if (!picked.scan && p.scan?.scale_from === "door_width") toast(ROUGH_SCALE);
+      let p, fallbackPlanOnly = false;
+      try {
+        p = await makeHome({
+          scan: picked.scan, plan: picked.scan ? null : picked.plan,
+          // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
+          extra: picked.scan && picked.plan ? async (made) => {
+            fp = (await uploadFloorplan(made.project_id, picked.plan, made.share_token).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;
+          } : null,
+        });
+      } catch (err) {
+        if (picked.scan && picked.plan && err?.status === 422 && String(err.message || "").includes("벽")) {
+          fallbackPlanOnly = true;
+          p = await makeHome({ scan: null, plan: picked.plan });
+        } else throw err;
+      }
+      if (fallbackPlanOnly) toast("스캔 파일에 벽 구조가 없어 도면 기준으로 집을 만들었어요");
+      else if ((!picked.scan || fallbackPlanOnly) && p.scan?.scale_from === "door_width") toast(ROUGH_SCALE);
       if (fp) toast(planResult(fp), !fp.applied);
       openHome(p);
     } catch (e) { go.disabled = false; go.classList.remove("busy"); throw e; }
@@ -354,9 +363,20 @@ export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이</th><th>스�
 /** token: 방금 만든 집처럼 아직 주소에 링크가 없을 때 그 집 링크 토큰 (집을 바꾸는 요청은 링크를 가진 사람만) */
 export async function uploadFloorplan(pid, f, token) {
   f = (await planFile(f)) || f;
-  const fd = new FormData();
-  fd.append("file", f, f.name);
-  return api(`/api/projects/${pid}/floorplan`, { method: "POST", body: fd, headers: token ? { "x-share-token": token } : {} });
+  const send = () => {
+    const fd = new FormData();
+    fd.append("file", f, f.name);
+    return api(`/api/projects/${pid}/floorplan`, { method: "POST", body: fd, headers: token ? { "x-share-token": token } : {} });
+  };
+  try {
+    return await send();
+  } catch (e) {
+    if (!e?.status || e.status >= 500) {
+      await new Promise((r) => setTimeout(r, 900));
+      return send();
+    }
+    throw e;
+  }
 }
 
 // 도면을 읽는 동안 화면이 새로 그려져도(자동 저장 등) 도는 원이 사라지지 않게 읽는 중인 집을 기억한다
