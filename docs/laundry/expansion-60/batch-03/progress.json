@@ -32,6 +32,9 @@
   "stack_height_body_sum_used_for_verdict": false,
   "physical_installation_approved": false,
   "packages_verified": true,
-  "pushed_and_independently_downloaded": false,
-  "prior_batch02_export_receipt_text_correction": "Used/new/reused group labels corrected to LD-RD25-Steam-824-r6; prior model binaries unchanged."
+  "pushed_and_independently_downloaded": true,
+  "prior_batch02_export_receipt_text_correction": "Used/new/reused group labels corrected to LD-RD25-Steam-824-r6; prior model binaries unchanged.",
+  "verified_payload_commit": "e1216e608365d04c4fb574186c4745160e0075cb",
+  "remote_payload_files_verified": 105,
+  "remote_unique_lfs_objects_verified": 43
 }
