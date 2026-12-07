@@ -1833,6 +1833,12 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pfl-island { display: flex; align-items: center; gap: 7px; padding: 4px 0; }
 .pfl-island input { width: auto; margin: 0; }
 .pfl-card[role="group"] { cursor: default; }
+.pfl-assessment { padding: 6px 8px; border-radius: 8px; background: #fbf7f2; }
+.pfl-assessment summary { cursor: pointer; font-weight: 600; }
+.pfl-assessment[open] > * + * { margin-top: 5px; }
+.pfl-routes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.pfl-routes li { display: flex; flex-direction: column; gap: 2px; }
+.pfl-routes li span { font-size: 11.5px; overflow-wrap: anywhere; }
 .pfl button:focus-visible, .pfl select:focus-visible, .pfl input:focus-visible { outline: 2px solid var(--lg, #a50034); outline-offset: 2px; }
 .pfl-on { color: var(--ink) !important; font-weight: 600; } .pfl-on small { font-weight: 400; color: var(--graphite); margin-left: 4px; }
 .pfl .re-chips { display: flex; flex-wrap: wrap; gap: 6px; }
