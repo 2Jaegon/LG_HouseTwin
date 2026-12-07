@@ -133,6 +133,9 @@ class PlanMixin:
         installation["checks"] += [{"code":i["code"],"label":i["label"],"status":"check"} for r in res["reports"] for i in r["issues"] if i["level"]=="check"]
         installation["checks"] += [{"code":"cabinet_fit","label":f["label"],"reason":f["summary"],"status":"check"}
                                   for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown","conditional")]
+        installation["checks"] += [{**copy.deepcopy(x["model_review"]),"code":"model_review","status":"check",
+                                    "sku":x["sku"],"placement_id":x["placement_id"]}
+                                  for x in owned if (x.get("model_review") or {}).get("state")=="check"]
         actual=Counter(x["sku"] for x in owned if not x.get("cab") and self._cat(x.get("sku")) in SLOT_OF_CAT)
         blocked=list(res["blocking"])
         if "requested_skus" in spec and actual != Counter(spec["requested_skus"]):
