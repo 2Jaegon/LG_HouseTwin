@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "revision": "r6-batch06",
-  "status": "batch06_appearance_editor_verified_delivery_in_progress",
+  "status": "batch06_uploaded_verified_remaining_candidates_in_progress",
   "upload_branch": "jiyeonson",
   "operational_deployment": false,
   "merge_performed": false,
@@ -89,9 +89,12 @@
     "packages": "expansion-60/batch-06/packages.json",
     "delivery_verification": "expansion-60/batch-06/package-application.json",
     "remote_verification": "expansion-60/batch-06/remote-verification.json",
-    "pushed_and_independently_downloaded": false,
+    "pushed_and_independently_downloaded": true,
     "packages_verified": true,
-    "legacy_editor_regression_checks_passed": 16
+    "legacy_editor_regression_checks_passed": 16,
+    "verified_payload_commit": "d662e535665700125cc8267c0964d5f344f31397",
+    "remote_payload_files_verified": 119,
+    "remote_unique_lfs_objects_verified": 59
   },
   "physical_installation_approved": false,
   "installation_unknowns": [

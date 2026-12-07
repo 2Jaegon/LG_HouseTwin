@@ -13,3 +13,5 @@ F3D/STEP38 BRep와 명목 치수를 다시 열어 확인했다. F3D/OBJ/BLEND는
 실제 피벗·최대각·손잡이/전체 궤적, 키트 오프셋/완료 높이, 총 호스 조건과 현장 전기/숨은 배관/지지/반입·조립·정비 공간은 보류한다. 새 직렬 조합은 없다. 기존 공식7개 행과 판매/단품/세트/키트 조달 분리를 유지한다. code-tests.txt109개, editor/results.json 신규1종, editor-prior/results.json 기존5종, editor-legacy/results.json 기존16개 검사와 외관·현장 승인을 구분한다.
 
 웹 ZIP은 R5→R6 batch01→02→03→04→05 뒤 적용하는 변경분이다. 실제 적용/롤백과96개 기존 GLB 보존은 package-application.json, 독립 원격 다운로드는 remote-verification.json을 확인한다. ZIP 자체는 로컬 전달본이며 자산·소스·근거·QA를 jiyeonson에 올린다. 운영 배포·병합·실제 주문·현장 승인은 하지 않는다. 전체56 SKU 완료는 아니다.
+
+검증된 자산 커밋: `d662e535665700125cc8267c0964d5f344f31397`. 독립 네트워크 다운로드로119개 파일·59개 실제 LFS 객체(61343579 bytes)를 해시 대조했다.
