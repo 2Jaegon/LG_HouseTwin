@@ -4,12 +4,17 @@ import pytest
 from fastapi.testclient import TestClient
 from api import main
 from core.service import Service
+from core.models import Room
 
 
 @pytest.fixture
 def kitchen(tmp_path):
     svc = Service(storage=tmp_path / "st")
     pid = svc.create_project_from_usdz((main.config.ROOT / "data/samples/synthetic_room.usdz").read_bytes(), "sample.usdz")["project_id"]
+    corners = [(0, 0), (6, 0), (6, 6), (0, 6)]
+    svc._save_room(pid, Room.model_validate({"walls": [
+        {"wall_id": f"w{i}", "start": a, "end": corners[(i+1)%4], "thickness_m": .1,
+         "scanned": {"length_m": 6, "height_m": 2.4}} for i, a in enumerate(corners)], "floor": corners}))
     main.app.dependency_overrides[main.get_service] = lambda: svc
     try:
         yield TestClient(main.app), pid
