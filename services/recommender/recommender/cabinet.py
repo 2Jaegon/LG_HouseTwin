@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from pathlib import Path
 
 FINISHES_PATH = Path(__file__).resolve().parents[3] / "data" / "finishes" / "cabinet_finishes.json"
@@ -231,6 +232,19 @@ def normalize(cfg: dict) -> dict:
     if "installation_voids_mm" in cfg:
         from .ceiling_finish import validated_voids
         out["installation_voids_mm"] = validated_voids(cfg["installation_voids_mm"])
+    if "worktop_extension_parts" in cfg:
+        extension = cfg["worktop_extension_parts"]
+        if not isinstance(extension, list):
+            raise ValueError("돌출 상판 부재는 목록이어야 해요")
+        out["worktop_extension_parts"] = []
+        for p in extension:
+            b = p.get("box") if isinstance(p, dict) else None
+            if (not isinstance(p, dict) or not isinstance(p.get("name"), str) or not p["name"].strip()
+                    or not isinstance(b, (list, tuple)) or len(b) != 6
+                    or any(isinstance(v, bool) or not isinstance(v, (int,float)) or not math.isfinite(v) for v in b)
+                    or any(b[i+3] <= b[i] for i in range(3))):
+                raise ValueError("돌출 상판 부재는 이름과 양의 크기를 가진 로컬 mm 상자가 필요해요")
+            out["worktop_extension_parts"].append({"name": p["name"], "box": list(b)})
     return out
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 repo = Path(__file__).resolve().parents[2]
 scratch = repo / "work" / "ceiling-blender"
-scratch.mkdir(exist_ok=True)
+scratch.mkdir(parents=True, exist_ok=True)
 try:
     import bpy
 except ImportError:
@@ -23,9 +23,13 @@ except ImportError:
                               for i,(a,b) in enumerate(zip(points,points[1:]+points[:1]))],"floor":points})
     cab = normalize({"kind":"hood_cab"})
     cab["ceiling_finish"] = plan_finish(cab,{"mm":2800,"ok":True,"confirmed":True,"origin":"reported"})
+    island = normalize({"kind":"cooktop_base","parts":{"island":True},"worktop_extension_parts":[
+                        {"name":"seat_rear_top","box":[-400,880,-600,400,910,-300]}]})
     state = {"kitchen":{"ceiling_mm":2800}, "kitchen_assembly":{"zone_id":"chosen","zone_polygon_m":[[1,1],[5,1],[5,2],[3,2],[3,4],[1,4]]},
              "placements":[{"placement_id":"hood","sku":"decor:cab_hood_cab","cab":cab,"size_m":[.6,.4,.35],
-                            "center_xz":[2,.3],"yaw_rad":1.5707963267948966,"base_m":1.6}]}
+                            "center_xz":[2,.3],"yaw_rad":1.5707963267948966,"base_m":1.6},
+                           {"placement_id":"island","sku":"decor:cab_cooktop_base","cab":island,"size_m":[.8,.91,.6],
+                            "center_xz":[3,3],"yaw_rad":1.5707963267948966,"base_m":0}]}
     (scratch/"state.json").write_text(json.dumps(state),encoding="utf-8")
     job = {"boxes":boxes_for_room(room,state),"state":str(scratch/"state.json")}
     (scratch/"job.json").write_text(json.dumps(job),encoding="utf-8")
@@ -54,9 +58,11 @@ else:
     hit_inside = evaluated.ray_cast(inv@Vector((2,-2,2.3)),inv.to_3x3()@Vector((0,0,1)))[0]
     hit_outside = evaluated.ray_cast(inv@Vector((6,-3,2.3)),inv.to_3x3()@Vector((0,0,1)))[0]
     assert not hit_inside and hit_outside, (hit_inside,hit_outside)
-    expected=[b for b in job["boxes"] if b.get("part")=="ceiling_finish"]
+    expected=[b for b in job["boxes"] if b.get("part")=="ceiling_finish" or b.get("extras",{}).get("worktop_extension")]
     assert expected
     for part in expected:
         o = bpy.data.objects[part["name"]]
         assert all(abs(a-b)<1e-5 for a,b in zip(o.dimensions,(part["size"][0],part["size"][2],part["size"][1])))
+    rear = bpy.data.objects["worktop:island:seat_rear_top"]
+    assert abs(rear.location.z-.895)<1e-5 and abs(rear.location.y+2.55)<1e-5
     print(f"BLENDER CEILING PASS: polygon area={patch_area}; selected hole open; outside roof preserved; {len(expected)} exact finish parts")

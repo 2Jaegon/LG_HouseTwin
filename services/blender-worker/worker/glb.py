@@ -113,6 +113,7 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"]})
         boxes.extend(cover_boxes(pl))
         boxes.extend(ceiling_finish_boxes(pl))
+        boxes.extend(worktop_extension_boxes(pl))
     surface = surface_for_state(state)
     if surface:
         xs, zs = zip(*surface["polygon_m"])
@@ -124,6 +125,27 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
 
 
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
+
+
+def worktop_extension_boxes(pl: dict) -> list[dict]:
+    """좌석 쪽 돌출 상판의 공통 local-mm 부재. 몸체/가전 치수와 기존 타공은 그대로다."""
+    cab = pl.get("cab") or {}
+    parts = cab.get("worktop_extension_parts") or []
+    if not parts:
+        return []
+    finishes = palette()["top"]
+    selected = (cab.get("finish") or {}).get("top")
+    color = next((p["hex"] for p in finishes if p["id"] == selected), finishes[0]["hex"])
+    q, out = pl["yaw_rad"]-math.pi/2, []
+    for p in parts:
+        b = p["box"]
+        x,y,z = ((b[i]+b[i+3])/2000 for i in range(3))
+        out.append({"name":f"worktop:{pl.get('placement_id',pl['sku'])}:{p['name']}","kind":"product","part":"top",
+                    "center":[pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z,(pl.get("base_m") or 0)+y,
+                              pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
+                    "size":[(b[i+3]-b[i])/1000 for i in range(3)],"yaw":q,"color":color,
+                    "extras":{"worktop_extension":True,"placement_id":pl.get("placement_id")}})
+    return out
 
 
 def ceiling_finish_boxes(pl: dict) -> list[dict]:
