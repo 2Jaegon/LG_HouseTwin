@@ -64,3 +64,12 @@ def test_door_blockage_cannot_be_outweighed_by_aesthetic_score():
     bad={**good,"length_m":1,"operation_unreachable":1}
     assert rank_key({"status":"pass"},good,{"score":0})<rank_key({"status":"pass"},bad,{"score":100000})
     assert rank_key({"status":"pass"},bad,{"score":0})<rank_key({"status":"check"},good,{"score":100000}),"설치 우선순위는 유지한다"
+
+
+def test_missing_sink_in_one_wall_scope_is_check_not_a_confirmed_blocked_route(space):
+    room,placements,points,dishwasher=space
+    result=movement_review(room,placements,{"dishwasher":points["dishwasher"]},
+        door_spaces=[{"placement":dishwasher,"projection_m":.59,"confirmed":True,"source":{"url":"official"}}])
+    assert result["operating_status"]=="check"
+    assert result["operation_unreachable"]==0
+    assert any("싱크" in c and "확인" in c for c in result["checks"])
