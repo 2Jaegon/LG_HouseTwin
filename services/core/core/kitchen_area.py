@@ -62,7 +62,7 @@ def polygon_inside(body, region, tol=FOOT_TOL_M):
         for x,y in zip(ts,ts[1:]):
             t=(x+y)/2
             p=(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
-            if not near_or_in(p,region,1e-8):
+            if not near_or_in(p,region,tol if tol > FOOT_TOL_M else 1e-8):
                 return False
     return True
 

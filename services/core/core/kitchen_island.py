@@ -28,7 +28,7 @@ def build(service, room, project, spec, apps, wall_plan):
                   for o in room.objects if o.object_id not in hidden]
     # 문짝이 열리는 위치도 통로 예약 공간에서 제외한다.
     for o in room.openings:
-        if o.type not in ("door","opening"):
+        if o.type not in ("door","opening") or not o.wall_id:
             continue
         ofr=frame(service._wall_info(room,o.wall_id,project))
         c=from_s(ofr,(o.offset_m+o.width_m/2)*1000,min(o.width_m,.9)*500)

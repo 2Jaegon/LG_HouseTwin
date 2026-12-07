@@ -141,11 +141,12 @@ class PlanMixin:
             installation["status"]="blocked"
         elif any(c["status"]=="check" for c in installation["checks"]):
             installation["status"]="check"
+        module_roles={c.get("placement_id"):c.get("type") for r in (q["scene_state"].get("kitchen_assembly") or {}).get("runs",[]) for c in r.get("cabinets",[])}
         points={}
         for x in owned:
             if not x.get("cab"):
                 continue
-            role=x.get("planning_role") or ROLE_OF_KIND.get(x["cab"]["kind"])
+            role=x.get("planning_role") or module_roles.get(x["placement_id"]) or ROLE_OF_KIND.get(x["cab"]["kind"])
             role="fridge" if role=="tall" and x["cab"]["kind"]=="fridge" else role
             if role in ("sink","cooktop","fridge","prep") and role not in points:
                 off=x["size_m"][2]/2+.45
@@ -262,12 +263,15 @@ class PlanMixin:
                 out.append(spec)
         return out
 
-    def _plan_try(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict | None, str | None]:
+    def _plan_try(self, room, p0: dict, spec: dict, apps: dict, rejected=None) -> tuple[dict | None, str | None]:
         spec = copy.deepcopy(spec)
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
             return None, (res.get("issues") or [{}])[0].get("label")
         if res["blocking"]:
+            if rejected is not None:
+                rejected.append({"spec":spec,"layout":spec["layout"],"layout_ko":LAYOUT_KO[spec["layout"]],
+                    "assessment":res.get("assessment"),"can_preview":False,"can_apply":False,"blocking":res["blocking"]})
             return None, res["blocking"][0]
         return {"res": res, "q": q, "spec": spec}, None
 
@@ -344,7 +348,7 @@ class PlanMixin:
             return {**context,"scope":scope,"wall_id":None,"walls_allowed":walls,"items":self._area_items(room,p0,walls,clear,{}),
                     "candidates":[],"partial":[],"work_plans":[],"clear_plans":[],"excluded":[],"not_placed":[],"note":None}
         existing = self._wall_existing(p0)
-        specs = self._plan_specs(room, p0, scope, None if selected else wall_id, apps, walls) if self._app_skus(apps) else []
+        specs = self._plan_specs(room, p0, scope, None if selected or scope=="kitchen" and walls_pick is not None else wall_id, apps, walls) if self._app_skus(apps) else []
         if selected:
             specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating)
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus)
@@ -367,16 +371,7 @@ class PlanMixin:
             if attempts >= MAX_PLAN_ATTEMPTS:
                 return None, "선택한 조합의 추가 배치 검토가 필요해요"
             attempts += 1
-            rr,pp,sp,aa=args
-            sp=copy.deepcopy(sp)
-            res,q=self._try_spec(rr,pp,sp,aa)
-            if not res["ok"]:
-                return None,(res.get("issues") or [{}])[0].get("label")
-            if res["blocking"]:
-                rejected.append({"spec":sp,"layout":sp["layout"],"layout_ko":LAYOUT_KO[sp["layout"]],
-                    "assessment":res.get("assessment"),"can_preview":False,"can_apply":False,"blocking":res["blocking"]})
-                return None,res["blocking"][0]
-            return {"res":res,"q":q,"spec":sp},None
+            return self._plan_try(*args,rejected)
 
         for spec in specs:
             got, err = try_plan(room, p0, spec, apps)
