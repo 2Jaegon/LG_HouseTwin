@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import math
+from recommender.collide import env as model_envelope
 
 EDGE_TOL_M = 0.10   # 방 테두리 판정 여유: 스캔 바닥 테두리와 벽 안쪽 면 차이 (벽 두께 반쯤). 설치 공차가 아니다
 EDGE_STEP_M = 0.10  # 변을 이 간격으로 나눠 본다 (꼭짓점만 보면 ㄱ자 방의 빠진 곳을 지나는 변을 못 잡는다)
@@ -127,7 +128,8 @@ def foot(p: dict) -> list[tuple[float, float]]:
     # Cabinet local +X is right and +Z is front. Include real finish geometry,
     # while leaving appliance/body dimensions untouched.
     ux, uz = vz, -vx
-    x0,x1,z0,z1=-w/2,w/2,-d/2,d/2
+    envelope=model_envelope(p)
+    x0,x1,z0,z1=-w/2-envelope["left"],w/2+envelope["right"],-d/2,d/2+envelope["front"]
     cab=p.get("cab") or {}
     parts=(cab.get("rear_finish") or {}).get("parts",[])+cab.get("worktop_extension_parts",[])
     for part in parts:
