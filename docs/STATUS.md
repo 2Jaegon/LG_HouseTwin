@@ -6,6 +6,7 @@
 ## 최근 끝낸 일
 
 ### 2026-12-07
+- 식기세척기 작업 통로와 실제 가구 구성: 아일랜드 작업면·열린 문/출입구 경로를 판정하고, 공식 DU 전면590mm·후면 통풍/정비 마감·실제 외곽을 함께 검사한다. 유리장·인출식 팬트리·서랍을 실제 preset으로 생성해 API→3D→적용에 유지하며 GLB/Blender도 개별 부재로 그린다. 코너의 싱크/DW 순서를 조정해 문을 막지 않고 기존 가구·모델·치수는 보존한다. 캐시`lgb-shell-v192`, 전체Python4100통과(2skip/3xfail)·웹433통과. [동작·TDD](builtin-layout/kitchen-workfaces.tdd.md), [코너 회귀](builtin-layout/kitchen-plans-regression-2026-12-07.md).
 - 배치안 미리보기 스크롤 유지: 선택·늦은 가전 모델 로딩·미리보기 끄기 때 보고 있던 카드의 화면 위치와 펼친 설치·동선 상세를 보존한다. 웹426통과, 캐시`lgb-shell-v191`. [검증 기록](builtin-layout/PROGRESS.md).
 - 주방 영역의 2D·3D 표시 동기화: 오른쪽에서 고른 한 영역과 편집 중인 경계를 왼쪽 3D 바닥에 분홍색 면·테두리·꼭짓점으로 표시한다. 숫자 입력·끌기·초기화·취소·영역 전환도 즉시 반영하고 실사·썸네일에서는 표시를 뺀다. 웹423통과, 새 3D 모듈 coverage100%, 캐시`lgb-shell-v190`. [검증 기록](builtin-layout/PROGRESS.md).
 - 실제 주방 설계 개선(로컬 `jiyeonson-app`): 한 영역 우선·시작 벽 강제 해제, 벽 구간·모델 수량 보존, 네 기능형 아일랜드·반도형, 설치→실제 동선→미관 사전식 평가, LG 인덕션 후드 불가/미상 분리, 천장 공통 부재·선택 영역 천장, 최신 조건 재검증 적용을 연결했다. 최신 jaegon12c25994 통합, 웹 캐시`lgb-shell-v188`. 전체 Python3902통과, 마지막 판정 보정 후 집중315통과, 웹417통과. [검증 기록](builtin-layout/kitchen-design-verification-2026-12-07.md), [계약](../plans/kitchen-planning-e2e.plan.md). 원본 환경·미커밋 변경을 보존했고 운영 배포·원격 push는 하지 않았다.
