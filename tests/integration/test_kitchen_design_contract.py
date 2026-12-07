@@ -164,3 +164,10 @@ def test_preview_matches_applied_geometry_and_rechecks_installation(kitchen):
     assert saved["assembly_result"]["ok"],saved
     assert geometry(preview["scene_state"])==geometry(service.get_project(pid)["scene_state"])
     assert service.get_project(pid)["scene_state"]["kitchen_assembly"]["zone_id"]==zid
+
+
+def test_wall_preparation_role_is_preserved_in_movement_review(kitchen):
+    c,_service,pid=kitchen
+    result=request(c,pid,scope="kitchen",wall_id="w1",skus=[FRIDGE,DW,COOK])
+    candidate=next(x for x in result["candidates"] if x["layout"] in ("straight","l","u","galley"))
+    assert any("prep" in r["label"] for r in candidate["assessment"]["movement"]["work_routes"])

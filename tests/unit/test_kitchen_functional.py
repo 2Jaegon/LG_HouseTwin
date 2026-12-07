@@ -68,3 +68,15 @@ def test_astar_cannot_cut_between_two_touching_obstacles():
         clear=[[1.,1.],[1.,1.]]
     ok=lambda p:p in {(0,0),(1,1)}
     assert _astar(G(),(0,0),(1,1),FlowConfig(),ok) is None
+
+
+def test_unassigned_door_keeps_a_candidate_in_review_instead_of_crashing(tmp_path):
+    from core.models import Room
+    from core.service import Service
+    from core.kitchen_island import build
+    room=Room.model_validate({"walls":[{"wall_id":"w1","start":[0,0],"end":[6,0],"scanned":{"length_m":6,"height_m":2.4}}],
+        "floor":[[0,0],[6,0],[6,5],[0,5]],"openings":[{"opening_id":"unknown-door","type":"door","wall_id":None,"offset_m":1,"width_m":.9,"height_m":2}]})
+    svc=Service(storage=tmp_path)
+    p={"scene_state":{"placements":[]}}
+    result=build(svc,room,p,{"island_function":"storage","area":[room.floor]}, {},("w1",{"finishes":{"countertops":[]}}))
+    assert result is not None
