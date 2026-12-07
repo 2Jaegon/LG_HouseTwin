@@ -47,10 +47,12 @@ export async function selfScan() {
       </picture>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><i aria-hidden="true"></i>LiDAR 셀프 스캔으로 시작하는 가상 리모델링</p>
-          <h1 id="heroH">스캔한 우리 집에<br>LG 빌트인을 미리.</h1>
-          <p class="lede">아이폰으로 찍은 집이 그대로 3D가 됩니다. 냉장고와 식기세척기를 원하는 자리에 놓아 보고,
-            들어가는지, 문이 열리는지, 볕과 와이파이, 다니는 길까지 살기 전에 확인하세요.</p>
+          <h1 id="heroH">우리 집에 LG 빌트인을<br>먼저 놓아 보세요</h1>
+          <p class="lede">
+            <span>아이폰으로 찍은 집이 그대로 3D가 됩니다.</span>
+            <span>냉장고와 식기세척기를 놓으면 들어가는지, 문이 열리는지 알려 드려요.</span>
+            <span>볕과 와이파이, 다니는 길까지 살기 전에 확인하세요.</span>
+          </p>
         </div>
         <div class="start">
           <section class="start-box" aria-labelledby="upH">
