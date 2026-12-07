@@ -217,3 +217,14 @@ def test_legacy_recommendation_also_uses_installation_then_actual_routes(kitchen
     assessments=[x["assessment"] for x in out["candidates"]]
     assert [a["rank_key"] for a in assessments]==sorted(a["rank_key"] for a in assessments)
     assert all(x["score"]["total"] is None for x in out["candidates"])
+
+
+def test_real_dishwasher_island_keeps_adjusted_worktop_level(kitchen):
+    c,_service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,"DUE6BGE",COOK],island_functions=["sink"])
+    candidate=next(x for x in result["candidates"] if x["spec"].get("island_function")=="sink")
+    preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+    assert preview["ok"],preview
+    heights=[p["cab"]["outer_mm"]["h"] for p in preview["scene_state"]["placements"] if p.get("island") and p.get("cab")]
+    assert max(heights)-min(heights)<=2

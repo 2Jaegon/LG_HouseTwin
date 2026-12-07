@@ -86,3 +86,16 @@ def test_unassigned_door_keeps_a_candidate_in_review_instead_of_crashing(tmp_pat
     p={"scene_state":{"placements":[]}}
     result=build(svc,room,p,{"island_function":"storage","area":[room.floor]}, {},("w1",{"finishes":{"countertops":[]}}))
     assert result is not None
+
+
+@pytest.mark.parametrize("bad_key",[(1,0,0,0,1,0),(0,2,0,0,1,0)])
+def test_reference_cannot_override_installation_or_blocked_routes(bad_key):
+    from recommender import style_ref
+    ref=style_ref.builtin()[0]
+    def candidate(ident,layout,key):
+        return {"id":ident,"layout":layout,"island":False,"score":{"total":100},
+                "spec":{"walls":[{"wall_id":"w1","roles":["tall"]}]},
+                "assessment":{"rank_key":list(key),"installation":{"status":"check" if key[0] else "pass"}}}
+    bad=candidate("bad",ref.layoutPreferences.primary,bad_key)
+    good=candidate("good","straight",(0,0,0,0,20,0))
+    assert style_ref.match(ref,[bad,good])[0]["id"]=="good"
