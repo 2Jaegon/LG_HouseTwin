@@ -23,6 +23,7 @@
 - 머지하면 API 서버도 자동 배포 (GitHub Actions `deploy-api.yml`, 서버 코드가 바뀐 머지만). 저장소 기본 브랜치를 `main`에서 `jaegon`으로 바꿈. 그래서 PR을 `jaegon`에 머지하기만 하면 웹·API가 다 나간다 ([team.md](team.md) 6장).
 - 첫 화면 정리 (PR #31, 웹 `lgb-shell-v185`): 소개 글을 한 문장에 한 줄, 제목을 "우리 집에 LG 빌트인을 먼저 놓아 보세요"로, "LiDAR 셀프 스캔…" 배지(3D 만드는 중 화면의 같은 꼬리표도)·반투명 유리 상자·버튼 번짐 그림자 제거, 휴대폰에서 올리기 상자가 사진을 덮지 않게. 로그인 창과 가입 설문은 이어서 ([handoff/2026-12-07-home-login-survey.md](handoff/2026-12-07-home-login-survey.md)).
 - 로그인 창 (웹 `lgb-shell-v186`): 로그인에서 고객·기사 고르기를 없앰(서버가 계정으로 앎). 왼쪽 사진 + 오른쪽 입력, 가입은 고객이 기본이고 기사 가입은 아래 링크, 배경 흐림 제거, 보내는 동안 "확인 중…". 화면 내용은 `apps/web/js/authview.js`.
+- 가입 설문 (웹 `lgb-shell-v187`, API 배포 포함): 새 고객에게 목적과 관심 가전을 묻고, 첫 화면 순서·편집기 제품 순서·집 설문의 "살 가전"에 쓴다 ([specs/accounts.md](specs/accounts.md) '가입 설문'). 전에 가입한 계정에는 묻지 않고 계정 메뉴 "내 관심 설정"에서 연다.
 
 ### 2026-12-06
 - 팀 저장소 이전: jiye-1111/lg-ax-builtin → 2Jaegon/LG_HouseTwin (PR #10). 개발 PC는 GitHub 2Jaegon 계정 하나로 push·PR·머지.

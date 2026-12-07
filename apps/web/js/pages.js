@@ -5,6 +5,7 @@ import { planView } from "./plan.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
 import { makeHome } from "./makeflow.js";
+import { startPlan } from "./prefs.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
 // 골라지지 않거나 걸러진다. 그래서 그림 전체(image/*)를 받고, 올리기 전에 서버가 받는 확장자로 맞춘다.
@@ -83,6 +84,13 @@ export async function selfScan() {
       <ul class="list" id="projects"><li class="muted">불러오는 중…</li></ul>
     </section>`;
 
+  // 가입 설문 답에 맞춘다: 둘러보기면 샘플 집을 앞에, 이사·입주면 도면만으로 된다고 알려 준다
+  const plan = startPlan(currentUser()?.prefs);
+  const startEl = document.querySelector(".start");
+  if (plan.sampleFirst) startEl.prepend(startEl.lastElementChild);
+  const noteNone = plan.note || SLOT_NOTE.none;
+  document.getElementById("slotsNote").textContent = noteNone;
+
   // ---- 올리기: 스캔 파일(필수)과 도면(선택)을 칸을 나눠 받는다 ----
   const picked = { scan: null, plan: null };
   const go = document.getElementById("go");
@@ -97,7 +105,8 @@ export async function selfScan() {
     el.querySelector(".slot-file").hidden = !f;
     if (!f) el.querySelector("input").value = "";
     go.disabled = !picked.scan && !picked.plan;
-    document.getElementById("slotsNote").textContent = SLOT_NOTE[picked.scan ? (picked.plan ? "both" : "scan") : picked.plan ? "plan" : "none"];
+    document.getElementById("slotsNote").textContent = SLOT_NOTE[picked.scan ? (picked.plan ? "both" : "scan") : picked.plan ? "plan" : "none"] || "";
+    if (!picked.scan && !picked.plan) document.getElementById("slotsNote").textContent = noteNone;
   };
   document.querySelectorAll("[data-slot]").forEach((el) => {
     const kind = el.dataset.slot, input = el.querySelector("input");

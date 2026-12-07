@@ -1,6 +1,7 @@
 // 우리 집 정보: 온보딩 질문, 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
 // 판정은 서버(recommender/utility.py)가 한다. 여기서는 입력을 받고 결과를 보여 주기만 한다.
-import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard } from "./core.js";
+import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
+import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
 
 export const PIN_KIND = { power: "콘센트", water: "급수", drain: "배수" };
@@ -38,7 +39,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const st = {
     people: prof.people, remodel: prof.remodel,
     owned: home.owned.map((o) => ({ category: o.category, sku: o.sku || null })),
-    planned: (prof.planned || []).map((o) => ({ category: o.category, sku: o.sku || null })),
+    planned: plannedFor(prof.planned, home.pending, currentUser()?.prefs), // 가입 때 고른 관심 가전은 미리 골라 둔다
     spaces: JSON.parse(JSON.stringify(prof.spaces)),
   };
   let step = 0;
