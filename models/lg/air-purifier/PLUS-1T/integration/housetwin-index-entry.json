@@ -1,0 +1,40 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
+ "models": {
+  "AS195DWWA": {
+   "file": "PLUS-1T-floor.glb",
+   "variant": "AS195DWWA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 343.0,
+    "h": 587.0,
+    "d": 343.0
+   }
+  }
+ },
+ "replaces_existing_keys": {
+  "AS195DWWA": {
+   "existing_file": "AS185-195-b30-3c55af.glb",
+   "existing_bbox_mm": {
+    "w": 343,
+    "h": 587,
+    "d": 343
+   },
+   "existing_file_used_by": [
+    "AS185DWWD",
+    "AS195DWWA"
+   ],
+   "existing_file_shared_with_other_keys": [
+    "AS185DWWD"
+   ]
+  }
+ },
+ "keep_existing": {
+  "AS185DWWD": "이번 범위 밖 SKU 가 기존 AS185-195-b30-3c55af.glb 를 같이 씀 → 그 파일과 키는 지우지 말 것(이 GLB 의 variant 에 없음)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더하거나(새 키) 바꾼다(replaces_existing_keys). index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/PLUS-1T-floor.glb"
+ ]
+}

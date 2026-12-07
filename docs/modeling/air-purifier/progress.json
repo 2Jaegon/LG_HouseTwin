@@ -25,9 +25,10 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "PLUS-1T",
+  "next": "OBJET-M-2T",
   "done_groups": [
-   "PLUS-2T"
+   "PLUS-2T",
+   "PLUS-1T"
   ]
  },
  "downloads": {
@@ -71,6 +72,32 @@
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-PLUS-2T-source-v01.zip"
+   ]
+  },
+  "PLUS-1T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "PLUS-1T-floor.glb": {
+     "size_mm": [
+      343.0,
+      587.0,
+      342.96
+     ],
+     "skus": [
+      "AS195DWWA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.04,
+   "appearance": {
+    "AS195DWWA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-1T-source-v01.zip"
    ]
   }
  }

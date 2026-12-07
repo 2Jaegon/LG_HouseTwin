@@ -634,7 +634,7 @@
    "order": 2,
    "family_id": "PLUS-1T",
    "candidate_group": "G2",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "원통 1단(AI 360˚ 플러스 소형): 원통 흡입부 1단 + 윗면 토출 + 조작부",
    "size_wxhxd_mm": "343 x 587 x 343",

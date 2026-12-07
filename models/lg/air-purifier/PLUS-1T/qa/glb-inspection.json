@@ -1,0 +1,363 @@
+{
+ "PLUS-1T-floor": {
+  "file": "PLUS-1T-floor.glb",
+  "bytes": 931928,
+  "sha256": "7c10cc8652cce270f51a70b17e5bfac3a335f31af020d669da131ad4b4f8e37e",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS195DWWA.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "ap_base_metal",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.11697066575288773,
+     0.11697066575288773,
+     0.12743768095970154,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS195DWWA.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7758222222328186,
+     0.7758222222328186,
+     0.7605245113372803,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS195DWWA.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7758222222328186,
+     0.7758222222328186,
+     0.7605245113372803,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_grille_top",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.006995410192757845,
+     0.00802319310605526,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_display",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.5520114302635193,
+     0.5711248517036438,
+     0.5972017645835876,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_neck",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_black",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.009134058840572834,
+     0.009134058840572834,
+     0.01032982300966978,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Base",
+    "primitives": [
+     {
+      "material": "ap_base_metal",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -171.5,
+      0,
+      -171.48
+     ],
+     "max": [
+      171.5,
+      24.0,
+      171.48
+     ]
+    }
+   },
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "AS195DWWA.AKOR__body_grille",
+      "variant_mappings": [
+       {
+        "material": "AS195DWWA.AKOR__body_grille",
+        "variants": [
+         "AS195DWWA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -171.0,
+      40.0,
+      -170.98
+     ],
+     "max": [
+      171.0,
+      506.0,
+      170.98
+     ]
+    }
+   },
+   {
+    "name": "Booster",
+    "primitives": [
+     {
+      "material": "AS195DWWA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS195DWWA.AKOR__body",
+        "variants": [
+         "AS195DWWA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -159.92,
+      514.0,
+      -159.94
+     ],
+     "max": [
+      159.94,
+      587.0,
+      159.94
+     ]
+    }
+   },
+   {
+    "name": "BoosterGrille",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -152.98,
+      580.0,
+      -153.0
+     ],
+     "max": [
+      153.0,
+      586.4,
+      153.0
+     ]
+    }
+   },
+   {
+    "name": "Display",
+    "primitives": [
+     {
+      "material": "ap_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -83.0,
+      580.0,
+      -83.0
+     ],
+     "max": [
+      83.0,
+      586.9,
+      83.0
+     ]
+    }
+   },
+   {
+    "name": "DisplayPrint",
+    "primitives": [
+     {
+      "material": "ap_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -81.0,
+      586.95,
+      -81.0
+     ],
+     "max": [
+      81.0,
+      586.95,
+      81.0
+     ]
+    }
+   },
+   {
+    "name": "LogoUpper",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -19.95,
+      449.0,
+      160.65
+     ],
+     "max": [
+      19.95,
+      461.0,
+      161.88
+     ]
+    }
+   },
+   {
+    "name": "Neck",
+    "primitives": [
+     {
+      "material": "ap_neck",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -146.0,
+      24.0,
+      -145.98
+     ],
+     "max": [
+      146.0,
+      42.0,
+      145.98
+     ]
+    }
+   },
+   {
+    "name": "Seam",
+    "primitives": [
+     {
+      "material": "ap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -155.98,
+      506.0,
+      -156.0
+     ],
+     "max": [
+      156.0,
+      514.0,
+      156.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.1715,
+    0,
+    -0.17148
+   ],
+   "max": [
+    0.1715,
+    0.587,
+    0.17148
+   ]
+  },
+  "size_mm": {
+   "x_w": 343.0,
+   "y_h": 587.0,
+   "z_d": 342.96
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS195DWWA.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS195DWWA.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS195DWWA.AKOR": [
+     "AS195DWWA.AKOR__body",
+     "AS195DWWA.AKOR__body_grille"
+    ]
+   }
+  }
+ }
+}

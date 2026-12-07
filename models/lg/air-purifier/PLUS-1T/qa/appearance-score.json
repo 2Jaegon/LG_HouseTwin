@@ -1,0 +1,68 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS195DWWA": {
+   "photos": {
+    "front": "AS195DWWA_large-m02.jpg",
+    "top": "AS195DWWA_large-m06.jpg"
+   },
+   "renders": [
+    "qa/renders/AS195DWWA-front.png",
+    "qa/renders/AS195DWWA-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS195DWWA-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS195DWWA-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 12.4,
+    "top": 2.0
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 정면 12.4 %·위 2.0 %. 정면 XOR 은 사진 흡입 구멍 점과 왼쪽 위 밝은 반사(마스크에서 빠짐)가 대부분(비교 그림 파란 점·띠). 윤곽 중앙 오차 1.2 px, 받침 원판 아래 타원은 사진이 조금 더 두꺼움(원근)"
+    },
+    "parts": {
+     "score": 19,
+     "max": 20,
+     "reason": "금속 받침 원판·오목한 목·위가 좁은 흰 몸체(아래 둥근 끝)·이음·클린부스터·윗면 토출 그릴·표시부 모두 있음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체 밝기 사진 233 / 렌더 237, 구멍 부분 197 / 204. 받침 원판은 사진의 은색 반사보다 단조로운 진회색"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 무늬(위 30 % 민무늬, 아래로 촘촘), LG 로고, 윗면 표시부(숫자·버튼 단순화). 윗면 토출 그릴의 방사형 살은 그리지 않음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "이음선·몸체 아래 둥근 끝·받침 원판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷. 윗면이 정면에서 사진보다 밝게 보임"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}
