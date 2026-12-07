@@ -1,7 +1,8 @@
 // 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 기사 관리(관리자), 리모델링 저장 막대(자동·수동 저장)
-import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth } from "./core.js";
+import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP } from "./core.js";
 import { josa } from "./josa.js";
 import { authHtml, authShell } from "./authview.js";
+import { needsSurvey, surveyHtml } from "./prefs.js";
 
 const ROLE = { customer: "고객", technician: "기사", admin: "관리자" };
 const TECH_STATUS = { pending: "승인 대기", approved: "승인됨", suspended: "이용 중지", rejected: "거절됨" };
@@ -48,11 +49,12 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
   let done;
   const result = new Promise((r) => (done = r));
   const state = { role, mode };
-  const finish = (u) => {
+  const finish = (u, fresh = false) => {
     dlg.close();
     toast(u.role === "technician" && u.status === "pending" ? "가입했어요. 관리자 승인 후 기사 기능을 쓸 수 있어요"
       : u.role === "admin" ? "관리자 계정으로 로그인했어요" : `${u.name}님, ${ROLE[u.role]} 계정으로 로그인했어요`);
     done(u);
+    if (fresh && needsSurvey(u)) openSurvey();
   };
   const showErr = (msg) => { const err = dlg.querySelector(".auth-err"); if (err) { err.hidden = false; err.textContent = msg; } };
   // 구글에서 돌아오면: 있는 계정이면 바로 로그인, 처음인 기사면 소속 정보를 더 받는다
@@ -60,7 +62,7 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
     try {
       const out = await post("/api/auth/google", { credential, role: state.role });
       setAuth(out.token, out.user);
-      finish(out.user);
+      finish(out.user, out.created);
     } catch (ex) {
       if (ex.status === 428) { keep(); state.gcred = credential; state.mode = "signup"; render(); return; }
       showErr(ex.message);
@@ -140,7 +142,7 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
       try {
         const out = signup ? await post("/api/auth/signup", { ...f, role: state.role }) : await post("/api/auth/login", f);
         setAuth(out.token, out.user);
-        finish(out.user);
+        finish(out.user, signup);
       } catch (ex) {
         err.hidden = false;
         err.textContent = ex.status === 422 && !signup ? "이메일과 비밀번호를 확인해 주세요" : ex.message;
@@ -155,6 +157,46 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
   render();
   dlg.showModal();
   return result;
+}
+
+/** 가입 설문(목적·관심 가전). 건너뛰어도 계정에 적어 다시 묻지 않는다. 계정 메뉴에서 다시 열 수 있다 */
+export function openSurvey() {
+  const u = currentUser();
+  if (!u) return;
+  document.querySelector("dialog.survey")?.remove();
+  const dlg = document.createElement("dialog");
+  dlg.className = "auth survey";
+  dlg.setAttribute("aria-labelledby", "surveyH");
+  document.body.append(dlg);
+  const state = { purpose: u.prefs?.purpose || null, interests: [...(u.prefs?.interests || [])] };
+  const save = async (answers) => {
+    try {
+      const user = await api("/api/me/prefs", { method: "PUT", body: JSON.stringify(answers) });
+      setAuth(authToken(), user); // 첫 화면 등이 바로 맞춰진다
+      dlg.close();
+    } catch (ex) {
+      const err = dlg.querySelector(".auth-err");
+      err.hidden = false;
+      err.textContent = ex.message;
+    }
+  };
+  const render = () => {
+    const at = dlg.scrollTop;
+    dlg.innerHTML = surveyHtml(state, CATEGORY_GROUP, (c) => CATEGORY[c] || c);
+    dlg.scrollTop = at;
+    dlg.querySelectorAll("[data-purpose]").forEach((b) => (b.onclick = () => { state.purpose = state.purpose === b.dataset.purpose ? null : b.dataset.purpose; render(); }));
+    dlg.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => {
+      const c = b.dataset.cat;
+      state.interests = state.interests.includes(c) ? state.interests.filter((x) => x !== c) : [...state.interests, c];
+      render();
+    }));
+    dlg.querySelector("[data-save]").onclick = () => save(state);
+    // '나중에': 처음 묻는 것이면 건너뛴 것을 적고, 다시 연 것이면 그대로 닫는다
+    dlg.querySelector("[data-skip]").onclick = () => (u.prefs ? dlg.close() : save({ purpose: null, interests: [] }));
+  };
+  dlg.addEventListener("close", () => dlg.remove());
+  render();
+  dlg.showModal();
 }
 
 export async function logout() {
@@ -180,12 +222,15 @@ export function mountAccount(el) {
         <a role="menuitem" href="#/me">${u.role === "customer" ? "내 집" : "내가 맡은 집"}</a>
         ${isTech(u) ? `<a role="menuitem" href="#/t">기사 화면</a>` : ""}
         ${u.role === "admin" ? `<a role="menuitem" href="#/admin">기사 관리</a>` : ""}
+        ${u.role === "customer" ? `<button role="menuitem" class="acct-prefs">내 관심 설정</button>` : ""}
         <button role="menuitem" class="acct-out">로그아웃</button>
       </div>`;
     const btn = el.querySelector("#acctBtn"), menu = el.querySelector(".acct-menu");
     const show = (on) => { menu.hidden = !on; btn.setAttribute("aria-expanded", String(on)); };
     btn.onclick = (e) => { e.stopPropagation(); show(menu.hidden); };
     menu.onclick = (e) => { if (e.target.closest("a,button")) show(false); };
+    const prefsBtn = el.querySelector(".acct-prefs");
+    if (prefsBtn) prefsBtn.onclick = openSurvey;
     el.querySelector(".acct-out").onclick = () => logout().then(() => { if (/^#\/(me|admin|t)/.test(location.hash)) location.hash = "#/"; });
   };
   document.addEventListener("click", () => { const m = el.querySelector(".acct-menu"); if (m && !m.hidden) { m.hidden = true; el.querySelector("#acctBtn")?.setAttribute("aria-expanded", "false"); } });
