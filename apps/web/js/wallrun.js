@@ -560,7 +560,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowStatus = (fs, id, c, placements) => {
     const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
     const models = {};
-    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
+    const show = () => { if (st.flow === fs && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render({ keepPlanScroll: true }); } };
     show();
     fs.skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
@@ -723,7 +723,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); flowPreview(el.dataset.pfCard); } });
     });
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
-    mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render(); });
+    mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render({ keepPlanScroll: true }); });
     mount.querySelector("[data-pf-manual]")?.addEventListener("click", () => { flowOff(); st.flowKeep = fs; st.flow = null; ctx.markWall?.(null); render(); });
   };
   const leaveHtml = () => (st.leaving ? `<div class="re-leave" role="alertdialog" aria-label="저장하지 않은 변경"><span>저장하지 않은 변경이 있어요</span>
@@ -886,8 +886,15 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
 
   const FOLD_IC = (open) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${open ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`;
-  const render = () => {
+  const render = ({ keepPlanScroll = false } = {}) => {
     if (closed) return;
+    // 미리보기/모델 상태 갱신은 보고 있던 카드와 펼친 상세를 그대로 둔다.
+    const scroller = keepPlanScroll ? mount.querySelector(".pfl") : null;
+    const scrollTop = scroller?.scrollTop, viewport = scroller?.getBoundingClientRect();
+    const cards = scroller ? [...scroller.querySelectorAll("[data-pf-card]")].map(card => ({
+      id: card.dataset.pfCard, rect: card.getBoundingClientRect(), open: [...card.querySelectorAll("details")].map(d => d.open),
+    })) : [];
+    const anchor = cards.find(c => c.rect.bottom > viewport.top && c.rect.top < viewport.bottom);
     markArea();
     const rep = st.rep;
     mount.hidden = false;
@@ -931,6 +938,17 @@ export function openRunEditor(mount, ctx, start = {}) {
       </div>`}`;
     if (st.busy) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
+    const nextScroller = scroller && mount.querySelector(".pfl");
+    if (nextScroller) {
+      const nextCards = [...nextScroller.querySelectorAll("[data-pf-card]")];
+      for (const card of nextCards) {
+        const before = cards.find(c => c.id === card.dataset.pfCard);
+        if (before) [...card.querySelectorAll("details")].forEach((d,i) => { if (before.open[i] !== undefined) d.open = before.open[i]; });
+      }
+      nextScroller.scrollTop = scrollTop;
+      const sameCard = anchor && nextCards.find(c => c.dataset.pfCard === anchor.id);
+      if (sameCard) nextScroller.scrollTop += (sameCard.getBoundingClientRect().top - nextScroller.getBoundingClientRect().top) - (anchor.rect.top - viewport.top);
+    }
   };
   const H = () => 2400;
 
