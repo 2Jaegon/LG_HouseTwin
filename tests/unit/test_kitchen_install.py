@@ -1,0 +1,160 @@
+"""계획 단계의 누락/확인 불가, 공식 후드 규칙과 현장 답을 구분한다."""
+from copy import deepcopy
+
+import pytest
+
+from recommender import cooktop_install as ci
+
+
+def evaluate(*args, **kwargs):
+    from recommender import kitchen_install
+    return kitchen_install.review(*args, **kwargs)
+
+
+def appliance(category="cooktop", *, island=True, **over):
+    p = {"placement_id": "c1", "sku": "BEI3HRBLE", "category": category,
+         "center_xz": [2.0, 2.0], "size_m": [.575, .059, .515], "base_m": .9,
+         "island": island, "planning_role": category}
+    p.update(over)
+    return p
+
+
+def site_answer(state="ok", origin="measured"):
+    return {"state": state, "origin": origin}
+
+
+def site(**over):
+    s = {"hood_model": "TEST-HOOD", "hood_mount": "ceiling", "hood_height_mm": 700,
+         "hood_height_origin": "measured", "site_checks": {k: site_answer() for k in (
+             "hood_support", "beam_clearance", "exhaust_route", "exhaust_exit",
+             "hood_power", "cooktop_power", "compatibility", "sink_supply",
+             "sink_drain", "dishwasher_connections")}}
+    s.update(over)
+    return s
+
+
+def hood_rules(**over):
+    # 순수 계산 테스트용 규칙. 실제 제품 또는 카탈로그에 넣지 않는다.
+    r = {"model": "TEST-HOOD", "source": {"kind": "official_installation_manual",
+         "url": "https://manufacturer.example/test-manual", "title": "시험용 설치 설명서"},
+         "mounts": ["ceiling"], "compatible_cooktops": ["BEI3HRBLE"],
+         "height_above_cooktop": {"min": 650, "max": 750, "from": "glass"},
+         "size_mm": {"width": 900, "depth": 600, "height_min": 400, "height_max": 1200}}
+    r.update(over)
+    return r
+
+
+def by_code(result, code):
+    return next(x for x in result["checks"] if x["code"] == code)
+
+
+def test_missing_required_island_hood_is_unknown_not_impossible():
+    r = evaluate([appliance()], {})
+    assert r["status"] == "check" and not r["blocked_reasons"]
+    assert by_code(r, "hood_model")["status"] == "check"
+
+
+@pytest.mark.parametrize("key", ["hood_support", "beam_clearance", "exhaust_route", "exhaust_exit", "hood_power", "cooktop_power", "compatibility"])
+def test_known_impossible_required_hood_is_blocked_even_with_construction_intent(key):
+    s = site(construction_willing=True)
+    s["site_checks"][key] = site_answer("bad", "reported")
+    r = evaluate([appliance()], s)
+    assert r["status"] == "blocked" and r["blocked_reasons"]
+    assert by_code(r, key)["status"] == "blocked"
+    assert r["construction_review"]
+
+
+@pytest.mark.parametrize("origin", ["scan", "mock", None])
+def test_unconfirmed_ok_or_bad_is_not_installation_proof(origin):
+    for state in ("ok", "bad"):
+        s = site(); s["site_checks"]["hood_support"] = site_answer(state, origin)
+        r = evaluate([appliance()], s, hood_rules=hood_rules())
+        assert by_code(r, "hood_support")["status"] == "check"
+
+
+def test_reported_site_ok_does_not_supply_missing_official_model_rules():
+    s = site(); s["site_checks"] = {k: site_answer(origin="reported") for k in s["site_checks"]}
+    assert evaluate([appliance()], s)["status"] == "check"
+    assert by_code(evaluate([appliance()], s), "hood_model")["status"] == "check"
+
+
+@pytest.mark.parametrize("rules", [{"model": "TEST-HOOD"}, {"model": "TEST-HOOD", "source": {"url": "example"}}, {}, None])
+def test_arbitrary_truthy_rules_and_drawn_hood_never_prove_installation(rules):
+    r = evaluate([appliance(), appliance("hood", sku="decor:islandhood", placement_id="h1", confirmed=True)], site(), hood_rules=rules)
+    assert r["status"] == "check"
+    assert by_code(r, "hood_model")["status"] == "check"
+
+
+def test_official_rules_and_confirmed_conditions_can_pass_pure_hood_review():
+    r = evaluate([appliance()], site(), hood_rules=hood_rules(), ceiling={"height_m": 2.6, "origin": "measured"})
+    assert r["status"] == "pass"
+    assert all(x["status"] == "pass" for x in r["checks"])
+
+
+@pytest.mark.parametrize("gap", [620, 760])
+def test_actual_model_height_range_is_enforced(gap):
+    r = evaluate([appliance()], site(hood_height_mm=gap), hood_rules=hood_rules())
+    assert by_code(r, "hood_height")["status"] == "blocked"
+
+
+def test_scanned_height_within_range_and_unknown_ceiling_stay_check():
+    r = evaluate([appliance()], site(hood_height_origin="scan"), hood_rules=hood_rules())
+    assert by_code(r, "hood_height")["status"] == "check"
+    assert by_code(r, "ceiling_height")["status"] == "check"
+
+
+def test_official_mount_compatibility_and_ceiling_space_fail_independently():
+    r = evaluate([appliance()], site(hood_mount="wall"), hood_rules=hood_rules(), ceiling={"height_m": 1.8, "origin": "measured"})
+    assert by_code(r, "hood_mount")["status"] == "blocked"
+    assert by_code(r, "hood_space")["status"] == "blocked"
+    r = evaluate([appliance()], site(), hood_rules=hood_rules(compatible_cooktops=["OTHER"]))
+    assert by_code(r, "hood_compatibility")["status"] == "blocked"
+
+
+def test_sink_island_keeps_cooktop_on_wall_as_independent_alternative():
+    wall = appliance(island=False)
+    r = evaluate([wall, appliance("sink", sku="decor:sink", placement_id="s1")], {})
+    assert not any(x["code"] == "hood_model" for x in r["checks"])
+    assert by_code(r, "sink_supply")["status"] == "check"
+    assert by_code(r, "cooktop_power")["status"] == "check"
+
+
+def test_sink_dishwasher_conditions_follow_actual_roles_and_positions():
+    ps = [appliance("sink", sku="decor:sink", placement_id="s1"), appliance("dishwasher", sku="DW", placement_id="d1")]
+    s = site(); s["site_checks"]["sink_drain"] = site_answer("bad")
+    r = evaluate(ps, s)
+    assert r["status"] == "blocked"
+    assert {x["placement_id"] for x in r["checks"] if x["code"] in ("sink_supply", "sink_drain", "dishwasher_connections")} == {"s1", "d1"}
+
+
+def test_utility_candidate_is_construction_review_without_false_pass_or_hard_impossibility():
+    utilities = {"d1": {"complete": False, "work": ["move_plumbing"], "items": [{"code": "water_loc", "label": "급수", "status": "unmet", "why": "이설 후보", "pin_status": "candidate"}]}}
+    r = evaluate([appliance("dishwasher", placement_id="d1")], site(), utility_reviews=utilities)
+    assert r["status"] == "check" and r["construction_review"]
+
+
+def test_official_cooktop_fail_is_not_overturned_by_good_hood():
+    rows = {"c1": {"sections": [{"key": "cooktop", "items": [{"code": "cutout_w", "verdict": "fail", "reason": "공식 타공 폭보다 작음", "used_origin": "measured"}]}]}}
+    r = evaluate([appliance()], site(), cooktop_reviews=rows, hood_rules=hood_rules())
+    assert r["status"] == "blocked"
+    assert by_code(r, "cutout_w")["status"] == "blocked"
+
+
+def test_unknown_official_conditions_never_become_pass_and_input_is_not_mutated():
+    rows = {"c1": {"sections": [{"key": "cooktop", "items": [{"code": "corner_radius", "verdict": "check", "reason": "공식값 없음"}, {"code": "cutout_w", "verdict": "candidate", "used_origin": "mock"}]}]}}
+    ps, s = [appliance()], site(); before = deepcopy((ps, s, rows))
+    r = evaluate(ps, s, cooktop_reviews=rows, hood_rules=hood_rules())
+    assert by_code(r, "corner_radius")["status"] == "check"
+    assert by_code(r, "cutout_w")["status"] == "check"
+    assert (ps, s, rows) == before
+
+
+def test_empty_target_does_not_assess_unrelated_kitchen_equipment():
+    assert evaluate([], site())["status"] == "pass"
+
+
+def test_legacy_review_does_not_accept_arbitrary_hood_rules_as_official_model():
+    h = {"confirmed": True, "base_m": 1.6, "size_m": [.9, .6, .6], "cover": "full"}
+    r = ci.review("BEI3HRBLE", None, {"hood_plan": "new"}, {}, h, {"model": "made-up"})
+    row = next(x for s in r["sections"] for x in s["items"] if x["code"] == "hood_model")
+    assert row["verdict"] == "check"
