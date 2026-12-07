@@ -1,8 +1,8 @@
 # 공기청정기 다음 작업
 
-- **상태 (2026-12-07):** targets.json 작성 완료. 자료 저장 승인 대기. 공용 파이프라인 `tools/modeling/air-purifier/`(아직 없음, 그룹 1 에서 정수기 것을 복사해 만듦).
-- **막힌 것:** 자료 저장 승인(아래 '저장 승인 요청').
-- **다음 그룹:** 1 PLUS-2T
+- **상태 (2026-12-07):** 그룹 1 PLUS-2T v01 완료(GLB 1개·SKU 3개, 치수 편차 0, 외관 90, 브라우저 로더 검사 통과). 공용 파이프라인 `tools/modeling/air-purifier/` 있음.
+- **막힌 것:** 없음.
+- **다음 그룹:** 2 PLUS-1T
 
 ## 이번 대상 20개 (사용자 확정 2026-12-07, 커밋 da0188b4)
 선정 규칙·대안·경계·구매/구독 구분은 `candidates.md`. 요약: 구매 목록 판매 중 SKU 중 형상 그룹 13개마다 판매량순 1위 + 남는 7개는 판매량순 상위(무빙휠·선반 Kit 번들 제외). 색상·월핏 벽걸이형 옵션 SKU 는 범위 밖.
@@ -10,7 +10,7 @@
 ## 그룹 표 (한 줄에 한 그룹)
 | 순서 | family_id | 후보 G | SKU(수) | 설치 | 사양표 W×H×D mm | 상태 | GLB 예상 |
 |---|---|---|---|---|---|---|---|
-| 1 | PLUS-2T | G1 | AS305DWWL·AS305DWWA·AS235DWSA (3) | 바닥 | 376 x 1,073 x 376 | 대기 | 1개 + variant 3 |
+| 1 | PLUS-2T | G1 | AS305DWWL·AS305DWWA·AS235DWSA (3) | 바닥 | 376 x 1,073 x 376 | **v01 완료** | 1개 + variant 3 (외관 90) |
 | 2 | PLUS-1T | G2 | AS195DWWA (1) | 바닥 | 343 x 587 x 343 | 대기 | 1개 |
 | 3 | OBJET-M-2T | G3 | AS356NSMA·AS356NSLL (2) | 바닥 | 377 x 1,100 x 377 | 대기 | 1~2개 (M7/M5 사진 대조) |
 | 4 | OBJET-M5-1T | G4 | AS206NSHA (1) | 바닥 | 347 x 612 x 347 | 대기 | 1개 |
@@ -19,8 +19,8 @@
 | 7 | AERO-BOOSTER | G12 | AS155GWDL (1) | 바닥 | 240 x 997 x 240 | 대기 | 1개 |
 | 8 | AERO-MINI | G13 | AS076MWHC (1) | 바닥 | 250 x 360 x 250 | 대기 | 1개 |
 | 9 | AERO-TOWER | G8 | FS065PSKA (1) | 바닥 | 265 x 1,120 x 265 | 대기 | 1개 (온풍 겸용) |
-| 10 | WALLFIT-S | G6 | AS186LSAA·AS185LGAA (2) | 스탠드(벽걸이 옵션) | 560 x 540 x 180 | 대기 | 1개 (스탠드 다리 근거로 판단, 새 설치 방식 → 브라우저 검수) |
-| 11 | WALLFIT-L | G7 | AS356LSAA (1) | 스탠드(벽걸이 옵션) | 1,011 x 540 x 180 | 대기 | 1개 |
+| 10 | WALLFIT-S | G6 | AS186LSAA·AS185LGAA (2) | 스탠드(벽걸이 옵션) | 560 x 540 x 180 (다리 포함 624) | 대기 | **2개** (타공 AS186LSAA / 슬랫 AS185LGAA, 사진 대조), 새 설치 방식 → 브라우저 검수 |
+| 11 | WALLFIT-L | G7 | AS356LSAA (1) | 스탠드(벽걸이 옵션) | 1,011 x 540 x 180 (다리 포함 624) | 대기 | 1개 (설명서 폭 1010, 사양표·갤러리 1,011 → 1011) |
 | 12 | AERO-FURNITURE | G9 | AS065PWHA (1) | 바닥 | 410 x 561 x 410 | 대기 | 1개 (테이블 겸용) |
 | 13 | AERO-CATTOWER | G10 | AS065CWHA (1) | 바닥 | 710 x 800 x 422 | 대기 | 1개 (캣타워 겸용) |
 
@@ -35,18 +35,37 @@ python -X utf8 -c "import json;t=json.load(open('docs/modeling/air-purifier/targ
 ## 웹 카탈로그 현황 (origin/jiye c37982ea, index.json 은 de54ff7b 와 같음, 읽기만)
 - 공기청정기 키 29개, 모두 `layout: "handoff"`. 추천안 20개 중 16개 키가 있음(그룹 7 AS356LSAA, 9 FS065PSKA, 12 AS065PWHA, 13 AS065CWHA 는 새 키).
 - 같은 파일을 대상 밖 키도 쓰는 경우: `AS356NSMA-reuse-r1-ef1795.glb`(+AS356NGMA), `AS185-195-b30-3c55af.glb`(+AS185DWWD), `AS235-285-b31-399545.glb`(+AS285DWWA·C·D), `AS356-LL-b32-*`(AS356NSHH 는 다른 파일). 교체 시 대상 밖 키는 지우지 않는다(keep_existing). 상세는 targets.json `web_existing.keys.<SKU>.file_used_by`.
-- 월핏 기존 GLB 높이 624 vs 사양표 540.
+- 월핏 기존 GLB 높이 624 = 몸체 540(설명서 규격 그림, 다리 없음) + 하단 스탠드 84(공식 갤러리 치수 그림 m02). 설명서 p8 '스탠드 제품은 반드시 하단 스탠드를 조립' → GLB 는 다리 포함 624.
+- 교체할 때 기존 파일을 다른 키가 같이 쓰는지는 각 그룹 `WEB-DEVELOPER-KO.md` 1번·`housetwin-index-entry.json` 의 `existing_file_shared_with_other_keys`.
 
-## 저장 승인 요청 (2026-12-07, 승인 전 저장하지 않음)
-저장 위치 `_local/lge/air-purifier/` (Git 제외), 목록·sha256 `_local/lge/air-purifier/downloads.json`.
+## 공식 설치 기준 (설치 QA 에 쓰는 값, targets.json `install_guide`)
+- **바닥형(원통·에어로 계열, 그룹 1~9·12·13):** 설명서 '벽면에서 1 m 이상 간격'. 미만은 '확인 필요'(설명서가 금지가 아니라 청정 능력 저하를 말함). 위 공간 < 높이 = 부적합, < 클린부스터 작동 높이 = 확인 필요.
+- **스탠드형(월핏, 그룹 10·11):** 설명서 '좌, 우로 1 m 이상'(p18), '바닥이 단단하고 수평, 턱 없는 곳, 반드시 하단 스탠드 조립'(p8). 바닥 위가 아니면 부적합, 좌우 < 1000 = 확인 필요. 시험 조건 '스탠드형 벽에서 0.1 m'(p19)은 참고값.
 
-| 묶음 | 종류 | 출처 | 개수 | 대략 크기 | 용도 |
-|---|---|---|---|---|---|
-| A | 제품 사용 설명서 OWM PDF | gscs-b2c.lge.com (설명서 조회 API 가 준 링크) | 14개 (20 SKU, 같은 파일 공유 포함) | 약 46 MB | 제품 규격·각 부 명칭·설치 여백·월핏 스탠드/벽 거치 치수 |
-| B | 갤러리 큰 사진(제품 사진 large-m / f0N) | www.lge.co.kr/kr/images/air-purifier/… | 138장 | 약 11.8 MB | 앞·옆·뒤 외형 대조, 사진 구도 렌더 비교 |
-| C | 갤러리 인테리어(생활 장면) 사진 | 같은 곳 | 20장 | 약 2.1 MB | 실내 배치 크기감(월핏 벽/스탠드) 참고, 선택 |
+## 내려받은 자료 (사용자 승인 2026-12-07: A 설명서 OWM 14 + B 제품 사진 138 + C 생활 장면 20 = 172개)
+- 위치: `_local/lge/air-purifier/{manuals/<SKU>/<SKU>_OWM_<날짜>.pdf, gallery/<SKU>_large-mNN.jpg 또는 <SKU>_<원래 이름>.jpg}`, 목록·sha256 `downloads.json`. 사진 바이트는 WebP(확장자만 jpg), 대부분 1500 px 정사각형.
+- 같은 파일을 여러 SKU 가 쓰면 처음 SKU 이름으로 한 번만 저장(예: AS305DWWA m01 = `AS305DWWL_large-m01.jpg`). 각 SKU 사진의 실제 경로는 targets.json `gallery.items[].local`.
+- 설명서 제품 규격(높이·작동 높이) 쪽수: targets 각 그룹 basis 와 아래 그룹별 메모. 원형 모델은 모두 '벽면에서 1 m 이상'.
 
-받지 않는 것: 바로보기용 OLM ZIP(웹 설명서 html 로 대신 읽음).
+## 새 그룹 만드는 법 (그룹 1 에서 확정)
+1. 생성 스크립트 `tools/modeling/air-purifier/families/<fam_snake>.py` 를 쓴다(그룹 1 `plus_2t.py` 형식). `gen_common` 의 `rev(이름, [(r, y, 둥글기)...])`, `tg(FAM)`, `sku_rows`, `weights`, `RUBRIC`, `RENDER`, `TEST_BASE`, `PACKAGE`, `write(FAM, spec, cfg)` 를 쓴다. 실행하면 `models/lg/air-purifier/<FAM>/metadata/{geometry-spec,build-config}.json` 이 생긴다.
+2. 좌표 = 최종 GLB mm (x 오른쪽, y 위·바닥 0, z 앞+), 원점 = bbox 바닥 가운데. 부품 type: **rev**(세로축 회전체: pts [r, y] 닫힌 단면 + 선택 c [x, z] 축 위치) + 정수기 것(box·plan·side·front·cyl). 원통 몸체는 rev 로, 각 단은 위가 좁은 원뿔대일 수 있음(그룹 1: 사진 줄별 폭으로 확인).
+3. 원통 출력은 `"mesh_surface_deviation_mm": 0.02` 를 넣는다(Fusion OBJ 내보내기 'High' 는 원 근사로 깊이가 약 0.08 mm 줄어 치수 QA(±0.06)에 걸림. 0.02 = 원 둘레 약 216 칸, GLB 약 1 MB). 값은 OBJ 단위(mm)로 들어감(실측).
+4. 재질: 흰 몸체 역할 `body`, 흡입 구멍 몸체 `body_grille`(`tex: "grille"` = 회색조 구멍 텍스처 × 몸체 색, 사진 흰 부분 밝기 228 ↔ rgb 224 근처). UV 는 `materials.uv.<부품>` {map cyl, tile_mm [가로, 단 높이], r(평균 반지름), y0}. 공통 재질 이름 `ap_black`·`ap_base`·`ap_grille_top`·`ap_display`, 인쇄 데칼 `ap_print_<kind>`.
+5. 데칼: `facing: "cyl"`(r = 그 높이의 몸체 반지름 + 0.15) 로 원통 면에 감긴 로고, 윗면 표시부는 `+y`. 데칼 kind 원소: holes(pitch·size·stagger), stripes, ellipse, digits, text, lg.
+6. 사진 맞추기: `photos.el_range`·`az_range` 로 정면 고도를 묶는다(그룹 1 정면 [6, 12]). 정면 XOR 은 흰 몸체 흡입 구멍 점이 사진 마스크에 구멍으로 남아 5~7 % 가 나옴(윤곽 오차는 중앙값 2 px 대) — 비교 그림에서 파란 점만이면 윤곽은 맞은 것.
+7. `python -X utf8 tools/modeling/air-purifier/run_family.py <FAM>` (decal, fusion, reopen, blender, inspect, fit, render, compare, qa, package). 단계만 골라 돌릴 수 있음(쉼표). contact sheet `_local/work/<FAM>/contact-sheet.jpg` 한 장만 본다. package 전에 `qa/web-check.json` 이 있어야 한다.
+8. `qa/web-check.json`: 브라우저 검사 그룹(바닥형 1 PLUS-2T 완료, 스탠드형 10 WALLFIT-S)은 `.claude/launch.json` 의 `ap-webcheck`(127.0.0.1:8772, `_local/webcheck/ap/`)에 GLB·임시 index.json 을 넣고 check.html 의 `window.RESULT` 를 옮겨 적는다. 나머지는 `python -X utf8 tools/modeling/air-purifier/web_check_glb.py <FAM> PLUS-2T`(스탠드형은 기준 WALLFIT-S) 로 GLB 검사 요약.
+9. 기존 웹 키 교체 정보는 targets.json `web_existing.keys` 에서 package 가 자동으로 넣는다. 대상 밖 키가 같은 파일을 쓰면 build-config `index_entry.keep_existing` 에 적는다.
+
+## 토큰 절약 방식 (정수기와 같음)
+1. 이 파일, `progress.json`, `targets.json` 의 자기 그룹만 읽고 시작한다. 앞 그룹 세부는 다시 열지 않는다.
+2. Fusion 이 한 대라 모델링은 동시에 한 세션만.
+3. 이후 그룹은 생성 스크립트만 새로 쓴다. 공용 스크립트를 고치면 앞 그룹 하나를 다시 돌려 결과가 같음을 확인한다.
+4. 설명서는 필요한 쪽만, 이미지는 contact sheet 한 장만 본다.
+
+## 그룹별 메모 (끝난 그룹 한 줄)
+- 1 PLUS-2T: 정면 m02(부스터 닫힘)·위 m06 으로 맞춤(다른 사진은 부스터가 올라온 자세). 각 단 위가 좁은 원뿔대(아래 단 188→178, 위 단 174→164, 부스터 161). GLB 1.07 MB.
 
 ## 정해진 방식
 - 브랜치 `taeboshim`. 그룹마다 로컬 커밋, push·병합·배포 금지. 다른 브랜치는 읽기만, 냉장고·다른 팀원 파일은 고치지 않는다.

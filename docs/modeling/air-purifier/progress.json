@@ -25,22 +25,53 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "PLUS-2T",
-  "done_groups": []
+  "next": "PLUS-1T",
+  "done_groups": [
+   "PLUS-2T"
+  ]
  },
  "downloads": {
-  "status": "승인 대기",
+  "status": "승인·저장 완료 (2026-12-07, A 설명서 14 + B 제품 사진 138 + C 생활 장면 20 = 172개, 59.8 MB)",
   "dir": "_local/lge/air-purifier/",
   "list": "_local/lge/air-purifier/downloads.json"
  },
  "pipeline": {
-  "status": "없음 (그룹 1 에서 tools/modeling/water-purifier/ 를 복사해 만듦)",
+  "status": "있음 (그룹 1 PLUS-2T 에서 정수기 것을 복사해 만듦)",
   "dir": "tools/modeling/air-purifier/"
  },
  "canonical_layout": "models/lg/air-purifier/<family_id>/{source,web,metadata,references,qa,integration}",
  "local_only": "_local/ (내려받은 LG 원문·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
- "blockers": [
-  "자료 저장 승인 대기(NEXT.md '저장 승인 요청')"
- ],
- "groups_done": {}
+ "blockers": [],
+ "groups_done": {
+  "PLUS-2T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "PLUS-2T-floor.glb": {
+     "size_mm": [
+      376.0,
+      1073.0,
+      376.0
+     ],
+     "skus": [
+      "AS305DWWL",
+      "AS305DWWA",
+      "AS235DWSA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS305DWWL": 90,
+    "AS305DWWA": 90,
+    "AS235DWSA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "브라우저 로더 검사 통과(바닥형 첫 그룹, 편집기 배치 미실시)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-2T-source-v01.zip"
+   ]
+  }
+ }
 }

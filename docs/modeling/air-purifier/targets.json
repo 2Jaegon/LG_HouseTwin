@@ -18,8 +18,26 @@
   "local_only": "내려받는 원문은 모두 _local/lge/air-purifier/ (Git 제외)"
  },
  "install_guide": {
-  "status": "설명서 저장 승인 후 각 OWM 의 설치 여백·벽 거치(월핏) 항목에서 채움",
-  "values": null
+  "status": "설명서(OWM) 설치 장소 항목에서 채움 (2026-12-07)",
+  "values": {
+   "floor": {
+    "wall_min_mm": 1000,
+    "text": "벽면에서 1 m 이상 간격을 유지하여 설치(공기 흡입 공간이 부족하면 청정 능력이 떨어질 수 있음)",
+    "applies_to": "원통형·에어로 계열 전 그룹(1~9, 12, 13)",
+    "source": "각 SKU OWM '설치 장소' (예: AS305DWWL OWM p16, AS356NSMA OWM p19)",
+    "install_test": "벽까지 1000 mm 이상 = 적합, 미만 = 확인 필요(설명서가 금지가 아니라 성능 저하를 말함). 천장·선반 아래는 높이 미만 = 부적합, 클린부스터 작동 높이 미만 = 확인 필요"
+   },
+   "stand": {
+    "side_min_mm": 1000,
+    "text": "좌, 우로 1 m 이상 간격(스탠드형·벽걸이형 공통)",
+    "floor_text": "스탠드 제품은 바닥이 단단하고 수평인 장소, 턱이 없는 공간에 설치하고 반드시 하단 스탠드를 조립",
+    "back_wall_test_mm": 100,
+    "back_wall_test_text": "성능 시험 조건: 스탠드형 벽에서 0.1 m (벽걸이형은 바닥에서 1.5 m) — 설치 규정이 아니라 참고값",
+    "applies_to": "월핏 그룹(10, 11)",
+    "source": "AS186LSAA·AS185LGAA·AS356LSAA OWM p8, p18, p19",
+    "install_test": "바닥 위 = 필수(아니면 부적합), 좌우 1000 mm 이상 = 적합, 미만 = 확인 필요"
+   }
+  }
  },
  "web_existing": {
   "ref": "origin/jiye c37982ea (index.json 은 de54ff7b 와 같음)",
@@ -164,11 +182,11 @@
   "note": "추천안 20개 중 16개 키가 있음. 파일을 대상 밖 키도 같이 쓰는 경우(AS356NGMA·AS185DWWD·AS285DWW*·AS356NSHH 등)는 file_used_by 에 있음 — 교체할 때 그 키는 지우지 않는다(keep_existing)"
  },
  "downloads": {
-  "status": "승인 대기",
-  "plan": "NEXT.md '저장 승인 요청' 표"
+  "status": "승인·저장 완료 (2026-12-07, A 설명서 14 + B 제품 사진 138 + C 생활 장면 20 = 172개, 59.8 MB)",
+  "list": "_local/lge/air-purifier/downloads.json",
+  "note": "사진 바이트는 모두 WebP(확장자는 원래 이름 그대로 jpg/png)"
  },
  "open_questions": [
-  "월핏: 사양표 높이 540 이 스탠드 다리 포함인지(웹 기존 624) — 설명서·규격 그림으로 판단",
   "색상(네이처 그린)·월핏 벽걸이형 옵션 SKU 를 같은 GLB variant 로 등록할지(이번 범위 밖, 사용자 결정)",
   "무빙휠 세트 번들 처리(범위 밖, 휠 형상 근거 없음)"
  ],
@@ -177,7 +195,7 @@
    "order": 1,
    "family_id": "PLUS-2T",
    "candidate_group": "G1",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "원통 2단 타워(AI 360˚ 플러스): 위·아래 두 원통 흡입부(360˚ 그릴) + 윗면 토출(클린부스터) + 조작부",
    "size_wxhxd_mm": "376 x 1073 x 376",
@@ -284,43 +302,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/25_AS305DWWA_gallery_interior_mo.jpg",
         "bytes": 82888,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_25_AS305DWWA_gallery_interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m01.jpg",
         "bytes": 120882,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m02.jpg",
         "bytes": 112670,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m03.jpg",
         "bytes": 124296,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m04.jpg",
         "bytes": 120244,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m06.jpg",
         "bytes": 116256,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m05.jpg",
         "bytes": 121592,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m05.jpg"
        }
       ]
      },
@@ -337,7 +355,10 @@
      "notes": [
       "갤러리 사진 일부/전부가 다른 모델 폴더(md10526828, md10526830)에 있음. 제품 페이지가 그렇게 연결함"
      ],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS305DWWL/AS305DWWL_OWM_20250207.pdf",
+      "gallery_count": 7
+     }
     },
     {
      "sku": "AS305DWWA",
@@ -416,43 +437,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/25_AS305DWWA_gallery_interior_mo.jpg",
         "bytes": 82888,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_25_AS305DWWA_gallery_interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m01.jpg",
         "bytes": 120882,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m02.jpg",
         "bytes": 112670,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m03.jpg",
         "bytes": 124296,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m04.jpg",
         "bytes": 120244,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m05.jpg",
         "bytes": 121592,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m06.jpg",
         "bytes": 116256,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m06.jpg"
        }
       ]
      },
@@ -467,7 +488,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS305DWWL/AS305DWWL_OWM_20250207.pdf",
+      "gallery_count": 7
+     }
     },
     {
      "sku": "AS235DWSA",
@@ -544,43 +568,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/25_AS235DWSA_gallery_interior_mo.jpg",
         "bytes": 82716,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_25_AS235DWSA_gallery_interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m01.jpg",
         "bytes": 120636,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m02.jpg",
         "bytes": 112710,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m03.jpg",
         "bytes": 124108,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m04.jpg",
         "bytes": 120112,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m05.jpg",
         "bytes": 121592,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m06.jpg",
         "bytes": 116526,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m06.jpg"
        }
       ]
      },
@@ -599,7 +623,10 @@
      ],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS235DWSA/AS235DWSA_OWM_20241202.pdf",
+      "gallery_count": 7
+     }
     }
    ]
   },
@@ -705,43 +732,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/25_AS195DWWA_gallery_interior_mo.jpg",
         "bytes": 67974,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_25_AS195DWWA_gallery_interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m01.jpg",
         "bytes": 102496,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m02.jpg",
         "bytes": 87694,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m03.jpg",
         "bytes": 105010,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m04.jpg",
         "bytes": 105226,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m05.jpg",
         "bytes": 102742,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m06.jpg",
         "bytes": 112554,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m06.jpg"
        }
       ]
      },
@@ -758,7 +785,10 @@
      ],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS195DWWA/AS195DWWA_OWM_20250207.pdf",
+      "gallery_count": 7
+     }
     }
    ]
   },
@@ -864,43 +894,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/AS356NSMA_gallery_mo.jpg",
         "bytes": 120358,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_AS356NSMA_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m01.jpg",
         "bytes": 27362,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m03.jpg",
         "bytes": 27990,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m04.jpg",
         "bytes": 28282,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m05.jpg",
         "bytes": 25184,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m06.jpg",
         "bytes": 52480,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m02.jpg",
         "bytes": 21698,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m02.jpg"
        }
       ]
      },
@@ -930,7 +960,10 @@
       }
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356NSMA/AS356NSMA_OWM_20260107.pdf",
+      "gallery_count": 7
+     }
     },
     {
      "sku": "AS356NSLL",
@@ -1009,49 +1042,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/AS356NSLL_gallery_mo.jpg",
         "bytes": 117260,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_AS356NSLL_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m01.jpg",
         "bytes": 27200,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m02.jpg",
         "bytes": 29254,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m03.jpg",
         "bytes": 21618,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m05.jpg",
         "bytes": 28074,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m06.jpg",
         "bytes": 25058,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m07.jpg",
         "bytes": 47470,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m04.jpg",
         "bytes": 27836,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m04.jpg"
        }
       ]
      },
@@ -1066,7 +1099,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356NSMA/AS356NSMA_OWM_20260107.pdf",
+      "gallery_count": 8
+     }
     }
    ]
   },
@@ -1166,43 +1202,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/AS206NSHA_gallery_mo.jpg",
         "bytes": 115562,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_AS206NSHA_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m01.jpg",
         "bytes": 40052,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m03.jpg",
         "bytes": 40700,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m04.jpg",
         "bytes": 40416,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m05.jpg",
         "bytes": 37156,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m06.jpg",
         "bytes": 53324,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m02.jpg",
         "bytes": 29410,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m02.jpg"
        }
       ]
      },
@@ -1230,7 +1266,10 @@
       }
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356NSMA/AS356NSMA_OWM_20260107.pdf",
+      "gallery_count": 7
+     }
     }
    ]
   },
@@ -1332,49 +1371,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/as156hwwc_gallery_mo.jpg",
         "bytes": 109008,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_as156hwwc_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m01.jpg",
         "bytes": 118216,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m03.jpg",
         "bytes": 112616,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m04.jpg",
         "bytes": 113320,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m05.jpg",
         "bytes": 114450,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m06.jpg",
         "bytes": 73488,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m07.jpg",
         "bytes": 49058,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m02.jpg",
         "bytes": 96496,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m02.jpg"
        }
       ]
      },
@@ -1391,7 +1430,10 @@
      ],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
     },
     {
      "sku": "AS186HWWL",
@@ -1464,49 +1506,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/as186hwwl_gallery_mo.jpg",
         "bytes": 109320,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_as186hwwl_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m01.jpg",
         "bytes": 118804,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m02.jpg",
         "bytes": 97150,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m03.jpg",
         "bytes": 109072,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m04.jpg",
         "bytes": 108406,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m05.jpg",
         "bytes": 109840,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m07.jpg",
         "bytes": 50636,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m06.jpg",
         "bytes": 80196,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m06.jpg"
        }
       ]
      },
@@ -1521,7 +1563,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
     },
     {
      "sku": "AS186HWWA",
@@ -1594,49 +1639,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/as186hwwa_gallery_mo.jpg",
         "bytes": 109008,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_as186hwwa_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m01.jpg",
         "bytes": 118216,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m03.jpg",
         "bytes": 112616,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m04.jpg",
         "bytes": 113320,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m05.jpg",
         "bytes": 114450,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m06.jpg",
         "bytes": 73488,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m07.jpg",
         "bytes": 49058,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m02.jpg",
         "bytes": 96496,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m02.jpg"
        }
       ]
      },
@@ -1651,7 +1696,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
     },
     {
      "sku": "AS156HWWL",
@@ -1724,49 +1772,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m01.jpg",
         "bytes": 118804,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m02.jpg",
         "bytes": 97150,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m03.jpg",
         "bytes": 109072,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m04.jpg",
         "bytes": 108406,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m05.jpg",
         "bytes": 109840,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m06.jpg",
         "bytes": 80196,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/as156hwwl_gallery_mo.jpg",
         "bytes": 109320,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_as156hwwl_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m07.jpg",
         "bytes": 50636,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m07.jpg"
        }
       ]
      },
@@ -1783,7 +1831,10 @@
      ],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
     }
    ]
   },
@@ -1879,43 +1930,43 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/AS105GWJC_gallery_m.png",
         "bytes": 138198,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_AS105GWJC_gallery_m.png"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m02.jpg",
         "bytes": 106064,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m03.jpg",
         "bytes": 102128,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m04.jpg",
         "bytes": 101000,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m05.jpg",
         "bytes": 61930,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m06.jpg",
         "bytes": 36016,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m01.jpg",
         "bytes": 119760,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m01.jpg"
        }
       ]
      },
@@ -1930,7 +1981,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS105GWJC/AS105GWJC_OWM_20251204.pdf",
+      "gallery_count": 7
+     }
     }
    ]
   },
@@ -2030,37 +2084,37 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/Interior_gallery_1000x1021_m.jpg",
         "bytes": 59116,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_Interior_gallery_1000x1021_m.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m01.jpg",
         "bytes": 24826,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m02.jpg",
         "bytes": 26576,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m03.jpg",
         "bytes": 27902,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m04.jpg",
         "bytes": 26994,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m05.jpg",
         "bytes": 47134,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m05.jpg"
        }
       ]
      },
@@ -2075,7 +2129,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS155GWDL/AS155GWDL_OWM_20250319.pdf",
+      "gallery_count": 6
+     }
     }
    ]
   },
@@ -2171,55 +2228,55 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/26_AeroMini_gallery_mo.jpg",
         "bytes": 69004,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_26_AeroMini_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m01.jpg",
         "bytes": 43834,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m02.jpg",
         "bytes": 43182,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m03.jpg",
         "bytes": 28792,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m04.jpg",
         "bytes": 39006,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m05.jpg",
         "bytes": 43888,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m06.jpg",
         "bytes": 44666,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m07.jpg",
         "bytes": 34552,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m08.jpg",
         "bytes": 26676,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m08.jpg"
        }
       ]
      },
@@ -2234,7 +2291,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS076MWHC/AS076MWHC_OWM_20260709.pdf",
+      "gallery_count": 9
+     }
     }
    ]
   },
@@ -2339,49 +2399,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/fs065psjc_gallery_interior_mo.jpg",
         "bytes": 132346,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_fs065psjc_gallery_interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m02.jpg",
         "bytes": 31382,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m03.jpg",
         "bytes": 33008,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m04.jpg",
         "bytes": 33000,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m05.jpg",
         "bytes": 56342,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m06.jpg",
         "bytes": 32038,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m07.jpg",
         "bytes": 73876,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m01.jpg",
         "bytes": 32398,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m01.jpg"
        }
       ]
      },
@@ -2392,7 +2452,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/FS065PSKA/FS065PSKA_OWM_20250110.pdf",
+      "gallery_count": 8
+     }
     }
    ]
   },
@@ -2416,7 +2479,7 @@
     "새 설치 방식(스탠드/벽걸이) 첫 그룹: 브라우저 웹 검수 시도",
     "설명서 스탠드·벽 거치 치수, 사양표 540 이 다리 포함인지"
    ],
-   "glb_plan": "스탠드형 GLB(다리 포함 여부는 근거로) — 벽걸이형 옵션 SKU 는 이번 범위 밖",
+   "glb_plan": "스탠드형 GLB 2개(타공 AS186LSAA / 슬랫 AS185LGAA), 둘 다 하단 스탠드 포함 높이 624 — 벽걸이형 옵션 SKU 는 이번 범위 밖",
    "all_skus_same_shape": [
     "AS186LSAA",
     "AS185LGAA",
@@ -2500,55 +2563,55 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f01_2g.jpg",
         "bytes": 144416,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f01_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f02_2g.jpg",
         "bytes": 317776,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f02_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f03_2g.jpg",
         "bytes": 246410,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f03_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f04_2g.jpg",
         "bytes": 248034,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f04_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f05_2g.jpg",
         "bytes": 7678,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f05_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f07_2g.jpg",
         "bytes": 74338,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f07_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f08_2g.jpg",
         "bytes": 15390,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f08_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/WallFit_interior_mo.jpg",
         "bytes": 141738,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_WallFit_interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f06_2g.jpg",
         "bytes": 11564,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f06_2g.jpg"
        }
       ]
      },
@@ -2574,7 +2637,10 @@
      "notes": [
       "갤러리 사진 일부/전부가 다른 모델 폴더(md10698828)에 있음. 제품 페이지가 그렇게 연결함"
      ],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS186LSAA/AS186LSAA_OWM_20260307.pdf",
+      "gallery_count": 9
+     }
     },
     {
      "sku": "AS185LGAA",
@@ -2652,61 +2718,61 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/AS185LGAA_gallery_mo.jpg",
         "bytes": 75494,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_AS185LGAA_gallery_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m01.jpg",
         "bytes": 32254,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m02.jpg",
         "bytes": 51100,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m03.jpg",
         "bytes": 47736,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m04.jpg",
         "bytes": 46600,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m05.jpg",
         "bytes": 44044,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m07.jpg",
         "bytes": 14082,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m08.jpg",
         "bytes": 73512,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m08.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m09.jpg",
         "bytes": 14172,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m09.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m06.jpg",
         "bytes": 9992,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m06.jpg"
        }
       ]
      },
@@ -2730,9 +2796,29 @@
       }
      ],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS185LGAA/AS185LGAA_OWM_20251023.pdf",
+      "gallery_count": 10
+     }
     }
-   ]
+   ],
+   "photo_check": {
+    "date": "2026-12-07",
+    "result": "외형 2가지 → GLB 2개",
+    "detail": [
+     "AS186LSAA: 앞 패널 타공(점) 무늬 — 제품 페이지 갤러리 사진",
+     "AS185LGAA: 앞 패널 가로 슬랫(띠) 무늬 — 제품 페이지 갤러리 사진",
+     "몸체 크기 560 x 540 x 180 은 두 SKU 같음(사양표)"
+    ]
+   },
+   "height_decision": {
+    "glb_h_mm": 624,
+    "basis": [
+     "설명서 규격 그림 560 x 180 x 540 은 다리 없는 몸체",
+     "공식 갤러리 치수 그림(m02)에 하단 스탠드 84 → 합계 624",
+     "설명서 p8 '스탠드 제품은 반드시 하단 스탠드를 조립' → 스탠드형은 다리 포함이 설치 상태"
+    ]
+   }
   },
   {
    "order": 11,
@@ -2833,61 +2919,61 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_Interior_mo.jpg",
         "bytes": 128362,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_Interior_mo.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f01_2g.jpg",
         "bytes": 563760,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f01_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_spec.jpg",
         "bytes": 118256,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_spec.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f02_2g.jpg",
         "bytes": 569910,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f02_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f03_2g.jpg",
         "bytes": 463038,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f03_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f04_2g.jpg",
         "bytes": 471940,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f04_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f05_2g.jpg",
         "bytes": 21474,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f05_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f06_2g.jpg",
         "bytes": 23918,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f06_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f08_2g.jpg",
         "bytes": 23962,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f08_2g.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f07_2g.jpg",
         "bytes": 354312,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f07_2g.jpg"
        }
       ]
      },
@@ -2898,7 +2984,10 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356LSAA/AS356LSAA_OWM_20260508.pdf",
+      "gallery_count": 10
+     }
     }
    ]
   },
@@ -3003,61 +3092,61 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570829/gallery/interior_thumnail_f0_2g_m.jpg",
         "bytes": 130606,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_interior_thumnail_f0_2g_m.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m01.jpg",
         "bytes": 39614,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m02.jpg",
         "bytes": 38150,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m09.jpg",
         "bytes": 24738,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m09.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m05.jpg",
         "bytes": 21076,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m06.jpg",
         "bytes": 17406,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m06.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m03.jpg",
         "bytes": 42268,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m04.jpg",
         "bytes": 41804,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m08.jpg",
         "bytes": 33122,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m08.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m07.jpg",
         "bytes": 26544,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m07.jpg"
        }
       ]
      },
@@ -3070,7 +3159,10 @@
      "notes": [
       "갤러리 사진 일부/전부가 다른 모델 폴더(md10326860, md10570829)에 있음. 제품 페이지가 그렇게 연결함"
      ],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS065PWHA/AS065PWHA_OWM_20250307.pdf",
+      "gallery_count": 10
+     }
     }
    ]
   },
@@ -3171,49 +3263,49 @@
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m01.jpg",
         "bytes": 49744,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m01.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m02.jpg",
         "bytes": 50956,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m02.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m03.jpg",
         "bytes": 51286,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m03.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m04.jpg",
         "bytes": 45992,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m04.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m05.jpg",
         "bytes": 33286,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m05.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m07.jpg",
         "bytes": 45944,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m07.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/_gallery_interior_m.jpg",
         "bytes": 105750,
         "interior": true,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA__gallery_interior_m.jpg"
        },
        {
         "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m08.jpg",
         "bytes": 8748,
         "interior": false,
-        "local": null
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m08.jpg"
        }
       ]
      },
@@ -3224,9 +3316,15 @@
      "existing_web_file_shared_with": [],
      "option_siblings": [],
      "notes": [],
-     "local_files": null
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS065CWHA/AS065CWHA_OWM_20250312.pdf",
+      "gallery_count": 8
+     }
     }
    ]
   }
+ ],
+ "resolved_questions": [
+  "월핏 높이: 사양표 540 = 다리 없는 몸체, 스탠드 포함 624(갤러리 치수 그림 84) → GLB 624 (2026-12-07)"
  ]
 }

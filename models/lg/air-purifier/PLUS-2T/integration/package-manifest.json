@@ -1,0 +1,205 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "PLUS-2T",
+ "sku_count": 3,
+ "glb_count": 1,
+ "skus": [
+  "AS305DWWL.AKOR",
+  "AS305DWWA.AKOR",
+  "AS235DWSA.AKOR"
+ ],
+ "outputs": {
+  "PLUS-2T-floor": [
+   "AS305DWWL.AKOR",
+   "AS305DWWA.AKOR",
+   "AS235DWSA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS305DWWL": 90,
+   "AS305DWWA": 90,
+   "AS235DWSA": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "통과(로더 검사, 바닥형 첫 그룹) — 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기에서 바닥 배치·새로고침 유지",
+  "앱 surface.js·조명에서 흰 몸체 밝기(Blender 렌더로만 사진과 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/PLUS-2T-floor.glb",
+   "bytes": 1073848,
+   "sha256": "d938e47b9c2656d5c8bef493a8efa3b30a73e9491189eb89bd0cb9e1b6448ea0"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2252,
+   "sha256": "64daca91e8aed52bfdf6890a61cd6fa692d7806b820ad248ece08cffb01e04e6"
+  },
+  {
+   "path": "metadata/AS305DWWL.json",
+   "bytes": 1549,
+   "sha256": "430d2435f7bf68b430b1fe909eef2bb896ef7d77578b8d9b453a622683ed0d2d"
+  },
+  {
+   "path": "metadata/AS305DWWA.json",
+   "bytes": 1411,
+   "sha256": "700e25338c2fd009b750ce997be89ef936d7838b9a5a51ab075cf9b4d7b07b92"
+  },
+  {
+   "path": "metadata/AS235DWSA.json",
+   "bytes": 1442,
+   "sha256": "156f664108a10f89535e8d743e9dccd09e8ec625ed51e6c8c119aa6f7c287373"
+  },
+  {
+   "path": "metadata/installation/AS305DWWL.json",
+   "bytes": 2922,
+   "sha256": "ceef78e088c0781621b8233fc312666e14bd1571ff5a9a6e081f2dd99c118a50"
+  },
+  {
+   "path": "metadata/installation/AS305DWWA.json",
+   "bytes": 2922,
+   "sha256": "2e8368388eb985fe8815050481bbd2f2c82e78499ed46cc0cf25be5c5ba00c6c"
+  },
+  {
+   "path": "metadata/installation/AS235DWSA.json",
+   "bytes": 2922,
+   "sha256": "b20ed5f2eedd4b3ab24df562df9905e2b17949ddeec18f99578fe03fd6a1d6ec"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 7341,
+   "sha256": "260ea3011019bf32759b954fe8b43f4a9e8ba49e16d0fd5a4a2eb193559e3de2"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 2172,
+   "sha256": "eefee47894e6fd66c4edb7949ed966d81c15d9932d35335d96034836fd861fa0"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 895,
+   "sha256": "0ea52c4a95fd44ce750198c3b5a3a8857ea499221c24dff71e6ec101581be5f6"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5219,
+   "sha256": "ba792cf8823b4a060598a491ade1b9ae39c2f070386cd374e3554c9b2aa923df"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 6390,
+   "sha256": "f347cb9b29df97b3fa31040af11a8e429226346a25be867f5aefd637881ced55"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1129,
+   "sha256": "a8341a1e4b9eb358ea075771e9aa3e63aef039320a3d72dcb7c3f93ab27ce9ec"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 13408,
+   "sha256": "c1e87b1054fc5362d0189c160c22ec2441b6ede6d4d42f49ea37590c7402b9fa"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 8266,
+   "sha256": "951ab81dc67f5ba35fdcb8cb2003d8e513c7bbd661bd8d6df2b22dcdae50e3a3"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3166,
+   "sha256": "074401d6fa182778ecf62149fb5b3c1977cbd00a022b063686587fba8a9af603"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2405,
+   "sha256": "e382af10621e5e984b3b73f3042d3ff0e570f11e4690dd0757a5b9efd8303cc4"
+  },
+  {
+   "path": "qa/renders/AS305DWWL-front.png",
+   "bytes": 300780,
+   "sha256": "8ec7b8d3b3bc2ce9383e2fdaa68f618cc2f116f89fc45b2197bf49dd47aadd2d"
+  },
+  {
+   "path": "qa/renders/AS305DWWL-top.png",
+   "bytes": 352529,
+   "sha256": "a1b9abc7988c620e5d9f8692751a9ae828a6cd5caaf960aa667847d581172f25"
+  },
+  {
+   "path": "qa/renders/AS305DWWA-front.png",
+   "bytes": 300780,
+   "sha256": "03be705e005a231c88d722710e81fefb71ef09172b91ab63487195c8538b7861"
+  },
+  {
+   "path": "qa/renders/AS305DWWA-top.png",
+   "bytes": 352529,
+   "sha256": "99a099256a0183eb99f58bf13b7545f55a9d3e7469fdbb80103d364ed9223759"
+  },
+  {
+   "path": "qa/renders/AS235DWSA-front.png",
+   "bytes": 300357,
+   "sha256": "54032eae511b246191e29c9e4dcb332e3bb97c8a6dc7f732c2a0039f265eaa5d"
+  },
+  {
+   "path": "qa/renders/AS235DWSA-top.png",
+   "bytes": 352513,
+   "sha256": "5c8ef35254d0ee7e02a3ac302d876e3e3b3c66ab07afafb86f76cc82c0e7af82"
+  },
+  {
+   "path": "qa/compare/AS235DWSA-front-compare.jpg",
+   "bytes": 49732,
+   "sha256": "4501f2500d0d82f654492dbc7e621439b5fd73f27cbea943af4f52b720e0b72c",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS235DWSA-top-compare.jpg",
+   "bytes": 64953,
+   "sha256": "436b3622d10a88ee84ae9a32c90173e94699a79dfb600a4076a63a0bc17b5a7c",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS305DWWA-front-compare.jpg",
+   "bytes": 49590,
+   "sha256": "5317905ac5905f80d7de35706331f8b63c1df01c4dded5cce5f34a21d578fb44",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS305DWWA-top-compare.jpg",
+   "bytes": 65140,
+   "sha256": "2ee7c10b8fd552f193be242ef980794fbfe8500860f59ef251406f53ffbfa304",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS305DWWL-front-compare.jpg",
+   "bytes": 49639,
+   "sha256": "35a093c1bf98c09d1ba9107fffb8c447af91c7de6da5e5abf65a0114b63efe70",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS305DWWL-top-compare.jpg",
+   "bytes": 65120,
+   "sha256": "04bcfb5a0939301f41b2a28807576a3aae0f15d77d524efefef61f353c665807",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-PLUS-2T-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

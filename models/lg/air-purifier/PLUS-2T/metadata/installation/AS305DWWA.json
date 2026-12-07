@@ -1,0 +1,88 @@
+{
+ "sku": "AS305DWWA",
+ "full_code": "AS305DWWA.AKOR",
+ "install": "floor",
+ "product_mm": {
+  "body": {
+   "w": 376,
+   "h": 1073,
+   "d": 376
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+   "checked_at": "2026-12-07"
+  },
+  "glb_bbox": {
+   "w": 376.0,
+   "h": 1073.0,
+   "d": 376.0
+  },
+  "glb_bbox_basis": "사양표·설명서 376 x 1,073 x 376 (클린부스터 정지 시). 작동 시 높이 1310 은 만들지 않음(정지 상태 하나)"
+ },
+ "weight_kg": {
+  "value": 18.3,
+  "status": "공식",
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+   "checked_at": "2026-12-07"
+  }
+ },
+ "footprint": {
+  "w": {
+   "value": 376.0,
+   "status": "공식",
+   "source": {
+    "title": "lge.co.kr 상세 페이지 사양표",
+    "url": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+    "checked_at": "2026-12-07"
+   }
+  },
+  "d": {
+   "value": 376.0,
+   "status": "공식",
+   "source": {
+    "title": "lge.co.kr 상세 페이지 사양표",
+    "url": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+    "checked_at": "2026-12-07"
+   }
+  }
+ },
+ "clearances": {
+  "top_min": {
+   "value": 1073.0,
+   "status": "공식",
+   "text": "제품 높이(GLB bbox 높이)",
+   "basis": "사양표·설명서 376 x 1,073 x 376 (클린부스터 정지 시). 작동 시 높이 1310 은 만들지 않음(정지 상태 하나)"
+  },
+  "top_operating": {
+   "value": 1310,
+   "status": "공식",
+   "text": "클린부스터 작동 시 높이 (설명서 제품 규격)",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "AS305DWWL_OWM_20250207.pdf p16 (AS305DWWA 같은 파일) · AS235DWSA_OWM_20241202.pdf p15",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g"
+   }
+  },
+  "wall_min": {
+   "value": 1000,
+   "status": "공식",
+   "text": "벽면에서 1 m 이상 간격을 유지하여 설치하세요 (공기 흡입 공간이 충분하지 않으면 청정 능력이 떨어질 수 있음)",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "AS305DWWL_OWM_20250207.pdf p16 (AS305DWWA 같은 파일) · AS235DWSA_OWM_20241202.pdf p15",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g"
+   },
+   "rule": "미만이면 '확인 필요'(설명서: 확보되지 않으면 청정 능력이 떨어질 수 있음 — 설치 불가 문구 아님)"
+  }
+ },
+ "install_type": "바닥에 놓는 형(이동형)",
+ "reference_surfaces": {
+  "floor": "GLB y=0 = 바닥",
+  "centre": "GLB x=z=0 = 바닥 가운데(원통 축)",
+  "top": "GLB y = 1073 mm"
+ },
+ "policy": "결과는 '적합 후보'가 최고이며 설치 승인이 아니다"
+}
