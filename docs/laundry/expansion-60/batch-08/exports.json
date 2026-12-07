@@ -1,0 +1,30 @@
+{
+  "one_body": true,
+  "single_product_purchase": true,
+  "separate_door_channels": true,
+  "source_unchanged": true,
+  "exports": [
+    {
+      "sku": "W2421EEAMR",
+      "state": "interactive",
+      "file": "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-interactive.glb",
+      "sha256": "39c3868107c3769bc5ff2b0db0aa57f6ba311dbcabf4470f5d067afc0d08b976",
+      "bytes": 3202416
+    },
+    {
+      "sku": "W2421EEAMR",
+      "state": "closed",
+      "file": "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-closed.glb",
+      "sha256": "89c8a6e3698a2e09dd02deb7625a22917d3e22ac0d736cbb1a5cd1c30726f6f9",
+      "bytes": 3200564
+    },
+    {
+      "sku": "W2421EEAMR",
+      "state": "open",
+      "file": "models/lg/laundry/W2421EEAMR/web/W2421EEAMR-open.glb",
+      "sha256": "9d144d3037c47570c2fc200031a8857956850b6f03689ca4c760dfe9e7906c22",
+      "bytes": 3200656
+    }
+  ],
+  "appearance_approved": false
+}

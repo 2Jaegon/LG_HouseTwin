@@ -106,6 +106,7 @@ def laundry_update(pid:str,plid:str,body:LaundryUpdate,s:LocalService=S):return 
         s=s.replace('${esc(finishLabel(v))}</button>', '${esc(finishLabel(v))}${LAUNDRY_SKUS.has(v.sku)?`<small data-laundry-sku-label>${esc(v.sku)}</small>`:""}</button>')
     write(p,s)
     patch('dist/js/core.js','washer: "세탁기",','washer: "세탁기", dryer:"건조기",')
+    patch('dist/js/core.js','dryer:"건조기",','dryer:"건조기", wash_tower:"워시타워",')
     indexpath=web/'dist/models/products/index.json';index=json.loads(indexpath.read_text('utf8'));before=previous['index_before'] if previous and not previous.get('rolled_back') else {};delta={}
     for sku in skus:
         if not (M/sku/'web'/f'{sku}-interactive.glb').exists():

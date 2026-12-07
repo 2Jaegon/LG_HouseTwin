@@ -38,7 +38,8 @@
     "F17NTPR",
     "RH10VTA",
     "RH10WTW",
-    "RH10WTA"
+    "RH10WTA",
+    "W2421EEAMR"
   ],
   "review_skus": [],
   "note": "Review entries require explicit --include-review-assets for isolated editor QA; never default-published."

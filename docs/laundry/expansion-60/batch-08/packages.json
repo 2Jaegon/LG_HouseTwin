@@ -1,0 +1,66 @@
+{
+  "revision": "r6-batch08",
+  "new_skus": [
+    "W2421EEAMR"
+  ],
+  "new_glbs": 3,
+  "used_geometry_groups": 1,
+  "new_unique_geometry_groups": 1,
+  "earlier_native_families_reused": 1,
+  "new_from_scratch_exterior_families": 0,
+  "required_prior_skus": [
+    "FX25GAR",
+    "FX25EAR",
+    "RD20ENER",
+    "FG24EN",
+    "RG20GN",
+    "RD20KNTR",
+    "RD21ESER",
+    "RD20WSQR",
+    "RD20VNR",
+    "RD25VSR",
+    "RD25ESER",
+    "RD25TSR",
+    "RD20WNR",
+    "RD21GSGR",
+    "RD25GSGR",
+    "RD20GNGR",
+    "RD20KNR",
+    "RD25ASR",
+    "RD25ISR",
+    "RD25IS",
+    "FX23GNGR",
+    "FX23WNAR",
+    "FG19VNR",
+    "FG19WNR",
+    "FG21GNR",
+    "FG21KNR",
+    "FG21VNR",
+    "F24WDLPR",
+    "F24VDSPR",
+    "F24WDWPR",
+    "F21VDSKR",
+    "F19WDWPR",
+    "F17NTPR",
+    "RH10VTA",
+    "RH10WTW",
+    "RH10WTA"
+  ],
+  "packages": [
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-20261208-r6-batch08\\LG-laundry-R6-batch08-web-delta.zip",
+      "sha256": "490ae795a94c9759843c62490a90cad9d67d930bc8910fcfd02e2840a9d09097",
+      "bytes": 33383012,
+      "files": 96,
+      "integrity_verified": true
+    },
+    {
+      "file": "C:\\Users\\aicam\\Documents\\ChatGPT\\3차 프로젝트\\output\\lg-laundry-20261208-r6-batch08\\LG-laundry-R6-batch08-editable-sources.zip",
+      "sha256": "9891882f7c6f5dba9c921148d3db6d7bf3549934c9890aeed2159c93f4e4454f",
+      "bytes": 17757599,
+      "files": 26,
+      "integrity_verified": true
+    }
+  ],
+  "installation_approved": false
+}

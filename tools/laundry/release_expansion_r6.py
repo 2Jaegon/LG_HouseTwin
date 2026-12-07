@@ -9,6 +9,13 @@ def rubric_for(contract):
     sku='FX25GAR' if contract['category']=='washer' else 'RD20ENER'
     template=next(x for x in json.loads((ROOT/'docs/laundry/visual-review.json').read_text(encoding='utf-8')) if x['sku']==sku)
     interface=contract.get('appearance_interface',{})
+    if contract['category']=='wash_tower':
+        source=interface['source'];assert digest(ROOT/source['file'])==source['sha256']
+        domain=next(x for x in template['closed']['items'] if x['domain']=='glass_controls_and_detail')
+        domain['criteria'][0]['name']='해당 원바디 중앙 조작부·상하 독립 표시'
+        finishes=next(x for x in template['closed']['items'] if x['domain']=='color_and_material')
+        finishes['criteria'][0]['name']='해당 SKU 세탁부·건조부 도장 색조'
+        finishes['criteria'][4]['name']='해당 SKU 측판·상판 색·재질'
     if interface.get('control_profile')=='plain_dial_right_led':
         source=interface['source'];assert digest(ROOT/source['file'])==source['sha256']
         domain=next(x for x in template['closed']['items'] if x['domain']=='glass_controls_and_detail')
@@ -43,7 +50,11 @@ def validate(sku,assessment,editor):
     required.update(contract.get('appearance_interface',{}).get('additional_required_render_views',[]))
     assert required.issubset({r['file'] for r in renders['renders']})
     for ref in renders['renders']:assert digest(MODELS/sku/'qa'/ref['file'])==ref['sha256']
-    assert editor['sku']==sku and editor['standalone_and_parallel'] and editor['independent_doors'] and editor['saved_reload_pose_and_skus'] and editor['unknown_stacking_rejected']
+    assert editor['sku']==sku
+    if contract['category']=='wash_tower':
+        assert all(editor.get(k) is True for k in ['one_body','independent_door_channels','one_sku_preserved','saved_reload_one_sku_and_two_angles','one_body_not_unit_pair','invalid_states_and_pairing_rejected','field_inputs_save_reload_and_move_recheck','one_purchase_item'])
+    else:
+        assert editor['standalone_and_parallel'] and editor['independent_doors'] and editor['saved_reload_pose_and_skus'] and editor['unknown_stacking_rejected']
     for kind in ['closed','interactive','open']:
         actual=digest(MODELS/sku/'web'/(sku+'-'+kind+'.glb'))
         assert actual==evidence['asset_sha256'][kind]==editor['asset_sha256'][kind],(sku,kind,'stale QA receipt')
@@ -57,7 +68,7 @@ def validate(sku,assessment,editor):
             'review_scope':'Existing R1/R2 fixed qualitative exterior rubric; no manufacturer certification or real-world accuracy percentage.',
             'closed':scored['closed'],'open':scored['open'],'evidence':evidence,'remaining_differences':assessment['remaining_differences'],
             'rubric_control_profile':contract.get('appearance_interface',{}).get('control_profile','round_lcd'),
-            'rubric_adaptation_scope':'Same weights and 0/0.5/1 scale; control-type criterion follows exact official model photo, rather than requiring an LCD on a mechanical dial.',
+            'rubric_adaptation_scope':'Same domain weights, criterion counts and 0/0.5/1 scale. Control-type criterion follows the exact official photo. For one-body products every door/interior criterion evaluates both assemblies; a shortfall in either receives the lower grade.',
             'physical_motion_verified':False,'field_installation_approved':False,'actual_editor_verified':True}
 
 def main():

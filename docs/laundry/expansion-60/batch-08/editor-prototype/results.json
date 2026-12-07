@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "actual_editor": true,
+  "prototype_only": true,
+  "appearance_approved": false,
+  "independent_door_channels": true,
+  "saved_reload_one_sku_and_two_angles": true,
+  "one_body_not_unit_pair": true,
+  "invalid_states_and_pairing_rejected": true,
+  "closed": {
+    "motion": {
+      "sku": "W2421EEAMR",
+      "finish_colors": [
+        "#ece8dc"
+      ],
+      "preview_only": true,
+      "one_body": true,
+      "door_angles": {
+        "washer": 0,
+        "dryer": 0
+      },
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "group": "laundry-pl_073"
+    },
+    "asset": {
+      "loaded": true,
+      "sku": "W2421EEAMR",
+      "size_m": [
+        0.7005800008773804,
+        1.8900001049041748,
+        0.8300000131130219
+      ],
+      "min_m": [
+        -0.3502900004386902,
+        0,
+        -0.4150000214576721
+      ],
+      "max_m": [
+        0.3502900004386902,
+        1.8900001049041748,
+        0.41499999165534973
+      ],
+      "meshes": 215,
+      "triangles": 149139,
+      "materials": [
+        "charcoal",
+        "black",
+        "finish",
+        "filter",
+        "Low glare control glass.001",
+        "Edge nickel.001",
+        "Deep black door shell.001",
+        "Stamped steel perforation.001",
+        "Inner door graphite moulding.001",
+        "Moulded matte door gasket.001",
+        "steel",
+        "upper_finish",
+        "Satin stainless.001",
+        "Polished stamped stainless.001",
+        "Tower brand ink",
+        "Tower soft printed control ink",
+        "recess",
+        "Tower side press contour",
+        "Low glare control glass",
+        "Edge nickel",
+        "Deep black door shell",
+        "Stamped steel perforation",
+        "Moulded matte door gasket",
+        "Satin stainless",
+        "Polished stamped stainless",
+        "Clear viewing glass approximation.001",
+        "Clear viewing glass approximation",
+        "Inner door graphite moulding"
+      ],
+      "normalMappedMeshes": 9,
+      "placements": [
+        {
+          "placement_id": "pl_073",
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "front": [
+            1,
+            0,
+            2.220446049250313e-16
+          ],
+          "world_size_m": [
+            0.830000013113022,
+            1.8900001049041748,
+            0.7005800008773805
+          ]
+        }
+      ]
+    }
+  },
+  "restored": {
+    "door_angles": {
+      "washer": 12,
+      "dryer": 120
+    }
+  },
+  "errors": [],
+  "field_installation_approved": false
+}

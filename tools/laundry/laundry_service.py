@@ -15,6 +15,10 @@ DIR=ROOT/'dist/catalog/lg/laundry'
 CONTRACTS={p.stem:json.loads(p.read_text('utf8')) for p in DIR.glob('*.json') if p.stem not in ['compatibility','commerce','site-installation-rules']}
 TABLE=json.loads((DIR/'compatibility.json').read_text('utf8'))
 COMMERCE=json.loads((DIR/'commerce.json').read_text('utf8')) if (DIR/'commerce.json').exists() else {'records':{},'offers':{}}
+def default_motion_state(sku):
+    c=CONTRACTS[sku]
+    return {'door_angles':{d['key']:0 for d in c['motion']['preview'].get('doors',[])}} if c['category']=='wash_tower' else {'door_deg':0}
+
 class LaundryCatalog(DishwasherCatalog):
     def __init__(self):
         super().__init__()
@@ -76,7 +80,7 @@ class LaundryService(DishwasherService):
     def _save_project(self,p):
         self._refresh_laundry_groups(p);return super()._save_project(p)
     def _new_single(self,p,x):
-        mode='one_body' if CONTRACTS[x['sku']]['category']=='wash_tower' else 'standalone';gid='laundry-'+x['placement_id'];p.setdefault('laundry_groups',{})[gid]={'id':gid,'members':[x['placement_id']],'mode':mode,'kit':None,'site':{}};x.update(laundry_group_id=gid,laundry_mode=mode,laundry_state={'door_deg':0},elevation_m=0)
+        mode='one_body' if CONTRACTS[x['sku']]['category']=='wash_tower' else 'standalone';gid='laundry-'+x['placement_id'];p.setdefault('laundry_groups',{})[gid]={'id':gid,'members':[x['placement_id']],'mode':mode,'kit':None,'site':{}};x.update(laundry_group_id=gid,laundry_mode=mode,laundry_state=default_motion_state(x['sku']),elevation_m=0)
     def place_at(self,pid,sku,*args,**kwargs):
         with self._laundry_lock:
             out=super().place_at(pid,sku,*args,**kwargs)
@@ -92,29 +96,36 @@ class LaundryService(DishwasherService):
             result['commerce']=commerce_context(result['skus'],g,COMMERCE,result)
             result['purchase_eligible']=[r['purchase_allowed'] for r in result['commerce']['unit_sales']]
         offers=[{'sku':o['sku'],'components':o['components'],'purpose':o['purpose'],'set_sale':current_record(o['set_sale'],korea_date())} for o in COMMERCE.get('offers',{}).values()]
-        return {'contract':CONTRACTS[x['sku']],'state':x.get('laundry_state',{'door_deg':0}),'group':g,'result':result,'offers':offers,'stacking':stacking_choices(CONTRACTS[x['sku']],p['scene_state']['placements'],plid,CONTRACTS,TABLE,g or {}),'members':[{**{k:y.get(k) for k in ['placement_id','sku','center_xz','yaw_rad','elevation_m','laundry_state']},'preview_angle_deg':CONTRACTS[y['sku']]['motion']['preview']['angle_deg']} for y in p['scene_state']['placements'] if g and y['placement_id'] in g['members']]}
+        return {'contract':CONTRACTS[x['sku']],'state':x.get('laundry_state',default_motion_state(x['sku'])),'group':g,'result':result,'offers':offers,'stacking':stacking_choices(CONTRACTS[x['sku']],p['scene_state']['placements'],plid,CONTRACTS,TABLE,g or {}),'members':[{**{k:y.get(k) for k in ['placement_id','sku','center_xz','yaw_rad','elevation_m','laundry_state']},'preview_angle_deg':CONTRACTS[y['sku']]['motion']['preview']['angle_deg'],'preview_doors':copy.deepcopy(CONTRACTS[y['sku']]['motion']['preview'].get('doors',[]))} for y in p['scene_state']['placements'] if g and y['placement_id'] in g['members']]}
     def set_laundry(self,pid,plid,body):
         with self._laundry_lock:
             p=self.get_project(pid);x=self._find_placement(p,plid)
             if x['sku'] not in CONTRACTS:raise Invalid('해당 배치는 세탁·건조 모델이 아닙니다.')
             if set(body)-{'state','mode','partner_id','kit','site','offer_sku'}:raise Invalid('알 수 없는 입력 필드')
+            if CONTRACTS[x['sku']]['category']=='wash_tower' and (body.get('offer_sku') or body.get('partner_id') or body.get('kit')):raise Invalid('워시타워는 원바디 한 제품이며 단품 세트·짝 제품·별도 직렬 키트로 바꾸지 않습니다.')
             if 'offer_sku' in body:
                 offer=COMMERCE.get('offers',{}).get(body['offer_sku'])
                 if not offer:raise Invalid('공식 구성 근거가 없는 세트입니다.')
                 old=p['laundry_groups'][x['laundry_group_id']];other_id=body.get('partner_id') or next((i for i in old['members'] if i!=plid),None)
                 if not other_id or other_id==plid:raise Invalid('교체할 짝 제품을 선택해 주세요.')
                 partner=self._find_placement(p,other_id)
-                if partner['sku'] not in CONTRACTS or CONTRACTS[partner['sku']]['category']==CONTRACTS[x['sku']]['category']:raise Invalid('세탁기와 건조기 한 대씩 필요합니다.')
+                if partner['sku'] not in CONTRACTS or {CONTRACTS[partner['sku']]['category'],CONTRACTS[x['sku']]['category']}!={'washer','dryer'}:raise Invalid('세탁기와 건조기 한 대씩 필요합니다.')
                 for member in [x,partner]:
                     category=CONTRACTS[member['sku']]['category'];sku=offer['components']['lower' if category=='washer' else 'upper'];m=CONTRACTS[sku]
-                    member.update(sku=sku,size_m=[m['outer_dimensions_mm'][a]/1000 for a in ['width','height','depth']],color=m['finish']['name'],hex=m['finish']['hex_approx'],laundry_state={'door_deg':0})
+                    member.update(sku=sku,size_m=[m['outer_dimensions_mm'][a]/1000 for a in ['width','height','depth']],color=m['finish']['name'],hex=m['finish']['hex_approx'],laundry_state=default_motion_state(sku))
                 body={**body,'mode':'stacked','partner_id':other_id,'kit':offer['components']['kit'],'site':{}};body.pop('offer_sku')
             if 'state' in body:
                 st=body['state']
                 if not isinstance(st,dict):raise Invalid('문 개폐 상태는 객체여야 합니다.')
-                a=st.get('door_deg');limit=CONTRACTS[x['sku']]['motion']['preview']['angle_deg']
-                if set(st)!={'door_deg'} or not finite(a) or not 0<=a<=limit:raise Invalid('시각화 문 각도가 범위를 벗어났습니다.')
-                x['laundry_state']={'door_deg':a}
+                contract=CONTRACTS[x['sku']]
+                if contract['category']=='wash_tower':
+                    channels={d['key']:d['angle_deg'] for d in contract['motion']['preview'].get('doors',[])};angles=st.get('door_angles')
+                    if set(st)!={'door_angles'} or set(channels)!={'washer','dryer'} or not isinstance(angles,dict) or set(angles)!=set(channels) or any(not finite(a) or not 0<=a<=channels[k] for k,a in angles.items()):raise Invalid('원바디 두 문의 시각화 각도를 각각 확인하세요.')
+                    x['laundry_state']={'door_angles':copy.deepcopy(angles)}
+                else:
+                    a=st.get('door_deg');limit=contract['motion']['preview']['angle_deg']
+                    if set(st)!={'door_deg'} or not finite(a) or not 0<=a<=limit:raise Invalid('시각화 문 각도가 범위를 벗어났습니다.')
+                    x['laundry_state']={'door_deg':a}
             g=p['laundry_groups'][x['laundry_group_id']]
             if 'mode' in body:
                 mode=body['mode']
@@ -125,7 +136,7 @@ class LaundryService(DishwasherService):
                 if mode not in ['standalone','one_body']:
                     if not partner_id or partner_id==plid:raise Invalid('짝 제품을 선택해 주세요.')
                     partner=self._find_placement(p,partner_id)
-                    if partner['sku'] not in CONTRACTS or CONTRACTS[partner['sku']]['category']==CONTRACTS[x['sku']]['category']:raise Invalid('세탁기와 건조기 한 대씩 선택해 주세요.')
+                    if partner['sku'] not in CONTRACTS or {CONTRACTS[partner['sku']]['category'],CONTRACTS[x['sku']]['category']}!={'washer','dryer'}:raise Invalid('세탁기와 건조기 한 대씩 선택해 주세요.')
                     members.append(partner);members.sort(key=lambda a:CONTRACTS[a['sku']]['category']!='washer')
                     if mode=='stacked':
                         check=stacking_pair(CONTRACTS[members[0]['sku']],CONTRACTS[members[1]['sku']],TABLE,body.get('kit'),g.get('configuration'))

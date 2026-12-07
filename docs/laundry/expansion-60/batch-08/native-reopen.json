@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "groups": [
+    {
+      "group": "LT-W-Classic-830-r6",
+      "passed": true,
+      "checks": [
+        {
+          "file": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.f3d",
+          "sha256": "f87f7e8895f188797f117c91a6f5b1ecbf8ca61c2b3e6dcd9560ab1156e1a66c",
+          "bodies": 50,
+          "size_mm": [
+            700.0,
+            830.0,
+            1890.0
+          ],
+          "nominal_file_error_mm": 0.0,
+          "reopened": true,
+          "named_parts_matched": true
+        },
+        {
+          "file": "models/lg/laundry/groups/LT-W-Classic-830-r6/source/LT-W-Classic-830-r6.step",
+          "sha256": "5d34e06535359e6508738cc776805cae555c771f3bcb79db71437c14c73145df",
+          "bodies": 50,
+          "size_mm": [
+            700.0,
+            830.0,
+            1890.0
+          ],
+          "nominal_file_error_mm": 0.0,
+          "reopened": true,
+          "named_parts_matched": false
+        }
+      ],
+      "criterion_mm": 1,
+      "criterion_scope": "Internal CAD/export file check, not manufacturer tolerance",
+      "physical_installation_approved": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 """One evidence-aware result for layout, Hownee and purchase adapters. Units mm."""
-import fnmatch,math
+import fnmatch,math,copy
 try:
     from laundry_field_installation import evaluate_site,decorate_checks,observed
 except ModuleNotFoundError:
@@ -19,6 +19,17 @@ def reduce_status(checks):
     s=[c['status'] for c in checks]
     return 'no_fit' if 'no_fit' in s else 'unknown' if 'unknown' in s else 'conditional' if 'conditional' in s else 'fit'
 def preview_sweep(contracts,group,site):
+    if any(c.get('category')=='wash_tower' for c in contracts):
+        expanded=[];expanded_poses=[];poses=group.get('poses',[])
+        for i,c in enumerate(contracts):
+            pose=poses[i] if i<len(poses) else {'origin_mm':[0,0,0],'yaw_rad':0}
+            channels=c.get('motion',{}).get('preview',{}).get('doors',[]) if c.get('category')=='wash_tower' else []
+            if not channels:expanded.append(c);expanded_poses.append(pose);continue
+            for channel in channels:
+                part=copy.deepcopy(c);part['category']='washer' if channel['key']=='washer' else 'dryer';part['_motion_channel']=channel['key'];part['motion']['preview']=channel;expanded.append(part);expanded_poses.append(pose)
+        if any(c.get('category')=='wash_tower' for c in expanded):
+            return {'status':'unknown','preview_only':True,'reason':'정확 원바디의 두 문 미리보기 정의도 확인 필요합니다.','sampled_angles':0,'hits':[],'swept_envelopes':[],'simultaneous_swept_enclosures_overlap_preview':None,'official_open_depths':[]}
+        result=preview_sweep(expanded,{**group,'poses':expanded_poses},site);result['official_open_depths']=[c['motion']['official_open_depth'] for c in contracts];result['reason']='원바디 두 문을 별도 표본으로 표시합니다. 실제 축·각도·손잡이 경로 미확인으로 실제 간섭 통과 근거가 아닙니다.';return result
     obstacles=site.get('obstacles',[]);hits=[];sweeps=[];samples=0;poses=group.get('poses',[])
     for i,c in enumerate(contracts):
         p=c['motion']['preview'];pivot=p['pivot_m'];maxangle=p['angle_deg'];pose=poses[i] if i<len(poses) else {'origin_mm':[0,1005 if i==1 and group.get('mode')=='stacked' else 0,0],'yaw_rad':0}
@@ -35,8 +46,8 @@ def preview_sweep(contracts,group,site):
                     pts.append([origin[0]+qx*math.cos(yaw)+qz*math.sin(yaw),origin[1]+y,origin[2]-qx*math.sin(yaw)+qz*math.cos(yaw)])
             lo=[min(p[j] for p in pts) for j in range(3)];hi=[max(p[j] for p in pts) for j in range(3)];allpts+=pts
             for ob in obstacles:
-                if all(lo[j]<ob['max_mm'][j] and hi[j]>ob['min_mm'][j] for j in range(3)):hits.append({'sku':c['sku'],'angle_deg':deg,'obstacle':ob.get('id'),'representation':'conservative sampled door enclosure','physical_verdict':False})
-        sweeps.append({'sku':c['sku'],'min_mm':[min(p[j] for p in allpts) for j in range(3)],'max_mm':[max(p[j] for p in allpts) for j in range(3)],'datum':'current placement coordinates','official':False})
+                if all(lo[j]<ob['max_mm'][j] and hi[j]>ob['min_mm'][j] for j in range(3)):hits.append({'sku':c['sku'],'angle_deg':deg,'obstacle':ob.get('id'),'representation':'conservative sampled door enclosure','physical_verdict':False,**({'door_channel':c['_motion_channel']} if '_motion_channel' in c else {})})
+        sweeps.append({'sku':c['sku'],'min_mm':[min(p[j] for p in allpts) for j in range(3)],'max_mm':[max(p[j] for p in allpts) for j in range(3)],'datum':'current placement coordinates','official':False,**({'door_channel':c['_motion_channel']} if '_motion_channel' in c else {})})
     simultaneous=None
     if len(sweeps)==2:simultaneous=all(sweeps[0]['min_mm'][j]<sweeps[1]['max_mm'][j] and sweeps[0]['max_mm'][j]>sweeps[1]['min_mm'][j] for j in range(3))
     return {'status':'unknown','preview_only':True,'reason':'실제 축·각도·손잡이 경로 미확인. 미리보기 간섭 미발견도 실제 통과 근거가 아님','sampled_angles':samples,'hits':hits,'swept_envelopes':sweeps,'simultaneous_swept_enclosures_overlap_preview':simultaneous,'official_open_depths':[c['motion']['official_open_depth'] for c in contracts]}
@@ -115,6 +126,10 @@ def evaluate(contracts,group,site,table):
     tower=any(c.get('category')=='wash_tower' for c in contracts)
     if tower or group.get('mode')=='one_body':
         base={'schema_version':2,'mode':group.get('mode'),'skus':[c['sku'] for c in contracts],'compatibility':{'status':'not_applicable','bluetooth':'unverified','recommended_kit':None},'site':{'status':'unknown','label':'확인 필요','checks':[]},'motion':{'status':'unknown','preview_only':True,'reason':'정확한 원바디 SKU의 두 문 전체 기구 경로와 모델별 설치 조건 확인 필요','sampled_angles':0,'hits':[],'swept_envelopes':[],'simultaneous_swept_enclosures_overlap_preview':None,'official_open_depths':[]},'installed_height_mm':None,'preview_only':True,'purchase_eligible':[False for c in contracts],'statement':'검사한 항목 기준 결과. 최종 설치를 보장하지 않습니다.'}
+        if len(contracts)==1 and contracts[0].get('category')=='wash_tower' and group.get('mode')=='one_body':
+            c=contracts[0]
+            for axis in ['width','height','depth']:base['site']['checks'].append({'id':'closed_'+axis,'status':'unknown','reason':'원바디 공식 닫힌 외형의 필요 공간 검사. 모델별 설치 여유·조정·작업 공간은 별도입니다.','source':c.get('sources',{}).get('product'),'actual':site.get('space',{}).get(axis,{}),'minimum_mm':c['outer_dimensions_mm'][axis],'unit':'mm','datum':'유효 공간의 가장 좁은 지점'})
+            base['motion']=preview_sweep(contracts,group,site)
     elif not contracts or group.get('mode')=='stacked' and len(contracts)!=2:
         raise ValueError('단품 또는 세탁기/건조기 두 대의 올바른 배치 구성이 필요합니다.')
     else:base=_evaluate_base(contracts,group,site,table)
