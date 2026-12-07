@@ -32,9 +32,8 @@ export function utilityQuestion(space, cats, needs, spaceCats) {
 }
 const STEPS = ["people", "owned", "planned", "remodel", "spaces", "works"];
 
-/** 새 집을 만든 뒤(또는 '우리 집 정보'를 눌렀을 때) 묻는다. 좌표·배관 길이·회로는 묻지 않는다. 안 고르면 '아직 모름'.
- *  집이 아직 없을 때(3D로 만드는 동안)는 save(답)·later()를 넘기면 서버 대신 그쪽으로 넘긴다 (makeflow.js). */
-export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
+/** 새 집을 만든 뒤(또는 '우리 집 정보'를 눌렀을 때) 묻는다. 좌표·배관 길이·회로는 묻지 않는다. 안 고르면 '아직 모름'. */
+export function openOnboarding({ pid, home, catalog, onDone }) {
   const prof = home.profile;
   const st = {
     people: prof.people, remodel: prof.remodel,
@@ -100,16 +99,16 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
     box.querySelectorAll("[data-util]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.util]; r.utility = r.utility === b.dataset.v ? "unknown" : b.dataset.v; render(); }));
     box.querySelector("#onbPrev")?.addEventListener("click", () => { step--; render(); });
     box.querySelector("#onbSkip").onclick = guard(async () => {
-      if (later) await later(); else if (home.pending) await post(`/api/projects/${pid}/home/skip`, {});
+      if (home.pending) await post(`/api/projects/${pid}/home/skip`, {});
       close(); onDone?.(false);
     });
     box.querySelector("#onbNext").onclick = guard(async () => {
       if (step < STEPS.length - 1) { step++; render(); return; }
       const spaces = Object.fromEntries(Object.entries(st.spaces).map(([s, r]) => [s, s === "kitchen" ? r : { on: r.on, utility: r.utility }]));
       const answers = { people: st.people, remodel: st.remodel, owned: st.owned, planned: st.planned, spaces };
-      if (save) await save(answers); else await put(`/api/projects/${pid}/home/profile`, answers);
+      await put(`/api/projects/${pid}/home/profile`, answers);
       close();
-      if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '설비·기존 가전'에서 표시할 수 있어요");
+      toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '설비·기존 가전'에서 표시할 수 있어요");
       onDone?.(true);
     });
     box.querySelector("#onbNext").focus({ preventScroll: true });

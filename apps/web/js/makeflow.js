@@ -1,19 +1,19 @@
-// '3D로 만들기'를 누른 뒤의 흐름: 올리기를 바로 시작하고, 기다리는 동안 우리 집 설문을 먼저 묻고,
-// 설문을 마치면 작업대 그림(makescene.js)과 게이지로 남은 과정을 보여 준 뒤 집을 연다.
+// '3D로 만들기'를 누른 뒤의 흐름: 올리기를 바로 시작하고, 작업대 그림(makescene.js)과 게이지로 과정을 보여 준 뒤 집을 연다.
+// 우리 집 설문은 여기서 묻지 않는다. 설문 창이 이 화면을 덮으면 게이지가 0 %에 멈춘 것처럼 보이고 집도 열리지 않았다.
+// 설문은 집이 열린 뒤 본 화면(remodel.js)이 묻는다.
 // 게이지는 실제 신호만 따라간다: 올리기는 보낸 바이트, 그다음은 서버 단계(/api/progress). 한 단계 안에서는
 // 천천히 차오르되 다음 단계 경계를 넘지 않는다. 진행값을 지어내지 않는다.
 import { api, apiUrl, authToken, esc } from "./core.js";
-import { openOnboarding } from "./homeinfo.js";
 import { createScene, ISO_CSS } from "./makescene.js";
 import { stepGauge } from "./makegauge.js";
 
 // 단계마다 게이지 구간 [시작, 끝, 차오르는 빠르기(초)]. 끝 값은 그 단계가 실제로 끝나야 넘는다.
 const PLAN_SEGS = {
-  upload: [0, 0.08], wait: [0.08, 0.12, 2], read: [0.12, 0.72, 14], scene: [0.72, 0.94, 2.5], save: [0.94, 0.99, 1],
+  upload: [0, 0.08], wait: [0.08, 0.12, 2], read: [0.12, 0.72, 14], scene: [0.72, 0.99, 2.5],
 };
 const SCAN_SEGS = (extra) => ({
-  upload: [0, 0.12], wait: [0.12, 0.2, 1.5], convert: [0.2, 0.56, 3], scene: [0.56, extra ? 0.74 : 0.94, 2.5],
-  ...(extra ? { extra: [0.74, 0.94, 8] } : {}), save: [0.94, 0.99, 1], // 도면을 같이 안 올렸으면 '도면 맞추기' 단계가 없다
+  upload: [0, 0.12], wait: [0.12, 0.2, 1.5], convert: [0.2, 0.56, 3], scene: [0.56, extra ? 0.74 : 0.99, 2.5],
+  ...(extra ? { extra: [0.74, 0.99, 8] } : {}), // 도면을 같이 안 올렸으면 '도면 맞추기' 단계가 없다
 });
 const LABEL = {
   upload: (scan) => (scan ? "스캔 파일을 올리는 중" : "도면을 올리는 중"),
@@ -22,20 +22,7 @@ const LABEL = {
   read: () => "도면에서 벽·문·창을 읽는 중",
   scene: () => "3D 모형을 짓는 중",
   extra: () => "도면 치수로 길이를 맞추는 중",
-  save: () => "답해 주신 내용을 넣는 중",
   done: () => "완성했어요. 집을 여는 중",
-};
-
-// 서버가 아직 /api/home/template을 모를 때(서버보다 웹이 먼저 배포됐을 때) 쓰는 빈 설문. 서버 표(service_home.py)와 같게 둔다
-const WET = ["power", "water", "drain"];
-const BLANK_HOME = {
-  pending: true, owned: [], pins: [], suggestions: { owned: [], pins: [] },
-  profile: { people: "unknown", remodel: "unknown", planned: [], spaces: {
-    kitchen: { on: false, sink: "unknown", utility: "unknown" }, living: { on: false, utility: "unknown" },
-    veranda: { on: false, utility: "unknown" }, other: { on: false, utility: "unknown" } } },
-  utility_needs: { dishwasher: WET, washer: WET, wash_tower: WET, washer_dryer: WET, water_purifier: ["power", "water"] },
-  space_cats: { kitchen: ["cooktop", "dishwasher", "freezer", "kimchi_refrigerator", "microwave", "oven", "refrigerator", "water_purifier", "wine_cellar"],
-    veranda: ["dryer", "wash_tower", "washer", "washer_dryer"] },
 };
 
 function send(url, fd, onUp) {
@@ -97,9 +84,8 @@ export async function makeHome({ scan, plan, extra = null }) {
   const gauge = el.querySelector(".mk-gauge");
   const stepsEl = [...el.querySelectorAll(".mk-steps li")];
 
-  // 그림과 게이지는 설문을 마친 뒤 0 %부터 돈다 (지예 결정 2026-12-04). 올리기·변환은 그 전에 이미 시작한다.
   // 게이지는 실제 진행(target)을 넘지 않고, 실제가 먼저 끝났어도 PLAY_SEC 동안은 과정을 보여 준다 (makegauge.js).
-  let stage = "upload", since = performance.now(), upFrac = 0, shown = 0, finished = false, playing = false, failed = null, raf = 0;
+  let stage = "upload", since = performance.now(), upFrac = 0, shown = 0, finished = false, raf = 0;
   const go = (s) => { if (s !== stage && segs[s]) { stage = s; since = performance.now(); } };
   const target = (now) => {
     if (finished) return 1;
@@ -115,7 +101,7 @@ export async function makeHome({ scan, plan, extra = null }) {
   const tick = (now) => {
     const dt = (now - last) / 1000;
     last = Math.max(last, now);
-    if (playing) shown = stepGauge(shown, target(now), dt);
+    shown = stepGauge(shown, target(now), dt);
     const pct = Math.floor(shown * 100);
     scene.set(shown);
     $("mkFill").style.transform = `scaleX(${shown.toFixed(4)})`;
@@ -124,7 +110,7 @@ export async function makeHome({ scan, plan, extra = null }) {
     const s = shown >= 1 ? "done" : stageAt(shown);
     const label = LABEL[s](scan);
     if ($("mkStep").textContent !== label) $("mkStep").textContent = label;
-    const si = Math.max(0, order.indexOf(s === "wait" ? order[1] : s === "save" ? "done" : s));
+    const si = Math.max(0, order.indexOf(s === "wait" ? order[1] : s));
     stepsEl.forEach((li, i) => { li.classList.toggle("on", i < si || (s === "done" && i === si)); li.classList.toggle("now", i === si && s !== "done"); });
   };
   const frame = (now) => { tick(now); raf = requestAnimationFrame(frame); };
@@ -132,20 +118,6 @@ export async function makeHome({ scan, plan, extra = null }) {
   // 탭이 뒤에 있으면 브라우저가 화면 그리기(requestAnimationFrame)를 멈춘다. 그때도 게이지가 가서 집이 열리게 타이머로도 민다
   const beat = setInterval(() => tick(performance.now()), 250);
   const close = () => { cancelAnimationFrame(raf); clearInterval(beat); scene.destroy(); el.remove(); };
-
-  // ---- 설문: 올리기와 동시에 띄운다. 집이 생기기 전이라 답은 들고 있다가 집이 생기면 넣는다 ----
-  let answers = null, surveyDone;
-  const survey = new Promise((r) => (surveyDone = r)).then(() => { playing = true; el.classList.remove("mk-asking"); });
-  el.classList.add("mk-asking");
-  Promise.all([api("/api/home/template").catch(() => BLANK_HOME), api("/api/catalog")]).then(([home, catalog]) => {
-    if (failed || !el.isConnected) return surveyDone();
-    openOnboarding({
-      home, catalog,
-      save: async (a) => { answers = a; },
-      later: async () => { answers = "later"; },
-      onDone: () => surveyDone(),
-    });
-  }).catch(() => surveyDone()); // 설문을 못 띄워도 집은 만든다 (본 화면에서 다시 묻는다)
 
   // ---- 올리기와 서버 단계 따라가기 ----
   const fd = new FormData();
@@ -169,19 +141,9 @@ export async function makeHome({ scan, plan, extra = null }) {
     if (extra) { go("extra"); await extra(p); }
   } catch (e) {
     clearInterval(poll);
-    failed = e;
-    document.querySelector(".onb")?.remove();
     close();
     throw e;
   }
-  await survey; // 설문이 아직이면 끝날 때까지 기다린다
-  go("save");
-  try {
-    // 막 만든 집이라 이 브라우저가 아직 링크를 기억하지 못한다. 집 링크 토큰을 직접 붙여 보낸다
-    const headers = { "x-share-token": p.share_token };
-    if (answers === "later") await api(`/api/projects/${p.project_id}/home/skip`, { method: "POST", body: "{}", headers });
-    else if (answers) await api(`/api/projects/${p.project_id}/home/profile`, { method: "PUT", body: JSON.stringify(answers), headers });
-  } catch { /* 답을 못 넣어도 집은 연다. 본 화면에서 다시 묻는다 */ }
   finished = true;
   await new Promise((r) => { const full = () => (shown >= 1 ? r() : setTimeout(full, 80)); full(); }); // 게이지가 다 찰 때까지
   scene.finish();

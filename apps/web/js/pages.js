@@ -141,7 +141,7 @@ export async function selfScan() {
     go.classList.add("busy");
     let fp = null;
     try {
-      // 올리는 동안 설문을 먼저 묻고, 그다음 3D가 만들어지는 과정을 게이지와 함께 보여 준다 (makeflow.js)
+      // 3D가 만들어지는 과정을 게이지와 함께 보여 준다 (makeflow.js). 설문은 집이 열린 뒤 본 화면이 묻는다
       let p, fallbackPlanOnly = false;
       try {
         p = await makeHome({

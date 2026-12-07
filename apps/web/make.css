@@ -59,10 +59,6 @@
 @keyframes mk-dot { 50% { box-shadow: 0 0 0 4px var(--lg-soft); } }
 .mk-finish .mk-gauge-top b { color: var(--lg); }
 
-/* 설문을 먼저 묻는 동안: 뒤 그림은 흐리게 멈춰 두고, 설문을 마치면 0 %부터 돈다 */
-.mk.mk-asking .mk-card { filter: blur(2px); opacity: .55; transform: scale(.985); }
-.mk .mk-card { transition: filter .35s ease, opacity .35s ease, transform .35s ease; }
-body:has(.mk) .onb { background: rgba(29, 28, 26, .18); }
 
 @media (max-width: 560px) {
   .mk { padding: 10px; }
