@@ -253,7 +253,7 @@ test('천장 정면도는 공통 부재의 분리된 통풍 공간을 통판으�
 async function setupPlanner({zonesPending=false,previewPending=false,applyStale=false}={}) {
   globalThis.document={getElementById:()=>null,dispatchEvent(){}};globalThis.window={};
   const {openRunEditor}=await import('../../apps/web/js/wallrun.js');
-  const mount=new FlowMount(),requests=[],saves=[],previews=[],ready={};
+  const mount=new FlowMount(),requests=[],saves=[],previews=[],ready={},marks=[];
   const c=card('good','pass',{spec:{zone_id:'two',requested_skus:['F'],conditions_revision:'server-hash'}});
   const scene={placements:[{sku:'F',placement_id:'p1'}]};
   const ctx={pid:'p',room,presets:{presets:[],sources:{}},kinds:{},finishes:{panel:[]},placed:()=>[],runs:()=>[],doors:()=>[],planned:()=>({skus:['F']}),category:()=> 'refrigerator',planProducts:()=>[{sku:'F',name:'냉장고'}],nameOf:s=>s,wallPick(){},restore(){},preview:r=>previews.push(r),toast(){},saved:r=>saves.push(r),confirmed(){},api:async(path,opts)=>{
@@ -265,8 +265,43 @@ async function setupPlanner({zonesPending=false,previewPending=false,applyStale=
     if(path.endsWith('/apply'))return applyStale?{ok:false,issues:[{code:'planning_stale',label:'최신 조건으로 다시 만들어 주세요'}]}:{ok:true,scene_state:scene};
     throw Error('unexpected '+path);
   }};
-  const editor=openRunEditor(mount,ctx);return {mount,editor,requests,saves,previews,ready};
+  ctx.markKitchenArea=poly=>marks.push(poly ? structuredClone(poly) : null);
+  const editor=openRunEditor(mount,ctx);return {mount,editor,requests,saves,previews,ready,marks};
 }
+
+test('3D는 선택한 한 영역·편집 초안·취소 복귀·범위 전환·닫기를 따른다',async()=>{
+  const {mount,editor,marks}=await setupPlanner();
+  await mount.fire('[data-pf-scope="kitchen"]'); await tick();
+  await mount.fire('[data-pf-zone="two"]'); await tick();
+  assert.deepEqual(marks.at(-1),zones[1].polygon_m);
+  await mount.fire('[data-ka-new]');
+  assert.deepEqual(marks.at(-1),[[0,0],[6,0],[6,5],[0,5]]);
+  await mount.fire('[data-pf-scope="wall"]');
+  assert.equal(marks.at(-1),null);
+  await mount.fire('[data-pf-scope="kitchen"]'); await tick();
+  await mount.fire('[data-pf-zone="two"]'); await tick();
+  editor.cancel(); assert.equal(marks.at(-1),null);
+});
+
+test('오른쪽 숫자 편집과 취소가 저장 요청 없이 왼쪽 3D에 즉시 반영된다',async()=>{
+  const {mount,editor,marks,requests}=await setupPlanner();
+  const controls=new Map();
+  const input={dataset:{kaDim:'d'},value:'3000',addEventListener(t,fn){this[t]=fn;}};
+  const svg={addEventListener(){}}; const g={innerHTML:''};
+  const root={querySelector:s=>s==='[data-ka-svg]'?svg:s==='[data-ka-g]'?g:controls.get(s)||null,
+    querySelectorAll:s=>s==='[data-ka-dim]'?[input]:[]};
+  for(const s of ['[data-ka-cancel]','[data-ka-ok]'])controls.set(s,{addEventListener(t,fn){this[t]=fn;}});
+  const original=mount.querySelector.bind(mount);
+  mount.querySelector=s=>s==='.ka'&&mount.innerHTML.includes('class="ka"')?root:original(s);
+  await mount.fire('[data-pf-scope="kitchen"]'); await tick();
+  await mount.fire('[data-pf-zone="one"]'); await tick();
+  await mount.fire('[data-ka-open]');
+  input.change(); assert.deepEqual(marks.at(-1),[[0,0],[2,0],[2,3],[0,3]]);
+  controls.get('[data-ka-cancel]').click();
+  assert.deepEqual(marks.at(-1),zones[0].polygon_m);
+  assert.equal(requests.some(r=>r.body?.polygon_m),false);
+  editor.cancel();
+});
 
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 class FlowMount {
