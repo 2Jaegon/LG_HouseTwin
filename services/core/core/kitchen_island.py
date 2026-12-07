@@ -80,7 +80,13 @@ def build(service, room, project, spec, apps, wall_plan):
         cfg["parts"]["island"]=True
         cfg.pop("ceiling_finish",None)
         cfg.pop("top_fill_mm",None)
-        xz=[chosen["center_xz"][j]+right[j]*(pos+m["w"]/2)/1000 for j in (0,1)]
+        if program["seating"]:
+            o=cfg["outer_mm"]
+            cfg["worktop_extension_parts"]=[{"name":"seating_overhang","box":[-o["w"]/2,o["h"]-cfg["parts"].get("counter",30),-o["d"]/2-300,
+                o["w"]/2,o["h"],-o["d"]/2]}]
+        # 전체 상판의 중심을 기준으로 예약했다. 비대칭 뒤 돌출만큼 몸체는 앞으로 150 mm 옮긴다.
+        front=(math.cos(yaw),math.sin(yaw))
+        xz=[chosen["center_xz"][j]+right[j]*(pos+m["w"]/2)/1000+(front[j]*.15 if program["seating"] else 0) for j in (0,1)]
         ident=f"new_island_{i}"
         x={"placement_id":ident,"sku":"decor:cab_"+cfg["kind"],"cab":cfg,"center_xz":xz,"yaw_rad":yaw,
             "size_m":[cfg["outer_mm"][k]/1000 for k in "whd"],"base_m":0.,"wall_id":None,"zone_id":None,"planning_zone_id":spec.get("zone_id"),
