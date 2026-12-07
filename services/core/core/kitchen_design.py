@@ -106,13 +106,15 @@ def movement_review(room, placements, points, hidden=(), door_spaces=()):
     if doors:
         opened=grid_for([d["polygon"] for d in doors])
         operation=[route(points[a],points[b],a+" → "+b,opened) for a,b in zip(sequence,sequence[1:])]
-        for door in doors:
+        for door in doors if "sink" in points else []:
             load=[route(points.get("sink"),target,"sink → dishwasher",opened) for target in door["targets"]]
             chosen=min(load,key=lambda r:(not r["reachable"],r["length_m"] if r["length_m"] is not None else math.inf))
             operation.append({**chosen,"source":door["source"]})
         operation=[{**r,"mode":"door_open"} for r in operation]
     operation_bad=sum(not r["reachable"] for r in operation)
-    operating="blocked" if operation_bad else "check" if len(doors)<len(door_spaces) else "pass" if doors else "not_applicable"
+    if doors and "sink" not in points:
+        checks.append("싱크 위치를 확인해야 식기세척기 적재 동선을 비교할 수 있어요")
+    operating="blocked" if operation_bad else "check" if len(doors)<len(door_spaces) or doors and "sink" not in points else "pass" if doors else "not_applicable"
     return {"entrance_status":"known" if entrance else "check","entry_routes":entries,"work_routes":work,
             "unreachable":sum(not r["reachable"] for r in routes),
             "narrow_count":sum(r["reachable"] and r["min_width_m"]<.9 for r in routes),
