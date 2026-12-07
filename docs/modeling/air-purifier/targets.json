@@ -2824,7 +2824,7 @@
    "order": 11,
    "family_id": "WALLFIT-L",
    "candidate_group": "G7",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "stand_or_wall",
    "shape": "얇은 판형 대형(월핏 115㎡)",
    "size_wxhxd_mm": "1011 x 540 x 180",
