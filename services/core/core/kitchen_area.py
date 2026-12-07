@@ -124,8 +124,18 @@ def foot(p: dict) -> list[tuple[float, float]]:
     """배치 바닥 사각형 네 모서리 (m). yaw는 장 앞쪽(벽 안쪽) 방향: 깊이 (cos, sin), 폭은 그에 수직."""
     (cx, cz), (w, _h, d), yaw = p["center_xz"], p["size_m"], p.get("yaw_rad") or 0.0
     vx, vz = math.cos(yaw), math.sin(yaw)
-    ux, uz = -vz, vx
-    return [(cx + a * w / 2 * ux + b * d / 2 * vx, cz + a * w / 2 * uz + b * d / 2 * vz) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    # Cabinet local +X is right and +Z is front. Include real finish geometry,
+    # while leaving appliance/body dimensions untouched.
+    ux, uz = vz, -vx
+    x0,x1,z0,z1=-w/2,w/2,-d/2,d/2
+    cab=p.get("cab") or {}
+    parts=(cab.get("rear_finish") or {}).get("parts",[])+cab.get("worktop_extension_parts",[])
+    for part in parts:
+        b=part["box"]
+        x0,x1=min(x0,b[0]/1000),max(x1,b[3]/1000)
+        z0,z1=min(z0,b[2]/1000),max(z1,b[5]/1000)
+    z1+=p.get("_front_extension_m") or 0
+    return [(cx+a*ux+b*vx,cz+a*uz+b*vz) for a,b in ((x0,z0),(x1,z0),(x1,z1),(x0,z1))]
 
 
 def foot_inside(p: dict, areas, required_front_m: float = 0.) -> bool:
@@ -133,10 +143,7 @@ def foot_inside(p: dict, areas, required_front_m: float = 0.) -> bool:
     q = dict(p)
     required_front_m = max(required_front_m, p.get("required_front_m") or 0.)
     if required_front_m:
-        yaw = p.get("yaw_rad") or 0.
-        q["center_xz"] = [p["center_xz"][0]+math.cos(yaw)*required_front_m/2,
-                          p["center_xz"][1]+math.sin(yaw)*required_front_m/2]
-        q["size_m"] = [*p["size_m"][:2],p["size_m"][2]+required_front_m]
+        q["_front_extension_m"] = required_front_m
     return any(polygon_inside(foot(q), a) for a in areas)
 
 

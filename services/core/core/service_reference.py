@@ -46,6 +46,8 @@ class ReferenceMixin:
     def assembly_reference(self, pid: str, ref_id: str | None = None, analysis: dict | None = None, commit: bool = False,
                            zone_id=None,conditions_revision=None) -> dict:
         ref = self._ref(ref_id, analysis)
+        from recommender.kitchen_composition import from_reference
+        composition = from_reference(ref)
         room, p0 = self.get_room(pid), self.get_project(pid)
         zones=[z for z in self.list_zones(pid) if z.get("purpose")=="kitchen"]
         if not zone_id and len(zones)>1:
@@ -59,13 +61,13 @@ class ReferenceMixin:
         revision=self._planning_revision(room,p0,zone_id,[s for _,s in self._app_skus(apps)])
         if conditions_revision and conditions_revision!=revision:
             return {"ok":False,"issues":[{"code":"planning_stale","level":"no","label":"영역·가구·설비 조건이 바뀌었어요. 레퍼런스 미리보기를 다시 생성해 주세요"}]}
-        cands, why, specs = self._all_candidates(room, p0, apps,zone_id=zone_id)
+        cands, why, specs = self._all_candidates(room, p0, apps,zone_id=zone_id,composition=composition)
         valid = [c for c in cands if not c["blocking"]]
         oven_dropped = False
         if oven and not valid:  # 오븐장까지 넣으면 어디에도 안 들어가는 집: 오븐장을 빼고 다시 (까닭을 적는다)
             apps.pop("oven", None)
             oven, oven_dropped = None, True
-            cands, why, specs = self._all_candidates(room, p0, apps,zone_id=zone_id)
+            cands, why, specs = self._all_candidates(room, p0, apps,zone_id=zone_id,composition=composition)
             valid = [c for c in cands if not c["blocking"]]
         chosen, fit = style_ref.match(ref, valid)
         summary = self._cands_out(cands, why, specs, apps, [])

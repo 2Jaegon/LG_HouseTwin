@@ -37,7 +37,7 @@ def rank_key(installation, movement, aesthetics):
         round((movement.get("length_m") or 0)+(movement.get("operation_length_m") or 0),2),-(aesthetics.get("score") or 0))
 
 
-def movement_review(room, placements, points, hidden=(), door_spaces=()):
+def movement_review(room, placements, points, hidden=(), door_spaces=(), work_options=None):
     """같은 점유 격자를 출입구·세척→손질→조리에 재사용한다. 집 밖과 대각선 틈은 통과하지 않는다."""
     from recommender.pose import rect
     from sim.flow import FlowConfig, _Grid, _astar, _entrance
@@ -79,6 +79,12 @@ def movement_review(room, placements, points, hidden=(), door_spaces=()):
         return {"label":label,"reachable":True,"length_m":round(sum(math.dist(a,b) for a,b in zip(world,world[1:])),2),
                 "min_width_m":round(min(2*grid.clear[j][i] for i,j in path[3:-3] or path),2),
                 "path":[[round(x,3),round(y,3)] for x,y in world]}
+    points=dict(points)
+    if (work_options or {}).get("prep") and points.get("sink") and points.get("cooktop"):
+        def prep_rank(point):
+            trials=[route(points["sink"],point,"sink → prep"),route(point,points["cooktop"],"prep → cooktop")]
+            return (sum(not r["reachable"] for r in trials),sum(r["reachable"] and r["min_width_m"]<.9 for r in trials),sum(r["length_m"] or 0 for r in trials))
+        points["prep"]=min(work_options["prep"],key=prep_rank)
     entrance=_entrance(room)
     entries=[route(entrance["point"],p,k) for k,p in points.items()] if entrance else []
     sequence=[k for k in ("fridge","sink","prep","cooktop") if k in points]
@@ -119,7 +125,7 @@ def movement_review(room, placements, points, hidden=(), door_spaces=()):
             "unreachable":sum(not r["reachable"] for r in routes),
             "narrow_count":sum(r["reachable"] and r["min_width_m"]<.9 for r in routes),
             "length_m":round(sum(r["length_m"] or 0 for r in routes),2),"sequence_penalty":0,
-            "checks":checks,"operating_status":operating,"operation_routes":operation,
+            "checks":checks,"work_points":points,"operating_status":operating,"operation_routes":operation,
             "operation_unreachable":operation_bad,"operation_narrow_count":sum(r["reachable"] and r["min_width_m"]<.9 for r in operation),
             "operation_length_m":round(sum(r["length_m"] or 0 for r in operation),2),
             "assumptions":["몸 폭 600 mm, 동선 격자 100 mm", "식세기 공식 문 열림 공간과 사람 통행 공간은 별도 계산", "문 열림 치수 미확인은 확인 필요로 유지"]}

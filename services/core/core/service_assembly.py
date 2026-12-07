@@ -102,6 +102,8 @@ class AssemblyMixin:
                         else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
+        if spec.get("composition") is not None:
+            ctx["composition"] = copy.deepcopy(spec["composition"])
         return ctx, wall
 
     def _scan_things(self, room, p: dict, fr: dict, L: float) -> list[dict]:
@@ -172,8 +174,9 @@ class AssemblyMixin:
                     parts[f"filler_{s}"] = m[f"filler_{s}"]
             if parts:
                 row["parts"] = parts
-            if m["role"] in ("storage", "prep", "upper"):  # 가변 모듈: 폭(상부는 높이까지)은 계산한 값
-                row["outer_mm"] = {"w": m["w"], **({"h": m["h"]} if m["tier"] == "wall" else {})}
+            if m["role"] in ("storage", "prep", "upper", "tall"):
+                # 기능 preset을 바꿔도 계획에서 검증한 외경을 그대로 생성한다.
+                row["outer_mm"] = {k: m[k] for k in "whd"}
             elif m["kind"] in KINDS and KINDS[m["kind"]].get("host"):
                 # 가전 장: 계획에 쓴 외경(_asm_item = 모델 공식 기준, 없으면 프리셋 기본) 그대로. 안 넘기면 이어 쓰는 장은
                 # 예전 모델 치수가 남아(기준 없는 모델은 suggest가 None) 옆 장과 겹친다
@@ -333,6 +336,8 @@ class AssemblyMixin:
         wr = wall_run(rid, wall_id, plan, keys)
         wr["apps"] = apps
         wr["fill_spec"] = spec
+        if plan.get("composition"):
+            wr["composition"] = copy.deepcopy(plan["composition"])
         locks = {c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("locked")}
         for c in wr["cabinets"]:  # 다시 채워도 잠금은 이어 간다
             c["locked"] = c.get("placement_id") in locks

@@ -4,6 +4,8 @@ import math
 
 from recommender.runs import frame, from_s
 from recommender.pose import overlaps, rect
+from recommender.island_finish import plan_rear_finish
+from recommender.door_clearance import door_front_requirement
 from .kitchen_area import foot, foot_inside
 from .kitchen_design import island_program
 
@@ -17,7 +19,40 @@ def build(service, room, project, spec, apps, wall_plan):
         if apps.get(role):
             items[role]=service._asm_item(role,pre,apps[role]["sku"],False)
     program=island_program(function,items,spec.get("island_seating") or 0)
-    width,depth=program["w"],program["d"]
+    width=program["w"]
+    configs=[]
+    front_min,front_preferred=1000,1020
+    for m in program["modules"]:
+        sku=m.get("sku")
+        cfg=service._run_cfg({"preset":m["preset"],**({"app":{"sku":sku}} if sku else {})},None,sku)
+        if not sku:
+            cfg=service._cab_cfg({**cfg,"outer_mm":{**cfg["outer_mm"],"w":m["w"]}})
+        elif m.get("h") is not None:
+            cfg=service._cab_cfg({**cfg,"outer_mm":{**cfg["outer_mm"],"h":m["h"]}})
+        cfg["parts"]["island"]=True
+        cfg.pop("ceiling_finish",None)
+        cfg.pop("top_fill_mm",None)
+        app_back=None
+        if sku:
+            product=service.catalog.get(sku)
+            dims=[getattr(product.product_dims_mm,k)/1000 for k in "whd"]
+            app_center,_=service._cab_slot({"cab":cfg,"center_xz":[0,0],"yaw_rad":0},dims,sku)
+            app_back=(app_center[0]-dims[2]/2)*1000
+            if m["role"]=="dishwasher":
+                requirement=door_front_requirement(product,service.cab_rules.get(sku))
+                if requirement["confirmed"]:
+                    # 600mm body passage / 900mm preferred walking space are project planning values.
+                    front_min=max(front_min,requirement["mm"]+600)
+                    front_preferred=max(front_preferred,requirement["mm"]+900)
+        cfg["rear_finish"]=plan_rear_finish(cfg,appliance_rear_z_mm=app_back,seating_overhang_mm=300 if program["seating"] else 0)
+        if program["seating"]:
+            o=cfg["outer_mm"]
+            cfg["worktop_extension_parts"]=[{"name":"seating_overhang","box":[-o["w"]/2,o["h"]-cfg["parts"].get("counter",30),-o["d"]/2-300,
+                o["w"]/2,o["h"],-o["d"]/2]}]
+        configs.append(cfg)
+    body_depth=max(cfg["outer_mm"]["d"] for cfg in configs)
+    rear=max([cfg["rear_finish"]["additional_rear_mm"] for cfg in configs]+[300 if program["seating"] else 0])
+    depth=body_depth+rear
     if program["seating"] and width < program["seating"]*600:
         return None
     areas=spec.get("area") or []
@@ -46,19 +81,23 @@ def build(service, room, project, spec, apps, wall_plan):
         side=pen["side"]
         yaw=fr["yaw"]+(-math.pi/2 if side=="l" else math.pi/2)
         s=1000+depth/2 if side=="l" else fr["L"]*1000-depth/2-1000
-        candidates=[(from_s(fr,s,50+width/2),yaw)]
+        candidates=[(from_s(fr,s,50+width/2),yaw,front_min)]
     else:
         # 같은 면적도 종횡비·실제 벽·오목부에 따라 가능한 위치가 달라진다.
-        for off_extra in (0,300,600):
-            for shift in (0,-300,300,-600,600):
-                candidates.append((from_s(fr,center+shift,maxwall+1020+depth/2+off_extra),fr["yaw"]+math.pi))
+        for aisle in dict.fromkeys((front_preferred,front_min)):
+            for off_extra in (0,300,600):
+                for shift in (0,-300,300,-600,600):
+                    candidates.append((from_s(fr,center+shift,maxwall+aisle+depth/2+off_extra),fr["yaw"]+math.pi,aisle))
     chosen=None
-    for center_xz,yaw in candidates:
+    for center_xz,yaw,aisle in candidates:
         body={"center_xz":center_xz,"yaw_rad":yaw,"size_m":[width/1000,.91,depth/1000]}
         if areas and not foot_inside(body,areas):
             continue
         # 사방 통로와 좌석 인출 공간을 전체 다각형으로 확보한다.
-        clearance={**body,"size_m":[(width+2000)/1000,.91,(depth+1000+program["seating_clearance_mm"])/1000]}
+        back_clear=program["seating_clearance_mm"]
+        clearance={**body,"center_xz":[center_xz[0]+math.cos(yaw)*(front_min-back_clear)/2000,
+                                      center_xz[1]+math.sin(yaw)*(front_min-back_clear)/2000],
+                   "size_m":[(width+2000)/1000,.91,(depth+front_min+back_clear)/1000]}
         if pen:
             # 벽 연결 끝을 제외한 세 방향에 통로를 확보한다.
             clearance={**body,"center_xz":[center_xz[0]+math.cos(yaw+math.pi/2)*.5,center_xz[1]+math.sin(yaw+math.pi/2)*.5],
@@ -70,6 +109,7 @@ def build(service, room, project, spec, apps, wall_plan):
         if any(overlaps(foot(clearance),poly) for poly in (detached_obstacles if pen else obstacles)):
             continue
         chosen=body
+        chosen["aisle_mm"]=aisle
         break
     if chosen is None:
         return None
@@ -77,24 +117,11 @@ def build(service, room, project, spec, apps, wall_plan):
     right=(math.sin(yaw),-math.cos(yaw))
     pos=-width/2
     ids=[]
-    for i,m in enumerate(program["modules"]):
+    for i,(m,cfg) in enumerate(zip(program["modules"],configs)):
         sku=m.get("sku")
-        cfg=service._run_cfg({"preset":m["preset"],**({"app":{"sku":sku}} if sku else {})},None,sku)
-        # 호스트의 폭·깊이는 공식 치수. 가변 수납장만 계산한 폭에 맞춘다.
-        if not sku:
-            cfg=service._cab_cfg({**cfg,"outer_mm":{**cfg["outer_mm"],"w":m["w"]}})
-        elif m.get("h") is not None:
-            cfg=service._cab_cfg({**cfg,"outer_mm":{**cfg["outer_mm"],"h":m["h"]}})
-        cfg["parts"]["island"]=True
-        cfg.pop("ceiling_finish",None)
-        cfg.pop("top_fill_mm",None)
-        if program["seating"]:
-            o=cfg["outer_mm"]
-            cfg["worktop_extension_parts"]=[{"name":"seating_overhang","box":[-o["w"]/2,o["h"]-cfg["parts"].get("counter",30),-o["d"]/2-300,
-                o["w"]/2,o["h"],-o["d"]/2]}]
-        # 전체 상판의 중심을 기준으로 예약했다. 비대칭 뒤 돌출만큼 몸체는 앞으로 150 mm 옮긴다.
+        # 후면 마감/좌석을 포함한 예약 외경의 중심에서 몸체를 작업면 쪽으로 보정한다.
         front=(math.cos(yaw),math.sin(yaw))
-        xz=[chosen["center_xz"][j]+right[j]*(pos+m["w"]/2)/1000+(front[j]*.15 if program["seating"] else 0) for j in (0,1)]
+        xz=[chosen["center_xz"][j]+right[j]*(pos+m["w"]/2)/1000+front[j]*rear/2000 for j in (0,1)]
         ident=f"new_island_{i}"
         x={"placement_id":ident,"sku":"decor:cab_"+cfg["kind"],"cab":cfg,"center_xz":xz,"yaw_rad":yaw,
             "size_m":[cfg["outer_mm"][k]/1000 for k in "whd"],"base_m":0.,"wall_id":None,"zone_id":None,"planning_zone_id":spec.get("zone_id"),
@@ -109,4 +136,5 @@ def build(service, room, project, spec, apps, wall_plan):
         pos+=m["w"]
     service._rejudge_all(room,project)
     return {"placement_id":ids[0],"placement_ids":ids,"function":function,"w":width,"d":depth,
-            "aisle_mm":1000,"seating":program["seating"],"peninsula":bool(pen),"modules":program["modules"]}
+            "aisle_mm":chosen["aisle_mm"],"seating":program["seating"],"peninsula":bool(pen),"modules":program["modules"],
+            "workface":{"wall_id":wid,"front":"working_aisle","yaw_rad":yaw},"rear_extension_mm":rear}

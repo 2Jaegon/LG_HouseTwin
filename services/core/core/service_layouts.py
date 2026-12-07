@@ -190,6 +190,8 @@ class LayoutMixin:
         before = {x.get("placement_id") for x in q["scene_state"]["placements"]}
         for w in spec["walls"]:
             fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve") if w.get(k) is not None}
+            if spec.get("composition") is not None:
+                fs["composition"] = copy.deepcopy(spec["composition"])
             if spec.get("wall_range_mm") is not None:
                 fs["limit"] = spec["wall_range_mm"]
                 fs["range_source"] = "wall"
@@ -346,7 +348,7 @@ class LayoutMixin:
                                "'가구 치우기'로 스캔 가구를 숨기거나 놓아 둔 것을 옮기면 다시 만들어요")
         return out
 
-    def _all_candidates(self, room, p0: dict, apps: dict, zone_id=None) -> tuple[list[dict], dict, list[dict]]:
+    def _all_candidates(self, room, p0: dict, apps: dict, zone_id=None, composition=None) -> tuple[list[dict], dict, list[dict]]:
         """이 집에서 되는 후보 전부 (점수 포함)와, 안 되는 레이아웃의 까닭. 지금 설계안은 바뀔 것이니 빼고 본다."""
         p0 = copy.deepcopy(p0)
         selected=self._selected_kitchen_zone(p0,zone_id)
@@ -362,6 +364,8 @@ class LayoutMixin:
             specs = self._layout_specs(room, p0)
         cands, why = [], {}
         for spec in specs:
+            if composition is not None:
+                spec["composition"] = copy.deepcopy(composition)
             res, q = self._try_spec(room, p0, spec, apps)
             if not selected and not res["ok"] and any(i["code"] == "no_room" for i in res["issues"]) and any("dishwasher" in w["roles"] for w in spec["walls"]):
                 # 좁은 벽: 식기세척기를 빼면 들어가는지 (뺀 것은 카드에 까닭과 같이 보여 준다). 싱크·냉장고·조리기기는 빼지 않는다

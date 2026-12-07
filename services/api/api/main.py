@@ -1161,6 +1161,14 @@ class PeninsulaIn(BaseModel):
     len: float = Field(ge=600, le=3000)
 
 
+class CompositionIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    lower: Literal["mixed", "drawers", "doors"] = "mixed"
+    upper: Literal["closed", "glass_mixed", "open", "none"] = "glass_mixed"
+    pantry: Literal["off", "prefer"] = "prefer"
+    reference_id: Optional[str] = Field(None, min_length=1, max_length=80)
+
+
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula"]
@@ -1168,6 +1176,7 @@ class CandSpecIn(BaseModel):
     island: bool = False
     peninsula: Optional[PeninsulaIn] = None
     pantry: bool = False
+    composition: Optional[CompositionIn] = None
     dropped: list[Literal["dishwasher"]] = Field(default_factory=list)
     aisle_mm: Optional[float] = None
     scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
