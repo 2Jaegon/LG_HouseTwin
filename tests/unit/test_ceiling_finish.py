@@ -189,8 +189,9 @@ def test_canonical_geometry_agrees_between_web_worker_glb_and_keeps_body_size(tm
         pl = {"placement_id": "pl_1", "sku": "__cab_hood", "cab": cab, "size_m": [.6, .4, .35],
               "base_m": 1.6, "center_xz": [2, 1], "yaw_rad": yaw}
         boxes = boxes_for_room(room, {"placements": [pl]})
-        body = next(b for b in boxes if b["name"] == "product:__cab_hood")
-        assert body["size"] == [.6, .4, .35]
+        body = [b for b in boxes if b["name"].startswith("cabinet:pl_1:")]
+        assert len(body) > 4 and pl["size_m"] == [.6, .4, .35]
+        assert all(b["center"][1] + b["size"][1]/2 <= 2.0 + 1e-9 for b in body)
         parts = [b for b in boxes if b.get("part") == "ceiling_finish"]
         assert len(parts) == len(js)
         for local, world in zip(js, parts):

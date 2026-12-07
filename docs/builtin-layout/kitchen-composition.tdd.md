@@ -79,4 +79,4 @@ GREEN: **22 passed**, 신규 순수 모듈 **93%** statement coverage. Checkpoin
 
 ROOT는 실제 신규 자동설계에 profile을 명시하고, spec → fill_spec → context 전달 및 저장·재검증, 레퍼런스 mapper 연결과 카드 설명을 맡는다. 비가전 tall 모듈도 계획한 `w/h/d`를 `_asm_rows`에서 정확히 넘겨 preset 기본 폭으로 되돌아가지 않게 해야 한다. 전체 2D 영역·설치·문 열림·동선 평가는 기존 서비스의 최종 후보 판정을 통과해야 한다.
 
-웹은 기존 cabinet preset의 유리·서랍 부재를 그리는 코드가 있으며 실제 화면 검증은 ROOT가 수행한다. worker의 기존 `glb.boxes_for_room` placement 본체와 Blender `build_scene.build`의 모델 없는 placement fallback은 단일 상자 경로다. `tests/manual/verify_kitchen_ceiling_blender.py`를 실제 실행해 확인했다: `wall_glass`와 `tall_pullout`의 GLB 본체 POSITION accessor는 각각 **24 정점인 공유 단위 큐브**, Blender 5.3 본체는 각각 **8 정점의 단일 상자**였다. 따라서 현재 worker 본체에서 투명 유리문/선반/서랍 형상까지 웹과 같다고 주장하지 않는다. 천장·좌석 상판·탈착형 후면은 별도 공통 부재로 실제 렌더링하며 이 한계와 구분한다.
+웹은 기존 cabinet preset의 유리·서랍 부재를 그리는 코드가 있으며 실제 화면 검증은 ROOT가 수행한다. 초기 실제 probe에서 worker의 `wall_glass`와 `tall_pullout` 본체는 GLB **24 정점인 공유 단위 큐브**, Blender **8 정점의 단일 상자**였다. 후속 [worker 일반 가구 부재 TDD](worker-cabinet-parts.tdd.md)에서 이 경로를 공통 부재로 교체했다. 최신 실제 GLB는 유리장 **12부재**, 인출 팬트리 **13부재**, 3단 서랍장 **12부재**이며 Blender도 같은 부재를 그린다. 특수 corner/island_storage/tvwall의 본체 fallback 및 웹 절차적 텍스처 차이는 해당 문서에 구분했다.

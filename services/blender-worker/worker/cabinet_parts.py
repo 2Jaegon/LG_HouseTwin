@@ -1,0 +1,249 @@
+"""Pure local-mm kitchen cabinet body parts, matching web cabinet.js.
+
+These are design geometry, never manufacturer installation evidence. Separate
+ceiling/rear/seat finishes remain in glb.py. Special corner/TV/island-storage
+shapes explicitly return None and retain the legacy export fallback.
+"""
+from __future__ import annotations
+
+import math
+
+PANEL, DOOR, GAP, OVERHANG = 18, 18, 2, 20
+SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "dishwasher", "sink", "drawer", "pantry",
+                       "glass_wall", "base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall",
+                       "cooktop_base", "hood_cab"})
+NEW = frozenset({"base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall", "cooktop_base", "hood_cab"})
+
+
+def _bx(name, role, box, **meta):
+    # JS Math.round, including negative half ties; Python round uses ties-to-even.
+    return {"name": name, "role": role, "box": [math.floor(v * 10 + .5) / 10 for v in box], **meta}
+
+
+def _frame(cab, out, y0, y1, zb, zf):
+    p, w = cab.get("parts", {}), cab["outer_mm"]["w"]
+    ends = []
+    for side, sign in (("l", 1), ("r", -1)):
+        x = -w / 2 if sign == 1 else w / 2
+        for name in ("filler", "end", "side"):
+            t = p.get(f"{name}_{side}", 0)
+            if t > 0:
+                a, b = (x, x + t) if sign == 1 else (x - t, x)
+                out.append(_bx(f"{name}_{side}", "body", [a, y0, zf - 20 if name == "filler" else zb, b, y1, zf]))
+                x += sign * t
+        ends.append(x)
+    return ends
+
+
+def _grip(cab, out, name, x, y, z, vertical, direction=1):
+    if cab.get("finish", {}).get("handle") == "push":
+        return
+    z0, z1 = (z, z + 30) if direction > 0 else (z - 30, z)
+    out.append(_bx(name, "handle", [x - (6 if vertical else 80), y - (80 if vertical else 6), z0,
+                                     x + (6 if vertical else 80), y + (80 if vertical else 6), z1]))
+
+
+def _shelves(out, n, x0, x1, y0, y1, zb, zf, pre=""):
+    for i in range(1, int(n) + 1):
+        y = y0 + (y1 - y0) * i / (n + 1)
+        out.append(_bx(f"{pre}shelf{i}", "shelf", [x0, y - 9, zb, x1, y + 9, zf]))
+
+
+def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
+            handle_low=False, glass=False, legacy=False, direction=1):
+    za, zb, zh = (zf - DOOR, zf, zf) if direction > 0 else (zf, zf + DOOR, zf + DOOR)
+    if style == "open":
+        return
+    if style == "drawer":
+        k = max(1, int(drawers))
+        fraction = .24 if legacy or k >= 3 else .4
+        first = (y1 - y0) * fraction if k > 1 else y1 - y0
+        rest, y = (y1 - y0 - first) / (k - 1) if k > 1 else 0, y1
+        for i in range(k):
+            h, name = first if i == 0 else rest, f"{pre}drawer{i + 1}"
+            meta = {"door": True} if legacy else {"door": True, "open": "drawer", "dir": direction}
+            out.append(_bx(name, "front", [x0, y - h + 1, za, x1, y - 1, zb], **meta))
+            _grip(cab, out, name + "_handle", (x0 + x1) / 2, y - min(60, h / 2), zh, False, direction)
+            y -= h
+        return
+    if style in {"pullout", "flap"}:
+        out.append(_bx(pre + "door1", "front", [x0 + 1, y0, za, x1 - 1, y1, zb],
+                       door=True, open=style, dir=direction))
+        _grip(cab, out, pre + "door1_handle", (x0 + x1) / 2, y0 + 50 if style == "flap" else y1 - 60,
+              zh, False, direction)
+        return
+    k = max(1, int(n))
+    for i in range(k):
+        a, b = x0 + i * (x1 - x0) / k + 1, x0 + (i + 1) * (x1 - x0) / k - 1
+        name = f"{pre}door{i + 1}"
+        side = ("l" if cab.get("parts", {}).get("hinge") == "l" else "r") if k == 1 else ("l" if i < k / 2 else "r")
+        meta = {"door": True} if legacy else {"door": True, "open": "door", "hinge": side, "dir": direction}
+        if glass:
+            for suffix, box in (("l", [a, y0, za, a + 22, y1, zb]), ("r", [b - 22, y0, za, b, y1, zb]),
+                                ("b", [a + 22, y0, za, b - 22, y0 + 22, zb]),
+                                ("t", [a + 22, y1 - 22, za, b - 22, y1, zb])):
+                out.append(_bx(name + "_frame_" + suffix, "frame", box, **meta))
+            out.append(_bx(name + "_glass", "glass", [a + 22, y0 + 22, (za + zb) / 2 - 2,
+                                                        b - 22, y1 - 22, (za + zb) / 2 + 2], **meta))
+        else:
+            out.append(_bx(name, "front", [a, y0, za, b, y1, zb], **meta))
+        right = (k == 1 or i < k / 2) if legacy else side == "l"
+        hx = b - 40 if right else a + 40
+        high = (k == 1 if legacy else True) and y1 - y0 > 1200
+        hy = y0 + 120 if handle_low else y0 + min(1000, (y1 - y0) / 2) if high else y1 - 120
+        _grip(cab, out, name + "_handle", hx, hy, zh, True, direction)
+
+
+def slab_parts(w, h, d, holes=()):
+    hs = [[max(x0, -w / 2), max(z0, -d / 2), min(x1, w / 2), min(z1, d / 2)] for x0, z0, x1, z1 in holes or []]
+    hs = [r for r in hs if r[2] - r[0] > 1 and r[3] - r[1] > 1]
+    if not hs:
+        return [_bx("counter", "top", [-w / 2, 0, -d / 2, w / 2, h, d / 2])]
+    xs, out = sorted({-w / 2, w / 2, *(x for r in hs for x in (r[0], r[2]))}), []
+    for a, b in zip(xs, xs[1:]):
+        cut = sorted((r[1], r[3]) for r in hs if r[0] <= a + 1 and r[2] >= b - 1)
+        z = -d / 2
+        for z0, z1 in cut:
+            if z0 > z + 1:
+                out.append(_bx(f"counter{len(out) + 1}", "top", [a, 0, z, b, h, z0]))
+            z = max(z, z1)
+        if d / 2 > z + 1:
+            out.append(_bx(f"counter{len(out) + 1}", "top", [a, 0, z, b, h, d / 2]))
+    return out
+
+
+def sink_bowl(cab):
+    w, d = cab["outer_mm"]["w"], cab["outer_mm"]["d"]
+    bw, bd = min(w - 160, 760), min(d - 160, 440)
+    return [-bw / 2, 10 - bd / 2, bw / 2, 10 + bd / 2]
+
+
+def _body(cab):
+    kind, p, outer = cab["kind"], cab.get("parts", {}), cab["outer_mm"]
+    w, h, d = (outer[a] for a in "whd")
+    out, cavity, zb = [], None, -d / 2
+    if kind == "counter":
+        return {"parts": slab_parts(w, h, d, p.get("holes")), "cavity": None}
+    if kind in {"filler", "end_panel"}:
+        return {"parts": [_bx(kind, "body", [-w / 2, 0, zb, w / 2, h, d / 2])], "cavity": None}
+    if kind in {"fridge", "dishwasher"}:
+        fridge, uh, ct, back = kind == "fridge", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
+        xl, xr = _frame(cab, out, 0, h if fridge else h - ct, zb, d / 2)
+        if not fridge and ct > 0:
+            out.append(_bx("counter", "top", [-w / 2, h - ct, zb, w / 2, h, d / 2]))
+        if back > 0:
+            out.append(_bx("back", "body", [xl, 0, zb, xr, h - (uh if fridge else ct), zb + back]))
+        if fridge and uh > 0:
+            y0 = h - uh
+            out.extend([_bx("upper_bottom", "body", [xl, y0, zb, xr, y0 + PANEL, d / 2 - DOOR]),
+                        _bx("upper_top", "body", [xl, h - PANEL, zb, xr, h, d / 2 - DOOR]),
+                        _bx("upper_back", "body", [xl, y0 + PANEL, zb, xr, h - PANEL, zb + 9])])
+            _fronts(cab, out, "door", xl + 1, xr - 1, y0 + GAP, h - GAP, d / 2,
+                    n=p.get("doors") or 2, handle_low=True, legacy=True)
+            for part in out:
+                if part["name"].startswith("door"):
+                    part["name"] = "upper_" + part["name"]
+        if not fridge and p.get("kick_across"):
+            rc = p.get("toe_recess", 50) + OVERHANG
+            out.append(_bx("kick", "kick", [xl, 0, d / 2 - rc - PANEL, xr, p.get("toe_kick", 0), d / 2 - rc]))
+        return {"parts": out, "cavity": [xl, 0, zb + back, xr, h - (uh if fridge else ct), d / 2]}
+    new = kind in NEW
+    base = kind in ({"base", "cooktop_base"} if new else {"sink", "drawer"})
+    hung = kind in {"wall", "hood_cab", "low_wall", "glass_wall"}
+    ct, tk, back = p.get("counter", 0) if base else 0, 0 if hung else p.get("toe_kick", 0), p.get("back", 0)
+    zf, top = d / 2 - (OVERHANG if base else 0), h - ct
+    xl, xr = _frame(cab, out, 0, top, zb, zf - DOOR)
+    out.append(_bx("bottom", "body", [xl, tk, zb + back, xr, tk + PANEL, zf - DOOR]))
+    if not base:
+        out.append(_bx("top_panel", "body", [xl, top - PANEL, zb + back, xr, top, zf - DOOR]))
+    if back > 0:
+        out.append(_bx("back", "body", [xl, tk, zb, xr, top, zb + back]))
+    if tk > 0:
+        r = p.get("toe_recess") or 50
+        out.append(_bx("kick", "kick", [xl, 0, zf - r - PANEL, xr, tk, zf - r]))
+    fx0, fx1 = -w / 2 + p.get("filler_l", 0) + p.get("end_l", 0) + 1, w / 2 - p.get("filler_r", 0) - p.get("end_r", 0) - 1
+    fy0, fy1, inz = tk + GAP, top - GAP, zf - DOOR - 4
+    style = p.get("style") or ("drawer" if kind == "low_wall" else "door")
+    def count(width):
+        return p.get("doors") or (2 if width > 650 else 1)
+    if new and (kind == "oven_tall" or (kind == "tall" and style == "homecafe")):
+        ny = max(tk + PANEL, p.get("niche_y", 0))
+        nh = min(p.get("niche_h", 0), top - PANEL - ny)
+        out.extend([_bx("niche_bottom", "body", [xl, ny - PANEL, zb + back, xr, ny, zf - DOOR]),
+                    _bx("niche_top", "body", [xl, ny + nh, zb + back, xr, ny + nh + PANEL, zf - DOOR])])
+        _fronts(cab, out, "drawer" if kind == "oven_tall" else "door", fx0, fx1, fy0, ny - PANEL - GAP, zf,
+                pre="low_", drawers=p.get("drawers") or 2, n=count(w))
+        if kind != "oven_tall":
+            _shelves(out, 1, xl, xr, tk + PANEL, ny - PANEL, zb + back, inz, "low_")
+        if top - PANEL - (ny + nh + PANEL) > 60:
+            _fronts(cab, out, "door", fx0, fx1, ny + nh + PANEL + GAP, fy1, zf, pre="up_", n=count(w), handle_low=True)
+            _shelves(out, 1, xl, xr, ny + nh + PANEL, top - PANEL, zb + back, inz, "up_")
+        if kind == "oven_tall":
+            cavity = [xl, ny, zb + back, xr, ny + nh, zf]
+    elif kind == "cooktop_base" or kind == "drawer":
+        _fronts(cab, out, "drawer", fx0, fx1, fy0, fy1, zf, drawers=p.get("drawers") or (2 if new else 3), legacy=not new)
+    else:
+        st = ("door" if kind in {"glass_tall", "hood_cab"} else style) if new else "door"
+        if st != "drawer":
+            _shelves(out, 0 if kind == "hood_cab" else p.get("shelves", 0), xl, xr, tk + PANEL,
+                     top - (PANEL if new or not base else 0), zb + back, inz)
+        _fronts(cab, out, st, fx0, fx1, fy0, fy1, zf, n=count(fx1 - fx0) if new else p.get("doors") or 1,
+                drawers=p.get("drawers") or 3, handle_low=kind in {"wall", "glass_wall", "hood_cab"},
+                glass=kind in {"glass_wall", "glass_tall"}, legacy=not new)
+    if ct > 0:
+        sink = kind == "sink" and p.get("bowl")
+        cw, cd = p.get("cutout_w", 0), p.get("cutout_d", 0)
+        cut = kind == "cooktop_base" and 0 < cw < w - 40 and 0 < cd < d - 40
+        if sink or cut:
+            a, c, b, e = sink_bowl(cab) if sink else [-cw / 2, 20 - cd / 2, cw / 2, 20 + cd / 2]
+            for name, box in (("back", [-w / 2, top, zb, w / 2, h, c]), ("front", [-w / 2, top, e, w / 2, h, d / 2]),
+                              ("l", [-w / 2, top, c, a, h, e]), ("r", [b, top, c, w / 2, h, e])):
+                out.append(_bx("counter_" + name, "top", box))
+            if sink:
+                for name, box in (("bottom", [a, h - 200, c, b, h - 198, e]), ("back", [a, h - 200, c, b, h, c + 2]),
+                                  ("front", [a, h - 200, e - 2, b, h, e]), ("l", [a, h - 200, c, a + 2, h, e]),
+                                  ("r", [b - 2, h - 200, c, b, h, e])):
+                    out.append(_bx("bowl_" + name, "bowl", box))
+                out.extend([_bx("faucet_post", "faucet", [-15, h, c - 60, 15, h + 300, c - 30]),
+                            _bx("faucet_spout", "faucet", [-11, h + 270, c - 45, 11, h + 300, c + 185])])
+            else:
+                cavity = [a, top, c, b, h, e]
+        else:
+            out.append(_bx("counter", "top", [-w / 2, top, zb, w / 2, h, d / 2]))
+    return {"parts": out, "cavity": cavity}
+
+
+def cabinet_layout(cab):
+    """Body only: common ceiling/rear/seat parts are appended once by glb.py."""
+    if cab.get("kind") not in SUPPORTED:
+        return None
+    result = _body(cab)
+    asm = cab.get("asm") or {}
+    result["parts"] = [p for p in result["parts"] if not (asm.get("counter") and p["role"] == "top")
+                       and not (asm.get("plinth") and p["role"] == "kick")]
+    return result
+
+
+def counter_holes(box, cabs=()):
+    """Same shared sink assumption / known cooktop cutouts as web counterHoles."""
+    r, out = -(box.get("yaw_rad", math.pi / 2) - math.pi / 2), []
+    for placement in cabs:
+        cab = placement.get("cab") or {}
+        p, rect = cab.get("parts") or {}, None
+        if cab.get("kind") == "sink" and p.get("bowl"):
+            rect = sink_bowl(cab)
+        elif cab.get("kind") == "cooktop_base" and p.get("cutout_w", 0) > 0 and p.get("cutout_d", 0) > 0:
+            w, d = p["cutout_w"], p["cutout_d"]
+            rect = [-w / 2, -d / 2, w / 2, d / 2]
+        if rect is None:
+            continue
+        dx, dz = ((placement["center_xz"][i] - box["center_xz"][i]) * 1000 for i in range(2))
+        ox, oz = dx * math.cos(r) - dz * math.sin(r), dx * math.sin(r) + dz * math.cos(r)
+        t = -(placement.get("yaw_rad", math.pi / 2) - math.pi / 2) - r
+        points = [(ox + x * math.cos(t) + z * math.sin(t), oz - x * math.sin(t) + z * math.cos(t))
+                  for x, z in ((rect[0], rect[1]), (rect[2], rect[1]), (rect[0], rect[3]), (rect[2], rect[3]))]
+        xs, zs = zip(*points)
+        hole, length = [min(xs), min(zs), max(xs), max(zs)], box["size_m"][0] * 500
+        if hole[2] > -length and hole[0] < length:
+            out.append(hole)
+    return out

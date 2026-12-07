@@ -396,7 +396,12 @@ def build(job):
 
     # 놓은 제품
     mdir = job.get("models_dir")
+    cabinet_fallbacks = {b.get("extras",{}).get("placement_id") for b in boxes
+                         if b.get("extras",{}).get("cabinet_fallback")}
     for pl in state.get("placements") or []:
+        # 일반 맞춤장은 web/GLB 공통 부재로 그린다. 속을 막는 제품 상자는 만들지 않는다.
+        if pl.get("cab") and pl.get("placement_id") not in cabinet_fallbacks:
+            continue
         w_, h_, d_ = pl["size_m"]
         x, z = pl["center_xz"]
         base = pl.get("base_m") or 0.0  # 가구 위에 올려 둔 높이
@@ -422,10 +427,20 @@ def build(job):
             bevel(box(f"product_{pl['sku']}", Vector((x, -z, base + h_ / 2)), (w_, h_, d_), yaw, mat, coll), 0.01)
 
     # 장 칸에 끼운 빌트인 위로 이어지는 상판과 뒤 막음판 (glb.cover_boxes)
-    for o in (b for b in boxes if b["name"].startswith(("cover:", "ceiling:", "worktop:", "rear:"))):
+    for o in (b for b in boxes if b["name"].startswith(("cover:", "ceiling:", "worktop:", "rear:", "cabinet:", "assembly:"))):
         top = o.get("part") == "top"
-        mat = principled(f"cover_{o['color']}_{int(top)}", lin(o["color"]), rough=0.35 if top else 0.5)
-        bevel(box(o["name"], gl_to_bl(o["center"]), o["size"], o["yaw"], mat, coll), 0.003)
+        props = o.get("material") or {}
+        color = (*lin(o["color"])[:3],props.get("opacity",1))
+        glass = props.get("glass",False)
+        mat = principled(f"cabinet_{o['color']}_{o.get('part')}_{props.get('roughness')}", color,
+                         rough=props.get("roughness",0.35 if top else 0.5), metal=props.get("metallic",0),
+                         **({"Transmission Weight":1-color[3],"Alpha":color[3],"IOR":1.45} if glass else {}))
+        obj = box(o["name"], gl_to_bl(o["center"]), o["size"], o["yaw"], mat, coll)
+        if glass:
+            obj.visible_shadow = False
+            if hasattr(mat,"surface_render_method"):
+                mat.surface_render_method = "DITHERED"
+        bevel(obj,0.0005 if glass else 0.003)
 
     # 천장: 카메라에는 안 보이고 그림자만 낸다. 해는 창으로만 들어온다
     if floor:
