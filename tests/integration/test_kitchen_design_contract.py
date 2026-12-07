@@ -199,3 +199,21 @@ def test_removing_conditions_token_cannot_bypass_confirmed_hood_failure(kitchen)
         out=c.post(f"/api/projects/{pid}/assembly/candidates/{route}",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
         assert out["ok"] is False
         assert any(i["code"] in ("blocked","installation_blocked") for i in out["issues"])
+
+
+def test_peninsula_uses_a_real_wall_connection_and_leaves_a_walkway(kitchen):
+    c,_service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    result=request(c,pid,scope="kitchen",zone_id=zid,skus=[DW,COOK],walls=["w1"],island_functions=["storage"])
+    pen=next((x for x in result["candidates"] if x["layout"]=="peninsula"),None)
+    assert pen is not None,result["excluded"]
+    assert pen["island"]["aisle_mm"]>=900
+
+
+def test_legacy_recommendation_also_uses_installation_then_actual_routes(kitchen):
+    c,_service,pid=kitchen
+    out=c.post(f"/api/projects/{pid}/assembly/candidates",json={"apps":{"fridges":[{"sku":FRIDGE}],"dishwasher":{"sku":DW},"cooktop":{"sku":COOK}}}).json()
+    assert out["candidates"]
+    assessments=[x["assessment"] for x in out["candidates"]]
+    assert [a["rank_key"] for a in assessments]==sorted(a["rank_key"] for a in assessments)
+    assert all(x["score"]["total"] is None for x in out["candidates"])
