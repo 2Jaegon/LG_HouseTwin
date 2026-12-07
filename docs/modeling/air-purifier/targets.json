@@ -1992,7 +1992,7 @@
    "order": 7,
    "family_id": "AERO-BOOSTER",
    "candidate_group": "G12",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "슬림 원통 타워(오브제컬렉션 에어로부스터)",
    "size_wxhxd_mm": "240 x 997 x 240",

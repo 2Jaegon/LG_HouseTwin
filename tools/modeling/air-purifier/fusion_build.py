@@ -178,6 +178,25 @@ def run(_context: str):
                 c = PT(sm, u, v)
             sk.sketchCurves.sketchCircles.addByCenterRadius(sk.modelToSketchSpace(c), r * CM)
             f = extrude(comp, biggest(sk), s1 - s0, op, name, target)
+        elif t == "rev" and "axis_yz" in p:
+            # 기울어진 축 회전: 축 = 점 o [y, z] 을 지나는 방향 (0, ay, az)(x=0 평면 안), pts = [r, h](축에서 거리, 축 방향 거리)
+            oy, oz = p["o"]
+            ay, az = p["axis_yz"]
+            n = math.hypot(ay, az)
+            ay, az = ay / n, az / n
+            uy, uz = -az, ay  # 축에 수직, x=0 평면 안
+            sk = comp.sketches.add(comp.yZConstructionPlane)
+            lines(sk, [PT(0, oy + r * uy + h * ay, oz + r * uz + h * az) for r, h in p["pts"]])
+            hs = [q[1] for q in p["pts"]]
+            ax = sk.sketchCurves.sketchLines.addByTwoPoints(sk.modelToSketchSpace(PT(0, oy + min(hs) * ay, oz + min(hs) * az)),
+                                                            sk.modelToSketchSpace(PT(0, oy + max(hs) * ay, oz + max(hs) * az)))
+            ax.isConstruction = True
+            ri = comp.features.revolveFeatures.createInput(biggest(sk), ax, op)
+            ri.setAngleExtent(False, VI.createByString("360 deg"))
+            if target is not None:
+                ri.participantBodies = [target]
+            f = comp.features.revolveFeatures.add(ri)
+            f.name = name
         elif t == "rev":
             cx, cz = p.get("c", [0, 0])
             sk = comp.sketches.add(plane(comp, comp.xZConstructionPlane, "y", -cz * CM))

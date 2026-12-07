@@ -84,6 +84,19 @@ def boxes_blender(F, oid):
                     keep.append(lv[k])
             keep.append(lv[-1])
             ts = np.radians(np.arange(0, 360, 15))
+            if "axis_yz" in p:  # 기울어진 축: 원 = 중심 o + h·a, 축에 수직인 x 와 u 방향 (GLB x, y, z → Blender x, -z, y)
+                oy, oz = p["o"]
+                ay, az = np.array(p["axis_yz"], float) / np.hypot(*p["axis_yz"])
+                for (h0, r0), (h1, r1) in zip(keep, keep[1:]):
+                    if max(r0, r1) <= 0:
+                        continue
+                    pts = []
+                    for r, h in ((r0, h0), (r1, h1)):
+                        for t in ts:
+                            x, y, z = r * np.cos(t), oy + h * ay - r * np.sin(t) * az, oz + h * az + r * np.sin(t) * ay
+                            pts.append((x, -z, y))
+                    out.append(np.array(pts, float))
+                continue
             for (y0, r0), (y1, r1) in zip(keep, keep[1:]):
                 if max(r0, r1) <= 0:
                     continue

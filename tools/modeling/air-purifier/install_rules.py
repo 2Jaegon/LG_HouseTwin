@@ -33,7 +33,8 @@ def main():
              "product_mm": {"body": {k: off["body_mm"][k] for k in ("w", "h", "d")}, "source": spec_src,
                             "glb_bbox": {k: bb[k] for k in ("w", "h", "d")}, "glb_bbox_basis": G.get("bbox_basis")},
              "weight_kg": {"value": w, "status": "공식", "source": spec_src},
-             "footprint": {"w": {"value": bb["w"], "status": "공식", "source": spec_src}, "d": {"value": bb["d"], "status": "공식", "source": spec_src}},
+             "footprint": {k: ({"value": bb[k], "status": "추정", "basis": G["bbox_wd_estimated"]} if G.get("bbox_wd_estimated") else {"value": bb[k], "status": "공식", "source": spec_src})
+                           for k in ("w", "d")},
              "clearances": {"top_min": {"value": bb["h"], "status": "공식" if not G.get("bbox_h_estimated") else "추정", "text": "제품 높이(GLB bbox 높이)", "basis": G.get("bbox_basis")}}}
         if off.get("booster_on_h_mm"):
             r["clearances"]["top_operating"] = {"value": off["booster_on_h_mm"], "status": "공식", "text": "클린부스터 작동 시 높이 (설명서 제품 규격)", "source": man}

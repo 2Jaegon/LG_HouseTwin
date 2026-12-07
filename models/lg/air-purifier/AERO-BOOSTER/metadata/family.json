@@ -1,0 +1,57 @@
+{
+ "family_id": "AERO-BOOSTER",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "흰 받침판·목·세로 살 원통 몸체·흰 목테(LG 로고)·목테 안 검은 그릴 링·위에 기울어진 반구 머리(클린 부스터, 흰 얼굴 원판·파란 빛 띠). 세로 살은 회색조 텍스처 × 흰색",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 240 x 997 x 240·9.3 kg",
+ "outputs": [
+  {
+   "id": "AERO-BOOSTER-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/AERO-BOOSTER-floor.glb",
+   "glb_sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83",
+   "bytes": 1083828,
+   "size_mm_glb": {
+    "x_w": 266.0,
+    "y_h": 997.0,
+    "z_d": 265.96
+   },
+   "bbox_mm": {
+    "w": 266.0,
+    "h": 997.0,
+    "d": 266.0
+   },
+   "bbox_basis": "높이 997 = 사양표·설명서. 폭·깊이 266 = 받침판(사진 추정). 공식 240 은 몸체 지름(설명서 p40 치수선이 몸체에서 시작)",
+   "parts": {
+    "Body": "AS155GWDL.AKOR__body_slat",
+    "Collar": "AS155GWDL.AKOR__body",
+    "CollarGrille": "ap_grille_top",
+    "Face": "ap_face",
+    "FacePrint": "ap_print_display",
+    "Head": "AS155GWDL.AKOR__body",
+    "LedRing": "ap_led",
+    "Logo": "ap_print_lg_logo",
+    "Neck": "AS155GWDL.AKOR__body",
+    "Plate": "AS155GWDL.AKOR__body",
+    "Stem": "ap_grille_top"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS155GWDL.AKOR",
+     "sku": "AS155GWDL",
+     "metadata": "metadata/AS155GWDL.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_slat"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(흰 받침판 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

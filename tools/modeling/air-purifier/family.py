@@ -92,6 +92,13 @@ def part_bbox(p):
     if t == "front":  # [x, y] 다각형을 z 범위로
         xs, ys = [q[0] for q in p["pts"]], [q[1] for q in p["pts"]]
         return [min(xs), max(xs), min(ys), max(ys), *p["z"]]
+    if t == "rev" and "axis_yz" in p:  # 기울어진 축: 점 (r, h) 이 그리는 원의 상자 합
+        (oy, oz), (ay, az) = p["o"], p["axis_yz"]
+        n = (ay * ay + az * az) ** 0.5
+        ay, az = ay / n, az / n
+        bx = [(r, oy + h * ay, abs(az) * r, oz + h * az, abs(ay) * r) for r, h in p["pts"]]
+        return [-max(b[0] for b in bx), max(b[0] for b in bx), min(b[1] - b[2] for b in bx), max(b[1] + b[2] for b in bx),
+                min(b[3] - b[4] for b in bx), max(b[3] + b[4] for b in bx)]
     if t == "rev":
         cx, cz = p.get("c", [0, 0])
         r = max(q[0] for q in p["pts"])
