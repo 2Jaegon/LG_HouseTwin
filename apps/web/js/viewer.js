@@ -29,6 +29,7 @@ import { buildCabinet, leafMesh, cabOf } from "./cabinet3d.js";
 import { counterHoles } from "./cabinet.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
+import { sunLevels } from "./sunlight.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 const VERDICT_HEX = { fit: 0x1e7a4f, conditional: 0x1e7a4f, no_fit: 0xb3261e, unknown: 0x5b6370 };
@@ -161,6 +162,9 @@ function loadModel(sku) {
   pending.set(sku, job);
   return job;
 }
+
+/** 제품 3D 모델을 불러왔는지 (true) 못 불러와 치수 상자로 그리는지 (false). 같은 요청을 다시 쓰므로 여러 번 불러도 된다 */
+export const modelReady = (sku) => loadModel(sku).catch(() => false);
 
 export function makeViewer(el, handlers = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -749,12 +753,7 @@ export function makeViewer(el, handlers = {}) {
     } else {
       goal.dir.set(...realSun.direction).normalize();
       goal.color.set(realSun.color);
-      // 직사광은 실내 간접광보다 몇 배 밝다: 창으로 든 볕이 바닥에 또렷하게
-      goal.sun = realSun.up ? 6.0 * realSun.intensity : 0;
-      // 하늘빛: 해가 진 뒤에도 박명(sky)만큼 남았다가 서서히 어두워진다
-      const sky = realSun.sky ?? (realSun.up ? 1 : 0);
-      goal.hemi = 0.1 + 0.22 * sky + 0.24 * Math.min(1, realSun.intensity * 1.4);
-      goal.env = 0.08 + 0.3 * sky;
+      Object.assign(goal, sunLevels(realSun)); // 직사광·하늘빛·주변 반사 세기 (sunlight.js)
     }
     if (instant) snapSun = true;
   };
@@ -1889,6 +1888,13 @@ export function makeViewer(el, handlers = {}) {
       return { rot: [n.rotation.x, n.rotation.y, n.rotation.z], pos: n.position.toArray(), world: w.toArray(), body: { pos: g.position.toArray(), yaw: g.rotation.y } };
     },
     partNames: (id) => { const out = []; products.traverse((o) => { if (o.isMesh && o.name && o.userData.placementId === id) out.push(o.name); }); return out; },
+    /** 방문 문짝마다 경첩 자리(walk.js doorLeaves와 같은 값)와 3D 경첩 축이 실제로 놓인 자리 (평면 좌표). 확인용 */
+    roomDoors() {
+      return (model?.userData.doors || []).map((d) => {
+        const at = new THREE.Vector3().setFromMatrixPosition(d.pivot.matrixWorld);
+        return { hinge: d.hinge, pivot: [at.x, at.z], open: d.open };
+      });
+    },
     shownPlates() { let n = 0; products.traverse((o) => { if (o.userData.verdictPlate && o.visible) n += 1; }); return n; },
     /** 문이 열리는 모델인지, 지금 열려 있는지, 조작할 부위(문·서랍)와 열린 정도. 아니면 null */
     doorsOf(id) {

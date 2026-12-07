@@ -54,3 +54,20 @@ def test_legacy_saved_run_is_not_repositioned_when_loaded(home):
     report = c.get(f"/api/projects/{pid}/runs/legacy").json()
     assert report["wall"]["wall_id"] == "w1"
     assert report["wall"]["length_mm"] < 3000
+
+
+def test_autofill_from_second_segment_keeps_one_wall_id_when_refitted(home):
+    c, svc, pid = home
+    filled = c.post(f"/api/projects/{pid}/assembly/autofill", json={"wall_id": "w1", "apps": {}})
+    assert filled.status_code == 200, filled.text
+    saved = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    assert len(saved["cab_runs"]) == len(saved["kitchen_assembly"]["runs"]) == 1
+    run = saved["cab_runs"][0]
+    assert run["wall_id"] == saved["kitchen_assembly"]["runs"][0]["wall_id"] == "w0"
+    assert run["wall_ids"] == ["w0", "w1"]
+
+    refit = c.post(f"/api/projects/{pid}/assembly/refit/preview")
+    assert refit.status_code == 200, refit.text
+    assert refit.json()["kept"] == []
+    assert [r["run_id"] for r in refit.json()["scene_state"]["cab_runs"]] == [run["run_id"]]
+    assert svc.get_project(pid)["scene_state"] == saved

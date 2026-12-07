@@ -1,8 +1,8 @@
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
-import { $app, cleanup, LABEL, shownVerdict, PURPOSE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, mm, api, apiUrl, post, put, toast, guard,
+import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb } from "./core.js";
-import { makeViewer, setProductSurfaces } from "./viewer.js";
+import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
@@ -18,6 +18,7 @@ import { buildWorld } from "./walk.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
 import { planView, placedSvg } from "./plan.js";
 import { renderPlanDiff } from "./plandiff.js";
+import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox } from "./pages.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
@@ -38,6 +39,7 @@ import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
 import { partsOf, partOfMaterial, partColours, lookOf, runOf } from "./furncolors.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboPopHtml, comboCardsHtml, bindComboCards, mountComboPop } from "./combos.js";
+import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow, kitchenTalk } from "./kitchenplan.js";
 import { wifiClient } from "./wifi/client.js";
@@ -512,6 +514,11 @@ export async function customer(pid) {
   let furnPick = false, furnHover = () => {}; // 가구 치우기: 마우스가 올라간 가구·창에만 ✕ (아래에서 채운다)
   let measuring = null, measureWall = () => {}; // 벽 길이 재기: {wall: 고른 벽 id 또는 null} (아래에서 채운다)
   let wallDraw = null, wallPoint = () => {}; // 벽 추가: 바닥에서 시작점 → 끝점 ({start} 또는 {})
+  let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
+  let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
+  let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
+  let armedRouter = false, band = "5", wallMatPick = false, wifiSpots = [], probeAt = null, probeRaf = 0; // 와이파이 도구 상태
+  let armedStart = false, flowBlocked = []; // 동선 시뮬레이터 상태
   // 맞춤장 안에 넣은 가전을 누르면 장을 고른다 (장과 가전은 같이 움직인다)
   const cabHost = (hit) => {
     if (hit?.type !== "placement" || !project) return hit;
@@ -872,16 +879,20 @@ export async function customer(pid) {
 
   // ---- 제품 서랍 ----
   catalog = await api("/api/catalog");
+  if (!studio.isConnected) return;
   setProductSurfaces(catalog); // 재질대로 반짝이고 비치게
   decorList = (await api("/api/decor").catch(() => ({ items: [] }))).items;
+  if (!studio.isConnected) return;
   // 빌트인 주방 맞춤장: 종류·마감·공식 기준이 있는 모델 (마감 색은 LG 가전 색과 따로)
   const cabInfo = await api("/api/cabinet/kinds").catch(() => ({ kinds: [], finishes: {}, rules: [] }));
+  if (!studio.isConnected) return;
   setCabinetKinds(cabInfo);
   const ruleSkus = new Set(cabInfo.rules.flatMap((r) => r.skus));
   const cabKind = (k) => cabInfo.kinds.find((q) => q.kind === k);
   // 벽면 맞춤가구: 프리셋(IKEA 공개 치수 / HouseTwin 시작값)과 시작 세트
   const cabPresets = await api("/api/cabinet/presets").catch(() => null);
-  let runEd = null, realState = null; // 편집 중인 세트와 편집 전 장면 (취소하면 이것으로 돌아간다)
+  if (!studio.isConnected) return;
+  runEd = null; realState = null; // 편집 중인 세트와 편집 전 장면 (취소하면 이것으로 돌아간다)
   let cabSku = null; // 제품 상세에서 '맞춤장 만들기'로 고른 가전: 장을 놓으면 그 안에 넣는다
   let cabAlso = []; // 마감을 같이 바꿀 다른 장
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
@@ -890,7 +901,7 @@ export async function customer(pid) {
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
   const cabCandidates = (kind) => {
     const hosts = cabKind(kind)?.host || [];
-    return catalog.filter((p) => hosts.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w)
+    return catalog.filter((p) => hosts.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.listed !== false && (p.sale_status === "ACTIVE" || p.sale_status === "SOLD_OUT") && p.product_dims_mm?.w)
       .map((p) => ({ sku: p.sku, name: p.name, rule: ruleSkus.has(p.sku) }))
       .sort((a, b) => b.rule - a.rule || a.name.localeCompare(b.name, "ko"));
   };
@@ -907,6 +918,7 @@ export async function customer(pid) {
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
   window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
   window.__lgbCam = (c) => viewer.setCamera(c);
+  window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   const endRun = () => { runEd = null; realState = null; viewer.markWall(null); studio.classList.remove("run-on"); setHint(); syncUndo(); };
   const openRun = (start = {}) => {
@@ -947,6 +959,12 @@ export async function customer(pid) {
       planProducts: (cats) => catalog.filter((p) => cats.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w)
         .map((p) => ({ sku: p.sku, name: p.name, category: p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
       look: (xz) => viewer.lookAt(xz),
+      // 고른 가전 상태: 모델을 불러온 뒤 화면에 실제로 그렸으면 ok, 못 불러오면 fail(치수 상자), 아직이면 loading
+      modelShown: (sku) => modelReady(sku).then((ok) => (!ok ? "fail" : new Promise((res) => {
+        let n = 0; // 모델이 도착하면 viewer가 다시 그린다. 몇 장면 기다려 실제로 그려졌는지 본다
+        const look = () => (viewer.drawnBoxes().some((b) => b.sku === sku) ? res("ok") : ++n > 30 ? res("loading") : requestAnimationFrame(look));
+        look();
+      }))),
       onHist: () => syncUndo(),
     }, start);
     syncUndo();
@@ -1109,6 +1127,7 @@ export async function customer(pid) {
   const families = await api("/api/catalog/families");
   // 할인 시트 기준 시각·카드 결제일 할인 조건 (제품별 할인은 각 제품의 benefit). 못 받아도 판매가는 그대로 보인다
   benefitMeta = await api("/api/catalog/benefits").catch(() => null);
+  if (!studio.isConnected) return;
   const familyOf = (sku) => families.find((f) => f.variants.some((v) => v.sku === sku));
   const onTops = new Set(families.flatMap((f) => f.variants.filter((v) => v.tabletop).map((v) => v.sku)));
   tabletop = (sku) => onTops.has(sku); // 가구 위에 올려 둘 수 있는 가전 (서버가 정한다)
@@ -1123,7 +1142,7 @@ export async function customer(pid) {
   const colorDots = (f) => f.variants.filter((x, i, a) => x.color && a.findIndex((y) => y.color === x.color && y.hex === x.hex) === i);
   // 단계별 옵션 필터: 종류를 고르면 설치 방식 → 종류 → 도어 수 → 용량 → … → 색상 순으로 좁힌다 (options.js)
   const inRange = (val, r) => { if (!r) return true; if (!val) return false; const [a, b] = r.split("-").map(Number); return val >= a && val <= b; };
-  ["fW", "fH", "sortBy"].forEach((id) => (document.getElementById(id).onchange = () => renderLib()));
+  ["fW", "fH", "sortBy"].forEach((id) => { const el = document.getElementById(id); if (el) el.onchange = () => renderLib(); });
   // 지금 LGE.COM에서 파는 제품만 고를 수 있다 (판매중·일시품절). 비매품과 판매 여부를 확인 못 한 제품은 목록에 넣지 않는다
   // (API 서버가 아직 판매 여부를 안 주는 옛 버전이면 전부 보여 준다)
   const saleKnown = families.some((f) => f.variants.some((v) => v.sale_status));
@@ -1214,13 +1233,17 @@ export async function customer(pid) {
     const n = chips.length, fn = document.getElementById("filterN"), dn = detailCount(filterState()), fo = document.getElementById("filterOn");
     fn.hidden = !n; fn.textContent = n;
     fo.hidden = !dn; fo.textContent = `${dn}개 적용`;
-    document.getElementById("applyFilter").textContent = n ? `적용하기 (${n})` : "적용하기";
-    document.getElementById("resetFilter").disabled = !n;
+    const applyBtn = document.getElementById("applyFilter");
+    const resetBtn = document.getElementById("resetFilter");
+    if (applyBtn) applyBtn.textContent = n ? `적용하기 (${n})` : "적용하기";
+    if (resetBtn) resetBtn.disabled = !n;
   };
-  document.getElementById("resetFilter").onclick = () => setFilterState({ cat: "", sel: {}, budget: null, fW: "", fH: "", q: "" });
+  const resetFilterBtn = document.getElementById("resetFilter");
+  if (resetFilterBtn) resetFilterBtn.onclick = () => setFilterState({ cat: "", sel: {}, budget: null, fW: "", fH: "", q: "" });
   // 적용하기: 필터 칸을 접고 고른 조건의 제품 목록을 바로 보여 준다 (조건은 고르는 대로 이미 반영돼 있다)
   const openFilter = (on) => { filterBox.open = on; saveUiState(pid, { filterOpen: on }); };
-  document.getElementById("applyFilter").onclick = () => {
+  const applyFilterBtn = document.getElementById("applyFilter");
+  if (applyFilterBtn) applyFilterBtn.onclick = () => {
     openFilter(false);
     libAside.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -1306,6 +1329,14 @@ export async function customer(pid) {
       const cur = f.variants.find((v) => v.sku === pick[f.family_id]) || f.variants[0];
       if (!ok(cur)) { const v = f.variants.find((x) => left.has(x.sku) && ok(x)); if (v) pick[f.family_id] = v.sku; }
     });
+    const qUp = (document.getElementById("q").value || "").trim().toUpperCase();
+    if (qUp.length >= 4) items.forEach((f) => { // 모델 코드로 검색했을 때 일치하는 색상·파생 모델을 바로 보여 준다
+      const cur = pick[f.family_id] || f.variants[0].sku;
+      if (!cur.toUpperCase().includes(qUp)) {
+        const hit = f.variants.find((x) => left.has(x.sku) && x.sku.toUpperCase().includes(qUp));
+        if (hit) pick[f.family_id] = hit.sku;
+      }
+    });
     suggPool = items.filter((f) => !f.demo_only && f.product_dims_mm?.w && f.product_dims_mm?.h && f.product_dims_mm?.d)
       .slice(0, SUGG_POOL).map((f) => pick[f.family_id] || f.variants[0].sku);
     scheduleSuggest();
@@ -1320,7 +1351,7 @@ export async function customer(pid) {
       const d = f.product_dims_mm || {}, sized = d.w && d.h && d.d;
       const sku = pick[f.family_id] || f.variants[0].sku, v = f.variants.find((x) => x.sku === sku);
       const dots = colorDots(f), many = dots.length > 1;
-      return `<li class="prod ${f.variants.some((x) => x.sku === armed) ? "armed" : ""} ${sized ? "" : "nosize"}" draggable="${sized ? "true" : "false"}" data-sku="${esc(sku)}">
+      return `<li class="prod ${f.variants.some((x) => x.sku === armed) ? "armed" : ""} ${sized ? "" : "nosize"}" draggable="${sized ? "true" : "false"}" data-sku="${esc(sku)}" tabindex="0" role="button" aria-label="${esc(f.name)} 상세 보기">
         <i class="dot tile thumb" style="--tint:${esc(v.hex || "#fff")}${v.thumb ? "" : `;background:${esc(v.hex || "#fff")}`}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="${esc(f.name)} ${esc(finishLabel(v))}" loading="lazy" decoding="async" draggable="false">` : ""}<span>${esc(CATEGORY[f.category] || f.category)}</span></i>
         <div class="body"><div class="name">${esc(f.name)}</div>
           ${f.demo_only ? "" : `<div class="model">${esc(sku)}</div>`}
@@ -1343,9 +1374,14 @@ export async function customer(pid) {
     });
     document.querySelectorAll("#lib [data-place]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); openLib(false); autoPlace(b.dataset.place); }));
     document.querySelectorAll("#lib [data-sku]").forEach((li) => {
-      li.onclick = () => {
+      const openCard = () => {
         if (armed && armed === li.dataset.sku) { armed = null; ghost(null); setHint(); renderLib(); return; }
         openDetail(li.dataset.sku);
+      };
+      li.onclick = openCard;
+      li.onkeydown = (e) => {
+        if (e.target !== li) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); }
       };
       li.ondragstart = (e) => e.dataTransfer.setData("text/sku", li.dataset.sku);
     });
@@ -1369,11 +1405,22 @@ export async function customer(pid) {
       : "";
     return chips + models;
   };
-  const closeDetail = () => { pdModal.hidden = true; pdModal.innerHTML = ""; };
+  let openDetailSeq = 0;
+  let lastDetailTrigger = null;
+  const closeDetail = () => {
+    openDetailSeq += 1;
+    pdModal.hidden = true;
+    pdModal.removeAttribute("aria-modal");
+    pdModal.innerHTML = "";
+    const ret = lastDetailTrigger;
+    lastDetailTrigger = null;
+    if (ret?.isConnected) ret.focus({ preventScroll: true });
+  };
   // 지예: 들어가는지는 넣고 나서 3D에서 판단한다 (초록/빨강). 상세 창에는 판정 줄을 두지 않는다
   const openDetail = (sku, pl = null) => { // pl: 3D 메뉴 '상세'로 연 배치 → 그 배치의 검사 치수도 보여 준다 (⑥)
     const p = prodOf(sku), f = familyOf(sku);
     if (!p || !f) return;
+    if (pdModal.hidden && document.activeElement instanceof HTMLElement) lastDetailTrigger = document.activeElement;
     pick[f.family_id] = sku;
     const v = f.variants.find((x) => x.sku === sku) || {};
     const d = p.product_dims_mm || {}, sized = d.w && d.h && d.d;
@@ -1391,11 +1438,12 @@ export async function customer(pid) {
     ].filter(([, val]) => val);
     pdModal.innerHTML = `
       <div class="pd-top">
-        <div class="pd-photo${v.thumb ? " has-photo" : ""}" style="background-color:${esc(v.hex || "#fff")}${v.thumb ? `;background-image:url('${esc(v.thumb)}')` : ""}" role="img" aria-label="${esc(f.name)} ${esc(finishLabel(v))}"><span>${esc(CATEGORY[p.category] || p.category)}</span></div>
+        <div class="pd-photo${v.thumb ? " has-photo" : ""}" style="background-color:${safeHex(v.hex, "#fff")}${v.thumb && !/['"\\()<>]/.test(v.thumb) ? `;background-image:url('${esc(v.thumb)}')` : ""}" role="img" aria-label="${esc(f.name)} ${esc(finishLabel(v))}"><span>${esc(CATEGORY[p.category] || p.category)}</span></div>
         <div class="pd-title">
           <h2>${esc(f.name)}</h2>
           <p class="muted">${esc(CATEGORY[p.category] || p.category)} · ${esc(sku)}</p>
           ${typeof price === "number" ? `<p class="pd-price">${priceTagHtml(price, v.benefit ?? p.benefit)}</p>${needsCheck(v.benefit ?? p.benefit) ? `<p class="hint-sm">${esc((v.benefit ?? p.benefit).reason)}</p>` : ""}` : ""}
+          <div class="pd-benefit" id="pdBenefit"></div>
           ${f.demo_only ? `<span class="badge demo">가상 데이터 · 실제 제품 아님</span>` : ""}
           ${pdOptions(f, sku)}
         </div>
@@ -1406,8 +1454,9 @@ export async function customer(pid) {
       <div class="pd-actions">
         <button class="primary" id="pdPlace" ${sized ? "" : "disabled"}>${sized ? "넣어 보기" : "치수가 없어 놓을 수 없어요"}</button>
         ${sized && cabHostKind(p) && cabPresets ? `<button class="ghost" id="pdCab" title="${ruleSkus.has(sku) ? "LG 공식 설치 기준으로 판정해요" : "공식 설치 기준이 없어 외형만 견줘요"}">맞춤장 만들기</button>` : ""}
-        ${p.source_url ? `<a class="btn ghost" href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 보기</a>` : ""}
+        ${safeHref(p.source_url) ? `<a class="btn ghost" href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기</a>` : ""}
       </div>`;
+    pdModal.setAttribute("aria-modal", "true");
     pdModal.hidden = false;
     pdModal.querySelectorAll("[data-pd-variant]").forEach((b) => (b.onclick = () => { openDetail(b.dataset.pdVariant); renderLib(); }));
     const pdModel = document.getElementById("pdModel");
@@ -1429,13 +1478,23 @@ export async function customer(pid) {
     };
     place.focus({ preventScroll: true });
     pdModal.scrollTop = 0;
+    if (!f.demo_only) {
+      const seq = ++openDetailSeq;
+      const effAff = benefitIssuer === "NONE" ? false : benefitIncludeAffiliate;
+      loadBenefitEstimate([{ sku }], benefitIssuer, effAff).then((data) => {
+        const pb = document.getElementById("pdBenefit");
+        if (seq !== openDetailSeq || !pb || !pb.isConnected) return;
+        pb.innerHTML = compactBenefitHtml(data);
+        pb.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => openDetail(btn.dataset.benefitSku)));
+      });
+    }
   };
   pdModal.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeDetail(); } });
   document.getElementById("q").oninput = renderLib;
   renderCats(); renderLib();
 
   // ---- 미리 보기(저장 없이 판정) ----
-  const ghost = (res) => {
+  ghost = (res) => {
     const g = document.getElementById("ghost");
     if (!g) return;
     g.innerHTML = res ? placedSvg({ center_xz: res.pose.center_xz, yaw_rad: res.pose.yaw_rad, size_m: res.size_m, verdict: res.verdict }, pv.sw, false, true) : "";
@@ -1461,7 +1520,7 @@ export async function customer(pid) {
   const onShift = (e) => { if (e.key !== "Shift" || shiftDown === (e.type === "keydown")) return; shiftDown = e.type === "keydown"; if (wallDraw && lastHover) follow(lastHover); };
   document.addEventListener("keydown", onShift); document.addEventListener("keyup", onShift);
   cleanup.push(() => { document.removeEventListener("keydown", onShift); document.removeEventListener("keyup", onShift); });
-  const follow = (p) => {
+  follow = (p) => {
     lastHover = p;
     if (armedRouter && !armed) { viewer.routerFollow(p); if (simOn("wifi")) guard(runWifi)(true, { xz: p, surfaceY: viewer.routerInfo?.().y }); return; }
     if (armedStart && !armed) { viewer.personFollow(p); return; }
@@ -2017,6 +2076,8 @@ export async function customer(pid) {
   window.addEventListener("blur", camKeysOff);
   cleanup.push(() => { document.removeEventListener("keyup", onKeyUp); window.removeEventListener("blur", camKeysOff); });
   const onKey = (e) => {
+    const osEl = document.getElementById("orderSheet");
+    if (e.key === "Escape" && osEl && !osEl.hidden) { e.preventDefault(); closeOrder(); return; }
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return; // 채팅·검색·치수 입력 중에는 단축키 없음
     if (viewer.walking()) return; // 둘러보기 중에는 걷기 키만 (뷰어가 받는다)
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -2096,7 +2157,7 @@ export async function customer(pid) {
   // ---- 오른쪽 패널 ----
   // 3D 위: 고른 제품의 판정 한 줄, 아래 조작 버튼 (키보드 없이 다 되게)
   const actBar = document.getElementById("actBar"), fitBadge = document.getElementById("fitBadge");
-  const BADGE = { fit: "배치가 가능합니다!", conditional: "배치가 가능합니다!", no_fit: "이 자리에는 안 들어가요", unknown: "판정할 정보가 부족해요" };
+  const BADGE = { fit: "배치가 가능합니다!", conditional: "현장 확인이 필요해요", no_fit: "이 자리에는 안 들어가요", unknown: "판정할 정보가 부족해요" };
   const autoPlace = guard(async (sku, size_m = null) => {
     if (cabKindOf(sku)) { const r = await placeCab(sku, null); viewer.lookAt(r.placement.center_xz); return; }
     const r = await post(`/api/projects/${pid}/auto-place`, { sku, ...(size_m ? { size_m } : {}) });
@@ -2547,12 +2608,15 @@ export async function customer(pid) {
     const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl);
     fitBadge.hidden = !x || walking;
     if (x) {
-      // 안 들어가면 왜 안 되는지와 고치는 방법까지 한 줄로 (벽·가구·다른 제품과 겹칠 때 등)
-      const r = x.verdict === "no_fit" ? badReasons(x)[0] : null;
-      fitBadge.className = `fit-badge v-${shownVerdict(x.verdict)}`;
+      // 안 들어가거나 현장 점검이 필요하면 이유와 해결 안내까지 한 줄로 보여 준다
+      const sv = shownVerdict(x.verdict, x.reasons);
+      const r = sv === "no_fit"
+        ? badReasons(x)[0]
+        : (sv === "conditional" ? (x.reasons || []).find((q) => q.verdict === "conditional" && !SOFT_FIT_NOTES.has(q.code)) : null);
+      fitBadge.className = `fit-badge v-${sv}`;
       const doorShut = x.sku === DOOR_SKU && r?.code === "front_blocked"; // 문은 열리는지부터 말해 준다
       const blocksDoor = r?.code === "door_blocked";
-      const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[x.verdict] || BADGE.unknown;
+      const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       fitBadge.innerHTML = `<b>${esc(head)}</b>${why ? `<span>${esc(why)}</span>` : ""}`;
       // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
@@ -2712,18 +2776,31 @@ export async function customer(pid) {
       const p = prodOf(x.sku) || { name: x.sku, cmf_options: [] };
       const fv = familyOf(x.sku)?.variants.find((q) => q.sku === x.sku);
       box.innerHTML = `
-        <div class="insp-photo" style="background-color:${esc(x.hex || fv?.hex || "#fff")}">${fv?.thumb ? `<img src="${esc(fv.thumb)}" alt="${esc(p.name)}">` : ""}
+        <div class="insp-photo" style="background-color:${safeHex(x.hex || fv?.hex, "#fff")}">${fv?.thumb ? `<img src="${esc(fv.thumb)}" alt="${esc(p.name)}">` : ""}
           <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
         <h2 class="insp-name">${esc(p.name)}</h2>
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
+        <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
         ${doorRowHtml(x.placement_id)}
-        <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${p.source_url && !p.demo_only ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
+        <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
       box.querySelector("#inspClose").onclick = () => { selPl = null; draw(); renderInspector(); renderPlacements(); };
+      if (!p.demo_only) {
+        const curSku = x.sku;
+        const seq = ++inspBenefitSeq;
+        const effAff = benefitIssuer === "NONE" ? false : benefitIncludeAffiliate;
+        loadBenefitEstimate([x], benefitIssuer, effAff).then((data) => {
+          const ib = document.getElementById("inspBenefit");
+          const curPl = project?.scene_state.placements.find((q) => q.placement_id === selPl);
+          if (seq !== inspBenefitSeq || !ib || !ib.isConnected || selPl !== x.placement_id || curPl?.sku !== curSku) return;
+          ib.innerHTML = compactBenefitHtml(data);
+          ib.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => openDetail(btn.dataset.benefitSku)));
+        });
+      }
       const cook = project.scene_state.cooktops?.[x.placement_id];
       if (cook) renderHoodCard(box, x, cook);
       return;
@@ -2753,29 +2830,148 @@ export async function customer(pid) {
   };
   // ---- 구매 및 설치 신청: 놓은 제품과 판정을 모아 보여 주고, 구매는 LGE.COM, 설치는 방문 신청으로 잇는다 ----
   const orderSheet = document.getElementById("orderSheet");
-  const closeOrder = () => { orderSheet.hidden = true; orderSheet.innerHTML = ""; };
+  const BENEFIT_CACHE_TTL_MS = 60_000;
+  const benefitCache = new Map();
+  let inspBenefitSeq = 0;
+  let orderBenefitSeq = 0;
+  let barBenefitSeq = 0;
+  let lastOrderTrigger = null;
+  const inFlightBenefits = new Map();
+  let benefitIssuer = "";
+  let benefitIncludeAffiliate = false;
+  const loadBenefitEstimate = async (pls, issuer = benefitIssuer, includeAffiliate = benefitIncludeAffiliate) => {
+    const skus = pls.map((x) => x.sku).filter(Boolean);
+    if (!skus.length) return null;
+    const effIssuer = issuer || "";
+    const effAff = effIssuer === "NONE" ? false : Boolean(includeAffiliate);
+    const key = `${skus.slice().sort().join(",")}|${effIssuer}|${effAff ? 1 : 0}`;
+    const cached = benefitCache.get(key);
+    if (cached && (Date.now() - cached.at) < BENEFIT_CACHE_TTL_MS) return cached.data;
+    if (cached) benefitCache.delete(key);
+    if (inFlightBenefits.has(key)) return inFlightBenefits.get(key);
+    const req = (async () => {
+      try {
+        const data = await fetchProjectBenefits(post, pid, {
+          models: skus.length > 20 ? null : skus,
+          preferred_card_issuer: effIssuer || null,
+          include_affiliate_cards: effAff,
+        });
+        if (data && data.available && !data.fallback_used) {
+          if (benefitCache.size >= 50) benefitCache.delete(benefitCache.keys().next().value);
+          benefitCache.set(key, { data, at: Date.now() });
+        }
+        return data;
+      } catch {
+        return null;
+      } finally {
+        inFlightBenefits.delete(key);
+      }
+    })();
+    inFlightBenefits.set(key, req);
+    return req;
+  };
+  const updateOrderBenefitSub = (pls) => {
+    if (!pls.length) return;
+    const reqKey = `${pls.map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}|${benefitIncludeAffiliate ? 1 : 0}`;
+    const seq = ++barBenefitSeq;
+    loadBenefitEstimate(pls, benefitIssuer, benefitIncludeAffiliate).then((data) => {
+      const sub = document.getElementById("orderBenefitSub");
+      if (seq !== barBenefitSeq || !sub || !sub.isConnected) return;
+      const curKey = `${lgOnly(project.scene_state.placements).map((x) => x.sku).filter(Boolean).sort().join(",")}|${benefitIssuer}|${benefitIncludeAffiliate ? 1 : 0}`;
+      if (curKey !== reqKey) return;
+      const html = benefitsBarHtml(data);
+      if (html) { sub.innerHTML = html; sub.hidden = false; } else { sub.innerHTML = ""; sub.hidden = true; }
+    });
+  };
+  const closeOrder = () => {
+    orderBenefitSeq += 1;
+    studio?.classList.remove("order-open");
+    orderSheet.hidden = true;
+    orderSheet.removeAttribute("aria-modal");
+    orderSheet.innerHTML = "";
+    const ret = lastOrderTrigger;
+    lastOrderTrigger = null;
+    if (ret?.isConnected) ret.focus({ preventScroll: true });
+  };
   const openOrder = () => {
+    if (orderSheet.hidden && document.activeElement instanceof HTMLElement) lastOrderTrigger = document.activeElement;
     const pls = lgOnly(project.scene_state.placements); // 가구·소품은 꾸미기용이라 신청에 넣지 않는다
-    const bad = pls.filter((x) => x.verdict === "no_fit").length;
+    const bad = pls.filter((x) => shownVerdict(x.verdict, x.reasons) === "no_fit").length;
+    const warn = pls.filter((x) => {
+      const sv = shownVerdict(x.verdict, x.reasons);
+      return sv === "conditional" || sv === "unknown";
+    }).length;
     const priceOf = (x) => (prodOf(x.sku) || {}).price_krw;
     const known = pls.map(priceOf).filter((n) => typeof n === "number");
     const sum = known.reduce((a, b) => a + b, 0);
+    const sumStatus = bad
+      ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>`
+      : (warn ? ` · <b class="cond">${warn}개는 현장 점검 또는 정보 보완이 필요해요</b>` : ""); // 전원·급배수는 아래 제품별 확인에서 따로 본다
     orderSheet.innerHTML = `
       <div class="order-head"><h2>구매 및 설치 신청</h2><button class="ghost small" id="orderClose">닫기</button></div>
-      ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${bad ? ` · <b class="bad">${bad}개는 지금 자리에 설치하기 어려워요</b>` : ""}</p>
+      ${pls.length ? `<p class="order-sum">놓은 제품 <b>${pls.length}개</b>${sumStatus}</p>
       <p class="hint-sm">제품마다 공간 판정과 전원·급배수 판정을 따로 보여 드려요. 눌러서 남은 확인 항목을 볼 수 있어요.</p>
       <div id="ucBox"><p class="hint-sm">연결 조건을 확인하는 중…</p></div>
-      <ul class="order-list">${pls.map((x) => { const p = prodOf(x.sku) || { name: x.sku }; return `<li class="${x.verdict === "no_fit" ? "nofit" : ""}">
-        <i class="dot" style="background:${esc(x.hex || "#fff")}"></i>
+      <ul class="order-list">${pls.map((x) => { const p = prodOf(x.sku) || { name: x.sku }; const link = safeHref(p.source_url); return `<li class="${x.verdict === "no_fit" ? "nofit" : ""}">
+        <i class="dot" style="background:${safeHex(x.hex, "#fff")}"></i>
         <span class="nm">${esc(p.name)}<small>${esc(x.sku)}${x.color ? ` · ${esc(x.color)}` : ""}</small></span>
         ${typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
         ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
-        ${p.source_url && !p.demo_only ? `<a class="btn ghost small" href="${esc(p.source_url)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
-      ${known.length ? `<p class="order-all"><span>합계 (판매가)</span><b>${sum.toLocaleString("ko-KR")}원</b></p>${cartHtml(cartOf(pls.map((x) => ({ sku: x.sku, price: priceOf(x), b: prodOf(x.sku)?.benefit, cat: prodOf(x.sku)?.category })), benefitMeta, payPref), benefitMeta, { full: true })}` : ""}
+        ${link && !p.demo_only ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
+      ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
+      <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
       <div class="order-actions ir-box" id="irBox"></div>`
       : `<p class="order-sum">아직 놓은 제품이 없어요.</p><p class="order-note">왼쪽 목록에서 제품을 골라 3D에 놓으면, 설치할 수 있는 자리인지 검사한 결과와 함께 신청할 수 있어요.</p>`}`;
+    orderSheet.setAttribute("aria-modal", "true");
     orderSheet.hidden = false;
+    studio?.classList.add("order-open");
+    const renderOrderBenefits = async (issuer = benefitIssuer, includeAffiliate = benefitIncludeAffiliate) => {
+      const box = document.getElementById("orderBenefits");
+      const curPls = lgOnly(project.scene_state.placements);
+      if (!box || !curPls.length) return;
+      const effIssuer = issuer || "";
+      const effAff = effIssuer === "NONE" ? false : Boolean(includeAffiliate);
+      const seq = ++orderBenefitSeq;
+      const prevFocusId = box.contains(document.activeElement) ? document.activeElement.id : "";
+      box.setAttribute("aria-busy", "true");
+      const selEl = box.querySelector("#benefitIssuer");
+      if (selEl) selEl.disabled = true;
+      const affEl = box.querySelector("#benefitAffiliate");
+      if (affEl) affEl.disabled = true;
+      const data = await loadBenefitEstimate(curPls, effIssuer, effAff);
+      if (seq !== orderBenefitSeq || !box.isConnected) return;
+      const curActive = document.activeElement;
+      const shouldRestoreFocus = Boolean(prevFocusId) && (!curActive || curActive === document.body || box.contains(curActive));
+      const openSelectors = [...box.querySelectorAll("details[open]")]
+        .map((d) => [...d.classList].find((c) => c.startsWith("benefit-")))
+        .filter(Boolean);
+      box.setAttribute("aria-busy", "false");
+      box.innerHTML = orderBenefitsHtml(data, effIssuer, effAff);
+      openSelectors.forEach((cls) => box.querySelector(`details.${cls}`)?.setAttribute("open", ""));
+      if (shouldRestoreFocus) box.querySelector(`#${CSS.escape(prevFocusId)}`)?.focus({ preventScroll: true });
+      const syncViews = () => {
+        const latestPls = lgOnly(project.scene_state.placements);
+        updateOrderBenefitSub(latestPls);
+        if (selPl) renderInspector();
+      };
+      const sel = box.querySelector("#benefitIssuer");
+      if (sel) sel.onchange = () => {
+        benefitIssuer = sel.value;
+        renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
+        syncViews();
+      };
+      const aff = box.querySelector("#benefitAffiliate");
+      if (aff) aff.onchange = () => {
+        benefitIncludeAffiliate = aff.checked;
+        renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
+        syncViews();
+      };
+      const retryBtn = box.querySelector("#benefitRetry");
+      if (retryBtn) retryBtn.onclick = () => renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
+      box.querySelectorAll("[data-benefit-sku]").forEach((btn) => (btn.onclick = () => { closeOrder(); openDetail(btn.dataset.benefitSku); }));
+    };
+    if (pls.length) renderOrderBenefits(benefitIssuer, benefitIncludeAffiliate);
     const ucBox = document.getElementById("ucBox");
     if (ucBox) api(`/api/projects/${pid}/utility-check`).then((chk) => {
       if (!ucBox.isConnected) return;
@@ -2832,6 +3028,7 @@ export async function customer(pid) {
     dims_unknown: "치수 정보가 없어서 판정을 못 해요",
   };
   const badReasons = (x) => (x.reasons || []).filter((r) => r.verdict === "no_fit");
+  const warnReasons = (x) => (x.reasons || []).filter((r) => r.verdict === "conditional" && !SOFT_FIT_NOTES.has(r.code));
   // 도면에만 있는 벽 앞: 스캔이 못 본 곳이라 실제 길이를 재야 확정된다 (2026-12-03)
   const onPlanWall = (x) => (x.reasons || []).find((r) => r.code === "plan_only");
   const checkHtml = (pls) => {
@@ -2855,14 +3052,22 @@ export async function customer(pid) {
   const renderCheck = (pls) => {
     const box = document.getElementById("chkBox");
     if (!pls.length) { box.innerHTML = ""; return; }
-    const bad = pls.filter((x) => x.verdict === "no_fit");
+    const bad = pls.filter((x) => shownVerdict(x.verdict, x.reasons) === "no_fit");
+    const warn = pls.filter((x) => {
+      const sv = shownVerdict(x.verdict, x.reasons);
+      return (sv === "conditional" || sv === "unknown") && !onPlanWall(x);
+    });
     const need = checkHtml(pls);
+    const warnHtml = warn.length ? `<p class="chk-head"><span class="mk" aria-hidden="true">!</span><b>현장 점검이 필요한 제품 ${warn.length}개</b></p>
+        <ul class="chk-list">${warn.map((x) => { const r = warnReasons(x)[0]; return `<li><button data-chk="${esc(x.placement_id)}">
+          <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "치수·여유 공간 확인이 필요해요")}</span>
+          <em>${esc(FIX[r?.code] || "자리를 다시 확인해 주세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>` : "";
     box.innerHTML = (!bad.length
-      ? (need ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>설치하기 어려운 자리는 없어요</b><small>조건부 항목은 '구매 및 설치 신청'에서 제품별로 봐요</small></span></p>`)
+      ? (need || warnHtml ? "" : `<p class="chk-ok"><span class="mk" aria-hidden="true">✓</span><span><b>설치하기 어려운 자리는 없어요</b><small>조건부 항목은 '구매 및 설치 신청'에서 제품별로 봐요</small></span></p>`)
       : `<p class="chk-head"><span class="mk bad" aria-hidden="true">✕</span><b>설치하기 어려운 제품 ${bad.length}개</b></p>
         <ul class="chk-list">${bad.map((x) => { const r = badReasons(x)[0]; return `<li><button data-chk="${esc(x.placement_id)}">
           <b>${esc(prodOf(x.sku)?.name || x.sku)}</b><span>${esc(r?.label || "이 자리에는 안 들어가요")}</span>
-          <em>${esc(FIX[r?.code] || "다른 자리로 옮겨 보세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>`) + need + `<div id="ucSide"></div>`;
+          <em>${esc(FIX[r?.code] || "다른 자리로 옮겨 보세요")}</em><i aria-hidden="true">찾아가기 ›</i></button></li>`; }).join("")}</ul>`) + warnHtml + need + `<div id="ucSide"></div>`;
     refreshUtilitySide();
     box.querySelectorAll("[data-chk]").forEach((b) => (b.onclick = () => focusPlacement(b.dataset.chk)));
     box.querySelectorAll("[data-chk-measure]").forEach((b) => (b.onclick = () => {
@@ -2881,15 +3086,18 @@ export async function customer(pid) {
     const price = (x) => familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.price_krw;
     const known = pls.map(price).filter((v) => typeof v === "number"), tot = document.getElementById("orderTotal");
     tot.hidden = !pls.length;
-    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}`
-      + (known.length ? cartHtml(cartOf(pls.map((x) => ({ sku: x.sku, price: price(x), b: familyOf(x.sku)?.variants.find((q) => q.sku === x.sku)?.benefit, cat: prodOf(x.sku)?.category })), benefitMeta, payPref), benefitMeta) : "") : "";
+    tot.innerHTML = pls.length ? `<span>LG 가전 ${pls.length}개</span><b>${known.length ? `${known.reduce((a, b) => a + b, 0).toLocaleString("ko-KR")}원` : "가격 정보 없음"}</b>${known.length < pls.length ? `<small>가격 정보가 없는 ${pls.length - known.length}개는 빼고 더했어요</small>` : ""}<span class="order-benefit-sub" id="orderBenefitSub" hidden></span>` : "";
+    updateOrderBenefitSub(pls);
     const ob = document.getElementById("orderBtn");
     ob.classList.toggle("primary", pls.length > 0); ob.classList.toggle("ghost", !pls.length);
-    document.getElementById("pls").innerHTML = every.length ? every.map((x) => `
-      <li data-sel="${esc(x.placement_id || "")}" class="${x.placement_id === selPl ? "on" : ""}">
-        <i class="dot" style="background:${esc(x.hex || "#fff")}"></i><span style="flex:1">${esc(nameOf(x.sku))}</span>${x.verdict !== "no_fit" && onPlanWall(x) ? `<span class="badge conditional">확인 필요</span>` : shownVerdict(x.verdict) === "fit" ? "" : `<span class="badge ${shownVerdict(x.verdict)}">${LABEL[x.verdict]}</span>`}</li>`).join("")
+    document.getElementById("pls").innerHTML = every.length ? every.map((x) => { const sv = shownVerdict(x.verdict, x.reasons); return `
+      <li data-sel="${esc(x.placement_id || "")}" class="${x.placement_id === selPl ? "on" : ""}" tabindex="0" role="button">
+        <i class="dot" style="background:${safeHex(x.hex, "#fff")}"></i><span style="flex:1">${esc(nameOf(x.sku))}</span>${x.verdict !== "no_fit" && onPlanWall(x) ? `<span class="badge conditional">확인 필요</span>` : sv === "fit" ? "" : `<span class="badge ${sv}">${LABEL[sv] || LABEL[x.verdict]}</span>`}</li>`; }).join("")
       : `<li class="muted">아직 없어요. 왼쪽에서 가전이나 가구를 골라 3D에 놓아 보세요.</li>`;
-    document.querySelectorAll("#pls [data-sel]").forEach((li) => (li.onclick = () => focusPlacement(li.dataset.sel)));
+    document.querySelectorAll("#pls [data-sel]").forEach((li) => {
+      li.onclick = () => focusPlacement(li.dataset.sel);
+      li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusPlacement(li.dataset.sel); } };
+    });
     const gone = project.scene_state.hidden_objects || [];
     if (gone.length) document.getElementById("pls").insertAdjacentHTML("beforeend", `<li class="muted" style="font-size:12px">치운 기존 가구 ${gone.length}개 <span class="spacer"></span><button class="small ghost" id="restore">모두 되돌리기</button></li>`);
     const walls = project.scene_state.hidden_walls || [];
@@ -3398,7 +3606,7 @@ export async function customer(pid) {
   // ---- 살아 보기: 와이파이 ----
   // 거리·벽 재질·문틈·가구·반사·회절·간섭까지 계산해서 (js/wifi/) 바닥에 끊김 없는 색과 등고선으로 보여 준다.
   // 계산은 Worker에서: 공유기를 끄는 동안 0.3 m 미리보기, 내려놓으면 0.1 m. 바닥에 마우스를 올리면 왜 약한지 막대로
-  let armedRouter = false, band = "5", wallMatPick = false, wifiSpots = [], probeAt = null, probeRaf = 0;
+  armedRouter = false; band = "5"; wallMatPick = false; wifiSpots = []; probeAt = null; probeRaf = 0;
   const WIFI_DEF = { mode: "dbm", causes: Object.fromEntries(WIFI_CAUSES.map(([k]) => [k, true])), rxH: 1.0, congestion: 0, microwaveOn: false };
   let wifiView = { ...WIFI_DEF, ...(saved.wifi || {}), causes: { ...WIFI_DEF.causes, ...(saved.wifi?.causes || {}) } };
   const saveWifi = () => saveUiState(pid, { wifi: wifiView });
@@ -3412,7 +3620,7 @@ export async function customer(pid) {
   let tipXY = [0, 0];
   const onTipMove = (e) => { tipXY = [e.clientX, e.clientY]; };
   document.getElementById("viewer").addEventListener("pointermove", onTipMove);
-  const hideProbe = () => { probeAt = null; wifiTip.hidden = true; viewer.setWifiProbe(null); };
+  hideProbe = () => { probeAt = null; wifiTip.hidden = true; viewer.setWifiProbe(null); };
   // 집이 바뀌었을 때만 Worker에 다시 보낸다 (공유기만 옮기면 그대로)
   const ensureWifiScene = () => {
     const ss = project.scene_state;
@@ -3550,7 +3758,7 @@ export async function customer(pid) {
     })));
   };
   // 커서 탐침: 그 점까지 직접 경로 + 가장 센 반사·회절 1~2개를 3D 선으로, 지나간 벽·가구에 배지, 옆에 막대
-  const probeWifi = (p) => {
+  probeWifi = (p) => {
     if (!simOn("wifi") || !project.scene_state.router || !wifiScn?.router || armed || armedRouter || armedStart || wallMatPick || viewer.held() || mode !== "move") { if (probeAt) hideProbe(); return; }
     probeAt = p;
     if (probeRaf) return;
@@ -3700,7 +3908,7 @@ export async function customer(pid) {
   // ---- 살아 보기: 동선 ----
   // 처음에 "어디서 출발할까요?"를 묻고, 마우스를 따라오는 사람을 놓은 자리에서 가전 앞까지 걸어 본다.
   // 길이 막혀 못 가는 제품에는 3D에 ✕가 뜨고, 누르면 그 제품을 뺀다. 싱크대는 가구(수납)에서 놓는다.
-  let armedStart = false, flowBlocked = [];
+  armedStart = false; flowBlocked = [];
   leaveProbe = () => { hideProbe(); if (armed) ghost(null); if (armedRouter) viewer.routerFollow(null); if (armedStart) viewer.personFollow(null); };
   const flowX = document.getElementById("flowX");
   const clearFlowX = () => { flowBlocked = []; flowX.innerHTML = ""; };
@@ -3869,7 +4077,14 @@ export async function customer(pid) {
       $app.innerHTML = `<div class="panel"><h1>집을 찾을 수 없어요</h1><p class="sub">${esc(pid)} 프로젝트가 서버에 없습니다. 서버의 저장 폴더(STORAGE_DIR)가 바뀌었거나 지워졌을 수 있어요.</p><a class="btn" href="#/new">새로 스캔 올리기</a></div>`;
       return;
     }
-    toast(e.message, true);
+    if (project) toast(e.message, true); // 집 자료는 받았고 그리다 막힘: 보이는 화면은 그대로 둔다
+    else { // 집 자료를 못 받음: '불러오는 중…' 빈 화면 대신 까닭과 할 일. 다시 시도는 새로 고침 없이 이 화면을 다시 연다
+      const f = loadFailInfo(e);
+      $app.innerHTML = `<div class="panel"><h1>${esc(f.title)}</h1><p class="sub">${esc(f.reason)}</p>${f.retry ? '<button class="btn" id="retryLoad">다시 시도</button> ' : ""}<a class="btn ghost" href="#/new">시작 페이지로</a></div>`;
+      const retry = document.getElementById("retryLoad");
+      if (retry) retry.onclick = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+      return;
+    }
   }
   if (project) {
     rememberHome(pid, token || project.share_token);
@@ -3921,7 +4136,10 @@ export async function customer(pid) {
     startTour(steps, { face: BOT_SVG });
   };
   document.getElementById("tourBtn").onclick = runTour;
-  if (project && !tourSeen()) { if (homeInfo?.pending) tourLater = runTour; else setTimeout(runTour, 600); }
+  if (project && !tourSeen()) {
+    if (homeInfo?.pending) tourLater = runTour;
+    else { const onboardTimer = setTimeout(runTour, 600); cleanup.push(() => clearTimeout(onboardTimer)); }
+  }
   // 채팅(Claude·Codex) 쪽 변경을 2초마다 확인
   const timer = setInterval(() => refresh().catch(() => {}), 2000);
   cleanup.push(() => clearInterval(timer));

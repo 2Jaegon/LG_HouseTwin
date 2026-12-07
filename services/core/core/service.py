@@ -12,10 +12,12 @@ from dataclasses import replace
 import re
 import secrets
 import shutil
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from recommender.cmf import rank_cmf
+from recommender.benefits import LgbClient, estimate_benefits as calc_benefits
 from recommender.finishes import TEXTURE_KO, load_finishes, rank_finishes
 from recommender.fit import FitConfig, check_fit
 from recommender.install import install_checklist
@@ -34,6 +36,7 @@ from . import config
 from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
+from .store import Store, atomic_write_text
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from .model_datum import drop_m as model_drop_m, env_m as model_env_m
 from recommender.cabinet import KINDS as CAB_KINDS
@@ -76,6 +79,26 @@ class Invalid(ValueError):
 
 def now() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
+
+
+_PID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def _validate_usdz_zip(path: Path) -> None:
+    if not zipfile.is_zipfile(path):
+        raise ValueError("올바른 USDZ 압축 파일이 아닙니다.")
+    total_uncompressed = 0
+    with zipfile.ZipFile(path, "r") as zf:
+        infos = zf.infolist()
+        if len(infos) > 500:
+            raise ValueError("USDZ 내부 파일 수가 허용 한도를 초과했습니다.")
+        for info in infos:
+            fn = info.filename
+            if fn.startswith(("/", "\\")) or ":" in fn or ".." in fn.replace("\\", "/").split("/"):
+                raise ValueError("USDZ 내부에 허용되지 않는 경로가 있습니다.")
+            total_uncompressed += max(0, info.file_size)
+            if total_uncompressed > 500_000_000:
+                raise ValueError("USDZ 압축 해제 크기가 허용 한도를 초과했습니다.")
 
 
 # ---------------- 카탈로그 ----------------
@@ -149,7 +172,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
-                 stylist=None, product_reader=None):
+                 stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
         self.root.mkdir(parents=True, exist_ok=True)
         self.db = Store(self.root / "app.sqlite3")
@@ -158,12 +181,19 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self.finishes = load_finishes(config.ROOT / "data" / "finishes" / "finishes.json")
         self.stylist = stylist or interpret_style  # (prompt, catalog_brief) -> StyleIntent
         self.product_reader = product_reader or interpret_products  # (prompt) -> ProductIntent
+        self.benefit_client = benefit_client or LgbClient()
         self.accounts = Accounts(self.db)
         self.progress = Progress()  # 3D로 만드는 동안의 단계 (화면 게이지용)
 
     # ---- 경로 ----
     def pdir(self, pid: str) -> Path:
-        return self.root / "projects" / pid
+        if not isinstance(pid, str) or not _PID_RE.match(pid):
+            raise Invalid("올바르지 않은 프로젝트 ID")
+        base = (self.root / "projects").resolve()
+        target = (base / pid).resolve()
+        if not target.is_relative_to(base) or target == base:
+            raise Invalid("올바르지 않은 프로젝트 ID")
+        return target
 
     # ---- F1 상담 요청 (목업) ----
     def create_request(self, name: str, contact: str, address: str, preferred_at: str | None) -> dict:
@@ -245,9 +275,12 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         stage = on_stage or (lambda _: None)
         stage("convert")
         try:
+            if ext == ".usdz":
+                _validate_usdz_zip(usdz)
             process_scan(usdz, d / "scan")
-        except Exception as e:  # 변환 실패 이유를 화면에 그대로 보여 준다
-            raise Invalid(f"스캔 변환 실패: {e}") from e
+        except Exception as e:
+            shutil.rmtree(d, ignore_errors=True)
+            raise Invalid("스캔 변환 실패: 올바른 USDZ 파일인지 확인해 주세요") from e
         scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id))
@@ -263,7 +296,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             "scene": {"glb": None, "png": None, "engine": None},
             "scene_state": {"materials": {}, "finish": None, "placements": [], "home": new_home()},
             "style": {"prompt": None, "reference_image": None, "palette": [], "materials": []},
-            "share_token": secrets.token_urlsafe(8), "version": 0,
+            "share_token": secrets.token_urlsafe(16), "version": 0,
             # 로그인한 채로 올리면 고객은 주인, 기사는 담당 기사가 된다
             "owner_id": user["user_id"] if user and user["role"] == "customer" else None,
             "technician_id": user["user_id"] if is_approved_tech(user) and user["role"] == "technician" else None,
@@ -330,6 +363,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             for x in self.db.list(kind, parent=pid):
                 self.db.delete(kind, x[key])
         self.db.delete("project", pid)
+        self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
 
     # ---- 내 집 · 저장 ----
@@ -350,6 +384,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise Forbidden("집을 내 계정으로 가져오는 건 고객 계정만 됩니다")
         p["owner_id"] = user["user_id"]
         self._save_project(p)
+        self.db.audit("project_claimed", user["user_id"], {"project_id": pid})
         return self.get_project(pid)
 
     def _can_save(self, p: dict, user: dict) -> None:
@@ -493,7 +528,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
 
     def _save_room(self, pid: str, room: Room) -> None:
         p = self.get_project(pid)
-        (self.root / p["scan"]["room_json"]).write_text(room.model_dump_json(indent=2), encoding="utf-8")
+        atomic_write_text(self.root / p["scan"]["room_json"], room.model_dump_json(indent=2), encoding="utf-8")
 
     # ---- F3 실측 보정 ----
     @staticmethod
@@ -664,7 +699,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         사람이 '도면에 맞추기'에서 직접 놓게 한다. 줄자로 잰 값(기사·고객 실측)이 있는 벽은 건드리지 않는다.
         도면을 못 읽어도 첨부는 그대로 두고 이유만 적는다.
         """
-        from worker.plan_place import place as find_place
+        from worker.plan_place import place as find_place, scan_faces
         from worker.plan_room import PlanRead, room_from_plan
 
         from .plan_read import PlanReadError, read_plan_cached
@@ -688,7 +723,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         if not (d / "scan_room.json").exists():
             self._unscale_for_plan(pid, p)
         room = self._load_room(pid)
-        base = self._scan_base(pid)
+        base = scan_faces(self._scan_base(pid))  # 도면 면에는 스캔이 잰 방 쪽 면을 댄다 (벽선은 두께 가운데 줄)
         pl = find_place(base.walls, plan, free_scale=read.scale_from != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
         fp = {**fp, "scale_from": read.scale_from, "image": self._plan_image(fp, plan)}
         return self._apply_place(p, fp, room, plan, pl)
@@ -742,8 +777,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             f.write_text(self._load_room(pid).model_dump_json(indent=2), encoding="utf-8")
 
     @staticmethod
-    def _from_base(base: Room, now_room: Room) -> Room:
-        """스캔 그대로의 벽 자리·문·창에, 지금 집의 가구와 줄자로 잰 값을 얹는다 (도면으로 맞춘 값은 뺀다)"""
+    def _from_base(base: Room, now_room: Room, drop=()) -> Room:
+        """스캔 그대로의 벽 자리·문·창에, 지금 집의 가구와 줄자로 잰 값을 얹는다 (도면으로 맞춘 값은 뺀다).
+        drop: 앞서 도면에서 가져다 놓은 물건 id (다시 맞추면 새로 놓으니 뺀다)"""
         measured = {w.wall_id: w.measured for w in now_room.walls}
         walls = []
         for w in base.walls:
@@ -752,7 +788,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
                 rest = m.model_copy(update={"length_m": None, "by": None, "at": None})
                 m = rest if (rest.height_m is not None or rest.depth_m is not None) else None
             walls.append(w.model_copy(update={"measured": m}))
-        return base.model_copy(update={"walls": walls, "objects": now_room.objects})
+        return base.model_copy(update={"walls": walls, "objects": [o for o in now_room.objects if o.object_id not in drop]})
 
     def _apply_place(self, p: dict, fp: dict, room: Room, plan: Room, pl) -> dict:
         """도면 위 자리에서 스캔한 부분을 도면에 맞춘다 (치수가 적힌 도면만).
@@ -765,30 +801,35 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         from recommender.plandiff import reconcile
         from recommender.planfit import plan_structure
         from worker.outline import floor_outline
+        from worker.plan_place import scan_faces
         from worker.tidy import tidy_openings
 
         pid = p["project_id"]
         self._keep_base(pid)
-        room = self._from_base(self._scan_base(pid), room)
+        room = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or ())
         dims = fp.get("scale_from") == "dimensions"
-        changed, added, diffs = [], [], []
+        changed, added, diffs, plan_objects = [], [], [], []
         if pl.found:
             if dims and not (PLAN_SCALE_OK[0] <= pl.scale <= PLAN_SCALE_OK[1]):
                 raise Invalid("도면과 스캔 크기가 너무 달라요. 도면에 맞추기에서 크기를 다시 맞춰 주세요")
-            # 도면 기준 구조: 집 전체 벽·문·창·바닥은 도면으로, 스캔은 가구와 3D 표현에 (지예, 2026-12-02).
+            # 도면 기준 구조: 집 전체 벽·문·창·바닥은 도면으로, 스캔은 가구와 디테일을 더한다 (지예, 2026-12-02 · 12-07).
             # 치수가 적힌 도면은 도면 길이 그대로, 어림한 도면은 모양만 도면이고 크기는 스캔에 맞춘다.
             lengths = {}
             place = (pl.rot_deg, pl.scale, pl.tx, pl.ty)
             heights = sorted(w.scanned.height_m for w in room.walls) or [2.4]
-            walls, openings, added, changed, wall_map, labels = plan_structure(
-                room.walls, room.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
-                plan_labels=plan.labels)
-            # 도면과 스캔이 다를 때 (지예, 2026-12-03): 스캔한 곳은 스캔 길이로, 크게 다른 벽은 알린다
-            fixed_up = reconcile(room.walls, walls, openings, floor_outline(room.walls), fp.get("choices") or {})
-            walls, openings, diffs = fixed_up.walls, fixed_up.openings, fixed_up.diffs
+            faces = scan_faces(room)  # 도면 벽 면은 스캔이 잰 방 쪽 면에 맞춘다 (벽선은 두께 가운데 줄)
+            floors = room.floors or ([room.floor] if room.floor else [o for o in [floor_outline(room.walls)] if o])
+            walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
+                faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=heights[len(heights) // 2],
+                plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors)
             # 방 이름: 집 전체를 아는 도면 이름을 쓰고, 도면에 이름이 없으면 스캔 구역 이름 그대로
-            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings,
+            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings, "objects": room.objects + plan_objects,
                                                          **({"labels": labels} if labels else {})}))
+            # 도면과 스캔이 다를 때 (지예, 2026-12-07): 벽은 도면 그대로, 스캔에서 뚫린 곳만 도면 벽에 트인 곳으로 낸다.
+            # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
+            fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
+            room = room.model_copy(update={"walls": fixed_up.walls, "openings": fixed_up.openings})
+            diffs = fixed_up.diffs
             self._remap_walls(p, wall_map)
             fp = {**fp, "wall_map": {**(fp.get("wall_map") or {}), **wall_map}}  # 도면을 빼면 거꾸로 돌려놓는다
             by = "plan"
@@ -808,7 +849,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         self._save_room(pid, room)
         asked = fp.get("choices") or {}
         diffs = [{**d, "asked": d["key"] in asked} for d in diffs]
-        p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs,
+        p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs, "objects": [o.object_id for o in plan_objects],
                           "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "at": now()}}
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
@@ -850,7 +891,9 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         fp = p.get("floorplan")
         if not fp or p["scan"].get("source") == "floorplan_image":
             raise NotFound("스캔한 집에 붙인 도면이 없어요")
-        plan, room = self._plan_room(pid), self._scan_base(pid)
+        from worker.plan_place import scan_faces
+
+        plan, room = self._plan_room(pid), scan_faces(self._scan_base(pid))  # 도면 면에 대 보는 것은 스캔이 잰 방 쪽 면
         line = lambda w: {"id": w.wall_id, "a": list(w.start), "b": list(w.end), "t": w.thickness_m}
 
         def gaps(r: Room) -> list[dict]:  # 문·창을 벽 위 선분으로
@@ -874,14 +917,14 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
     def set_floorplan_place(self, pid: str, rot_deg: float | None = None, scale: float | None = None,
                             tx: float | None = None, ty: float | None = None, auto: bool = False) -> dict:
         """사람이 도면 위에 놓은 자리(또는 auto=True면 코드가 다시 찾은 자리)로 벽 길이를 다시 바로잡는다."""
-        from worker.plan_place import Place, place as find_place, share_on_plan
+        from worker.plan_place import Place, place as find_place, scan_faces, share_on_plan
 
         p = self.get_project(pid)
         fp = p.get("floorplan")
         if not fp or p["scan"].get("source") == "floorplan_image":
             raise NotFound("스캔한 집에 붙인 도면이 없어요")
         plan, room = self._plan_room(pid), self._load_room(pid)
-        base = self._scan_base(pid)
+        base = scan_faces(self._scan_base(pid))
         if auto:
             pl = find_place(base.walls, plan, free_scale=fp.get("scale_from") != "dimensions", scan_openings=base.openings, scan_labels=base.labels)
         else:
@@ -922,7 +965,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         base = self.pdir(pid) / "plan" / "scan_room.json"
         if not base.exists():
             return False
-        room = self._from_base(self._scan_base(pid), self._load_room(pid))
+        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=(fp or p.get("floorplan") or {}).get("objects") or ())
         base.unlink()
         back = {}
         for scan_id, plan_id in ((fp or p.get("floorplan") or {}).get("wall_map") or {}).items():
@@ -976,6 +1019,7 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         room = self.get_room(pid)
         for wid in wall_ids or []:
             room.wall(wid)
+        self._check_kitchen_zone(room, purpose, polygon_m)
         zid = self.db.next_id("z")
         z = Zone(zone_id=zid, purpose=purpose, polygon_m=[tuple(map(float, pt)) for pt in polygon_m],
                  wall_ids=wall_ids or [])
@@ -1006,11 +1050,23 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
             raise NotFound(f"영역 없음: {zid}")
         return z
 
+    @staticmethod
+    def _check_kitchen_zone(room, purpose: str, polygon_m) -> None:
+        """주방 영역은 배치 계산에 쓰이니 방 밖·넓이 없는 영역을 서버에서 거절한다 (core.kitchen_area)."""
+        if purpose != "kitchen":
+            return
+        from .kitchen_area import check_zone
+        why = check_zone(room, polygon_m)
+        if why:
+            raise Invalid(why)
+
     def update_zone(self, pid: str, zid: str, **fields) -> dict:
-        z = self.get_zone(pid, zid)
+        z = dict(self.get_zone(pid, zid))
         for k in ("purpose", "polygon_m", "wall_ids", "name"):
             if fields.get(k) is not None:
                 z[k] = fields[k]
+        if fields.get("polygon_m") is not None or fields.get("purpose") is not None:  # 이름만 바꾸면 모양은 다시 보지 않는다
+            self._check_kitchen_zone(self.get_room(pid), z.get("purpose"), z.get("polygon_m") or [])
         Zone.model_validate({k: z[k] for k in Zone.model_fields if k in z})
         self.db.put("zone", zid, z, parent=pid)
         self._save_project(self.get_project(pid))
@@ -1363,12 +1419,28 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         keep = set(p["scene_state"].get("locked") or []) | {x["placement_id"] for x in p["scene_state"]["placements"] if x.get("host_of")}
         return slot_in(product_size(prod), pose, self._slot_hosts(room, p, exclude), side, back, keep)
 
-    def project_view(self, pid: str) -> dict:
+    def project_view(self, pid: str, user: dict | None = None, share_token: str | None = None) -> dict:
         """웹이 받는 집 상태. 칸을 내줄 수 있는 스캔 장(scan_hosts)은 아직 아무것도 안 놓은 집에도 넣어 준다."""
         p = self.get_project(pid)
         if "scan_hosts" not in p["scene_state"]:
             hosts = self._scan_hosts(self.get_room(pid), p)
             p["scene_state"]["scan_hosts"] = [{k: c[k] for k in ("placement_id", "center_xz", "yaw_rad", "size_m")} for c in hosts]
+        owner_id = p.get("owner_id")
+        if owner_id:
+            tok = str(p.get("share_token") or "")
+            uid = user.get("user_id") if user else None
+            is_priv = bool(
+                user and (
+                    uid == owner_id
+                    or user.get("role") == "admin"
+                    or (is_approved_tech(user) and p.get("technician_id") in (None, uid))
+                )
+            )
+            tok_ok = bool(share_token and tok and secrets.compare_digest(str(share_token), tok))
+            if not is_priv and not tok_ok:
+                p = dict(p)
+                p.pop("share_token", None)
+                p.pop("customer_url", None)
         return p
 
     @staticmethod
@@ -2618,6 +2690,45 @@ class Service(ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, R
         # 꾸미기 가구는 사는 물건이 아니라 빼고 LG 제품만 본다
         pls = [x for x in p["scene_state"]["placements"] if not is_decor(x.get("sku"))]
         return install_checklist(room, pls, self.catalog.get)
+
+    def estimate_benefits(self, pid: str, models: list[str] | None = None,
+                          preferred_channel: str | None = "LGE.COM",
+                          preferred_card_issuer: str | None = None,
+                          include_affiliate_cards: bool = True) -> dict:
+        """놓은 LG 제품(또는 지정한 모델 목록)에 대해 LG_benefits n8n 수집 API 기준 최대 할인 예상가를 계산한다."""
+        p = self.get_project(pid)
+        if models is None:
+            skus = [x["sku"] for x in p["scene_state"]["placements"] if x.get("sku") and not is_decor(x.get("sku"))]
+        else:
+            skus = list(models)
+        catalog_prices: dict[str, int] = {}
+        catalog_names: dict[str, str] = {}
+        catalog_categories: dict[str, str] = {}
+        for sku in skus:
+            try:
+                prod = self.catalog.get(sku)
+            except NotFound:
+                continue
+            catalog_names[sku] = prod.name
+            if getattr(prod, "category", None):
+                catalog_categories[sku] = str(prod.category)
+            if isinstance(prod.price_krw, int):
+                catalog_prices[sku] = prod.price_krw
+        snapshot, fallback_used, error_note = self.benefit_client.get_snapshot()
+        available_skus = {p.sku for p in self.catalog.products if p.on_sale}
+        return calc_benefits(
+            skus,
+            snapshot,
+            catalog_prices=catalog_prices,
+            preferred_channel=preferred_channel,
+            preferred_card_issuer=preferred_card_issuer,
+            fallback_used=fallback_used,
+            error_note=error_note,
+            available_skus=available_skus,
+            catalog_names=catalog_names,
+            catalog_categories=catalog_categories,
+            include_affiliate_cards=include_affiliate_cards,
+        )
 
     def results(self, pid: str) -> dict:
         """F10 결과 화면 데이터 한 번에."""

@@ -18,6 +18,7 @@ from .service_runs import NEAR_WALL_MM
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
 
 PLINTH_T_MM = 18  # 걸레받이 판 두께 (cabinet.js PANEL과 같은 값)
+LIMIT_END_MM = 5  # 영역 끝이 벽 끝에서 이만큼 안이면 반올림 차이로 보고 벽 끝(모서리)으로 둔다
 APP_SLOTS = {"fridge": ("refrigerator", "bay_fridge"), "dishwasher": ("dishwasher", "bay_dishwasher"),
              "cooktop": ("cooktop", "bay_cooktop")}
 ROLES = ("tall", "sink", "dishwasher", "cooktop")
@@ -93,8 +94,12 @@ class AssemblyMixin:
             obstacles.append({"s0": 0 if side == "l" else L - mm, "s1": mm if side == "l" else L, "y0": 0, "y1": 4000})
         for side, mm in (spec.get("reserve") or {}).items():  # 반도형 아일랜드가 벽에 붙을 자리 (그 끝은 열린 끝으로 본다)
             obstacles.append({"s0": 0 if side == "l" else L - mm, "s1": mm if side == "l" else L, "y0": 0, "y1": 4000})
+        lim = spec.get("limit")  # 주방 영역이 이 벽의 일부만 덮으면 그 구간 밖은 바닥부터 천장까지 비운다 (core.kitchen_area)
+        if lim:
+            obstacles += [{"s0": 0, "s1": lim[0], "y0": 0, "y1": 4000}, {"s0": lim[1], "s1": L, "y0": 0, "y1": 4000}]
         ctx = {"length_mm": L, "openings": lay["openings"], "obstacles": obstacles,
-               "ends": {s: "corner" if s in corner else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
+               "ends": {s: "corner" if s in corner else "open" if lim and (lim[0] > LIMIT_END_MM if s == "l" else lim[1] < L - LIMIT_END_MM)
+                        else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         return ctx, wall
@@ -274,13 +279,29 @@ class AssemblyMixin:
                 "size_m": [round((s1 - s0) / 1000, 4), round(h / 1000, 4), round(depth / 1000, 4)], "base_m": round(y0 / 1000, 4)}
 
     # ---- 벽 하나 자동 채움 ----
+    def _asm_area_now(self, room, p: dict, wall_id: str, spec: dict | None) -> dict | None | bool:
+        """주방 영역으로 자른 설계안이면 저장할 때가 아니라 지금 영역으로 구간을 다시 잡는다 (다시 맞추기·가전 바꾸기).
+        영역을 지웠으면 구간 제한을 뺀다. 벽이 지금 영역에 안 닿으면 False."""
+        if not spec or not spec.get("limit"):
+            return spec
+        areas = self._kitchen_area(p)
+        if not areas:
+            return {k: v for k, v in spec.items() if k != "limit"}
+        lim = self._area_limit(room, p, wall_id, areas)
+        return {**spec, "limit": lim} if lim else False
+
     def _asm_fill(self, room, p: dict, wall_id: str, apps: dict | None, tall_side: str | None, commit: bool,
                   spec: dict | None = None) -> dict:
+        wall_id = self._wall_info(room, wall_id, p)["wall_id"]
         asm = self._asm(p)
         old = next((r for r in self._runs(p) if r["wall_id"] == wall_id), None)
         old_ar = next((r for r in (asm or {}).get("runs", []) if old and r["run_id"] == old["run_id"]), None)
         if apps is None:
             apps = (old_ar or {}).get("apps") or self._asm_default_apps()
+        spec = self._asm_area_now(room, p, wall_id, spec)
+        if spec is False:
+            return {"ok": False, "apps": apps, "plan": {"issues": [{"code": "out_of_area", "level": "no",
+                    "label": "이 벽이 지금 주방 영역에 닿지 않아요 (주방 영역을 고친 뒤 그대로 둔 벽)"}]}}
         skip = {r["id"] for t in TIERS for r in old["rows"][t]} if old else set()
         ctx, wall = self._asm_ctx(room, p, wall_id, apps, tall_side, skip, spec=spec)
         plan = fill_wall(ctx)

@@ -1,0 +1,29 @@
+"""주방 영역 검사 (core.kitchen_area.check_zone): 꼭짓점만이 아니라 변 전체가 방 안이어야 한다."""
+from types import SimpleNamespace
+
+from core.kitchen_area import check_zone
+
+# ㄱ자 방: 4 × 4 m에서 오른쪽 위 2 × 2 m가 빠졌다 (빠진 곳은 방 밖)
+L_ROOM = SimpleNamespace(floors=[[(0, 0), (4, 0), (4, 2), (2, 2), (2, 4), (0, 4)]], floor=None, walls=[])
+
+
+def test_rect_inside_the_l_room_is_fine():
+    assert check_zone(L_ROOM, [[0, 0], [4, 0], [4, 2], [0, 2]]) is None
+    assert check_zone(L_ROOM, [[1.5, 1.5], [4.0, 1.5], [4.0, 1.9], [1.5, 1.9]]) is None
+
+
+def test_edge_crossing_the_missing_corner_is_refused():
+    # 꼭짓점 넷은 다 방 안인데 변 하나가 빠진 곳(x > 2, y > 2)을 가로지른다
+    diag = [[0.5, 3.5], [1.0, 3.5], [3.9, 1.9], [3.9, 1.0]]
+    assert check_zone(L_ROOM, diag) is not None
+
+
+def test_two_floors_with_a_gap_between_are_not_one_area():
+    room = SimpleNamespace(floors=[[(0, 0), (2, 0), (2, 2), (0, 2)], [(3, 0), (5, 0), (5, 2), (3, 2)]], floor=None, walls=[])
+    assert check_zone(room, [[0.5, 0.5], [4.5, 0.5], [4.5, 1.5], [0.5, 1.5]]) is not None
+
+
+def test_a_few_cm_past_the_scanned_floor_edge_is_wall_thickness():
+    room = SimpleNamespace(floors=[[(0, 0), (4, 0), (4, 4), (0, 4)]], floor=None, walls=[])
+    assert check_zone(room, [[-0.06, 1], [1, 1], [1, 3], [-0.06, 3]]) is None  # 스캔 바닥 테두리 6 cm 밖 (벽 두께 안)
+    assert check_zone(room, [[-0.3, 1], [1, 1], [1, 3], [-0.3, 3]]) is not None

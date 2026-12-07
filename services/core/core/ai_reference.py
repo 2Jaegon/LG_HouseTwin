@@ -1,7 +1,8 @@
 """레퍼런스 사진 분석 모델 (docs/builtin-layout/PLAN.md Phase 5). 일반 대화(하우니)와 따로 둔다.
 
 - 하우니 대화는 지금 규칙(정규식) 해석이라 이미지를 볼 수 없다. 그래서 사진 분석은 이 모듈이 따로 맡고, 모델은 .env로 바꾼다:
-  REF_AI_PROVIDER (claude|openai, 비우면 키가 있는 쪽), REF_AI_MODEL (Claude), REF_AI_OPENAI_MODEL (OpenAI), REF_AI_TIMEOUT_S.
+  REF_AI_PROVIDER (claude|openai|gemini, 비우면 STYLE_AI_PROVIDER, 그것도 없으면 키가 있는 쪽),
+  REF_AI_MODEL (Claude), REF_AI_OPENAI_MODEL (OpenAI), REF_AI_GEMINI_MODEL (Gemini), REF_AI_TIMEOUT_S.
 - 키는 서버 .env에만 있다. 웹에 키를 보내지 않는다. 구독 로그인 토큰으로 부르지 않는다 (CLAUDE.md).
 - 결과는 recommender.style_ref.ReferenceAnalysis 스키마로만 받는다(구조화 출력 + 다시 검증). 치수·모델명·좌표는 스키마에 없어 받을 수 없다.
 - 키가 없거나 실패하면 RefAIUnavailable / RefAIFailed. 기본 제공 레퍼런스(미리 분석한 JSON)와 규칙 추천은 이와 상관없이 돈다.
@@ -13,6 +14,8 @@ import logging
 import os
 
 from recommender.style_ref import ReferenceAnalysis, validate
+
+from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client
 
 log = logging.getLogger(__name__)
 PROMPT_VERSION = "ref-v1"
@@ -33,17 +36,28 @@ class RefAIFailed(RuntimeError):
 
 
 def provider() -> str | None:
-    has = {"claude": bool(os.getenv("ANTHROPIC_API_KEY")), "openai": bool(os.getenv("OPENAI_API_KEY"))}
-    want = (os.getenv("REF_AI_PROVIDER") or "").strip().lower()
+    has = {"claude": bool(os.getenv("ANTHROPIC_API_KEY")), "openai": bool(os.getenv("OPENAI_API_KEY")),
+           "gemini": bool(os.getenv("GEMINI_API_KEY"))}
+    want = (os.getenv("REF_AI_PROVIDER") or os.getenv("STYLE_AI_PROVIDER") or "").strip().lower()
     if want in has and has[want]:
         return want
-    return "claude" if has["claude"] else "openai" if has["openai"] else None
+    return next((p for p in ("claude", "openai", "gemini") if has[p]), None)
+
+
+def _model(p: str | None) -> str | None:
+    if p == "claude":
+        return os.getenv("REF_AI_MODEL") or "claude-opus-5-5"
+    if p == "openai":
+        return os.getenv("REF_AI_OPENAI_MODEL") or "gpt-5-mini"
+    if p == "gemini":
+        return os.getenv("REF_AI_GEMINI_MODEL") or GEMINI_MODEL
+    return None
 
 
 def status() -> dict:
     """화면에 보여 줄 분석 모델 상태 (키 값은 내보내지 않는다)."""
     p = provider()
-    model = (os.getenv("REF_AI_MODEL") or "claude-opus-5-5") if p == "claude" else (os.getenv("REF_AI_OPENAI_MODEL") or "gpt-5-mini") if p else None
+    model = _model(p)
     return {"available": p is not None, "provider": p, "model": model, "prompt_version": PROMPT_VERSION, "chat_can_see_images": False,
             "note": "하우니 대화는 규칙 해석이라 사진을 볼 수 없어 사진 분석 모델을 따로 써요"}
 
@@ -57,9 +71,8 @@ def analyze(data: bytes, mime: str, ref_id: str, client=None) -> ReferenceAnalys
     b64 = base64.b64encode(data).decode()
     user = f"referenceId: {ref_id}"
     try:
-        if p == "openai":
-            import openai
-            oc = openai.OpenAI(timeout=float(os.getenv("REF_AI_TIMEOUT_S", 60)), max_retries=1)
+        if p in CHAT_PROVIDERS:
+            oc = chat_client(p, timeout=float(os.getenv("REF_AI_TIMEOUT_S", 60)), max_retries=1)
             r = oc.chat.completions.parse(model=model, response_format=ReferenceAnalysis, messages=[
                 {"role": "system", "content": SYSTEM},
                 {"role": "user", "content": [{"type": "text", "text": user}, {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}}]}])

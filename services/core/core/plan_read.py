@@ -1,7 +1,7 @@
 """도면 그림(PNG·JPG·WEBP·PDF)에서 벽·문·창 좌표를 읽는다.
 
 그림을 읽는 일만 AI가 한다. 읽은 좌표를 다듬고 집 모양으로 만드는 계산은 worker/plan_room.py가 한다.
-API 키는 서버 .env에만 둔다 (ANTHROPIC_API_KEY가 있으면 Claude, OPENAI_API_KEY만 있으면 OpenAI).
+API 키는 서버 .env에만 둔다 (Claude > OpenAI > Gemini 순, STYLE_AI_PROVIDER로 고른다. ai_style.pick_provider).
 """
 from __future__ import annotations
 
@@ -10,13 +10,14 @@ import hashlib
 import io
 import logging
 import os
+import time
 from collections import OrderedDict
 from typing import Literal
 
 from pydantic import BaseModel, Field
 from worker.plan_room import PlanRead, PlanSpace, better_reading
 
-from .ai_style import MODEL, OPENAI_MODEL, openai_extra, pick_provider
+from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, MODEL, OPENAI_MODEL, chat_client, openai_extra, pick_provider
 
 log = logging.getLogger(__name__)
 # 한 번만 기다린다. 시간 초과 뒤 다시 보내면 실패를 알리기까지 3분이 걸린다
@@ -25,6 +26,13 @@ TIMEOUT_S = float(os.getenv("PLAN_AI_TIMEOUT_S") or 120)
 PLAN_OPENAI_EFFORT = os.getenv("PLAN_AI_OPENAI_EFFORT") or "low"
 PLAN_OPENAI_MODEL = os.getenv("PLAN_AI_OPENAI_MODEL") or OPENAI_MODEL
 PLAN_MODEL = os.getenv("PLAN_AI_MODEL") or MODEL
+# 가벼운 모델이 치수 적힌 아파트 도면(19,860 mm)을 7초에 치수대로, 방 이름까지 읽었다. 무료 등급 큰 모델(3.8 flash·4 hydrogen)은
+# 혼잡해서 120초 시간 초과가 잦았다 (2026-12-06 실측). 큰 모델을 고르면 혼잡할 때 ai_style.GeminiChat이 가벼운 모델로 다시 보낸다
+PLAN_GEMINI_MODEL = os.getenv("PLAN_AI_GEMINI_MODEL") or GEMINI_MODEL
+PLAN_GEMINI_EFFORT = os.getenv("PLAN_AI_GEMINI_EFFORT") or "low"
+# 무료 Gemini는 혼잡하면 503을 자주 준다 (2026-12-07 실측: 4번 중 3번). 숫자 읽기가 503 한 번에 다음 길로 넘어가지 않게
+# 이만큼 쉬고 한 번 더 묻는다. 시간 초과는 다시 묻지 않는다 (위 TIMEOUT_S)
+BUSY_WAIT_S = float(os.getenv("PLAN_AI_BUSY_WAIT_S") or 3)
 
 SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표로 옮겨 적는다.
 
@@ -127,7 +135,9 @@ class PlanReadError(Exception):
 def _image_parts(data: bytes, content_type: str, filename: str, provider: str) -> list[dict]:
     b64 = base64.standard_b64encode(data).decode()
     pdf = content_type == "application/pdf"
-    if provider == "openai":
+    if provider == "gemini":  # Gemini 호환 주소는 PDF도 data URL로 받는다
+        part = {"type": "image_url", "image_url": {"url": f"data:{content_type};base64,{b64}"}}
+    elif provider == "openai":
         part = ({"type": "file", "file": {"filename": filename, "file_data": f"data:application/pdf;base64,{b64}"}} if pdf
                 else {"type": "image_url", "image_url": {"url": f"data:{content_type};base64,{b64}", "detail": "high"}})
     else:
@@ -178,13 +188,35 @@ def plan_sketch(plan: PlanRead) -> bytes:
     return out.getvalue()
 
 
+def _busy(e: Exception) -> bool:
+    """혼잡·요청 한도(429·5xx). 시간 초과·연결 끊김은 아니다"""
+    code = getattr(e, "status_code", None)
+    return code == 429 or (isinstance(code, int) and code >= 500)
+
+
 def _ask(client, provider: str, system: str, content: list[dict], schema=PlanRead):
-    if provider == "openai":
+    try:
+        return _ask_once(client, provider, system, content, schema)
+    except Exception as e:
+        if not _busy(e):
+            raise
+        log.warning("도면 읽기 AI 혼잡, %.0f초 뒤 한 번 더 (%s): %s", BUSY_WAIT_S, provider, e)
+        time.sleep(BUSY_WAIT_S)
+        return _ask_once(client, provider, system, content, schema)
+
+
+def _ask_once(client, provider: str, system: str, content: list[dict], schema=PlanRead):
+    if provider in CHAT_PROVIDERS:
+        if provider == "gemini":
+            model, extra = PLAN_GEMINI_MODEL, {"reasoning_effort": PLAN_GEMINI_EFFORT}
+        else:
+            model = PLAN_OPENAI_MODEL
+            extra = {"reasoning_effort": PLAN_OPENAI_EFFORT} if openai_extra(PLAN_OPENAI_MODEL) else {}
         r = client.chat.completions.parse(
-            model=PLAN_OPENAI_MODEL,
+            model=model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
             response_format=schema,
-            **({"reasoning_effort": PLAN_OPENAI_EFFORT} if openai_extra(PLAN_OPENAI_MODEL) else {}),
+            **extra,
         )
         msg = r.choices[0].message
         return None if getattr(msg, "refusal", None) else msg.parsed
@@ -208,6 +240,7 @@ def _review(client, provider: str, plan_parts: list[dict], first: PlanRead) -> P
 
 
 MIN_PIXEL_WALLS = 4
+SIZE_SHAPE_TOL = 0.1   # AI가 읽은 집 크기의 가로·세로 축척이 그림과 이만큼 넘게 다르면 그 크기를 쓰지 않는다
 
 
 def _enlarge(img) -> bytes:
@@ -352,16 +385,36 @@ def _read_spaces(img, res, filename: str, client, provider: str) -> list[PlanSpa
     return out
 
 
-def _from_pixels(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead | None:
+def _from_pixels(data: bytes, content_type: str, filename: str, client, provider: str, whole=None) -> PlanRead | None:
     """픽셀 계산이 낯선 그림(3D 조감도 등)에서 터져도 업로드를 실패시키지 않는다: 예전 방식으로 읽는다."""
     try:
-        return _from_pixels_inner(data, content_type, filename, client, provider)
+        return _from_pixels_inner(data, content_type, filename, client, provider, whole)
     except Exception:  # noqa: BLE001 - 이 길은 덤이다. 안 되면 AI가 벽 좌표를 읽는 예전 길로
         log.exception("도면 픽셀 읽기 실패, 예전 방식으로 읽는다: %s", filename)
         return None
 
 
-def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead | None:
+def _size_values(read: PlanRead | None, chains) -> dict[str, list[list[float]]] | None:
+    """AI가 읽은 벽 좌표에서 집 전체 가로·세로만 빌려, 축마다 그림에서 가장 긴 치수선 하나에 건다.
+    AI 크기와 그림 속 집 모양(가로:세로)이 다르면 쓰지 않는다 (다른 그림을 읽은 것)"""
+    if read is None or not read.readable or not read.walls:
+        return None
+    xs = [v for w in read.walls for v in (w.x1, w.x2)]
+    ys = [v for w in read.walls for v in (w.y1, w.y2)]
+    size = {"x": max(xs) - min(xs), "y": max(ys) - min(ys)}
+    out, mm_per_px = {}, {}
+    for axis, sides in (("x", ("top", "bottom")), ("y", ("left", "right"))):
+        c = max((c for c in chains if c.side in sides), key=lambda c: c.ticks[-1] - c.ticks[0], default=None)
+        if c is None or size[axis] <= 0:
+            continue
+        out[c.side] = [[size[axis]]]
+        mm_per_px[axis] = size[axis] / ((c.ticks[-1] - c.ticks[0]) or 1)
+    if len(mm_per_px) == 2 and abs(mm_per_px["x"] - mm_per_px["y"]) / max(mm_per_px.values()) > SIZE_SHAPE_TOL:
+        return None
+    return out or None
+
+
+def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, provider: str, whole=None) -> PlanRead | None:
     """벽·눈금은 그림 픽셀에서 코드가 찾고, AI에게는 치수 숫자만 묻는다 (worker/plan_vector.py).
 
     먼저 치수 줄마다 잘라 묻고, 숫자가 그림 눈금과 안 맞으면 도면 전체를 보내 다시 묻는다.
@@ -397,9 +450,20 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
             dims = _ask(client, provider, DIM_SYSTEM, [part, {"type": "text", "text": DIM_ASK}], schema=DimRead)
         except Exception as e:  # noqa: BLE001
             log.warning("도면 치수 숫자 읽기 실패 (%s): %s", provider, e)
-            return None
+            dims = None
         values = dims.values() if dims is not None else None
         res = _fits(img, values, walls)
+    if res is None and whole is not None:
+        # 숫자를 못 읽어도 벽·문·창은 그림 픽셀 그대로 쓴다. AI가 읽은 벽 좌표에서는 집 전체 크기만 빌린다
+        # (AI 좌표를 그대로 쓰면 창·문이 답한 모델에 따라 빠진다)
+        try:
+            values = _size_values(whole(), chains)
+        except Exception as e:  # noqa: BLE001
+            log.warning("도면 전체 크기 읽기 실패 (%s): %s", provider, e)
+            values = None
+        res = _fits(img, values, walls)
+        if res is not None:
+            res.warnings.append("치수 숫자를 읽지 못해 집 전체 크기로만 맞췄어요. 칸마다 길이는 그림 비율이에요")
     if res is None:
         return None
     for n in res.warnings:
@@ -419,20 +483,32 @@ def read_plan(data: bytes, content_type: str, filename: str = "floorplan", clien
     content = _image_parts(data, content_type, filename, provider)
     try:
         if client is None:
-            if provider == "openai":
-                import openai
-                client = openai.OpenAI(timeout=TIMEOUT_S, max_retries=0)
+            if provider in CHAT_PROVIDERS:
+                client = chat_client(provider, timeout=TIMEOUT_S, max_retries=0)
             else:
                 import anthropic
                 client = anthropic.Anthropic(timeout=TIMEOUT_S, max_retries=0)
     except Exception as e:
         log.warning("도면 읽기 준비 실패 (%s): %s", provider, e)
         raise PlanReadError("도면을 읽다가 멈췄어요. 잠시 뒤에 다시 올려 주세요") from e
-    exact = _from_pixels(data, content_type, filename, client, provider)
+    asked: dict = {}
+
+    def whole() -> PlanRead | None:
+        """AI가 도면 전체에서 벽 좌표를 읽는다. 픽셀 길과 예전 길이 같이 쓰니 한 번만 묻는다 (실패도 기억한다)"""
+        if "out" not in asked:
+            try:
+                asked["out"] = _ask(client, provider, SYSTEM, content)
+            except Exception as e:
+                asked["error"], asked["out"] = e, None
+        if "error" in asked:
+            raise asked["error"]
+        return asked["out"]
+
+    exact = _from_pixels(data, content_type, filename, client, provider, whole)
     if exact is not None:
         return exact
     try:
-        out = _ask(client, provider, SYSTEM, content)
+        out = whole()
     except Exception as e:
         log.warning("도면 읽기 실패 (%s): %s", provider, e)
         raise PlanReadError("도면을 읽다가 멈췄어요. 잠시 뒤에 다시 올려 주세요") from e
@@ -465,7 +541,8 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
     파일 이름은 보지 않고 내용과 읽는 설정(모델·생각 정도·다시 보기)만 본다. 못 읽은 결과는 남기지 않는다.
     """
     key = hashlib.sha256(data).hexdigest() + "|px4|" + "|".join(os.getenv(k) or "" for k in (
-        "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
+        "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_GEMINI_MODEL",
+        "PLAN_AI_GEMINI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
         "PLAN_PIXELS"))
     if key in READ_CACHE:
         READ_CACHE.move_to_end(key)

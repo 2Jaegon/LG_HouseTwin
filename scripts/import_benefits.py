@@ -3,7 +3,7 @@
     uv run python scripts/import_benefits.py            # .env의 BENEFITS_SHEET_ID
     uv run python scripts/import_benefits.py --dir 폴더  # 미리 받아 둔 CSV(summary·master·catalog·pay·bundles.csv)로
 
-계산 규칙은 services/recommender/recommender/benefits.py. 받은 값은 손대지 않고 그대로 옮긴다.
+계산 규칙은 services/recommender/recommender/discounts.py. 받은 값은 손대지 않고 그대로 옮긴다.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "services" / "recommender"))
 sys.path.insert(0, str(ROOT / "services" / "core"))
 
 from core import config  # noqa: E402,F401  (.env 읽기)
-from recommender.benefits import build_snapshot  # noqa: E402
+from recommender.discounts import build_snapshot  # noqa: E402
 
 # 요약_현황·혜택_마스터·상품_카탈로그·모델_결제혜택·번들_짝제품
 TABS = {"summary": 0, "master": 803411990, "catalog": 1228917284, "pay": 158382485, "bundles": 1839135941}

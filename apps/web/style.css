@@ -36,6 +36,20 @@
   --wifi: #2a6fb0;
   --route: #4b45b0;
 
+  /* Astryx-inspired semantic tokens (build-free CSS layer) */
+  --ax-surface-primary: var(--sheet);
+  --ax-surface-subtle: var(--drafting);
+  --ax-surface-elevated: rgba(255, 255, 255, .98);
+  --ax-border-subtle: var(--line-soft);
+  --ax-border-strong: var(--line);
+  --ax-focus-ring: 2px solid var(--lg);
+  --ax-radius-md: 12px;
+  --ax-radius-lg: 16px;
+  --ax-shadow-card: 0 1px 2px rgba(29, 28, 26, .04), 0 6px 18px -12px rgba(29, 28, 26, .14);
+  --ax-space-2: 8px;
+  --ax-space-3: 12px;
+  --ax-space-4: 16px;
+
   --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --t-xs: 12px;
   --t-sm: 13px;
@@ -686,7 +700,7 @@ table.techs td { vertical-align: middle; }
 .pd-actions .primary { flex: 1 1 auto; padding: 12px 20px; font-size: var(--t-md); }
 .pd-src { font-size: 11px; margin-left: auto; }
 @media (max-width: 900px) {
-  .pd-modal { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 86vh; z-index: 30; }
+  .pd-modal { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 86vh; z-index: 50; }
 }
 /* 상세 창 사진: 우리 모델 렌더. 잘리지 않게 contain, 바탕은 Warm Grey */
 .pd-photo.has-photo { background-color: var(--warm-grey) !important; background-size: contain; background-repeat: no-repeat; box-shadow: none; }

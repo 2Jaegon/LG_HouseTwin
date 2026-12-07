@@ -17,6 +17,8 @@ from worker.plan_pixels import find_walls, straighten
 from worker.plan_room import PlanRead, PlanWall, room_from_plan
 from worker.plan_ticks import find_chains
 
+pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
+
 OLD = PlanRead(readable=True, scale_from="dimensions",
                walls=[PlanWall(x1=0, y1=0, x2=3000, y2=0), PlanWall(x1=3000, y1=0, x2=3000, y2=3000),
                       PlanWall(x1=3000, y1=3000, x2=0, y2=3000), PlanWall(x1=0, y1=3000, x2=0, y2=0)])
@@ -114,6 +116,74 @@ def test_numbers_that_do_not_fit_the_picture_fall_back_to_reading_walls():
     c = Fake(rows=RowRead(rows=[]), dims=DimRead(sides=[]))
     read = read_plan(data, "image/png", "a.png", client=c, provider="openai")
     assert c.asked == ["RowRead", "DimRead", "PlanRead"] and not read.exact
+
+
+def busy():
+    import httpx
+    import openai
+    req = httpx.Request("POST", "https://ai.invalid/v1/chat/completions")
+    return openai.InternalServerError("busy", response=httpx.Response(503, request=req), body=None)
+
+
+class Busy(Fake):
+    """fails[형식] 번만큼 혼잡(503)으로 실패한 뒤 Fake처럼 답한다"""
+
+    def __init__(self, fails, ai_read=OLD, **kw):
+        super().__init__(**kw)
+        self._fails, self._ai_read = dict(fails), ai_read
+
+    def _parse(self, **kw):
+        fmt = kw["response_format"].__name__
+        if self._fails.get(fmt, 0) > 0:
+            self._fails[fmt] -= 1
+            self.asked.append(fmt + "!")
+            raise busy()
+        if fmt == "PlanRead":
+            self.asked.append(fmt)
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(parsed=self._ai_read, refusal=None))])
+        return super()._parse(**kw)
+
+
+@pytest.fixture
+def no_wait(monkeypatch):
+    monkeypatch.setattr("core.plan_read.BUSY_WAIT_S", 0)
+
+
+def test_busy_service_is_asked_once_more_before_giving_up_on_the_rows(no_wait):
+    data, truth = draw_plan("c")
+    c = Busy({"RowRead": 1}, rows=rows_of(data, truth["values"]))
+    read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
+    assert c.asked == ["RowRead!", "RowRead", "SpaceRead"] and read.exact
+
+
+def openings_of(read):
+    return sorted((o.type, round(o.width_mm, -2)) for o in read.openings)
+
+
+def test_windows_come_from_the_picture_even_when_no_numbers_could_be_read(no_wait):
+    """숫자 읽기가 혼잡으로 다 실패하고 AI가 벽 좌표를 읽어도(창은 빠뜨리고), 벽·문·창은 그림 픽셀 그대로.
+    AI에게서는 집 전체 가로·세로만 빌린다"""
+    data, truth = draw_plan("c")
+    ok = read_plan(data, "image/png", "c.png", client=Fake(rows=rows_of(data, truth["values"])), provider="openai")
+    ai = PlanRead(readable=True, scale_from="dimensions",
+                  walls=[PlanWall(x1=0, y1=0, x2=19860, y2=0), PlanWall(x1=19860, y1=0, x2=19860, y2=15540),
+                         PlanWall(x1=19860, y1=15540, x2=0, y2=15540), PlanWall(x1=0, y1=15540, x2=0, y2=0)])
+    c = Busy({"RowRead": 2, "DimRead": 2}, ai_read=ai)
+    read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
+    assert c.asked == ["RowRead!", "RowRead!", "DimRead!", "DimRead!", "PlanRead", "SpaceRead"]
+    assert read.exact
+    assert openings_of(read) == openings_of(ok) and any(o.type != "door" for o in read.openings)
+    room = room_from_plan(read)
+    xs = [p[0] for w in room.walls for p in (w.start, w.end)]
+    assert abs(max(xs) - min(xs) - 19.86) < 0.05
+    assert any("전체 크기" in n for n in read.notes)
+
+
+def test_ai_size_that_does_not_match_the_picture_shape_is_not_used(no_wait):
+    data, _ = draw_plan("c")
+    c = Busy({"RowRead": 2, "DimRead": 2})   # AI가 정사각형 3 m 집으로 읽음: 그림 모양과 다르다
+    read = read_plan(data, "image/png", "c.png", client=c, provider="openai")
+    assert c.asked == ["RowRead!", "RowRead!", "DimRead!", "DimRead!", "PlanRead"] and not read.exact
 
 
 def test_picture_without_dimension_lines_does_not_ask_for_numbers():

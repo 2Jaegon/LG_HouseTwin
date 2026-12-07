@@ -21,7 +21,7 @@ def _turn(x, z, deg):
     return x * math.cos(a) - z * math.sin(a), x * math.sin(a) + z * math.cos(a)
 
 
-def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=True, chair=None):
+def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=True, chair=None, stub=None, front_door=None):
     """8 × 4 m 집을 가운데 벽으로 거실(왼쪽)·주방(오른쪽)으로 나눈 RoomPlan 스캔. 바닥은 하나, 전체를 turn°만큼 돌린다"""
     usdc = tmp_path / "rp.usdc"
     st = Usd.Stage.CreateNew(str(usdc))
@@ -67,6 +67,10 @@ def _scan(tmp_path, *, turn=0.0, divider_door=False, divider_holes=(), sections=
     for i, (x, z, L, a) in enumerate(walls):
         holes = divider_holes if i == 4 else ()
         wall(f"/RoomPlan/Mesh_grp/Arch_grp/Wall_{i}_grp/Wall{i}", L, 2.4, x, z, a, holes)
+    if front_door:  # 아래 벽(z = 0) 주방 쪽 가운데(x = 6)에 RoomPlan 문 요소 (폭 m)
+        box("/RoomPlan/Mesh_grp/Arch_grp/Wall_0_grp/Door0", front_door, 2.28, T / 2, 6, 1.14, 0.0, 0)
+    if stub:  # 두 벽 면이 조금 어긋난 이음매에 RoomPlan이 넣는 아주 짧은 벽 (우리 집 스캔 Wall9: 길이 2 cm, 두께 16 cm)
+        wall("/RoomPlan/Mesh_grp/Arch_grp/Wall_5_grp/Wall5", *stub)
     if divider_door:  # 가운데 벽 DOOR_HOLE 자리(로컬 x -1.45 ~ -0.55 = 평면 z 3.45 ~ 2.55)에 문 요소
         box("/RoomPlan/Mesh_grp/Arch_grp/Wall_4_grp/Door0", 0.9, 2.1, T / 2, 4, 1.05, 3.0, 90)
     floor = UsdGeom.Mesh.Define(st, "/RoomPlan/Mesh_grp/Floor_grp/Floor0")
@@ -147,3 +151,40 @@ def test_square_scan_is_left_alone(tmp_path):
 def test_open_plan_lays_one_floor(tmp_path):
     floor = boxes_for_room(_scan(tmp_path, turn=11.7))[0]
     assert floor["size"][0] == pytest.approx(8.0, abs=0.02) and floor["size"][2] == pytest.approx(4.0, abs=0.02)
+
+
+def test_wall_shorter_than_its_thickness_keeps_the_scanned_direction(tmp_path):
+    """벽 방향은 RoomPlan 행렬의 로컬 x다. 길이(2 cm)가 두께(16 cm)보다 짧아도 길이·두께를 바꿔 90° 눕히지 않는다"""
+    room = _scan(tmp_path, stub=(0.02, 2.4, 6.0, 0.0, 90))  # 아래 벽(x 방향) 위 x = 6에 z 방향 2 cm 벽
+    w = min(room.walls, key=_len)
+    assert _len(w) == pytest.approx(0.02, abs=0.005)
+    assert w.thickness_m == pytest.approx(T, abs=0.005)
+    assert abs(w.end[0] - w.start[0]) < 0.005  # z 방향 (평면 y)
+
+
+
+def test_door_wider_than_a_double_door_is_a_glass_door(tmp_path):
+    """RoomPlan이 문으로 준 4.9 m 자리(우리 집 거실 베란다 쪽)는 문짝 하나로 세우면 4.9 m 문이 된다.
+    양개문(2.4 m)보다 넓으면 도면 읽기와 같이 바닥까지 내려오는 유리문(창, 문턱 0)으로 둔다"""
+    room = _scan(tmp_path, front_door=3.0)
+    o, = [o for o in room.openings if o.wall_id == "w1"]
+    assert o.type == "window" and o.sill_m == pytest.approx(0.0, abs=0.01)
+    assert o.width_m == pytest.approx(3.0, abs=0.01) and o.height_m == pytest.approx(2.28, abs=0.01)
+
+
+def test_ordinary_scanned_door_stays_a_door(tmp_path):
+    room = _scan(tmp_path, front_door=1.56)
+    o, = [o for o in room.openings if o.wall_id == "w1"]
+    assert o.type == "door" and o.width_m == pytest.approx(1.56, abs=0.01)
+
+
+def test_scanned_door_wider_than_one_leaf_opens_both_ways(tmp_path):
+    """1.56 m 문(우리 집 스캔 Door0)을 문짝 하나로 세우면 1.56 m 큰 문 하나가 된다.
+    한 짝 문(도면 읽기 plan_doors.DOOR_MM 1.3 m)보다 넓으면 양개문(경첩 양쪽)으로 둔다"""
+    o, = [o for o in _scan(tmp_path, front_door=1.56).openings if o.wall_id == "w1"]
+    assert o.type == "door" and o.hinge == "both"
+
+
+def test_scanned_single_door_keeps_hinge_unknown(tmp_path):
+    o, = [o for o in _scan(tmp_path, front_door=0.9).openings if o.wall_id == "w1"]
+    assert o.type == "door" and o.hinge is None

@@ -316,4 +316,4 @@ uv run python scripts/import_benefits.py   # .env의 BENEFITS_SHEET_ID 시트를
 - **조건부 혜택**(다품목 캐시백·멤버십 포인트, 카드사 캐시백, 웨딩·이사 쿠폰 등)은 사람·결제 방식마다 조건이 달라 금액을 정할 수 없다. 합계에 넣지 않고 신청 창에 목록과 출처 링크로만 보인다. 다품목 혜택은 서로 다른 제품군을 2개 이상 놓았을 때 위에, 나머지는 접힌 '확인 필요 혜택'에 둔다. 놓은 제품 종류와 상관없는 혜택, 구독 전용 혜택, 끝난 행사는 뺀다 (`offers`).
 - 시트 판매가(`base_price_krw`)가 `products.json` 판매가와 다르면 그 모델 할인은 넣지 않고 '할인 확인 필요'로 보인다(시트가 구독 페이지 값을 잡은 경우 등). 판매가는 시트 값으로 바꾸지 않았다.
 - 화면에는 기준 시각과 '최종 혜택은 결제 시점의 LGE.COM·카드사 안내가 우선' 문구를 같이 보인다.
-- 시트 → 파일: `services/recommender/recommender/benefits.py`. 여러 제품 합계·번들·결제 수단 계산과 표시: `apps/web/js/benefit.js`.
+- 시트 → 파일: `services/recommender/recommender/discounts.py` (저장본). 실시간 계산은 `benefits.py`(n8n·구글 시트 LgbClient). 여러 제품 합계·번들·결제 수단 계산과 표시: `apps/web/js/benefit.js`.

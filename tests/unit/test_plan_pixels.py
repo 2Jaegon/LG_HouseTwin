@@ -10,6 +10,8 @@ from PIL import Image
 from plan_synth import STAIRS, draw_plan
 from worker.plan_pixels import find_walls
 
+pytestmark = pytest.mark.slow  # 도면 이미지를 그려서 읽어 오래 걸린다
+
 TOL = 1.5
 
 

@@ -1,4 +1,4 @@
-// 할인 표시. 제품별 쿠폰은 서버가 계산해 /api/catalog 각 제품의 benefit으로 주고 (services/recommender/recommender/benefits.py),
+// 할인 표시. 제품별 쿠폰은 서버가 계산해 /api/catalog 각 제품의 benefit으로 주고 (services/recommender/recommender/discounts.py),
 // 여러 제품을 같이 살 때(단짝 번들가·결제 수단별 할인·조건부 혜택)는 /api/catalog/benefits의 시트 값으로 여기서 계산한다.
 // - 합계에는 확정 할인(쿠폰, 두 제품을 같이 놓았을 때 쿠폰가보다 싼 단짝 번들가)만 넣는다.
 // - 카드·간편결제 할인은 결제 수단·최소 결제·한도가 있어 합계에 넣지 않고 '○○로 결제 시 최대 ○○원 더'로 따로 보여 준다.

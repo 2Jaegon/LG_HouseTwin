@@ -5,7 +5,9 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스 — LG전자 AX 
 기사가 UGScan(RoomPlan)으로 스캔한 USDZ → `room.json`·3D → 고객이 영역 지정 → 규칙 기반 설치 적합 판정 + CMF 추천.
 Claude(Code·앱)와 Codex에서 같은 MCP 서버로 대화하며 디자인합니다.
 
+- **처음 보는 사람·AI 도구는 [PROJECT_GUIDE.md](PROJECT_GUIDE.md)부터** (지금 상황은 [docs/STATUS.md](docs/STATUS.md))
 - 기획: [기획.md](기획.md) · 구현 계획: [plan.md](plan.md) · 스펙: [docs/specs](docs/specs/README.md) · 규칙: [CLAUDE.md](CLAUDE.md)
+- 저장소: 팀 저장소 2Jaegon/LG_HouseTwin의 `jaegon` 브랜치가 앱 코드 기준이다 (2026-12-06에 jiye-1111/lg-ax-builtin에서 옮김). 네 명이 같이 작업하는 방법은 [docs/team.md](docs/team.md)
 
 ## 빠른 시작 (Windows / macOS 공통)
 ```bash

@@ -4,12 +4,14 @@
 """
 from __future__ import annotations
 
+import io
 import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 from core.models import Room
+from core.store import atomic_write_bytes
 
 from .glb import boxes_for_room
 
@@ -49,8 +51,8 @@ def _proj(p, scale, ox, oy):
 
 def render_png(room: Room, out: str | Path, state: dict | None = None, size=(1280, 800), title: str | None = None) -> Path:
     boxes = boxes_for_room(room, state)
-    xs = [p[0] for w in room.walls for p in (w.start, w.end)]
-    zs = [p[1] for w in room.walls for p in (w.start, w.end)]
+    xs = [p[0] for w in room.walls for p in (w.start, w.end)] or [-2.0, 2.0]
+    zs = [p[1] for w in room.walls for p in (w.start, w.end)] or [-2.0, 2.0]
     cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
     # 카메라 쪽 벽 컷어웨이: 벽 중심이 방 중심보다 카메라 쪽이면 높이 0.25m
     for b in boxes:
@@ -108,6 +110,6 @@ def render_png(room: Room, out: str | Path, state: dict | None = None, size=(128
             font = ImageFont.load_default()
         d.text((24, 20), title, fill=(40, 40, 40), font=font)
     out = Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
-    return out
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return atomic_write_bytes(out, buf.getvalue())

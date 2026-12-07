@@ -16,7 +16,7 @@ import re
 from datetime import date
 
 from recommender import bay
-from recommender.benefits import benefit_of
+from recommender.discounts import benefit_of
 from recommender.cabinet import KINDS
 from recommender.collide import bodies_from
 from recommender.kitchen_cases import FLOW_BASIS, make_cases, price_summary, rank_cases, walk_flow
@@ -76,7 +76,7 @@ class KitchenMixin:
         return self._discount_file().get("discounts", [])
 
     def benefit(self, sku: str, price_krw) -> dict | None:
-        """제품 하나의 할인 (recommender/benefits.py). 할인 정보가 없으면 None."""
+        """제품 하나의 할인 (recommender/discounts.py). 할인 정보가 없으면 None."""
         b = benefit_of(self._discount_file(), sku, price_krw)
         return b if b["status"] else None
 

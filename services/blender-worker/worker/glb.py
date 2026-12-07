@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Iterable
 
 from core.models import Room
+from core.store import atomic_write_bytes
 
 from .outline import floor_outline
 
@@ -191,12 +192,14 @@ def write_glb(boxes: Iterable[dict], out: str | Path) -> Path:
     bn = bin_ + b"\0" * (-len(bin_) % 4)
     total = 12 + 8 + len(js) + 8 + len(bn)
     out = Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with open(out, "wb") as f:
-        f.write(struct.pack("<4sII", b"glTF", 2, total))
-        f.write(struct.pack("<I4s", len(js), b"JSON") + js)
-        f.write(struct.pack("<I4s", len(bn), b"BIN\0") + bn)
-    return out
+    payload = (
+        struct.pack("<4sII", b"glTF", 2, total)
+        + struct.pack("<I4s", len(js), b"JSON")
+        + js
+        + struct.pack("<I4s", len(bn), b"BIN\0")
+        + bn
+    )
+    return atomic_write_bytes(out, payload)
 
 
 def room_to_glb(room: Room, out: str | Path, state: dict | None = None) -> Path:

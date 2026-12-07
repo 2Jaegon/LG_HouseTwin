@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image
 
-from worker.plan_doors import balcony, closet_back, door_swing, end_doors, ink_mask, is_door, split_at_walls
+from worker.plan_doors import balcony, closet_back, closet_leaves, door_swing, end_doors, ink_mask, is_door, split_at_walls
 from worker.plan_pixels import PxWall, dark_mask, find_walls, straighten
 from worker.plan_room import PlanOpening, PlanRead, PlanSymbol, PlanWall
 from worker.plan_symbols import counter_runs, drop_counter_lines, find_counters, find_symbols
@@ -231,7 +231,8 @@ class _Axis:
 def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis) -> list[PxWall]:
     """그림에서 한 줄로 이어진 벽인데 위·아래(왼쪽·오른쪽) 치수가 서로 다른 자리를 말하면, 가장 큰 끊긴 자리에서 나눈다.
 
-    집도면: 위 치수는 14,520, 아래 치수는 14,700인데 그림에서는 같은 x의 벽 두 개(가운데 현관 통로로 끊김)다.
+    집도면: 위 치수는 14,520, 아래 치수는 14,700인데 그림에서는 같은 x의 벽 두 개(가운데 현관 양개문으로 끊김)다.
+    끊긴 자리는 뒤 조각 머리에 문·창으로 남긴다 (버리면 현관 양개문이 사라져 현관과 복도가 그냥 트인다).
     """
     out = []
     for w in walls:
@@ -242,7 +243,7 @@ def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis) -> list[PxWall]:
         if w.gaps and lo and hi and min(abs(p.mm - q.mm) for p in lo for q in hi) > SAME_MM:
             g = max(w.gaps, key=lambda g: g[1] - g[0])
             out.append(PxWall(w.horiz, w.pos, w.a, g[0], w.thick, [x for x in w.gaps if x[1] <= g[0]]))
-            out.append(PxWall(w.horiz, w.pos, g[1], w.b, w.thick, [x for x in w.gaps if x[0] >= g[1]]))
+            out.append(PxWall(w.horiz, w.pos, g[0], w.b, w.thick, [x for x in w.gaps if x[0] >= g[0]]))
         else:
             out.append(w)
     return out
@@ -384,6 +385,8 @@ def vectorize(img: Image.Image, values: dict[str, list[list[float]]], walls: lis
             swing = {}
             if how:  # pos가 커지는 쪽(+1): 가로벽(x+ 방향)은 y+ = 왼쪽, 세로벽(y+ 방향)은 x+ = 오른쪽
                 swing = {"hinge": how[0], "swing": ("left" if how[1] > 0 else "right") if w.horiz else ("right" if how[1] > 0 else "left")}
+            if back is not None:
+                swing = {"leaves": closet_leaves(ink, w, g0, g1)}
             openings.append(PlanOpening(type=kind, wall=idx, offset_mm=s - a, width_mm=width, closet=back is not None, **swing))
     xs, ys = [v for w in out for v in (w.x1, w.x2)], [v for w in out for v in (w.y1, w.y2)]
     outer, inner = balcony(out, openings, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), BALCONY_MM)

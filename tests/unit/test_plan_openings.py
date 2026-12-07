@@ -133,3 +133,14 @@ def test_plan_door_direction_reaches_room_json_and_glb():
     box = next(b for b in boxes_for_room(room) if b["kind"] == "door")
     assert box["extras"] == {"hinge": "end", "swing": "left"}
     json.dumps(box)
+
+
+def test_double_door_stays_one_opening_hinged_at_both_ends_with_its_full_width():
+    """양개문(호 두 개)은 문 하나: 폭은 두 짝을 합친 전체, 경첩 both. 문짝 두 장은 그리는 쪽(평면도·3D)이 반씩 나눠 그린다
+    (스캔 쪽 양개문과 같은 모양이라야 3D가 한 번만 고쳐도 둘 다 맞는다)"""
+    p = PlanRead(readable=True, scale_from="dimensions", exact=True,
+                 walls=[PlanWall(x1=0, y1=0, x2=4000, y2=0), PlanWall(x1=4000, y1=0, x2=4000, y2=3000),
+                        PlanWall(x1=4000, y1=3000, x2=0, y2=3000), PlanWall(x1=0, y1=3000, x2=0, y2=0)],
+                 openings=[PlanOpening(type="door", wall=0, offset_mm=1000, width_mm=1600, hinge="both", swing="left")])
+    room = room_from_plan(p)
+    assert [(o.offset_m, o.width_m, o.hinge, o.swing) for o in room.openings] == [(1.0, 1.6, "both", "left")]

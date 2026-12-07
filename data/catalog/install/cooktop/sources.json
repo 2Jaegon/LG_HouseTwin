@@ -6,7 +6,8 @@
   "urls": {
    "BEI3ANHLE": "https://www.lge.co.kr/product/electric-ranges/bei3anhle?modelId=MD10630830&pdpType=PURCHASE",
    "BEI3ANBLE": "https://www.lge.co.kr/product/electric-ranges/bei3anble?modelId=MD10630828&pdpType=PURCHASE",
-   "BEI3ANPLE": "https://www.lge.co.kr/product/electric-ranges/bei3anple?modelId=MD10630831&pdpType=PURCHASE"
+   "BEI3ANPLE": "https://www.lge.co.kr/product/electric-ranges/bei3anple?modelId=MD10630831&pdpType=PURCHASE",
+   "BEI3HRBLE": "https://www.lge.co.kr/product/electric-ranges/bei3hrble"
   },
   "fields": [
    "크기/무게 > 제품 크기 (WXHXD,mm) = 580 x 59 x 520",
@@ -17,7 +18,8 @@
   "applies_to": [
    "BEI3ANHLE",
    "BEI3ANBLE",
-   "BEI3ANPLE"
+   "BEI3ANPLE",
+   "BEI3HRBLE"
   ]
  },
  "M1": {
@@ -80,5 +82,45 @@
   "url": "https://www.lge.co.kr/story/user-guide/electric-ranges-install-guide",
   "applies_pattern": "'빌트인 (화이트 상판)' 항목은 BEI3W*** · BEF3W*** 로 적혀 있다",
   "applicability": "확인 필요 — 모델 표기가 BEI3AN 과 글자 그대로 맞지 않는다. 그래서 설치 규칙으로 쓰지 않고 대조용으로만 남긴다."
+ },
+ "M2": {
+  "kind": "제품 사용설명서 (온라인, 한글)",
+  "publisher": "LG전자 고객지원",
+  "document": "MFL71922911",
+  "date": "2026.07.03",
+  "checked_at": "2026-12-07",
+  "url": "http://gscs-manual.lge.com/CVZ/MFL71922911/ko-kr/main.html",
+  "listed_for": [
+   "BEI3HRBLE"
+  ],
+  "applies_pattern": "BEI3H**** (BEI3HK*** 제외) 칸. 같은 설명서가 BEI3QK·BEI3HK·BEI3QEBL·BEI3QMBL·BEI3QRBL도 다룬다",
+  "topics": {
+   "topic_9": {
+    "title": "전기레인지 설치하기"
+   },
+   "topic_8": {
+    "title": "설치 장소"
+   },
+   "topic_11": {
+    "title": "후드"
+   },
+   "topic_12": {
+    "title": "빌트인 케이스"
+   },
+   "topic_35": {
+    "title": "제품 규격"
+   }
+  }
+ },
+ "PDP2": {
+  "kind": "제품 상세 페이지 안내 문구",
+  "publisher": "LG전자 LGE.COM",
+  "checked_at": "2026-12-07",
+  "urls": {
+   "BEI3HRBLE": "https://www.lge.co.kr/product/electric-ranges/bei3hrble"
+  },
+  "applies_to": [
+   "BEI3HRBLE"
+  ]
  }
 }

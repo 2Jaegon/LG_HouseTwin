@@ -1,6 +1,7 @@
 """작업 실행기: 스캔 처리·씬 갱신. Blender가 있으면 bpy, 없으면 순수 Python 폴백."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import json
 import os
 import shutil
@@ -9,6 +10,7 @@ import threading
 from pathlib import Path
 
 from core.models import Room
+from core.store import atomic_write_text
 
 from .converter import convert_usdz
 from .glb import boxes_for_room, room_to_glb
@@ -28,8 +30,46 @@ def blender_bin() -> str | None:
 def process_scan(usdz: Path, out_dir: Path) -> Room:
     out_dir.mkdir(parents=True, exist_ok=True)
     room = convert_usdz(usdz)
-    (out_dir / "room.json").write_text(room.model_dump_json(indent=2), encoding="utf-8")
+    atomic_write_text(out_dir / "room.json", room.model_dump_json(indent=2), encoding="utf-8")
     return room
+
+
+@contextmanager
+def _blender_file_lock(lock_path: Path):
+    """API ↔ MCP 동시 Blender 실행 충돌을 막는 프로세스 간 파일 락."""
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(lock_path, "a+b")
+    try:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                fh.seek(0)
+                fh.write(b"\0")
+                fh.flush()
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        except OSError:
+            pass
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        fh.close()
 
 
 def use_blender() -> str | None:
@@ -78,7 +118,8 @@ def render_view(room: Room, state: dict, out_dir: Path, camera: dict) -> bytes |
         view_dir = out_dir / "view"  # 장면 렌더(job.json, render.png)와 파일이 섞이지 않게 따로 둔다
         view_dir.mkdir(parents=True, exist_ok=True)
         png = view_dir / "view.png"
-        ok = _run_blender(exe, {**_job(room, state, view_dir, png), "camera": camera}, view_dir, png)
+        with _blender_file_lock(out_dir / ".blender.lock"):
+            ok = _run_blender(exe, {**_job(room, state, view_dir, png), "camera": camera}, view_dir, png)
         return png.read_bytes() if ok else None
     finally:
         _BLENDER_LOCK.release()
@@ -99,7 +140,7 @@ def build_scene(room: Room, usdz: Path | None, state: dict, out_dir: Path, rende
     if not render:
         return {"glb": glb, "png": None, "engine": "blender" if exe else "fallback"}
     if exe:
-        with _BLENDER_LOCK:
+        with _BLENDER_LOCK, _blender_file_lock(out_dir / ".blender.lock"):
             job = {**_job(room, state, out_dir, png), "out_blend": str(out_dir / "scene.blend")}
             if _run_blender(exe, job, out_dir, png):
                 return {"glb": glb, "png": png, "engine": "blender"}

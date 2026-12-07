@@ -85,6 +85,7 @@ class Accounts:
         if len(pw) < 10:
             raise ValueError("ADMIN_PASSWORD는 10자 이상이어야 합니다")
         u = self.find_by_email(email)
+        pw_changed = False
         if u is None:
             uid = self.db.next_id("u")
             u = {"user_id": uid, "email": email, "name": "관리자", "role": "admin", "status": "active",
@@ -92,9 +93,14 @@ class Accounts:
             self.db.put("email", email, {"user_id": uid})
         elif u["role"] != "admin":
             raise ValueError("ADMIN_EMAIL이 이미 고객·기사 계정으로 쓰이고 있습니다")
+        else:
+            pw_changed = not verify_password(pw, u.get("pw", ""))
         if not verify_password(pw, u.get("pw", "")):
             u["pw"] = hash_password(pw)
         self.db.put("user", u["user_id"], u)
+        if pw_changed:
+            self.revoke_user_sessions(u["user_id"])
+            self.db.audit("admin_password_rotated", u["user_id"], {})
 
     # ---- 조회 ----
     def find_by_email(self, email: str) -> dict | None:
@@ -121,13 +127,15 @@ class Accounts:
         if self.find_by_email(email):
             raise Conflict("이미 가입된 이메일입니다")
         uid = self.db.next_id("u")
+        if not self.db.put_if_absent("email", email, {"user_id": uid}):
+            raise Conflict("이미 가입된 이메일입니다")
         u = {"user_id": uid, "email": email, "name": name.strip(), "role": role,
              "status": "pending" if role == "technician" else "active",
              "created_at": _now().isoformat(timespec="seconds"), "pw": hash_password(password)}
         if role == "technician":
             u.update(phone=phone.strip(), center=center.strip(), employee_no=employee_no.strip())
-        self.db.put("email", email, {"user_id": uid})
         self.db.put("user", uid, u)
+        self.db.audit("signup", uid, {"role": role})
         return self._issue(u), public(u)
 
     def login(self, email: str, password: str) -> tuple[str, dict]:
@@ -176,10 +184,15 @@ class Accounts:
 
     def _issue(self, u: dict) -> str:
         token = secrets.token_urlsafe(32)
-        exp = (_now() + timedelta(days=SESSION_DAYS)).isoformat()
+        now_t = _now()
+        exp = (now_t + timedelta(days=SESSION_DAYS)).isoformat()
+        self.db.purge_expired_sessions(now_t.isoformat())
         self.db.put("session", _token_id(token), {"user_id": u["user_id"], "expires_at": exp,
-                                                   "issued_at": _now().isoformat()})
+                                                   "issued_at": now_t.isoformat()}, parent=u["user_id"])
         return token
+
+    def revoke_user_sessions(self, uid: str) -> int:
+        return self.db.delete_by_parent("session", uid)
 
     def logout(self, token: str) -> None:
         self.db.delete("session", _token_id(token))
@@ -216,6 +229,9 @@ class Accounts:
         u["status"] = status
         u["status_at"] = _now().isoformat(timespec="seconds")
         self.db.put("user", uid, u)
+        if status in ("suspended", "rejected"):
+            self.revoke_user_sessions(uid)
+        self.db.audit("tech_status", uid, {"status": status})
         return public(u)
 
 
