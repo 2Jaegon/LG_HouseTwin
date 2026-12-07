@@ -25,12 +25,13 @@
    "AERO-FURNITURE",
    "AERO-CATTOWER"
   ],
-  "next": "HIT-360",
+  "next": "AERO-HIT",
   "done_groups": [
    "PLUS-2T",
    "PLUS-1T",
    "OBJET-M-2T",
-   "OBJET-M5-1T"
+   "OBJET-M5-1T",
+   "HIT-360"
   ]
  },
  "downloads": {
@@ -154,6 +155,38 @@
    "zips": [
     "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip",
     "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M5-1T-source-v01.zip"
+   ]
+  },
+  "HIT-360": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "HIT-360-floor.glb": {
+     "size_mm": [
+      315.0,
+      511.0,
+      315.02
+     ],
+     "skus": [
+      "AS156HWWC",
+      "AS186HWWL",
+      "AS186HWWA",
+      "AS156HWWL"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "AS156HWWC": 90,
+    "AS186HWWL": 90,
+    "AS186HWWA": 90,
+    "AS156HWWL": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-HIT-360-source-v01.zip"
    ]
   }
  }

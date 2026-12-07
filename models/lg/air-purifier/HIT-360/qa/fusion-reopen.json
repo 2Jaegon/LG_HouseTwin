@@ -1,0 +1,108 @@
+{
+ "HIT-360-floor": {
+  "f3d": {
+   "bodies": {
+    "Plate/Plate": [
+     -157.5,
+     0.0,
+     -157.5,
+     157.5,
+     10.0,
+     157.5
+    ],
+    "Neck/Neck": [
+     -146.0,
+     9.0,
+     -146.0,
+     146.0,
+     44.0,
+     146.0
+    ],
+    "Body/Body": [
+     -157.5,
+     40.0,
+     -157.5,
+     157.5,
+     503.0,
+     157.5
+    ],
+    "TopGrille/TopGrille": [
+     -152.5,
+     496.0,
+     -152.5,
+     152.5,
+     499.0,
+     152.5
+    ],
+    "Display/Display": [
+     -108.7,
+     496.0,
+     -108.7,
+     108.7,
+     511.0,
+     108.7
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 15,
+   "user_parameters": 2,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "HIT-360",
+    "output": "HIT-360-floor",
+    "install": "floor",
+    "skus": "AS156HWWC.AKOR,AS186HWWL.AKOR,AS186HWWA.AKOR,AS156HWWL.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Plate/본체1": [
+     -157.5,
+     0.0,
+     -157.5,
+     157.5,
+     10.0,
+     157.5
+    ],
+    "Neck/본체1": [
+     -146.0,
+     9.0,
+     -146.0,
+     146.0,
+     44.0,
+     146.0
+    ],
+    "Body/본체1": [
+     -157.5,
+     40.0,
+     -157.5,
+     157.5,
+     503.0,
+     157.5
+    ],
+    "TopGrille/본체1": [
+     -152.5,
+     496.0,
+     -152.5,
+     152.5,
+     499.0,
+     152.5
+    ],
+    "Display/본체1": [
+     -108.7,
+     496.0,
+     -108.7,
+     108.7,
+     511.0,
+     108.7
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 10,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ }
+}

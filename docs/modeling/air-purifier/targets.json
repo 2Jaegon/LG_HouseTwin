@@ -1277,7 +1277,7 @@
    "order": 5,
    "family_id": "HIT-360",
    "candidate_group": "G5",
-   "status": "대기",
+   "status": "v01 완료",
    "install": "floor",
    "shape": "원통 1단(360˚ Hit): 흰 몸체 + 다크 그레이 그릴",
    "size_wxhxd_mm": "315 x 511 x 315",

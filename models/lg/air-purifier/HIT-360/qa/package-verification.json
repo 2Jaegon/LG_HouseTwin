@@ -1,0 +1,28 @@
+{
+ "HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip": {
+  "files": 38,
+  "bytes": 3904223,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-HIT-360-source-v01.zip": {
+  "files": 26,
+  "bytes": 891247,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "HIT-360-floor": {
+    "external_uris": [],
+    "variants": [
+     "AS156HWWC.AKOR",
+     "AS186HWWL.AKOR",
+     "AS186HWWA.AKOR",
+     "AS156HWWL.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

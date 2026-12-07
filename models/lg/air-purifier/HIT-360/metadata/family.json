@@ -1,0 +1,71 @@
+{
+ "family_id": "HIT-360",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "네 SKU 같은 곧은 원통 몸체(흰 받침판·진회색 목·흰 몸체·윗면 검은 토출 그릴·가운데 흰 표시 원판). 흡입 구멍 무늬는 회색조 텍스처 × 몸체 색",
+ "grouping_evidence": "사양표 315 x 511 x 315·무게 6.7 kg·색상 '화이트 (그릴 : 다크 그레이)' 네 SKU 같음. 갤러리 정면(m01)·위(m07)·사선 사진 외형이 같음(청정면적 50/62 ㎡, 접미 C/L/A 차이는 안쪽·서비스)",
+ "outputs": [
+  {
+   "id": "HIT-360-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/HIT-360-floor.glb",
+   "glb_sha256": "55bd3de5df8e1e81cf43c67393f9c4523f522567b4374b1ce6dd253a5b72a686",
+   "bytes": 694560,
+   "size_mm_glb": {
+    "x_w": 315.0,
+    "y_h": 511.0,
+    "z_d": 315.02
+   },
+   "bbox_mm": {
+    "w": 315.0,
+    "h": 511.0,
+    "d": 315.0
+   },
+   "bbox_basis": "사양표·설명서 315 x 511 x 315 (움직이는 부스터 없음)",
+   "parts": {
+    "Body": "AS156HWWC.AKOR__body_grille",
+    "Display": "AS156HWWC.AKOR__body",
+    "DisplayPrint": "ap_print_display",
+    "Logo": "ap_print_lg_logo",
+    "Neck": "ap_neck_gray",
+    "Plate": "AS156HWWC.AKOR__body",
+    "TopGrille": "ap_grille_top"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS156HWWC.AKOR",
+     "sku": "AS156HWWC",
+     "metadata": "metadata/AS156HWWC.json"
+    },
+    {
+     "index": 1,
+     "name": "AS186HWWL.AKOR",
+     "sku": "AS186HWWL",
+     "metadata": "metadata/AS186HWWL.json"
+    },
+    {
+     "index": 2,
+     "name": "AS186HWWA.AKOR",
+     "sku": "AS186HWWA",
+     "metadata": "metadata/AS186HWWA.json"
+    },
+    {
+     "index": 3,
+     "name": "AS156HWWL.AKOR",
+     "sku": "AS156HWWL",
+     "metadata": "metadata/AS156HWWL.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_grille"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(흰 받침판 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}
