@@ -237,3 +237,50 @@ def test_only_exact_sourced_official_requirement_makes_wall_hood_required(monkey
     assert r["status"] != "blocked"
     rules["hood_required"] = True
     assert not any(x["code"] == "hood_model" for x in evaluate([appliance(island=False)], s)["checks"])
+
+
+@pytest.mark.parametrize("island,mount", [(True, "ceiling"), (False, "wall")])
+def test_known_lg_minimum_gap_fails_without_verified_hood_model(island, mount):
+    c = appliance(island=island, install={"hood_need": "required"})
+    r = evaluate([c], site(hood_mount=mount, hood_height_mm=100),
+                 ceiling={"height_m": 2.6, "origin": "measured"})
+    assert r["status"] == "blocked"
+    gap = by_code(r, "hood_height")
+    assert gap["status"] == "blocked" and gap["min_mm"] == 600
+    assert gap["source"] and by_code(r, "hood_model")["status"] == "check"
+
+
+@pytest.mark.parametrize("island,mount", [(True, "ceiling"), (False, "wall")])
+def test_confirmed_ceiling_cannot_contain_even_lg_minimum_gap_without_any_hood_model(island, mount):
+    c = appliance(island=island, install={"hood_need": "required"}, glass_top_m=.904)
+    r = evaluate([c], site(hood_mount=mount, hood_height_mm=None),
+                 ceiling={"height_m": 1.4, "origin": "measured"})
+    assert r["status"] == "blocked"
+    assert by_code(r, "hood_space")["status"] == "blocked"
+    assert by_code(r, "hood_model")["status"] == "check"
+
+
+def test_lg_minimum_alone_does_not_confirm_unknown_hood_range_or_body_space():
+    r = evaluate([appliance()], site(hood_height_mm=700), ceiling={"height_m": 2.6, "origin": "measured"})
+    assert r["status"] == "check"
+    assert by_code(r, "hood_height")["status"] == "check"
+    assert by_code(r, "hood_space")["status"] == "check"
+    edge = evaluate([appliance()], site(hood_height_mm=None), ceiling={"height_m": 1.504, "origin": "measured"})
+    assert by_code(edge, "hood_space")["status"] == "check"
+
+
+@pytest.mark.parametrize("uncertain", ["scan_gap", "scan_ceiling", "unknown_sku", "unconfirmed_rule"])
+def test_uncertain_measurements_or_missing_exact_rules_do_not_prove_minimum_violation(uncertain, monkeypatch):
+    c, s, ceiling = appliance(), site(hood_height_mm=100), {"height_m": 1.4, "origin": "measured"}
+    if uncertain == "scan_gap":
+        s["hood_height_origin"] = "scan"; ceiling["height_m"] = 2.6
+    elif uncertain == "scan_ceiling":
+        s["hood_height_mm"] = None; ceiling["origin"] = "scan"
+    elif uncertain == "unknown_sku":
+        c["sku"] = "BEI3HKBLE"
+    else:
+        rules = deepcopy(ci.rules_for(c["sku"]))
+        rules["clearances"]["hood_above_min"]["status"] = "확인 필요"
+        monkeypatch.setattr(ci, "rules_for", lambda sku: rules)
+    r = evaluate([c], s, ceiling=ceiling)
+    assert r["status"] == "check" and not r["blocked_reasons"]

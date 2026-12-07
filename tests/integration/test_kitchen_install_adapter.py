@@ -139,3 +139,14 @@ def test_latest_required_wall_hood_conditions_are_rechecked_without_using_island
     latest = svc._kitchen_install_review(room(), p, {}, placements=[c])
     assert latest["status"] == "blocked"
     assert any(x["code"] == "hood_support" and x["status"] == "blocked" for x in latest["checks"])
+
+
+@pytest.mark.parametrize("gap,ceiling_mm,code", [(100, 2600, "hood_height"), (None, 1400, "hood_space")])
+def test_latest_site_blocks_known_lg_minimum_violation_before_hood_model_is_known(svc, gap, ceiling_mm, code):
+    p, c = project(), cook()
+    p["scene_state"]["kitchen"].update(ceiling_mm=ceiling_mm, planning_site={
+        "hood_mount": "ceiling", "hood_height_mm": gap, "hood_height_origin": "measured"})
+    r = svc._kitchen_install_review(room(), p, {}, placements=[c])
+    assert r["status"] == "blocked"
+    assert any(x["code"] == code and x["status"] == "blocked" for x in r["checks"])
+    assert any(x["code"] == "hood_model" and x["status"] == "check" for x in r["checks"])
