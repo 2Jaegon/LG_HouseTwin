@@ -169,3 +169,64 @@ def test_named_profiles_are_distinct_and_none_keeps_legacy_plan():
 def test_unknown_profile_values_are_rejected_instead_of_guessing(bad):
     with pytest.raises(ValueError):
         fill_wall(context(composition=bad))
+
+
+def test_builtin_mirror_and_matte_references_are_not_mislabeled_as_transparent_glass():
+    from recommender.kitchen_composition import from_reference
+    from recommender.style_ref import builtin
+    refs = {r.referenceId:r for r in builtin()}
+    assert refs["ref_1"].materialPreferences.upper_kind == "mirror"
+    assert refs["ref_2"].materialPreferences.upper_kind == "matte"
+    assert from_reference(refs["ref_1"])["upper"] == "closed"
+    assert from_reference(refs["ref_2"])["upper"] == "closed"
+
+
+def test_explicit_glass_material_wins_over_flat_front_shape():
+    from recommender.kitchen_composition import from_reference
+    from recommender.style_ref import builtin
+    ref = next(r for r in builtin() if r.referenceId=="ref_1").model_dump()
+    ref["materialPreferences"]["upper_kind"]="glass"  # 별도 구조화 분석값, 원본 JSON은 바꾸지 않는다.
+    assert ref["cabinetRules"]["door_style"]=="flat"
+    assert from_reference(ref)["upper"]=="glass_mixed"
+
+
+def test_explicit_glass_upper_description_wins_over_flat_shape_and_frame_finish():
+    from recommender.kitchen_composition import from_reference
+    from recommender.style_ref import builtin
+    ref = next(r for r in builtin() if r.referenceId=="ref_2").model_dump()
+    ref["title"]="유리 상부장과 원목 하부장이 있는 주방"
+    assert from_reference(ref)["upper"]=="glass_mixed"
+
+
+def test_flat_shape_alone_does_not_mean_closed_or_remove_glass_direction():
+    from recommender.kitchen_composition import from_reference
+    assert from_reference({"cabinetRules":{"door_style":"flat"}})["upper"]=="glass_mixed"
+
+
+def test_upper_none_preserves_explicit_function_over_glass_material():
+    from recommender.kitchen_composition import from_reference
+    ref={"referenceId":"ref_2","cabinetRules":{"upper":"none","door_style":"glass"},
+         "materialPreferences":{"upper_kind":"glass"}}
+    assert from_reference(ref)["upper"]=="none"
+
+
+def test_upper_none_removes_only_empty_auto_upper_modules_and_keeps_hood_and_locked_furniture():
+    from recommender.kitchen_composition import compose
+    baseline = fill_wall(context())
+    upper = modules(baseline,role="upper")
+    assert len(upper)>1
+    upper[0]["locked"]=True
+    removed = {m["key"] for m in upper[1:]}
+    profile={"lower":"doors","upper":"none","pantry":"off"}
+    p = compose(baseline,context(composition=profile))
+    assert {m["key"] for m in modules(p,role="upper")}=={upper[0]["key"]}
+    assert modules(p,kind="hood_cab")==modules(baseline,kind="hood_cab")
+    assert {f["key"] for f in p["finishes"]["ceiling_fills"]}.isdisjoint(removed)
+    assert dimensions({"modules":[m for m in p["modules"] if m["tier"]=="base"]})==dimensions({"modules":[m for m in baseline["modules"] if m["tier"]=="base"]})
+    assert any(x["feature"]=="upper_none" for x in p["composition"]["applied"])
+
+
+def test_fill_wall_supports_upper_none_without_deleting_required_hood_or_appliances():
+    p = fill_wall(context(composition={"lower":"mixed","upper":"none","pantry":"off"}))
+    assert p["ok"] and not modules(p,role="upper") and modules(p,kind="hood_cab")
+    assert Counter(m["sku"] for m in p["modules"] if m.get("sku"))==Counter([FRIDGE["sku"],DW["sku"],COOK["sku"]])
