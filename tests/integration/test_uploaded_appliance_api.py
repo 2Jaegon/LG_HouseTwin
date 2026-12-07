@@ -54,6 +54,6 @@ def test_real_uploaded_air_purifier_placement_keeps_official_size_and_visible_re
     assert placement['size_m']==[official.w/1000,official.h/1000,official.d/1000]
     assert placement['model_review']['state']=='check'
     assert placement['verdict'] in ('conditional','unknown')
-    assert placement['env']['left']>0 and placement['env']['front']>0
+    assert placement['env_m']['left']>0 and placement['env_m']['front']>0
     saved=client.get(f'/api/projects/{pid}').json()['scene_state']['placements']
     assert next(p for p in saved if p['placement_id']==placement['placement_id'])['model_review']==placement['model_review']
