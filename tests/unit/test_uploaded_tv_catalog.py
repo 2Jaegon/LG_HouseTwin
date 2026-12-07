@@ -122,7 +122,7 @@ def test_import_adds_only_eleven_preserves_every_existing_price_and_unrelated_pr
     assert all(Product.model_validate(p) for p in result["products"])
 
 
-@pytest.mark.parametrize("change", ["duplicate_url", "wrong_plan", "wrong_sales_code", "wrong_body", "wrong_final_url", "duplicate_incoming"])
+@pytest.mark.parametrize("change", ["duplicate_url", "wrong_plan", "wrong_sales_code", "wrong_body", "wrong_final_url", "duplicate_incoming", "duplicate_canonical"])
 def test_ambiguous_or_inconsistent_identity_is_refused_without_mutation(importer, change):
     official, plan = evidence(); original = catalog()
     if change == "duplicate_url":
@@ -136,8 +136,10 @@ def test_ambiguous_or_inconsistent_identity_is_refused_without_mutation(importer
         official["32LB650BES"]["model"] = "OTHER"
     elif change == "wrong_final_url":
         official["32LB650BES"]["final_url"] = "https://www.lge.co.kr/tvs/other-stand"
-    else:
+    elif change == "duplicate_incoming":
         plan["models"].append(copy.deepcopy(plan["models"][0]))
+    else:
+        plan["models"][1]["sku"] = plan["models"][0]["sku"]
     before = copy.deepcopy(original)
     with pytest.raises(ValueError):
         importer.import_uploaded_tvs(original, official, plan, "2026-12-07")
@@ -164,3 +166,21 @@ def test_missing_official_values_stay_unknown_even_when_uploader_claims_dimensio
     assert p.product_dims_mm.model_dump() == dict.fromkeys("whd")
     assert p.energy_grade is None and p.price_krw is None and p.sale_status is None
     assert all(v is None for v in p.clearance_mm.model_dump().values()) and p.install_mm == {}
+
+
+def test_cli_needs_explicit_output_and_preserves_source_and_repeat_results(importer, tmp_path, capsys):
+    official, plan = evidence()
+    incoming = TVS[0][0]
+    source, pages, input_plan, output = [tmp_path / x for x in ("source.json", "official.json", "plan.json", "result.json")]
+    source.write_text('{"products":[]}', encoding="utf-8")
+    pages.write_text(json.dumps({incoming:official[incoming]}, ensure_ascii=False), encoding="utf-8")
+    input_plan.write_text(json.dumps({"models":[plan["models"][0]]}), encoding="utf-8")
+    args = ["--catalog", str(source), "--official", str(pages), "--plan", str(input_plan), "--checked-at", "2026-12-07"]
+    assert importer.main(args) == 0
+    assert not output.exists() and json.loads(capsys.readouterr().out)[0]["sku"] == incoming
+    assert importer.main([*args,"--output",str(output)]) == 0
+    first = output.read_bytes()
+    Product.model_validate(json.loads(first)["products"][0])
+    args[1] = str(output)
+    assert importer.main([*args,"--output",str(output)]) == 0
+    assert output.read_bytes() == first and source.read_text(encoding="utf-8") == '{"products":[]}'
