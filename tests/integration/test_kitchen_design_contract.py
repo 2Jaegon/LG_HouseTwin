@@ -241,3 +241,16 @@ def test_wall_range_does_not_require_a_zone_even_with_multiple_kitchens(kitchen)
     candidate=roomy["candidates"][0]
     out=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
     assert out["ok"],out
+
+
+def test_replacing_a_whole_kitchen_on_another_wall_does_not_duplicate_appliances(kitchen):
+    c,service,pid=kitchen
+    zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
+    selected=[FRIDGE,DW,COOK]
+    for wall in ("w1","w3"):
+        result=request(c,pid,scope="kitchen",zone_id=zid,skus=selected,walls=[wall],island_functions=[])
+        candidate=next(x for x in result["candidates"] if x["layout"]=="straight")
+        saved=c.post(f"/api/projects/{pid}/assembly/candidates/apply",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
+        assert saved["assembly_result"]["ok"],saved
+        products=[p["sku"] for p in service.get_project(pid)["scene_state"]["placements"] if p.get("sku") in selected]
+        assert Counter(products)==Counter(selected)
