@@ -225,7 +225,7 @@ def _rate(mods: list[dict], a: float, b: float) -> dict:
             "wall": round(min(1.0, cov["wall"] / target), 4) if target else 0.0}
 
 
-def fill_wall(c: dict) -> dict:
+def _fill_wall(c: dict) -> dict:
     z = zones(c)
     L = float(c["length_mm"])
     ceil = c.get("ceiling") or {}
@@ -264,3 +264,20 @@ def fill_wall(c: dict) -> dict:
         m["counter"] = m["tier"] == "base" and m["role"] in COUNTER_ROLES
     return {"ok": True, "tall_side": best["tall_side"], "span": [a, b], "ends": ends, "modules": mods, "issues": issues,
             "ceiling": cstate, "finishes": finishes(mods), "fill_rate": best["fill_rate"]}
+
+
+def fill_wall(c: dict) -> dict:
+    """필수 배치를 먼저 해결한 뒤 명시된 가구 구성을 적용한다. 미지정이면 legacy와 동일하다."""
+    from .kitchen_composition import compose, normalize_composition, pantry_request
+    if normalize_composition(c.get("composition")) is None:
+        return _fill_wall(c)
+    base = _fill_wall(c)
+    item,why = pantry_request(c)
+    if base["ok"] and item:
+        trial = _fill_wall({**c,"tall":[*(c.get("tall") or []),item]})
+        if trial["ok"]:
+            base = trial
+        else:
+            details = " ".join(i["label"] for i in trial["issues"] if i.get("label"))
+            why = "선택 가전·필수 작업대·창을 유지하면 추가 팬트리를 둘 수 없어 생략했어요. " + details
+    return compose(base,c,pantry_reason=why)
